@@ -62,6 +62,13 @@ public sealed partial class VgSpeciesPrototype : IPrototype
     public List<string> Organs = new() { "heart", "lungs", "liver", "kidneys", "brain", "appendix", "eyes" };
 
     /// <summary>
+    ///     vg13 /datum/organ/internal/liver/diona: the liver turns what it metabolises into ammonia, up to 30 units,
+    ///     and only breaks ammonia down past that.
+    /// </summary>
+    [DataField]
+    public bool DionaLiver;
+
+    /// <summary>
     ///     vg13 brute_mod and burn_mod: multiply the damage the limbs take (organic limbs only).
     /// </summary>
     [DataField]

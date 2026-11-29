@@ -8,7 +8,11 @@ using Content.Shared._VG.Species;
 using Content.Shared._VG.Chemistry;
 using Content.Shared._VG.Life;
 using Content.Shared._VG.Status;
+using Content.Shared._VG.Damage;
+using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Systems;
 using Robust.Shared.Prototypes;
@@ -30,8 +34,34 @@ public sealed class VgMetabolismSystem : EntitySystem
     [Dependency] private readonly VgSpeciesSystem _species = default!;
     [Dependency] private readonly TemperatureSystem _temperature = default!;
     [Dependency] private readonly VgStatusSystem _status = default!;
+    [Dependency] private readonly SharedVgBodySystem _body = default!;
+    [Dependency] private readonly DamageableSystem _damageable = default!;
 
     private readonly List<string> _present = new();
+
+    /// <summary>
+    ///     vg13 liver process_accuracy: handle_toxins() runs every this many Life() ticks.
+    /// </summary>
+    private const int LiverAccuracy = 10;
+
+    private const string Ammonia = "Ammonia";
+    private const string Water = "Water";
+
+    /// <summary>
+    ///     vg13 ANTI_TOXINS.
+    /// </summary>
+    private static readonly string[] AntiToxins = { "anti_toxin", "Allicin" };
+
+    /// <summary>
+    ///     The toxins a bruised liver can't cope with (vg13 handle_toxins(): plasma, cyanide, amatoxin, chloral hydrate,
+    ///     carpotoxin, mindbreaker, SACIDS, PACIDS, TOXINS, LEXORINS). Zombie powder, formic acid, solanine and
+    ///     coriamyrtin aren't ported yet.
+    /// </summary>
+    private static readonly string[] LiverToxinList =
+    {
+        "Plasma", "cyanide", "Amatoxin", "ChloralHydrate", "CarpoToxin", "MindbreakerToxin",
+        "SulfuricAcid", "FluorosulfuricAcid", "Phenol", "Toxin", "lexorin",
+    };
 
     public override void Initialize()
     {
@@ -79,7 +109,6 @@ public sealed class VgMetabolismSystem : EntitySystem
         if (_mobState.IsDead(ent))
             return;
 
-        var efficiency = LiverEfficiency(ent);
         var painResistance = 0f;
 
         _present.Clear();
@@ -130,9 +159,12 @@ public sealed class VgMetabolismSystem : EntitySystem
                 }
             }
 
-            // vg13 liver.metabolize_reagent(): metabolism * efficiency.
-            _solutions.RemoveReagent(bloodstream.ChemicalSolution!.Value, id, FixedPoint2.New(metabolism * efficiency));
+            // vg13 liver efficiency and reagent_efficiencies are 1 for every liver.
+            LiverMetabolize(ent, bloodstream.ChemicalSolution!.Value, chemicals, id, metabolism);
         }
+
+        if (args.LifeTick % LiverAccuracy == 0)
+            LiverToxins(ent, chemicals);
 
         _status.SetPainResistance(ent, painResistance);
 
@@ -148,11 +180,73 @@ public sealed class VgMetabolismSystem : EntitySystem
     }
 
     /// <summary>
-    ///     vg13 liver <c>efficiency</c>. Bodies without a liver (non-humans in vg13) metabolise at the base rate.
+    ///     vg13 reagent metabolize() through liver.metabolize_reagent(). A diona liver makes ammonia of the rest and
+    ///     keeps up to 30 units of it.
     /// </summary>
-    private float LiverEfficiency(EntityUid uid)
+    private void LiverMetabolize(EntityUid uid, Entity<SolutionComponent> soln, Solution chemicals, string id, float amount)
     {
-        // TODO VG: species liver efficiencies and per-reagent reagent_efficiencies; vg13's default liver is 1.
-        return 1;
+        if (!_body.TryGetOrgan(uid, VgOrgans.Liver, out _) || _species.Get(uid)?.DionaLiver != true)
+        {
+            _solutions.RemoveReagent(soln, id, FixedPoint2.New(amount));
+            return;
+        }
+
+        var ammonia = chemicals.GetTotalPrototypeQuantity(Ammonia).Float();
+        if (id != Ammonia)
+        {
+            _solutions.RemoveReagent(soln, id, FixedPoint2.New(amount));
+            if (ammonia < 30 && id != Water)
+                _solutions.TryAddReagent(soln, Ammonia, FixedPoint2.New(MathF.Max(amount * 0.1f, 0.1f)), out _);
+            return;
+        }
+
+        if (ammonia > 30)
+            _solutions.RemoveReagent(soln, id, FixedPoint2.New(amount));
+    }
+
+    /// <summary>
+    ///     vg13 liver handle_toxins(), every process_accuracy Life() ticks: lots of toxin damage wears a liver down
+    ///     unless anti-toxins are in, which also heal a lightly damaged one, and a bruised liver can't take alcohol or
+    ///     the worst toxins.
+    /// </summary>
+    private void LiverToxins(Entity<VgMetabolismComponent> ent, Solution chemicals)
+    {
+        if (!TryComp<VgBodyComponent>(ent, out var bodyComp) || !_body.TryGetOrgan((ent, bodyComp), VgOrgans.Liver, out var liver))
+            return;
+
+        var body = (ent.Owner, bodyComp);
+        var antiToxins = AntiToxins.Any(r => chemicals.ContainsPrototype(r));
+        var toxin = CompOrNull<DamageableComponent>(ent)?.Damage.DamageDict.GetValueOrDefault(VgDamageTranslation.Toxin).Float() ?? 0;
+
+        if (toxin >= 60 && !antiToxins)
+        {
+            if (liver.Damage < liver.MinBrokenDamage)
+                _body.AdjustOrganDamage(body, liver, 0.2f * LiverAccuracy);
+            else
+                _body.AdjustOrganDamage(body, _random.Pick(bodyComp.Organs.Values.ToList()), 0.2f * LiverAccuracy);
+        }
+
+        if (liver.Damage > 0 && liver.Damage < liver.MinBruisedDamage && antiToxins)
+            _body.AdjustOrganDamage(body, liver, -0.2f * LiverAccuracy);
+
+        if (liver.Damage < liver.MinBruisedDamage)
+            return;
+
+        var tox = 0f;
+        foreach (var quantity in chemicals.Contents)
+        {
+            var id = quantity.Reagent.Prototype;
+            if (VgChemistry.IsEthanol(_proto, id))
+                tox += 0.1f * LiverAccuracy;
+        }
+
+        foreach (var id in LiverToxinList)
+        {
+            if (chemicals.ContainsPrototype(id))
+                tox += 0.3f * LiverAccuracy;
+        }
+
+        if (tox > 0)
+            _damageable.TryChangeDamage(ent, new DamageSpecifier(_proto.Index<DamageTypePrototype>(VgDamageTranslation.Toxin), tox), true);
     }
 }

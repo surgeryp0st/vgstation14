@@ -12,13 +12,21 @@ public abstract partial class SharedVgBodySystem
     private static readonly ProtoId<DamageTypePrototype> ToxinDamage = "Poison";
 
     // vg13 process_accuracy for livers, and the kidney's every-10-ticks filtering.
-    private const int LiverAccuracy = 10;
     private const int KidneyInterval = 10;
 
     public bool TryGetOrgan(Entity<VgBodyComponent?> ent, string id, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out VgOrgan? organ)
     {
         organ = null;
         return Resolve(ent, ref ent.Comp, false) && ent.Comp.Organs.TryGetValue(id, out organ);
+    }
+
+    /// <summary>
+    ///     vg13 <c>organ.damage += amount</c>, straight onto the organ (no robotic resistance, no pain).
+    /// </summary>
+    public void AdjustOrganDamage(Entity<VgBodyComponent> ent, VgOrgan organ, float amount)
+    {
+        organ.Damage = MathF.Max(0, organ.Damage + amount);
+        Dirty(ent);
     }
 
     /// <summary>
@@ -85,18 +93,8 @@ public abstract partial class SharedVgBodySystem
                         _damageable.TryChangeDamage(ent, new DamageSpecifier(Prototypes.Index(ToxinDamage), -0.5f), true);
                     break;
 
-                case VgOrgans.Liver:
-                    // TODO VG: anti-toxins protect the liver, and a bruised one can't take alcohol or toxins, once
-                    // vg13 chemistry is in.
-                    if (lifeTick % LiverAccuracy == 0 && toxin >= 60)
-                    {
-                        if (!organ.IsBroken)
-                            organ.Damage += 0.2f * LiverAccuracy;
-                        else
-                            PredictedRandom.Pick(ent.Comp.Organs.Values).Damage += 0.2f * LiverAccuracy;
-                    }
-
-                    break;
+                // The liver's handle_toxins() looks at the reagents in the blood, so it runs server-side with
+                // metabolism (VgMetabolismSystem).
 
                 case VgOrgans.Lungs:
                     ProcessLungs(ent, organ);

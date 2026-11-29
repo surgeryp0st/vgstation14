@@ -406,4 +406,66 @@ public sealed class VgMetabolismTest
 
         await pair.CleanReturnAsync();
     }
+    [Test]
+    public async Task LiverHandlesToxins()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            entMan.RemoveComponent<VgBreathingComponent>(human);
+            var body = entMan.GetComponent<Content.Shared._VG.Body.VgBodyComponent>(human);
+            var liver = body.Organs[Content.Shared._VG.Body.VgOrgans.Liver];
+            // vg13 handle_toxins() runs every process_accuracy (10) Life() ticks.
+            var tenth = new VgLifeTickEvent(10);
+
+            // Anti-toxins heal a lightly damaged liver by 2.
+            liver.Damage = 5;
+            Inject(entMan, human, "anti_toxin", 10);
+            entMan.EventBus.RaiseLocalEvent(human, ref tenth);
+            Assert.That(liver.Damage, Is.EqualTo(3).Within(0.01));
+
+            // A bruised liver can't take alcohol: 1 toxin every tenth tick, and none on the others.
+            var human2 = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            entMan.RemoveComponent<VgBreathingComponent>(human2);
+            var liver2 = entMan.GetComponent<Content.Shared._VG.Body.VgBodyComponent>(human2).Organs[Content.Shared._VG.Body.VgOrgans.Liver];
+            liver2.Damage = liver2.MinBruisedDamage;
+            Inject(entMan, human2, "Vodka", 20);
+            LifeTick(entMan, human2);
+            Assert.That(Damage(entMan, human2, "Toxin"), Is.EqualTo(0));
+            entMan.EventBus.RaiseLocalEvent(human2, ref tenth);
+            // The kidneys filter 0.5 of it on the same tick.
+            Assert.That(Damage(entMan, human2, "Toxin"), Is.EqualTo(0.5).Within(0.01));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task DionaLiverMakesAmmonia()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var diona = entMan.SpawnEntity("MobDiona", map.GridCoords);
+            Inject(entMan, diona, "Sugar", 10);
+            LifeTick(entMan, diona);
+            var ammonia = Amount(entMan, diona, "Ammonia");
+            Assert.That(ammonia, Is.GreaterThan(0), "metabolising makes ammonia");
+
+            // Under 30 units, the ammonia stays.
+            LifeTick(entMan, diona);
+            Assert.That(Amount(entMan, diona, "Ammonia"), Is.GreaterThanOrEqualTo(ammonia));
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }
