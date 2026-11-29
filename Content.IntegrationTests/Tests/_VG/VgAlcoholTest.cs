@@ -110,4 +110,33 @@ public sealed class VgAlcoholTest
 
         await pair.CleanReturnAsync();
     }
+    [Test]
+    public async Task OnlyVgMetabolismRuns()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        EntityUid drinker = default;
+
+        await server.WaitPost(() =>
+        {
+            drinker = Drinker(entMan, map.GridCoords);
+            Inject(entMan, drinker, "Ethanol", 30);
+        });
+
+        // A little over two Life() ticks: SS14's organs would have metabolised several times by now.
+        await pair.RunSeconds(5f);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.Multiple(() =>
+            {
+                Assert.That(Amount(entMan, drinker, "Ethanol"), Is.GreaterThanOrEqualTo(30 - 3 * 0.4f - 0.01f), "only vg13's 0.4 a tick");
+                Assert.That(entMan.System<Content.Shared.StatusEffect.StatusEffectsSystem>().HasStatusEffect(drinker, "Drunk"), Is.False, "SS14's drunk effect");
+            });
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

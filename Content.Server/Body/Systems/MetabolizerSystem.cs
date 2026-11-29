@@ -107,6 +107,10 @@ namespace Content.Server.Body.Systems
         {
             _organQuery.Resolve(ent, ref ent.Comp2, logMissing: false);
 
+            // VG: vg13 bodies metabolise the vg13 way (VgMetabolismSystem).
+            if (HasComp<Content.Shared._VG.Chemistry.VgMetabolismComponent>(ent.Comp2?.Body ?? ent.Owner))
+                return;
+
             // First step is get the solution we actually care about
             var solutionName = ent.Comp1.SolutionName;
             Solution? solution = null;
