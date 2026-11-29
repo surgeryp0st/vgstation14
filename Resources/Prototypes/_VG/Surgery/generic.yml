@@ -1,0 +1,65 @@
+# vg13 generic surgery steps (code/modules/surgery/generic.dm): tools and how well each works (percent), durations
+# in seconds. SS14-only tools count as the vg13 tool they stand in for: the shiv as a shard, the metal saw and
+# choppa as a hatchet. Not ported yet: the incision manager and biofoam injector (advanced tools).
+
+- type: vgSurgeryStep
+  id: CutWithLaser
+  step: !type:VgCutWithLaserStep
+    priority: 0.1
+    duration: 4
+    bloodLevel: 0
+    tools:
+      ScalpelLaser: 100
+      EnergySword: 5
+
+- type: vgSurgeryStep
+  id: CutOpen
+  step: !type:VgCutOpenStep
+    duration: 4
+    tools:
+      VgScalpel: 100
+      ScalpelLaser: 100
+      KitchenKnife: 75
+      ShardBase: 50
+      ScalpelShiv: 50
+
+- type: vgSurgeryStep
+  id: ClampBleeders
+  step: !type:VgClampBleedersStep
+    duration: 3
+    tools:
+      VgHemostat: 100
+      CableStack: 75
+      Mousetrap: 20
+
+- type: vgSurgeryStep
+  id: RetractSkin
+  step: !type:VgRetractSkinStep
+    duration: 3
+    tools:
+      VgRetractor: 100
+      Crowbar: 75
+      Fork: 50
+
+- type: vgSurgeryStep
+  id: Cauterize
+  step: !type:VgCauterizeStep
+    duration: 3
+    tools:
+      VgCautery: 100
+      ScalpelLaser: 100
+      Cigarette: 75
+      Lighter: 50
+      Welder: 25
+
+- type: vgSurgeryStep
+  id: CutLimb
+  step: !type:VgCutLimbStep
+    duration: 11
+    bloodLevel: 2
+    tools:
+      VgCircularSaw: 100
+      ButchCleaver: 75
+      HydroponicsToolHatchet: 75
+      Saw: 75
+      SawImprov: 75

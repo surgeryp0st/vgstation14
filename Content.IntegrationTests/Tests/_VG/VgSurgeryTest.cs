@@ -1,0 +1,141 @@
+#nullable enable
+using System.Linq;
+using Content.Shared._VG.Body;
+using Content.Shared._VG.Combat;
+using Content.Shared._VG.Status;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Interaction;
+using Content.Shared.Standing;
+using Robust.Shared.GameObjects;
+using Robust.Shared.Map;
+
+namespace Content.IntegrationTests.Tests._VG;
+
+/// <summary>vg13 surgery: the generic steps on an operating table, and where you can't operate.</summary>
+[TestFixture]
+public sealed class VgSurgeryTest
+{
+    private sealed class Theatre
+    {
+        public EntityUid Surgeon;
+        public EntityUid Patient;
+        public Entity<VgBodyComponent> Body;
+    }
+
+    private static Theatre Setup(IEntityManager entMan, EntityCoordinates at, string? surface = "OperatingTable")
+    {
+        if (surface != null)
+            entMan.SpawnEntity(surface, at);
+
+        var patient = entMan.SpawnEntity("MobHuman", at);
+        var surgeon = entMan.SpawnEntity("MobHuman", at);
+        foreach (var mob in new[] { patient, surgeon })
+        {
+            entMan.RemoveComponent<Content.Shared._VG.Breathing.VgBreathingComponent>(mob);
+            entMan.RemoveComponent<Content.Shared._VG.Temperature.VgBodyTemperatureComponent>(mob);
+        }
+
+        // Out cold, so the patient doesn't squirm.
+        entMan.System<StandingStateSystem>().Down(patient);
+        entMan.System<VgStatusSystem>().Paralyse(patient, 1000);
+        return new Theatre { Surgeon = surgeon, Patient = patient, Body = (patient, entMan.GetComponent<VgBodyComponent>(patient)) };
+    }
+
+    /// <summary>
+    ///     Uses a fresh <paramref name="tool"/> on the patient and returns whether surgery took it.
+    /// </summary>
+    private static bool Use(IEntityManager entMan, Theatre t, string tool)
+    {
+        var hands = entMan.System<SharedHandsSystem>();
+        foreach (var held in hands.EnumerateHeld(t.Surgeon).ToList())
+            entMan.DeleteEntity(held);
+
+        var item = entMan.SpawnEntity(tool, entMan.GetComponent<TransformComponent>(t.Surgeon).Coordinates);
+        hands.TryPickupAnyHand(t.Surgeon, item);
+        return entMan.System<SharedInteractionSystem>().InteractUsing(t.Surgeon, item, t.Patient,
+            entMan.GetComponent<TransformComponent>(t.Patient).Coordinates, checkCanInteract: false);
+    }
+
+    [Test]
+    public async Task OpenAndCloseOnAnOperatingTable()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        Theatre t = default!;
+
+        await server.WaitPost(() =>
+        {
+            t = Setup(entMan, map.GridCoords);
+            entMan.System<VgCombatSystem>().SetZone(t.Surgeon, VgLimbs.Chest);
+        });
+
+        async Task Step(string tool, float seconds)
+        {
+            await server.WaitPost(() => Assert.That(Use(entMan, t, tool), $"{tool} starts a step"));
+            await pair.RunSeconds(seconds + 0.5f);
+        }
+
+        // 100% tools on a patient who's out: every step works.
+        await Step("VgScalpel", 4);
+        await server.WaitAssertion(() =>
+        {
+            var chest = t.Body.Comp.Limbs[VgLimbs.Chest];
+            Assert.That(chest.Open, Is.EqualTo(1), "incision");
+            Assert.That((chest.Status & VgLimbStatus.Bleeding) != 0);
+        });
+
+        await Step("VgHemostat", 3);
+        await server.WaitAssertion(() =>
+            Assert.That((t.Body.Comp.Limbs[VgLimbs.Chest].Status & VgLimbStatus.Bleeding) == 0, "clamped"));
+
+        await Step("VgRetractor", 3);
+        await server.WaitAssertion(() => Assert.That(t.Body.Comp.Limbs[VgLimbs.Chest].Open, Is.EqualTo(2), "retracted"));
+
+        await Step("VgCautery", 3);
+        await server.WaitAssertion(() => Assert.That(t.Body.Comp.Limbs[VgLimbs.Chest].Open, Is.EqualTo(0), "closed"));
+
+        // Sawing an arm off.
+        await server.WaitPost(() => entMan.System<VgCombatSystem>().SetZone(t.Surgeon, VgLimbs.LeftArm));
+        await Step("VgCircularSaw", 11);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(t.Body.Comp.Limbs[VgLimbs.LeftArm].IsExisting, Is.False, "amputated");
+            Assert.That(entMan.EntityQuery<MetaDataComponent>().Any(m => m.EntityPrototype?.ID == "VgLimbLeftArm"));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task NoOperatingOffTheTable()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            // On the floor, a scalpel is just a scalpel.
+            var t = Setup(entMan, map.GridCoords, surface: null);
+            Assert.That(Use(entMan, t, "VgScalpel"), Is.False);
+
+            // SS14's tools are vg13's now.
+            var t2 = Setup(entMan, map.GridCoords.Offset(new System.Numerics.Vector2(2, 0)));
+            entMan.System<VgCombatSystem>().SetZone(t2.Surgeon, VgLimbs.Chest);
+            Assert.That(Use(entMan, t2, "Scalpel"), "SS14's scalpel cuts");
+
+            // Things that aren't surgical tools go on to their own interaction.
+            var t3 = Setup(entMan, map.GridCoords.Offset(new System.Numerics.Vector2(4, 0)));
+            entMan.System<VgCombatSystem>().SetZone(t3.Surgeon, VgLimbs.Chest);
+            var slash = new Content.Shared.Damage.DamageSpecifier(server.ProtoMan.Index<Content.Shared.Damage.Prototypes.DamageTypePrototype>("Slash"), 15);
+            entMan.System<Content.Shared.Damage.DamageableSystem>().TryChangeDamage(t3.Patient, slash.WithVgZone(VgLimbs.Chest), true);
+            Use(entMan, t3, "VgBruisePack");
+            Assert.That(t3.Body.Comp.Limbs[VgLimbs.Chest].Wounds.All(w => w.Bandaged), "a bruise pack still bandages");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+}

@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/23f25f386f7a6c75b1a604029848d798e8b7ec06/icons/obj/surgery.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "saw"
+    },
+    {
+      "name": "scalpel"
+    },
+    {
+      "name": "retractor"
+    },
+    {
+      "name": "hemostat"
+    },
+    {
+      "name": "cautery"
+    },
+    {
+      "name": "drill"
+    },
+    {
+      "name": "autoclave"
+    },
+    {
+      "name": "brain1"
+    },
+    {
+      "name": "brain2"
+    },
+    {
+      "name": "table1"
+    },
+    {
+      "name": "table2-idle"
+    },
+    {
+      "name": "table2-active",
+      "delays": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "saw3"
+    },
+    {
+      "name": "innards"
+    },
+    {
+      "name": "roro_core"
+    },
+    {
+      "name": "bone-gel"
+    },
+    {
+      "name": "bone_setter"
+    },
+    {
+      "name": "heart-off"
+    },
+    {
+      "name": "heart-on",
+      "delays": [
+        [
+          0.6,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "insectoid-heart-on",
+      "delays": [
+        [
+          0.6,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "insectoid-heart-off"
+    },
+    {
+      "name": "vox-heart-off"
+    },
+    {
+      "name": "vox-heart-on",
+      "delays": [
+        [
+          0.6,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "heart-cell"
+    },
+    {
+      "name": "appendix"
+    },
+    {
+      "name": "appendixinflamed"
+    },
+    {
+      "name": "line"
+    },
+    {
+      "name": "graft"
+    },
+    {
+      "name": "stabslash"
+    },
+    {
+      "name": "fixovein_old"
+    },
+    {
+      "name": "fixovein"
+    },
+    {
+      "name": "clot"
+    },
+    {
+      "name": "clot-F"
+    },
+    {
+      "name": "scalpel_laser_old_off"
+    },
+    {
+      "name": "scalpel_laser_old_on"
+    },
+    {
+      "name": "lasercautery_old"
+    },
+    {
+      "name": "scalpel_laser1_off"
+    },
+    {
+      "name": "scalpel_laser1_on",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "lasercautery_T1"
+    },
+    {
+      "name": "scalpel_laser2_off"
+    },
+    {
+      "name": "scalpel_laser2_on",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "lasercautery_T2"
+    },
+    {
+      "name": "incisionmanager_off"
+    },
+    {
+      "name": "incisionmanager_on"
+    },
+    {
+      "name": "bone-mender"
+    },
+    {
+      "name": "pico_grasper"
+    },
+    {
+      "name": "plasmasaw",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "diamond_drill"
+    },
+    {
+      "name": "lungs"
+    },
+    {
+      "name": "vox-lungs"
+    },
+    {
+      "name": "plasmaman-lungs"
+    },
+    {
+      "name": "book-lungs"
+    },
+    {
+      "name": "filter-lungs"
+    },
+    {
+      "name": "kidneys"
+    },
+    {
+      "name": "advanced-kidneys"
+    },
+    {
+      "name": "eyes"
+    },
+    {
+      "name": "eyes-pupils"
+    },
+    {
+      "name": "eyes-adv_1"
+    },
+    {
+      "name": "eyes-adv_1-pupils"
+    },
+    {
+      "name": "eyes-tajaran"
+    },
+    {
+      "name": "eyes-tajaran-pupils"
+    },
+    {
+      "name": "eyes-muton"
+    },
+    {
+      "name": "eyes-muton-pupils"
+    },
+    {
+      "name": "eyes-grey"
+    },
+    {
+      "name": "eyes-grey-pupils"
+    },
+    {
+      "name": "eye-compound"
+    },
+    {
+      "name": "eye-compound-pupils"
+    },
+    {
+      "name": "liver"
+    },
+    {
+      "name": "liver-diona"
+    },
+    {
+      "name": "insectoid-liver"
+    },
+    {
+      "name": "bioprinter"
+    },
+    {
+      "name": "heart-prosthetic"
+    },
+    {
+      "name": "brain-prosthetic",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "lungs-prosthetic"
+    },
+    {
+      "name": "kidneys-prosthetic"
+    },
+    {
+      "name": "eyes-prosthetic"
+    },
+    {
+      "name": "liver-prosthetic"
+    },
+    {
+      "name": "eyes-vox"
+    },
+    {
+      "name": "hangskele"
+    },
+    {
+      "name": "organ_remover"
+    },
+    {
+      "name": "slime_person_core"
+    }
+  ]
+}

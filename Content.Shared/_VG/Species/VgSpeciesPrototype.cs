@@ -133,6 +133,12 @@ public sealed partial class VgSpeciesPrototype : IPrototype
     public bool NoBlood;
 
     /// <summary>
+    ///     vg13 NO_SKIN: nothing to cut open or retract in surgery.
+    /// </summary>
+    [DataField]
+    public bool NoSkin;
+
+    /// <summary>
     ///     vg13 NO_PAIN: no pain, no traumatic shock.
     /// </summary>
     [DataField]

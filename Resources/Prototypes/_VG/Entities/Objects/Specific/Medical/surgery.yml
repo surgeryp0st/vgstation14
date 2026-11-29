@@ -1,0 +1,167 @@
+# vgstation13 surgical tools (code/game/objects/items/weapons/surgery_tools.dm). SS14's surgical tools are aliases of
+# these where vg13 has the same tool (see Medical/surgery.yml). VgSurgeryTool holds vg13's toolspeed and surgerysound.
+
+- type: entity
+  parent: BaseToolSurgery
+  id: VgBaseSurgeryTool
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _VG/obj/surgery.rsi
+  - type: Item
+    sprite: _VG/mob/in-hand/surgery_tools.rsi
+    size: Tiny
+
+- type: entity
+  parent: VgBaseSurgeryTool
+  id: VgRetractor
+  name: retractor
+  description: Retracts stuff.
+  components:
+  - type: Sprite
+    state: retractor
+  - type: Item
+    heldPrefix: retractor
+  - type: VgSurgeryTool
+    sound: /Audio/_VG/Items/retractor.ogg
+
+- type: entity
+  parent: VgBaseSurgeryTool
+  id: VgHemostat
+  name: hemostat
+  description: You think you've seen this before.
+  components:
+  - type: Sprite
+    state: hemostat
+  - type: Item
+    heldPrefix: hemostat
+  - type: VgSurgeryTool
+    sound: /Audio/_VG/Items/hemostat.ogg
+
+- type: entity
+  parent: VgBaseSurgeryTool
+  id: VgCautery
+  name: cautery
+  description: This stops bleeding.
+  components:
+  - type: Sprite
+    state: cautery
+  - type: Item
+    heldPrefix: cautery
+  - type: VgSurgeryTool
+    sound: /Audio/_VG/Items/cautery.ogg
+    hot: true
+
+- type: entity
+  parent: VgBaseSurgeryTool
+  id: VgSurgicalDrill
+  name: surgical drill
+  description: You can drill using this item. You dig?
+  components:
+  - type: Sprite
+    state: drill
+  - type: Item
+    heldPrefix: surgicaldrill
+    size: Normal
+  - type: MeleeWeapon
+    damage:
+      types:
+        Piercing: 15
+    soundHit:
+      path: /Audio/Items/drill_hit.ogg
+  - type: VgSurgeryTool
+    sound: /Audio/_VG/Items/surgicaldrill.ogg
+
+- type: entity
+  parent: VgBaseSurgeryTool
+  id: VgScalpel
+  name: scalpel
+  description: Cut, cut, and once more cut.
+  components:
+  - type: Sprite
+    state: scalpel
+  - type: Item
+    heldPrefix: scalpel
+  - type: Sharp
+    butcherDelayModifier: 1.5
+  - type: Utensil
+    types:
+    - Knife
+  - type: Tool
+    qualities:
+    - Slicing
+  - type: MeleeWeapon
+    wideAnimationRotation: 90
+    swingLeft: true
+    damage:
+      types:
+        Slash: 10
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: VgSurgeryTool
+    sound: /Audio/_VG/Items/scalpel.ogg
+
+- type: entity
+  parent: VgBaseSurgeryTool
+  id: VgCircularSaw
+  name: circular saw
+  description: For heavy duty cutting.
+  components:
+  - type: Sprite
+    state: saw3
+  - type: Item
+    heldPrefix: saw3
+    size: Normal
+  - type: Sharp
+  - type: Tool
+    qualities:
+    - Sawing
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 15
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: VgSurgeryTool
+    sound: /Audio/_VG/Items/circularsaw.ogg
+
+- type: entity
+  parent: VgBaseSurgeryTool
+  id: VgBoneGel
+  name: bone gel
+  components:
+  - type: Sprite
+    state: bone-gel
+  - type: Item
+    heldPrefix: bonegel
+  - type: VgSurgeryTool
+    sound: /Audio/_VG/Items/bonegel.ogg
+
+- type: entity
+  parent: VgBaseSurgeryTool
+  id: VgFixOVein
+  name: fixOVein
+  description: A small tube that contains synthetic vein to repair or replace damaged veins.
+  components:
+  - type: Sprite
+    state: fixovein
+  - type: Item
+    heldPrefix: fixovein
+  - type: VgSurgeryTool
+    sound: /Audio/_VG/Items/fixovein.ogg
+
+- type: entity
+  parent: VgBaseSurgeryTool
+  id: VgBoneSetter
+  name: bone setter
+  components:
+  - type: Sprite
+    state: bone_setter
+  - type: Item
+    heldPrefix: bonesetter
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 8
+  - type: VgSurgeryTool
+    sound: /Audio/_VG/Items/bonesetter.ogg

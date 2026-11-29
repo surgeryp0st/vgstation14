@@ -26,6 +26,7 @@
 # Skellington: no skin, blood or breath, and only a brain inside. Brute damage is doubled.
 - type: vgSpecies
   id: Skellington
+  noSkin: true
   noBreathe: true
   noBlood: true
   bruteMod: 2
@@ -54,6 +55,7 @@
 
 - type: vgSpecies
   id: Slime
+  noSkin: true
   attackVerb: vg-attack-verb-glomps
   toxMod: 2
   noBreathe: true
