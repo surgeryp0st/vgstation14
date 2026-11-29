@@ -70,6 +70,7 @@
 
 - type: vgSpecies
   id: Tajaran
+  darkVision: 155
   sweats: true
   attackVerb: vg-attack-verb-scratches
   punchDamage: 2

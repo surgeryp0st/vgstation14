@@ -69,6 +69,13 @@ public sealed partial class VgSpeciesPrototype : IPrototype
     public bool DionaLiver;
 
     /// <summary>
+    ///     vg13 eyes update_perception(): the alpha (0-255) of the dark plane, light added over the whole view so the
+    ///     dark isn't pitch black. Tajaran eyes are 155.
+    /// </summary>
+    [DataField]
+    public float DarkVision;
+
+    /// <summary>
     ///     vg13 brute_mod and burn_mod: multiply the damage the limbs take (organic limbs only).
     /// </summary>
     [DataField]
