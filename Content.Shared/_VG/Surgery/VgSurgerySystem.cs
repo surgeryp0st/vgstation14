@@ -203,10 +203,25 @@ public sealed class VgSurgerySystem : EntitySystem
     /// </summary>
     private float ToolQuality(VgSurgeryStep step, VgSurgeryArgs args)
     {
-        if (ToolId(args.Tool) is not { } id || !step.Tools.TryGetValue(id, out var quality))
-            return 0;
+        float quality = 0;
+        if (ToolId(args.Tool) is { } id && step.Tools.TryGetValue(id, out var listed))
+        {
+            quality = listed;
+        }
+        else if (step.Qualities.Count > 0 && TryComp<Content.Shared.Tools.Components.ToolComponent>(args.Tool, out var tool))
+        {
+            var qualities = tool.Qualities;
+            foreach (var (toolQuality, value) in step.Qualities)
+            {
+                if (qualities.Contains(toolQuality))
+                {
+                    quality = value;
+                    break;
+                }
+            }
+        }
 
-        return step.ToolWorks(args) ? quality : 0;
+        return quality > 0 && step.ToolWorks(args) ? quality : 0;
     }
 
     private VgSurgeryArgs MakeArgs(Entity<VgBodyComponent> target, EntityUid user, EntityUid tool, string zone, System.Random random)
@@ -278,6 +293,11 @@ public sealed class VgSurgerySystem : EntitySystem
             return;
 
         ev.Handled = true;
+
+        // The tool's gone (used up or destroyed): nothing to finish or slip with.
+        if (TerminatingOrDeleted(tool))
+            return;
+
         var step = proto.Step;
         var random = VgPredictedRandom.Create(_timing.CurTick, GetNetEntity(ent).Id, GetNetEntity(tool).Id, SaltEnd);
         var args = MakeArgs(ent, ev.User, tool, ev.Zone, random);

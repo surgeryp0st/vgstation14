@@ -64,3 +64,35 @@ vg-surgery-amputate-end-others = {CAPITALIZE($user)} cuts off {$target}'s {$limb
 vg-surgery-amputate-end-self = You cut off {$target}'s {$limb} with {THE($tool)}.
 vg-surgery-amputate-fail-others = {CAPITALIZE($user)}'s hand slips, sawing through the bone in {$target}'s {$limb} with {THE($tool)}!
 vg-surgery-amputate-fail-self = Your hand slips, sawing through the bone in {$target}'s {$limb} with {THE($tool)}!
+
+## bones.dm
+
+vg-surgery-glue-bone-begin-others = {CAPITALIZE($user)} starts applying medication to the damaged bones in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-glue-bone-begin-self = You start applying medication to the damaged bones in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-glue-bone-pain = Something in your {$limb} is causing you a lot of pain!
+vg-surgery-glue-bone-end-others = {CAPITALIZE($user)} applies some of {THE($tool)} to the bones in {$target}'s {$limb}
+vg-surgery-glue-bone-end-self = You apply some of {THE($tool)} to the bones in {$target}'s {$limb}.
+vg-surgery-glue-bone-fail-others = {CAPITALIZE($user)}'s hand slips, smearing {$tool} in the incision in {$target}'s {$limb}!
+vg-surgery-glue-bone-fail-self = Your hand slips, smearing {$tool} in the incision in {$target}'s {$limb}!
+
+vg-surgery-set-bone-begin-others = {CAPITALIZE($user)} is beginning to set the bone in {$target}'s {$limb} in place with {THE($tool)}.
+vg-surgery-set-bone-begin-self = You are beginning to set the bone in {$target}'s {$limb} in place with {THE($tool)}.
+vg-surgery-set-bone-pain = The pain in your {$limb} is going to make you pass out!
+vg-surgery-set-bone-end-others = {CAPITALIZE($user)} sets the bone in {$target}'s {$limb} in place with {THE($tool)}.
+vg-surgery-set-bone-end-self = You set the bone in {$target}'s {$limb} in place with {THE($tool)}.
+vg-surgery-set-bone-wrong-others = {CAPITALIZE($user)} sets the bone in {$target}'s {$limb} in the WRONG place with {THE($tool)}.
+vg-surgery-set-bone-wrong-self = You set the bone in {$target}'s {$limb} in the WRONG place with {THE($tool)}.
+vg-surgery-set-bone-fail-others = {CAPITALIZE($user)}'s hand slips, damaging the bone in {$target}'s {$limb} with {THE($tool)}!
+vg-surgery-set-bone-fail-self = Your hand slips, damaging the bone in {$target}'s {$limb} with {THE($tool)}!
+
+vg-surgery-mend-skull-begin-others = {CAPITALIZE($user)} is beginning to piece together {$target}'s skull with {THE($tool)}.
+vg-surgery-mend-skull-begin-self = You are beginning to piece together {$target}'s skull with {THE($tool)}.
+vg-surgery-mend-skull-end-others = {CAPITALIZE($user)} sets {$target}'s skull with {THE($tool)}.
+vg-surgery-mend-skull-end-self = You set {$target}'s skull with {THE($tool)}.
+vg-surgery-mend-skull-fail-others = {CAPITALIZE($user)}'s hand slips, damaging {$target}'s face with {THE($tool)}!
+vg-surgery-mend-skull-fail-self = Your hand slips, damaging {$target}'s face with {THE($tool)}!
+
+vg-surgery-finish-bone-begin-others = {CAPITALIZE($user)} starts to finish mending the damaged bones in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-finish-bone-begin-self = You start to finish mending the damaged bones in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-finish-bone-end-others = {CAPITALIZE($user)} has mended the damaged bones in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-finish-bone-end-self = You have mended the damaged bones in {$target}'s {$limb} with {THE($tool)}.

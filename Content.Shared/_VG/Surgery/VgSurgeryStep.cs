@@ -1,5 +1,6 @@
 using Content.Shared._VG.Body;
 using Content.Shared.DoAfter;
+using Content.Shared.Tools;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -16,8 +17,15 @@ public abstract partial class VgSurgeryStep
     ///     vg13 allowed_tools: entity prototype ids (an item matches through its parents) and how likely each is to
     ///     succeed, in percent.
     /// </summary>
-    [DataField(required: true)]
+    [DataField]
     public Dictionary<EntProtoId, float> Tools = new();
+
+    /// <summary>
+    ///     vg13's "screwdriver", "wrench" and "wirecutter" tools: anything with that SS14 tool quality, and how well it
+    ///     works. Checked after <see cref="Tools"/>.
+    /// </summary>
+    [DataField]
+    public Dictionary<ProtoId<ToolQualityPrototype>, float> Qualities = new();
 
     /// <summary>
     ///     vg13 duration, in seconds, before the tool's speed.

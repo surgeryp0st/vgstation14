@@ -112,6 +112,12 @@ public sealed partial class VgLimb
     [DataField]
     public int Open;
 
+    /// <summary>
+    ///     vg13 stage: how far bone surgery has got (1 glued, 2 set).
+    /// </summary>
+    [DataField]
+    public int Stage;
+
     public float Health => BruteDamage + BurnDamage;
 
     public bool IsRobotic => (Status & VgLimbStatus.Robot) != 0;
@@ -159,5 +165,6 @@ public sealed partial class VgLimb
         InternallyBleeding = other.InternallyBleeding;
         GermLevel = other.GermLevel;
         Open = other.Open;
+        Stage = other.Stage;
     }
 }

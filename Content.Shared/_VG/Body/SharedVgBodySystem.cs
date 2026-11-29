@@ -169,6 +169,7 @@ public abstract partial class SharedVgBodySystem : EntitySystem
             limb.Amputated = false;
             limb.DroppedSpawned = false;
             limb.Open = 0;
+            limb.Stage = 0;
         }
 
         // vg13 organ rejuvenate().

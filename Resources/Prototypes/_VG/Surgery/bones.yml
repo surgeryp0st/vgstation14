@@ -1,0 +1,38 @@
+# vg13 fracture repair (code/modules/surgery/bones.dm). vg13's "screwdriver" and "wrench" tools are SS14's screwing
+# and anchoring tools. Not ported yet: the bone mender (an advanced tool).
+
+- type: vgSurgeryStep
+  id: GlueBone
+  step: !type:VgGlueBoneStep
+    duration: 5
+    tools:
+      VgBoneGel: 100
+    qualities:
+      Screwing: 75
+
+- type: vgSurgeryStep
+  id: SetBone
+  step: !type:VgSetBoneStep
+    duration: 6
+    tools:
+      VgBoneSetter: 100
+    qualities:
+      Anchoring: 75
+
+- type: vgSurgeryStep
+  id: MendSkull
+  step: !type:VgMendSkullStep
+    duration: 6
+    tools:
+      VgBoneSetter: 100
+    qualities:
+      Anchoring: 75
+
+- type: vgSurgeryStep
+  id: FinishBone
+  step: !type:VgFinishBoneStep
+    duration: 5
+    tools:
+      VgBoneGel: 100
+    qualities:
+      Screwing: 75

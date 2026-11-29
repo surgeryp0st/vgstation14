@@ -96,6 +96,35 @@ public sealed class VgSurgeryTest
         await Step("VgCautery", 3);
         await server.WaitAssertion(() => Assert.That(t.Body.Comp.Limbs[VgLimbs.Chest].Open, Is.EqualTo(0), "closed"));
 
+        // Mending a broken arm: open it, glue, set, glue, close.
+        await server.WaitPost(() =>
+        {
+            var arm = t.Body.Comp.Limbs[VgLimbs.RightArm];
+            entMan.System<SharedVgBodySystem>().Fracture(t.Body, arm);
+            entMan.System<VgCombatSystem>().SetZone(t.Surgeon, VgLimbs.RightArm);
+        });
+        await Step("VgScalpel", 4);
+        await Step("VgRetractor", 3);
+        await Step("VgBoneGel", 5);
+        await server.WaitAssertion(() => Assert.That(t.Body.Comp.Limbs[VgLimbs.RightArm].Stage, Is.EqualTo(1), "glued"));
+        await Step("VgBoneSetter", 6);
+        await server.WaitAssertion(() => Assert.That(t.Body.Comp.Limbs[VgLimbs.RightArm].Stage, Is.EqualTo(2), "set"));
+        // A screwdriver stands in for bone gel (75%); swapping it out spoils that go, harmlessly.
+        await server.WaitPost(() => Assert.That(Use(entMan, t, "Screwdriver"), "a screwdriver works as bone gel"));
+        await server.WaitPost(() =>
+        {
+            foreach (var held in entMan.System<SharedHandsSystem>().EnumerateHeld(t.Surgeon).ToList())
+                entMan.DeleteEntity(held);
+        });
+        await pair.RunTicksSync(10);
+        await Step("VgBoneGel", 5);
+        await server.WaitAssertion(() =>
+        {
+            var arm = t.Body.Comp.Limbs[VgLimbs.RightArm];
+            Assert.That(arm.IsBroken, Is.False, "mended");
+            Assert.That(arm.Stage, Is.Zero);
+        });
+
         // Sawing an arm off.
         await server.WaitPost(() => entMan.System<VgCombatSystem>().SetZone(t.Surgeon, VgLimbs.LeftArm));
         await Step("VgCircularSaw", 11);
