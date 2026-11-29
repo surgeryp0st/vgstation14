@@ -1,8 +1,10 @@
+using System.Linq;
 using Content.Shared._VG.Body;
 using Content.Shared._VG.Nutrition;
 using Content.Shared._VG.Radiation;
 using Content.Shared._VG.Status;
 using Content.Shared.Damage;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._VG.Chemistry;
 
@@ -12,6 +14,34 @@ namespace Content.Shared._VG.Chemistry;
 public static class VgChemistry
 {
     public const float Rem = 0.5f;
+
+    /// <summary>
+    ///     vg13 /datum/reagent/ethanol and its subtypes: the reagents with a <see cref="VgEthanol"/> effect.
+    /// </summary>
+    public static bool IsEthanol(IPrototypeManager proto, string reagent)
+    {
+        return proto.TryIndex<VgReagentPrototype>(reagent, out var vg) && vg.Effects.Any(e => e is VgEthanol);
+    }
+
+    /// <summary>
+    ///     vg13 ethanol common_tick: the Life() ticks of every alcohol in the body, added up.
+    /// </summary>
+    public static int EthanolTicks(IEntityManager entMan, EntityUid uid, IReadOnlyList<string> contents)
+    {
+        if (!entMan.TryGetComponent<VgMetabolismComponent>(uid, out var metabolism))
+            return 0;
+
+        var proto = IoCManager.Resolve<IPrototypeManager>();
+        var ticks = 0;
+        foreach (var reagent in contents)
+        {
+            // Ticks count this one already; vg13 effects see the count from before it.
+            if (IsEthanol(proto, reagent) && metabolism.Ticks.TryGetValue(reagent, out var tick))
+                ticks += Math.Max(0, tick - 1);
+        }
+
+        return ticks;
+    }
 }
 
 /// <summary>
@@ -487,5 +517,115 @@ public sealed partial class VgResetOvereat : VgReagentEffect
     public override void Apply(VgReagentArgs args)
     {
         args.System<VgNutritionSystem>().ResetOvereat(args.Target);
+    }
+}
+
+/// <summary>
+///     vg13 ethanol on_mob_life(): every alcohol in the body adds its ticks together, and past each threshold the drinker
+///     slurs, gets confused, sees blurry and finally passes out with a hurting liver. Each alcohol also makes you a little
+///     dizzier every tick.
+/// </summary>
+public sealed partial class VgEthanol : VgReagentEffect
+{
+    [DataField]
+    public float Dizzy = 3;
+
+    [DataField]
+    public float Slur = 3;
+
+    [DataField]
+    public float Confused = 2;
+
+    [DataField]
+    public int SlurStart = 65;
+
+    [DataField]
+    public int ConfusedStart = 130;
+
+    [DataField]
+    public int BlurStart = 260;
+
+    [DataField]
+    public int PassOut = 450;
+
+    public override void Apply(VgReagentArgs args)
+    {
+        var status = args.System<VgStatusSystem>();
+        var commonTick = VgChemistry.EthanolTicks(args.EntityManager, args.Target, args.Contents);
+
+        // vg13 AdjustDizzy(standard_dizzy_reduce + dizzy_adj): it outpaces the tick's own reduction by dizzy_adj.
+        status.AddDizziness(args.Target, VgStatusSystem.DizzyReduce + Dizzy);
+
+        if (commonTick >= SlurStart && args.Tick < PassOut)
+        {
+            if (!status.IsSlurring(args.Target))
+                status.Slur(args.Target, 1);
+            status.AddSlurring(args.Target, Slur);
+        }
+
+        if (commonTick >= ConfusedStart && System.Random.Shared.NextDouble() < 0.33)
+        {
+            if (status.GetConfused(args.Target) <= 0)
+                status.Confuse(args.Target, 1);
+            status.AddConfused(args.Target, Confused);
+        }
+
+        if (commonTick >= BlurStart)
+            status.Blur(args.Target, 10);
+
+        if (commonTick < PassOut)
+            return;
+
+        status.Paralyse(args.Target, 20);
+        var drowsiness = args.EntityManager.GetComponentOrNull<VgStatusComponent>(args.Target)?.Drowsiness ?? 0;
+        if (drowsiness < 30)
+            status.AdjustDrowsiness(args.Target, 30 - drowsiness);
+
+        var body = args.System<SharedVgBodySystem>();
+        var tox = 0.5f;
+        if (args.EntityManager.TryGetComponent<VgBodyComponent>(args.Target, out var comp) &&
+            body.TryGetOrgan((args.Target, comp), VgOrgans.Liver, out var liver))
+        {
+            body.TakeOrganDamage((args.Target, comp), liver, 0.05f, silent: true);
+        }
+        else
+        {
+            tox += 5;
+        }
+
+        new VgAdjustDamage { Type = "Toxin", Amount = tox, Flat = true }.Apply(args);
+    }
+}
+
+/// <summary>
+///     vg13 ethylredoxrazine: sobers you up (no slurring, dizziness, drowsiness, stuttering or confusion) and turns
+///     <see cref="Amount"/> times REM of the alcohol in you into water each tick.
+/// </summary>
+public sealed partial class VgSoberUp : VgReagentEffect
+{
+    [DataField]
+    public float Amount = 2;
+
+    public override void Apply(VgReagentArgs args)
+    {
+        args.System<VgStatusSystem>().SoberUp(args.Target);
+
+        var proto = IoCManager.Resolve<IPrototypeManager>();
+        var remaining = Amount * VgChemistry.Rem;
+        foreach (var reagent in args.Contents)
+        {
+            if (remaining <= 0)
+                break;
+            if (!VgChemistry.IsEthanol(proto, reagent))
+                continue;
+
+            var removed = MathF.Min(remaining, args.Quantity?.Invoke(reagent) ?? 0);
+            if (removed <= 0)
+                continue;
+
+            args.RemoveReagent(reagent, removed);
+            args.AddReagent?.Invoke("Water", removed);
+            remaining -= removed;
+        }
     }
 }

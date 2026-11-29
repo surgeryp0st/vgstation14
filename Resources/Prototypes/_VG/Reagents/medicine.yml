@@ -579,3 +579,9 @@
   nutrimentFactor: -2
   effects:
   - !type:VgResetOvereat {}
+
+# vg13 ethylredoxrazine, on SS14's reagent of the same name.
+- type: vgReagent
+  id: Ethylredoxrazine
+  effects:
+  - !type:VgSoberUp {}

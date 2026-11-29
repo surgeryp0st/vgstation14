@@ -104,7 +104,9 @@ public sealed class VgMetabolismSystem : EntitySystem
                 // vg13 runs on_mob_life() before metabolize() counts the tick, so effects see 0 on the first one.
                 var vgTick = tick - 1;
                 var args2 = new VgReagentArgs(EntityManager, ent, id, volume, vgTick, (reagent, amount) =>
-                    _solutions.RemoveReagent(bloodstream.ChemicalSolution!.Value, reagent, FixedPoint2.New(amount)), contents);
+                    _solutions.RemoveReagent(bloodstream.ChemicalSolution!.Value, reagent, FixedPoint2.New(amount)), contents,
+                    reagent => chemicals.GetTotalPrototypeQuantity(reagent).Float(),
+                    (reagent, amount) => _solutions.TryAddReagent(bloodstream.ChemicalSolution!.Value, reagent, FixedPoint2.New(amount), out _));
 
                 foreach (var effect in vg.Effects)
                 {

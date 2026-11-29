@@ -53,10 +53,16 @@ public sealed class VgStatusSystem : EntitySystem
     /// </summary>
     public static readonly TimeSpan LifeTick = TimeSpan.FromSeconds(2);
 
+    /// <summary>
+    ///     vg13 human standard_dizzy_reduce/rested_dizzy_reduce, and the same for jitteriness.
+    /// </summary>
+    public const float DizzyReduce = 4;
+    public const float RestedDizzyReduce = 16;
+    public const float JitterReduce = 4;
+
     private const string StunKey = "Stun";
     private const string KnockdownKey = "KnockedDown";
     private const string SleepKey = "ForcedSleep";
-    private const string SlurKey = "SlurredSpeech";
 
     /// <summary>
     ///     How long one confused step lasts, s: roughly vg13's running move delay.
@@ -85,6 +91,7 @@ public sealed class VgStatusSystem : EntitySystem
         ent.Comp.LoseBreath = 0;
         ent.Comp.EyeBlurry = 0;
         ent.Comp.Dizziness = 0;
+        ent.Comp.Slurring = 0;
         ent.Comp.Confused = 0;
         ent.Comp.SleepingUntil = TimeSpan.Zero;
         ent.Comp.ParalysedUntil = TimeSpan.Zero;
@@ -251,22 +258,33 @@ public sealed class VgStatusSystem : EntitySystem
     }
 
     /// <summary>
-    ///     vg13 slurring: drunken speech for at least this many Life() ticks, through SS14's slurred speech. Speech is
-    ///     server-side, and so is the accent.
+    ///     vg13 <c>slurring = max(slurring, ticks)</c>: drunken speech (vg13 slur(), applied server-side by
+    ///     <c>VgSpeechSystem</c>), wearing off a Life() tick at a time.
     /// </summary>
     public void Slur(EntityUid uid, float ticks)
     {
-        if (_net.IsClient)
+        if (!TryComp<VgStatusComponent>(uid, out var comp) || comp.Slurring >= ticks)
             return;
 
-        var time = ticks * LifeTick;
-        if (Longer(uid, SlurKey, time))
-            _statusEffects.TryAddStatusEffect(uid, SlurKey, time, true, "SlurredAccent");
+        comp.Slurring = ticks;
+        Dirty(uid, comp);
+    }
+
+    /// <summary>
+    ///     vg13 <c>slurring += amount</c>.
+    /// </summary>
+    public void AddSlurring(EntityUid uid, float amount)
+    {
+        if (!TryComp<VgStatusComponent>(uid, out var comp))
+            return;
+
+        comp.Slurring = MathF.Max(0, comp.Slurring + amount);
+        Dirty(uid, comp);
     }
 
     public bool IsSlurring(EntityUid uid)
     {
-        return _statusEffects.HasStatusEffect(uid, SlurKey);
+        return CompOrNull<VgStatusComponent>(uid)?.Slurring > 0;
     }
 
     /// <summary>
@@ -290,11 +308,11 @@ public sealed class VgStatusSystem : EntitySystem
     }
 
     /// <summary>
-    ///     vg13 Jitter(): shaking for at least this many Life() ticks.
+    ///     vg13 <c>jitteriness = max(jitteriness, amount)</c>: shaking until a human's 4 a Life() tick wears it off.
     /// </summary>
-    public void Jitter(EntityUid uid, float ticks)
+    public void Jitter(EntityUid uid, float amount)
     {
-        var time = ticks * LifeTick;
+        var time = MathF.Ceiling(amount / JitterReduce) * LifeTick;
         if (Longer(uid, "Jitter", time))
             _jitter.DoJitter(uid, time, true);
     }
@@ -462,9 +480,13 @@ public sealed class VgStatusSystem : EntitySystem
             return;
         }
 
-        // vg13 handle_dizziness(): resting settles it five times as fast.
+        // vg13 handle_dizziness(): a human's standard_dizzy_reduce of 4, 16 resting.
         if (ent.Comp.Dizziness > 0)
-            ent.Comp.Dizziness = MathF.Max(0, ent.Comp.Dizziness - (_standing.IsDown(ent) ? 5 : 1));
+            ent.Comp.Dizziness = MathF.Max(0, ent.Comp.Dizziness - (_standing.IsDown(ent) ? RestedDizzyReduce : DizzyReduce));
+
+        // vg13 handle_regular_status_updates(): slurring wears off a tick at a time.
+        if (ent.Comp.Slurring > 0)
+            ent.Comp.Slurring = MathF.Max(0, ent.Comp.Slurring - 1);
 
         var random = VgPredictedRandom.Create(_timing.CurTick, GetNetEntity(ent).Id, SaltLife);
 
@@ -530,6 +552,34 @@ public sealed class VgStatusSystem : EntitySystem
             return;
 
         comp.Dizziness = amount;
+        Dirty(uid, comp);
+    }
+
+    /// <summary>
+    ///     vg13 ethylredoxrazine: <c>slurring = dizziness = drowsyness = stuttering = confused = 0</c>.
+    /// </summary>
+    public void SoberUp(EntityUid uid)
+    {
+        if (!TryComp<VgStatusComponent>(uid, out var comp))
+            return;
+
+        comp.Slurring = 0;
+        comp.Dizziness = 0;
+        comp.Drowsiness = 0;
+        comp.Confused = 0;
+        Dirty(uid, comp);
+        _statusEffects.TryRemoveStatusEffect(uid, "Stutter");
+    }
+
+    /// <summary>
+    ///     vg13 AdjustDizzy(): <c>dizziness = max(dizziness + amount, 0)</c>.
+    /// </summary>
+    public void AddDizziness(EntityUid uid, float amount)
+    {
+        if (!TryComp<VgStatusComponent>(uid, out var comp))
+            return;
+
+        comp.Dizziness = MathF.Max(0, comp.Dizziness + amount);
         Dirty(uid, comp);
     }
 

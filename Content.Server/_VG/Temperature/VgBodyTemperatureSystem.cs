@@ -127,9 +127,9 @@ public sealed class VgBodyTemperatureSystem : EntitySystem
     /// <summary>
     ///     vg13 treat_speech(): moderate hypothermia slurs and stutters a quarter of the time each.
     /// </summary>
-    private void OnAccent(Entity<VgBodyTemperatureComponent> ent, ref AccentGetEvent args)
+    private void OnAccent(EntityUid uid, VgBodyTemperatureComponent comp, AccentGetEvent args)
     {
-        if (ent.Comp.Hypothermia != VgHypothermia.Moderate)
+        if (comp.Hypothermia != VgHypothermia.Moderate)
             return;
 
         if (_random.Prob(0.25f))
@@ -336,9 +336,7 @@ public sealed class VgBodyTemperatureSystem : EntitySystem
                     ColdMessage(uid, _random.Prob(0.25f));
                 temperature = BurnCalories(uid, temperature, 0.2f, false);
 
-                // vg13 handle_dizziness(): dizzy now and then.
-                if (_status.GetDizziness(uid) <= 0 && _random.Prob(0.5f))
-                    _status.Dizzy(uid, 120);
+                // vg13 handle_dizziness()'s cold sway (one tick at a time, half the time) is drawn client-side.
 
                 if (_random.Prob(0.02f) && _hands.GetActiveItem(uid) is { } item && _hands.TryDrop(uid, checkActionBlocker: false))
                     _popup.Self(uid, Loc.GetString("vg-cold-drop", ("item", item)), null);

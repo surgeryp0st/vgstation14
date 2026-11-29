@@ -235,16 +235,21 @@ public sealed class VgStatusTest
             Assert.Multiple(() =>
             {
                 Assert.That(status.IsSlurring(human));
-                Assert.That(entMan.HasComponent<Content.Server.Speech.Components.SlurredAccentComponent>(human), "SS14's slurred accent");
                 // vg13 shock: being drunk dulls the pain by 20.
                 Assert.That(status.GetPainLevel(human), Is.EqualTo(sober - 20).Within(0.01f));
             });
 
-            // max(slurring, n): a shorter slur doesn't cut a longer one short.
-            entMan.System<StatusEffectsSystem>().TryGetTime(human, "SlurredSpeech", out var before);
+            // max(slurring, n): a shorter slur doesn't cut a longer one short; it wears off a tick at a time.
+            var comp = entMan.GetComponent<VgStatusComponent>(human);
             status.Slur(human, 1);
-            entMan.System<StatusEffectsSystem>().TryGetTime(human, "SlurredSpeech", out var after);
-            Assert.That(after!.Value.Item2, Is.EqualTo(before!.Value.Item2));
+            Assert.That(comp.Slurring, Is.EqualTo(5));
+            LifeTick(entMan, human);
+            Assert.That(comp.Slurring, Is.EqualTo(4));
+
+            // Speech comes out slurred.
+            var accent = new Content.Server.Speech.AccentGetEvent(human, "a very long sentence about the station and its many crew");
+            entMan.EventBus.RaiseLocalEvent(human, accent);
+            Assert.That(accent.Message, Is.Not.EqualTo("a very long sentence about the station and its many crew"));
         });
 
         await pair.CleanReturnAsync();
@@ -278,15 +283,15 @@ public sealed class VgStatusTest
 
             Assert.Multiple(() =>
             {
-                // Dizziness: one a Life() tick, five lying down.
-                status.Dizzy(human, 20);
+                // Dizziness: a human's four a Life() tick, sixteen lying down.
+                status.Dizzy(human, 30);
                 status.Dizzy(human, 3);
-                Assert.That(status.GetDizziness(human), Is.EqualTo(20));
+                Assert.That(status.GetDizziness(human), Is.EqualTo(30));
                 LifeTick(entMan, human);
-                Assert.That(status.GetDizziness(human), Is.EqualTo(19));
+                Assert.That(status.GetDizziness(human), Is.EqualTo(26));
                 entMan.System<Content.Shared.Standing.StandingStateSystem>().Down(human);
                 LifeTick(entMan, human);
-                Assert.That(status.GetDizziness(human), Is.EqualTo(14));
+                Assert.That(status.GetDizziness(human), Is.EqualTo(10));
 
                 // Confusion: one a Life() tick.
                 status.Confuse(human, 3);

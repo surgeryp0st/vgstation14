@@ -57,7 +57,9 @@ public readonly record struct VgReagentArgs(
     FixedPoint2 Volume,
     int Tick,
     Action<string, float> RemoveReagent,
-    IReadOnlyList<string> Contents)
+    IReadOnlyList<string> Contents,
+    Func<string, float>? Quantity = null,
+    Action<string, float>? AddReagent = null)
 {
     public T System<T>() where T : EntitySystem
     {

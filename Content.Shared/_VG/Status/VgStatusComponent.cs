@@ -62,6 +62,12 @@ public sealed partial class VgStatusComponent : Component
     public float Dizziness;
 
     /// <summary>
+    ///     vg13 slurring: Life() ticks of drunken speech.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public float Slurring;
+
+    /// <summary>
     ///     vg13 confused: Life() ticks of stepping diagonally to one side or the other of where you meant to go.
     /// </summary>
     [DataField, AutoNetworkedField]
