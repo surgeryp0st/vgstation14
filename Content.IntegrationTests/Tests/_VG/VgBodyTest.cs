@@ -289,4 +289,95 @@ public sealed class VgBodyTest
 
         await pair.CleanReturnAsync();
     }
+    [Test]
+    public async Task HandsAndStanceComeFromVgLimbs()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var vgBody = entMan.System<VgBodySystem>();
+            var body = entMan.GetComponent<VgBodyComponent>(human);
+            var hands = entMan.GetComponent<HandsComponent>(human);
+            var standing = entMan.System<Content.Shared.Standing.StandingStateSystem>();
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(entMan.System<Content.Shared.Body.Systems.SharedBodySystem>().GetBodyChildren(human).Any(), Is.False, "no SS14 parts");
+                Assert.That(hands.Hands.Keys, Is.EquivalentTo(new[] { "right_hand", "left_hand" }));
+            });
+
+            // A hand comes off: that hand goes.
+            vgBody.DropLimb((human, body), body.Limbs[VgLimbs.LeftHand], force: true);
+            var humanoid = entMan.GetComponent<Content.Shared.Humanoid.HumanoidAppearanceComponent>(human);
+            Assert.Multiple(() =>
+            {
+                Assert.That(hands.Hands.Keys, Is.EquivalentTo(new[] { "right_hand" }));
+                Assert.That(humanoid.PermanentlyHidden, Does.Contain(Content.Shared.Humanoid.HumanoidVisualLayers.LHand), "the hand's sprite goes");
+                Assert.That(humanoid.PermanentlyHidden, Does.Not.Contain(Content.Shared.Humanoid.HumanoidVisualLayers.LArm));
+            });
+
+            // vg13 check_stand_ability(): one leg is enough, none isn't.
+            vgBody.DropLimb((human, body), body.Limbs[VgLimbs.LeftLeg], force: true);
+            Assert.That(vgBody.CanStand(body));
+            vgBody.DropLimb((human, body), body.Limbs[VgLimbs.RightFoot], force: true);
+            Assert.Multiple(() =>
+            {
+                Assert.That(vgBody.CanStand(body), Is.False, "a leg without a foot can't stand");
+                Assert.That(standing.IsDown(human));
+            });
+
+            entMan.EventBus.RaiseLocalEvent(human, new RejuvenateEvent());
+            Assert.Multiple(() =>
+            {
+                Assert.That(hands.Count, Is.EqualTo(2), "hands back after rejuvenating");
+                Assert.That(humanoid.PermanentlyHidden, Does.Not.Contain(Content.Shared.Humanoid.HumanoidVisualLayers.LHand));
+                Assert.That(vgBody.CanStand(body));
+            });
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task GibbingDropsTheHeadWithTheMind()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        EntityUid human = default;
+        EntityUid mindId = default;
+
+        await server.WaitPost(() =>
+        {
+            human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var minds = entMan.System<Content.Shared.Mind.SharedMindSystem>();
+            mindId = minds.CreateMind(null, "Gibbed");
+            minds.TransferTo(mindId, human);
+
+            var gibs = entMan.System<Content.Shared.Body.Systems.SharedBodySystem>().GibBody(human);
+            Assert.That(gibs.Any(g => entMan.GetComponent<MetaDataComponent>(g).EntityPrototype?.ID == "VgGibsCore"));
+        });
+
+        await server.WaitRunTicks(2);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.Deleted(human));
+            var head = entMan.EntityQuery<MetaDataComponent>().Single(m => m.EntityPrototype?.ID == "VgLimbHead").Owner;
+            var mind = entMan.GetComponent<Content.Shared.Mind.MindComponent>(mindId);
+            Assert.Multiple(() =>
+            {
+                Assert.That(mind.OwnedEntity, Is.EqualTo(head), "the mind went with the head");
+                Assert.That(entMan.GetComponent<MetaDataComponent>(head).EntityName, Does.EndWith("'s head"));
+            });
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

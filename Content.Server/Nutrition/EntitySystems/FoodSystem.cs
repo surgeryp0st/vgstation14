@@ -123,7 +123,9 @@ public sealed class FoodSystem : EntitySystem
         if (!_solutionContainer.TryGetSolution(food, foodComp.Solution, out _, out var foodSolution))
             return (false, false);
 
-        if (!_body.TryGetBodyOrganEntityComps<StomachComponent>((target, body), out var stomachs))
+        // VG: vg13 bodies have no SS14 stomachs (null stands for them below).
+        List<Entity<StomachComponent, OrganComponent>>? stomachs = null;
+        if (!_vgIngestion.Applies(target) && !_body.TryGetBodyOrganEntityComps<StomachComponent>((target, body), out stomachs))
             return (false, false);
 
         // Check for special digestibles
@@ -222,7 +224,8 @@ public sealed class FoodSystem : EntitySystem
         if (!TryComp<BodyComponent>(args.Target.Value, out var body))
             return;
 
-        if (!_body.TryGetBodyOrganEntityComps<StomachComponent>((args.Target.Value, body), out var stomachs))
+        List<Entity<StomachComponent, OrganComponent>>? stomachs = null; // VG
+        if (!_vgIngestion.Applies(args.Target.Value) && !_body.TryGetBodyOrganEntityComps<StomachComponent>((args.Target.Value, body), out stomachs)) // VG
             return;
 
         if (args.Used is null || !_solutionContainer.TryGetSolution(args.Used.Value, args.Solution, out var soln, out var solution))
@@ -249,7 +252,7 @@ public sealed class FoodSystem : EntitySystem
         // Get the stomach with the highest available solution volume
         var highestAvailable = FixedPoint2.Zero;
         Entity<StomachComponent>? stomachToUse = null;
-        foreach (var ent in stomachs)
+        foreach (var ent in stomachs ?? new()) // VG
         {
             var owner = ent.Owner;
             if (!_stomach.CanTransferSolution(owner, split, ent.Comp1))
@@ -376,8 +379,12 @@ public sealed class FoodSystem : EntitySystem
         if (entity.Owner == ev.User ||
             !ev.CanInteract ||
             !ev.CanAccess ||
-            !TryComp<BodyComponent>(ev.User, out var body) ||
-            !_body.TryGetBodyOrganEntityComps<StomachComponent>((ev.User, body), out var stomachs))
+            !TryComp<BodyComponent>(ev.User, out var body))
+            return;
+
+        // VG: vg13 bodies have no SS14 stomachs.
+        List<Entity<StomachComponent, OrganComponent>>? stomachs = null;
+        if (!_vgIngestion.Applies(ev.User) && !_body.TryGetBodyOrganEntityComps<StomachComponent>((ev.User, body), out stomachs))
             return;
 
         // have to kill mouse before eating it
@@ -411,7 +418,8 @@ public sealed class FoodSystem : EntitySystem
         if (!Resolve(food, ref foodComp, false))
             return false;
 
-        if (!_body.TryGetBodyOrganEntityComps<StomachComponent>(uid, out var stomachs))
+        List<Entity<StomachComponent, OrganComponent>>? stomachs = null; // VG
+        if (!_vgIngestion.Applies(uid) && !_body.TryGetBodyOrganEntityComps<StomachComponent>(uid, out stomachs)) // VG
             return false;
 
         return IsDigestibleBy(food, foodComp, stomachs);
@@ -421,8 +429,12 @@ public sealed class FoodSystem : EntitySystem
     ///     Returns true if <paramref name="stomachs"/> has a <see cref="StomachComponent.SpecialDigestible"/> that whitelists
     ///     this <paramref name="food"/> (or if they even have enough stomachs in the first place).
     /// </summary>
-    private bool IsDigestibleBy(EntityUid food, FoodComponent component, List<Entity<StomachComponent, OrganComponent>> stomachs)
+    private bool IsDigestibleBy(EntityUid food, FoodComponent component, List<Entity<StomachComponent, OrganComponent>>? stomachs) // VG: nullable
     {
+        // VG: a vg13 body (no SS14 stomachs) eats what a human stomach does.
+        if (stomachs == null)
+            return !component.RequiresSpecialDigestion;
+
         var digestible = true;
 
         // Does the mob have enough stomachs?

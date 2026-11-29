@@ -5,10 +5,10 @@ using Content.Shared._VG.Life;
 using Content.Shared._VG.Popups;
 using Content.Shared._VG.Random;
 using Content.Shared._VG.Status;
-using Content.Shared.Body.Systems;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
@@ -43,8 +43,8 @@ public abstract partial class SharedVgBodySystem : EntitySystem
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!;
     [Dependency] private readonly InventorySystem _inventory = default!;
     [Dependency] private readonly VgPopupSystem _vgPopup = default!;
     [Dependency] private readonly VgStatusSystem _status = default!;
@@ -83,6 +83,7 @@ public abstract partial class SharedVgBodySystem : EntitySystem
         SubscribeLocalEvent<VgBodyComponent, VgLifeTickEvent>(OnLifeTick);
 
         InitializeExamine();
+        InitializeStance();
 
         Subs.CVar(_cfg, VgCCVars.BonesCanBreak, value => _bonesCanBreak = value, true);
         Subs.CVar(_cfg, VgCCVars.LimbsCanBreak, value => _limbsCanBreak = value, true);
@@ -138,6 +139,8 @@ public abstract partial class SharedVgBodySystem : EntitySystem
         BeginPrediction(ent, null, 1);
         if (TryComp<DamageableComponent>(ent, out var damageable))
             SyncLimbs(ent, damageable, null);
+
+        UpdateLimbs(ent);
     }
 
     private void OnDamageChanged(Entity<VgBodyComponent> ent, ref DamageChangedEvent args)
@@ -179,6 +182,7 @@ public abstract partial class SharedVgBodySystem : EntitySystem
         ent.Comp.NumberWounds = 0;
         Dirty(ent);
         WriteBackTotals(ent);
+        UpdateLimbs(ent, restore: true);
     }
 
     /// <summary>

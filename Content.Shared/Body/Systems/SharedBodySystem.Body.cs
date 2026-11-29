@@ -96,6 +96,10 @@ public partial class SharedBodySystem
 
     private void OnBodyMapInit(Entity<BodyComponent> ent, ref MapInitEvent args)
     {
+        // VG: vg13 bodies have vg13 limbs and organs instead of SS14 parts (SharedVgBodySystem).
+        if (HasComp<Content.Shared._VG.Body.VgBodyComponent>(ent))
+            return;
+
         if (ent.Comp.Prototype is null)
             return;
 
@@ -297,6 +301,10 @@ public partial class SharedBodySystem
 
         if (!Resolve(bodyId, ref body, logMissing: false))
             return gibs;
+
+        // VG: vg13 bodies gib the vg13 way, dropping limbs and leaving gibs.
+        var vgGib = new Content.Shared._VG.Body.VgGibEvent(gibs);
+        RaiseLocalEvent(bodyId, ref vgGib);
 
         var root = GetRootPartOrNull(bodyId, body);
         if (root != null && TryComp(root.Value.Entity, out GibbableComponent? gibbable))

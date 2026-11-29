@@ -27,6 +27,80 @@
     },
     {
       "name": "floor7"
+    },
+    {
+      "name": "gib1"
+    },
+    {
+      "name": "gib1_flesh"
+    },
+    {
+      "name": "gib2"
+    },
+    {
+      "name": "gib2_flesh"
+    },
+    {
+      "name": "gib3",
+      "directions": 4
+    },
+    {
+      "name": "gib3_flesh",
+      "directions": 4
+    },
+    {
+      "name": "gib4",
+      "directions": 4
+    },
+    {
+      "name": "gib4_flesh",
+      "directions": 4
+    },
+    {
+      "name": "gib5",
+      "directions": 4
+    },
+    {
+      "name": "gib5_flesh",
+      "directions": 4
+    },
+    {
+      "name": "gib6",
+      "directions": 4
+    },
+    {
+      "name": "gib6_flesh",
+      "directions": 4
+    },
+    {
+      "name": "gibup1"
+    },
+    {
+      "name": "gibup1_flesh"
+    },
+    {
+      "name": "gibdown1"
+    },
+    {
+      "name": "gibdown1_flesh"
+    },
+    {
+      "name": "gibmid1"
+    },
+    {
+      "name": "gibmid1_flesh"
+    },
+    {
+      "name": "gibmid2"
+    },
+    {
+      "name": "gibmid2_flesh"
+    },
+    {
+      "name": "gibmid3"
+    },
+    {
+      "name": "gibmid3_flesh"
     }
   ]
 }

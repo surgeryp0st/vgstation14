@@ -36,3 +36,5 @@ vg-limb-internal-bleeding-rip = You feel something rip in your {$limb}!
 vg-limb-internal-bleeding-pain = You feel a stabbing pain in your {$limb}!
 
 vg-limb-drop-broken = {CAPITALIZE(THE($target))} cries out and drops what {SUBJECT($target)} {CONJUGATE-BE($target)} holding in {POSS-ADJ($target)} {$limb}!
+
+vg-limb-head-name = {$owner}'s head

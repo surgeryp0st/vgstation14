@@ -1,5 +1,4 @@
 using Content.Shared._VG.Life;
-using Content.Shared.Body.Part;
 using Content.Shared.FixedPoint;
 using Content.Shared.Hands.Components;
 using Content.Shared.Popups;
@@ -28,6 +27,7 @@ public abstract partial class SharedVgBodySystem
         HandleBleeding(ent);
         HandleBlood(ent);
         ProcessOrgans(ent, args.LifeTick);
+        UpdateStance(ent);
 
         Dirty(ent);
         WriteBackTotals(ent);
@@ -113,23 +113,28 @@ public abstract partial class SharedVgBodySystem
     /// <summary>
     ///     vg13 droplimb(): severs the limb (and everything attached to it).
     /// </summary>
-    public void DropLimb(Entity<VgBodyComponent> ent, VgLimb limb, bool force = false, bool spawnLimb = true, bool message = true)
+    /// <returns>The severed limb item, on the server.</returns>
+    public EntityUid? DropLimb(Entity<VgBodyComponent> ent, VgLimb limb, bool force = false, bool spawnLimb = true, bool message = true)
     {
         if (limb.DroppedSpawned || limb.IsTorso)
-            return;
+            return null;
 
         if (force)
             limb.Status |= VgLimbStatus.Destroyed;
 
         if ((limb.Status & VgLimbStatus.Destroyed) == 0)
-            return;
+            return null;
 
         limb.DroppedSpawned = true;
         SetAmputatedTree(ent.Comp, limb);
 
         // No predicted spawning in this engine version; the client gets the limb item from the server.
+        EntityUid? item = null;
         if (spawnLimb && limb.DroppedPrototype is { } proto && Net.IsServer)
-            Spawn(proto, Transform(ent).Coordinates);
+        {
+            item = Spawn(proto, Transform(ent).Coordinates);
+            LimbDropped(ent, limb, item.Value);
+        }
 
         // Everything attached comes off with it; the severed limb item stands in for the whole lot.
         foreach (var childId in limb.Children)
@@ -155,7 +160,8 @@ public abstract partial class SharedVgBodySystem
             _status.Knockdown(ent, 5);
         }
 
-        RemoveUpstreamPart(ent, limb);
+        UpdateLimbs(ent);
+        UpdateStance(ent);
 
         if (message && spawnLimb)
         {
@@ -170,6 +176,8 @@ public abstract partial class SharedVgBodySystem
 
         if (limb.Vital)
             Kill(ent);
+
+        return item;
     }
 
     /// <summary>
@@ -271,33 +279,5 @@ public abstract partial class SharedVgBodySystem
         }
 
         return false;
-    }
-
-    /// <summary>
-    ///     While the SS14 body system still provides hands and legs, remove the matching SS14 part when a vg limb
-    ///     comes off so the mob actually loses the hand or leg.
-    /// </summary>
-    private void RemoveUpstreamPart(EntityUid uid, VgLimb limb)
-    {
-        BodyPartType type;
-        if ((limb.BodyPart & VgBodyParts.Arms) != 0)
-            type = BodyPartType.Arm;
-        else if ((limb.BodyPart & VgBodyParts.Hands) != 0)
-            type = BodyPartType.Hand;
-        else if ((limb.BodyPart & VgBodyParts.Legs) != 0)
-            type = BodyPartType.Leg;
-        else if ((limb.BodyPart & VgBodyParts.Feet) != 0)
-            type = BodyPartType.Foot;
-        else
-            return; // The head holds the SS14 brain and mind; vital limb loss already kills.
-
-        var left = (limb.BodyPart & (VgBodyParts.ArmLeft | VgBodyParts.HandLeft | VgBodyParts.LegLeft | VgBodyParts.FootLeft)) != 0;
-        var symmetry = left ? BodyPartSymmetry.Left : BodyPartSymmetry.Right;
-
-        foreach (var (partId, part) in _body.GetBodyChildrenOfType(uid, type))
-        {
-            if (part.Symmetry == symmetry && Net.IsServer)
-                QueueDel(partId);
-        }
     }
 }

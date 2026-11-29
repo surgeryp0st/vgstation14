@@ -258,7 +258,9 @@ public sealed class DrinkSystem : SharedDrinkSystem
         if (transferAmount <= 0)
             return;
 
-        if (!_body.TryGetBodyOrganEntityComps<StomachComponent>((args.Target.Value, body), out var stomachs))
+        // VG: vg13 bodies have no SS14 stomachs.
+        List<Entity<StomachComponent, Content.Shared.Body.Organ.OrganComponent>>? stomachs = null;
+        if (!_vgIngestion.Applies(args.Target.Value) && !_body.TryGetBodyOrganEntityComps<StomachComponent>((args.Target.Value, body), out stomachs))
         {
             _popup.PopupEntity(Loc.GetString(forceDrink ? "drink-component-try-use-drink-cannot-drink-other" : "drink-component-try-use-drink-had-enough"), args.Target.Value, args.User);
 
@@ -274,7 +276,7 @@ public sealed class DrinkSystem : SharedDrinkSystem
 
         // VG: vg13 bodies take drinks straight into the bloodstream instead of a stomach.
         var vgIngest = _vgIngestion.Applies(args.Target.Value);
-        var firstStomach = vgIngest ? null : stomachs.FirstOrNull(stomach => _stomach.CanTransferSolution(stomach.Owner, drained, stomach.Comp1));
+        var firstStomach = vgIngest ? null : stomachs!.FirstOrNull(stomach => _stomach.CanTransferSolution(stomach.Owner, drained, stomach.Comp1));
 
         //All stomachs are full or can't handle whatever solution we have.
         if (vgIngest ? !_vgIngestion.TryIngest(args.Target.Value, drained) : firstStomach == null)
@@ -338,7 +340,7 @@ public sealed class DrinkSystem : SharedDrinkSystem
             !ev.CanInteract ||
             !ev.CanAccess ||
             !TryComp<BodyComponent>(ev.User, out var body) ||
-            !_body.TryGetBodyOrganEntityComps<StomachComponent>((ev.User, body), out var stomachs))
+            !_vgIngestion.Applies(ev.User) && !_body.TryGetBodyOrganEntityComps<StomachComponent>((ev.User, body), out _)) // VG: vg13 bodies have no SS14 stomachs
             return;
 
         // Make sure the solution exists
