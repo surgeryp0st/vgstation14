@@ -139,6 +139,12 @@ public sealed partial class VgSpeciesPrototype : IPrototype
     public bool NoSkin;
 
     /// <summary>
+    ///     vg13 NO_BONES: no skull to saw open.
+    /// </summary>
+    [DataField]
+    public bool NoBones;
+
+    /// <summary>
     ///     vg13 NO_PAIN: no pain, no traumatic shock.
     /// </summary>
     [DataField]

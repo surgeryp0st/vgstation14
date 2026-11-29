@@ -93,6 +93,17 @@ public sealed class VgSurgeryTest
         await Step("VgRetractor", 3);
         await server.WaitAssertion(() => Assert.That(t.Body.Comp.Limbs[VgLimbs.Chest].Open, Is.EqualTo(2), "retracted"));
 
+        // The ribcage: saw, force open, bend back, glue.
+        float Chest() => t.Body.Comp.Limbs[VgLimbs.Chest].Open;
+        await Step("VgCircularSaw", 5);
+        await server.WaitAssertion(() => Assert.That(Chest(), Is.EqualTo(2.5f), "ribcage sawn"));
+        await Step("VgRetractor", 3);
+        await server.WaitAssertion(() => Assert.That(Chest(), Is.EqualTo(3f), "ribcage open"));
+        await Step("VgRetractor", 2);
+        await server.WaitAssertion(() => Assert.That(Chest(), Is.EqualTo(2.5f), "ribcage closed"));
+        await Step("VgBoneGel", 2);
+        await server.WaitAssertion(() => Assert.That(Chest(), Is.EqualTo(2f), "ribcage glued"));
+
         await Step("VgCautery", 3);
         await server.WaitAssertion(() => Assert.That(t.Body.Comp.Limbs[VgLimbs.Chest].Open, Is.EqualTo(0), "closed"));
 

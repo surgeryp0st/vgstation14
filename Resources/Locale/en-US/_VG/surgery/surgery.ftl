@@ -96,3 +96,30 @@ vg-surgery-finish-bone-begin-others = {CAPITALIZE($user)} starts to finish mendi
 vg-surgery-finish-bone-begin-self = You start to finish mending the damaged bones in {$target}'s {$limb} with {THE($tool)}.
 vg-surgery-finish-bone-end-others = {CAPITALIZE($user)} has mended the damaged bones in {$target}'s {$limb} with {THE($tool)}.
 vg-surgery-finish-bone-end-self = You have mended the damaged bones in {$target}'s {$limb} with {THE($tool)}.
+
+## encased.dm
+
+vg-surgery-no-skull = {CAPITALIZE(THE($target))} has no skull!
+vg-surgery-encased-pain = Something hurts horribly in your {$limb}!
+vg-surgery-saw-encased-begin-others = {CAPITALIZE($user)} begins to cut through {$target}'s {$encased} with {THE($tool)}.
+vg-surgery-saw-encased-begin-self = You begin to cut through {$target}'s {$encased} with {THE($tool)}.
+vg-surgery-saw-encased-end-others = {CAPITALIZE($user)} has cut {$target}'s {$encased} open with {THE($tool)}.
+vg-surgery-saw-encased-end-self = You have cut {$target}'s {$encased} open with {THE($tool)}.
+vg-surgery-saw-encased-fail-others = {CAPITALIZE($user)}'s hand slips, cracking {$target}'s {$encased} with {THE($tool)}!
+vg-surgery-saw-encased-fail-self = Your hand slips, cracking {$target}'s {$encased} with {THE($tool)}!
+vg-surgery-retract-encased-begin-others = {CAPITALIZE($user)} starts to force open the {$encased} in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-retract-encased-begin-self = You start to force open the {$encased} in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-retract-encased-end-others = {CAPITALIZE($user)} forces open {$target}'s {$encased} with {THE($tool)}.
+vg-surgery-retract-encased-end-self = You force open {$target}'s {$encased} with {THE($tool)}.
+vg-surgery-retract-encased-fail-others = {CAPITALIZE($user)}'s hand slips, cracking {$target}'s {$encased}!
+vg-surgery-retract-encased-fail-self = Your hand slips, cracking {$target}'s {$encased}!
+vg-surgery-close-encased-begin-others = {CAPITALIZE($user)} starts bending {$target}'s {$encased} back into place with {THE($tool)}.
+vg-surgery-close-encased-begin-self = You start bending {$target}'s {$encased} back into place with {THE($tool)}.
+vg-surgery-close-encased-end-others = {CAPITALIZE($user)} bends {$target}'s {$encased} back into place with {THE($tool)}.
+vg-surgery-close-encased-end-self = You bend {$target}'s {$encased} back into place with {THE($tool)}.
+vg-surgery-close-encased-fail-others = {CAPITALIZE($user)}'s hand slips, bending {$target}'s {$encased} the wrong way!
+vg-surgery-close-encased-fail-self = Your hand slips, bending {$target}'s {$encased} the wrong way!
+vg-surgery-mend-encased-begin-others = {CAPITALIZE($user)} starts applying {THE($tool)} to {$target}'s {$encased}.
+vg-surgery-mend-encased-begin-self = You start applying {THE($tool)} to {$target}'s {$encased}.
+vg-surgery-mend-encased-end-others = {CAPITALIZE($user)} applied {THE($tool)} to {$target}'s {$encased}.
+vg-surgery-mend-encased-end-self = You applied {THE($tool)} to {$target}'s {$encased}.

@@ -110,7 +110,7 @@ public sealed partial class VgLimb
     ///     Surgical incision stage. Open limbs bleed.
     /// </summary>
     [DataField]
-    public int Open;
+    public float Open;
 
     /// <summary>
     ///     vg13 stage: how far bone surgery has got (1 glued, 2 set).
