@@ -8,7 +8,6 @@
   - silver.png
   - gold.png
   - blue.png
-  - freezer.png
   - reinforced.png
   - super_reinforced.png
   - lattice.png
@@ -59,3 +58,8 @@
   license: "CC-BY-NC-SA-3.0"
   copyright: "taken at commit 0587dd16e28108bdf0b0a28e2caae4319845e861, and recolored by TheShuEd"
   source: "https://github.com/Mojave-Sun/mojave-sun-13"
+
+- files: ["freezer.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "From /vg/station13 (vgstation-coders), ported to /vg/station14"
+  source: "https://github.com/vgstation-coders/vgstation13/blob/05124ead1c3d7f5593ff897c2033b470f12d83ea/icons/turf/floors.dmi"
