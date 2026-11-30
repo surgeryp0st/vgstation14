@@ -202,6 +202,13 @@
   - PlantTraitScream
   - PlantTraitUnviable
   - PlantTraitSeedless
+  # /vg/ traits (Content.Shared/_VG/Botany/Traits)
+  - VgPlantTraitThorny
+  - VgPlantTraitStinging
+  - VgPlantTraitJuicy
+  - VgPlantTraitTeleporting
+  - VgPlantTraitBioluminescent
+  - VgPlantTraitNoReact
 
 # for plant lifecycle clones
 - type: cloningSettings

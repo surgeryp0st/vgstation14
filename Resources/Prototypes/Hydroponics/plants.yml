@@ -669,6 +669,7 @@
   categories: [HideSpawnMenu]
   name: tomato plant
   components:
+  - type: VgPlantTraitJuicy # /vg/: splatters when thrown
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/tomato.rsi
   - type: PlantData
@@ -711,6 +712,7 @@
   categories: [HideSpawnMenu]
   name: blue tomato plant
   components:
+  - type: VgPlantTraitJuicy # /vg/: splatters when thrown
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/blue_tomato.rsi
   - type: PlantData
@@ -752,6 +754,7 @@
   categories: [HideSpawnMenu]
   name: blood tomato plant
   components:
+  - type: VgPlantTraitJuicy # /vg/: splatters when thrown
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/blood_tomato.rsi
   - type: PlantData
@@ -1512,6 +1515,7 @@
   categories: [HideSpawnMenu]
   name: aloe
   components:
+  - type: VgPlantTraitThorny # /vg/: thorns
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/aloe.rsi
   - type: PlantData
