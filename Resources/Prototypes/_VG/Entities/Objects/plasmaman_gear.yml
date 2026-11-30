@@ -26,10 +26,12 @@
   id: VgBoxSurvivalPlasmaman
   suffix: Plasmaman
   components:
-  - type: StorageFill
-    contents:
-    - id: ClothingMaskBreath
-    - id: VgEmergencyPlasmaTankFilled
-    - id: Flare
-    - id: FoodSnackNutribrick
-    - id: DrinkWaterBottleFull
+  - type: EntityTableContainerFill # replaces the O2 box's fill (upstream moved it off StorageFill)
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskBreath
+        - id: VgEmergencyPlasmaTankFilled
+        - id: Flare
+        - id: FoodSnackNutribrick
+        - id: DrinkWaterBottleFull

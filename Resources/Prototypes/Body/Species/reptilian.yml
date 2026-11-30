@@ -195,10 +195,10 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: Mobs/Species/Reptilian/parts.rsi
+    sprite: _VG/mob/human_races/unathi.rsi # VG: vg13 species sprites (Tools/_VG/species_rsi.py)
   - type: VisualOrgan
     data:
-      sprite: Mobs/Species/Reptilian/parts.rsi
+      sprite: _VG/mob/human_races/unathi.rsi # VG: vg13 species sprites (Tools/_VG/species_rsi.py)
   - type: VisualOrganMarkings
     markingData:
       group: Reptilian

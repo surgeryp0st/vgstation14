@@ -225,7 +225,8 @@ public sealed class VgStatusSystem : EntitySystem
         Dirty(uid, comp);
         RefreshSleep((uid, comp));
 
-        _statusEffects.TryRemoveTime(uid, StunKey, 3 * LifeTick);
+        if (_statusEffects.HasStatusEffect(uid, StunKey))
+            _statusEffects.TryRemoveTime(uid, StunKey, 3 * LifeTick);
         if (TryComp<KnockedDownComponent>(uid, out var knocked))
             _stun.SetKnockdownTime((uid, knocked), Max(TimeSpan.Zero, knocked.NextUpdate - _timing.CurTime - 3 * LifeTick));
     }
@@ -410,7 +411,9 @@ public sealed class VgStatusSystem : EntitySystem
     /// </summary>
     private bool Longer(EntityUid uid, EntProtoId key, TimeSpan time)
     {
-        if (!_statusEffects.TryGetTime(uid, key, out var current))
+        // No status effects yet (upstream adds the container with the first one).
+        if (!HasComp<Content.Shared.StatusEffectNew.Components.StatusEffectContainerComponent>(uid)
+            || !_statusEffects.TryGetTime(uid, key, out var current))
             return true;
 
         return current.EndEffectTime is { } end && end - _timing.CurTime < time;

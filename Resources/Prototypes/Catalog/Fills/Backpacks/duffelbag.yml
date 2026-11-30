@@ -365,20 +365,11 @@
         - id: DefibrillatorSyndicate
         - id: MedkitCombatFilled
           amount: 4
-      # VG: Tourniquet disabled (SS14-only medical item)
-#        amount: 4
-#        amount: 4
-#        amount: 4
-#        amount: 4
-          amount: 4
-#      - id: CombatMedipen
-          amount: 4
-#      - id: PunctAutoInjector
-          amount: 4
-#      - id: PyraAutoInjector
-          amount: 4
-#      - id: AirlossAutoInjector
-          amount: 4
+        # VG: Tourniquet disabled (SS14-only)
+        # VG: CombatMedipen disabled (SS14-only)
+        # VG: PunctAutoInjector disabled (SS14-only)
+        # VG: PyraAutoInjector disabled (SS14-only)
+        # VG: AirlossAutoInjector disabled (SS14-only)
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateBundle

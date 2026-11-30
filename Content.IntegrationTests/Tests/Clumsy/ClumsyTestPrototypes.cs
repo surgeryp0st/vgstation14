@@ -55,9 +55,7 @@ public static class ClumsyTestPrototypes
         Brute: 0
 
 # Annoying that Defibrillator requires datafield ZapHeal
-- type: damageType
-  id: Brute
-  name: damage-type-blunt
+# VG: the vg13 Brute damage type already exists, so the test's stand-in is dropped.
 
 - type: entity
   id: {TableProto}

@@ -10,6 +10,8 @@ using Robust.Shared.Random;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 
+using Content.Shared._VG.Chemistry;
+
 namespace Content.Server._VG.Chemistry;
 
 /// <summary>
@@ -51,12 +53,4 @@ public sealed partial class VgGreyWaterSplashSystem : EntityEffectSystem<VgBodyC
             _damageable.TryChangeDamage(target, burn, true);
         }
     }
-}
-
-/// <summary>
-///     vg13's water on a Grey (touch only; the Reactive entry sets the method). See <see cref="VgGreyWaterSplashSystem"/>.
-/// </summary>
-public sealed partial class VgGreyWaterSplash : EntityEffectBase<VgGreyWaterSplash>
-{
-    public override string? EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) => null;
 }

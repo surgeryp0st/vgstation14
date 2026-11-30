@@ -227,14 +227,9 @@
           prob: 0.30
         - id: CigPackSyndicate
           prob: 0.80
-#        prob: 0.20
-#        prob: 0.10
-#      - id: StimpackMini
-          prob: 0.20
-#      - id: StimpackMini
-          prob: 0.10
-#      - id: CombatMedipen
-#        prob: 0.05
+        # VG: StimpackMini disabled (SS14-only)
+        # VG: StimpackMini disabled (SS14-only)
+        # VG: CombatMedipen disabled (SS14-only)
         - id: MedkitCombatFilled
           prob: 0.01
         - id: SoapSyndie

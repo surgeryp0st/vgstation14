@@ -1,19 +1,4 @@
-# Dispenser jugs for the reagents in vg13's chem dispenser that SS14's has no jug for.
-- type: entity
-  parent: Jug
-  suffix: water
-  id: JugWater
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Label
-    currentLabel: reagent-name-water
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        reagents:
-        - ReagentId: Water
-          Quantity: 200
-
+# Dispenser jugs for the reagents in vg13's chem dispenser that SS14's has no jug for (upstream now has JugWater).
 - type: entity
   parent: Jug
   suffix: sulfuric acid
@@ -21,10 +6,9 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Label
-    currentLabel: reagent-name-sulfuric-acid
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        reagents:
-        - ReagentId: SulfuricAcid
-          Quantity: 200
+    localizedLabel: reagent-name-sulfuric-acid
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SulfuricAcid
+        Quantity: 240

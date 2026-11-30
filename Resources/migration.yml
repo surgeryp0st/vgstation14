@@ -1186,7 +1186,6 @@ ShardCrystalRandom: CrystalShardSpawner
 # VG: SS14-only medical items disabled for the vgstation13 port (see docs/_VG/port-decisions.md).
 Tourniquet: null
 Bloodpack: null
-Bloodpack10Lingering: null
 RegenerativeMesh: null
 MedicatedSuture: null
 AloeCream: null

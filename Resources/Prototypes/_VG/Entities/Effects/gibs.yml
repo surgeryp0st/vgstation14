@@ -25,6 +25,9 @@
       map: [ "flesh" ]
   - type: Clickable
   - type: InteractionOutline
+  - type: Physics # upstream's gibbing flings every giblet; a static body stays where vg13 put it
+    bodyType: Static
+    canCollide: false
 
 - type: entity
   parent: VgBaseGibs

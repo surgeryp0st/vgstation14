@@ -82,8 +82,7 @@
     state: scalpel
   - type: Item
     heldPrefix: scalpel
-  - type: Sharp
-    butcherDelayModifier: 1.5
+  # VG: upstream removed Sharp; butchering comes from the Slicing tool quality
   - type: Utensil
     types:
     - Knife
@@ -112,7 +111,7 @@
   - type: Item
     heldPrefix: saw3
     size: Normal
-  - type: Sharp
+  # VG: upstream removed Sharp; butchering comes from the Slicing tool quality
   - type: Tool
     qualities:
     - Sawing
