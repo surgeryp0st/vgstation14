@@ -66,4 +66,13 @@ public sealed partial class VgBodySystem
         // As SS14's brains: a head can't do anything, so moving ghosts you.
         MoveMind(ent, item);
     }
+
+    /// <summary>
+    ///     vg13 head attach end_step(): the head's mind goes back into the body.
+    /// </summary>
+    protected override void LimbAttached(Entity<VgBodyComponent> ent, VgLimb limb, Entity<VgLimbItemComponent> item)
+    {
+        if ((limb.BodyPart & VgBodyParts.Head) != 0)
+            MoveMind(item, ent);
+    }
 }

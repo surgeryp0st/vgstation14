@@ -280,4 +280,168 @@ public sealed class VgSurgeryTest
 
         await pair.CleanReturnAsync();
     }
+
+    /// <summary>
+    ///     Uses <paramref name="item"/>, already spawned, on the patient.
+    /// </summary>
+    private static bool UseItem(IEntityManager entMan, Theatre t, EntityUid item)
+    {
+        var hands = entMan.System<SharedHandsSystem>();
+        foreach (var held in hands.EnumerateHeld(t.Surgeon).ToList())
+        {
+            if (held != item)
+                entMan.DeleteEntity(held);
+        }
+
+        if (!hands.IsHolding(t.Surgeon, item))
+            hands.TryPickupAnyHand(t.Surgeon, item);
+
+        return entMan.System<SharedInteractionSystem>().InteractUsing(t.Surgeon, item, t.Patient,
+            entMan.GetComponent<TransformComponent>(t.Patient).Coordinates, checkCanInteract: false);
+    }
+
+    [Test]
+    public async Task PutASeveredArmBackOn()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        Theatre t = default!;
+        EntityUid arm = default;
+
+        await server.WaitPost(() =>
+        {
+            t = Setup(entMan, map.GridCoords);
+            var body = entMan.System<SharedVgBodySystem>();
+            body.ApplyDamage(t.Body, VgLimbs.LeftArm, 12, 0);
+            arm = body.DropLimb(t.Body, t.Body.Comp.Limbs[VgLimbs.LeftArm], force: true)!.Value;
+            entMan.System<VgCombatSystem>().SetZone(t.Surgeon, VgLimbs.LeftArm);
+        });
+
+        await server.WaitAssertion(() =>
+        {
+            var item = entMan.GetComponent<VgLimbItemComponent>(arm);
+            Assert.That(item.Data!.BruteDamage, Is.EqualTo(12f), "the arm keeps its damage");
+            Assert.That(item.Children.Select(c => c.Id), Is.EquivalentTo(new[] { VgLimbs.LeftHand }), "the hand came off with it");
+            Assert.That(t.Body.Comp.Limbs[VgLimbs.LeftHand].IsExisting, Is.False);
+        });
+
+        async Task Step(string tool, float seconds)
+        {
+            await server.WaitPost(() => Assert.That(Use(entMan, t, tool), $"{tool} starts a step"));
+            await pair.RunSeconds(seconds + 0.5f);
+        }
+
+        // The limb's stump: cut, mend, prepare.
+        await Step("VgScalpel", 8);
+        await server.WaitAssertion(() => Assert.That(t.Body.Comp.Limbs[VgLimbs.LeftArm].Status & VgLimbStatus.CutAway, Is.Not.EqualTo(VgLimbStatus.None)));
+        await Step("VgRetractor", 8);
+        await Step("VgCautery", 6);
+        await server.WaitAssertion(() => Assert.That(t.Body.Comp.Limbs[VgLimbs.LeftArm].Status & VgLimbStatus.Attachable, Is.Not.EqualTo(VgLimbStatus.None), "ready for a limb"));
+
+        await server.WaitPost(() => Assert.That(UseItem(entMan, t, arm), "attaching the arm"));
+        await pair.RunSeconds(8.5f);
+        await server.WaitAssertion(() =>
+        {
+            var limbs = t.Body.Comp.Limbs;
+            Assert.Multiple(() =>
+            {
+                Assert.That(limbs[VgLimbs.LeftArm].IsExisting && limbs[VgLimbs.LeftHand].IsExisting, "arm and hand are back");
+                // Its wounds go on healing once it's back, so a little less.
+                Assert.That(limbs[VgLimbs.LeftArm].BruteDamage, Is.InRange(10f, 12f), "with the arm's damage");
+                Assert.That(limbs[VgLimbs.LeftArm].Amputated, Is.False);
+                Assert.That(entMan.Deleted(arm));
+            });
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task APegLeg()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        Theatre t = default!;
+
+        await server.WaitPost(() =>
+        {
+            t = Setup(entMan, map.GridCoords);
+            entMan.System<SharedVgBodySystem>().DropLimb(t.Body, t.Body.Comp.Limbs[VgLimbs.RightLeg], force: true);
+            entMan.System<VgCombatSystem>().SetZone(t.Surgeon, VgLimbs.RightLeg);
+        });
+
+        foreach (var (tool, seconds) in new[] { ("VgScalpel", 8f), ("VgRetractor", 8f), ("VgCautery", 6f), ("VgPegLimb", 8f) })
+        {
+            await server.WaitPost(() => Assert.That(Use(entMan, t, tool), $"{tool} starts a step"));
+            await pair.RunSeconds(seconds + 0.5f);
+        }
+
+        await server.WaitAssertion(() =>
+        {
+            var leg = t.Body.Comp.Limbs[VgLimbs.RightLeg];
+            Assert.That(leg.IsPeg && leg.IsExisting, "a peg leg");
+            Assert.That(t.Body.Comp.Limbs[VgLimbs.RightFoot].IsExisting, Is.False, "a peg doesn't bring the foot back");
+
+            // It comes off as the peg.
+            var dropped = entMan.System<SharedVgBodySystem>().DropLimb(t.Body, leg, force: true);
+            Assert.That(entMan.GetComponent<MetaDataComponent>(dropped!.Value).EntityPrototype!.ID, Is.EqualTo("VgPegLimb"));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task PutAHeadBackOn()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        Theatre t = default!;
+        EntityUid head = default;
+        EntityUid mindId = default;
+
+        await server.WaitPost(() =>
+        {
+            t = Setup(entMan, map.GridCoords);
+            var minds = entMan.System<Content.Shared.Mind.SharedMindSystem>();
+            mindId = minds.CreateMind(null, "Patient");
+            minds.TransferTo(mindId, t.Patient);
+
+            head = entMan.System<SharedVgBodySystem>().DropLimb(t.Body, t.Body.Comp.Limbs[VgLimbs.Head], force: true)!.Value;
+            entMan.System<VgCombatSystem>().SetZone(t.Surgeon, VgLimbs.Head);
+        });
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.GetComponent<Content.Shared.Mind.MindComponent>(mindId).OwnedEntity, Is.EqualTo(head), "the mind is in the head");
+            var organs = entMan.GetComponent<VgLimbItemComponent>(head).Organs.Select(o => o.Id);
+            Assert.That(organs, Is.EquivalentTo(new[] { VgOrgans.Brain, VgOrgans.Eyes }), "the head holds the brain and eyes");
+        });
+
+        foreach (var (tool, seconds) in new[] { ("VgRetractor", 8f), ("VgFixOVein", 8f), ("VgHemostat", 8f), ("VgCautery", 6f) })
+        {
+            await server.WaitPost(() => Assert.That(Use(entMan, t, tool), $"{tool} starts a step"));
+            await pair.RunSeconds(seconds + 0.5f);
+        }
+
+        await server.WaitAssertion(() => Assert.That(t.Body.Comp.Limbs[VgLimbs.Head].Stage, Is.EqualTo(4), "the neck is ready"));
+        await server.WaitPost(() => Assert.That(UseItem(entMan, t, head), "attaching the head"));
+        await pair.RunSeconds(8.5f);
+        await server.WaitAssertion(() =>
+        {
+            Assert.Multiple(() =>
+            {
+                Assert.That(t.Body.Comp.Limbs[VgLimbs.Head].IsExisting, "the head is back");
+                Assert.That(t.Body.Comp.Limbs[VgLimbs.Head].Stage, Is.EqualTo(0));
+                Assert.That(entMan.GetComponent<Content.Shared.Mind.MindComponent>(mindId).OwnedEntity, Is.EqualTo(t.Patient), "and the mind with it");
+            });
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

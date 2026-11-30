@@ -1,8 +1,10 @@
+using System.Linq;
 using Content.Shared._VG.Life;
 using Content.Shared.FixedPoint;
 using Content.Shared.Hands.Components;
 using Content.Shared.Popups;
 using Robust.Shared.Audio;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._VG.Body;
 
@@ -10,6 +12,7 @@ public abstract partial class SharedVgBodySystem
 {
     private static readonly SoundSpecifier FractureSound = new SoundCollectionSpecifier("VgFracture");
     private static readonly SoundSpecifier GibSound = new SoundPathSpecifier("/Audio/Effects/gib3.ogg");
+    private static readonly EntProtoId PegLimb = "VgPegLimb";
 
     private void OnLifeTick(Entity<VgBodyComponent> ent, ref VgLifeTickEvent args)
     {
@@ -130,9 +133,13 @@ public abstract partial class SharedVgBodySystem
 
         // No predicted spawning in this engine version; the client gets the limb item from the server.
         EntityUid? item = null;
-        if (spawnLimb && limb.DroppedPrototype is { } proto && Net.IsServer)
+        // vg13 generate_dropped_organ(): a peg limb comes off as the peg.
+        var dropped = limb.IsPeg ? PegLimb : limb.DroppedPrototype;
+        if (spawnLimb && dropped is { } proto && Net.IsServer)
         {
             item = Spawn(proto, Transform(ent).Coordinates);
+            if (TryComp<VgLimbItemComponent>(item, out var limbItem))
+                FillLimbItem(ent, limb, (item.Value, limbItem));
             LimbDropped(ent, limb, item.Value);
         }
 
@@ -150,6 +157,8 @@ public abstract partial class SharedVgBodySystem
         limb.PermaInjury = 0;
         limb.Wounds.Clear();
         limb.NumberWounds = 0;
+        // vg13 op_stage.head_reattach starts over; bone surgery on a limb that's gone is moot.
+        limb.Stage = 0;
 
         if (limb.Grasp is { } location && TryGetHand(ent, location, out var hand))
             _hands.TryDrop(ent, hand, checkActionBlocker: false);
@@ -178,6 +187,47 @@ public abstract partial class SharedVgBodySystem
             Kill(ent);
 
         return item;
+    }
+
+    /// <summary>
+    ///     vg13 /obj/item/organ/external/New(): the severed limb keeps the limb's state (less ORGAN_CUT_AWAY and
+    ///     ORGAN_DESTROYED), the limbs attached to it, and copies of the organs inside. Called before the limb is
+    ///     cleared.
+    /// </summary>
+    private void FillLimbItem(Entity<VgBodyComponent> ent, VgLimb limb, Entity<VgLimbItemComponent> item)
+    {
+        var subtree = new List<VgLimb>();
+        CollectSubtree(ent.Comp, limb, subtree);
+
+        item.Comp.Data = Severed(subtree[0]);
+        item.Comp.Children = subtree.Skip(1).Select(Severed).ToList();
+
+        var ids = subtree.Select(l => l.Id).ToHashSet();
+        item.Comp.Organs = ent.Comp.Organs.Values
+            .Where(o => o.Parent != null && ids.Contains(o.Parent))
+            .Select(o => new VgOrgan(o))
+            .ToList();
+        item.Comp.Species = _species.Get(ent)?.ID;
+
+        Dirty(item);
+    }
+
+    private static VgLimb Severed(VgLimb limb)
+    {
+        var copy = new VgLimb(limb);
+        copy.Status &= ~(VgLimbStatus.CutAway | VgLimbStatus.Destroyed);
+        return copy;
+    }
+
+    private void CollectSubtree(VgBodyComponent body, VgLimb limb, List<VgLimb> into)
+    {
+        into.Add(limb);
+        foreach (var childId in limb.Children)
+        {
+            // Limbs already gone came off on their own and aren't part of this one any more.
+            if (body.Limbs.TryGetValue(childId, out var child) && !child.DroppedSpawned)
+                CollectSubtree(body, child, into);
+        }
     }
 
     /// <summary>

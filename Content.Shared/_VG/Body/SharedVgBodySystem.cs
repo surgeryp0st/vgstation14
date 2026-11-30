@@ -79,6 +79,7 @@ public abstract partial class SharedVgBodySystem : EntitySystem
         SubscribeLocalEvent<VgBodyComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<VgBodyComponent, AfterAutoHandleStateEvent>(OnHandleState);
         SubscribeLocalEvent<VgOrganItemComponent, AfterAutoHandleStateEvent>(OnOrganItemHandleState);
+        SubscribeLocalEvent<VgLimbItemComponent, AfterAutoHandleStateEvent>(OnLimbItemHandleState);
         SubscribeLocalEvent<VgBodyComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<VgBodyComponent, DamageChangedEvent>(OnDamageChanged, before: new[] { typeof(MobThresholdSystem) });
         SubscribeLocalEvent<VgBodyComponent, RejuvenateEvent>(OnRejuvenate);
@@ -140,6 +141,14 @@ public abstract partial class SharedVgBodySystem : EntitySystem
         // Same as the body's organs: prediction must not write into the server state.
         if (ent.Comp.Data != null)
             ent.Comp.Data = new VgOrgan(ent.Comp.Data);
+    }
+
+    private void OnLimbItemHandleState(Entity<VgLimbItemComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        if (ent.Comp.Data != null)
+            ent.Comp.Data = new VgLimb(ent.Comp.Data);
+        ent.Comp.Children = ent.Comp.Children.ConvertAll(l => new VgLimb(l));
+        ent.Comp.Organs = ent.Comp.Organs.ConvertAll(o => new VgOrgan(o));
     }
 
     private void OnMapInit(Entity<VgBodyComponent> ent, ref MapInitEvent args)

@@ -16,6 +16,8 @@
   id: VgLimbHead
   name: head
   components:
+  - type: VgLimbItem
+    limb: head
   - type: Sprite
     state: head_m
 
@@ -24,6 +26,8 @@
   id: VgLimbLeftArm
   name: left arm
   components:
+  - type: VgLimbItem
+    limb: l_arm
   - type: Sprite
     state: l_arm
 
@@ -32,6 +36,8 @@
   id: VgLimbRightArm
   name: right arm
   components:
+  - type: VgLimbItem
+    limb: r_arm
   - type: Sprite
     state: r_arm
 
@@ -40,6 +46,8 @@
   id: VgLimbLeftHand
   name: left hand
   components:
+  - type: VgLimbItem
+    limb: l_hand
   - type: Sprite
     state: l_hand
   - type: Item
@@ -50,6 +58,8 @@
   id: VgLimbRightHand
   name: right hand
   components:
+  - type: VgLimbItem
+    limb: r_hand
   - type: Sprite
     state: r_hand
   - type: Item
@@ -60,6 +70,8 @@
   id: VgLimbLeftLeg
   name: left leg
   components:
+  - type: VgLimbItem
+    limb: l_leg
   - type: Sprite
     state: l_leg
 
@@ -68,6 +80,8 @@
   id: VgLimbRightLeg
   name: right leg
   components:
+  - type: VgLimbItem
+    limb: r_leg
   - type: Sprite
     state: r_leg
 
@@ -76,6 +90,8 @@
   id: VgLimbLeftFoot
   name: left foot
   components:
+  - type: VgLimbItem
+    limb: l_foot
   - type: Sprite
     state: l_foot
   - type: Item
@@ -86,7 +102,22 @@
   id: VgLimbRightFoot
   name: right foot
   components:
+  - type: VgLimbItem
+    limb: r_foot
   - type: Sprite
     state: r_foot
   - type: Item
     size: Small
+
+# vg13 /obj/item/weapon/peglimb: goes on in surgery where any limb was, and comes off as itself.
+- type: entity
+  parent: BaseItem
+  id: VgPegLimb
+  name: peg limb
+  description: A wooden stake crudely shaped like a limb. It's not pretty, but it works.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/weapons.rsi
+    state: peg_limb
+  - type: Item
+    size: Large

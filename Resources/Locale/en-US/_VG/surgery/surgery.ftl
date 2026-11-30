@@ -173,3 +173,64 @@ vg-surgery-attach-organ-end-others = {CAPITALIZE($user)} has reattached {$target
 vg-surgery-attach-organ-end-self = You have reattached {$target}'s {$organ} with {THE($tool)}.
 vg-surgery-attach-organ-fail-others = {CAPITALIZE($user)}'s hand slips, damaging the flesh in {$target}'s {$limb} with {THE($tool)}!
 vg-surgery-attach-organ-fail-self = Your hand slips, damaging the flesh in {$target}'s {$limb} with {THE($tool)}!
+
+## robolimbs.dm: getting a stump ready and putting a limb on.
+
+vg-surgery-stump-not-sure = You're not even sure how to secure this to {THE($target)}.
+vg-surgery-stump-cut-begin-others = {CAPITALIZE($user)} starts cutting away flesh where {$target}'s {$limb} used to be with {THE($tool)}.
+vg-surgery-stump-cut-begin-self = You start cutting away flesh where {$target}'s {$limb} used to be with {THE($tool)}.
+vg-surgery-stump-cut-end-others = {CAPITALIZE($user)} cuts away flesh where {$target}'s {$limb} used to be with {THE($tool)}.
+vg-surgery-stump-cut-end-self = You cut away flesh where {$target}'s {$limb} used to be with {THE($tool)}.
+vg-surgery-stump-cut-fail-others = {CAPITALIZE($user)}'s hand slips, cutting {$target}'s {$limb} open!
+vg-surgery-stump-cut-fail-self = Your hand slips, cutting {$target}'s {$limb} open!
+vg-surgery-stump-mend-begin-others = {CAPITALIZE($user)} is beginning to reposition flesh and nerve endings where {$target}'s {$limb} used to be with {THE($tool)}.
+vg-surgery-stump-mend-begin-self = You start repositioning flesh and nerve endings where {$target}'s {$limb} used to be with {THE($tool)}.
+vg-surgery-stump-mend-end-others = {CAPITALIZE($user)} has finished repositioning flesh and nerve endings where {$target}'s {$limb} used to be with {THE($tool)}.
+vg-surgery-stump-mend-end-self = You have finished repositioning flesh and nerve endings where {$target}'s {$limb} used to be with {THE($tool)}.
+vg-surgery-stump-mend-fail-others = {CAPITALIZE($user)}'s hand slips, tearing flesh on {$target}'s {$limb}!
+vg-surgery-stump-mend-fail-self = Your hand slips, tearing flesh on {$target}'s {$limb}!
+vg-surgery-stump-prepare-begin-others = {CAPITALIZE($user)} starts adjusting area around {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-stump-prepare-begin-self = You start adjusting area around {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-stump-prepare-end-others = {CAPITALIZE($user)} has finished adjusting the area around {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-stump-prepare-end-self = You have finished adjusting the area around {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-stump-prepare-fail-others = {CAPITALIZE($user)}'s hand slips, searing {$target}'s {$limb}!
+vg-surgery-stump-prepare-fail-self = Your hand slips, searing {$target}'s {$limb}!
+vg-surgery-stump-attach-begin-others = {CAPITALIZE($user)} starts attaching {THE($tool)} where {$target}'s {$limb} used to be.
+vg-surgery-stump-attach-begin-self = You start attaching {THE($tool)} where {$target}'s {$limb} used to be.
+vg-surgery-stump-attach-end-others = {CAPITALIZE($user)} has attached {THE($tool)} where {$target}'s {$limb} used to be.
+vg-surgery-stump-attach-end-self = You have attached {THE($tool)} where {$target}'s {$limb} used to be.
+vg-surgery-stump-attach-fail-others = {CAPITALIZE($user)}'s hand slips, damaging connectors on {$target}'s {$limb}!
+vg-surgery-stump-attach-fail-self = Your hand slips, damaging connectors on {$target}'s {$limb}!
+
+## headreattach.dm
+
+vg-surgery-head-peel-begin-others = {CAPITALIZE($user)} starts peeling back tattered flesh where {$target}'s head used to be with {THE($tool)}.
+vg-surgery-head-peel-begin-self = You start peeling back tattered flesh where {$target}'s head used to be with {THE($tool)}.
+vg-surgery-head-peel-end-others = {CAPITALIZE($user)} peels back tattered flesh where {$target}'s head used to be with {THE($tool)}.
+vg-surgery-head-peel-end-self = You peel back tattered flesh where {$target}'s head used to be with {THE($tool)}.
+vg-surgery-head-peel-fail-others = {CAPITALIZE($user)}'s hand slips, ripping {$target}'s {$limb} open!
+vg-surgery-head-peel-fail-self = Your hand slips, ripping {$target}'s {$limb} open!
+vg-surgery-head-shape-begin-others = {CAPITALIZE($user)} is beginning to reshape {$target}'s esophagal and vocal region with {THE($tool)}.
+vg-surgery-head-shape-begin-self = You start to reshape {$target}'s esophagal and vocal region with {THE($tool)}.
+vg-surgery-head-shape-end-others = {CAPITALIZE($user)} has finished repositioning flesh and tissue to something anatomically recognizable where {$target}'s head used to be with {THE($tool)}.
+vg-surgery-head-shape-end-self = You have finished repositioning flesh and tissue to something anatomically recognizable where {$target}'s head used to be with {THE($tool)}.
+vg-surgery-head-shape-fail-others = {CAPITALIZE($user)}'s hand slips, further rending flesh on {$target}'s neck!
+vg-surgery-head-shape-fail-self = Your hand slips, further rending flesh on {$target}'s neck!
+vg-surgery-head-suture-begin-others = {CAPITALIZE($user)} is stapling and suturing flesh into place in {$target}'s esophagal and vocal region with {THE($tool)}.
+vg-surgery-head-suture-begin-self = You start to staple and suture flesh into place in {$target}'s esophagal and vocal region with {THE($tool)}.
+vg-surgery-head-suture-end-others = {CAPITALIZE($user)} has finished stapling {$target}'s neck into place with {THE($tool)}.
+vg-surgery-head-suture-end-self = You have finished stapling {$target}'s neck into place with {THE($tool)}.
+vg-surgery-head-suture-fail-others = {CAPITALIZE($user)}'s hand slips, ripping apart flesh on {$target}'s neck!
+vg-surgery-head-suture-fail-self = Your hand slips, ripping apart flesh on {$target}'s neck!
+vg-surgery-head-prepare-begin-others = {CAPITALIZE($user)} starts adjusting area around {$target}'s neck with {THE($tool)}.
+vg-surgery-head-prepare-begin-self = You start adjusting area around {$target}'s neck with {THE($tool)}.
+vg-surgery-head-prepare-end-others = {CAPITALIZE($user)} has finished adjusting the area around {$target}'s neck with {THE($tool)}.
+vg-surgery-head-prepare-end-self = You have finished adjusting the area around {$target}'s neck with {THE($tool)}.
+vg-surgery-head-prepare-fail-others = {CAPITALIZE($user)}'s hand slips, searing {$target}'s neck!
+vg-surgery-head-prepare-fail-self = Your hand slips, searing {$target}'s {$limb}!
+vg-surgery-head-attach-begin-others = {CAPITALIZE($user)} starts attaching {THE($tool)} to {$target}'s reshaped neck.
+vg-surgery-head-attach-begin-self = You start attaching {THE($tool)} to {$target}'s reshaped neck.
+vg-surgery-head-attach-end-others = {CAPITALIZE($user)} has attached {$target}'s head to the body.
+vg-surgery-head-attach-end-self = You have attached {$target}'s head to the body.
+vg-surgery-head-attach-fail-others = {CAPITALIZE($user)}'s hand slips, damaging connectors on {$target}'s neck!
+vg-surgery-head-attach-fail-self = Your hand slips, damaging connectors on {$target}'s neck!
