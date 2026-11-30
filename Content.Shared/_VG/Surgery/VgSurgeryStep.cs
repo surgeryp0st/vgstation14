@@ -52,6 +52,17 @@ public abstract partial class VgSurgeryStep
     public bool Digging;
 
     /// <summary>
+    ///     vg13 steps that ask which organ (input() in can_use()): the surgeon picks one of
+    ///     <see cref="OrganChoices"/> first.
+    /// </summary>
+    public virtual bool ChoosesOrgan => false;
+
+    /// <summary>
+    ///     The organs the surgeon can pick from, for <see cref="ChoosesOrgan"/> steps.
+    /// </summary>
+    public virtual IEnumerable<VgOrgan> OrganChoices(VgSurgeryArgs args) => Array.Empty<VgOrgan>();
+
+    /// <summary>
     ///     Extra checks on the tool itself, like vg13's is_sharp() and is_hot().
     /// </summary>
     public virtual bool ToolWorks(VgSurgeryArgs args) => true;
@@ -123,6 +134,13 @@ public sealed class VgSurgeryArgs
 
     public required System.Random Random;
 
+    /// <summary>
+    ///     The internal organ the surgeon picked, for steps that work on one (<see cref="VgSurgeryStep.ChoosesOrgan"/>).
+    /// </summary>
+    public string? Organ;
+
+    public VgOrgan? ChosenOrgan => Organ != null && Target.Comp.Organs.TryGetValue(Organ, out var organ) ? organ : null;
+
     public T System<T>() where T : EntitySystem => EntityManager.System<T>();
 
     /// <summary>
@@ -155,16 +173,20 @@ public sealed partial class VgSurgeryDoAfterEvent : DoAfterEvent
     [DataField]
     public bool Squirming { get; private set; }
 
+    [DataField]
+    public string? Organ { get; private set; }
+
     private VgSurgeryDoAfterEvent()
     {
     }
 
-    public VgSurgeryDoAfterEvent(string step, string zone, bool doomed, bool squirming)
+    public VgSurgeryDoAfterEvent(string step, string zone, bool doomed, bool squirming, string? organ)
     {
         Step = step;
         Zone = zone;
         Doomed = doomed;
         Squirming = squirming;
+        Organ = organ;
     }
 
     public override DoAfterEvent Clone() => this;

@@ -54,6 +54,12 @@ public sealed partial class VgOrgan
     [DataField]
     public float GermLevel;
 
+    /// <summary>
+    ///     vg13 ORGAN_CUT_AWAY: detached in surgery, ready to come out. It's still in the body but doesn't work.
+    /// </summary>
+    [DataField]
+    public bool CutAway;
+
     public bool IsBruised => Damage >= MinBruisedDamage;
     public bool IsBroken => Damage >= MinBrokenDamage;
 
@@ -73,6 +79,7 @@ public sealed partial class VgOrgan
         RemovedPrototype = other.RemovedPrototype;
         Damage = other.Damage;
         GermLevel = other.GermLevel;
+        CutAway = other.CutAway;
     }
 }
 

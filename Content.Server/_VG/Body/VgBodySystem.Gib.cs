@@ -63,12 +63,7 @@ public sealed partial class VgBodySystem
 
         _metaData.SetEntityName(item, Loc.GetString("vg-limb-head-name", ("owner", ent.Owner)));
 
-        if (!_mind.TryGetMind(ent, out var mindId, out var mind))
-            return;
-
-        EnsureComp<MindContainerComponent>(item);
         // As SS14's brains: a head can't do anything, so moving ghosts you.
-        EnsureComp<GhostOnMoveComponent>(item);
-        _mind.TransferTo(mindId, item, mind: mind);
+        MoveMind(ent, item);
     }
 }

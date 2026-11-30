@@ -85,6 +85,10 @@ public abstract partial class SharedVgBodySystem
 
         foreach (var organ in ent.Comp.Organs.Values)
         {
+            // vg13 skips Life() for organs cut loose in surgery.
+            if (organ.CutAway)
+                continue;
+
             switch (organ.Id)
             {
                 case VgOrgans.Kidneys:
@@ -107,6 +111,10 @@ public abstract partial class SharedVgBodySystem
                     break;
             }
         }
+
+        // vg13 has_eyes(): eyes taken out or cut loose see nothing, as broken ones don't.
+        if (_species.Get(ent)?.Organs.Contains(VgOrgans.Eyes) != false && !HasWorkingOrgan(ent.Comp, VgOrgans.Eyes))
+            _status.Blind(ent, 12);
 
         ProcessBrainLoss(ent);
     }

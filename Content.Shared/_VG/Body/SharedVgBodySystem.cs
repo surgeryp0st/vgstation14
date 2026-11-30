@@ -45,6 +45,7 @@ public abstract partial class SharedVgBodySystem : EntitySystem
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!;
+    [Dependency] private readonly Content.Shared._VG.Species.VgSpeciesSystem _species = default!;
     [Dependency] private readonly InventorySystem _inventory = default!;
     [Dependency] private readonly VgPopupSystem _vgPopup = default!;
     [Dependency] private readonly VgStatusSystem _status = default!;
@@ -77,6 +78,7 @@ public abstract partial class SharedVgBodySystem : EntitySystem
 
         SubscribeLocalEvent<VgBodyComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<VgBodyComponent, AfterAutoHandleStateEvent>(OnHandleState);
+        SubscribeLocalEvent<VgOrganItemComponent, AfterAutoHandleStateEvent>(OnOrganItemHandleState);
         SubscribeLocalEvent<VgBodyComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<VgBodyComponent, DamageChangedEvent>(OnDamageChanged, before: new[] { typeof(MobThresholdSystem) });
         SubscribeLocalEvent<VgBodyComponent, RejuvenateEvent>(OnRejuvenate);
@@ -131,6 +133,13 @@ public abstract partial class SharedVgBodySystem : EntitySystem
         {
             ent.Comp.Organs[id] = new VgOrgan(ent.Comp.Organs[id]);
         }
+    }
+
+    private void OnOrganItemHandleState(Entity<VgOrganItemComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        // Same as the body's organs: prediction must not write into the server state.
+        if (ent.Comp.Data != null)
+            ent.Comp.Data = new VgOrgan(ent.Comp.Data);
     }
 
     private void OnMapInit(Entity<VgBodyComponent> ent, ref MapInitEvent args)

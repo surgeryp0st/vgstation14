@@ -123,3 +123,53 @@ vg-surgery-mend-encased-begin-others = {CAPITALIZE($user)} starts applying {THE(
 vg-surgery-mend-encased-begin-self = You start applying {THE($tool)} to {$target}'s {$encased}.
 vg-surgery-mend-encased-end-others = {CAPITALIZE($user)} applied {THE($tool)} to {$target}'s {$encased}.
 vg-surgery-mend-encased-end-self = You applied {THE($tool)} to {$target}'s {$encased}.
+
+## Putting organs back in.
+
+vg-surgery-organ-wrong-species = Nobody like this normally has {INDEFINITE($organ)} {$organ}.
+vg-surgery-organ-dead = The {$organ} is in no state to be transplanted.
+vg-surgery-organ-present = {CAPITALIZE(THE($target))} already has {INDEFINITE($organ)} {$organ}.
+vg-surgery-organ-wrong-place = The {$organ} doesn't normally go in the {$limb}.
+
+## organs_internal.dm
+
+vg-surgery-organ-pain = The pain in your {$limb} is living hell!
+vg-surgery-fix-organ-begin-others = {CAPITALIZE($user)} starts treating damage to {$target}'s {$organ} with {THE($tool)}.
+vg-surgery-fix-organ-begin-self = You start treating damage to {$target}'s {$organ} with {THE($tool)}.
+vg-surgery-fix-organ-end-others = {CAPITALIZE($user)} treats damage to {$target}'s {$organ} with {THE($tool)}.
+vg-surgery-fix-organ-end-self = You treat damage to {$target}'s {$organ} with {THE($tool)}.
+vg-surgery-fix-organ-fail-others = {CAPITALIZE($user)}'s hand slips, getting mess and tearing the inside of {$target}'s {$limb} with {THE($tool)}!
+vg-surgery-fix-organ-fail-self = Your hand slips, getting mess and tearing the inside of {$target}'s {$limb} with {THE($tool)}!
+vg-surgery-fix-robotic-begin-others = {CAPITALIZE($user)} starts mending the mechanisms in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-fix-robotic-begin-self = You start mending the mechanisms in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-fix-robotic-end-others = {CAPITALIZE($user)} repairs the mechanisms in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-fix-robotic-end-self = You repair the mechanisms in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-fix-robotic-fail-others = {CAPITALIZE($user)}'s hand slips, gumming up the mechanisms inside of {$target}'s {$limb} with {THE($tool)}!
+vg-surgery-fix-robotic-fail-self = Your hand slips, gumming up the mechanisms inside of {$target}'s {$limb} with {THE($tool)}!
+vg-surgery-detach-organ-begin-others = {CAPITALIZE($user)} starts to separate {$target}'s {$organ} with {THE($tool)}.
+vg-surgery-detach-organ-begin-self = You start to separate {$target}'s {$organ} with {THE($tool)}.
+vg-surgery-detach-organ-end-others = {CAPITALIZE($user)} has separated {$target}'s {$organ} with {THE($tool)}.
+vg-surgery-detach-organ-end-self = You have separated {$target}'s {$organ} with {THE($tool)}.
+vg-surgery-detach-organ-fail-others = {CAPITALIZE($user)}'s hand slips, slicing an artery inside {$target}'s {$limb} with {THE($tool)}!
+vg-surgery-detach-organ-fail-self = Your hand slips, slicing an artery inside {$target}'s {$limb} with {THE($tool)}!
+vg-surgery-remove-organ-begin-others = {CAPITALIZE($user)} starts removing {$target}'s {$organ} with {THE($tool)}.
+vg-surgery-remove-organ-begin-self = You start removing {$target}'s {$organ} with {THE($tool)}.
+vg-surgery-remove-organ-pain = Someone's ripping out your {$organ}!
+vg-surgery-remove-organ-end-others = {CAPITALIZE($user)} has removed {$target}'s {$organ} with {THE($tool)}.
+vg-surgery-remove-organ-end-self = You have removed {$target}'s {$organ} with {THE($tool)}.
+vg-surgery-remove-organ-fail-others = {CAPITALIZE($user)}'s hand slips, damaging the flesh in {$target}'s {$limb} with {THE($tool)}!
+vg-surgery-remove-organ-fail-self = Your hand slips, damaging the flesh in {$target}'s {$limb} with {THE($tool)}!
+vg-surgery-replace-organ-begin-others = {CAPITALIZE($user)} starts transplanting {THE($tool)} into {$target}'s {$limb}.
+vg-surgery-replace-organ-begin-self = You start transplanting {THE($tool)} into {$target}'s {$limb}.
+vg-surgery-replace-organ-pain = Someone's rooting around in your {$limb}!
+vg-surgery-replace-organ-end-others = {CAPITALIZE($user)} has transplanted {THE($tool)} into {$target}'s {$limb}.
+vg-surgery-replace-organ-end-self = You have transplanted {THE($tool)} into {$target}'s {$limb}.
+vg-surgery-replace-organ-fail-others = {CAPITALIZE($user)}'s hand slips, damaging {THE($tool)}!
+vg-surgery-replace-organ-fail-self = Your hand slips, damaging {THE($tool)}!
+vg-surgery-attach-organ-begin-others = {CAPITALIZE($user)} begins reattaching {$target}'s {$organ} with {THE($tool)}.
+vg-surgery-attach-organ-begin-self = You start reattaching {$target}'s {$organ} with {THE($tool)}.
+vg-surgery-attach-organ-pain = Someone's digging needles into your {$organ}!
+vg-surgery-attach-organ-end-others = {CAPITALIZE($user)} has reattached {$target}'s {$organ} with {THE($tool)}.
+vg-surgery-attach-organ-end-self = You have reattached {$target}'s {$organ} with {THE($tool)}.
+vg-surgery-attach-organ-fail-others = {CAPITALIZE($user)}'s hand slips, damaging the flesh in {$target}'s {$limb} with {THE($tool)}!
+vg-surgery-attach-organ-fail-self = Your hand slips, damaging the flesh in {$target}'s {$limb} with {THE($tool)}!

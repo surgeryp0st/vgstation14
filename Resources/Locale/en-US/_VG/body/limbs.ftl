@@ -38,3 +38,5 @@ vg-limb-internal-bleeding-pain = You feel a stabbing pain in your {$limb}!
 vg-limb-drop-broken = {CAPITALIZE(THE($target))} cries out and drops what {SUBJECT($target)} {CONJUGATE-BE($target)} holding in {POSS-ADJ($target)} {$limb}!
 
 vg-limb-head-name = {$owner}'s head
+vg-organ-brain-name = {$owner}'s brain
+vg-organ-dead-name = dead {$name}

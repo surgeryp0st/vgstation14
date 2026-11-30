@@ -178,4 +178,106 @@ public sealed class VgSurgeryTest
 
         await pair.CleanReturnAsync();
     }
+    [Test]
+    public async Task TakeOutAndPutBackAnOrgan()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        Theatre t = default!;
+
+        await server.WaitPost(() =>
+        {
+            t = Setup(entMan, map.GridCoords);
+            entMan.System<VgCombatSystem>().SetZone(t.Surgeon, VgLimbs.Chest);
+        });
+
+        async Task Step(string tool, float seconds, string? organ = null)
+        {
+            await server.WaitPost(() =>
+            {
+                Assert.That(Use(entMan, t, tool), $"{tool} starts a step");
+                if (organ != null)
+                    entMan.System<Content.Shared._VG.Surgery.VgSurgerySystem>().ChooseOrgan(t.Body, t.Surgeon, organ);
+            });
+            await pair.RunSeconds(seconds + 0.5f);
+        }
+
+        // Open the chest all the way: skin, ribcage.
+        await Step("VgScalpel", 4);
+        await Step("VgRetractor", 3);
+        await Step("VgCircularSaw", 5);
+        await Step("VgRetractor", 3);
+        await server.WaitAssertion(() => Assert.That(t.Body.Comp.Limbs[VgLimbs.Chest].Open, Is.EqualTo(3f)));
+
+        // Cut the liver loose and take it out.
+        await Step("VgScalpel", 9, "liver");
+        await server.WaitAssertion(() => Assert.That(t.Body.Comp.Organs[VgOrgans.Liver].CutAway, "detached"));
+        await Step("VgHemostat", 6, "liver");
+        EntityUid liver = default;
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(t.Body.Comp.Organs.ContainsKey(VgOrgans.Liver), Is.False, "removed");
+            liver = entMan.EntityQuery<Content.Shared._VG.Body.VgOrganItemComponent>().Single(o => o.Organ == VgOrgans.Liver).Owner;
+            Assert.That(entMan.System<SharedHandsSystem>().IsHolding(t.Surgeon, liver), "in the surgeon's hands");
+        });
+
+        // Put it back and reattach it.
+        await server.WaitPost(() =>
+        {
+            var why = entMan.System<SharedVgBodySystem>().CantInsert(t.Body, (liver, entMan.GetComponent<Content.Shared._VG.Body.VgOrganItemComponent>(liver)), t.Body.Comp.Limbs[VgLimbs.Chest]);
+            Assert.That(why, Is.Null, "the liver fits");
+            Assert.That(entMan.System<StandingStateSystem>().IsDown(t.Patient), "still lying down");
+
+            // It went into the free hand; hold it in the active one.
+            var hands = entMan.System<SharedHandsSystem>();
+            hands.TryDrop(t.Surgeon, liver);
+            foreach (var held in hands.EnumerateHeld(t.Surgeon).ToList())
+                entMan.DeleteEntity(held);
+            hands.TryPickupAnyHand(t.Surgeon, liver);
+            Assert.That(entMan.System<SharedInteractionSystem>().InteractUsing(t.Surgeon, liver, t.Patient,
+                entMan.GetComponent<TransformComponent>(t.Patient).Coordinates, checkCanInteract: false), "transplanting");
+        });
+        await pair.RunSeconds(6.5f);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(t.Body.Comp.Organs[VgOrgans.Liver].CutAway, "back in, still loose");
+            Assert.That(entMan.Deleted(liver));
+        });
+        await Step("VgFixOVein", 10, "liver");
+        await server.WaitAssertion(() => Assert.That(t.Body.Comp.Organs[VgOrgans.Liver].CutAway, Is.False, "reattached"));
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task TheBrainTakesTheMind()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var t = Setup(entMan, map.GridCoords);
+            var minds = entMan.System<Content.Shared.Mind.SharedMindSystem>();
+            var mindId = minds.CreateMind(null, "Patient");
+            minds.TransferTo(mindId, t.Patient);
+
+            var body = entMan.System<SharedVgBodySystem>();
+            var brain = t.Body.Comp.Organs[VgOrgans.Brain];
+            body.RemoveOrgan(t.Body, brain, t.Surgeon);
+            var item = entMan.EntityQuery<Content.Shared._VG.Body.VgOrganItemComponent>().Single(o => o.Organ == VgOrgans.Brain).Owner;
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(entMan.GetComponent<Content.Shared.Mind.MindComponent>(mindId).OwnedEntity, Is.EqualTo(item), "the mind went with the brain");
+                Assert.That(entMan.System<Content.Shared.Mobs.Systems.MobStateSystem>().IsDead(t.Patient), "no brain, no life");
+            });
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

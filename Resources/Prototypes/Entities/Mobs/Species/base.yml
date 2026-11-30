@@ -184,6 +184,8 @@
         type: HumanoidMarkingModifierBoundUserInterface
       enum.StrippingUiKey.Key:
         type: StrippableBoundUserInterface
+      enum.VgSurgeryUiKey.Organ: # VG: vg13 surgery's organ choice
+        type: VgSurgeryOrganBoundUserInterface
   - type: Puller
   - type: Speech
     speechSounds: Alto

@@ -96,27 +96,34 @@
   organs:
   - id: heart
     name: vg-organ-heart
+    removedPrototype: VgOrganHeart
     parent: chest
   - id: lungs
     name: vg-organ-lungs
+    removedPrototype: VgOrganLungs
     parent: chest
     minBruisedDamage: 8
     minBrokenDamage: 15
   - id: liver
     name: vg-organ-liver
+    removedPrototype: VgOrganLiver
     parent: chest
   - id: kidneys
     name: vg-organ-kidneys
+    removedPrototype: VgOrganKidneys
     parent: groin
   - id: brain
     name: vg-organ-brain
+    removedPrototype: VgOrganBrain
     parent: head
     vital: true
   - id: appendix
     name: vg-organ-appendix
+    removedPrototype: VgOrganAppendix
     parent: groin
   - id: eyes
     name: vg-organ-eyes
+    removedPrototype: VgOrganEyes
     parent: head
     minBruisedDamage: 5
     minBrokenDamage: 35

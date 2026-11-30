@@ -28,6 +28,7 @@ namespace Content.Shared._VG.Surgery;
 public sealed class VgSurgerySystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly Robust.Shared.Network.INetManager _net = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
@@ -39,6 +40,8 @@ public sealed class VgSurgerySystem : EntitySystem
     [Dependency] private readonly VgPopupSystem _popup = default!;
     [Dependency] private readonly VgSpeciesSystem _species = default!;
     [Dependency] private readonly VgStatusSystem _status = default!;
+    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private readonly Content.Shared.Hands.EntitySystems.SharedHandsSystem _hands = default!;
 
     private const int SaltStart = 0x5017;
     private const int SaltEnd = 0x5018;
@@ -66,6 +69,7 @@ public sealed class VgSurgerySystem : EntitySystem
 
         SubscribeLocalEvent<VgBodyComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<VgBodyComponent, VgSurgeryDoAfterEvent>(OnDoAfter);
+        SubscribeLocalEvent<VgBodyComponent, VgSurgeryOrganMessage>(OnOrganChosen);
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
 
         LoadSteps();
@@ -119,8 +123,8 @@ public sealed class VgSurgerySystem : EntitySystem
             return;
 
         // vg13 items with their own attack() (medical stacks, syringes...) never get this far, so only surgical tools
-        // are turned away; anything else goes on to its own interaction.
-        if (intent == VgIntent.Help && ToolId(args.Used) != null)
+        // are turned away; anything else, medical stacks included, goes on to its own interaction.
+        if (intent == VgIntent.Help && ToolId(args.Used) != null && !HasComp<Content.Shared._VG.Medical.VgMedicalComponent>(args.Used))
         {
             _popup.Self(args.User, Loc.GetString("vg-surgery-no-use",
                 ("tool", args.Used), ("target", Identity.Entity(ent, EntityManager))), args.User, PopupType.Small);
@@ -175,7 +179,7 @@ public sealed class VgSurgerySystem : EntitySystem
         if (MetaData(uid).EntityPrototype is not { } entProto)
             return false;
 
-        return entProto.ID == proto.Id || _proto.EnumerateParents(entProto).Any(p => p.ID == proto.Id);
+        return _proto.EnumerateAllParents<EntityPrototype>(entProto.ID, includeSelf: true).Any(p => p.id == proto.Id);
     }
 
     /// <summary>
@@ -186,13 +190,11 @@ public sealed class VgSurgerySystem : EntitySystem
         if (MetaData(tool).EntityPrototype is not { } proto)
             return null;
 
-        if (_toolIds.Contains(proto.ID))
-            return proto.ID;
-
-        foreach (var parent in _proto.EnumerateParents(proto))
+        // Abstract parents too: tools are often listed by their base (VgBaseOrgan, ShardBase).
+        foreach (var (id, _) in _proto.EnumerateAllParents<EntityPrototype>(proto.ID, includeSelf: true))
         {
-            if (_toolIds.Contains(parent.ID))
-                return parent.ID;
+            if (_toolIds.Contains(id))
+                return id;
         }
 
         return null;
@@ -248,13 +250,99 @@ public sealed class VgSurgerySystem : EntitySystem
             if (ToolQuality(step, args) <= 0)
                 continue;
 
+            // vg13 asks which organ before anything else; here the surgeon picks from a menu, and the step starts
+            // when they do.
+            if (step.ChoosesOrgan)
+            {
+                if (step.CanUse(args) == VgSurgeryUse.No || !step.OrganChoices(args).Any())
+                    continue;
+
+                AskOrgan(target, user, tool, id, zone, doomed);
+                return true;
+            }
+
+            if (StartStep(id, step, args, doomed))
+                return true;
+        }
+
+        return false;
+    }
+
+    private void AskOrgan(Entity<VgBodyComponent> target, EntityUid user, EntityUid tool, string step, string zone, bool doomed)
+    {
+        var choice = EnsureComp<VgSurgeryChoiceComponent>(user);
+        choice.Patient = target;
+        choice.Tool = tool;
+        choice.Step = step;
+        choice.Zone = zone;
+        choice.Doomed = doomed;
+        Dirty(user, choice);
+        // The surgeon's client opens it at once; the server opens it for clients that didn't predict this.
+        _ui.OpenUi(target.Owner, VgSurgeryUiKey.Organ, user, predicted: _net.IsClient);
+    }
+
+    /// <summary>
+    ///     The organs the surgeon is choosing between, for their menu.
+    /// </summary>
+    public List<VgOrgan> PendingOrganChoices(EntityUid user)
+    {
+        if (!TryComp<VgSurgeryChoiceComponent>(user, out var choice) ||
+            !TryComp<VgBodyComponent>(choice.Patient, out var body) ||
+            !_proto.TryIndex<VgSurgeryStepPrototype>(choice.Step, out var proto))
+        {
+            return new List<VgOrgan>();
+        }
+
+        var args = MakeArgs((choice.Patient, body), user, choice.Tool, choice.Zone, new System.Random(0));
+        return proto.Step.OrganChoices(args).ToList();
+    }
+
+    private void OnOrganChosen(Entity<VgBodyComponent> ent, ref VgSurgeryOrganMessage msg)
+    {
+        ChooseOrgan(ent, msg.Actor, msg.Organ);
+    }
+
+    /// <summary>
+    ///     The surgeon picked <paramref name="organ"/> for their pending step: start it.
+    /// </summary>
+    public void ChooseOrgan(Entity<VgBodyComponent> ent, EntityUid user, string organ)
+    {
+        _ui.CloseUi(ent.Owner, VgSurgeryUiKey.Organ, user);
+        if (!TryComp<VgSurgeryChoiceComponent>(user, out var choice) || choice.Patient != ent.Owner)
+            return;
+
+        RemComp<VgSurgeryChoiceComponent>(user);
+
+        // Still holding the tool and aiming at the same place.
+        if (_hands.GetActiveItem(user) != choice.Tool || _combat.GetZone(user) != choice.Zone ||
+            !_proto.TryIndex<VgSurgeryStepPrototype>(choice.Step, out var proto))
+        {
+            return;
+        }
+
+        var random = VgPredictedRandom.Create(_timing.CurTick, GetNetEntity(ent).Id, GetNetEntity(choice.Tool).Id, SaltStart);
+        var args = MakeArgs(ent, user, choice.Tool, choice.Zone, random);
+        args.Organ = organ;
+        if (ToolQuality(proto.Step, args) <= 0 || proto.Step.OrganChoices(args).All(o => o.Id != organ))
+            return;
+
+        StartStep(choice.Step, proto.Step, args, choice.Doomed);
+    }
+
+    private bool StartStep(string id, VgSurgeryStep step, VgSurgeryArgs args, bool doomed)
+    {
+        var target = args.Target;
+        var user = args.User;
+        var tool = args.Tool;
+        var zone = args.Zone;
+        {
             var use = step.CanUse(args);
             if (use == VgSurgeryUse.No)
-                continue;
+                return false;
 
             var speed = CompOrNull<VgSurgeryToolComponent>(tool)?.Speed ?? 1;
             var doAfter = new DoAfterArgs(EntityManager, user, TimeSpan.FromSeconds(step.Duration * speed),
-                new VgSurgeryDoAfterEvent(id, zone, doomed, use == VgSurgeryUse.Squirming), target, target, tool)
+                new VgSurgeryDoAfterEvent(id, zone, doomed, use == VgSurgeryUse.Squirming, args.Organ), target, target, tool)
             {
                 BreakOnMove = true,
                 BreakOnHandChange = true,
@@ -271,8 +359,6 @@ public sealed class VgSurgerySystem : EntitySystem
             BeginStep(step, args);
             return true;
         }
-
-        return false;
     }
 
     /// <summary>
@@ -301,6 +387,7 @@ public sealed class VgSurgerySystem : EntitySystem
         var step = proto.Step;
         var random = VgPredictedRandom.Create(_timing.CurTick, GetNetEntity(ent).Id, GetNetEntity(tool).Id, SaltEnd);
         var args = MakeArgs(ent, ev.User, tool, ev.Zone, random);
+        args.Organ = ev.Organ;
         _body.BeginOperation(ent, ev.User);
 
         // vg13: the tool has to still be right, and the surgeon still aiming where they started.
