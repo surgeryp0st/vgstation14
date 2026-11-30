@@ -5,6 +5,8 @@ using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Hands.EntitySystems;
 using Robust.Shared.Prototypes;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Shared._VG.Surgery.Steps;
 
@@ -54,7 +56,7 @@ public abstract partial class VgInternalStep : VgSurgeryStep
     protected static void Toxin(VgSurgeryArgs args, float amount)
     {
         var proto = IoCManager.Resolve<IPrototypeManager>();
-        args.System<DamageableSystem>().TryChangeDamage(args.Target,
+        args.System<DamageableSystem>().TryChangeDamage(args.Target.Owner,
             new DamageSpecifier(proto.Index<DamageTypePrototype>(VgDamageTranslation.Toxin), amount), true);
     }
 }

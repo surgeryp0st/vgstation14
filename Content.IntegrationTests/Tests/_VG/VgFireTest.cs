@@ -12,6 +12,8 @@ using Robust.Shared.GameObjects;
 using System.Linq;
 using System.Numerics;
 using Robust.Shared.Maths;
+using Robust.Shared.EntitySerialization.Systems;
+using Content.Shared.Atmos.Components;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -102,8 +104,8 @@ public sealed class VgFireTest
         await server.WaitPost(() =>
         {
             mapSys.CreateMap(out var mapId);
-            Assert.That(mapLoader.TryLoad(mapId, "Maps/Test/Breathing/3by3-20oxy-80nit.yml", out var roots));
-            grid = roots!.First(x => entMan.HasComponent<MapGridComponent>(x));
+            Assert.That(mapLoader.TryLoadGrid(mapId, new Robust.Shared.Utility.ResPath("Maps/Test/Breathing/3by3-20oxy-80nit.yml"), out var gridEnt));
+            grid = gridEnt!.Value.Owner;
             paper = entMan.SpawnEntity("Paper", new EntityCoordinates(grid, new Vector2(0.5f, 0.5f)));
         });
 
@@ -150,8 +152,8 @@ public sealed class VgFireTest
         await server.WaitPost(() =>
         {
             mapSys.CreateMap(out var mapId);
-            Assert.That(mapLoader.TryLoad(mapId, "Maps/Test/Breathing/3by3-20oxy-80nit.yml", out var roots));
-            grid = roots!.First(x => entMan.HasComponent<MapGridComponent>(x));
+            Assert.That(mapLoader.TryLoadGrid(mapId, new Robust.Shared.Utility.ResPath("Maps/Test/Breathing/3by3-20oxy-80nit.yml"), out var gridEnt));
+            grid = gridEnt!.Value.Owner;
             beaker = entMan.SpawnEntity("Beaker", new EntityCoordinates(grid, new Vector2(0.5f, 0.5f)));
 
             var solutions = entMan.System<Content.Shared.Chemistry.EntitySystems.SharedSolutionContainerSystem>();
@@ -290,9 +292,9 @@ public sealed class VgFireTest
             var user = entMan.SpawnEntity("MobHuman", new EntityCoordinates(grid, 0.5f, 0.5f));
             var extinguisher = entMan.SpawnEntity("FireExtinguisher", new EntityCoordinates(grid, 0.5f, 0.5f));
             entMan.System<Content.Shared.Item.ItemToggle.ItemToggleSystem>().TryActivate(extinguisher);
-            var spray = entMan.GetComponent<Content.Server.Fluids.Components.SprayComponent>(extinguisher);
+            var spray = entMan.GetComponent<Content.Shared.Fluids.Components.SprayComponent>(extinguisher);
             var targetCoords = entMan.System<SharedTransformSystem>().ToMapCoordinates(new EntityCoordinates(grid, target + new Vector2(0.5f, 0.5f)));
-            entMan.System<Content.Server.Fluids.EntitySystems.SpraySystem>().Spray((extinguisher, spray), user, targetCoords);
+            entMan.System<Content.Server.Fluids.EntitySystems.SpraySystem>().Spray((extinguisher, spray), targetCoords, user);
         });
 
         // The vapour takes a moment to fly over.
@@ -488,11 +490,11 @@ public sealed class VgFireTest
         var atmos = entMan.System<AtmosphereSystem>();
         var floor = new Vector2i(3, 0);
 
-        Content.Server.Atmos.Piping.Unary.Components.GasCanisterComponent canister = default!;
+        Content.Shared.Atmos.Piping.Unary.Components.GasCanisterComponent canister = default!;
         await server.WaitPost(() =>
         {
             var uid = entMan.SpawnEntity("StorageCanister", new EntityCoordinates(grid, 0.5f, 0.5f));
-            canister = entMan.GetComponent<Content.Server.Atmos.Piping.Unary.Components.GasCanisterComponent>(uid);
+            canister = entMan.GetComponent<Content.Shared.Atmos.Piping.Unary.Components.GasCanisterComponent>(uid);
             canister.Air.Clear();
             canister.Air.AdjustMoles(Gas.Plasma, 10);
             canister.Air.AdjustMoles(Gas.Oxygen, 20);

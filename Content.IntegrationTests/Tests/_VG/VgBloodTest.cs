@@ -8,6 +8,10 @@ using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
 using Robust.Shared.GameObjects;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Body.Systems;
+using Content.Shared.Body.Components;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -22,7 +26,7 @@ public sealed class VgBloodTest
 
     private static float Oxygen(IEntityManager entMan, EntityUid uid)
     {
-        return entMan.GetComponent<DamageableComponent>(uid).Damage.DamageDict.GetValueOrDefault("Oxygen").Float();
+        return entMan.System<DamageableSystem>().GetAllDamage(uid).DamageDict.GetValueOrDefault("Oxygen").Float();
     }
 
     [Test]
@@ -43,9 +47,9 @@ public sealed class VgBloodTest
             var body = entMan.GetComponent<VgBodyComponent>(human);
 
             // Down to about 300 of vg13's 560: between "bad" and "okay", so 6 oxygen damage a tick.
-            FixedPoint2 maxVolume = comp.BloodMaxVolume;
+            FixedPoint2 maxVolume = (comp.BloodReferenceSolution.Volume * comp.MaxVolumeModifier);
             var max = maxVolume.Float();
-            bloodstream.TryModifyBloodLevel(human, FixedPoint2.New(-max * (260f / 560f)), comp);
+            bloodstream.TryModifyBloodLevel((human, comp), FixedPoint2.New(-max * (260f / 560f)));
             LifeTick(entMan, human);
 
             Assert.Multiple(() =>
@@ -96,8 +100,8 @@ public sealed class VgBloodTest
             human = entMan.SpawnEntity("MobHuman", map.GridCoords);
             var bloodstream = entMan.System<BloodstreamSystem>();
             var comp = entMan.GetComponent<BloodstreamComponent>(human);
-            bloodstream.TryModifyBloodLevel(human, FixedPoint2.New(-50), comp);
-            before = bloodstream.GetBloodLevelPercentage(human, comp);
+            bloodstream.TryModifyBloodLevel((human, comp), FixedPoint2.New(-50));
+            before = bloodstream.GetBloodLevel((human, comp));
         });
 
         // SS14 would refill a few units of blood over these 5 seconds; vg13 regenerates 0.1 of 560 per 2 s tick.
@@ -106,7 +110,7 @@ public sealed class VgBloodTest
         await server.WaitAssertion(() =>
         {
             var bloodstream = entMan.System<BloodstreamSystem>();
-            var after = bloodstream.GetBloodLevelPercentage(human, entMan.GetComponent<BloodstreamComponent>(human));
+            var after = bloodstream.GetBloodLevel((human, entMan.GetComponent<BloodstreamComponent>(human)));
             Assert.That(after - before, Is.LessThan(0.3f / 560f + 0.0001f));
         });
 

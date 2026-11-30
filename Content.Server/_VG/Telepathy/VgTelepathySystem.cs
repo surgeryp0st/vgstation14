@@ -1,6 +1,6 @@
 using Content.Server.Chat.Managers;
 using Content.Server.Speech;
-using Content.Server.Speech.Components;
+using Content.Shared.Speech.Components;
 using Content.Shared._VG.Telepathy;
 using Content.Shared.Actions;
 using Content.Shared.Administration.Logs;
@@ -15,6 +15,7 @@ using Content.Shared.Bed.Sleep;
 using Robust.Server.GameObjects;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
+using Content.Shared.Speech;
 
 namespace Content.Server._VG.Telepathy;
 
@@ -72,7 +73,7 @@ public sealed class VgTelepathySystem : EntitySystem
     /// </summary>
     private void Heard(Entity<VgTelepathyComponent> ent, EntityUid other)
     {
-        if (other == ent.Owner || !HasComp<HumanoidAppearanceComponent>(other)
+        if (other == ent.Owner || !HasComp<HumanoidProfileComponent>(other)
             || !TryComp<MindContainerComponent>(other, out var mind) || !mind.HasMind)
             return;
 

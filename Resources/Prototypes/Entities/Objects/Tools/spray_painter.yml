@@ -1,8 +1,9 @@
 - type: entity
   parent: BaseItem
-  id: SprayPainter
+  id: SprayPainterRecharging
   name: spray painter
-  description: A spray painter for painting airlocks and pipes.
+  suffix: Admeme
+  description: A spray painter for painting airlocks, pipes, and other items.
   components:
   - type: Sprite
     sprite: Objects/Tools/spray_painter.rsi
@@ -16,12 +17,11 @@
       enum.SprayPainterUiKey.Key:
         type: SprayPainterBoundUserInterface
   - type: SprayPainter
-    colorPalette:
+    colorPalette: # Atmos pipes preset colors
       red: '#FF1212FF'
       yellow: '#B3A234FF'
       brown: '#947507FF'
       green: '#3AB334FF'
-      cyan: '#03FCD3FF'
       blue: '#0335FCFF'
       white: '#FFFFFFFF'
       black: '#333333FF'
@@ -30,5 +30,67 @@
       distro: '#0055cc'
       air: '#03fcd3'
       mix: '#947507'
+      # gas atmos pipes
+      oxygen: '#2887E8FF'
+      nitrogen: '#CC3333FF'
+      plasma: '#ff00ffff'
+      tritium: '#13ff4bff'
+      frezon: '#a7ecffff'
+      nitrous oxide: '#FF7272FF'
+      ammonia: '#672196FF'
+      water vapor: '#C3C3C3FF'
+      carbon: '#545454FF'
   - type: StaticPrice
     price: 40
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 100
+
+- type: entity
+  parent: SprayPainterRecharging
+  id: SprayPainter
+  suffix: ""
+  components:
+  - type: LimitedCharges
+    maxCharges: 15
+    lastCharges: 15
+
+- type: entity
+  parent: SprayPainter
+  name: experimental spray painter
+  description: An experimental recharging spray painter that can infinitely replicate compressed paint.
+  id: SprayPainterBorg
+  suffix: Borg
+  components:
+  - type: AutoRecharge
+    rechargeDuration: 5
+
+- type: entity
+  parent: SprayPainter
+  id: SprayPainterEmpty
+  suffix: Empty
+  components:
+  - type: LimitedCharges
+    lastCharges: -1
+
+# Ammo
+
+- type: entity
+  parent: BaseItem
+  id: SprayPainterAmmo
+  name: compressed paint
+  description: A cartridge of highly compressed paint, commonly used in spray painters.
+  components:
+  - type: SprayPainterAmmo
+  - type: Sprite
+    sprite: Objects/Tools/spray_painter.rsi
+    state: ammo
+  - type: Item
+    sprite: Objects/Tools/spray_painter.rsi
+    heldPrefix: ammo
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 10
+      Plastic: 10
+  - type: StaticPrice
+    price: 30

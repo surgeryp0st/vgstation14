@@ -1,6 +1,8 @@
 using Content.Server.Body.Components;
 using Content.Shared._VG.Radiation;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Body.Systems;
+using Content.Shared.Body.Components;
 
 namespace Content.Server._VG.Radiation;
 
@@ -23,7 +25,7 @@ public sealed class VgRadiationTreatmentSystem : EntitySystem
     private void OnSymptomsAttempt(Entity<VgRadiationComponent> ent, ref VgRadiationSymptomsAttemptEvent args)
     {
         if (TryComp<BloodstreamComponent>(ent, out var bloodstream)
-            && _solutions.ResolveSolution(ent.Owner, bloodstream.ChemicalSolutionName, ref bloodstream.ChemicalSolution, out var chemicals)
+            && _solutions.ResolveSolution(ent.Owner, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals)
             && chemicals.GetTotalPrototypeQuantity(Arithrazine) > 0)
         {
             args.Blocked = true;

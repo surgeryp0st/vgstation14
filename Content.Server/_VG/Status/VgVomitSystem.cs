@@ -5,6 +5,9 @@ using Content.Shared._VG.Status;
 using Content.Shared.Damage;
 using Content.Shared.Mobs.Systems;
 using Robust.Shared.Timing;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Medical;
 
 namespace Content.Server._VG.Status;
 

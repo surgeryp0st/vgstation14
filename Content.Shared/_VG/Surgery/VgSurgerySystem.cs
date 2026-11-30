@@ -393,7 +393,7 @@ public sealed class VgSurgerySystem : EntitySystem
         // vg13: the tool has to still be right, and the surgeon still aiming where they started.
         var quality = ToolQuality(step, args);
         var squirm = ev.Squirming ? 1 : 0;
-        var clumsy = HasComp<ClumsyComponent>(ev.User) && random.Prob(50) ? 1 : 0;
+        var clumsy = HasComp<Content.Shared.Clumsy.Components.ClumsyGrabStatusEffectComponent>(ev.User) && random.Prob(50) ? 1 : 0;
         var success = !ev.Cancelled && !ev.Doomed && quality > 0 &&
                       random.Prob(quality / (squirm + clumsy + 1)) &&
                       _combat.GetZone(ev.User) == ev.Zone;

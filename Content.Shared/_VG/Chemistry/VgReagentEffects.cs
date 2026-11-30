@@ -5,6 +5,8 @@ using Content.Shared._VG.Radiation;
 using Content.Shared._VG.Status;
 using Content.Shared.Damage;
 using Robust.Shared.Prototypes;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Shared._VG.Chemistry;
 

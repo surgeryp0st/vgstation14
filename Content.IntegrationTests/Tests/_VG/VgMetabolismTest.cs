@@ -8,6 +8,10 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Robust.Shared.GameObjects;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Body.Systems;
+using Content.Shared.Body.Components;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -22,21 +26,21 @@ public sealed class VgMetabolismTest
 
     private static float Damage(IEntityManager entMan, EntityUid uid, string type)
     {
-        return entMan.GetComponent<DamageableComponent>(uid).Damage.DamageDict.GetValueOrDefault(type).Float();
+        return entMan.System<DamageableSystem>().GetAllDamage(uid).DamageDict.GetValueOrDefault(type).Float();
     }
 
     private static float Amount(IEntityManager entMan, EntityUid uid, string reagent)
     {
         var comp = entMan.GetComponent<BloodstreamComponent>(uid);
         entMan.System<SharedSolutionContainerSystem>()
-            .ResolveSolution(uid, comp.ChemicalSolutionName, ref comp.ChemicalSolution, out var solution);
+            .ResolveSolution(uid, comp.BloodSolutionName, ref comp.BloodSolution, out var solution);
         return solution!.GetTotalPrototypeQuantity(reagent).Float();
     }
 
     private static void Inject(IEntityManager entMan, EntityUid uid, string reagent, float amount)
     {
-        entMan.System<Content.Server.Body.Systems.BloodstreamSystem>()
-            .TryAddToChemicals(uid, new Content.Shared.Chemistry.Components.Solution(reagent, FixedPoint2.New(amount)));
+        entMan.System<Content.Shared.Body.Systems.BloodstreamSystem>()
+            .TryAddToBloodstream(uid, new Content.Shared.Chemistry.Components.Solution(reagent, FixedPoint2.New(amount)));
     }
 
     [Test]
@@ -108,7 +112,7 @@ public sealed class VgMetabolismTest
             Inject(entMan, human, "SpaceDrugs", 5);
             LifeTick(entMan, human);
 
-            Assert.That(entMan.HasComponent<Content.Shared.Drugs.SeeingRainbowsComponent>(human));
+            Assert.That(entMan.System<Content.Shared.StatusEffectNew.StatusEffectsSystem>().HasStatusEffect(human, "StatusEffectSeeingRainbow"));
         });
 
         await pair.CleanReturnAsync();
@@ -221,7 +225,7 @@ public sealed class VgMetabolismTest
             LifeTick(entMan, human);
             Assert.That(Damage(entMan, human, "Toxin"), Is.EqualTo(10).Within(0.01), "warm body shouldn't heal");
 
-            temperature.ForceChangeTemperature(human, 90);
+            temperature.VgSetTemperature(human, 90);
             LifeTick(entMan, human);
             Assert.That(Damage(entMan, human, "Toxin"), Is.EqualTo(8).Within(0.01), "below 95 K heals double");
         });

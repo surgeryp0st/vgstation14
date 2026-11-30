@@ -1,5 +1,7 @@
+using Content.Shared.Gibbing;
 using Content.Shared.Hands.Components;
 using Content.Shared.Humanoid;
+using Content.Shared.Inventory;
 using Content.Shared.Standing;
 using Robust.Shared.Map;
 
@@ -39,7 +41,7 @@ public abstract partial class SharedVgBodySystem
     private void InitializeStance()
     {
         SubscribeLocalEvent<VgBodyComponent, StandAttemptEvent>(OnStandAttempt);
-        SubscribeLocalEvent<VgBodyComponent, VgGibEvent>(OnGib);
+        SubscribeLocalEvent<VgBodyComponent, BeingGibbedEvent>(OnGib);
     }
 
     /// <summary>
@@ -58,7 +60,7 @@ public abstract partial class SharedVgBodySystem
     /// </summary>
     private void UpdateLimbVisuals(Entity<VgBodyComponent> ent, bool restore)
     {
-        if (!Net.IsServer || !TryComp<HumanoidAppearanceComponent>(ent, out var humanoid))
+        if (!Net.IsServer || !TryComp<HideableHumanoidLayersComponent>(ent, out var humanoid))
             return;
 
         // Shown first and hidden after, since an arm's layers include its hand.
@@ -66,8 +68,11 @@ public abstract partial class SharedVgBodySystem
         {
             foreach (var limb in ent.Comp.Limbs.Values)
             {
-                if (limb.IsExisting == visible && LimbLayer(limb.BodyPart) is { } layer)
-                    _humanoid.SetLayersVisibility(ent, LimbLayers(layer), visible, permanent: true, humanoid);
+                if (limb.IsExisting != visible || LimbLayer(limb.BodyPart) is not { } layer)
+                    continue;
+                // PREVENTEQUIP stands for "the limb is gone": no clothing hides layers through that slot.
+                foreach (var sub in LimbLayers(layer))
+                    _humanoid.SetLayerOcclusion((ent, humanoid), sub, !visible, SlotFlags.PREVENTEQUIP);
             }
         }
     }
@@ -126,9 +131,9 @@ public abstract partial class SharedVgBodySystem
                 continue;
 
             if (usable)
-                _hands.AddHand(ent, name, location, hands);
+                _hands.AddHand((ent, hands), name, location);
             else
-                _hands.RemoveHand(ent, name, hands);
+                _hands.RemoveHand((ent, hands), name);
         }
     }
 
@@ -175,7 +180,7 @@ public abstract partial class SharedVgBodySystem
     /// </summary>
     private void UpdateStance(Entity<VgBodyComponent> ent)
     {
-        if (!CanStand(ent.Comp) && !_standing.IsDown(ent))
+        if (!CanStand(ent.Comp) && !_standing.IsDown(ent.Owner))
             _standing.Down(ent);
     }
 
@@ -183,7 +188,7 @@ public abstract partial class SharedVgBodySystem
     ///     vg13 human default_gib(): every limb but the chest and groin comes off with a 100 - damage chance (the head
     ///     always), and the gibs fly. Server-side, since it spawns things and the body is deleted after.
     /// </summary>
-    private void OnGib(Entity<VgBodyComponent> ent, ref VgGibEvent args)
+    private void OnGib(Entity<VgBodyComponent> ent, ref BeingGibbedEvent args)
     {
         if (!Net.IsServer)
             return;
@@ -201,7 +206,7 @@ public abstract partial class SharedVgBodySystem
                 continue;
 
             if (DropLimb(ent, limb, true, message: false) is { } item)
-                args.Gibs.Add(item);
+                args.Giblets.Add(item);
         }
 
         var coords = Transform(ent).Coordinates;
@@ -215,7 +220,7 @@ public abstract partial class SharedVgBodySystem
             {
                 var gib = Spawn(proto, coords);
                 SpawnedGib(gib, color);
-                args.Gibs.Add(gib);
+                args.Giblets.Add(gib);
                 if (directions.Length > 0)
                     StreakGib(gib, directions[PredictedRandom.Next(directions.Length)]);
             }

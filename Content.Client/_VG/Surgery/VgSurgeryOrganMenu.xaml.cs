@@ -25,7 +25,7 @@ public sealed partial class VgSurgeryOrganMenu : RadialMenu
         Main.RemoveAllChildren();
         foreach (var organ in organs)
         {
-            var button = new RadialMenuTextureButton
+            var button = new RadialMenuButton
             {
                 StyleClasses = { "RadialMenuButton" },
                 SetSize = new Vector2(64, 64),

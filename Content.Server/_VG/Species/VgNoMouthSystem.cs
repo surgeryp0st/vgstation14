@@ -7,6 +7,8 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Nutrition;
 using Content.Shared.Standing;
+using Content.Shared.Body.Systems;
+using Content.Shared.Nutrition.Components;
 
 namespace Content.Server._VG.Species;
 
@@ -33,7 +35,7 @@ public sealed class VgNoMouthSystem : EntitySystem
         if (_species.Get(ent) is not { NoMouth: true })
             return;
 
-        args.Cancel();
+        args.Cancelled = true;
         _popup.Self(ent, Loc.GetString("vg-no-mouth"), null);
     }
 
@@ -56,7 +58,7 @@ public sealed class VgNoMouthSystem : EntitySystem
         var fraction = lying ? 1f : 0.1f;
         var absorbed = false;
 
-        foreach (var food in _lookup.GetEntitiesInRange<FoodComponent>(Transform(ent).Coordinates, 0.5f))
+        foreach (var food in _lookup.GetEntitiesInRange<EdibleComponent>(Transform(ent).Coordinates, 0.5f))
         {
             if (!_solutions.TryGetSolution(food.Owner, food.Comp.Solution, out var soln, out var solution))
                 continue;
@@ -81,7 +83,7 @@ public sealed class VgNoMouthSystem : EntitySystem
             }
 
             absorbed = true;
-            _bloodstream.TryAddToChemicals(ent, _solutions.SplitSolution(soln.Value, take));
+            _bloodstream.TryAddToBloodstream(ent, _solutions.SplitSolution(soln.Value, take));
             if (solution.Volume <= 0)
                 QueueDel(food);
         }

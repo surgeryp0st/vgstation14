@@ -1,6 +1,7 @@
 #nullable enable
 using Content.Server.Power.Components;
 using Robust.Shared.GameObjects;
+using Content.Shared.Power.Components;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -26,7 +27,7 @@ public sealed class VgCellTest
             var cell = server.EntMan.SpawnEntity(proto, map.GridCoords);
             var battery = server.EntMan.GetComponent<BatteryComponent>(cell);
             Assert.That(battery.MaxCharge, Is.EqualTo(units * 0.72f).Within(0.5f));
-            Assert.That(battery.CurrentCharge, Is.EqualTo(battery.MaxCharge).Within(0.01f));
+            Assert.That(server.EntMan.System<Content.Shared.Power.EntitySystems.SharedBatterySystem>().GetCharge((cell, battery)), Is.EqualTo(battery.MaxCharge).Within(0.01f));
         });
 
         await pair.CleanReturnAsync();

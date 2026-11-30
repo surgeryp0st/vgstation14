@@ -29,6 +29,8 @@ using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Shared._VG.Combat;
 
@@ -124,7 +126,7 @@ public sealed class VgCombatSystem : EntitySystem
         if (!TryComp<CombatModeComponent>(ent, out var combat))
             return;
 
-        _actions.RemoveAction(ent, combat.CombatToggleActionEntity);
+        _actions.RemoveAction(ent.Owner, combat.CombatToggleActionEntity);
         _combatMode.SetInCombatMode(ent, false, combat);
     }
 

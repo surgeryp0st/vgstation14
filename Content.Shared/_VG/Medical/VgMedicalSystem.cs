@@ -13,6 +13,8 @@ using Content.Shared.Popups;
 using Content.Shared.Stacks;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Shared._VG.Medical;
 
@@ -137,7 +139,7 @@ public sealed class VgMedicalSystem : EntitySystem
         if (ent.Comp.HealBrute > 0)
             _body.HealLimb(body, limb, RollHeal(ent, user, ent.Comp.HealBrute), 0);
 
-        _stack.Use(ent, 1);
+        _stack.TryUse(ent.Owner, 1);
     }
 
     /// <summary>
@@ -166,7 +168,7 @@ public sealed class VgMedicalSystem : EntitySystem
         if (ent.Comp.HealBurn > 0)
             _body.HealLimb(body, limb, 0, RollHeal(ent, user, ent.Comp.HealBurn));
 
-        _stack.Use(ent, 1);
+        _stack.TryUse(ent.Owner, 1);
     }
 
     /// <summary>
@@ -227,7 +229,7 @@ public sealed class VgMedicalSystem : EntitySystem
         }
 
         _body.Splint((target, body), limb);
-        _stack.Use(ent, 1);
+        _stack.TryUse(ent.Owner, 1);
     }
 
     /// <summary>
@@ -248,7 +250,7 @@ public sealed class VgMedicalSystem : EntitySystem
             ("user", Identity.Entity(user, EntityManager)),
             ("target", Identity.Entity(target, EntityManager)),
             ("item", ent.Owner)));
-        _stack.Use(ent, 1);
+        _stack.TryUse(ent.Owner, 1);
     }
 
     private float RollHeal(Entity<VgMedicalComponent> ent, EntityUid user, float amount)

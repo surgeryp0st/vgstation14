@@ -15,6 +15,8 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Server._VG.Fire;
 
@@ -340,7 +342,7 @@ public sealed class VgFireSystem : EntitySystem
         if (!TryComp<SolutionContainerManagerComponent>(uid, out var manager) || HasComp<MobStateComponent>(uid))
             return false;
 
-        foreach (var (_, solution) in _solutions.EnumerateSolutions((uid, manager)))
+        foreach (var (_, solution) in _solutions.EnumerateSolutions((uid, (Content.Shared.Chemistry.Components.SolutionManager.SolutionManagerComponent?) null)))
         {
             foreach (var reagent in solution.Comp.Solution.Contents)
             {
@@ -368,7 +370,7 @@ public sealed class VgFireSystem : EntitySystem
         var hasFuel = false;
         var any = false;
 
-        foreach (var (_, solution) in _solutions.EnumerateSolutions((uid, manager)).ToArray())
+        foreach (var (_, solution) in _solutions.EnumerateSolutions((uid, (Content.Shared.Chemistry.Components.SolutionManager.SolutionManagerComponent?) null)).ToArray())
         {
             if (solution.Comp.Solution.Volume <= 0)
                 continue;
@@ -457,15 +459,18 @@ public sealed class VgFireSystem : EntitySystem
     /// </summary>
     private void OnTileChanged(ref TileChangedEvent args)
     {
-        if (args.OldTile.TypeId == args.NewTile.Tile.TypeId)
-            return;
-
-        _tileEntities.Clear();
-        _lookup.GetLocalEntitiesIntersecting(args.Entity, args.NewTile.GridIndices, _tileEntities, 0f);
-        foreach (var uid in _tileEntities)
+        foreach (var change in args.Changes)
         {
-            if (HasComp<VgFloorFuelComponent>(uid))
-                QueueDel(uid);
+            if (change.OldTile.TypeId == change.NewTile.TypeId)
+                continue;
+
+            _tileEntities.Clear();
+            _lookup.GetLocalEntitiesIntersecting(args.Entity, change.GridIndices, _tileEntities, 0f);
+            foreach (var uid in _tileEntities)
+            {
+                if (HasComp<VgFloorFuelComponent>(uid))
+                    QueueDel(uid);
+            }
         }
     }
 

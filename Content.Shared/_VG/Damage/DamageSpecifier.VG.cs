@@ -84,6 +84,6 @@ public partial class DamageModifierSet : ISerializationHooks
     void ISerializationHooks.AfterDeserialization()
     {
         VgDamageTranslation.TranslateModifiersInPlace(Coefficients);
-        VgDamageTranslation.TranslateModifiersInPlace(FlatReduction);
+        VgDamageTranslation.TranslateModifiersInPlace(FlatReductions);
     }
 }

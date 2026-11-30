@@ -37,14 +37,13 @@ public sealed class VgNutritionSystem : EntitySystem
     private void OnStartup(Entity<VgNutritionComponent> ent, ref ComponentStartup args)
     {
         // vg13 has no thirst, and nutrition replaces hunger.
-        RemComp<HungerComponent>(ent);
-        RemComp<ThirstComponent>(ent);
-        UpdateAlert(ent);
+        RemComp<Content.Shared.Nutrition.Components.SatiationComponent>(ent); // hunger and thirst
+                UpdateAlert(ent);
     }
 
     private void OnShutdown(Entity<VgNutritionComponent> ent, ref ComponentShutdown args)
     {
-        _alerts.ClearAlertCategory(ent, HungerCategory);
+        _alerts.ClearAlertCategory(ent.Owner, HungerCategory);
     }
 
     private void OnHandleState(Entity<VgNutritionComponent> ent, ref AfterAutoHandleStateEvent args)
@@ -132,11 +131,11 @@ public sealed class VgNutritionSystem : EntitySystem
         // vg13 handle_regular_hud_updates(): 250 to 450 shows nothing, 150 to 250 hungry, below that starving.
         var nutrition = ent.Comp.Nutrition;
         if (nutrition >= 150 && nutrition < 250)
-            _alerts.ShowAlert(ent, HungryAlert);
+            _alerts.ShowAlert(ent.Owner, HungryAlert);
         else if (nutrition < 150)
-            _alerts.ShowAlert(ent, StarvingAlert);
+            _alerts.ShowAlert(ent.Owner, StarvingAlert);
         else
-            _alerts.ClearAlertCategory(ent, HungerCategory);
+            _alerts.ClearAlertCategory(ent.Owner, HungerCategory);
     }
 
     private void OnExamined(Entity<VgNutritionComponent> ent, ref ExaminedEvent args)

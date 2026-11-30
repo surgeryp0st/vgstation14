@@ -8,6 +8,11 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Body.Systems;
+using Content.Shared.Body.Components;
+using Content.Shared.Temperature.Components;
 
 namespace Content.Server._VG.Body;
 
@@ -41,17 +46,17 @@ public sealed partial class VgBodySystem
         if (!ent.Comp.HasBlood || !TryComp<BloodstreamComponent>(ent, out var bloodstream) || _mobState.IsDead(ent))
             return;
 
-        if (TryComp<TemperatureComponent>(ent, out var temperature) && temperature.CurrentTemperature < MinPumpTemperature)
+        if (TryComp<TemperatureComponent>(ent, out var temperature) && temperature.Temperature < MinPumpTemperature)
             return;
 
-        FixedPoint2 maxVolume = bloodstream.BloodMaxVolume;
+        FixedPoint2 maxVolume = (bloodstream.BloodReferenceSolution.Volume * bloodstream.MaxVolumeModifier);
         var scale = maxVolume.Float() / VgBloodVolumeMax;
-        var blood = _bloodstream.GetBloodLevelPercentage(ent, bloodstream) * VgBloodVolumeMax;
+        var blood = _bloodstream.GetBloodLevel((ent, bloodstream)) * VgBloodVolumeMax;
 
         // Very slow regeneration.
         // TODO VG: nutriment and iron speed it up, once vg13 chemistry is in.
         if (blood > 0 && blood < VgBloodVolumeMax)
-            _bloodstream.TryModifyBloodLevel(ent, FixedPoint2.New(0.1f * scale), bloodstream);
+            _bloodstream.TryModifyBloodLevel((ent, bloodstream), FixedPoint2.New(0.1f * scale));
 
         // A damaged heart doesn't pump the blood properly, so it may as well not be there.
         if (ent.Comp.Organs.Count > 0)
@@ -131,7 +136,7 @@ public sealed partial class VgBodySystem
     private float GetDamageOf(EntityUid uid, string type)
     {
         return TryComp<DamageableComponent>(uid, out var damageable) &&
-               damageable.Damage.DamageDict.TryGetValue(type, out var value)
+               _damageable.GetAllDamage((uid, damageable)).DamageDict.TryGetValue(type, out var value)
             ? value.Float()
             : 0;
     }

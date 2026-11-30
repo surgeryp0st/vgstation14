@@ -9,6 +9,7 @@ using Content.Shared.Hands.Components;
 using Content.Shared.Standing;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
+using Content.Shared.Actions.Components;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -154,7 +155,7 @@ public sealed class VgIntentTest : InteractionTest
 
         var standing = SEntMan.System<StandingStateSystem>();
         var hands = SEntMan.GetComponent<HandsComponent>(target);
-        bool Done() => standing.IsDown(target) || hands.Hands.Values.All(h => h.IsEmpty);
+        bool Done() => standing.IsDown(target) || !HandSys.EnumerateHeld((target, hands)).Any();
 
         // 40% miss each time, otherwise a push or a disarm.
         for (var i = 0; i < 15 && !Done(); i++)

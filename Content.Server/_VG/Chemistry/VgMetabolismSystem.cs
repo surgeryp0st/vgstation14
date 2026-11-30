@@ -17,6 +17,11 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Body.Systems;
+using Content.Shared.Body.Components;
+using Content.Shared.Temperature.Components;
 
 namespace Content.Server._VG.Chemistry;
 
@@ -86,21 +91,21 @@ public sealed class VgMetabolismSystem : EntitySystem
 
     private void OnGetTemperature(Entity<TemperatureComponent> ent, ref VgGetBodyTemperatureEvent args)
     {
-        args.Temperature = ent.Comp.CurrentTemperature;
+        args.Temperature = ent.Comp.Temperature;
     }
 
     private void OnMoveTemperature(Entity<TemperatureComponent> ent, ref VgMoveBodyTemperatureEvent args)
     {
-        var current = ent.Comp.CurrentTemperature;
+        var current = ent.Comp.Temperature;
         var target = args.Target;
         var next = current > target ? Math.Max(target, current - args.Rate) : Math.Min(target, current + args.Rate);
-        _temperature.ForceChangeTemperature(ent, next, ent.Comp);
+        _temperature.VgSetTemperature(ent.AsNullable(), next);
     }
 
     private void OnLifeTick(Entity<VgMetabolismComponent> ent, ref VgLifeTickEvent args)
     {
         if (!TryComp<BloodstreamComponent>(ent, out var bloodstream) ||
-            !_solutions.ResolveSolution(ent.Owner, bloodstream.ChemicalSolutionName, ref bloodstream.ChemicalSolution, out var chemicals))
+            !_solutions.ResolveSolution(ent.Owner, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals))
         {
             return;
         }
@@ -112,7 +117,7 @@ public sealed class VgMetabolismSystem : EntitySystem
         var painResistance = 0f;
 
         _present.Clear();
-        var contents = chemicals.Contents.Select(q => q.Reagent.Prototype).ToArray();
+        var contents = chemicals.Contents.Select(q => q.Reagent.Prototype.Id).ToArray();
         foreach (var quantity in chemicals.Contents.ToArray())
         {
             var id = quantity.Reagent.Prototype;
@@ -133,9 +138,9 @@ public sealed class VgMetabolismSystem : EntitySystem
                 // vg13 runs on_mob_life() before metabolize() counts the tick, so effects see 0 on the first one.
                 var vgTick = tick - 1;
                 var args2 = new VgReagentArgs(EntityManager, ent, id, volume, vgTick, (reagent, amount) =>
-                    _solutions.RemoveReagent(bloodstream.ChemicalSolution!.Value, reagent, FixedPoint2.New(amount)), contents,
+                    _solutions.RemoveReagent(bloodstream.BloodSolution!.Value, reagent, FixedPoint2.New(amount)), contents,
                     reagent => chemicals.GetTotalPrototypeQuantity(reagent).Float(),
-                    (reagent, amount) => _solutions.TryAddReagent(bloodstream.ChemicalSolution!.Value, reagent, FixedPoint2.New(amount), out _));
+                    (reagent, amount) => _solutions.TryAddReagent(bloodstream.BloodSolution!.Value, reagent, FixedPoint2.New(amount), out _));
 
                 foreach (var effect in vg.Effects)
                 {
@@ -160,7 +165,7 @@ public sealed class VgMetabolismSystem : EntitySystem
             }
 
             // vg13 liver efficiency and reagent_efficiencies are 1 for every liver.
-            LiverMetabolize(ent, bloodstream.ChemicalSolution!.Value, chemicals, id, metabolism);
+            LiverMetabolize(ent, bloodstream.BloodSolution!.Value, chemicals, id, metabolism);
         }
 
         if (args.LifeTick % LiverAccuracy == 0)
@@ -216,7 +221,7 @@ public sealed class VgMetabolismSystem : EntitySystem
 
         var body = (ent.Owner, bodyComp);
         var antiToxins = AntiToxins.Any(r => chemicals.ContainsPrototype(r));
-        var toxin = CompOrNull<DamageableComponent>(ent)?.Damage.DamageDict.GetValueOrDefault(VgDamageTranslation.Toxin).Float() ?? 0;
+        var toxin = _damageable.GetAllDamage(ent.Owner).DamageDict.GetValueOrDefault(VgDamageTranslation.Toxin).Float();
 
         if (toxin >= 60 && !antiToxins)
         {
@@ -247,6 +252,6 @@ public sealed class VgMetabolismSystem : EntitySystem
         }
 
         if (tox > 0)
-            _damageable.TryChangeDamage(ent, new DamageSpecifier(_proto.Index<DamageTypePrototype>(VgDamageTranslation.Toxin), tox), true);
+            _damageable.TryChangeDamage(ent.Owner, new DamageSpecifier(_proto.Index<DamageTypePrototype>(VgDamageTranslation.Toxin), tox), true);
     }
 }

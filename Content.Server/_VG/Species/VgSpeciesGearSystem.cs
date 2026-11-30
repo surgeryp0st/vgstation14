@@ -5,6 +5,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Roles;
 using Content.Shared.Station;
 using Robust.Shared.Prototypes;
+using Content.Shared.Body.Components;
 
 namespace Content.Server._VG.Species;
 
@@ -17,7 +18,18 @@ public sealed class VgSpeciesGearSystem : EntitySystem
     [Dependency] private readonly InternalsSystem _internals = default!;
     [Dependency] private readonly InventorySystem _inventory = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedStationSpawningSystem _spawning = default!;
+    [Dependency] private readonly Content.Shared.Station.Systems.StationSpawningSystem _spawning = default!;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<VgSpeciesComponent, VgSpeciesGearEvent>(OnSpawnGear);
+    }
+
+    private void OnSpawnGear(Entity<VgSpeciesComponent> ent, ref VgSpeciesGearEvent args)
+    {
+        Equip(ent, args.Job);
+    }
 
     public void Equip(EntityUid ent, ProtoId<JobPrototype>? job)
     {
@@ -56,6 +68,6 @@ public sealed class VgSpeciesGearSystem : EntitySystem
         _spawning.EquipStartingGear(ent, found.Gear, raiseEvent: false);
 
         if (TryComp<InternalsComponent>(ent, out var internals) && !_internals.AreInternalsWorking(internals))
-            _internals.ToggleInternals(ent, ent, force: false, internals);
+            _internals.VgEnableInternals(ent, internals);
     }
 }

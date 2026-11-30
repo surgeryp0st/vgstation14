@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+using System.Numerics;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
-using Robust.Client.ResourceManagement;
 using Robust.Shared.ContentPack;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Timing;
@@ -21,18 +21,20 @@ public sealed class EntityPainter
     private readonly Image _errorImage;
 
     private readonly IEntityManager _sEntityManager;
+    private readonly SpriteSystem _sprite;
 
     public EntityPainter(ClientIntegrationInstance client, ServerIntegrationInstance server)
     {
         _resManager = client.ResolveDependency<IResourceManager>();
 
         _sEntityManager = server.ResolveDependency<IEntityManager>();
+        _sprite = client.ResolveDependency<IEntityManager>().System<SpriteSystem>();
 
         _images = new Dictionary<(string path, string state), Image>();
         _errorImage = Image.Load<Rgba32>(_resManager.ContentFileRead("/Textures/error.rsi/error.png"));
     }
 
-    public void Run(Image canvas, List<EntityData> entities)
+    public void Run(Image canvas, List<EntityData> entities, Vector2 customOffset = default)
     {
         var stopwatch = new Stopwatch();
         stopwatch.Start();
@@ -43,13 +45,13 @@ public sealed class EntityPainter
 
         foreach (var entity in entities)
         {
-            Run(canvas, entity, xformSystem);
+            Run(canvas, entity, xformSystem, customOffset);
         }
 
-        Console.WriteLine($"{nameof(EntityPainter)} painted {entities.Count} entities in {(int) stopwatch.Elapsed.TotalMilliseconds} ms");
+        Console.WriteLine($"{nameof(EntityPainter)} painted {entities.Count} entities in {(int)stopwatch.Elapsed.TotalMilliseconds} ms");
     }
 
-    public void Run(Image canvas, EntityData entity, SharedTransformSystem xformSystem)
+    public void Run(Image canvas, EntityData entity, SharedTransformSystem xformSystem, Vector2 customOffset = default)
     {
         if (!entity.Sprite.Visible || entity.Sprite.ContainerOccluded)
         {
@@ -70,7 +72,7 @@ public sealed class EntityPainter
             }
 
             var rsi = layer.ActualRsi;
-            Image image;
+            Image? image;
 
             if (rsi == null || !rsi.TryGetState(layer.RsiState, out var state))
             {
@@ -78,38 +80,21 @@ public sealed class EntityPainter
             }
             else
             {
-                var key = (rsi.Path!.ToString(), state.StateId.Name!);
+                var key = (rsi.Path.ToString(), state.StateId.Name!);
 
-                if (!_images.TryGetValue(key, out image!))
+                if (!_images.TryGetValue(key, out image))
                 {
-                    var stream = _resManager.ContentFileRead($"{rsi.Path}/{state.StateId}.png");
+                    using var stream = _resManager.ContentFileRead($"{rsi.Path}/{state.StateId}.png");
                     image = Image.Load<Rgba32>(stream);
 
                     _images[key] = image;
                 }
             }
 
-            image = image.CloneAs<Rgba32>();
-
-            static (int, int, int, int) GetRsiFrame(RSI? rsi, Image image, EntityData entity, ISpriteLayer layer, int direction)
-            {
-                if (rsi is null)
-                    return (0, 0, EyeManager.PixelsPerMeter, EyeManager.PixelsPerMeter);
-
-                var statesX = image.Width / rsi.Size.X;
-                var statesY = image.Height / rsi.Size.Y;
-                var stateCount = statesX * statesY;
-                var frames = stateCount / entity.Sprite.GetLayerDirectionCount(layer);
-                var target = direction * frames;
-                var targetY = target / statesX;
-                var targetX = target % statesY;
-                return (targetX * rsi.Size.X, targetY * rsi.Size.Y, rsi.Size.X, rsi.Size.Y);
-            }
-
-            var dir = entity.Sprite.GetLayerDirectionCount(layer) switch
+            var dir = _sprite.LayerGetDirectionCount((SpriteComponent.Layer)layer) switch
             {
                 0 => 0,
-                _ => (int) layer.EffectiveDirection(worldRotation)
+                _ => (int)layer.EffectiveDirection(worldRotation)
             };
 
             var (x, y, width, height) = GetRsiFrame(rsi, image, entity, layer, dir);
@@ -121,31 +106,58 @@ public sealed class EntityPainter
                 return;
             }
 
-            image.Mutate(o => o.Crop(rect));
+            using var frame = image.Clone(o => o.Crop(rect));
 
             var spriteRotation = 0f;
-            if (!entity.Sprite.NoRotation && !entity.Sprite.SnapCardinals && entity.Sprite.GetLayerDirectionCount(layer) == 1)
+            if (!entity.Sprite.NoRotation && !entity.Sprite.SnapCardinals && _sprite.LayerGetDirectionCount((SpriteComponent.Layer)layer) == 1)
             {
-                spriteRotation = (float) worldRotation.Degrees;
+                spriteRotation = (float)worldRotation.Degrees;
             }
 
             var colorMix = entity.Sprite.Color * layer.Color;
             var imageColor = Color.FromRgba(colorMix.RByte, colorMix.GByte, colorMix.BByte, colorMix.AByte);
-            var coloredImage = new Image<Rgba32>(image.Width, image.Height);
+            using var coloredImage = new Image<Rgba32>(frame.Width, frame.Height);
             coloredImage.Mutate(o => o.BackgroundColor(imageColor));
 
             var (imgX, imgY) = rsi?.Size ?? (EyeManager.PixelsPerMeter, EyeManager.PixelsPerMeter);
-            var offsetX = (int) (entity.Sprite.Offset.X * EyeManager.PixelsPerMeter);
-            var offsetY = (int) (entity.Sprite.Offset.Y * EyeManager.PixelsPerMeter);
-            image.Mutate(o => o
+
+            var spriteOffset = entity.Sprite.Offset + ((SpriteComponent.Layer)layer).Offset;
+
+            if (!entity.Sprite.NoRotation)
+            {
+                spriteOffset = worldRotation.RotateVec(spriteOffset);
+            }
+
+            spriteOffset += customOffset;
+
+            var offsetX = (int)MathF.Round(spriteOffset.X * EyeManager.PixelsPerMeter);
+            var offsetY = (int)MathF.Round(spriteOffset.Y * EyeManager.PixelsPerMeter);
+
+            frame.Mutate(o => o
                 .DrawImage(coloredImage, PixelColorBlendingMode.Multiply, PixelAlphaCompositionMode.SrcAtop, 1)
                 .Resize(imgX, imgY)
                 .Flip(FlipMode.Vertical)
                 .Rotate(spriteRotation));
 
-            var pointX = (int) entity.X + offsetX - imgX / 2;
-            var pointY = (int) entity.Y + offsetY - imgY / 2;
-            canvas.Mutate(o => o.DrawImage(image, new Point(pointX, pointY), 1));
+            var pointX = (int)entity.X + offsetX - frame.Width / 2;
+            var pointY = (int)entity.Y + offsetY - frame.Height / 2;
+
+            canvas.Mutate(o => o.DrawImage(frame, new Point(pointX, pointY), 1));
         }
+    }
+
+    private (int, int, int, int) GetRsiFrame(RSI? rsi, Image image, EntityData entity, ISpriteLayer layer, int direction)
+    {
+        if (rsi is null)
+            return (0, 0, EyeManager.PixelsPerMeter, EyeManager.PixelsPerMeter);
+
+        var statesX = image.Width / rsi.Size.X;
+        var statesY = image.Height / rsi.Size.Y;
+        var stateCount = statesX * statesY;
+        var frames = stateCount / _sprite.LayerGetDirectionCount((SpriteComponent.Layer)layer);
+        var target = direction * frames;
+        var targetY = target / statesX;
+        var targetX = target % statesX;
+        return (targetX * rsi.Size.X, targetY * rsi.Size.Y, rsi.Size.X, rsi.Size.Y);
     }
 }

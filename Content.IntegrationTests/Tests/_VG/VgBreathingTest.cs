@@ -5,6 +5,8 @@ using Content.Shared._VG.Life;
 using Content.Shared._VG.Status;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -14,7 +16,7 @@ public sealed class VgBreathingTest : InteractionTest
 {
     protected override string PlayerPrototype => "MobHuman";
 
-    private float Oxygen => SEntMan.GetComponent<DamageableComponent>(SPlayer).Damage.DamageDict.GetValueOrDefault("Oxygen").Float();
+    private float Oxygen => SEntMan.System<DamageableSystem>().GetAllDamage(SPlayer).DamageDict.GetValueOrDefault("Oxygen").Float();
 
     private async Task LifeTick()
     {

@@ -1,3 +1,5 @@
+using Content.Shared.Damage.Prototypes;
+using Robust.Shared.Prototypes;
 using System.Runtime.CompilerServices;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
@@ -58,7 +60,7 @@ public static class VgDamageTranslation
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool NeedsTranslation(Dictionary<string, FixedPoint2> dict)
+    public static bool NeedsTranslation(Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2> dict)
     {
         foreach (var type in dict.Keys)
         {
@@ -79,10 +81,10 @@ public static class VgDamageTranslation
         if (!NeedsTranslation(dict))
             return;
 
-        var translated = new Dictionary<string, FixedPoint2>(dict.Count);
+        var translated = new Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2>(dict.Count);
         foreach (var (type, value) in dict)
         {
-            var target = type;
+            ProtoId<DamageTypePrototype> target = type;
             if (Map.TryGetValue(type, out var vg))
             {
                 target = vg.Type;
@@ -121,7 +123,7 @@ public static class VgDamageTranslation
     ///     Where several upstream types map to one vg type, an explicit vg entry wins, then the primary upstream type,
     ///     then whichever upstream type comes first.
     /// </summary>
-    public static void TranslateModifiersInPlace(Dictionary<string, float> modifiers)
+    public static void TranslateModifiersInPlace(Dictionary<ProtoId<DamageTypePrototype>, float> modifiers)
     {
         var any = false;
         foreach (var type in modifiers.Keys)
@@ -136,7 +138,7 @@ public static class VgDamageTranslation
         if (!any)
             return;
 
-        var translated = new Dictionary<string, float>(modifiers.Count);
+        var translated = new Dictionary<ProtoId<DamageTypePrototype>, float>(modifiers.Count);
         foreach (var (type, value) in modifiers)
         {
             if (!Map.ContainsKey(type))

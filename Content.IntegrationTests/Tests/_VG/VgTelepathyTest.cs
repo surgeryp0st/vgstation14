@@ -5,6 +5,7 @@ using Content.Shared.Examine;
 using Content.Shared.Mind;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Utility;
+using Content.Shared.Speech;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -38,7 +39,7 @@ public sealed class VgTelepathyTest
 
             var telepathy = entMan.GetComponent<VgTelepathyComponent>(grey);
             Assert.That(telepathy.ActionEntity, Is.Not.Null, "gets the action");
-            Assert.That(entMan.HasComponent<Content.Server.Speech.Components.ActiveListenerComponent>(grey));
+            Assert.That(entMan.HasComponent<Content.Shared.Speech.Components.ActiveListenerComponent>(grey));
 
             entMan.EventBus.RaiseLocalEvent(grey, new ListenEvent("hello", speaker));
             entMan.EventBus.RaiseLocalEvent(grey, new ListenEvent("hello", mindless));

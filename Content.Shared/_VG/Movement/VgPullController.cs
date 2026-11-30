@@ -43,16 +43,13 @@ public sealed class VgPullController : VirtualController
         UpdatesAfter.Add(typeof(TileFrictionController));
     }
 
-    public override void UpdateBeforeMapSolve(bool prediction, Robust.Shared.Physics.Dynamics.PhysicsMapComponent mapComponent, float frameTime)
+    public override void UpdateBeforeSolve(bool prediction, float frameTime)
     {
-        base.UpdateBeforeMapSolve(prediction, mapComponent, frameTime);
+        base.UpdateBeforeSolve(prediction, frameTime);
 
         var query = EntityQueryEnumerator<VgMovementComponent, PullerComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var movement, out var puller, out var xform))
         {
-            if (xform.MapUid != mapComponent.Owner)
-                continue;
-
             if (puller.Pulling is not { } pulled)
             {
                 movement.PullTrail.Clear();

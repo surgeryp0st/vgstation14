@@ -2,6 +2,7 @@ using Content.Server.Ghost.Components;
 using Content.Shared._VG.Body;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Mind.Components;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Server._VG.Body;
 

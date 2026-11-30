@@ -103,10 +103,10 @@ public abstract partial class SharedVgBodySystem
         if (limb.Grasp is not { } location || !limb.IsOrganic || !limb.IsBroken)
             return;
 
-        if (!TryGetHand(ent, location, out var hand) || hand.IsEmpty)
+        if (!TryGetHand(ent, location, out var hand) || _hands.HandIsEmpty(ent.Owner, hand))
             return;
 
-        if (!_hands.TryDrop(ent, hand, checkActionBlocker: false))
+        if (!_hands.TryDrop(ent.Owner, hand, checkActionBlocker: false))
             return;
 
         var message = Loc.GetString("vg-limb-drop-broken", ("target", ent.Owner), ("limb", Loc.GetString(limb.Name)));
@@ -161,7 +161,7 @@ public abstract partial class SharedVgBodySystem
         limb.Stage = 0;
 
         if (limb.Grasp is { } location && TryGetHand(ent, location, out var hand))
-            _hands.TryDrop(ent, hand, checkActionBlocker: false);
+            _hands.TryDrop(ent.Owner, hand, checkActionBlocker: false);
 
         if ((limb.BodyPart & VgBodyParts.Legs) != 0)
         {
@@ -313,18 +313,18 @@ public abstract partial class SharedVgBodySystem
     }
 
 
-    private bool TryGetHand(EntityUid uid, HandLocation location, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out Hand? hand)
+    private bool TryGetHand(EntityUid uid, HandLocation location, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out string? hand)
     {
         hand = null;
         if (!TryComp<HandsComponent>(uid, out var hands))
             return false;
 
-        foreach (var candidate in hands.Hands.Values)
+        foreach (var (id, candidate) in hands.Hands)
         {
             if (candidate.Location != location)
                 continue;
 
-            hand = candidate;
+            hand = id;
             return true;
         }
 

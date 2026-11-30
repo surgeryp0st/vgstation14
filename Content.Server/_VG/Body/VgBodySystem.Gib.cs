@@ -8,6 +8,8 @@ using Content.Shared.Mind.Components;
 using Content.Shared.Physics;
 using Content.Shared.Sprite;
 using Robust.Shared.Prototypes;
+using Content.Shared.Body.Systems;
+using Content.Shared.Body.Components;
 
 namespace Content.Server._VG.Body;
 
@@ -26,7 +28,7 @@ public sealed partial class VgBodySystem
     protected override Color BloodColor(EntityUid uid)
     {
         if (TryComp<BloodstreamComponent>(uid, out var bloodstream) &&
-            Prototypes.TryIndex<ReagentPrototype>(bloodstream.BloodReagent, out var blood))
+            Prototypes.TryIndex<ReagentPrototype>(bloodstream.BloodReferenceSolution.Contents[0].Reagent.Prototype, out var blood))
         {
             return blood.SubstanceColor;
         }
@@ -47,7 +49,7 @@ public sealed partial class VgBodySystem
     {
         var xform = Transform(gib);
         var target = xform.Coordinates.Offset(direction.ToVec());
-        if (!target.TryGetTileRef(out var tile, EntityManager) || _turf.IsTileBlocked(tile.Value, CollisionGroup.Impassable))
+        if (!_turf.TryGetTileRef(target, out var tile) || _turf.IsTileBlocked(tile.Value, CollisionGroup.Impassable))
             return;
 
         _transform.SetCoordinates(gib, xform, target);

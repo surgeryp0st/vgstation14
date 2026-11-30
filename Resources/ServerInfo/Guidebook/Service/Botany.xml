@@ -5,15 +5,26 @@ As a botanist, it is your job to grow enough food to stop the chef from seeking 
 ## Starting your shift
 First identify the machines around you that you will be using. Coordinate with the Chef to see if they want anything specific to be grown, otherwise grow wheat and bananas and whatever else you feel like growing. You may also grow plants for Chemistry (Medbay), the Bartender, or to sell by Cargo.
 
+# Plants
+<Box>
+<GuideEntityEmbed Entity="WheatSeeds"/>
+<GuideEntityEmbed Entity="VendingMachineSeeds"/>
+<GuideEntityEmbed Entity="CrateHydroponicsSeedsExotic"/>
+</Box>
+Basic plant seeds can be acquired from the department's vending machine, but if you want to grow more exotic seeds you may have to ask for help from the Cargo department.
+Some plants can only be acquired through mutating existing plants!
+
+See [textlink="the list of plants" link="Plants"].
+
 
 # Tools
 There are many tools that can be used to keep your crops healthy and growing. The Hydroponics Tray is where you will spend most of your time as a botanist.
 
 ## Hydroponics Tray
 <Box>
-<GuideEntityEmbed Entity="hydroponicsTray"/>
+<GuideEntityEmbed Entity="HydroponicsTray"/>
 </Box>
-It's a hydroponics tray, it grows plants with water. First fill the tray with water, then add seeds. 
+It's a hydroponics tray, it grows plants with water. First fill the tray with water, then add seeds.
 Hydroponics tray lights indicate different things depending on color and position:
 - [color=red]Red Light, Left[/color]: Dead plant that needs re-planting. Use a spade to remove the plant.
 - [color=orange]Flashing Orange Light, Center[/color]: The environment is sub-optimal. Check what is affecting the plant by Shift Clicking on it. It is likely weeds but it could be undesirable pressure or lack of oxygen. If weeds, use a mini hoe or spray 1 time with weed spray. Be warned, however, that overuse of weed killers can lead to unhealthy plants, possibly killing them.
@@ -64,7 +75,7 @@ Plants treated with [color=cyan]unstable mutagen[/color] will experience random 
 The more unstable mutagen you use, the more mutations you will get. Since many genes are vital to a plant's survival, most mutations will cause a plant to die.
 
 <Box>
-<GuideEntityEmbed Entity="UnstableMutagenChemistryBottle"/>
+<GuideEntityEmbed Entity="ChemistryBottleUnstableMutagen"/>
 </Box>
 
 ## Cross-Pollination
@@ -82,8 +93,7 @@ Some chemicals have special effects on plants.
 
 <GuideReagentEmbed Reagent="Dylovene"/>
 <GuideReagentEmbed Reagent="Cryoxadone"/>
-<GuideReagentEmbed Reagent="Necrosol"/>
 <GuideReagentEmbed Reagent="Phalanximine"/>
 <GuideReagentGroupEmbed Group="Botanical"/>
-  
+
 </Document>

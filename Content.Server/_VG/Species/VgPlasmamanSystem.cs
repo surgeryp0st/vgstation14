@@ -8,6 +8,8 @@ using Content.Shared.Atmos;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Robust.Shared.Timing;
+using Content.Shared.Temperature.Components;
+using Content.Shared.Atmos.Components;
 
 namespace Content.Server._VG.Species;
 
@@ -57,9 +59,10 @@ public sealed class VgPlasmamanSystem : EntitySystem
             if (TryComp<TemperatureComponent>(ent, out var temperature))
             {
                 const float target = Atmospherics.T0C + 37;
-                temperature.CurrentTemperature = temperature.CurrentTemperature < target
-                    ? MathF.Min(temperature.CurrentTemperature + 5, target)
-                    : MathF.Max(temperature.CurrentTemperature - 5, target);
+                EntityManager.System<Content.Shared.Temperature.Systems.SharedTemperatureSystem>().VgSetTemperature((ent, temperature),
+                    temperature.Temperature < target
+                        ? MathF.Min(temperature.Temperature + 5, target)
+                        : MathF.Max(temperature.Temperature - 5, target));
             }
 
             return;

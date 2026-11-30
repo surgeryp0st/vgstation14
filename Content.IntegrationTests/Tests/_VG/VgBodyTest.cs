@@ -11,6 +11,8 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Rejuvenate;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -53,8 +55,8 @@ public sealed class VgBodyTest
             {
                 Assert.That(arm.BruteDamage, Is.EqualTo(10).Within(0.01));
                 Assert.That(arm.Wounds, Is.Not.Empty);
-                Assert.That(damage.Damage.DamageDict["Brute"].Float(), Is.EqualTo(10).Within(0.01));
-                Assert.That(damage.Damage.DamageDict.ContainsKey("Blunt"), Is.False);
+                Assert.That(damageable.GetAllDamage((human, damage)).DamageDict["Brute"].Float(), Is.EqualTo(10).Within(0.01));
+                Assert.That(damageable.GetAllDamage((human, damage)).DamageDict.ContainsKey("Blunt"), Is.False);
             });
 
             // Healing comes off the limbs, and the totals follow.
@@ -62,7 +64,7 @@ public sealed class VgBodyTest
             Assert.Multiple(() =>
             {
                 Assert.That(arm.BruteDamage, Is.EqualTo(0).Within(0.01));
-                Assert.That(damage.Damage.DamageDict["Brute"].Float(), Is.EqualTo(0).Within(0.01));
+                Assert.That(damageable.GetAllDamage((human, damage)).DamageDict["Brute"].Float(), Is.EqualTo(0).Within(0.01));
             });
         });
 
@@ -95,8 +97,8 @@ public sealed class VgBodyTest
             {
                 Assert.That(LimbTotal(body, l => l.BruteDamage), Is.EqualTo(15).Within(0.01));
                 Assert.That(LimbTotal(body, l => l.BurnDamage), Is.EqualTo(25).Within(0.01));
-                Assert.That(damage.Damage.DamageDict["Brute"].Float(), Is.EqualTo(15).Within(0.01));
-                Assert.That(damage.Damage.DamageDict["Burn"].Float(), Is.EqualTo(25).Within(0.01));
+                Assert.That(damageable.GetAllDamage((human, damage)).DamageDict["Brute"].Float(), Is.EqualTo(15).Within(0.01));
+                Assert.That(damageable.GetAllDamage((human, damage)).DamageDict["Burn"].Float(), Is.EqualTo(25).Within(0.01));
             });
 
             // Admin heal / rejuvenate clears everything.
@@ -104,7 +106,7 @@ public sealed class VgBodyTest
             Assert.Multiple(() =>
             {
                 Assert.That(body.Limbs.Values.All(l => l.Wounds.Count == 0 && l.Health == 0));
-                Assert.That(damage.TotalDamage.Float(), Is.EqualTo(0).Within(0.01));
+                Assert.That(damageable.GetTotalDamage((human, damage)).Float(), Is.EqualTo(0).Within(0.01));
             });
         });
 
@@ -307,18 +309,18 @@ public sealed class VgBodyTest
 
             Assert.Multiple(() =>
             {
-                Assert.That(entMan.System<Content.Shared.Body.Systems.SharedBodySystem>().GetBodyChildren(human).Any(), Is.False, "no SS14 parts");
                 Assert.That(hands.Hands.Keys, Is.EquivalentTo(new[] { "right_hand", "left_hand" }));
             });
 
             // A hand comes off: that hand goes.
             vgBody.DropLimb((human, body), body.Limbs[VgLimbs.LeftHand], force: true);
-            var humanoid = entMan.GetComponent<Content.Shared.Humanoid.HumanoidAppearanceComponent>(human);
+            var humanoid = entMan.GetComponent<Content.Shared.Humanoid.HideableHumanoidLayersComponent>(human);
+            System.Collections.Generic.IReadOnlyDictionary<Content.Shared.Humanoid.HumanoidVisualLayers, Content.Shared.Inventory.SlotFlags> hidden = humanoid.HiddenLayers;
             Assert.Multiple(() =>
             {
                 Assert.That(hands.Hands.Keys, Is.EquivalentTo(new[] { "right_hand" }));
-                Assert.That(humanoid.PermanentlyHidden, Does.Contain(Content.Shared.Humanoid.HumanoidVisualLayers.LHand), "the hand's sprite goes");
-                Assert.That(humanoid.PermanentlyHidden, Does.Not.Contain(Content.Shared.Humanoid.HumanoidVisualLayers.LArm));
+                Assert.That(hidden.ContainsKey(Content.Shared.Humanoid.HumanoidVisualLayers.LHand), "the hand's sprite goes");
+                Assert.That(hidden.ContainsKey(Content.Shared.Humanoid.HumanoidVisualLayers.LArm), Is.False);
             });
 
             // vg13 check_stand_ability(): one leg is enough, none isn't.
@@ -335,7 +337,7 @@ public sealed class VgBodyTest
             Assert.Multiple(() =>
             {
                 Assert.That(hands.Count, Is.EqualTo(2), "hands back after rejuvenating");
-                Assert.That(humanoid.PermanentlyHidden, Does.Not.Contain(Content.Shared.Humanoid.HumanoidVisualLayers.LHand));
+                Assert.That(hidden.ContainsKey(Content.Shared.Humanoid.HumanoidVisualLayers.LHand), Is.False);
                 Assert.That(vgBody.CanStand(body));
             });
         });
@@ -360,7 +362,7 @@ public sealed class VgBodyTest
             mindId = minds.CreateMind(null, "Gibbed");
             minds.TransferTo(mindId, human);
 
-            var gibs = entMan.System<Content.Shared.Body.Systems.SharedBodySystem>().GibBody(human);
+            var gibs = entMan.System<Content.Shared.Gibbing.GibbingSystem>().Gib(human);
             Assert.That(gibs.Any(g => entMan.GetComponent<MetaDataComponent>(g).EntityPrototype?.ID == "VgGibsCore"));
         });
 

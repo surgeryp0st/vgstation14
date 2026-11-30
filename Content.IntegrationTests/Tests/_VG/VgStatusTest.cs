@@ -11,6 +11,7 @@ using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Timing;
+using Content.Shared.Speech;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -35,7 +36,7 @@ public sealed class VgStatusTest
         await server.WaitAssertion(() =>
         {
             var human = entMan.SpawnEntity("MobHuman", map.GridCoords);
-            entMan.System<StaminaSystem>().TakeStaminaDamage(human, 30);
+            entMan.System<SharedStaminaSystem>().TakeStaminaDamage(human, 30);
 
             Assert.Multiple(() =>
             {
@@ -60,7 +61,7 @@ public sealed class VgStatusTest
         {
             var human = entMan.SpawnEntity("MobHuman", map.GridCoords);
             var baton = entMan.SpawnEntity("Stunbaton", map.GridCoords);
-            entMan.System<StaminaSystem>().TakeStaminaDamage(human, 35, with: baton);
+            entMan.System<SharedStaminaSystem>().TakeStaminaDamage(human, 35, with: baton);
 
             var effects = entMan.System<StatusEffectsSystem>();
             var now = timing.CurTime;
@@ -94,7 +95,7 @@ public sealed class VgStatusTest
 
             Assert.Multiple(() =>
             {
-                Assert.That(entMan.HasComponent<ForcedSleepingComponent>(human));
+                Assert.That(entMan.System<Content.Shared.StatusEffectNew.StatusEffectsSystem>().HasStatusEffect(human, Content.Shared.Bed.Sleep.SleepingSystem.StatusEffectForcedSleeping));
                 // Set to 99, then 3 wears off while out cold.
                 Assert.That(entMan.GetComponent<VgStatusComponent>(human).Halloss, Is.EqualTo(96).Within(0.01));
             });
@@ -247,8 +248,8 @@ public sealed class VgStatusTest
             Assert.That(comp.Slurring, Is.EqualTo(4));
 
             // Speech comes out slurred.
-            var accent = new Content.Server.Speech.AccentGetEvent(human, "a very long sentence about the station and its many crew");
-            entMan.EventBus.RaiseLocalEvent(human, accent);
+            var accent = new Content.Shared.Speech.AccentGetEvent(human, "a very long sentence about the station and its many crew");
+            entMan.EventBus.RaiseLocalEvent(human, ref accent);
             Assert.That(accent.Message, Is.Not.EqualTo("a very long sentence about the station and its many crew"));
         });
 
@@ -351,7 +352,7 @@ public sealed class VgStatusTest
                 status.Sleep(sleeper, 5);
                 status.Paralyse(sleeper, 2);
                 Assert.That(status.IsAsleep(sleeper));
-                Assert.That(entMan.HasComponent<ForcedSleepingComponent>(sleeper));
+                Assert.That(entMan.System<Content.Shared.StatusEffectNew.StatusEffectsSystem>().HasStatusEffect(sleeper, Content.Shared.Bed.Sleep.SleepingSystem.StatusEffectForcedSleeping));
 
                 // Shaking takes 10 ticks of sleep and 3 of paralysis: both gone.
                 status.Shake(sleeper);

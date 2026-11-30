@@ -12,6 +12,7 @@ using Content.Shared._VG.Life;
 using Content.Shared.Atmos;
 using Content.Shared.Inventory;
 using Robust.Shared.GameObjects;
+using Content.Shared.Atmos.Components;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -80,7 +81,7 @@ public sealed class VgPlasmamanTest
 
         await server.WaitAssertion(() =>
         {
-            var spawning = server.System<StationSpawningSystem>();
+            var spawning = server.System<Content.Shared.Station.Systems.StationSpawningSystem>();
             var internals = server.System<InternalsSystem>();
             var plasmaman = server.System<VgPlasmamanSystem>();
             var proto = server.ProtoMan;

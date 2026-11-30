@@ -1,6 +1,7 @@
 using Content.Server.Speech;
 using Content.Shared._VG.Status;
 using Robust.Shared.Random;
+using Content.Shared.Speech;
 
 namespace Content.Server._VG.Speech;
 

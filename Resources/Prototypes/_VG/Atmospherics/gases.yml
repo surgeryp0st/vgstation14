@@ -1,41 +1,46 @@
-# vg13's gases that SS14 doesn't have (code/modules/ZAS/XGM_gases.dm). Ids continue after SS14's 0-8; the Gas enum
-# in Atmospherics.cs has the same four. Specific heat and molar mass are vg13's (molar mass in g/mol here).
-# Visible gases use vg13's tile_effects.dmi sprites and show all at once past vg13's overlay_limit (gasVisbilityFactor
+# vg13's gases that SS14 doesn't have (code/modules/ZAS/XGM_gases.dm). The ids are the names the Gas enum in
+# Atmospherics.cs gives them after SS14's 0-8. Heat capacity and molar mass are vg13's (molar mass in g/mol here).
+# Visible gases use vg13's tile_effects.dmi sprites and show all at once past vg13's overlay_limit (gasVisibilityFactor
 # 1.01 leaves almost no fade). vg13 picks one of several variants per tile; only the first is used here.
 # Volatile fuel, oxygen agent B and radon are invisible, as in vg13.
 
 - type: gas
-  id: 9
+  id: VolatileFuel
   name: gases-vg-volatile-fuel
-  specificHeat: 30
+  abbreviation: gases-vg-volatile-fuel-abbreviation
+  molarHeatCapacity: 30
   molarMass: 163
-  color: c26a1f
+  color: '#c26a1f'
   pricePerMole: 0
 
 - type: gas
-  id: 10
+  id: OxygenAgentB
   name: gases-vg-oxygen-agent-b
-  specificHeat: 300
+  abbreviation: gases-vg-oxygen-agent-b-abbreviation
+  molarHeatCapacity: 300
   molarMass: 300
-  color: 66ccff
+  color: '#66ccff'
   pricePerMole: 0
 
 - type: gas
-  id: 11
+  id: Cryotheum
   name: gases-vg-cryotheum
-  specificHeat: 10
+  abbreviation: gases-vg-cryotheum-abbreviation
+  molarHeatCapacity: 10
   molarMass: 32
-  gasOverlaySprite: /Textures/_VG/effects/tile_effects.rsi
-  gasOverlayState: cryotheum
+  gasOverlaySprite:
+    sprite: /Textures/_VG/effects/tile_effects.rsi
+    state: cryotheum
   gasMolesVisible: 0.7
-  gasVisbilityFactor: 1.01
-  color: 9de3ff
+  gasVisibilityFactor: 1.01
+  color: '#9de3ff'
   pricePerMole: 0
 
 - type: gas
-  id: 12
+  id: Radon
   name: gases-vg-radon
-  specificHeat: 20
+  abbreviation: gases-vg-radon-abbreviation
+  molarHeatCapacity: 20
   molarMass: 222
-  color: 6fa86f
+  color: '#6fa86f'
   pricePerMole: 0

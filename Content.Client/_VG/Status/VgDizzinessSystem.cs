@@ -62,7 +62,8 @@ public sealed class VgDizzinessSystem : EntitySystem
             return;
 
         _swaying = dizzy;
-        _eye.UpdateEyeOffset(local);
+        if (TryComp<EyeComponent>(local, out var eye))
+            _eye.UpdateEyeOffset((local, eye));
     }
 
     private void OnGetEyeOffset(Entity<VgStatusComponent> ent, ref GetEyeOffsetEvent args)

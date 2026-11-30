@@ -5,6 +5,7 @@ using Content.Shared._VG.Body;
 using Content.Shared._VG.Life;
 using Content.Shared._VG.Status;
 using Robust.Shared.GameObjects;
+using Content.Shared.Atmos.Components;
 
 namespace Content.IntegrationTests.Tests._VG;
 

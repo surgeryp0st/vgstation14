@@ -9,6 +9,7 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Standing;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using Content.Shared.Body.Systems;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -24,7 +25,7 @@ public sealed class VgHallucinationTest
 
     private static void Inject(IEntityManager entMan, EntityUid uid, string reagent, float amount)
     {
-        entMan.System<Content.Server.Body.Systems.BloodstreamSystem>().TryAddToChemicals(uid, new Solution(reagent, FixedPoint2.New(amount)));
+        entMan.System<Content.Shared.Body.Systems.BloodstreamSystem>().TryAddToBloodstream(uid, new Solution(reagent, FixedPoint2.New(amount)));
     }
 
     [Test]
@@ -109,7 +110,7 @@ public sealed class VgHallucinationTest
             Assert.That(status.IsAsleep(sleeper), "fake death sleeps");
             var flashed = entMan.SpawnEntity("MobHuman", new EntityCoordinates(grid, 2.5f, 0.5f));
             hallucination.Hallucinate(flashed, 81);
-            Assert.That(entMan.HasComponent<FlashedComponent>(flashed), "fake flash flashes");
+            Assert.That(entMan.System<Content.Shared.StatusEffectNew.StatusEffectsSystem>().HasStatusEffect(flashed, Content.Shared.Flash.SharedFlashSystem.FlashedKey), "fake flash flashes");
         });
 
         // A badly hallucinating mob gets hallucinations, and a fake attacker now and then, without breaking.

@@ -6,6 +6,8 @@ using Content.Shared.Damage.Prototypes;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Rejuvenate;
 using Robust.Shared.GameObjects;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -21,7 +23,7 @@ public sealed class VgOrganTest
 
     private static float Toxin(IEntityManager entMan, EntityUid uid)
     {
-        return entMan.GetComponent<DamageableComponent>(uid).Damage.DamageDict.GetValueOrDefault("Toxin").Float();
+        return entMan.System<DamageableSystem>().GetAllDamage(uid).DamageDict.GetValueOrDefault("Toxin").Float();
     }
 
     [Test]
@@ -53,7 +55,7 @@ public sealed class VgOrganTest
             // Broken eyes are blind.
             body.Organs[VgOrgans.Eyes].Damage = 40;
             LifeTick(entMan, human, 21);
-            Assert.That(entMan.HasComponent<TemporaryBlindnessComponent>(human));
+            Assert.That(entMan.System<Content.Shared.StatusEffectNew.StatusEffectsSystem>().HasStatusEffect(human, Content.Shared.Eye.Blinding.Systems.BlindnessSystem.BlindingStatusEffect));
 
             entMan.EventBus.RaiseLocalEvent(human, new RejuvenateEvent());
             Assert.That(body.Organs[VgOrgans.Liver].Damage, Is.EqualTo(0));

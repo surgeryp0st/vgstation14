@@ -1,5 +1,6 @@
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
+using Content.Shared.Temperature.Components;
 
 namespace Content.Shared._VG.Temperature;
 

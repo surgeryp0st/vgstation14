@@ -8,6 +8,9 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Robust.Shared.GameObjects;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Body.Systems;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -16,7 +19,7 @@ public sealed class VgGreyTest
 {
     private static float Damage(IEntityManager entMan, EntityUid uid, string type)
     {
-        return entMan.GetComponent<DamageableComponent>(uid).Damage.DamageDict.GetValueOrDefault(type).Float();
+        return entMan.System<DamageableSystem>().GetAllDamage(uid).DamageDict.GetValueOrDefault(type).Float();
     }
 
     [Test]
@@ -34,8 +37,8 @@ public sealed class VgGreyTest
             foreach (var mob in new[] { grey, human })
             {
                 entMan.RemoveComponent<VgBreathingComponent>(mob);
-                entMan.System<Content.Server.Body.Systems.BloodstreamSystem>()
-                    .TryAddToChemicals(mob, new Solution("Water", FixedPoint2.New(10)));
+                entMan.System<Content.Shared.Body.Systems.BloodstreamSystem>()
+                    .TryAddToBloodstream(mob, new Solution("Water", FixedPoint2.New(10)));
                 var ev = new VgLifeTickEvent(1);
                 entMan.EventBus.RaiseLocalEvent(mob, ref ev);
             }

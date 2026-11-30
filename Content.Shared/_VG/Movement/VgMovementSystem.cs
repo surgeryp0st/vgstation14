@@ -16,6 +16,8 @@ using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Standing;
 using Robust.Shared.Prototypes;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Shared._VG.Movement;
 
@@ -26,6 +28,7 @@ namespace Content.Shared._VG.Movement;
 /// </summary>
 public sealed class VgMovementSystem : EntitySystem
 {
+    [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly InventorySystem _inventory = default!;
     [Dependency] private readonly ItemToggleSystem _toggle = default!;
@@ -102,7 +105,7 @@ public sealed class VgMovementSystem : EntitySystem
     private void OnLifeTick(Entity<VgMovementComponent> ent, ref VgLifeTickEvent args)
     {
         // Damage, pain and broken limbs change the delay; vg13 works it out every step, we do it every Life() tick.
-        _speed.RefreshMovementSpeedModifiers(ent);
+        _speed.RefreshMovementSpeedModifiers(ent.Owner);
     }
 
     private void OnRefreshSpeed(Entity<VgMovementComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
@@ -148,7 +151,7 @@ public sealed class VgMovementSystem : EntitySystem
         // vg13 carbon: being badly hurt slows you down.
         if (TryComp<DamageableComponent>(ent, out var damageable))
         {
-            var deficiency = damageable.TotalDamage.Float() - _status.GetHalloss(ent);
+            var deficiency = _damageable.GetTotalDamage((ent, damageable)).Float() - _status.GetHalloss(ent);
             if (deficiency >= 40)
                 tally += deficiency / 25;
         }
@@ -157,7 +160,7 @@ public sealed class VgMovementSystem : EntitySystem
             tally += 3;
 
         // Missing, peg, broken or splinted legs; on the floor you crawl on your hands instead.
-        var lying = _standing.IsDown(ent);
+        var lying = _standing.IsDown(ent.Owner);
         var multiplier = lying ? 2 : 1;
         var cane = HoldingCane(ent);
         foreach (var limb in ent.Comp.Limbs.Values)

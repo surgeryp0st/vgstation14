@@ -14,7 +14,7 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Input;
-using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Client.Guidebook.Controls;
@@ -26,20 +26,23 @@ namespace Content.Client.Guidebook.Controls;
 [GenerateTypedNameReferences]
 public sealed partial class GuideEntityEmbed : BoxContainer, IDocumentTag
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IEntitySystemManager _systemManager = default!;
-    [Dependency] private readonly IUserInterfaceManager _ui = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IEntitySystemManager _systemManager = default!;
+    [Dependency] private ILogManager _logManager = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!;
 
     private readonly TagSystem _tagSystem;
     private readonly ExamineSystem _examineSystem;
     private readonly GuidebookSystem _guidebookSystem;
 
+    private readonly ISawmill _sawmill;
+
     public bool Interactive;
+    private string _prototype = default!;
 
-    public Entity<SpriteComponent>? Sprite => View.Entity == null || View.Sprite == null
-        ? null
-        : (View.Entity.Value, View.Sprite);
-
+    private EntityUid? _entity;
+    public (Enum Layer, string State)? SpriteRSIState { get; init; }
     public Vector2 Scale
     {
         get => View.Scale;
@@ -53,34 +56,31 @@ public sealed partial class GuideEntityEmbed : BoxContainer, IDocumentTag
         _tagSystem = _systemManager.GetEntitySystem<TagSystem>();
         _examineSystem = _systemManager.GetEntitySystem<ExamineSystem>();
         _guidebookSystem = _systemManager.GetEntitySystem<GuidebookSystem>();
+        _sawmill = _logManager.GetSawmill("guidebook.entity");
         MouseFilter = MouseFilterMode.Stop;
     }
 
     public GuideEntityEmbed(string proto, bool caption, bool interactive) : this()
     {
         Interactive = interactive;
+        _prototype = proto;
 
-        var ent = _entityManager.SpawnEntity(proto, MapCoordinates.Nullspace);
-        View.SetEntity(ent);
-
+        var prototype = _prototypeManager.Index<EntityPrototype>(proto);
         if (caption)
-            Caption.Text = _entityManager.GetComponent<MetaDataComponent>(ent).EntityName;
+            Caption.Text = prototype.Name;
     }
 
     protected override void KeyBindDown(GUIBoundKeyEventArgs args)
     {
         base.KeyBindDown(args);
-        // get an entity associated with this element
-        var entity = Sprite?.Owner;
-
         // Deleted() automatically checks for null & existence.
-        if (_entityManager.Deleted(entity))
+        if (_entityManager.Deleted(_entity))
             return;
 
         // do examination?
         if (args.Function == ContentKeyFunctions.ExamineEntity)
         {
-            _examineSystem.DoExamine(entity.Value,
+            _examineSystem.DoExamine(_entity.Value,
                 userOverride: _guidebookSystem.GetGuidebookUser());
             args.Handle();
             return;
@@ -92,7 +92,7 @@ public sealed partial class GuideEntityEmbed : BoxContainer, IDocumentTag
         // open verb menu?
         if (args.Function == EngineKeyFunctions.UseSecondary)
         {
-            _ui.GetUIController<VerbMenuUIController>().OpenVerbMenu(entity.Value);
+            _ui.GetUIController<VerbMenuUIController>().OpenVerbMenu(_entity.Value);
             args.Handle();
             return;
         }
@@ -101,7 +101,7 @@ public sealed partial class GuideEntityEmbed : BoxContainer, IDocumentTag
 
         if (args.Function == ContentKeyFunctions.ActivateItemInWorld)
         {
-            _guidebookSystem.FakeClientActivateInWorld(entity.Value);
+            _guidebookSystem.FakeClientActivateInWorld(_entity.Value);
             _ui.GetUIController<ContextMenuUIController>().Close();
             args.Handle();
             return;
@@ -109,7 +109,7 @@ public sealed partial class GuideEntityEmbed : BoxContainer, IDocumentTag
 
         if (args.Function == ContentKeyFunctions.AltActivateItemInWorld)
         {
-            _guidebookSystem.FakeClientAltActivateInWorld(entity.Value);
+            _guidebookSystem.FakeClientAltActivateInWorld(_entity.Value);
             _ui.GetUIController<ContextMenuUIController>().Close();
             args.Handle();
             return;
@@ -117,39 +117,56 @@ public sealed partial class GuideEntityEmbed : BoxContainer, IDocumentTag
 
         if (args.Function == ContentKeyFunctions.AltActivateItemInWorld)
         {
-            _guidebookSystem.FakeClientUse(entity.Value);
+            _guidebookSystem.FakeClientUse(_entity.Value);
             _ui.GetUIController<ContextMenuUIController>().Close();
             args.Handle();
         }
     }
 
-    protected override void Dispose(bool disposing)
+    protected override void EnteredTree()
     {
-        base.Dispose(disposing);
+        base.EnteredTree();
 
-        if (Sprite is not null)
-            _entityManager.DeleteEntity(Sprite);
+        _entity = _entityManager.Spawn(_prototype);
+        _tagSystem.AddTag(_entity.Value, GuidebookSystem.GuideEmbedTag);
+
+        if (SpriteRSIState is { } spriteRSIState)
+        {
+            var sprites = _systemManager.GetEntitySystem<SpriteSystem>();
+            sprites.LayerSetRsiState(_entity.Value, spriteRSIState.Layer, spriteRSIState.State);
+            sprites.LayerSetVisible(_entity.Value, spriteRSIState.Layer, true);
+        }
+
+        View.SetEntity(_entity);
+    }
+
+    protected override void ExitedTree()
+    {
+        base.ExitedTree();
+
+        View.SetEntity(null);
+        _entityManager.DeleteEntity(_entity);
+        _entity = null;
     }
 
     public bool TryParseTag(Dictionary<string, string> args, [NotNullWhen(true)] out Control? control)
     {
         if (!args.TryGetValue("Entity", out var proto))
         {
-            Logger.Error("Entity embed tag is missing entity prototype argument");
+            _sawmill.Error("Entity embed tag is missing entity prototype argument");
             control = null;
             return false;
         }
 
-        var ent = _entityManager.SpawnEntity(proto, MapCoordinates.Nullspace);
+        _prototype = proto;
 
-        _tagSystem.AddTag(ent, GuidebookSystem.GuideEmbedTag);
-        View.SetEntity(ent);
-
+        var prototype = _prototypeManager.Index<EntityPrototype>(proto);
         if (!args.TryGetValue("Caption", out var caption))
-            caption = _entityManager.GetComponent<MetaDataComponent>(ent).EntityName;
+            caption = prototype.Name;
 
         if (!string.IsNullOrEmpty(caption))
             Caption.Text = caption;
+
         // else:
         //   caption text already defaults to null
 
@@ -180,9 +197,10 @@ public sealed partial class GuideEntityEmbed : BoxContainer, IDocumentTag
             Margin = new Thickness(4, 8);
         }
 
+        // TODO: This never did anything, but someone might want it at some point:
         // By default, we will map-initialize guidebook entities.
-        if (!args.TryGetValue("Init", out var mapInit) || !bool.Parse(mapInit))
-            _entityManager.RunMapInit(ent, _entityManager.GetComponent<MetaDataComponent>(ent));
+        // if (!args.TryGetValue("Init", out var mapInit) || !bool.Parse(mapInit))
+        //    _entityManager.RunMapInit(ent, _entityManager.GetComponent<MetaDataComponent>(ent));
 
         control = this;
         return true;

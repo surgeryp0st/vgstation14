@@ -7,6 +7,7 @@ using Content.Shared.Coordinates;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
+using Content.Shared.Power.Components;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -73,7 +74,6 @@ public sealed class VgApcChannelTest
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
         var entMan = server.EntMan;
-        var mapMan = server.ResolveDependency<IMapManager>();
         var mapSys = entMan.System<SharedMapSystem>();
         var batterySys = entMan.System<BatterySystem>();
         var extensionSys = entMan.System<ExtensionCableSystem>();
@@ -86,7 +86,7 @@ public sealed class VgApcChannelTest
         await server.WaitAssertion(() =>
         {
             mapSys.CreateMap(out var mapId);
-            var grid = mapMan.CreateGridEntity(mapId);
+            var grid = mapSys.CreateGridEntity(mapId);
             for (var i = 0; i < 5; i++)
             {
                 mapSys.SetTile(grid, new Vector2i(0, i), new Tile(1));
@@ -104,8 +104,8 @@ public sealed class VgApcChannelTest
             extensionSys.SetReceiverReceptionRange(lightingEnt, 5);
 
             var battery = entMan.GetComponent<BatteryComponent>(apc);
-            batterySys.SetMaxCharge(apc, 10000, battery);
-            batterySys.SetCharge(apc, battery.MaxCharge, battery);
+            batterySys.SetMaxCharge((apc, battery), 10000);
+            batterySys.SetCharge((apc, battery), battery.MaxCharge);
 
             equipment.Load = 1;
             lighting.Load = 1;
@@ -150,7 +150,7 @@ public sealed class VgApcChannelTest
             var channels = entMan.GetComponent<VgApcChannelsComponent>(apc);
             channels.LongTermPower = -10;
             var battery = entMan.GetComponent<BatteryComponent>(apc);
-            batterySys.SetCharge(apc, battery.MaxCharge * 0.2f, battery);
+            batterySys.SetCharge((apc, battery), battery.MaxCharge * 0.2f);
         });
 
         await server.WaitRunTicks(100);

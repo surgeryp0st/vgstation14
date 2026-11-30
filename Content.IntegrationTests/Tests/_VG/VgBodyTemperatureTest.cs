@@ -14,6 +14,9 @@ using Content.Shared.Movement.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Temperature.Components;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -29,12 +32,12 @@ public sealed class VgBodyTemperatureTest
 
     private static float Temperature(IEntityManager entMan, EntityUid uid)
     {
-        return entMan.GetComponent<TemperatureComponent>(uid).CurrentTemperature;
+        return entMan.GetComponent<TemperatureComponent>(uid).Temperature;
     }
 
     private static void SetTemperature(IEntityManager entMan, EntityUid uid, float temperature)
     {
-        entMan.System<TemperatureSystem>().ForceChangeTemperature(uid, temperature);
+        entMan.System<Content.Shared.Temperature.Systems.SharedTemperatureSystem>().VgSetTemperature(uid, temperature);
     }
 
     private static EntityUid Human(IEntityManager entMan, EntityCoordinates at, params string[] clothes)
@@ -105,14 +108,14 @@ public sealed class VgBodyTemperatureTest
 
             // Freezing: burns, hypothermia, and the cold slows you down.
             SetTemperature(entMan, naked, Atmospherics.T0C + 30);
-            var before = entMan.GetComponent<DamageableComponent>(naked).TotalDamage;
+            var before = entMan.System<DamageableSystem>().GetTotalDamage(naked);
             LifeTick(entMan, naked);
             var comp = entMan.GetComponent<VgBodyTemperatureComponent>(naked);
             Assert.Multiple(() =>
             {
                 Assert.That(comp.Hypothermia, Is.EqualTo(VgHypothermia.Moderate));
                 Assert.That(comp.Tally, Is.EqualTo(4));
-                Assert.That(entMan.GetComponent<DamageableComponent>(naked).TotalDamage, Is.EqualTo(before), "no burns above 220 K");
+                Assert.That(entMan.System<DamageableSystem>().GetTotalDamage(naked), Is.EqualTo(before), "no burns above 220 K");
                 Assert.That(entMan.System<AlertsSystem>().IsShowingAlert(naked, "Cold"));
             });
 
@@ -122,7 +125,7 @@ public sealed class VgBodyTemperatureTest
             {
                 Assert.That(comp.Hypothermia, Is.EqualTo(VgHypothermia.Profound));
                 Assert.That(entMan.System<VgStatusSystem>().IsParalysed(naked), "out cold");
-                Assert.That(entMan.GetComponent<DamageableComponent>(naked).TotalDamage - before, Is.GreaterThanOrEqualTo(Content.Shared.FixedPoint.FixedPoint2.New(1.25)), "1.5, less what the wound heals");
+                Assert.That(entMan.System<DamageableSystem>().GetTotalDamage(naked) - before, Is.GreaterThanOrEqualTo(Content.Shared.FixedPoint.FixedPoint2.New(1.25)), "1.5, less what the wound heals");
             });
         });
 
@@ -163,10 +166,10 @@ public sealed class VgBodyTemperatureTest
 
             // Heat damage is vg13's, not SS14's.
             SetTemperature(entMan, naked, 380);
-            var before = entMan.GetComponent<DamageableComponent>(naked).TotalDamage;
+            var before = entMan.System<DamageableSystem>().GetTotalDamage(naked);
             LifeTick(entMan, naked);
             // 2, less what the burn wound heals on the same Life() tick.
-            Assert.That((entMan.GetComponent<DamageableComponent>(naked).TotalDamage - before).Float(), Is.EqualTo(2).Within(0.25));
+            Assert.That((entMan.System<DamageableSystem>().GetTotalDamage(naked) - before).Float(), Is.EqualTo(2).Within(0.25));
         });
 
         await pair.CleanReturnAsync();

@@ -1,6 +1,8 @@
 using Content.Shared._VG.Body;
 using Content.Shared._VG.Species;
 using Robust.Shared.GameObjects;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -173,9 +175,9 @@ public sealed class VgSpeciesTest
             var slime = entMan.SpawnEntity("MobSlimePerson", map.GridCoords);
             var spec = new Content.Shared.Damage.DamageSpecifier();
             spec.DamageDict["Toxin"] = 5;
-            entMan.System<Content.Shared.Damage.DamageableSystem>().TryChangeDamage(slime, spec, true, false);
+            entMan.System<Content.Shared.Damage.Systems.DamageableSystem>().TryChangeDamage(slime, spec, true, false);
 
-            var dict = entMan.GetComponent<Content.Shared.Damage.DamageableComponent>(slime).Damage.DamageDict;
+            var dict = entMan.System<DamageableSystem>().GetAllDamage(slime).DamageDict;
             Assert.That(dict["Toxin"].Float(), Is.EqualTo(10).Within(0.01));
         });
 
