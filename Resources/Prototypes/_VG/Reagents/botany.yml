@@ -1,0 +1,157 @@
+# /vg/station13 hydroponics chemicals that SS14 does not have
+# (vgstation13 code/modules/reagents/reagents/reagents_plant.dm and reagents_toxin.dm).
+
+- type: reagent
+  id: AmmoniumNitrate
+  name: reagent-name-vg-ammonium-nitrate
+  group: Botanical
+  desc: reagent-desc-vg-ammonium-nitrate
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: bitter
+  color: "#604030"
+  # /vg/: a variant of diethylamine, with the same effect on plants.
+  plantMetabolism:
+  - !type:PlantAdjustNutrition
+    amount: 0.1
+  - !type:PlantAdjustPests
+    probability: 0.1
+    amount: -1
+  - !type:PlantAdjustHealth
+    amount: 0.1
+  - !type:PlantAffectGrowth
+    probability: 0.2
+    amount: 1
+  - !type:PlantDiethylamine {}
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Caustic: 1
+
+- type: reagent
+  id: Insecticide
+  name: reagent-name-vg-insecticide
+  group: Botanical
+  desc: reagent-desc-vg-insecticide
+  physicalDesc: reagent-physical-desc-bubbling
+  flavor: bitter
+  color: "#49002E"
+  # /vg/: plant_pests = -8, no harm to the plant.
+  plantMetabolism:
+  - !type:PlantAdjustPests
+    amount: -8
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 1
+
+- type: reagent
+  id: MetastableMutagen
+  name: reagent-name-vg-metastable-mutagen
+  group: Toxins
+  desc: reagent-desc-vg-metastable-mutagen
+  physicalDesc: reagent-physical-desc-glowing
+  allowedJobs:
+  - Chemist
+  - Botanist
+  flavor: bitter
+  color: "#13BC5E"
+  # /vg/: "controlled" mutations - only the plant's chemicals mutate.
+  plantMetabolism:
+  - !type:PlantAdjustMutationLevel
+    amount: 1
+    mutationTable: VgMetastableMutations
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Radiation: 1
+
+- type: randomPlantMutationList
+  id: VgMetastableMutations
+  ignoreMutationMod: false
+  mutations:
+  - name: ChangeChemicals
+    baseOdds: 0.3 # /vg/: 30% chance per dose to mutate the plant's chemicals
+    persists: false
+    effect: !type:PlantMutateChemicals
+      randomChemTables:
+      - RandomPickBotanyGeneralReagent
+      - RandomPickBotanyFarmingReagent
+
+# ---------------------------------------------------------------- /vg/ "advanced" plant chemicals
+# Each mutates one /vg/ gene group (Resources/Prototypes/_VG/Botany/gene_mutations.yml). Variants inherit their
+# parent's effects on people, like /vg/'s reagent subtypes.
+
+- type: reagent
+  parent: Ephedrine
+  id: Hyperzine
+  name: reagent-name-vg-hyperzine
+  desc: reagent-desc-vg-hyperzine
+  color: "#C8A5DC"
+  plantMetabolism: # /vg/: mutates the metabolism genes
+  - !type:PlantAdjustMutationLevel
+    amount: 1
+    mutationTable: VgGeneMetabolism
+
+- type: reagent
+  parent: Hyperzine
+  id: Cocaine
+  name: reagent-name-vg-cocaine
+  desc: reagent-desc-vg-cocaine
+  color: "#FFFFFF"
+
+- type: reagent
+  id: Creatine
+  name: reagent-name-vg-creatine
+  group: Medicine
+  desc: reagent-desc-vg-creatine
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: bitter
+  color: "#6F884F"
+  plantMetabolism: # /vg/: mutates the development genes
+  - !type:PlantAdjustMutationLevel
+    amount: 1
+    mutationTable: VgGeneDevelopment
+
+- type: reagent
+  parent: Cryoxadone
+  id: Clonexadone
+  name: reagent-name-vg-clonexadone
+  desc: reagent-desc-vg-clonexadone
+  color: "#0000CC"
+  plantMetabolism: # /vg/: makes the plant younger, 25% chance of an ecophysiology mutation
+  - !type:PlantAffectGrowth
+    amount: -2
+  - !type:PlantAdjustMutationLevel
+    amount: 0.25
+    mutationTable: VgGeneEcophysiology
+
+- type: reagent
+  parent: Bicaridine
+  id: Opium
+  name: reagent-name-vg-opium
+  desc: reagent-desc-vg-opium
+  color: "#7E4A1D"
+  plantMetabolism: # /vg/: a bicaridine subtype, mutates the ecology genes
+  - !type:PlantAdjustMutationLevel
+    amount: 1
+    mutationTable: VgGeneEcology
+
+- type: reagent
+  parent: Kelotane
+  id: TannicAcid
+  name: reagent-name-vg-tannic-acid
+  desc: reagent-desc-vg-tannic-acid
+  color: "#9C6B3A"
+  plantMetabolism: # /vg/: a kelotane subtype, mutates the ecophysiology genes
+  - !type:PlantAdjustMutationLevel
+    amount: 1
+    mutationTable: VgGeneEcophysiology

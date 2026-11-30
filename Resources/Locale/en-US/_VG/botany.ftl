@@ -59,3 +59,43 @@ vg-seed-storage-column-production-short = Prod.
 vg-seed-storage-column-yield-short = Yield
 vg-seed-storage-column-potency-short = Pot.
 vg-seed-storage-column-stock-short = Stock
+
+# /vg/ hydroponics chemicals (Resources/Prototypes/_VG/Reagents/botany.yml)
+reagent-name-vg-ammonium-nitrate = ammonium nitrate
+reagent-desc-vg-ammonium-nitrate = A nitrogen-rich fertilizer. Works on plants much like diethylamine.
+reagent-name-vg-insecticide = insecticide
+reagent-desc-vg-insecticide = A broad pesticide that clears pests out of hydroponics trays. Do not ingest!
+reagent-name-vg-metastable-mutagen = metastable mutagen
+reagent-desc-vg-metastable-mutagen = A modified variant of unstable mutagen that causes controlled mutations in plants: only their chemicals change.
+
+# Hydroponics tray (Content.Shared/_VG/Botany/Trays)
+vg-tray-verb-close-lid = Close lid
+vg-tray-verb-open-lid = Open lid
+vg-tray-verb-light-on = Turn grow light on
+vg-tray-verb-light-off = Turn grow light off
+vg-tray-verb-label = Set tray label
+vg-tray-tank-slot = Gas tank
+vg-tray-lid-closed = You close {THE($tray)}'s lid, sealing the plant in.
+vg-tray-lid-opened = You open {THE($tray)}'s lid.
+vg-tray-lid-in-the-way = {CAPITALIZE(THE($tray))}'s lid is closed.
+vg-tray-examine-lid-closed = Its lid is [color=cyan]closed[/color]; the plant is sealed in its own air.
+vg-tray-examine-light-on = Its grow light is [color=yellow]on[/color].
+vg-tray-examine-tank = It has {THE($tank)} connected to it.
+vg-tray-bagged-produce = You put {$count} {$count ->
+    [one] item
+   *[other] items
+} of produce into {THE($bag)}.
+vg-tray-label-title = Hydroponics tray label
+vg-tray-label-prompt = What should the tray's label say? Leave it empty to remove the label.
+reagent-name-vg-hyperzine = hyperzine
+reagent-desc-vg-hyperzine = A highly effective, long-lasting muscle stimulant. Makes plants mutate their metabolism.
+reagent-name-vg-cocaine = cocaine
+reagent-desc-vg-cocaine = A powerful nervous system stimulant. Works like hyperzine, plants included.
+reagent-name-vg-creatine = creatine
+reagent-desc-vg-creatine = A muscle-building supplement. Makes plants mutate how they develop.
+reagent-name-vg-clonexadone = clonexadone
+reagent-desc-vg-clonexadone = A cryogenic compound that rejuvenates plants, making them younger, and can mutate their hardiness.
+reagent-name-vg-opium = opium
+reagent-desc-vg-opium = An exceptional natural analgesic. Like bicaridine, it makes plants mutate their environmental tolerances.
+reagent-name-vg-tannic-acid = tannic acid
+reagent-desc-vg-tannic-acid = A natural burn remedy. Like kelotane, it makes plants mutate their hardiness.

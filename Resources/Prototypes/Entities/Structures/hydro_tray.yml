@@ -72,6 +72,21 @@
         harvest_alert:
           True: { visible: true }
           False: { visible: false }
+  # /vg/ tray features (Content.Shared/_VG/Botany/Trays): lid with sealed air fed by a gas tank, grow light, labels.
+  - type: VgTray
+  - type: PointLight
+    enabled: false
+    radius: 1.5
+    energy: 1.2
+    color: "#FFF4D6"
+    castShadows: false
+  - type: ItemSlots
+    slots:
+      vg_tray_tank:
+        name: vg-tray-tank-slot
+        whitelist:
+          components:
+          - GasTank
   - type: PlantTray
     drawWarnings: true
     wateringSound:

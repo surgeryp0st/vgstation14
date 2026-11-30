@@ -251,6 +251,13 @@
   color: "#00ff04"
   meltingPoint: 700.0
   boilingPoint: 1737.0
+  # /vg/: poisons the soil and mutates the morphology genes
+  plantMetabolism:
+  - !type:PlantAdjustToxins
+    amount: 2
+  - !type:PlantAdjustMutationLevel
+    amount: 1
+    mutationTable: VgGeneMorphology
 
 - type: reagent
   id: Silicon
@@ -321,6 +328,10 @@
   meltingPoint: 1133.0
   boilingPoint: 4131.0
   plantMetabolism:
+  # /vg/: also mutates the bioluminescence genes
+  - !type:PlantAdjustMutationLevel
+    amount: 1
+    mutationTable: VgGeneBioluminescence
   - !type:PlantAdjustMutationLevel
     amount: 0.6
     mutationTable: RandomPlantMutations

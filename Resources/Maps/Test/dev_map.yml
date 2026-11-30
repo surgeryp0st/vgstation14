@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 08/23/2026 10:22:08
-  entityCount: 3704
+  entityCount: 3722
 maps:
 - 23
 grids:
@@ -19521,6 +19521,21 @@ entities:
       pos: 29.5,38.5
 - proto: Table
   entities:
+  - uid: 3709
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.5,44.5
+  - uid: 3710
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,44.5
+  - uid: 3705
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.5,44.5
   - uid: 3691
     components:
     - type: Transform
@@ -20424,6 +20439,97 @@ entities:
     - type: Transform
       parent: 1
       pos: 39.5,40.5
+- proto: VgDevBeakerAmmoniumNitrate
+  entities:
+  - uid: 3706
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.2,44.6
+- proto: VgDevBeakerRadium
+  entities:
+  - uid: 3711
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.2,44.7
+- proto: VgDevBeakerUranium
+  entities:
+  - uid: 3712
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.5,44.7
+- proto: VgDevBeakerBicaridine
+  entities:
+  - uid: 3713
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.8,44.7
+- proto: VgDevBeakerKelotane
+  entities:
+  - uid: 3714
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.2,44.35
+- proto: VgDevBeakerDexalin
+  entities:
+  - uid: 3715
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.5,44.35
+- proto: VgDevBeakerDexalinPlus
+  entities:
+  - uid: 3716
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.8,44.35
+- proto: VgDevBeakerClonexadone
+  entities:
+  - uid: 3717
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.2,44.7
+- proto: VgDevBeakerCreatine
+  entities:
+  - uid: 3718
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,44.7
+- proto: VgDevBeakerHyperzine
+  entities:
+  - uid: 3719
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.8,44.7
+- proto: VgDevBeakerCocaine
+  entities:
+  - uid: 3720
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.2,44.35
+- proto: VgDevBeakerOpium
+  entities:
+  - uid: 3721
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,44.35
+- proto: VgDevBeakerTannicAcid
+  entities:
+  - uid: 3722
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.8,44.35
 - proto: VgDevBeakerAmmonia
   entities:
   - uid: 3693
@@ -20445,6 +20551,20 @@ entities:
     - type: Transform
       parent: 1
       pos: 31.8,44.7
+- proto: VgDevBeakerInsecticide
+  entities:
+  - uid: 3707
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.5,44.6
+- proto: VgDevBeakerMetastableMutagen
+  entities:
+  - uid: 3708
+    components:
+    - type: Transform
+      parent: 1
+      pos: 33.8,44.6
 - proto: VgDevBeakerLeft4Zed
   entities:
   - uid: 3696
