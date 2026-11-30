@@ -37,6 +37,7 @@ namespace Content.Shared.Movement.Systems;
 /// </summary>
 public abstract partial class SharedMoverController : VirtualController
 {
+    [Dependency] private Content.Shared._VG.Movement.VgTileMovementSystem _vgTileMovement = default!; // VG
     [Dependency] private IConfigurationManager _configManager = default!;
     [Dependency] protected IGameTiming Timing = default!;
     [Dependency] private ITileDefinitionManager _tileDefinitionManager = default!;
@@ -232,6 +233,14 @@ public abstract partial class SharedMoverController : VirtualController
         UsedMobMovement[uid] = true;
 
         var moveSpeedComponent = ModifierQuery.CompOrNull(uid);
+
+        // VG: vg13 tile movement.
+        if (!weightless && _vgTileMovement.Handles(uid, xform))
+        {
+            var (vgWalk, vgSprint) = VgVelocityInput(mover);
+            if (_vgTileMovement.TryHandle(uid, uid, xform, vgWalk, vgSprint, weightless))
+                return;
+        }
 
         // /vg/: try doing tile movement first; fall through to regular movement if it didn't apply.
         if (TileMovementQuery.TryComp(uid, out var tileMovement))
@@ -977,16 +986,21 @@ public abstract partial class SharedMoverController : VirtualController
         return input & ~MoveButtons.Walk;
     }
 
-    private Vector2 AssertValidWish(InputMoverComponent mover, float walkSpeed, float sprintSpeed)
+    // VG: movement input after vg13 effects on where you step (confusion).
+    private (Vector2 Walk, Vector2 Sprint) VgVelocityInput(InputMoverComponent mover)
     {
         var (walkDir, sprintDir) = GetVelocityInput(mover);
-        // VG: vg13 effects on where you step (confusion).
-        if (walkDir != Vector2.Zero || sprintDir != Vector2.Zero)
-        {
-            var vgMove = new Content.Shared._VG.Status.VgMoveDirectionEvent(walkDir, sprintDir);
-            RaiseLocalEvent(mover.Owner, ref vgMove);
-            (walkDir, sprintDir) = (vgMove.Walk, vgMove.Sprint);
-        }
+        if (walkDir == Vector2.Zero && sprintDir == Vector2.Zero)
+            return (walkDir, sprintDir);
+
+        var vgMove = new Content.Shared._VG.Status.VgMoveDirectionEvent(walkDir, sprintDir);
+        RaiseLocalEvent(mover.Owner, ref vgMove);
+        return (vgMove.Walk, vgMove.Sprint);
+    }
+
+    private Vector2 AssertValidWish(InputMoverComponent mover, float walkSpeed, float sprintSpeed)
+    {
+        var (walkDir, sprintDir) = VgVelocityInput(mover); // VG
 
         var total = walkDir * walkSpeed + sprintDir * sprintSpeed;
 

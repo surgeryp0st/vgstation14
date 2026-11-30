@@ -311,7 +311,13 @@ public sealed class VgStatusTest
             }
         });
 
-        await server.WaitRunTicks(20);
+        // Tile by tile, noting where the confused one has been.
+        var confusedXs = new System.Collections.Generic.HashSet<float>();
+        for (var i = 0; i < 20; i++)
+        {
+            await server.WaitRunTicks(1);
+            await server.WaitPost(() => confusedXs.Add(entMan.GetComponent<TransformComponent>(confused).LocalPosition.X));
+        }
 
         await server.WaitAssertion(() =>
         {
@@ -320,10 +326,11 @@ public sealed class VgStatusTest
             Assert.Multiple(() =>
             {
                 Assert.That(steadyPos.Y, Is.GreaterThan(2.5f).And.LessThan(11), "walked north, not off the floor");
-                Assert.That(MathF.Abs(steadyPos.X - 1.5f), Is.LessThan(0.05f), "straight");
-                // Every step goes off at 45 degrees to one side or the other, so it gets about 71% as far north.
-                Assert.That(confusedPos.Y - 1.5f, Is.LessThan((steadyPos.Y - 1.5f) * 0.85f), "confused steps aren't straight");
-                Assert.That(confusedPos.Y - 1.5f, Is.GreaterThan((steadyPos.Y - 1.5f) * 0.55f), "but still go forwards");
+                Assert.That(steadyPos.X, Is.EqualTo(1.5f), "straight");
+                // vg13 process_confused(): each step goes diagonally instead, a tile to one side or the other as well
+                // as forwards.
+                Assert.That(confusedXs, Has.Count.GreaterThan(1), "confused steps aren't straight");
+                Assert.That(confusedPos.Y, Is.EqualTo(steadyPos.Y), "but still go forwards a tile each");
             });
         });
 

@@ -50,4 +50,11 @@ public sealed class VgCCVars
     /// </summary>
     public static readonly CVarDef<bool> PlasmaEyeBurns =
         CVarDef.Create("vg.plasma.eye_burns", true, CVar.SERVER);
+
+    /// <summary>
+    ///     vg13 tile movement: mobs move a tile per step with vg13's delays and glide, and vg13's rules for what blocks
+    ///     them. Off, they move as SS14 mobs do.
+    /// </summary>
+    public static readonly CVarDef<bool> TileMovement =
+        CVarDef.Create("vg.tile_movement", true, CVar.SERVER | CVar.REPLICATED);
 }

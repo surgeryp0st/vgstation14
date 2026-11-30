@@ -16,6 +16,7 @@ namespace Content.Shared._VG.Movement;
 public sealed class VgPullController : VirtualController
 {
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private VgTileMovementSystem _tileMovement = default!;
     [Dependency] private readonly PullingSystem _pulling = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
 
@@ -50,7 +51,8 @@ public sealed class VgPullController : VirtualController
         var query = EntityQueryEnumerator<VgMovementComponent, PullerComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var movement, out var puller, out var xform))
         {
-            if (puller.Pulling is not { } pulled)
+            // Tile movers step what they pull after them (VgTileMovementSystem).
+            if (puller.Pulling is not { } pulled || _tileMovement.Handles(uid, xform))
             {
                 movement.PullTrail.Clear();
                 movement.PullDriving = false;

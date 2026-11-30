@@ -32,18 +32,10 @@ public sealed class SlippingTest : MovementTest
         // Player is to the left of the banana peel.
         Assert.That(Delta(), Is.GreaterThan(0.5f));
 
-        // Walking over the banana slowly does not trigger a slip.
+        // VG: vg13's banana peel slips walkers too (Slip() with slip_on_walking), and vg13 tile movement steps on it
+        // whatever the speed.
         await SetKey(EngineKeyFunctions.Walk, BoundKeyState.Down);
-        await AssertFiresEvent<SlipEvent>(async () => await Move(DirectionFlag.East, 1f), count: 0);
-
-        Assert.That(Delta(), Is.LessThan(0.5f));
-        AssertComp<KnockedDownComponent>(false, Player);
-
-        // Moving at normal speeds does trigger a slip.
-        await SetKey(EngineKeyFunctions.Walk, BoundKeyState.Up);
-        await AssertFiresEvent<SlipEvent>(async () => await Move(DirectionFlag.West, 1f));
-
-        // And the person that slipped was the player
+        await AssertFiresEvent<SlipEvent>(async () => await Move(DirectionFlag.East, 1f));
         AssertEvent<SlipEvent>(predicate: @event => @event.Slipped == SPlayer);
         AssertComp<KnockedDownComponent>(true, Player);
     }

@@ -1,0 +1,658 @@
+using System.Linq;
+using System.Numerics;
+using Content.Shared._VG.CCVar;
+using Content.Shared._VG.Combat;
+using Content.Shared._VG.Nutrition;
+using Content.Shared._VG.Random;
+using Content.Shared.ActionBlocker;
+using Content.Shared.Cuffs;
+using Content.Shared.Cuffs.Components;
+using Content.Shared.Doors.Components;
+using Content.Shared.Doors.Systems;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Mobs.Systems;
+using Content.Shared.Movement.Components;
+using Content.Shared.Movement.Pulling.Components;
+using Content.Shared.Movement.Pulling.Events;
+using Content.Shared.Movement.Pulling.Systems;
+using Content.Shared.Movement.Systems;
+using Content.Shared.Popups;
+using Content.Shared.Standing;
+using Content.Shared.Tag;
+using Robust.Shared.Configuration;
+using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Network;
+using Robust.Shared.Physics;
+using Robust.Shared.Physics.Components;
+using Robust.Shared.Physics.Dynamics;
+using Robust.Shared.Physics.Events;
+using Robust.Shared.Physics.Systems;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
+
+namespace Content.Shared._VG.Movement;
+
+/// <summary>
+///     vg13 tile movement (code/modules/mob/mob_movement.dm client/Move(), code/game/atoms_movable.dm Move(),
+///     code/modules/mob/living/living.dm Move() and to_bump()). A mob moves a whole tile per step, at once, and waits its
+///     movement delay before the next; the client draws it gliding there over that delay. Diagonal steps are two
+///     cardinal ones. What blocks a step is vg13's per-tile density: anything hard on the tile (or on the edge between
+///     the tiles, like a directional window) that the mover would collide with. Bumping a door opens it; bumping a mob
+///     swaps places on help intent or pushes it; bumping a loose object pushes it. What you pull steps into the tile you
+///     left.
+/// </summary>
+/// <remarks>
+///     Called from a <c>// VG</c> hook in <c>SharedMoverController.HandleMobMovement</c>, so it is predicted like SS14
+///     movement. Weightless mobs and mobs off a grid still move as SS14 mobs do (vg13's space movement comes later).
+/// </remarks>
+public sealed class VgTileMovementSystem : EntitySystem
+{
+    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
+    [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] private readonly FixtureSystem _fixtures = default!;
+    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly PullingSystem _pulling = default!;
+    [Dependency] private readonly SharedCuffableSystem _cuffable = default!;
+    [Dependency] private readonly SharedDoorSystem _door = default!;
+    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private readonly SharedMapSystem _map = default!;
+    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly StandingStateSystem _standing = default!;
+    [Dependency] private readonly TagSystem _tag = default!;
+    [Dependency] private readonly VgCombatSystem _combat = default!;
+
+    /// <summary>
+    ///     vg13 config TICKLAG: delays and glides last a whole number of world ticks.
+    /// </summary>
+    public static readonly TimeSpan TickLag = TimeSpan.FromSeconds(0.033);
+
+    /// <summary>
+    ///     vg13 PUSH_SWAP_GLIDE_DELAY: swapping places and being pushed glide over 2 deciseconds.
+    /// </summary>
+    private static readonly TimeSpan PushSwapGlide = TimeSpan.FromSeconds(0.2);
+
+    private static readonly EntProtoId RiotShield = "RiotShield";
+
+    /// <summary>
+    ///     vg13 rolls for pushing someone past their bulk, or past a riot shield.
+    /// </summary>
+    private const int SaltPush = 0x7111;
+
+    private bool _enabled;
+    private readonly HashSet<EntityUid> _candidates = new();
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        Subs.CVar(_cfg, VgCCVars.TileMovement, value => _enabled = value, true);
+        SubscribeLocalEvent<MobMoverComponent, MapInitEvent>(OnMobMapInit);
+        SubscribeLocalEvent<PullStartedMessage>(OnPullStarted);
+    }
+
+    private void OnMobMapInit(Entity<MobMoverComponent> ent, ref MapInitEvent args)
+    {
+        EnsureComp<VgTileMoverComponent>(ent);
+        EnsureComp<VgGlideComponent>(ent);
+
+        // Steps move the body without a velocity, so it would fall asleep and stop noticing what it touches (a table
+        // it climbed onto, a trap it stepped on). Mobs stay awake.
+        if (TryComp<PhysicsComponent>(ent, out var body))
+            _physics.SetSleepingAllowed(ent, body, false);
+    }
+
+    private void OnPullStarted(PullStartedMessage args)
+    {
+        // What a tile mover pulls steps after it, so it glides too.
+        if (HasComp<VgTileMoverComponent>(args.PullerUid))
+            EnsureComp<VgGlideComponent>(args.PulledUid);
+    }
+
+    /// <summary>
+    ///     Whether this mob moves the vg13 way right now, rather than as an SS14 mob.
+    /// </summary>
+    public bool Handles(EntityUid uid, TransformComponent? xform = null)
+    {
+        if (!_enabled || !HasComp<VgTileMoverComponent>(uid) || !Resolve(uid, ref xform, false))
+            return false;
+
+        return xform.GridUid is { } grid && xform.ParentUid == grid;
+    }
+
+    /// <summary>
+    ///     vg13 client/Move(): handles a mob's movement input for the tick. Returns false to leave the mob to SS14's
+    ///     movement.
+    /// </summary>
+    public bool TryHandle(EntityUid uid, EntityUid physicsUid, TransformComponent xform, Vector2 walk, Vector2 sprint, bool weightless)
+    {
+        if (uid != physicsUid || weightless || !Handles(uid, xform) || !TryComp<VgTileMoverComponent>(uid, out var tile))
+            return false;
+
+        // From here it's ours: input makes no SS14 velocity. Client frames between ticks don't step either.
+        if (!_timing.InSimulation)
+            return true;
+
+        // A step needs a direction key held, or a whole tick's input (NPC steering). What's left of a key let go of
+        // partway through the tick isn't a step: SS14 makes a few pixels of it, here it would be a whole tile (and the
+        // client stamps its input ahead, so a key let go of just before getting out of a chair arrives just after).
+        var input = walk + sprint;
+        var mover = CompOrNull<InputMoverComponent>(uid);
+        var held = mover != null && (mover.HeldMoveButtons & MoveButtons.AnyDirection) != 0;
+        if (input.LengthSquared() < 0.0001f || !held && mover?.LastInputSubTick != ushort.MaxValue)
+            return true;
+
+        if (_timing.CurTime < tile.NextMove)
+            return true;
+
+        var running = sprint.LengthSquared() > walk.LengthSquared();
+        if (Delay(uid, running) is not { } delay)
+            return true;
+
+        tile.NextMove = _timing.CurTime + delay;
+        Dirty(uid, tile);
+
+        Step(uid, input.GetDir(), delay);
+        return true;
+    }
+
+    /// <summary>
+    ///     vg13 movement_delay(), from the mob's SS14 speed (which vg mobs get from vg13's delay), rounded up to whole
+    ///     world ticks as vg13's move_delayer does.
+    /// </summary>
+    public TimeSpan? Delay(EntityUid uid, bool running)
+    {
+        var speed = running
+            ? CompOrNull<MovementSpeedModifierComponent>(uid)?.CurrentSprintSpeed ?? MovementSpeedModifierComponent.DefaultBaseSprintSpeed
+            : CompOrNull<MovementSpeedModifierComponent>(uid)?.CurrentWalkSpeed ?? MovementSpeedModifierComponent.DefaultBaseWalkSpeed;
+
+        if (speed <= 0.01f)
+            return null;
+
+        return Quantize(TimeSpan.FromSeconds(1 / speed));
+    }
+
+    private static TimeSpan Quantize(TimeSpan time)
+    {
+        var ticks = Math.Max(1, Math.Ceiling(time.TotalSeconds / TickLag.TotalSeconds - 0.0001));
+        return TickLag * ticks;
+    }
+
+    /// <summary>
+    ///     vg13 step(): a move in a direction, diagonals split into two cardinal steps as vg13's Move() does (north or
+    ///     south first; if that's blocked, east or west first).
+    /// </summary>
+    public bool Step(EntityUid uid, Direction dir, TimeSpan glide)
+    {
+        if (dir is not (Direction.NorthEast or Direction.NorthWest or Direction.SouthEast or Direction.SouthWest))
+            return StepCardinal(uid, dir, glide);
+
+        var vertical = dir is Direction.NorthEast or Direction.NorthWest ? Direction.North : Direction.South;
+        var horizontal = dir is Direction.NorthEast or Direction.SouthEast ? Direction.East : Direction.West;
+
+        if (StepCardinal(uid, vertical, glide))
+            return StepCardinal(uid, horizontal, glide);
+
+        return StepCardinal(uid, horizontal, glide) && StepCardinal(uid, vertical, glide);
+    }
+
+    /// <summary>
+    ///     BYOND Move() a tile in a cardinal direction: blocked by vg13 density (bumping what blocks), or onto the new
+    ///     tile, pulling what it pulls after it.
+    /// </summary>
+    private bool StepCardinal(EntityUid uid, Direction dir, TimeSpan glide, EntityUid? ignore = null)
+    {
+        var xform = Transform(uid);
+        if (xform.GridUid is not { } gridUid || xform.ParentUid != gridUid || !TryComp<MapGridComponent>(gridUid, out var grid))
+            return false;
+
+        var from = _map.LocalToTile(gridUid, grid, xform.Coordinates);
+        var to = from + dir.ToIntVec();
+
+        // BYOND turns you to face the way you tried to go, whether or not you got there.
+        Face(uid, xform, dir);
+
+        if (Blocker(uid, (gridUid, grid), from, to, ignore) is { } blocker)
+        {
+            Bump(uid, blocker, dir);
+            return false;
+        }
+
+        MoveTo(uid, (gridUid, grid), to, glide);
+        PullAfter(uid, (gridUid, grid), from, glide);
+        return true;
+    }
+
+    private void Face(EntityUid uid, TransformComponent xform, Direction dir)
+    {
+        if (!HasComp<VgTileMoverComponent>(uid))
+            return;
+
+        _transform.SetLocalRotation(uid, dir.ToVec().ToWorldAngle(), xform);
+    }
+
+    /// <summary>
+    ///     Puts the thing on the tile's centre at once, and starts it gliding there from where it's drawn.
+    /// </summary>
+    private void MoveTo(EntityUid uid, Entity<MapGridComponent> grid, Vector2i to, TimeSpan glide)
+    {
+        var xform = Transform(uid);
+        var old = xform.LocalPosition;
+        var drawn = old + GlideOffset(uid, _timing.CurTime);
+        var target = _map.TileCenterToVector(grid, to);
+
+        _transform.SetLocalPosition(uid, target, xform);
+        // Keep its contacts up to date (climbing, step triggers): a body that never gets a velocity falls asleep.
+        if (TryComp<PhysicsComponent>(uid, out var body))
+            _physics.WakeBody(uid, body: body);
+
+        if (TryComp<VgGlideComponent>(uid, out var comp))
+        {
+            comp.Offset = drawn - target;
+            comp.Start = _timing.CurTime;
+            comp.Duration = glide;
+            Dirty(uid, comp);
+        }
+    }
+
+    /// <summary>
+    ///     How far from where it really is the thing is drawn at <paramref name="time"/>, in its grid's coordinates.
+    /// </summary>
+    public Vector2 GlideOffset(EntityUid uid, TimeSpan time)
+    {
+        if (!TryComp<VgGlideComponent>(uid, out var glide) || glide.Duration <= TimeSpan.Zero)
+            return Vector2.Zero;
+
+        return GlideOffset(glide, glide.Start, time);
+    }
+
+    public static Vector2 GlideOffset(VgGlideComponent glide, TimeSpan start, TimeSpan time)
+    {
+        if (glide.Duration <= TimeSpan.Zero)
+            return Vector2.Zero;
+
+        var progress = (float) Math.Clamp((time - start) / glide.Duration, 0, 1);
+        return glide.Offset * (1 - progress);
+    }
+
+    /// <summary>
+    ///     vg13 last_moved: when the thing last changed tiles.
+    /// </summary>
+    private TimeSpan LastMoved(EntityUid uid)
+    {
+        return CompOrNull<VgGlideComponent>(uid)?.Start ?? TimeSpan.Zero;
+    }
+
+    #region Density
+
+    /// <summary>
+    ///     vg13 Enter()/Exit() between neighbouring tiles: the first thing in the way, if anything is. Something is in the
+    ///     way if it is hard, would collide with the mover, and covers the destination tile's centre or the edge between
+    ///     the tiles (border objects such as directional windows, on either tile). Things the mover is already inside
+    ///     don't hold it. Of several, a border object is bumped first, as vg13's perform_bump() picks.
+    /// </summary>
+    public EntityUid? Blocker(EntityUid mover, Entity<MapGridComponent> grid, Vector2i from, Vector2i to, EntityUid? ignore = null)
+    {
+        if (!TryComp<PhysicsComponent>(mover, out var moverBody) || !TryComp<FixturesComponent>(mover, out var moverFixtures))
+            return null;
+
+        var matrix = _transform.GetWorldMatrix(grid);
+        var fromCentre = Vector2.Transform(_map.TileCenterToVector(grid, from), matrix);
+        var toCentre = Vector2.Transform(_map.TileCenterToVector(grid, to), matrix);
+        var edge = (fromCentre + toCentre) / 2;
+
+        _candidates.Clear();
+        _lookup.GetLocalEntitiesIntersecting(grid, to, _candidates, gridComp: grid.Comp);
+        _lookup.GetLocalEntitiesIntersecting(grid, from, _candidates, gridComp: grid.Comp);
+
+        EntityUid? blocker = null;
+        foreach (var other in _candidates)
+        {
+            if (other == mover || other == ignore)
+                continue;
+
+            // vg13 mobs are dense standing up and not lying down. SS14 mobs only push each other softly, so this
+            // isn't in their fixtures.
+            if (HasComp<VgTileMoverComponent>(other) && !_standing.IsDown(other) &&
+                _map.LocalToTile(grid, grid.Comp, Transform(other).Coordinates) == to)
+            {
+                blocker ??= other;
+                continue;
+            }
+
+            if (Blocks((mover, moverBody, moverFixtures), other, fromCentre, toCentre, edge) is not { } border)
+                continue;
+
+            blocker = other;
+            if (border)
+                break;
+        }
+
+        return blocker;
+    }
+
+    /// <summary>
+    ///     Whether <paramref name="other"/> holds the mover back on this step: null if not, otherwise whether it's a
+    ///     border object (on the edge, not filling the tile).
+    /// </summary>
+    private bool? Blocks(Entity<PhysicsComponent, FixturesComponent> mover, EntityUid other, Vector2 fromCentre, Vector2 toCentre, Vector2 edge)
+    {
+        if (!TryComp<PhysicsComponent>(other, out var body) || !body.CanCollide || !body.Hard ||
+            (body.CollisionLayer & mover.Comp1.CollisionMask) == 0 && (body.CollisionMask & mover.Comp1.CollisionLayer) == 0 ||
+            !TryComp<FixturesComponent>(other, out var fixtures))
+        {
+            return null;
+        }
+
+        var xf = _physics.GetPhysicsTransform(other);
+        var coversTo = false;
+        var coversEdge = false;
+        foreach (var fixture in fixtures.Fixtures.Values)
+        {
+            if (!fixture.Hard)
+                continue;
+
+            if (Colliding(mover, (other, body, fixtures), fixture) is not { } moverFixture)
+                continue;
+
+            // Already inside it: it can't hold us here.
+            if (_fixtures.TestPoint(fixture.Shape, xf, fromCentre))
+                return null;
+
+            var to = _fixtures.TestPoint(fixture.Shape, xf, toCentre);
+            var onEdge = _fixtures.TestPoint(fixture.Shape, xf, edge);
+            if (!to && !onEdge)
+                continue;
+
+            var ev = new PreventCollideEvent(other, mover, body, mover.Comp1, fixture, moverFixture);
+            RaiseLocalEvent(other, ref ev);
+            var ours = new PreventCollideEvent(mover, other, mover.Comp1, body, moverFixture, fixture);
+            RaiseLocalEvent(mover, ref ours);
+            if (ev.Cancelled || ours.Cancelled)
+                continue;
+
+            coversTo |= to;
+            coversEdge |= onEdge;
+        }
+
+        if (!coversTo && !coversEdge)
+            return null;
+
+        return !coversTo;
+    }
+
+    /// <summary>
+    ///     A hard fixture of the mover's that collides with <paramref name="fixture"/>, if any.
+    /// </summary>
+    private static Fixture? Colliding(Entity<PhysicsComponent, FixturesComponent> mover, Entity<PhysicsComponent, FixturesComponent> other, Fixture fixture)
+    {
+        foreach (var ours in mover.Comp2.Fixtures.Values)
+        {
+            if (ours.Hard && ((ours.CollisionLayer & fixture.CollisionMask) != 0 || (ours.CollisionMask & fixture.CollisionLayer) != 0))
+                return ours;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    ///     vg13's check in to_bump() that you aren't sharing your tile with something dense (standing on a table, say).
+    /// </summary>
+    private bool DenseUnder(EntityUid uid, Entity<MapGridComponent> grid, Vector2i tile)
+    {
+        if (!TryComp<PhysicsComponent>(uid, out var body) || !TryComp<FixturesComponent>(uid, out var fixtures))
+            return false;
+
+        var centre = Vector2.Transform(_map.TileCenterToVector(grid, tile), _transform.GetWorldMatrix(grid));
+        _candidates.Clear();
+        _lookup.GetLocalEntitiesIntersecting(grid, tile, _candidates, gridComp: grid.Comp);
+        foreach (var other in _candidates)
+        {
+            if (other == uid || !TryComp<PhysicsComponent>(other, out var otherBody) || !otherBody.CanCollide ||
+                !otherBody.Hard || !TryComp<FixturesComponent>(other, out var otherFixtures))
+            {
+                continue;
+            }
+
+            var xf = _physics.GetPhysicsTransform(other);
+            foreach (var fixture in otherFixtures.Fixtures.Values)
+            {
+                if (fixture.Hard && Colliding((uid, body, fixtures), (other, otherBody, otherFixtures), fixture) != null &&
+                    _fixtures.TestPoint(fixture.Shape, xf, centre))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    #endregion
+
+    #region Bumping
+
+    /// <summary>
+    ///     vg13 to_bump(): what happens when a step is blocked.
+    /// </summary>
+    private void Bump(EntityUid uid, EntityUid obstacle, Direction dir)
+    {
+        // Only mobs bump things; something pushed or pulled just stops.
+        if (!TryComp<VgTileMoverComponent>(uid, out var tile) || tile.Pushing)
+            return;
+
+        // vg13 airlock Bumped(): try to open it.
+        if (TryComp<DoorComponent>(obstacle, out var door))
+        {
+            if (door.BumpOpen && door.State is DoorState.Closed or DoorState.Denying && _tag.HasTag(uid, SharedDoorSystem.DoorBumpTag))
+                _door.TryOpen(obstacle, door, uid, predicted: true, quiet: door.State == DoorState.Denying);
+            return;
+        }
+
+        tile.Pushing = true;
+        try
+        {
+            if (HasComp<VgTileMoverComponent>(obstacle))
+                BumpMob((uid, tile), obstacle, dir);
+            else
+                Push(uid, obstacle, dir);
+        }
+        finally
+        {
+            tile.Pushing = false;
+        }
+    }
+
+    /// <summary>
+    ///     vg13 /mob/living/to_bump() on a mob: swap places if you're both on help intent, otherwise push them.
+    /// </summary>
+    private void BumpMob(Entity<VgTileMoverComponent> ent, EntityUid other, Direction dir)
+    {
+        var uid = ent.Owner;
+        var otherTile = Comp<VgTileMoverComponent>(other);
+
+        // No pushing prisoners, or people holding prisoners.
+        if (TryComp<PullableComponent>(other, out var pullable) && pullable.Puller is { } puller && Restrained(other) &&
+            !Restrained(puller) && !_mobState.IsIncapacitated(puller))
+        {
+            _popup.PopupClient(Loc.GetString("vg-move-restrained", ("target", other)), uid, uid);
+            return;
+        }
+
+        if (TryComp<PullerComponent>(other, out var otherPuller) && otherPuller.Pulling is { } prisoner &&
+            Restrained(prisoner) && !Restrained(other) && !_mobState.IsIncapacitated(other))
+        {
+            _popup.PopupClient(Loc.GetString("vg-move-restraining", ("target", other), ("prisoner", prisoner)), uid, uid);
+            return;
+        }
+
+        var xform = Transform(uid);
+        if (xform.GridUid is not { } gridUid || !TryComp<MapGridComponent>(gridUid, out var grid))
+            return;
+
+        var gridEnt = new Entity<MapGridComponent>(gridUid, grid);
+        var here = _map.LocalToTile(gridUid, grid, xform.Coordinates);
+        var now = _timing.CurTime;
+
+        // People in handcuffs always swap, as if on help intent, so they stay with whoever's leading them.
+        if ((Helpful(other) || Restrained(other)) && (Helpful(uid) || Restrained(uid)) &&
+            CanMove(other) && CanMove(uid) && !DenseUnder(uid, gridEnt, here) &&
+            now > ent.Comp.LastSwap && now > otherTile.LastSwap && now > LastMoved(other))
+        {
+            Swap(ent, (other, otherTile), gridEnt, here, dir);
+            return;
+        }
+
+        // vg13 rolls these with prob(); predicted, so seeded from the tick.
+        var random = VgPredictedRandom.Create(_timing.CurTick, GetNetEntity(uid).Id, GetNetEntity(other).Id, SaltPush);
+
+        if (Bulky(other) && !Bulky(uid) && random.Next(100) < 40)
+        {
+            _popup.PopupClient(Loc.GetString("vg-move-fat", ("target", other)), uid, uid, PopupType.SmallCaution);
+            return;
+        }
+
+        if (HoldingRiotShield(other) && random.Next(100) < 99)
+            return;
+
+        Push(uid, other, dir);
+    }
+
+    /// <summary>
+    ///     vg13's "mutual brohugs all around": you step into their tile and they into yours, ignoring each other.
+    /// </summary>
+    private void Swap(Entity<VgTileMoverComponent> ent, Entity<VgTileMoverComponent> other, Entity<MapGridComponent> grid, Vector2i here, Direction dir)
+    {
+        var there = here + dir.ToIntVec();
+        ent.Comp.LastSwap = _timing.CurTime;
+        other.Comp.LastSwap = _timing.CurTime;
+        Dirty(ent);
+        Dirty(other);
+
+        if (Blocker(ent, grid, here, there, ignore: other) != null)
+            return;
+
+        if (Blocker(other, grid, there, here, ignore: ent) != null)
+            return;
+
+        Face(ent, Transform(ent), dir);
+        Face(other, Transform(other), dir.GetOpposite());
+        MoveTo(ent, grid, there, PushSwapGlide);
+        MoveTo(other, grid, here, PushSwapGlide);
+    }
+
+    /// <summary>
+    ///     vg13 to_bump()'s push: something loose is shoved a tile along, if nothing's in its way and it hasn't already
+    ///     moved this tick.
+    /// </summary>
+    private void Push(EntityUid uid, EntityUid obstacle, Direction dir)
+    {
+        var xform = Transform(obstacle);
+        if (xform.Anchored || TryComp<PhysicsComponent>(obstacle, out var body) && body.BodyType == BodyType.Static)
+            return;
+
+        if (_timing.CurTime <= LastMoved(obstacle))
+            return;
+
+        // Pushed things are moved by the server; it gives them a glide the first time.
+        if (!HasComp<VgGlideComponent>(obstacle))
+        {
+            if (!_net.IsServer)
+                return;
+
+            EnsureComp<VgGlideComponent>(obstacle);
+        }
+
+        StepCardinal(obstacle, dir, PushSwapGlide);
+    }
+
+    private bool Helpful(EntityUid uid)
+    {
+        // vg13 mobs start on help intent; ones without an intent (animals) stay on it.
+        return (_combat.GetIntent(uid) ?? VgIntent.Help) == VgIntent.Help;
+    }
+
+    /// <summary>
+    ///     vg13 restrained(): handcuffed.
+    /// </summary>
+    private bool Restrained(EntityUid uid)
+    {
+        return TryComp<CuffableComponent>(uid, out var cuffable) && _cuffable.IsCuffed((uid, cuffable));
+    }
+
+    /// <summary>
+    ///     vg13 canmove: not stunned, knocked down or otherwise unable to move.
+    /// </summary>
+    private bool CanMove(EntityUid uid)
+    {
+        return _blocker.CanMove(uid) && !_standing.IsDown(uid);
+    }
+
+    /// <summary>
+    ///     vg13 M_FAT or an IS_BULKY species.
+    /// </summary>
+    private bool Bulky(EntityUid uid)
+    {
+        return TryComp<VgNutritionComponent>(uid, out var nutrition) && nutrition.Fat;
+    }
+
+    private bool HoldingRiotShield(EntityUid uid)
+    {
+        foreach (var held in _hands.EnumerateHeld(uid))
+        {
+            if (MetaData(held).EntityPrototype is { } proto && proto.ID == RiotShield.Id)
+                return true;
+        }
+
+        return false;
+    }
+
+    #endregion
+
+    /// <summary>
+    ///     vg13 /mob/living/Move(): once you've stepped, what you pull steps into the tile you left if it's no longer
+    ///     next to you (or only diagonally), gliding as you do. Pulling something that's been anchored, or from
+    ///     handcuffs, lets go.
+    /// </summary>
+    private void PullAfter(EntityUid uid, Entity<MapGridComponent> grid, Vector2i left, TimeSpan glide)
+    {
+        if (!TryComp<PullerComponent>(uid, out var puller) || puller.Pulling is not { } pulled ||
+            !TryComp<PullableComponent>(pulled, out var pullable))
+        {
+            return;
+        }
+
+        var pulledXform = Transform(pulled);
+        if (pulledXform.Anchored || Restrained(uid) || pulledXform.ParentUid != grid.Owner)
+        {
+            if (!_timing.ApplyingState)
+                _pulling.TryStopPull(pulled, pullable, uid);
+            return;
+        }
+
+        var here = _map.LocalToTile(grid, grid.Comp, Transform(uid).Coordinates);
+        var at = _map.LocalToTile(grid, grid.Comp, pulledXform.Coordinates);
+        var offset = at - here;
+        if (Math.Abs(offset.X) <= 1 && Math.Abs(offset.Y) <= 1 && (offset.X == 0 || offset.Y == 0))
+            return;
+
+        // vg13 checks the pull was in reach before the step; a tile away now means it was.
+        var toLeft = left - at;
+        if (Math.Abs(toLeft.X) > 1 || Math.Abs(toLeft.Y) > 1)
+        {
+            if (!_timing.ApplyingState)
+                _pulling.TryStopPull(pulled, pullable, uid);
+            return;
+        }
+
+        if (toLeft == Vector2i.Zero)
+            return;
+
+        Step(pulled, new Vector2(toLeft.X, toLeft.Y).GetDir(), glide);
+    }
+}
