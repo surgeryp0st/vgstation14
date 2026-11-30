@@ -35,6 +35,7 @@ namespace Content.Shared.Movement.Systems;
 /// </summary>
 public abstract partial class SharedMoverController : VirtualController
 {
+    [Dependency] private readonly Content.Shared._VG.Movement.VgTileMovementSystem _vgTileMovement = default!; // VG
     [Dependency] private   readonly IConfigurationManager _configManager = default!;
     [Dependency] protected readonly IGameTiming Timing = default!;
     [Dependency] private   readonly IMapManager _mapManager = default!;
@@ -177,6 +178,9 @@ public abstract partial class SharedMoverController : VirtualController
             RaiseLocalEvent(uid, ref vgMove);
             (walkDir, sprintDir) = (vgMove.Walk, vgMove.Sprint);
         }
+        // VG: vg13 tile movement.
+        if (_vgTileMovement.TryHandle(uid, physicsUid, xform, walkDir, sprintDir, weightless))
+            return;
         var touching = false;
 
         // Handle wall-pushes.

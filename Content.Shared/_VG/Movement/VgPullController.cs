@@ -16,6 +16,7 @@ namespace Content.Shared._VG.Movement;
 public sealed class VgPullController : VirtualController
 {
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly VgTileMovementSystem _tileMovement = default!;
     [Dependency] private readonly PullingSystem _pulling = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
 
@@ -53,7 +54,8 @@ public sealed class VgPullController : VirtualController
             if (xform.MapUid != mapComponent.Owner)
                 continue;
 
-            if (puller.Pulling is not { } pulled)
+            // Tile movers step what they pull after them (VgTileMovementSystem).
+            if (puller.Pulling is not { } pulled || _tileMovement.Handles(uid, xform))
             {
                 movement.PullTrail.Clear();
                 movement.PullDriving = false;

@@ -484,8 +484,8 @@ public sealed class PullingSystem : EntitySystem
         pullableComp.PrevFixedRotation = pullablePhysics.FixedRotation;
 
         // joint state handling will manage its own state
-        // VG: vg mobs pull the vg13 way (VgPullController), with no joint.
-        if (!_timing.ApplyingState && !HasComp<Content.Shared._VG.Movement.VgMovementComponent>(pullerUid))
+        // VG: vg mobs pull the vg13 way (VgPullController, or tile movement's step after), with no joint.
+        if (!_timing.ApplyingState && !HasComp<Content.Shared._VG.Movement.VgMovementComponent>(pullerUid) && !HasComp<Content.Shared._VG.Movement.VgTileMoverComponent>(pullerUid))
         {
             var joint = _joints.CreateDistanceJoint(pullableUid, pullerUid,
                     pullablePhysics.LocalCenter, pullerPhysics.LocalCenter,

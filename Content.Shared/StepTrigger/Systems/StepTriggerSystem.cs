@@ -107,7 +107,8 @@ public sealed class StepTriggerSystem : EntitySystem
         // this is hard to explain
         var intersect = Box2.Area(otherAabb.Intersect(ourAabb));
         var ratio = Math.Max(intersect / Box2.Area(otherAabb), intersect / Box2.Area(ourAabb));
-        if (otherPhysics.LinearVelocity.Length() < component.RequiredTriggeredSpeed
+        // VG: vg13 tile movers step on things whatever their (physics) speed, as vg13's Crossed() does.
+        if (otherPhysics.LinearVelocity.Length() < component.RequiredTriggeredSpeed && !HasComp<Content.Shared._VG.Movement.VgTileMoverComponent>(otherUid)
             || component.CurrentlySteppedOn.Contains(otherUid)
             || ratio < component.IntersectRatio
             || !CanTrigger(uid, otherUid, component))
