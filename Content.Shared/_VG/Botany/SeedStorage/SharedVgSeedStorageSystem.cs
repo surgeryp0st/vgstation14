@@ -8,7 +8,7 @@ using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Random.Helpers;
-using Content.Shared.Storage;
+using Content.Shared.Storage.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
@@ -41,6 +41,9 @@ public abstract partial class SharedVgSeedStorageSystem : EntitySystem
         SubscribeLocalEvent<VgSeedStorageComponent, EntInsertedIntoContainerMessage>(OnContentsChanged);
         SubscribeLocalEvent<VgSeedStorageComponent, EntRemovedFromContainerMessage>(OnContentsChanged);
         SubscribeLocalEvent<VgSeedStorageComponent, AfterAutoHandleStateEvent>((ent, ref _) => UpdateUI(ent));
+        // Plant bags (and other dumpable storage): left click or the dump verb empties them into the machine.
+        SubscribeLocalEvent<VgSeedStorageComponent, GetDumpableVerbEvent>(OnGetDumpableVerb);
+        SubscribeLocalEvent<VgSeedStorageComponent, DumpEvent>(OnDump);
 
         Subs.BuiEvents<VgSeedStorageComponent>(VgSeedStorageUiKey.Key,
             sub => sub.Event<VgSeedStorageDispenseMessage>(OnDispense));
@@ -65,31 +68,6 @@ public abstract partial class SharedVgSeedStorageSystem : EntitySystem
         if (args.Handled)
             return;
 
-        // Plant bags and other storage: empty every seed and produce inside into the machine.
-        if (TryComp<StorageComponent>(args.Used, out var storage))
-        {
-            var items = storage.Container.ContainedEntities
-                .Where(e => HasComp<SeedComponent>(e) || HasComp<ProduceComponent>(e))
-                .ToList();
-            if (items.Count == 0)
-                return;
-
-            args.Handled = true;
-            if (!CheckPower(ent, args.User))
-                return;
-
-            var stored = 0;
-            foreach (var item in items)
-                stored += Store(ent, item, args.User);
-
-            if (stored > 0)
-            {
-                _audio.PlayPredicted(ent.Comp.InsertSound, ent, args.User);
-                _popup.PopupEntity(Loc.GetString("vg-seed-storage-bag-emptied", ("count", stored), ("machine", ent.Owner)), ent, args.User);
-            }
-            return;
-        }
-
         if (!HasComp<SeedComponent>(args.Used) && !HasComp<ProduceComponent>(args.Used))
             return;
 
@@ -99,6 +77,35 @@ public abstract partial class SharedVgSeedStorageSystem : EntitySystem
 
         if (Store(ent, args.Used, args.User) > 0)
             _audio.PlayPredicted(ent.Comp.InsertSound, ent, args.User);
+    }
+
+    private void OnGetDumpableVerb(Entity<VgSeedStorageComponent> ent, ref GetDumpableVerbEvent args)
+    {
+        args.Verb = Loc.GetString("vg-seed-storage-dump-verb", ("machine", ent.Owner));
+    }
+
+    private void OnDump(Entity<VgSeedStorageComponent> ent, ref DumpEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        args.Handled = true;
+        if (!CheckPower(ent, args.User))
+            return;
+
+        // Produce is extracted into seeds and seed packets are stored; anything else stays in the bag.
+        var stored = 0;
+        foreach (var item in args.DumpQueue)
+        {
+            if (HasComp<SeedComponent>(item) || HasComp<ProduceComponent>(item))
+                stored += Store(ent, item, args.User);
+        }
+
+        if (stored > 0)
+        {
+            args.PlaySound = true;
+            _popup.PopupEntity(Loc.GetString("vg-seed-storage-bag-emptied", ("count", stored), ("machine", ent.Owner)), ent, args.User);
+        }
     }
 
     private bool CheckPower(Entity<VgSeedStorageComponent> ent, EntityUid user)

@@ -7,6 +7,8 @@ using Content.Shared.Botany.Systems;
 using Content.Shared.Damage.Systems;
 using Content.IntegrationTests.Tests.Helpers;
 using Content.Shared.Fluids.Components;
+using Content.Shared.Kitchen.Components;
+using Content.Shared.Storage;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 
@@ -159,5 +161,54 @@ public sealed class VgBotanyPhase1Test : InteractionTest
 
         Assert.That(SEntMan.Deleted(tomato), Is.True, "Juicy produce should splatter when it lands");
         Assert.That(SEntMan.EntityQuery<PuddleComponent>().Any(), Is.True, "Splattered produce should leave a puddle");
+    }
+
+    /// <summary>
+    /// Puts a plant bag holding <paramref name="count"/> of <paramref name="item"/> in the player's hand.
+    /// </summary>
+    private async Task<EntityUid> HoldPlantBag(string item, int count)
+    {
+        var bag = SEntMan.GetEntity(await PlaceInHands("PlantBag"));
+        await Server.WaitPost(() =>
+        {
+            var storage = SEntMan.GetComponent<StorageComponent>(bag);
+            var containers = SEntMan.System<SharedContainerSystem>();
+            for (var i = 0; i < count; i++)
+                containers.Insert(SEntMan.SpawnEntity(item, SEntMan.GetCoordinates(PlayerCoords)), storage.Container);
+        });
+        await RunTicks(1);
+        return bag;
+    }
+
+    [Test]
+    public async Task PlantBagEmptiesIntoSeedExtractor()
+    {
+        var (uid, storage) = await SpawnPoweredExtractor();
+        var bag = await HoldPlantBag(Tomato, 3);
+
+        // Left click with the bag: dumps after a short do-after.
+        await Interact();
+        await RunTicks(5);
+
+        Assert.That(SEntMan.GetComponent<StorageComponent>(bag).Container.ContainedEntities, Is.Empty);
+        var container = SEntMan.System<SharedContainerSystem>().GetContainer(uid, storage.Container);
+        Assert.That(container.ContainedEntities, Has.Count.InRange(3, 9), "Each tomato should become 1-3 stored seed packets");
+    }
+
+    [Test]
+    public async Task PlantBagEmptiesIntoGrinderUpTo15()
+    {
+        await SpawnTarget("KitchenReagentGrinder");
+        await SpawnEntity("APCBasic", SEntMan.GetCoordinates(TargetCoords));
+        var grinder = SEntMan.GetComponent<ReagentGrinderComponent>(SEntMan.GetEntity(Target!.Value));
+        Assert.That(grinder.StorageMaxEntities, Is.EqualTo(15));
+
+        var bag = await HoldPlantBag(Tomato, 20);
+        await Interact();
+        await RunTicks(5);
+
+        // Fills the grinder to capacity; the rest stays in the bag.
+        Assert.That(grinder.InputContainer.ContainedEntities, Has.Count.EqualTo(15));
+        Assert.That(SEntMan.GetComponent<StorageComponent>(bag).Container.ContainedEntities, Has.Count.EqualTo(5));
     }
 }

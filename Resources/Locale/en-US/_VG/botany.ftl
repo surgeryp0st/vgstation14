@@ -46,3 +46,16 @@ vg-seed-storage-column-stock = Stock
 vg-seed-storage-column-notes = Notes
 vg-seed-storage-column-dispense = Dispense
 vg-seed-storage-dispense-all = All
+vg-seed-storage-dump-verb = Empty into {THE($machine)}
+
+# Reagent grinder (Content.Shared/_VG/Kitchen)
+vg-grinder-dump-verb = Empty into {THE($machine)}
+vg-grinder-dump-full = {CAPITALIZE(THE($machine))} is full.
+vg-seed-storage-column-name-short = Name
+vg-seed-storage-column-lifespan-short = Life
+vg-seed-storage-column-endurance-short = End.
+vg-seed-storage-column-maturation-short = Mat.
+vg-seed-storage-column-production-short = Prod.
+vg-seed-storage-column-yield-short = Yield
+vg-seed-storage-column-potency-short = Pot.
+vg-seed-storage-column-stock-short = Stock

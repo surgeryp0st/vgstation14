@@ -1,0 +1,158 @@
+# /vg/: dev-map bluespace beakers with every botany chemical, placed next to the dev map's hydroponics trays.
+# One chemical per beaker so they can be used separately (many of them react or cancel out when mixed).
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerAmmonia
+  suffix: Ammonia, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-ammonia
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ammonia
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerDiethylamine
+  suffix: Diethylamine, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-diethylamine
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Diethylamine
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerEZNutrient
+  suffix: EZNutrient, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-e-z-nutrient
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EZNutrient
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerLeft4Zed
+  suffix: Left4Zed, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-left4-zed
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Left4Zed
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerMutagenicFertilizer
+  suffix: MutagenicFertilizer, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-mutagenic-fertilizer
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MutagenicFertilizer
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerPestKiller
+  suffix: PestKiller, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-pest-killer
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PestKiller
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerPlantBGone
+  suffix: PlantBGone, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-plant-b-gone
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PlantBGone
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerRobustHarvest
+  suffix: RobustHarvest, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-robust-harvest
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: RobustHarvest
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerSedin
+  suffix: Sedin, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-sedin
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Sedin
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerWeedKiller
+  suffix: WeedKiller, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-weed-killer
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: WeedKiller
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerUnstableMutagen
+  suffix: UnstableMutagen, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-unstable-mutagen
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: UnstableMutagen
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerCryoxadone
+  suffix: Cryoxadone, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-cryoxadone
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Cryoxadone
+        Quantity: 960

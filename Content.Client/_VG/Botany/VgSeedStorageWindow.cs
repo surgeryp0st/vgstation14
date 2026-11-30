@@ -27,14 +27,14 @@ public sealed class VgSeedStorageWindow : DefaultWindow
 
     private static readonly (Column Column, string Loc, float Width)[] Columns =
     {
-        (Column.Name, "vg-seed-storage-column-name", 170),
-        (Column.Lifespan, "vg-seed-storage-column-lifespan", 70),
-        (Column.Endurance, "vg-seed-storage-column-endurance", 75),
-        (Column.Maturation, "vg-seed-storage-column-maturation", 80),
-        (Column.Production, "vg-seed-storage-column-production", 80),
-        (Column.Yield, "vg-seed-storage-column-yield", 50),
-        (Column.Potency, "vg-seed-storage-column-potency", 60),
-        (Column.Stock, "vg-seed-storage-column-stock", 50),
+        (Column.Name, "vg-seed-storage-column-name", 180),
+        (Column.Lifespan, "vg-seed-storage-column-lifespan", 72),
+        (Column.Endurance, "vg-seed-storage-column-endurance", 72),
+        (Column.Maturation, "vg-seed-storage-column-maturation", 72),
+        (Column.Production, "vg-seed-storage-column-production", 72),
+        (Column.Yield, "vg-seed-storage-column-yield", 72),
+        (Column.Potency, "vg-seed-storage-column-potency", 72),
+        (Column.Stock, "vg-seed-storage-column-stock", 72),
     };
 
     private const float NotesWidth = 170;
@@ -48,8 +48,8 @@ public sealed class VgSeedStorageWindow : DefaultWindow
 
     public VgSeedStorageWindow()
     {
-        MinSize = new Vector2(1000, 420);
-        SetSize = new Vector2(1000, 520);
+        MinSize = new Vector2(1060, 420);
+        SetSize = new Vector2(1060, 520);
 
         _header = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal };
         _rows = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical };
@@ -78,13 +78,14 @@ public sealed class VgSeedStorageWindow : DefaultWindow
         foreach (var (column, loc, width) in Columns)
         {
             var arrow = column == _sortColumn ? (_ascending ? " ▲" : " ▼") : string.Empty;
+            // Short header text (the full name is in the tooltip) so it fits at the normal font size.
             var button = new Button
             {
-                Text = Loc.GetString(loc) + arrow,
+                Text = Loc.GetString(loc + "-short") + arrow,
                 MinWidth = width,
                 MaxWidth = width,
                 ClipText = true,
-                ToolTip = Loc.GetString("vg-seed-storage-sort-tooltip"),
+                ToolTip = Loc.GetString(loc) + ". " + Loc.GetString("vg-seed-storage-sort-tooltip"),
             };
             button.OnPressed += _ =>
             {
