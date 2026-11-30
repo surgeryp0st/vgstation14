@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "By AftrLite (GitHub). Based on the anywall format by 20nypercent and rye-rice (GitHub).",
+    "copyright": "Smoothing states and full icon ('frwindow'): From /vg/station13 (vgstation-coders), ported to /vg/station14 (https://github.com/vgstation-coders/vgstation13/blob/05124ead1c3d7f5593ff897c2033b470f12d83ea/icons/obj/structures/window.dmi). Other states: By AftrLite (GitHub). Based on the anywall format by 20nypercent and rye-rice (GitHub).",
     "size": {
         "x": 32,
         "y": 32
