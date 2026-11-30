@@ -75,6 +75,15 @@
   id: MobSkeletonPerson
   name: Urist McBones
   components:
+  # VG: vg13 Skellington. The skeleton isn't organic, so it gets the vg body pieces itself.
+  - type: VgSpecies
+    species: Skellington
+  - type: VgBody
+    prototype: Human
+  - type: VgLife
+  - type: VgIntent
+  - type: VgStatus
+  - type: VgMovement
   - type: Damageable
     damageModifierSet: Skeleton
   - type: Injurable
@@ -204,10 +213,10 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: Mobs/Species/Skeleton/parts.rsi
+    sprite: _VG/mob/human_races/skellington.rsi # VG: vg13 species sprite
   - type: VisualOrgan
     data:
-      sprite: Mobs/Species/Skeleton/parts.rsi
+      sprite: _VG/mob/human_races/skellington.rsi # VG: vg13 species sprite
   - type: VisualOrganMarkings
     markingData:
       group: Skeleton
@@ -218,7 +227,7 @@
   id: OrganSkeletonPersonTorso
 
 - type: entity
-  parent: [ OrganBaseHead, OrganSkeletonPersonExternal ]
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganSkeletonPersonExternal ] # VG: vg13 sprites are sexed
   id: OrganSkeletonPersonHead
   components:
   - type: Sprite

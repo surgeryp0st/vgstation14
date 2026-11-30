@@ -1,0 +1,587 @@
+# vgstation13 medicines (code/modules/reagents/reagents/reagents_medical.dm). The reagent is an ordinary SS14 reagent so
+# containers, reactions and machines work; its Life() behaviour is in the matching vgReagent. Ids are vg13's (lowercase),
+# which don't collide with SS14's CamelCase ones.
+# Not ported yet: drowsiness, hallucination and virus effects, which wait on those systems.
+
+- type: reagent
+  id: anti_toxin
+  name: reagent-name-vg-anti-toxin
+  group: Medicine
+  desc: reagent-desc-vg-anti-toxin
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: anti_toxin
+  overdoseAmount: 60
+  effects:
+  - !type:VgRemoveReagents
+    reagents: [Toxin, PlantBGone, stoxin, cyanide, Amatoxin, potassium_hydroxide]  # not ported yet: insecticide, solanine
+    amount: 2
+  - !type:VgRemoveReagents
+    reagents: [Plasma, SulfuricAcid, suxameth, CarpoToxin]
+    amount: 1
+  - !type:VgRemoveReagents
+    reagents: [ChloralHydrate]
+    amount: 5
+  - !type:VgRemoveReagents
+    reagents: [MindbreakerToxin]
+    amount: 2
+  - !type:VgLucidity
+    amount: 5
+  # Zombie powder (removed 0.5) comes back when it is ported.
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -2
+
+- type: reagent
+  id: bicaridine
+  name: reagent-name-vg-bicaridine
+  group: Medicine
+  desc: reagent-desc-vg-bicaridine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#5962F8"
+
+- type: vgReagent
+  id: bicaridine
+  overdoseAmount: 30
+  effects:
+  - !type:VgHealOrgan
+    brute: 2
+  overdoseEffects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 1
+    flat: true
+
+- type: reagent
+  id: kelotane
+  name: reagent-name-vg-kelotane
+  group: Medicine
+  desc: reagent-desc-vg-kelotane
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C2733F"
+
+- type: vgReagent
+  id: kelotane
+  effects:
+  - !type:VgHealOrgan
+    burn: 2
+
+- type: reagent
+  id: dexalin
+  name: reagent-name-vg-dexalin
+  group: Medicine
+  desc: reagent-desc-vg-dexalin
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#4CE9FF"
+
+- type: vgReagent
+  id: dexalin
+  effects:
+  - !type:VgAdjustDamage
+    type: Oxygen
+    amount: -2
+
+- type: reagent
+  id: inaprovaline
+  name: reagent-name-vg-inaprovaline
+  group: Medicine
+  desc: reagent-desc-vg-inaprovaline
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: inaprovaline
+  metabolism: 0.2
+  painResistance: 25
+  effects:
+  - !type:VgEaseLoseBreath
+    exceptSpecies: [ Vox ]
+  # Poison to Vox.
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 1
+    onlySpecies: [ Vox ]
+
+- type: reagent
+  id: tricordrazine
+  name: reagent-name-vg-tricordrazine
+  group: Medicine
+  desc: reagent-desc-vg-tricordrazine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: tricordrazine
+  effects:
+  - !type:VgAdjustDamage
+    type: Oxygen
+    amount: -1
+  - !type:VgHealOrgan
+    brute: 1
+    burn: 1
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+
+- type: reagent
+  id: alkysine
+  name: reagent-name-vg-alkysine
+  group: Medicine
+  desc: reagent-desc-vg-alkysine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: alkysine
+  metabolism: 0.05
+  overdoseAmount: 30
+  painResistance: 10
+  effects:
+  - !type:VgAdjustBrainLoss
+    amount: -3
+
+- type: reagent
+  id: alkycosine
+  name: reagent-name-vg-alkycosine
+  group: Medicine
+  desc: reagent-desc-vg-alkycosine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#EDEDED"
+
+- type: vgReagent
+  id: alkycosine
+  metabolism: 0.05
+  overdoseAmount: 30
+  painResistance: 15
+  effects:
+  - !type:VgAdjustBrainLoss
+    amount: -4
+
+- type: reagent
+  id: dermaline
+  name: reagent-name-vg-dermaline
+  group: Medicine
+  desc: reagent-desc-vg-dermaline
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: dermaline
+  effects:
+  - !type:VgHealOrgan
+    burn: 3
+
+- type: reagent
+  id: dexalinp
+  name: reagent-name-vg-dexalinp
+  group: Medicine
+  desc: reagent-desc-vg-dexalinp
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#4CE9FF"
+
+# vg13 sets oxygen damage to 0 outright.
+- type: vgReagent
+  id: dexalinp
+  effects:
+  - !type:VgAdjustDamage
+    type: Oxygen
+    amount: -1000
+    flat: true
+
+- type: reagent
+  id: cryoxadone
+  name: reagent-name-vg-cryoxadone
+  group: Medicine
+  desc: reagent-desc-vg-cryoxadone
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: cryoxadone
+  effects:
+  - !type:VgCryoHeal
+    amount: 1
+
+- type: reagent
+  id: clonexadone
+  name: reagent-name-vg-clonexadone
+  group: Medicine
+  desc: reagent-desc-vg-clonexadone
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: clonexadone
+  effects:
+  - !type:VgCryoHeal
+    amount: 3
+
+- type: reagent
+  id: paracetamol
+  name: reagent-name-vg-paracetamol
+  group: Medicine
+  desc: reagent-desc-vg-paracetamol
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C855DC"
+
+- type: vgReagent
+  id: paracetamol
+  painResistance: 60
+
+- type: reagent
+  id: oxycodone
+  name: reagent-name-vg-oxycodone
+  group: Medicine
+  desc: reagent-desc-vg-oxycodone
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C805DC"
+
+- type: vgReagent
+  id: oxycodone
+  metabolism: 0.05
+  effects:
+  - !type:VgNumbPain
+
+- type: reagent
+  id: tramadol
+  name: reagent-name-vg-tramadol
+  group: Medicine
+  desc: reagent-desc-vg-tramadol
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: tramadol
+  metabolism: 0.1
+  painResistance: 80
+  effects:
+  - !type:VgSpeedShockRecovery
+
+- type: reagent
+  id: synthocarisol
+  name: reagent-name-vg-synthocarisol
+  group: Medicine
+  desc: reagent-desc-vg-synthocarisol
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#580082"
+
+- type: vgReagent
+  id: synthocarisol
+  overdoseAmount: 30
+  effects:
+  - !type:VgHealOrgan
+    brute: 2
+
+# The face repair at tick 16+ waits for disfigurement. Its recipe (carpotoxin, cryptobiolin, copper) waits for those.
+- type: reagent
+  id: rezadone
+  name: reagent-name-vg-rezadone
+  group: Medicine
+  desc: reagent-desc-vg-rezadone
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: bitter
+  color: "#669900"
+
+- type: vgReagent
+  id: rezadone
+  overdoseAmount: 30
+  overdoseTick: 35
+  effects:
+  - !type:VgAdjustDamage
+    type: Clone
+    amount: -1
+    maxTick: 15
+  - !type:VgHealOrgan
+    brute: 1
+    burn: 1
+    maxTick: 15
+  - !type:VgAdjustDamage
+    type: Clone
+    amount: -2
+    minTick: 16
+    maxTick: 35
+  - !type:VgHealOrgan
+    brute: 2
+    burn: 1
+    minTick: 16
+    maxTick: 35
+
+# Hyronalin and arithrazine are in both games: SS14's reagent, vg13's behaviour and recipe.
+- type: vgReagent
+  id: Hyronalin
+  metabolism: 0.05
+  overdoseAmount: 30
+  effects:
+  - !type:VgAdjustRadiation
+    amount: -3
+
+- type: vgReagent
+  id: Arithrazine
+  metabolism: 0.05
+  overdoseAmount: 30
+  effects:
+  - !type:VgAdjustRadiation
+    amount: -7
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+  - !type:VgAdjustDamage
+    type: Brute
+    amount: 2
+    flat: true
+    chance: 15
+
+- type: reagent
+  id: charcoal
+  name: reagent-name-vg-charcoal
+  group: Medicine
+  desc: reagent-desc-vg-charcoal
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: medicine
+  color: "#333333"
+
+- type: vgReagent
+  id: charcoal
+  metabolism: 0.06
+  effects:
+  - !type:VgActivatedCharcoal {}
+
+- type: reagent
+  id: lexorin
+  name: reagent-name-vg-lexorin
+  group: Medicine
+  desc: reagent-desc-vg-lexorin
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: lexorin
+  effects:
+  - !type:VgAdjustDamage
+    type: Brute
+    amount: 1
+    chance: 33
+  - !type:VgAdjustDamage
+    type: Oxygen
+    amount: 3
+    flat: true
+
+- type: reagent
+  id: imidazoline
+  name: reagent-name-vg-imidazoline
+  group: Medicine
+  desc: reagent-desc-vg-imidazoline
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: imidazoline
+  effects:
+  - !type:VgHealInternalOrgans
+    organ: eyes
+    amount: 1
+    skipRobotic: true
+
+- type: reagent
+  id: peridaxon
+  name: reagent-name-vg-peridaxon
+  group: Medicine
+  desc: reagent-desc-vg-peridaxon
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: peridaxon
+  overdoseAmount: 10
+  effects:
+  - !type:VgHealInternalOrgans
+    parent: chest
+    amount: 0.2
+
+- type: reagent
+  id: leporazine
+  name: reagent-name-vg-leporazine
+  group: Medicine
+  desc: reagent-desc-vg-leporazine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: leporazine
+  effects:
+  - !type:VgMoveBodyTemperature {}
+
+# Not ported: the stun reduction (the stun is an SS14 status effect with no way to shorten it yet), hallucination
+# and mindbreaker removal (no hallucination system).
+- type: reagent
+  id: synaptizine
+  name: reagent-name-vg-synaptizine
+  group: Medicine
+  desc: reagent-desc-vg-synaptizine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: synaptizine
+  metabolism: 0.01
+  overdoseAmount: 30
+  painResistance: 40
+  effects:
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -5
+    add: true
+  - !type:VgRemoveReagents
+    reagents: [MindbreakerToxin]
+    amount: 10 # 5 units
+  - !type:VgLucidity
+    amount: 10
+    flat: true
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 1
+    flat: true
+    chance: 60
+
+- type: reagent
+  id: methylin
+  name: reagent-name-vg-methylin
+  group: Medicine
+  desc: reagent-desc-vg-methylin
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#CC1122"
+
+# Left out: the random twitch/blink/shiver emote, which waits for emotes.
+- type: vgReagent
+  id: methylin
+  metabolism: 0.03
+  overdoseAmount: 15
+  overdoseEffects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 1
+    flat: true
+  - !type:VgAdjustBrainLoss
+    amount: 2
+
+- type: reagent
+  id: phalanximine
+  name: reagent-name-vg-phalanximine
+  group: Medicine
+  desc: reagent-desc-vg-phalanximine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#1A1A1A"
+
+- type: vgReagent
+  id: phalanximine
+  effects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -2
+  - !type:VgAdjustRadiation
+    amount: 4
+
+- type: reagent
+  id: priaxate
+  name: reagent-name-vg-priaxate
+  group: Medicine
+  desc: reagent-desc-vg-priaxate
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#CD8471"
+
+- type: vgReagent
+  id: priaxate
+  metabolism: 0.4
+  effects:
+  - !type:VgAdjustDamage
+    type: Oxygen
+    amount: -3
+  - !type:VgHealOrgan
+    brute: 3
+    burn: 3
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -3
+  - !type:VgAdjustDamage
+    type: Oxygen
+    amount: -2
+    onlySpecies: [Vox]
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -2
+    onlySpecies: [Vox]
+
+- type: reagent
+  id: trinitrine
+  name: reagent-name-vg-trinitrine
+  group: Medicine
+  desc: reagent-desc-vg-trinitrine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#CED7D5"
+
+# Left out: the 5% "pain in your head" message, which waits on a pain message effect.
+- type: vgReagent
+  id: trinitrine
+  overdoseTick: 50
+  effects:
+  - !type:VgAdjustDamage
+    type: Oxygen
+    amount: 1
+    chance: 10
+  - !type:VgHealInternalOrgans
+    organ: heart
+    amount: 0.2
+    skipRobotic: true
+    chance: 50
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: 2
+    chance: 10
+
+- type: reagent
+  id: lipozine
+  name: reagent-name-vg-lipozine
+  group: Medicine
+  desc: reagent-desc-vg-lipozine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#BBEDA4"
+
+- type: vgReagent
+  id: lipozine
+  nutrimentFactor: -2
+  effects:
+  - !type:VgResetOvereat {}
+
+# vg13 ethylredoxrazine, on SS14's reagent of the same name.
+- type: vgReagent
+  id: Ethylredoxrazine
+  effects:
+  - !type:VgSoberUp {}

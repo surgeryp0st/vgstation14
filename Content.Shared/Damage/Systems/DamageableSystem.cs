@@ -15,6 +15,7 @@ namespace Content.Shared.Damage.Systems;
 
 public sealed partial class DamageableSystem : EntitySystem
 {
+    [Dependency] private Content.Shared._VG.Species.VgSpeciesSystem _vgSpecies = default!; // VG
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private INetManager _netMan = default!;
     [Dependency] private MobThresholdSystem _mobThreshold = default!;

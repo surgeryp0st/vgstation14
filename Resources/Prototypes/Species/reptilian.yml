@@ -1,11 +1,12 @@
+# VG: the body parts use vg13's species sprites (Resources/Textures/_VG/mob/human_races, made with Tools/_VG/species_rsi.py).
 - type: species
   id: Reptilian
   name: species-name-reptilian
   roundStart: true
   prototype: MobReptilian
-  defaultSkinTone: "#34a223"
+  defaultSkinTone: "#ffffff" # VG: vg13 sprites keep their own colours
   dollPrototype: AppearanceReptilian
-  skinColoration: Hues
+  skinColoration: TintedHues # VG: vg13 sprites keep their own colours
   maleFirstNames: NamesReptilianMale
   femaleFirstNames: NamesReptilianFemale
   naming: FirstDashFirst

@@ -72,6 +72,9 @@
   id: MobDiona
   name: Urist McPlants
   components:
+  # VG: vg13 Diona.
+  - type: VgSpecies
+    species: Diona
   - type: Respirator
     damage:
       types:
@@ -197,7 +200,7 @@
   components:
   - type: VisualOrgan
     data:
-      sprite: Mobs/Species/Diona/parts.rsi
+      sprite: _VG/mob/human_races/diona.rsi # VG: vg13 species sprite
   - type: VisualOrganMarkings
     markingData:
       group: Diona
@@ -208,14 +211,14 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: Mobs/Species/Diona/parts.rsi
+    sprite: _VG/mob/human_races/diona.rsi # VG: vg13 species sprite
 
 - type: entity
-  parent: [ OrganBaseTorso, OrganDionaExternal ]
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganDionaExternal ] # VG: vg13 sprites are sexed
   id: OrganDionaTorso
 
 - type: entity
-  parent: [ OrganBaseHead, OrganDionaExternal ]
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganDionaExternal ] # VG: vg13 sprites are sexed
   id: OrganDionaHead
 
 - type: entity

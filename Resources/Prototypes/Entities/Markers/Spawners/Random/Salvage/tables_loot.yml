@@ -261,7 +261,7 @@
     - id: BlueprintSeismicCharge
     - id: WeaponCrusherGlaive
     - id: ClothingOuterHardsuitSalvage
-    - id: ChemistryBottleOmnizine
+#    - id: ChemistryBottleOmnizine # VG: SS14-only chem item disabled
     - !type:GroupSelector
       children:
       - id: JetpackBlueFilled

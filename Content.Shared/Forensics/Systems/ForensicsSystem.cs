@@ -102,9 +102,7 @@ public sealed partial class ForensicsSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnMeleeHit(Entity<ForensicsComponent> weapon, ref MeleeHitEvent args)
     {
-        if ((!args.BaseDamage.DamageDict.TryGetValue("Blunt", out var bluntDamage) || bluntDamage.Value <= 0) &&
-            (!args.BaseDamage.DamageDict.TryGetValue("Slash", out var slashDamage) || slashDamage.Value <= 0) &&
-            (!args.BaseDamage.DamageDict.TryGetValue("Piercing", out var pierceDamage) || pierceDamage.Value <= 0))
+        if (!args.BaseDamage.DamageDict.TryGetValue("Brute", out var bruteDamage) || bruteDamage.Value <= 0) // VG: was Blunt/Slash/Piercing
             return;
 
         foreach (var hitEntity in args.HitEntities)

@@ -82,6 +82,9 @@
   id: MobSlimePerson
   name: Urist McWobble
   components:
+  # VG: vg13 Slime.
+  - type: VgSpecies
+    species: Slime
   - type: Storage
     clickInsert: false
     grid:
@@ -201,10 +204,10 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: Mobs/Species/Slime/parts.rsi
+    sprite: _VG/mob/human_races/slime.rsi # VG: vg13 species sprite
   - type: VisualOrgan
     data:
-      sprite: Mobs/Species/Slime/parts.rsi
+      sprite: _VG/mob/human_races/slime.rsi # VG: vg13 species sprite
   - type: VisualOrganMarkings
     markingData:
       group: Slime
@@ -214,7 +217,7 @@
   id: OrganSlimePersonTorso
 
 - type: entity
-  parent: [ OrganBaseHead, OrganSlimePersonExternal ]
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganSlimePersonExternal ] # VG: vg13 sprites are sexed
   id: OrganSlimePersonHead
 
 - type: entity

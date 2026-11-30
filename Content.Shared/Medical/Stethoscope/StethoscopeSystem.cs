@@ -22,7 +22,7 @@ public sealed partial class StethoscopeSystem : EntitySystem
     [Dependency] private DamageableSystem _damageable = default!;
 
     // The damage type to "listen" for with the stethoscope.
-    private const string DamageToListenFor = "Asphyxiation";
+    private const string DamageToListenFor = "Oxygen"; // VG: was Asphyxiation
 
     public override void Initialize()
     {

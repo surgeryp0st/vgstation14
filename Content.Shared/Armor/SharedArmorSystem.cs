@@ -48,6 +48,9 @@ public abstract partial class SharedArmorSystem : EntitySystem
         if (TryComp<MaskComponent>(uid, out var mask) && mask.IsToggled)
             return;
 
+        // VG: vg13 mobs use vg13 armor (VgArmorSystem) instead.
+        if (HasComp<Content.Shared._VG.Body.VgBodyComponent>(Transform(uid).ParentUid))
+            return;
         args.Args.Damage = DamageSpecifier.ApplyModifierSet(args.Args.Damage, component.Modifiers);
     }
 

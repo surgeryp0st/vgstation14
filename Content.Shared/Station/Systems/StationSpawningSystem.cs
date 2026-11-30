@@ -383,6 +383,9 @@ public sealed partial class StationSpawningSystem : EntitySystem
             EquipStartingGear(entity.Value, startingGear, raiseEvent: false);
         }
 
+        var vgGearEv = new Content.Shared._VG.Species.VgSpeciesGearEvent(job); // VG: the species' own job outfit
+        RaiseLocalEvent(entity.Value, ref vgGearEv);
+
         var gearEquippedEv = new StartingGearEquippedEvent(entity.Value);
         RaiseLocalEvent(entity.Value, ref gearEquippedEv);
 

@@ -1,3 +1,4 @@
+# VG: reagent ids of chemicals vg13 also has are swapped to the vg13 ids (docs/_VG/port-decisions.md).
 - type: entity
   parent: BaseItem
   id: BaseHealingItem
@@ -14,46 +15,11 @@
     price: 0
 
 - type: entity
-  name: ointment
-  description: Used to treat those nasty burns. Less effective on caustic burns.
-  parent: BaseHealingItem
+  # VG: replaced by vg13's ointment; this id stays so maps, fills and recipes keep working.
+  parent: VgOintment
   id: Ointment
   suffix: Full
-  components:
-  - type: Tag
-    tags:
-    - Ointment
-  - type: Sprite
-    state: ointment
-  - type: Item
-    heldPrefix: ointment
-    storedSprite:
-      state: ointment-storage
-      sprite: Objects/Specific/Medical/medical.rsi
-  - type: Healing
-    damageContainers:
-      - Biological
-    damage:
-      types:
-        Heat: -5
-        Cold: -5
-        Shock: -5
-        Caustic: -1.5
-    healingBeginSound:
-      path: "/Audio/Items/Medical/ointment_begin.ogg"
-      params:
-        volume: 1.0
-        variation: 0.125
-    healingEndSound:
-      path: "/Audio/Items/Medical/ointment_end.ogg"
-      params:
-        volume: 1.0
-        variation: 0.125
-  - type: Stack
-    stackType: Ointment
-    count: 10
-  - type: StackPrice
-    price: 5
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   id: Ointment1
@@ -61,7 +27,6 @@
   suffix: Single
   components:
   - type: Stack
-    stackType: Ointment
     count: 1
 
 - type: entity
@@ -113,42 +78,11 @@
     count: 1
 
 - type: entity
-  name: bruise pack
-  description: A therapeutic gel pack and bandages designed to treat blunt-force trauma.
-  parent: BaseHealingItem
+  # VG: replaced by vg13's roll of gauze; this id stays so maps, fills and recipes keep working.
+  parent: VgBruisePack
   id: Brutepack
   suffix: Full
-  components:
-  - type: Tag
-    tags:
-    - Brutepack
-  - type: Sprite
-    state: brutepack
-  - type: Item
-    heldPrefix: brutepack
-  - type: Healing
-    damageContainers:
-      - Biological
-    damage:
-      types:
-        Blunt: -5
-        Piercing: -5
-        Slash: -5
-    healingBeginSound:
-      path: "/Audio/Items/Medical/brutepack_begin.ogg"
-      params:
-        volume: 1.0
-        variation: 0.125
-    healingEndSound:
-      path: "/Audio/Items/Medical/brutepack_end.ogg"
-      params:
-        volume: 1.0
-        variation: 0.125
-  - type: Stack
-    stackType: Brutepack
-    count: 10
-  - type: StackPrice
-    price: 5
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   id: Brutepack1
@@ -156,7 +90,6 @@
   suffix: Single
   components:
   - type: Stack
-    stackType: Brutepack
     count: 1
 
 - type: entity
@@ -289,46 +222,18 @@
           variation: 0.125
 
 - type: entity
-  name: roll of gauze
-  description: Some sterile gauze to wrap around bloody stumps.
-  parent: BaseHealingItem
+  # VG: replaced by vg13's roll of gauze; this id stays so maps, fills and recipes keep working.
+  parent: VgBruisePack
   id: Gauze
   suffix: Full
+  categories: [ HideSpawnMenu ]
   components:
-  - type: Tag
-    tags:
-    - Gauze
-  - type: Sprite
-    state: gauze
   - type: Item
     heldPrefix: gauze
     storedRotation: -90
   - type: Construction
     graph: Gauze
     node: gauze
-  - type: Healing
-    damageContainers:
-      - Biological
-    damage:
-      types:
-        Slash: -5
-        Piercing: -10
-    bloodlossModifier: -10
-    healingBeginSound:
-      path: "/Audio/Items/Medical/brutepack_begin.ogg"
-      params:
-        volume: 1.0
-        variation: 0.125
-    healingEndSound:
-      path: "/Audio/Items/Medical/brutepack_end.ogg"
-      params:
-        volume: 1.0
-        variation: 0.125
-  - type: Stack
-    stackType: Gauze
-    count: 10
-  - type: StackPrice
-    price: 10
 
 - type: entity
   id: Gauze1
@@ -448,7 +353,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Dexalin
+      - ReagentId: dexalin
         Quantity: 20
 
 - type: entity
@@ -480,7 +385,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Dylovene
+      - ReagentId: anti_toxin
         Quantity: 20
 
 - type: entity
@@ -640,7 +545,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Kelotane
+      - ReagentId: kelotane
         Quantity: 20
 
 - type: entity
@@ -672,7 +577,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Dermaline
+      - ReagentId: dermaline
         Quantity: 20
 
 - type: entity
@@ -715,7 +620,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Tricordrazine
+      - ReagentId: tricordrazine
         Quantity: 20
 
 - type: entity
@@ -761,7 +666,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Bicaridine
+      - ReagentId: bicaridine
         Quantity: 20
 
 - type: entity
@@ -909,7 +814,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Inaprovaline
+      - ReagentId: inaprovaline
         Quantity: 15
 
 - type: entity
@@ -935,7 +840,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Bicaridine
+      - ReagentId: bicaridine
         Quantity: 15
 
 - type: entity
@@ -948,7 +853,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Dermaline
+      - ReagentId: dermaline
         Quantity: 15
 
 - type: entity

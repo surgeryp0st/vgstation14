@@ -97,6 +97,10 @@ public sealed partial class SlipperySystem : EntitySystem
 
     public void TrySlip(EntityUid uid, SlipperyComponent component, EntityUid other, bool requiresContact = true)
     {
+        // VG: vg mobs slip by vg13's rules.
+        if (EntityManager.System<Content.Shared._VG.Slip.VgSlipSystem>().TrySlip(uid, component, other))
+            return;
+
         var knockedDown = _knockedDownQuery.HasComp(other);
         if (knockedDown && !component.SlipData.SuperSlippery)
             return;

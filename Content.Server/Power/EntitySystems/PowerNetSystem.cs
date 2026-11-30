@@ -325,6 +325,10 @@ namespace Content.Server.Power.EntitySystems
             if (comp.PowerDisabled)
                 return false;
 
+            // VG: vg13 APC channel cut
+            if (comp.VgChannelCut)
+                return false;
+
             // Doesn't need power, so always powered
             if (!comp.NeedsPower)
                 return true;

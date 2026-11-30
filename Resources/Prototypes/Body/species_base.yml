@@ -40,10 +40,7 @@
     horizontalRotation: 90
   - type: HumanoidProfile
   - type: TypingIndicator
-  - type: SlowOnDamage
-    speedModifierThresholds:
-      60: 0.7
-      80: 0.5
+  # VG: no SlowOnDamage; vg13 movement slows the badly hurt itself (VgMovementSystem).
   - type: Fixtures
     fixtures: # TODO: This needs a second fixture just for mob collisions.
       fix1:
@@ -134,6 +131,8 @@
         type: HumanoidMarkingModifierBoundUserInterface
       enum.StrippingUiKey.Key:
         type: StrippableBoundUserInterface
+      enum.VgSurgeryUiKey.Organ: # VG: vg13 surgery's organ choice
+        type: VgSurgeryOrganBoundUserInterface
   - type: Puller
   - type: Speech
     speechSounds: Alto
@@ -182,16 +181,32 @@
       types:
         Blunt: 0.50
         Heat: 0.1
-  - type: PassiveDamage
-    intervalHaltOnDamageTaken: 5s
-    allowedStates:
-    - Alive
-    damage:
-      types:
-        Heat: -0.07
-        Blunt: -0.05
-        Piercing: -0.05
-        Slash: -0.05
+  # VG: no PassiveDamage regen; vg13 bodies heal through their wounds instead.
+  # VG: vg13 limbs, wounds and Life() tick.
+  - type: VgBody
+    prototype: Human
+  - type: VgLife
+  # VG: vg13 intents and zone selector replace combat mode.
+  - type: VgIntent
+  # VG: vg13 halloss and traumatic shock; stamina damage becomes halloss.
+  - type: VgStatus
+  # VG: vg13 movement speeds and slowdowns.
+  - type: VgMovement
+  # VG: vg13 breathing (human lungs by default) instead of SS14's respirator.
+  - type: VgBreathing
+  # VG: vg13 species numbers; species override the id.
+  - type: VgSpecies
+    species: Human
+  # VG: vg13 reagent metabolism on the Life() tick.
+  - type: VgMetabolism
+  # VG: vg13's radiation dose replaces SS14's instant radiation damage.
+  - type: VgRadiation
+  # VG: vg13 nutrition replaces SS14's hunger and thirst.
+  - type: VgNutrition
+  # VG: vg13 body temperature, hypothermia and temperature damage.
+  - type: VgBodyTemperature
+  - type: Bloodstream
+    damageBleedModifiers: VgNoDamageBleed # VG: bleeding comes from vg wounds
   - type: Fingerprint
   - type: Blindable
   - type: Temperature
@@ -209,14 +224,7 @@
       293: 0.9
       280: 0.8
       260: 0.7
-  - type: ThermalRegulator
-    metabolismHeat: 800
-    radiatedHeat: 100
-    implicitHeatRegulation: 500
-    sweatHeatRegulation: 2000
-    shiveringHeatRegulation: 2000
-    normalBodyTemperature: 310.15
-    thermalRegulationTemperatureThreshold: 2
+  # VG: no ThermalRegulator; vg13 body temperature (VgBodyTemperature) regulates instead.
   - type: Perishable
   - type: Butcherable
     spawned:

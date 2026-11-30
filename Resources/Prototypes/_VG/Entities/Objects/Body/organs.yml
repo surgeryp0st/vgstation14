@@ -1,0 +1,141 @@
+# vgstation13 internal organs out of a body (code/modules/organs/organ_objects.dm, brain_item.dm).
+# They die after a while outside a body unless kept somewhere safe (VgOrganItemSystem).
+
+- type: entity
+  parent: BaseItem
+  id: VgBaseOrgan
+  abstract: true
+  description: It looks like it probably just plopped out.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/surgery.rsi
+  - type: Item
+    size: Small
+  - type: Appearance
+
+- type: entity
+  parent: VgBaseOrgan
+  id: VgOrganHeart
+  name: heart
+  components:
+  - type: Sprite
+    layers:
+    - state: heart-on
+      map: [ "enum.VgOrganVisualLayers.Base" ]
+  - type: VgOrganItem
+    organ: heart
+  - type: GenericVisualizer
+    visuals:
+      enum.VgOrganVisuals.Dead:
+        enum.VgOrganVisualLayers.Base:
+          True: { state: heart-off }
+          False: { state: heart-on }
+
+- type: entity
+  parent: VgBaseOrgan
+  id: VgOrganLungs
+  name: human lungs
+  components:
+  - type: Sprite
+    layers:
+    - state: lungs
+      map: [ "enum.VgOrganVisualLayers.Base" ]
+  - type: VgOrganItem
+    organ: lungs
+  - type: GenericVisualizer
+    visuals:
+      enum.VgOrganVisuals.Dead:
+        enum.VgOrganVisualLayers.Base:
+          True: { color: "#808080" }
+          False: { color: "#FFFFFF" }
+
+- type: entity
+  parent: VgBaseOrgan
+  id: VgOrganLiver
+  name: liver
+  components:
+  - type: Sprite
+    layers:
+    - state: liver
+      map: [ "enum.VgOrganVisualLayers.Base" ]
+  - type: VgOrganItem
+    organ: liver
+  - type: GenericVisualizer
+    visuals:
+      enum.VgOrganVisuals.Dead:
+        enum.VgOrganVisualLayers.Base:
+          True: { color: "#808080" }
+          False: { color: "#FFFFFF" }
+
+- type: entity
+  parent: VgBaseOrgan
+  id: VgOrganKidneys
+  name: kidneys
+  components:
+  - type: Sprite
+    layers:
+    - state: kidneys
+      map: [ "enum.VgOrganVisualLayers.Base" ]
+  - type: VgOrganItem
+    organ: kidneys
+  - type: GenericVisualizer
+    visuals:
+      enum.VgOrganVisuals.Dead:
+        enum.VgOrganVisualLayers.Base:
+          True: { color: "#808080" }
+          False: { color: "#FFFFFF" }
+
+- type: entity
+  parent: VgBaseOrgan
+  id: VgOrganBrain
+  name: brain
+  description: A piece of juicy meat found in a person's head.
+  components:
+  - type: Sprite
+    layers:
+    - state: brain2
+      map: [ "enum.VgOrganVisualLayers.Base" ]
+  - type: VgOrganItem
+    organ: brain
+  - type: GenericVisualizer
+    visuals:
+      enum.VgOrganVisuals.Dead:
+        enum.VgOrganVisualLayers.Base:
+          True: { color: "#808080" }
+          False: { color: "#FFFFFF" }
+
+- type: entity
+  parent: VgBaseOrgan
+  id: VgOrganAppendix
+  name: appendix
+  components:
+  - type: Sprite
+    layers:
+    - state: appendix
+      map: [ "enum.VgOrganVisualLayers.Base" ]
+  - type: VgOrganItem
+    organ: appendix
+  - type: GenericVisualizer
+    visuals:
+      enum.VgOrganVisuals.Dead:
+        enum.VgOrganVisualLayers.Base:
+          True: { color: "#808080" }
+          False: { color: "#FFFFFF" }
+
+- type: entity
+  parent: VgBaseOrgan
+  id: VgOrganEyes
+  name: eyeballs
+  components:
+  - type: Sprite
+    layers:
+    - state: eyes
+      map: [ "enum.VgOrganVisualLayers.Base" ]
+  - type: VgOrganItem
+    organ: eyes
+  - type: GenericVisualizer
+    visuals:
+      enum.VgOrganVisuals.Dead:
+        enum.VgOrganVisualLayers.Base:
+          True: { color: "#808080" }
+          False: { color: "#FFFFFF" }

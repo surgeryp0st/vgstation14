@@ -45,6 +45,7 @@ namespace Content.Shared.Nutrition.EntitySystems;
 /// </summary>
 public sealed partial class IngestionSystem : EntitySystem
 {
+    [Dependency] private Content.Shared._VG.Nutrition.VgIngestionSystem _vgIngestion = default!; // VG
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
     [Dependency] private FlavorProfileSystem _flavorProfile = default!;
@@ -175,7 +176,7 @@ public sealed partial class IngestionSystem : EntitySystem
     /// <param name="food">Entity being eaten</param>
     /// <param name="stomachs">Stomachs available to digest</param>
     /// <param name="popup">Should we also display popup text if it exists?</param>
-    public bool IsDigestibleBy(EntityUid food, List<Entity<StomachComponent>> stomachs, out bool popup)
+    public bool IsDigestibleBy(EntityUid food, List<Entity<StomachComponent>>? stomachs, out bool popup) // VG: null for vg13 bodies
     {
         popup = false;
         var ev = new IsDigestibleEvent();
@@ -186,6 +187,13 @@ public sealed partial class IngestionSystem : EntitySystem
 
         if (ev.Universal)
             return true;
+
+        // VG: a vg13 body (no SS14 stomachs) eats what a human stomach does.
+        if (stomachs == null)
+        {
+            popup = ev.SpecialDigestion;
+            return !ev.SpecialDigestion;
+        }
 
         if (ev.SpecialDigestion)
         {
@@ -243,7 +251,9 @@ public sealed partial class IngestionSystem : EntitySystem
         var food = args.Ingested;
         var forceFed = args.User != entity.Owner;
 
-        if (!_body.TryGetOrgansWithComponent<StomachComponent>(entity!, out var stomachs))
+        // VG: vg13 bodies have no SS14 stomachs.
+        List<Entity<StomachComponent>>? stomachs = null;
+        if (!_vgIngestion.Applies(entity) && !_body.TryGetOrgansWithComponent<StomachComponent>(entity!, out stomachs))
             return;
 
         // Can we digest the specific item we're trying to eat?
@@ -308,14 +318,17 @@ public sealed partial class IngestionSystem : EntitySystem
         if (!CanConsume(args.User, entity, food, out var solution, out _))
             return;
 
-        if (!_body.TryGetOrgansWithComponent<StomachComponent>(entity!, out var stomachs))
+        // VG: vg13 bodies take food straight into the bloodstream instead of a stomach.
+        var vgIngest = _vgIngestion.Applies(entity);
+        List<Entity<StomachComponent>>? stomachs = null;
+        if (!vgIngest && !_body.TryGetOrgansWithComponent<StomachComponent>(entity!, out stomachs))
             return;
 
         var forceFed = args.User != entity.Owner;
 
-        var highestAvailable = FixedPoint2.Zero;
+        var highestAvailable = vgIngest ? _vgIngestion.AvailableVolume(entity) : FixedPoint2.Zero; // VG
         Entity<StomachComponent>? stomachToUse = null;
-        foreach (var ent in stomachs)
+        foreach (var ent in stomachs ?? new()) // VG
         {
             var owner = ent.Owner;
             if (!_solutionContainer.ResolveSolution(owner, StomachSystem.DefaultSolutionName, ref ent.Comp.Solution, out var stomachSol))
@@ -332,7 +345,7 @@ public sealed partial class IngestionSystem : EntitySystem
         }
 
         // All stomachs are full or we have no stomachs
-        if (stomachToUse == null)
+        if (vgIngest ? highestAvailable <= FixedPoint2.Zero : stomachToUse == null) // VG
         {
             // Very long
             _popup.PopupEntity(Loc.GetString("ingestion-you-cannot-ingest-any-more", ("verb", GetEdibleVerb(food))), entity, entity);
@@ -374,7 +387,10 @@ public sealed partial class IngestionSystem : EntitySystem
         var afterEv = new IngestedEvent(args.User, entity, split, forceFed, beforeEv.Transfer >= beforeEv.Max);
         RaiseLocalEvent(food, ref afterEv);
 
-        _stomach.TryTransferSolution((stomachToUse.Value, stomachToUse.Value.Comp), split);
+        if (vgIngest) // VG
+            _vgIngestion.TryIngest(entity, split);
+        else
+            _stomach.TryTransferSolution((stomachToUse!.Value, stomachToUse.Value.Comp), split);
 
         if (!afterEv.Destroy)
         {

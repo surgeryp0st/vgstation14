@@ -132,6 +132,10 @@ public sealed partial class TemperatureSystem
 
     private void ServerAlert(Entity<AlertsComponent> entity, ref TemperatureChangedEvent args)
     {
+        // VG: vg13 bodies get vg13's temperature alert from VgBodyTemperatureSystem.
+        if (HasComp<Content.Shared._VG.Temperature.VgBodyTemperatureComponent>(entity))
+            return;
+
         ProtoId<AlertPrototype> type;
         float threshold;
         float idealTemp;
@@ -177,6 +181,10 @@ public sealed partial class TemperatureSystem
 
     private void EnqueueDamage(Entity<TemperatureDamageComponent> ent, ref TemperatureChangedEvent args)
     {
+        // VG: vg13 bodies take vg13's temperature damage in VgBodyTemperatureSystem.
+        if (HasComp<Content.Shared._VG.Temperature.VgBodyTemperatureComponent>(ent))
+            return;
+
         if (ShouldUpdateDamage.Add(ent) && !ent.Comp.TakingDamage)
             ent.Comp.LastUpdate = _gameTiming.CurTime;
     }

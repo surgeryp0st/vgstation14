@@ -214,7 +214,7 @@ public sealed class SuicideCommandTests : GameTest
                 Assert.That(_sMobStateSystem.IsDead(player, mobStateComp));
                 Assert.That(STryComp<GhostComponent>(mindComponent.CurrentEntity, out var ghostComp) &&
                             !ghostComp.CanReturnToBody);
-                Assert.That(_sDamageableSystem.GetAllDamage((player, damageableComp)).DamageDict["Slash"], Is.EqualTo(lethalDamageThreshold));
+                Assert.That(_sDamageableSystem.GetAllDamage((player, damageableComp)).DamageDict["Brute"], Is.EqualTo(lethalDamageThreshold)); // VG: Slash is vg Brute
             }
         });
     }
@@ -264,7 +264,7 @@ public sealed class SuicideCommandTests : GameTest
                 Assert.That(_sMobStateSystem.IsDead(player, mobStateComp));
                 Assert.That(STryComp<GhostComponent>(mindComponent.CurrentEntity, out var ghostComp) &&
                             !ghostComp.CanReturnToBody);
-                Assert.That(_sDamageableSystem.GetAllDamage((player, damageableComp)).DamageDict["Slash"], Is.EqualTo(lethalDamageThreshold / 2));
+                Assert.That(_sDamageableSystem.GetAllDamage((player, damageableComp)).DamageDict["Brute"], Is.EqualTo(lethalDamageThreshold)); // VG: Slash and Blunt both become vg Brute
             }
         });
     }

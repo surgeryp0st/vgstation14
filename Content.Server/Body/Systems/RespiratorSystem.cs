@@ -84,6 +84,10 @@ public sealed partial class RespiratorSystem : EntitySystem
 
             respirator.NextUpdate += respirator.AdjustedUpdateInterval;
 
+            // VG: vg13 bodies breathe the vg13 way (VgBreathingSystem).
+            if (HasComp<Content.Shared._VG.Body.VgBodyComponent>(uid))
+                continue;
+
             if (_mobState.IsDead(uid))
                 continue;
 

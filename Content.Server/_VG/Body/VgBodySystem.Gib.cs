@@ -1,0 +1,78 @@
+using Content.Server.Body.Components;
+using Content.Server.Ghost.Components;
+using Content.Shared._VG.Body;
+using Content.Shared.Chemistry.Reagent;
+using Content.Shared.Maps;
+using Content.Shared.Mind;
+using Content.Shared.Mind.Components;
+using Content.Shared.Physics;
+using Content.Shared.Sprite;
+using Robust.Shared.Prototypes;
+
+namespace Content.Server._VG.Body;
+
+public sealed partial class VgBodySystem
+{
+    [Dependency] private readonly MetaDataSystem _metaData = default!;
+    [Dependency] private readonly SharedMindSystem _mind = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly TurfSystem _turf = default!;
+
+    /// <summary>
+    ///     The <see cref="RandomSpriteComponent"/> layer of a gib that takes the blood colour; the flesh layer keeps its own.
+    /// </summary>
+    private const string GibBloodLayer = "blood";
+
+    protected override Color BloodColor(EntityUid uid)
+    {
+        if (TryComp<BloodstreamComponent>(uid, out var bloodstream) &&
+            Prototypes.TryIndex<ReagentPrototype>(bloodstream.BloodReagent, out var blood))
+        {
+            return blood.SubstanceColor;
+        }
+
+        return base.BloodColor(uid);
+    }
+
+    protected override void SpawnedGib(EntityUid gib, Color blood)
+    {
+        if (!TryComp<RandomSpriteComponent>(gib, out var sprite) || !sprite.Selected.TryGetValue(GibBloodLayer, out var layer))
+            return;
+
+        sprite.Selected[GibBloodLayer] = (layer.State, blood);
+        Dirty(gib, sprite);
+    }
+
+    protected override void StreakGib(EntityUid gib, Direction direction)
+    {
+        var xform = Transform(gib);
+        var target = xform.Coordinates.Offset(direction.ToVec());
+        if (!target.TryGetTileRef(out var tile, EntityManager) || _turf.IsTileBlocked(tile.Value, CollisionGroup.Impassable))
+            return;
+
+        _transform.SetCoordinates(gib, xform, target);
+    }
+
+    /// <summary>
+    ///     vg13 head transfer_identity(): the severed head is named for its owner and takes their mind with the brain.
+    /// </summary>
+    protected override void LimbDropped(Entity<VgBodyComponent> ent, VgLimb limb, EntityUid item)
+    {
+        if ((limb.BodyPart & VgBodyParts.Head) == 0)
+            return;
+
+        _metaData.SetEntityName(item, Loc.GetString("vg-limb-head-name", ("owner", ent.Owner)));
+
+        // As SS14's brains: a head can't do anything, so moving ghosts you.
+        MoveMind(ent, item);
+    }
+
+    /// <summary>
+    ///     vg13 head attach end_step(): the head's mind goes back into the body.
+    /// </summary>
+    protected override void LimbAttached(Entity<VgBodyComponent> ent, VgLimb limb, Entity<VgLimbItemComponent> item)
+    {
+        if ((limb.BodyPart & VgBodyParts.Head) != 0)
+            MoveMind(item, ent);
+    }
+}

@@ -1,0 +1,73 @@
+# vg13 internal organ surgery (code/modules/surgery/organs_internal.dm). All priority 2, on a limb open all the way.
+# vg13's fix_organ fails differently by tool, so each tool is its own step here. Not ported yet: nanopaste.
+
+- type: vgSurgeryStep
+  id: FixOrganAdvanced
+  step: !type:VgFixOrganStep
+    priority: 2
+    duration: 7
+    failToxin: 5
+    tools:
+      VgAdvancedTraumaKit: 100
+
+- type: vgSurgeryStep
+  id: FixOrganGauze
+  step: !type:VgFixOrganStep
+    priority: 2
+    duration: 7
+    failToxin: 10
+    failOrganDamage: 5
+    failCut: 5
+    tools:
+      VgBruisePack: 75
+
+- type: vgSurgeryStep
+  id: FixRoboticOrgan
+  step: !type:VgFixRoboticOrganStep
+    priority: 2
+    duration: 7
+    tools:
+      VgBoneGel: 30
+    qualities:
+      Screwing: 70
+
+- type: vgSurgeryStep
+  id: DetachOrgan
+  step: !type:VgDetachOrganStep
+    priority: 2
+    duration: 9
+    tools:
+      VgScalpel: 100
+      ScalpelLaser: 100
+      KitchenKnife: 75
+      ShardBase: 50
+      ScalpelShiv: 50
+
+- type: vgSurgeryStep
+  id: RemoveOrgan
+  step: !type:VgRemoveOrganStep
+    priority: 2
+    duration: 6
+    digging: true
+    tools:
+      VgHemostat: 100
+      Fork: 20
+    qualities:
+      Cutting: 75
+
+- type: vgSurgeryStep
+  id: ReplaceOrgan
+  step: !type:VgReplaceOrganStep
+    priority: 2
+    duration: 6
+    tools:
+      VgBaseOrgan: 100
+
+- type: vgSurgeryStep
+  id: AttachOrgan
+  step: !type:VgAttachOrganStep
+    priority: 2
+    duration: 10
+    tools:
+      VgFixOVein: 100
+      CableStack: 75

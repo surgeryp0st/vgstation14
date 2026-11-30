@@ -115,6 +115,7 @@ namespace Content.Client.Input
                 human.AddFunction(keyFunction);
                 aghost.AddFunction(keyFunction);
             }
+            Content.Client._VG.Input.VgContexts.Setup(contexts); // VG
             human.AddFunction(ContentKeyFunctions.ToggleKnockdown);
             human.AddFunction(ContentKeyFunctions.OpenEmotesMenu);
 

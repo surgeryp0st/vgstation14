@@ -118,6 +118,9 @@
   id: MobReptilian
   name: Urist McScales
   components:
+  # VG: Reptilians are vg13 Unathi.
+  - type: VgSpecies
+    species: Unathi
   - type: Puller
     needsHands: false
   - type: Butcherable
@@ -192,10 +195,10 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: Mobs/Species/Reptilian/parts.rsi
+    sprite: _VG/mob/human_races/unathi.rsi # VG: vg13 species sprite
   - type: VisualOrgan
     data:
-      sprite: Mobs/Species/Reptilian/parts.rsi
+      sprite: _VG/mob/human_races/unathi.rsi # VG: vg13 species sprite
   - type: VisualOrganMarkings
     markingData:
       group: Reptilian

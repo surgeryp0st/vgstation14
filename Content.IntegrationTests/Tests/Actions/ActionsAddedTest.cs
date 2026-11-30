@@ -61,6 +61,15 @@ public sealed class ActionsAddedTest : GameTest
         var cActions = _cActionSystem.GetActions(clientEnt).Where(
             ent => _cQuery.CompOrNull(ent)?.Event?.GetType() == evType).ToArray();
 
+        // VG: vg13 intents replace combat mode, so mobs with them don't get the toggle.
+        if (sEntMan.HasComponent<Content.Shared._VG.Combat.VgIntentComponent>(serverEnt))
+        {
+            Assert.That(sActions, Is.Empty);
+            Assert.That(cActions, Is.Empty);
+            await pair.CleanReturnAsync();
+            return;
+        }
+
         using (Assert.EnterMultipleScope())
         {
             Assert.That(sActions, Has.Length.EqualTo(1));

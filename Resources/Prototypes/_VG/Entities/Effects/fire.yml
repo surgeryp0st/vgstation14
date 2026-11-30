@@ -1,0 +1,57 @@
+# vg13's fire (obj/effect/fire): burning on a tile, run by VgFireSystem.
+- type: entity
+  id: VgFire
+  name: fire
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _VG/effects/fire.rsi
+    state: key1
+    drawdepth: FloorObjects
+    shader: unshaded
+    noRot: true
+  - type: PointLight
+    radius: 3
+    energy: 1
+    color: "#FF9933"
+  - type: Appearance
+  - type: VgFire
+
+# Base for things that burn: add a material and a mass (vg13 thermal_material and thermal_mass).
+- type: entity
+  id: VgBurnableBase
+  abstract: true
+  components:
+  - type: VgBurnable
+    material: Wood
+
+# The burning part of a flammable floor tile (vg13 flammable turfs), spawned by VgFireSystem when a fire first looks
+# at the tile. The material and mass come from the tile's vgFlammableTile.
+- type: entity
+  id: VgFloorFuel
+  name: floor
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: VgFloorFuel
+  - type: VgBurnable
+    material: Wood
+    thermalMass: 5
+    ashes: false
+
+# vg13 bad smoke (genSmoke() from burning things), on SS14's smoke: blocks sight and halves beams.
+- type: entity
+  parent: Smoke
+  id: VgFireSmoke
+  name: smoke
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _VG/effects/96x96.rsi
+    state: smoke
+    drawdepth: Effects
+    noRot: true
+  - type: VgBadSmoke

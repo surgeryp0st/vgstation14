@@ -8,11 +8,11 @@
       Gauze: 3
       Brutepack: 3
       Ointment: 3
-      Bloodpack: 3
+#      Bloodpack: 3 # VG: Bloodpack disabled (SS14-only medical item)
   - name: vending-machine-category-medicine
     icon: { entity: ChemistryBottleEpinephrine }
     startingInventory:
-      ChemistryBottleEpinephrine: 3
+#      ChemistryBottleEpinephrine: 3 # VG: SS14-only chem item disabled
       Syringe: 3
       PillCanisterTricordrazine: 2
     contrabandInventory:
@@ -29,7 +29,7 @@
       Tourniquet: 3
       Brutepack: 3
       AloeCream: 3 # Currently just a reskin of Ointment but it's something
-      Bloodpack: 3
+#      Bloodpack: 3 # VG: Bloodpack disabled (SS14-only medical item)
   - name: vending-machine-category-medicine
     icon: { entity: ChemistryBottleInaprovaline }
     startingInventory:
@@ -61,7 +61,7 @@
       Gauze: 4
       Brutepack: 4
       Ointment: 4
-      Bloodpack: 4
+#      Bloodpack: 4 # VG: Bloodpack disabled (SS14-only medical item)
   - name: vending-machine-category-medicine
     icon: { entity: PillCanisterTricordrazine }
     startingInventory:
@@ -83,7 +83,7 @@
       Tourniquet: 5
       Brutepack: 5
       AloeCream: 5
-      Bloodpack: 5
+#      Bloodpack: 5 # VG: Bloodpack disabled (SS14-only medical item)
   - name: vending-machine-category-medicine
     icon: { entity: ChemistryBottleInaprovaline }
     startingInventory:

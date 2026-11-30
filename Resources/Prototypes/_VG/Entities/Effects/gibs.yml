@@ -1,0 +1,167 @@
+# vg13 gibs (/obj/effect/decal/cleanable/blood/gibs and its up, down and core kinds), left by vg13 default_gib().
+# The blood layer takes the body's blood colour when spawned; the flesh is vg13's DEFAULT_FLESH.
+
+- type: palette
+  id: VgFlesh
+  name: VgFlesh
+  colors:
+    flesh: "#FFC896"
+
+- type: entity
+  abstract: true
+  id: VgBaseGibs
+  name: gibs
+  description: They look bloody and gruesome.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _VG/effects/blood.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: gib1
+      map: [ "blood" ]
+    - state: gib1_flesh
+      map: [ "flesh" ]
+  - type: Clickable
+  - type: InteractionOutline
+
+- type: entity
+  parent: VgBaseGibs
+  id: VgGibs
+  components:
+  - type: RandomSprite
+    available:
+    - blood:
+        gib1: ""
+      flesh:
+        gib1_flesh: VgFlesh
+    - blood:
+        gib2: ""
+      flesh:
+        gib2_flesh: VgFlesh
+    - blood:
+        gib3: ""
+      flesh:
+        gib3_flesh: VgFlesh
+    - blood:
+        gib4: ""
+      flesh:
+        gib4_flesh: VgFlesh
+    - blood:
+        gib5: ""
+      flesh:
+        gib5_flesh: VgFlesh
+    - blood:
+        gib6: ""
+      flesh:
+        gib6_flesh: VgFlesh
+
+- type: entity
+  parent: VgBaseGibs
+  id: VgGibsUp
+  components:
+  - type: RandomSprite
+    available:
+    - blood:
+        gib1: ""
+      flesh:
+        gib1_flesh: VgFlesh
+    - blood:
+        gib2: ""
+      flesh:
+        gib2_flesh: VgFlesh
+    - blood:
+        gib3: ""
+      flesh:
+        gib3_flesh: VgFlesh
+    - blood:
+        gib4: ""
+      flesh:
+        gib4_flesh: VgFlesh
+    - blood:
+        gib5: ""
+      flesh:
+        gib5_flesh: VgFlesh
+    - blood:
+        gib6: ""
+      flesh:
+        gib6_flesh: VgFlesh
+    - blood:
+        gibup1: ""
+      flesh:
+        gibup1_flesh: VgFlesh
+    - blood:
+        gibup1: ""
+      flesh:
+        gibup1_flesh: VgFlesh
+    - blood:
+        gibup1: ""
+      flesh:
+        gibup1_flesh: VgFlesh
+
+- type: entity
+  parent: VgBaseGibs
+  id: VgGibsDown
+  components:
+  - type: RandomSprite
+    available:
+    - blood:
+        gib1: ""
+      flesh:
+        gib1_flesh: VgFlesh
+    - blood:
+        gib2: ""
+      flesh:
+        gib2_flesh: VgFlesh
+    - blood:
+        gib3: ""
+      flesh:
+        gib3_flesh: VgFlesh
+    - blood:
+        gib4: ""
+      flesh:
+        gib4_flesh: VgFlesh
+    - blood:
+        gib5: ""
+      flesh:
+        gib5_flesh: VgFlesh
+    - blood:
+        gib6: ""
+      flesh:
+        gib6_flesh: VgFlesh
+    - blood:
+        gibdown1: ""
+      flesh:
+        gibdown1_flesh: VgFlesh
+    - blood:
+        gibdown1: ""
+      flesh:
+        gibdown1_flesh: VgFlesh
+    - blood:
+        gibdown1: ""
+      flesh:
+        gibdown1_flesh: VgFlesh
+
+- type: entity
+  parent: VgBaseGibs
+  id: VgGibsCore
+  components:
+  - type: RandomSprite
+    available:
+    - blood:
+        gibmid1: ""
+      flesh:
+        gibmid1_flesh: VgFlesh
+    - blood:
+        gibmid2: ""
+      flesh:
+        gibmid2_flesh: VgFlesh
+    - blood:
+        gibmid3: ""
+      flesh:
+        gibmid3_flesh: VgFlesh
+  # vg13 gibs/core/New() plays the gib sound.
+  - type: EmitSoundOnSpawn
+    sound:
+      collection: gib

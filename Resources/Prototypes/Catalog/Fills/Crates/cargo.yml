@@ -91,15 +91,15 @@
   table: !type:GroupSelector
     children:
     - id: AirCanister
-    - id: AmmoniaCanister
+#    - id: AmmoniaCanister # VG: SS14-only gas disabled
     - id: CarbonDioxideCanister
-    - id: FrezonCanister
+#    - id: FrezonCanister # VG: SS14-only gas disabled
     - id: NitrogenCanister
     - id: NitrousOxideCanister
     - id: OxygenCanister
     - id: PlasmaCanister
-    - id: TritiumCanister
-    - id: WaterVaporCanister
+#    - id: TritiumCanister # VG: SS14-only gas disabled
+#    - id: WaterVaporCanister # VG: SS14-only gas disabled
 
 - type: entityTable
   id: LotteryWeaponsEntityTable

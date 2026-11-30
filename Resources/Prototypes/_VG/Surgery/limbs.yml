@@ -1,0 +1,99 @@
+# vg13 limb and head reattachment (code/modules/surgery/robolimbs.dm, headreattach.dm), on the stump of a severed
+# limb. A limb: cut, mend, prepare, then the limb or a peg. The head: peel, shape, suture, prepare, then the head.
+# Not ported yet: robotic limbs and heads (/obj/item/robot_parts).
+
+- type: vgSurgeryStep
+  id: StumpCut
+  step: !type:VgStumpCutStep
+    duration: 8
+    tools:
+      VgScalpel: 100
+      ScalpelLaser: 100
+      KitchenKnife: 75
+      ShardBase: 50
+      ScalpelShiv: 50
+
+- type: vgSurgeryStep
+  id: StumpMend
+  step: !type:VgStumpMendStep
+    duration: 8
+    tools:
+      VgRetractor: 100
+      Crowbar: 75
+      Fork: 50
+
+- type: vgSurgeryStep
+  id: StumpPrepare
+  step: !type:VgStumpPrepareStep
+    duration: 6
+    tools:
+      VgCautery: 100
+      ScalpelLaser: 100
+      Cigarette: 75
+      Lighter: 50
+      Welder: 25
+
+- type: vgSurgeryStep
+  id: StumpAttachLimb
+  step: !type:VgAttachLimbStep
+    duration: 8
+    tools:
+      VgBaseLimb: 100
+
+- type: vgSurgeryStep
+  id: StumpAttachPeg
+  step: !type:VgAttachPegStep
+    duration: 8
+    bloodLevel: 0
+    tools:
+      VgPegLimb: 100
+
+- type: vgSurgeryStep
+  id: HeadPeel
+  step: !type:VgHeadPeelStep
+    head: true
+    duration: 8
+    tools:
+      VgRetractor: 100
+      Crowbar: 75
+      Fork: 50
+
+- type: vgSurgeryStep
+  id: HeadShape
+  step: !type:VgHeadShapeStep
+    head: true
+    duration: 8
+    tools:
+      VgFixOVein: 100
+      CableStack: 75
+      Mousetrap: 10
+
+- type: vgSurgeryStep
+  id: HeadSuture
+  step: !type:VgHeadSutureStep
+    head: true
+    duration: 8
+    tools:
+      VgHemostat: 100
+      VgFixOVein: 80
+      CableStack: 60
+
+- type: vgSurgeryStep
+  id: HeadPrepare
+  step: !type:VgStumpPrepareStep
+    head: true
+    duration: 6
+    tools:
+      VgCautery: 100
+      ScalpelLaser: 100
+      Cigarette: 75
+      Lighter: 50
+      Welder: 25
+
+- type: vgSurgeryStep
+  id: HeadAttach
+  step: !type:VgAttachLimbStep
+    head: true
+    duration: 8
+    tools:
+      VgLimbHead: 100

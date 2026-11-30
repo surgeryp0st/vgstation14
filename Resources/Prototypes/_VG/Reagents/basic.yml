@@ -1,0 +1,64 @@
+# vg13's mob behaviour (reagents_basic.dm) for the elements. The reagents themselves stay SS14's: the ids match and
+# both games have the same element list, so vg13 behaviour is attached to them by id. Elements not listed here do
+# nothing in the body in vg13 either (they only have vg13's default metabolism and overdose).
+# Lithium's random space-drifting and emotes wait for the systems they need.
+
+- type: vgReagent
+  id: Chlorine
+  overdoseAmount: 30
+  effects:
+  - !type:VgAdjustDamage
+    type: Brute
+    amount: 1
+
+- type: vgReagent
+  id: Fluorine
+  overdoseAmount: 30
+  effects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 1
+
+# Vox are poisoned by oxygen and fed by nitrogen.
+- type: vgReagent
+  id: Oxygen
+  effects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 1
+    onlySpecies: [ Vox ]
+
+- type: vgReagent
+  id: Nitrogen
+  effects:
+  - !type:VgAdjustDamage
+    type: Oxygen
+    amount: -2
+    onlySpecies: [ Vox ]
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -2
+    onlySpecies: [ Vox ]
+
+- type: vgReagent
+  id: Lithium
+  overdoseAmount: 30
+
+- type: vgReagent
+  id: Radium
+  effects:
+  - !type:VgAdjustRadiation
+    amount: 2
+
+# Water poisons and burns a Grey as it metabolises (vg13 ACID4WATER: REM of toxin and burn a tick (amounts are in REMs)).
+- type: vgReagent
+  id: Water
+  effects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 1
+    onlySpecies: [ Grey ]
+  - !type:VgAdjustDamage
+    type: Burn
+    amount: 1
+    onlySpecies: [ Grey ]

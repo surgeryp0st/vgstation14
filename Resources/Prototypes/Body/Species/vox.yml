@@ -163,6 +163,20 @@
   id: MobVox
   name: Urist McVox
   components:
+  # VG: vg13 Vox: nitrogen breathers, oxygen is a poison (vox lungs).
+  - type: VgSpecies
+    species: Vox
+  - type: VgBreathing
+    breathGas: Nitrogen
+    toxicGases:
+    - gas: Oxygen
+      maxPressure: 0.5
+      maxPressureMask: 0
+      multiplier: 0.1
+    - gas: Plasma
+      maxPressure: 0.5
+      maxPressureMask: 5
+      multiplier: 0.1
   - type: Damageable
     damageModifierSet: Vox
   - type: Speech
@@ -256,7 +270,7 @@
   components:
   - type: VisualOrgan
     data:
-      sprite: Mobs/Species/Vox/parts.rsi
+      sprite: _VG/mob/human_races/vox.rsi # VG: vg13 species sprite
   - type: VisualOrganMarkings
     markingData:
       group: Vox
@@ -267,10 +281,10 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: Mobs/Species/Vox/parts.rsi
+    sprite: _VG/mob/human_races/vox.rsi # VG: vg13 species sprite
 
 - type: entity
-  parent: [ OrganBaseTorso, OrganVoxExternal ]
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganVoxExternal ] # VG: vg13 sprites are sexed
   id: OrganVoxTorso
   components:
   - type: VisualOrganMarkings
@@ -278,7 +292,7 @@
     - enum.HumanoidVisualLayers.Tail
 
 - type: entity
-  parent: [ OrganBaseHead, OrganVoxExternal ]
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganVoxExternal ] # VG: vg13 sprites are sexed
   id: OrganVoxHead
   components:
   - type: VisualOrganMarkings

@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/23f25f386f7a6c75b1a604029848d798e8b7ec06/icons/mob/in-hand/left/surgery_tools.dmi and icons/mob/in-hand/right/surgery_tools.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "scalpel-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "laserscalpel1-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "laserscalpel2old-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "laserscalpel2-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "incisionmanager-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "hemostat-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "retractor-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "saw3-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "cautery-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "surgicaldrill-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "bonesetter-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "fixovein-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "bonegel-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "plasmasaw-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "bonemender-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "pico_grasper-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "clot-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "defib-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "defib_impro-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "scalpel-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "laserscalpel1-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "laserscalpel2old-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "laserscalpel2-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "incisionmanager-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "hemostat-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "retractor-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "saw3-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cautery-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "surgicaldrill-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "bonesetter-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "fixovein-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "bonegel-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "plasmasaw-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "bonemender-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "pico_grasper-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "clot-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "defib-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "defib_impro-inhand-right",
+      "directions": 4
+    }
+  ]
+}

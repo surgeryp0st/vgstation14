@@ -290,6 +290,10 @@ public sealed partial class MetabolizerSystem : EntitySystem
         _organQuery.Resolve(ent, ref ent.Comp2, logMissing: false);
         _solutionQuery.Resolve(ent, ref ent.Comp3, logMissing: false);
 
+        // VG: vg13 bodies metabolise the vg13 way (VgMetabolismSystem).
+        if (HasComp<Content.Shared._VG.Chemistry.VgMetabolismComponent>(ent.Comp2?.Body ?? ent.Owner))
+            return;
+
         foreach (var stage in ent.Comp1.Stages)
         {
             TryMetabolizeStage(ent, stage);

@@ -1,3 +1,4 @@
+# VG: reagent ids of chemicals vg13 also has are swapped to the vg13 ids (docs/_VG/port-decisions.md).
 - type: weightedRandomFillSolution
   id: RandomPickBotanyGeneralReagent
   fills:
@@ -26,15 +27,15 @@
   - quantity: 5 # Medical chems
     weight: 2
     reagents:
-    - Bicaridine
-    - Dermaline
+    - bicaridine
+    - dermaline
     - Ephedrine
-    - Tricordrazine
+    - tricordrazine
     - Saline
-    - Cryoxadone
+    - cryoxadone # VG: vg13 id
     - DoctorsDelight
     - Hyronalin
-    - Dylovene
+    - anti_toxin # VG: vg13 id
   - quantity: 10 # Intermediary
     weight: 2
     reagents:
@@ -112,8 +113,8 @@
     weight: 1
     reagents:
     - SpaceDrugs
-    - Kelotane
-    - Inaprovaline
+    - kelotane # VG: vg13 id
+    - inaprovaline # VG: vg13 id
     - Lipozine
     - JuiceThatMakesYouWeh
     - CogChamp

@@ -1182,3 +1182,49 @@ PlushieArachind: PlushieArachnid
 
 # 2026-11-19
 ShardCrystalRandom: CrystalShardSpawner
+
+
+# VG: SS14-only medical items disabled for the vgstation13 port (see docs/_VG/port-decisions.md).
+Tourniquet: null
+Bloodpack: null
+RegenerativeMesh: null
+MedicatedSuture: null
+AloeCream: null
+HealingToolbox: null
+
+# VG: SS14-only chem items disabled for the vgstation13 port (see docs/_VG/port-decisions.md).
+ChemicalMedipen: null
+EmergencyMedipen: null
+AntiPoisonMedipen: null
+BruteAutoInjector: null
+BurnAutoInjector: null
+RadAutoInjector: null
+PunctAutoInjector: null
+PyraAutoInjector: null
+AirlossAutoInjector: null
+Stimpack: null
+StimpackMini: null
+CombatMedipen: null
+ChemistryBottleEpinephrine: null # VG: was EpinephrineChemistryBottle
+ChemistryBottleUnstableMutagen: null # VG: was UnstableMutagenChemistryBottle
+ChemistryBottleNocturine: null # VG: was NocturineChemistryBottle
+ChemistryBottleEphedrine: null # VG: was EphedrineChemistryBottle
+ChemistryBottleOmnizine: null # VG: was OmnizineChemistryBottle
+ChemistryBottleCognizine: null # VG: was CognizineChemistryBottle
+ChemistryBottlePax: null # VG: was PaxChemistryBottle
+ChemistryBottleMuteToxin: null # VG: was MuteToxinChemistryBottle
+ChemistryBottleLead: null # VG: was LeadChemistryBottle
+
+# VG: SS14-only gases (tritium, water vapor, ammonia, frezon) disabled for the vgstation13 port (docs/_VG/port-decisions.md).
+TritiumCanister: null
+TritiumCanisterBroken: null
+WaterVaporCanister: null
+WaterVaporCanisterBroken: null
+AmmoniaCanister: null
+AmmoniaCanisterBroken: null
+FrezonCanister: null
+FrezonCanisterBroken: null
+GasMinerTritium: null
+GasMinerFrezon: null
+GasMinerAmmonia: null
+GasMinerWaterVapor: null

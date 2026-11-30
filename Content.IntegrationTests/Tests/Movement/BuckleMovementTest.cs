@@ -48,6 +48,9 @@ public sealed class BuckleMovementTest : MovementTest
         Assert.That(sAlert.IsShowingAlert(SPlayer, strap.BuckledAlertType), Is.True);
 
         // Interacting again will unbuckle the player
+        // VG: inputs are stamped with the client's tick, ahead of the server, so let the key-up land before getting up;
+        // a key still held then is a whole vg13 tile step.
+        await RunTicks(5);
         await Interact();
         Assert.That(Delta(), Is.InRange(-0.5f, 0.5f));
         Assert.That(buckle.Buckled, Is.False);
@@ -57,7 +60,8 @@ public sealed class BuckleMovementTest : MovementTest
         Assert.That(sAlert.IsShowingAlert(SPlayer, strap.BuckledAlertType), Is.False);
 
         // And now they can move away
-        await Move(DirectionFlag.SouthEast, 1);
-        Assert.That(Delta(), Is.LessThan(-1));
+        // VG: along the corridor; south of it is space, which vg13 tile movement doesn't walk diagonally through yet.
+        await Move(DirectionFlag.East, 1);
+        Assert.That(Delta(), Is.LessThanOrEqualTo(-1)); // VG: a whole tile, up to the corridor's wall
     }
 }

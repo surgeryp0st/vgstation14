@@ -16,6 +16,7 @@ namespace Content.Server.Projectiles;
 
 public sealed partial class ProjectileSystem : SharedProjectileSystem
 {
+    [Dependency] private Content.Shared._VG.Armor.VgArmorSystem _vgArmor = default!; // VG
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private ColorFlashEffectSystem _color = default!;
     [Dependency] private DamageableSystem _damageableSystem = default!;
@@ -59,7 +60,11 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
             damageRequired = FixedPoint2.Max(damageRequired, FixedPoint2.Zero);
         }
 
-        if (_damageableSystem.TryChangeDamage((target, damageableComponent), ev.Damage, out var damage, component.IgnoreResistances, origin: component.Shooter))
+        // VG: vg13 shots hit the shooter's selected zone, can narrowly miss, and check bullet/laser armor.
+        var vgDamage = _vgArmor.AimShot(uid, target, component.Shooter, ev.Damage);
+
+        DamageSpecifier? damage = null;
+        if (vgDamage != null && _damageableSystem.TryChangeDamage((target, damageableComponent), vgDamage, out damage, component.IgnoreResistances, origin: component.Shooter)) // VG
         {
             if (!Deleted(target))
             {

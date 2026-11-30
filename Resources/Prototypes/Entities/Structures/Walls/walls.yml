@@ -429,6 +429,10 @@
   id: WallPlasma
   name: plasma wall
   components:
+  - type: VgPlasmaBurn # VG: vg13 PlasmaBurn(): hot items and beams set it off
+  - type: Tag
+    tags:
+      - Wall
   - type: Sprite
     sprite: Structures/Walls/plasma.rsi
   - type: Icon

@@ -1,3 +1,4 @@
+using Content.Shared._VG.Damage; // VG
 using Content.Shared.CCVar;
 using Content.Shared.Cloning.Events;
 using Content.Shared.Damage.Components;
@@ -141,7 +142,7 @@ public sealed partial class DamageableSystem
 
             foreach (var type in proto.SupportedTypes)
             {
-                set.Add(type);
+                set.Add(VgDamageTranslation.TranslateId(type)); // VG
             }
 
             foreach (var groupId in proto.SupportedGroups)
@@ -149,7 +150,7 @@ public sealed partial class DamageableSystem
                 var group = ProtoMan.Index(groupId);
                 foreach (var type in group.DamageTypes)
                 {
-                    set.Add(type);
+                    set.Add(VgDamageTranslation.TranslateId(type)); // VG
                 }
             }
         }
@@ -166,6 +167,9 @@ public sealed partial class DamageableSystem
 
     private void OnIrradiated(Entity<DamageableComponent> ent, ref OnIrradiatedEvent args)
     {
+        if (HasComp<Content.Shared._VG.Radiation.VgRadiationComponent>(ent)) // VG: vg13 radiation dose instead
+            return;
+
         var damageValue = FixedPoint2.New(args.TotalRads);
 
         // Radiation should really just be a damage group instead of a list of types.
@@ -222,6 +226,7 @@ public sealed partial class DamageableSystem
             return;
 
         var damageDone = new DamageSpecifier();
+        damageDone.CombineVgProperties(args.Damage); // VG
 
         damageDone.DamageDict.EnsureCapacity(args.Damage.DamageDict.Count);
 

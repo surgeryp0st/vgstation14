@@ -1,0 +1,26 @@
+# vg13 stack_recipes.dm: a peg limb from two planks, 5 seconds.
+
+- type: constructionGraph
+  id: VgPegLimb
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: peglimb
+      steps:
+      - material: WoodPlank
+        amount: 2
+        doAfter: 5
+  - node: peglimb
+    entity: VgPegLimb
+
+- type: construction
+  name: peg limb
+  id: VgPegLimb
+  graph: VgPegLimb
+  startNode: start
+  targetNode: peglimb
+  category: construction-category-tools
+  description: A wooden stake crudely shaped like a limb. It's not pretty, but it works.
+  icon: { sprite: _VG/obj/weapons.rsi, state: peg_limb }
+  objectType: Item

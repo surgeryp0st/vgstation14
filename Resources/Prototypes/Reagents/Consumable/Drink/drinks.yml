@@ -441,6 +441,14 @@
   desc: reagent-desc-water
   evaporationSpeed: 0.3
   absorbent: true
+  tileReactions: # VG: vg13 water puts out fires and what burns on the tile, cooling the air only a little
+  - !type:VgDouseTileReaction { }
+  - !type:SpillIfPuddlePresentTileReaction { }
+  reactiveEffects: # VG: and burning people it touches
+    Extinguish:
+      methods: [ Touch ]
+      effects:
+      - !type:Extinguish
   physicalDesc: reagent-physical-desc-translucent
   flavor: water
   color: "#75b1f0"

@@ -387,7 +387,7 @@ namespace Content.Server.Atmos.EntitySystems
                 return;
 
             // Check if its' taken any heat damage, and give the value
-            if (args.DamageDelta.DamageDict.TryGetValue("Heat", out FixedPoint2 value))
+            if (args.DamageDelta.DamageDict.TryGetValue("Burn", out FixedPoint2 value)) // VG: was Heat
             {
                 // Make sure the value is greater than the threshold
                 if (value <= component.Threshold)
@@ -488,7 +488,9 @@ namespace Content.Server.Atmos.EntitySystems
                     var source = EnsureComp<IgnitionSourceComponent>(uid);
                     _ignitionSourceSystem.SetIgnited((uid, source));
 
-                    _temperatureSystem.ChangeHeat(uid, FirestackEnergy * flammable.FireStacks, false);
+                    // VG: vg13 bodies heat up on fire in VgBodyTemperatureSystem.
+                    if (!HasComp<Content.Shared._VG.Temperature.VgBodyTemperatureComponent>(uid))
+                        _temperatureSystem.ChangeHeat(uid, FirestackEnergy * flammable.FireStacks, false);
 
                     var ev = new GetFireProtectionEvent();
                     // let the thing on fire handle it

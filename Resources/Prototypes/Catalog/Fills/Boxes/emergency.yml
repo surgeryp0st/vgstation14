@@ -22,7 +22,7 @@
         children:
         - id: ClothingMaskBreath
         - id: EmergencyOxygenTankFilled
-        - id: EmergencyMedipen
+#        - id: EmergencyMedipen
         - id: Flare
         - id: PillPotassiumIodide
   - type: Sprite
@@ -42,7 +42,7 @@
         children:
         - id: ClothingMaskBreath
         - id: EmergencyNitrogenTankFilled
-        - id: EmergencyMedipen
+#        - id: EmergencyMedipen
         - id: Flare
         - id: PillPotassiumIodide
   - type: Sprite
@@ -62,7 +62,7 @@
         children:
         - id: ClothingMaskBreath
         - id: ExtendedEmergencyOxygenTankFilled
-        - id: EmergencyMedipen
+#        - id: EmergencyMedipen
         - id: Flare
         - id: PillPotassiumIodide
   - type: Sprite
@@ -82,7 +82,7 @@
         children:
         - id: ClothingMaskBreath
         - id: ExtendedEmergencyNitrogenTankFilled
-        - id: EmergencyMedipen
+#        - id: EmergencyMedipen
         - id: Flare
         - id: PillPotassiumIodide
   - type: Sprite
@@ -102,7 +102,7 @@
         children:
         - id: ClothingMaskGasSecurity
         - id: EmergencyOxygenTankFilled
-        - id: EmergencyMedipen
+#        - id: EmergencyMedipen
         - id: Flare
         - id: PillPotassiumIodide
 
@@ -118,7 +118,7 @@
         children:
         - id: ClothingMaskGasSecurity
         - id: EmergencyNitrogenTankFilled
-        - id: EmergencyMedipen
+#        - id: EmergencyMedipen
         - id: Flare
         - id: PillPotassiumIodide
   - type: Sprite
@@ -138,7 +138,7 @@
         children:
         - id: ClothingMaskBreathMedical
         - id: EmergencyOxygenTankFilled
-        - id: EmergencyMedipen
+#        - id: EmergencyMedipen
         - id: Flare
         - id: PillPotassiumIodide
 
@@ -154,7 +154,7 @@
         children:
         - id: ClothingMaskBreathMedical
         - id: EmergencyNitrogenTankFilled
-        - id: EmergencyMedipen
+#        - id: EmergencyMedipen
         - id: Flare
         - id: PillPotassiumIodide
   - type: Sprite
@@ -173,7 +173,7 @@
         children:
         - id: ClothingMaskBreath
         - id: EmergencyFunnyOxygenTankFilled
-        - id: EmergencyMedipen
+#        - id: EmergencyMedipen
         - id: Flare
         - id: PillPotassiumIodide
 
@@ -188,7 +188,7 @@
         children:
         - id: ClothingMaskBreath
         - id: EmergencyNitrogenTankFilled # This should probably be replaced by an equivalent to the funny emergency oxygen tank, once that exists
-        - id: EmergencyMedipen
+#        - id: EmergencyMedipen
         - id: Flare
         - id: PillPotassiumIodide
 
@@ -207,7 +207,7 @@
         children:
         - id: ClothingMaskBreath
         - id: ExtendedEmergencyOxygenTankFilled
-        - id: EmergencyMedipen
+#        - id: EmergencyMedipen
         - id: Flare
         - id: FoodSnackNutribrick
         - id: DrinkWaterBottleFull
@@ -228,7 +228,7 @@
         children:
         - id: ClothingMaskBreath
         - id: ExtendedEmergencyNitrogenTankFilled
-        - id: EmergencyMedipen
+#        - id: EmergencyMedipen
         - id: Flare
         - id: FoodSnackNutribrick
         - id: DrinkWaterBottleFull
@@ -252,7 +252,7 @@
         children:
         - id: ClothingMaskGasSyndicate
         - id: ExtendedEmergencyOxygenTankFilled
-        - id: EmergencyMedipen
+#        - id: EmergencyMedipen
         - id: Flare
         - id: FoodSnackNutribrick
   - type: Sprite
@@ -312,7 +312,7 @@
       storagebase: !type:AllSelector
         children:
         - id: DoubleEmergencyNitrogenTankFilled
-        - id: EmergencyMedipen
+#        - id: EmergencyMedipen
         - id: Flare
   - type: Sprite
     layers:

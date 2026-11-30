@@ -4,6 +4,8 @@ using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
 using Robust.Shared.Prototypes;
 
+using Content.Shared._VG.Damage; // VG
+
 namespace Content.Shared.Damage.Systems;
 
 public sealed partial class DamageableSystem
@@ -133,6 +135,9 @@ public sealed partial class DamageableSystem
 
         if (damage.Empty)
             return damageDone;
+
+        damage = VgDamageTranslation.Translate(damage); // VG: upstream damage types -> vg damage types
+        damage = _vgSpecies.ModifyDamage(ent, damage); // VG: vg13 species tox_mod
 
         var before = new BeforeDamageChangedEvent(damage, origin);
         RaiseLocalEvent(ent, ref before);

@@ -37,7 +37,7 @@
   content:
   - StorageImplanter
   - DnaScramblerImplanter
-  - ChemistryBottleEphedrine
+#  - ChemistryBottleEphedrine # VG: SS14-only chem item disabled
   - SoapOmega
   - Syringe
   - DrinkShaker
@@ -66,8 +66,8 @@
     sprite: Objects/Tanks/anesthetic.rsi
     state: icon
   content:
-  - ChemistryBottleNocturine
-  - ChemistryBottleNocturine
+#  - ChemistryBottleNocturine # VG: SS14-only chem item disabled
+#  - ChemistryBottleNocturine # VG: SS14-only chem item disabled
   - HypopenBox
   - NitrousOxideTankFilled
 

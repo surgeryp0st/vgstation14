@@ -6,6 +6,7 @@ using Content.Shared.ActionBlocker;
 using Content.Shared.Actions.Events;
 using Content.Shared.Administration.Components;
 using Content.Shared.Administration.Logs;
+using Content.Shared._VG.Combat; // VG
 using Content.Shared.CombatMode;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -49,6 +50,7 @@ namespace Content.Shared.Weapons.Melee;
 
 public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 {
+    [Dependency] protected VgCombatSystem VgCombat = default!; // VG
     [Dependency] protected IGameTiming Timing = default!;
     [Dependency] private INetManager _netMan = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -395,7 +397,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         if (weapon.NextAttack > curTime)
             return false;
 
-        if (!CombatMode.IsInCombatMode(user))
+        if (!CombatMode.IsInCombatMode(user) && !VgCombat.UsesIntents(user)) // VG: vg13 intents replace combat mode
             return false;
 
         EntityUid? target = null;
@@ -545,6 +547,10 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         }
 
         // Sawmill.Debug($"Melee damage is {damage.Total} out of {component.Damage.Total}");
+
+        // VG: aim at the attacker's selected zone (vg13 can miss), and use vg13 punch damage.
+        if (!VgCombat.TryAimMelee(user, target.Value, meleeUid, ref damage))
+            return;
 
         // Raise event before doing damage so we can cancel damage if the event is handled
         var hitEvent = new MeleeHitEvent(new HashSet<EntityUid> { target.Value }, user, meleeUid, damage, null);

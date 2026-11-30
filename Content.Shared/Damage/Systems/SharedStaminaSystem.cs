@@ -38,6 +38,7 @@ public abstract partial class SharedStaminaSystem : EntitySystem
 {
     public static readonly EntProtoId StaminaLow = "StatusEffectStaminaLow";
 
+    [Dependency] private Content.Shared._VG.Status.VgStatusSystem _vgStatus = default!; // VG
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] protected IGameTiming Timing = default!;
     [Dependency] private INetManager _net = default!;
@@ -347,6 +348,10 @@ public abstract partial class SharedStaminaSystem : EntitySystem
     public void TakeStaminaDamage(EntityUid uid, float value, StaminaComponent? component = null,
         EntityUid? source = null, EntityUid? with = null, bool visual = true, SoundSpecifier? sound = null, bool ignoreResist = false)
     {
+        // VG: vg13 mobs have no stamina; it becomes halloss, or a vg13 stun for batons.
+        if (_vgStatus.TryConvertStamina(uid, value, with))
+            return;
+
         if (!Resolve(uid, ref component, false))
             return;
 

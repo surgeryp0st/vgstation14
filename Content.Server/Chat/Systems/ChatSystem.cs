@@ -30,6 +30,7 @@ namespace Content.Server.Chat.Systems;
 /// </summary>
 public sealed partial class ChatSystem : SharedChatSystem
 {
+    [Dependency] private Content.Server._VG.Telepathy.VgTelepathySystem _vgTelepathy = default!; // VG
     [Dependency] private IReplayRecordingManager _replay = default!;
     [Dependency] private IConfigurationManager _configurationManager = default!;
     [Dependency] private IChatManager _chatManager = default!;
@@ -222,6 +223,10 @@ public sealed partial class ChatSystem : SharedChatSystem
         switch (desiredType)
         {
             case InGameICChatType.Speak:
+                // VG: a mouthless species (mushroom people) speaks by telepathy
+                if (_vgTelepathy.TryRedirectSpeech(source, message))
+                    break;
+
                 SendEntitySpeak(source, message, range, nameOverride, hideLog, ignoreActionBlocker);
                 break;
             case InGameICChatType.Whisper:

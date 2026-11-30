@@ -37,6 +37,7 @@ namespace Content.Shared.Movement.Systems;
 /// </summary>
 public abstract partial class SharedMoverController : VirtualController
 {
+    [Dependency] private Content.Shared._VG.Movement.VgTileMovementSystem _vgTileMovement = default!; // VG
     [Dependency] private IConfigurationManager _configManager = default!;
     [Dependency] protected IGameTiming Timing = default!;
     [Dependency] private ITileDefinitionManager _tileDefinitionManager = default!;
@@ -233,6 +234,11 @@ public abstract partial class SharedMoverController : VirtualController
 
         var moveSpeedComponent = ModifierQuery.CompOrNull(uid);
 
+        // VG: vg13 tile movement.
+        var (vgWalkDir, vgSprintDir) = GetVgVelocityInput(uid, mover);
+        if (_vgTileMovement.TryHandle(uid, uid, xform, vgWalkDir, vgSprintDir, weightless))
+            return;
+
         // /vg/: try doing tile movement first; fall through to regular movement if it didn't apply.
         if (TileMovementQuery.TryComp(uid, out var tileMovement))
         {
@@ -274,7 +280,7 @@ public abstract partial class SharedMoverController : VirtualController
             var walkSpeed = moveSpeedComponent?.WeightlessWalkSpeed ?? MovementSpeedModifierComponent.DefaultBaseWalkSpeed;
             var sprintSpeed = moveSpeedComponent?.WeightlessSprintSpeed ?? MovementSpeedModifierComponent.DefaultBaseSprintSpeed;
 
-            wishDir = AssertValidWish(mover, walkSpeed, sprintSpeed);
+            wishDir = AssertValidWish(uid, mover, walkSpeed, sprintSpeed); // VG: uid
 
             var ev = new CanWeightlessMoveEvent(uid);
             RaiseLocalEvent(uid, ref ev, true);
@@ -313,7 +319,7 @@ public abstract partial class SharedMoverController : VirtualController
             var walkSpeed = moveSpeedComponent?.CurrentWalkSpeed ?? MovementSpeedModifierComponent.DefaultBaseWalkSpeed;
             var sprintSpeed = moveSpeedComponent?.CurrentSprintSpeed ?? MovementSpeedModifierComponent.DefaultBaseSprintSpeed;
 
-            wishDir = AssertValidWish(mover, walkSpeed, sprintSpeed);
+            wishDir = AssertValidWish(uid, mover, walkSpeed, sprintSpeed); // VG: uid
 
             if (wishDir != Vector2.Zero)
             {
@@ -977,9 +983,21 @@ public abstract partial class SharedMoverController : VirtualController
         return input & ~MoveButtons.Walk;
     }
 
-    private Vector2 AssertValidWish(InputMoverComponent mover, float walkSpeed, float sprintSpeed)
+    // VG: vg13 effects on where you step (confusion).
+    private (Vector2 Walk, Vector2 Sprint) GetVgVelocityInput(EntityUid uid, InputMoverComponent mover)
     {
         var (walkDir, sprintDir) = GetVelocityInput(mover);
+        if (walkDir == Vector2.Zero && sprintDir == Vector2.Zero)
+            return (walkDir, sprintDir);
+
+        var vgMove = new Content.Shared._VG.Status.VgMoveDirectionEvent(walkDir, sprintDir);
+        RaiseLocalEvent(uid, ref vgMove);
+        return (vgMove.Walk, vgMove.Sprint);
+    }
+
+    private Vector2 AssertValidWish(EntityUid uid, InputMoverComponent mover, float walkSpeed, float sprintSpeed) // VG: uid
+    {
+        var (walkDir, sprintDir) = GetVgVelocityInput(uid, mover); // VG
 
         var total = walkDir * walkSpeed + sprintDir * sprintSpeed;
 

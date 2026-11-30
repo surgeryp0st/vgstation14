@@ -62,8 +62,8 @@
     contrabandInventory:
       DrinkLithiumFlask: 1
       StrangePill: 3
-      ChemistryBottlePax: 3
-      ChemistryBottleMuteToxin: 3
-      ChemistryBottleLead: 2
+#      ChemistryBottlePax: 3 # VG: SS14-only chem item disabled
+#      ChemistryBottleMuteToxin: 3 # VG: SS14-only chem item disabled
+#      ChemistryBottleLead: 2 # VG: SS14-only chem item disabled
       ChemistryBottleToxin: 1
 

@@ -56,6 +56,10 @@ public sealed partial class BloodstreamSystem : EntitySystem
             bloodstream.NextUpdate += bloodstream.AdjustedUpdateInterval;
             DirtyField(uid, bloodstream, nameof(BloodstreamComponent.NextUpdate)); // needs to be dirtied on the client so it can be rerolled during prediction
 
+            // VG: vg13 bodies handle their own blood (regeneration, blood loss effects, bleeding) on the Life() tick.
+            if (HasComp<Content.Shared._VG.Body.VgBodyComponent>(uid))
+                continue;
+
             if (!_solutionContainer.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution))
                 continue;
 

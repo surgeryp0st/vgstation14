@@ -1,3 +1,4 @@
+# VG: reagent ids of chemicals vg13 also has are swapped to the vg13 ids (docs/_VG/port-decisions.md).
 - type: entity
   abstract: true
   parent: [SolutionHypospraySmall, BaseItem]
@@ -356,7 +357,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Dermaline
+      - ReagentId: dermaline
         Quantity: 10
       - ReagentId: Leporazine
         Quantity: 10
@@ -393,7 +394,7 @@
       reagents:
       - ReagentId: Arithrazine
         Quantity: 10
-      - ReagentId: Bicaridine
+      - ReagentId: bicaridine
         Quantity: 10
 
 - type: entity
@@ -465,7 +466,7 @@
       reagents:
       - ReagentId: Pyrazine
         Quantity: 10
-      - ReagentId: Dermaline
+      - ReagentId: dermaline
         Quantity: 10
 
 - type: entity
@@ -500,7 +501,7 @@
       reagents:
       - ReagentId: Saline
         Quantity: 10
-      - ReagentId: DexalinPlus
+      - ReagentId: dexalinp
         Quantity: 10
 
 - type: entity

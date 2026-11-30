@@ -65,6 +65,10 @@ public sealed partial class TemperatureSystem : SharedTemperatureSystem
         if (transform.MapUid == null)
             return;
 
+        // VG: vg13 bodies trade heat with the air in VgBodyTemperatureSystem.
+        if (HasComp<Content.Shared._VG.Temperature.VgBodyTemperatureComponent>(entity))
+            return;
+
         // TODO ATMOS: Atmos heat containers!!!
         var atmosContainer = new HeatContainer(_atmosphere.GetHeatCapacity(args.GasMixture, false), args.GasMixture.Temperature);
         ConductHeat(entity.AsNullable(), ref atmosContainer, args.DeltaTime, args.ConductivityMod);

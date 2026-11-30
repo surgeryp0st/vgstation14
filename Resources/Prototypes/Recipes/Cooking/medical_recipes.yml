@@ -1,35 +1,38 @@
-- type: microwaveMealRecipe
-  id: RecipeAloeCream
-  result: AloeCream
-  time: 10
-  group: Medicinal
-  solids:
-    FoodAloe: 1
+# VG: AloeCream disabled (SS14-only medical item)
+# - type: microwaveMealRecipe
+#   id: RecipeAloeCream
+#   result: AloeCream
+#   time: 10
+#   group: Medicinal
+#   solids:
+#     FoodAloe: 1
 
-- type: microwaveMealRecipe
-  id: RecipeMedicatedSuture
-  result: MedicatedSuture
-  time: 10
-  group: Medicinal
-  solids:
-    FoodPoppy: 1
-  stacks:
-    Brutepack: 10
-    Cloth: 1
-  reagents:
-    TranexamicAcid: 20
-    Cryptobiolin: 20
+# VG: MedicatedSuture disabled (SS14-only medical item)
+# - type: microwaveMealRecipe
+#   id: RecipeMedicatedSuture
+#   result: MedicatedSuture
+#   time: 10
+#   group: Medicinal
+#   solids:
+#     FoodPoppy: 1
+#   stacks:
+#     Brutepack: 10
+#     Cloth: 1
+#   reagents:
+#     TranexamicAcid: 20
+#     Cryptobiolin: 20
 
-- type: microwaveMealRecipe
-  id: RecipeRegenerativeMesh
-  result: RegenerativeMesh
-  time: 10
-  group: Medicinal
-  solids:
-    FoodAloe: 1
-  stacks:
-    Ointment: 10
-    Cloth: 1
-  reagents:
-    Sigynate: 20
-    Dermaline: 20
+# VG: RegenerativeMesh disabled (SS14-only medical item)
+# - type: microwaveMealRecipe
+#   id: RecipeRegenerativeMesh
+#   result: RegenerativeMesh
+#   time: 10
+#   group: Medicinal
+#   solids:
+#     FoodAloe: 1
+#   stacks:
+#     Ointment: 10
+#     Cloth: 1
+#   reagents:
+#     Sigynate: 20
+#     Dermaline: 20

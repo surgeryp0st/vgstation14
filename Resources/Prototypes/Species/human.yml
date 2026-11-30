@@ -1,3 +1,4 @@
+# VG: the body parts use vg13's species sprites (Resources/Textures/_VG/mob/human_races, made with Tools/_VG/species_rsi.py).
 - type: species
   id: Human
   name: species-name-human

@@ -1,0 +1,44 @@
+# vg13 ribcage and skull surgery (code/modules/surgery/encased.dm). All priority 2, so they come before the generic
+# steps the same tools could do.
+
+- type: vgSurgeryStep
+  id: SawEncased
+  step: !type:VgSawEncasedStep
+    priority: 2
+    duration: 5
+    tools:
+      VgCircularSaw: 100
+      ButchCleaver: 75
+      HydroponicsToolHatchet: 75
+      Saw: 75
+      SawImprov: 75
+
+- type: vgSurgeryStep
+  id: RetractEncased
+  step: !type:VgRetractEncasedStep
+    priority: 2
+    duration: 3
+    tools:
+      VgRetractor: 100
+      Crowbar: 75
+      Fork: 20
+
+- type: vgSurgeryStep
+  id: CloseEncased
+  step: !type:VgCloseEncasedStep
+    priority: 2
+    duration: 2
+    tools:
+      VgRetractor: 100
+      Crowbar: 75
+      Fork: 20
+
+- type: vgSurgeryStep
+  id: MendEncased
+  step: !type:VgMendEncasedStep
+    priority: 2
+    duration: 2
+    tools:
+      VgBoneGel: 100
+    qualities:
+      Screwing: 75
