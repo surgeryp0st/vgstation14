@@ -141,6 +141,9 @@ namespace Content.Shared.Examine
             }
 
             var formattedMessage = GetFormattedMessageFromExamineEntries(entries);
+            if (VgCollectDetail(formattedMessage, hoverMessage, isHoverExamine)) // VG: folded into the chat examine
+                return;
+
             var act = () =>
             {
                 SendExamineTooltip(verbsEvent.User, verbsEvent.Target, formattedMessage, false, false);

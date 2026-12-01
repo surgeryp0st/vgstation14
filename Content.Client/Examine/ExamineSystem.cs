@@ -153,6 +153,10 @@ namespace Content.Client.Examine
             if (ev.Id != 0 && ev.Id != _idCounter)
                 return;
 
+            // VG: examine goes into chat.
+            if (VgPrint(GetEntity(ev.EntityUid), player.Value, ev.Message, ev.KnowTarget))
+                return;
+
             // Tooltips coming in from the server generally prioritize
             // opening at the old tooltip rather than the cursor/another entity,
             // since there's probably one open already if it's coming in from the server.
@@ -164,6 +168,8 @@ namespace Content.Client.Examine
 
         public override void SendExamineTooltip(EntityUid player, EntityUid target, FormattedMessage message, bool getVerbs, bool centerAtCursor)
         {
+            if (VgPrint(target, player, message, knowTarget: false)) // VG: examine goes into chat
+                return;
             OpenTooltip(player, target, centerAtCursor);
             UpdateTooltipInfo(player, target, message, getVerbs: getVerbs);
         }
@@ -410,6 +416,9 @@ namespace Content.Client.Examine
         {
             var playerEnt = userOverride ?? _playerManager.LocalEntity;
             if (playerEnt == null)
+                return;
+
+            if (VgExamine(entity, playerEnt.Value)) // VG: examine goes into chat, not a tooltip
                 return;
 
             FormattedMessage message;
