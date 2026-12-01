@@ -57,4 +57,11 @@ public sealed class VgCCVars
     /// </summary>
     public static readonly CVarDef<bool> TileMovement =
         CVarDef.Create("vg.tile_movement", true, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    ///     Whether this client predicts its own tile-movement steps. Off, a step happens when the server says so and is
+    ///     drawn gliding from then: a round trip of input lag, but no snapping back when the client guessed wrong.
+    /// </summary>
+    public static readonly CVarDef<bool> TileMovementPredict =
+        CVarDef.Create("vg.tile_movement_predict", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 }

@@ -85,6 +85,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     private const int SaltPush = 0x7111;
 
     private bool _enabled;
+    private bool _predict;
     private readonly HashSet<EntityUid> _candidates = new();
 
     public override void Initialize()
@@ -92,6 +93,8 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         base.Initialize();
 
         Subs.CVar(_cfg, VgCCVars.TileMovement, value => _enabled = value, true);
+        if (_net.IsClient)
+            Subs.CVar(_cfg, VgCCVars.TileMovementPredict, value => _predict = value, true);
         SubscribeLocalEvent<MobMoverComponent, MapInitEvent>(OnMobMapInit);
         SubscribeLocalEvent<PullStartedMessage>(OnPullStarted);
     }
@@ -134,8 +137,9 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (uid != physicsUid || weightless || !Handles(uid, xform) || !TryComp<VgTileMoverComponent>(uid, out var tile))
             return false;
 
-        // From here it's ours: input makes no SS14 velocity. Client frames between ticks don't step either.
-        if (!_timing.InSimulation)
+        // From here it's ours: input makes no SS14 velocity. Client frames between ticks don't step either, and
+        // without vg.tile_movement_predict the client leaves stepping to the server.
+        if (!_timing.InSimulation || _net.IsClient && !_predict)
             return true;
 
         // A step needs a direction key held, or a whole tick's input (NPC steering). What's left of a key let go of
@@ -306,6 +310,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         var toCentre = Vector2.Transform(_map.TileCenterToVector(grid, to), matrix);
         var edge = (fromCentre + toCentre) / 2;
 
+        var ghost = HasComp<Content.Shared.Ghost.Components.GhostComponent>(mover);
         _candidates.Clear();
         _lookup.GetLocalEntitiesIntersecting(grid, to, _candidates, gridComp: grid.Comp);
         _lookup.GetLocalEntitiesIntersecting(grid, from, _candidates, gridComp: grid.Comp);
@@ -317,8 +322,8 @@ public sealed partial class VgTileMovementSystem : EntitySystem
                 continue;
 
             // vg13 mobs are dense standing up and not lying down. SS14 mobs only push each other softly, so this
-            // isn't in their fixtures.
-            if (HasComp<VgTileMoverComponent>(other) && !_standing.IsDown(other) &&
+            // isn't in their fixtures. Ghosts are incorporeal, as vg13 observers are: mobs don't stop them.
+            if (!ghost && HasComp<VgTileMoverComponent>(other) && !_standing.IsDown(other) &&
                 _map.LocalToTile(grid, grid.Comp, Transform(other).Coordinates) == to)
             {
                 blocker ??= other;
