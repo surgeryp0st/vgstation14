@@ -169,6 +169,15 @@ public sealed partial class VgArmorSystem : EntitySystem
             return null;
         }
 
+        // vg13 bullet_act(): "X is hit by the bullet in the chest!" for everyone who sees it.
+        if (body.Limbs.TryGetValue(hit, out var hitLimb))
+        {
+            var hitMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-armor-projectile-hit",
+                ("projectile", shot), ("target", Identity.Entity(target, EntityManager)),
+                ("limb", Robust.Shared.Utility.FormattedMessage.EscapeText(Loc.GetString(hitLimb.Name))));
+            _popup.Visible(target, hitMessage, hitMessage, null, PopupType.SmallCaution);
+        }
+
         return damage.WithVgAttack(type, hit, absorb: true);
     }
 }

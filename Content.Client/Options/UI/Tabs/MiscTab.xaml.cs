@@ -41,8 +41,13 @@ public sealed partial class MiscTab : Control
         ShowOocPatronColor.Visible = _playerManager.LocalSession?.Channel?.UserData.PatronTier is { };
 
         Control.AddOptionDropDown(CVars.InterfaceTheme, DropDownHudTheme, themeEntries);
-        Control.AddOptionDropDown(CCVars.UILayout, DropDownHudLayout, layoutEntries);
-        DropDownHudLayout.Visible = false; // VG: the separated layout is forced
+        // VG: the separated layout is forced, so the layout dropdown picks goonchat's chat theme instead.
+        DropDownHudLayout.Title = Loc.GetString("vg-ui-options-chat-theme");
+        Control.AddOptionDropDown(Content.Shared._VG.CCVar.VgCCVars.ChatTheme, DropDownHudLayout, new List<OptionDropDownCVar<string>.ValueOption>
+        {
+            new("dark", Loc.GetString("vg-ui-options-chat-theme-dark")),
+            new("light", Loc.GetString("vg-ui-options-chat-theme-light")),
+        });
 
         Control.AddOptionCheckBox(CVars.DiscordEnabled, DiscordRich);
         Control.AddOptionCheckBox(CCVars.ShowOocPatronColor, ShowOocPatronColor);

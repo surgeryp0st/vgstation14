@@ -22,3 +22,14 @@ vg-chat-ooc-patron-wrap = <span class='ooc'><span class='bold'>OOC: <font color=
 
 vg-chat-dead-wrap = <span class='game deadsay'><span class='prefix'>DEAD:</span> <span class='name'><BubbleHeader>{$playerName}</BubbleHeader></span> says, <span class='message'>"<BubbleContent>{$message}</BubbleContent>"</span></span>
 vg-chat-admin-dead-wrap = <span class='game deadsay'><span class='prefix'>DEAD:</span> <span class='name'>ADMIN(<BubbleHeader>{$userName}</BubbleHeader>)</span> says, <span class='message'>"<BubbleContent>{$message}</BubbleContent>"</span></span>
+
+# code/game/procs/captain_announce.dm, command_alert(): an alert heading, then the announcement.
+vg-chat-announcement-wrap = <h2 class='alert'>{$sender} Announcement</h2><br><span class='alert'>{$message}</span>
+vg-chat-announcement-signed-wrap = <h2 class='alert'>{$sender} Announcement</h2><br><span class='alert'>{$message}</span><br><span class='alert'>-{$signature}</span>
+
+# code/modules/admin/verbs/adminsay.dm
+vg-chat-admin-wrap = <span class='admin'><span class='prefix'>ADMIN:</span> <em>{$playerName}</em>: <span class='message'>{$message}</span></span>
+
+vg-ui-options-chat-theme = Chat theme
+vg-ui-options-chat-theme-dark = Dark (goonchat)
+vg-ui-options-chat-theme-light = Light (goonchat)

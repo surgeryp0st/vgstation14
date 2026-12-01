@@ -57,3 +57,5 @@ vg-attack-verb-claws = claws
 vg-attack-verb-slashes = slashes
 vg-attack-verb-glomps = glomps
 vg-shake-awake = {CAPITALIZE(THE($user))} shakes {THE($target)} trying to wake {OBJECT($target)} up!
+
+vg-throw-hit = <span class='warning'>{CAPITALIZE(THE($target))} has been hit by {THE($item)}.</span>

@@ -34,3 +34,8 @@ vg-examine-chubby = <span class='warning'>{CAPITALIZE(SUBJECT($target))} {CONJUG
 
 vg-examine-brain-damage = {CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} a stupid expression on {POSS-ADJ($target)} face.
 vg-examine-no-brain = <span class='notice'><b>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} had {POSS-ADJ($target)} brain removed.</b></span>
+
+vg-examine-pulse-check = <span class='info'>{CAPITALIZE(THE($user))} checks {THE($target)}'s pulse.</span>
+vg-examine-pulse = <span class='deadsay'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} a pulse!</span>
+vg-examine-no-pulse = <span class='deadsay'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} no pulse...</span>
+vg-examine-no-pulse-soulless = <span class='deadsay'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} no pulse and {POSS-ADJ($target)} soul has departed...</span>

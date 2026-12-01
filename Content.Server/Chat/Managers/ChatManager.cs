@@ -323,8 +323,7 @@ private ISawmill? _sawmill = default!;
 
         var playerName = _chatSystem.ChatNameLinks && player.AttachedEntity is {} attachedEntity ? $"[textlink=\"{FormattedMessage.EscapeStringParameter(player.Name)}\" entity=\"{_entityManager.GetNetEntity(attachedEntity)}\" color=\"{ChatChannel.AdminChat.TextColor().ToHex()}\"]" : FormattedMessage.EscapeText(player.Name);
         var clients = _adminManager.ActiveAdmins.Select(p => p.Channel);
-        var wrappedMessage = Loc.GetString("chat-manager-send-admin-chat-wrap-message",
-                                        ("adminChannelName", Loc.GetString("chat-manager-admin-channel-name")),
+        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-admin-wrap", // VG: vg13's asay line
                                         ("playerName", playerName), ("message", FormattedMessage.EscapeText(message)));
 
         foreach (var client in clients)

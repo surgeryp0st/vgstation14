@@ -90,8 +90,9 @@ public sealed partial class ChatSystem
     private string WrapAnnouncement(string sender, string message, string? signature)
     {
         var escapedMessage = FormattedMessage.EscapeText(message);
+        // VG: vg13's announcement (command_alert(): an alert heading, then the text).
         return string.IsNullOrWhiteSpace(signature)
-            ? Loc.GetString("chat-manager-sender-announcement-wrap-message", ("sender", sender), ("message", escapedMessage))
-            : Loc.GetString("chat-manager-sender-announcement-wrap-message-signed", ("sender", sender), ("message", escapedMessage), ("signature", FormattedMessage.EscapeText(signature)));
+            ? Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-announcement-wrap", ("sender", FormattedMessage.EscapeText(sender)), ("message", escapedMessage))
+            : Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-announcement-signed-wrap", ("sender", FormattedMessage.EscapeText(sender)), ("message", escapedMessage), ("signature", FormattedMessage.EscapeText(signature)));
     }
 }

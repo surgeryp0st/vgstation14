@@ -1,4 +1,9 @@
 using Content.Shared._VG.Body;
+using Content.Shared._VG.Clothing;
+using Content.Shared._VG.Popups;
+using Content.Shared.Interaction;
+using Content.Shared.Mind.Components;
+using Robust.Shared.Network;
 using Content.Shared._VG.Chat;
 using Content.Shared._VG.Nutrition;
 using Content.Shared._VG.Radiation;
@@ -23,7 +28,11 @@ namespace Content.Shared._VG.Examine;
 /// </summary>
 public sealed partial class VgHumanExamineSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!;
     [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private VgClothingSystem _clothing = default!;
+    [Dependency] private VgPopupSystem _popup = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -76,11 +85,14 @@ public sealed partial class VgHumanExamineSystem : EntitySystem
     {
         var target = Identity.Entity(ent, EntityManager);
 
+        var obscured = Obscured(ent);
+
         using (args.PushGroup(nameof(VgHumanExamineSystem), 10))
         {
             foreach (var (slot, line) in WornSlots)
             {
-                Worn(ref args, ent, target, slot, line);
+                if (!obscured.Contains(slot))
+                    Worn(ref args, ent, target, slot, line);
             }
 
             if (TryComp<HandsComponent>(ent, out var hands))
@@ -103,7 +115,8 @@ public sealed partial class VgHumanExamineSystem : EntitySystem
 
             foreach (var (slot, line) in WornSlotsAfterHands)
             {
-                Worn(ref args, ent, target, slot, line);
+                if (!obscured.Contains(slot))
+                    Worn(ref args, ent, target, slot, line);
             }
 
             if (TryComp<CuffableComponent>(ent, out var cuffs) && cuffs.CuffedHandCount > 0)
@@ -135,6 +148,8 @@ public sealed partial class VgHumanExamineSystem : EntitySystem
                 Push(ref args, "vg-examine-unconscious", target);
                 if ((_mobState.IsDead(ent) || _mobState.IsCritical(ent)) && args.IsInDetailsRange)
                     Push(ref args, "vg-examine-not-breathing", target);
+
+                CheckPulse(ent, args.Examiner);
             }
 
             if (TryComp<VgNutritionComponent>(ent, out var nutrition))
@@ -165,6 +180,70 @@ public sealed partial class VgHumanExamineSystem : EntitySystem
                     Push(ref args, "vg-examine-no-brain", target);
             }
         }
+    }
+
+    /// <summary>
+    ///     vg13 check_obscured_slots(): what the suit and headgear hide. vg13 sets flags_inv by hand; it follows what
+    ///     the clothing covers, so it's read from the vgClothing coverage (a full-body suit hides the jumpsuit, gloves
+    ///     and shoes; a full helmet hides the mask, glasses and ears).
+    /// </summary>
+    private HashSet<string> Obscured(EntityUid uid)
+    {
+        var hidden = new HashSet<string>();
+        if (_inventory.TryGetSlotEntity(uid, "outerClothing", out var suit) && _clothing.Get(suit.Value) is { } suitProto)
+        {
+            var covers = suitProto.CoverageFlags;
+            if ((covers & (VgBodyParts.FullTorso | VgBodyParts.Arms | VgBodyParts.Legs)) == (VgBodyParts.FullTorso | VgBodyParts.Arms | VgBodyParts.Legs))
+                hidden.Add("jumpsuit");
+            if ((covers & VgBodyParts.Hands) == VgBodyParts.Hands)
+                hidden.Add("gloves");
+            if ((covers & VgBodyParts.Feet) == VgBodyParts.Feet)
+                hidden.Add("shoes");
+        }
+
+        if (_inventory.TryGetSlotEntity(uid, "head", out var head) && _clothing.Get(head.Value) is { } headProto)
+        {
+            var covers = headProto.CoverageFlags;
+            if ((covers & VgBodyParts.Mouth) != 0)
+                hidden.Add("mask");
+            if ((covers & VgBodyParts.Eyes) != 0)
+                hidden.Add("eyes");
+            if ((covers & VgBodyParts.Ears) != 0)
+                hidden.Add("ears");
+        }
+
+        return hidden;
+    }
+
+    /// <summary>
+    ///     vg13: examining someone out cold from beside them checks their pulse, and 1.5 s later you know.
+    /// </summary>
+    private void CheckPulse(EntityUid patient, EntityUid user)
+    {
+        if (!_net.IsServer || user == patient || !HasComp<VgBodyComponent>(user) || _mobState.IsIncapacitated(user) ||
+            !_interaction.InRangeUnobstructed(user, patient, 1.5f))
+        {
+            return;
+        }
+
+        var check = VgChatFormat.Wrap("vg-examine-pulse-check", ("user", Identity.Entity(user, EntityManager)),
+            ("target", Identity.Entity(patient, EntityManager)));
+        _popup.Visible(user, check, check, null, Content.Shared.Popups.PopupType.Small);
+
+        Robust.Shared.Timing.Timer.Spawn(1500, () =>
+        {
+            if (TerminatingOrDeleted(patient) || TerminatingOrDeleted(user) || _mobState.IsIncapacitated(user) ||
+                !_interaction.InRangeUnobstructed(user, patient, 1.5f))
+            {
+                return;
+            }
+
+            var target = Identity.Entity(patient, EntityManager);
+            var key = !_mobState.IsDead(patient) ? "vg-examine-pulse"
+                : TryComp<MindContainerComponent>(patient, out var mind) && mind.HasMind ? "vg-examine-no-pulse"
+                : "vg-examine-no-pulse-soulless";
+            _popup.Self(user, VgChatFormat.Wrap(key, ("target", target)), null, Content.Shared.Popups.PopupType.Small);
+        });
     }
 
     private void Worn(ref ExaminedEvent args, EntityUid uid, EntityUid target, string slot, string line)

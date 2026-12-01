@@ -45,7 +45,7 @@ public sealed partial class VgPlantTraitSystem : EntitySystem
     [Dependency] private SharedEntityEffectsSystem _entityEffects = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedPointLightSystem _light = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private Content.Shared._VG.Popups.VgPopupSystem _vgPopup = default!;
     [Dependency] private SharedPuddleSystem _puddle = default!;
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -86,7 +86,7 @@ public sealed partial class VgPlantTraitSystem : EntitySystem
 
         // /vg/: the thorns prick you and you fail to harvest it without hand protection.
         DealThornDamage(args.User, ent.Comp.Damage, ent.Owner);
-        _popup.PopupEntity(Loc.GetString("vg-plant-trait-thorny-harvest", ("plant", ent.Owner)), args.User, args.User, PopupType.SmallCaution);
+        _vgPopup.Self(args.User, Loc.GetString("vg-plant-trait-thorny-harvest", ("plant", ent.Owner)), null, PopupType.SmallCaution);
         args.Cancelled = true;
     }
 
@@ -106,7 +106,7 @@ public sealed partial class VgPlantTraitSystem : EntitySystem
             sting.AddReagent(chem.Id, amount);
 
         if (TryComp<BloodstreamComponent>(args.User, out var blood) && _bloodstream.TryAddToBloodstream((args.User, blood), sting))
-            _popup.PopupEntity(Loc.GetString("vg-plant-trait-stinging-stung", ("plant", ent.Owner)), args.User, args.User, PopupType.SmallCaution);
+            _vgPopup.Self(args.User, Loc.GetString("vg-plant-trait-stinging-stung", ("plant", ent.Owner)), null, PopupType.SmallCaution);
     }
 
     // ------------------------------------------------------------------ the growing plant
@@ -218,14 +218,14 @@ public sealed partial class VgPlantTraitSystem : EntitySystem
 
         if (ent.Comp.Stinging && TryStingFromProduce(ent, args.User))
         {
-            _popup.PopupEntity(Loc.GetString("vg-plant-trait-stinging-stung", ("plant", ent.Owner)), args.User, args.User, PopupType.SmallCaution);
+            _vgPopup.Self(args.User, Loc.GetString("vg-plant-trait-stinging-stung", ("plant", ent.Owner)), null, PopupType.SmallCaution);
             BreakStingers(ent);
         }
 
         if (ent.Comp.Thorny)
         {
             DealThornDamage(args.User, ent.Comp.ThornDamage, ent.Owner);
-            _popup.PopupEntity(Loc.GetString("vg-plant-trait-thorny-pickup", ("plant", ent.Owner)), args.User, args.User, PopupType.SmallCaution);
+            _vgPopup.Self(args.User, Loc.GetString("vg-plant-trait-thorny-pickup", ("plant", ent.Owner)), null, PopupType.SmallCaution);
             // /vg/ drops it a moment later; dropping inside the equip event is not allowed.
             ent.Comp.PendingDrop = args.User;
         }
@@ -290,13 +290,13 @@ public sealed partial class VgPlantTraitSystem : EntitySystem
         if (ent.Comp.Teleporting)
         {
             if (TryFruitTeleport(ent, coords, args.User))
-                _popup.PopupEntity(Loc.GetString("vg-produce-teleport-splat", ("produce", ent.Owner)), ent.Owner, PopupType.MediumCaution);
+                _vgPopup.Visible(ent.Owner, Loc.GetString("vg-produce-teleport-splat", ("produce", ent.Owner)), null, null, PopupType.MediumCaution);
             else
-                _popup.PopupEntity(Loc.GetString("vg-produce-splat", ("produce", ent.Owner)), ent.Owner);
+                _vgPopup.Visible(ent.Owner, Loc.GetString("vg-produce-splat", ("produce", ent.Owner)), null, null);
         }
         else
         {
-            _popup.PopupEntity(Loc.GetString("vg-produce-splat", ("produce", ent.Owner)), ent.Owner);
+            _vgPopup.Visible(ent.Owner, Loc.GetString("vg-produce-splat", ("produce", ent.Owner)), null, null);
         }
 
         Splat(ent, coords);
