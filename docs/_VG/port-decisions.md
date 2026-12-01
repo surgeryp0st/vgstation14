@@ -37,7 +37,7 @@ Decisions made so far for porting vgstation13 into vgstation14. When vg13 and SS
 
 - **Scream button:** SS14 gives every speaking mob a Scream action on the action bar; vg mobs don't get it (a `// VG` check in `VocalSystem`), as vg13 has no such button. The scream emote still works.
 - **Intent hotkeys:** vg13's hotkey mode is the default: 1-4 pick the intent and F cycles it (see Zone selector).
-- **Tile movement prediction (exception to the prediction ground rule):** predicted tile steps snapped back whenever the client guessed wrong, so the client doesn't predict its own steps by default: a step happens when the server says so and glides from then. `vg.tile_movement_predict` (client CVar, off) turns prediction back on. Revisit once the misprediction is found.
+- **Tile movement prediction:** briefly off by default to compare; back on (the ground rule) at the user's request. `vg.tile_movement_predict` (client) still turns it off for testing.
 - **Ghosts and tile movement:** ghosts pass through mobs (vg13 observers are incorporeal), so admin ghosts no longer push or swap with people.
 
 ## Health, damage and combat

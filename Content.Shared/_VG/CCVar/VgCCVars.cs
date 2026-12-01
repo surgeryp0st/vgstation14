@@ -87,5 +87,5 @@ public sealed class VgCCVars
     ///     drawn gliding from then: a round trip of input lag, but no snapping back when the client guessed wrong.
     /// </summary>
     public static readonly CVarDef<bool> TileMovementPredict =
-        CVarDef.Create("vg.tile_movement_predict", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+        CVarDef.Create("vg.tile_movement_predict", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 }

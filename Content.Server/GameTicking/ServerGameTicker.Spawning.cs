@@ -240,6 +240,9 @@ namespace Content.Server.GameTicking
                 character.JobPriorities,
                 true,
                 restrictedRoles);
+            // VG: vg13's default when none of your jobs is open: be an assistant (the station's overflow job).
+            jobId ??= _stationJobs.GetOverflowJobs(station).Where(j => !restrictedRoles.Contains(j))
+                .Select(j => (ProtoId<JobPrototype>?) j).FirstOrDefault();
             // If no job available, stay in lobby, or if no lobby spawn as observer
             if (jobId is null)
             {
