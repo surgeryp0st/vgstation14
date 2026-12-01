@@ -152,6 +152,17 @@ public abstract partial class SharedVgBodySystem
     }
 
     /// <summary>
+    ///     vg13 species.has_organ[]: whether this kind of body has the organ at all (whether or not it's in there now).
+    /// </summary>
+    public bool SpeciesHasOrgan(Entity<VgBodyComponent> ent, string id)
+    {
+        if (_species.Get(ent) is { } species)
+            return species.Organs.Contains(id);
+
+        return OrganTemplate(ent, id) != null;
+    }
+
+    /// <summary>
     ///     A working organ: there, and not cut loose.
     /// </summary>
     public bool HasWorkingOrgan(VgBodyComponent body, string id)
