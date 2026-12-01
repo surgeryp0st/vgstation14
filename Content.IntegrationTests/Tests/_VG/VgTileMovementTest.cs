@@ -297,19 +297,29 @@ public sealed class VgTileMovementTest
             Assert.That(Pos(entMan, floater), Is.EqualTo(new Vector2(4.5f, 3.5f)));
             Assert.That(entMan.GetComponent<VgTileMoverComponent>(floater).DriftDir, Is.EqualTo(Direction.East));
 
-            // Stepping off the end of the lattice into space floats off the grid at drift speed.
+            // Off the end of the lattice, space is tiles too: whole squares, and no physics velocity.
             Assert.That(tiles.Step(latticeWalker, Direction.East, TimeSpan.FromSeconds(0.1)));
             Assert.That(tiles.Step(latticeWalker, Direction.East, TimeSpan.FromSeconds(0.1)));
             var xform = entMan.GetComponent<TransformComponent>(latticeWalker);
             Assert.That(xform.ParentUid, Is.Not.EqualTo(map.Grid.Owner), "off the grid");
-            var velocity = entMan.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(latticeWalker).LinearVelocity;
-            Assert.That(velocity.X, Is.EqualTo(2f).Within(0.01f));
+            var transform = entMan.System<SharedTransformSystem>();
+            var gridWorld = transform.GetWorldPosition(map.Grid.Owner);
+            Assert.That(transform.GetWorldPosition(latticeWalker) - gridWorld, Is.EqualTo(new Vector2(16.5f, 14.5f)));
+            Assert.That(entMan.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(latticeWalker).LinearVelocity,
+                Is.EqualTo(Vector2.Zero));
+            // Next to the lattice it can push off, so it stops; a square further out it drifts.
+            Assert.That(entMan.GetComponent<VgTileMoverComponent>(latticeWalker).DriftDir, Is.EqualTo(Direction.Invalid));
+            Assert.That(tiles.Step(latticeWalker, Direction.East, TimeSpan.FromSeconds(0.1)));
+            Assert.That(entMan.GetComponent<VgTileMoverComponent>(latticeWalker).DriftDir, Is.EqualTo(Direction.East));
         });
 
         await server.WaitRunTicks(35); // a bit over 1 s at 30 ticks
         await server.WaitAssertion(() =>
         {
             Assert.That(Pos(entMan, floater), Is.EqualTo(new Vector2(6.5f, 3.5f)), "two drift steps");
+            var transform = entMan.System<SharedTransformSystem>();
+            Assert.That(transform.GetWorldPosition(latticeWalker) - transform.GetWorldPosition(map.Grid.Owner),
+                Is.EqualTo(new Vector2(19.5f, 14.5f)), "drifting through space a square at a time");
         });
 
         await pair.CleanReturnAsync();

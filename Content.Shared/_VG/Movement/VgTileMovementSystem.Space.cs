@@ -36,6 +36,7 @@ public sealed partial class VgTileMovementSystem
     private static readonly Robust.Shared.Prototypes.EntProtoId Catwalk = "Catwalk";
 
     private readonly HashSet<EntityUid> _pushOff = new();
+    private List<Entity<MapGridComponent>> _nearGrids = new();
 
     /// <summary>
     ///     VG hook in <see cref="SharedGravitySystem"/>: a vg mob on a space tile (no tile, lattice) is weightless, as
@@ -72,24 +73,40 @@ public sealed partial class VgTileMovementSystem
             return true;
 
         var xform = Transform(uid);
-        if (xform.GridUid is not { } gridUid || xform.ParentUid != gridUid || !TryComp<MapGridComponent>(gridUid, out var grid))
-            return false;
-
-        var here = _map.LocalToTile(gridUid, grid, xform.Coordinates);
-        var gridHasGravity = TryComp<GravityComponent>(gridUid, out var gravity) && gravity.Enabled;
-
-        for (var x = -1; x <= 1; x++)
+        if (xform.GridUid is { } gridUid && xform.ParentUid == gridUid && TryComp<MapGridComponent>(gridUid, out var grid))
         {
-            for (var y = -1; y <= 1; y++)
-            {
-                var tile = here + new Vector2i(x, y);
-                if (!_map.TryGetTileRef(gridUid, grid, tile, out var tileRef) || tileRef.Tile.IsEmpty)
-                    continue;
+            var here = _map.LocalToTile(gridUid, grid, xform.Coordinates);
+            var gridHasGravity = TryComp<GravityComponent>(gridUid, out var gravity) && gravity.Enabled;
 
-                // A tile with gravity next to you (not your own: vg13's orange()), or lattice anywhere in reach.
-                var space = _tileDefs[tileRef.Tile.TypeId] is ContentTileDefinition { MapAtmosphere: true };
-                if (!space && gridHasGravity && (x != 0 || y != 0) || space)
-                    return true;
+            for (var x = -1; x <= 1; x++)
+            {
+                for (var y = -1; y <= 1; y++)
+                {
+                    var tile = here + new Vector2i(x, y);
+                    if (!_map.TryGetTileRef(gridUid, grid, tile, out var tileRef) || tileRef.Tile.IsEmpty)
+                        continue;
+
+                    // A tile with gravity next to you (not your own: vg13's orange()), or lattice anywhere in reach.
+                    var space = _tileDefs[tileRef.Tile.TypeId] is ContentTileDefinition { MapAtmosphere: true };
+                    if (!space && gridHasGravity && (x != 0 || y != 0) || space)
+                        return true;
+                }
+            }
+        }
+        else if (xform.MapUid is { } mapUid)
+        {
+            // In open space: any grid tile within a tile of you (a station's edge, lattice).
+            var world = _transform.GetWorldPosition(xform);
+            var box = new Box2(world - new Vector2(1.45f), world + new Vector2(1.45f));
+            _nearGrids.Clear();
+            _map.FindGridsIntersecting(mapUid, box, ref _nearGrids, includeMap: false);
+            foreach (var near in _nearGrids)
+            {
+                foreach (var tileRef in _map.GetTilesIntersecting(near.Owner, near.Comp, box))
+                {
+                    if (!tileRef.Tile.IsEmpty)
+                        return true;
+                }
             }
         }
 
@@ -160,19 +177,143 @@ public sealed partial class VgTileMovementSystem
         tile.LastMove = dir;
         _gravity.RefreshWeightless(uid);
 
-        var xform = Transform(uid);
-        if (xform.GridUid == null || xform.ParentUid != xform.GridUid)
+        var drifting = _gravity.IsWeightless(uid) && !CanPushOff(uid);
+        tile.DriftDir = drifting ? dir : Direction.Invalid;
+        tile.NextDrift = _timing.CurTime + DriftDelay;
+        Dirty(uid, tile);
+    }
+
+    /// <summary>
+    ///     A step in open space, off any grid. vg13's space is tiles like the rest of the map, so here they are the
+    ///     map's own whole-metre squares: the step goes to the next one's centre, unless something solid is there. A
+    ///     step onto a grid lands on the centre of that grid's tile, and the grid takes over.
+    /// </summary>
+    private bool StepInSpace(EntityUid uid, TransformComponent xform, Direction dir, TimeSpan glide, EntityUid? ignore)
+    {
+        Face(uid, xform, dir);
+
+        var old = _transform.GetWorldPosition(xform);
+        var from = new Vector2i((int) MathF.Floor(old.X), (int) MathF.Floor(old.Y));
+        var to = from + dir.ToIntVec();
+        var target = new Vector2(to.X + 0.5f, to.Y + 0.5f);
+        var mapId = xform.MapID;
+
+        // Onto a grid: its tile's centre, blocked as on the grid.
+        if (_map.TryFindGridAt(xform.MapUid!.Value, target, out var gridUid, out var grid) &&
+            _map.TryGetTileRef(gridUid, grid, _map.WorldToTile(gridUid, grid, target), out var landing) && !landing.Tile.IsEmpty)
         {
-            // Off the grid: SS14 physics carries it on at vg13's drift speed.
-            tile.DriftDir = Direction.Invalid;
-            Dirty(uid, tile);
-            if (TryComp<PhysicsComponent>(uid, out var body) && _gravity.IsWeightless(uid))
-                _physics.SetLinearVelocity(uid, dir.ToVec() / (float) DriftDelay.TotalSeconds, body: body);
+            var gridTo = landing.GridIndices;
+            var gridFrom = gridTo - dir.ToIntVec();
+            if (Blocker(uid, (gridUid, grid), gridFrom, gridTo, ignore) is { } gridBlocker)
+            {
+                Bump(uid, gridBlocker, dir);
+                return false;
+            }
+
+            target = Vector2.Transform(_map.TileCenterToVector((gridUid, grid), gridTo), _transform.GetWorldMatrix(gridUid));
+        }
+        else if (SpaceBlocker(uid, mapId, old, target, ignore) is { } blocker)
+        {
+            Bump(uid, blocker, dir);
+            return false;
+        }
+
+        MoveToWorld(uid, xform, target, glide);
+        PullAfterInSpace(uid, old, glide);
+        return true;
+    }
+
+    /// <summary>
+    ///     Something solid on the open-space square ahead (a floating mob standing up, anything hard).
+    /// </summary>
+    private EntityUid? SpaceBlocker(EntityUid mover, MapId mapId, Vector2 from, Vector2 to, EntityUid? ignore)
+    {
+        if (!TryComp<PhysicsComponent>(mover, out var moverBody) || !TryComp<FixturesComponent>(mover, out var moverFixtures))
+            return null;
+
+        _candidates.Clear();
+        _lookup.GetEntitiesIntersecting(mapId, new Box2(to - new Vector2(0.45f), to + new Vector2(0.45f)), _candidates);
+        var edge = (from + to) / 2;
+        foreach (var other in _candidates)
+        {
+            if (other == mover || other == ignore)
+                continue;
+
+            if (HasComp<VgTileMoverComponent>(other) && !_standing.IsDown(other))
+                return other;
+
+            if (Blocks((mover, moverBody, moverFixtures), other, from, to, edge) != null)
+                return other;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    ///     MoveTo() by world position: puts it there at once, gliding from where it's drawn.
+    /// </summary>
+    private void MoveToWorld(EntityUid uid, TransformComponent xform, Vector2 target, TimeSpan glide)
+    {
+        var drawn = _transform.GetWorldPosition(xform) + GlideOffset(uid, _timing.CurTime);
+        _transform.SetWorldPosition((uid, xform), target);
+        if (TryComp<PhysicsComponent>(uid, out var body))
+        {
+            _physics.SetLinearVelocity(uid, Vector2.Zero, body: body);
+            _physics.WakeBody(uid, body: body);
+        }
+
+        if (TryComp<VgGlideComponent>(uid, out var comp))
+        {
+            comp.Offset = drawn - target;
+            comp.Start = _timing.CurTime;
+            comp.Duration = glide;
+            Dirty(uid, comp);
+        }
+    }
+
+    /// <summary>
+    ///     PullAfter() in open space: what you pull comes into the square you left once it's no longer next to you.
+    /// </summary>
+    private void PullAfterInSpace(EntityUid uid, Vector2 left, TimeSpan glide)
+    {
+        if (!TryComp<PullerComponent>(uid, out var puller) || puller.Pulling is not { } pulled)
+            return;
+
+        var pulledXform = Transform(pulled);
+        var here = _transform.GetWorldPosition(uid);
+        var at = _transform.GetWorldPosition(pulledXform);
+        var offset = at - here;
+        if (MathF.Abs(offset.X) < 1.5f && MathF.Abs(offset.Y) < 1.5f && (MathF.Abs(offset.X) < 0.5f || MathF.Abs(offset.Y) < 0.5f))
+            return;
+
+        if ((at - left).Length() > 1.5f || pulledXform.Anchored)
+        {
+            if (!_timing.ApplyingState && TryComp<PullableComponent>(pulled, out var pullable))
+                _pulling.TryStopPull(pulled, pullable, uid);
             return;
         }
 
-        var drifting = _gravity.IsWeightless(uid) && !CanPushOff(uid);
-        tile.DriftDir = drifting ? dir : Direction.Invalid;
+        var leftCentre = new Vector2(MathF.Floor(left.X) + 0.5f, MathF.Floor(left.Y) + 0.5f);
+        MoveToWorld(pulled, pulledXform, leftCentre, glide);
+    }
+
+    /// <summary>
+    ///     A vg mob carried off the grid by SS14 physics (thrown, blown out by airflow) drifts on tile by tile instead.
+    /// </summary>
+    private void SpaceVelocityToDrift(EntityUid uid, VgTileMoverComponent tile, TransformComponent xform)
+    {
+        if (xform.GridUid != null || !TryComp<PhysicsComponent>(uid, out var body) || body.LinearVelocity.LengthSquared() < 0.01f ||
+            HasComp<Content.Shared.Throwing.ThrownItemComponent>(uid))
+        {
+            return;
+        }
+
+        var dir = body.LinearVelocity.GetDir();
+        _physics.SetLinearVelocity(uid, Vector2.Zero, body: body);
+        var world = _transform.GetWorldPosition(xform);
+        MoveToWorld(uid, xform, new Vector2(MathF.Floor(world.X) + 0.5f, MathF.Floor(world.Y) + 0.5f), DriftDelay);
+        tile.LastMove = dir;
+        tile.DriftDir = dir;
         tile.NextDrift = _timing.CurTime + DriftDelay;
         Dirty(uid, tile);
     }
@@ -189,6 +330,9 @@ public sealed partial class VgTileMovementSystem
         var query = EntityQueryEnumerator<VgTileMoverComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var tile, out var xform))
         {
+            if (tile.DriftDir == Direction.Invalid && Handles(uid, xform))
+                SpaceVelocityToDrift(uid, tile, xform);
+
             if (tile.DriftDir == Direction.Invalid || now < tile.NextDrift)
                 continue;
 

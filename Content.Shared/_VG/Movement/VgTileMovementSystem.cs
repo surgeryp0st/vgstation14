@@ -128,7 +128,8 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (!_enabled || !HasComp<VgTileMoverComponent>(uid) || !Resolve(uid, ref xform, false))
             return false;
 
-        return xform.GridUid is { } grid && xform.ParentUid == grid;
+        // On a grid, or in open space (vg13 space is tiles too: VgTileMovementSystem.Space.cs).
+        return xform.GridUid is { } grid ? xform.ParentUid == grid : xform.MapUid is { } map && xform.ParentUid == map;
     }
 
     /// <summary>
@@ -232,6 +233,9 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     private bool StepCardinal(EntityUid uid, Direction dir, TimeSpan glide, EntityUid? ignore = null)
     {
         var xform = Transform(uid);
+        if (xform.GridUid == null && xform.MapUid is { } mapUid && xform.ParentUid == mapUid)
+            return StepInSpace(uid, xform, dir, glide, ignore);
+
         if (xform.GridUid is not { } gridUid || xform.ParentUid != gridUid || !TryComp<MapGridComponent>(gridUid, out var grid))
             return false;
 

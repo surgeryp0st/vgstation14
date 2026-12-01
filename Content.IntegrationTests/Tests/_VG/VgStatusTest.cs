@@ -270,7 +270,8 @@ public sealed class VgStatusTest
         await server.WaitAssertion(() =>
         {
             var mapSys = entMan.System<Robust.Shared.GameObjects.SharedMapSystem>();
-            for (var x = 0; x < 9; x++)
+            // Wide enough that the confused walker's sideways steps stay on the floor (off it is zero-g space).
+            for (var x = -12; x < 25; x++)
             for (var y = 0; y < 12; y++)
             {
                 mapSys.SetTile(grid, map.Grid.Comp, new Robust.Shared.Maths.Vector2i(x, y), plating);
