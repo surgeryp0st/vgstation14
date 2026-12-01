@@ -296,7 +296,7 @@ private ISawmill? _sawmill = default!;
         }
 
         Color? colorOverride = null;
-        var wrappedMessage = Loc.GetString("chat-manager-send-ooc-wrap-message", ("playerName",player.Name), ("message", FormattedMessage.EscapeText(message)));
+        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-ooc-wrap", ("playerName", FormattedMessage.EscapeText(player.Name)), ("message", FormattedMessage.EscapeText(message))); // VG: vg13's OOC line
         if (_adminManager.HasAdminFlag(player, AdminFlags.NameColor))
         {
             var prefs = _preferencesManager.GetPreferences(player.UserId);
@@ -304,7 +304,7 @@ private ISawmill? _sawmill = default!;
         }
         if (  _netConfigManager.GetClientCVar(player.Channel, CCVars.ShowOocPatronColor) && player.Channel.UserData.PatronTier is { } patron && PatronOocColors.TryGetValue(patron, out var patronColor))
         {
-            wrappedMessage = Loc.GetString("chat-manager-send-ooc-patron-wrap-message", ("patronColor", patronColor),("playerName", player.Name), ("message", FormattedMessage.EscapeText(message)));
+            wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-ooc-patron-wrap", ("patronColor", patronColor), ("playerName", FormattedMessage.EscapeText(player.Name)), ("message", FormattedMessage.EscapeText(message))); // VG
         }
 
         //TODO: player.Name color, this will need to change the structure of the MsgChatMessage

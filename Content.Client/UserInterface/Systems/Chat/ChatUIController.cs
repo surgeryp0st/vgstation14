@@ -708,7 +708,7 @@ public sealed partial class ChatUIController : UIController
 
     public (ChatSelectChannel chatChannel, string text, RadioChannelPrototype? radioChannel) SplitInputContents(string text)
     {
-        text = text.Trim();
+        text = Content.Shared._VG.Chat.VgChatPrefixes.Normalize(text.Trim()); // VG: vg13's say prefixes
         if (text.Length == 0)
             return (ChatSelectChannel.None, text, null);
 

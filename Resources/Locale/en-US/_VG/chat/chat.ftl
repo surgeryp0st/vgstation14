@@ -1,0 +1,24 @@
+# vg13's chat lines (code/game/procs/say.dm render_speech(), code/modules/mob/living/say.dm whisper(),
+# code/datums/emotes.dm, code/game/verbs/ooc.dm, code/modules/admin/verbs/deadsay.dm), in vg13 HTML: VgChatFormat
+# converts them to SS14 markup. <BubbleHeader>, <BubbleContent> and <Name> are SS14's speech-bubble markers.
+
+vg-chat-say-wrap = <span class='game say'><span class='name'><BubbleHeader><Name>{$entityName}</Name></BubbleHeader></span> {$verb}, <span class='message'>"<BubbleContent>{$message}</BubbleContent>"</span></span>
+vg-chat-say-bold-wrap = <span class='game say'><span class='name'><BubbleHeader><Name>{$entityName}</Name></BubbleHeader></span> {$verb}, <span class='message'><b>"<BubbleContent>{$message}</BubbleContent>"</b></span></span>
+
+vg-chat-whisper-wrap = <span class='game say'><span class='name'><BubbleHeader><Name>{$entityName}</Name></BubbleHeader></span> whispers, <span class='message whisper'>"<BubbleContent>{$message}</BubbleContent>"</span></span>
+vg-chat-whisper-unknown-wrap = <span class='game say'><span class='name'><BubbleHeader>Someone</BubbleHeader></span> whispers, <span class='message whisper'>"<BubbleContent>{$message}</BubbleContent>"</span></span>
+
+vg-chat-emote-wrap = { PROPER($entity) ->
+    *[false] <b>The {$entityName}</b> {$message}
+     [true] <b>{CAPITALIZE($entityName)}</b> {$message}
+    }
+
+vg-chat-radio-wrap = <span class='game say {$channelClass}'><span class='name'>{$name} [{$channel}]</span> {$verb}, <span class='message'>"{$message}"</span></span>
+vg-chat-radio-bold-wrap = <span class='game say {$channelClass}'><span class='name'>{$name} [{$channel}]</span> {$verb}, <span class='message'><b>"{$message}"</b></span></span>
+
+vg-chat-looc-wrap = <font color='#6699CC'><span class='looc'><span class='prefix'>LOOC:</span> <em>{$entityName}:</em> <span class='message'>{$message}</span></span></font>
+vg-chat-ooc-wrap = <span class='ooc'><span class='bold'>OOC: {$playerName}: {$message}</span></span>
+vg-chat-ooc-patron-wrap = <span class='ooc'><span class='bold'>OOC: <font color='{$patronColor}'>{$playerName}</font>: {$message}</span></span>
+
+vg-chat-dead-wrap = <span class='game deadsay'><span class='prefix'>DEAD:</span> <span class='name'><BubbleHeader>{$playerName}</BubbleHeader></span> says, <span class='message'>"<BubbleContent>{$message}</BubbleContent>"</span></span>
+vg-chat-admin-dead-wrap = <span class='game deadsay'><span class='prefix'>DEAD:</span> <span class='name'>ADMIN(<BubbleHeader>{$userName}</BubbleHeader>)</span> says, <span class='message'>"<BubbleContent>{$message}</BubbleContent>"</span></span>

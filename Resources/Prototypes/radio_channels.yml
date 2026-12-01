@@ -8,7 +8,7 @@
 - type: radioChannel
   id: CentCom
   name: chat-radio-centcom
-  keycode: 'y'
+  keycode: '-' # VG: vg13's Response Team key (:-)
   frequency: 133.7
   color: "#2681a5"
   longRange: true
@@ -51,7 +51,7 @@
 - type: radioChannel
   id: Service
   name: chat-radio-service
-  keycode: 'v'
+  keycode: 'd' # VG: vg13's Service key (:d)
   frequency: 134.9
   color: "#539c00"
 

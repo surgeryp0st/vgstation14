@@ -49,11 +49,10 @@ public sealed partial class ChatSystem
 
         var messageName = ChatNameLinks ? $"[textlink=\"{FormattedMessage.EscapeStringParameter(name)}\" entity=\"{GetNetEntity(source)}\" entitynamecolor=\"true\"]" : FormattedMessage.EscapeText(name);
 
-        var wrappedMessage = Loc.GetString(speech.Bold ? "chat-manager-entity-say-bold-wrap-message" : "chat-manager-entity-say-wrap-message",
+        // VG: vg13's say line (no per-species fonts).
+        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap(speech.Bold ? "vg-chat-say-bold-wrap" : "vg-chat-say-wrap",
             ("entityName", messageName),
             ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
-            ("fontType", speech.FontId),
-            ("fontSize", speech.FontSize),
             ("message", FormattedMessage.EscapeText(message)));
 
         SendInVoiceRange(ChatChannel.Local, message, wrappedMessage, source, range);
@@ -119,13 +118,14 @@ public sealed partial class ChatSystem
         }
         name = FormattedMessage.EscapeText(name);
 
-        var wrappedMessage = Loc.GetString("chat-manager-entity-whisper-wrap-message",
+        // VG: vg13's whisper lines.
+        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-whisper-wrap",
             ("entityName", name), ("message", FormattedMessage.EscapeText(message)));
 
-        var wrappedobfuscatedMessage = Loc.GetString("chat-manager-entity-whisper-wrap-message",
+        var wrappedobfuscatedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-whisper-wrap",
             ("entityName", nameIdentity), ("message", FormattedMessage.EscapeText(obfuscatedMessage)));
 
-        var wrappedUnknownMessage = Loc.GetString("chat-manager-entity-whisper-unknown-wrap-message",
+        var wrappedUnknownMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-whisper-unknown-wrap",
             ("message", FormattedMessage.EscapeText(obfuscatedMessage)));
 
 
@@ -192,10 +192,11 @@ public sealed partial class ChatSystem
         string name = FormattedMessage.EscapeText(nameOverride ?? Name(ent));
 
         // Emotes use Identity.Name, since it doesn't actually involve your voice at all.
-        var wrappedMessage = Loc.GetString("chat-manager-entity-me-wrap-message",
+        // VG: vg13's emote line.
+        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-emote-wrap",
             ("entityName", name),
             ("entity", ent),
-            ("message", FormattedMessage.RemoveMarkupOrThrow(action)));
+            ("message", FormattedMessage.EscapeText(FormattedMessage.RemoveMarkupOrThrow(action))));
 
         if (checkEmote &&
             !TryEmoteChatInput(source, action))
@@ -224,7 +225,7 @@ public sealed partial class ChatSystem
         if (!_critLoocEnabled && _mobStateSystem.IsCritical(source))
             return;
 
-        var wrappedMessage = Loc.GetString("chat-manager-entity-looc-wrap-message",
+        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-looc-wrap", // VG: vg13's LOOC line
             ("entityName", name),
             ("message", FormattedMessage.EscapeText(message)));
 
@@ -242,8 +243,7 @@ public sealed partial class ChatSystem
         if (_adminManager.IsAdmin(player))
         {
             var userName = ChatNameLinks ? $"[textlink=\"{FormattedMessage.EscapeStringParameter(player.Channel.UserName)}\" entity=\"{GetNetEntity(source)}\" color=\"{ChatChannel.Dead.TextColor().ToHex()}\"]" : FormattedMessage.EscapeText(player.Channel.UserName);
-            wrappedMessage = Loc.GetString("chat-manager-send-admin-dead-chat-wrap-message",
-                ("adminChannelName", Loc.GetString("chat-manager-admin-channel-name")),
+            wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-admin-dead-wrap", // VG: vg13's deadchat line
                 ("userName", (userName)),
                 ("message", FormattedMessage.EscapeText(message)));
             _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Admin dead chat from {source}: {message}");
@@ -251,8 +251,7 @@ public sealed partial class ChatSystem
         else
         {
             var playerName = ChatNameLinks ? $"[textlink=\"{FormattedMessage.EscapeStringParameter(Name(source))}\" entity=\"{GetNetEntity(source)}\" color=\"{ChatChannel.Dead.TextColor().ToHex()}\"]" : FormattedMessage.EscapeText(Name(source));
-            wrappedMessage = Loc.GetString("chat-manager-send-dead-chat-wrap-message",
-                ("deadChannelName", Loc.GetString("chat-manager-dead-channel-name")),
+            wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-dead-wrap", // VG: vg13's deadchat line
                 ("playerName", (playerName)),
                 ("message", FormattedMessage.EscapeText(message)));
             _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Dead chat from {source}: {message}");

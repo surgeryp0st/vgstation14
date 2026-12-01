@@ -2,8 +2,8 @@
 - type: entity
   parent: BaseMentalAction
   id: VgActionTelepathy
-  name: vg-action-telepathy-name
-  description: vg-action-telepathy-description
+  name: Telepathy
+  description: Speak into the minds of others. You must either hear them speak or examine them to make contact.
   components:
   - type: Action
     itemIconStyle: NoItem

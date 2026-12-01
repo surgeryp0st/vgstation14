@@ -45,6 +45,27 @@ public sealed class VgHtmlTest
     }
 
     [Test]
+    public void BubbleTagsPassThrough()
+    {
+        var markup = VgHtml.ToMarkup("<span class='name'><BubbleHeader><Name>Urist</Name></BubbleHeader></span> says, \"<BubbleContent>hi</BubbleContent>\"");
+        Assert.That(markup, Is.EqualTo("[vgspan=\"name\"][BubbleHeader][Name]Urist[/Name][/BubbleHeader][/vgspan] says, \"[BubbleContent]hi[/BubbleContent]\""));
+    }
+
+    [TestCase(":w psst", ",psst")]
+    [TestCase("#w psst", ",psst")]
+    [TestCase(".w psst", ",psst")]
+    [TestCase(":o hello", "; hello")]
+    [TestCase("#e fire in engineering", ":e fire in engineering")]
+    [TestCase(":e fire", ":e fire")]
+    [TestCase("#1 fan", "#1 fan")]
+    [TestCase("#hashtag", "#hashtag")]
+    [TestCase("hello", "hello")]
+    public void VgPrefixes(string typed, string ss14)
+    {
+        Assert.That(VgChatPrefixes.Normalize(typed), Is.EqualTo(ss14));
+    }
+
+    [Test]
     public void ConvertedMarkupParses()
     {
         var markup = VgHtml.ToMarkup("<span class='userdanger'>You are hit by <b>the [baton]</b>!</span>");

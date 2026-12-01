@@ -23,6 +23,13 @@ public static class VgHtml
     private static readonly Regex NamedColor = new("^[a-zA-Z]+$", RegexOptions.Compiled);
     private static readonly Regex Attribute = new(@"([a-zA-Z-]+)\s*=\s*(?:""([^""]*)""|'([^']*)'|([^\s""'>]+))", RegexOptions.Compiled);
 
+    private static readonly Dictionary<string, string> PassThrough = new()
+    {
+        ["bubbleheader"] = "BubbleHeader",
+        ["bubblecontent"] = "BubbleContent",
+        ["name"] = "Name",
+    };
+
     // vg13 <font size>: HTML sizes 1-7 against the default of 3.
     private static readonly float[] FontSizes = { 0.63f, 0.82f, 1f, 1.13f, 1.5f, 2f, 3f };
 
@@ -32,8 +39,8 @@ public static class VgHtml
     public static string ToMarkup(string html)
     {
         var sb = new StringBuilder(html.Length + 16);
-        // Which tags are open, so a closing tag closes what its opening tag opened (or nothing).
-        var open = new List<(string Tag, bool Opened)>();
+        // Which tags are open and what closes them, so a closing tag closes what its opening tag opened (or nothing).
+        var open = new List<(string Tag, string? Closer)>();
         var last = 0;
 
         foreach (Match m in Token.Matches(html))
@@ -61,8 +68,7 @@ public static class VgHtml
                     // Close anything left open inside it first, as browsers do.
                     for (var j = open.Count - 1; j >= i; j--)
                     {
-                        if (open[j].Opened)
-                            sb.Append("[/vgspan]");
+                        sb.Append(open[j].Closer);
                     }
 
                     open.RemoveRange(i, open.Count - i);
@@ -72,9 +78,18 @@ public static class VgHtml
                 continue;
             }
 
-            var style = Style(tag, m.Groups[3].Value);
             if (selfClosing)
                 continue;
+
+            // SS14's own structure tags (speech bubbles read the speaker and words from these) pass through.
+            if (PassThrough.TryGetValue(tag, out var ss14Tag))
+            {
+                sb.Append('[').Append(ss14Tag).Append(']');
+                open.Add((tag, $"[/{ss14Tag}]"));
+                continue;
+            }
+
+            var style = Style(tag, m.Groups[3].Value);
 
             // Block elements start on a new line.
             if (tag is "p" or "div" && sb.Length > 0 && sb[^1] != '\n')
@@ -83,15 +98,14 @@ public static class VgHtml
             if (style.Length > 0)
                 sb.Append("[vgspan=\"").Append(FormattedMessage.EscapeStringParameter(style)).Append("\"]");
 
-            open.Add((tag, style.Length > 0));
+            open.Add((tag, style.Length > 0 ? "[/vgspan]" : null));
         }
 
         sb.Append(FormattedMessage.EscapeText(Decode(html[last..])));
 
         for (var i = open.Count - 1; i >= 0; i--)
         {
-            if (open[i].Opened)
-                sb.Append("[/vgspan]");
+            sb.Append(open[i].Closer);
         }
 
         return sb.ToString();

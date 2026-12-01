@@ -74,12 +74,11 @@ public sealed partial class RadioSystem : SharedRadioSystem
             ? FormattedMessage.EscapeText(message)
             : message;
 
-        var wrappedMessage = Loc.GetString(speech.Bold ? "chat-radio-message-wrap-bold" : "chat-radio-message-wrap",
-            ("color", channel.Color),
-            ("fontType", speech.FontId),
-            ("fontSize", speech.FontSize),
+        // VG: vg13's radio line, coloured by its channel class.
+        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap(speech.Bold ? "vg-chat-radio-bold-wrap" : "vg-chat-radio-wrap",
+            ("channelClass", Content.Shared._VG.Chat.VgChatFormat.RadioClass(channel.ID)),
             ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
-            ("channel", $"\\[{channel.LocalizedName}\\]"),
+            ("channel", FormattedMessage.EscapeText(channel.LocalizedName)),
             ("name", name),
             ("message", content));
 
