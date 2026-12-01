@@ -101,7 +101,8 @@ public sealed partial class TextLinkTag : IMarkupTagHandler
         var boldFont = new NotoFontFamilyStack(_cache).GetFont(FontTag.DefaultSize, FontKind.Bold);
         if (linkData.LinkEntity is not null)
         {
-            linkLabel.FontOverride = boldFont;
+            // VG: the chat's own bold font (goonchat's .name), so the link fits the line it sits in.
+            linkLabel.FontOverride = Content.Client._VG.Chat.VgChatFonts.LineFont(bold: true) ?? boldFont;
         }
 
         // Must be runnable from a pre-connected context!

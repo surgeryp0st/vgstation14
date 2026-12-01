@@ -48,8 +48,14 @@ public sealed class VgRepeatBadge : PanelContainer
     {
         _resourceCache = resourceCache;
 
-        // The body text's size (goonchat's 0.7em read too small here), up a size every three repeats, five at most.
-        _size = VgChatFonts.BodySize + (int) Math.Min((count - 2) / 3, 5);
+        // The body text's size (goonchat's 0.7em read too small here), up a size every three repeats, three at most.
+        _size = VgChatFonts.BodySize + (int) Math.Min((count - 2) / 3, 3);
+
+        // The box is one chat line tall whatever the text inside does: the engine doesn't count a control's height
+        // in its line's, so a taller badge would overlap the next line. The growing and bouncing text may spill out of
+        // it a little, which is the point.
+        SetHeight = VgChatFonts.LineHeight();
+        RectClipContent = false;
 
         PanelOverride = new StyleBoxFlat
         {

@@ -53,6 +53,38 @@ public static class VgChatFonts
     public static int BodySize => Points(PixelSize(IoCManager.Resolve<IConfigurationManager>()));
 
     /// <summary>
+    ///     The chat text's font at its current size, for controls drawn inside chat lines (name links, Examine links,
+    ///     the repeat badge). The engine doesn't count a control's height in a line's, so a control in a bigger font
+    ///     overlaps the next line.
+    /// </summary>
+    public static Font? LineFont(bool bold = false)
+    {
+        return Get("body", bold, false, BodySize) ?? Bundled(bold, BodySize);
+    }
+
+    /// <summary>
+    ///     The height of one line of chat text, in UI units.
+    /// </summary>
+    public static float LineHeight()
+    {
+        return LineFont() is { } font ? font.GetLineHeight(1f) : 16f;
+    }
+
+    private static readonly Dictionary<(bool Bold, int Size), Font> BundledFonts = new();
+
+    private static Font? Bundled(bool bold, int size)
+    {
+        if (BundledFonts.TryGetValue((bold, size), out var font))
+            return font;
+
+        var cache = IoCManager.Resolve<Robust.Client.ResourceManagement.IResourceCache>();
+        var path = bold ? "/Fonts/NotoSans/NotoSans-Bold.ttf" : FallbackFont;
+        font = new VectorFont(cache.GetResource<Robust.Client.ResourceManagement.FontResource>(path), size);
+        BundledFonts[(bold, size)] = font;
+        return font;
+    }
+
+    /// <summary>
     ///     A face's system font in this style and size, or null if the system doesn't have it.
     /// </summary>
     public static Font? Get(string face, bool bold, bool italic, int size)

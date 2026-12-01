@@ -32,6 +32,7 @@ public sealed partial class VgExamineLinkTag : IMarkupTagHandler
         var label = new Label
         {
             Text = text,
+            FontOverride = VgChatFonts.LineFont(),
             FontColorOverride = TextLinkTag.DefaultLinkColor,
             MouseFilter = Control.MouseFilterMode.Stop,
             DefaultCursorShape = Control.CursorShape.Hand,
