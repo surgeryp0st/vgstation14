@@ -104,7 +104,8 @@ public sealed partial class PopupSystem : SharedPopupSystem
             return;
         }
 
-        var label = new WorldPopupLabel(coordinates)
+        // VG: a popup on an entity rides on it (and its tile glide), so it stays over a mob being dragged.
+        var label = new WorldPopupLabel(entity is { } onEntity ? new EntityCoordinates(onEntity, default) : coordinates)
         {
             Text = message,
             Type = type,

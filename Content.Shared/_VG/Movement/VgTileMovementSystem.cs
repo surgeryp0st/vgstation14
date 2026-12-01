@@ -660,4 +660,38 @@ public sealed partial class VgTileMovementSystem : EntitySystem
 
         Step(pulled, new Vector2(toLeft.X, toLeft.Y).GetDir(), glide);
     }
+    /// <summary>
+    ///     vg13 Move_Pulled(), from clicking a tile: what you pull steps one tile towards it, if it's next to you and
+    ///     you're free to move. A dense thing won't be pulled onto your own tile.
+    /// </summary>
+    public bool MovePulled(EntityUid user, EntityCoordinates dest)
+    {
+        if (!Handles(user) || !CanMove(user) || Restrained(user) ||
+            !TryComp<PullerComponent>(user, out var puller) || puller.Pulling is not { } pulled)
+        {
+            return false;
+        }
+
+        var userXform = Transform(user);
+        var pulledXform = Transform(pulled);
+        if (pulledXform.Anchored || userXform.GridUid is not { } gridUid || pulledXform.ParentUid != gridUid ||
+            !TryComp<MapGridComponent>(gridUid, out var grid))
+        {
+            return false;
+        }
+
+        var here = _map.LocalToTile(gridUid, grid, userXform.Coordinates);
+        var at = _map.LocalToTile(gridUid, grid, pulledXform.Coordinates);
+        var to = _map.LocalToTile(gridUid, grid, _transform.WithEntityId(dest, gridUid));
+        var reach = at - here;
+        if (Math.Abs(reach.X) > 1 || Math.Abs(reach.Y) > 1 || to == at)
+            return false;
+
+        if (to == here && TryComp<PhysicsComponent>(pulled, out var body) && body.Hard && body.CanCollide)
+            return false;
+
+        var dir = new Vector2(to.X - at.X, to.Y - at.Y).GetDir();
+        var glide = Delay(user, false) ?? TickLag;
+        return Step(pulled, dir, glide);
+    }
 }

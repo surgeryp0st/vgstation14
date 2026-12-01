@@ -234,6 +234,17 @@ public sealed class VgTileMovementTest
             Assert.That(Pos(entMan, crate), Is.EqualTo(new Vector2(1.5f, 1.5f)), "round the corner too");
         });
 
+        await server.WaitRunTicks(1);
+        await server.WaitAssertion(() =>
+        {
+            // vg13 Move_Pulled(): clicking a tile steps what you pull a tile towards it.
+            var tiles = entMan.System<VgTileMovementSystem>();
+            Assert.That(tiles.MovePulled(human, At(map.Grid, 2, 1)), "clicking a floor moves the crate");
+            Assert.That(Pos(entMan, crate), Is.EqualTo(new Vector2(2.5f, 1.5f)), "one tile, onto it");
+            Assert.That(tiles.MovePulled(human, At(map.Grid, 1, 2)), Is.False, "not onto your own tile");
+            Assert.That(Pos(entMan, crate), Is.EqualTo(new Vector2(2.5f, 1.5f)));
+        });
+
         await pair.CleanReturnAsync();
     }
 }

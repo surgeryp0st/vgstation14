@@ -113,6 +113,13 @@ public sealed partial class PullController : VirtualController
         if (!_pullerQuery.TryComp(player, out var pullerComp))
             return false;
 
+        // VG: vg13 mobs move what they drag a tile at a time (Move_Pulled), not freely with the mouse.
+        if (HasComp<Content.Shared._VG.Movement.VgMovementComponent>(player))
+        {
+            EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().MovePulled(player, coords);
+            return false;
+        }
+
         var pulled = pullerComp.Pulling;
 
         // See update statement; this thing overwrites so many systems, DOESN'T EVEN LERP PROPERLY.

@@ -448,6 +448,9 @@ namespace Content.Shared.Interaction
                 // VG: vg13 intents decide what an empty-handed click on a mob does.
                 if (inRangeUnobstructed && target != null && !_vgCombat.TryUnarmed(user, target.Value))
                     InteractHand(user, target.Value);
+                // VG: vg13 /turf/attack_hand(): clicking a floor steps what you pull towards it.
+                else if (inRangeUnobstructed && target == null)
+                    EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().MovePulled(user, coordinates);
 
                 return;
             }

@@ -67,6 +67,8 @@ public sealed class PopupOverlay : Overlay
         DrawWorld(args.ScreenHandle, args, scale);
     }
 
+    private Content.Client._VG.Movement.VgGlideSystem _glide => _entManager.System<Content.Client._VG.Movement.VgGlideSystem>(); // VG
+
     private void DrawWorld(DrawingHandleScreen worldHandle, OverlayDrawArgs args, float scale)
     {
         if (_popup.WorldLabels.Count == 0 || args.ViewportControl == null)
@@ -85,6 +87,7 @@ public sealed class PopupOverlay : Overlay
         foreach (var popup in _popup.WorldLabels)
         {
             var mapPos = _transform.ToMapCoordinates(popup.InitialPos);
+            mapPos = mapPos.Offset(_glide.DrawOffset(popup.InitialPos.EntityId)); // VG: follow the tile glide
 
             if (mapPos.MapId != args.MapId)
                 continue;
