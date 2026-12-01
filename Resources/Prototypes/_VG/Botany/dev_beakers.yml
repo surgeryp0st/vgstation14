@@ -157,7 +157,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Cryoxadone
+      - ReagentId: cryoxadone
         Quantity: 960
 - type: entity
   parent: BluespaceBeaker
@@ -169,7 +169,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: AmmoniumNitrate
+      - ReagentId: ammoniumnitrate
         Quantity: 960
 
 - type: entity
@@ -182,7 +182,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Insecticide
+      - ReagentId: insecticide
         Quantity: 960
 
 - type: entity
@@ -195,7 +195,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: MetastableMutagen
+      - ReagentId: metastable
         Quantity: 960
 
 - type: entity
@@ -234,7 +234,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Bicaridine
+      - ReagentId: bicaridine
         Quantity: 960
 
 - type: entity
@@ -247,7 +247,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Kelotane
+      - ReagentId: kelotane
         Quantity: 960
 
 - type: entity
@@ -260,7 +260,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Dexalin
+      - ReagentId: dexalin
         Quantity: 960
 
 - type: entity
@@ -273,7 +273,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: DexalinPlus
+      - ReagentId: dexalinp
         Quantity: 960
 
 - type: entity
@@ -286,7 +286,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Clonexadone
+      - ReagentId: clonexadone
         Quantity: 960
 
 - type: entity
@@ -299,7 +299,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Creatine
+      - ReagentId: creatine
         Quantity: 960
 
 - type: entity
@@ -312,7 +312,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Hyperzine
+      - ReagentId: hyperzine
         Quantity: 960
 
 - type: entity
@@ -325,7 +325,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Cocaine
+      - ReagentId: cocaine
         Quantity: 960
 
 - type: entity
@@ -338,7 +338,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Opium
+      - ReagentId: opium
         Quantity: 960
 
 - type: entity
@@ -351,6 +351,6 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: TannicAcid
+      - ReagentId: tannic_acid
         Quantity: 960
 

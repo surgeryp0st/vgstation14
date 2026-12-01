@@ -41,7 +41,7 @@
           True: { visible: true }
           False: { visible: false }
   - type: SeedExtractor
-  # /vg/: extracted seeds are stored inside and dispensed from a table (Content.Shared/_VG/Botany/SeedStorage).
+  # VG: extracted seeds are stored inside and dispensed from a table (Content.Shared/_VG/Botany/SeedStorage).
   - type: VgSeedStorage
   - type: ContainerContainer
     containers:

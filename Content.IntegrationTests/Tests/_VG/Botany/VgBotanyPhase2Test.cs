@@ -91,17 +91,17 @@ public sealed class VgBotanyPhase2Test : InteractionTest
     /// </summary>
     [TestCase("Radium", "VgGeneMorphology")]
     [TestCase("Uranium", "VgGeneBioluminescence")]
-    [TestCase("Bicaridine", "VgGeneEcology")]
-    [TestCase("Opium", "VgGeneEcology")]
-    [TestCase("Kelotane", "VgGeneEcophysiology")]
-    [TestCase("TannicAcid", "VgGeneEcophysiology")]
-    [TestCase("Clonexadone", "VgGeneEcophysiology")]
-    [TestCase("Hyperzine", "VgGeneMetabolism")]
-    [TestCase("Cocaine", "VgGeneMetabolism")]
-    [TestCase("Creatine", "VgGeneDevelopment")]
-    [TestCase("Dexalin", "VgGeneXenophysiology")]
-    [TestCase("DexalinPlus", "VgGeneXenophysiology")]
-    [TestCase("MetastableMutagen", "VgMetastableMutations")]
+    [TestCase("bicaridine", "VgGeneEcology")]
+    [TestCase("opium", "VgGeneEcology")]
+    [TestCase("kelotane", "VgGeneEcophysiology")]
+    [TestCase("tannic_acid", "VgGeneEcophysiology")]
+    [TestCase("clonexadone", "VgGeneEcophysiology")]
+    [TestCase("hyperzine", "VgGeneMetabolism")]
+    [TestCase("cocaine", "VgGeneMetabolism")]
+    [TestCase("creatine", "VgGeneDevelopment")]
+    [TestCase("dexalin", "VgGeneXenophysiology")]
+    [TestCase("dexalinp", "VgGeneXenophysiology")]
+    [TestCase("metastable", "VgMetastableMutations")]
     public async Task AdvancedChemicalsTargetTheirGene(string reagent, string table)
     {
         var protos = Server.ResolveDependency<IPrototypeManager>();

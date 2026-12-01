@@ -251,7 +251,7 @@
   color: "#00ff04"
   meltingPoint: 700.0
   boilingPoint: 1737.0
-  # /vg/: poisons the soil and mutates the morphology genes
+  # VG: poisons the soil and mutates the morphology genes
   plantMetabolism:
   - !type:PlantAdjustToxins
     amount: 2
@@ -328,7 +328,7 @@
   meltingPoint: 1133.0
   boilingPoint: 4131.0
   plantMetabolism:
-  # /vg/: also mutates the bioluminescence genes
+  # VG: also mutates the bioluminescence genes
   - !type:PlantAdjustMutationLevel
     amount: 1
     mutationTable: VgGeneBioluminescence

@@ -143,11 +143,6 @@
   physicalDesc: reagent-physical-desc-opaque
   flavor: medicine
   color: "#ffaa00"
-  # /vg/: mutates the ecology genes
-  plantMetabolism:
-  - !type:PlantAdjustMutationLevel
-    amount: 1
-    mutationTable: VgGeneEcology
   metabolisms:
     Bloodstream:
       effects:
@@ -267,11 +262,6 @@
   physicalDesc: reagent-physical-desc-opaque
   flavor: medicine
   color: "#0041a8"
-  # /vg/: mutates the xenophysiology genes
-  plantMetabolism:
-  - !type:PlantAdjustMutationLevel
-    amount: 1
-    mutationTable: VgGeneXenophysiology
   metabolisms:
     Bloodstream:
       effects:
@@ -298,11 +288,6 @@
   physicalDesc: reagent-physical-desc-cloudy
   flavor: medicine
   color: "#4da0bd"
-  # /vg/: mutates the xenophysiology genes
-  plantMetabolism:
-  - !type:PlantAdjustMutationLevel
-    amount: 1
-    mutationTable: VgGeneXenophysiology
   metabolisms:
     Bloodstream:
       effects:
@@ -490,11 +475,6 @@
   physicalDesc: reagent-physical-desc-strong-smelling
   flavor: medicine
   color: "#bf3d19"
-  # /vg/: mutates the ecophysiology genes
-  plantMetabolism:
-  - !type:PlantAdjustMutationLevel
-    amount: 1
-    mutationTable: VgGeneEcophysiology
   metabolisms:
     Bloodstream:
       effects:

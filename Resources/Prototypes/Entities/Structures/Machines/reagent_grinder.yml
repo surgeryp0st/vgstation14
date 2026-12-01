@@ -5,7 +5,7 @@
   description: From BlenderTech. Will It Blend? Let's find out!
   components:
   - type: ReagentGrinder
-    storageMaxEntities: 15 # /vg/: holds a plant bag's worth (upstream: 6)
+    storageMaxEntities: 15 # VG: holds a plant bag's worth (upstream: 6)
     grindSound:
       params:
         volume: -2.5

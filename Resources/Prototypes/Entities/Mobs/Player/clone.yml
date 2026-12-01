@@ -202,7 +202,7 @@
   - PlantTraitScream
   - PlantTraitUnviable
   - PlantTraitSeedless
-  # /vg/ traits (Content.Shared/_VG/Botany/Traits)
+  # VG: vg13 traits (Content.Shared/_VG/Botany/Traits)
   - VgPlantTraitThorny
   - VgPlantTraitStinging
   - VgPlantTraitJuicy

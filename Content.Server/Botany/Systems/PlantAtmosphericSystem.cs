@@ -19,7 +19,7 @@ public sealed partial class PlantAtmosphericSystem : SharedPlantAtmosphericSyste
         if (!_holderQuery.TryComp(ent.Owner, out var holder))
             return;
 
-        var environment = _atmosphere.GetContainingMixture(ent.Owner, false, true) /* /vg/: false so a closed tray lid can supply sealed air (Content.Server/_VG/Botany/VgTraySystem.cs) */ ?? GasMixture.SpaceGas;
+        var environment = _atmosphere.GetContainingMixture(ent.Owner, false, true) /* VG: false so a closed tray lid can supply sealed air (Content.Server/_VG/Botany/VgTraySystem.cs) */ ?? GasMixture.SpaceGas;
         if (environment.Temperature < ent.Comp.LowHeatTolerance || environment.Temperature > ent.Comp.HighHeatTolerance)
         {
             _plantHolder.AdjustsHealth((ent.Owner, holder), -ent.Comp.HeatToleranceDamage);

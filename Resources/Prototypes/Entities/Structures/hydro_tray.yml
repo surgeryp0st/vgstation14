@@ -72,7 +72,7 @@
         harvest_alert:
           True: { visible: true }
           False: { visible: false }
-  # /vg/ tray features (Content.Shared/_VG/Botany/Trays): lid with sealed air fed by a gas tank, grow light, labels.
+  # VG: vg13 tray features (Content.Shared/_VG/Botany/Trays): lid with sealed air fed by a gas tank, grow light, labels.
   - type: VgTray
   - type: PointLight
     enabled: false
