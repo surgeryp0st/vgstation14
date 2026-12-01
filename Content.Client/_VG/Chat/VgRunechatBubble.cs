@@ -46,7 +46,23 @@ public sealed class VgRunechatBubble : SpeechBubble
         var emote = speechStyleClass == "emote";
         var text = SharedChatSystem.GetStringInsideTag(message, "BubbleContent");
         if (string.IsNullOrWhiteSpace(text))
-            text = FormattedMessage.RemoveMarkupPermissive(message.WrappedMessage);
+        {
+            text = FormattedMessage.RemoveMarkupPermissive(message.WrappedMessage).Trim();
+
+            // vg13 runechat shows an emote without its speaker ("screams!"): drop the name a line starts with.
+            var speakerName = EntityManager.GetComponentOrNull<MetaDataComponent>(SenderEntity)?.EntityName;
+            if (emote && !string.IsNullOrEmpty(speakerName))
+            {
+                foreach (var prefix in new[] { speakerName, "The " + speakerName })
+                {
+                    if (text.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                    {
+                        text = text[prefix.Length..].TrimStart();
+                        break;
+                    }
+                }
+            }
+        }
         else
             text = FormattedMessage.RemoveMarkupPermissive(text);
 
@@ -68,6 +84,8 @@ public sealed class VgRunechatBubble : SpeechBubble
         var label = new RichTextLabel
         {
             MaxWidth = Width * scale,
+            // Room for the outline and the bold/italic overhang, which the bubble would otherwise clip.
+            Margin = new Thickness(scale + 1),
             OutlineColorOverride = Color.Black,
             HorizontalAlignment = HAlignment.Center,
         };

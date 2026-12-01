@@ -83,10 +83,11 @@ public sealed class VgCCVars
         CVarDef.Create("vg.popups_to_chat", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
-    ///     Whether SS14's floating popups show at all. Off, messages are only in chat.
+    ///     Whether SS14's floating popups show at all. Off by default: vg13 floats only speech (runechat), so popups
+    ///     are only in chat (<see cref="PopupsToChat"/>).
     /// </summary>
     public static readonly CVarDef<bool> ShowPopups =
-        CVarDef.Create("vg.show_popups", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+        CVarDef.Create("vg.show_popups", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
     ///     Whether this client predicts its own tile-movement steps. Off, a step happens when the server says so and is
