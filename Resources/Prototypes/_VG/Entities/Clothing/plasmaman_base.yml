@@ -29,4 +29,15 @@
   components:
   - type: Item
     size: Normal
+  # The hardsuit bases name upstream's worn states (equipped-head, equipped-head-light); vg13's helmets are drawn whole,
+  # with the light off or on.
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: off-equipped-HELMET
+  - type: ToggleableVisuals
+    spriteLayer: light
+    clothingVisuals:
+      head:
+      - state: on-equipped-HELMET
   - type: VgPlasmaContainment

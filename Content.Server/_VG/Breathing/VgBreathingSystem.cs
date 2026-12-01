@@ -1,3 +1,4 @@
+using Content.Server.Body.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Systems;
 using Content.Server.Chat.Systems;
@@ -29,6 +30,11 @@ namespace Content.Server._VG.Breathing;
 /// </summary>
 public sealed class VgBreathingSystem : EntitySystem
 {
+    /// <summary>
+    ///     A respirator for mobs without one, breathing vg13's BREATH_VOLUME.
+    /// </summary>
+    private static readonly RespiratorComponent DefaultRespirator = new(); // BreathVolume defaults to Atmospherics.BreathVolume
+
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
@@ -100,7 +106,8 @@ public sealed class VgBreathingSystem : EntitySystem
         else
         {
             // Internals first (SS14 internals and cryo pods answer this), then the air around you.
-            var inhale = new InhaleLocationEvent();
+            // Handlers take a breath of the respirator's volume (SS14 internals do); vg13 breathes 0.5 l, as it does.
+            var inhale = new InhaleLocationEvent(null, CompOrNull<RespiratorComponent>(ent) ?? DefaultRespirator);
             RaiseLocalEvent(ent, ref inhale);
             var source = inhale.Gas ?? environment;
             breath = source?.RemoveVolume(Atmospherics.BreathVolume);
