@@ -130,6 +130,9 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
 
     public void AddLine(string message, Color color)
     {
+        if (Content.Client._VG.Chat.VgChatStacking.TryStack(this, Contents, message, color)) // VG: goonchat's x2, x3 for repeats
+            return;
+
         var formatted = new FormattedMessage(3);
         formatted.PushColor(color);
         formatted.AddMarkupOrThrow(message);

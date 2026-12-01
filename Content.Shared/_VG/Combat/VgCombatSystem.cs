@@ -110,6 +110,9 @@ public sealed partial class VgCombatSystem : EntitySystem
         }
 
         binds.Bind(VgKeyFunctions.VgIntentCycle, InputCmdHandler.FromDelegate(CycleIntent, handle: false, outsidePrediction: false));
+        // Reserved for vg13's kick and bite; the attacks aren't ported yet.
+        binds.Bind(VgKeyFunctions.VgKick, InputCmdHandler.FromDelegate(s => NotPorted(s, "vg-attack-kick-not-ported"), handle: false, outsidePrediction: false));
+        binds.Bind(VgKeyFunctions.VgBite, InputCmdHandler.FromDelegate(s => NotPorted(s, "vg-attack-bite-not-ported"), handle: false, outsidePrediction: false));
         binds.Register<VgCombatSystem>();
     }
 
@@ -138,6 +141,12 @@ public sealed partial class VgCombatSystem : EntitySystem
     private void OnSetZoneEvent(VgSetZoneEvent ev, EntitySessionEventArgs args)
     {
         SetZone(args.SenderSession.AttachedEntity, ev.Zone);
+    }
+
+    private void NotPorted(ICommonSession? session, string key)
+    {
+        if (session?.AttachedEntity is { } uid && UsesIntents(uid))
+            _vgPopup.Self(uid, Loc.GetString(key), uid);
     }
 
     private void CycleIntent(ICommonSession? session)

@@ -62,3 +62,8 @@ vg-throw-hit = <span class='warning'>{CAPITALIZE(THE($target))} has been hit by 
 
 # code/modules/reagents/reagent_dispenser.dm attempt_heating()
 vg-fuel-tank-stupid = <span class='warning'>That was stupid of you.</span>
+
+ui-options-function-vg-kick = Kick (vg13, not ported yet)
+ui-options-function-vg-bite = Bite (vg13, not ported yet)
+vg-attack-kick-not-ported = Kicking isn't ported yet.
+vg-attack-bite-not-ported = Biting isn't ported yet.

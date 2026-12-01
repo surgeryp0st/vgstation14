@@ -587,6 +587,12 @@ binds:
 - function: VgIntentCycle
   type: State
   key: F
+- function: VgKick
+  type: State
+  key: Num5
+- function: VgBite
+  type: State
+  key: Num6
 - function: VgZoneHead
   type: State
   key: NumpadNum8
@@ -655,12 +661,14 @@ binds:
 # - function: Hotbar4
 #   type: State
 #   key: Num4
-- function: Hotbar5
-  type: State
-  key: Num5
-- function: Hotbar6
-  type: State
-  key: Num6
+# VG: Num5 is vg13's kick key
+# - function: Hotbar5
+#   type: State
+#   key: Num5
+# VG: Num6 is vg13's bite key
+# - function: Hotbar6
+#   type: State
+#   key: Num6
 - function: Hotbar7
   type: State
   key: Num7

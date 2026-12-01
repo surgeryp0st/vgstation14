@@ -262,7 +262,13 @@ public sealed partial class VgHumanExamineSystem : EntitySystem
     {
         var locArgs = new List<(string, object)> { ("target", target) };
         if (item is { } i)
+        {
             locArgs.Add(("item", i));
+            // vg13 bicon() before the item and format_examine() after it.
+            var net = GetNetEntity(i).Id;
+            locArgs.Add(("icon", $"[vgicon=\"i\" entity={net}] "));
+            locArgs.Add(("examine", $"[vgexamine=\"{Robust.Shared.Utility.FormattedMessage.EscapeStringParameter(Loc.GetString("vg-examine-link"))}\" entity={net}]"));
+        }
         if (extra is { } e)
             locArgs.Add(e.Item2 is string s ? (e.Item1, Robust.Shared.Utility.FormattedMessage.EscapeText(s)) : e);
 

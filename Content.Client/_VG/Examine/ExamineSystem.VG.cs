@@ -62,7 +62,8 @@ public sealed partial class ExamineSystem
             }
             else
             {
-                line = VgChatFormat.Wrap("vg-examine-object", ("name", name), ("entity", entity));
+                var icon = $"[vgicon=\"i\" entity={GetNetEntity(entity).Id}] "; // vg13 bicon()
+                line = VgChatFormat.Wrap("vg-examine-object", ("icon", icon), ("name", name), ("entity", entity));
                 if (body.Length > 0)
                     line += "\n" + body;
             }

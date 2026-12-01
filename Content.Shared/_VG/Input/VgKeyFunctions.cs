@@ -15,6 +15,10 @@ public static class VgKeyFunctions
     public static readonly BoundKeyFunction VgIntentHarm = "VgIntentHarm";
     public static readonly BoundKeyFunction VgIntentCycle = "VgIntentCycle";
 
+    // vg13 a-kick and a-bite (keys 5 and 6 in its skin.dmf).
+    public static readonly BoundKeyFunction VgKick = "VgKick";
+    public static readonly BoundKeyFunction VgBite = "VgBite";
+
     public static readonly BoundKeyFunction VgZoneHead = "VgZoneHead";
     public static readonly BoundKeyFunction VgZoneEyes = "VgZoneEyes";
     public static readonly BoundKeyFunction VgZoneMouth = "VgZoneMouth";

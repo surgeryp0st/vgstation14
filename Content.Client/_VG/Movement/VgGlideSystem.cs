@@ -25,10 +25,6 @@ public sealed partial class VgGlideSystem : EntitySystem
 
     private bool _eyeGliding;
 
-    // TEMP rubber-band diagnostics for the local player.
-    private System.Numerics.Vector2? _lastDrawn;
-    private System.Numerics.Vector2 _lastMove;
-
     public override void Initialize()
     {
         base.Initialize();
@@ -97,19 +93,6 @@ public sealed partial class VgGlideSystem : EntitySystem
             {
                 glide.EyeOffset = delta;
                 localGliding = delta != Vector2.Zero;
-
-                var drawn = _transform.GetWorldPosition(xform) + delta;
-                if (_lastDrawn is { } last)
-                {
-                    var move = drawn - last;
-                    if (move.LengthSquared() > 0.0001f)
-                    {
-                        if (_lastMove.LengthSquared() > 0.0001f && Vector2.Dot(Vector2.Normalize(move), Vector2.Normalize(_lastMove)) < -0.5f && move.Length() > 0.15f)
-                            Log.Info($"VGDIAG snap back {move.Length():0.00} tiles: drawn {last} -> {drawn}, glide start {glide.Start.TotalSeconds:0.000} client start {glide.ClientStart.TotalSeconds:0.000} (tick {_timing.CurTick})");
-                        _lastMove = move;
-                    }
-                }
-                _lastDrawn = drawn;
             }
         }
 
