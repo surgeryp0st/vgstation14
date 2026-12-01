@@ -92,7 +92,7 @@ public static class VgHtml
             var style = Style(tag, m.Groups[3].Value);
 
             // Block elements start on a new line.
-            if (tag is "p" or "div" && sb.Length > 0 && sb[^1] != '\n')
+            if (tag is "p" or "div" or "h1" or "h2" or "h3" or "h4" or "h5" or "h6" && sb.Length > 0 && sb[^1] != '\n')
                 sb.Append('\n');
 
             if (style.Length > 0)
@@ -126,7 +126,7 @@ public static class VgHtml
     private static string Style(string tag, string attributes)
     {
         var tokens = new List<string>();
-        string? cls = null, color = null, size = null, css = null;
+        string? cls = null, color = null, size = null, css = null, face = null;
         foreach (Match a in Attribute.Matches(attributes))
         {
             var value = a.Groups[2].Success ? a.Groups[2].Value : a.Groups[3].Success ? a.Groups[3].Value : a.Groups[4].Value;
@@ -143,6 +143,9 @@ public static class VgHtml
                     break;
                 case "style":
                     css = value;
+                    break;
+                case "face":
+                    face = value;
                     break;
             }
         }
@@ -170,16 +173,20 @@ public static class VgHtml
             case "small":
                 tokens.Add("x0.82");
                 break;
+            // goonchat: h1-h6 {font-family: Georgia}
             case "h1":
-                tokens.AddRange(new[] { "+b", "x2" });
+                tokens.AddRange(new[] { "@serif", "+b", "x2" });
                 break;
             case "h2":
-                tokens.AddRange(new[] { "+b", "x1.5" });
+                tokens.AddRange(new[] { "@serif", "+b", "x1.5" });
                 break;
             case "h3" or "h4" or "h5" or "h6":
-                tokens.AddRange(new[] { "+b", "x1.17" });
+                tokens.AddRange(new[] { "@serif", "+b", "x1.17" });
                 break;
         }
+
+        if (face != null && Face(face) is { } f)
+            tokens.Add("@" + f);
 
         if (color != null && ColorToken(color) is { } c2)
             tokens.Add(c2);
@@ -207,6 +214,9 @@ public static class VgHtml
                     case "font-weight" when value is "bold" or "bolder" or "700" or "800" or "900":
                         tokens.Add("+b");
                         break;
+                    case "font-family" when Face(value) is { } f2:
+                        tokens.Add("@" + f2);
+                        break;
                     case "font-style" when value == "italic":
                         tokens.Add("+i");
                         break;
@@ -219,6 +229,24 @@ public static class VgHtml
         }
 
         return string.Join(' ', tokens);
+    }
+
+    /// <summary>
+    ///     The chat font face for a CSS font-family list, by its first family: <c>serif</c> (Georgia), <c>mono</c>
+    ///     (Courier New), <c>comic</c> (Comic Sans), <c>rough</c> (Trebuchet MS), or null for the body font (Verdana
+    ///     and other sans-serifs). Tools/_VG/chat/gen_chat_styles.py maps goonchat's classes the same way.
+    /// </summary>
+    public static string? Face(string fontFamily)
+    {
+        var first = fontFamily.Split(',')[0].Trim().Trim('\'', '"').ToLowerInvariant();
+        return first switch
+        {
+            "georgia" or "times" or "times new roman" or "serif" => "serif",
+            "courier" or "courier new" or "monospace" or "consolas" or "lucida console" => "mono",
+            "comic sans" or "comic sans ms" or "cursive" => "comic",
+            "trebuchet" or "trebuchet ms" => "rough",
+            _ => null,
+        };
     }
 
     private static string? ColorToken(string value)

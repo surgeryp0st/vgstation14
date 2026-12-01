@@ -2,7 +2,7 @@
 """
 Generates Content.Client/_VG/Chat/VgChatStyles.Generated.cs: vg13's chat classes (goonchat's
 goon/browserassets/css/browserOutput.css, with browserOutput_dark.css on top for the dark theme) as colour, bold,
-italic and size, for the `vgspan` markup tag.
+italic, size and font face, for the `vgspan` markup tag.
 
 Only plain class rules are read (".warning", ".a, .b"): those are what game text uses. Layout rules, ids, element
 selectors and descendant selectors are skipped.
@@ -54,8 +54,22 @@ def scale(value):
     return None
 
 
+def face(family):
+    """The chat font face for a font-family list, by its first family (as VgHtml.Face does)."""
+    first = family.split(",")[0].strip().strip("'\"").lower()
+    if first in ("georgia", "times", "times new roman", "serif"):
+        return "serif"
+    if first in ("courier", "courier new", "monospace", "consolas", "lucida console"):
+        return "mono"
+    if first in ("comic sans", "comic sans ms", "cursive"):
+        return "comic"
+    if first in ("trebuchet", "trebuchet ms"):
+        return "rough"
+    return None
+
+
 def parse(path):
-    """class -> {color, bold, italic, scale}, and the body's text and background colours."""
+    """class -> {color, bold, italic, scale, face}, and the body's text and background colours."""
     css = strip_comments(open(path, encoding="utf-8", errors="replace").read())
     classes = {}
     body = {}
@@ -88,6 +102,8 @@ def parse(path):
                 style["italic"] = True
             elif props.get("font-style", "").lower() == "normal":
                 style["italic"] = False
+            if "font-family" in props:
+                style["face"] = face(props["font-family"])
             if "font-size" in props and scale(props["font-size"]):
                 style["scale"] = scale(props["font-size"])
     return classes, body
@@ -103,7 +119,8 @@ dark_body = {**light_body, **dark_body}
 
 def cs_style(style):
     c = f'Color.FromHex("{style["color"]}")' if "color" in style else "null"
-    return f'new({c}, {str(style.get("bold", False)).lower()}, {str(style.get("italic", False)).lower()}, {style.get("scale", 1.0)}f)'
+    f = f'"{style["face"]}"' if style.get("face") else "null"
+    return f'new({c}, {str(style.get("bold", False)).lower()}, {str(style.get("italic", False)).lower()}, {style.get("scale", 1.0)}f, {f})'
 
 
 def cs_table(name, classes):

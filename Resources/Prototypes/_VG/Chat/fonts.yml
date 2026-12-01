@@ -1,0 +1,16 @@
+# Chat font faces for vg13's goonchat classes (VgSpanTag): VgChat<Face>[Bold|Italic|BoldItalic].
+# goonchat's faces are Georgia (serif: headings, say_quote), Courier New (mono: siliconsay, binaryradio),
+# Comic Sans (comic: clown, sans, valentines) and Trebuchet MS (rough). A face without fonts here uses the
+# normal chat font.
+
+- type: font
+  id: VgChatMono
+  path: /Fonts/RobotoMono/RobotoMono-Regular.ttf
+
+- type: font
+  id: VgChatMonoBold
+  path: /Fonts/RobotoMono/RobotoMono-Bold.ttf
+
+- type: font
+  id: VgChatMonoItalic
+  path: /Fonts/RobotoMono/RobotoMono-Italic.ttf

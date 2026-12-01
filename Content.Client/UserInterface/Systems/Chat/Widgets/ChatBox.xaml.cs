@@ -71,7 +71,7 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
         var color = msg.MessageColorOverride ?? msg.Channel.TextColor();
         color = Content.Client._VG.Chat.VgChatTheme.LineColor(msg.Channel, color); // VG
 
-        AddLine(msg.WrappedMessage, color);
+        Content.Client._VG.Chat.VgChatStacking.AddLine(this, Contents, msg.WrappedMessage, color); // VG: goonchat's x2, x3 for repeats
     }
 
     private void OnHighlightsUpdated(string highlights)
@@ -130,9 +130,6 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
 
     public void AddLine(string message, Color color)
     {
-        if (Content.Client._VG.Chat.VgChatStacking.TryStack(this, Contents, message, color)) // VG: goonchat's x2, x3 for repeats
-            return;
-
         var formatted = new FormattedMessage(3);
         formatted.PushColor(color);
         formatted.AddMarkupOrThrow(message);

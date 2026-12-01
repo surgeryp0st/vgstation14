@@ -4,9 +4,10 @@ using Robust.Shared.Configuration;
 namespace Content.Client._VG.Chat;
 
 /// <summary>
-///     One of vg13's goonchat classes: what it does to text inside it. A null colour keeps the colour around it.
+///     One of vg13's goonchat classes: what it does to text inside it. A null colour or face keeps the one around it.
+///     <see cref="Face"/> is a chat font face (see <see cref="VgSpanTag"/>): serif, mono, comic or rough.
 /// </summary>
-public readonly record struct VgChatStyle(Color? Color, bool Bold, bool Italic, float Scale);
+public readonly record struct VgChatStyle(Color? Color, bool Bold, bool Italic, float Scale, string? Face = null);
 
 /// <summary>
 ///     vg13's goonchat classes for the current chat theme (<see cref="VgCCVars.ChatTheme"/>). The tables are generated

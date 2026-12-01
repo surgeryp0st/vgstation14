@@ -23,6 +23,10 @@ public sealed class VgHtmlTest
     [TestCase("<span class='notice'>unclosed", "[vgspan=\"notice\"]unclosed[/vgspan]")]
     [TestCase("<b><i>both</b> after", "[vgspan=\"+b\"][vgspan=\"+i\"]both[/vgspan][/vgspan] after")]
     [TestCase("stray </span> close", "stray  close")]
+    [TestCase("Intro<h1>Title</h1>", "Intro\n[vgspan=\"@serif +b x2\"]Title[/vgspan]")]
+    [TestCase("<font face='Comic Sans MS'>honk</font>", "[vgspan=\"@comic\"]honk[/vgspan]")]
+    [TestCase("<span style=\"font-family: 'Courier New', monospace\">beep</span>", "[vgspan=\"@mono\"]beep[/vgspan]")]
+    [TestCase("<font face=Verdana>plain</font>", "plain")]
     public void ConvertsVgHtml(string html, string markup)
     {
         Assert.That(VgHtml.ToMarkup(html), Is.EqualTo(markup));

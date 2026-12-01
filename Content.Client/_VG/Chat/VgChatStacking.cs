@@ -1,14 +1,20 @@
 using Content.Client.UserInterface.Systems.Chat.Widgets;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Configuration;
 using Robust.Shared.Utility;
 
 namespace Content.Client._VG.Chat;
 
 /// <summary>
-///     goonchat's repeated-message stacking: a line identical to the one before it isn't added again, the earlier
-///     line gets a count instead ("You can't reach that. x3"). Called from a <c>// VG</c> hook in
-///     <see cref="ChatBox.AddLine"/>.
+///     Adds chat lines to a chat box, stacking repeats the way goonchat does: a line identical to the one before it
+///     replaces it, with a "x2", "x3" badge (<see cref="VgRepeatTag"/>). Called from a <c>// VG</c> hook in
+///     <see cref="ChatBox"/>'s OnMessageAdded, after the channel filter, so lines in hidden channels don't break a
+///     streak.
 /// </summary>
+/// <remarks>
+///     As in Goobstation, a repeat adds the new line first and then removes the old one, which keeps the scroll
+///     position steady.
+/// </remarks>
 public static class VgChatStacking
 {
     private sealed class State
@@ -36,31 +42,29 @@ public static class VgChatStacking
         return created;
     }
 
-    /// <summary>
-    ///     True if <paramref name="message"/> repeats the last line and was stacked onto it; otherwise remembers it as
-    ///     the last line, for the caller to add.
-    /// </summary>
-    public static bool TryStack(ChatBox box, OutputPanel contents, string message, Color color)
+    public static void AddLine(ChatBox box, OutputPanel contents, string message, Color color)
     {
         var state = StateOf(box);
 
-        // Same text and colour as the last line, which is still the last thing in the panel.
-        if (state.Message == message && state.Color == color && contents.EntryCount == state.EntryCount && state.EntryCount > 0)
-        {
-            state.Count++;
-            var formatted = new FormattedMessage(4);
-            formatted.PushColor(color);
-            formatted.AddMarkupOrThrow(message);
-            formatted.AddMarkupOrThrow($" [vgspan=\"x0.82 #8a8a8a +b\"]x{state.Count}[/vgspan]");
-            formatted.Pop();
-            contents.SetMessage(^1, formatted, tagsAllowed: null);
-            return true;
-        }
-
+        // Same text and colour as the last line, which is still the last thing in the panel (a cleared or refilled
+        // panel has a different count).
+        var repeat = state.Message == message && state.Color == color && state.EntryCount > 0 &&
+                     contents.EntryCount == state.EntryCount;
+        state.Count = repeat ? state.Count + 1 : 1;
         state.Message = message;
         state.Color = color;
-        state.Count = 1;
-        state.EntryCount = contents.EntryCount + 1;
-        return false;
+
+        var formatted = new FormattedMessage(4);
+        formatted.PushColor(color);
+        formatted.AddMarkupOrThrow(message);
+        if (state.Count > 1)
+            formatted.PushTag(new MarkupNode("vgrepeat", new MarkupParameter(state.Count), null), selfClosing: true);
+        formatted.Pop();
+
+        contents.AddMessage(VgChatLayout.Fix(formatted, IoCManager.Resolve<IConfigurationManager>()), tagsAllowed: null);
+        if (repeat)
+            contents.RemoveEntry(^2);
+
+        state.EntryCount = contents.EntryCount;
     }
 }
