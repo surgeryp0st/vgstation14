@@ -1,9 +1,9 @@
 using System.Numerics;
-using System.Text;
 using System.Text.RegularExpressions;
 using Content.Client.Chat.UI;
 using Content.Shared.Chat;
 using Robust.Client.Graphics;
+using Robust.Client.ResourceManagement;
 using Robust.Client.Player;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -24,13 +24,14 @@ public sealed class VgRunechatBubble : SpeechBubble
     public static readonly TimeSpan EndFade = TimeSpan.FromSeconds(0.7);
     private const float SpawnTime = 0.2f;
 
-    // vg13 CHAT_MESSAGE_WIDTH is 96 map pixels; the map is drawn at about twice that.
-    private const float Width = 192;
+    // vg13 CHAT_MESSAGE_WIDTH, in map pixels.
+    private const float Width = 96;
 
-    // BYOND's maptext at the map's usual zoom; vg13's "small" and "very_small" classes.
-    private const int NormalSize = 9;
-    private const int SmallSize = 8;
-    private const int VerySmallSize = 7;
+    // vg13's map style (interface/skin.dmf): .maptext {font-family: 'Small Fonts'; font-size: 7px}, .small 6px,
+    // .very_small 5px. Windows draws a bitmap font at the strike for that size: 7px is Small Fonts' 5pt strike, 6px
+    // and 5px its 4pt one. They're map pixels: the text grows with the map's zoom, like BYOND's.
+    private const int NormalStrike = 5;
+    private const int SmallStrike = 4;
 
     private float _age;
 
@@ -49,41 +50,42 @@ public sealed class VgRunechatBubble : SpeechBubble
         else
             text = FormattedMessage.RemoveMarkupPermissive(text);
 
-        var size = speechStyleClass == "whisper" ? SmallSize : NormalSize;
-        if (DistanceToListener() is { } distance)
-        {
-            if (distance > 5)
-                size = VerySmallSize;
-            else if (distance >= 4)
-                size = Math.Min(size, SmallSize);
-        }
+        // Whispers, and speakers 4+ tiles away, are vg13's .small / .very_small.
+        var strike = speechStyleClass == "whisper" || DistanceToListener() is >= 4 ? SmallStrike : NormalStrike;
+
+        // The Small Fonts files are made so that at size N each font pixel is N UI units: N is the map's zoom, in
+        // whole pixels so the text stays sharp.
+        var scale = Math.Max(1, (int) MathF.Round(MapPixel()));
 
         var name = EntityManager.GetComponentOrNull<MetaDataComponent>(SenderEntity)?.EntityName ?? "";
         var color = NameColor(name, emote ? 0.85f : 1f);
 
-        var markup = new StringBuilder();
-        markup.Append(FormattedMessage.EscapeText(text));
         var formatted = new FormattedMessage();
         formatted.PushColor(color);
-        formatted.AddMarkupPermissive(BoldListenerName(markup.ToString()));
+        formatted.AddMarkupPermissive(BoldListenerName(FormattedMessage.EscapeText(text), strike, emote, scale));
         formatted.Pop();
 
         var label = new RichTextLabel
         {
-            MaxWidth = Width,
+            MaxWidth = Width * scale,
             OutlineColorOverride = Color.Black,
             HorizontalAlignment = HAlignment.Center,
         };
-        var font = VgChatFonts.Get("body", false, emote, size) ?? VgChatFonts.LineFont();
-        // RichTextLabel takes its font from the stylesheet only: give it one of its own.
-        if (font != null)
+
+        // RichTextLabel takes its font from the stylesheet only: give it one of its own. vg13's .black_outline is
+        // 1px, a map pixel.
+        var cache = IoCManager.Resolve<IResourceCache>();
+        var path = $"/Fonts/_VG/SmallFonts/SmallFonts-{strike}pt{(emote ? "-Italic" : "")}.ttf";
+        var font = new VectorFont(cache.GetResource<FontResource>(path), scale);
+        label.Stylesheet = new Stylesheet(new[]
         {
-            label.Stylesheet = new Stylesheet(new[]
-            {
-                new StyleRule(new SelectorElement(typeof(RichTextLabel), null, null, null),
-                    new[] { new StyleProperty(Label.StylePropertyFont, font), new StyleProperty(Label.StylePropertyFontOutlineThickness, 1f) }),
-            });
-        }
+            new StyleRule(new SelectorElement(typeof(RichTextLabel), null, null, null),
+                new[]
+                {
+                    new StyleProperty(Label.StylePropertyFont, font),
+                    new StyleProperty(Label.StylePropertyFontOutlineThickness, (float) scale),
+                }),
+        });
         label.SetMessage(formatted, tagsAllowed: null);
         return label;
     }
@@ -97,6 +99,20 @@ public sealed class VgRunechatBubble : SpeechBubble
         // vg13 animate(alpha = 255, time = CHAT_MESSAGE_SPAWN_TIME); the end fade is the base class's.
         _age += args.DeltaSeconds;
         Modulate = Modulate.WithAlpha(Math.Min(Modulate.A, _age / SpawnTime));
+    }
+
+    /// <summary>
+    ///     How big one of the map's 32-per-tile pixels is on screen, in UI units.
+    /// </summary>
+    private float MapPixel()
+    {
+        var eye = EyeManager.CurrentEye;
+        var origin = eye.Position.Position;
+        var a = EyeManager.WorldToScreen(origin);
+        var b = EyeManager.WorldToScreen(origin + new Vector2(1, 0));
+        var uiScale = IoCManager.Resolve<IUserInterfaceManager>().DefaultUIScale;
+        var tile = (b - a).Length() / MathF.Max(uiScale, 0.01f);
+        return tile > 0 ? tile / Robust.Client.Graphics.EyeManager.PixelsPerMeter : 2f;
     }
 
     private float? DistanceToListener()
@@ -115,18 +131,20 @@ public sealed class VgRunechatBubble : SpeechBubble
     }
 
     /// <summary>
-    ///     vg13: "If we heard our name, it's important": each word of the listener's name in bold.
+    ///     vg13: "If we heard our name, it's important": each word of the listener's name in bold (Small Fonts' bold,
+    ///     not the UI's).
     /// </summary>
-    private string BoldListenerName(string escaped)
+    private string BoldListenerName(string escaped, int strike, bool italic, int scale)
     {
         var player = IoCManager.Resolve<IPlayerManager>().LocalEntity;
         if (player == null || EntityManager.GetComponentOrNull<MetaDataComponent>(player) is not { } meta)
             return escaped;
 
+        var bold = $"VgSmallFonts{strike}{(italic ? "BoldItalic" : "Bold")}";
         foreach (var word in meta.EntityName.Split(' ', StringSplitOptions.RemoveEmptyEntries))
         {
             var safe = FormattedMessage.EscapeText(word);
-            escaped = Regex.Replace(escaped, $@"\b{Regex.Escape(safe)}\b", $"[bold]{safe}[/bold]");
+            escaped = Regex.Replace(escaped, $@"\b{Regex.Escape(safe)}\b", $"[font=\"{bold}\" size={scale}]{safe}[/font]");
         }
 
         return escaped;

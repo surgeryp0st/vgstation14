@@ -9,8 +9,8 @@ vg-chat-whisper-wrap = <span class='game say'><span class='name'><BubbleHeader><
 vg-chat-whisper-unknown-wrap = <span class='game say'><span class='name'><BubbleHeader>Someone</BubbleHeader></span> whispers, <span class='message whisper'>"<BubbleContent>{$message}</BubbleContent>"</span></span>
 
 vg-chat-emote-wrap = { PROPER($entity) ->
-    *[false] <b>The {$entityName}</b> {$message}
-     [true] <b>{CAPITALIZE($entityName)}</b> {$message}
+    *[false] <b>The {$entityName}</b> <bubblecontent>{$message}</bubblecontent>
+     [true] <b>{CAPITALIZE($entityName)}</b> <bubblecontent>{$message}</bubblecontent>
     }
 
 vg-chat-radio-wrap = {$icon}<span class='game say {$channelClass}'><span class='name'>{$name} [{$channel}] ({$job})</span> {$verb}, <span class='message'>"{$message}"</span></span>

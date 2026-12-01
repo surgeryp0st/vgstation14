@@ -1,0 +1,6 @@
+- files: ["SmallFonts-4pt.ttf", "SmallFonts-4pt-Bold.ttf", "SmallFonts-4pt-Italic.ttf", "SmallFonts-4pt-BoldItalic.ttf",
+          "SmallFonts-5pt.ttf", "SmallFonts-5pt-Bold.ttf", "SmallFonts-5pt-Italic.ttf", "SmallFonts-5pt-BoldItalic.ttf",
+          "SmallFonts-6pt.ttf", "SmallFonts-6pt-Bold.ttf", "SmallFonts-6pt-Italic.ttf", "SmallFonts-6pt-BoldItalic.ttf"]
+  license: "Bitmap glyph data (not a font program)"
+  copyright: "Glyph bitmaps of Windows' Small Fonts (smalle.fon), the font BYOND draws vg13's runechat in, traced pixel for pixel into TrueType outlines by Tools/_VG/fonts/gen_smallfonts.py. Bold and italic are synthesized the way Windows does it."
+  source: "C:/Windows/Fonts/smalle.fon"

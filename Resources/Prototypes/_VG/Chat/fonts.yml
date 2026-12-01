@@ -14,3 +14,54 @@
 - type: font
   id: VgChatMonoItalic
   path: /Fonts/RobotoMono/RobotoMono-Italic.ttf
+
+# BYOND maptext's Small Fonts (vg13 runechat), one strike per size: VgSmallFonts<points>[Bold|Italic|BoldItalic].
+# Built by Tools/_VG/fonts/gen_smallfonts.py; at size N each font pixel is N screen pixels.
+
+- type: font
+  id: VgSmallFonts4
+  path: /Fonts/_VG/SmallFonts/SmallFonts-4pt.ttf
+
+- type: font
+  id: VgSmallFonts4Bold
+  path: /Fonts/_VG/SmallFonts/SmallFonts-4pt-Bold.ttf
+
+- type: font
+  id: VgSmallFonts4Italic
+  path: /Fonts/_VG/SmallFonts/SmallFonts-4pt-Italic.ttf
+
+- type: font
+  id: VgSmallFonts4BoldItalic
+  path: /Fonts/_VG/SmallFonts/SmallFonts-4pt-BoldItalic.ttf
+
+- type: font
+  id: VgSmallFonts5
+  path: /Fonts/_VG/SmallFonts/SmallFonts-5pt.ttf
+
+- type: font
+  id: VgSmallFonts5Bold
+  path: /Fonts/_VG/SmallFonts/SmallFonts-5pt-Bold.ttf
+
+- type: font
+  id: VgSmallFonts5Italic
+  path: /Fonts/_VG/SmallFonts/SmallFonts-5pt-Italic.ttf
+
+- type: font
+  id: VgSmallFonts5BoldItalic
+  path: /Fonts/_VG/SmallFonts/SmallFonts-5pt-BoldItalic.ttf
+
+- type: font
+  id: VgSmallFonts6
+  path: /Fonts/_VG/SmallFonts/SmallFonts-6pt.ttf
+
+- type: font
+  id: VgSmallFonts6Bold
+  path: /Fonts/_VG/SmallFonts/SmallFonts-6pt-Bold.ttf
+
+- type: font
+  id: VgSmallFonts6Italic
+  path: /Fonts/_VG/SmallFonts/SmallFonts-6pt-Italic.ttf
+
+- type: font
+  id: VgSmallFonts6BoldItalic
+  path: /Fonts/_VG/SmallFonts/SmallFonts-6pt-BoldItalic.ttf
