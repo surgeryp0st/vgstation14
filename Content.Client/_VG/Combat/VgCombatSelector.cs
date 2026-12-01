@@ -9,7 +9,7 @@ using Robust.Shared.Input;
 namespace Content.Client._VG.Combat;
 
 /// <summary>
-///     vg13's intent selector and zone selector (the body doll), side by side, drawn at twice their 32px size like
+///     vg13's intent selector and zone selector (the body doll), side by side, drawn at four times their 32px size like
 ///     the rest of the hotbar.
 /// </summary>
 public sealed class VgCombatSelector : BoxContainer
@@ -127,12 +127,12 @@ public sealed class VgCombatSelector : BoxContainer
     }
 
     /// <summary>
-    ///     A 32x32 vg13 screen icon drawn at 2x, reporting clicks in DM icon pixel coordinates.
+    ///     A 32x32 vg13 screen icon drawn at 4x, reporting clicks in DM icon pixel coordinates.
     /// </summary>
     private sealed class IconControl : Control
     {
         private const int IconSize = 32;
-        private const int Scale = 2;
+        private const int Scale = 4;
 
         public event Action<Vector2i>? OnIconClicked;
 
