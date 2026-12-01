@@ -47,6 +47,7 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
         _controller.MessageAdded += OnMessageAdded;
         _controller.HighlightsUpdated += OnHighlightsUpdated;
         _controller.RegisterChat(this);
+        Content.Client._VG.Chat.VgChatTheme.Apply(this); // VG: goonchat's look
     }
 
     private void OnTextEntered(LineEditEventArgs args)
@@ -68,6 +69,7 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
         msg.Read = true;
 
         var color = msg.MessageColorOverride ?? msg.Channel.TextColor();
+        color = Content.Client._VG.Chat.VgChatTheme.LineColor(msg.Channel, color); // VG
 
         AddLine(msg.WrappedMessage, color);
     }

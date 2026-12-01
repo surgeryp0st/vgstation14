@@ -62,6 +62,12 @@ public sealed class VgCCVars
     ///     Whether this client predicts its own tile-movement steps. Off, a step happens when the server says so and is
     ///     drawn gliding from then: a round trip of input lag, but no snapping back when the client guessed wrong.
     /// </summary>
+    /// <summary>
+    ///     The chat's look: goonchat's "dark" theme (the default) or its "light" one.
+    /// </summary>
+    public static readonly CVarDef<string> ChatTheme =
+        CVarDef.Create("vg.chat_theme", "dark", CVar.CLIENTONLY | CVar.ARCHIVE);
+
     public static readonly CVarDef<bool> TileMovementPredict =
         CVarDef.Create("vg.tile_movement_predict", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 }

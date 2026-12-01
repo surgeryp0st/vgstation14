@@ -119,6 +119,8 @@ namespace Content.Client.Gameplay
                 screenType = default;
             }
 
+            screenType = ScreenType.Separated; // VG: chat always fills the right side, as vg13's window does
+
             switch (screenType)
             {
                 case ScreenType.Default:
