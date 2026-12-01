@@ -29,7 +29,7 @@ public sealed partial class VgMedicalSystem : EntitySystem
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private Content.Shared._VG.Popups.VgPopupSystem _vgPopup = default!;
     [Dependency] private SharedStackSystem _stack = default!;
     [Dependency] private SharedVgBodySystem _body = default!;
     [Dependency] private VgCombatSystem _combat = default!;
@@ -262,11 +262,11 @@ public sealed partial class VgMedicalSystem : EntitySystem
 
     private void Self(EntityUid user, string message)
     {
-        _popup.PopupClient(FormattedMessage.RemoveMarkupPermissive(message), user, user, PopupType.SmallCaution);
+        _vgPopup.Self(user, message, user, PopupType.SmallCaution);
     }
 
     private void Visible(EntityUid user, EntityUid target, string message)
     {
-        _popup.PopupPredicted(FormattedMessage.RemoveMarkupPermissive(message), target, user);
+        _vgPopup.Visible(target, message, message, user, PopupType.Small);
     }
 }

@@ -64,6 +64,14 @@ public abstract partial class SharedVgBodySystem
     /// </summary>
     private void OnExamined(Entity<VgBodyComponent> ent, ref ExaminedEvent args)
     {
+        var human = EntityManager.System<Content.Shared._VG.Examine.VgHumanExamineSystem>();
+        human.ExamineBeforeInjuries(ent, ref args);
+        OnExaminedInjuries(ent, ref args);
+        human.ExamineAfterInjuries(ent, ref args);
+    }
+
+    private void OnExaminedInjuries(Entity<VgBodyComponent> ent, ref ExaminedEvent args)
+    {
         var target = Identity.Entity(ent, EntityManager);
 
         // Seeded by who looks at whom rather than the tick, so the client's text matches the server's.

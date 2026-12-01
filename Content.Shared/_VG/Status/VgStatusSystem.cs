@@ -325,6 +325,18 @@ public sealed partial class VgStatusSystem : EntitySystem
     }
 
     /// <summary>
+    ///     vg13 jitteriness: what's left of the shaking, in vg13's units (the inverse of <see cref="Jitter"/>).
+    /// </summary>
+    public float Jitteriness(EntityUid uid)
+    {
+        if (!_oldStatus.TryGetTime(uid, "Jitter", out var time))
+            return 0;
+
+        var left = time.Value.Item2 - _timing.CurTime;
+        return left <= TimeSpan.Zero ? 0 : MathF.Ceiling((float) (left / LifeTick)) * JitterReduce;
+    }
+
+    /// <summary>
     ///     vg13 druggy: seeing things for at least this many Life() ticks.
     /// </summary>
     public void Druggy(EntityUid uid, float ticks)

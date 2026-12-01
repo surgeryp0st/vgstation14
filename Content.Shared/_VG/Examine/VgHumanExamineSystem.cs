@@ -1,0 +1,192 @@
+using Content.Shared._VG.Body;
+using Content.Shared._VG.Chat;
+using Content.Shared._VG.Nutrition;
+using Content.Shared._VG.Radiation;
+using Content.Shared._VG.Species;
+using Content.Shared._VG.Status;
+using Content.Shared.Cuffs.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Examine;
+using Content.Shared.Hands.Components;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.HealthExaminable;
+using Content.Shared.IdentityManagement;
+using Content.Shared.Inventory;
+using Content.Shared.Mobs.Systems;
+
+namespace Content.Shared._VG.Examine;
+
+/// <summary>
+///     vg13's human examine() (code/modules/mob/living/carbon/human/examine.dm), the parts before and after the
+///     injuries (which <see cref="SharedVgBodySystem"/> writes): what they wear and hold, cuffs, shaking, skin colour,
+///     radiation blotches, being out cold or not breathing, hunger and weight, and the brain. Predicted.
+/// </summary>
+public sealed partial class VgHumanExamineSystem : EntitySystem
+{
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private VgSpeciesSystem _species = default!;
+    [Dependency] private VgStatusSystem _status = default!;
+
+    // vg13 JITTER_MEDIUM and JITTER_HIGH.
+    private const float JitterMedium = 100;
+    private const float JitterHigh = 300;
+
+    // Worn slots in vg13's order, with the line each uses.
+    private static readonly (string Slot, string Line)[] WornSlots =
+    {
+        ("jumpsuit", "vg-examine-wearing"),
+        ("head", "vg-examine-wearing-head"),
+        ("outerClothing", "vg-examine-wearing"),
+        ("suitstorage", "vg-examine-suit-storage"),
+        ("back", "vg-examine-back"),
+    };
+
+    private static readonly (string Slot, string Line)[] WornSlotsAfterHands =
+    {
+        ("gloves", "vg-examine-gloves"),
+        ("belt", "vg-examine-belt"),
+        ("shoes", "vg-examine-shoes"),
+        ("mask", "vg-examine-mask"),
+        ("eyes", "vg-examine-glasses"),
+        ("ears", "vg-examine-ears"),
+        ("id", "vg-examine-wearing"),
+    };
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<HealthExaminableComponent, MapInitEvent>(OnHealthExaminableMapInit);
+    }
+
+    private void OnHealthExaminableMapInit(Entity<HealthExaminableComponent> ent, ref MapInitEvent args)
+    {
+        // vg13 describes injuries by wound (SharedVgBodySystem); SS14's damage description would say it twice.
+        if (HasComp<VgBodyComponent>(ent))
+            RemComp<HealthExaminableComponent>(ent);
+    }
+
+    /// <summary>
+    ///     The lines before the injuries; called from <see cref="SharedVgBodySystem"/>'s examine.
+    /// </summary>
+    public void ExamineBeforeInjuries(Entity<VgBodyComponent> ent, ref ExaminedEvent args)
+    {
+        var target = Identity.Entity(ent, EntityManager);
+
+        using (args.PushGroup(nameof(VgHumanExamineSystem), 10))
+        {
+            foreach (var (slot, line) in WornSlots)
+            {
+                Worn(ref args, ent, target, slot, line);
+            }
+
+            if (TryComp<HandsComponent>(ent, out var hands))
+            {
+                foreach (var hand in _hands.EnumerateHands((ent, hands)))
+                {
+                    if (!_hands.TryGetHeldItem((ent, hands), hand, out var held) ||
+                        !_hands.TryGetHand((ent, hands), hand, out var handInfo))
+                        continue;
+
+                    var handName = Loc.GetString(handInfo.Value.Location switch
+                    {
+                        HandLocation.Left => "vg-examine-hand-left",
+                        HandLocation.Right => "vg-examine-hand-right",
+                        _ => "vg-examine-hand-other",
+                    });
+                    Push(ref args, "vg-examine-holding", target, held.Value, ("hand", handName));
+                }
+            }
+
+            foreach (var (slot, line) in WornSlotsAfterHands)
+            {
+                Worn(ref args, ent, target, slot, line);
+            }
+
+            if (TryComp<CuffableComponent>(ent, out var cuffs) && cuffs.CuffedHandCount > 0)
+                Push(ref args, "vg-examine-cuffed", target);
+
+            var jitter = _status.Jitteriness(ent);
+            if (jitter >= JitterHigh)
+                Push(ref args, "vg-examine-jitter-high", target);
+            else if (jitter >= JitterMedium)
+                Push(ref args, "vg-examine-jitter-medium", target);
+            else if (jitter > 0)
+                Push(ref args, "vg-examine-jitter-low", target);
+
+            var damage = _damageable.GetAllDamage(ent.Owner).DamageDict;
+            if (damage.GetValueOrDefault("Oxygen") > 30)
+                Push(ref args, "vg-examine-oxygen", target);
+            if (damage.GetValueOrDefault("Toxin") > 30)
+                Push(ref args, "vg-examine-toxin", target);
+
+            if (TryComp<VgRadiationComponent>(ent, out var radiation) &&
+                (radiation.Radiation > 30 || radiation.RadTick > 200) &&
+                _species.Get(ent)?.RadAbsorb != true)
+            {
+                Push(ref args, "vg-examine-radiation", target);
+            }
+
+            if (_mobState.IsIncapacitated(ent) || _status.IsAsleep(ent))
+            {
+                Push(ref args, "vg-examine-unconscious", target);
+                if ((_mobState.IsDead(ent) || _mobState.IsCritical(ent)) && args.IsInDetailsRange)
+                    Push(ref args, "vg-examine-not-breathing", target);
+            }
+
+            if (TryComp<VgNutritionComponent>(ent, out var nutrition))
+            {
+                if (nutrition.Nutrition < 100)
+                    Push(ref args, "vg-examine-malnourished", target);
+                else if (nutrition.Nutrition >= 500)
+                    Push(ref args, "vg-examine-chubby", target);
+            }
+        }
+    }
+
+    /// <summary>
+    ///     The lines after the injuries; called from <see cref="SharedVgBodySystem"/>'s examine.
+    /// </summary>
+    public void ExamineAfterInjuries(Entity<VgBodyComponent> ent, ref ExaminedEvent args)
+    {
+        var target = Identity.Entity(ent, EntityManager);
+
+        using (args.PushGroup(nameof(VgHumanExamineSystem) + "Brain", -10))
+        {
+            if (ent.Comp.Limbs.TryGetValue(VgLimbs.Head, out var head) && head.IsExisting)
+            {
+                if (ent.Comp.BrainLoss >= 60)
+                    Push(ref args, "vg-examine-brain-damage", target);
+
+                if (args.IsInDetailsRange && !ent.Comp.Organs.ContainsKey(VgOrgans.Brain))
+                    Push(ref args, "vg-examine-no-brain", target);
+            }
+        }
+    }
+
+    private void Worn(ref ExaminedEvent args, EntityUid uid, EntityUid target, string slot, string line)
+    {
+        if (!_inventory.TryGetSlotEntity(uid, slot, out var item))
+            return;
+
+        var extra = ("suit", (object) "");
+        if (slot == "suitstorage" && _inventory.TryGetSlotEntity(uid, "outerClothing", out var suit))
+            extra = ("suit", Name(suit.Value));
+
+        Push(ref args, line, target, item.Value, extra);
+    }
+
+    private void Push(ref ExaminedEvent args, string key, EntityUid target, EntityUid? item = null, (string, object)? extra = null)
+    {
+        var locArgs = new List<(string, object)> { ("target", target) };
+        if (item is { } i)
+            locArgs.Add(("item", i));
+        if (extra is { } e)
+            locArgs.Add(e.Item2 is string s ? (e.Item1, Robust.Shared.Utility.FormattedMessage.EscapeText(s)) : e);
+
+        args.PushMarkup(VgChatFormat.Wrap(key, locArgs.ToArray()));
+    }
+}

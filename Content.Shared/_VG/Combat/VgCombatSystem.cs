@@ -53,7 +53,7 @@ public sealed partial class VgCombatSystem : EntitySystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedMeleeWeaponSystem _melee = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private Content.Shared._VG.Popups.VgPopupSystem _vgPopup = default!;
     [Dependency] private VgStatusSystem _status = default!;
     [Dependency] private VgGrabSystem _grab = default!;
     [Dependency] private SharedVgBodySystem _body = default!;
@@ -470,8 +470,12 @@ public sealed partial class VgCombatSystem : EntitySystem
     ///     vg13 visible_message() for an attack the attacker's client predicts: they see it right away, and the server
     ///     shows it to everyone else.
     /// </summary>
+    /// <summary>
+    ///     vg13 visible_message(): the attack line for everyone who sees it, the attacker and target included, in chat
+    ///     and as a popup.
+    /// </summary>
     private void Visible(EntityUid user, EntityUid target, string message)
     {
-        _popup.PopupPredicted(FormattedMessage.RemoveMarkupPermissive(message), target, user, PopupType.MediumCaution);
+        _vgPopup.Visible(target, message, message, user);
     }
 }

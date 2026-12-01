@@ -61,7 +61,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private Content.Shared._VG.Popups.VgPopupSystem _vgPopup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private StandingStateSystem _standing = default!;
     [Dependency] private TagSystem _tag = default!;
@@ -485,14 +485,14 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (TryComp<PullableComponent>(other, out var pullable) && pullable.Puller is { } puller && Restrained(other) &&
             !Restrained(puller) && !_mobState.IsIncapacitated(puller))
         {
-            _popup.PopupClient(Loc.GetString("vg-move-restrained", ("target", other)), uid, uid);
+            _vgPopup.Self(uid, Loc.GetString("vg-move-restrained", ("target", other)), uid, PopupType.Small);
             return;
         }
 
         if (TryComp<PullerComponent>(other, out var otherPuller) && otherPuller.Pulling is { } prisoner &&
             Restrained(prisoner) && !Restrained(other) && !_mobState.IsIncapacitated(other))
         {
-            _popup.PopupClient(Loc.GetString("vg-move-restraining", ("target", other), ("prisoner", prisoner)), uid, uid);
+            _vgPopup.Self(uid, Loc.GetString("vg-move-restraining", ("target", other), ("prisoner", prisoner)), uid, PopupType.Small);
             return;
         }
 
@@ -518,7 +518,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
 
         if (Bulky(other) && !Bulky(uid) && random.Next(100) < 40)
         {
-            _popup.PopupClient(Loc.GetString("vg-move-fat", ("target", other)), uid, uid, PopupType.SmallCaution);
+            _vgPopup.Self(uid, Loc.GetString("vg-move-fat", ("target", other)), uid, PopupType.SmallCaution);
             return;
         }
 
