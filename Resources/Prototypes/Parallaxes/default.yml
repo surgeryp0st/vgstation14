@@ -3,39 +3,60 @@
 
 - type: parallax
   id: Default
+  # VG: vg13's space (code/_onclick/hud/parallax.dm), baked by Tools/_VG/space/gen_parallax.py. vg13 moves its
+  # layers 0, 1 and 2 pixels per tile walked (speeds 0, 0.5 and 1 at the default parallax speed of 2), so on a
+  # 32 px tile they are nearly fixed on screen. SS14's original layers are kept below, commented out.
   layers:
     - texture:
         !type:ImageParallaxTextureSource
-        path: "/Textures/Parallaxes/layer1.png"
-      slowness: 0.998046875
-      scale: "1, 1"
+        path: "/Textures/_VG/Parallaxes/vg_space_far.png"
+      slowness: 1
     - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizard_stars"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars.toml"
-      slowness: 0.996625
+        !type:ImageParallaxTextureSource
+        path: "/Textures/_VG/Parallaxes/vg_space_mid.png"
+      slowness: 0.96875
     - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizard_stars_dim"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars_dim.toml"
-      slowness: 0.989375
-    - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizard_stars_faster"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars-2.toml"
-      slowness: 0.987265625
-    - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizard_stars_dim_faster"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars_dim-2.toml"
-      slowness: 0.984352
-  layersLQ:
-    - texture:
-        !type:GeneratedParallaxTextureSource
-        id: ""
-        configPath: "/Prototypes/Parallaxes/parallax_config.toml"
-      slowness: 0.875
-  layersLQUseHQ: false
+        !type:ImageParallaxTextureSource
+        path: "/Textures/_VG/Parallaxes/vg_space_near.png"
+      slowness: 0.9375
+  layersLQUseHQ: true
+
+# VG: SS14's Default, replaced above.
+# - type: parallax
+#   id: Default
+#   layers:
+#     - texture:
+#         !type:ImageParallaxTextureSource
+#         path: "/Textures/Parallaxes/layer1.png"
+#       slowness: 0.998046875
+#       scale: "1, 1"
+#     - texture:
+#         !type:GeneratedParallaxTextureSource
+#         id: "hq_wizard_stars"
+#         configPath: "/Prototypes/Parallaxes/parallax_config_stars.toml"
+#       slowness: 0.996625
+#     - texture:
+#         !type:GeneratedParallaxTextureSource
+#         id: "hq_wizard_stars_dim"
+#         configPath: "/Prototypes/Parallaxes/parallax_config_stars_dim.toml"
+#       slowness: 0.989375
+#     - texture:
+#         !type:GeneratedParallaxTextureSource
+#         id: "hq_wizard_stars_faster"
+#         configPath: "/Prototypes/Parallaxes/parallax_config_stars-2.toml"
+#       slowness: 0.987265625
+#     - texture:
+#         !type:GeneratedParallaxTextureSource
+#         id: "hq_wizard_stars_dim_faster"
+#         configPath: "/Prototypes/Parallaxes/parallax_config_stars_dim-2.toml"
+#       slowness: 0.984352
+#   layersLQ:
+#     - texture:
+#         !type:GeneratedParallaxTextureSource
+#         id: ""
+#         configPath: "/Prototypes/Parallaxes/parallax_config.toml"
+#       slowness: 0.875
+#   layersLQUseHQ: false
 
 # Because hyperspace and the menu need their own.
 - type: parallax

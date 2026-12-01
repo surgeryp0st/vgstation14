@@ -61,7 +61,7 @@ public static class VgChatStacking
             formatted.PushTag(new MarkupNode("vgrepeat", new MarkupParameter(state.Count), null), selfClosing: true);
         formatted.Pop();
 
-        contents.AddMessage(VgChatLayout.Fix(formatted, IoCManager.Resolve<IConfigurationManager>()), tagsAllowed: null);
+        contents.AddMessage(VgChatLayout.Fix(VgChatLayout.Restyle(formatted), IoCManager.Resolve<IConfigurationManager>()), tagsAllowed: null);
         if (repeat)
             contents.RemoveEntry(^2);
 

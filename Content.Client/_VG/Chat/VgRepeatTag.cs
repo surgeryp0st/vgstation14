@@ -49,14 +49,14 @@ public sealed class VgRepeatBadge : PanelContainer
     {
         _resourceCache = resourceCache;
 
-        // goonchat's badge is 0.7em of the body text; up a size every three repeats, five at most.
-        _size = (int) MathF.Round(VgChatFonts.BodySize * 0.7f) + (int) Math.Min((count - 2) / 3, 5);
+        // The body text's size (goonchat's 0.7em read too small here), up a size every three repeats, five at most.
+        _size = VgChatFonts.BodySize + (int) Math.Min((count - 2) / 3, 5);
 
         PanelOverride = new StyleBoxFlat
         {
             BackgroundColor = Crimson,
-            ContentMarginLeftOverride = 3,
-            ContentMarginRightOverride = 3,
+            ContentMarginLeftOverride = 4,
+            ContentMarginRightOverride = 4,
         };
         MouseFilter = MouseFilterMode.Ignore;
         Margin = new Thickness(4, 0, 0, 0);

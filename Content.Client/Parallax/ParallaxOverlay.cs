@@ -48,7 +48,9 @@ public sealed partial class ParallaxOverlay : Overlay
         if (!_configurationManager.GetCVar(CCVars.ParallaxEnabled))
             return;
 
-        var position = args.Viewport.Eye?.Position.Position ?? Vector2.Zero;
+        // VG: include the eye offset, which the tile-movement glide moves the camera with; without it the
+        // parallax jumps a tile at a time while the view glides.
+        var position = args.Viewport.Eye is { } eye ? eye.Position.Position + eye.Offset : Vector2.Zero;
         var worldHandle = args.WorldHandle;
 
         var layers = _parallax.GetParallaxLayers(args.MapId);

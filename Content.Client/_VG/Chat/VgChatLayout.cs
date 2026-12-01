@@ -94,6 +94,53 @@ public static class VgChatLayout
         return result;
     }
 
+    /// <summary>
+    ///     SS14's own [bold], [italic] and [bolditalic] as vgspans, so they're drawn in the chat's font (goonchat's
+    ///     Verdana) rather than the default font.
+    /// </summary>
+    public static FormattedMessage Restyle(FormattedMessage message)
+    {
+        var any = false;
+        foreach (var node in message)
+        {
+            if (node.Name is "bold" or "italic" or "bolditalic")
+            {
+                any = true;
+                break;
+            }
+        }
+
+        if (!any)
+            return message;
+
+        var result = new FormattedMessage(message.Count);
+        foreach (var node in message)
+        {
+            if (node.Name == null)
+            {
+                result.AddText(node.Value.StringValue ?? "");
+                continue;
+            }
+
+            if (node.Closing)
+            {
+                result.Pop();
+                continue;
+            }
+
+            var style = node.Name switch
+            {
+                "bold" => "+b",
+                "italic" => "+i",
+                "bolditalic" => "+b +i",
+                _ => null,
+            };
+            result.PushTag(style == null ? node : new MarkupNode("vgspan", new MarkupParameter(style), null));
+        }
+
+        return result;
+    }
+
     private static void Track(MarkupNode node, Stack<float> scales, float scale, Dictionary<string, VgChatStyle> classes)
     {
         if (node.Name != "vgspan")

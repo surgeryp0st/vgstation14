@@ -15,10 +15,11 @@ public static class VgChatTheme
     private static readonly List<WeakReference<ChatBox>> Boxes = new();
     private static bool _subscribed;
 
-    public static void Apply(ChatBox box)
+    public static void Apply(ChatBox box, Robust.Client.UserInterface.Controls.OutputPanel log)
     {
         var cfg = IoCManager.Resolve<IConfigurationManager>();
         SetBackground(box, cfg);
+        log.AddStyleClass(VgChatSheetlet.StyleClassChatLog);
 
         Boxes.RemoveAll(b => !b.TryGetTarget(out _));
         Boxes.Add(new WeakReference<ChatBox>(box));

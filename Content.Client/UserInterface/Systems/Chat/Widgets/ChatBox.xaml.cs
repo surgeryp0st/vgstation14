@@ -47,7 +47,7 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
         _controller.MessageAdded += OnMessageAdded;
         _controller.HighlightsUpdated += OnHighlightsUpdated;
         _controller.RegisterChat(this);
-        Content.Client._VG.Chat.VgChatTheme.Apply(this); // VG: goonchat's look
+        Content.Client._VG.Chat.VgChatTheme.Apply(this, Contents); // VG: goonchat's look
     }
 
     private void OnTextEntered(LineEditEventArgs args)
