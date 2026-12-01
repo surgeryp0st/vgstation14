@@ -104,8 +104,16 @@ public sealed partial class VgSpanTag : IMarkupTagHandler
         context.Color.Push(parsed.Color ?? (context.Color.TryPeek(out var current) ? current : VgChatStyles.Text(_cfg)));
 
         // Tiny sizes are allowed: VgChatLayout uses them for spacer lines.
-        var size = (int) MathF.Round(FontTag.GetSizeForFontTag(context.Font, node) * parsed.Scale);
-        var sized = new MarkupNode(Name, null, new Dictionary<string, MarkupParameter> { ["size"] = new(Math.Max(size, 1)) });
+        var size = Math.Max((int) MathF.Round(FontTag.GetSizeForFontTag(context.Font, node) * parsed.Scale), 1);
+
+        // goonchat's own font from the player's system (Verdana, Comic Sans, ...), else the bundled ones.
+        if (VgChatFonts.Get(face ?? "body", bold, italic, size) is { } system)
+        {
+            context.Font.Push(system);
+            return;
+        }
+
+        var sized = new MarkupNode(Name, null, new Dictionary<string, MarkupParameter> { ["size"] = new(size) });
 #pragma warning disable CS0618 // The same font lookup SS14's own tags use.
         context.Font.Push(FontTag.CreateFont(context.Font, sized, _resourceCache, _prototype, FontId(face, bold, italic)));
 #pragma warning restore CS0618
