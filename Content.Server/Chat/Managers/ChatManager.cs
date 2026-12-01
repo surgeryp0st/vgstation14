@@ -160,8 +160,7 @@ private ISawmill? _sawmill = default!;
 
         }).Select(p => p.Channel);
 
-        var wrappedMessage = Loc.GetString("chat-manager-send-admin-announcement-wrap-message",
-            ("adminChannelName", Loc.GetString("chat-manager-admin-channel-name")), ("message", FormattedMessage.EscapeText(message)));
+        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-admin-log", ("message", FormattedMessage.EscapeText(message))); // VG: vg13's message_admins()
 
         ChatMessageToMany(ChatChannel.Admin, message, wrappedMessage, default, false, true, clients);
         _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Admin announcement: {message}");
@@ -169,16 +168,13 @@ private ISawmill? _sawmill = default!;
 
     public void SendAdminAnnouncementMessage(ICommonSession player, string message, bool suppressLog = true)
     {
-        var wrappedMessage = Loc.GetString("chat-manager-send-admin-announcement-wrap-message",
-            ("adminChannelName", Loc.GetString("chat-manager-admin-channel-name")),
-            ("message", FormattedMessage.EscapeText(message)));
+        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-admin-log", ("message", FormattedMessage.EscapeText(message))); // VG: vg13's message_admins()
         ChatMessageToOne(ChatChannel.Admin, message, wrappedMessage, default, false, player.Channel);
     }
 
     public void SendAdminAlert(string message)
     {
-        var wrappedMessage = Loc.GetString("chat-manager-send-admin-announcement-wrap-message",
-            ("adminChannelName", Loc.GetString("chat-manager-admin-channel-name")), ("message", FormattedMessage.EscapeText(message)));
+        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-admin-log", ("message", FormattedMessage.EscapeText(message))); // VG: vg13's message_admins()
 
         SendAdminAlertNoFormatOrEscape(wrappedMessage);
     }

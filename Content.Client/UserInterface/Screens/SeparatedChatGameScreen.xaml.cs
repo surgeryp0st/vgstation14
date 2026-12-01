@@ -32,6 +32,7 @@ public sealed partial class SeparatedChatGameScreen : InGameScreen
             OnChatResized?.Invoke(new Vector2(ScreenContainer.SplitFraction, 0));
 
         ViewportContainer.OnResized += ResizeActionContainer;
+        VgSquareViewport(); // VG
     }
 
     private void ResizeActionContainer()
@@ -44,6 +45,6 @@ public sealed partial class SeparatedChatGameScreen : InGameScreen
 
     public override void SetChatSize(Vector2 size)
     {
-        ScreenContainer.ResizeMode = SplitContainer.SplitResizeMode.RespectChildrenMinSize;
+        // VG: the split follows the window (VgSquareViewport), not the saved chat size.
     }
 }

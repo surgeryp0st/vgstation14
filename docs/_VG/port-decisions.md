@@ -141,3 +141,9 @@ Decided 2026-11-30: chat works like vg13's goonchat.
 ## Space
 
 Space looks like vg13's: SS14's `Default` parallax is replaced (`# VG:` in `Resources/Prototypes/Parallaxes/default.yml`) by vg13's three star layers (`space_parallax4`, `3`, `2`; `code/_onclick/hud/parallax.dm`), baked into tileable textures by `Tools/_VG/space/gen_parallax.py` with vg13's star densities and moving 0, 1 and 2 px per tile walked as vg13's do at the default speed. Twinkling stars keep their first frame. The parallax follows the eye offset (a `// VG` line in `ParallaxOverlay`), so it glides with tile movement instead of jumping a tile at a time.
+
+## Local testing and screen layout
+
+- Debug builds no longer fake network lag: upstream added 75 ms each way (150 ms ping on localhost), 0.5% loss and 0.5% duplicates in `Content.Shared/Entry/EntryPoint.cs` under `#if DEBUG`, which is where local test servers' rubber-banding came from. Now behind `VG_FAKE_LAG`; `net.fakelagmin` and `net.fakeloss` still turn it on from the console.
+- BYOND's layout: the view is always 15x15 tiles (vg13's world.view of 7; a `// VG` line in `ViewportUIController`), drawn in a square as tall as the window, with the chat filling the rest of the width (`SeparatedChatGameScreen.VG.cs`). The split follows the window and can't be dragged.
+- Admin announcements (admin login, game rules) are vg13's message_admins() lines: "ADMIN LOG: ..." in goonchat's admin style.

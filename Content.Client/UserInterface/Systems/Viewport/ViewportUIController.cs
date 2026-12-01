@@ -57,6 +57,7 @@ public sealed partial class ViewportUIController : UIController
             width = CCVars.ViewportWidth.DefaultValue;
         }
 
+        width = ViewportHeight; // VG: BYOND's square view (vg13's world.view of 7: 15x15 tiles)
         Viewport.Viewport.ViewportSize = (EyeManager.PixelsPerMeter * width, EyeManager.PixelsPerMeter * ViewportHeight);
         Viewport.UpdateCfg();
     }

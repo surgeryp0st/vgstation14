@@ -28,6 +28,8 @@ vg-chat-announcement-wrap = <h2 class='alert'>{$sender} Announcement</h2><br><sp
 vg-chat-announcement-signed-wrap = <h2 class='alert'>{$sender} Announcement</h2><br><span class='alert'>{$message}</span><br><span class='alert'>-{$signature}</span>
 
 # code/modules/admin/verbs/adminsay.dm
+# code/modules/admin/admin.dm, message_admins().
+vg-chat-admin-log = <span class="admin"><span class="prefix">ADMIN LOG:</span> <span class="message">{$message}</span></span>
 vg-chat-admin-wrap = <span class='admin'><span class='prefix'>ADMIN:</span> <em>{$playerName}</em>: <span class='message'>{$message}</span></span>
 
 vg-ui-options-chat-theme = Chat theme

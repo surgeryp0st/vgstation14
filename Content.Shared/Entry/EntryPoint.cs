@@ -39,7 +39,9 @@ namespace Content.Shared.Entry
 
             Dependencies.Resolve<MarkingManager>().Initialize();
 
-#if DEBUG
+// VG: was #if DEBUG. Debug builds faked 75 ms of lag each way (150 ms ping on localhost), 0.5% loss and duplicates,
+// which made local test servers rubber-band. Off; set net.fakelagmin / net.fakeloss in the console to test with it.
+#if DEBUG && VG_FAKE_LAG
             _configurationManager.OverrideDefault(CVars.NetFakeLagMin, 0.075f);
             _configurationManager.OverrideDefault(CVars.NetFakeLoss, 0.005f);
             _configurationManager.OverrideDefault(CVars.NetFakeDuplicates, 0.005f);
