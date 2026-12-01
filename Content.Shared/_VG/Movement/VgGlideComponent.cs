@@ -33,7 +33,15 @@ public sealed partial class VgGlideComponent : Component
     public TimeSpan ClientStart;
 
     /// <summary>
-    ///     Client: the <see cref="Start"/> the client last saw, to tell new slides from ones it already knows.
+    ///     Client: <see cref="ClientStart"/> in real time. The slide is drawn against the real clock from when it
+    ///     was first seen, so game time shifting as server states are applied and re-predicted doesn't move it.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan ClientStartReal;
+
+    /// <summary>
+    ///     Client: the newest <see cref="Start"/> the client has drawn. Older starts in server states are the server
+    ///     catching up with what was predicted, not new slides.
     /// </summary>
     [ViewVariables]
     public TimeSpan SeenStart;

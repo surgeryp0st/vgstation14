@@ -1,0 +1,57 @@
+#nullable enable
+using System.Collections.Generic;
+using System.Linq;
+using Content.IntegrationTests.Tests.Movement;
+using Content.Shared._VG.Movement;
+using Content.Shared.Movement.Components;
+using Robust.Shared.GameObjects;
+using Robust.Shared.Input;
+using Robust.Shared.Maths;
+
+namespace Content.IntegrationTests.Tests._VG;
+
+/// <summary>
+///     Walking with tile movement through real client input must predict what the server does: the client's mob never
+///     snaps back along the way.
+/// </summary>
+[TestFixture]
+[TestOf(typeof(VgTileMovementSystem))]
+public sealed class VgTileMovementPredictionTest : MovementTest
+{
+    protected override int Tiles => 20;
+
+    [Test]
+    public async Task WalkingDoesNotRubberBand()
+    {
+        var clientX = new List<float>();
+        var log = new List<string>();
+
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Down);
+        for (var i = 0; i < 90; i++)
+        {
+            await RunTicks(1);
+            var c = CEntMan.GetComponent<TransformComponent>(CPlayer).LocalPosition.X;
+            var s = SEntMan.GetComponent<TransformComponent>(SPlayer).LocalPosition.X;
+            var cTile = CEntMan.GetComponent<VgTileMoverComponent>(CPlayer);
+            var sTile = SEntMan.GetComponent<VgTileMoverComponent>(SPlayer);
+            var cSpeed = CEntMan.GetComponent<MovementSpeedModifierComponent>(CPlayer).CurrentSprintSpeed;
+            var sSpeed = SEntMan.GetComponent<MovementSpeedModifierComponent>(SPlayer).CurrentSprintSpeed;
+            var sVel = SEntMan.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(SPlayer).LinearVelocity;
+            var sComps = string.Join(",", SEntMan.GetComponents(SPlayer).Select(x => x.GetType().Name)
+                .Where(n => n.Contains("Thrown") || n.Contains("Slid") || n.Contains("Knock") || n.Contains("Stun") || n.Contains("Slip") || n.Contains("Airflow") || n.Contains("Pull")));
+            log.Add($"tick {i}: client x={c:0.00} next={cTile.NextMove.TotalSeconds:0.000} speed={cSpeed:0.00} | server x={s:0.00} next={sTile.NextMove.TotalSeconds:0.000} speed={sSpeed:0.00} vel={sVel} [{sComps}]");
+            clientX.Add(c);
+        }
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Up);
+
+        var snaps = new List<string>();
+        for (var i = 1; i < clientX.Count; i++)
+        {
+            if (clientX[i] < clientX[i - 1] - 0.01f)
+                snaps.Add($"{log[i - 1]}\n  -> {log[i]}");
+        }
+
+        TestContext.Out.WriteLine(string.Join("\n", log));
+        Assert.That(snaps, Is.Empty, "the client snapped back:\n" + string.Join("\n", snaps));
+    }
+}

@@ -25,6 +25,10 @@ public sealed partial class VgGlideSystem : EntitySystem
 
     private bool _eyeGliding;
 
+    // TEMP rubber-band diagnostics for the local player.
+    private System.Numerics.Vector2? _lastDrawn;
+    private System.Numerics.Vector2 _lastMove;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -38,12 +42,10 @@ public sealed partial class VgGlideSystem : EntitySystem
 
     private void OnHandleState(Entity<VgGlideComponent> ent, ref AfterAutoHandleStateEvent args)
     {
-        // A slide the client didn't predict: draw it from now, not from when the server started it.
-        if (ent.Comp.Start != ent.Comp.SeenStart)
-        {
-            ent.Comp.SeenStart = ent.Comp.Start;
+        // A slide of something this client doesn't predict: draw it from now, not from when the server started it.
+        // The local player's own steps are predicted, and their states only catch up with what was drawn.
+        if (ent.Comp.Start > ent.Comp.SeenStart && ent.Owner != _player.LocalEntity)
             ent.Comp.Pending = true;
-        }
     }
 
     private void OnGetEyeOffset(Entity<VgGlideComponent> ent, ref GetEyeOffsetEvent args)
@@ -58,6 +60,7 @@ public sealed partial class VgGlideSystem : EntitySystem
 
         // What's drawn lags a tick behind: the engine draws between the last two ticks.
         var now = _timing.CurTime - _timing.TickPeriod + _timing.TickRemainder;
+        var realNow = _timing.RealTime;
         var eyeRotation = _eyeManager.CurrentEye.Rotation;
         var local = _player.LocalEntity;
         var localGliding = false;
@@ -65,23 +68,20 @@ public sealed partial class VgGlideSystem : EntitySystem
         var query = EntityQueryEnumerator<VgGlideComponent, SpriteComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var glide, out var sprite, out var xform))
         {
-            // A slide this client predicted starts when prediction said it did.
-            if (glide.Start != glide.SeenStart)
+            // A new slide: one from a server state starts now, a predicted one when prediction said it did. A start
+            // older than the newest drawn is a predicted step the server undid: draw that older slide instead.
+            if (glide.Start != glide.SeenStart && (glide.Start > glide.SeenStart || uid == local))
             {
+                glide.ClientStart = glide.Pending ? now : glide.Start;
+                glide.ClientStartReal = realNow - (now - glide.ClientStart);
                 glide.SeenStart = glide.Start;
-                glide.ClientStart = glide.Start;
-                glide.Pending = false;
             }
-            else if (glide.Pending)
-            {
-                glide.ClientStart = now;
-                glide.Pending = false;
-            }
+            glide.Pending = false;
 
             var delta = Vector2.Zero;
-            if (glide.Duration > TimeSpan.Zero && now < glide.ClientStart + glide.Duration)
+            if (glide.Duration > TimeSpan.Zero && realNow < glide.ClientStartReal + glide.Duration)
             {
-                var offset = VgTileMovementSystem.GlideOffset(glide, glide.ClientStart, now);
+                var offset = VgTileMovementSystem.GlideOffset(glide, glide.ClientStartReal, realNow);
 
                 // The engine lerps the jump over a tick itself; draw from where it really is instead.
                 var real = xform.ActivelyLerping && xform.NextPosition is { } next ? next : xform.LocalPosition;
@@ -97,6 +97,19 @@ public sealed partial class VgGlideSystem : EntitySystem
             {
                 glide.EyeOffset = delta;
                 localGliding = delta != Vector2.Zero;
+
+                var drawn = _transform.GetWorldPosition(xform) + delta;
+                if (_lastDrawn is { } last)
+                {
+                    var move = drawn - last;
+                    if (move.LengthSquared() > 0.0001f)
+                    {
+                        if (_lastMove.LengthSquared() > 0.0001f && Vector2.Dot(Vector2.Normalize(move), Vector2.Normalize(_lastMove)) < -0.5f && move.Length() > 0.15f)
+                            Log.Info($"VGDIAG snap back {move.Length():0.00} tiles: drawn {last} -> {drawn}, glide start {glide.Start.TotalSeconds:0.000} client start {glide.ClientStart.TotalSeconds:0.000} (tick {_timing.CurTick})");
+                        _lastMove = move;
+                    }
+                }
+                _lastDrawn = drawn;
             }
         }
 
