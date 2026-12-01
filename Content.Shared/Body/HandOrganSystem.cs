@@ -16,6 +16,9 @@ public sealed partial class HandOrganSystem : EntitySystem
 
     private void OnGotInserted(Entity<HandOrganComponent> ent, ref OrganGotInsertedEvent args)
     {
+        if (HasComp<Content.Shared._VG.Body.VgBodyComponent>(args.Target)) // VG: vg13 limbs give vg mobs their hands
+            return;
+
         _hands.AddHand(args.Target, ent.Comp.HandID, ent.Comp.Data);
     }
 
@@ -23,6 +26,9 @@ public sealed partial class HandOrganSystem : EntitySystem
     {
         // prevent a recursive double-delete bug
         if (LifeStage(args.Target) >= EntityLifeStage.Terminating)
+            return;
+
+        if (HasComp<Content.Shared._VG.Body.VgBodyComponent>(args.Target)) // VG
             return;
 
         _hands.RemoveHand(args.Target, ent.Comp.HandID);
