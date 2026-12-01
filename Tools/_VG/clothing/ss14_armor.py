@@ -7,14 +7,15 @@ L.add_multi_constructor('!', lambda l, s, n: l.construct_mapping(n) if isinstanc
 
 protos = {}
 for f in glob.glob('Resources/Prototypes/**/*.yml', recursive=True):
+    f = f.replace('\\', '/')  # Windows
     if '/_VG/' in f:
         continue
     try:
-        docs = yaml.load(open(f), Loader=L)
+        docs = yaml.load(open(f, encoding='utf-8'), Loader=L)
     except Exception:
         continue
     for e in docs or []:
-        if isinstance(e, dict) and e.get('type') == 'entity' and 'id' in e:
+        if isinstance(e, dict) and e.get('type') == 'entity' and isinstance(e.get('id'), str):
             e['_file'] = f
             protos[e['id']] = e
 
@@ -62,8 +63,9 @@ for id_, e in protos.items():
                 'flat': (a.get('modifiers') or {}).get('flatReductions', {}),
                 'explosion': er.get('damageCoefficient'),
                 'speed': (sp or {}).get('sprintModifier', 1.0) if sp else None,
-                'heating': (tp or {}).get('heatingCoefficient', 1.0) if tp else None,
-                'cooling': (tp or {}).get('coolingCoefficient', 1.0) if tp else None,
+                # Upstream merged heatingCoefficient and coolingCoefficient into one coefficient.
+                'heating': (tp or {}).get('coefficient', (tp or {}).get('heatingCoefficient', 1.0)) if tp else None,
+                'cooling': (tp or {}).get('coefficient', (tp or {}).get('coolingCoefficient', 1.0)) if tp else None,
                 'parents': parents(e)})
 json.dump(out, open(sys.argv[1], 'w'), indent=1)
 print(len(out))

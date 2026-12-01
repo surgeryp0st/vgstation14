@@ -41,8 +41,12 @@ public sealed class VgReagentTranslationTest
         await server.WaitAssertion(() =>
         {
             var pen = entMan.SpawnEntity("EmergencyMedipen", map.GridCoords);
-            Assert.That(entMan.System<SharedSolutionContainerSystem>().TryGetSolution(pen, "pen", out _, out var solution));
-            var reagents = solution!.Contents.Select(q => q.Reagent.Prototype).ToList();
+            // Upstream keeps a medipen's reagents in a solution on the pen itself.
+            var reagents = entMan.System<SharedSolutionContainerSystem>()
+                .EnumerateSolutions((pen, null))
+                .SelectMany(s => s.Solution.Comp.Solution.Contents)
+                .Select(q => q.Reagent.Prototype)
+                .ToList();
             Assert.That(reagents, Does.Contain("inaprovaline"));
             Assert.That(reagents, Does.Not.Contain("Epinephrine"));
         });

@@ -2,42 +2,42 @@
 
 - type: stack
   id: VgBruisePack
-  name: roll of gauze
+  name: vg-stack-bruise-pack
   icon: { sprite: "/Textures/_VG/obj/items.rsi", state: brutepack }
   spawn: VgBruisePack1
   maxCount: 5
 
 - type: stack
   id: VgBandaid
-  name: small bandage
+  name: vg-stack-bandaid
   icon: { sprite: "/Textures/_VG/obj/items.rsi", state: bandaid }
   spawn: VgBandaid
   maxCount: 1
 
 - type: stack
   id: VgOintment
-  name: ointment
+  name: vg-stack-ointment
   icon: { sprite: "/Textures/_VG/obj/items.rsi", state: ointment }
   spawn: VgOintment1
   maxCount: 5
 
 - type: stack
   id: VgAdvancedTraumaKit
-  name: advanced trauma kit
+  name: vg-stack-advanced-trauma-kit
   icon: { sprite: "/Textures/_VG/obj/items.rsi", state: traumakit }
   spawn: VgAdvancedTraumaKit1
   maxCount: 5
 
 - type: stack
   id: VgAdvancedBurnKit
-  name: advanced burn kit
+  name: vg-stack-advanced-burn-kit
   icon: { sprite: "/Textures/_VG/obj/items.rsi", state: burnkit }
   spawn: VgAdvancedBurnKit1
   maxCount: 5
 
 - type: stack
   id: VgSplint
-  name: advanced medical splints
+  name: vg-stack-splint
   icon: { sprite: "/Textures/_VG/obj/items.rsi", state: splint }
   spawn: VgSplint1
   maxCount: 5

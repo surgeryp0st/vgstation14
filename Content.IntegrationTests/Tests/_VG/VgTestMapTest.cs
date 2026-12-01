@@ -34,7 +34,9 @@ public sealed class VgTestMapTest
         await server.WaitPost(() =>
         {
             mapSys.CreateMap(out var mapId);
-            Assert.That(mapLoader.TryLoadMap(new Robust.Shared.Utility.ResPath("Maps/_VG/vg_test.yml"), out _, out var gridSet));
+            Assert.That(mapLoader.TryLoadMap(new Robust.Shared.Utility.ResPath("Maps/_VG/vg_test.yml"), out var loaded, out var gridSet));
+            // Maps load paused and uninitialised; run it as a round would.
+            mapSys.InitializeMap(loaded!.Value.Owner);
             grids = gridSet!.Select(g => g.Owner).ToList();
             // On the corridor floor by the spawn points.
             human = entMan.SpawnEntity("MobHuman", new EntityCoordinates(grids![0], -4.5f, 2.5f));

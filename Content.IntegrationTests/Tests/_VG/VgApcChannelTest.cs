@@ -20,6 +20,7 @@ public sealed class VgApcChannelTest
   id: VgApcDummy
   components:
   - type: Battery
+    netsync: false
     maxCharge: 10000
     startingCharge: 10000
   - type: PowerNetworkBattery

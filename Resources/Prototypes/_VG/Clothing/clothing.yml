@@ -3,6 +3,18 @@
 # has its SS14 resistances and speed modifiers converted.
 
 - type: vgClothing
+  id: CardArmour
+  # converted from SS14
+  armor: { melee: 5, bomb: 10 }
+  coverage: [ FullTorso ]
+
+- type: vgClothing
+  id: CardHelmet
+  # converted from SS14
+  armor: { melee: 3 }
+  coverage: [ Head, Eyes, Ears ]
+
+- type: vgClothing
   id: ClothingBackpackDuffel
   # converted from SS14
   armor: { bomb: 10 }
@@ -46,6 +58,13 @@
 
 - type: vgClothing
   id: ClothingBackpackDuffelClown
+  # converted from SS14
+  armor: { bomb: 10 }
+  coverage: [  ]
+  slowdown: 1.11
+
+- type: vgClothing
+  id: ClothingBackpackDuffelClownSmuggler
   # converted from SS14
   armor: { bomb: 10 }
   coverage: [  ]
@@ -244,217 +263,217 @@
   id: ClothingHeadHatHoodWinterBartender
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterCE
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterCMO
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterCaptain
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterCargo
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterCentcom
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterChem
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterColorBlack
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterColorBlue
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterColorBrown
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterColorGray
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterColorGreen
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterColorLightBrown
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterColorOrange
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterColorPurple
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterColorRed
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterColorWhite
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterColorYellow
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterDefault
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterEngineer
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterHOP
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterHOS
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterHydro
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterJani
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterMed
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterMime
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterMiner
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterPara
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterQM
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterRD
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterRobo
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterSci
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterSec
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterSyndie
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterWarden
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatHoodWinterWeb
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.7
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingHeadHatWatermelon
@@ -466,7 +485,7 @@
   id: ClothingHeadHelmetAncient
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.2
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingHeadHelmetAtmosFire
@@ -501,14 +520,13 @@
   # converted from SS14
   armor: { melee: 10, bullet: 10, laser: 10 }
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0
-  maxHeatProtection: 30000
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingHeadHelmetCosmonaut
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.2
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingHeadHelmetCult
@@ -580,20 +598,11 @@
   maxHeatProtection: 30000
 
 - type: vgClothing
-  id: ClothingHeadHelmetHardsuitBasic
-  # /obj/item/clothing/head/helmet/space/rig
-  armor: { melee: 40, bullet: 5, laser: 20, energy: 5, bomb: 35, bio: 100, rad: 80 }
-  coverage: [ FullHead ]
-  heatConductivity: 0
-  maxHeatProtection: 5000
-
-- type: vgClothing
   id: ClothingHeadHelmetHardsuitBrigmedic
   # converted from SS14
   armor: { melee: 5, bullet: 5, laser: 5, bio: 10, rad: 10 }
   coverage: [ FullHead ]
-  heatConductivity: 0.1
-  maxHeatProtection: 5000
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingHeadHelmetHardsuitCap
@@ -607,7 +616,7 @@
   id: ClothingHeadHelmetHardsuitCarp
   # converted from SS14
   coverage: [ FullHead ]
-  heatConductivity: 0.2
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingHeadHelmetHardsuitClown
@@ -622,8 +631,7 @@
   # converted from SS14
   armor: { melee: 10, bullet: 10, laser: 10 }
   coverage: [ FullHead ]
-  heatConductivity: 0.1
-  maxHeatProtection: 5000
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingHeadHelmetHardsuitDeathsquad
@@ -698,28 +706,32 @@
   maxHeatProtection: 30000
 
 - type: vgClothing
+  id: ClothingHeadHelmetHardsuitGoliath
+  # converted from SS14
+  armor: { melee: 10, bullet: 5, laser: 10, rad: 75 }
+  coverage: [ FullHead ]
+  heatConductivity: 0.6
+
+- type: vgClothing
   id: ClothingHeadHelmetHardsuitLing
   # converted from SS14
   armor: { melee: 10, bullet: 5, laser: 10, rad: 75 }
   coverage: [ FullHead ]
-  heatConductivity: 0.1
-  maxHeatProtection: 5000
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingHeadHelmetHardsuitLuxury
   # converted from SS14
   armor: { melee: 10, bullet: 5, laser: 10, rad: 75 }
   coverage: [ FullHead ]
-  heatConductivity: 0.1
-  maxHeatProtection: 5000
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingHeadHelmetHardsuitMaxim
   # converted from SS14
   armor: { melee: 10, bullet: 10, laser: 10 }
   coverage: [ FullHead ]
-  heatConductivity: 0.1
-  maxHeatProtection: 5000
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingHeadHelmetHardsuitMedical
@@ -734,8 +746,7 @@
   # converted from SS14
   armor: { melee: 10, bullet: 10, laser: 10 }
   coverage: [ FullHead ]
-  heatConductivity: 0.1
-  maxHeatProtection: 5000
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingHeadHelmetHardsuitPirateCap
@@ -758,8 +769,7 @@
   # converted from SS14
   armor: { melee: 10, bullet: 5, laser: 10, rad: 75 }
   coverage: [ FullHead ]
-  heatConductivity: 0.1
-  maxHeatProtection: 5000
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingHeadHelmetHardsuitSalvage
@@ -790,16 +800,14 @@
   # converted from SS14
   armor: { melee: 10, bullet: 10, laser: 10 }
   coverage: [ FullHead ]
-  heatConductivity: 0.1
-  maxHeatProtection: 5000
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingHeadHelmetHardsuitSpatio
   # converted from SS14
   armor: { melee: 10, bullet: 5, laser: 10, rad: 75 }
   coverage: [ FullHead ]
-  heatConductivity: 0.1
-  maxHeatProtection: 5000
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingHeadHelmetHardsuitSyndie
@@ -838,8 +846,7 @@
   # converted from SS14
   armor: { melee: 10, bullet: 10, laser: 10 }
   coverage: [ FullHead ]
-  heatConductivity: 0.1
-  maxHeatProtection: 5000
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingHeadHelmetHardsuitWizard
@@ -900,6 +907,12 @@
   maxHeatProtection: 600
 
 - type: vgClothing
+  id: ClothingHeadHelmetScrap
+  # converted from SS14
+  armor: { melee: 10, bullet: 10, laser: 10 }
+  coverage: [ Head, Eyes, Ears ]
+
+- type: vgClothing
   id: ClothingHeadHelmetSpaceNinja
   # /obj/item/clothing/head/helmet/space/ninja
   armor: { melee: 60, bullet: 50, laser: 30, energy: 15, bomb: 30, bio: 30, rad: 25 }
@@ -927,7 +940,7 @@
   id: ClothingHeadHelmetSyndicate
   # converted from SS14
   coverage: [ Head, Eyes, Ears ]
-  heatConductivity: 0.2
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingHeadHelmetVoidParamed
@@ -1010,11 +1023,161 @@
   coverage: [ Mouth ]
 
 - type: vgClothing
+  id: ClothingMaskMimeSecurity
+  # converted from SS14
+  armor: { melee: 5, bullet: 5, laser: 5 }
+  coverage: [ Mouth ]
+
+- type: vgClothing
   id: ClothingMaskSterile
   # /obj/item/clothing/mask/surgical
   armor: { bio: 25 }
   coverage: [ Mouth ]
   heatConductivity: 0.4
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedAce
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedAro
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedAroace
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedBiSexual
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedBlack
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedBlue
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedBrown
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedCentcom
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedGay
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedGreen
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedInter
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedLesbian
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedLesbianLong
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedLightBlue
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedNonBinary
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedOrange
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedPan
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedPurple
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedRainbow
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedRed
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedSyndieGreen
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedSyndieRed
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedTrans
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingNeckScarfStripedZebra
+  # converted from SS14
+  coverage: [ FullTorso ]
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingOuterArmorBasic
@@ -1035,8 +1198,9 @@
 - type: vgClothing
   id: ClothingOuterArmorBone
   # converted from SS14
-  armor: { melee: 30, bullet: 60, bomb: 60 }
+  armor: { melee: 30, bullet: 60, bomb: 40 }
   coverage: [ FullTorso ]
+  slowdown: 1.25
 
 - type: vgClothing
   id: ClothingOuterArmorBulletproof
@@ -1054,9 +1218,15 @@
   heatConductivity: 0.4
 
 - type: vgClothing
+  id: ClothingOuterArmorCentcommCarapace
+  # converted from SS14
+  armor: { melee: 50, bullet: 40, laser: 50, bio: 10 }
+  coverage: [ FullTorso ]
+
+- type: vgClothing
   id: ClothingOuterArmorChangeling
   # converted from SS14
-  armor: { melee: 50, bullet: 50, laser: 10, bomb: 50, rad: 20 }
+  armor: { melee: 50, bullet: 50, laser: 10, bomb: 25, rad: 20 }
   coverage: [ FullTorso ]
   slowdown: 1.54
 
@@ -1112,7 +1282,7 @@
 - type: vgClothing
   id: ClothingOuterArmorRaid
   # converted from SS14
-  armor: { melee: 65, bullet: 65, laser: 65, bomb: 65, bio: 50 }
+  armor: { melee: 65, bullet: 65, laser: 65, bio: 50 }
   coverage: [ FullTorso ]
   slowdown: 1.11
 
@@ -1132,6 +1302,13 @@
   slowdown: 1.4
   heatConductivity: 0.4
   maxHeatProtection: 600
+
+- type: vgClothing
+  id: ClothingOuterArmorScrap
+  # converted from SS14
+  armor: { melee: 50, bullet: 50, laser: 20, bomb: 20, rad: 20 }
+  coverage: [ FullTorso ]
+  slowdown: 1.67
 
 - type: vgClothing
   id: ClothingOuterBioCmo
@@ -1182,6 +1359,13 @@
   heatConductivity: 0.4
 
 - type: vgClothing
+  id: ClothingOuterChameleon
+  # converted from SS14
+  armor: { melee: 3, laser: 10 }
+  coverage: [ FullTorso, Arms ]
+  heatConductivity: 0.8
+
+- type: vgClothing
   id: ClothingOuterCoatAMG
   # converted from SS14
   armor: { melee: 18, bullet: 35, laser: 15, bio: 25 }
@@ -1215,6 +1399,18 @@
   coverage: [ Arms, FullTorso, Legs ]
   heatConductivity: 0.4
   maxHeatProtection: 600
+
+- type: vgClothing
+  id: ClothingOuterCoatJensen
+  # converted from SS14
+  coverage: [ FullTorso, Arms ]
+  heatConductivity: 0.8
+
+- type: vgClothing
+  id: ClothingOuterCoatJensenSyndie
+  # converted from SS14
+  coverage: [ FullTorso, Arms ]
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingOuterCoatLab
@@ -1279,7 +1475,19 @@
   coverage: [ FullTorso, Arms ]
 
 - type: vgClothing
+  id: ClothingOuterCoatLabSeniorPhysicianOpened
+  # converted from SS14
+  armor: { bio: 25 }
+  coverage: [ FullTorso, Arms ]
+
+- type: vgClothing
   id: ClothingOuterCoatLabSeniorResearcher
+  # converted from SS14
+  armor: { bio: 25 }
+  coverage: [ FullTorso, Arms ]
+
+- type: vgClothing
+  id: ClothingOuterCoatLabSeniorResearcherOpened
   # converted from SS14
   armor: { bio: 25 }
   coverage: [ FullTorso, Arms ]
@@ -1343,7 +1551,7 @@
 - type: vgClothing
   id: ClothingOuterCoatSyndieCapArmored
   # converted from SS14
-  armor: { melee: 30, bullet: 30, laser: 30, bomb: 10, bio: 25 }
+  armor: { melee: 35, bullet: 40, laser: 30, bomb: 10, bio: 25 }
   coverage: [ FullTorso, Arms ]
 
 - type: vgClothing
@@ -1351,8 +1559,7 @@
   # converted from SS14
   armor: { melee: 3 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
-  maxHeatProtection: 5000
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingOuterCoatWarden
@@ -1369,29 +1576,37 @@
   coverage: [ FullTorso, Arms ]
 
 - type: vgClothing
+  id: ClothingOuterEVASuitSyndicate
+  # converted from SS14
+  coverage: [ FullTorso, Arms, Legs, Feet, Hands ]
+  slowdown: 1.25
+  heatConductivity: 0.05
+  maxHeatProtection: 5000
+
+- type: vgClothing
   id: ClothingOuterFlannelBlue
   # converted from SS14
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.3
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingOuterFlannelGreen
   # converted from SS14
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.3
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingOuterFlannelRed
   # converted from SS14
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.3
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingOuterHardsuitAncientEVA
   # converted from SS14
   coverage: [ FullTorso, Arms, Legs, Feet, Hands ]
   slowdown: 1.18
-  heatConductivity: 0
+  heatConductivity: 0.05
   maxHeatProtection: 5000
 
 - type: vgClothing
@@ -1404,21 +1619,12 @@
   maxHeatProtection: 30000
 
 - type: vgClothing
-  id: ClothingOuterHardsuitBasic
-  # /obj/item/clothing/suit/space/rig
-  armor: { melee: 40, bullet: 5, laser: 20, energy: 5, bomb: 35, bio: 100, rad: 10 }
-  coverage: [ Arms, Feet, FullTorso, Hands, Legs ]
-  slowdown: 1.4
-  heatConductivity: 0
-  maxHeatProtection: 5000
-
-- type: vgClothing
   id: ClothingOuterHardsuitBrigmedic
   # converted from SS14
   armor: { melee: 20, bullet: 30 }
   coverage: [ FullTorso, Arms, Legs, Feet, Hands ]
   slowdown: 1.54
-  heatConductivity: 0
+  heatConductivity: 0.05
   maxHeatProtection: 5000
 
 - type: vgClothing
@@ -1426,8 +1632,8 @@
   # converted from SS14
   armor: { melee: 30, bullet: 40, laser: 90, energy: 90, bomb: 30, bio: 90, rad: 90 }
   coverage: [ FullTorso, Arms, Legs, Feet, Hands ]
-  heatConductivity: 0
-  maxHeatProtection: 30000
+  heatConductivity: 0.05
+  maxHeatProtection: 5000
 
 - type: vgClothing
   id: ClothingOuterHardsuitCap
@@ -1442,7 +1648,7 @@
   id: ClothingOuterHardsuitCarp
   # converted from SS14
   coverage: [ FullTorso, Arms, Legs, Feet, Hands ]
-  heatConductivity: 0
+  heatConductivity: 0.05
   maxHeatProtection: 5000
 
 - type: vgClothing
@@ -1528,9 +1734,8 @@
   id: ClothingOuterHardsuitEVAPrisoner
   # converted from SS14
   coverage: [ FullTorso, Arms, Legs, Feet, Hands ]
-  slowdown: 1.25
-  heatConductivity: 0
-  maxHeatProtection: 5000
+  slowdown: 1.43
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingOuterHardsuitEngineering
@@ -1551,12 +1756,21 @@
   maxHeatProtection: 30000
 
 - type: vgClothing
+  id: ClothingOuterHardsuitGoliath
+  # converted from SS14
+  armor: { melee: 30, bullet: 50, laser: 30, bomb: 50, bio: 20, rad: 70 }
+  coverage: [ FullTorso, Arms, Legs, Feet, Hands ]
+  slowdown: 1.25
+  heatConductivity: 0.05
+  maxHeatProtection: 5000
+
+- type: vgClothing
   id: ClothingOuterHardsuitJuggernaut
   # converted from SS14
-  armor: { melee: 80, bullet: 80, laser: 80, bomb: 70, bio: 80, rad: 80 }
+  armor: { melee: 80, bullet: 80, laser: 80, bio: 80, rad: 80 }
   coverage: [ FullTorso, Arms, Legs, Feet, Hands ]
   slowdown: 1.54
-  heatConductivity: 0
+  heatConductivity: 0.05
   maxHeatProtection: 5000
 
 - type: vgClothing
@@ -1565,16 +1779,16 @@
   armor: { melee: 5, laser: 50, bomb: 80 }
   coverage: [ FullTorso, Arms, Legs, Feet, Hands ]
   slowdown: 1.25
-  heatConductivity: 0
+  heatConductivity: 0.05
   maxHeatProtection: 5000
 
 - type: vgClothing
   id: ClothingOuterHardsuitLuxury
   # converted from SS14
-  armor: { melee: 10, bullet: 20, bomb: 50, bio: 20, rad: 50 }
+  armor: { melee: 15, bullet: 10, laser: 10, bomb: 10, bio: 20, rad: 50 }
   coverage: [ FullTorso, Arms, Legs, Feet, Hands ]
   slowdown: 1.11
-  heatConductivity: 0
+  heatConductivity: 0.05
   maxHeatProtection: 5000
 
 - type: vgClothing
@@ -1582,8 +1796,8 @@
   # converted from SS14
   armor: { melee: 40, bullet: 50, laser: 70, bomb: 80, rad: 90 }
   coverage: [ FullTorso, Arms, Legs, Feet, Hands ]
-  heatConductivity: 0
-  maxHeatProtection: 30000
+  heatConductivity: 0.05
+  maxHeatProtection: 5000
 
 - type: vgClothing
   id: ClothingOuterHardsuitMedical
@@ -1600,7 +1814,7 @@
   armor: { melee: 10, bullet: 10, bomb: 10, bio: 20 }
   coverage: [ FullTorso, Arms, Legs, Feet, Hands ]
   slowdown: 1.11
-  heatConductivity: 0
+  heatConductivity: 0.05
   maxHeatProtection: 5000
 
 - type: vgClothing
@@ -1623,7 +1837,7 @@
   armor: { melee: 30, bullet: 10, laser: 70, bomb: 90, bio: 80, rad: 90 }
   coverage: [ FullTorso, Arms, Legs, Feet, Hands ]
   slowdown: 1.33
-  heatConductivity: 0
+  heatConductivity: 0.05
   maxHeatProtection: 5000
 
 - type: vgClothing
@@ -1654,10 +1868,10 @@
 - type: vgClothing
   id: ClothingOuterHardsuitSecurityRed
   # converted from SS14
-  armor: { melee: 45, bullet: 50, bomb: 40, bio: 40, rad: 50 }
+  armor: { melee: 45, bullet: 50, laser: 20, bomb: 50, bio: 40, rad: 50 }
   coverage: [ FullTorso, Arms, Legs, Feet, Hands ]
   slowdown: 1.25
-  heatConductivity: 0
+  heatConductivity: 0.05
   maxHeatProtection: 5000
 
 - type: vgClothing
@@ -1666,15 +1880,7 @@
   armor: { melee: 10, bullet: 10, bio: 20, rad: 70 }
   coverage: [ FullTorso, Arms, Legs, Feet, Hands ]
   slowdown: 1.25
-  heatConductivity: 0
-  maxHeatProtection: 5000
-
-- type: vgClothing
-  id: ClothingOuterHardsuitSyndicate
-  # converted from SS14
-  coverage: [ FullTorso, Arms, Legs, Feet, Hands ]
-  slowdown: 1.25
-  heatConductivity: 0
+  heatConductivity: 0.05
   maxHeatProtection: 5000
 
 - type: vgClothing
@@ -1724,10 +1930,10 @@
 - type: vgClothing
   id: ClothingOuterHardsuitWarden
   # converted from SS14
-  armor: { melee: 45, bullet: 40, bomb: 60, bio: 30 }
+  armor: { melee: 55, bullet: 40, laser: 20, bomb: 50, bio: 30 }
   coverage: [ FullTorso, Arms, Legs, Feet, Hands ]
   slowdown: 1.43
-  heatConductivity: 0
+  heatConductivity: 0.05
   maxHeatProtection: 5000
 
 - type: vgClothing
@@ -1761,7 +1967,7 @@
   # converted from SS14
   coverage: [ FullTorso, Arms, Legs, Feet, Hands ]
   slowdown: 1.43
-  heatConductivity: 0.5
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingOuterSuitFire
@@ -1804,10 +2010,23 @@
   maxHeatProtection: 600
 
 - type: vgClothing
+  id: ClothingOuterVestPress
+  # converted from SS14
+  armor: { bullet: 1 }
+  coverage: [ FullTorso ]
+
+- type: vgClothing
   id: ClothingOuterVestWeb
   # converted from SS14
   armor: { melee: 40, bullet: 70, laser: 10, bomb: 10 }
   coverage: [ FullTorso ]
+
+- type: vgClothing
+  id: ClothingOuterVestWebElite
+  # converted from SS14
+  armor: { melee: 50, bullet: 30, laser: 70, bomb: 10, bio: 50, rad: 50 }
+  coverage: [ FullTorso ]
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterVestWebMerc
@@ -1861,21 +2080,21 @@
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterChef
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterChem
   # converted from SS14
   armor: { melee: 3, laser: 10, bio: 25 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterClown
@@ -1900,77 +2119,77 @@
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterColorBlue
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterColorBrown
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterColorGray
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterColorGreen
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterColorLightBrown
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterColorOrange
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterColorPurple
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterColorRed
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterColorWhite
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterColorYellow
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterEngi
@@ -1984,7 +2203,7 @@
   # converted from SS14
   armor: { melee: 3, laser: 10, bio: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterHoP
@@ -2005,7 +2224,7 @@
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterHydro
@@ -2044,7 +2263,7 @@
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterPara
@@ -2058,28 +2277,28 @@
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterRD
   # converted from SS14
   armor: { melee: 3, laser: 10, bio: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterRobo
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterSci
   # converted from SS14
   armor: { melee: 3, laser: 10, bio: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterSec
@@ -2093,28 +2312,28 @@
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterSyndieCap
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterSyndieCapArmored
   # converted from SS14
-  armor: { melee: 30, bullet: 30, laser: 30, bomb: 10 }
+  armor: { melee: 35, bullet: 30, laser: 30, bomb: 10, bio: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterViro
   # converted from SS14
   armor: { melee: 3, laser: 10, bio: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterWarden
@@ -2128,14 +2347,14 @@
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingOuterWinterWeb
   # converted from SS14
   armor: { melee: 3, laser: 10 }
   coverage: [ FullTorso, Arms ]
-  heatConductivity: 0.1
+  heatConductivity: 0.6
 
 - type: vgClothing
   id: ClothingShoesBootsMag
@@ -2148,6 +2367,12 @@
   # converted from SS14
   coverage: [ Feet ]
   slowdown: 0.91
+
+- type: vgClothing
+  id: ClothingShoesBootsMagERT
+  # converted from SS14
+  coverage: [ Feet ]
+  slowdown: 1.11
 
 - type: vgClothing
   id: ClothingShoesBootsMagSci
@@ -2171,49 +2396,49 @@
   id: ClothingShoesBootsWinter
   # converted from SS14
   coverage: [ Feet ]
-  heatConductivity: 0.5
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingShoesBootsWinterCargo
   # converted from SS14
   coverage: [ Feet ]
-  heatConductivity: 0.5
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingShoesBootsWinterEngi
   # converted from SS14
   coverage: [ Feet ]
-  heatConductivity: 0.5
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingShoesBootsWinterMed
   # converted from SS14
   coverage: [ Feet ]
-  heatConductivity: 0.5
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingShoesBootsWinterSci
   # converted from SS14
   coverage: [ Feet ]
-  heatConductivity: 0.5
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingShoesBootsWinterSec
   # converted from SS14
   coverage: [ Feet ]
-  heatConductivity: 0.5
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingShoesBootsWinterSyndicate
   # converted from SS14
   coverage: [ Feet ]
-  heatConductivity: 0.5
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingShoesBootsWinterWeb
   # converted from SS14
   coverage: [ Feet ]
-  heatConductivity: 0.5
+  heatConductivity: 0.8
 
 - type: vgClothing
   id: ClothingShoesClownLarge

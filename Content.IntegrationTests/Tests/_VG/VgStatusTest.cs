@@ -63,12 +63,12 @@ public sealed class VgStatusTest
             var baton = entMan.SpawnEntity("Stunbaton", map.GridCoords);
             entMan.System<SharedStaminaSystem>().TakeStaminaDamage(human, 35, with: baton);
 
-            var effects = entMan.System<StatusEffectsSystem>();
+            var effects = entMan.System<Content.Shared.StatusEffectNew.StatusEffectsSystem>();
             var now = timing.CurTime;
             Assert.Multiple(() =>
             {
-                Assert.That(effects.TryGetTime(human, "Stun", out var stun));
-                Assert.That(stun!.Value.Item2 - now, Is.EqualTo(TimeSpan.FromSeconds(20)).Within(TimeSpan.FromSeconds(0.1)));
+                Assert.That(effects.TryGetTime(human, SharedStunSystem.StunId, out var stun));
+                Assert.That(stun.EndEffectTime!.Value - now, Is.EqualTo(TimeSpan.FromSeconds(20)).Within(TimeSpan.FromSeconds(0.1)));
                 Assert.That(entMan.HasComponent<KnockedDownComponent>(human));
                 // The baton doesn't add halloss in vg13.
                 Assert.That(entMan.GetComponent<VgStatusComponent>(human).Halloss, Is.EqualTo(0));
@@ -348,7 +348,7 @@ public sealed class VgStatusTest
         await server.WaitAssertion(() =>
         {
             var status = entMan.System<VgStatusSystem>();
-            var effects = entMan.System<StatusEffectsSystem>();
+            var effects = entMan.System<Content.Shared.StatusEffectNew.StatusEffectsSystem>();
             var sleeper = entMan.SpawnEntity("MobHuman", map.GridCoords);
             var knockedOut = entMan.SpawnEntity("MobHuman", map.GridCoords);
             var helper = entMan.SpawnEntity("MobHuman", map.GridCoords);
@@ -364,14 +364,16 @@ public sealed class VgStatusTest
                 // Shaking takes 10 ticks of sleep and 3 of paralysis: both gone.
                 status.Shake(sleeper);
                 Assert.That(status.IsAsleep(sleeper), Is.False, "shaken awake");
-                Assert.That(effects.HasStatusEffect(sleeper, "ForcedSleep"), Is.False, "no longer out cold");
+                // SS14 removes a status effect by queueing its entity for deletion.
+                Assert.That(!effects.TryGetTime(sleeper, Content.Shared.Bed.Sleep.SleepingSystem.StatusEffectForcedSleeping, out var slept) ||
+                    entMan.IsQueuedForDeletion(slept.EffectEnt), "no longer out cold");
 
                 // Paralysis is kept apart from sleep: a long one outlasts a shake.
                 status.Paralyse(knockedOut, 10);
                 status.Sleep(knockedOut, 1);
                 status.Shake(knockedOut);
                 Assert.That(status.IsAsleep(knockedOut), Is.False);
-                Assert.That(effects.TryGetTime(knockedOut, "ForcedSleep", out var time) && time!.Value.Item2 - server.Timing.CurTime > TimeSpan.FromSeconds(10),
+                Assert.That(effects.TryGetTime(knockedOut, Content.Shared.Bed.Sleep.SleepingSystem.StatusEffectForcedSleeping, out var time) && time.EndEffectTime!.Value - server.Timing.CurTime > TimeSpan.FromSeconds(10),
                     "7 ticks of paralysis left");
 
                 // The help intent shakes someone lying down.

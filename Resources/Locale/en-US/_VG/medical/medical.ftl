@@ -29,3 +29,11 @@ vg-medical-splint-start-self = [color=red]{CAPITALIZE(THE($user))} starts to app
 vg-medical-splint-done = [color=red]{CAPITALIZE(THE($user))} finishes applying {THE($item)} to {THE($target)}'s {$limb}.[/color]
 vg-medical-splint-done-self = [color=red]{CAPITALIZE(THE($user))} successfully applies {THE($item)} to {POSS-ADJ($user)} {$limb}.[/color]
 vg-medical-splint-fumble = [color=red]{CAPITALIZE(THE($user))} fumbles {THE($item)}.[/color]
+
+# Stack names (vg13 medical stacks).
+vg-stack-bruise-pack = roll of gauze
+vg-stack-bandaid = small bandage
+vg-stack-ointment = ointment
+vg-stack-advanced-trauma-kit = advanced trauma kit
+vg-stack-advanced-burn-kit = advanced burn kit
+vg-stack-splint = advanced medical splints

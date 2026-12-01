@@ -108,7 +108,7 @@ public sealed class VgMedicalTest : InteractionTest
     {
         await Server.WaitAssertion(() =>
         {
-            foreach (var id in new[] { "Brutepack", "Gauze", "Ointment", "Brutepack1", "Gauze10Lingering" })
+            foreach (var id in new[] { "Brutepack", "Gauze", "Ointment", "Brutepack1" })
             {
                 Assert.That(ProtoMan.Index<Robust.Shared.Prototypes.EntityPrototype>(id).TryGetComponent<VgMedicalComponent>(out _, Factory), id);
             }

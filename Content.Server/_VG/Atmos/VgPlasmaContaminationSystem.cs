@@ -37,7 +37,7 @@ public sealed partial class VgPlasmaContaminationSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedVgBodySystem _body = default!;
-    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!;
     [Dependency] private VgClothingSystem _clothing = default!;
     [Dependency] private VgPopupSystem _popup = default!;
     [Dependency] private VgSpeciesSystem _species = default!;
@@ -200,7 +200,7 @@ public sealed partial class VgPlasmaContaminationSystem : EntitySystem
 
         _status.AdjustBlur(ent, 1.5f, 50);
 
-        if (_random.Prob((MathF.Max(0, eyes.Damage - 15) + 1) / 100) && !_statusEffects.HasStatusEffect(ent, "TemporaryBlindness"))
+        if (_random.Prob((MathF.Max(0, eyes.Damage - 15) + 1) / 100) && !_statusEffects.HasStatusEffect(ent, Content.Shared.Eye.Blinding.Systems.BlindnessSystem.BlindingStatusEffect))
         {
             _popup.Self(ent, Loc.GetString("vg-plasma-blinded"), null);
             _status.Blind(ent, 5);

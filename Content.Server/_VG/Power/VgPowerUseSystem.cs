@@ -12,6 +12,7 @@ namespace Content.Server._VG.Power;
 public sealed partial class VgPowerUseSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private Content.Shared.Power.EntitySystems.PowerStateSystem _powerState = default!;
 
     public override void Initialize()
     {
@@ -31,6 +32,8 @@ public sealed partial class VgPowerUseSystem : EntitySystem
 
             ent.Comp.Load = use.Idle;
             ent.Comp.VgSavedLoad = use.Idle;
+            // Machines with upstream's PowerStateComponent take their load from its idle draw.
+            _powerState.VgSetIdleDraw(ent.Owner, use.Idle);
             return;
         }
     }

@@ -15,7 +15,6 @@ vg = {x['path']: x for x in json.load(open(f'{S}/vg.json'))}
 C = '/obj/item/clothing/'
 MAP = {
     # Hardsuits
-    'ClothingHeadHelmetHardsuitBasic': 'head/helmet/space/rig', 'ClothingOuterHardsuitBasic': 'suit/space/rig',
     'ClothingHeadHelmetHardsuitAtmos': 'head/helmet/space/rig/atmos', 'ClothingOuterHardsuitAtmos': 'suit/space/rig/atmos',
     'ClothingHeadHelmetHardsuitEngineering': 'head/helmet/space/rig/engineer', 'ClothingOuterHardsuitEngineering': 'suit/space/rig/engineer',
     'ClothingHeadHelmetHardsuitSalvage': 'head/helmet/space/rig/mining', 'ClothingOuterHardsuitSalvage': 'suit/space/rig/mining',
@@ -188,5 +187,5 @@ for id_ in ids:
         lines.append(f'  maxHeatProtection: {maxheat:g}')
     lines.append('')
 
-open(sys.argv[2], 'w').write('\n'.join(lines))
+open(sys.argv[2], 'w', encoding='utf-8', newline=chr(10)).write('\n'.join(lines))
 print('entries:', sum(1 for l in lines if l.startswith('- type')), 'missing vg paths:', missing)

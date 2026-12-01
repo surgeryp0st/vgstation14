@@ -19,7 +19,7 @@ public sealed partial class VgSpeechSystem : EntitySystem
         SubscribeLocalEvent<VgStatusComponent, AccentGetEvent>(OnAccent);
     }
 
-    private void OnAccent(EntityUid uid, VgStatusComponent comp, AccentGetEvent args)
+    private void OnAccent(EntityUid uid, VgStatusComponent comp, ref AccentGetEvent args)
     {
         if (comp.Slurring > 0)
             args.Message = VgSpeech.Slur(args.Message, _random);

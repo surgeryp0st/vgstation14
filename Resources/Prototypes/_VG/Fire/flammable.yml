@@ -72,11 +72,6 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: BagOfSummoningGarbage
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
   id: BananiumHorn
   material: Biological
   thermalMass: 1
@@ -97,7 +92,7 @@
   thermalMass: 5
 
 - type: vgFlammable
-  id: BaseChemistryEmptyVial
+  id: ChemistryEmptyVial
   material: Plastic
   thermalMass: 1
 
@@ -735,7 +730,7 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: BoxHugNitrogen
+  id: BoxSurvivalHugNitrogen
   material: Wood
   thermalMass: 1
 
@@ -796,16 +791,6 @@
 
 - type: vgFlammable
   id: BoxMagazineLightRiflePractice
-  material: Wood
-  thermalMass: 1
-
-- type: vgFlammable
-  id: BoxMagazineMagnumSubMachineGun
-  material: Wood
-  thermalMass: 1
-
-- type: vgFlammable
-  id: BoxMagazineMagnumSubMachineGunPractice
   material: Wood
   thermalMass: 1
 
@@ -886,16 +871,6 @@
 
 - type: vgFlammable
   id: BoxMesonScanners
-  material: Wood
-  thermalMass: 1
-
-- type: vgFlammable
-  id: BoxMime
-  material: Wood
-  thermalMass: 1
-
-- type: vgFlammable
-  id: BoxMimeNitrogen
   material: Wood
   thermalMass: 1
 
@@ -1255,16 +1230,6 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: CigPackMixedMedical
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: CigPackMixedNasty
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
   id: CigPackRed
   material: Plastic
   thermalMass: 1
@@ -1315,10 +1280,6 @@
   burns: false
 
 - type: vgFlammable
-  id: CigaretteBread
-  burns: false
-
-- type: vgFlammable
   id: CigaretteCapsaicinOil
   burns: false
 
@@ -1345,7 +1306,7 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: CigaretteIpecac
+  id: CigaretteNutriment
   burns: false
 
 - type: vgFlammable
@@ -1357,7 +1318,7 @@
   burns: false
 
 - type: vgFlammable
-  id: CigaretteMilk
+  id: CigaretteHaloperidol
   burns: false
 
 - type: vgFlammable
@@ -1365,7 +1326,7 @@
   burns: false
 
 - type: vgFlammable
-  id: CigaretteMuteToxin
+  id: CigaretteSodiumPolyacrylate
   burns: false
 
 - type: vgFlammable
@@ -1373,11 +1334,11 @@
   burns: false
 
 - type: vgFlammable
-  id: CigarettePax
+  id: CigaretteSaline
   burns: false
 
 - type: vgFlammable
-  id: CigaretteSpaceDrugs
+  id: CigaretteLipolicide
   burns: false
 
 - type: vgFlammable
@@ -1389,7 +1350,7 @@
   burns: false
 
 - type: vgFlammable
-  id: CigaretteTHC
+  id: CigaretteRobustHarvest
   burns: false
 
 - type: vgFlammable
@@ -1626,11 +1587,6 @@
   thermalMass: 5
 
 - type: vgFlammable
-  id: ClothingBackpackDuffelSyndicateFilledCarbine
-  material: Fabric
-  thermalMass: 5
-
-- type: vgFlammable
   id: ClothingBackpackDuffelSyndicateFilledGrenadeLauncher
   material: Fabric
   thermalMass: 5
@@ -1686,7 +1642,7 @@
   thermalMass: 5
 
 - type: vgFlammable
-  id: ClothingBackpackDuffelSyndicateRaidBundle
+  id: ClothingBackpackSyndicateRaidBundle
   material: Fabric
   thermalMass: 5
 
@@ -1899,11 +1855,6 @@
   id: ClothingBackpackWaterTank
   material: Fabric
   thermalMass: 5
-
-- type: vgFlammable
-  id: ClothingBeltAssault
-  material: Biological
-  thermalMass: 1
 
 - type: vgFlammable
   id: ClothingBeltBandolier
@@ -2294,11 +2245,6 @@
 
 - type: vgFlammable
   id: ClothingHandsGlovesBoxingRed
-  material: Fabric
-  thermalMass: 0.1
-
-- type: vgFlammable
-  id: ClothingHandsGlovesBoxingRigged
   material: Fabric
   thermalMass: 0.1
 
@@ -3106,7 +3052,7 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: ClothingHeadHatRedwizard
+  id: ClothingHeadHatWizardRed
   material: Fabric
   thermalMass: 0.1
 
@@ -3206,7 +3152,7 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: ClothingHeadHatVioletwizard
+  id: ClothingHeadHatWizardViolet
   material: Fabric
   thermalMass: 0.1
 
@@ -3247,7 +3193,7 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: ClothingHeadHatWizard
+  id: ClothingHeadHatWizardBlue
   material: Fabric
   thermalMass: 0.1
 
@@ -3825,12 +3771,12 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: ClothingMaskSexyClown
+  id: ClothingMaskBlushingClown
   material: Fabric
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: ClothingMaskSexyMime
+  id: ClothingMaskBlushingMime
   material: Fabric
   thermalMass: 0.1
 
@@ -3964,11 +3910,6 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: ClothingNeckCloakMiner
-  material: Fabric
-  thermalMass: 0.1
-
-- type: vgFlammable
   id: ClothingNeckCloakMoth
   material: Fabric
   thermalMass: 0.1
@@ -4034,7 +3975,7 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: ClothingNeckHeadphones
+  id: ClothingMultipleHeadphones
   material: Fabric
   thermalMass: 0.1
 
@@ -4545,10 +4486,6 @@
   burns: false
 
 - type: vgFlammable
-  id: ClothingOuterHardsuitBasic
-  burns: false
-
-- type: vgFlammable
   id: ClothingOuterHardsuitBrigmedic
   burns: false
 
@@ -4669,7 +4606,7 @@
   burns: false
 
 - type: vgFlammable
-  id: ClothingOuterHardsuitSyndicate
+  id: ClothingOuterEVASuitSyndicate
   burns: false
 
 - type: vgFlammable
@@ -5096,7 +5033,7 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: ClothingOuterWizard
+  id: ClothingOuterWizardBlue
   material: Fabric
   thermalMass: 1
 
@@ -5231,7 +5168,7 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: ClothingShoesBootsPerformer
+  id: ClothingShoesBootsVirtualSinger
   material: Fabric
   thermalMass: 1
 
@@ -5446,12 +5383,12 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: ClothingShoesTourist
+  id: ClothingShoesSandalsBlack
   material: Fabric
   thermalMass: 1
 
 - type: vgFlammable
-  id: ClothingShoesWizard
+  id: ClothingShoesSandalsBrown
   material: Fabric
   thermalMass: 1
 
@@ -5821,7 +5758,7 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: ClothingUniformJumpskirtPerformer
+  id: ClothingUniformJumpskirtVirtualSinger
   material: Fabric
   thermalMass: 1
 
@@ -6077,11 +6014,6 @@
 
 - type: vgFlammable
   id: ClothingUniformJumpsuitChiefEngineer
-  material: Fabric
-  thermalMass: 1
-
-- type: vgFlammable
-  id: ClothingUniformJumpsuitChiefEngineerNT
   material: Fabric
   thermalMass: 1
 
@@ -6456,11 +6388,6 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: ClothingUniformJumpsuitParamedicNT
-  material: Fabric
-  thermalMass: 1
-
-- type: vgFlammable
   id: ClothingUniformJumpsuitParamedicSyndie
   material: Fabric
   thermalMass: 1
@@ -6691,7 +6618,7 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: CognizineChemistryBottle
+  id: ChemistryBottleCognizine
   material: Plastic
   thermalMass: 1
 
@@ -7221,7 +7148,7 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: EZNutrientChemistryBottle
+  id: ChemistryBottleEZNutrient
   material: Plastic
   thermalMass: 1
 
@@ -7406,12 +7333,12 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: EphedrineChemistryBottle
+  id: ChemistryBottleEphedrine
   material: Plastic
   thermalMass: 1
 
 - type: vgFlammable
-  id: EpinephrineChemistryBottle
+  id: ChemistryBottleEpinephrine
   material: Plastic
   thermalMass: 1
 
@@ -7421,7 +7348,7 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: EthanolChemistryBottle
+  id: ChemistryBottleEthanol
   material: Plastic
   thermalMass: 1
 
@@ -7452,11 +7379,6 @@
 
 - type: vgFlammable
   id: ExteriorLightTube
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: FeetAnimal
   material: Plastic
   thermalMass: 1
 
@@ -8611,7 +8533,7 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: FoodDonutJellySlugcat
+  id: FoodDonutJellyScurret
   material: Biological
   thermalMass: 0.1
 
@@ -9321,7 +9243,7 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: FoodMeatSnail
+  id: MobSnail
   material: Biological
   thermalMass: 0.1
 
@@ -10381,16 +10303,6 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: HandheldHealthAnalyzerEmpty
-  material: Plastic
-  thermalMass: 0.1
-
-- type: vgFlammable
-  id: HandsAnimal
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
   id: HappyHonk
   material: Wood
   thermalMass: 1
@@ -10421,42 +10333,7 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: HeadArachnid
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: HeadDiona
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: HeadGingerbread
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: HeadHuman
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: HeadMoth
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: HeadReptilian
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: HeadSlime
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: HeadVox
+  id: OrganHumanHead
   material: Plastic
   thermalMass: 1
 
@@ -10496,7 +10373,7 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: HydrogenChemistryBottle
+  id: ChemistryBottleHydrogen
   material: Plastic
   thermalMass: 1
 
@@ -10654,7 +10531,7 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: LeadChemistryBottle
+  id: ChemistryBottleLead
   material: Plastic
   thermalMass: 1
 
@@ -10694,12 +10571,7 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: Left4ZedChemistryBottle
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftArmArachnid
+  id: ChemistryBottleLeft4Zed
   material: Plastic
   thermalMass: 1
 
@@ -10709,137 +10581,17 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: LeftArmDiona
+  id: OrganHumanArmLeft
   material: Plastic
   thermalMass: 1
 
 - type: vgFlammable
-  id: LeftArmGingerbread
+  id: OrganSkeletonPersonArmLeft
   material: Plastic
   thermalMass: 1
 
 - type: vgFlammable
-  id: LeftArmHuman
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftArmMoth
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftArmReptilian
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftArmSkeleton
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftArmSlime
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftArmVox
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftFootArachnid
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftFootDiona
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftFootGingerbread
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftFootHuman
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftFootMoth
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftFootReptilian
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftFootSkeleton
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftFootSlime
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftFootVox
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftHandArachnid
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftHandDiona
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftHandGingerbread
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftHandHuman
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftHandMoth
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftHandReptilian
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftHandSkeleton
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftHandSlime
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftHandVox
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftLegArachnid
+  id: OrganSkeletonPersonHandLeft
   material: Plastic
   thermalMass: 1
 
@@ -10849,47 +10601,12 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: LeftLegDiona
+  id: OrganHumanLegLeft
   material: Plastic
   thermalMass: 1
 
 - type: vgFlammable
-  id: LeftLegGingerbread
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftLegHuman
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftLegMoth
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftLegReptilian
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftLegSkeleton
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftLegSlime
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LeftLegVox
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: LegsAnimal
+  id: OrganSkeletonPersonLegLeft
   material: Plastic
   thermalMass: 1
 
@@ -11299,7 +11016,7 @@
   thermalMass: 5
 
 - type: vgFlammable
-  id: MuteToxinChemistryBottle
+  id: ChemistryBottleMuteToxin
   material: Plastic
   thermalMass: 1
 
@@ -11319,7 +11036,7 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: NitrogenChemistryBottle
+  id: ChemistryBottleNitrogen
   material: Plastic
   thermalMass: 1
 
@@ -11344,7 +11061,7 @@
   thermalMass: 5
 
 - type: vgFlammable
-  id: NocturineChemistryBottle
+  id: ChemistryBottleNocturine
   material: Plastic
   thermalMass: 1
 
@@ -11364,7 +11081,7 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: OmnizineChemistryBottle
+  id: ChemistryBottleOmnizine
   material: Plastic
   thermalMass: 1
 
@@ -11395,11 +11112,6 @@
 
 - type: vgFlammable
   id: OrganAnimalLungs
-  material: Biological
-  thermalMass: 0.1
-
-- type: vgFlammable
-  id: OrganAnimalRuminantStomach
   material: Biological
   thermalMass: 0.1
 
@@ -11464,11 +11176,6 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: OrganDionaBrainNymph
-  material: Biological
-  thermalMass: 0.1
-
-- type: vgFlammable
   id: OrganDionaEyes
   material: Biological
   thermalMass: 0.1
@@ -11479,17 +11186,7 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: OrganDionaLungsNymph
-  material: Biological
-  thermalMass: 0.1
-
-- type: vgFlammable
   id: OrganDionaStomach
-  material: Biological
-  thermalMass: 0.1
-
-- type: vgFlammable
-  id: OrganDionaStomachNymph
   material: Biological
   thermalMass: 0.1
 
@@ -11564,32 +11261,12 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: OrganMouseStomach
-  material: Biological
-  thermalMass: 0.1
-
-- type: vgFlammable
   id: OrganRatLungs
   material: Biological
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: OrganRatStomach
-  material: Biological
-  thermalMass: 0.1
-
-- type: vgFlammable
   id: OrganReptilianStomach
-  material: Biological
-  thermalMass: 0.1
-
-- type: vgFlammable
-  id: OrganSlimeLungs
-  material: Biological
-  thermalMass: 0.1
-
-- type: vgFlammable
-  id: OrganSlimesLungs
   material: Biological
   thermalMass: 0.1
 
@@ -11669,7 +11346,7 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: PaxChemistryBottle
+  id: ChemistryBottlePax
   material: Plastic
   thermalMass: 1
 
@@ -11684,7 +11361,7 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: PhosphorusChemistryBottle
+  id: ChemistryBottlePhosphorus
   material: Plastic
   thermalMass: 1
 
@@ -11814,7 +11491,7 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: PlushieArachind
+  id: PlushieArachnid
   material: Fabric
   thermalMass: 0.1
 
@@ -11979,7 +11656,7 @@
   thermalMass: 5
 
 - type: vgFlammable
-  id: PotassiumChemistryBottle
+  id: ChemistryBottlePotassium
   material: Plastic
   thermalMass: 1
 
@@ -12094,147 +11771,22 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: RightArmArachnid
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
   id: RightArmBorg
   material: Plastic
   thermalMass: 1
 
 - type: vgFlammable
-  id: RightArmDiona
+  id: OrganHumanArmRight
   material: Plastic
   thermalMass: 1
 
 - type: vgFlammable
-  id: RightArmGingerbread
+  id: OrganSkeletonPersonArmRight
   material: Plastic
   thermalMass: 1
 
 - type: vgFlammable
-  id: RightArmHuman
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightArmMoth
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightArmReptilian
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightArmSkeleton
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightArmSlime
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightArmVox
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightFootArachnid
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightFootDiona
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightFootGingerbread
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightFootHuman
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightFootMoth
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightFootReptilian
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightFootSkeleton
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightFootSlime
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightFootVox
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightHandArachnid
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightHandDiona
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightHandGingerbread
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightHandHuman
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightHandMoth
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightHandReptilian
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightHandSkeleton
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightHandSlime
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightHandVox
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightLegArachnid
+  id: OrganSkeletonPersonHandRight
   material: Plastic
   thermalMass: 1
 
@@ -12244,42 +11796,7 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: RightLegDiona
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightLegGingerbread
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightLegHuman
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightLegMoth
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightLegReptilian
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightLegSkeleton
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightLegSlime
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: RightLegVox
+  id: OrganHumanLegRight
   material: Plastic
   thermalMass: 1
 
@@ -12294,7 +11811,7 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: RobustHarvestChemistryBottle
+  id: ChemistryBottleRobustHarvest
   material: Plastic
   thermalMass: 1
 
@@ -12406,16 +11923,6 @@
 - type: vgFlammable
   id: SeniorResearcherPDA
   material: Plastic
-  thermalMass: 0.1
-
-- type: vgFlammable
-  id: SentientSlimeCore
-  material: Biological
-  thermalMass: 0.1
-
-- type: vgFlammable
-  id: SentientSlimesCore
-  material: Biological
   thermalMass: 0.1
 
 - type: vgFlammable
@@ -12753,16 +12260,6 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: SupermatterGrenade
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
-  id: SyndiAgentPDA
-  material: Plastic
-  thermalMass: 0.1
-
-- type: vgFlammable
   id: SyndiPDA
   material: Plastic
   thermalMass: 0.1
@@ -12853,127 +12350,17 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: TorsoAnimal
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TorsoArachnid
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
   id: TorsoBorg
   material: Plastic
   thermalMass: 1
 
 - type: vgFlammable
-  id: TorsoDiona
+  id: OrganSkeletonPersonTorso
   material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TorsoGingerbread
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TorsoHuman
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TorsoMoth
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TorsoRat
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TorsoReptilian
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TorsoSkeleton
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TorsoSlime
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TorsoVox
-  material: Plastic
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TowelColorBlack
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TowelColorBlue
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TowelColorBrown
-  material: Biological
   thermalMass: 1
 
 - type: vgFlammable
   id: TowelColorCentcom
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TowelColorDarkBlue
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TowelColorDarkGreen
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TowelColorGold
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TowelColorGray
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TowelColorGreen
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TowelColorLightBlue
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TowelColorLightBrown
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TowelColorMaroon
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TowelColorMime
   material: Biological
   thermalMass: 1
 
@@ -12983,37 +12370,7 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: TowelColorOrange
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TowelColorPink
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TowelColorPurple
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TowelColorRed
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TowelColorSilver
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
   id: TowelColorSyndicate
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
-  id: TowelColorTeal
   material: Biological
   thermalMass: 1
 
@@ -13023,12 +12380,7 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: TowelColorYellow
-  material: Biological
-  thermalMass: 1
-
-- type: vgFlammable
-  id: ToxinChemistryBottle
+  id: ChemistryBottleToxin
   material: Plastic
   thermalMass: 1
 
@@ -13063,7 +12415,7 @@
   thermalMass: 1
 
 - type: vgFlammable
-  id: TrashBagBlue
+  id: TrashBagHolding
   material: Biological
   thermalMass: 1
 
@@ -13138,7 +12490,7 @@
   thermalMass: 0.1
 
 - type: vgFlammable
-  id: UnstableMutagenChemistryBottle
+  id: ChemistryBottleUnstableMutagen
   material: Plastic
   thermalMass: 1
 
@@ -13468,11 +12820,6 @@
   thermalMass: 5
 
 - type: vgFlammable
-  id: WeaponRifleM90GrenadeLauncher
-  material: Fabric
-  thermalMass: 5
-
-- type: vgFlammable
   id: WeaponShotgunBlunderbuss
   material: Fabric
   thermalMass: 5
@@ -13554,11 +12901,6 @@
 
 - type: vgFlammable
   id: WeaponSubMachineGunDrozd
-  material: Fabric
-  thermalMass: 5
-
-- type: vgFlammable
-  id: WeaponSubMachineGunVector
   material: Fabric
   thermalMass: 5
 

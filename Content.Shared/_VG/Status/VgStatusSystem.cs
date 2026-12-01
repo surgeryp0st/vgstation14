@@ -128,7 +128,8 @@ public sealed partial class VgStatusSystem : EntitySystem
         if (TryComp<KnockedDownComponent>(uid, out var knocked) && knocked.NextUpdate - _timing.CurTime >= time)
             return;
 
-        _stun.TryKnockdown(uid, time, true);
+        // vg13 knocks you down whatever the gravity; SS14 wouldn't in zero-g.
+        _stun.TryKnockdown(uid, time, true, force: true);
     }
 
     /// <summary>
@@ -249,7 +250,7 @@ public sealed partial class VgStatusSystem : EntitySystem
         }
 
         if (_statusEffects.HasStatusEffect(ent, SleepKey))
-            _statusEffects.TrySetTime(ent, SleepKey, end - now);
+            _statusEffects.TrySetTime(ent, SleepKey, end); // an end time, not a duration
         else
             _statusEffects.TryUpdateStatusEffectDuration(ent, SleepKey, end - now);
     }

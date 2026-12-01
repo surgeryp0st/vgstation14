@@ -93,7 +93,7 @@ public sealed class VgBodyTemperatureTest
         {
             // Test maps are vacuum: a naked human loses heat fast, someone in a hardsuit hardly at all.
             var naked = Human(entMan, map.GridCoords);
-            var suited = Human(entMan, map.GridCoords, "ClothingOuterHardsuitBasic", "ClothingHeadHelmetHardsuitBasic");
+            var suited = Human(entMan, map.GridCoords, "ClothingOuterHardsuitEVA", "ClothingHeadHelmetEVA");
             var start = Temperature(entMan, naked);
             LifeTick(entMan, naked);
             LifeTick(entMan, suited);

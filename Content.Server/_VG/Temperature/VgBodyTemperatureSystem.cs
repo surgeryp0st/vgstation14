@@ -135,7 +135,7 @@ public sealed partial class VgBodyTemperatureSystem : EntitySystem
     /// <summary>
     ///     vg13 treat_speech(): moderate hypothermia slurs and stutters a quarter of the time each.
     /// </summary>
-    private void OnAccent(EntityUid uid, VgBodyTemperatureComponent comp, AccentGetEvent args)
+    private void OnAccent(EntityUid uid, VgBodyTemperatureComponent comp, ref AccentGetEvent args)
     {
         if (comp.Hypothermia != VgHypothermia.Moderate)
             return;

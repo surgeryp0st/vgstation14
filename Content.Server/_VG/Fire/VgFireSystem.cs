@@ -338,7 +338,7 @@ public sealed partial class VgFireSystem : EntitySystem
     /// </summary>
     private bool HasLiquidFuel(EntityUid uid)
     {
-        if (!TryComp<SolutionContainerManagerComponent>(uid, out var manager) || HasComp<MobStateComponent>(uid))
+        if (HasComp<MobStateComponent>(uid)) // solutions are on the entity or its SolutionManagerComponent
             return false;
 
         foreach (var (_, solution) in _solutions.EnumerateSolutions((uid, (Content.Shared.Chemistry.Components.SolutionManager.SolutionManagerComponent?) null)))
@@ -359,7 +359,7 @@ public sealed partial class VgFireSystem : EntitySystem
     /// </summary>
     private BurnProducts? BurnLiquidFuel(EntityUid uid)
     {
-        if (!TryComp<SolutionContainerManagerComponent>(uid, out var manager) || HasComp<MobStateComponent>(uid))
+        if (HasComp<MobStateComponent>(uid)) // solutions are on the entity or its SolutionManagerComponent
             return null;
 
         var heat = 0f;

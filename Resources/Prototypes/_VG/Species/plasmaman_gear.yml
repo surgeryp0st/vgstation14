@@ -33,7 +33,7 @@
 - type: vgSpeciesGear
   id: VgPlasmamanGearAssistant
   species: Plasmaman
-  jobs: [ Passenger, Visitor, Reporter, Boxer ]
+  jobs: [ Passenger, Visitor, Reporter ]
   gear: VgPlasmamanGearAssistantStarting
 
 - type: startingGear
@@ -46,7 +46,7 @@
 - type: vgSpeciesGear
   id: VgPlasmamanGearService
   species: Plasmaman
-  jobs: [ Bartender, Chef, ServiceWorker, Musician, Zookeeper ]
+  jobs: [ Bartender, Chef, ServiceWorker, Musician ]
   gear: VgPlasmamanGearServiceStarting
 
 - type: startingGear

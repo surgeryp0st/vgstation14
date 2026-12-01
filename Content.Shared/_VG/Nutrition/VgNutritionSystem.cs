@@ -38,6 +38,11 @@ public sealed partial class VgNutritionSystem : EntitySystem
     {
         // vg13 has no thirst, and nutrition replaces hunger.
         RemComp<Content.Shared.Nutrition.Components.SatiationComponent>(ent); // hunger and thirst
+        // Upstream's hunger/thirst effects would add SatiationComponent back at map init.
+        RemComp<Content.Shared.Nutrition.Components.SatiationDamageComponent>(ent);
+        RemComp<Content.Shared.Nutrition.Components.SatiationSpeedModifierComponent>(ent);
+        RemComp<Content.Shared.Nutrition.Components.ExaminableSatiationComponent>(ent);
+        RemComp<Content.Shared.Nutrition.Components.SatiationCounterAlertComponent>(ent);
                 UpdateAlert(ent);
     }
 

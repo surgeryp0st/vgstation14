@@ -97,16 +97,16 @@ public sealed class VgSlipTest
                 Assert.That(Stunned(entMan, lubedGaloshes), "galoshes don't help on lube");
 
                 // vg13 water: stunned for 5 Life() ticks (10 s).
-                Assert.That(entMan.System<StatusEffectsSystem>().TryGetTime(runner, "Stun", out var time));
-                Assert.That((time!.Value.Item2 - server.Timing.CurTime).TotalSeconds, Is.EqualTo(10).Within(0.5));
+                Assert.That(entMan.System<Content.Shared.StatusEffectNew.StatusEffectsSystem>().TryGetTime(runner, SharedStunSystem.StunId, out var time));
+                Assert.That((time.EndEffectTime!.Value - server.Timing.CurTime).TotalSeconds, Is.EqualTo(10).Within(0.5));
             });
 
             // Soap: 3 ticks.
             var soap = entMan.SpawnEntity("Soap", map.GridCoords);
             var soaped = Human(entMan, map.GridCoords, walking: true);
             Slip(entMan, soap, soaped);
-            Assert.That(entMan.System<StatusEffectsSystem>().TryGetTime(soaped, "Stun", out var soapTime), "soap slips walkers");
-            Assert.That((soapTime!.Value.Item2 - server.Timing.CurTime).TotalSeconds, Is.EqualTo(6).Within(0.5));
+            Assert.That(entMan.System<Content.Shared.StatusEffectNew.StatusEffectsSystem>().TryGetTime(soaped, SharedStunSystem.StunId, out var soapTime), "soap slips walkers");
+            Assert.That((soapTime.EndEffectTime!.Value - server.Timing.CurTime).TotalSeconds, Is.EqualTo(6).Within(0.5));
         });
 
         await pair.CleanReturnAsync();
