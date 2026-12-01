@@ -118,7 +118,8 @@ private ISawmill? _sawmill = default!;
 
     public void DispatchServerAnnouncement(string message, Color? colorOverride = null, ICommonSession? sender = null)
     {
-        var wrappedMessage = Loc.GetString("chat-manager-server-wrap-message", ("message", FormattedMessage.EscapeText(message)));
+        // VG: vg13's world notices, to_chat(world, "<span class='notice'><B>...</B></span>").
+        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-world-notice", ("message", FormattedMessage.EscapeText(message)));
         ChatMessageToAll(ChatChannel.Server, message, wrappedMessage, EntityUid.Invalid, hideChat: false, recordReplay: true, colorOverride: colorOverride);
 
         // _sawmill might have not been initialized when DispatchServerAnnouncement is called

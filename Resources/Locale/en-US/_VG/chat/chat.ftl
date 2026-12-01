@@ -68,3 +68,6 @@ vg-chat-options-save = Save log
 vg-chat-options-theme-dark = Dark theme
 vg-chat-options-theme-light = Light theme
 vg-chat-ping = {$ms}ms
+
+# Server-wide notices (votes, restarts): vg13 to_chat(world, "<span class='notice'><B>...</B></span>").
+vg-chat-world-notice = <span class='notice'><b>{$message}</b></span>
