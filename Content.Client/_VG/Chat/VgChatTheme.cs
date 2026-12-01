@@ -2,6 +2,7 @@ using Content.Client.UserInterface.Systems.Chat.Widgets;
 using Content.Shared._VG.CCVar;
 using Content.Shared.Chat;
 using Robust.Client.Graphics;
+using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Configuration;
 
 namespace Content.Client._VG.Chat;
@@ -12,17 +13,18 @@ namespace Content.Client._VG.Chat;
 /// </summary>
 public static class VgChatTheme
 {
-    private static readonly List<WeakReference<ChatBox>> Boxes = new();
+    private static readonly List<(WeakReference<ChatBox> Box, WeakReference<OutputPanel> Log)> Boxes = new();
     private static bool _subscribed;
 
-    public static void Apply(ChatBox box, Robust.Client.UserInterface.Controls.OutputPanel log)
+    public static void Apply(ChatBox box, OutputPanel log)
     {
         var cfg = IoCManager.Resolve<IConfigurationManager>();
         SetBackground(box, cfg);
-        log.AddStyleClass(VgChatSheetlet.StyleClassChatLog);
+        SetSize(log, cfg);
+        log.Margin = new Thickness(3); // goonchat: #messages {padding: 3px}
 
-        Boxes.RemoveAll(b => !b.TryGetTarget(out _));
-        Boxes.Add(new WeakReference<ChatBox>(box));
+        Boxes.RemoveAll(b => !b.Box.TryGetTarget(out _));
+        Boxes.Add((new WeakReference<ChatBox>(box), new WeakReference<OutputPanel>(log)));
 
         if (_subscribed)
             return;
@@ -30,7 +32,7 @@ public static class VgChatTheme
         _subscribed = true;
         cfg.OnValueChanged(VgCCVars.ChatTheme, _ =>
         {
-            foreach (var weak in Boxes)
+            foreach (var (weak, _) in Boxes)
             {
                 if (!weak.TryGetTarget(out var target))
                     continue;
@@ -39,6 +41,27 @@ public static class VgChatTheme
                 target.Repopulate();
             }
         });
+        cfg.OnValueChanged(VgCCVars.ChatFontSize, _ =>
+        {
+            foreach (var (weak, weakLog) in Boxes)
+            {
+                if (!weak.TryGetTarget(out var target) || !weakLog.TryGetTarget(out var targetLog))
+                    continue;
+
+                SetSize(targetLog, cfg);
+                target.Repopulate();
+            }
+        });
+    }
+
+    private static void SetSize(OutputPanel log, IConfigurationManager cfg)
+    {
+        foreach (var size in VgChatSheetlet.Sizes())
+        {
+            log.RemoveStyleClass(VgChatSheetlet.StyleClass(size));
+        }
+
+        log.AddStyleClass(VgChatSheetlet.StyleClass(VgChatFonts.PixelSize(cfg)));
     }
 
     /// <summary>
@@ -46,7 +69,8 @@ public static class VgChatTheme
     /// </summary>
     public static Color LineColor(ChatChannel channel, Color color)
     {
-        if (color != channel.TextColor() || color != Color.LightGray)
+        // SS14's default grey, and its orange for server lines (vg13's to_chat() lines are plain text).
+        if (color != channel.TextColor() || color != Color.LightGray && channel != ChatChannel.Server)
             return color;
 
         return VgChatStyles.Text(IoCManager.Resolve<IConfigurationManager>());

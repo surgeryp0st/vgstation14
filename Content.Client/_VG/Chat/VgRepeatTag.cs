@@ -33,7 +33,6 @@ public sealed partial class VgRepeatTag : IMarkupTagHandler
 
 public sealed class VgRepeatBadge : PanelContainer
 {
-    private const string FallbackFont = "/Fonts/NotoSans/NotoSans-Regular.ttf";
     private const float BounceTime = 0.2f; // goonchat: 100 ms up, 100 ms down
     private const float BounceScale = 0.9f / 0.7f;
     private static readonly Color Crimson = Color.FromHex("#dc143c");
@@ -96,7 +95,7 @@ public sealed class VgRepeatBadge : PanelContainer
     {
         if (!FallbackFonts.TryGetValue(size, out var font))
         {
-            font = new VectorFont(_resourceCache.GetResource<FontResource>(FallbackFont), size);
+            font = new VectorFont(_resourceCache.GetResource<FontResource>(VgChatFonts.FallbackFont), size);
             FallbackFonts[size] = font;
         }
 

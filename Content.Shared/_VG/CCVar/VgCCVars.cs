@@ -65,6 +65,12 @@ public sealed class VgCCVars
         CVarDef.Create("vg.chat_theme", "dark", CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
+    ///     The chat text's size in pixels; goonchat's message area is 14px Verdana.
+    /// </summary>
+    public static readonly CVarDef<int> ChatFontSize =
+        CVarDef.Create("vg.chat_font_size", 14, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
     ///     Floating speech text over heads (vg13's runechat): on by default, as decided for the chat overhaul.
     /// </summary>
     public static readonly CVarDef<bool> SpeechBubbles =

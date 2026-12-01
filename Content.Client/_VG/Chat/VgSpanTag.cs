@@ -32,8 +32,11 @@ public sealed partial class VgSpanTag : IMarkupTagHandler
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IResourceCache _resourceCache = default!;
 
-    // What each open span set, innermost last. Drawing a message pushes and pops in pairs.
-    private readonly Stack<(bool Bold, bool Italic, string? Face)> _open = new();
+    // The style each font this tag pushes stands for, so a nested span reads the outer span's style off the font on
+    // top of the context's stack. (A stack of our own would be left with open spans when the engine stops laying out
+    // a line early, and leak their style into later text.) Fonts are cached, so this stays small.
+    private readonly Dictionary<Font, (bool Bold, bool Italic, string? Face)> _styleOf = new();
+    private readonly Dictionary<(string Id, int Size), Font> _bundled = new();
 
     public string Name => "vgspan";
 
@@ -94,34 +97,40 @@ public sealed partial class VgSpanTag : IMarkupTagHandler
 
     public void PushDrawContext(MarkupNode node, MarkupDrawingContext context)
     {
-        var (bold, italic, face) = _open.TryPeek(out var outer) ? outer : (false, false, null);
+        var (bold, italic, face) = context.Font.TryPeek(out var outerFont) && _styleOf.TryGetValue(outerFont, out var outer)
+            ? outer
+            : (false, false, null);
         var parsed = Parse(node.Value.StringValue ?? "", VgChatStyles.Classes(_cfg));
         bold |= parsed.Bold ?? false;
         italic |= parsed.Italic ?? false;
         face = parsed.Face ?? face;
 
-        _open.Push((bold, italic, face));
         context.Color.Push(parsed.Color ?? (context.Color.TryPeek(out var current) ? current : VgChatStyles.Text(_cfg)));
 
         // Tiny sizes are allowed: VgChatLayout uses them for spacer lines.
         var size = Math.Max((int) MathF.Round(FontTag.GetSizeForFontTag(context.Font, node) * parsed.Scale), 1);
 
         // goonchat's own font from the player's system (Verdana, Comic Sans, ...), else the bundled ones.
-        if (VgChatFonts.Get(face ?? "body", bold, italic, size) is { } system)
-        {
-            context.Font.Push(system);
-            return;
-        }
+        var font = VgChatFonts.Get(face ?? "body", bold, italic, size) ?? Bundled(FontId(face, bold, italic), size, context);
+        _styleOf[font] = (bold, italic, face);
+        context.Font.Push(font);
+    }
+
+    private Font Bundled(string fontId, int size, MarkupDrawingContext context)
+    {
+        if (_bundled.TryGetValue((fontId, size), out var font))
+            return font;
 
         var sized = new MarkupNode(Name, null, new Dictionary<string, MarkupParameter> { ["size"] = new(size) });
 #pragma warning disable CS0618 // The same font lookup SS14's own tags use.
-        context.Font.Push(FontTag.CreateFont(context.Font, sized, _resourceCache, _prototype, FontId(face, bold, italic)));
+        font = FontTag.CreateFont(context.Font, sized, _resourceCache, _prototype, fontId);
 #pragma warning restore CS0618
+        _bundled[(fontId, size)] = font;
+        return font;
     }
 
     public void PopDrawContext(MarkupNode node, MarkupDrawingContext context)
     {
-        _open.TryPop(out _);
         context.Color.Pop();
         context.Font.Pop();
     }

@@ -33,6 +33,7 @@ vg-chat-admin-wrap = <span class='admin'><span class='prefix'>ADMIN:</span> <em>
 vg-ui-options-chat-theme = Chat theme
 vg-ui-options-chat-theme-dark = Dark (goonchat)
 vg-ui-options-chat-theme-light = Light (goonchat)
+vg-ui-options-chat-font-size = Chat text size
 vg-ui-options-speech-bubbles = Show speech over heads
 vg-ui-options-popups-to-chat = Also print popups in chat
 vg-ui-options-show-popups = Show popups
@@ -40,3 +41,9 @@ vg-ui-options-show-popups = Show popups
 # A popup copied into chat (VgPopupChatSystem): warnings in vg13's warning style, the rest plain.
 vg-chat-popup = {$message}
 vg-chat-popup-warning = <span class='warning'>{$message}</span>
+
+# Joining the round. code/modules/mob/new_player/login.dm (the MOTD), code/modules/jobs/job_controller.dm (the
+# greeting), code/modules/mob/new_player/new_player.dm, AnnounceArrival() (said on Common).
+vg-chat-motd = <div class="motd">{$text}</div>
+vg-job-greet = <b>You are the {$job}. Special circumstances may change this.</b>
+vg-arrival-announcement = {$name}, {$job}, has arrived on the station.

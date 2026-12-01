@@ -1,4 +1,6 @@
+using Content.Shared._VG.CCVar;
 using Robust.Client.Graphics;
+using Robust.Shared.Configuration;
 
 namespace Content.Client._VG.Chat;
 
@@ -10,10 +12,7 @@ namespace Content.Client._VG.Chat;
 /// </summary>
 public static class VgChatFonts
 {
-    /// <summary>
-    ///     goonchat's body text is 9pt Verdana.
-    /// </summary>
-    public const int VgBodySize = 9;
+    public const string FallbackFont = "/Fonts/NotoSans/NotoSans-Regular.ttf";
 
     private static readonly Dictionary<string, string> Families = new()
     {
@@ -33,9 +32,25 @@ public static class VgChatFonts
     public static bool HasBody => Find("body", false, false) != null;
 
     /// <summary>
-    ///     The size chat text is laid out at: goonchat's 9pt with Verdana, SS14's 12 without.
+    ///     The chat text's size in pixels (<see cref="VgCCVars.ChatFontSize"/>, goonchat's 14px by default).
     /// </summary>
-    public static int BodySize => HasBody ? VgBodySize : 12;
+    public static int PixelSize(IConfigurationManager cfg)
+    {
+        return Math.Clamp(cfg.GetCVar(VgCCVars.ChatFontSize), VgChatSheetlet.MinSize, VgChatSheetlet.MaxSize);
+    }
+
+    /// <summary>
+    ///     Font sizes are points at 96 DPI: 14px is 10.5pt, rounded up.
+    /// </summary>
+    public static int Points(int pixels)
+    {
+        return (int) MathF.Round(pixels * 0.75f, MidpointRounding.AwayFromZero);
+    }
+
+    /// <summary>
+    ///     The chat text's font size in points.
+    /// </summary>
+    public static int BodySize => Points(PixelSize(IoCManager.Resolve<IConfigurationManager>()));
 
     /// <summary>
     ///     A face's system font in this style and size, or null if the system doesn't have it.

@@ -1,0 +1,8 @@
+# vg13's announcement_intercom speaking as the Arrivals Announcement Computer (new_player.dm, AnnounceArrival()):
+# spawned for one radio message by VgJoinMessagesSystem and deleted.
+- type: entity
+  id: VgArrivalsAnnouncer
+  name: Arrivals Announcement Computer
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TelecomExempt

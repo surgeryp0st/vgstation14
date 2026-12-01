@@ -190,7 +190,7 @@ namespace Content.Server.GameTicking
         public override void PlayerJoinGame(ICommonSession session, bool silent = false)
         {
             if (!silent)
-                _chatManager.DispatchServerMessage(session, Loc.GetString("game-ticker-player-join-game-message"));
+                EntityManager.System<Content.Server._VG.Chat.VgJoinMessagesSystem>().Motd(session, Loc.GetString("game-ticker-player-join-game-message")); // VG: as vg13's MOTD
 
             _playerGameStatuses[session.UserId] = PlayerGameStatus.JoinedGame;
             _db.AddRoundPlayers(RoundId, session.UserId);

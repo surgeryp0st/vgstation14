@@ -52,6 +52,8 @@ public sealed partial class MiscTab : Control
         Control.AddOptionCheckBox(CVars.DiscordEnabled, DiscordRich);
         Control.AddOptionCheckBox(CCVars.ShowOocPatronColor, ShowOocPatronColor);
         Control.AddOptionCheckBox(CCVars.LoocAboveHeadShow, ShowLoocAboveHeadCheckBox);
+        Control.AddOptionSlider(Content.Shared._VG.CCVar.VgCCVars.ChatFontSize, VgChatFontSizeSlider, // VG
+            Content.Client._VG.Chat.VgChatSheetlet.MinSize, Content.Client._VG.Chat.VgChatSheetlet.MaxSize, (_, px) => $"{px}px");
         Control.AddOptionCheckBox(Content.Shared._VG.CCVar.VgCCVars.SpeechBubbles, VgSpeechBubblesCheckBox); // VG
         Control.AddOptionCheckBox(Content.Shared._VG.CCVar.VgCCVars.PopupsToChat, VgPopupsToChatCheckBox); // VG
         Control.AddOptionCheckBox(Content.Shared._VG.CCVar.VgCCVars.ShowPopups, VgShowPopupsCheckBox); // VG

@@ -16,6 +16,7 @@
                        StyleClasses="LabelKeyText"/>
                 <CheckBox Name="ShowOocPatronColor" Text="{Loc 'ui-options-show-ooc-patron-color'}" />
                 <CheckBox Name="ShowLoocAboveHeadCheckBox" Text="{Loc 'ui-options-show-looc-on-head'}" />
+                <ui:OptionSlider Name="VgChatFontSizeSlider" Title="{Loc 'vg-ui-options-chat-font-size'}" /> <!-- VG -->
                 <CheckBox Name="VgSpeechBubblesCheckBox" Text="{Loc 'vg-ui-options-speech-bubbles'}" /> <!-- VG -->
                 <CheckBox Name="VgPopupsToChatCheckBox" Text="{Loc 'vg-ui-options-popups-to-chat'}" /> <!-- VG -->
                 <CheckBox Name="VgShowPopupsCheckBox" Text="{Loc 'vg-ui-options-show-popups'}" /> <!-- VG -->

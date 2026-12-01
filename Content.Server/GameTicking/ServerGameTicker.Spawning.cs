@@ -261,7 +261,10 @@ namespace Content.Server.GameTicking
 
             DoSpawn(player, character, station, jobId, silent, out var mob, out var jobPrototype, out var jobName);
 
+            // VG: vg13's arrival line, said on Common by the Arrivals Announcement Computer.
             if (lateJoin && !silent)
+                EntityManager.System<Content.Server._VG.Chat.VgJoinMessagesSystem>().AnnounceArrival(mob, CultureInfo.CurrentCulture.TextInfo.ToTitleCase(jobName));
+            else if (Content.Server._VG.Chat.VgJoinMessagesSystem.Ss14Lines) // VG: SS14's station announcement, off
             {
                 if (jobPrototype.JoinNotifyCrew)
                 {
@@ -308,7 +311,7 @@ namespace Content.Server.GameTicking
                 _chatManager.DispatchServerMessage(player, Loc.GetString("job-greet-crew-shortages"));
             }
 
-            if (!silent && TryComp(station, out MetaDataComponent? metaData))
+            if (Content.Server._VG.Chat.VgJoinMessagesSystem.Ss14Lines && !silent && TryComp(station, out MetaDataComponent? metaData)) // VG: vg13 has no "Welcome aboard" line
             {
                 _chatManager.DispatchServerMessage(player,
                     Loc.GetString("job-greet-station-name", ("stationName", metaData.EntityName)));

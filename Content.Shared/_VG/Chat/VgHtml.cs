@@ -150,12 +150,27 @@ public static class VgHtml
             }
         }
 
+        var heading = tag is "h1" or "h2" or "h3" or "h4" or "h5" or "h6";
+        var classes = new List<string>();
         if (cls != null)
         {
             foreach (var c in cls.Split(' ', StringSplitOptions.RemoveEmptyEntries))
             {
                 if (ClassName.IsMatch(c))
-                    tokens.Add(c);
+                    classes.Add(c);
+            }
+        }
+
+        // goonchat styles headings by element ("h1 {font-family: Georgia}", "h2.alert {color: ...}"): the client
+        // knows these as the pseudo-classes "h1" and "h2.alert", which go around the plain classes so they win.
+        if (heading)
+            tokens.Add(tag);
+        tokens.AddRange(classes);
+        if (heading)
+        {
+            foreach (var c in classes)
+            {
+                tokens.Add($"{tag}.{c}");
             }
         }
 
@@ -173,15 +188,15 @@ public static class VgHtml
             case "small":
                 tokens.Add("x0.82");
                 break;
-            // goonchat: h1-h6 {font-family: Georgia}
+            // A browser's heading sizes; the face and colour come from goonchat's h1-h6 rules.
             case "h1":
-                tokens.AddRange(new[] { "@serif", "+b", "x2" });
+                tokens.AddRange(new[] { "+b", "x2" });
                 break;
             case "h2":
-                tokens.AddRange(new[] { "@serif", "+b", "x1.5" });
+                tokens.AddRange(new[] { "+b", "x1.5" });
                 break;
             case "h3" or "h4" or "h5" or "h6":
-                tokens.AddRange(new[] { "@serif", "+b", "x1.17" });
+                tokens.AddRange(new[] { "+b", "x1.17" });
                 break;
         }
 

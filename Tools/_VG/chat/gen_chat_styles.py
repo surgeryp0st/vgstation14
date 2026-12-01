@@ -4,8 +4,9 @@ Generates Content.Client/_VG/Chat/VgChatStyles.Generated.cs: vg13's chat classes
 goon/browserassets/css/browserOutput.css, with browserOutput_dark.css on top for the dark theme) as colour, bold,
 italic, size and font face, for the `vgspan` markup tag.
 
-Only plain class rules are read (".warning", ".a, .b"): those are what game text uses. Layout rules, ids, element
-selectors and descendant selectors are skipped.
+Plain class rules are read (".warning", ".a, .b"): those are what game text uses. Heading rules ("h1",
+"h2.alert") are read too, as the pseudo-classes "h1" and "h2.alert" that VgHtml gives headings. Layout rules, ids,
+other element selectors and descendant selectors are skipped.
 
     gen_chat_styles.py ../vgstation13
 """
@@ -89,9 +90,13 @@ def parse(path):
                 if bg and colour(bg.split()[0]):
                     body["background"] = colour(bg.split()[0])
                 continue
-            if not re.fullmatch(r"\.[\w-]+", sel):
+            if re.fullmatch(r"\.[\w-]+", sel):
+                key = sel[1:]
+            elif re.fullmatch(r"h[1-6](\.[\w-]+)?", sel):
+                key = sel
+            else:
                 continue
-            style = classes.setdefault(sel[1:], {})
+            style = classes.setdefault(key, {})
             if "color" in props and colour(props["color"]):
                 style["color"] = colour(props["color"])
             if props.get("font-weight", "").lower() in ("bold", "bolder", "700", "800", "900"):

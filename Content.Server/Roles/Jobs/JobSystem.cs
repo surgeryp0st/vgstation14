@@ -48,13 +48,13 @@ public sealed partial class JobSystem : SharedJobSystem
         if (!MindTryGetJob(mindId, out var prototype))
             return;
 
-        _chat.DispatchServerMessage(session, Loc.GetString("job-greet-introduce-job-name",
-            ("jobName", CultureInfo.CurrentCulture.TextInfo.ToTitleCase(prototype.LocalizedName))));
+        // VG: vg13's one-line greeting in place of SS14's role and supervisors lines.
+        EntityManager.System<Content.Server._VG.Chat.VgJoinMessagesSystem>().Greet(session, CultureInfo.CurrentCulture.TextInfo.ToTitleCase(prototype.LocalizedName));
 
         if (prototype.RequireAdminNotify)
             _chat.DispatchServerMessage(session, Loc.GetString("job-greet-important-disconnect-admin-notify"));
 
-        _chat.DispatchServerMessage(session, Loc.GetString("job-greet-supervisors-warning", ("jobName", prototype.LocalizedName), ("supervisors", Loc.GetString(prototype.Supervisors))));
+        // VG: no supervisors line; vg13's greeting already says "Special circumstances may change this."
     }
 
     public void MindAddJob(EntityUid mindId, string jobPrototypeId)
