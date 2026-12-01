@@ -1,0 +1,19 @@
+- files:
+  - checker-clown.png
+  - checker-dark.png
+  - checker-laundry.png
+  - checker-light.png
+  - checker-mime.png
+  license: "CC0-1.0"
+  copyright: "By AftrLite (GitHub)."
+  source: "https://github.com/space-wizards/space-station-14"
+
+- files: ["checker-bar.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "From /vg/station13 (vgstation-coders), ported to /vg/station14"
+  source: "https://github.com/vgstation-coders/vgstation13/blob/05124ead1c3d7f5593ff897c2033b470f12d83ea/icons/turf/floors.dmi"
+
+- files: ["checker-kitchen.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "From /vg/station13 (vgstation-coders), ported to /vg/station14"
+  source: "https://github.com/vgstation-coders/vgstation13/blob/05124ead1c3d7f5593ff897c2033b470f12d83ea/icons/turf/floors.dmi"

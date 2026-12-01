@@ -1,32 +1,49 @@
 {
-  "version": 1,
-  "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from https://github.com/tgstation/tgstation at commit  17c603f1d037f22081d446b9a3f3ae8d41f52e86",
-  "size": {
-    "x": 32,
-    "y": 32
-  },
-  "states": [
-    {
-      "name": "grille"
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Smoothing states and full icon ('grille'): From /vg/station13 (vgstation-coders), ported to /vg/station14 (https://github.com/vgstation-coders/vgstation13/blob/05124ead1c3d7f5593ff897c2033b470f12d83ea/icons/obj/structures.dmi). Other states: By AftrLite (GitHub). Based on the anywall format by 20nypercent and rye-rice (GitHub).",
+    "size": {
+        "x": 32,
+        "y": 32
     },
-    {
-      "name": "grille_diagonal"
-    },
-    {
-      "name": "grille_broken"
-    },
-    {
-      "name": "grille_damaged_0"
-    },
-    {
-      "name": "grille_damaged_1"
-    },
-    {
-      "name": "grille_damaged_2"
-    },
-    {
-      "name": "grille_damaged_3"
-    }
-  ]
+    "states": [
+        {
+            "name": "full"
+        },
+        {
+            "name": "broken"
+        },
+        {
+            "name": "grille0",
+            "directions": 4
+        },
+        {
+            "name": "grille1",
+            "directions": 4
+        },
+        {
+            "name": "grille2",
+            "directions": 4
+        },
+        {
+            "name": "grille3",
+            "directions": 4
+        },
+        {
+            "name": "grille4",
+            "directions": 4
+        },
+        {
+            "name": "grille5",
+            "directions": 4
+        },
+        {
+            "name": "grille6",
+            "directions": 4
+        },
+        {
+            "name": "grille7",
+            "directions": 4
+        }
+    ]
 }
