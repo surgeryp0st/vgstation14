@@ -247,4 +247,71 @@ public sealed class VgTileMovementTest
 
         await pair.CleanReturnAsync();
     }
+    [Test]
+    public async Task SpaceMovementAndDrift()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        EntityUid floater = default, latticeWalker = default;
+
+        await server.WaitPost(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            var mapSys = entMan.System<SharedMapSystem>();
+            // A lattice walkway out to x = 15, the edge of the grid.
+            var lattice = new Tile(tileDefs["Lattice"].TileId);
+            for (var x = 10; x < 16; x++)
+            {
+                mapSys.SetTile(map.Grid, map.Grid.Comp, new Vector2i(x, 14), lattice);
+            }
+
+            floater = entMan.SpawnEntity("MobHuman", At(map.Grid, 3, 3));
+            latticeWalker = entMan.SpawnEntity("MobHuman", At(map.Grid, 14, 14));
+        });
+        await server.WaitRunTicks(1);
+
+        await server.WaitAssertion(() =>
+        {
+            var tiles = entMan.System<VgTileMovementSystem>();
+            var gravity = entMan.System<Content.Shared.Gravity.SharedGravitySystem>();
+
+            // vg13 space turfs have no gravity, lattice included; lattice is something to push off.
+            gravity.RefreshWeightless(latticeWalker);
+            Assert.That(gravity.IsWeightless(latticeWalker), "lattice is zero-g");
+            Assert.That(tiles.CanPushOff(latticeWalker), "lattice can be pushed off");
+
+            // With the grid's gravity off, open floor has nothing to push off; a wall does.
+            entMan.GetComponent<Content.Shared.Gravity.GravityComponent>(map.Grid).Enabled = false;
+            gravity.RefreshWeightless(floater);
+            Assert.That(gravity.IsWeightless(floater));
+            Assert.That(tiles.CanPushOff(floater), Is.False, "nothing to push off");
+            var wall = entMan.SpawnEntity("WallSolid", At(map.Grid, 2, 3));
+            Assert.That(tiles.CanPushOff(floater), "a wall next to you");
+            entMan.DeleteEntity(wall);
+
+            // A step sets the drift: it carries on east, a tile every half second.
+            Assert.That(tiles.Step(floater, Direction.East, TimeSpan.FromSeconds(0.1)));
+            Assert.That(Pos(entMan, floater), Is.EqualTo(new Vector2(4.5f, 3.5f)));
+            Assert.That(entMan.GetComponent<VgTileMoverComponent>(floater).DriftDir, Is.EqualTo(Direction.East));
+
+            // Stepping off the end of the lattice into space floats off the grid at drift speed.
+            Assert.That(tiles.Step(latticeWalker, Direction.East, TimeSpan.FromSeconds(0.1)));
+            Assert.That(tiles.Step(latticeWalker, Direction.East, TimeSpan.FromSeconds(0.1)));
+            var xform = entMan.GetComponent<TransformComponent>(latticeWalker);
+            Assert.That(xform.ParentUid, Is.Not.EqualTo(map.Grid.Owner), "off the grid");
+            var velocity = entMan.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(latticeWalker).LinearVelocity;
+            Assert.That(velocity.X, Is.EqualTo(2f).Within(0.01f));
+        });
+
+        await server.WaitRunTicks(35); // a bit over 1 s at 30 ticks
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Pos(entMan, floater), Is.EqualTo(new Vector2(6.5f, 3.5f)), "two drift steps");
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

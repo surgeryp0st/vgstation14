@@ -235,7 +235,7 @@ public abstract partial class SharedMoverController : VirtualController
         var moveSpeedComponent = ModifierQuery.CompOrNull(uid);
 
         // VG: vg13 tile movement.
-        if (!weightless && _vgTileMovement.Handles(uid, xform))
+        if (_vgTileMovement.Handles(uid, xform)) // VG: weightless too, with vg13 space movement
         {
             var (vgWalk, vgSprint) = VgVelocityInput(mover);
             if (_vgTileMovement.TryHandle(uid, uid, xform, vgWalk, vgSprint, weightless))

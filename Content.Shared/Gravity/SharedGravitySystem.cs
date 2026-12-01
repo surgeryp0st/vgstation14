@@ -86,7 +86,9 @@ public abstract partial class SharedGravitySystem : EntitySystem
         if (ev.Handled)
             return (ev.IsWeightless, false);
 
-        return (!EntityGridOrMapHaveGravity(entity.Owner), true);
+        // VG: vg13 space tiles (no tile, lattice) have no gravity for vg mobs.
+        return (!EntityGridOrMapHaveGravity(entity.Owner) ||
+                EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().OnSpaceTile(entity.Owner), true);
     }
 
     /// <summary>

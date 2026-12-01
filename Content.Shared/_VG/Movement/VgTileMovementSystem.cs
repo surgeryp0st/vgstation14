@@ -44,7 +44,8 @@ namespace Content.Shared._VG.Movement;
 /// </summary>
 /// <remarks>
 ///     Called from a <c>// VG</c> hook in <c>SharedMoverController.HandleMobMovement</c>, so it is predicted like SS14
-///     movement. Weightless mobs and mobs off a grid still move as SS14 mobs do (vg13's space movement comes later).
+///     movement. Without gravity, vg13's space movement (VgTileMovementSystem.Space.cs). Mobs off a grid move as SS14
+///     mobs do.
 /// </remarks>
 public sealed partial class VgTileMovementSystem : EntitySystem
 {
@@ -55,6 +56,8 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private FixtureSystem _fixtures = default!;
     [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private Content.Shared.Gravity.SharedGravitySystem _gravity = default!;
+    [Dependency] private Robust.Shared.Map.ITileDefinitionManager _tileDefs = default!;
     [Dependency] private PullingSystem _pulling = default!;
     [Dependency] private SharedCuffableSystem _cuffable = default!;
     [Dependency] private SharedDoorSystem _door = default!;
@@ -134,7 +137,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     /// </summary>
     public bool TryHandle(EntityUid uid, EntityUid physicsUid, TransformComponent xform, Vector2 walk, Vector2 sprint, bool weightless)
     {
-        if (uid != physicsUid || weightless || !Handles(uid, xform) || !TryComp<VgTileMoverComponent>(uid, out var tile))
+        if (uid != physicsUid || !Handles(uid, xform) || !TryComp<VgTileMoverComponent>(uid, out var tile))
             return false;
 
         // From here it's ours: input makes no SS14 velocity. Client frames between ticks don't step either, and
@@ -158,10 +161,19 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (Delay(uid, running) is not { } delay)
             return true;
 
+        var dir = input.GetDir();
+        if (weightless)
+        {
+            // vg13 Process_Spacemove(): nothing to push off, no step (and drifting carries on).
+            if (SpaceStep(uid, tile, dir) is not { } spaceDir)
+                return true;
+            dir = spaceDir;
+        }
+
         tile.NextMove = _timing.CurTime + delay;
         Dirty(uid, tile);
 
-        Step(uid, input.GetDir(), delay);
+        Step(uid, dir, delay);
         return true;
     }
 
@@ -193,16 +205,24 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     /// </summary>
     public bool Step(EntityUid uid, Direction dir, TimeSpan glide)
     {
+        bool moved;
         if (dir is not (Direction.NorthEast or Direction.NorthWest or Direction.SouthEast or Direction.SouthWest))
-            return StepCardinal(uid, dir, glide);
+        {
+            moved = StepCardinal(uid, dir, glide);
+        }
+        else
+        {
+            var vertical = dir is Direction.NorthEast or Direction.NorthWest ? Direction.North : Direction.South;
+            var horizontal = dir is Direction.NorthEast or Direction.SouthEast ? Direction.East : Direction.West;
 
-        var vertical = dir is Direction.NorthEast or Direction.NorthWest ? Direction.North : Direction.South;
-        var horizontal = dir is Direction.NorthEast or Direction.SouthEast ? Direction.East : Direction.West;
+            moved = StepCardinal(uid, vertical, glide)
+                ? StepCardinal(uid, horizontal, glide)
+                : StepCardinal(uid, horizontal, glide) && StepCardinal(uid, vertical, glide);
+        }
 
-        if (StepCardinal(uid, vertical, glide))
-            return StepCardinal(uid, horizontal, glide);
-
-        return StepCardinal(uid, horizontal, glide) && StepCardinal(uid, vertical, glide);
+        if (moved)
+            AfterStep(uid, dir);
+        return moved;
     }
 
     /// <summary>

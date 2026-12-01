@@ -1,4 +1,5 @@
 using Robust.Shared.GameStates;
+using Robust.Shared.Maths;
 
 namespace Content.Shared._VG.Movement;
 
@@ -26,4 +27,22 @@ public sealed partial class VgTileMoverComponent : Component
     /// </summary>
     [ViewVariables]
     public bool Pushing;
+
+    /// <summary>
+    ///     vg13 last_move: the way it last stepped.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public Direction LastMove = Direction.Invalid;
+
+    /// <summary>
+    ///     vg13 inertia_dir: the way it's drifting without gravity, or Invalid.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public Direction DriftDir = Direction.Invalid;
+
+    /// <summary>
+    ///     When the next drift step is due.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public TimeSpan NextDrift;
 }
