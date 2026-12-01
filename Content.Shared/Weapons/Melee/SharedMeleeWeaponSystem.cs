@@ -393,7 +393,8 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
     {
         var curTime = Timing.CurTime;
 
-        if (weapon.NextAttack > curTime)
+        // VG: vg13 mobs are held back by their attack delay (VgCombatSystem), not the weapon's attack rate.
+        if (weapon.NextAttack > curTime && !VgCombat.UsesIntents(user))
             return false;
 
         if (!CombatMode.IsInCombatMode(user) && !VgCombat.UsesIntents(user)) // VG: vg13 intents replace combat mode

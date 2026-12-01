@@ -417,6 +417,10 @@ namespace Content.Shared.Interaction
                     return;
             }
 
+            // VG: vg13's attack delay blocks clicks after hitting someone.
+            if (!altInteract && _vgCombat.AttackDelayed(user))
+                return;
+
             if (!ValidateInteractAndFace(user, coordinates))
                 return;
 
@@ -439,6 +443,10 @@ namespace Content.Shared.Interaction
             var inRangeUnobstructed = target == null
                 ? !checkAccess || InRangeUnobstructed(user, coordinates)
                 : !checkAccess || InRangeUnobstructed(user, target.Value); // permits interactions with wall mounted entities
+
+            // VG: clicking a mob next to you starts vg13's attack delay.
+            if (inRangeUnobstructed && target != null)
+                _vgCombat.ClickedMob(user, target.Value);
 
             // empty-hand interactions
             // combat mode hand interactions will always be true here -- since

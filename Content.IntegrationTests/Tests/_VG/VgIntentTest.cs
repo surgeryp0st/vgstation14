@@ -92,6 +92,32 @@ public sealed class VgIntentTest : InteractionTest
     }
 
     [Test]
+    public async Task AttackDelayBlocksClicks()
+    {
+        await AddAtmosphere();
+        await SpawnTarget("MobHuman");
+        await PlaceInHands("BaseBallBat");
+        await PressKey(VgKeyFunctions.VgIntentHarm);
+
+        // vg13 ClickOn(): hitting someone starts a second's attack delay, with an item as without.
+        await PressKey(EngineKeyFunctions.Use, cursorEntity: Target);
+        await RunTicks(2);
+        var delayEnd = ServerIntent.NextAttack;
+        Assert.That(delayEnd, Is.GreaterThan(Server.Timing.CurTime));
+
+        // A click during it does nothing, so doesn't restart it.
+        await PressKey(EngineKeyFunctions.Use, cursorEntity: Target);
+        await RunTicks(2);
+        Assert.That(ServerIntent.NextAttack, Is.EqualTo(delayEnd));
+
+        // Once it's over, the next click hits again.
+        await RunSeconds(1.1f);
+        await PressKey(EngineKeyFunctions.Use, cursorEntity: Target);
+        await RunTicks(2);
+        Assert.That(ServerIntent.NextAttack, Is.GreaterThan(delayEnd));
+    }
+
+    [Test]
     public async Task HelpIntentDoesNotPunch()
     {
         await AddAtmosphere();

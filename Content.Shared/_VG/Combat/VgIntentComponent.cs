@@ -35,16 +35,17 @@ public sealed partial class VgIntentComponent : Component
     public string Zone = VgLimbs.Chest;
 
     /// <summary>
-    ///     vg13 attack_delayer: clicking a mob empty-handed blocks the next one for a moment.
+    ///     vg13 attack_delayer: after clicking a mob next to you, no click does anything until then.
     /// </summary>
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField, AutoPausedField]
-    public TimeSpan NextUnarmed;
+    public TimeSpan NextAttack;
 
     /// <summary>
-    ///     vg13 delayNextAttack(10) for empty-handed clicks on mobs.
+    ///     vg13 delayNextAttack(): 10 deciseconds for an empty hand, and an item's attack_delay, which is 10 for
+    ///     nearly all of them.
     /// </summary>
     [DataField]
-    public TimeSpan UnarmedDelay = TimeSpan.FromSeconds(1);
+    public TimeSpan AttackDelay = TimeSpan.FromSeconds(1);
 }
 
 /// <summary>

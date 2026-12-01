@@ -208,6 +208,26 @@ public sealed partial class VgCombatSystem : EntitySystem
     }
 
     /// <summary>
+    ///     vg13 ClickOn(): while the attack delay runs, clicks do nothing.
+    /// </summary>
+    public bool AttackDelayed(EntityUid user)
+    {
+        return TryComp<VgIntentComponent>(user, out var comp) && comp.NextAttack > _timing.CurTime;
+    }
+
+    /// <summary>
+    ///     vg13 ClickOn(): clicking a mob next to you, with an item or without, starts the attack delay.
+    /// </summary>
+    public void ClickedMob(EntityUid user, EntityUid target)
+    {
+        if (target == user || !HasComp<MobStateComponent>(target) || !TryComp<VgIntentComponent>(user, out var comp))
+            return;
+
+        comp.NextAttack = _timing.CurTime + comp.AttackDelay;
+        Dirty(user, comp);
+    }
+
+    /// <summary>
     ///     vg13 attack_hand() on a mob: what an empty-handed click does, by intent. Returns false to let SS14's normal
     ///     hand interaction run (help intent, or anything that isn't a mob).
     /// </summary>
@@ -215,14 +235,6 @@ public sealed partial class VgCombatSystem : EntitySystem
     {
         if (!TryComp<VgIntentComponent>(user, out var comp) || target == user || !HasComp<MobStateComponent>(target))
             return false;
-
-        // vg13 delayNextAttack(10): clicking a mob blocks clicking one again for a second.
-        var now = _timing.CurTime;
-        if (comp.NextUnarmed > now)
-            return true;
-
-        comp.NextUnarmed = now + comp.UnarmedDelay;
-        Dirty(user, comp);
 
         switch (comp.Intent)
         {
