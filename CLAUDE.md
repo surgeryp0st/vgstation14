@@ -8,10 +8,10 @@ vgstation14: a remake of vgstation13 (BYOND/DM) on Space Station 14's Robust Too
 
 ## Environment
 
-The .NET 8 SDK is installed in `~/.dotnet` and is not on PATH by default:
+The project needs the .NET 10 SDK (`global.json`), which is the system install (`/usr/share/dotnet`, on PATH). The older .NET 8 SDK in `~/.dotnet` no longer builds it, so don't put that first on PATH.
 
 ```
-export PATH=$HOME/.dotnet:$PATH DOTNET_ROOT=$HOME/.dotnet MSBUILDDISABLENODEREUSE=1
+export MSBUILDDISABLENODEREUSE=1
 ```
 
 `MSBUILDDISABLENODEREUSE=1` stops idle MSBuild worker nodes from piling up between builds and eating RAM; run `dotnet build-server shutdown` after a batch of builds.
