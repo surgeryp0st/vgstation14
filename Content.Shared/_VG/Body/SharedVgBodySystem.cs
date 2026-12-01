@@ -171,6 +171,16 @@ public abstract partial class SharedVgBodySystem : EntitySystem
 
         BeginPrediction(ent, args.Origin, 2);
         SyncLimbs(ent, args.Damageable, args.DamageDelta);
+
+        if (args.DamageIncreased && args.DamageDelta is { VgZone: { } zone } delta && args.Origin is { } origin)
+            OnZoneHit(ent, zone, delta, origin);
+    }
+
+    /// <summary>
+    ///     Someone hurt a limb (the server bloodies their weapon and clothes, vg13 attacked_by()).
+    /// </summary>
+    protected virtual void OnZoneHit(Entity<VgBodyComponent> ent, string zone, DamageSpecifier delta, EntityUid origin)
+    {
     }
 
     private void OnRejuvenate(Entity<VgBodyComponent> ent, ref RejuvenateEvent args)

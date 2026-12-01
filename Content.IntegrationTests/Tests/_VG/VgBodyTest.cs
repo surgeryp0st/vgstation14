@@ -238,6 +238,47 @@ public sealed class VgBodyTest
     }
 
     [Test]
+    public async Task ExamineShowsStainsAndCatatonia()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var examine = entMan.System<ExamineSystemShared>();
+        var inventory = entMan.System<InventorySystem>();
+
+        EntityUid human = default;
+        EntityUid examiner = default;
+        await server.WaitPost(() =>
+        {
+            human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            examiner = entMan.SpawnEntity("MobHuman", map.GridCoords);
+        });
+        await server.WaitRunTicks(2);
+
+        await server.WaitAssertion(() =>
+        {
+            // Nobody's in a freshly spawned body: vg13's catatonic line.
+            var text = examine.GetExamineText(human, examiner).ToString();
+            Assert.That(text, Does.Contain("totally catatonic"));
+
+            // Bloody bare hands, then a blood-stained jumpsuit.
+            entMan.EnsureComponent<VgBloodStainedComponent>(human);
+            text = examine.GetExamineText(human, examiner).ToString();
+            Assert.That(text, Does.Contain("blood-stained"));
+            Assert.That(text, Does.Contain("hands!"));
+
+            var suit = entMan.SpawnEntity("ClothingUniformJumpsuitColorGrey", map.GridCoords);
+            Assert.That(inventory.TryEquip(human, suit, "jumpsuit", silent: true, force: true));
+            entMan.EnsureComponent<VgBloodStainedComponent>(suit);
+            text = examine.GetExamineText(human, examiner).ToString();
+            Assert.That(text, Does.Match("a .*blood-stained.* jumpsuit!"));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
     public async Task ExamineShowsWounds()
     {
         await using var pair = await PoolManager.GetServerClient();

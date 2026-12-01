@@ -13,8 +13,17 @@ vg-chat-emote-wrap = { PROPER($entity) ->
      [true] <b>{CAPITALIZE($entityName)}</b> {$message}
     }
 
-vg-chat-radio-wrap = <span class='game say {$channelClass}'><span class='name'>{$name} [{$channel}]</span> {$verb}, <span class='message'>"{$message}"</span></span>
-vg-chat-radio-bold-wrap = <span class='game say {$channelClass}'><span class='name'>{$name} [{$channel}]</span> {$verb}, <span class='message'><b>"{$message}"</b></span></span>
+vg-chat-radio-wrap = {$icon}<span class='game say {$channelClass}'><span class='name'>{$name} [{$channel}] ({$job})</span> {$verb}, <span class='message'>"{$message}"</span></span>
+vg-chat-radio-bold-wrap = {$icon}<span class='game say {$channelClass}'><span class='name'>{$name} [{$channel}] ({$job})</span> {$verb}, <span class='message'><b>"{$message}"</b></span></span>
+
+# A radio speaker's job, as vg13's radio.dm names it.
+vg-radio-job-no-id = No id
+vg-radio-job-no-job = No job
+vg-radio-job-ai = AI
+vg-radio-job-cyborg = Cyborg
+vg-radio-job-unknown = Unknown
+vg-radio-job-machine = Machine
+vg-radio-job-automated-announcement = Automated Announcement
 
 vg-chat-looc-wrap = <font color='#6699CC'><span class='looc'><span class='prefix'>LOOC:</span> <em>{$entityName}:</em> <span class='message'>{$message}</span></span></font>
 vg-chat-ooc-wrap = <span class='ooc'><span class='bold'>OOC: {$playerName}: {$message}</span></span>

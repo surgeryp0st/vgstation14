@@ -74,8 +74,11 @@ public sealed partial class RadioSystem : SharedRadioSystem
             ? FormattedMessage.EscapeText(message)
             : message;
 
-        // VG: vg13's radio line, coloured by its channel class.
+        // VG: vg13's radio line, coloured by its channel class, with the radio's icon and the speaker's job.
+        var vgRadioLine = EntityManager.System<Content.Server._VG.Chat.VgRadioLineSystem>();
         var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap(speech.Bold ? "vg-chat-radio-bold-wrap" : "vg-chat-radio-wrap",
+            ("icon", vgRadioLine.Icon(radioSource)),
+            ("job", FormattedMessage.EscapeText(vgRadioLine.Job(messageSource))),
             ("channelClass", Content.Shared._VG.Chat.VgChatFormat.RadioClass(channel.ID)),
             ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
             ("channel", FormattedMessage.EscapeText(channel.LocalizedName)),

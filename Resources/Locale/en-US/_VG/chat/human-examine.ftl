@@ -41,3 +41,34 @@ vg-examine-no-pulse = <span class='deadsay'>{CAPITALIZE(SUBJECT($target))} {CONJ
 vg-examine-no-pulse-soulless = <span class='deadsay'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} no pulse and {POSS-ADJ($target)} soul has departed...</span>
 
 vg-examine-link = Examine
+
+# show_client_status_on_examine: no mind at all, or a disconnected player.
+vg-examine-catatonic = <span class='deadsay'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-BE($target)} totally catatonic. The stresses of life in deep space must have been too much for {OBJECT($target)}. Any recovery is unlikely.</span>
+vg-examine-ssd = {CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} a vacant, braindead stare...
+
+# The security HUD's record block; vg13's criminal statuses.
+vg-examine-security-data = <span class='deptradio'><b><u>Security Data</u></b></span>
+vg-examine-criminal-status = <span class='deptradio'>Criminal status:</span> [{$status}]
+vg-examine-criminal-status-none = None
+vg-examine-criminal-status-wanted = *Arrest*
+vg-examine-criminal-status-incarcerated = Incarcerated
+vg-examine-criminal-status-hostile = *Arrest*
+vg-examine-criminal-status-eliminated = *Arrest*
+vg-examine-criminal-status-paroled = Parolled
+vg-examine-criminal-status-discharged = Released
+vg-examine-criminal-status-suspected = Suspected
+
+# Blood-stained items (vg13 is_blood_stained() / a_stained()) and bloody hands.
+vg-examine-wearing-stained = <span class='warning'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-BE($target)} wearing {$icon}a {$stain} {$item}! {$examine}</span>
+vg-examine-wearing-head-stained = <span class='warning'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-BE($target)} wearing {$icon}a {$stain} {$item} on {POSS-ADJ($target)} head! {$examine}</span>
+vg-examine-suit-storage-stained = <span class='warning'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-BE($target)} carrying {$icon}a {$stain} {$item} on {POSS-ADJ($target)} {$suit}! {$examine}</span>
+vg-examine-back-stained = <span class='warning'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} {$icon}a {$stain} {$item} on {POSS-ADJ($target)} back! {$examine}</span>
+vg-examine-holding-stained = <span class='warning'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-BE($target)} holding {$icon}a {$stain} {$item} in {POSS-ADJ($target)} {$hand}! {$examine}</span>
+vg-examine-gloves-stained = <span class='warning'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} {$icon}a {$stain} {$item} on {POSS-ADJ($target)} hands! {$examine}</span>
+vg-examine-belt-stained = <span class='warning'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} {$icon}a {$stain} {$item} about {POSS-ADJ($target)} waist! {$examine}</span>
+vg-examine-shoes-stained = <span class='warning'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-BE($target)} wearing {$icon}a {$stain} {$item} on {POSS-ADJ($target)} feet! {$examine}</span>
+vg-examine-mask-stained = <span class='warning'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} {$icon}a {$stain} {$item} on {POSS-ADJ($target)} face! {$examine}</span>
+vg-examine-glasses-stained = <span class='warning'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} {$icon}a {$stain} {$item} covering {POSS-ADJ($target)} eyes! {$examine}</span>
+vg-examine-ears-stained = <span class='warning'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} {$icon}a {$stain} {$item} on {POSS-ADJ($target)} ears! {$examine}</span>
+vg-examine-stain = <span style='color: {$color}'>blood-stained</span>
+vg-examine-bloody-hands = <span class='warning'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} <span style='color: {$color}'>blood-stained</span> hands!</span>

@@ -6,3 +6,5 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: TelecomExempt
+  - type: VgRadioJob
+    job: vg-radio-job-automated-announcement

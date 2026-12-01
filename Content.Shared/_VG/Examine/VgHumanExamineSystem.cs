@@ -3,6 +3,9 @@ using Content.Shared._VG.Clothing;
 using Content.Shared._VG.Popups;
 using Content.Shared.Interaction;
 using Content.Shared.Mind.Components;
+using Content.Shared.Overlays;
+using Content.Shared.Security.Components;
+using Content.Shared.SSDIndicator;
 using Robust.Shared.Network;
 using Content.Shared._VG.Chat;
 using Content.Shared._VG.Nutrition;
@@ -95,6 +98,14 @@ public sealed partial class VgHumanExamineSystem : EntitySystem
                     Worn(ref args, ent, target, slot, line);
             }
 
+            // vg13 bloody_hands: bare hands only, gloves show their own stain.
+            if (!obscured.Contains("gloves") && !_inventory.TryGetSlotEntity(ent, "gloves", out _) &&
+                TryComp<VgBloodStainedComponent>(ent, out var bloodyHands))
+            {
+                args.PushMarkup(VgChatFormat.Wrap("vg-examine-bloody-hands", ("target", target),
+                    ("color", bloodyHands.Color.ToHexNoAlpha())));
+            }
+
             if (TryComp<HandsComponent>(ent, out var hands))
             {
                 foreach (var hand in _hands.EnumerateHands((ent, hands)))
@@ -159,6 +170,15 @@ public sealed partial class VgHumanExamineSystem : EntitySystem
                 else if (nutrition.Nutrition >= 500)
                     Push(ref args, "vg-examine-chubby", target);
             }
+
+            // vg13 show_client_status_on_examine: nobody in there at all, or a player who has disconnected.
+            if (!_mobState.IsDead(ent) && ent.Comp.Organs.ContainsKey(VgOrgans.Brain))
+            {
+                if (!TryComp<MindContainerComponent>(ent, out var mind) || !mind.HasMind)
+                    Push(ref args, "vg-examine-catatonic", target);
+                else if (TryComp<SSDIndicatorComponent>(ent, out var ssd) && ssd.IsSSD)
+                    Push(ref args, "vg-examine-ssd", target);
+            }
         }
     }
 
@@ -180,6 +200,40 @@ public sealed partial class VgHumanExamineSystem : EntitySystem
                     Push(ref args, "vg-examine-no-brain", target);
             }
         }
+
+        // vg13's security HUD block. SS14 keeps the criminal status on the person (for the HUD icon), so it's read
+        // from there; SS14 has no medical records for the medical HUD's lines.
+        if (WearsSecurityHud(args.Examiner))
+        {
+            using (args.PushGroup(nameof(VgHumanExamineSystem) + "Records", -20))
+            {
+                var status = TryComp<CriminalRecordComponent>(ent, out var record)
+                    ? record.StatusIcon.Id.Replace("SecurityIcon", "")
+                    : "None";
+                var statusName = Loc.TryGetString("vg-examine-criminal-status-" + status.ToLowerInvariant(), out var named)
+                    ? named
+                    : status;
+                args.PushMarkup(VgChatFormat.Wrap("vg-examine-security-data"));
+                args.PushMarkup(VgChatFormat.Wrap("vg-examine-criminal-status", ("status", Robust.Shared.Utility.FormattedMessage.EscapeText(statusName))));
+            }
+        }
+    }
+
+    /// <summary>
+    ///     vg13 hasHUD(HUD_SECURITY): the examiner sees criminal records, through security glasses or a helmet HUD.
+    /// </summary>
+    private bool WearsSecurityHud(EntityUid examiner)
+    {
+        if (HasComp<ShowCriminalRecordIconsComponent>(examiner))
+            return true;
+
+        foreach (var slot in new[] { "eyes", "head", "mask" })
+        {
+            if (_inventory.TryGetSlotEntity(examiner, slot, out var item) && HasComp<ShowCriminalRecordIconsComponent>(item))
+                return true;
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -263,6 +317,13 @@ public sealed partial class VgHumanExamineSystem : EntitySystem
         var locArgs = new List<(string, object)> { ("target", target) };
         if (item is { } i)
         {
+            // vg13 a_stained(): "a blood-stained jumpsuit!" in a warning.
+            if (TryComp<VgBloodStainedComponent>(i, out var stain) && Loc.HasString(key + "-stained"))
+            {
+                key += "-stained";
+                locArgs.Add(("stain", VgChatFormat.Wrap("vg-examine-stain", ("color", stain.Color.ToHexNoAlpha()))));
+            }
+
             locArgs.Add(("item", i));
             // vg13 bicon() before the item and format_examine() after it.
             var net = GetNetEntity(i).Id;

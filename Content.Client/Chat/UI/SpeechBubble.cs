@@ -45,6 +45,9 @@ namespace Content.Client.Chat.UI
 
         public static SpeechBubble CreateSpeechBubble(SpeechType type, ChatMessage message, EntityUid senderEntity)
         {
+            if (type != SpeechType.Looc) // VG: vg13's runechat for speech and emotes
+                return new Content.Client._VG.Chat.VgRunechatBubble(message, senderEntity, type);
+
             switch (type)
             {
                 case SpeechType.Emote:
@@ -79,7 +82,7 @@ namespace Content.Client.Chat.UI
             ContentSize = bubble.DesiredSize;
             VerticalOffsetAchieved = -ContentSize.Y;
 
-            _deathTime = _timing.RealTime + TotalTime;
+            _deathTime = _timing.RealTime + (this is Content.Client._VG.Chat.VgRunechatBubble ? Content.Client._VG.Chat.VgRunechatBubble.Lifespan : TotalTime); // VG
         }
 
         protected abstract Control BuildBubble(ChatMessage message, string speechStyleClass, Color? fontColor = null);
@@ -98,10 +101,11 @@ namespace Content.Client.Chat.UI
 
             UpdateBubblePosition(args);
 
-            if (timeLeft <= FadeTime.TotalSeconds)
+            var fadeTime = this is Content.Client._VG.Chat.VgRunechatBubble ? Content.Client._VG.Chat.VgRunechatBubble.EndFade : FadeTime; // VG
+            if (timeLeft <= fadeTime.TotalSeconds)
             {
                 // Update alpha if we're fading.
-                Modulate = Color.White.WithAlpha(timeLeft / (float)FadeTime.TotalSeconds);
+                Modulate = Color.White.WithAlpha(timeLeft / (float)fadeTime.TotalSeconds);
             }
             else
             {
