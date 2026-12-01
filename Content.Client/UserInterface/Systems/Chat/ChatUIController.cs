@@ -437,6 +437,9 @@ public sealed partial class ChatUIController : UIController
 
     private void AddSpeechBubble(ChatMessage msg, SpeechBubble.SpeechType speechType)
     {
+        if (!_config.GetCVar(Content.Shared._VG.CCVar.VgCCVars.SpeechBubbles)) // VG: speech text over heads can be turned off
+            return;
+
         var ent = EntityManager.GetEntity(msg.SenderEntity);
 
         if (!EntityManager.EntityExists(ent))

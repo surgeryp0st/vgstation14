@@ -59,15 +59,21 @@ public sealed class VgCCVars
         CVarDef.Create("vg.tile_movement", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
-    ///     Whether this client predicts its own tile-movement steps. Off, a step happens when the server says so and is
-    ///     drawn gliding from then: a round trip of input lag, but no snapping back when the client guessed wrong.
-    /// </summary>
-    /// <summary>
     ///     The chat's look: goonchat's "dark" theme (the default) or its "light" one.
     /// </summary>
     public static readonly CVarDef<string> ChatTheme =
         CVarDef.Create("vg.chat_theme", "dark", CVar.CLIENTONLY | CVar.ARCHIVE);
 
+    /// <summary>
+    ///     Floating speech text over heads (vg13's runechat): on by default, as decided for the chat overhaul.
+    /// </summary>
+    public static readonly CVarDef<bool> SpeechBubbles =
+        CVarDef.Create("vg.speech_bubbles", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Whether this client predicts its own tile-movement steps. Off, a step happens when the server says so and is
+    ///     drawn gliding from then: a round trip of input lag, but no snapping back when the client guessed wrong.
+    /// </summary>
     public static readonly CVarDef<bool> TileMovementPredict =
         CVarDef.Create("vg.tile_movement_predict", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 }

@@ -33,3 +33,4 @@ vg-chat-admin-wrap = <span class='admin'><span class='prefix'>ADMIN:</span> <em>
 vg-ui-options-chat-theme = Chat theme
 vg-ui-options-chat-theme-dark = Dark (goonchat)
 vg-ui-options-chat-theme-light = Light (goonchat)
+vg-ui-options-speech-bubbles = Show speech over heads
