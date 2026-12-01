@@ -1,4 +1,5 @@
 #nullable enable
+using System.Linq;
 using System.Numerics;
 using Content.Shared._VG.Combat;
 using Content.Shared._VG.Movement;
@@ -232,6 +233,28 @@ public sealed class VgTileMovementTest
             Assert.That(Pos(entMan, crate), Is.EqualTo(new Vector2(2.5f, 1.5f)), "it follows into the tile you left");
             Assert.That(tiles.Step(human, Direction.North, TimeSpan.FromSeconds(0.1)));
             Assert.That(Pos(entMan, crate), Is.EqualTo(new Vector2(1.5f, 1.5f)), "round the corner too");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task ATileMoverIsAsCloseAsItGetsOnTheSameTile()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+
+        await server.WaitAssertion(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            var mob = entMan.SpawnEntity("MobHuman", At(map.Grid, 5, 1));
+            var tiles = entMan.System<VgTileMovementSystem>();
+            // NPC steering heads for points inside tiles; a tile mover only ever stops on the centre.
+            Assert.That(tiles.OnSameTile(mob, new EntityCoordinates(map.Grid, 5.2f, 1.8f)), "a point on its tile");
+            Assert.That(tiles.OnSameTile(mob, new EntityCoordinates(map.Grid, 6.1f, 1.8f)), Is.False, "the next tile");
         });
 
         await pair.CleanReturnAsync();
