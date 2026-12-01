@@ -5,6 +5,7 @@ using Content.Shared.Movement.Systems;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
+using Robust.Shared.Physics.Components;
 using Robust.Shared.Timing;
 
 namespace Content.Client._VG.Movement;
@@ -38,6 +39,11 @@ public sealed class VgGlideSystem : EntitySystem
 
     private void OnHandleState(Entity<VgGlideComponent> ent, ref AfterAutoHandleStateEvent args)
     {
+        // Things this client predicts (the player, what they pull) are reset to the last server state every tick and
+        // predicted forward again; that older state is no new slide. Their slides start when prediction says.
+        if (TryComp<PhysicsComponent>(ent, out var physics) && physics.Predict)
+            return;
+
         // A slide the client didn't predict: draw it from now, not from when the server started it.
         if (ent.Comp.Start != ent.Comp.SeenStart)
         {
