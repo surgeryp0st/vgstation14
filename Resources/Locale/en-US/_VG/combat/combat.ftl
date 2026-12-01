@@ -59,3 +59,6 @@ vg-attack-verb-glomps = glomps
 vg-shake-awake = {CAPITALIZE(THE($user))} shakes {THE($target)} trying to wake {OBJECT($target)} up!
 
 vg-throw-hit = <span class='warning'>{CAPITALIZE(THE($target))} has been hit by {THE($item)}.</span>
+
+# code/modules/reagents/reagent_dispenser.dm attempt_heating()
+vg-fuel-tank-stupid = <span class='warning'>That was stupid of you.</span>
