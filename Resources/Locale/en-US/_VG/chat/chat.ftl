@@ -34,3 +34,9 @@ vg-ui-options-chat-theme = Chat theme
 vg-ui-options-chat-theme-dark = Dark (goonchat)
 vg-ui-options-chat-theme-light = Light (goonchat)
 vg-ui-options-speech-bubbles = Show speech over heads
+vg-ui-options-popups-to-chat = Also print popups in chat
+vg-ui-options-show-popups = Show popups
+
+# A popup copied into chat (VgPopupChatSystem): warnings in vg13's warning style, the rest plain.
+vg-chat-popup = {$message}
+vg-chat-popup-warning = <span class='warning'>{$message}</span>

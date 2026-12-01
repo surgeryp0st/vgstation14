@@ -1,4 +1,4 @@
-﻿<tabs:MiscTab xmlns="https://spacestation14.io"
+<tabs:MiscTab xmlns="https://spacestation14.io"
               xmlns:tabs="clr-namespace:Content.Client.Options.UI.Tabs"
               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
               xmlns:ui="clr-namespace:Content.Client.Options.UI">
@@ -17,6 +17,8 @@
                 <CheckBox Name="ShowOocPatronColor" Text="{Loc 'ui-options-show-ooc-patron-color'}" />
                 <CheckBox Name="ShowLoocAboveHeadCheckBox" Text="{Loc 'ui-options-show-looc-on-head'}" />
                 <CheckBox Name="VgSpeechBubblesCheckBox" Text="{Loc 'vg-ui-options-speech-bubbles'}" /> <!-- VG -->
+                <CheckBox Name="VgPopupsToChatCheckBox" Text="{Loc 'vg-ui-options-popups-to-chat'}" /> <!-- VG -->
+                <CheckBox Name="VgShowPopupsCheckBox" Text="{Loc 'vg-ui-options-show-popups'}" /> <!-- VG -->
                 <CheckBox Name="FancySpeechBubblesCheckBox" Text="{Loc 'ui-options-fancy-speech'}" />
                 <CheckBox Name="FancyNameBackgroundsCheckBox" Text="{Loc 'ui-options-fancy-name-background'}" />
                 <Label Text="{Loc 'ui-options-general-cursor'}"

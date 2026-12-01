@@ -71,6 +71,18 @@ public sealed class VgCCVars
         CVarDef.Create("vg.speech_bubbles", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
+    ///     Popups shown to this player are also printed in chat, as vg13 prints its messages there.
+    /// </summary>
+    public static readonly CVarDef<bool> PopupsToChat =
+        CVarDef.Create("vg.popups_to_chat", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Whether SS14's floating popups show at all. Off, messages are only in chat.
+    /// </summary>
+    public static readonly CVarDef<bool> ShowPopups =
+        CVarDef.Create("vg.show_popups", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
     ///     Whether this client predicts its own tile-movement steps. Off, a step happens when the server says so and is
     ///     drawn gliding from then: a round trip of input lag, but no snapping back when the client guessed wrong.
     /// </summary>

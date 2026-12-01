@@ -53,6 +53,8 @@ public sealed partial class MiscTab : Control
         Control.AddOptionCheckBox(CCVars.ShowOocPatronColor, ShowOocPatronColor);
         Control.AddOptionCheckBox(CCVars.LoocAboveHeadShow, ShowLoocAboveHeadCheckBox);
         Control.AddOptionCheckBox(Content.Shared._VG.CCVar.VgCCVars.SpeechBubbles, VgSpeechBubblesCheckBox); // VG
+        Control.AddOptionCheckBox(Content.Shared._VG.CCVar.VgCCVars.PopupsToChat, VgPopupsToChatCheckBox); // VG
+        Control.AddOptionCheckBox(Content.Shared._VG.CCVar.VgCCVars.ShowPopups, VgShowPopupsCheckBox); // VG
         Control.AddOptionCheckBox(CCVars.HudHeldItemShow, ShowHeldItemCheckBox);
         Control.AddOptionCheckBox(CCVars.CombatModeIndicatorsPointShow, ShowCombatModeIndicatorsCheckBox);
         Control.AddOptionCheckBox(CCVars.OpaqueStorageWindow, OpaqueStorageWindowCheckBox);

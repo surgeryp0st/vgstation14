@@ -93,6 +93,10 @@ public sealed partial class PopupSystem : SharedPopupSystem
                 _replayRecording.RecordClientMessage(new PopupCoordinatesEvent(message, type, Timing.CurTick, GetNetCoordinates(coordinates), 0));
         }
 
+        // VG: popups go into chat too, and can be turned off.
+        if (!EntityManager.System<Content.Client._VG.Chat.VgPopupChatSystem>().OnPopup(message, type, _transform.ToMapCoordinates(coordinates)))
+            return;
+
         var popupData = new WorldPopupData(message, type, coordinates, entity);
         if (_aliveWorldLabels.TryGetValue(popupData, out var existingLabel))
         {
@@ -119,6 +123,10 @@ public sealed partial class PopupSystem : SharedPopupSystem
 
         if (recordReplay && _replayRecording.IsRecording)
             _replayRecording.RecordClientMessage(new PopupCursorEvent(message, type, Timing.CurTick));
+
+        // VG: popups go into chat too, and can be turned off.
+        if (!EntityManager.System<Content.Client._VG.Chat.VgPopupChatSystem>().OnPopup(message, type, null))
+            return;
 
         var popupData = new CursorPopupData(message, type);
         if (_aliveCursorLabels.TryGetValue(popupData, out var existingLabel))
