@@ -18,6 +18,7 @@ public sealed partial class ChannelFilterPopup : Popup
         ChatChannel.Local,
         ChatChannel.Whisper,
         ChatChannel.Emotes,
+        ChatChannel.Visual, // VG: vg13's visible_message() lines
         ChatChannel.Radio,
         ChatChannel.Notifications,
         ChatChannel.LOOC,
