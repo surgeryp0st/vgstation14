@@ -117,6 +117,18 @@ Decided: the **full vg13 model**.
 | Plant chemicals | vg13's: ammonium nitrate (diethylamine's effect on plants), insecticide (pests -8, a toxin in people), metastable mutagen (mutates only the plant's chemicals; irradiates people), with vg13's lowercase ids. vg13's gene groups are mutation lists (`_VG/Botany/gene_mutations.yml`), and each "advanced" chemical mutates its group: radium (morphology), uranium (bioluminescence), bicaridine and opium (ecology), kelotane, tannic acid and clonexadone (ecophysiology), hyperzine and cocaine (metabolism), creatine (development), dexalin and dexalin plus (xenophysiology). The medicines' plant effects are on vg13's reagents; hyperzine, cocaine, creatine, opium and tannic acid are new vg13 reagents with their on_mob_life where the systems exist. Not ported: hyperzine and cocaine's speed, creatine's hulking, metastable mutagen advancing radiation sickness. | Done (phase 2) |
 | Next | The rest of vg13's hydroponics (bees and apiaries, the biogenerator, the egg incubator, the floral somatoray, ...); not scheduled yet. | Planned |
 
+## Chat and examine
+
+Decided 2026-11-30: chat works like vg13's goonchat.
+
+| Area | Decision | Status |
+|---|---|---|
+| Layout | SS14's separated layout is forced (game on the left, chat filling the right side); the default overlay layout is gone. A vg13 stat panel above the chat may come later. | Planned (phase 1) |
+| Look | goonchat's dark theme (`browserOutput_dark.css`) by default, its light theme as a setting. One log: channels can still be hidden from a filter menu, but there are no SS14 tabs or extra chat windows. | Planned (phase 1) |
+| Markup | Game text is written in vg13's HTML subset (`<span class='warning'>`, `<b>`, `<i>`, `<big>`, `<font color>`, ...) and converted to SS14 markup, with vg13's stylesheet classes (`__DEFINES/stylesheet.dm`, goonchat CSS) as styles. Only game and system messages are styled: what players type is shown as plain text, as vg13 escapes it, so nobody can fake system messages. | Planned (phase 1) |
+| Speech | vg13's say, whisper, emote, radio and OOC formats and colours, including per-channel radio colours. SS14's chat input and channel picker stay, with all of vg13's prefixes working (`;`, `:h` and the other department keys, `*` emotes). Floating speech text over heads (vg13's runechat) is **on** by default, with a setting to turn it off. | Planned (phase 2) |
+| Examine | Shift-click prints vg13's examine text into chat (`*---------* This is <em>Name</em>!`, worn items, injuries); SS14's examine tooltip is gone. Anything in view can be examined at any distance, instantly; distance only matters where vg13's text checks it. SS14's extra detail panels (armor, contents, reagents, damage) are folded into the chat text. | Planned (phase 3) |
+
 ## Maps
 
 | Area | Decision | Status |
