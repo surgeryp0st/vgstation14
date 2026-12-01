@@ -89,8 +89,13 @@ public sealed class VgGlideSystem : EntitySystem
             {
                 var offset = VgTileMovementSystem.GlideOffset(glide, glide.ClientStart, now);
 
-                // The engine lerps the jump over a tick itself; draw from where it really is instead.
-                var real = xform.ActivelyLerping && xform.NextPosition is { } next ? next : xform.LocalPosition;
+                // The engine lerps positions over a tick itself; draw from where the thing really is instead. For what
+                // this client predicts that's the lerp's end (the step just predicted); for the rest the engine lerps
+                // from the current server state towards the next one it already has, so it's the lerp's start, or the
+                // next step would show a tick early, a tile ahead.
+                var real = xform.LocalPosition;
+                if (xform.ActivelyLerping && xform.NextPosition is { } next)
+                    real = xform.PredictedLerp ? next : xform.PrevPosition;
                 var local2 = real + offset - xform.LocalPosition;
                 if (local2.LengthSquared() > 0.000001f)
                     delta = _transform.GetWorldRotation(xform.ParentUid).RotateVec(local2);
