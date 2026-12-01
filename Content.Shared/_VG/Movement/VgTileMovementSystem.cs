@@ -162,6 +162,22 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     }
 
     /// <summary>
+    ///     Whether a tile mover stands on the tile of <paramref name="target"/>: as close as it can get, since it only
+    ///     ever stops on tile centres (NPC steering counts it as there).
+    /// </summary>
+    public bool OnSameTile(EntityUid uid, EntityCoordinates target)
+    {
+        var xform = Transform(uid);
+        if (!Handles(uid, xform) || xform.GridUid is not { } gridUid || !TryComp<MapGridComponent>(gridUid, out var grid))
+            return false;
+
+        if (_transform.GetGrid(target) != gridUid)
+            return false;
+
+        return _map.LocalToTile(gridUid, grid, xform.Coordinates) == _map.TileIndicesFor((gridUid, grid), target);
+    }
+
+    /// <summary>
     ///     vg13 client/Move(): handles a mob's movement input for the tick. Returns false to leave the mob to SS14's
     ///     movement.
     /// </summary>
