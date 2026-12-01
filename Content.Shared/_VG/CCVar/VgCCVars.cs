@@ -65,6 +65,12 @@ public sealed class VgCCVars
         CVarDef.Create("vg.chat_theme", "dark", CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
+    ///     goonchat's messageCombining: a line identical to the one before it stacks onto it with an x2, x3 badge.
+    /// </summary>
+    public static readonly CVarDef<bool> ChatCombine =
+        CVarDef.Create("vg.chat_combine", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
     ///     The chat text's size in pixels; goonchat's message area is 14px Verdana.
     /// </summary>
     public static readonly CVarDef<int> ChatFontSize =

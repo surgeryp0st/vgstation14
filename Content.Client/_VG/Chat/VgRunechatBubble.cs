@@ -16,7 +16,10 @@ namespace Content.Client._VG.Chat;
 ///     vg13's runechat (code/datums/chat_message.dm) in place of SS14's speech bubbles: the words float over the
 ///     speaker with no box, in a pastel colour made from the speaker's name, outlined in black; smaller for whispers,
 ///     for things that aren't mobs and for speakers 4 or more tiles away; the listener's own name in bold; fading in
-///     over 0.2 s and out over the last 0.7 s of 5 s. Emotes are in italics, a little darker.
+///     over 0.2 s and out over the last 0.7 s of 5 s. Emotes are in italics, a little darker. Speech into a radio
+///     starts with vg13's radio icon. A new message from the same speaker pushes the older ones up and shortens their
+///     time left, by 0.8 for each message and 0.7 for each line above them (vg13 CHAT_MESSAGE_EXP_DECAY and
+///     CHAT_MESSAGE_HEIGHT_DECAY).
 /// </summary>
 public sealed class VgRunechatBubble : SpeechBubble
 {
@@ -33,12 +36,52 @@ public sealed class VgRunechatBubble : SpeechBubble
     private const int NormalStrike = 5;
     private const int SmallStrike = 4;
 
+    private const float ExpDecay = 0.8f;
+    private const float HeightDecay = 0.7f;
+    // vg13 CHAT_MESSAGE_APPROX_LHEIGHT, map pixels.
+    private const float ApproxLineHeight = 11;
+
+    private static readonly SpriteSpecifier RadioIcon =
+        new SpriteSpecifier.Rsi(new ResPath("/Textures/_VG/chat_icons.rsi"), "radio");
+
+    // Live bubbles, for the decay; weak so dead ones go.
+    private static readonly List<WeakReference<VgRunechatBubble>> Live = new();
+
+    private readonly IGameTiming _vgTiming;
     private float _age;
+    private int _scale = 1;
+    private float _lines = 1;
+    private TimeSpan _endOfLife;
+    private bool _ending;
 
     public VgRunechatBubble(ChatMessage message, EntityUid senderEntity, SpeechType type)
         : base(message, senderEntity, type == SpeechType.Emote ? "emote" : type == SpeechType.Whisper ? "whisper" : "say")
     {
         Modulate = Color.White.WithAlpha(0f);
+        _vgTiming = IoCManager.Resolve<IGameTiming>();
+        var now = _vgTiming.RealTime;
+        _lines = Math.Max(1f, ContentSize.Y / (ApproxLineHeight * _scale));
+
+        // vg13 finish_image_generation(): speed up the older messages of this speaker, newest first.
+        Live.RemoveAll(w => !w.TryGetTarget(out var b) || b.Disposed || b._ending);
+        var idx = 1;
+        var combined = _lines;
+        for (var i = Live.Count - 1; i >= 0; i--)
+        {
+            if (!Live[i].TryGetTarget(out var older) || older.SenderEntity != senderEntity)
+                continue;
+
+            combined += older._lines;
+            var remaining = older._endOfLife - now;
+            if (remaining.TotalSeconds <= SpawnTime)
+                continue;
+
+            var factor = MathF.Pow(ExpDecay, idx++) * MathF.Pow(HeightDecay, combined);
+            older._endOfLife = now + remaining * factor;
+        }
+
+        _endOfLife = now + Lifespan - EndFade;
+        Live.Add(new WeakReference<VgRunechatBubble>(this));
     }
 
     protected override Control BuildBubble(ChatMessage message, string speechStyleClass, Color? fontColor = null)
@@ -66,12 +109,16 @@ public sealed class VgRunechatBubble : SpeechBubble
         else
             text = FormattedMessage.RemoveMarkupPermissive(text);
 
+        // Speech into a radio (SS14 whispers it to people nearby; vg13 says it out loud, with the radio icon).
+        var radio = message.WrappedMessage.Contains("spoken_into_radio");
+
         // Whispers, and speakers 4+ tiles away, are vg13's .small / .very_small.
-        var strike = speechStyleClass == "whisper" || DistanceToListener() is >= 4 ? SmallStrike : NormalStrike;
+        var strike = speechStyleClass == "whisper" && !radio || DistanceToListener() is >= 4 ? SmallStrike : NormalStrike;
 
         // The Small Fonts files are made so that at size N each font pixel is N UI units: N is the map's zoom, in
         // whole pixels so the text stays sharp.
         var scale = Math.Max(1, (int) MathF.Round(MapPixel()));
+        _scale = scale;
 
         var name = EntityManager.GetComponentOrNull<MetaDataComponent>(SenderEntity)?.EntityName ?? "";
         var color = NameColor(name, emote ? 0.85f : 1f);
@@ -105,12 +152,38 @@ public sealed class VgRunechatBubble : SpeechBubble
                 }),
         });
         label.SetMessage(formatted, tagsAllowed: null);
-        return label;
+
+        if (!radio)
+            return label;
+
+        // vg13: "\icon[radio]&nbsp;" before the text.
+        var icon = new TextureRect
+        {
+            Texture = EntityManager.System<Robust.Client.GameObjects.SpriteSystem>().Frame0(RadioIcon),
+            TextureScale = new Vector2(scale, scale),
+            VerticalAlignment = VAlignment.Top,
+            Margin = new Thickness(scale + 1, scale + 1, 0, 0),
+        };
+        label.Margin = new Thickness(scale, scale + 1, scale + 1, scale + 1);
+        return new BoxContainer
+        {
+            Orientation = BoxContainer.LayoutOrientation.Horizontal,
+            HorizontalAlignment = HAlignment.Center,
+            Children = { icon, label },
+        };
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
+
+        // vg13 end_of_life(), which newer messages may have brought forward.
+        if (!_ending && _vgTiming.RealTime >= _endOfLife)
+        {
+            _ending = true;
+            FadeNow();
+        }
+
         if (_age >= SpawnTime)
             return;
 

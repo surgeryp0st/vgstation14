@@ -23,6 +23,13 @@ public static class VgChatTheme
         SetSize(log, cfg);
         log.Margin = new Thickness(3); // goonchat: #messages {padding: 3px}
 
+        // goonchat's options menu and ping readout, on the input bar beside the channel filter.
+        if (box.ChatInput.FilterButton.Parent is { } bar)
+        {
+            bar.AddChild(new VgPingLabel());
+            bar.AddChild(new VgChatOptionsButton(box, log));
+        }
+
         Boxes.RemoveAll(b => !b.Box.TryGetTarget(out _));
         Boxes.Add((new WeakReference<ChatBox>(box), new WeakReference<OutputPanel>(log)));
 

@@ -6,6 +6,7 @@ vg-chat-say-wrap = <span class='game say'><span class='name'><BubbleHeader><Name
 vg-chat-say-bold-wrap = <span class='game say'><span class='name'><BubbleHeader><Name>{$entityName}</Name></BubbleHeader></span> {$verb}, <span class='message'><b>"<BubbleContent>{$message}</BubbleContent>"</b></span></span>
 
 vg-chat-whisper-wrap = <span class='game say'><span class='name'><BubbleHeader><Name>{$entityName}</Name></BubbleHeader></span> whispers, <span class='message whisper'>"<BubbleContent>{$message}</BubbleContent>"</span></span>
+vg-chat-whisper-radio-wrap = <span class='game say spoken_into_radio'><span class='name'><BubbleHeader><Name>{$entityName}</Name></BubbleHeader></span> whispers, <span class='message whisper'>"<BubbleContent>{$message}</BubbleContent>"</span></span>
 vg-chat-whisper-unknown-wrap = <span class='game say'><span class='name'><BubbleHeader>Someone</BubbleHeader></span> whispers, <span class='message whisper'>"<BubbleContent>{$message}</BubbleContent>"</span></span>
 
 vg-chat-emote-wrap = { PROPER($entity) ->
@@ -58,3 +59,12 @@ vg-chat-popup-warning = <span class='warning'>{$message}</span>
 vg-chat-motd = <div class="motd">{$text}</div>
 vg-job-greet = <b>You are the {$job}. Special circumstances may change this.</b>
 vg-arrival-announcement = {$name}, {$job}, has arrived on the station.
+
+# goonchat's options menu and ping readout.
+vg-chat-options = Chat options
+vg-chat-options-combine = Combine repeated lines
+vg-chat-options-clear = Clear chat
+vg-chat-options-save = Save log
+vg-chat-options-theme-dark = Dark theme
+vg-chat-options-theme-light = Light theme
+vg-chat-ping = {$ms}ms

@@ -48,7 +48,8 @@ public static class VgChatStacking
 
         // Same text and colour as the last line, which is still the last thing in the panel (a cleared or refilled
         // panel has a different count).
-        var repeat = state.Message == message && state.Color == color && state.EntryCount > 0 &&
+        var repeat = IoCManager.Resolve<IConfigurationManager>().GetCVar(Content.Shared._VG.CCVar.VgCCVars.ChatCombine) &&
+                     state.Message == message && state.Color == color && state.EntryCount > 0 &&
                      contents.EntryCount == state.EntryCount;
         state.Count = repeat ? state.Count + 1 : 1;
         state.Message = message;

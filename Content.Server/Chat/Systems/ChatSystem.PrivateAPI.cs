@@ -118,11 +118,12 @@ public sealed partial class ChatSystem
         }
         name = FormattedMessage.EscapeText(name);
 
-        // VG: vg13's whisper lines.
-        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-whisper-wrap",
+        // VG: vg13's whisper lines; speech into a radio is marked spoken_into_radio, which runechat shows with a radio icon.
+        var vgWhisperKey = channel != null ? "vg-chat-whisper-radio-wrap" : "vg-chat-whisper-wrap";
+        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap(vgWhisperKey,
             ("entityName", name), ("message", FormattedMessage.EscapeText(message)));
 
-        var wrappedobfuscatedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-whisper-wrap",
+        var wrappedobfuscatedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap(vgWhisperKey,
             ("entityName", nameIdentity), ("message", FormattedMessage.EscapeText(obfuscatedMessage)));
 
         var wrappedUnknownMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-whisper-unknown-wrap",

@@ -131,7 +131,7 @@ namespace Content.Client.Chat.UI
         {
             if (_deathTime > _timing.RealTime)
             {
-                _deathTime = _timing.RealTime + FadeTime;
+                _deathTime = _timing.RealTime + (this is Content.Client._VG.Chat.VgRunechatBubble ? Content.Client._VG.Chat.VgRunechatBubble.EndFade : FadeTime); // VG
             }
         }
 
