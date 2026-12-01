@@ -9,10 +9,10 @@ namespace Content.Shared._VG.Popups;
 ///     vg13's visible_message() and to_chat() for predicted code. The player whose client predicts the event sees its
 ///     message right away; the server shows everyone else theirs and leaves that player out.
 /// </summary>
-public sealed class VgPopupSystem : EntitySystem
+public sealed partial class VgPopupSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     /// <summary>
     ///     vg13 visible_message(): <paramref name="self"/> for <paramref name="uid"/>, <paramref name="others"/> for

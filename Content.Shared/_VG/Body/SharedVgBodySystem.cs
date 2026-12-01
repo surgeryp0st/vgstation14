@@ -38,20 +38,20 @@ namespace Content.Shared._VG.Body;
 /// </remarks>
 public abstract partial class SharedVgBodySystem : EntitySystem
 {
-    [Dependency] protected readonly IPrototypeManager Prototypes = default!;
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] protected readonly INetManager Net = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedHideableHumanoidLayersSystem _humanoid = default!;
-    [Dependency] private readonly Content.Shared._VG.Species.VgSpeciesSystem _species = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly VgPopupSystem _vgPopup = default!;
-    [Dependency] private readonly VgStatusSystem _status = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
+    [Dependency] protected IPrototypeManager Prototypes = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] protected INetManager Net = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedHideableHumanoidLayersSystem _humanoid = default!;
+    [Dependency] private Content.Shared._VG.Species.VgSpeciesSystem _species = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private VgPopupSystem _vgPopup = default!;
+    [Dependency] private VgStatusSystem _status = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
 
     private bool _bonesCanBreak;
     private bool _limbsCanBreak;

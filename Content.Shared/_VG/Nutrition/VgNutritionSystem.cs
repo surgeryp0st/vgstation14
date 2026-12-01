@@ -11,11 +11,11 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._VG.Nutrition;
 
-public sealed class VgNutritionSystem : EntitySystem
+public sealed partial class VgNutritionSystem : EntitySystem
 {
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly VgPopupSystem _popup = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private VgPopupSystem _popup = default!;
 
     // SS14's hunger alerts, which show the same states as vg13's food alert (hungry, starving).
     private static readonly ProtoId<AlertPrototype> HungryAlert = "Peckish";

@@ -64,7 +64,7 @@ public sealed partial class VgBodyComponent : Component
 /// <summary>
 ///     Limb layout for a species, vg13's species/create_organs().
 /// </summary>
-[Prototype("vgBody")]
+[Prototype]
 public sealed partial class VgBodyPrototype : IPrototype
 {
     [IdDataField]

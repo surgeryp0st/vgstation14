@@ -9,9 +9,9 @@ namespace Content.Server._VG.Radiation;
 /// <summary>
 ///     vg13 arithrazine holds off radiation's long-term symptoms. Server-side, as the bloodstream is.
 /// </summary>
-public sealed class VgRadiationTreatmentSystem : EntitySystem
+public sealed partial class VgRadiationTreatmentSystem : EntitySystem
 {
-    [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
 
     private const string Arithrazine = "Arithrazine";
 

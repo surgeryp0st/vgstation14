@@ -31,23 +31,22 @@ namespace Content.Server._VG.Status;
 ///     does whatever really happens (a fake death's sleep, a fake flash's stun, a fake attacker's imagined pain); the
 ///     player's client draws the rest from a <see cref="VgHallucinationEvent"/>.
 /// </summary>
-public sealed class VgHallucinationSystem : EntitySystem
+public sealed partial class VgHallucinationSystem : EntitySystem
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly IComponentFactory _factory = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private readonly VgPopupSystem _popup = default!;
-    [Dependency] private readonly VgStatusSystem _status = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private ExamineSystemShared _examine = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private IComponentFactory _factory = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private VgPopupSystem _popup = default!;
+    [Dependency] private VgStatusSystem _status = default!;
 
     private const string Audio = "/Audio/_VG/Hallucination/";
 

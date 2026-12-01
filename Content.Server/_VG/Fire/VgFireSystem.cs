@@ -25,24 +25,23 @@ namespace Content.Server._VG.Fire;
 ///     on it (plasma and volatile fuel), everything flammable on it (<see cref="VgBurnableComponent"/>) and the people
 ///     standing in it, makes the air hotter, and spreads. Replaces SS14's hotspots.
 /// </summary>
-public sealed class VgFireSystem : EntitySystem
+public sealed partial class VgFireSystem : EntitySystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly FlammableSystem _flammable = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedPointLightSystem _light = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly VgBurnableSystem _burnable = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDefs = default!;
-    [Dependency] private readonly Content.Shared._VG.Status.VgStatusSystem _status = default!;
-    [Dependency] private readonly VgFireSmokeSystem _smoke = default!;
+    [Dependency] private AtmosphereSystem _atmos = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private FlammableSystem _flammable = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedPointLightSystem _light = default!;
+    [Dependency] private VgBurnableSystem _burnable = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private ITileDefinitionManager _tileDefs = default!;
+    [Dependency] private Content.Shared._VG.Status.VgStatusSystem _status = default!;
+    [Dependency] private VgFireSmokeSystem _smoke = default!;
 
     private const string FirePrototype = "VgFire";
     private const string FloorFuelPrototype = "VgFloorFuel";

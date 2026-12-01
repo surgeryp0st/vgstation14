@@ -7,7 +7,7 @@ namespace Content.Shared._VG.Power;
 ///     Kept apart from the entity prototypes so upstream SS14 machines aren't edited. Machines vg13 gives no idle use
 ///     are left alone, since a zero load would make SS14 treat them as powered with no supply.
 /// </summary>
-[Prototype("vgPowerUse")]
+[Prototype]
 public sealed partial class VgPowerUsePrototype : IPrototype
 {
     [IdDataField]

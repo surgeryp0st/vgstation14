@@ -20,11 +20,11 @@ namespace Content.Server._VG.Power;
 ///     battery decides when channels cut themselves (below 30% with no charging in sight equipment goes, below 15%
 ///     lighting too, and with an empty battery everything).
 /// </summary>
-public sealed class VgApcChannelSystem : EntitySystem
+public sealed partial class VgApcChannelSystem : EntitySystem
 {
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private AccessReaderSystem _accessReader = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private PopupSystem _popup = default!;
 
     private static readonly TimeSpan Tick = TimeSpan.FromSeconds(1);
     private TimeSpan _next;

@@ -34,22 +34,21 @@ namespace Content.Shared._VG.Status;
 ///     Stuns map onto SS14's (predicted) status effects. Everything runs in shared code; the Life() tick parts are
 ///     predicted by the mob's own client.
 /// </summary>
-public sealed class VgStatusSystem : EntitySystem
+public sealed partial class VgStatusSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly Robust.Shared.Network.INetManager _net = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedJitteringSystem _jitter = default!;
-    [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private readonly StatusEffectsSystem _oldStatus = default!; // jitter is still on SS14's old status effects
-    [Dependency] private readonly VgPopupSystem _popup = default!;
-    [Dependency] private readonly VgSpeciesSystem _species = default!;
-    [Dependency] private readonly BlurryVisionSystem _blurry = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly Content.Shared.Standing.StandingStateSystem _standing = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private SharedJitteringSystem _jitter = default!;
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private StatusEffectsSystem _oldStatus = default!; // jitter is still on SS14's old status effects
+    [Dependency] private VgPopupSystem _popup = default!;
+    [Dependency] private VgSpeciesSystem _species = default!;
+    [Dependency] private BlurryVisionSystem _blurry = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private Content.Shared.Standing.StandingStateSystem _standing = default!;
 
     /// <summary>
     ///     vg13 counts stuns in Life() ticks, which come every 2 seconds.

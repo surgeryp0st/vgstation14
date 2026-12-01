@@ -38,26 +38,26 @@ namespace Content.Shared._VG.Combat;
 ///     vg13 intents and zone selection. Everything is predicted: intent and zone changes come from shared key binds or
 ///     predictive events, and the click handling runs inside SS14's (predicted) interaction code.
 /// </summary>
-public sealed class VgCombatSystem : EntitySystem
+public sealed partial class VgCombatSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly VgSpeciesSystem _species = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedBuckleSystem _buckle = default!;
-    [Dependency] private readonly SharedCombatModeSystem _combatMode = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly VgStatusSystem _status = default!;
-    [Dependency] private readonly VgGrabSystem _grab = default!;
-    [Dependency] private readonly SharedVgBodySystem _body = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private VgSpeciesSystem _species = default!;
+    [Dependency] private ActionBlockerSystem _blocker = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private PullingSystem _pulling = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedBuckleSystem _buckle = default!;
+    [Dependency] private SharedCombatModeSystem _combatMode = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private SharedMeleeWeaponSystem _melee = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private VgStatusSystem _status = default!;
+    [Dependency] private VgGrabSystem _grab = default!;
+    [Dependency] private SharedVgBodySystem _body = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
 
     private static readonly SoundSpecifier MissSound = new SoundPathSpecifier("/Audio/Weapons/punchmiss.ogg");
     private static readonly SoundSpecifier ThudSound = new SoundPathSpecifier("/Audio/Effects/thudswoosh.ogg");

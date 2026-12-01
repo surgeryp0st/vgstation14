@@ -15,15 +15,15 @@ namespace Content.Server._VG.Status;
 ///     vg13 vomit(): a warning, 15 seconds later a second warning, 10 seconds after that you are stunned and throw up
 ///     (costing 40 nutrition and healing 3 toxin damage), and you can't be made to vomit again for 35 seconds after.
 /// </summary>
-public sealed class VgVomitSystem : EntitySystem
+public sealed partial class VgVomitSystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly VgNutritionSystem _nutrition = default!;
-    [Dependency] private readonly VgPopupSystem _popup = default!;
-    [Dependency] private readonly VgStatusSystem _status = default!;
-    [Dependency] private readonly VomitSystem _vomit = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private VgNutritionSystem _nutrition = default!;
+    [Dependency] private VgPopupSystem _popup = default!;
+    [Dependency] private VgStatusSystem _status = default!;
+    [Dependency] private VomitSystem _vomit = default!;
 
     private static readonly TimeSpan SecondWarning = TimeSpan.FromSeconds(15);
     private static readonly TimeSpan Throw = TimeSpan.FromSeconds(10);

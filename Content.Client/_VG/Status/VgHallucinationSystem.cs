@@ -21,17 +21,17 @@ namespace Content.Client._VG.Status;
 ///     Draws a hallucinating player's hallucinations (vg13 handle_hallucinations()), as the server describes them in
 ///     <see cref="VgHallucinationEvent"/>s. Everything here is seen and heard by this player only.
 /// </summary>
-public sealed class VgHallucinationSystem : EntitySystem
+public sealed partial class VgHallucinationSystem : EntitySystem
 {
-    [Dependency] private readonly ClientAlertsSystem _alerts = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IUserInterfaceManager _ui = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private ClientAlertsSystem _alerts = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private const string Image = "VgHallucinationImage";
 

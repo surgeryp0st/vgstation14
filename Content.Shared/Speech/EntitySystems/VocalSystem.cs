@@ -25,7 +25,8 @@ public sealed partial class VocalSystem : EntitySystem
     private void OnMapInit(Entity<VocalComponent> ent, ref MapInitEvent args)
     {
         // try to add scream action when vocal comp added
-        _actions.AddAction(ent.Owner, ref ent.Comp.EmoteActionEntity, ent.Comp.EmoteAction);
+        if (!HasComp<Content.Shared._VG.Body.VgBodyComponent>(ent)) // VG: vg13 has no scream button
+            _actions.AddAction(ent.Owner, ref ent.Comp.EmoteActionEntity, ent.Comp.EmoteAction);
         Dirty(ent);
     }
 

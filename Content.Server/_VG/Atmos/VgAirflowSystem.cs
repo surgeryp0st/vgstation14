@@ -60,22 +60,22 @@ public sealed partial class VgAirflowComponent : Component
 ///     thresholds; people slamming into things get hurt. Called from a // VG hook in
 ///     AtmosphereSystem.ExperiencePressureDifference, with the tile's pressure difference as vg13's differential.
 /// </summary>
-public sealed class VgAirflowSystem : EntitySystem
+public sealed partial class VgAirflowSystem : EntitySystem
 {
-    [Dependency] private readonly Content.Server.Atmos.EntitySystems.AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ItemToggleSystem _toggle = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedBuckleSystem _buckle = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly VgPopupSystem _popup = default!;
-    [Dependency] private readonly VgSlipSystem _slip = default!;
-    [Dependency] private readonly VgStatusSystem _status = default!;
+    [Dependency] private Content.Server.Atmos.EntitySystems.AtmosphereSystem _atmos = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ItemToggleSystem _toggle = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedBuckleSystem _buckle = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private VgPopupSystem _popup = default!;
+    [Dependency] private VgSlipSystem _slip = default!;
+    [Dependency] private VgStatusSystem _status = default!;
 
     // vg13 ZAS.txt, kPa.
     public const float LightestPressure = 20;

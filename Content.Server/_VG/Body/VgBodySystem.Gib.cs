@@ -15,10 +15,10 @@ namespace Content.Server._VG.Body;
 
 public sealed partial class VgBodySystem
 {
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private TurfSystem _turf = default!;
 
     /// <summary>
     ///     The <see cref="RandomSpriteComponent"/> layer of a gib that takes the blood colour; the flesh layer keeps its own.

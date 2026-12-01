@@ -23,20 +23,20 @@ using Content.Shared.Damage.Systems;
 
 namespace Content.Shared._VG.Radiation;
 
-public sealed class VgRadiationSystem : EntitySystem
+public sealed partial class VgRadiationSystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedVgBodySystem _body = default!;
-    [Dependency] private readonly VgArmorSystem _armor = default!;
-    [Dependency] private readonly VgNutritionSystem _nutrition = default!;
-    [Dependency] private readonly VgPopupSystem _popup = default!;
-    [Dependency] private readonly VgSpeciesSystem _species = default!;
-    [Dependency] private readonly VgStatusSystem _status = default!;
-    [Dependency] private readonly BlindableSystem _blindable = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedVgBodySystem _body = default!;
+    [Dependency] private VgArmorSystem _armor = default!;
+    [Dependency] private VgNutritionSystem _nutrition = default!;
+    [Dependency] private VgPopupSystem _popup = default!;
+    [Dependency] private VgSpeciesSystem _species = default!;
+    [Dependency] private VgStatusSystem _status = default!;
+    [Dependency] private BlindableSystem _blindable = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
 
     // vg13 RADDOSELIGHT .. RADDOSECRITICAL.
     private const int DoseLight = 100;

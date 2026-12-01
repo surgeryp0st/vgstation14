@@ -105,7 +105,7 @@ public enum VgSurgeryUse : sbyte
     Yes = 1,
 }
 
-[Prototype("vgSurgeryStep")]
+[Prototype]
 public sealed partial class VgSurgeryStepPrototype : IPrototype
 {
     [IdDataField]

@@ -8,7 +8,7 @@ namespace Content.Shared._VG.Species;
 ///     carries instead of, or on top of, the job's own gear. The first <see cref="Default"/> gear of the species is used by
 ///     jobs that no other gear of that species names.
 /// </summary>
-[Prototype("vgSpeciesGear")]
+[Prototype]
 public sealed partial class VgSpeciesGearPrototype : IPrototype
 {
     [IdDataField]

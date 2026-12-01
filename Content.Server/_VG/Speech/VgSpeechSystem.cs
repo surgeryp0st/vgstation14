@@ -8,9 +8,9 @@ namespace Content.Server._VG.Speech;
 /// <summary>
 ///     vg13 treat_speech(): slurring mangles what you say with slur().
 /// </summary>
-public sealed class VgSpeechSystem : EntitySystem
+public sealed partial class VgSpeechSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     public override void Initialize()
     {

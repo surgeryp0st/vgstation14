@@ -3,10 +3,10 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._VG.Fire;
 
-public sealed class VgBurnableSystem : EntitySystem
+public sealed partial class VgBurnableSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
 
     /// <summary>
     ///     vg13 MIN_BURN_TIME: things can't burn up in an instant.

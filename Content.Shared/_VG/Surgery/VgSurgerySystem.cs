@@ -25,23 +25,23 @@ namespace Content.Shared._VG.Surgery;
 ///     reliably, a roller bed or table) tries every surgery step that tool can do, most important first, and starts the
 ///     first one that applies to the aimed limb. Predicted: the surgeon's client runs the step and its rolls.
 /// </summary>
-public sealed class VgSurgerySystem : EntitySystem
+public sealed partial class VgSurgerySystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly Robust.Shared.Network.INetManager _net = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedVgBodySystem _body = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
-    [Dependency] private readonly VgCombatSystem _combat = default!;
-    [Dependency] private readonly VgPopupSystem _popup = default!;
-    [Dependency] private readonly VgSpeciesSystem _species = default!;
-    [Dependency] private readonly VgStatusSystem _status = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly Content.Shared.Hands.EntitySystems.SharedHandsSystem _hands = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private Robust.Shared.Network.INetManager _net = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedVgBodySystem _body = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
+    [Dependency] private VgCombatSystem _combat = default!;
+    [Dependency] private VgPopupSystem _popup = default!;
+    [Dependency] private VgSpeciesSystem _species = default!;
+    [Dependency] private VgStatusSystem _status = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private Content.Shared.Hands.EntitySystems.SharedHandsSystem _hands = default!;
 
     private const int SaltStart = 0x5017;
     private const int SaltEnd = 0x5018;

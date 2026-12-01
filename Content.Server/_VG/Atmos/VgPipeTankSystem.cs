@@ -12,9 +12,9 @@ namespace Content.Server._VG.Atmos;
 ///     Fills vg13 pressure tanks with their starting gas. The pipe network a node belongs to only exists after the node
 ///     groups have formed, so the fill waits for that and then merges the gas in.
 /// </summary>
-public sealed class VgPipeTankSystem : EntitySystem
+public sealed partial class VgPipeTankSystem : EntitySystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
+    [Dependency] private AtmosphereSystem _atmosphere = default!;
 
     public override void Update(float frameTime)
     {

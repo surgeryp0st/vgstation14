@@ -6,9 +6,9 @@ namespace Content.Shared._VG.Clothing;
 ///     Finds an item's vg13 clothing properties (<see cref="VgClothingPrototype"/>), from its own entity prototype or
 ///     the nearest parent that has some.
 /// </summary>
-public sealed class VgClothingSystem : EntitySystem
+public sealed partial class VgClothingSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
 
     private readonly Dictionary<string, VgClothingPrototype?> _cache = new();
 

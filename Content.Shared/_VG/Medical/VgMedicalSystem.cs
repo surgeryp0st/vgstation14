@@ -22,17 +22,17 @@ namespace Content.Shared._VG.Medical;
 ///     vg13 medical stacks: bandaging, salving and splinting the limb the user aims at. Predicted: it runs from the
 ///     shared interaction code, and the advanced kits' healing roll is seeded per tick.
 /// </summary>
-public sealed class VgMedicalSystem : EntitySystem
+public sealed partial class VgMedicalSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedStackSystem _stack = default!;
-    [Dependency] private readonly SharedVgBodySystem _body = default!;
-    [Dependency] private readonly VgCombatSystem _combat = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedStackSystem _stack = default!;
+    [Dependency] private SharedVgBodySystem _body = default!;
+    [Dependency] private VgCombatSystem _combat = default!;
 
     private static readonly ProtoId<DamageGroupPrototype> BruteGroup = "Brute";
     private static readonly ProtoId<DamageGroupPrototype> BurnGroup = "Burn";

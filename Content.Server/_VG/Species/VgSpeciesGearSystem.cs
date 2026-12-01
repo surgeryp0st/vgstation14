@@ -13,12 +13,12 @@ namespace Content.Server._VG.Species;
 ///     Equips a species' own outfit for the job it spawned into (<see cref="VgSpeciesGearPrototype"/>), then switches
 ///     internals on if a tank came with it, as vg13's species <c>final_equip</c> does for plasmamen.
 /// </summary>
-public sealed class VgSpeciesGearSystem : EntitySystem
+public sealed partial class VgSpeciesGearSystem : EntitySystem
 {
-    [Dependency] private readonly InternalsSystem _internals = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly Content.Shared.Station.Systems.StationSpawningSystem _spawning = default!;
+    [Dependency] private InternalsSystem _internals = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private Content.Shared.Station.Systems.StationSpawningSystem _spawning = default!;
 
     public override void Initialize()
     {

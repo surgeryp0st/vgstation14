@@ -10,10 +10,10 @@ namespace Content.Client._VG.Species;
 ///     view, which here means raising the local player's map ambient light by the eyes' alpha on top of what the server
 ///     sets. Client-side, for the player's own eyes only.
 /// </summary>
-public sealed class VgDarkVisionSystem : EntitySystem
+public sealed partial class VgDarkVisionSystem : EntitySystem
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly VgSpeciesSystem _species = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private VgSpeciesSystem _species = default!;
 
     private EntityUid? _map;
     private Color _base;

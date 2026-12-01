@@ -9,10 +9,10 @@ namespace Content.Server._VG.Radiation;
 ///     vg13 radon_effects(): standing in air with radon in it irradiates you, 1.5 per mole of radon in a standard
 ///     tile's worth of air, every Life() tick.
 /// </summary>
-public sealed class VgRadonSystem : EntitySystem
+public sealed partial class VgRadonSystem : EntitySystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private AtmosphereSystem _atmosphere = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
 
     private const float RadsPerMole = 1.5f;
 

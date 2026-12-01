@@ -7,9 +7,9 @@ namespace Content.Server._VG.Fire;
 ///     Makes SS14's entities burn as vg13's would (<see cref="VgFlammablePrototype"/>): gives them a
 ///     <see cref="VgBurnableComponent"/> as they are created.
 /// </summary>
-public sealed class VgFlammableSystem : EntitySystem
+public sealed partial class VgFlammableSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
 
     private readonly Dictionary<string, VgFlammablePrototype?> _cache = new();
 

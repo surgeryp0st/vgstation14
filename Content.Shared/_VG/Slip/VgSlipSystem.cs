@@ -28,22 +28,21 @@ namespace Content.Shared._VG.Slip;
 ///     vg13 slipping (carbon ApplySlip(), CheckSlip() and Slip()) for vg mobs, called from a // VG hook at the top of
 ///     SS14's SlipperySystem.TrySlip. Predicted, as SS14's slipping is.
 /// </summary>
-public sealed class VgSlipSystem : EntitySystem
+public sealed partial class VgSlipSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedBuckleSystem _buckle = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly VgPopupSystem _popup = default!;
-    [Dependency] private readonly VgStatusSystem _status = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedBuckleSystem _buckle = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private PullingSystem _pulling = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private VgPopupSystem _popup = default!;
+    [Dependency] private VgStatusSystem _status = default!;
 
     private const string Lube = "SpaceLube";
     private const int SaltSlip = 50;

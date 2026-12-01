@@ -7,7 +7,7 @@ namespace Content.Shared._VG.Species;
 ///     The numbers of a vg13 <c>/datum/species</c> (code/modules/mob/living/carbon/species.dm). Attached to a mob by
 ///     <see cref="VgSpeciesComponent"/>. Fields vg13 doesn't wire up (brute_mod, burn_resist, ...) are left out.
 /// </summary>
-[Prototype("vgSpecies")]
+[Prototype]
 public sealed partial class VgSpeciesPrototype : IPrototype
 {
     [IdDataField]

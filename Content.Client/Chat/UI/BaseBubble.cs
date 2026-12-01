@@ -67,6 +67,7 @@ public abstract partial class BaseBubble : Control
 
         var offset = (-EyeManager.CurrentEye.Rotation).ToWorldVec() * -(EntityVerticalOffset + baseOffset);
         var worldPos = TransformSystem.GetWorldPosition(xform) + offset;
+        worldPos += EntityManager.System<Content.Client._VG.Movement.VgGlideSystem>().DrawOffset(SenderEntity); // VG: follow the tile glide
 
         var lowerCenter = EyeManager.WorldToScreen(worldPos) / UIScale;
         var screenPos = lowerCenter - new Vector2(ContentSize.X / 2, ContentSize.Y + VerticalOffsetAchieved);

@@ -20,6 +20,7 @@ public sealed partial class StatusIconOverlay : Overlay
 
     private readonly SpriteSystem _sprite;
     private readonly TransformSystem _transform;
+    private readonly Content.Client._VG.Movement.VgGlideSystem _glide; // VG
     private readonly StatusIconSystem _statusIcon;
     private readonly ShaderInstance _unshadedShader;
 
@@ -31,6 +32,7 @@ public sealed partial class StatusIconOverlay : Overlay
 
         _sprite = _entity.System<SpriteSystem>();
         _transform = _entity.System<TransformSystem>();
+        _glide = _entity.System<Content.Client._VG.Movement.VgGlideSystem>(); // VG
         _statusIcon = _entity.System<StatusIconSystem>();
         _unshadedShader = _prototype.Index(UnshadedShader).Instance();
     }
@@ -54,6 +56,7 @@ public sealed partial class StatusIconOverlay : Overlay
             var bounds = comp.Bounds ?? _sprite.GetLocalBounds((uid, sprite));
 
             var worldPos = _transform.GetWorldPosition(xform, xformQuery);
+            worldPos += _glide.DrawOffset(uid); // VG: follow the tile glide
 
             if (!bounds.Translated(worldPos).Intersects(args.WorldAABB))
                 continue;

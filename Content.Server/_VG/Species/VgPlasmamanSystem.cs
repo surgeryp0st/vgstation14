@@ -17,20 +17,20 @@ namespace Content.Server._VG.Species;
 ///     vg13 plasmaman handle_environment: with 1% or more oxygen around it and no containment suit and helmet, the body
 ///     ignites. Fully contained, the suit puts out any fire and holds body temperature.
 /// </summary>
-public sealed class VgPlasmamanSystem : EntitySystem
+public sealed partial class VgPlasmamanSystem : EntitySystem
 {
     /// <summary>
     ///     vg13 OXYCONCEN_PLASMEN_IGNITION.
     /// </summary>
     public const float IgnitionConcentration = 0.01f;
 
-    [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
-    [Dependency] private readonly FlammableSystem _flammable = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly VgNoMouthSystem _noMouth = default!;
-    [Dependency] private readonly VgPopupSystem _popup = default!;
-    [Dependency] private readonly VgSpeciesSystem _species = default!;
+    [Dependency] private AtmosphereSystem _atmosphere = default!;
+    [Dependency] private FlammableSystem _flammable = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private VgNoMouthSystem _noMouth = default!;
+    [Dependency] private VgPopupSystem _popup = default!;
+    [Dependency] private VgSpeciesSystem _species = default!;
 
     public override void Initialize()
     {

@@ -41,26 +41,27 @@ namespace Content.Server._VG.Temperature;
 ///     vg13 body temperature on the Life() tick: calories burnt and sweat, heat exchanged with the air through clothing,
 ///     burns past the species' limits, the temperature alert, and hypothermia. See <see cref="VgBodyTemperatureComponent"/>.
 /// </summary>
-public sealed class VgBodyTemperatureSystem : EntitySystem
+public sealed partial class VgBodyTemperatureSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
-    [Dependency] private readonly SharedVgBodySystem _body = default!;
-    [Dependency] private readonly TemperatureSystem _temperature = default!;
-    [Dependency] private readonly VgClothingSystem _clothing = default!;
-    [Dependency] private readonly VgNutritionSystem _nutrition = default!;
-    [Dependency] private readonly VgPopupSystem _popup = default!;
-    [Dependency] private readonly VgSpeciesSystem _species = default!;
-    [Dependency] private readonly VgStatusSystem _status = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private AtmosphereSystem _atmos = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private SharedVgBodySystem _body = default!;
+    [Dependency] private TemperatureSystem _temperature = default!;
+    [Dependency] private VgClothingSystem _clothing = default!;
+    [Dependency] private VgNutritionSystem _nutrition = default!;
+    [Dependency] private VgPopupSystem _popup = default!;
+    [Dependency] private VgSpeciesSystem _species = default!;
+    [Dependency] private VgStatusSystem _status = default!;
 
     private static readonly ProtoId<DamageTypePrototype> Burn = "Burn";
+    private static readonly ProtoId<DamageTypePrototype> Oxygen = "Oxygen";
     private static readonly ProtoId<AlertPrototype> ColdAlert = "Cold";
     private static readonly ProtoId<AlertPrototype> HotAlert = "Hot";
     private static readonly ProtoId<AlertCategoryPrototype> TemperatureAlerts = "Temperature";
@@ -359,7 +360,7 @@ public sealed class VgBodyTemperatureSystem : EntitySystem
                 // Out cold; past 24 C there is no breath either (VgBreathingSystem).
                 _status.Paralyse(uid, 1.5f);
                 if (_random.Prob(0.25f))
-                    _damageable.TryChangeDamage(uid, new DamageSpecifier(_proto.Index<DamageTypePrototype>("Oxygen"), 5), true, interruptsDoAfters: false);
+                    _damageable.TryChangeDamage(uid, new DamageSpecifier(_proto.Index(Oxygen), 5), true, interruptsDoAfters: false);
                 break;
         }
 

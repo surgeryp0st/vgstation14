@@ -16,11 +16,11 @@ namespace Content.Server._VG.Body;
 /// </summary>
 public sealed partial class VgBodySystem : SharedVgBodySystem
 {
-    [Dependency] private readonly BloodstreamSystem _bloodstream = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly IRobustRandom Random = default!;
-    [Dependency] private readonly VgPopupSystem _vgPopup = default!;
-    [Dependency] private readonly VgStatusSystem _status = default!;
+    [Dependency] private BloodstreamSystem _bloodstream = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private IRobustRandom Random = default!;
+    [Dependency] private VgPopupSystem _vgPopup = default!;
+    [Dependency] private VgStatusSystem _status = default!;
 
     /// <summary>
     ///     vg13 BLOOD_VOLUME_MAX, used to scale vg13 blood amounts onto the SS14 bloodstream until blood is ported.

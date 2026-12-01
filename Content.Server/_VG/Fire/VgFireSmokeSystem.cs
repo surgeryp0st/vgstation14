@@ -12,12 +12,12 @@ namespace Content.Server._VG.Fire;
 /// <summary>
 ///     vg13 genSmoke(): burning things now and then give off bad smoke, on SS14's smoke.
 /// </summary>
-public sealed class VgFireSmokeSystem : EntitySystem
+public sealed partial class VgFireSmokeSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SmokeSystem _smoke = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SmokeSystem _smoke = default!;
 
     public override void Initialize()
     {

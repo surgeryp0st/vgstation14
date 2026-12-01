@@ -41,14 +41,14 @@ public enum VgDebugAction : byte
 ///     Admin tools for testing the vg13 port: right-click a mob for the "VG Debug" verbs, or use <c>vgdebug</c>.
 ///     Limb actions hit the zone the admin has selected, or the one given to the command.
 /// </summary>
-public sealed class VgDebugSystem : EntitySystem
+public sealed partial class VgDebugSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminManager _admin = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly SharedVgBodySystem _body = default!;
-    [Dependency] private readonly VgStatusSystem _status = default!;
-    [Dependency] private readonly VgLifeSystem _life = default!;
-    [Dependency] private readonly FlammableSystem _flammable = default!;
+    [Dependency] private IAdminManager _admin = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private SharedVgBodySystem _body = default!;
+    [Dependency] private VgStatusSystem _status = default!;
+    [Dependency] private VgLifeSystem _life = default!;
+    [Dependency] private FlammableSystem _flammable = default!;
 
     public static readonly VerbCategory Category = new("verb-categories-vg-debug", null);
 

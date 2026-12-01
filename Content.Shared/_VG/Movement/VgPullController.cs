@@ -13,12 +13,12 @@ namespace Content.Shared._VG.Movement;
 ///     at any speed and following your path round corners, instead of SS14's rope joint. Pulled further than vg13's
 ///     adjacency allows (stuck on something), the pull breaks.
 /// </summary>
-public sealed class VgPullController : VirtualController
+public sealed partial class VgPullController : VirtualController
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private VgTileMovementSystem _tileMovement = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private PullingSystem _pulling = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     /// <summary>
     ///     How far behind the puller the pulled thing rides: one tile.

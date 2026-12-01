@@ -16,14 +16,13 @@ namespace Content.Server._VG.Fire;
 /// <summary>
 ///     vg13 plasma walls: PlasmaBurn() when hit with something hot or shot with a beam.
 /// </summary>
-public sealed class VgPlasmaBurnSystem : EntitySystem
+public sealed partial class VgPlasmaBurnSystem : EntitySystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private AtmosphereSystem _atmos = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedMapSystem _map = default!;
 
     // vg13 is_hot() temperatures (__DEFINES/reagents.dm).
     public const float WelderTemperature = 3480; // TEMPERATURE_WELDER

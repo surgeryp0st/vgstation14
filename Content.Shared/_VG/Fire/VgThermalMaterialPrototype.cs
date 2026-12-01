@@ -6,7 +6,7 @@ namespace Content.Shared._VG.Fire;
 ///     vg13 <c>/datum/thermal_material</c> (code/modules/ZAS/Fire.dm and __DEFINES/setup.dm): what a burnable thing is
 ///     made of, which says when it catches fire and what it gives off while burning.
 /// </summary>
-[Prototype("vgThermalMaterial")]
+[Prototype]
 public sealed partial class VgThermalMaterialPrototype : IPrototype
 {
     [IdDataField]

@@ -9,9 +9,9 @@ namespace Content.Server._VG.Power;
 ///     draw is modelled: vg13's active use and per-use costs (a vend, a door opening) aren't, except where an SS14 system
 ///     already changes the load itself.
 /// </summary>
-public sealed class VgPowerUseSystem : EntitySystem
+public sealed partial class VgPowerUseSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
 
     public override void Initialize()
     {

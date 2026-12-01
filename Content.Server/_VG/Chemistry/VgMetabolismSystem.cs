@@ -29,18 +29,18 @@ namespace Content.Server._VG.Chemistry;
 ///     vg13 <c>reagents.metabolize()</c> on the bloodstream's chemical solution, once per Life() tick. Server-side,
 ///     since the bloodstream is.
 /// </summary>
-public sealed class VgMetabolismSystem : EntitySystem
+public sealed partial class VgMetabolismSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
-    [Dependency] private readonly VgNutritionSystem _nutrition = default!;
-    [Dependency] private readonly VgSpeciesSystem _species = default!;
-    [Dependency] private readonly TemperatureSystem _temperature = default!;
-    [Dependency] private readonly VgStatusSystem _status = default!;
-    [Dependency] private readonly SharedVgBodySystem _body = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private VgNutritionSystem _nutrition = default!;
+    [Dependency] private VgSpeciesSystem _species = default!;
+    [Dependency] private TemperatureSystem _temperature = default!;
+    [Dependency] private VgStatusSystem _status = default!;
+    [Dependency] private SharedVgBodySystem _body = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
 
     private readonly List<string> _present = new();
 

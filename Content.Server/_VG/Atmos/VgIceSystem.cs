@@ -11,12 +11,12 @@ namespace Content.Server._VG.Atmos;
 ///     vg13 zone check_for_events() and ice process(): cryotheum in freezing air ices the floor over, and ice melts once
 ///     it's warmer than 0 C.
 /// </summary>
-public sealed class VgIceSystem : EntitySystem
+public sealed partial class VgIceSystem : EntitySystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
+    [Dependency] private AtmosphereSystem _atmos = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedMapSystem _map = default!;
 
     private const string IcePrototype = "VgIce";
 

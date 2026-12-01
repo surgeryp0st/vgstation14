@@ -11,10 +11,10 @@ namespace Content.Shared._VG.Nutrition;
 ///     vg13 eating and drinking: the food's reagents go straight into the mob's body (its bloodstream's chemicals)
 ///     instead of SS14's stomach, and the Life() tick metabolises them from there.
 /// </summary>
-public sealed class VgIngestionSystem : EntitySystem
+public sealed partial class VgIngestionSystem : EntitySystem
 {
-    [Dependency] private readonly BloodstreamSystem _bloodstream = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private BloodstreamSystem _bloodstream = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
 
     public bool Applies(EntityUid target)
     {

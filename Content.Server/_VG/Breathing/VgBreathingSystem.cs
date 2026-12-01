@@ -27,19 +27,19 @@ namespace Content.Server._VG.Breathing;
 ///     vg13 breathing (breathe(), handle_breath() and the lungs' gas handlers), once per Life() tick. Replaces SS14's
 ///     respirator on these mobs. Server-side, like atmos.
 /// </summary>
-public sealed class VgBreathingSystem : EntitySystem
+public sealed partial class VgBreathingSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedVgBodySystem _body = default!;
-    [Dependency] private readonly VgPopupSystem _popup = default!;
-    [Dependency] private readonly VgStatusSystem _status = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private AtmosphereSystem _atmos = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedVgBodySystem _body = default!;
+    [Dependency] private VgPopupSystem _popup = default!;
+    [Dependency] private VgStatusSystem _status = default!;
 
     private static readonly ProtoId<DamageTypePrototype> Oxygen = "Asphyxiation";
     private static readonly ProtoId<DamageTypePrototype> Toxin = "Poison";

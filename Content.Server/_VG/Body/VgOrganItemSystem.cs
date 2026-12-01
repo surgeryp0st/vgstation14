@@ -12,14 +12,14 @@ namespace Content.Server._VG.Body;
 ///     vg13 /obj/item/organ/internal process(): organs outside a body lose 1-3 health every 2 s and die at 0, unless
 ///     they're stabilized, robotic, or kept in one of vg13's safe containers.
 /// </summary>
-public sealed class VgOrganItemSystem : EntitySystem
+public sealed partial class VgOrganItemSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private AppearanceSystem _appearance = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
 
     private static readonly TimeSpan DecayInterval = TimeSpan.FromSeconds(2);
 

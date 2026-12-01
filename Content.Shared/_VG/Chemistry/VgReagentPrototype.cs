@@ -7,7 +7,7 @@ namespace Content.Shared._VG.Chemistry;
 ///     id of the <c>reagent</c> prototype it belongs to. The reagent itself stays an ordinary SS14 reagent so SS14's
 ///     solution and reaction engine keeps working.
 /// </summary>
-[Prototype("vgReagent")]
+[Prototype]
 public sealed partial class VgReagentPrototype : IPrototype
 {
     /// <summary>

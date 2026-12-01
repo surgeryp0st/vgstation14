@@ -23,7 +23,7 @@ namespace Content.Server._VG.Telepathy;
 ///     vg13's telepathy: <c>mob/heard()</c> records who a mob has heard speak or examined, and the spell sends a message
 ///     into the head of one of them (or all of them) as long as their mind can be reached.
 /// </summary>
-public sealed class VgTelepathySystem : EntitySystem
+public sealed partial class VgTelepathySystem : EntitySystem
 {
     private const int MaxMessageLength = 500;
 
@@ -32,11 +32,11 @@ public sealed class VgTelepathySystem : EntitySystem
     /// </summary>
     private const float SpeechRange = 7;
 
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {

@@ -26,19 +26,19 @@ namespace Content.Shared._VG.Movement;
 ///     slowdowns) times multipliers (bare feet, worn items...), and the next step waits for the first world tick at or
 ///     after that. This works the delay out the same way and turns it into SS14 walk/sprint speeds.
 /// </summary>
-public sealed class VgMovementSystem : EntitySystem
+public sealed partial class VgMovementSystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly ItemToggleSystem _toggle = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _speed = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
-    [Dependency] private readonly VgClothingSystem _clothing = default!;
-    [Dependency] private readonly VgNutritionSystem _nutrition = default!;
-    [Dependency] private readonly VgSpeciesSystem _species = default!;
-    [Dependency] private readonly VgStatusSystem _status = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private ItemToggleSystem _toggle = default!;
+    [Dependency] private MovementSpeedModifierSystem _speed = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
+    [Dependency] private VgClothingSystem _clothing = default!;
+    [Dependency] private VgNutritionSystem _nutrition = default!;
+    [Dependency] private VgSpeciesSystem _species = default!;
+    [Dependency] private VgStatusSystem _status = default!;
 
     // vg13 MOB_RUN_TALLY and MOB_WALK_TALLY, in deciseconds per tile.
     private const float RunTally = 1;

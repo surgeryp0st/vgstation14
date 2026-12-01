@@ -299,6 +299,7 @@ binds:
 - function: FlipObject
   type: State
   key: F
+  mod1: Control # VG: F cycles intents (vg13 hotkey mode)
 - function: TextCursorLeft
   type: State
   key: Left
@@ -570,6 +571,22 @@ binds:
 - function: VgIntentCycle
   type: State
   key: Insert
+# vg13 hotkey mode: 1-4 pick the intent and F cycles it.
+- function: VgIntentHelp
+  type: State
+  key: Num1
+- function: VgIntentDisarm
+  type: State
+  key: Num2
+- function: VgIntentGrab
+  type: State
+  key: Num3
+- function: VgIntentHarm
+  type: State
+  key: Num4
+- function: VgIntentCycle
+  type: State
+  key: F
 - function: VgZoneHead
   type: State
   key: NumpadNum8
@@ -622,18 +639,22 @@ binds:
   type: State
   key: NumpadNum3
   mod1: Alt
-- function: Hotbar1
-  type: State
-  key: Num1
-- function: Hotbar2
-  type: State
-  key: Num2
-- function: Hotbar3
-  type: State
-  key: Num3
-- function: Hotbar4
-  type: State
-  key: Num4
+# VG: Num1 selects an intent (vg13 hotkey mode)
+# - function: Hotbar1
+#   type: State
+#   key: Num1
+# VG: Num2 selects an intent (vg13 hotkey mode)
+# - function: Hotbar2
+#   type: State
+#   key: Num2
+# VG: Num3 selects an intent (vg13 hotkey mode)
+# - function: Hotbar3
+#   type: State
+#   key: Num3
+# VG: Num4 selects an intent (vg13 hotkey mode)
+# - function: Hotbar4
+#   type: State
+#   key: Num4
 - function: Hotbar5
   type: State
   key: Num5

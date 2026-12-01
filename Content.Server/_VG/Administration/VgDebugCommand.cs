@@ -11,9 +11,9 @@ namespace Content.Server._VG.Administration;
 ///     vgdebug &lt;action&gt; &lt;entity&gt; [zone]: the VG Debug verbs from the console.
 /// </summary>
 [AdminCommand(AdminFlags.Debug)]
-public sealed class VgDebugCommand : LocalizedEntityCommands
+public sealed partial class VgDebugCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly VgDebugSystem _debug = default!;
+    [Dependency] private VgDebugSystem _debug = default!;
 
     private static readonly string[] Zones =
     {

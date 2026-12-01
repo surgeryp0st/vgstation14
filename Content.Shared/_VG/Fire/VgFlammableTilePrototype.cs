@@ -6,7 +6,7 @@ namespace Content.Shared._VG.Fire;
 /// <summary>
 ///     vg13 <c>flammable = TRUE</c> on a floor turf: the floor tile with this id burns like a burnable thing.
 /// </summary>
-[Prototype("vgFlammableTile")]
+[Prototype]
 public sealed partial class VgFlammableTilePrototype : IPrototype
 {
     /// <summary>

@@ -7,9 +7,9 @@ namespace Content.Client._VG.Surgery;
 /// <summary>
 ///     The surgeon picks the organ for the step they started; the choices come from their own pending step.
 /// </summary>
-public sealed class VgSurgeryOrganBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
+public sealed partial class VgSurgeryOrganBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     private VgSurgeryOrganMenu? _menu;
 

@@ -22,15 +22,15 @@ namespace Content.Shared._VG.Armor;
 ///     reduced by that percentage (vg13 run_armor_check() and apply_damage(blocked)). Replaces SS14 armor and worn
 ///     explosion resistance on vg13 mobs.
 /// </summary>
-public sealed class VgArmorSystem : EntitySystem
+public sealed partial class VgArmorSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly VgClothingSystem _clothing = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedVgBodySystem _body = default!;
-    [Dependency] private readonly VgCombatSystem _combat = default!;
-    [Dependency] private readonly VgPopupSystem _popup = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private VgClothingSystem _clothing = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedVgBodySystem _body = default!;
+    [Dependency] private VgCombatSystem _combat = default!;
+    [Dependency] private VgPopupSystem _popup = default!;
 
     /// <summary>
     ///     vg13 checkarmor() looks at these slots.

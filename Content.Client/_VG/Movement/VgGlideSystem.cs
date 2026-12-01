@@ -15,13 +15,13 @@ namespace Content.Client._VG.Movement;
 ///     whatever offset other code gives the sprite) and an eye offset, and it also undoes the engine's own one-tick lerp
 ///     of the jump.
 /// </summary>
-public sealed class VgGlideSystem : EntitySystem
+public sealed partial class VgGlideSystem : EntitySystem
 {
-    [Dependency] private readonly IEyeManager _eyeManager = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly SharedContentEyeSystem _eye = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IEyeManager _eyeManager = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private SharedContentEyeSystem _eye = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private bool _eyeGliding;
 
@@ -90,6 +90,7 @@ public sealed class VgGlideSystem : EntitySystem
                     delta = _transform.GetWorldRotation(xform.ParentUid).RotateVec(local2);
             }
 
+            glide.WorldOffset = delta;
             ApplySprite(uid, glide, sprite, xform, delta, eyeRotation);
 
             if (uid == local)
@@ -104,6 +105,15 @@ public sealed class VgGlideSystem : EntitySystem
             if (TryComp<EyeComponent>(local.Value, out var eyeComp))
                 _eye.UpdateEyeOffset((local.Value, eyeComp));
         _eyeGliding = localGliding;
+    }
+
+    /// <summary>
+    ///     How far from its real position the thing is drawn this frame, in world coordinates: add it to the world
+    ///     position of anything drawn over a sprite so it follows the glide.
+    /// </summary>
+    public Vector2 DrawOffset(EntityUid uid)
+    {
+        return TryComp<VgGlideComponent>(uid, out var glide) ? glide.WorldOffset : Vector2.Zero;
     }
 
     /// <summary>

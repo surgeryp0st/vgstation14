@@ -16,9 +16,9 @@ namespace Content.Client._VG.Combat;
 ///     Puts the vg13 intent and zone selectors at the right end of the hotbar, and keeps them showing the local
 ///     mob's intent and zone. Clicks are sent as predictive events.
 /// </summary>
-public sealed class VgCombatUIController : UIController, IOnStateEntered<GameplayState>, IOnStateExited<GameplayState>
+public sealed partial class VgCombatUIController : UIController, IOnStateEntered<GameplayState>, IOnStateExited<GameplayState>
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IPlayerManager _player = default!;
     [UISystemDependency] private readonly SpriteSystem? _sprite = default;
 
     private static readonly ResPath ScreenRsi = new("/Textures/_VG/mob/screen1_Midnight.rsi");

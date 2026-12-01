@@ -10,7 +10,7 @@ namespace Content.Client.Power.APC.UI;
 /// </summary>
 public sealed partial class ApcMenu
 {
-    [Dependency] private readonly IEntityManager _entMan = default!;
+    [Dependency] private IEntityManager _entMan = default!;
 
     public event Action<VgPowerChannel, VgApcChannelMode>? OnVgChannel;
 

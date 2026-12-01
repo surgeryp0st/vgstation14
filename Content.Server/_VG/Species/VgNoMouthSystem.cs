@@ -16,14 +16,14 @@ namespace Content.Server._VG.Species;
 ///     vg13's SPECIES_NO_MOUTH: such a species can't eat or drink. A plant person with no mouth (a mushroom person) instead
 ///     dissolves food lying on its tile, at 10% of a bite a tick while standing and a whole bite lying down.
 /// </summary>
-public sealed class VgNoMouthSystem : EntitySystem
+public sealed partial class VgNoMouthSystem : EntitySystem
 {
-    [Dependency] private readonly BloodstreamSystem _bloodstream = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
-    [Dependency] private readonly VgNutritionSystem _nutrition = default!;
-    [Dependency] private readonly VgPopupSystem _popup = default!;
-    [Dependency] private readonly VgSpeciesSystem _species = default!;
+    [Dependency] private BloodstreamSystem _bloodstream = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private VgNutritionSystem _nutrition = default!;
+    [Dependency] private VgPopupSystem _popup = default!;
+    [Dependency] private VgSpeciesSystem _species = default!;
 
     public override void Initialize()
     {

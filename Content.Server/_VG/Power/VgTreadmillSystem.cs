@@ -16,13 +16,12 @@ namespace Content.Server._VG.Power;
 ///     speed) burns nutrition, and a runner too hungry to burn any is told to stop. Not ported: vg13's sportiness reagents
 ///     and hulk bonus, the per-species treadmill speed, and the heat and injuries of an emagged one.
 /// </summary>
-public sealed class VgTreadmillSystem : EntitySystem
+public sealed partial class VgTreadmillSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly VgNutritionSystem _nutrition = default!;
-    [Dependency] private readonly VgPopupSystem _popup = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private VgNutritionSystem _nutrition = default!;
+    [Dependency] private VgPopupSystem _popup = default!;
 
     public override void Initialize()
     {

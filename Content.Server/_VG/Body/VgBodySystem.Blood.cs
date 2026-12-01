@@ -18,8 +18,8 @@ namespace Content.Server._VG.Body;
 
 public sealed partial class VgBodySystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
 
     private static readonly ProtoId<DamageTypePrototype> OxygenDamage = "Asphyxiation";
     private static readonly ProtoId<DamageTypePrototype> ToxinDamage = "Poison";

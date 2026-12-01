@@ -27,21 +27,21 @@ namespace Content.Server._VG.Atmos;
 ///     burns uncovered eyes; contaminated things poison whoever has them on.
 ///     Not ported, as they're off in vg13's config: skin burns, genetic corruption, hallucinations and PLASMAGUARD_ONLY.
 /// </summary>
-public sealed class VgPlasmaContaminationSystem : EntitySystem
+public sealed partial class VgPlasmaContaminationSystem : EntitySystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedVgBodySystem _body = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private readonly VgClothingSystem _clothing = default!;
-    [Dependency] private readonly VgPopupSystem _popup = default!;
-    [Dependency] private readonly VgSpeciesSystem _species = default!;
-    [Dependency] private readonly VgStatusSystem _status = default!;
+    [Dependency] private AtmosphereSystem _atmos = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedVgBodySystem _body = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private VgClothingSystem _clothing = default!;
+    [Dependency] private VgPopupSystem _popup = default!;
+    [Dependency] private VgSpeciesSystem _species = default!;
+    [Dependency] private VgStatusSystem _status = default!;
 
     /// <summary>
     ///     vg13 MOLES_PLASMA_VISIBLE: plasma only does anything once there's enough to see.

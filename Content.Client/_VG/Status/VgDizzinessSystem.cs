@@ -13,12 +13,12 @@ namespace Content.Client._VG.Status;
 /// <summary>
 ///     vg13 handle_dizziness(): the dizzy player's view sways around in a circle, wider and narrower over time.
 /// </summary>
-public sealed class VgDizzinessSystem : EntitySystem
+public sealed partial class VgDizzinessSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedContentEyeSystem _eye = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedContentEyeSystem _eye = default!;
 
     private bool _swaying;
 

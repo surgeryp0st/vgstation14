@@ -7,7 +7,7 @@ namespace Content.Shared._VG.Body;
 /// <summary>
 ///     A kind of wound (vg13 /datum/wound subtypes). The wound gets better as it moves down its stages.
 /// </summary>
-[Prototype("vgWound")]
+[Prototype]
 public sealed partial class VgWoundPrototype : IPrototype, IInheritingPrototype
 {
     [IdDataField]

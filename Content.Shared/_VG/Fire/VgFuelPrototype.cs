@@ -7,7 +7,7 @@ namespace Content.Shared._VG.Fire;
 ///     vg13 <c>possible_fuels</c> (code/__HELPERS/global_lists.dm): a reagent that burns when it's on a tile with a fire,
 ///     keyed by the id of the reagent.
 /// </summary>
-[Prototype("vgFuel")]
+[Prototype]
 public sealed partial class VgFuelPrototype : IPrototype
 {
     [IdDataField]

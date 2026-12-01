@@ -8,7 +8,7 @@ namespace Content.Server._VG.Body;
 
 public sealed partial class VgBodySystem
 {
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
 
     /// <summary>
     ///     vg13 remove_internal_organ(): the organ goes into the surgeon's hands. A brain takes its owner's name and

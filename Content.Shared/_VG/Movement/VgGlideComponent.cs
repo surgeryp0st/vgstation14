@@ -61,4 +61,11 @@ public sealed partial class VgGlideComponent : Component
     /// </summary>
     [ViewVariables]
     public Vector2 EyeOffset;
+
+    /// <summary>
+    ///     Client: how far from where it really is the thing is drawn this frame, in world coordinates, for what
+    ///     follows the sprite (speech bubbles, status icons).
+    /// </summary>
+    [ViewVariables]
+    public Vector2 WorldOffset;
 }

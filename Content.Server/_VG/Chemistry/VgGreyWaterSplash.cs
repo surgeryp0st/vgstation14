@@ -20,11 +20,11 @@ namespace Content.Server._VG.Chemistry;
 /// </summary>
 public sealed partial class VgGreyWaterSplashSystem : EntityEffectSystem<VgBodyComponent, VgGreyWaterSplash>
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly VgPopupSystem _popup = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private VgPopupSystem _popup = default!;
+    [Dependency] private ChatSystem _chat = default!;
 
     protected override void Effect(Entity<VgBodyComponent> entity, ref EntityEffectEvent<VgGreyWaterSplash> args)
     {
