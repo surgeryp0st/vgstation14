@@ -26,6 +26,10 @@ public sealed class VgTileMovementPredictionTest : MovementTest
         var clientX = new List<float>();
         var log = new List<string>();
 
+        // The corridor is one tile wide with space either side, so its air keeps venting and vg13 airflow (on with space
+        // wind) would throw the mob mid-walk.
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.SpaceWind, false));
+
         await SetMovementKey(DirectionFlag.East, BoundKeyState.Down);
         for (var i = 0; i < 90; i++)
         {
