@@ -8,6 +8,10 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage;
 using Content.Shared.Eye.Blinding.Components;
 using Robust.Shared.GameObjects;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Body.Systems;
+using Content.Shared.Body.Components;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -40,7 +44,7 @@ public sealed class VgRadiationTest
             {
                 // A huge, long dose: every symptom is likely each tick. Keep them alive through it.
                 radiation.SetDose(human, 1000, 600);
-                entMan.System<DamageableSystem>().SetAllDamage(human, entMan.GetComponent<DamageableComponent>(human), 0);
+                entMan.System<DamageableSystem>().SetAllDamage((human, entMan.GetComponent<DamageableComponent>(human)), 0);
                 var ev = new VgLifeTickEvent(i);
                 entMan.EventBus.RaiseLocalEvent(human, ref ev);
 
@@ -83,8 +87,8 @@ public sealed class VgRadiationTest
             var untreated = entMan.SpawnEntity("MobHuman", map.GridCoords);
             var bloodstream = entMan.GetComponent<BloodstreamComponent>(treated);
             var solutions = entMan.System<SharedSolutionContainerSystem>();
-            Assert.That(solutions.ResolveSolution(treated, bloodstream.ChemicalSolutionName, ref bloodstream.ChemicalSolution, out _));
-            solutions.TryAddReagent(bloodstream.ChemicalSolution!.Value, "Arithrazine", 5, out _);
+            Assert.That(solutions.ResolveSolution(treated, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out _));
+            solutions.TryAddReagent(bloodstream.BloodSolution!.Value, "Arithrazine", 5, out _);
 
             var withDrug = new VgRadiationSymptomsAttemptEvent();
             entMan.EventBus.RaiseLocalEvent(treated, ref withDrug);

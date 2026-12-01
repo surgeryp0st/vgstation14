@@ -23,6 +23,8 @@ using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Server._VG.Atmos;
 
@@ -259,7 +261,7 @@ public sealed class VgAirflowSystem : EntitySystem
         {
             var damage = new DamageSpecifier();
             damage.DamageDict["Blunt"] = loss;
-            _damageable.TryChangeDamage(ent, damage.WithVgAttack(VgArmorType.Melee, zone));
+            _damageable.TryChangeDamage(ent.Owner, damage.WithVgAttack(VgArmorType.Melee, zone));
         }
 
         _status.Stun(ent, MathF.Round(speed * AirflowStun / 2));

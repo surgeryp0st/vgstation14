@@ -2,6 +2,8 @@ using Content.IntegrationTests.Tests.Interaction;
 using Content.Server.Body.Components;
 using Content.Shared._VG.Nutrition;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Body.Systems;
+using Content.Shared.Body.Components;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -23,7 +25,7 @@ public sealed class VgIngestionTest : InteractionTest
 
         var bloodstream = SEntMan.GetComponent<BloodstreamComponent>(SPlayer);
         SEntMan.System<SharedSolutionContainerSystem>()
-            .ResolveSolution(SPlayer, bloodstream.ChemicalSolutionName, ref bloodstream.ChemicalSolution, out var chemicals);
+            .ResolveSolution(SPlayer, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals);
         Assert.That(chemicals!.Volume.Float(), Is.GreaterThan(0), "the bread went into the body");
     }
 }

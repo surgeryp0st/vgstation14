@@ -27,6 +27,13 @@ using Content.Shared.Movement.Components;
 using Content.Shared.Popups;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Body.Systems;
+using Content.Shared.Body.Components;
+using Content.Shared.Temperature.Components;
+using Content.Shared.Speech;
+using Content.Shared.Atmos.Components;
 
 namespace Content.Server._VG.Temperature;
 
@@ -148,7 +155,7 @@ public sealed class VgBodyTemperatureSystem : EntitySystem
         var species = _species.Get(uid);
         var alive = !_mobState.IsDead(uid);
         var inCryo = HasComp<InsideCryoPodComponent>(uid);
-        var temperature = temperatureComp.CurrentTemperature;
+        var temperature = temperatureComp.Temperature;
         var stage = Stage(temperature, species, inCryo);
 
         // vg13 carbon Move() and handle_chemicals_in_body(): burning calories warms you.
@@ -218,7 +225,7 @@ public sealed class VgBodyTemperatureSystem : EntitySystem
             }
         }
 
-        _temperature.ForceChangeTemperature(uid, temperature, temperatureComp);
+        _temperature.VgSetTemperature(uid, temperature);
 
         stage = Stage(temperature, species, inCryo);
         var tally = Tally(temperature, species, stage);
@@ -374,7 +381,7 @@ public sealed class VgBodyTemperatureSystem : EntitySystem
     private bool VesselDilated(EntityUid uid)
     {
         if (!TryComp<BloodstreamComponent>(uid, out var bloodstream) ||
-            !_solutions.ResolveSolution(uid, bloodstream.ChemicalSolutionName, ref bloodstream.ChemicalSolution, out var chemicals))
+            !_solutions.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals))
         {
             return false;
         }
@@ -532,7 +539,7 @@ public sealed class VgBodyTemperatureSystem : EntitySystem
     private bool HasReagent(EntityUid uid, string reagent)
     {
         return TryComp<BloodstreamComponent>(uid, out var bloodstream) &&
-               _solutions.ResolveSolution(uid, bloodstream.ChemicalSolutionName, ref bloodstream.ChemicalSolution, out var chemicals) &&
+               _solutions.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals) &&
                chemicals.ContainsReagent(reagent, null);
     }
 }

@@ -17,6 +17,8 @@ using Content.Shared.StatusEffect;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Server._VG.Atmos;
 
@@ -83,7 +85,7 @@ public sealed class VgPlasmaContaminationSystem : EntitySystem
             {
                 var damage = new DamageSpecifier();
                 damage.DamageDict[Toxin] = contaminated * _cfg.GetCVar(VgCCVars.PlasmaContaminationLoss);
-                _damageable.TryChangeDamage(ent, damage, ignoreResistances: true, interruptsDoAfters: false);
+                _damageable.TryChangeDamage(ent.Owner, damage, ignoreResistances: true, interruptsDoAfters: false);
             }
         }
 

@@ -1,101 +1,75 @@
+#nullable enable
 using System.Collections.Generic;
 using System.Linq;
+using Content.IntegrationTests.Fixtures;
+using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Shared.Lathe;
 using Content.Shared.Research.Prototypes;
-using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests;
 
-[TestFixture]
-public sealed class ResearchTest
+public sealed class ResearchTest : GameTest
 {
+    [SidedDependency(Side.Server)] private SharedLatheSystem _sLatheSystem = null!;
+
     [Test]
-    public async Task DisciplineValidTierPrerequesitesTest()
+    [RunOnSide(Side.Server)]
+    public async Task DisciplineValidTierPrerequisitesTest()
     {
-        await using var pair = await PoolManager.GetServerClient();
-        var server = pair.Server;
+        var allTechs = SProtoMan.EnumeratePrototypes<TechnologyPrototype>().ToList();
+        var disciplines = SProtoMan.EnumeratePrototypes<TechDisciplinePrototype>().ToDictionary(p => p.ID, p => p);
 
-        var protoManager = server.ResolveDependency<IPrototypeManager>();
+        using var scope = Assert.EnterMultipleScope();
 
-        await server.WaitAssertion(() =>
+        foreach (var tech in allTechs)
         {
-            var allTechs = protoManager.EnumeratePrototypes<TechnologyPrototype>().ToList();
+            var discipline = disciplines[tech.Discipline];
 
-            Assert.Multiple(() =>
-            {
-                foreach (var discipline in protoManager.EnumeratePrototypes<TechDisciplinePrototype>())
-                {
-                    foreach (var tech in allTechs)
-                    {
-                        if (tech.Discipline != discipline.ID)
-                            continue;
+            // Tier 1 techs don't have prerequisites
+            if (tech.Tier == 1)
+                continue;
 
-                        // we ignore these, anyways
-                        if (tech.Tier == 1)
-                            continue;
-
-                        Assert.That(tech.Tier, Is.GreaterThan(0), $"Technology {tech} has invalid tier {tech.Tier}.");
-                        Assert.That(discipline.TierPrerequisites.ContainsKey(tech.Tier),
-                            $"Discipline {discipline.ID} does not have a TierPrerequisites definition for tier {tech.Tier}");
-                    }
-                }
-            });
-        });
-
-        await pair.CleanReturnAsync();
+            Assert.That(tech.Tier, Is.GreaterThan(0), $"Technology {tech} has invalid tier {tech.Tier}.");
+            Assert.That(discipline.TierPrerequisites.ContainsKey(tech.Tier),
+                $"Discipline {discipline.ID} does not have a {nameof(TechDisciplinePrototype.TierPrerequisites)} definition for tier {tech.Tier}");
+        }
     }
 
     [Test]
+    [RunOnSide(Side.Server)]
     public async Task AllTechPrintableTest()
     {
-        await using var pair = await PoolManager.GetServerClient();
-        var server = pair.Server;
-
-        var protoManager = server.ResolveDependency<IPrototypeManager>();
-        var compFact = server.ResolveDependency<IComponentFactory>();
-
-        await server.WaitAssertion(() =>
+        var lathes = Pair.GetPrototypesWithComponent<LatheComponent>();
+        var latheTechs = new HashSet<ProtoId<LatheRecipePrototype>>();
+        foreach (var (proto, latheComp) in lathes)
         {
-            var allEnts = protoManager.EnumeratePrototypes<EntityPrototype>();
-            var allLathes = new HashSet<LatheComponent>();
-            foreach (var proto in allEnts)
+            _sLatheSystem.AddRecipesFromPacks(latheTechs, latheComp.DynamicPacks);
+
+            if (proto.TryComp<EmagLatheRecipesComponent>(out var emag, SEntMan.ComponentFactory))
+                _sLatheSystem.AddRecipesFromPacks(latheTechs, emag.EmagDynamicPacks);
+        }
+
+        using (Assert.EnterMultipleScope())
+        {
+            // check that every recipe a tech adds can be made on some lathe
+            var unlockedTechs = new HashSet<ProtoId<LatheRecipePrototype>>();
+            foreach (var tech in SProtoMan.EnumeratePrototypes<TechnologyPrototype>())
             {
-                if (proto.Abstract)
-                    continue;
-
-                if (pair.IsTestPrototype(proto))
-                    continue;
-
-                if (!proto.TryGetComponent<LatheComponent>(out var lathe, compFact))
-                    continue;
-                allLathes.Add(lathe);
-            }
-
-            var latheTechs = new HashSet<string>();
-            foreach (var lathe in allLathes)
-            {
-                if (lathe.DynamicRecipes == null)
-                    continue;
-
-                foreach (var recipe in lathe.DynamicRecipes)
+                unlockedTechs.UnionWith(tech.RecipeUnlocks);
+                foreach (var recipe in tech.RecipeUnlocks)
                 {
-                    latheTechs.Add(recipe);
+                    Assert.That(latheTechs, Does.Contain(recipe),
+                        $"Recipe '{recipe}' from tech '{tech.ID}' cannot be unlocked on any lathes.");
                 }
             }
 
-            Assert.Multiple(() =>
+            // now check that every dynamic recipe a lathe lists can be unlocked
+            foreach (var recipe in latheTechs)
             {
-                foreach (var tech in protoManager.EnumeratePrototypes<TechnologyPrototype>())
-                {
-                    foreach (var recipe in tech.RecipeUnlocks)
-                    {
-                        Assert.That(latheTechs, Does.Contain(recipe), $"Recipe \"{recipe}\" cannot be unlocked on any lathes.");
-                    }
-                }
-            });
-        });
-
-        await pair.CleanReturnAsync();
+                Assert.That(unlockedTechs, Does.Contain(recipe),
+                    $"Recipe '{recipe}' is dynamic on a lathe but cannot be unlocked by research.");
+            }
+        }
     }
 }

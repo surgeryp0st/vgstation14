@@ -8,6 +8,8 @@ using Content.Shared.Damage.Prototypes;
 using Content.Shared.Inventory;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.IntegrationTests.Tests._VG;
 

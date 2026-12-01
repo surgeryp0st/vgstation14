@@ -10,6 +10,7 @@ using Content.Shared.APC;
 using Content.Shared.Popups;
 using Content.Shared.Doors.Components;
 using Robust.Shared.Timing;
+using Content.Shared.Light.Components;
 
 namespace Content.Server._VG.Power;
 
@@ -224,8 +225,7 @@ public sealed class VgApcChannelSystem : EntitySystem
         if (receiver.VgChannelCut == cut)
             return;
 
-        receiver.VgChannelCut = cut;
-        receiver.Recalculate = true;
+        receiver.VgChannelCut = cut; // upstream's power net recalculates every receiver each tick
 
         // A machine whose channel is off draws nothing.
         if (cut)

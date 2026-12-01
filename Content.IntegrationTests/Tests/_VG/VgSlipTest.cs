@@ -17,6 +17,8 @@ using Content.Shared.Stunnable;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -29,7 +31,7 @@ public sealed class VgSlipTest
         var puddle = entMan.SpawnEntity("Puddle", at);
         var solutions = entMan.System<SharedSolutionContainerSystem>();
         var comp = entMan.GetComponent<PuddleComponent>(puddle);
-        Assert.That(solutions.EnsureSolutionEntity(puddle, comp.SolutionName, out var soln, FixedPoint2Max));
+        Assert.That(solutions.TryGetSolution(puddle, comp.SolutionName, out var soln));
         solutions.TryAddSolution(soln!.Value, new Solution(reagent, 20));
         return puddle;
     }
@@ -80,7 +82,7 @@ public sealed class VgSlipTest
             Slip(entMan, water, runner);
             Slip(entMan, water, walker);
             Slip(entMan, water, galoshes);
-            var brute = entMan.GetComponent<DamageableComponent>(lubedWalker).TotalDamage;
+            var brute = entMan.System<DamageableSystem>().GetTotalDamage(lubedWalker);
             Slip(entMan, lube, lubedWalker);
             Slip(entMan, lube, lubedGaloshes);
 
@@ -91,7 +93,7 @@ public sealed class VgSlipTest
                 Assert.That(Stunned(entMan, walker), Is.False, "but not someone walking");
                 Assert.That(Stunned(entMan, galoshes), Is.False, "nor someone in galoshes");
                 Assert.That(Stunned(entMan, lubedWalker), "lube slips walkers too");
-                Assert.That(entMan.GetComponent<DamageableComponent>(lubedWalker).TotalDamage - brute, Is.EqualTo(Content.Shared.FixedPoint.FixedPoint2.New(2)), "and bruises");
+                Assert.That(entMan.System<DamageableSystem>().GetTotalDamage(lubedWalker) - brute, Is.EqualTo(Content.Shared.FixedPoint.FixedPoint2.New(2)), "and bruises");
                 Assert.That(Stunned(entMan, lubedGaloshes), "galoshes don't help on lube");
 
                 // vg13 water: stunned for 5 Life() ticks (10 s).

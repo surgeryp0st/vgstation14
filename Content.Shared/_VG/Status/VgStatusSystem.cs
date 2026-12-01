@@ -24,6 +24,8 @@ using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Shared._VG.Status;
 
@@ -35,13 +37,14 @@ namespace Content.Shared._VG.Status;
 public sealed class VgStatusSystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly Robust.Shared.Network.INetManager _net = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly SharedStunSystem _stun = default!;
     [Dependency] private readonly SharedJitteringSystem _jitter = default!;
-    [Dependency] private readonly SharedStutteringSystem _stutter = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private readonly StatusEffectsSystem _oldStatus = default!; // jitter is still on SS14's old status effects
     [Dependency] private readonly VgPopupSystem _popup = default!;
     [Dependency] private readonly VgSpeciesSystem _species = default!;
     [Dependency] private readonly BlurryVisionSystem _blurry = default!;
@@ -60,9 +63,12 @@ public sealed class VgStatusSystem : EntitySystem
     public const float RestedDizzyReduce = 16;
     public const float JitterReduce = 4;
 
-    private const string StunKey = "Stun";
-    private const string KnockdownKey = "KnockedDown";
-    private const string SleepKey = "ForcedSleep";
+    private static readonly EntProtoId StunKey = SharedStunSystem.StunId;
+    private static readonly EntProtoId SleepKey = Content.Shared.Bed.Sleep.SleepingSystem.StatusEffectForcedSleeping;
+    private static readonly EntProtoId MutedKey = "StatusEffectMuted";
+    private static readonly EntProtoId BlindKey = Content.Shared.Eye.Blinding.Systems.BlindnessSystem.BlindingStatusEffect;
+    private static readonly EntProtoId RainbowsKey = "StatusEffectSeeingRainbow";
+    private static readonly EntProtoId StutterKey = Content.Shared.Speech.EntitySystems.StutteringSystem.StutterEffect;
 
     /// <summary>
     ///     How long one confused step lasts, s: roughly vg13's running move delay.
@@ -111,7 +117,7 @@ public sealed class VgStatusSystem : EntitySystem
         if (!Longer(uid, StunKey, time))
             return;
 
-        _stun.TryStun(uid, time, true);
+        _stun.TryUpdateStunDuration(uid, time, true);
     }
 
     /// <summary>
@@ -120,7 +126,7 @@ public sealed class VgStatusSystem : EntitySystem
     public void Knockdown(EntityUid uid, float ticks)
     {
         var time = ticks * LifeTick;
-        if (!Longer(uid, KnockdownKey, time))
+        if (TryComp<KnockedDownComponent>(uid, out var knocked) && knocked.NextUpdate - _timing.CurTime >= time)
             return;
 
         _stun.TryKnockdown(uid, time, true);
@@ -139,7 +145,7 @@ public sealed class VgStatusSystem : EntitySystem
             // Mobs without vg13 statuses still go out cold.
             var time = ticks * LifeTick;
             if (Longer(uid, SleepKey, time))
-                _statusEffects.TryAddStatusEffect<ForcedSleepingComponent>(uid, SleepKey, time, true);
+                _statusEffects.TryUpdateStatusEffectDuration(uid, SleepKey, time);
             return;
         }
 
@@ -219,8 +225,10 @@ public sealed class VgStatusSystem : EntitySystem
         Dirty(uid, comp);
         RefreshSleep((uid, comp));
 
-        _statusEffects.TryRemoveTime(uid, StunKey, 3 * LifeTick);
-        _statusEffects.TryRemoveTime(uid, KnockdownKey, 3 * LifeTick);
+        if (_statusEffects.HasStatusEffect(uid, StunKey))
+            _statusEffects.TryRemoveTime(uid, StunKey, 3 * LifeTick);
+        if (TryComp<KnockedDownComponent>(uid, out var knocked))
+            _stun.SetKnockdownTime((uid, knocked), Max(TimeSpan.Zero, knocked.NextUpdate - _timing.CurTime - 3 * LifeTick));
     }
 
     private static TimeSpan Max(TimeSpan a, TimeSpan b)
@@ -244,7 +252,7 @@ public sealed class VgStatusSystem : EntitySystem
         if (_statusEffects.HasStatusEffect(ent, SleepKey))
             _statusEffects.TrySetTime(ent, SleepKey, end - now);
         else
-            _statusEffects.TryAddStatusEffect<ForcedSleepingComponent>(ent, SleepKey, end - now, true);
+            _statusEffects.TryUpdateStatusEffectDuration(ent, SleepKey, end - now);
     }
 
     /// <summary>
@@ -253,8 +261,8 @@ public sealed class VgStatusSystem : EntitySystem
     public void Stutter(EntityUid uid, float ticks)
     {
         var time = ticks * LifeTick;
-        if (Longer(uid, "Stutter", time))
-            _stutter.DoStutter(uid, time, true);
+        if (Longer(uid, StutterKey, time))
+            _statusEffects.TryUpdateStatusEffectDuration(uid, StutterKey, time);
     }
 
     /// <summary>
@@ -293,8 +301,8 @@ public sealed class VgStatusSystem : EntitySystem
     public void Mute(EntityUid uid, float ticks)
     {
         var time = ticks * LifeTick;
-        if (Longer(uid, "Muted", time))
-            _statusEffects.TryAddStatusEffect<MutedComponent>(uid, "Muted", time, true);
+        if (Longer(uid, MutedKey, time))
+            _statusEffects.TryUpdateStatusEffectDuration(uid, MutedKey, time);
     }
 
     /// <summary>
@@ -303,8 +311,8 @@ public sealed class VgStatusSystem : EntitySystem
     public void Blind(EntityUid uid, float ticks)
     {
         var time = ticks * LifeTick;
-        if (Longer(uid, "TemporaryBlindness", time))
-            _statusEffects.TryAddStatusEffect<TemporaryBlindnessComponent>(uid, "TemporaryBlindness", time, true);
+        if (Longer(uid, BlindKey, time))
+            _statusEffects.TryUpdateStatusEffectDuration(uid, BlindKey, time);
     }
 
     /// <summary>
@@ -313,7 +321,7 @@ public sealed class VgStatusSystem : EntitySystem
     public void Jitter(EntityUid uid, float amount)
     {
         var time = MathF.Ceiling(amount / JitterReduce) * LifeTick;
-        if (Longer(uid, "Jitter", time))
+        if (LongerOld(uid, "Jitter", time))
             _jitter.DoJitter(uid, time, true);
     }
 
@@ -323,8 +331,8 @@ public sealed class VgStatusSystem : EntitySystem
     public void Druggy(EntityUid uid, float ticks)
     {
         var time = ticks * LifeTick;
-        if (Longer(uid, "SeeingRainbows", time))
-            _statusEffects.TryAddStatusEffect<SeeingRainbowsComponent>(uid, "SeeingRainbows", time, true);
+        if (Longer(uid, RainbowsKey, time))
+            _statusEffects.TryUpdateStatusEffectDuration(uid, RainbowsKey, time);
     }
 
     /// <summary>
@@ -401,9 +409,19 @@ public sealed class VgStatusSystem : EntitySystem
     /// <summary>
     ///     vg13 stuns take the longer of the old and new durations (Stun(x) = max(stunned, x)).
     /// </summary>
-    private bool Longer(EntityUid uid, string key, TimeSpan time)
+    private bool Longer(EntityUid uid, EntProtoId key, TimeSpan time)
     {
-        if (!_statusEffects.TryGetTime(uid, key, out var current))
+        // No status effects yet (upstream adds the container with the first one).
+        if (!HasComp<Content.Shared.StatusEffectNew.Components.StatusEffectContainerComponent>(uid)
+            || !_statusEffects.TryGetTime(uid, key, out var current))
+            return true;
+
+        return current.EndEffectTime is { } end && end - _timing.CurTime < time;
+    }
+
+    private bool LongerOld(EntityUid uid, string key, TimeSpan time)
+    {
+        if (!_oldStatus.TryGetTime(uid, key, out var current))
             return true;
 
         return current.Value.Item2 - _timing.CurTime < time;
@@ -482,7 +500,7 @@ public sealed class VgStatusSystem : EntitySystem
 
         // vg13 handle_dizziness(): a human's standard_dizzy_reduce of 4, 16 resting.
         if (ent.Comp.Dizziness > 0)
-            ent.Comp.Dizziness = MathF.Max(0, ent.Comp.Dizziness - (_standing.IsDown(ent) ? RestedDizzyReduce : DizzyReduce));
+            ent.Comp.Dizziness = MathF.Max(0, ent.Comp.Dizziness - (_standing.IsDown(ent.Owner) ? RestedDizzyReduce : DizzyReduce));
 
         // vg13 handle_regular_status_updates(): slurring wears off a tick at a time.
         if (ent.Comp.Slurring > 0)
@@ -527,7 +545,7 @@ public sealed class VgStatusSystem : EntitySystem
             return;
         }
 
-        if (_statusEffects.HasStatusEffect(ent, "TemporaryBlindness"))
+        if (_statusEffects.HasStatusEffect(ent, BlindKey))
             return;
 
         var blindfolded = _inventory.TryGetSlotEntity(ent, "eyes", out var glasses) && HasComp<BlindfoldComponent>(glasses);
@@ -568,7 +586,7 @@ public sealed class VgStatusSystem : EntitySystem
         comp.Drowsiness = 0;
         comp.Confused = 0;
         Dirty(uid, comp);
-        _statusEffects.TryRemoveStatusEffect(uid, "Stutter");
+        _statusEffects.TryRemoveStatusEffect(uid, StutterKey);
     }
 
     /// <summary>
@@ -756,7 +774,7 @@ public sealed class VgStatusSystem : EntitySystem
         var pain = 2 * comp.Halloss;
         if (TryComp<DamageableComponent>(uid, out var damageable))
         {
-            var dict = damageable.Damage.DamageDict;
+            var dict = _damageable.GetAllDamage((uid, damageable)).DamageDict;
             float Get(string type) => dict.TryGetValue(type, out var value) ? value.Float() : 0;
 
             pain += 1 * Get(VgDamageTranslation.Oxygen) +
@@ -923,7 +941,7 @@ public sealed class VgStatusSystem : EntitySystem
             Pain(ent, Loc.GetString(worst.Name), maxDamage, false, random);
 
         var toxin = TryComp<DamageableComponent>(ent, out var damageable) &&
-                    damageable.Damage.DamageDict.TryGetValue(VgDamageTranslation.Toxin, out var tox)
+                    _damageable.GetAllDamage((ent, damageable)).DamageDict.TryGetValue(VgDamageTranslation.Toxin, out var tox)
             ? tox.Float()
             : 0;
 
@@ -1000,7 +1018,7 @@ public sealed class VgStatusSystem : EntitySystem
     /// </summary>
     private float Health(EntityUid uid)
     {
-        return TryComp<DamageableComponent>(uid, out var damageable) ? 100 - damageable.TotalDamage.Float() : 100;
+        return TryComp<DamageableComponent>(uid, out var damageable) ? 100 - _damageable.GetTotalDamage((uid, damageable)).Float() : 100;
     }
 
     #endregion

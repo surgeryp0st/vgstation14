@@ -6,6 +6,8 @@ using Content.Shared._VG.Popups;
 using Content.Shared._VG.Status;
 using Robust.Shared.Random;
 using Content.Shared.FixedPoint;
+using Content.Shared.Body.Systems;
+using Content.Shared.Body.Components;
 
 namespace Content.Server._VG.Body;
 
@@ -38,7 +40,7 @@ public sealed partial class VgBodySystem : SharedVgBodySystem
     /// </summary>
     private void OnNosebleed(Entity<VgBodyComponent> ent, ref Content.Shared._VG.Radiation.VgNosebleedEvent args)
     {
-        if (!ent.Comp.HasBlood || !TryComp<BloodstreamComponent>(ent, out var bloodstream) || _bloodstream.GetBloodLevelPercentage(ent, bloodstream) <= 0)
+        if (!ent.Comp.HasBlood || !TryComp<BloodstreamComponent>(ent, out var bloodstream) || _bloodstream.GetBloodLevel((ent, bloodstream)) <= 0)
             return;
 
         RemoveBlood(ent, 1);
@@ -62,8 +64,8 @@ public sealed partial class VgBodySystem : SharedVgBodySystem
         if (amount <= 0 || !TryComp<BloodstreamComponent>(uid, out var bloodstream))
             return;
 
-        FixedPoint2 maxVolume = bloodstream.BloodMaxVolume;
+        FixedPoint2 maxVolume = (bloodstream.BloodReferenceSolution.Volume * bloodstream.MaxVolumeModifier);
         var scale = maxVolume.Float() / VgBloodVolumeMax;
-        _bloodstream.TryModifyBloodLevel(uid, FixedPoint2.New(-amount * scale), bloodstream);
+        _bloodstream.TryModifyBloodLevel((uid, bloodstream), FixedPoint2.New(-amount * scale));
     }
 }

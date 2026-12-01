@@ -1,215 +1,162 @@
+# region Base
 - type: construction
-  name: grey bladed flatcap
-  fuzzyname: flatcap bladed grey
+  abstract: true
+  id: BaseWeapon
+  category: construction-category-weapons
+  objectType: Item
+# endregion Base
+
+# region Weapons
+- type: construction
+  parent: BaseWeapon
   id: BladedFlatcapGrey
+  fuzzyname: flatcap bladed grey
   graph: BladedFlatcapGrey
-  startNode: start
   targetNode: icon
-  category: construction-category-weapons
-  description: An inconspicuous hat with glass shards sewn into the brim.
-  icon: { sprite: Clothing/Head/Hats/greyflatcap.rsi, state: icon }
-  objectType: Item
 
 - type: construction
-  name: brown bladed flatcap
-  fuzzyname: flatcap bladed brown
+  parent: BladedFlatcapGrey
   id: BladedFlatcapBrown
+  fuzzyname: flatcap bladed brown
   graph: BladedFlatcapBrown
-  startNode: start
-  targetNode: icon
-  category: construction-category-weapons
-  description: An inconspicuous hat with glass shards sewn into the brim.
-  icon: { sprite: Clothing/Head/Hats/brownflatcap.rsi, state: icon }
-  objectType: Item
 
 - type: construction
-  name: glass shiv
-  fuzzyname: shiv glass
+  parent: BaseWeapon
   id: Shiv
+  fuzzyname: shiv glass
   graph: Shiv
-  startNode: start
   targetNode: icon
-  category: construction-category-weapons
-  description: A glass shard with a piece of cloth wrapped around it.
-  icon: { sprite: Objects/Weapons/Melee/shiv.rsi, state: icon }
-  objectType: Item
 
 - type: construction
-  name: reinforced shiv
-  fuzzyname: shiv glass reinforced
+  parent: Shiv
   id: ReinforcedShiv
+  fuzzyname: shiv glass reinforced
   graph: ReinforcedShiv
-  startNode: start
-  targetNode: icon
-  category: construction-category-weapons
-  description: A reinforced glass shard with a piece of cloth wrapped around it.
-  icon: { sprite: Objects/Weapons/Melee/reinforced_shiv.rsi, state: icon }
-  objectType: Item
 
 - type: construction
-  name: plasma shiv
-  fuzzyname: shiv glass plasma
+  parent: Shiv
   id: PlasmaShiv
+  fuzzyname: shiv glass plasma
   graph: PlasmaShiv
-  startNode: start
-  targetNode: icon
-  category: construction-category-weapons
-  description: A plasma shard with a piece of cloth wrapped around it.
-  icon: { sprite: Objects/Weapons/Melee/plasma_shiv.rsi, state: icon }
-  objectType: Item
 
 - type: construction
-  name: uranium shiv
-  fuzzyname: shiv uranium
+  parent: Shiv
   id: UraniumShiv
+  fuzzyname: shiv uranium
   graph: UraniumShiv
-  startNode: start
-  targetNode: icon
-  category: construction-category-weapons
-  description: A uranium shard with a piece of cloth wrapped around it.
-  icon: { sprite: Objects/Weapons/Melee/uranium_shiv.rsi, state: icon }
-  objectType: Item
 
 - type: construction
-  name: crude spear
-  fuzzyname: crude spear
+  parent: BaseWeapon
   id: Spear
+  fuzzyname: crude spear
   graph: Spear
-  startNode: start
   targetNode: spear
-  category: construction-category-weapons
-  description: A crude spear for when you need to put holes in somebody.
-  icon: { sprite: Objects/Weapons/Melee/spear.rsi, state: spear }
-  objectType: Item
 
 - type: construction
-  name: crude reinforced spear
-  fuzzyname: crude spear reinforced
+  parent: Spear
   id: SpearReinforced
+  fuzzyname: crude spear reinforced
   graph: SpearReinforced
-  startNode: start
-  targetNode: spear
-  category: construction-category-weapons
-  description: A crude reinforced spear for when you need to put holes in somebody.
-  icon: { sprite: Objects/Weapons/Melee/reinforced_spear.rsi, state: spear }
-  objectType: Item
 
 - type: construction
-  name: crude plasma spear
-  fuzzyname: crude spear plasma
+  parent: Spear
   id: SpearPlasma
+  fuzzyname: crude spear plasma
   graph: SpearPlasma
-  startNode: start
-  targetNode: spear
-  category: construction-category-weapons
-  description: A crude plasma spear for when you need to put holes in somebody.
-  icon: { sprite: Objects/Weapons/Melee/plasma_spear.rsi, state: spear }
-  objectType: Item
 
 - type: construction
-  name: crude uranium spear
-  fuzzyname: crude spear uranium
+  parent: Spear
   id: SpearUranium
+  fuzzyname: crude spear uranium
   graph: SpearUranium
-  startNode: start
-  targetNode: spear
-  category: construction-category-weapons
-  description: A crude uranium spear for when you need to put holes in somebody.
-  icon: { sprite: Objects/Weapons/Melee/uranium_spear.rsi, state: spear }
-  objectType: Item
 
 - type: construction
-  name: makeshift bola
-  fuzzyname: bolas makeshift
-  id: Bola
-  graph: Bola
-  startNode: start
-  targetNode: bola
-  category: construction-category-weapons
-  description: A simple weapon for tripping someone at a distance.
-  icon: { sprite: Objects/Weapons/Throwable/bola.rsi, state: icon }
-  objectType: Item
+  parent: Spear
+  id: SpearSharkMinnow
+  graph: SpearSharkMinnow
 
 - type: construction
-  name: wooden buckler
-  fuzzyname: buckler wooden
-  id: WoodenBuckler
-  graph: WoodenBuckler
-  startNode: start
-  targetNode: woodenBuckler
-  category: construction-category-weapons
-  description: A nicely carved wooden shield!
-  icon: { sprite: Objects/Weapons/Melee/shields.rsi, state: buckler-icon }
-  objectType: Item
-
-- type: construction
-  name: makeshift shield
-  fuzzyname: shield makeshift
-  id: MakeshiftShield
-  graph: MakeshiftShield
-  startNode: start
-  targetNode: makeshiftShield
-  category: construction-category-weapons
-  description: Crude and falling apart. Why would you make this?
-  icon: { sprite: Objects/Weapons/Melee/shields.rsi, state: makeshift-icon }
-  objectType: Item
-
-- type: construction
-  name: glass shard arrow
-  fuzzyname: arrow glass shard
-  id: ImprovisedArrow
-  graph: ImprovisedArrow
-  startNode: start
-  targetNode: ImprovisedArrow
-  category: construction-category-weapons
-  description: An arrow tipped with pieces of a glass shard, for use with a bow.
-  icon: { sprite: Objects/Weapons/Guns/Bow/bow.rsi, state: wielded-arrow }
-  objectType: Item
-
-- type: construction
-  name: plasma glass shard arrow
-  fuzzyname: arrow plasma glass shard
-  id: ImprovisedArrowPlasma
-  graph: ImprovisedArrowPlasma
-  startNode: start
-  targetNode: ImprovisedArrowPlasma
-  category: construction-category-weapons
-  description: An arrow tipped with pieces of a plasma glass shard, for use with a bow.
-  icon: { sprite: Objects/Weapons/Guns/Bow/bow.rsi, state: wielded-arrow }
-  objectType: Item
-
-- type: construction
-  name: uranium glass shard arrow
-  fuzzyname: arrow glass shard uranium
-  id: ImprovisedArrowUranium
-  graph: ImprovisedArrowUranium
-  startNode: start
-  targetNode: ImprovisedArrowUranium
-  category: construction-category-weapons
-  description: An arrow tipped with pieces of a uranium glass shard, for use with a bow.
-  icon: { sprite: Objects/Weapons/Guns/Bow/bow.rsi, state: wielded-arrow }
-  objectType: Item
-
-- type: construction
-  name: improvised bow
-  fuzzyname: bow improvised
-  id: ImprovisedBow
-  graph: ImprovisedBow
-  startNode: start
-  targetNode: ImprovisedBow
-  category: construction-category-weapons
-  description: A shoddily constructed bow made out of wood and cloth. It's not much, but it's gotten the job done for millennia.
-  icon: { sprite: Objects/Weapons/Guns/Bow/bow.rsi, state: unwielded }
-  objectType: Item
-
-- type: construction
-  name: bone spear
-  fuzzyname: speak bone silk
+  parent: Spear
   id: SpearBone
+  fuzzyname: speak bone silk
   graph: SpearBone
-  startNode: start
-  targetNode: spear
-  category: construction-category-weapons
-  description: Bones and silk combined together.
-  icon: { sprite: Objects/Weapons/Melee/bone_spear.rsi, state: spear }
-  objectType: Item
+
+- type: construction
+  parent: BaseWeapon
+  id: Bola
+  fuzzyname: bolas makeshift
+  graph: Bola
+  targetNode: bola
+
+- type: construction
+  parent: BaseWeapon
+  id: WoodenBuckler
+  fuzzyname: buckler wooden
+  graph: WoodenBuckler
+  targetNode: woodenBuckler
+
+- type: construction
+  parent: BaseWeapon
+  id: CardShield
+  graph: CardShield
+  targetNode: cardShield
+
+- type: construction
+  parent: BaseWeapon
+  id: MakeshiftShield
+  fuzzyname: shield makeshift
+  graph: MakeshiftShield
+  targetNode: makeshiftShield
+
+- type: construction
+  parent: BaseWeapon
+  id: ImprovisedArrow
+  fuzzyname: arrow glass shard
+  graph: ImprovisedArrow
+  targetNode: ImprovisedArrow
+
+- type: construction
+  parent: BaseWeapon
+  id: ImprovisedArrowCarp
+  graph: ImprovisedArrowCarp
+  targetNode: ImprovisedArrowCarp
+
+- type: construction
+  parent: BaseWeapon
+  id: ImprovisedArrowPlasma
+  fuzzyname: arrow plasma glass shard
+  graph: ImprovisedArrowPlasma
+  targetNode: ImprovisedArrowPlasma
+
+- type: construction
+  parent: BaseWeapon
+  id: ImprovisedArrowUranium
+  fuzzyname: arrow glass shard uranium
+  graph: ImprovisedArrowUranium
+  targetNode: ImprovisedArrowUranium
+
+- type: construction
+  parent: BaseWeapon
+  id: CardArrow
+  graph: CardArrow
+  targetNode: CardArrow
+
+- type: construction
+  parent: BaseWeapon
+  id: ImprovisedBow
+  fuzzyname: bow improvised
+  graph: ImprovisedBow
+  targetNode: ImprovisedBow
+
+- type: construction
+  parent: BaseWeapon
+  id: ClothingHandsKnuckleDustersBrass
+  graph: ClothingHandsKnuckleDustersBrass
+  targetNode: icon
+
+- type: construction
+  parent: BaseWeapon
+  id: CardSword
+  graph: CardSword
+  targetNode: cardSword
+# endregion Weapons

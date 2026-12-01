@@ -101,7 +101,8 @@ public sealed class VgGlideSystem : EntitySystem
 
         // Once more after the slide ends, to settle the view back.
         if (local != null && (localGliding || _eyeGliding))
-            _eye.UpdateEyeOffset(local.Value);
+            if (TryComp<EyeComponent>(local.Value, out var eyeComp))
+                _eye.UpdateEyeOffset((local.Value, eyeComp));
         _eyeGliding = localGliding;
     }
 

@@ -11,6 +11,8 @@ using Content.Shared.Inventory;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -63,7 +65,7 @@ public sealed class VgPlasmaContaminationTest
 
     private static float Toxin(IEntityManager entMan, EntityUid mob)
     {
-        return entMan.GetComponent<DamageableComponent>(mob).Damage.DamageDict.GetValueOrDefault("Toxin").Float();
+        return entMan.System<DamageableSystem>().GetAllDamage(mob).DamageDict.GetValueOrDefault("Toxin").Float();
     }
 
     private static float EyeDamage(IEntityManager entMan, EntityUid mob)

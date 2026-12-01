@@ -43,6 +43,10 @@
   physicalDesc: reagent-physical-desc-translucent
   flavor: medicine
   color: "#5962F8"
+  plantMetabolism: # VG botany: mutates the ecology genes
+  - !type:PlantAdjustMutationLevel
+    amount: 1
+    mutationTable: VgGeneEcology
 
 - type: vgReagent
   id: bicaridine
@@ -64,6 +68,10 @@
   physicalDesc: reagent-physical-desc-translucent
   flavor: medicine
   color: "#C2733F"
+  plantMetabolism: # VG botany: mutates the ecophysiology genes
+  - !type:PlantAdjustMutationLevel
+    amount: 1
+    mutationTable: VgGeneEcophysiology
 
 - type: vgReagent
   id: kelotane
@@ -79,6 +87,10 @@
   physicalDesc: reagent-physical-desc-translucent
   flavor: medicine
   color: "#4CE9FF"
+  plantMetabolism: # VG botany: mutates the xenophysiology genes
+  - !type:PlantAdjustMutationLevel
+    amount: 1
+    mutationTable: VgGeneXenophysiology
 
 - type: vgReagent
   id: dexalin
@@ -190,6 +202,10 @@
   physicalDesc: reagent-physical-desc-translucent
   flavor: medicine
   color: "#4CE9FF"
+  plantMetabolism: # VG botany: mutates the xenophysiology genes
+  - !type:PlantAdjustMutationLevel
+    amount: 1
+    mutationTable: VgGeneXenophysiology
 
 # vg13 sets oxygen damage to 0 outright.
 - type: vgReagent
@@ -223,6 +239,12 @@
   physicalDesc: reagent-physical-desc-translucent
   flavor: medicine
   color: "#C8A5DC"
+  plantMetabolism: # VG botany: makes the plant younger, 25% chance of an ecophysiology mutation
+  - !type:PlantAffectGrowth
+    amount: -2
+  - !type:PlantAdjustMutationLevel
+    amount: 0.25
+    mutationTable: VgGeneEcophysiology
 
 - type: vgReagent
   id: clonexadone

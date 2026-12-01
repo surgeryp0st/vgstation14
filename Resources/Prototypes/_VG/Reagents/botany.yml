@@ -1,0 +1,194 @@
+# vg13 hydroponics chemicals that SS14 does not have
+# (vgstation13 code/modules/reagents/reagents/reagents_plant.dm and reagents_toxin.dm).
+
+- type: reagent
+  id: ammoniumnitrate
+  name: reagent-name-vg-ammonium-nitrate
+  group: Botanical
+  desc: reagent-desc-vg-ammonium-nitrate
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: bitter
+  color: "#604030"
+  # VG: a variant of diethylamine, with the same effect on plants.
+  plantMetabolism:
+  - !type:PlantAdjustNutrition
+    amount: 0.1
+  - !type:PlantAdjustPests
+    probability: 0.1
+    amount: -1
+  - !type:PlantAdjustHealth
+    amount: 0.1
+  - !type:PlantAffectGrowth
+    probability: 0.2
+    amount: 1
+  - !type:PlantDiethylamine {}
+
+# vg13 /datum/reagent/diethylamine has no on_mob_life.
+
+- type: reagent
+  id: insecticide
+  name: reagent-name-vg-insecticide
+  group: Botanical
+  desc: reagent-desc-vg-insecticide
+  physicalDesc: reagent-physical-desc-bubbling
+  flavor: bitter
+  color: "#49002E"
+  # VG: plant_pests = -8, no harm to the plant.
+  plantMetabolism:
+  - !type:PlantAdjustPests
+    amount: -8
+
+# vg13 /datum/reagent/toxin/insecticide: a toxin (0.2 toxin a Life() tick, custom_metabolism 0.01).
+- type: vgReagent
+  id: insecticide
+  metabolism: 0.01
+  effects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 0.2
+    flat: true
+
+- type: reagent
+  id: metastable
+  name: reagent-name-vg-metastable-mutagen
+  group: Toxins
+  desc: reagent-desc-vg-metastable-mutagen
+  physicalDesc: reagent-physical-desc-glowing
+  allowedJobs:
+  - Chemist
+  - Botanist
+  flavor: bitter
+  color: "#13BC5E"
+  # VG: "controlled" mutations - only the plant's chemicals mutate.
+  plantMetabolism:
+  - !type:PlantAdjustMutationLevel
+    amount: 1
+    mutationTable: VgMetastableMutations
+
+# vg13 /datum/reagent/mutagen/metastable: 3 internal radiation a Life() tick. Not ported: rad_tick advancing (waits on
+# radiation sickness stages).
+- type: vgReagent
+  id: metastable
+  effects:
+  - !type:VgAdjustRadiation
+    amount: 3
+
+- type: randomPlantMutationList
+  id: VgMetastableMutations
+  ignoreMutationMod: false
+  mutations:
+  - name: ChangeChemicals
+    baseOdds: 0.3 # VG: 30% chance per dose to mutate the plant's chemicals
+    persists: false
+    effect: !type:PlantMutateChemicals
+      randomChemTables:
+      - RandomPickBotanyGeneralReagent
+      - RandomPickBotanyFarmingReagent
+
+# ---------------------------------------------------------------- vg13 "advanced" plant chemicals
+# Each mutates one vg13 gene group (Resources/Prototypes/_VG/Botany/gene_mutations.yml). vg13's subtypes copy their
+# parent's on_mob_life (vgReagent prototypes don't inherit). Clonexadone's plant effect is on the vg13 reagent in
+# medicine.yml.
+
+- type: reagent
+  id: hyperzine
+  name: reagent-name-vg-hyperzine
+  group: Narcotics
+  desc: reagent-desc-vg-hyperzine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#DCDCDC"
+  plantMetabolism: # VG: mutates the metabolism genes
+  - !type:PlantAdjustMutationLevel
+    amount: 1
+    mutationTable: VgGeneMetabolism
+
+# vg13 hyperzine: custom_metabolism 0.03, overdose at REAGENTS_OVERDOSE / 2. Not ported: the movement speed (waits on
+# reagents in vg13's movement tally), the twitch emotes and the overdose's heart damage.
+- type: vgReagent
+  id: hyperzine
+  metabolism: 0.03
+  overdoseAmount: 15
+
+- type: reagent
+  id: cocaine
+  name: reagent-name-vg-cocaine
+  group: Narcotics
+  desc: reagent-desc-vg-cocaine
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: bitter
+  color: "#FFFFFF"
+  plantMetabolism: # VG: a hyperzine subtype, mutates the metabolism genes
+  - !type:PlantAdjustMutationLevel
+    amount: 1
+    mutationTable: VgGeneMetabolism
+
+- type: vgReagent
+  id: cocaine
+  metabolism: 0.03
+  overdoseAmount: 15
+
+- type: reagent
+  id: creatine
+  name: reagent-name-vg-creatine
+  group: Narcotics
+  desc: reagent-desc-vg-creatine
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: bitter
+  color: "#6F884F"
+  plantMetabolism: # VG: mutates the development genes
+  - !type:PlantAdjustMutationLevel
+    amount: 1
+    mutationTable: VgGeneDevelopment
+
+# vg13 creatine: custom_metabolism 0.1. Not ported: the hulking and the muscles tearing (wait on genetics).
+- type: vgReagent
+  id: creatine
+  metabolism: 0.1
+
+- type: reagent
+  id: opium
+  name: reagent-name-vg-opium
+  group: Medicine
+  desc: reagent-desc-vg-opium
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#AE9260"
+  plantMetabolism: # VG: a bicaridine subtype, mutates the ecology genes
+  - !type:PlantAdjustMutationLevel
+    amount: 1
+    mutationTable: VgGeneEcology
+
+# vg13 /datum/reagent/bicaridine/opium: bicaridine with pain_resistance 80.
+- type: vgReagent
+  id: opium
+  overdoseAmount: 30
+  painResistance: 80
+  effects:
+  - !type:VgHealOrgan
+    brute: 2
+  overdoseEffects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 1
+    flat: true
+
+- type: reagent
+  id: tannic_acid
+  name: reagent-name-vg-tannic-acid
+  group: Medicine
+  desc: reagent-desc-vg-tannic-acid
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#150A03"
+  plantMetabolism: # VG: a kelotane subtype, mutates the ecophysiology genes
+  - !type:PlantAdjustMutationLevel
+    amount: 1
+    mutationTable: VgGeneEcophysiology
+
+# vg13 /datum/reagent/kelotane/tannic_acid: kelotane.
+- type: vgReagent
+  id: tannic_acid
+  effects:
+  - !type:VgHealOrgan
+    burn: 2

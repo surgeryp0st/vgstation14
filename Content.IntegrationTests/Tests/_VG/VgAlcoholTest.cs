@@ -6,6 +6,8 @@ using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.FixedPoint;
 using Robust.Shared.GameObjects;
+using Content.Shared.Body.Systems;
+using Content.Shared.Body.Components;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -24,13 +26,13 @@ public sealed class VgAlcoholTest
 
     private static void Inject(IEntityManager entMan, EntityUid uid, string reagent, float amount)
     {
-        entMan.System<Content.Server.Body.Systems.BloodstreamSystem>().TryAddToChemicals(uid, new Solution(reagent, FixedPoint2.New(amount)));
+        entMan.System<Content.Shared.Body.Systems.BloodstreamSystem>().TryAddToBloodstream(uid, new Solution(reagent, FixedPoint2.New(amount)));
     }
 
     private static float Amount(IEntityManager entMan, EntityUid uid, string reagent)
     {
         var bloodstream = entMan.GetComponent<BloodstreamComponent>(uid);
-        entMan.System<SharedSolutionContainerSystem>().ResolveSolution(uid, bloodstream.ChemicalSolutionName, ref bloodstream.ChemicalSolution, out var chemicals);
+        entMan.System<SharedSolutionContainerSystem>().ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals);
         return chemicals!.GetTotalPrototypeQuantity(reagent).Float();
     }
 

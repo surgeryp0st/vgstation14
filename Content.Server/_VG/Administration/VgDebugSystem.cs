@@ -13,6 +13,9 @@ using Content.Shared.Damage;
 using Content.Shared.Database;
 using Content.Shared.Verbs;
 using Robust.Shared.Player;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Atmos.Components;
 
 namespace Content.Server._VG.Administration;
 
@@ -238,7 +241,7 @@ public sealed class VgDebugSystem : EntitySystem
 
         if (TryComp<DamageableComponent>(target, out var damageable))
         {
-            var dict = damageable.Damage.DamageDict;
+            var dict = EntityManager.System<DamageableSystem>().GetAllDamage((target, damageable)).DamageDict;
             float Get(string type) => dict.TryGetValue(type, out var v) ? v.Float() : 0;
             sb.Append('\n').Append(Loc.GetString("vg-debug-readout-damage",
                 ("brute", Get("Brute")), ("burn", Get("Burn")), ("toxin", Get("Toxin")), ("oxygen", Get("Oxygen")),

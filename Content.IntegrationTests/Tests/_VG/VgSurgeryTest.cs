@@ -8,6 +8,8 @@ using Content.Shared.Interaction;
 using Content.Shared.Standing;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -171,7 +173,7 @@ public sealed class VgSurgeryTest
             var t3 = Setup(entMan, map.GridCoords.Offset(new System.Numerics.Vector2(4, 0)));
             entMan.System<VgCombatSystem>().SetZone(t3.Surgeon, VgLimbs.Chest);
             var slash = new Content.Shared.Damage.DamageSpecifier(server.ProtoMan.Index<Content.Shared.Damage.Prototypes.DamageTypePrototype>("Slash"), 15);
-            entMan.System<Content.Shared.Damage.DamageableSystem>().TryChangeDamage(t3.Patient, slash.WithVgZone(VgLimbs.Chest), true);
+            entMan.System<Content.Shared.Damage.Systems.DamageableSystem>().TryChangeDamage(t3.Patient, slash.WithVgZone(VgLimbs.Chest), true);
             Use(entMan, t3, "VgBruisePack");
             Assert.That(t3.Body.Comp.Limbs[VgLimbs.Chest].Wounds.All(w => w.Bandaged), "a bruise pack still bandages");
         });

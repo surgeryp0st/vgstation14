@@ -7,7 +7,7 @@ namespace Content.Shared._VG.Nutrition;
 ///     SS14's hunger and thirst, which are removed from the mob. Starvation only exists in vg13's hardcore mode, which
 ///     is off by default and not ported.
 /// </summary>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class VgNutritionComponent : Component
 {
     /// <summary>

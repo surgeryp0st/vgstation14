@@ -4,6 +4,8 @@ using Content.Shared.Damage.Prototypes;
 using Content.Shared.Popups;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Shared._VG.Body;
 
@@ -94,7 +96,7 @@ public abstract partial class SharedVgBodySystem
                 case VgOrgans.Kidneys:
                     // Healthy kidneys slowly filter out light toxin damage.
                     if (lifeTick % KidneyInterval == 0 && toxin <= 15 && !organ.IsBroken)
-                        _damageable.TryChangeDamage(ent, new DamageSpecifier(Prototypes.Index(ToxinDamage), -0.5f), true);
+                        _damageable.TryChangeDamage(ent.Owner, new DamageSpecifier(Prototypes.Index(ToxinDamage), -0.5f), true);
                     break;
 
                 // The liver's handle_toxins() looks at the reagents in the blood, so it runs server-side with
@@ -195,7 +197,7 @@ public abstract partial class SharedVgBodySystem
     private float GetDamage(EntityUid uid, string type)
     {
         return TryComp<DamageableComponent>(uid, out var damageable) &&
-               damageable.Damage.DamageDict.TryGetValue(type, out var value)
+               _damageable.GetAllDamage((uid, damageable)).DamageDict.TryGetValue(type, out var value)
             ? value.Float()
             : 0;
     }

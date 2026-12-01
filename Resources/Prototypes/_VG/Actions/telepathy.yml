@@ -1,11 +1,17 @@
 # vg13 /spell/targeted/telepathy
 - type: entity
+  parent: BaseMentalAction
   id: VgActionTelepathy
   name: vg-action-telepathy-name
   description: vg-action-telepathy-description
   components:
+  - type: Action
+    itemIconStyle: NoItem
+    checkCanInteract: false
+  - type: Sprite
+    sprite: _VG/mob/screen_spells.rsi
+    layers:
+    - state: gen_project
   - type: InstantAction
-    icon: { sprite: _VG/mob/screen_spells.rsi, state: gen_project }
     event: !type:OpenUiActionEvent
       key: enum.VgTelepathyUiKey.Key
-    checkCanInteract: false

@@ -3,8 +3,7 @@ using System.Linq;
 using Content.Server.Atmos.Piping.Unary.Components;
 using Content.Server._VG.Atmos;
 using Content.Server.Atmos.EntitySystems;
-using Content.Server.Disposal.Tube;
-using Content.Server.Disposal.Tube.Components;
+using Content.Shared.Disposal.Tube;
 using Content.Server.NodeContainer;
 using Content.Server.NodeContainer.NodeGroups;
 using Content.Server.NodeContainer.Nodes;
@@ -14,6 +13,8 @@ using Robust.Server.GameObjects;
 using Robust.Shared.ContentPack;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Utility;
+using Content.Shared.NodeContainer;
+using Robust.Shared.EntitySerialization.Systems;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -59,7 +60,7 @@ public sealed class VgConvertedMapTest
         await server.WaitPost(() =>
         {
             mapSys.CreateMap(out var mapId);
-            Assert.That(mapLoader.TryLoad(mapId, $"Maps/_VG/{map}.yml", out _));
+            Assert.That(mapLoader.TryLoadMap(new Robust.Shared.Utility.ResPath($"Maps/_VG/{map}.yml"), out _, out _));
         });
         await pair.RunTicksSync(30);
 
@@ -122,9 +123,8 @@ public sealed class VgConvertedMapTest
             foreach (var (tube, _) in entMan.EntityQuery<DisposalTubeComponent, MetaDataComponent>())
             {
                 tubes++;
-                var ev = new GetDisposalsConnectableDirectionsEvent();
-                entMan.EventBus.RaiseLocalEvent(tube.Owner, ref ev);
-                if (ev.Connectable.All(d => disposal.NextTubeFor(tube.Owner, d, tube) != null))
+                var exits = disposal.GetTubeConnectableDirections((tube.Owner, tube));
+                if (exits.All(d => disposal.GetTubeInDirection((tube.Owner, tube), d) != null))
                     tubesConnected++;
             }
 

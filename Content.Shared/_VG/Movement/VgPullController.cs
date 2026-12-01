@@ -16,7 +16,7 @@ namespace Content.Shared._VG.Movement;
 public sealed class VgPullController : VirtualController
 {
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly VgTileMovementSystem _tileMovement = default!;
+    [Dependency] private VgTileMovementSystem _tileMovement = default!;
     [Dependency] private readonly PullingSystem _pulling = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
 
@@ -44,16 +44,13 @@ public sealed class VgPullController : VirtualController
         UpdatesAfter.Add(typeof(TileFrictionController));
     }
 
-    public override void UpdateBeforeMapSolve(bool prediction, Robust.Shared.Physics.Dynamics.PhysicsMapComponent mapComponent, float frameTime)
+    public override void UpdateBeforeSolve(bool prediction, float frameTime)
     {
-        base.UpdateBeforeMapSolve(prediction, mapComponent, frameTime);
+        base.UpdateBeforeSolve(prediction, frameTime);
 
         var query = EntityQueryEnumerator<VgMovementComponent, PullerComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var movement, out var puller, out var xform))
         {
-            if (xform.MapUid != mapComponent.Owner)
-                continue;
-
             // Tile movers step what they pull after them (VgTileMovementSystem).
             if (puller.Pulling is not { } pulled || _tileMovement.Handles(uid, xform))
             {

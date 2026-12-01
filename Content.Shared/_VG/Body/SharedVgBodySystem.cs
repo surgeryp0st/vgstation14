@@ -21,6 +21,8 @@ using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Shared._VG.Body;
 
@@ -44,7 +46,7 @@ public abstract partial class SharedVgBodySystem : EntitySystem
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!;
+    [Dependency] private readonly SharedHideableHumanoidLayersSystem _humanoid = default!;
     [Dependency] private readonly Content.Shared._VG.Species.VgSpeciesSystem _species = default!;
     [Dependency] private readonly InventorySystem _inventory = default!;
     [Dependency] private readonly VgPopupSystem _vgPopup = default!;
@@ -298,12 +300,10 @@ public abstract partial class SharedVgBodySystem : EntitySystem
     /// </summary>
     private void SyncLimbs(Entity<VgBodyComponent> ent, DamageableComponent damageable, DamageSpecifier? delta)
     {
-        var dict = damageable.Damage.DamageDict;
-        if (!dict.TryGetValue(VgDamageTranslation.Brute, out var targetBrute) |
-            !dict.TryGetValue(VgDamageTranslation.Burn, out var targetBurn))
-        {
-            return;
-        }
+        // Upstream no longer keeps zero entries, so a missing type means none of it.
+        var dict = _damageable.GetAllDamage((ent, damageable)).DamageDict;
+        var targetBrute = dict.GetValueOrDefault(VgDamageTranslation.Brute);
+        var targetBurn = dict.GetValueOrDefault(VgDamageTranslation.Burn);
 
         var (brute, burn) = GetOrganicDamage(ent.Comp);
         var bruteDiff = targetBrute.Float() - brute;
@@ -342,17 +342,18 @@ public abstract partial class SharedVgBodySystem : EntitySystem
         if (!Resolve(ent, ref damageable, false))
             return;
 
-        var dict = damageable.Damage.DamageDict;
+        var damage = _damageable.GetAllDamage((ent, damageable));
+        var dict = damage.DamageDict;
         var (brute, burn) = GetOrganicDamage(ent.Comp);
         var changed = false;
 
-        if (dict.TryGetValue(VgDamageTranslation.Brute, out var oldBrute) && oldBrute != FixedPoint2.New(brute))
+        if (dict.GetValueOrDefault(VgDamageTranslation.Brute) != FixedPoint2.New(brute))
         {
             dict[VgDamageTranslation.Brute] = FixedPoint2.New(brute);
             changed = true;
         }
 
-        if (dict.TryGetValue(VgDamageTranslation.Burn, out var oldBurn) && oldBurn != FixedPoint2.New(burn))
+        if (dict.GetValueOrDefault(VgDamageTranslation.Burn) != FixedPoint2.New(burn))
         {
             dict[VgDamageTranslation.Burn] = FixedPoint2.New(burn);
             changed = true;
@@ -364,7 +365,7 @@ public abstract partial class SharedVgBodySystem : EntitySystem
         _syncing = true;
         try
         {
-            _damageable.DamageChanged(ent, damageable);
+            _damageable.SetDamage((ent, damageable), damage);
         }
         finally
         {

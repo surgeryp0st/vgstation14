@@ -25,6 +25,8 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Shared._VG.Combat;
 
@@ -166,7 +168,7 @@ public sealed class VgGrabSystem : EntitySystem
         RemComp<VgGrabberComponent>(grabber);
         RemComp<VgGrabbedComponent>(victim);
         DeleteItem(item);
-        _speed.RefreshMovementSpeedModifiers(grabber);
+        _speed.RefreshMovementSpeedModifiers(grabber.Owner);
 
         if (TryComp<PullableComponent>(victim, out var pullable) && pullable.Puller == grabber.Owner)
             _pulling.TryStopPull(victim, pullable, grabber);
@@ -228,7 +230,7 @@ public sealed class VgGrabSystem : EntitySystem
         var userIdentity = Identity.Entity(ent, EntityManager);
         var victimIdentity = Identity.Entity(ent.Comp.Victim, EntityManager);
 
-        if (args.Cancelled || !_blocker.CanMove(ent) || _standing.IsDown(ent))
+        if (args.Cancelled || !_blocker.CanMove(ent) || _standing.IsDown(ent.Owner))
         {
             Visible(ent, ent, Loc.GetString("vg-grab-strangle-fail", ("user", userIdentity), ("target", victimIdentity)));
             SetState(ent, VgGrabState.Neck);
@@ -314,7 +316,7 @@ public sealed class VgGrabSystem : EntitySystem
 
         // Can't struggle while stunned or on the floor.
         var now = _timing.CurTime;
-        if (now < ent.Comp.NextEscape || HasComp<StunnedComponent>(ent) || _standing.IsDown(ent))
+        if (now < ent.Comp.NextEscape || HasComp<StunnedComponent>(ent) || _standing.IsDown(ent.Owner))
             return;
 
         ent.Comp.NextEscape = now + GrabDelay;
@@ -383,7 +385,7 @@ public sealed class VgGrabSystem : EntitySystem
         RemComp<VgGrabbedComponent>(ent.Comp.Victim);
         RemComp<VgGrabberComponent>(ent);
         DeleteItem(item);
-        _speed.RefreshMovementSpeedModifiers(ent);
+        _speed.RefreshMovementSpeedModifiers(ent.Owner);
     }
 
     /// <summary>

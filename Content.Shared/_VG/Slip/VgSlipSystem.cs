@@ -19,6 +19,8 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Timing;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Shared._VG.Slip;
 
@@ -78,7 +80,7 @@ public sealed class VgSlipSystem : EntitySystem
         // Shoes that don't slip (and magboots) help with everything but lube.
         if (kind != VgSlipKind.Lube)
         {
-            var attempt = new SlipAttemptEvent();
+            var attempt = new SlipAttemptEvent(source);
             RaiseLocalEvent(victim, attempt);
             if (attempt.NoSlip)
                 return true;
@@ -103,7 +105,7 @@ public sealed class VgSlipSystem : EntitySystem
         if (TryComp<InputMoverComponent>(victim, out var mover) && !mover.Sprinting)
             return false;
 
-        var attempt = new SlipAttemptEvent();
+        var attempt = new SlipAttemptEvent(null);
         RaiseLocalEvent(victim, attempt);
         return !attempt.NoSlip;
     }

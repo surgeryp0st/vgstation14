@@ -1,11 +1,43 @@
-# Entities for the vg13-only species.
+# vg13-only species on upstream's organ-based body (see Resources/Prototypes/Body/Species/human.yml).
+# Body sprites are vg13's (Tools/_VG/species_rsi.py); internal organs are human ones.
 
 - type: entity
-  save: false
+  parent: AppearanceHuman
+  id: AppearanceTajaran
+  categories: [ HideSpawnMenu ]
+  name: tajaran appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganTajaranTorso
+      Head: OrganTajaranHead
+      ArmLeft: OrganTajaranArmLeft
+      ArmRight: OrganTajaranArmRight
+      HandRight: OrganTajaranHandRight
+      HandLeft: OrganTajaranHandLeft
+      LegLeft: OrganTajaranLegLeft
+      LegRight: OrganTajaranLegRight
+      FootLeft: OrganTajaranFootLeft
+      FootRight: OrganTajaranFootRight
+      Brain: OrganHumanBrain
+      Eyes: OrganHumanEyes
+      Tongue: OrganHumanTongue
+      Appendix: OrganHumanAppendix
+      Ears: OrganHumanEars
+      Lungs: OrganHumanLungs
+      Heart: OrganHumanHeart
+      Stomach: OrganHumanStomach
+      Liver: OrganHumanLiver
+      Kidneys: OrganHumanKidneys
+  - type: HumanoidProfile
+    species: Tajaran
+
+- type: entity
+  parent:
+  - AppearanceTajaran
+  - BaseSpeciesMobOrganic
+  id: MobTajaran
   name: Urist McHands
-  parent: BaseMobSpeciesOrganic
-  id: BaseMobTajaran
-  abstract: true
   components:
   - type: Icon
     sprite: _VG/mob/human_races/tajaran.rsi
@@ -15,47 +47,107 @@
     spawned:
     - id: FoodMeatHuman
       amount: 5
-  - type: HumanoidAppearance
-    species: Tajaran
-    hideLayersOnEquip:
-    - Hair
-    - Snout
-  - type: Inventory
-    femaleDisplacements:
-      jumpsuit:
-        sizeMaps:
-          32:
-            sprite: Mobs/Species/Human/displacement.rsi
-            state: jumpsuit-female
   # VG: vg13 species numbers.
   - type: VgSpecies
     species: Tajaran
 
 - type: entity
-  save: false
-  name: Urist McHands
-  parent: BaseMobTajaran
-  id: MobTajaran
-
-- type: entity
-  parent: BaseSpeciesDummy
-  id: MobTajaranDummy
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Inventory
-    femaleDisplacements:
-      jumpsuit:
-        sizeMaps:
-          32:
-            sprite: Mobs/Species/Human/displacement.rsi
-            state: jumpsuit-female
-
-- type: entity
-  save: false
-  name: Urist McHands
-  parent: BaseMobSpeciesOrganic
-  id: BaseMobSkrell
+  parent: OrganHuman
+  id: OrganTajaranExternal
   abstract: true
+  components:
+  - type: Sprite
+    sprite: _VG/mob/human_races/tajaran.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _VG/mob/human_races/tajaran.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganTajaranExternal ]
+  id: OrganTajaranTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganTajaranExternal ]
+  id: OrganTajaranHead
+  components:
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Hair
+    - enum.HumanoidVisualLayers.Snout
+    - enum.HumanoidVisualLayers.FacialHair
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganTajaranExternal ]
+  id: OrganTajaranArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganTajaranExternal ]
+  id: OrganTajaranArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganTajaranExternal ]
+  id: OrganTajaranHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganTajaranExternal ]
+  id: OrganTajaranHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganTajaranExternal ]
+  id: OrganTajaranLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganTajaranExternal ]
+  id: OrganTajaranLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganTajaranExternal ]
+  id: OrganTajaranFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganTajaranExternal ]
+  id: OrganTajaranFootRight
+
+- type: entity
+  parent: AppearanceHuman
+  id: AppearanceSkrell
+  categories: [ HideSpawnMenu ]
+  name: skrell appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganSkrellTorso
+      Head: OrganSkrellHead
+      ArmLeft: OrganSkrellArmLeft
+      ArmRight: OrganSkrellArmRight
+      HandRight: OrganSkrellHandRight
+      HandLeft: OrganSkrellHandLeft
+      LegLeft: OrganSkrellLegLeft
+      LegRight: OrganSkrellLegRight
+      FootLeft: OrganSkrellFootLeft
+      FootRight: OrganSkrellFootRight
+      Brain: OrganHumanBrain
+      Eyes: OrganHumanEyes
+      Tongue: OrganHumanTongue
+      Appendix: OrganHumanAppendix
+      Ears: OrganHumanEars
+      Lungs: OrganHumanLungs
+      Heart: OrganHumanHeart
+      Stomach: OrganHumanStomach
+      Liver: OrganHumanLiver
+      Kidneys: OrganHumanKidneys
+  - type: HumanoidProfile
+    species: Skrell
+
+- type: entity
+  parent:
+  - AppearanceSkrell
+  - BaseSpeciesMobOrganic
+  id: MobSkrell
+  name: Urist McHands
   components:
   - type: Icon
     sprite: _VG/mob/human_races/skrell.rsi
@@ -65,47 +157,107 @@
     spawned:
     - id: FoodMeatHuman
       amount: 5
-  - type: HumanoidAppearance
-    species: Skrell
-    hideLayersOnEquip:
-    - Hair
-    - Snout
-  - type: Inventory
-    femaleDisplacements:
-      jumpsuit:
-        sizeMaps:
-          32:
-            sprite: Mobs/Species/Human/displacement.rsi
-            state: jumpsuit-female
   # VG: vg13 species numbers.
   - type: VgSpecies
     species: Skrell
 
 - type: entity
-  save: false
-  name: Urist McHands
-  parent: BaseMobSkrell
-  id: MobSkrell
-
-- type: entity
-  parent: BaseSpeciesDummy
-  id: MobSkrellDummy
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Inventory
-    femaleDisplacements:
-      jumpsuit:
-        sizeMaps:
-          32:
-            sprite: Mobs/Species/Human/displacement.rsi
-            state: jumpsuit-female
-
-- type: entity
-  save: false
-  name: Urist McHands
-  parent: BaseMobSpeciesOrganic
-  id: BaseMobGrey
+  parent: OrganHuman
+  id: OrganSkrellExternal
   abstract: true
+  components:
+  - type: Sprite
+    sprite: _VG/mob/human_races/skrell.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _VG/mob/human_races/skrell.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganSkrellExternal ]
+  id: OrganSkrellTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganSkrellExternal ]
+  id: OrganSkrellHead
+  components:
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Hair
+    - enum.HumanoidVisualLayers.Snout
+    - enum.HumanoidVisualLayers.FacialHair
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganSkrellExternal ]
+  id: OrganSkrellArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganSkrellExternal ]
+  id: OrganSkrellArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganSkrellExternal ]
+  id: OrganSkrellHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganSkrellExternal ]
+  id: OrganSkrellHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganSkrellExternal ]
+  id: OrganSkrellLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganSkrellExternal ]
+  id: OrganSkrellLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganSkrellExternal ]
+  id: OrganSkrellFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganSkrellExternal ]
+  id: OrganSkrellFootRight
+
+- type: entity
+  parent: AppearanceHuman
+  id: AppearanceGrey
+  categories: [ HideSpawnMenu ]
+  name: grey appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganGreyTorso
+      Head: OrganGreyHead
+      ArmLeft: OrganGreyArmLeft
+      ArmRight: OrganGreyArmRight
+      HandRight: OrganGreyHandRight
+      HandLeft: OrganGreyHandLeft
+      LegLeft: OrganGreyLegLeft
+      LegRight: OrganGreyLegRight
+      FootLeft: OrganGreyFootLeft
+      FootRight: OrganGreyFootRight
+      Brain: OrganHumanBrain
+      Eyes: OrganHumanEyes
+      Tongue: OrganHumanTongue
+      Appendix: OrganHumanAppendix
+      Ears: OrganHumanEars
+      Lungs: OrganHumanLungs
+      Heart: OrganHumanHeart
+      Stomach: OrganHumanStomach
+      Liver: OrganHumanLiver
+      Kidneys: OrganHumanKidneys
+  - type: HumanoidProfile
+    species: Grey
+
+- type: entity
+  parent:
+  - AppearanceGrey
+  - BaseSpeciesMobOrganic
+  id: MobGrey
+  name: Urist McHands
   components:
   - type: Icon
     sprite: _VG/mob/human_races/grey.rsi
@@ -115,18 +267,6 @@
     spawned:
     - id: FoodMeatHuman
       amount: 5
-  - type: HumanoidAppearance
-    species: Grey
-    hideLayersOnEquip:
-    - Hair
-    - Snout
-  - type: Inventory
-    femaleDisplacements:
-      jumpsuit:
-        sizeMaps:
-          32:
-            sprite: Mobs/Species/Human/displacement.rsi
-            state: jumpsuit-female
   # VG: vg13 species numbers.
   - type: VgSpecies
     species: Grey
@@ -144,40 +284,112 @@
       Extinguish: [ Touch ]
       Acidic: [ Touch, Ingestion ]
     reactions:
-    - reagents: [ Water, SpaceCleaner ]
+    - reagents: [ Water, Holywater, SpaceCleaner ]
       methods: [ Touch ]
       effects:
-      - !type:WashCreamPieReaction
+      - !type:WashCreamPie
     - reagents: [ Water ]
       methods: [ Touch ]
       effects:
       - !type:VgGreyWaterSplash
 
 - type: entity
-  save: false
-  name: Urist McHands
-  parent: BaseMobGrey
-  id: MobGrey
-
-- type: entity
-  parent: BaseSpeciesDummy
-  id: MobGreyDummy
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Inventory
-    femaleDisplacements:
-      jumpsuit:
-        sizeMaps:
-          32:
-            sprite: Mobs/Species/Human/displacement.rsi
-            state: jumpsuit-female
-
-- type: entity
-  save: false
-  name: Urist McHands
-  parent: BaseMobSpeciesOrganic
-  id: BaseMobInsectoid
+  parent: OrganHuman
+  id: OrganGreyExternal
   abstract: true
+  components:
+  - type: Sprite
+    sprite: _VG/mob/human_races/grey.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _VG/mob/human_races/grey.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganGreyExternal ]
+  id: OrganGreyTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganGreyExternal ]
+  id: OrganGreyHead
+  components:
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Hair
+    - enum.HumanoidVisualLayers.Snout
+    - enum.HumanoidVisualLayers.FacialHair
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganGreyExternal ]
+  id: OrganGreyArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganGreyExternal ]
+  id: OrganGreyArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganGreyExternal ]
+  id: OrganGreyHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganGreyExternal ]
+  id: OrganGreyHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganGreyExternal ]
+  id: OrganGreyLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganGreyExternal ]
+  id: OrganGreyLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganGreyExternal ]
+  id: OrganGreyFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganGreyExternal ]
+  id: OrganGreyFootRight
+
+- type: entity
+  parent: AppearanceHuman
+  id: AppearanceInsectoid
+  categories: [ HideSpawnMenu ]
+  name: insectoid appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganInsectoidTorso
+      Head: OrganInsectoidHead
+      ArmLeft: OrganInsectoidArmLeft
+      ArmRight: OrganInsectoidArmRight
+      HandRight: OrganInsectoidHandRight
+      HandLeft: OrganInsectoidHandLeft
+      LegLeft: OrganInsectoidLegLeft
+      LegRight: OrganInsectoidLegRight
+      FootLeft: OrganInsectoidFootLeft
+      FootRight: OrganInsectoidFootRight
+      Brain: OrganHumanBrain
+      Eyes: OrganHumanEyes
+      Tongue: OrganHumanTongue
+      Appendix: OrganHumanAppendix
+      Ears: OrganHumanEars
+      Lungs: OrganHumanLungs
+      Heart: OrganHumanHeart
+      Stomach: OrganHumanStomach
+      Liver: OrganHumanLiver
+      Kidneys: OrganHumanKidneys
+  - type: HumanoidProfile
+    species: Insectoid
+
+- type: entity
+  parent:
+  - AppearanceInsectoid
+  - BaseSpeciesMobOrganic
+  id: MobInsectoid
+  name: Urist McHands
   components:
   - type: Icon
     sprite: _VG/mob/human_races/insectoid.rsi
@@ -187,47 +399,107 @@
     spawned:
     - id: FoodMeatHuman
       amount: 5
-  - type: HumanoidAppearance
-    species: Insectoid
-    hideLayersOnEquip:
-    - Hair
-    - Snout
-  - type: Inventory
-    femaleDisplacements:
-      jumpsuit:
-        sizeMaps:
-          32:
-            sprite: Mobs/Species/Human/displacement.rsi
-            state: jumpsuit-female
   # VG: vg13 species numbers.
   - type: VgSpecies
     species: Insectoid
 
 - type: entity
-  save: false
-  name: Urist McHands
-  parent: BaseMobInsectoid
-  id: MobInsectoid
-
-- type: entity
-  parent: BaseSpeciesDummy
-  id: MobInsectoidDummy
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Inventory
-    femaleDisplacements:
-      jumpsuit:
-        sizeMaps:
-          32:
-            sprite: Mobs/Species/Human/displacement.rsi
-            state: jumpsuit-female
-
-- type: entity
-  save: false
-  name: Urist McHands
-  parent: BaseMobSpeciesOrganic
-  id: BaseMobPlasmaman
+  parent: OrganHuman
+  id: OrganInsectoidExternal
   abstract: true
+  components:
+  - type: Sprite
+    sprite: _VG/mob/human_races/insectoid.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _VG/mob/human_races/insectoid.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganInsectoidExternal ]
+  id: OrganInsectoidTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganInsectoidExternal ]
+  id: OrganInsectoidHead
+  components:
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Hair
+    - enum.HumanoidVisualLayers.Snout
+    - enum.HumanoidVisualLayers.FacialHair
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganInsectoidExternal ]
+  id: OrganInsectoidArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganInsectoidExternal ]
+  id: OrganInsectoidArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganInsectoidExternal ]
+  id: OrganInsectoidHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganInsectoidExternal ]
+  id: OrganInsectoidHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganInsectoidExternal ]
+  id: OrganInsectoidLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganInsectoidExternal ]
+  id: OrganInsectoidLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganInsectoidExternal ]
+  id: OrganInsectoidFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganInsectoidExternal ]
+  id: OrganInsectoidFootRight
+
+- type: entity
+  parent: AppearanceHuman
+  id: AppearancePlasmaman
+  categories: [ HideSpawnMenu ]
+  name: plasmaman appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganPlasmamanTorso
+      Head: OrganPlasmamanHead
+      ArmLeft: OrganPlasmamanArmLeft
+      ArmRight: OrganPlasmamanArmRight
+      HandRight: OrganPlasmamanHandRight
+      HandLeft: OrganPlasmamanHandLeft
+      LegLeft: OrganPlasmamanLegLeft
+      LegRight: OrganPlasmamanLegRight
+      FootLeft: OrganPlasmamanFootLeft
+      FootRight: OrganPlasmamanFootRight
+      Brain: OrganHumanBrain
+      Eyes: OrganHumanEyes
+      Tongue: OrganHumanTongue
+      Appendix: OrganHumanAppendix
+      Ears: OrganHumanEars
+      Lungs: OrganHumanLungs
+      Heart: OrganHumanHeart
+      Stomach: OrganHumanStomach
+      Liver: OrganHumanLiver
+      Kidneys: OrganHumanKidneys
+  - type: HumanoidProfile
+    species: Plasmaman
+
+- type: entity
+  parent:
+  - AppearancePlasmaman
+  - BaseSpeciesMobOrganic
+  id: MobPlasmaman
+  name: Urist McHands
   components:
   - type: Icon
     sprite: _VG/mob/human_races/plasmaman.rsi
@@ -237,18 +509,6 @@
     spawned:
     - id: FoodMeatHuman
       amount: 5
-  - type: HumanoidAppearance
-    species: Plasmaman
-    hideLayersOnEquip:
-    - Hair
-    - Snout
-  - type: Inventory
-    femaleDisplacements:
-      jumpsuit:
-        sizeMaps:
-          32:
-            sprite: Mobs/Species/Human/displacement.rsi
-            state: jumpsuit-female
   # VG: vg13 species numbers.
   - type: VgSpecies
     species: Plasmaman
@@ -258,30 +518,102 @@
     toxicGases: []
 
 - type: entity
-  save: false
-  name: Urist McHands
-  parent: BaseMobPlasmaman
-  id: MobPlasmaman
-
-- type: entity
-  parent: BaseSpeciesDummy
-  id: MobPlasmamanDummy
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Inventory
-    femaleDisplacements:
-      jumpsuit:
-        sizeMaps:
-          32:
-            sprite: Mobs/Species/Human/displacement.rsi
-            state: jumpsuit-female
-
-- type: entity
-  save: false
-  name: Urist McHands
-  parent: BaseMobSpeciesOrganic
-  id: BaseMobMushroom
+  parent: OrganHuman
+  id: OrganPlasmamanExternal
   abstract: true
+  components:
+  - type: Sprite
+    sprite: _VG/mob/human_races/plasmaman.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _VG/mob/human_races/plasmaman.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganPlasmamanExternal ]
+  id: OrganPlasmamanTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganPlasmamanExternal ]
+  id: OrganPlasmamanHead
+  components:
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Hair
+    - enum.HumanoidVisualLayers.Snout
+    - enum.HumanoidVisualLayers.FacialHair
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganPlasmamanExternal ]
+  id: OrganPlasmamanArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganPlasmamanExternal ]
+  id: OrganPlasmamanArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganPlasmamanExternal ]
+  id: OrganPlasmamanHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganPlasmamanExternal ]
+  id: OrganPlasmamanHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganPlasmamanExternal ]
+  id: OrganPlasmamanLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganPlasmamanExternal ]
+  id: OrganPlasmamanLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganPlasmamanExternal ]
+  id: OrganPlasmamanFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganPlasmamanExternal ]
+  id: OrganPlasmamanFootRight
+
+- type: entity
+  parent: AppearanceHuman
+  id: AppearanceMushroom
+  categories: [ HideSpawnMenu ]
+  name: mushroom appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganMushroomTorso
+      Head: OrganMushroomHead
+      ArmLeft: OrganMushroomArmLeft
+      ArmRight: OrganMushroomArmRight
+      HandRight: OrganMushroomHandRight
+      HandLeft: OrganMushroomHandLeft
+      LegLeft: OrganMushroomLegLeft
+      LegRight: OrganMushroomLegRight
+      FootLeft: OrganMushroomFootLeft
+      FootRight: OrganMushroomFootRight
+      Brain: OrganHumanBrain
+      Eyes: OrganHumanEyes
+      Tongue: OrganHumanTongue
+      Appendix: OrganHumanAppendix
+      Ears: OrganHumanEars
+      Lungs: OrganHumanLungs
+      Heart: OrganHumanHeart
+      Stomach: OrganHumanStomach
+      Liver: OrganHumanLiver
+      Kidneys: OrganHumanKidneys
+  - type: HumanoidProfile
+    species: Mushroom
+
+- type: entity
+  parent:
+  - AppearanceMushroom
+  - BaseSpeciesMobOrganic
+  id: MobMushroom
+  name: Urist McHands
   components:
   - type: Icon
     sprite: _VG/mob/human_races/mushroom.rsi
@@ -291,18 +623,6 @@
     spawned:
     - id: FoodMeatHuman
       amount: 5
-  - type: HumanoidAppearance
-    species: Mushroom
-    hideLayersOnEquip:
-    - Hair
-    - Snout
-  - type: Inventory
-    femaleDisplacements:
-      jumpsuit:
-        sizeMaps:
-          32:
-            sprite: Mobs/Species/Human/displacement.rsi
-            state: jumpsuit-female
   # VG: vg13 species numbers.
   - type: VgSpecies
     species: Mushroom
@@ -315,20 +635,61 @@
         type: VgTelepathyBoundUserInterface
 
 - type: entity
-  save: false
-  name: Urist McHands
-  parent: BaseMobMushroom
-  id: MobMushroom
+  parent: OrganHuman
+  id: OrganMushroomExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _VG/mob/human_races/mushroom.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _VG/mob/human_races/mushroom.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
 
 - type: entity
-  parent: BaseSpeciesDummy
-  id: MobMushroomDummy
-  categories: [ HideSpawnMenu ]
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganMushroomExternal ]
+  id: OrganMushroomTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganMushroomExternal ]
+  id: OrganMushroomHead
   components:
-  - type: Inventory
-    femaleDisplacements:
-      jumpsuit:
-        sizeMaps:
-          32:
-            sprite: Mobs/Species/Human/displacement.rsi
-            state: jumpsuit-female
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Hair
+    - enum.HumanoidVisualLayers.Snout
+    - enum.HumanoidVisualLayers.FacialHair
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganMushroomExternal ]
+  id: OrganMushroomArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganMushroomExternal ]
+  id: OrganMushroomArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganMushroomExternal ]
+  id: OrganMushroomHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganMushroomExternal ]
+  id: OrganMushroomHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganMushroomExternal ]
+  id: OrganMushroomLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganMushroomExternal ]
+  id: OrganMushroomLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganMushroomExternal ]
+  id: OrganMushroomFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganMushroomExternal ]
+  id: OrganMushroomFootRight

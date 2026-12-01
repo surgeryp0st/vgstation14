@@ -11,6 +11,8 @@ using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
 using Robust.Shared.Physics.Components;
+using Content.Shared.Light.Components;
+using Robust.Shared.EntitySerialization.Systems;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -32,7 +34,8 @@ public sealed class VgTestMapTest
         await server.WaitPost(() =>
         {
             mapSys.CreateMap(out var mapId);
-            Assert.That(mapLoader.TryLoad(mapId, "Maps/_VG/vg_test.yml", out grids));
+            Assert.That(mapLoader.TryLoadMap(new Robust.Shared.Utility.ResPath("Maps/_VG/vg_test.yml"), out _, out var gridSet));
+            grids = gridSet!.Select(g => g.Owner).ToList();
             // On the corridor floor by the spawn points.
             human = entMan.SpawnEntity("MobHuman", new EntityCoordinates(grids![0], -4.5f, 2.5f));
         });

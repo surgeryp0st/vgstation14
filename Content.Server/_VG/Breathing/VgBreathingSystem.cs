@@ -18,6 +18,8 @@ using Content.Shared.Popups;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Server._VG.Breathing;
 
@@ -244,7 +246,7 @@ public sealed class VgBreathingSystem : EntitySystem
         if (damage > 0)
         {
             var burn = new DamageSpecifier(_proto.Index(Burn), damage).WithVgZone(VgLimbs.Head);
-            _damageable.TryChangeDamage(ent, burn, true, interruptsDoAfters: false);
+            _damageable.TryChangeDamage(ent.Owner, burn, true, interruptsDoAfters: false);
         }
     }
 
@@ -255,7 +257,7 @@ public sealed class VgBreathingSystem : EntitySystem
 
     private float Health(EntityUid uid)
     {
-        return TryComp<DamageableComponent>(uid, out var damageable) ? 100 - damageable.TotalDamage.Float() : 100;
+        return TryComp<DamageableComponent>(uid, out var damageable) ? 100 - _damageable.GetTotalDamage((uid, damageable)).Float() : 100;
     }
 
     private void Damage(EntityUid uid, ProtoId<DamageTypePrototype> type, float amount)

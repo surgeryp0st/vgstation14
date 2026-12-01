@@ -27,10 +27,6 @@
   id: FloorGrassDark
   material: Wood
 
-- type: vgFlammableTile
-  id: FloorGrassLight
-  material: Wood
-
 # /turf/simulated/floor/carpet and /turf/simulated/floor/arcade
 - type: vgFlammableTile
   id: FloorCarpetOffice
@@ -42,10 +38,6 @@
 
 - type: vgFlammableTile
   id: FloorArcadeBlue
-  material: Fabric
-
-- type: vgFlammableTile
-  id: FloorArcadeBlue2
   material: Fabric
 
 - type: vgFlammableTile

@@ -1,7 +1,8 @@
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Piping.Unary.Components;
 using Content.Shared.DeviceLinking;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
+using Content.Shared.Guidebook;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server.Atmos.Piping.Unary.Components
 {
@@ -10,8 +11,12 @@ namespace Content.Server.Atmos.Piping.Unary.Components
     [RegisterComponent]
     public sealed partial class GasVentPumpComponent : Component
     {
+        /// <summary>
+        /// Identifies if the device is enabled by an air alarm. Does not indicate if the device is powered.
+        /// By default, all air vents start enabled, whether linked to an alarm or not.
+        /// </summary>
         [ViewVariables(VVAccess.ReadWrite)]
-        public bool Enabled { get; set; } = false;
+        public bool Enabled { get; set; } = true;
 
         [ViewVariables]
         public bool IsDirty { get; set; } = false;
@@ -28,6 +33,51 @@ namespace Content.Server.Atmos.Piping.Unary.Components
         [DataField]
         public VentPressureBound PressureChecks { get; set; } = VentPressureBound.ExternalBound;
 
+        [DataField]
+        public bool UnderPressureLockout { get; set; } = false;
+
+        /// <summary>
+        ///     In releasing mode, do not pump when environment pressure is below this limit.
+        /// </summary>
+        [DataField]
+        [GuidebookData]
+        public float UnderPressureLockoutThreshold = 0; // /vg/: lockout disabled (upstream: 80, tuned with atmos.mmos_spacing_speed)
+
+        /// <summary>
+        ///     Pressure locked vents still leak a little (leading to eventual pressurization of sealed sections)
+        /// </summary>
+        /// <remarks>
+        ///     Ratio of pressure difference between pipes and atmosphere that will leak each second, in moles.
+        ///     If the pipes are 200 kPa and the room is spaced, at 0.01 UnderPressureLockoutLeaking, the room will fill
+        ///     at a rate of 2 moles / sec. It will then reach 2 kPa (UnderPressureLockoutThreshold) and begin normal
+        ///     filling after about 20 seconds (depending on room size).
+        ///
+        ///     Since we want to prevent automating the work of atmos, the leaking rate of 0.0001f is set to make auto
+        ///     repressurizing of the development map take about 30 minutes using an oxygen tank (high pressure)
+        /// </remarks>
+
+        [DataField]
+        public float UnderPressureLockoutLeaking = 0.0001f;
+        /// <summary>
+        /// Is the vent pressure lockout currently manually disabled?
+        /// </summary>
+        [DataField]
+        public bool IsPressureLockoutManuallyDisabled = false;
+        /// <summary>
+        /// The time when the manual pressure lockout will be reenabled.
+        /// </summary>
+        [DataField]
+        [AutoPausedField]
+        public TimeSpan ManualLockoutReenabledAt;
+        /// <summary>
+        /// How long the lockout should remain manually disabled after being interacted with.
+        /// </summary>
+        [DataField]
+        public TimeSpan ManualLockoutDisabledDuration = TimeSpan.FromSeconds(30); // Enough time to fill a 5x5 room
+        /// <summary>
+        /// How long the doAfter should take when attempting to manually disable the pressure lockout.
+        /// </summary>
+        public float ManualLockoutDisableDoAfter = 2.0f;
 
         [DataField]
         public float ExternalPressureBound
@@ -57,6 +107,7 @@ namespace Content.Server.Atmos.Piping.Unary.Components
         ///     Max pressure of the target gas (NOT relative to source).
         /// </summary>
         [DataField]
+        [GuidebookData]
         public float MaxPressure = Atmospherics.MaxOutputPressure;
 
         /// <summary>
@@ -87,11 +138,11 @@ namespace Content.Server.Atmos.Piping.Unary.Components
         [DataField]
         public bool CanLink = false;
 
-        [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<SinkPortPrototype>))]
-        public string PressurizePort = "Pressurize";
+        [DataField]
+        public ProtoId<SinkPortPrototype> PressurizePort = "Pressurize";
 
-        [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<SinkPortPrototype>))]
-        public string DepressurizePort = "Depressurize";
+        [DataField]
+        public ProtoId<SinkPortPrototype> DepressurizePort = "Depressurize";
 
         [DataField]
         public float PressurizePressure = Atmospherics.OneAtmosphere;
@@ -99,6 +150,9 @@ namespace Content.Server.Atmos.Piping.Unary.Components
         [DataField]
         public float DepressurizePressure = 0;
 
+        // When true, ignore under-pressure lockout. Used to re-fill rooms in air alarm "Fill" mode.
+        [DataField]
+        public bool PressureLockoutOverride = false;
         #endregion
 
         public GasVentPumpData ToAirAlarmData()
@@ -111,17 +165,26 @@ namespace Content.Server.Atmos.Piping.Unary.Components
                 PressureChecks = PressureChecks,
                 ExternalPressureBound = ExternalPressureBound,
                 InternalPressureBound = InternalPressureBound,
+                PressureLockoutOverride = PressureLockoutOverride
             };
         }
 
-        public void FromAirAlarmData(GasVentPumpData data)
+        public void FromAirAlarmData(GasVentPumpData dataPayload)
         {
-            Enabled = data.Enabled;
-            IsDirty = data.Dirty;
-            PumpDirection = data.PumpDirection;
-            PressureChecks = data.PressureChecks;
-            ExternalPressureBound = data.ExternalPressureBound;
-            InternalPressureBound = data.InternalPressureBound;
+            Enabled = dataPayload.Enabled;
+            IsDirty = dataPayload.Dirty;
+            PumpDirection = dataPayload.PumpDirection;
+            PressureChecks = dataPayload.PressureChecks;
+            ExternalPressureBound = dataPayload.ExternalPressureBound;
+            InternalPressureBound = dataPayload.InternalPressureBound;
+            PressureLockoutOverride = dataPayload.PressureLockoutOverride;
         }
+
+        #region GuidebookData
+
+        [GuidebookData]
+        public float DefaultExternalBound => Atmospherics.OneAtmosphere;
+
+        #endregion
     }
 }

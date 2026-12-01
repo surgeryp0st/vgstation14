@@ -1,0 +1,356 @@
+# /vg/: dev-map bluespace beakers with every botany chemical, placed next to the dev map's hydroponics trays.
+# Includes the /vg/station13 hydroponics chemicals SS14 lacks (ammonium nitrate, insecticide, metastable mutagen).
+# Also the /vg/ "advanced" chemicals that mutate one gene group each (radium, uranium, bicaridine, kelotane,
+# dexalin, dexalin plus, clonexadone, creatine, hyperzine, cocaine, opium, tannic acid).
+# One chemical per beaker so they can be used separately (many of them react or cancel out when mixed).
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerAmmonia
+  suffix: Ammonia, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-ammonia
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ammonia
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerDiethylamine
+  suffix: Diethylamine, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-diethylamine
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Diethylamine
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerEZNutrient
+  suffix: EZNutrient, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-e-z-nutrient
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EZNutrient
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerLeft4Zed
+  suffix: Left4Zed, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-left4-zed
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Left4Zed
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerMutagenicFertilizer
+  suffix: MutagenicFertilizer, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-mutagenic-fertilizer
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MutagenicFertilizer
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerPestKiller
+  suffix: PestKiller, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-pest-killer
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PestKiller
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerPlantBGone
+  suffix: PlantBGone, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-plant-b-gone
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PlantBGone
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerRobustHarvest
+  suffix: RobustHarvest, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-robust-harvest
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: RobustHarvest
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerSedin
+  suffix: Sedin, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-sedin
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Sedin
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerWeedKiller
+  suffix: WeedKiller, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-weed-killer
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: WeedKiller
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerUnstableMutagen
+  suffix: UnstableMutagen, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-unstable-mutagen
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: UnstableMutagen
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerCryoxadone
+  suffix: Cryoxadone, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-cryoxadone
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: cryoxadone
+        Quantity: 960
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerAmmoniumNitrate
+  suffix: AmmoniumNitrate, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-vg-ammonium-nitrate
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: ammoniumnitrate
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerInsecticide
+  suffix: Insecticide, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-vg-insecticide
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: insecticide
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerMetastableMutagen
+  suffix: MetastableMutagen, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-vg-metastable-mutagen
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: metastable
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerRadium
+  suffix: Radium, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-radium
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Radium
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerUranium
+  suffix: Uranium, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-uranium
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Uranium
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerBicaridine
+  suffix: Bicaridine, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-bicaridine
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: bicaridine
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerKelotane
+  suffix: Kelotane, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-kelotane
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: kelotane
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerDexalin
+  suffix: Dexalin, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-dexalin
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: dexalin
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerDexalinPlus
+  suffix: DexalinPlus, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-dexalin-plus
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: dexalinp
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerClonexadone
+  suffix: Clonexadone, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-vg-clonexadone
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: clonexadone
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerCreatine
+  suffix: Creatine, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-vg-creatine
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: creatine
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerHyperzine
+  suffix: Hyperzine, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-vg-hyperzine
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: hyperzine
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerCocaine
+  suffix: Cocaine, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-vg-cocaine
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: cocaine
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerOpium
+  suffix: Opium, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-vg-opium
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: opium
+        Quantity: 960
+
+- type: entity
+  parent: BluespaceBeaker
+  id: VgDevBeakerTannicAcid
+  suffix: TannicAcid, dev botany
+  components:
+  - type: Label
+    localizedLabel: reagent-name-vg-tannic-acid
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: tannic_acid
+        Quantity: 960
+

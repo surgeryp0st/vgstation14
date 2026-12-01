@@ -3,6 +3,7 @@ using Content.Shared._VG.Life;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Nutrition;
 using Robust.Shared.GameObjects;
+using Content.Shared.Nutrition.Components;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -23,14 +24,14 @@ public sealed class VgMushroomTest
             var human = entMan.SpawnEntity("MobHuman", map.GridCoords);
 
             var mouthless = new IngestionAttemptEvent();
-            entMan.EventBus.RaiseLocalEvent(mushroom, mouthless);
+            entMan.EventBus.RaiseLocalEvent(mushroom, ref mouthless);
             var mouthful = new IngestionAttemptEvent();
-            entMan.EventBus.RaiseLocalEvent(human, mouthful);
+            entMan.EventBus.RaiseLocalEvent(human, ref mouthful);
             Assert.That(mouthless.Cancelled, Is.True, "no mouth");
             Assert.That(mouthful.Cancelled, Is.False);
 
             var food = entMan.SpawnEntity("FoodBreadPlain", map.GridCoords);
-            var foodComp = entMan.GetComponent<FoodComponent>(food);
+            var foodComp = entMan.GetComponent<EdibleComponent>(food);
             var solutions = entMan.System<SharedSolutionContainerSystem>();
             Assert.That(solutions.TryGetSolution(food, foodComp.Solution, out _, out var before));
             var start = before!.Volume;

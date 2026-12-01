@@ -19,6 +19,17 @@ public sealed class VgFireSmokeSystem : EntitySystem
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SmokeSystem _smoke = default!;
 
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<Content.Shared._VG.Combat.VgHitscanDamageEvent>(OnHitscanDamage);
+    }
+
+    private void OnHitscanDamage(ref Content.Shared._VG.Combat.VgHitscanDamageEvent args)
+    {
+        args.Damage = ThroughSmoke(_transform.GetMapCoordinates(args.Gun), args.Target, args.Damage);
+    }
+
     private const string SmokePrototype = "VgFireSmoke";
 
     /// <summary>

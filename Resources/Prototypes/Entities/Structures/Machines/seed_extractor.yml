@@ -1,7 +1,7 @@
-﻿- type: entity
+- type: entity
   id: SeedExtractor
   name: seed extractor
-  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
   description: Extracts seeds from produce.
   components:
   - type: Sprite
@@ -25,6 +25,14 @@
         - MachineMask
         layer:
         - MachineLayer
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 175
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
   - type: Appearance
   - type: GenericVisualizer
     visuals:
@@ -33,5 +41,22 @@
           True: { visible: true }
           False: { visible: false }
   - type: SeedExtractor
+  # VG: extracted seeds are stored inside and dispensed from a table (Content.Shared/_VG/Botany/SeedStorage).
+  - type: VgSeedStorage
+  - type: ContainerContainer
+    containers:
+      vg_seed_storage: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vg_seed_storage
+  - type: ActivatableUI
+    key: enum.VgSeedStorageUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.VgSeedStorageUiKey.Key:
+        type: VgSeedStorageBoundUserInterface
   - type: Machine
     board: SeedExtractorMachineCircuitboard

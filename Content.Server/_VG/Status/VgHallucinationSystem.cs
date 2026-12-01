@@ -232,7 +232,7 @@ public sealed class VgHallucinationSystem : EntitySystem
             case 81:
                 // Fake flash: a real flash of the screen, and a fifth of the time it floors you.
                 Sound(uid, "flash.ogg");
-                _statusEffects.TryAddStatusEffect<FlashedComponent>(uid, "Flashed", TimeSpan.FromSeconds(2), true);
+                EntityManager.System<Content.Shared.StatusEffectNew.StatusEffectsSystem>().TryUpdateStatusEffectDuration(uid, Content.Shared.Flash.SharedFlashSystem.FlashedKey, TimeSpan.FromSeconds(2));
                 if (_random.Prob(0.2f))
                 {
                     _status.Knockdown(uid, 10);
@@ -416,7 +416,7 @@ public sealed class VgHallucinationSystem : EntitySystem
     private void FakeAttack(EntityUid uid, State state)
     {
         EntityUid? clone = null;
-        var humans = EntityQueryEnumerator<HumanoidAppearanceComponent, MobStateComponent>();
+        var humans = EntityQueryEnumerator<HumanoidProfileComponent, MobStateComponent>();
         while (humans.MoveNext(out var human, out _, out _))
         {
             if (!_mobState.IsAlive(human) || _status.IsParalysed(human))
