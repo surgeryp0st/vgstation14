@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using Content.Client.UserInterface.Systems.Chat.Widgets;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Utility;
@@ -20,7 +19,22 @@ public static class VgChatStacking
         public int EntryCount;
     }
 
-    private static readonly ConditionalWeakTable<ChatBox, State> States = new();
+    // Per chat box; weak so closed chat boxes don't linger (the client sandbox has no ConditionalWeakTable).
+    private static readonly List<(WeakReference<ChatBox> Box, State State)> States = new();
+
+    private static State StateOf(ChatBox box)
+    {
+        States.RemoveAll(s => !s.Box.TryGetTarget(out _));
+        foreach (var (weak, state) in States)
+        {
+            if (weak.TryGetTarget(out var target) && target == box)
+                return state;
+        }
+
+        var created = new State();
+        States.Add((new WeakReference<ChatBox>(box), created));
+        return created;
+    }
 
     /// <summary>
     ///     True if <paramref name="message"/> repeats the last line and was stacked onto it; otherwise remembers it as
@@ -28,7 +42,7 @@ public static class VgChatStacking
     /// </summary>
     public static bool TryStack(ChatBox box, OutputPanel contents, string message, Color color)
     {
-        var state = States.GetOrCreateValue(box);
+        var state = StateOf(box);
 
         // Same text and colour as the last line, which is still the last thing in the panel.
         if (state.Message == message && state.Color == color && contents.EntryCount == state.EntryCount && state.EntryCount > 0)
