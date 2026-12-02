@@ -421,6 +421,10 @@ namespace Content.Shared.Interaction
             if (!altInteract && _vgCombat.AttackDelayed(user))
                 return;
 
+            // VG: someone held up in gun mode clicking on something (not the floor) may set the gun off.
+            if (!altInteract && target != null)
+                EntityManager.System<Content.Shared._VG.Combat.VgAimSystem>().TargetActed(user, Content.Shared._VG.Combat.VgHeldUpAction.Clicked);
+
             if (!ValidateInteractAndFace(user, coordinates))
                 return;
 

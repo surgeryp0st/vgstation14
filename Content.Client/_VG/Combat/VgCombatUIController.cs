@@ -23,8 +23,10 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
 
     private static readonly ResPath ScreenRsi = new("/Textures/_VG/mob/screen1_Midnight.rsi");
     private static readonly ResPath ZoneRsi = new("/Textures/_VG/mob/zone_sel.rsi");
+    private static readonly ResPath GunRsi = new("/Textures/_VG/mob/screen_gun.rsi");
 
     private VgCombatSelector? _selector;
+    private VgGunModeButtons? _gunButtons;
 
     public void OnStateEntered(GameplayState state)
     {
@@ -61,13 +63,21 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
         _selector.OnIntentPressed += intent => EntityManager.RaisePredictiveEvent(new VgSetIntentEvent(intent));
         _selector.OnZonePressed += zone => EntityManager.RaisePredictiveEvent(new VgSetZoneEvent(zone));
 
-        hotbar.FindControl<BoxContainer>("Hotbar").AddChild(_selector);
+        // vg13's gun mode buttons, before the intent selector.
+        _gunButtons = new VgGunModeButtons(state => sprite.Frame0(new SpriteSpecifier.Rsi(GunRsi, state)));
+        _gunButtons.OnPressed += setting => EntityManager.RaisePredictiveEvent(new VgToggleAimSettingEvent(setting));
+
+        var bar = hotbar.FindControl<BoxContainer>("Hotbar");
+        bar.AddChild(_gunButtons);
+        bar.AddChild(_selector);
     }
 
     private void Detach()
     {
         _selector?.Orphan();
         _selector = null;
+        _gunButtons?.Orphan();
+        _gunButtons = null;
     }
 
     public override void FrameUpdate(FrameEventArgs args)
@@ -85,10 +95,17 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
         {
             _selector.Visible = true;
             _selector.Update(comp.Intent, comp.Zone);
+            if (_gunButtons != null)
+            {
+                _gunButtons.Visible = true;
+                _gunButtons.Update(comp);
+            }
         }
         else
         {
             _selector.Visible = false;
+            if (_gunButtons != null)
+                _gunButtons.Visible = false;
         }
     }
 

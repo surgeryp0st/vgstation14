@@ -22,7 +22,7 @@ public enum VgIntent : byte
 ///     (zone_sel) deciding where attacks land. Replaces SS14's combat mode for this mob.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
-[Access(typeof(VgCombatSystem))]
+[Access(typeof(VgCombatSystem), typeof(VgAimSystem))]
 public sealed partial class VgIntentComponent : Component
 {
     [DataField, AutoNetworkedField]
@@ -46,6 +46,51 @@ public sealed partial class VgIntentComponent : Component
     /// </summary>
     [DataField]
     public TimeSpan AttackDelay = TimeSpan.FromSeconds(1);
+
+    /// <summary>
+    ///     vg13 client.gun_mode ("Toggle Gun Mode"): clicking someone with a gun aims at them instead of shooting.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool GunMode;
+
+    /// <summary>
+    ///     vg13 target_can_move: people held up may walk.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool TargetCanMove;
+
+    /// <summary>
+    ///     vg13 target_can_run: people held up may run too (only while they may walk).
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool TargetCanRun;
+
+    /// <summary>
+    ///     vg13 target_can_click: people held up may use items.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool TargetCanClick;
+}
+
+/// <summary>
+///     vg13's gun mode buttons.
+/// </summary>
+[Serializable, NetSerializable]
+public enum VgAimSetting : byte
+{
+    GunMode,
+    TargetCanMove,
+    TargetCanRun,
+    TargetCanClick,
+}
+
+/// <summary>
+///     Sent by a gun mode button: flips that setting. Predicted.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class VgToggleAimSettingEvent(VgAimSetting setting) : EntityEventArgs
+{
+    public readonly VgAimSetting Setting = setting;
 }
 
 /// <summary>

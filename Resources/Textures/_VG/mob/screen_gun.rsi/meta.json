@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/screen1.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "no_walk1"
+    },
+    {
+      "name": "no_walk0"
+    },
+    {
+      "name": "no_item0"
+    },
+    {
+      "name": "no_item1"
+    },
+    {
+      "name": "no_run0"
+    },
+    {
+      "name": "no_run1"
+    },
+    {
+      "name": "gun0",
+      "directions": 4
+    },
+    {
+      "name": "gun1",
+      "directions": 4
+    }
+  ]
+}

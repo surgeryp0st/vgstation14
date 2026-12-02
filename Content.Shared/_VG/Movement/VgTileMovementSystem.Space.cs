@@ -177,6 +177,11 @@ public sealed partial class VgTileMovementSystem
         tile.LastMove = dir;
         _gravity.RefreshWeightless(uid);
 
+        // vg13 gun mode: someone held up moving (and riders of something that moved, which counts as running).
+        var aim = EntityManager.System<Content.Shared._VG.Combat.VgAimSystem>();
+        aim.TargetActed(uid, tile.Running ? Content.Shared._VG.Combat.VgHeldUpAction.Ran : Content.Shared._VG.Combat.VgHeldUpAction.Walked);
+        aim.RidersMoved(uid);
+
         var drifting = _gravity.IsWeightless(uid) && !CanPushOff(uid);
         tile.DriftDir = drifting ? dir : Direction.Invalid;
         tile.NextDrift = _timing.CurTime + DriftDelay;

@@ -45,4 +45,10 @@ public sealed partial class VgTileMoverComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public TimeSpan NextDrift;
+
+    /// <summary>
+    ///     The step being taken is a running one (vg13 m_intent "run"), for gun mode's rules.
+    /// </summary>
+    [ViewVariables]
+    public bool Running;
 }

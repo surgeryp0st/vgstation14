@@ -49,9 +49,28 @@ public abstract partial class SharedGunSystem
 
     private void VgOnShotAttempted(Entity<VgIntentComponent> ent, ref ShotAttemptedEvent args)
     {
+        var aim = EntityManager.System<VgAimSystem>();
+
+        // A reflex shot in gun mode isn't a click.
+        if (aim.ReflexShot)
+            return;
+
         // vg13 ClickOn(): no clicks during the attack delay.
         if (_vgCombat.AttackDelayed(ent))
+        {
             args.Cancel();
+            return;
+        }
+
+        // vg13 gun mode: aim rather than shoot.
+        if (args.Used.Comp.ShootCoordinates is { } where && aim.TryAim(ent, args.Used, args.Used.Comp.Target, where))
+        {
+            args.Cancel();
+            return;
+        }
+
+        // Someone held up firing a gun is using an item.
+        aim.TargetActed(ent, VgHeldUpAction.Clicked);
     }
 
     private void VgOnGunShot(Entity<GunComponent> gun, ref GunShotEvent args)

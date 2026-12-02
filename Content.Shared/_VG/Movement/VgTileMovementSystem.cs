@@ -187,7 +187,9 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         tile.NextMove = _timing.CurTime + delay;
         Dirty(uid, tile);
 
+        tile.Running = running;
         Step(uid, dir, delay);
+        tile.Running = false;
         return true;
     }
 
