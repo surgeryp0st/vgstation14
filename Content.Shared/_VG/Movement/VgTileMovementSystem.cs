@@ -54,6 +54,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private ActionBlockerSystem _blocker = default!;
+    [Dependency] private VgGrabSystem _grab = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private FixtureSystem _fixtures = default!;
     [Dependency] private MobStateSystem _mobState = default!;
@@ -96,6 +97,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     private bool _enabled;
     private bool _tileThrows;
     private readonly HashSet<EntityUid> _candidates = new();
+    private readonly HashSet<EntityUid> _pullingActive = new();
 
     public override void Initialize()
     {
@@ -242,6 +244,11 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         tile.LastMovement = _timing.CurTime;
         Dirty(uid, tile);
 
+        // Walking off breaks a pull or passive grab on you, a key already held included (an aggressive grab or worse
+        // stops you walking at all).
+        if (TryComp<PullableComponent>(uid, out var pullable) && pullable.Puller != null && _blocker.CanMove(uid))
+            _pulling.TryStopPull(uid, pullable, uid);
+
         tile.Running = running;
         Step(uid, dir, delay.Value);
         tile.Running = false;
@@ -318,6 +325,11 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     /// </summary>
     public bool Step(EntityUid uid, Direction dir, TimeSpan glide)
     {
+        return Step(uid, dir, glide, fromPull: false);
+    }
+
+    private bool Step(EntityUid uid, Direction dir, TimeSpan glide, bool fromPull)
+    {
         // Steps (and what they bump, push, swap or pull) happen on the server only.
         if (!MovesHere(uid))
             return false;
@@ -325,16 +337,17 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         bool moved;
         if (dir is not (Direction.NorthEast or Direction.NorthWest or Direction.SouthEast or Direction.SouthWest))
         {
-            moved = StepCardinal(uid, dir, glide);
+            moved = StepCardinal(uid, dir, glide, fromPull: fromPull);
         }
         else
         {
             var vertical = dir is Direction.NorthEast or Direction.NorthWest ? Direction.North : Direction.South;
             var horizontal = dir is Direction.NorthEast or Direction.SouthEast ? Direction.East : Direction.West;
 
-            moved = StepCardinal(uid, vertical, glide)
-                ? StepCardinal(uid, horizontal, glide)
-                : StepCardinal(uid, horizontal, glide) && StepCardinal(uid, vertical, glide);
+            moved = StepCardinal(uid, vertical, glide, fromPull: fromPull)
+                ? StepCardinal(uid, horizontal, glide, fromPull: fromPull)
+                : StepCardinal(uid, horizontal, glide, fromPull: fromPull) &&
+                  StepCardinal(uid, vertical, glide, fromPull: fromPull);
         }
 
         if (moved)
@@ -346,7 +359,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     ///     BYOND Move() a tile in a cardinal direction: blocked by vg13 density (bumping what blocks), or onto the new
     ///     tile, pulling what it pulls after it.
     /// </summary>
-    private bool StepCardinal(EntityUid uid, Direction dir, TimeSpan glide, EntityUid? ignore = null)
+    private bool StepCardinal(EntityUid uid, Direction dir, TimeSpan glide, EntityUid? ignore = null, bool fromPull = false)
     {
         var xform = Transform(uid);
         if (xform.GridUid == null && xform.MapUid is { } mapUid && xform.ParentUid == mapUid)
@@ -375,6 +388,8 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         }
 
         MoveTo(uid, (gridUid, grid), to, glide);
+        if (!fromPull)
+            CheckPulled(uid, (gridUid, grid), to);
         PullAfter(uid, (gridUid, grid), from, glide);
         return true;
     }
@@ -479,7 +494,8 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     ///     the tiles (border objects such as directional windows, on either tile). Things the mover is already inside
     ///     don't hold it. Of several, a border object is bumped first, as vg13's perform_bump() picks.
     /// </summary>
-    public EntityUid? Blocker(EntityUid mover, Entity<MapGridComponent> grid, Vector2i from, Vector2i to, EntityUid? ignore = null)
+    public EntityUid? Blocker(EntityUid mover, Entity<MapGridComponent> grid, Vector2i from, Vector2i to, EntityUid? ignore = null,
+        EntityUid? ignore2 = null)
     {
         if (!TryComp<PhysicsComponent>(mover, out var moverBody) || !TryComp<FixturesComponent>(mover, out var moverFixtures))
             return null;
@@ -497,7 +513,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         EntityUid? blocker = null;
         foreach (var other in _candidates)
         {
-            if (other == mover || other == ignore)
+            if (other == mover || other == ignore || other == ignore2)
                 continue;
 
             // vg13 mobs are dense standing up and not lying down. SS14 mobs only push each other softly, so this
@@ -680,16 +696,16 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             return;
         }
 
-        // No pushing prisoners, or people holding prisoners.
-        if (TryComp<PullableComponent>(other, out var pullable) && pullable.Puller is { } puller && Restrained(other) &&
-            !Restrained(puller) && !_mobState.IsIncapacitated(puller))
+        // No pushing prisoners, or people holding prisoners (whoever's leading them can still swap past their own).
+        if (TryComp<PullableComponent>(other, out var pullable) && pullable.Puller is { } puller && puller != uid &&
+            Restrained(other) && !Restrained(puller) && !_mobState.IsIncapacitated(puller))
         {
             _vgPopup.Self(uid, Loc.GetString("vg-move-restrained", ("target", other)), uid, PopupType.Small);
             return;
         }
 
         if (TryComp<PullerComponent>(other, out var otherPuller) && otherPuller.Pulling is { } prisoner &&
-            Restrained(prisoner) && !Restrained(other) && !_mobState.IsIncapacitated(other))
+            prisoner != uid && Restrained(prisoner) && !Restrained(other) && !_mobState.IsIncapacitated(other))
         {
             _vgPopup.Self(uid, Loc.GetString("vg-move-restraining", ("target", other), ("prisoner", prisoner)), uid, PopupType.Small);
             return;
@@ -703,9 +719,21 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         var here = _map.LocalToTile(gridUid, grid, xform.Coordinates);
         var now = _timing.CurTime;
 
+        // Walking into someone you're grabbing swaps places with them rather than shoving them out of your grip.
+        if (_grab.GetState(uid, other) != null)
+        {
+            if (CanMove(uid) && !DenseUnder(uid, gridEnt, here) &&
+                now > ent.Comp.LastSwap && now > otherTile.LastSwap && now > LastMoved(other))
+            {
+                Swap(ent, (other, otherTile), gridEnt, here, dir);
+            }
+
+            return;
+        }
+
         // People in handcuffs always swap, as if on help intent, so they stay with whoever's leading them.
         if ((Helpful(other) || Restrained(other)) && (Helpful(uid) || Restrained(uid)) &&
-            CanMove(other) && CanMove(uid) && !DenseUnder(uid, gridEnt, here) &&
+            (CanMove(other) || LedBy(other, uid)) && CanMove(uid) && !DenseUnder(uid, gridEnt, here) &&
             now > ent.Comp.LastSwap && now > otherTile.LastSwap && now > LastMoved(other))
         {
             Swap(ent, (other, otherTile), gridEnt, here, dir);
@@ -738,16 +766,26 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         Dirty(ent);
         Dirty(other);
 
-        if (Blocker(ent, grid, here, there, ignore: other) != null)
+        // A neck grab's victim is on their grabber's tile and goes along, so isn't in the way.
+        if (Blocker(ent, grid, here, there, ignore: other, ignore2: NeckVictim(other)) != null)
             return;
 
-        if (Blocker(other, grid, there, here, ignore: ent) != null)
+        if (Blocker(other, grid, there, here, ignore: ent, ignore2: NeckVictim(ent)) != null)
             return;
 
         Face(ent, Transform(ent), dir);
         Face(other, Transform(other), dir.GetOpposite());
         MoveTo(ent, grid, there, PushSwapGlide);
         MoveTo(other, grid, here, PushSwapGlide);
+        CheckPulled(ent, grid, there);
+        CheckPulled(other, grid, here);
+        PullAfter(ent, grid, here, PushSwapGlide);
+        PullAfter(other, grid, there, PushSwapGlide);
+    }
+
+    private EntityUid? NeckVictim(EntityUid grabber)
+    {
+        return _grab.GetVictim(grabber, out var state) is { } victim && state >= VgGrabState.Neck ? victim : null;
     }
 
     /// <summary>
@@ -787,6 +825,16 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     private bool Restrained(EntityUid uid)
     {
         return TryComp<CuffableComponent>(uid, out var cuffable) && _cuffable.IsCuffed((uid, cuffable));
+    }
+
+    /// <summary>
+    ///     A standing prisoner <paramref name="leader"/> is pulling. SS14 stops them moving by themselves, but vg13 still
+    ///     lets whoever's leading them swap places with them.
+    /// </summary>
+    private bool LedBy(EntityUid uid, EntityUid leader)
+    {
+        return Restrained(uid) && !_standing.IsDown(uid) &&
+               TryComp<PullableComponent>(uid, out var pullable) && pullable.Puller == leader;
     }
 
     /// <summary>
@@ -877,9 +925,41 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     #endregion
 
     /// <summary>
+    ///     vg13 /atom/movable/Move(): something pulled that ends up more than a tile from whoever's pulling it, other
+    ///     than by being pulled, is let go.
+    /// </summary>
+    private void CheckPulled(EntityUid uid, Entity<MapGridComponent> grid, Vector2i to)
+    {
+        if (!TryComp<PullableComponent>(uid, out var pullable) || pullable.Puller is not { } puller)
+            return;
+
+        if (!Adjacent(puller, grid, to))
+            StopPull(uid, pullable, null);
+    }
+
+    /// <summary>
+    ///     Whether the thing is on this grid and on or next to the tile.
+    /// </summary>
+    private bool Adjacent(EntityUid uid, Entity<MapGridComponent> grid, Vector2i tile)
+    {
+        var xform = Transform(uid);
+        if (xform.ParentUid != grid.Owner)
+            return false;
+
+        var offset = _map.LocalToTile(grid, grid.Comp, xform.Coordinates) - tile;
+        return Math.Abs(offset.X) <= 1 && Math.Abs(offset.Y) <= 1;
+    }
+
+    private void StopPull(EntityUid pulled, PullableComponent pullable, EntityUid? user)
+    {
+        if (!_timing.ApplyingState)
+            _pulling.TryStopPull(pulled, pullable, user);
+    }
+
+    /// <summary>
     ///     vg13 /mob/living/Move(): once you've stepped, what you pull steps into the tile you left if it's no longer
-    ///     next to you (or only diagonally), gliding as you do. Pulling something that's been anchored, or from
-    ///     handcuffs, lets go.
+    ///     next to you (or only diagonally), gliding as you do; a neck grab or tighter keeps the victim on your own tile.
+    ///     Pulling something that's been anchored, that can't keep up, or from handcuffs lets go.
     /// </summary>
     private void PullAfter(EntityUid uid, Entity<MapGridComponent> grid, Vector2i left, TimeSpan glide)
     {
@@ -889,34 +969,65 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             return;
         }
 
-        var pulledXform = Transform(pulled);
-        if (pulledXform.Anchored || Restrained(uid) || pulledXform.ParentUid != grid.Owner)
+        // Two things pulling each other would follow one another for ever.
+        if (!_pullingActive.Add(uid))
+            return;
+
+        try
         {
-            if (!_timing.ApplyingState)
-                _pulling.TryStopPull(pulled, pullable, uid);
-            return;
+            var pulledXform = Transform(pulled);
+            if (pulledXform.Anchored || Restrained(uid) || pulledXform.ParentUid != grid.Owner)
+            {
+                StopPull(pulled, pullable, uid);
+                return;
+            }
+
+            var here = _map.LocalToTile(grid, grid.Comp, Transform(uid).Coordinates);
+            var at = _map.LocalToTile(grid, grid.Comp, pulledXform.Coordinates);
+
+            // vg13 checks the pull was in reach before the step; a tile away from the tile left means it was.
+            var toLeft = left - at;
+            if (Math.Abs(toLeft.X) > 1 || Math.Abs(toLeft.Y) > 1)
+            {
+                StopPull(pulled, pullable, uid);
+                return;
+            }
+
+            // vg13 forceMove(assailant.loc) on every step, for a neck grab or tighter.
+            if (_grab.GetState(uid, pulled) >= VgGrabState.Neck)
+            {
+                if (at != left && Blocker(pulled, grid, at, left, ignore: uid) != null)
+                {
+                    StopPull(pulled, pullable, uid);
+                    return;
+                }
+
+                if (!_buckle.IsBuckled(pulled) && at != here)
+                {
+                    MoveTo(pulled, grid, here, glide);
+                    PullAfter(pulled, grid, at, glide);
+                }
+
+                return;
+            }
+
+            var offset = at - here;
+            if (Math.Abs(offset.X) <= 1 && Math.Abs(offset.Y) <= 1 && (offset.X == 0 || offset.Y == 0))
+                return;
+
+            if (toLeft != Vector2i.Zero)
+                Step(pulled, new Vector2(toLeft.X, toLeft.Y).GetDir(), glide, fromPull: true);
+
+            // It couldn't follow (a closed door, a window) and is out of reach now.
+            if (!Adjacent(pulled, grid, here))
+                StopPull(pulled, pullable, uid);
         }
-
-        var here = _map.LocalToTile(grid, grid.Comp, Transform(uid).Coordinates);
-        var at = _map.LocalToTile(grid, grid.Comp, pulledXform.Coordinates);
-        var offset = at - here;
-        if (Math.Abs(offset.X) <= 1 && Math.Abs(offset.Y) <= 1 && (offset.X == 0 || offset.Y == 0))
-            return;
-
-        // vg13 checks the pull was in reach before the step; a tile away now means it was.
-        var toLeft = left - at;
-        if (Math.Abs(toLeft.X) > 1 || Math.Abs(toLeft.Y) > 1)
+        finally
         {
-            if (!_timing.ApplyingState)
-                _pulling.TryStopPull(pulled, pullable, uid);
-            return;
+            _pullingActive.Remove(uid);
         }
-
-        if (toLeft == Vector2i.Zero)
-            return;
-
-        Step(pulled, new Vector2(toLeft.X, toLeft.Y).GetDir(), glide);
     }
+
     /// <summary>
     ///     vg13 forceMove() onto another thing's tile (a neck grab hauling its victim in): no density checks, gliding
     ///     there if it's on the same grid. Server only.

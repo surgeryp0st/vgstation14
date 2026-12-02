@@ -2,8 +2,12 @@
 using System.Numerics;
 using Content.Shared._VG.Combat;
 using Content.Shared._VG.Movement;
+using Content.Shared._VG.Status;
+using Content.Shared.Cuffs;
+using Content.Shared.Cuffs.Components;
 using Content.Shared.Doors.Components;
 using Content.Shared.Movement.Components;
+using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Movement.Systems;
 using Robust.Shared.GameObjects;
@@ -247,6 +251,270 @@ public sealed class VgTileMovementTest
 
         await pair.CleanReturnAsync();
     }
+    [Test]
+    public async Task BlockedPullBreaksAndBumpingPulledCrateBreaks()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        EntityUid human = default, crate = default;
+
+        await server.WaitPost(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            human = entMan.SpawnEntity("MobHuman", At(map.Grid, 3, 2));
+            crate = entMan.SpawnEntity("CrateGenericSteel", At(map.Grid, 2, 2));
+        });
+        await server.WaitRunTicks(1);
+
+        // Pushing your own pulled crate moves it 2 tiles away, breaking the pull immediately (vg13 get_dist > 1).
+        await server.WaitAssertion(() =>
+        {
+            var tiles = entMan.System<VgTileMovementSystem>();
+            var pulling = entMan.System<PullingSystem>();
+            Assert.That(pulling.TryStartPull(human, crate));
+            Assert.That(tiles.Step(human, Direction.West, TimeSpan.FromSeconds(0.1)), Is.False);
+            Assert.That(Pos(entMan, crate), Is.EqualTo(new Vector2(1.5f, 2.5f)));
+            Assert.That(pulling.IsPulling(human), Is.False, "pushing a pulled crate out of reach lets go");
+        });
+
+        // A directional window blocking the pulled crate from following breaks the pull immediately.
+        await server.WaitRunTicks(1);
+        await server.WaitPost(() =>
+        {
+            entMan.System<SharedTransformSystem>().SetCoordinates(human, At(map.Grid, 5, 3));
+            entMan.System<SharedTransformSystem>().SetCoordinates(crate, At(map.Grid, 5, 2));
+            Assert.That(entMan.System<PullingSystem>().TryStartPull(human, crate));
+            // Default WindowDirectional sits on the south edge of (5, 3), between human and crate.
+            entMan.SpawnEntity("WindowDirectional", At(map.Grid, 5, 3));
+        });
+        await server.WaitRunTicks(1);
+
+        await server.WaitAssertion(() =>
+        {
+            var tiles = entMan.System<VgTileMovementSystem>();
+            var pulling = entMan.System<PullingSystem>();
+            Assert.That(pulling.IsPulling(human), Is.True);
+            Assert.That(tiles.Step(human, Direction.North, TimeSpan.FromSeconds(0.1)), Is.True);
+            Assert.That(Pos(entMan, human), Is.EqualTo(new Vector2(5.5f, 4.5f)));
+            Assert.That(Pos(entMan, crate), Is.EqualTo(new Vector2(5.5f, 2.5f)), "directional window blocks the crate");
+            Assert.That(pulling.IsPulling(human), Is.False, "blocked pull out of reach breaks right away");
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task GrabMovementSwapNeckGlideAndDownedRelease()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        EntityUid grabber = default, victim = default, bystander = default;
+
+        await server.WaitPost(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            grabber = entMan.SpawnEntity("MobHuman", At(map.Grid, 3, 3));
+            victim = entMan.SpawnEntity("MobHuman", At(map.Grid, 4, 3));
+            bystander = entMan.SpawnEntity("MobHuman", At(map.Grid, 6, 3));
+            entMan.System<VgCombatSystem>().SetIntent(grabber, VgIntent.Grab);
+            entMan.System<VgCombatSystem>().SetIntent(victim, VgIntent.Harm);
+        });
+        await server.WaitRunTicks(1);
+
+        // Passive -> Aggressive grab: walking into the victim swaps places even on Grab/Harm intent with CanMove false.
+        await server.WaitPost(() =>
+        {
+            var grab = entMan.System<VgGrabSystem>();
+            Assert.That(grab.TryGrab(grabber, victim));
+            Assert.That(grab.TryGrab(grabber, victim));
+            Assert.That(grab.GetState(grabber, victim), Is.EqualTo(VgGrabState.Aggressive));
+        });
+        await server.WaitRunTicks(2);
+
+        await server.WaitAssertion(() =>
+        {
+            var tiles = entMan.System<VgTileMovementSystem>();
+            var grab = entMan.System<VgGrabSystem>();
+            Assert.That(tiles.Step(grabber, Direction.East, TimeSpan.FromSeconds(0.1)), Is.False, "bump swaps");
+            Assert.That(Pos(entMan, grabber), Is.EqualTo(new Vector2(4.5f, 3.5f)), "grabber swapped onto victim's tile");
+            Assert.That(Pos(entMan, victim), Is.EqualTo(new Vector2(3.5f, 3.5f)), "victim moved behind grabber");
+            Assert.That(grab.GetState(grabber, victim), Is.EqualTo(VgGrabState.Aggressive), "grab stayed intact");
+        });
+
+        // Wait 1.1 s and upgrade to Neck grab: victim glides onto grabber's tile and follows every step (cardinal + diagonal + swap).
+        await server.WaitRunTicks(70);
+        await server.WaitAssertion(() =>
+        {
+            var grab = entMan.System<VgGrabSystem>();
+            Assert.That(grab.TryGrab(grabber, victim));
+            Assert.That(grab.GetState(grabber, victim), Is.EqualTo(VgGrabState.Neck));
+            Assert.That(Pos(entMan, victim), Is.EqualTo(Pos(entMan, grabber)), "neck grab pulls victim onto grabber's tile");
+            Assert.That(entMan.GetComponent<VgGlideComponent>(victim).Duration, Is.GreaterThan(TimeSpan.Zero), "victim glides onto grabber's tile");
+        });
+
+        await server.WaitRunTicks(2);
+        await server.WaitAssertion(() =>
+        {
+            var tiles = entMan.System<VgTileMovementSystem>();
+            var grab = entMan.System<VgGrabSystem>();
+            Assert.That(tiles.Step(grabber, Direction.East, TimeSpan.FromSeconds(0.1)), Is.True);
+            Assert.That(Pos(entMan, grabber), Is.EqualTo(new Vector2(5.5f, 3.5f)));
+            Assert.That(Pos(entMan, victim), Is.EqualTo(new Vector2(5.5f, 3.5f)), "neck victim follows onto grabber's tile");
+
+            // Swap with bystander on Help intent: neck victim moves onto the new tile with grabber.
+            entMan.System<VgCombatSystem>().SetIntent(grabber, VgIntent.Help);
+            Assert.That(tiles.Step(grabber, Direction.East, TimeSpan.FromSeconds(0.1)), Is.False, "swap with bystander");
+            Assert.That(Pos(entMan, grabber), Is.EqualTo(new Vector2(6.5f, 3.5f)));
+            Assert.That(Pos(entMan, bystander), Is.EqualTo(new Vector2(5.5f, 3.5f)));
+            Assert.That(Pos(entMan, victim), Is.EqualTo(new Vector2(6.5f, 3.5f)), "neck victim moves with grabber through a swap");
+
+            // Diagonal step keeps neck victim on grabber's tile too.
+            Assert.That(tiles.Step(grabber, Direction.NorthEast, TimeSpan.FromSeconds(0.1)), Is.True);
+            Assert.That(Pos(entMan, grabber), Is.EqualTo(new Vector2(7.5f, 4.5f)));
+            Assert.That(Pos(entMan, victim), Is.EqualTo(new Vector2(7.5f, 4.5f)));
+            Assert.That(grab.GetState(grabber, victim), Is.EqualTo(VgGrabState.Neck));
+
+            // Knocking down the grabber releases the grab immediately.
+            entMan.System<VgStatusSystem>().Knockdown(grabber, 2);
+            Assert.That(grab.GetState(grabber, victim), Is.Null, "downed grabber lets go");
+            Assert.That(entMan.System<PullingSystem>().IsPulling(grabber), Is.False);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task OfficerSwapsWithOwnCuffedPrisoner()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        EntityUid officer = default, prisoner = default, bystander = default;
+
+        await server.WaitPost(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            officer = entMan.SpawnEntity("MobHuman", At(map.Grid, 2, 2));
+            prisoner = entMan.SpawnEntity("MobHuman", At(map.Grid, 3, 2));
+            bystander = entMan.SpawnEntity("MobHuman", At(map.Grid, 3, 3));
+            entMan.System<VgCombatSystem>().SetIntent(prisoner, VgIntent.Harm);
+            entMan.System<VgCombatSystem>().SetIntent(bystander, VgIntent.Harm);
+
+            var cuffs = entMan.SpawnEntity("Handcuffs", At(map.Grid, 3, 2));
+            var cuffable = entMan.GetComponent<CuffableComponent>(prisoner);
+            Assert.That(entMan.System<SharedCuffableSystem>().TryAddNewCuffs(prisoner, officer, cuffs, cuffable), Is.True, "cuffing prisoner");
+            Assert.That(entMan.System<SharedCuffableSystem>().IsCuffed((prisoner, cuffable)), Is.True, "prisoner is cuffed");
+            Assert.That(entMan.System<PullingSystem>().TryStartPull(officer, prisoner), Is.True, "officer pulls prisoner");
+        });
+        await server.WaitRunTicks(2);
+
+        await server.WaitAssertion(() =>
+        {
+            var tiles = entMan.System<VgTileMovementSystem>();
+            var pulling = entMan.System<PullingSystem>();
+
+            // Bystander cannot push the cuffed prisoner south away from the officer.
+            Assert.That(tiles.Step(bystander, Direction.South, TimeSpan.FromSeconds(0.1)), Is.False);
+            Assert.That(Pos(entMan, prisoner), Is.EqualTo(new Vector2(3.5f, 2.5f)), "bystander cannot push restrained prisoner");
+
+            // Officer can swap places with their own cuffed prisoner and keep pulling them.
+            Assert.That(tiles.Step(officer, Direction.East, TimeSpan.FromSeconds(0.1)), Is.False);
+            Assert.That(Pos(entMan, officer), Is.EqualTo(new Vector2(3.5f, 2.5f)), "officer swaps with own prisoner");
+            Assert.That(Pos(entMan, prisoner), Is.EqualTo(new Vector2(2.5f, 2.5f)));
+            Assert.That(pulling.GetPulling(officer), Is.EqualTo(prisoner), "pull stays intact after swap");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task CuffedGrabberLetsGo()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        EntityUid grabber = default, victim = default, officer = default;
+
+        await server.WaitPost(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            grabber = entMan.SpawnEntity("MobHuman", At(map.Grid, 3, 3));
+            victim = entMan.SpawnEntity("MobHuman", At(map.Grid, 4, 3));
+            officer = entMan.SpawnEntity("MobHuman", At(map.Grid, 2, 3));
+        });
+        await server.WaitRunTicks(1);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.System<VgGrabSystem>().TryGrab(grabber, victim));
+            var cuffs = entMan.SpawnEntity("Handcuffs", At(map.Grid, 3, 3));
+            var cuffable = entMan.GetComponent<CuffableComponent>(grabber);
+            Assert.That(entMan.System<SharedCuffableSystem>().TryAddNewCuffs(grabber, officer, cuffs, cuffable), Is.True);
+        });
+
+        // At the latest on the grabber's next Life() tick (2 s).
+        await server.WaitRunTicks(130);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.System<VgGrabSystem>().GetState(grabber, victim), Is.Null, "a cuffed grabber lets go");
+            Assert.That(entMan.System<PullingSystem>().IsPulling(grabber), Is.False);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task WalkingWithAKeyAlreadyHeldBreaksThePull()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        EntityUid puller = default, walker = default;
+
+        await server.WaitPost(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            puller = entMan.SpawnEntity("MobHuman", At(map.Grid, 3, 3));
+            walker = entMan.SpawnEntity("MobHuman", At(map.Grid, 4, 2));
+        });
+        await server.WaitRunTicks(1);
+        await server.WaitPost(() => Walk(entMan, walker, Direction.North, running: false));
+        await server.WaitRunTicks(1);
+
+        // The pull starts with the key already down, so no new input event lets go of it.
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Pos(entMan, walker), Is.EqualTo(new Vector2(4.5f, 3.5f)));
+            Assert.That(entMan.System<PullingSystem>().TryStartPull(puller, walker));
+        });
+
+        var next = new Vector2(4.5f, 4.5f);
+        for (var i = 0; i < 60 && Pos(entMan, walker) != next; i++)
+        {
+            await server.WaitRunTicks(1);
+        }
+
+        // Still next to the puller (diagonally), so only walking off can have broken it.
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Pos(entMan, walker), Is.EqualTo(next));
+            Assert.That(entMan.System<PullingSystem>().IsPulling(puller), Is.False, "walking off lets go");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
     [Test]
     public async Task SpaceMovementAndDrift()
     {
