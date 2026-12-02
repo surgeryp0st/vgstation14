@@ -97,6 +97,10 @@ public abstract partial class SharedHandsSystem : EntitySystem
 
     private bool DropPressed(ICommonSession? session, EntityCoordinates coords, EntityUid netEntity)
     {
+        // VG: dropping is the server's for vg13 mobs (nothing spatial is predicted).
+        if (EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().ServerOnly(session?.AttachedEntity))
+            return false;
+
         if (TryComp(session?.AttachedEntity, out HandsComponent? hands) && hands.ActiveHandId != null)
             TryDrop((session.AttachedEntity.Value, hands), hands.ActiveHandId, coords);
 

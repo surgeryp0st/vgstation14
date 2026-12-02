@@ -69,6 +69,13 @@ public sealed partial class PlaceableSurfaceSystem : EntitySystem
         if (HasComp<DumpableComponent>(args.Used))
             return;
 
+        // VG: placing is the server's for vg13 mobs (nothing spatial is predicted).
+        if (EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().ServerOnly(args.User))
+        {
+            args.Handled = true;
+            return;
+        }
+
         if (!_handsSystem.TryDrop(args.User, args.Used))
             return;
 

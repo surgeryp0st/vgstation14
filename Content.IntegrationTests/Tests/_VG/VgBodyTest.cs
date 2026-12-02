@@ -188,6 +188,57 @@ public sealed class VgBodyTest
         await pair.CleanReturnAsync();
     }
 
+    /// <summary>
+    ///     A severed limb is gone from the sprite too: the client hides its layers (and the hand's with an arm).
+    /// </summary>
+    [Test]
+    public async Task SeveredLimbLeavesTheSprite()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var server = pair.Server;
+        var client = pair.Client;
+        var map = await pair.CreateTestMap();
+        var sEntMan = server.EntMan;
+
+        EntityUid human = default;
+        await server.WaitPost(() => human = sEntMan.SpawnEntity("MobHuman", map.GridCoords));
+        await pair.RunTicksSync(5);
+
+        bool Visible(Content.Shared.Humanoid.HumanoidVisualLayers layer)
+        {
+            var cEntMan = client.EntMan;
+            var clientHuman = cEntMan.GetEntity(sEntMan.GetNetEntity(human));
+            var sprites = cEntMan.System<Robust.Client.GameObjects.SpriteSystem>();
+            Assert.That(sprites.LayerMapTryGet(clientHuman, layer, out var index, false), $"{layer} layer exists");
+            return cEntMan.GetComponent<Robust.Client.GameObjects.SpriteComponent>(clientHuman)[index].Visible;
+        }
+
+        await client.WaitAssertion(() =>
+        {
+            Assert.That(Visible(Content.Shared.Humanoid.HumanoidVisualLayers.LArm), "arm drawn before");
+            Assert.That(Visible(Content.Shared.Humanoid.HumanoidVisualLayers.LHand), "hand drawn before");
+        });
+
+        await server.WaitPost(() =>
+        {
+            var body = sEntMan.GetComponent<VgBodyComponent>(human);
+            sEntMan.System<SharedVgBodySystem>().DropLimb((human, body), body.Limbs[VgLimbs.LeftArm], force: true);
+        });
+        await pair.RunTicksSync(5);
+
+        await client.WaitAssertion(() =>
+        {
+            Assert.Multiple(() =>
+            {
+                Assert.That(Visible(Content.Shared.Humanoid.HumanoidVisualLayers.LArm), Is.False, "severed arm hidden");
+                Assert.That(Visible(Content.Shared.Humanoid.HumanoidVisualLayers.LHand), Is.False, "its hand with it");
+                Assert.That(Visible(Content.Shared.Humanoid.HumanoidVisualLayers.RArm), "the other arm still there");
+            });
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
     [Test]
     public async Task ClientGetsLimbState()
     {

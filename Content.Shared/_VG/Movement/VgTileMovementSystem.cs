@@ -411,6 +411,16 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     }
 
     /// <summary>
+    ///     Whether this client must leave something <paramref name="actor"/> does to the map (dropping, placing on a
+    ///     table, pulling, buckling) to the server: true on the client, for a vg13 mob. Nothing spatial is predicted
+    ///     (docs/_VG/port-decisions.md). Applying server state isn't held back.
+    /// </summary>
+    public bool ServerOnly(EntityUid? actor)
+    {
+        return _net.IsClient && !_timing.ApplyingState && actor is { } a && HasComp<VgTileMoverComponent>(a);
+    }
+
+    /// <summary>
     ///     Whether this side moves things: only the server. Nothing spatial is predicted (docs/_VG/port-decisions.md): the
     ///     client draws what the server did, gliding, with everyone on one timeline.
     /// </summary>
