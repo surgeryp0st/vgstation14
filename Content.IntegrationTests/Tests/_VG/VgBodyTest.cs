@@ -504,4 +504,38 @@ public sealed class VgBodyTest
 
         await pair.CleanReturnAsync();
     }
+
+    /// <summary>
+    ///     vg13 scream rules: one scream sound in 3 seconds however many hits land together (a shotgun's pellets), and
+    ///     none at all from the dead.
+    /// </summary>
+    [Test]
+    public async Task ScreamsDontStackAndTheDeadDontScream()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        int Sounds() => entMan.EntityQuery<Robust.Shared.Audio.Components.AudioComponent>().Count();
+
+        await server.WaitAssertion(() =>
+        {
+            var body = entMan.System<VgBodySystem>();
+            var human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+
+            var before = Sounds();
+            for (var i = 0; i < 6; i++)
+                body.AudibleScream(human);
+            Assert.That(Sounds() - before, Is.EqualTo(1), "six screams at once make one scream sound");
+
+            var corpse = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            entMan.System<Content.Shared.Mobs.Systems.MobStateSystem>().ChangeMobState(corpse, Content.Shared.Mobs.MobState.Dead);
+            before = Sounds();
+            body.AudibleScream(corpse);
+            Assert.That(Sounds(), Is.EqualTo(before), "the dead don't scream");
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

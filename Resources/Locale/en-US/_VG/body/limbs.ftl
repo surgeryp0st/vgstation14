@@ -40,3 +40,6 @@ vg-limb-drop-broken = {CAPITALIZE(THE($target))} cries out and drops what {SUBJE
 vg-limb-head-name = {$owner}'s head
 vg-organ-brain-name = {$owner}'s brain
 vg-organ-dead-name = dead {$name}
+
+# vg13 /datum/emote/living/carbon/sound/scream sound_message
+vg-emote-scream-agony = screams in agony!

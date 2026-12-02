@@ -24,7 +24,7 @@ public sealed partial class VgGreyWaterSplashSystem : EntityEffectSystem<VgBodyC
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private VgPopupSystem _popup = default!;
-    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private Content.Server._VG.Body.VgBodySystem _body = default!;
 
     protected override void Effect(Entity<VgBodyComponent> entity, ref EntityEffectEvent<VgGreyWaterSplash> args)
     {
@@ -44,7 +44,7 @@ public sealed partial class VgGreyWaterSplashSystem : EntityEffectSystem<VgBodyC
             var scald = new DamageSpecifier();
             scald.DamageDict["Burn"] = 25;
             _damageable.TryChangeDamage(target, scald.WithVgZone("head"), true);
-            _chat.TryEmoteWithChat(target, "Scream", ignoreActionBlocker: true);
+            _body.AudibleScream(target);
         }
         else
         {
