@@ -64,7 +64,13 @@ public sealed partial class VgSlipSystem : EntitySystem
     public bool TrySlip(EntityUid source, SlipperyComponent slippery, EntityUid victim)
     {
         if (!HasComp<VgStatusComponent>(victim))
-            return false;
+        {
+            // vg13 CheckSlip() is FALSE for simple animals and borgs: only carbons (people, monkeys, aliens) slip.
+            // SS14 mobs without hands stand in for simple animals; monkeys and xenos keep SS14's slipping.
+            return HasComp<Content.Shared.Mobs.Components.MobStateComponent>(victim) &&
+                   (!HasComp<Content.Shared.Hands.Components.HandsComponent>(victim) ||
+                    HasComp<Content.Shared.Silicons.Borgs.Components.BorgChassisComponent>(victim));
+        }
 
         // The server slips vg13 mobs; their clients don't move them.
         if (!_net.IsServer)
