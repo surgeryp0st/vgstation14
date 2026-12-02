@@ -137,9 +137,9 @@ Decided 2026-12-02.
 
 | Area | Decision | Status |
 |---|---|---|
-| Lobby | As vg13: a random title screen from `icons/splashworks`, the "New Player Options" window (Setup Character, Manifest Prediction, Declare Ready, crew manifest, Join Game, Observe), time to start and the player list, chat on the right. SS14's side panel and character preview go. | Planned |
+| Lobby | As vg13: a random title screen from `icons/splashworks`, the "New Player Options" window (Setup Character, Manifest Prediction, Declare Ready, crew manifest, Join Game, Observe), time to start and the player list, chat on the right. SS14's side panel and character preview go. | Done (`VgLobbyView`, `VgLobbySystem`; title screens converted by `Tools/_VG/splash/convert.py`). Not ported: manifest prediction, player polls. Observe is disabled before the round, as SS14 only allows it during one. Open: SS14 still opens its guidebook over the lobby for players with under an hour played. |
 | Lobby music | vg13's login folder holds commercial songs the repository's asset licence can't cover, so none is copied; SS14's lobby music plays until decided otherwise. | Open |
-| Main menu | vg13 has none (BYOND connects directly): SS14's fields and buttons stay, with vg13 art. | Planned |
+| Main menu | vg13 has none (BYOND connects directly): SS14's fields and buttons stay, with vg13 art. | Done |
 | Character setup | vg13's preferences window (its links and sections), replacing SS14's editor layout. | Planned |
 | SS14-only character options | Voice, pronouns, traits, role loadouts, markings and import/export stay available. | Planned |
 
