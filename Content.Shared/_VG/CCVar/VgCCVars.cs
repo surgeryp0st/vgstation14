@@ -89,6 +89,13 @@ public sealed class VgCCVars
         CVarDef.Create("vg.popups_to_chat", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
+    ///     vg13's "Attack animations" preference: "item" (vg13's default: a see-through copy of what hit slides onto
+    ///     the target), "person" (the attacker's sprite bumps towards the target) or "none".
+    /// </summary>
+    public static readonly CVarDef<string> AttackAnimation =
+        CVarDef.Create("vg.attack_animation", "item", CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
     ///     Whether SS14's floating popups show at all. Off by default: vg13 floats only speech (runechat), so popups
     ///     are only in chat (<see cref="PopupsToChat"/>).
     /// </summary>

@@ -475,6 +475,13 @@ namespace Content.Shared.Interaction
 
             if (inRangeUnobstructed && target != null)
             {
+                // VG: on harm intent, a weapon hits the mob first (vg13 attack()), whatever else it could do to them.
+                if (_vgCombat.HitsFirst(user, used.Value, target.Value))
+                {
+                    _vgCombat.ItemFallback(user, used.Value, target.Value);
+                    return;
+                }
+
                 // VG: in vg13, an item nothing reacts to hits what you clicked.
                 if (!InteractUsing(
                     user,

@@ -280,15 +280,13 @@ public sealed partial class VgCombatSystem : EntitySystem
             return false;
 
         // Combat is the server's (nothing of it is predicted): the attacking client only says whether the click is
-        // ours, so SS14's hand interaction doesn't run in its place, and swings at once.
+        // ours, so SS14's hand interaction doesn't run in its place.
         if (_net.IsClient)
         {
             switch (comp.Intent)
             {
                 case VgIntent.Harm:
                 case VgIntent.Disarm:
-                    _melee.VgSwingFeedback(user, target);
-                    return true;
                 case VgIntent.Grab:
                     return true;
                 default:
@@ -326,6 +324,34 @@ public sealed partial class VgCombatSystem : EntitySystem
     }
 
     /// <summary>
+    ///     vg13 do_attack_animation(): everyone who can see it is told to draw the attack. Server only.
+    /// </summary>
+    public void AttackAnimation(EntityUid attacker, EntityUid target, EntityUid tool)
+    {
+        if (!_net.IsServer || attacker == target)
+            return;
+
+        RaiseNetworkEvent(new VgAttackAnimationEvent(GetNetEntity(attacker), GetNetEntity(target), GetNetEntity(tool)),
+            Robust.Shared.Player.Filter.Pvs(target, entityManager: EntityManager));
+    }
+
+    /// <summary>
+    ///     vg13 attack(): on harm intent, an item that does damage hits the mob it's clicked on, before any other use it
+    ///     has on mobs (SS14 lights people with hot items, sprays them with extinguishers, mops them...). Guns keep their
+    ///     own rules (point blank, or pistol whipping when empty).
+    /// </summary>
+    public bool HitsFirst(EntityUid user, EntityUid used, EntityUid target)
+    {
+        if (GetIntent(user) != VgIntent.Harm || target == user || !HasComp<MobStateComponent>(target) ||
+            HasComp<GunComponent>(used) || !TryComp<MeleeWeaponComponent>(used, out var weapon))
+        {
+            return false;
+        }
+
+        return _melee.GetDamage(used, user, weapon).GetTotal() > 0;
+    }
+
+    /// <summary>
     ///     vg13 attackby(): an item that nothing else reacted to hits whatever was clicked. Mobs always get hit, as in
     ///     vg13; anything else only on harm intent, so stray clicks don't smash things.
     /// </summary>
@@ -346,14 +372,13 @@ public sealed partial class VgCombatSystem : EntitySystem
         if (!_melee.TryGetWeapon(user, out var weaponUid, out var weapon) || weaponUid != used)
             return;
 
-        // Combat is the server's: the attacking client only swings.
+        // Combat is the server's.
         if (_net.IsClient)
-        {
-            _melee.VgSwingFeedback(user, target);
             return;
-        }
 
-        _melee.AttemptLightAttack(user, weaponUid, weapon, target);
+        // vg13 obj/item on_attack(): the attack animation, hit or miss.
+        if (_melee.AttemptLightAttack(user, weaponUid, weapon, target))
+            AttackAnimation(user, target, used);
     }
 
     /// <summary>
@@ -435,6 +460,8 @@ public sealed partial class VgCombatSystem : EntitySystem
             return false;
         }
 
+        AttackAnimation(user, target, user);
+
         // vg13: the species' punch damage and claws are added to a hit, not to a miss.
         var sharpness = species?.PunchSharpness ?? 0;
         if (species != null)
@@ -492,6 +519,8 @@ public sealed partial class VgCombatSystem : EntitySystem
             _audio.PlayPvs(MissSound, target);
             return;
         }
+
+        AttackAnimation(user, target, user);
 
         _audio.PlayPvs(ThudSound, target);
 

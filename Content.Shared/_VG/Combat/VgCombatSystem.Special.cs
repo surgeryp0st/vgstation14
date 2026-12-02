@@ -196,6 +196,8 @@ public sealed partial class VgCombatSystem
             return;
         }
 
+        AttackAnimation(user, target, user);
+
         // vg13 bonus_kick_damage: jackboots and the like.
         if (_inventory.TryGetSlotEntity(user, "shoes", out var shoes) && _clothing.Get(shoes.Value) is { } shoeStats)
             damage += (int) shoeStats.KickDamage;
@@ -237,6 +239,7 @@ public sealed partial class VgCombatSystem
         spec.VgArmorModifier = 0;
 
         _audio.PlayPvs(BiteSound, target);
+        AttackAnimation(user, target, user);
         Visible(user, target, Loc.GetString("vg-bite-hit", ("user", userIdentity), ("target", targetIdentity)));
         _damageable.TryChangeDamage(target, spec, origin: user);
     }

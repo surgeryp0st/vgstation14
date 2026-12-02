@@ -77,6 +77,10 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
 
     public override void DoLunge(EntityUid user, EntityUid weapon, Angle angle, Vector2 localPos, string? animation, bool predicted = true)
     {
+        // VG: vg13 mobs get vg13's attack animation (VgAttackAnimationEvent) instead of the lunge and swing arc.
+        if (VgCombat.UsesIntents(user))
+            return;
+
         Filter filter;
 
         if (predicted)
