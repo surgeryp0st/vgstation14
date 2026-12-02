@@ -197,6 +197,17 @@ public sealed partial class VgGlideSystem : EntitySystem
     }
 
     /// <summary>
+    ///     The sprite's offset as other code set it, without the slide (which is drawn as part of it). Overlays drawn
+    ///     over a sprite use this and add <see cref="DrawOffset"/>, or they'd get the slide twice.
+    /// </summary>
+    public Vector2 BaseSpriteOffset(EntityUid uid, SpriteComponent sprite)
+    {
+        return TryComp<VgGlideComponent>(uid, out var glide) && glide.Drawn && sprite.Offset == glide.SpriteWritten
+            ? glide.SpriteBase
+            : sprite.Offset;
+    }
+
+    /// <summary>
     ///     Shifts the sprite by <paramref name="worldDelta"/>, on top of the offset other code gave it. The sprite offset
     ///     is turned with the view for sprites that don't rotate, and with the entity for those that do.
     /// </summary>

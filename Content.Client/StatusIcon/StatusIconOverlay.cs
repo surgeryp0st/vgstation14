@@ -65,6 +65,8 @@ public sealed partial class StatusIconOverlay : Overlay
             if (icons.Count == 0)
                 continue;
 
+            var spriteOffset = _glide.BaseSpriteOffset(uid, sprite); // VG: the slide is in worldPos already
+
             var worldMatrix = Matrix3Helpers.CreateTranslation(worldPos);
             var scaledWorld = Matrix3x2.Multiply(scaleMatrix, worldMatrix);
             var matty = Matrix3x2.Multiply(rotationMatrix, scaledWorld);
@@ -91,8 +93,8 @@ public sealed partial class StatusIconOverlay : Overlay
                 // extra icons that don't fit are just cut off.
                 if (proto.LocationPreference == StatusIconLocationPreference.Fixed)
                 {
-                    yOffset = sprite.Offset.Y + bounds.Height / 2f - (float)proto.Offset / EyeManager.PixelsPerMeter;
-                    xOffset = sprite.Offset.X - bounds.Width / 2f + (float)proto.OffsetHorizontal / EyeManager.PixelsPerMeter;
+                    yOffset = spriteOffset.Y + bounds.Height / 2f - (float)proto.Offset / EyeManager.PixelsPerMeter;
+                    xOffset = spriteOffset.X - bounds.Width / 2f + (float)proto.OffsetHorizontal / EyeManager.PixelsPerMeter;
                 }
                 else if (proto.LocationPreference == StatusIconLocationPreference.Left ||
                          proto.LocationPreference == StatusIconLocationPreference.None && countL <= countR)
@@ -104,8 +106,8 @@ public sealed partial class StatusIconOverlay : Overlay
                         accOffsetL += texture.Height;
                         countL++;
                     }
-                    yOffset = sprite.Offset.Y + bounds.Height / 2f - (float)(accOffsetL - proto.Offset) / EyeManager.PixelsPerMeter;
-                    xOffset = sprite.Offset.X - bounds.Width / 2f + (float)proto.OffsetHorizontal / EyeManager.PixelsPerMeter;
+                    yOffset = spriteOffset.Y + bounds.Height / 2f - (float)(accOffsetL - proto.Offset) / EyeManager.PixelsPerMeter;
+                    xOffset = spriteOffset.X - bounds.Width / 2f + (float)proto.OffsetHorizontal / EyeManager.PixelsPerMeter;
 
                 }
                 else
@@ -117,8 +119,8 @@ public sealed partial class StatusIconOverlay : Overlay
                         accOffsetR += texture.Height;
                         countR++;
                     }
-                    yOffset = sprite.Offset.Y + bounds.Height / 2f - (float)(accOffsetR - proto.Offset) / EyeManager.PixelsPerMeter;
-                    xOffset = sprite.Offset.X + bounds.Width / 2f - (float)(texture.Width - proto.OffsetHorizontal) / EyeManager.PixelsPerMeter;
+                    yOffset = spriteOffset.Y + bounds.Height / 2f - (float)(accOffsetR - proto.Offset) / EyeManager.PixelsPerMeter;
+                    xOffset = spriteOffset.X + bounds.Width / 2f - (float)(texture.Width - proto.OffsetHorizontal) / EyeManager.PixelsPerMeter;
                 }
 
                 if (proto.IsShaded)

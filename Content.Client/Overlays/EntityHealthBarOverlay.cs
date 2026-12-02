@@ -97,6 +97,9 @@ public sealed class EntityHealthBarOverlay : Overlay
                 continue;
 
             var worldPosition = _transform.GetWorldPosition(xform);
+            var glide = _entManager.System<Content.Client._VG.Movement.VgGlideSystem>(); // VG: follow the tile glide
+            worldPosition += glide.DrawOffset(uid); // VG
+            var spriteOffset = glide.BaseSpriteOffset(uid, sprite); // VG
             var worldMatrix = Matrix3Helpers.CreateTranslation(worldPosition);
 
             var scaledWorld = Matrix3x2.Multiply(scaleMatrix, worldMatrix);
@@ -107,7 +110,7 @@ public sealed class EntityHealthBarOverlay : Overlay
             var yOffset = bounds.Height * EyeManager.PixelsPerMeter / 2 - 3f;
             var widthOfMob = bounds.Width * EyeManager.PixelsPerMeter;
 
-            var position = new Vector2(sprite.Offset.X - widthOfMob / EyeManager.PixelsPerMeter / 2, sprite.Offset.Y + yOffset / EyeManager.PixelsPerMeter);
+            var position = new Vector2(spriteOffset.X - widthOfMob / EyeManager.PixelsPerMeter / 2, spriteOffset.Y + yOffset / EyeManager.PixelsPerMeter); // VG: spriteOffset
             var color = GetProgressColor(deathProgress.ratio, deathProgress.inCrit);
 
             // Hardcoded width of the progress bar because it doesn't match the texture.
