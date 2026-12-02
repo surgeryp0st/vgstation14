@@ -6,12 +6,18 @@ using Robust.Shared.Input;
 namespace Content.Client._VG.Combat;
 
 /// <summary>
-///     vg13's kick and bite buttons (hud/human.dm kick_icon, bite_icon): one 32 px square at 2x, bite on the left half
-///     and kick on the right, each lit while toggled on.
+///     vg13's kick and bite buttons (hud/human.dm kick_icon, bite_icon): the bottom half of one 32 px square at 2x (the
+///     icons only use that half), bite on the left and kick on the right, each lit while toggled on.
 /// </summary>
 public sealed class VgKickBiteButton : Control
 {
-    private const float Size = 64;
+    private const float Width = 64;
+    private const float Height = 32;
+
+    /// <summary>
+    ///     The part of the 32 px icons with anything in it.
+    /// </summary>
+    private static readonly UIBox2 Region = new(0, 16, 32, 32);
 
     public event Action<VgAttackType>? OnPressed;
 
@@ -21,8 +27,7 @@ public sealed class VgKickBiteButton : Control
     public VgKickBiteButton(Func<string, Texture> texture)
     {
         _texture = texture;
-        MinSize = SetSize = new System.Numerics.Vector2(Size, Size);
-        VerticalAlignment = VAlignment.Bottom;
+        MinSize = SetSize = new System.Numerics.Vector2(Width, Height);
         Margin = new Thickness(4, 0, 0, 0);
         MouseFilter = MouseFilterMode.Stop;
     }
@@ -36,8 +41,8 @@ public sealed class VgKickBiteButton : Control
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
-        handle.DrawTextureRect(_texture(_type == VgAttackType.Bite ? "act_bite_on" : "act_bite"), PixelSizeBox);
-        handle.DrawTextureRect(_texture(_type == VgAttackType.Kick ? "act_kick_on" : "act_kick"), PixelSizeBox);
+        handle.DrawTextureRectRegion(_texture(_type == VgAttackType.Bite ? "act_bite_on" : "act_bite"), PixelSizeBox, Region);
+        handle.DrawTextureRectRegion(_texture(_type == VgAttackType.Kick ? "act_kick_on" : "act_kick"), PixelSizeBox, Region);
     }
 
     protected override void KeyBindDown(GUIBoundKeyEventArgs args)
@@ -46,11 +51,7 @@ public sealed class VgKickBiteButton : Control
         if (args.Function != EngineKeyFunctions.UIClick)
             return;
 
-        // Only the top half has icons in it.
-        if (args.RelativePosition.Y > Size / 2)
-            return;
-
-        OnPressed?.Invoke(args.RelativePosition.X < Size / 2 ? VgAttackType.Bite : VgAttackType.Kick);
+        OnPressed?.Invoke(args.RelativePosition.X < Width / 2 ? VgAttackType.Bite : VgAttackType.Kick);
         args.Handle();
     }
 }

@@ -30,6 +30,14 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
     private VgGunModeButtons? _gunButtons;
     private VgKickBiteButton? _kickBite;
 
+    /// <summary>
+    ///     The vg13 controls, in the bottom right corner of the game area: kick/bite over the intent and zone
+    ///     selectors, then the gun mode buttons. The hotbar centres itself in the room left of it.
+    /// </summary>
+    private BoxContainer? _corner;
+    private HotbarGui? _hotbar;
+    private float _hotbarMargin = -5;
+
     public void OnStateEntered(GameplayState state)
     {
         UIManager.OnScreenChanged += OnScreenChanged;
@@ -73,10 +81,26 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
         _kickBite = new VgKickBiteButton(state => sprite.Frame0(new SpriteSpecifier.Rsi(KickBiteRsi, state)));
         _kickBite.OnPressed += type => EntityManager.RaisePredictiveEvent(new VgToggleAttackTypeEvent(type));
 
-        var bar = hotbar.FindControl<BoxContainer>("Hotbar");
-        bar.AddChild(_kickBite);
-        bar.AddChild(_selector);
-        bar.AddChild(_gunButtons);
+        if (hotbar.Parent is not LayoutContainer screen)
+            return;
+
+        _kickBite.HorizontalAlignment = Control.HAlignment.Left;
+        var left = new BoxContainer
+        {
+            Orientation = BoxContainer.LayoutOrientation.Vertical,
+            VerticalAlignment = Control.VAlignment.Bottom,
+        };
+        left.AddChild(_kickBite);
+        left.AddChild(_selector);
+
+        _corner = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal };
+        _corner.AddChild(left);
+        _corner.AddChild(_gunButtons);
+        screen.AddChild(_corner);
+        LayoutContainer.SetAnchorAndMarginPreset(_corner, LayoutContainer.LayoutPreset.BottomRight, margin: 5);
+        LayoutContainer.SetGrowHorizontal(_corner, LayoutContainer.GrowDirection.Begin);
+        LayoutContainer.SetGrowVertical(_corner, LayoutContainer.GrowDirection.Begin);
+        _hotbar = hotbar;
     }
 
     private void Detach()
@@ -87,6 +111,12 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
         _gunButtons = null;
         _kickBite?.Orphan();
         _kickBite = null;
+        _corner?.Orphan();
+        _corner = null;
+        if (_hotbar != null)
+            LayoutContainer.SetMarginRight(_hotbar, -5);
+        _hotbar = null;
+        _hotbarMargin = -5;
     }
 
     public override void FrameUpdate(FrameEventArgs args)
@@ -100,8 +130,21 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
                 return;
         }
 
+        // Keep the hotbar clear of the corner.
+        if (_hotbar != null && _corner != null)
+        {
+            var margin = _corner.Visible ? -(_corner.DesiredSize.X + 10) : -5;
+            if (!MathHelper.CloseTo(_hotbarMargin, margin))
+            {
+                _hotbarMargin = margin;
+                LayoutContainer.SetMarginRight(_hotbar, margin);
+            }
+        }
+
         if (EntityManager.TryGetComponent<VgIntentComponent>(_player.LocalEntity, out var comp))
         {
+            if (_corner != null)
+                _corner.Visible = true;
             _selector.Visible = true;
             _selector.Update(comp.Intent, comp.Zone);
             if (_kickBite != null)
@@ -117,6 +160,8 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
         }
         else
         {
+            if (_corner != null)
+                _corner.Visible = false;
             _selector.Visible = false;
             if (_kickBite != null)
                 _kickBite.Visible = false;
