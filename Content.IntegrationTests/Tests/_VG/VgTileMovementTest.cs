@@ -324,4 +324,64 @@ public sealed class VgTileMovementTest
 
         await pair.CleanReturnAsync();
     }
+    [Test]
+    public async Task VehiclesChairsAndConveyors()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        EntityUid wheelchair = default, chair = default, worker = default, belt = default;
+        EntityUid rider = default, sitter = default;
+
+        await server.WaitPost(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            wheelchair = entMan.SpawnEntity("VehicleWheelchair", At(map.Grid, 2, 2));
+            rider = entMan.SpawnEntity("MobHuman", At(map.Grid, 2, 2));
+            chair = entMan.SpawnEntity("ChairOfficeDark", At(map.Grid, 2, 8));
+            sitter = entMan.SpawnEntity("MobHuman", At(map.Grid, 2, 8));
+            belt = entMan.SpawnEntity("ConveyorBelt", At(map.Grid, 10, 10));
+            worker = entMan.SpawnEntity("MobHuman", At(map.Grid, 10, 10));
+        });
+        await server.WaitRunTicks(1);
+
+        await server.WaitAssertion(() =>
+        {
+            var tiles = entMan.System<VgTileMovementSystem>();
+            var buckle = entMan.System<Content.Shared.Buckle.SharedBuckleSystem>();
+            Assert.That(entMan.HasComponent<VgTileMoverComponent>(wheelchair), "vehicles move the vg13 way");
+            Assert.That(buckle.TryBuckle(rider, rider, wheelchair, popup: false));
+            Assert.That(buckle.TryBuckle(sitter, sitter, chair, popup: false));
+
+            // The wheelchair steps a tile and carries its rider.
+            Assert.That(tiles.Step(wheelchair, Direction.East, TimeSpan.FromSeconds(0.5)));
+            Assert.That(Pos(entMan, wheelchair), Is.EqualTo(new Vector2(3.5f, 2.5f)));
+            Assert.That(entMan.GetComponent<TransformComponent>(rider).ParentUid, Is.EqualTo(wheelchair), "still riding");
+
+            // Office chair: a sideways key swivels it, the way it faces scoots it, backwards keeps it facing.
+            var xform = entMan.GetComponent<TransformComponent>(chair);
+            var start = xform.LocalRotation.GetCardinalDir();
+            var side = start == Direction.North || start == Direction.South ? Direction.East : Direction.North;
+            tiles.OfficeChairMove(chair, entMan.GetComponent<VgTileMoverComponent>(chair), xform, side, false);
+            Assert.That(xform.LocalRotation.GetCardinalDir(), Is.EqualTo(side), "swivelled");
+            Assert.That(Pos(entMan, chair), Is.EqualTo(new Vector2(2.5f, 8.5f)), "without moving");
+
+            // The conveyor, switched on, steps whoever stands on it.
+            var conveyor = entMan.GetComponent<Content.Shared.Conveyor.ConveyorComponent>(belt);
+            conveyor.State = Content.Shared.Conveyor.ConveyorState.Forward;
+            conveyor.Powered = true;
+        });
+
+        await server.WaitRunTicks(50); // a bit over 1.4 s: two conveyor steps
+        await server.WaitAssertion(() =>
+        {
+            var moved = Pos(entMan, worker) - new Vector2(10.5f, 10.5f);
+            Assert.That(moved.Length(), Is.EqualTo(1f).Within(0.01f), "stepped off the one-tile belt after one step");
+            Assert.That(moved.X == 0 || moved.Y == 0, "a whole tile, straight");
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

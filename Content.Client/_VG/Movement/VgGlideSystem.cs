@@ -96,6 +96,25 @@ public sealed partial class VgGlideSystem : EntitySystem
             }
         }
 
+        // Riders (buckled, so parented to what they sit on) glide with their vehicle or chair.
+        var riders = EntityQueryEnumerator<Content.Shared.Buckle.Components.BuckleComponent, VgGlideComponent, SpriteComponent, TransformComponent>();
+        while (riders.MoveNext(out var rider, out var buckle, out var riderGlide, out var riderSprite, out var riderXform))
+        {
+            if (buckle.BuckledTo is not { } strap || riderXform.ParentUid != strap ||
+                !TryComp<VgGlideComponent>(strap, out var strapGlide) || strapGlide.WorldOffset == Vector2.Zero)
+            {
+                continue;
+            }
+
+            riderGlide.WorldOffset = strapGlide.WorldOffset;
+            ApplySprite(rider, riderGlide, riderSprite, riderXform, strapGlide.WorldOffset, eyeRotation);
+            if (rider == local)
+            {
+                riderGlide.EyeOffset = strapGlide.WorldOffset;
+                localGliding = true;
+            }
+        }
+
         // Once more after the slide ends, to settle the view back.
         if (local != null && (localGliding || _eyeGliding))
             if (TryComp<EyeComponent>(local.Value, out var eyeComp))

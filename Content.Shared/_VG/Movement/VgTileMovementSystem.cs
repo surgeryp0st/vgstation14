@@ -99,6 +99,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (_net.IsClient)
             Subs.CVar(_cfg, VgCCVars.TileMovementPredict, value => _predict = value, true);
         SubscribeLocalEvent<MobMoverComponent, MapInitEvent>(OnMobMapInit);
+        SubscribeLocalEvent<Content.Shared.Vehicle.Components.VehicleComponent, MapInitEvent>(OnVehicleMapInit);
         SubscribeLocalEvent<PullStartedMessage>(OnPullStarted);
     }
 
@@ -163,7 +164,19 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             return true;
 
         var dir = input.GetDir();
-        if (weightless)
+        if (HasComp<VgOfficeChairComponent>(uid))
+        {
+            OfficeChairMove(uid, tile, xform, dir, weightless);
+            return true;
+        }
+
+        if (weightless && !HasComp<Content.Shared.Mobs.Components.MobStateComponent>(uid))
+        {
+            // vg13 objects (vehicles) push off like mobs, but don't slip.
+            if (!CanPushOff(uid))
+                return true;
+        }
+        else if (weightless)
         {
             // vg13 Process_Spacemove(): nothing to push off, no step (and drifting carries on).
             if (SpaceStep(uid, tile, dir) is not { } spaceDir)
