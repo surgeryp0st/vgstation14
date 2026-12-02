@@ -2,6 +2,9 @@ using System.Collections.Generic;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.Database;
 using Content.Server.Preferences.Managers;
+using Content.Shared._VG.Body;
+using Content.Shared.Hands.Components;
+using Robust.Shared.GameObjects;
 using Content.Shared._VG.Preferences;
 using Content.Shared.Preferences;
 using Microsoft.Data.Sqlite;
@@ -102,5 +105,40 @@ public sealed class VgCharacterSettingsTest : GameTest
 
         Assert.That(loaded.Vg, Is.EqualTo(vg));
         Assert.That(loaded.MemberwiseEquals(profile));
+    }
+
+    [Test]
+    public async Task ChosenLimbsAndOrgansAreOnTheBody()
+    {
+        var server = Pair.Server;
+        var map = await Pair.CreateTestMap();
+        var vg = new VgCharacterSettings();
+        vg.SetLimb("l_arm", VgLimbChoice.Amputated);
+        vg.SetLimb("r_leg", VgLimbChoice.Prosthesis);
+        vg.SetLimb("l_foot", VgLimbChoice.Peg);
+        vg.SetOrgan("heart", VgOrganChoice.Assisted);
+        vg.SetOrgan("lungs", VgOrganChoice.Mechanical);
+
+        await server.WaitAssertion(() =>
+        {
+            var entities = server.EntMan;
+            var mob = entities.SpawnEntity("MobHuman", map.GridCoords);
+            var body = entities.GetComponent<VgBodyComponent>(mob);
+
+            entities.System<SharedVgBodySystem>().ApplyPreferences((mob, body), vg);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(body.Limbs["l_arm"].IsExisting, Is.False);
+                Assert.That(body.Limbs["l_hand"].IsExisting, Is.False);
+                Assert.That(entities.GetComponent<HandsComponent>(mob).Count, Is.EqualTo(1));
+                Assert.That(body.Limbs["r_leg"].IsRobotic);
+                Assert.That(body.Limbs["r_foot"].IsRobotic);
+                Assert.That(body.Limbs["l_foot"].IsPeg);
+                Assert.That(body.Limbs["l_leg"].IsOrganic);
+                Assert.That(body.Organs["heart"].Robotic, Is.EqualTo(1));
+                Assert.That(body.Organs["lungs"].Robotic, Is.EqualTo(2));
+            });
+        });
     }
 }
