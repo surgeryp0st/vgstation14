@@ -236,6 +236,36 @@ public sealed class VgBodyTest
             });
         });
 
+        // And the head, which kills, and takes the hat and glasses with it (vg13 slots_to_drop).
+        await server.WaitPost(() =>
+        {
+            var inventory = sEntMan.System<Content.Shared.Inventory.InventorySystem>();
+            Assert.That(inventory.TryEquip(human, sEntMan.SpawnEntity("ClothingHeadHatHardhatYellow", map.GridCoords), "head", silent: true, force: true));
+            Assert.That(inventory.TryEquip(human, sEntMan.SpawnEntity("ClothingEyesGlassesMeson", map.GridCoords), "eyes", silent: true, force: true));
+            var body = sEntMan.GetComponent<VgBodyComponent>(human);
+            sEntMan.System<SharedVgBodySystem>().DropLimb((human, body), body.Limbs[VgLimbs.Head], force: true);
+            Assert.That(inventory.TryGetSlotEntity(human, "head", out _), Is.False, "the hat came off with the head");
+            Assert.That(inventory.TryGetSlotEntity(human, "eyes", out _), Is.False, "and the glasses");
+        });
+        await pair.RunTicksSync(5);
+
+        await client.WaitAssertion(() =>
+        {
+            var cEntMan = client.EntMan;
+            var clientHuman = cEntMan.GetEntity(sEntMan.GetNetEntity(human));
+            var sprite = cEntMan.GetComponent<Robust.Client.GameObjects.SpriteComponent>(clientHuman);
+            var sprites = cEntMan.System<Robust.Client.GameObjects.SpriteSystem>();
+            var shown = new System.Collections.Generic.List<string>();
+            foreach (var layer in Content.Shared.Humanoid.HumanoidVisualLayersExtension.Sublayers(Content.Shared.Humanoid.HumanoidVisualLayers.Head))
+            {
+                if (sprites.LayerMapTryGet(clientHuman, layer, out var index, false) && sprite[index].Visible)
+                    shown.Add(layer.ToString());
+            }
+            // Markings (hair and the like) are their own layers, keyed by marking.
+            var server2 = sEntMan.GetComponent<Content.Shared.Humanoid.HideableHumanoidLayersComponent>(human).HiddenLayers;
+            Assert.That(shown, Is.Empty, "head layers still drawn: " + string.Join(", ", shown) + " | server hidden: " + string.Join(", ", server2.Keys));
+        });
+
         await pair.CleanReturnAsync();
     }
 

@@ -4,6 +4,7 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.Audio;
+using Robust.Shared.Map;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 
@@ -11,8 +12,8 @@ namespace Content.Shared.Weapons.Ranged.Systems;
 
 /// <summary>
 ///     VG: vg13 gun firing (code/modules/projectiles/gun.dm Fire()). One shot a click: SS14's burst and full auto modes
-///     go, though the gun remembers it was automatic (<see cref="VgGunComponent"/>). Shots fly straight where you
-///     clicked, with no spread. Firing delays the shooter's next click by vg13's delay_user (0.4 s) and can't happen
+///     go, though the gun remembers it was automatic (<see cref="VgGunComponent"/>). Shots fly straight at the tile you
+///     clicked (<see cref="VgAimTile"/>), with no spread. Firing delays the shooter's next click by vg13's delay_user (0.4 s) and can't happen
 ///     during the attack delay; no gun fires faster than that. In zero-g, recoil pushes the shooter back a tile
 ///     (VgTileMovementSystem).
 /// </summary>
@@ -29,6 +30,39 @@ public abstract partial class SharedGunSystem
     private const float VgGunForce = 5;
 
     private static readonly SoundSpecifier VgGunHitSound = new SoundPathSpecifier("/Audio/_VG/weapons/smash.ogg");
+
+    /// <summary>
+    ///     vg13 Fire(): a shot goes from the shooter's tile to the tile of what was clicked (projectile OnFired()
+    ///     target = get_turf(original), then a Bresenham line between the two turfs); where on the tile the click
+    ///     landed doesn't change its path. So a vg13 shooter's aim is the centre of the clicked thing's tile, or of the
+    ///     clicked tile.
+    /// </summary>
+    public EntityCoordinates VgAimTile(EntityUid user, EntityCoordinates coordinates, EntityUid? target)
+    {
+        if (!_vgCombat.UsesIntents(user))
+            return coordinates;
+
+        if (target is { } clicked && !TerminatingOrDeleted(clicked) && clicked != user &&
+            Transform(clicked).MapID == Transform(user).MapID)
+        {
+            coordinates = Transform(clicked).Coordinates;
+        }
+
+        var mapPos = TransformSystem.ToMapCoordinates(coordinates);
+        if (mapPos.MapId == MapId.Nullspace)
+            return coordinates;
+
+        if (Maps.TryFindGridAt(mapPos, out var gridUid, out var grid))
+        {
+            var tile = Maps.TileIndicesFor(gridUid, grid, mapPos);
+            return Maps.GridTileToLocal(gridUid, grid, tile);
+        }
+
+        // Space off any grid: the map's own one-metre tiles.
+        var map = Maps.GetMap(mapPos.MapId);
+        var centre = new System.Numerics.Vector2(MathF.Floor(mapPos.Position.X) + 0.5f, MathF.Floor(mapPos.Position.Y) + 0.5f);
+        return new EntityCoordinates(map, centre);
+    }
 
     private void VgInitialize()
     {

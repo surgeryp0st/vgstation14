@@ -163,6 +163,8 @@ public abstract partial class SharedVgBodySystem
         if (limb.Grasp is { } location && TryGetHand(ent, location, out var hand))
             _hands.TryDrop(ent.Owner, hand, checkActionBlocker: false);
 
+        DropSlots(ent, limb);
+
         if ((limb.BodyPart & VgBodyParts.Legs) != 0)
         {
             VisibleMessage(ent, null, Loc.GetString("vg-limb-lost-leg"), PopupType.LargeCaution);
@@ -187,6 +189,54 @@ public abstract partial class SharedVgBodySystem
             Kill(ent);
 
         return item;
+    }
+
+    /// <summary>
+    ///     vg13 droplimb() slots_to_drop: what's worn on the limb comes off with it (a head takes the glasses, mask, hat
+    ///     and headset; a hand the gloves and handcuffs; a foot the shoes), unless another limb still holds the slot
+    ///     (has_organ_for_slot(): one hand keeps gloves on, one foot shoes; cuffs need both hands). Server only.
+    /// </summary>
+    private void DropSlots(Entity<VgBodyComponent> ent, VgLimb limb)
+    {
+        if (!Net.IsServer)
+            return;
+
+        var head = (limb.BodyPart & VgBodyParts.Head) != 0;
+        var hand = (limb.BodyPart & VgBodyParts.Hands) != 0;
+        var foot = (limb.BodyPart & VgBodyParts.Feet) != 0;
+
+        if (head)
+        {
+            foreach (var slot in new[] { "eyes", "mask", "head", "ears" })
+                _inventory.TryUnequip(ent, slot, silent: true, force: true);
+        }
+
+        if (hand)
+        {
+            if (!HasLimb(ent.Comp, VgBodyParts.HandLeft) && !HasLimb(ent.Comp, VgBodyParts.HandRight))
+                _inventory.TryUnequip(ent, "gloves", silent: true, force: true);
+
+            // Handcuffs need both hands: they fall off.
+            if (TryComp<Content.Shared.Cuffs.Components.CuffableComponent>(ent, out var cuffable))
+            {
+                foreach (var cuffs in cuffable.Container.ContainedEntities.ToList())
+                    _cuffable.Uncuff((ent, cuffable), null, cuffs);
+            }
+        }
+
+        if (foot && !HasLimb(ent.Comp, VgBodyParts.FootLeft) && !HasLimb(ent.Comp, VgBodyParts.FootRight))
+            _inventory.TryUnequip(ent, "shoes", silent: true, force: true);
+    }
+
+    private static bool HasLimb(VgBodyComponent body, VgBodyParts part)
+    {
+        foreach (var limb in body.Limbs.Values)
+        {
+            if ((limb.BodyPart & part) != 0 && limb.IsExisting)
+                return true;
+        }
+
+        return false;
     }
 
     /// <summary>

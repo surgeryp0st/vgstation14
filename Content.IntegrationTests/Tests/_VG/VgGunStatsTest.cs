@@ -108,4 +108,40 @@ public sealed class VgGunStatsTest
 
         await pair.CleanReturnAsync();
     }
+
+    /// <summary>
+    ///     vg13 shots fly turf to turf: a vg13 shooter aims at the centre of the clicked tile, or of the clicked mob's
+    ///     tile, wherever on it the click landed.
+    /// </summary>
+    [Test]
+    public async Task ShotsAimAtTheClickedTile()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var guns = entMan.System<Content.Shared.Weapons.Ranged.Systems.SharedGunSystem>();
+            var xform = entMan.System<SharedTransformSystem>();
+            var shooter = entMan.SpawnEntity("MobHuman", map.MapCoords);
+            var target = entMan.SpawnEntity("MobHuman", new Robust.Shared.Map.MapCoordinates(new System.Numerics.Vector2(3.5f, 0.5f), map.MapId));
+
+            System.Numerics.Vector2 Aim(System.Numerics.Vector2 click, EntityUid? clicked)
+            {
+                var coords = new Robust.Shared.Map.EntityCoordinates(map.MapUid, click);
+                return xform.ToMapCoordinates(guns.VgAimTile(shooter, coords, clicked)).Position;
+            }
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(Aim(new(5.2f, 3.9f), null), Is.EqualTo(new System.Numerics.Vector2(5.5f, 3.5f)), "a click near a tile's corner aims at its centre");
+                Assert.That(Aim(new(-1.9f, 0.1f), null), Is.EqualTo(new System.Numerics.Vector2(-1.5f, 0.5f)));
+                Assert.That(Aim(new(3.9f, 1.2f), target), Is.EqualTo(new System.Numerics.Vector2(3.5f, 0.5f)), "a clicked mob's tile");
+            });
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

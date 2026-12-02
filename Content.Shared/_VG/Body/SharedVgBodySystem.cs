@@ -49,6 +49,7 @@ public abstract partial class SharedVgBodySystem : EntitySystem
     [Dependency] private SharedHideableHumanoidLayersSystem _humanoid = default!;
     [Dependency] private Content.Shared._VG.Species.VgSpeciesSystem _species = default!;
     [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private Content.Shared.Cuffs.SharedCuffableSystem _cuffable = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
     [Dependency] private VgStatusSystem _status = default!;
     [Dependency] private StandingStateSystem _standing = default!;
