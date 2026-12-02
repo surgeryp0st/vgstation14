@@ -76,7 +76,7 @@ export PATH=$HOME/.dotnet:$PATH DOTNET_ROOT=$HOME/.dotnet MSBUILDDISABLENODEREUS
 - `VgBodyComponent.Organs` holds vg13 internal organs (`VgOrgan`, laid out by the `vgBody` prototype's `organs`), processed on the Life() tick in `SharedVgBodySystem.Organs.cs`; `BrainLoss` is vg13's mob-level brain damage.
 - Blood (`Content.Server/_VG/Body/VgBodySystem.Blood.cs`) and breathing (`Content.Server/_VG/Breathing/`, on `VgBreathingComponent`) are server-side, since SS14's bloodstream and atmos are. SS14's `BloodstreamSystem` and `RespiratorSystem` skip vg13 bodies.
 - `VgLifeSystem` (Shared) raises `VgLifeTickEvent` every 2 s (vg13's mob `Life()` rate). The client predicts only its own mob's tick. Per-tick organ, wound and blood processing hangs off it.
-- SS14's body system is still present during the transition. Severing a vg limb deletes the matching SS14 part so hands and legs actually go away. The plan is to replace SS14's body, metabolism, breathing and digestion with vg13's versions entirely.
+- SS14's body system is still present during the transition. A severed vg limb loses its hand (hands come from vg limbs) and leaves the sprite: the server hides its humanoid layers with `PREVENTEQUIP` standing for "limb gone", and the client's `VgLimbLayersSystem` lets those layers hide (SS14 only lets marking layers hide). The plan is to replace SS14's body, metabolism, breathing and digestion with vg13's versions entirely.
 
 ## Working with the user on the port
 
