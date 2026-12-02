@@ -370,3 +370,5 @@ vg-surgery-cavity-removal-found-others = {CAPITALIZE($user)} takes something out
 vg-surgery-cavity-removal-found-self = You take something out of the incision on {$target}'s {$limb} with {THE($tool)}.
 vg-surgery-cavity-removal-nothing-others = {CAPITALIZE($user)} could not find anything inside {$target}'s {$limb}, and pulls {THE($tool)} out.
 vg-surgery-cavity-removal-nothing-self = You could not find anything inside {$target}'s {$limb}.
+vg-surgery-cavity-removal-implant-self = You take {THE($item)} out of the incision on {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-implant-beeps = Something beeps inside {$target}'s {$limb}!

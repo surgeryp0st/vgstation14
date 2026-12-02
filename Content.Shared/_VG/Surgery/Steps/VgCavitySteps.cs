@@ -1,12 +1,16 @@
 using Content.Shared._VG.Body;
 using Content.Shared._VG.Random;
 using Content.Shared.Item;
+using Content.Shared.Implants.Components;
+using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
+using Robust.Shared.Timing;
 
 namespace Content.Shared._VG.Surgery.Steps;
 
 // vgstation13 code/modules/surgery/implant.dm: making room in a body cavity, putting an item in it, closing it, and
-// taking things back out. Not ported yet: taking out implants and shrapnel (vg13 affected.implants).
+// taking things back out, implants and shrapnel included (vg13 affected.implants).
 
 /// <summary>
 ///     vg13 /datum/surgery_step/cavity: on a limb open all the way (or a skinless species' unencased limb), not
@@ -213,6 +217,19 @@ public sealed partial class VgCavityRemovalStep : VgCavityStep
     {
         var body = Body(args);
         var limb = args.Affected;
+
+        // vg13: the last implant or bit of shrapnel to go in comes out first.
+        var implants = body.ImplantsIn(args.Target, limb);
+        if (implants.Count > 0)
+        {
+            var found = implants[^1];
+            args.Surgery.Visible(args,
+                Loc.GetString("vg-surgery-cavity-removal-found-others", CavityArgs(args)),
+                Loc.GetString("vg-surgery-cavity-removal-implant-self", [.. CavityArgs(args), ("item", found)]));
+            body.TakeOutImplant(args.Target, limb, args.User);
+            return;
+        }
+
         if (body.HiddenItem(args.Target, limb) != null)
         {
             Visible(args, "vg-surgery-cavity-removal-found");
@@ -239,5 +256,29 @@ public sealed partial class VgCavityRemovalStep : VgCavityStep
         Visible(args, "vg-surgery-cavity-removal-nothing");
     }
 
-    public override void Fail(VgSurgeryArgs args) => Scrape(args);
+    private static readonly SoundSpecifier Countdown = new SoundPathSpecifier("/Audio/_VG/Items/countdown.ogg",
+        AudioParams.Default.WithVolume(-2.5f).WithVariation(0.125f));
+
+    public override void Fail(VgSurgeryArgs args)
+    {
+        Scrape(args);
+
+        // vg13: the first implant in may go off, more likely with a worse tool.
+        var implants = Body(args).ImplantsIn(args.Target, args.Affected);
+        if (implants.Count == 0 ||
+            !args.EntityManager.HasComponent<SubdermalImplantComponent>(implants[0]) ||
+            !args.Random.Prob(10 + 100 - args.Surgery.ToolQuality(this, args)))
+        {
+            return;
+        }
+
+        var message = Loc.GetString("vg-surgery-implant-beeps", CavityArgs(args));
+        args.Surgery.Visible(args, message, message);
+        if (!IsServer)
+            return;
+
+        args.System<SharedAudioSystem>().PlayPvs(Countdown, args.Target);
+        var countdown = args.EntityManager.EnsureComponent<VgImplantCountdownComponent>(implants[0]);
+        countdown.At = IoCManager.Resolve<IGameTiming>().CurTime + TimeSpan.FromSeconds(2.5);
+    }
 }

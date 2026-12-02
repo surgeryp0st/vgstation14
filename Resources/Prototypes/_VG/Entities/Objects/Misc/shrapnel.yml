@@ -1,0 +1,23 @@
+# vg13 /obj/item/weapon/shard/shrapnel (shard.dm): what a bullet leaves in the limb it hits.
+- type: entity
+  parent: ShardBase
+  id: VgShrapnel
+  name: shrapnel
+  description: A bunch of tiny bits of shattered metal.
+  components:
+  - type: Sprite
+    layers:
+      - sprite: _VG/obj/shards.rsi
+        state: shrapnellarge
+        map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: RandomSprite
+    available:
+      - enum.DamageStateVisualLayers.Base:
+          shrapnellarge: ""
+          shrapnelmedium: ""
+          shrapnelsmall: ""
+  - type: Item
+    sprite: _VG/obj/shards.rsi
+    size: Tiny
+  - type: Damageable
+    damageModifierSet: Metallic

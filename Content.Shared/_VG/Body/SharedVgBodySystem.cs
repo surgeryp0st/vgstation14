@@ -90,6 +90,7 @@ public abstract partial class SharedVgBodySystem : EntitySystem
 
         InitializeExamine();
         InitializeStance();
+        InitializeImplants();
 
         Subs.CVar(_cfg, VgCCVars.BonesCanBreak, value => _bonesCanBreak = value, true);
         Subs.CVar(_cfg, VgCCVars.LimbsCanBreak, value => _limbsCanBreak = value, true);
@@ -186,6 +187,7 @@ public abstract partial class SharedVgBodySystem : EntitySystem
 
     private void OnRejuvenate(Entity<VgBodyComponent> ent, ref RejuvenateEvent args)
     {
+        DropEmbedded(ent);
         foreach (var limb in ent.Comp.Limbs.Values)
         {
             // vg13 rejuvenate(): robotic limbs stay robotic.

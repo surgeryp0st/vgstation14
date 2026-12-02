@@ -1,5 +1,5 @@
 # vg13 cavity implants (code/modules/surgery/implant.dm): make room in the head, chest or groin, put an item in, close
-# it; or take out whatever's in there. Not ported yet: removing implants and shrapnel (affected.implants).
+# it; or take out whatever's in there, implants and shrapnel first.
 
 - type: vgSurgeryStep
   id: MakeCavity

@@ -5,10 +5,15 @@
   abstract: true
   components:
   - type: SubdermalImplant
+  # VG: vg13 implants are items: surgery takes them out into your hands, and they load into implanters.
+  - type: Sprite
+    sprite: _VG/obj/device.rsi
+    state: implant
+  - type: Item
+    size: Tiny
   - type: Tag
     tags:
     - SubdermalImplant
-    - HideContextMenu
 
 #Fun implants
 

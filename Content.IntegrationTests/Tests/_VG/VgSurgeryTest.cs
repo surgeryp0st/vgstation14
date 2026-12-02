@@ -673,4 +673,83 @@ public sealed class VgSurgeryTest
 
         await pair.CleanReturnAsync();
     }
+
+    [Test]
+    public async Task ImplantsAndShrapnelInLimbs()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var body = entMan.System<SharedVgBodySystem>();
+        var combat = entMan.System<VgCombatSystem>();
+        Theatre t = default!;
+        EntityUid implant = default;
+        EntityUid shrapnel = default;
+        EntityUid armImplant = default;
+
+        await server.WaitPost(() =>
+        {
+            t = Setup(entMan, map.GridCoords);
+            var implanters = entMan.System<Content.Shared.Implants.SharedImplanterSystem>();
+
+            // An implanter puts the implant in the limb it's aimed at.
+            combat.SetZone(t.Surgeon, VgLimbs.Chest);
+            var implanter = entMan.SpawnEntity("MindShieldImplanter", map.GridCoords);
+            implanters.Implant(t.Surgeon, t.Patient,
+                (implanter, entMan.GetComponent<Content.Shared.Implants.Components.ImplanterComponent>(implanter)));
+            combat.SetZone(t.Surgeon, VgLimbs.LeftArm);
+            var trombone = entMan.SpawnEntity("SadTromboneImplanter", map.GridCoords);
+            implanters.Implant(t.Surgeon, t.Patient,
+                (trombone, entMan.GetComponent<Content.Shared.Implants.Components.ImplanterComponent>(trombone)));
+
+            var chest = t.Body.Comp.Limbs[VgLimbs.Chest];
+            implant = body.ImplantsIn(t.Patient, chest).Single();
+            armImplant = body.ImplantsIn(t.Patient, t.Body.Comp.Limbs[VgLimbs.LeftArm]).Single();
+            Assert.That(entMan.GetComponent<Content.Shared.Implants.Components.SubdermalImplantComponent>(implant).ImplantedEntity,
+                Is.EqualTo(t.Patient), "the implant works");
+
+            // A bullet leaves shrapnel, which goes in after the implant.
+            var bullet = entMan.SpawnEntity("BulletPistol", map.GridCoords);
+            body.EmbedShrapnel(t.Body, chest, bullet);
+            entMan.DeleteEntity(bullet);
+            shrapnel = body.ImplantsIn(t.Patient, chest)[^1];
+            Assert.That(entMan.GetComponent<MetaDataComponent>(shrapnel).EntityPrototype?.ID, Is.EqualTo("VgShrapnel"));
+
+            chest.Open = 3;
+            combat.SetZone(t.Surgeon, VgLimbs.Chest);
+        });
+
+        async Task Step(string tool, float seconds)
+        {
+            await server.WaitPost(() => Assert.That(Use(entMan, t, tool), $"{tool} starts a step"));
+            await pair.RunSeconds(seconds + 0.5f);
+        }
+
+        // Last in, first out: the shrapnel, onto the floor.
+        await Step("VgHemostat", 2);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(body.ImplantsIn(t.Patient, t.Body.Comp.Limbs[VgLimbs.Chest]), Is.EqualTo(new[] { implant }));
+            Assert.That(entMan.System<Robust.Shared.Containers.SharedContainerSystem>().IsEntityInContainer(shrapnel), Is.False);
+        });
+
+        // Then the implant, into the surgeon's hands, and it stops working.
+        await Step("VgHemostat", 2);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(body.ImplantsIn(t.Patient, t.Body.Comp.Limbs[VgLimbs.Chest]), Is.Empty);
+            Assert.That(entMan.System<SharedHandsSystem>().IsHolding(t.Surgeon, implant), "taken out into the hands");
+            Assert.That(entMan.GetComponent<Content.Shared.Implants.Components.SubdermalImplantComponent>(implant).ImplantedEntity,
+                Is.Null, "and stops working");
+        });
+
+        // An implant is lost with its limb.
+        await server.WaitPost(() =>
+            body.DropLimb(t.Body, t.Body.Comp.Limbs[VgLimbs.LeftArm], force: true));
+        await pair.RunTicksSync(5);
+        await server.WaitAssertion(() => Assert.That(entMan.Deleted(armImplant)));
+
+        await pair.CleanReturnAsync();
+    }
 }

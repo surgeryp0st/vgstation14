@@ -43,3 +43,7 @@ vg-organ-dead-name = dead {$name}
 
 # vg13 /datum/emote/living/carbon/sound/scream sound_message
 vg-emote-scream-agony = screams in agony!
+
+# vg13 bullet shrapnel (shard.dm, human_damage.dm)
+vg-shrapnel-name = {$shot} shrapnel
+vg-shrapnel-desc = {$desc} It looks like it was fired from {$gun}.

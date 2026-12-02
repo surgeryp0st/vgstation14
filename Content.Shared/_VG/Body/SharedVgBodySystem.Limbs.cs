@@ -150,6 +150,8 @@ public abstract partial class SharedVgBodySystem
                 DropLimb(ent, child, true, spawnLimb: false, message: false);
         }
 
+        DestroyImplants(ent, limb);
+
         limb.Status &= ~(VgLimbStatus.Broken | VgLimbStatus.Bleeding | VgLimbStatus.Splinted |
                          VgLimbStatus.Dead | VgLimbStatus.Malfunctioning);
         limb.BruteDamage = 0;

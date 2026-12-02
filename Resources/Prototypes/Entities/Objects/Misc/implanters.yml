@@ -19,10 +19,12 @@
       - Guardian # no holoparasite macrobomb wombo combo
       tags:
       - Unimplantable
-    currentMode: Draw
+    # VG: vg13 implanters only implant (surgery takes implants out), stay usable, and are loaded with an implant.
+    currentMode: Inject
+    implantOnly: true
     implanterSlot:
       name: Implant
-      locked: True
+      locked: False
       priority: 0
       whitelist:
         tags:
@@ -75,7 +77,7 @@
           False: {visible: false}
       enum.ImplanterImplantOnlyVisuals.ImplantOnly:
         implantOnly:
-          True: {state: broken}
+          True: {state: implanter0} # VG: not used up
           False: {state: implanter0}
   - type: UserInterface
     interfaces:
@@ -88,8 +90,8 @@
 - type: entity
   id: Implanter
   parent: BaseImplanter
-  name: implant extractor
-  description: "A dual-purpose syringe designed for the removal of specific subdermal implants. Once an implant is extracted, it is stored within and can be re-administered.\nWARNING: Operator error, such as selecting a non-present implant type, causes severe genetic trauma to the operator."
+  name: implanter # VG: vg13's
+  description: A small device used to apply implants to people. # VG: vg13's
   components:
   - type: Tag
     tags:
@@ -110,7 +112,7 @@
 - type: entity
   id: BaseImplantOnlyImplanter
   parent: Implanter
-  description: A disposable syringe exclusively designed for the injection of subdermal implants.
+  description: A small device used to apply implants to people. # VG: vg13's, reusable
   abstract: true
   components:
   - type: Sprite
@@ -153,7 +155,7 @@
           False: {visible: false}
       enum.ImplanterImplantOnlyVisuals.ImplantOnly:
         implantOnly:
-          True: {state: broken}
+          True: {state: implanter1} # VG: not used up
           False: {state: implanter1}
   - type: Tag
     tags:

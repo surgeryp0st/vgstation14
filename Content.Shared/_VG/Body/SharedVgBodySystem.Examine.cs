@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
 using Content.Shared.IdentityManagement.Components;
@@ -162,6 +163,15 @@ public abstract partial class SharedVgBodySystem
         if (limb.Open >= OpenWide)
         {
             var open = Loc.GetString("vg-examine-limb-open", ("target", target), ("limb", limbName));
+
+            // vg13: what's implanted or stuck in it can be seen.
+            var implants = ImplantsIn(target, limb);
+            if (implants.Count > 0)
+            {
+                var names = implants.Select(i => Loc.GetString("vg-examine-limb-implant", ("item", i))).ToList();
+                open += " " + Loc.GetString("vg-examine-limb-implants",
+                    ("count", implants.Count), ("items", Content.Shared.Localizations.ContentLocalizationManager.FormatList(names)));
+            }
             text = text == null ? open : $"{text}\n{open}";
         }
 
