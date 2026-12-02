@@ -136,8 +136,8 @@ public abstract partial class SharedConveyorController : VirtualController
             if (!ent.Entity.Comp3.Predict && prediction)
                 continue;
 
-            // VG: vg13 movers are stepped a tile at a time by VgTileMovementSystem's conveyors instead.
-            if (EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().Handles(ent.Entity.Owner))
+            // VG: vg13 conveyors step what's on them a tile at a time (VgTileMovementSystem.Ride.cs) instead.
+            if (EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().ConveysOnTiles(ent.Entity.Owner))
             {
                 SetConveying(ent.Entity.Owner, ent.Entity.Comp1, false);
                 continue;

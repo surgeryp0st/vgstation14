@@ -473,5 +473,6 @@ public sealed partial class VgTileMovementSystem
         base.Update(frameTime);
         UpdateDrift();
         UpdateConveyors();
+        UpdateThrows();
     }
 }

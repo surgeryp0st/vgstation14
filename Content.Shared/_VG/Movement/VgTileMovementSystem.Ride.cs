@@ -23,6 +23,18 @@ public sealed partial class VgTileMovementSystem
     private readonly HashSet<EntityUid> _conveyed = new();
     private readonly HashSet<EntityUid> _onBelt = new();
 
+    /// <summary>
+    ///     Whether a conveyor moves this the vg13 way (a tile at a time): anything loose lying on a grid. SS14's
+    ///     conveyor push skips these (<c>// VG</c> in <c>SharedConveyorController</c>).
+    /// </summary>
+    public bool ConveysOnTiles(EntityUid uid, TransformComponent? xform = null)
+    {
+        if (!_enabled || !Resolve(uid, ref xform, false) || xform.Anchored || xform.GridUid is not { } grid || xform.ParentUid != grid)
+            return false;
+
+        return TryComp<PhysicsComponent>(uid, out var body) && body.BodyType != Robust.Shared.Physics.BodyType.Static;
+    }
+
     private void OnVehicleMapInit(Entity<VehicleComponent> ent, ref MapInitEvent args)
     {
         EnsureComp<VgTileMoverComponent>(ent);
@@ -71,8 +83,8 @@ public sealed partial class VgTileMovementSystem
     }
 
     /// <summary>
-    ///     vg13 conveyor process(): every 0.7 s each running conveyor steps what's loose on it a tile its way. Only vg
-    ///     movers (mobs, vehicles); other things are still carried by SS14's conveyor. Server-side.
+    ///     vg13 conveyor process(): every 0.7 s each running conveyor steps everything loose on it a tile its way: mobs,
+    ///     vehicles and items alike. Server-side.
     /// </summary>
     private void UpdateConveyors()
     {
@@ -106,17 +118,18 @@ public sealed partial class VgTileMovementSystem
             _lookup.GetLocalEntitiesIntersecting(gridUid, tile, _onBelt, gridComp: grid);
             foreach (var other in _onBelt)
             {
-                if (other == conveyorUid || _conveyed.Contains(other) || !HasComp<VgTileMoverComponent>(other))
+                if (other == conveyorUid || _conveyed.Contains(other))
                     continue;
 
                 var otherXform = Transform(other);
-                if (otherXform.Anchored || !Handles(other, otherXform) || _gravity.IsWeightless(other) ||
+                if (!ConveysOnTiles(other, otherXform) || _gravity.IsWeightless(other) ||
                     _map.LocalToTile(gridUid, grid, otherXform.Coordinates) != tile)
                 {
                     continue;
                 }
 
                 _conveyed.Add(other);
+                EnsureComp<VgGlideComponent>(other);
                 Step(other, dir, ConveyorDelay);
             }
         }

@@ -176,6 +176,9 @@ public sealed partial class ThrowingSystem : EntitySystem
         comp.PlayLandSound = playSound;
         AddComp(uid, comp, true);
 
+        // VG: vg13 throws go tile by tile (VgTileMovementSystem.Throw.cs) instead of flying on an impulse.
+        var vgTileThrow = EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().TryStartTileThrow(uid, direction, user, comp, baseThrowSpeed);
+
         ThrowingAngleComponent? throwingAngle = null;
 
         // Give it a l'il spin.
@@ -205,7 +208,8 @@ public sealed partial class ThrowingSystem : EntitySystem
         // This doesn't actually compensate for air friction, but it's low enough it shouldn't matter.
         var throwSpeed = compensateFriction ? direction.Length() / (flyTime + 1 / tileFriction) : baseThrowSpeed;
         var impulseVector = direction.Normalized() * throwSpeed * physics.Mass;
-        _physics.ApplyLinearImpulse(uid, impulseVector, body: physics);
+        if (!vgTileThrow) // VG
+            _physics.ApplyLinearImpulse(uid, impulseVector, body: physics);
 
         var thrownEvent = new ThrownEvent(user, uid);
         RaiseLocalEvent(uid, ref thrownEvent, true);
