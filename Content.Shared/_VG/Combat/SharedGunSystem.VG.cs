@@ -43,8 +43,11 @@ public abstract partial class SharedGunSystem
         args.MaxAngle = Angle.Zero;
         args.AngleIncrease = Angle.Zero;
 
-        // Never faster than vg13's delay_user allows clicking.
-        args.FireRate = MathF.Min(args.FireRate, (float) (1 / VgDelayUser.TotalSeconds));
+        // Never faster than vg13's delay_user allows clicking, or the gun's own vg13 fire_delay.
+        var delay = (float) VgDelayUser.TotalSeconds;
+        if (EntityManager.System<VgProjectileSystem>().GetGun(gun) is { } vgGun)
+            delay = MathF.Max(delay, vgGun.FireDelay);
+        args.FireRate = MathF.Min(args.FireRate, 1 / delay);
     }
 
     private void VgOnShotAttempted(Entity<VgIntentComponent> ent, ref ShotAttemptedEvent args)

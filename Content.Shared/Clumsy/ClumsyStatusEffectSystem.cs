@@ -132,6 +132,9 @@ public sealed partial class ClumsyStatusEffectSystem : EntitySystem
         // Apply salt to the wound ("Honk!") (No idea what this comment means) :o)
         _audio.PlayPvs(status.Comp.GunShootFailSound, args.Args.Gun);
         _audio.PlayPvs(status.Comp.ClumsySound, args.AppliedTo);
+
+        // VG: in vg13 the gun that blew up is gone (Fire(): qdel(src)).
+        QueueDel(args.Args.Gun);
     }
 
     /// <summary> Clumsy people sometimes inject themselves! </summary>

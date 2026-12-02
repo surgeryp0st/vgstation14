@@ -143,17 +143,24 @@ public sealed partial class VgArmorSystem : EntitySystem
 
     /// <summary>
     ///     vg13 bullet_act(): a projectile or hitscan shot hits the shooter's selected zone, with vg13's miss chance.
-    ///     Returns null if it narrowly missed. The category is laser for burn damage and bullet otherwise.
+    ///     Returns null if it narrowly missed. The category is laser for burn damage and bullet otherwise. A shot with vg13
+    ///     stats (<see cref="Content.Shared._VG.Combat.VgProjectilePrototype"/>, looked up on <paramref name="source"/>,
+    ///     else <paramref name="shot"/>) does vg13's damage and checks vg13's armor instead, and applies its effects.
     /// </summary>
-    public DamageSpecifier? AimShot(EntityUid shot, EntityUid target, EntityUid? shooter, DamageSpecifier damage)
+    public DamageSpecifier? AimShot(EntityUid shot, EntityUid target, EntityUid? shooter, DamageSpecifier damage, EntityUid? source = null)
     {
         if (!TryComp<VgBodyComponent>(target, out var body))
             return damage;
 
+        var projectiles = EntityManager.System<Content.Shared._VG.Combat.VgProjectileSystem>();
+        var vgShot = projectiles.GetProjectile(source ?? shot);
+        if (vgShot != null)
+            damage = projectiles.Damage(vgShot);
+
         var dict = damage.DamageDict;
         var burn = dict.GetValueOrDefault(VgDamageTranslation.Burn).Float();
         var brute = dict.GetValueOrDefault(VgDamageTranslation.Brute).Float();
-        var type = burn > brute ? VgArmorType.Laser : VgArmorType.Bullet;
+        var type = vgShot?.Armor ?? (burn > brute ? VgArmorType.Laser : VgArmorType.Bullet);
 
         var zone = shooter != null ? _combat.GetZone(shooter.Value) : VgLimbs.Chest;
         var random = VgPredictedRandom.Create(_timing.CurTick, GetNetEntity(shot).Id, GetNetEntity(target).Id, SaltProjectile);
@@ -177,6 +184,9 @@ public sealed partial class VgArmorSystem : EntitySystem
                 ("limb", Robust.Shared.Utility.FormattedMessage.EscapeText(Loc.GetString(hitLimb.Name))));
             _popup.Visible(target, hitMessage, hitMessage, null, PopupType.SmallCaution);
         }
+
+        if (vgShot != null)
+            projectiles.ApplyEffects(target, vgShot);
 
         return damage.WithVgAttack(type, hit, absorb: true);
     }

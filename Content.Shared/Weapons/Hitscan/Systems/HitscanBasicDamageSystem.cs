@@ -24,7 +24,7 @@ public sealed partial class HitscanBasicDamageSystem : EntitySystem
         var dmg = ent.Comp.Damage * _damage.UniversalHitscanDamageModifier;
 
         // VG: vg13 shots hit the shooter's selected zone, can narrowly miss, and check laser armor.
-        if (_vgArmor.AimShot(args.Data.Gun, args.Data.HitEntity.Value, args.Data.Shooter, dmg) is not { } vgDmg)
+        if (_vgArmor.AimShot(args.Data.Gun, args.Data.HitEntity.Value, args.Data.Shooter, dmg, ent) is not { } vgDmg)
             return;
         // VG: vg13 bad smoke halves a beam for each puff it passes through (server, VgFireSmokeSystem).
         var vgSmoke = new Content.Shared._VG.Combat.VgHitscanDamageEvent(args.Data.Gun, args.Data.HitEntity.Value, vgDmg);

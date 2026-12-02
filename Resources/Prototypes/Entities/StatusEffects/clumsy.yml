@@ -11,10 +11,9 @@
   - type: ClumsyDefibStatusEffect
   - type: ClumsyGunStatusEffect
     failDamage:
-      types: # Arbitrary values from old ClumsyComponent
-        Blunt: 5
-        Piercing: 4
-        Heat: 3
+      types: # VG: vg13 gun Fire(): take_organ_damage(0, 20)
+        Heat: 20
+    stunDuration: 0 # VG: vg13 doesn't stun
   - type: ClumsyInjectorStatusEffect
   - type: ClumsyVaultStatusEffect
 
