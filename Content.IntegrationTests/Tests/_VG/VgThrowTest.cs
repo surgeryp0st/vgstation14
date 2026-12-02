@@ -44,6 +44,7 @@ public sealed class VgThrowTest
         var entMan = server.EntMan;
         var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
         EntityUid thrower = default, landing = default, atWall = default, atMob = default, overLying = default, standing = default, lying = default;
+        EntityUid slanted = default;
 
         await server.WaitPost(() =>
         {
@@ -62,6 +63,10 @@ public sealed class VgThrowTest
 
             // Four tiles east, onto open floor; at a wall three tiles off; at someone standing; past someone lying.
             Assert.That(throwing.TryThrow(landing, new Vector2(4.2f, 0.1f), user: thrower));
+            // On a slant, past a wall corner: diagonal steps, round the corner.
+            entMan.SpawnEntity("WallSolid", At(map.Grid, 10, 0));
+            slanted = entMan.SpawnEntity("Crowbar", At(map.Grid, 9, 0));
+            Assert.That(throwing.TryThrow(slanted, new Vector2(3, 3), user: thrower));
             Assert.That(throwing.TryThrow(atWall, new Vector2(8, 0), user: thrower));
             Assert.That(throwing.TryThrow(atMob, new Vector2(8, 0), user: thrower));
             Assert.That(throwing.TryThrow(overLying, new Vector2(6, 0), user: thrower));
@@ -78,6 +83,7 @@ public sealed class VgThrowTest
                 Assert.That(Pos(entMan, atWall), Is.EqualTo(new Vector2(5.5f, 3.5f)), "stops in front of the wall");
                 Assert.That(Pos(entMan, atMob), Is.EqualTo(new Vector2(4.5f, 5.5f)), "stops at the person standing in the way");
                 Assert.That(Pos(entMan, overLying), Is.EqualTo(new Vector2(7.5f, 7.5f)), "flies over someone lying down");
+                Assert.That(Pos(entMan, slanted), Is.EqualTo(new Vector2(12.5f, 3.5f)), "a slanted throw lands where it was aimed, past the corner");
             });
         });
 

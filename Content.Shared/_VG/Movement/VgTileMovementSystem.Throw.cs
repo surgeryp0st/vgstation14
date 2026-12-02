@@ -68,7 +68,7 @@ public sealed partial class VgTileMovementSystem
         comp.Dx = targetTile.X > startTile.X ? 1 : -1;
         comp.Dy = targetTile.Y > startTile.Y ? 1 : -1;
         comp.XMajor = comp.DistX > comp.DistY;
-        comp.Error = comp.XMajor ? comp.DistX / 2f - comp.DistY : comp.DistY / 2f - comp.DistX;
+        comp.Error = comp.XMajor ? comp.DistX / 2f : comp.DistY / 2f;
         return true;
     }
 
@@ -120,10 +120,12 @@ public sealed partial class VgTileMovementSystem
             return;
         _nextObjectDrift = now + DriftDelay;
 
-        var query = EntityQueryEnumerator<PhysicsComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var body, out var xform))
+        // Only bodies the physics engine has awake can be moving: copied, as the loop changes things.
+        _awake.Clear();
+        _awake.AddRange(_physics.AwakeBodies);
+        foreach (var (uid, body, xform) in _awake)
         {
-            if (!body.Awake || body.BodyType == Robust.Shared.Physics.BodyType.Static || body.LinearVelocity.LengthSquared() < 0.01f ||
+            if (TerminatingOrDeleted(uid) || !body.Awake || body.BodyType == Robust.Shared.Physics.BodyType.Static || body.LinearVelocity.LengthSquared() < 0.01f ||
                 xform.Anchored || xform.MapUid == null || xform.ParentUid != xform.GridUid && xform.ParentUid != xform.MapUid ||
                 HasComp<VgTileMoverComponent>(uid) || HasComp<VgThrownComponent>(uid) || HasComp<ThrownItemComponent>(uid) ||
                 HasComp<Content.Shared.Projectiles.ProjectileComponent>(uid) || !ZeroGravityAt(uid))
@@ -156,11 +158,12 @@ public sealed partial class VgTileMovementSystem
             comp.Dx = targetTile.X > startTile.X ? 1 : -1;
             comp.Dy = targetTile.Y > startTile.Y ? 1 : -1;
             comp.XMajor = comp.DistX > comp.DistY;
-            comp.Error = comp.XMajor ? comp.DistX / 2f - comp.DistY : comp.DistY / 2f - comp.DistX;
+            comp.Error = comp.XMajor ? comp.DistX / 2f : comp.DistY / 2f;
         }
     }
 
     private TimeSpan _nextObjectDrift;
+    private readonly List<Entity<PhysicsComponent, TransformComponent>> _awake = new();
 
     private void UpdateThrows()
     {
@@ -217,17 +220,14 @@ public sealed partial class VgTileMovementSystem
             return false;
         }
 
-        // Bresenham, as vg13 does it: the minor axis when the error runs out, else the major one.
-        Vector2i step;
+        // vg13's line (Bresenham), but taking the minor axis together with the major one as a diagonal step rather
+        // than as a step of its own: vg13 zigzags, which gliding shows as a staircase.
+        var step = comp.XMajor ? new Vector2i(comp.Dx, 0) : new Vector2i(0, comp.Dy);
+        comp.Error -= comp.XMajor ? comp.DistY : comp.DistX;
         if (comp.Error < 0)
         {
-            step = comp.XMajor ? new Vector2i(0, comp.Dy) : new Vector2i(comp.Dx, 0);
+            step += comp.XMajor ? new Vector2i(0, comp.Dy) : new Vector2i(comp.Dx, 0);
             comp.Error += comp.XMajor ? comp.DistX : comp.DistY;
-        }
-        else
-        {
-            step = comp.XMajor ? new Vector2i(comp.Dx, 0) : new Vector2i(0, comp.Dy);
-            comp.Error -= comp.XMajor ? comp.DistY : comp.DistX;
         }
 
         var frame = (comp.FrameOrigin, comp.FrameRotation);
@@ -235,12 +235,27 @@ public sealed partial class VgTileMovementSystem
         var next = comp.Tile + step;
         var target = FromFrame(frame, new Vector2(next.X + 0.5f, next.Y + 0.5f));
 
-        // What's in the way is hit, and the throw stops there.
-        if (ThrowBlocker(ent, xform, fromWorld, target, comp.Thrower) is { } hit)
+        // What's in the way is hit, and the throw stops there. A diagonal step gets through if either way round its
+        // corner is clear (as vg13's two steps would).
+        EntityUid? hit;
+        if (step.X != 0 && step.Y != 0)
+        {
+            var viaX = FromFrame(frame, new Vector2(comp.Tile.X + step.X + 0.5f, comp.Tile.Y + 0.5f));
+            var viaY = FromFrame(frame, new Vector2(comp.Tile.X + 0.5f, comp.Tile.Y + step.Y + 0.5f));
+            hit = ThrowBlocker(ent, xform, fromWorld, viaX, comp.Thrower) ?? ThrowBlocker(ent, xform, viaX, target, comp.Thrower);
+            if (hit != null && (ThrowBlocker(ent, xform, fromWorld, viaY, comp.Thrower) ?? ThrowBlocker(ent, xform, viaY, target, comp.Thrower)) == null)
+                hit = null;
+        }
+        else
+        {
+            hit = ThrowBlocker(ent, xform, fromWorld, target, comp.Thrower);
+        }
+
+        if (hit != null)
         {
             if (ent.Comp2 != null)
             {
-                EntityManager.System<ThrownItemSystem>().ThrowCollideInteraction(ent.Comp2, ent, hit);
+                EntityManager.System<ThrownItemSystem>().ThrowCollideInteraction(ent.Comp2, ent, hit.Value);
                 // Eggs splat, bottles smash: SS14's high-speed impact, at the speed it was thrown.
                 if (TryComp<Content.Shared.Damage.Components.DamageOnHighSpeedImpactComponent>(ent, out var impact))
                     EntityManager.System<Content.Shared.Damage.Systems.DamageOnHighSpeedImpactSystem>().VgImpact((ent, impact), comp.ImpactSpeed);
