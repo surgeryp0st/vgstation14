@@ -1,6 +1,7 @@
 using Content.Server.Body.Components;
 using Content.Server.Temperature.Components;
 using Content.Shared._VG.Body;
+using Content.Shared._VG.Preferences;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
@@ -55,7 +56,12 @@ public sealed partial class VgBodySystem
 
         // Very slow regeneration.
         // TODO VG: nutriment and iron speed it up, once vg13 chemistry is in.
-        if (blood > 0 && blood < VgBloodVolumeMax)
+        // vg13 anaemics only make blood up to just above the safe level, and lose what's over it now and then.
+        var anemic = TryComp<VgHandicapsComponent>(ent, out var handicaps) && handicaps.Has(VgDisability.Anemia);
+        if (anemic && blood > BloodVolumeSafe + 10 && Random.Prob(0.04f))
+            _bloodstream.TryModifyBloodLevel((ent, bloodstream), FixedPoint2.New(-10 * scale));
+
+        if (blood > 0 && blood < (anemic ? BloodVolumeSafe + 10 : VgBloodVolumeMax))
             _bloodstream.TryModifyBloodLevel((ent, bloodstream), FixedPoint2.New(0.1f * scale));
 
         // A damaged heart doesn't pump the blood properly, so it may as well not be there. Only for species with a

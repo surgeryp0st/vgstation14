@@ -1,6 +1,12 @@
 using System.Collections.Generic;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.Database;
+using Content.Server._VG.Preferences;
+using Content.Shared._VG.Nutrition;
+using Content.Shared.Eye.Blinding.Components;
+using Content.Shared.Inventory;
+using Content.Shared.Speech.Components;
+using Content.Shared.Traits.Assorted;
 using Content.Server.Preferences.Managers;
 using Content.Shared._VG.Body;
 using Content.Shared.Hands.Components;
@@ -140,5 +146,42 @@ public sealed class VgCharacterSettingsTest : GameTest
                 Assert.That(body.Organs["lungs"].Robotic, Is.EqualTo(2));
             });
         });
+    }
+
+    [Test]
+    public async Task ChosenHandicapsAreOnTheCharacter()
+    {
+        var server = Pair.Server;
+        var map = await Pair.CreateTestMap();
+        var vg = new VgCharacterSettings
+        {
+            Disabilities = VgDisability.NeedsGlasses | VgDisability.Obese | VgDisability.Lisp | VgDisability.Deaf |
+                           VgDisability.Asthma | VgDisability.Seizures,
+        };
+
+        await server.WaitAssertion(() =>
+        {
+            var entities = server.EntMan;
+            var mob = entities.SpawnEntity("MobHuman", map.GridCoords);
+
+            entities.System<VgSpawnPreferencesSystem>().Apply(mob, vg);
+
+            var inventory = entities.System<InventorySystem>();
+            var handicaps = entities.System<VgHandicapSystem>();
+            handicaps.Seizure(mob);
+            handicaps.AsthmaAttack(mob);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(inventory.TryGetSlotEntity(mob, "eyes", out _), "no glasses");
+                Assert.That(entities.GetComponent<PermanentBlindnessComponent>(mob).Blindness, Is.EqualTo(4));
+                Assert.That(entities.HasComponent<FrontalLispComponent>(mob));
+                Assert.That(entities.GetComponent<VgNutritionComponent>(mob).Fat);
+                Assert.That(handicaps.IsDeaf(mob));
+            });
+        });
+
+        // The asthma and seizures run on Life() ticks without trouble.
+        await Pair.RunSeconds(6);
     }
 }
