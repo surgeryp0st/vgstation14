@@ -520,4 +520,100 @@ public sealed class VgSurgeryTest
 
         await pair.CleanReturnAsync();
     }
+
+    [Test]
+    public async Task EyeSurgeryBrainRepairAndSutures()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var body = entMan.System<SharedVgBodySystem>();
+        var combat = entMan.System<VgCombatSystem>();
+        Theatre t = default!;
+
+        await server.WaitPost(() =>
+        {
+            t = Setup(entMan, map.GridCoords);
+            body.TryGetOrgan(t.Body.AsNullable(), VgOrgans.Eyes, out var eyes);
+            body.AdjustOrganDamage(t.Body, eyes!, 10);
+            var blindable = entMan.GetComponent<Content.Shared.Eye.Blinding.Components.BlindableComponent>(t.Patient);
+            entMan.System<Content.Shared.Eye.Blinding.Systems.BlindableSystem>()
+                .SetMinDamage((t.Patient, blindable), blindable.MaxDamage);
+            combat.SetZone(t.Surgeon, VgLimbs.Eyes);
+        });
+
+        async Task Step(string tool, float seconds)
+        {
+            await server.WaitPost(() => Assert.That(Use(entMan, t, tool), $"{tool} starts a step"));
+            await pair.RunSeconds(seconds + 0.5f);
+        }
+
+        // Eyes: cut, lift, mend, cauterize, and the blindness is cured.
+        await Step("VgScalpel", 9);
+        await server.WaitAssertion(() => Assert.That(t.Body.Comp.EyesStage, Is.EqualTo(1)));
+        await Step("VgRetractor", 3);
+        await Step("VgHemostat", 8);
+        await server.WaitAssertion(() => Assert.That(t.Body.Comp.EyesStage, Is.EqualTo(3)));
+        await Step("VgCautery", 7);
+        await server.WaitAssertion(() =>
+        {
+            body.TryGetOrgan(t.Body.AsNullable(), VgOrgans.Eyes, out var eyes);
+            var blindable = entMan.GetComponent<Content.Shared.Eye.Blinding.Components.BlindableComponent>(t.Patient);
+            Assert.Multiple(() =>
+            {
+                Assert.That(t.Body.Comp.EyesStage, Is.EqualTo(0));
+                Assert.That(eyes!.Damage, Is.EqualTo(0f), "the eyes are healed");
+                Assert.That(blindable.MinDamage, Is.EqualTo(0), "no longer blind");
+                Assert.That(blindable.EyeDamage, Is.EqualTo(0));
+            });
+        });
+
+        // Brain: a hematoma brings it to 20, then the bone chips come out.
+        await server.WaitPost(() =>
+        {
+            t.Body.Comp.Limbs[VgLimbs.Head].Open = 3;
+            body.TryGetOrgan(t.Body.AsNullable(), VgOrgans.Brain, out var brain);
+            body.AdjustOrganDamage(t.Body, brain!, 35);
+            combat.SetZone(t.Surgeon, VgLimbs.Head);
+        });
+        await Step("VgFixOVein", 9);
+        await server.WaitAssertion(() =>
+        {
+            body.TryGetOrgan(t.Body.AsNullable(), VgOrgans.Brain, out var brain);
+            Assert.That(brain!.Damage, Is.EqualTo(20f), "hematoma mended");
+        });
+        await Step("VgHemostat", 8);
+        await server.WaitAssertion(() =>
+        {
+            body.TryGetOrgan(t.Body.AsNullable(), VgOrgans.Brain, out var brain);
+            Assert.That(brain!.Damage, Is.EqualTo(0f), "bone chips out");
+        });
+
+        // Sutures: a badly hurt, closed arm is stitched 10 at a time, down to 3/4 of its broken-bone damage.
+        float threshold = 0;
+        await server.WaitPost(() =>
+        {
+            var arm = t.Body.Comp.Limbs[VgLimbs.LeftArm];
+            threshold = arm.MinBrokenDamage * 0.75f;
+            body.ApplyDamage(t.Body, VgLimbs.LeftArm, threshold + 15, 0);
+            combat.SetZone(t.Surgeon, VgLimbs.LeftArm);
+        });
+        await Step("VgSurgicalLine", 2);
+        await server.WaitAssertion(() =>
+            Assert.That(t.Body.Comp.Limbs[VgLimbs.LeftArm].BruteDamage, Is.EqualTo(threshold + 5).Within(0.5f), "stitched 10"));
+        await Step("VgSurgicalLine", 2);
+        float left = 0;
+        await server.WaitPost(() =>
+        {
+            left = t.Body.Comp.Limbs[VgLimbs.LeftArm].BruteDamage;
+            Assert.That(left, Is.LessThanOrEqualTo(threshold));
+            Use(entMan, t, "VgSurgicalLine");
+        });
+        await pair.RunSeconds(2.5f);
+        await server.WaitAssertion(() =>
+            Assert.That(t.Body.Comp.Limbs[VgLimbs.LeftArm].BruteDamage, Is.EqualTo(left).Within(0.5f), "nothing left to stitch"));
+
+        await pair.CleanReturnAsync();
+    }
 }

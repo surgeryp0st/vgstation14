@@ -302,6 +302,18 @@ public sealed partial class VgRadiationSystem : EntitySystem
     ///     The eyes cloud over: damage and blur, then blindness once they break, or a bout of nearsightedness while
     ///     they're bruised.
     /// </summary>
+    /// <summary>
+    ///     vg13 <c>disabilities &amp;= ~NEARSIGHTED</c>, which eye surgery does.
+    /// </summary>
+    public void CureNearsighted(EntityUid uid)
+    {
+        if (!TryComp<VgRadiationComponent>(uid, out var radiation))
+            return;
+
+        radiation.NearsightedUntil = TimeSpan.Zero;
+        Dirty(uid, radiation);
+    }
+
     private void FadingEyes(Entity<VgBodyComponent> ent, System.Random random)
     {
         if (!_body.TryGetOrgan((ent, ent.Comp), VgOrgans.Eyes, out var eyes) || eyes.Robotic != 0)

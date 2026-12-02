@@ -1,0 +1,27 @@
+# vg13 /datum/supply_packs/sutures: "Wound mending supplies", two surgical lines and two Synth-Grafts.
+
+- type: entity
+  parent: CrateMedical
+  id: VgCrateSutures
+  name: CM surplus medical equipment crate
+  description: Surplus wound-stitching supplies. Contains two lines and two grafts.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: VgSurgicalLine
+          amount: 2
+        - id: VgSynthGraft
+          amount: 2
+
+# vg13 costs 50 points. SS14's cargo prices aren't on vg13's scale, so this price is a placeholder.
+- type: cargoProduct
+  id: VgSutures
+  icon:
+    sprite: _VG/obj/surgery.rsi
+    state: line
+  product: VgCrateSutures
+  cost: 1000
+  category: cargoproduct-category-name-medical
+  group: market

@@ -316,6 +316,14 @@ public sealed partial class VgStatusSystem : EntitySystem
     }
 
     /// <summary>
+    ///     vg13 <c>eye_blind = 0</c>.
+    /// </summary>
+    public void Unblind(EntityUid uid)
+    {
+        _statusEffects.TryRemoveStatusEffect(uid, BlindKey);
+    }
+
+    /// <summary>
     ///     vg13 <c>jitteriness = max(jitteriness, amount)</c>: shaking until a human's 4 a Life() tick wears it off.
     /// </summary>
     public void Jitter(EntityUid uid, float amount)

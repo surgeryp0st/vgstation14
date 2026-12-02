@@ -59,6 +59,12 @@ public sealed partial class VgBodyComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool Pale;
+
+    /// <summary>
+    ///     vg13 op_stage.eyes: how far eye surgery has got (0 none, 1 corneas cut, 2 lifted, 3 mended).
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public int EyesStage;
 }
 
 /// <summary>

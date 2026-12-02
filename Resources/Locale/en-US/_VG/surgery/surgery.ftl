@@ -282,3 +282,60 @@ vg-clot-tip-inject = You toggle {THE($tool)}'s tip to inject biofoam.
 vg-clot-tip-repair = You toggle {THE($tool)}'s tip to repair veins.
 vg-clot-insert = You insert a bit of {THE($item)} into {THE($tool)}.
 vg-clot-full = {CAPITALIZE(THE($tool))} is full!
+
+# Eye surgery (vg13 eye.dm)
+vg-surgery-eyes-cut-begin-others = {CAPITALIZE($user)} starts to separate the corneas on {$target}'s eyes with {THE($tool)}.
+vg-surgery-eyes-cut-begin-self = You start to separate the corneas on {$target}'s eyes with {THE($tool)}.
+vg-surgery-eyes-cut-end-others = {CAPITALIZE($user)} has separated the corneas on {$target}'s eyes with {THE($tool)}.
+vg-surgery-eyes-cut-end-self = You have separated the corneas on {$target}'s eyes with {THE($tool)}.
+vg-surgery-eyes-cut-fail-others = {CAPITALIZE($user)}'s hand slips, slicing {$target}'s eyes with {THE($tool)}!
+vg-surgery-eyes-cut-fail-self = Your hand slips, slicing {$target}'s eyes with {THE($tool)}!
+vg-surgery-eyes-lift-begin-others = {CAPITALIZE($user)} starts lifting corneas from {$target}'s eyes with {THE($tool)}.
+vg-surgery-eyes-lift-begin-self = You start lifting corneas from {$target}'s eyes with {THE($tool)}.
+vg-surgery-eyes-lift-end-others = {CAPITALIZE($user)} has lifted the corneas from {$target}'s eyes with {THE($tool)}.
+vg-surgery-eyes-lift-end-self = You have lifted the corneas from {$target}'s eyes with {THE($tool)}.
+vg-surgery-eyes-lift-fail-others = {CAPITALIZE($user)}'s hand slips, damaging {$target}'s eyes with {THE($tool)}!
+vg-surgery-eyes-lift-fail-self = Your hand slips, damaging {$target}'s eyes with {THE($tool)}!
+vg-surgery-eyes-mend-begin-others = {CAPITALIZE($user)} starts mending the nerves and lenses in {$target}'s eyes with {THE($tool)}.
+vg-surgery-eyes-mend-begin-self = You start mending the nerves and lenses in {$target}'s eyes with {THE($tool)}.
+vg-surgery-eyes-mend-end-others = {CAPITALIZE($user)} mends the nerves and lenses in {$target}'s eyes with {THE($tool)}.
+vg-surgery-eyes-mend-end-self = You mend the nerves and lenses in {$target}'s eyes with {THE($tool)}.
+vg-surgery-eyes-mend-fail-others = {CAPITALIZE($user)}'s hand slips, stabbing {THE($tool)} into {$target}'s eye!
+vg-surgery-eyes-mend-fail-self = Your hand slips, stabbing {THE($tool)} into {$target}'s eye!
+vg-surgery-eyes-cauterize-begin-others = {CAPITALIZE($user)} is beginning to cauterize the incision around {$target}'s eyes with {THE($tool)}.
+vg-surgery-eyes-cauterize-begin-self = You are beginning to cauterize the incision around {$target}'s eyes with {THE($tool)}.
+vg-surgery-eyes-cauterize-end-others = {CAPITALIZE($user)} cauterizes the incision around {$target}'s eyes with {THE($tool)}.
+vg-surgery-eyes-cauterize-end-self = You cauterize the incision around {$target}'s eyes with {THE($tool)}.
+vg-surgery-eyes-cauterize-fail-others = {CAPITALIZE($user)}'s hand slips, searing {$target}'s eyes with {THE($tool)}!
+vg-surgery-eyes-cauterize-fail-self = Your hand slips, searing {$target}'s eyes with {THE($tool)}!
+
+# Brain repair (vg13 brainrepair.dm)
+vg-surgery-bone-chips-begin-others = {CAPITALIZE($user)} starts taking bone chips out of {$target}'s brain with {THE($tool)}.
+vg-surgery-bone-chips-begin-self = You start taking bone chips out of {$target}'s brain with {THE($tool)}.
+vg-surgery-bone-chips-end-others = {CAPITALIZE($user)} takes out all the bone chips in {$target}'s brain with {THE($tool)}.
+vg-surgery-bone-chips-end-self = You take out all the bone chips in {$target}'s brain with {THE($tool)}.
+vg-surgery-bone-chips-fail-others = {CAPITALIZE($user)}'s hand slips, jabbing {THE($tool)} in {$target}'s brain!
+vg-surgery-bone-chips-fail-self = Your hand slips, jabbing {THE($tool)} in {$target}'s brain!
+vg-surgery-hematoma-begin-others = {CAPITALIZE($user)} starts mending hematoma in {$target}'s brain with {THE($tool)}.
+vg-surgery-hematoma-begin-self = You start mending hematoma in {$target}'s brain with {THE($tool)}.
+vg-surgery-hematoma-end-others = {CAPITALIZE($user)} mends hematoma in {$target}'s brain with {THE($tool)}.
+vg-surgery-hematoma-end-self = You mend hematoma in {$target}'s brain with {THE($tool)}.
+vg-surgery-hematoma-fail-others = {CAPITALIZE($user)}'s hand slips, bruising {$target}'s brain with {THE($tool)}!
+vg-surgery-hematoma-fail-self = Your hand slips, bruising {$target}'s brain with {THE($tool)}!
+
+# Suturing (vg13 suturing.dm)
+vg-surgery-suture-open = The {$limb} is cut wide open!
+vg-surgery-suture-not-organic = That limb isn't biological!
+vg-surgery-suture-brute-minor = {CAPITALIZE($target)}'s {$limb} wounds are not severe enough to stitch together.
+vg-surgery-suture-burn-minor = {CAPITALIZE($target)}'s {$limb} burns are not severe enough to graft.
+vg-surgery-suture-pain = Something in your {$limb} is causing you a lot of pain!
+vg-surgery-suture-brute-some-others = {CAPITALIZE($user)} sutures some of the wounds in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-suture-brute-some-self = You suture some of the wounds in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-suture-brute-done-others = {CAPITALIZE($user)} finishes stitching {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-suture-brute-done-self = You finish stitching {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-suture-burn-some-others = {CAPITALIZE($user)} grafts some fresh skin to {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-suture-burn-some-self = You graft some fresh skin to {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-suture-burn-done-others = {CAPITALIZE($user)} finishes applying new skin to {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-suture-burn-done-self = You finish applying new skin to {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-suture-fail-others = {CAPITALIZE($user)} pulls on {$target}'s {$limb} too hard and rips the skin!
+vg-surgery-suture-fail-self = You pull on {$target}'s {$limb} so hard, you rip the skin!
