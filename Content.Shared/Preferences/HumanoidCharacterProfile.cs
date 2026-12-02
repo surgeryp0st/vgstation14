@@ -193,6 +193,7 @@ namespace Content.Shared.Preferences
                 new HashSet<ProtoId<TraitPrototype>>(other.TraitPreferences),
                 new Dictionary<string, RoleLoadout>(other.Loadouts))
         {
+            Vg = other.Vg.Clone(); // VG
         }
 
         /// <summary>
@@ -626,6 +627,7 @@ namespace Content.Shared.Preferences
             if (!_traitPreferences.SequenceEqual(other._traitPreferences)) return false;
             if (!Loadouts.SequenceEqual(other.Loadouts)) return false;
             if (FlavorText != other.FlavorText) return false;
+            if (!Vg.Equals(other.Vg)) return false; // VG
             return Appearance.Equals(other.Appearance);
         }
 
@@ -759,6 +761,8 @@ namespace Content.Shared.Preferences
 
             Name = name;
             FlavorText = flavortext;
+            Vg = Vg.Clone(); // VG
+            Vg.EnsureValid(Species); // VG
             Age = age;
             Sex = sex;
             Voice = voice;
@@ -879,6 +883,7 @@ namespace Content.Shared.Preferences
             hashCode.Add(_loadouts);
             hashCode.Add(Name);
             hashCode.Add(FlavorText);
+            hashCode.Add(Vg); // VG
             hashCode.Add(Species);
             hashCode.Add(Age);
             hashCode.Add((int)Sex);
