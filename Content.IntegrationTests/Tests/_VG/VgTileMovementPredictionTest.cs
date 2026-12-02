@@ -58,4 +58,38 @@ public sealed class VgTileMovementPredictionTest : MovementTest
         TestContext.Out.WriteLine(string.Join("\n", log));
         Assert.That(snaps, Is.Empty, "the client snapped back:\n" + string.Join("\n", snaps));
     }
+    [Test]
+    public async Task DraggedBodyDoesNotJitter()
+    {
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.SpaceWind, false));
+
+        // Someone knocked down on the tile behind (west of) the player, being dragged east.
+        var body = await SpawnEntity("MobHuman", SEntMan.GetCoordinates(PlayerCoords).Offset(new System.Numerics.Vector2(-1, 0)));
+        await Server.WaitPost(() =>
+        {
+            SEntMan.System<Content.Shared._VG.Status.VgStatusSystem>().Paralyse(body, 100);
+            Assert.That(SEntMan.System<Content.Shared.Movement.Pulling.Systems.PullingSystem>().TryStartPull(SPlayer, body));
+        });
+        await RunTicks(5);
+
+        var cBody = CEntMan.GetEntity(SEntMan.GetNetEntity(body));
+        var xs = new List<float>();
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Down);
+        for (var i = 0; i < 60; i++)
+        {
+            await RunTicks(1);
+            xs.Add(CEntMan.GetComponent<TransformComponent>(cBody).LocalPosition.X);
+        }
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Up);
+
+        var back = new List<string>();
+        for (var i = 1; i < xs.Count; i++)
+        {
+            if (xs[i] < xs[i - 1] - 0.01f)
+                back.Add($"tick {i}: {xs[i - 1]:0.00} -> {xs[i]:0.00}");
+        }
+
+        Assert.That(xs[^1], Is.GreaterThan(xs[0] + 2), "it was dragged along");
+        Assert.That(back, Is.Empty, "the dragged body went backwards on the client:\n" + string.Join("\n", back));
+    }
 }

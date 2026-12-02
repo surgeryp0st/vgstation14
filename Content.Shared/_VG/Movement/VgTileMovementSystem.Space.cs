@@ -246,7 +246,7 @@ public sealed partial class VgTileMovementSystem
     private bool StepInSpace(EntityUid uid, TransformComponent xform, Direction dir, TimeSpan glide, EntityUid? ignore)
     {
         var frame = SpaceFrame(uid);
-        if (HasComp<VgTileMoverComponent>(uid))
+        if (HasComp<VgTileMoverComponent>(uid) && MovesHere(uid))
             _transform.SetWorldRotation(uid, frame.Rotation.RotateVec(dir.ToVec()).ToWorldAngle());
 
         var old = _transform.GetWorldPosition(xform);
@@ -315,6 +315,9 @@ public sealed partial class VgTileMovementSystem
     /// </summary>
     private void MoveToWorld(EntityUid uid, TransformComponent xform, Vector2 target, TimeSpan glide)
     {
+        if (!MovesHere(uid))
+            return;
+
         var drawn = _transform.GetWorldPosition(xform) + GlideOffset(uid, _timing.CurTime);
         _transform.SetWorldPosition((uid, xform), target);
         if (TryComp<PhysicsComponent>(uid, out var body))
@@ -337,6 +340,9 @@ public sealed partial class VgTileMovementSystem
     /// </summary>
     private void LandOnGrid(EntityUid uid, TransformComponent xform, Entity<MapGridComponent> grid, Vector2i tile, TimeSpan glide)
     {
+        if (!MovesHere(uid))
+            return;
+
         var drawn = _transform.GetWorldPosition(xform) + GlideOffset(uid, _timing.CurTime);
         var local = _map.TileCenterToVector(grid, tile);
         _transform.SetCoordinates(uid, xform, new EntityCoordinates(grid, local));

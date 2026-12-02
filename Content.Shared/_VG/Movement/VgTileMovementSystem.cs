@@ -58,6 +58,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private Content.Shared.Gravity.SharedGravitySystem _gravity = default!;
     [Dependency] private Robust.Shared.Map.ITileDefinitionManager _tileDefs = default!;
+    [Dependency] private Robust.Shared.Player.ISharedPlayerManager _player = default!;
     [Dependency] private PullingSystem _pulling = default!;
     [Dependency] private SharedCuffableSystem _cuffable = default!;
     [Dependency] private SharedDoorSystem _door = default!;
@@ -304,7 +305,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
 
     private void Face(EntityUid uid, TransformComponent xform, Direction dir)
     {
-        if (!HasComp<VgTileMoverComponent>(uid))
+        if (!HasComp<VgTileMoverComponent>(uid) || !MovesHere(uid))
             return;
 
         _transform.SetLocalRotation(uid, dir.ToVec().ToWorldAngle(), xform);
@@ -315,6 +316,9 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     /// </summary>
     private void MoveTo(EntityUid uid, Entity<MapGridComponent> grid, Vector2i to, TimeSpan glide)
     {
+        if (!MovesHere(uid))
+            return;
+
         var xform = Transform(uid);
         var old = xform.LocalPosition;
         var drawn = old + GlideOffset(uid, _timing.CurTime);
@@ -332,6 +336,23 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             comp.Duration = glide;
             Dirty(uid, comp);
         }
+    }
+
+    /// <summary>
+    ///     Whether this side moves it. The client only predicts moving what it controls: its own mob, and what that mob
+    ///     rides. Others (what you pull, push or swap with) move when the server says, gliding in from then; moving
+    ///     them here too would be undone and redone every tick until the server caught up, and jitter.
+    /// </summary>
+    private bool MovesHere(EntityUid uid)
+    {
+        if (!_net.IsClient)
+            return true;
+
+        if (_player.LocalEntity is not { } local)
+            return false;
+
+        return uid == local ||
+               TryComp<Content.Shared.Buckle.Components.BuckleComponent>(local, out var buckle) && buckle.BuckledTo == uid;
     }
 
     /// <summary>
