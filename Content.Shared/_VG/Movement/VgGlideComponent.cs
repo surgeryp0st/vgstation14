@@ -53,6 +53,13 @@ public sealed partial class VgGlideComponent : Component
     public bool Pending;
 
     /// <summary>
+    ///     Client: the tick the newest slide's state arrived on. A transform lerp the engine started after it is a move
+    ///     whose slide hasn't arrived yet.
+    /// </summary>
+    [ViewVariables]
+    public Robust.Shared.Timing.GameTick ReceivedTick;
+
+    /// <summary>
     ///     Client: the sprite offset as other code left it, and as the slide last set it, so the slide adds to it.
     /// </summary>
     [ViewVariables]

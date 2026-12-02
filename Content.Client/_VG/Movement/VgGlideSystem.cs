@@ -41,7 +41,10 @@ public sealed partial class VgGlideSystem : EntitySystem
         // A slide of something this client doesn't predict: draw it from now, not from when the server started it.
         // The local player's own steps are predicted, and their states only catch up with what was drawn.
         if (ent.Comp.Start > ent.Comp.SeenStart && ent.Owner != _player.LocalEntity)
+        {
             ent.Comp.Pending = true;
+            ent.Comp.ReceivedTick = _timing.CurTick;
+        }
     }
 
     private void OnGetEyeOffset(Entity<VgGlideComponent> ent, ref GetEyeOffsetEvent args)
@@ -79,8 +82,17 @@ public sealed partial class VgGlideSystem : EntitySystem
             {
                 var offset = VgTileMovementSystem.GlideOffset(glide, glide.ClientStartReal, realNow);
 
-                // The engine lerps the jump over a tick itself; draw from where it really is instead.
-                var real = xform.ActivelyLerping && xform.NextPosition is { } next ? next : xform.LocalPosition;
+                // The engine lerps the jump over a tick itself; draw from where it really is instead. For something
+                // this client doesn't move, a lerp that began after its newest slide arrived is the next move, whose
+                // slide is still on its way: keep drawing this slide from where the lerp started (or it would jump
+                // to the new tile and back when that slide arrives).
+                var real = xform.LocalPosition;
+                if (xform.ActivelyLerping && xform.NextPosition is { } next)
+                {
+                    real = uid == local || IsRidden(uid, local) || glide.ReceivedTick >= xform.LastLerp
+                        ? next
+                        : xform.PrevPosition;
+                }
                 var local2 = real + offset - xform.LocalPosition;
                 if (local2.LengthSquared() > 0.000001f)
                     delta = _transform.GetWorldRotation(xform.ParentUid).RotateVec(local2);
@@ -120,6 +132,11 @@ public sealed partial class VgGlideSystem : EntitySystem
             if (TryComp<EyeComponent>(local.Value, out var eyeComp))
                 _eye.UpdateEyeOffset((local.Value, eyeComp));
         _eyeGliding = localGliding;
+    }
+
+    private bool IsRidden(EntityUid uid, EntityUid? local)
+    {
+        return local != null && TryComp<Content.Shared.Buckle.Components.BuckleComponent>(local, out var buckle) && buckle.BuckledTo == uid;
     }
 
     /// <summary>
