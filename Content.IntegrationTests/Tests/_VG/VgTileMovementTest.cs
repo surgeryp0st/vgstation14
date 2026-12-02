@@ -384,4 +384,50 @@ public sealed class VgTileMovementTest
 
         await pair.CleanReturnAsync();
     }
+    [Test]
+    public async Task SpaceCarriesOnTheGridsTiles()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        EntityUid walker = default;
+
+        await server.WaitPost(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            // A station turned 30 degrees in the world.
+            entMan.System<SharedTransformSystem>().SetWorldRotation(map.Grid.Owner, Angle.FromDegrees(30));
+            walker = entMan.SpawnEntity("MobHuman", At(map.Grid, 15, 5));
+        });
+        await server.WaitRunTicks(1);
+
+        await server.WaitAssertion(() =>
+        {
+            var tiles = entMan.System<VgTileMovementSystem>();
+            var transform = entMan.System<SharedTransformSystem>();
+            var toGrid = transform.GetInvWorldMatrix(map.Grid.Owner);
+            Vector2 OnGridTiles() => Vector2.Transform(transform.GetWorldPosition(walker), toGrid);
+
+            // East is the station's east, off its edge and on along its rows.
+            Assert.That(tiles.Step(walker, Direction.East, TimeSpan.FromSeconds(0.1)));
+            Assert.That(entMan.GetComponent<TransformComponent>(walker).ParentUid, Is.Not.EqualTo(map.Grid.Owner), "in space");
+            var p1 = OnGridTiles();
+            Assert.That(p1.X, Is.EqualTo(16.5f).Within(0.001f));
+            Assert.That(p1.Y, Is.EqualTo(5.5f).Within(0.001f));
+            Assert.That(tiles.Step(walker, Direction.East, TimeSpan.FromSeconds(0.1)));
+            var p2 = OnGridTiles();
+            Assert.That(p2.X, Is.EqualTo(17.5f).Within(0.001f));
+            Assert.That(p2.Y, Is.EqualTo(5.5f).Within(0.001f));
+
+            // And back onto the station's own tile.
+            Assert.That(tiles.Step(walker, Direction.West, TimeSpan.FromSeconds(0.1)));
+            Assert.That(tiles.Step(walker, Direction.West, TimeSpan.FromSeconds(0.1)));
+            Assert.That(entMan.GetComponent<TransformComponent>(walker).ParentUid, Is.EqualTo(map.Grid.Owner), "back aboard");
+            Assert.That(Pos(entMan, walker), Is.EqualTo(new Vector2(15.5f, 5.5f)));
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

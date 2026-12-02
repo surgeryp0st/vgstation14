@@ -163,7 +163,13 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (Delay(uid, running) is not { } delay)
             return true;
 
-        var dir = input.GetDir();
+        // SS14 input is relative to the view; turn it into the directions of the tiles being stepped on (the grid's,
+        // or in open space those carried on from the last grid).
+        var world = mover != null ? EntityManager.System<SharedMoverController>().GetParentGridAngle(mover).RotateVec(input) : input;
+        var frameRotation = xform.GridUid is { } onGrid && xform.ParentUid == onGrid
+            ? _transform.GetWorldRotation(onGrid)
+            : SpaceFrame(uid).Rotation;
+        var dir = (-frameRotation).RotateVec(world).GetDir();
         if (HasComp<VgOfficeChairComponent>(uid))
         {
             OfficeChairMove(uid, tile, xform, dir, weightless);
@@ -256,6 +262,13 @@ public sealed partial class VgTileMovementSystem : EntitySystem
 
         var from = _map.LocalToTile(gridUid, grid, xform.Coordinates);
         var to = from + dir.ToIntVec();
+
+        // Open space beyond carries on this grid's tiles.
+        if (TryComp<VgTileMoverComponent>(uid, out var mover) && mover.SpaceGrid != gridUid)
+        {
+            mover.SpaceGrid = gridUid;
+            Dirty(uid, mover);
+        }
 
         // BYOND turns you to face the way you tried to go, whether or not you got there.
         Face(uid, xform, dir);

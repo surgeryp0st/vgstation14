@@ -28,4 +28,15 @@
   components:
   - type: Item
     size: Normal
+  # vg13's worn states (upstream's helmet bases name theirs equipped-head): the lamp's lit state goes over the unlit one.
+  - type: Clothing
+    equippedPrefix: off
+    clothingVisuals:
+      head:
+      - state: off-equipped-HELMET
+  - type: ToggleableVisuals
+    spriteLayer: light
+    clothingVisuals:
+      head:
+      - state: on-equipped-HELMET
   - type: VgPlasmaContainment

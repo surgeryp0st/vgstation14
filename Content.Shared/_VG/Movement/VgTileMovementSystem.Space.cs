@@ -189,18 +189,57 @@ public sealed partial class VgTileMovementSystem
     }
 
     /// <summary>
-    ///     A step in open space, off any grid. vg13's space is tiles like the rest of the map, so here they are the
-    ///     map's own whole-metre squares: the step goes to the next one's centre, unless something solid is there. A
-    ///     step onto a grid lands on the centre of that grid's tile, and the grid takes over.
+    ///     The tile frame of open space for this mover: the tiles of the grid it last stood on, carried on out into space
+    ///     (its origin and rotation in the world). Never on a grid: the world's own squares.
+    /// </summary>
+    public (Vector2 Origin, Angle Rotation) SpaceFrame(EntityUid uid)
+    {
+        if (TryComp<VgTileMoverComponent>(uid, out var tile) && tile.SpaceGrid is { } grid && !TerminatingOrDeleted(grid) &&
+            Transform(grid).MapUid == Transform(uid).MapUid)
+        {
+            var (pos, rot) = _transform.GetWorldPositionRotation(grid);
+            return (pos, rot);
+        }
+
+        return (Vector2.Zero, Angle.Zero);
+    }
+
+    private Vector2 ToFrame((Vector2 Origin, Angle Rotation) frame, Vector2 world)
+    {
+        return (-frame.Rotation).RotateVec(world - frame.Origin);
+    }
+
+    private Vector2 FromFrame((Vector2 Origin, Angle Rotation) frame, Vector2 local)
+    {
+        return frame.Origin + frame.Rotation.RotateVec(local);
+    }
+
+    /// <summary>
+    ///     The centre of the space tile a world position is on.
+    /// </summary>
+    private Vector2 SpaceTileCentre((Vector2 Origin, Angle Rotation) frame, Vector2 world)
+    {
+        var local = ToFrame(frame, world);
+        return FromFrame(frame, new Vector2(MathF.Floor(local.X) + 0.5f, MathF.Floor(local.Y) + 0.5f));
+    }
+
+    /// <summary>
+    ///     A step in open space, off any grid. vg13's space is tiles like the rest of the map: here, the tiles of the
+    ///     grid it came from, carried on (<see cref="SpaceFrame"/>). The step goes to the next one's centre, unless
+    ///     something solid is there; one that reaches a grid lands on its tile's centre, and the grid takes over.
+    ///     Directions are in that frame.
     /// </summary>
     private bool StepInSpace(EntityUid uid, TransformComponent xform, Direction dir, TimeSpan glide, EntityUid? ignore)
     {
-        Face(uid, xform, dir);
+        var frame = SpaceFrame(uid);
+        if (HasComp<VgTileMoverComponent>(uid))
+            _transform.SetWorldRotation(uid, frame.Rotation.RotateVec(dir.ToVec()).ToWorldAngle());
 
         var old = _transform.GetWorldPosition(xform);
-        var from = new Vector2i((int) MathF.Floor(old.X), (int) MathF.Floor(old.Y));
+        var oldLocal = ToFrame(frame, old);
+        var from = new Vector2i((int) MathF.Floor(oldLocal.X), (int) MathF.Floor(oldLocal.Y));
         var to = from + dir.ToIntVec();
-        var target = new Vector2(to.X + 0.5f, to.Y + 0.5f);
+        var target = FromFrame(frame, new Vector2(to.X + 0.5f, to.Y + 0.5f));
         var mapId = xform.MapID;
 
         // Onto a grid: its tile's centre, blocked as on the grid.
@@ -208,14 +247,17 @@ public sealed partial class VgTileMovementSystem
             _map.TryGetTileRef(gridUid, grid, _map.WorldToTile(gridUid, grid, target), out var landing) && !landing.Tile.IsEmpty)
         {
             var gridTo = landing.GridIndices;
-            var gridFrom = gridTo - dir.ToIntVec();
+            var gridFrom = _map.WorldToTile(gridUid, grid, FromFrame(frame, new Vector2(from.X + 0.5f, from.Y + 0.5f)));
             if (Blocker(uid, (gridUid, grid), gridFrom, gridTo, ignore) is { } gridBlocker)
             {
                 Bump(uid, gridBlocker, dir);
                 return false;
             }
 
-            target = Vector2.Transform(_map.TileCenterToVector((gridUid, grid), gridTo), _transform.GetWorldMatrix(gridUid));
+            // Exactly on its tile, in its own coordinates.
+            LandOnGrid(uid, xform, (gridUid, grid), gridTo, glide);
+            PullAfterInSpace(uid, old, glide);
+            return true;
         }
         else if (SpaceBlocker(uid, mapId, old, target, ignore) is { } blocker)
         {
@@ -237,7 +279,7 @@ public sealed partial class VgTileMovementSystem
             return null;
 
         _candidates.Clear();
-        _lookup.GetEntitiesIntersecting(mapId, new Box2(to - new Vector2(0.45f), to + new Vector2(0.45f)), _candidates);
+        _lookup.GetEntitiesInRange(mapId, to, 0.45f, _candidates);
         var edge = (from + to) / 2;
         foreach (var other in _candidates)
         {
@@ -277,6 +319,30 @@ public sealed partial class VgTileMovementSystem
     }
 
     /// <summary>
+    ///     MoveToWorld() onto a grid tile's centre, set in the grid's own coordinates so it's exact.
+    /// </summary>
+    private void LandOnGrid(EntityUid uid, TransformComponent xform, Entity<MapGridComponent> grid, Vector2i tile, TimeSpan glide)
+    {
+        var drawn = _transform.GetWorldPosition(xform) + GlideOffset(uid, _timing.CurTime);
+        var local = _map.TileCenterToVector(grid, tile);
+        _transform.SetCoordinates(uid, xform, new EntityCoordinates(grid, local));
+        if (TryComp<PhysicsComponent>(uid, out var body))
+        {
+            _physics.SetLinearVelocity(uid, Vector2.Zero, body: body);
+            _physics.WakeBody(uid, body: body);
+        }
+
+        if (TryComp<VgGlideComponent>(uid, out var comp))
+        {
+            // The glide offset is in the parent's (now the grid's) coordinates.
+            comp.Offset = (-_transform.GetWorldRotation(grid)).RotateVec(drawn - _transform.GetWorldPosition(xform));
+            comp.Start = _timing.CurTime;
+            comp.Duration = glide;
+            Dirty(uid, comp);
+        }
+    }
+
+    /// <summary>
     ///     PullAfter() in open space: what you pull comes into the square you left once it's no longer next to you.
     /// </summary>
     private void PullAfterInSpace(EntityUid uid, Vector2 left, TimeSpan glide)
@@ -298,8 +364,7 @@ public sealed partial class VgTileMovementSystem
             return;
         }
 
-        var leftCentre = new Vector2(MathF.Floor(left.X) + 0.5f, MathF.Floor(left.Y) + 0.5f);
-        MoveToWorld(pulled, pulledXform, leftCentre, glide);
+        MoveToWorld(pulled, pulledXform, SpaceTileCentre(SpaceFrame(uid), left), glide);
     }
 
     /// <summary>
@@ -315,18 +380,21 @@ public sealed partial class VgTileMovementSystem
             return;
         }
 
-        var dir = body.LinearVelocity.GetDir();
+        var velocity = body.LinearVelocity;
         _physics.SetLinearVelocity(uid, Vector2.Zero, body: body);
 
-        // Back on a whole square first.
+        // Back on a whole square first; the push goes the velocity's way in the tiles' own directions.
+        Direction dir;
         if (xform.GridUid is { } gridUid && TryComp<MapGridComponent>(gridUid, out var grid))
         {
+            dir = (-_transform.GetWorldRotation(gridUid)).RotateVec(velocity).GetDir();
             MoveTo(uid, (gridUid, grid), _map.LocalToTile(gridUid, grid, xform.Coordinates), DriftDelay);
         }
         else
         {
-            var world = _transform.GetWorldPosition(xform);
-            MoveToWorld(uid, xform, new Vector2(MathF.Floor(world.X) + 0.5f, MathF.Floor(world.Y) + 0.5f), DriftDelay);
+            var frame = SpaceFrame(uid);
+            dir = (-frame.Rotation).RotateVec(velocity).GetDir();
+            MoveToWorld(uid, xform, SpaceTileCentre(frame, _transform.GetWorldPosition(xform)), DriftDelay);
         }
 
         // vg13 apply_inertia(): a step that way, then the drift carries on (or stops if there's something to hold).

@@ -270,6 +270,15 @@ namespace Content.Shared.Movement.Systems
             var oldMapId = args.OldMapId;
             var mapId = args.Transform.MapUid;
 
+            // VG: a vg13 tile mover floating off the grid keeps the view (and its keys) on the grid it left, whose tiles
+            // open space carries on (VgTileMovementSystem.Space.cs).
+            if (args.Transform.GridUid == null && oldMapId == mapId && HasComp<Content.Shared._VG.Movement.VgTileMoverComponent>(entity))
+            {
+                entity.Comp.LerpTarget = TimeSpan.Zero;
+                Dirty(entity.Owner, entity.Comp);
+                return;
+            }
+
             // If we change maps then reset eye rotation entirely.
             if (oldMapId != mapId)
             {

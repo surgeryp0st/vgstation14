@@ -51,4 +51,11 @@ public sealed partial class VgTileMoverComponent : Component
     /// </summary>
     [ViewVariables]
     public bool Running;
+
+    /// <summary>
+    ///     The grid it last stepped on. Open space continues that grid's tiles (same rotation and alignment), and the
+    ///     view and movement keys stay lined up with it.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public EntityUid? SpaceGrid;
 }
