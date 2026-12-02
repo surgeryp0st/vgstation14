@@ -18,6 +18,7 @@ public sealed partial class VgBodySystem : SharedVgBodySystem
 {
     [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private Content.Shared.Chemistry.EntitySystems.SharedSolutionContainerSystem _vgSolutions = default!;
     [Dependency] private IRobustRandom Random = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
     [Dependency] private VgStatusSystem _status = default!;
@@ -98,6 +99,32 @@ public sealed partial class VgBodySystem : SharedVgBodySystem
             _chat.VgEmoteLine(uid, Loc.GetString("vg-emote-scream-agony"));
         else
             _chat.VgEmoteLine(uid, Loc.GetString("chat-emote-msg-scream"));
+    }
+
+    protected override float BloodLossReagents(EntityUid uid, float factor)
+    {
+        if (!TryComp<BloodstreamComponent>(uid, out var bloodstream) ||
+            !_vgSolutions.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals))
+        {
+            return factor;
+        }
+
+        if (chemicals.ContainsReagent("hyperzine", null))
+            factor += 0.3f;
+        if (chemicals.ContainsReagent("inaprovaline", null))
+            factor -= 0.3f;
+        if (chemicals.ContainsReagent("bicaridine", null))
+            factor -= 0.3f;
+        if (chemicals.ContainsReagent("biofoam", null))
+            factor = 0;
+
+        if (TryComp<Content.Shared.Temperature.Components.TemperatureComponent>(uid, out var temperature) &&
+            temperature.Temperature < 170)
+        {
+            factor = 0;
+        }
+
+        return factor;
     }
 
     protected override void RemoveBlood(EntityUid uid, float amount)

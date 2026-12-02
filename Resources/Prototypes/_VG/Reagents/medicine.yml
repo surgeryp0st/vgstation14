@@ -607,3 +607,17 @@
   id: Ethylredoxrazine
   effects:
   - !type:VgSoberUp {}
+
+# vg13 biofoam: stops bleeding while it's in the blood (calcbloodloss()), injected by the C.L.O.T.
+- type: reagent
+  id: biofoam
+  name: reagent-name-vg-biofoam
+  group: Medicine
+  desc: reagent-desc-vg-biofoam
+  physicalDesc: reagent-physical-desc-foamy
+  flavor: medicine
+  color: "#D9C0E7"
+
+- type: vgReagent
+  id: biofoam
+  metabolism: 0.1

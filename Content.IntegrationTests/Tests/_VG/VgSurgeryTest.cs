@@ -35,6 +35,8 @@ public sealed class VgSurgeryTest
         {
             entMan.RemoveComponent<Content.Shared._VG.Breathing.VgBreathingComponent>(mob);
             entMan.RemoveComponent<Content.Shared._VG.Temperature.VgBodyTemperatureComponent>(mob);
+            // The test map is vacuum: pressure damage would land on random limbs.
+            entMan.RemoveComponent<Content.Server.Atmos.Components.BarotraumaComponent>(mob);
         }
 
         // Out cold, so the patient doesn't squirm.
@@ -442,6 +444,78 @@ public sealed class VgSurgeryTest
                 Assert.That(t.Body.Comp.Limbs[VgLimbs.Head].Stage, Is.EqualTo(0));
                 Assert.That(entMan.GetComponent<Content.Shared.Mind.MindComponent>(mindId).OwnedEntity, Is.EqualTo(t.Patient), "and the mind with it");
             });
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task AdvancedToolsAndTornVeins()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var body = entMan.System<SharedVgBodySystem>();
+        Theatre t = default!;
+
+        await server.WaitPost(() =>
+        {
+            t = Setup(entMan, map.GridCoords);
+            var arm = t.Body.Comp.Limbs[VgLimbs.RightArm];
+            body.AddInternalBleeding(t.Body, arm);
+            body.Fracture(t.Body, arm);
+            entMan.System<VgCombatSystem>().SetZone(t.Surgeon, VgLimbs.RightArm);
+        });
+
+        async Task Step(string tool, float seconds)
+        {
+            await server.WaitPost(() => Assert.That(Use(entMan, t, tool), $"{tool} starts a step"));
+            await pair.RunSeconds(seconds + 0.5f);
+        }
+
+        // The incision manager cuts, clamps and retracts in one go, at half the time.
+        await Step("VgIncisionManager", 4);
+        await server.WaitAssertion(() =>
+        {
+            var arm = t.Body.Comp.Limbs[VgLimbs.RightArm];
+            Assert.That(arm.Open, Is.EqualTo(2), "cut and retracted");
+            Assert.That((arm.Status & VgLimbStatus.Bleeding) == 0, "and clamped");
+        });
+
+        // Torn veins are patched with a fixOVein, which bloodies the surgeon's hands.
+        await Step("VgFixOVein", 7);
+        await server.WaitAssertion(() =>
+        {
+            var arm = t.Body.Comp.Limbs[VgLimbs.RightArm];
+            Assert.That(arm.Wounds.Any(body.IsInternal), Is.False, "the vein is patched");
+            Assert.That(entMan.HasComponent<VgBloodStainedComponent>(t.Surgeon), "bloody hands");
+        });
+
+        // The bone mender fuses the bone in one step.
+        await Step("VgBoneMender", 4);
+        await server.WaitAssertion(() => Assert.That(t.Body.Comp.Limbs[VgLimbs.RightArm].IsBroken, Is.False, "mended"));
+
+        // The C.L.O.T. takes a bruise pack for biofoam and injects it.
+        EntityUid clot = default;
+        await server.WaitPost(() =>
+        {
+            entMan.System<VgCombatSystem>().SetZone(t.Surgeon, VgLimbs.Chest);
+            clot = entMan.SpawnEntity("VgClot", map.GridCoords);
+            var pack = entMan.SpawnEntity("VgBruisePack", map.GridCoords);
+            Assert.That(entMan.System<SharedInteractionSystem>().InteractUsing(t.Surgeon, pack, clot,
+                map.GridCoords, checkCanInteract: false));
+            Assert.That(entMan.GetComponent<Content.Shared._VG.Surgery.VgClotComponent>(clot).Foam, Is.EqualTo(1));
+            Assert.That(UseItem(entMan, t, clot), "injectfoam starts");
+        });
+        await pair.RunSeconds(1f);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.GetComponent<Content.Shared._VG.Surgery.VgClotComponent>(clot).Foam, Is.Zero, "the foam's injected");
+            var bloodstream = entMan.GetComponent<Content.Shared.Body.Components.BloodstreamComponent>(t.Patient);
+            var solutions = entMan.System<Content.Shared.Chemistry.EntitySystems.SharedSolutionContainerSystem>();
+            Assert.That(solutions.ResolveSolution(t.Patient, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals));
+            Assert.That(chemicals!.ContainsReagent("biofoam", null), "biofoam in the blood");
         });
 
         await pair.CleanReturnAsync();

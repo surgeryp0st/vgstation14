@@ -234,3 +234,51 @@ vg-surgery-head-attach-end-others = {CAPITALIZE($user)} has attached {$target}'s
 vg-surgery-head-attach-end-self = You have attached {$target}'s head to the body.
 vg-surgery-head-attach-fail-others = {CAPITALIZE($user)}'s hand slips, damaging connectors on {$target}'s neck!
 vg-surgery-head-attach-fail-self = Your hand slips, damaging connectors on {$target}'s neck!
+
+# vg13 other.dm fix_vein
+vg-surgery-unbearable-pain = The pain in your {$limb} is unbearable!
+vg-surgery-fix-vein-begin-others = {CAPITALIZE($user)} starts patching the damaged vein in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-fix-vein-begin-self = You start patching the damaged vein in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-fix-vein-end-others = {CAPITALIZE($user)} has patched the damaged vein in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-fix-vein-end-self = You have patched the damaged vein in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-fix-vein-fail-others = {CAPITALIZE($user)}'s hand slips, smearing {THE($tool)} in the incision in {$target}'s {$limb}!
+vg-surgery-fix-vein-fail-self = Your hand slips, smearing {THE($tool)} in the incision in {$target}'s {$limb}!
+
+# vg13 generic.dm incision_manager
+vg-surgery-incision-manager-begin-others = {CAPITALIZE($user)} starts to construct a prepared incision on and within {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-incision-manager-begin-self = You start to construct a prepared incision on and within {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-incision-manager-pain = You feel a horrible, searing pain in your {$limb} as it is pushed apart!
+vg-surgery-incision-manager-end-others = {CAPITALIZE($user)} has constructed a prepared incision on and within {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-incision-manager-end-self = You have constructed a prepared incision on and within {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-incision-manager-fail-others = {CAPITALIZE($user)}'s hand jolts as the system sparks, ripping a gruesome hole in {$target}'s {$limb} with {THE($tool)}!
+vg-surgery-incision-manager-fail-self = Your hand jolts as the system sparks, ripping a gruesome hole in {$target}'s {$limb} with {THE($tool)}!
+
+# vg13 generic.dm injectfoam
+vg-surgery-no-biofoam = {CAPITALIZE($target)} has nothing to inject biofoam into!
+vg-surgery-inject-foam-begin-others = {CAPITALIZE($user)} begins to inject {$target} with {THE($tool)}'s biofoam injector.
+vg-surgery-inject-foam-begin-self = You begin to inject {$target} with {THE($tool)}'s biofoam injector.
+vg-surgery-inject-foam-pain = You feel a tiny prick in your {$limb}!
+vg-surgery-inject-foam-end-others = {CAPITALIZE($user)} injects biofoam into {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-inject-foam-end-self = You inject biofoam in {$target} with {THE($tool)}.
+vg-surgery-inject-foam-fail-others = {CAPITALIZE($user)}'s hand slips, tearing {THE($tool)}'s needle out of {$target}'s {$limb}!
+vg-surgery-inject-foam-fail-self = Your hand slips, tearing {THE($tool)}'s needle out of {$target}'s {$limb}!
+
+# vg13 bones.dm bone_mender
+vg-surgery-bone-pain = Something in your {$limb} is causing you a lot of pain!
+vg-surgery-bone-mender-begin-others = {CAPITALIZE($user)} starts grasping the damaged bone edges in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-bone-mender-begin-self = You start grasping the bone edges and fusing them in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-bone-mender-end-others = {CAPITALIZE($user)} fuses {$target}'s {$limb} bone with {THE($tool)}.
+vg-surgery-bone-mender-end-self = You fuse the bone in {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-bone-mender-fail-others = {CAPITALIZE(THE($tool))} in {$user}'s hand skips, jabbing the bone edges into the sides of {$target}'s {$limb}!
+vg-surgery-bone-mender-fail-self = Your hand jolts and {THE($tool)} skips, jabbing the bone edges into {$target}'s {$limb} with {THE($tool)}!
+
+# vg13 /obj/item/tool/FixOVein/clot
+vg-clot-examine = {CAPITALIZE(THE($tool))} contains {$foam} {$foam ->
+    [one] unit
+   *[other] units
+} of biofoam.
+vg-clot-needs-foam = {CAPITALIZE(THE($tool))} requires biofoam to use the injection tip.
+vg-clot-tip-inject = You toggle {THE($tool)}'s tip to inject biofoam.
+vg-clot-tip-repair = You toggle {THE($tool)}'s tip to repair veins.
+vg-clot-insert = You insert a bit of {THE($item)} into {THE($tool)}.
+vg-clot-full = {CAPITALIZE(THE($tool))} is full!

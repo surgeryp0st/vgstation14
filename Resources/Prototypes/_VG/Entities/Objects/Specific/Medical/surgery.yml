@@ -164,3 +164,109 @@
         Blunt: 8
   - type: VgSurgeryTool
     sound: /Audio/_VG/Items/bonesetter.ogg
+
+# vg13 advanced surgical tools (protolathe designs in code/modules/research/designs/surgery.dm). Each is a child of the
+# basic tool, so it does everything that tool does, faster.
+
+- type: entity
+  parent: VgRetractor
+  id: VgIncisionManager
+  name: surgical incision manager
+  description: A true extension of the surgeon's body, this marvel instantly cuts the organ, clamps any bleeding, and retracts the skin, allowing for the immediate commencement of therapeutic steps.
+  components:
+  - type: Sprite
+    state: incisionmanager_off
+  - type: Item
+    heldPrefix: incisionmanager
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 7.5
+  - type: VgSurgeryTool
+    speed: 0.5
+    sound: /Audio/_VG/Items/hemostat.ogg
+
+- type: entity
+  parent: VgHemostat
+  id: VgPicoGrasper
+  name: precision grasper
+  description: A thin rod with pico manipulators embedded in it allowing for fast and precise extraction.
+  components:
+  - type: Sprite
+    state: pico_grasper
+  - type: Item
+    heldPrefix: pico_grasper
+  - type: VgSurgeryTool
+    speed: 0.5
+    sound: /Audio/_VG/Items/hemostat.ogg
+
+- type: entity
+  parent: VgCircularSaw
+  id: VgPlasmaSaw
+  name: plasma saw
+  description: Perfect for cutting through ice.
+  components:
+  - type: Sprite
+    state: plasmasaw
+  - type: Item
+    heldPrefix: plasmasaw
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 18
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: VgSurgeryTool
+    speed: 0.5
+    sound: /Audio/_VG/Items/circularsaw.ogg
+    hot: true
+
+- type: entity
+  parent: VgSurgicalDrill
+  id: VgDiamondDrill
+  name: diamond surgical drill
+  description: Yours is the drill that will pierce the tiny heavens!
+  components:
+  - type: Sprite
+    state: diamond_drill
+  - type: VgSurgeryTool
+    speed: 0.1
+    sound: /Audio/_VG/Items/surgicaldrill.ogg
+
+- type: entity
+  parent: VgBoneSetter
+  id: VgBoneMender
+  name: bone mender
+  description: A favorite among skeletons. It even sounds like a skeleton too.
+  components:
+  - type: Sprite
+    state: bone-mender
+  - type: Item
+    heldPrefix: bonemender
+  - type: VgSurgeryTool
+    speed: 0.5
+    sound: /Audio/_VG/Items/bonesetter.ogg
+
+- type: entity
+  parent: VgFixOVein
+  id: VgClot
+  name: capillary laying operation tool
+  description: A canister like tool that has two containers on it that stores synthetic vein or biofoam. There's a small processing port on the side where gauze can be inserted to produce biofoam.
+  components:
+  - type: Sprite
+    layers:
+    - state: clot
+      map: ["enum.VgClotVisuals.Injecting"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgClotVisuals.Injecting:
+        enum.VgClotVisuals.Injecting:
+          True: { state: clot-F }
+          False: { state: clot }
+  - type: Item
+    heldPrefix: clot
+  - type: VgClot
+  - type: VgSurgeryTool
+    speed: 0.5
+    sound: /Audio/_VG/Items/fixovein.ogg

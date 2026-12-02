@@ -366,6 +366,10 @@ public sealed partial class VgSurgerySystem : EntitySystem
     /// </summary>
     private void BeginStep(VgSurgeryStep step, VgSurgeryArgs args)
     {
+        // vg13: robotic limbs and pegs don't bleed on the surgeon.
+        if (step.BloodLevel > 0 && args.Limb is { IsOrganic: true } && !args.Limb.IsPeg && _net.IsServer)
+            _body.SurgeryBlood(args.Target, args.User, args.Tool, step.BloodLevel > 1);
+
         if (step.BloodLevel > 1 && args.Limb is { IsOrganic: true })
             _audio.PlayPredicted(GibSound, args.Target, args.User, AudioParams.Default.WithVolume(-6));
 
@@ -481,6 +485,20 @@ public sealed partial class VgSurgerySystem : EntitySystem
     /// <summary>
     ///     vg13 is_sharp(): it cuts.
     /// </summary>
+    /// <summary>
+    ///     vg13 bloody_hands(target): the surgeon's hands (or gloves) only.
+    /// </summary>
+    public void BloodyHands(VgSurgeryArgs args)
+    {
+        if (_net.IsServer)
+            _body.SurgeryBlood(args.Target, args.User, null, false);
+    }
+
+    public void InjectIntoBlood(EntityUid uid, string reagent, float amount)
+    {
+        _body.InjectIntoBlood(uid, reagent, amount);
+    }
+
     public bool IsSharp(EntityUid tool)
     {
         // SS14's slashing and piercing damage carry vg13 sharpness once translated.

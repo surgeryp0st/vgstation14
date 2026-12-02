@@ -483,6 +483,7 @@
     - SurgeryStatic
     dynamicPacks:
     - Chemistry
+    - VgAdvancedSurgery # VG: vg13 advanced surgical tools
   - type: Machine
     board: MedicalTechFabCircuitboard
   - type: StealTarget

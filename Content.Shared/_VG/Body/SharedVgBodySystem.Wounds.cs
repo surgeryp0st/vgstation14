@@ -41,6 +41,17 @@ public abstract partial class SharedVgBodySystem
     }
 
     /// <summary>
+    ///     vg13 fix_vein end_step(): every internal wound in the limb is gone.
+    /// </summary>
+    public void RemoveInternalWounds(Entity<VgBodyComponent> ent, VgLimb limb)
+    {
+        limb.Wounds.RemoveAll(IsInternal);
+        limb.InternallyBleeding = false;
+        UpdateDamages(ent, limb);
+        Dirty(ent);
+    }
+
+    /// <summary>
     ///     vg13 <c>wounds += new /datum/wound/internal_bleeding(damage)</c>: a bleeding vein, even beside another.
     /// </summary>
     public void OpenVein(Entity<VgBodyComponent> ent, VgLimb limb, float damage)

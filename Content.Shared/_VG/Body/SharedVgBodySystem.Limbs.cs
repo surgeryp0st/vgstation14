@@ -349,6 +349,16 @@ public abstract partial class SharedVgBodySystem
     }
 
     /// <summary>
+    ///     vg13 calcbloodloss()'s reagents and cryo: hyperzine thins the blood, inaprovaline and bicaridine thicken it,
+    ///     clotting agent and biofoam stop bleeding, feverfew overrides them, and below 170 K nothing bleeds. The
+    ///     bloodstream is the server's.
+    /// </summary>
+    protected virtual float BloodLossReagents(EntityUid uid, float factor)
+    {
+        return factor;
+    }
+
+    /// <summary>
     ///     vg13 calcbloodloss(): how fast you're losing blood right now, 1 being normal.
     /// </summary>
     private float CalcBloodLoss(EntityUid uid)
@@ -359,7 +369,7 @@ public abstract partial class SharedVgBodySystem
         if (_standing.IsDown(uid))
             factor -= 0.3f;
 
-        return MathF.Max(0, factor);
+        return MathF.Max(0, BloodLossReagents(uid, factor));
     }
 
 

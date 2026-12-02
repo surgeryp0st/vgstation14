@@ -235,6 +235,21 @@ public abstract partial class SharedVgBodySystem
         return Color.FromHex("#A10808");
     }
 
+    /// <summary>
+    ///     vg13 surgery begin_step()'s blood: bloody_hands() and the tool's add_blood(), and with
+    ///     <paramref name="body"/> bloody_body(). Stains are server-side.
+    /// </summary>
+    public virtual void SurgeryBlood(EntityUid patient, EntityUid surgeon, EntityUid? tool, bool body)
+    {
+    }
+
+    /// <summary>
+    ///     vg13 reagents.add_reagent() on a mob: into its blood. Server-side.
+    /// </summary>
+    public virtual void InjectIntoBlood(EntityUid uid, string reagent, float amount)
+    {
+    }
+
     protected virtual void SpawnedGib(EntityUid gib, Color blood)
     {
     }

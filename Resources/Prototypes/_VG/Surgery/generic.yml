@@ -1,6 +1,6 @@
 # vg13 generic surgery steps (code/modules/surgery/generic.dm): tools and how well each works (percent), durations
 # in seconds. SS14-only tools count as the vg13 tool they stand in for: the shiv as a shard, the metal saw and
-# choppa as a hatchet. Not ported yet: the incision manager and biofoam injector (advanced tools).
+# choppa as a hatchet.
 
 - type: vgSurgeryStep
   id: CutWithLaser
@@ -63,3 +63,21 @@
       HydroponicsToolHatchet: 75
       Saw: 75
       SawImprov: 75
+
+- type: vgSurgeryStep
+  id: IncisionManager
+  step: !type:VgIncisionManagerStep
+    priority: 0.1
+    duration: 8
+    bloodLevel: 0
+    tools:
+      VgIncisionManager: 100
+
+- type: vgSurgeryStep
+  id: InjectFoam
+  step: !type:VgInjectFoamStep
+    priority: 0.1
+    duration: 1
+    bloodLevel: 0
+    tools:
+      VgClot: 100

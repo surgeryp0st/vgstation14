@@ -58,3 +58,5 @@ reagent-name-vg-trinitrine = trinitrine
 reagent-desc-vg-trinitrine = Helps a damaged heart recover, but can make you drowsy and short of breath.
 reagent-name-vg-lipozine = lipozine
 reagent-desc-vg-lipozine = Lipozine burns off fat and makes you hungry.
+reagent-name-vg-biofoam = biofoam
+reagent-desc-vg-biofoam = A fast-hardening, biocompatible foam used to stem internal bleeding for a short time.
