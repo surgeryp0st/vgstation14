@@ -11,8 +11,8 @@ using Robust.Shared.Maths;
 namespace Content.IntegrationTests.Tests._VG;
 
 /// <summary>
-///     Walking with tile movement through real client input must predict what the server does: the client's mob never
-///     snaps back along the way.
+///     Walking with tile movement through real client input. Nothing spatial is predicted (docs/_VG/port-decisions.md):
+///     the client never moves its mob before the server does, so it never snaps back; it only turns it at once.
 /// </summary>
 [TestFixture]
 [TestOf(typeof(VgTileMovementSystem))]
@@ -30,6 +30,19 @@ public sealed class VgTileMovementPredictionTest : MovementTest
         // wind) would throw the mob mid-walk.
         await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.SpaceWind, false));
 
+        await SetMovementKey(DirectionFlag.North, BoundKeyState.Down);
+        var turns = new List<string>();
+        for (var t = 0; t < 4; t++)
+        {
+            await RunTicks(1);
+            turns.Add($"tick {t}: client {CEntMan.GetComponent<TransformComponent>(CPlayer).LocalRotation.GetCardinalDir()} server {SEntMan.GetComponent<TransformComponent>(SPlayer).LocalRotation.GetCardinalDir()}");
+        }
+        TestContext.Out.WriteLine(string.Join("; ", turns));
+        Assert.That(CEntMan.GetComponent<TransformComponent>(CPlayer).LocalRotation.GetCardinalDir(), Is.EqualTo(Direction.North),
+            "the client turns its mob: " + string.Join("; ", turns));
+        await SetMovementKey(DirectionFlag.North, BoundKeyState.Up);
+        await RunTicks(10);
+
         await SetMovementKey(DirectionFlag.East, BoundKeyState.Down);
         for (var i = 0; i < 90; i++)
         {
@@ -43,6 +56,7 @@ public sealed class VgTileMovementPredictionTest : MovementTest
             var sVel = SEntMan.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(SPlayer).LinearVelocity;
             var sComps = string.Join(",", SEntMan.GetComponents(SPlayer).Select(x => x.GetType().Name)
                 .Where(n => n.Contains("Thrown") || n.Contains("Slid") || n.Contains("Knock") || n.Contains("Stun") || n.Contains("Slip") || n.Contains("Airflow") || n.Contains("Pull")));
+            Assert.That(c, Is.LessThanOrEqualTo(s + 0.01f), $"tick {i}: the client moved its mob ahead of the server");
             log.Add($"tick {i}: client x={c:0.00} next={cTile.NextMove.TotalSeconds:0.000} speed={cSpeed:0.00} | server x={s:0.00} next={sTile.NextMove.TotalSeconds:0.000} speed={sSpeed:0.00} vel={sVel} [{sComps}]");
             clientX.Add(c);
         }

@@ -10,11 +10,17 @@ using Robust.Shared.Timing;
 namespace Content.Client._VG.Movement;
 
 /// <summary>
-///     Draws BYOND glide: a thing that stepped onto a tile is already there, but its sprite slides over from where it was
-///     across the step's glide time, and the local player's view slides with them. The slide is a sprite offset (added to
-///     whatever offset other code gives the sprite) and an eye offset, and it also undoes the engine's own one-tick lerp
-///     of the jump.
+///     Draws BYOND glide. The server moves a thing a whole tile and starts its slide (<see cref="VgGlideComponent"/>);
+///     this draws it where the slide says, and nowhere else, for everything (the local player too: nothing spatial is
+///     predicted). The slide is a sprite offset from wherever the engine has the transform this frame, so the engine's
+///     own interpolation (which starts towards the next server state a tick before that state, and the slide with it,
+///     arrives) never shows. The local player's view moves with their slide.
 /// </summary>
+/// <remarks>
+///     Slides are timed on one steady mapping from server time to the client's real clock, so the slides of a walk
+///     join up exactly, whenever each state happens to arrive (within a frame or two). BYOND does the same: the client sees "moved from A to B,
+///     glide this fast" and animates it, all on one timeline.
+/// </remarks>
 public sealed partial class VgGlideSystem : EntitySystem
 {
     [Dependency] private IEyeManager _eyeManager = default!;
@@ -23,7 +29,19 @@ public sealed partial class VgGlideSystem : EntitySystem
     [Dependency] private SharedContentEyeSystem _eye = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
+    /// <summary>
+    ///     How far the server-to-real clock offset eases back earlier with each sample, when states arrive sooner than
+    ///     it allows for.
+    /// </summary>
+    private static readonly TimeSpan ClockEase = TimeSpan.FromMilliseconds(0.5);
+
+    /// <summary>
+    ///     A sample this far off is a jump (a pause, a reconnect, a lag spike): start over from it.
+    /// </summary>
+    private static readonly TimeSpan ClockResync = TimeSpan.FromSeconds(0.25);
+
     private bool _eyeGliding;
+    private TimeSpan? _serverToReal;
 
     public override void Initialize()
     {
@@ -38,13 +56,42 @@ public sealed partial class VgGlideSystem : EntitySystem
 
     private void OnHandleState(Entity<VgGlideComponent> ent, ref AfterAutoHandleStateEvent args)
     {
-        // A slide of something this client doesn't predict: draw it from now, not from when the server started it.
-        // The local player's own steps are predicted, and their states only catch up with what was drawn.
-        if (ent.Comp.Start > ent.Comp.SeenStart && ent.Owner != _player.LocalEntity)
-        {
-            ent.Comp.Pending = true;
-            ent.Comp.ReceivedTick = _timing.CurTick;
-        }
+        var glide = ent.Comp;
+        if (glide.MappedStart == glide.Start)
+            return;
+
+        // A new slide arrived now: how far behind real time its start is. The offset follows the latest arrival
+        // (easing back slowly), so a slide never starts before the state that carries it is here, and the slides of
+        // a walk, all on the same offset, join up exactly: a late state delays the walk a little instead of making
+        // it jump ahead.
+        var sample = _timing.RealTime - glide.Start;
+        if (_serverToReal is not { } offset || (sample - offset).Duration() > ClockResync)
+            _serverToReal = sample;
+        else
+            _serverToReal = sample > offset ? sample : offset - ClockEase;
+
+        MapStart(glide);
+    }
+
+    /// <summary>
+    ///     Puts a new slide on the client's real clock.
+    /// </summary>
+    private void MapStart(VgGlideComponent glide)
+    {
+        if (glide.MappedStart == glide.Start || _serverToReal is not { } offset)
+            return;
+
+        // Remember the slide being replaced (as it was mapped), to finish it if this one is early.
+        glide.PrevTo = glide.SlideTo;
+        glide.PrevOffset = glide.SlideOffset;
+        glide.PrevStartReal = glide.ClientStartReal;
+        glide.PrevDuration = glide.SlideDuration;
+
+        glide.MappedStart = glide.Start;
+        glide.ClientStartReal = glide.Start + offset;
+        glide.SlideTo = glide.To;
+        glide.SlideOffset = glide.Offset;
+        glide.SlideDuration = glide.Duration;
     }
 
     private void OnGetEyeOffset(Entity<VgGlideComponent> ent, ref GetEyeOffsetEvent args)
@@ -57,8 +104,6 @@ public sealed partial class VgGlideSystem : EntitySystem
     {
         base.FrameUpdate(frameTime);
 
-        // What's drawn lags a tick behind: the engine draws between the last two ticks.
-        var now = _timing.CurTime - _timing.TickPeriod + _timing.TickRemainder;
         var realNow = _timing.RealTime;
         var eyeRotation = _eyeManager.CurrentEye.Rotation;
         var local = _player.LocalEntity;
@@ -67,33 +112,12 @@ public sealed partial class VgGlideSystem : EntitySystem
         var query = EntityQueryEnumerator<VgGlideComponent, SpriteComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var glide, out var sprite, out var xform))
         {
-            // A new slide: one from a server state starts now, a predicted one when prediction said it did. A start
-            // older than the newest drawn is a predicted step the server undid: draw that older slide instead.
-            if (glide.Start != glide.SeenStart && (glide.Start > glide.SeenStart || uid == local))
-            {
-                glide.ClientStart = glide.Pending ? now : glide.Start;
-                glide.ClientStartReal = realNow - (now - glide.ClientStart);
-                glide.SeenStart = glide.Start;
-            }
-            glide.Pending = false;
+            MapStart(glide);
 
             var delta = Vector2.Zero;
-            if (glide.Duration > TimeSpan.Zero && realNow < glide.ClientStartReal + glide.Duration)
+            if (Drawn(glide, xform, realNow) is { } drawn)
             {
-                var offset = VgTileMovementSystem.GlideOffset(glide, glide.ClientStartReal, realNow);
-
-                // The engine lerps the jump over a tick itself; draw from where it really is instead. For something
-                // this client doesn't move, a lerp that began after its newest slide arrived is the next move, whose
-                // slide is still on its way: keep drawing this slide from where the lerp started (or it would jump
-                // to the new tile and back when that slide arrives).
-                var real = xform.LocalPosition;
-                if (xform.ActivelyLerping && xform.NextPosition is { } next)
-                {
-                    real = uid == local || IsRidden(uid, local) || glide.ReceivedTick >= xform.LastLerp
-                        ? next
-                        : xform.PrevPosition;
-                }
-                var local2 = real + offset - xform.LocalPosition;
+                var local2 = drawn - xform.LocalPosition;
                 if (local2.LengthSquared() > 0.000001f)
                     delta = _transform.GetWorldRotation(xform.ParentUid).RotateVec(local2);
             }
@@ -134,9 +158,33 @@ public sealed partial class VgGlideSystem : EntitySystem
         _eyeGliding = localGliding;
     }
 
-    private bool IsRidden(EntityUid uid, EntityUid? local)
+    /// <summary>
+    ///     Where the slide has the thing this frame, in its parent's coordinates; null if the thing isn't on its slide
+    ///     (it was moved some other way since: teleported, thrown, picked up), and is drawn where it is.
+    /// </summary>
+    private Vector2? Drawn(VgGlideComponent glide, TransformComponent xform, TimeSpan realNow)
     {
-        return local != null && TryComp<Content.Shared.Buckle.Components.BuckleComponent>(local, out var buckle) && buckle.BuckledTo == uid;
+        if (glide.Duration <= TimeSpan.Zero || glide.Parent != xform.ParentUid)
+            return null;
+
+        // On the slide's end tile, or the engine already easing it off towards a move whose slide hasn't arrived yet.
+        if (!Close(xform.LocalPosition, glide.To) && !(xform.ActivelyLerping && Close(xform.PrevPosition, glide.To)))
+            return null;
+
+        // Not due yet: the slide before it is still finishing (it ends where this one starts).
+        if (realNow < glide.ClientStartReal && glide.PrevDuration > TimeSpan.Zero)
+        {
+            var before = (float) Math.Clamp((realNow - glide.PrevStartReal) / glide.PrevDuration, 0, 1);
+            return glide.PrevTo + glide.PrevOffset * (1 - before);
+        }
+
+        var progress = (float) Math.Clamp((realNow - glide.ClientStartReal) / glide.Duration, 0, 1);
+        return glide.To + glide.Offset * (1 - progress);
+    }
+
+    private static bool Close(Vector2 a, Vector2 b)
+    {
+        return (a - b).LengthSquared() < 0.0001f;
     }
 
     /// <summary>

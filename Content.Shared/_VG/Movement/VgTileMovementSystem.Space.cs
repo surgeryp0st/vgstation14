@@ -326,13 +326,7 @@ public sealed partial class VgTileMovementSystem
             _physics.WakeBody(uid, body: body);
         }
 
-        if (TryComp<VgGlideComponent>(uid, out var comp))
-        {
-            comp.Offset = drawn - target;
-            comp.Start = _timing.CurTime;
-            comp.Duration = glide;
-            Dirty(uid, comp);
-        }
+        SetGlide(uid, xform, drawn - target, glide);
     }
 
     /// <summary>
@@ -352,14 +346,8 @@ public sealed partial class VgTileMovementSystem
             _physics.WakeBody(uid, body: body);
         }
 
-        if (TryComp<VgGlideComponent>(uid, out var comp))
-        {
-            // The glide offset is in the parent's (now the grid's) coordinates.
-            comp.Offset = (-_transform.GetWorldRotation(grid)).RotateVec(drawn - _transform.GetWorldPosition(xform));
-            comp.Start = _timing.CurTime;
-            comp.Duration = glide;
-            Dirty(uid, comp);
-        }
+        // The glide offset is in the parent's (now the grid's) coordinates.
+        SetGlide(uid, xform, (-_transform.GetWorldRotation(grid)).RotateVec(drawn - _transform.GetWorldPosition(xform)), glide);
 
         // This grid's tiles are the frame now: a drift (and the last move) turned into its directions, so landing on a
         // grid at another angle keeps going the same way across the world.

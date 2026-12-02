@@ -1,3 +1,4 @@
+#nullable enable
 using System.Collections.Generic;
 using Content.Shared._VG.Armor;
 using Content.Shared._VG.Body;

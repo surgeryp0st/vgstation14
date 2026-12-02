@@ -43,8 +43,9 @@ namespace Content.Shared._VG.Movement;
 ///     left.
 /// </summary>
 /// <remarks>
-///     Called from a <c>// VG</c> hook in <c>SharedMoverController.HandleMobMovement</c>, so it is predicted like SS14
-///     movement. Without gravity, vg13's space movement (VgTileMovementSystem.Space.cs). Mobs off a grid move as SS14
+///     Called from a <c>// VG</c> hook in <c>SharedMoverController.HandleMobMovement</c>. Steps happen on the server only:
+///     nothing spatial is predicted, and the client only turns its mob at once and draws the server's slides. Without
+///     gravity, vg13's space movement (VgTileMovementSystem.Space.cs). Mobs off a grid move as SS14
 ///     mobs do.
 /// </remarks>
 public sealed partial class VgTileMovementSystem : EntitySystem
@@ -61,6 +62,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     [Dependency] private Robust.Shared.Player.ISharedPlayerManager _player = default!;
     [Dependency] private PullingSystem _pulling = default!;
     [Dependency] private SharedCuffableSystem _cuffable = default!;
+    [Dependency] private Content.Shared.Buckle.SharedBuckleSystem _buckle = default!;
     [Dependency] private SharedDoorSystem _door = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedMapSystem _map = default!;
@@ -90,7 +92,6 @@ public sealed partial class VgTileMovementSystem : EntitySystem
 
     private bool _enabled;
     private bool _tileThrows;
-    private bool _predict;
     private readonly HashSet<EntityUid> _candidates = new();
 
     public override void Initialize()
@@ -99,11 +100,9 @@ public sealed partial class VgTileMovementSystem : EntitySystem
 
         Subs.CVar(_cfg, VgCCVars.TileMovement, value => _enabled = value, true);
         Subs.CVar(_cfg, VgCCVars.TileThrows, value => _tileThrows = value, true);
-        if (_net.IsClient)
-            Subs.CVar(_cfg, VgCCVars.TileMovementPredict, value => _predict = value, true);
         SubscribeLocalEvent<MobMoverComponent, MapInitEvent>(OnMobMapInit);
         SubscribeLocalEvent<Content.Shared.Vehicle.Components.VehicleComponent, MapInitEvent>(OnVehicleMapInit);
-        SubscribeLocalEvent<PullStartedMessage>(OnPullStarted);
+        SubscribeLocalEvent<PullableComponent, PullStartedMessage>(OnPullStarted);
         SubscribeLocalEvent<VgTileMoverComponent, AttemptMobCollideEvent>(OnMobCollide);
         SubscribeLocalEvent<VgTileMoverComponent, AttemptMobTargetCollideEvent>(OnMobTargetCollide);
     }
@@ -135,11 +134,12 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             _physics.SetSleepingAllowed(ent, body, false);
     }
 
-    private void OnPullStarted(PullStartedMessage args)
+    private void OnPullStarted(Entity<PullableComponent> ent, ref PullStartedMessage args)
     {
-        // What a tile mover pulls steps after it, so it glides too.
-        if (HasComp<VgTileMoverComponent>(args.PullerUid))
-            EnsureComp<VgGlideComponent>(args.PulledUid);
+        // What a tile mover pulls steps after it, so it glides too. PullingSystem raises this at the puller and the
+        // pulled only, not as a broadcast. The server adds it; it's networked.
+        if (_net.IsServer && args.PulledUid == ent.Owner && HasComp<VgTileMoverComponent>(args.PullerUid))
+            EnsureComp<VgGlideComponent>(ent);
     }
 
     /// <summary>
@@ -163,9 +163,8 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (uid != physicsUid || !Handles(uid, xform) || !TryComp<VgTileMoverComponent>(uid, out var tile))
             return false;
 
-        // From here it's ours: input makes no SS14 velocity. Client frames between ticks don't step either, and
-        // without vg.tile_movement_predict the client leaves stepping to the server.
-        if (!_timing.InSimulation || _net.IsClient && !_predict)
+        // From here it's ours: input makes no SS14 velocity. Client frames between ticks don't step either.
+        if (!_timing.InSimulation)
             return true;
 
         // A step needs a direction key held, or a whole tick's input (NPC steering). What's left of a key let go of
@@ -177,13 +176,6 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (input.LengthSquared() < 0.0001f || !held && mover?.LastInputSubTick != ushort.MaxValue)
             return true;
 
-        if (_timing.CurTime < tile.NextMove)
-            return true;
-
-        var running = sprint.LengthSquared() > walk.LengthSquared();
-        if (Delay(uid, running) is not { } delay)
-            return true;
-
         // SS14 input is relative to the view; turn it into the directions of the tiles being stepped on (the grid's,
         // or in open space those carried on from the last grid).
         var world = mover != null ? EntityManager.System<SharedMoverController>().GetParentGridAngle(mover).RotateVec(input) : input;
@@ -191,6 +183,31 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             ? _transform.GetWorldRotation(onGrid)
             : SpaceFrame(uid).Rotation;
         var dir = (-frameRotation).RotateVec(world).GetDir();
+
+        // The client moves nothing: the server steps, and the client draws it gliding. The one thing it does at once
+        // is turn the mob the way it was told to go, as the step will (the last of a diagonal's two).
+        if (_net.IsClient)
+        {
+            if (!HasComp<VgOfficeChairComponent>(uid) && !_buckle.IsBuckled(uid))
+            {
+                var facing = dir switch
+                {
+                    Direction.NorthEast or Direction.SouthEast => Direction.East,
+                    Direction.NorthWest or Direction.SouthWest => Direction.West,
+                    _ => dir,
+                };
+                _transform.SetLocalRotation(uid, facing.ToVec().ToWorldAngle(), xform);
+            }
+
+            return true;
+        }
+
+        if (_timing.CurTime < tile.NextMove)
+            return true;
+
+        var running = sprint.LengthSquared() > walk.LengthSquared();
+        if (Delay(uid, running) is not { } delay)
+            return true;
         if (HasComp<VgOfficeChairComponent>(uid))
         {
             OfficeChairMove(uid, tile, xform, dir, weightless);
@@ -236,10 +253,15 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         return Quantize(TimeSpan.FromSeconds(1 / speed));
     }
 
-    private static TimeSpan Quantize(TimeSpan time)
+    /// <summary>
+    ///     Rounds up to whole server ticks (vg13's world ticks, 30 a second, are SS14's): a step lasts exactly as many
+    ///     ticks as its glide, so back-to-back slides join up with no gap.
+    /// </summary>
+    private TimeSpan Quantize(TimeSpan time)
     {
-        var ticks = Math.Max(1, Math.Ceiling(time.TotalSeconds / TickLag.TotalSeconds - 0.0001));
-        return TickLag * ticks;
+        var period = _timing.TickPeriod;
+        var ticks = Math.Max(1, Math.Ceiling(time.TotalSeconds / period.TotalSeconds - 0.0001));
+        return period * ticks;
     }
 
     /// <summary>
@@ -248,6 +270,10 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     /// </summary>
     public bool Step(EntityUid uid, Direction dir, TimeSpan glide)
     {
+        // Steps (and what they bump, push, swap or pull) happen on the server only.
+        if (!MovesHere(uid))
+            return false;
+
         bool moved;
         if (dir is not (Direction.NorthEast or Direction.NorthWest or Direction.SouthEast or Direction.SouthWest))
         {
@@ -331,30 +357,32 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (TryComp<PhysicsComponent>(uid, out var body))
             _physics.WakeBody(uid, body: body);
 
-        if (TryComp<VgGlideComponent>(uid, out var comp))
-        {
-            comp.Offset = drawn - target;
-            comp.Start = _timing.CurTime;
-            comp.Duration = glide;
-            Dirty(uid, comp);
-        }
+        SetGlide(uid, xform, drawn - target, glide);
     }
 
     /// <summary>
-    ///     Whether this side moves it. The client only predicts moving what it controls: its own mob, and what that mob
-    ///     rides. Others (what you pull, push or swap with) move when the server says, gliding in from then; moving
-    ///     them here too would be undone and redone every tick until the server caught up, and jitter.
+    ///     Starts a slide to where the thing now is, from <paramref name="offset"/> away (in its parent's coordinates).
+    /// </summary>
+    private void SetGlide(EntityUid uid, TransformComponent xform, Vector2 offset, TimeSpan glide)
+    {
+        if (!TryComp<VgGlideComponent>(uid, out var comp))
+            return;
+
+        comp.To = xform.LocalPosition;
+        comp.Parent = xform.ParentUid;
+        comp.Offset = offset;
+        comp.Start = _timing.CurTime;
+        comp.Duration = glide;
+        Dirty(uid, comp);
+    }
+
+    /// <summary>
+    ///     Whether this side moves things: only the server. Nothing spatial is predicted (docs/_VG/port-decisions.md): the
+    ///     client draws what the server did, gliding, with everyone on one timeline.
     /// </summary>
     private bool MovesHere(EntityUid uid)
     {
-        if (!_net.IsClient)
-            return true;
-
-        if (_player.LocalEntity is not { } local)
-            return false;
-
-        return uid == local ||
-               TryComp<Content.Shared.Buckle.Components.BuckleComponent>(local, out var buckle) && buckle.BuckledTo == uid;
+        return !_net.IsClient;
     }
 
     /// <summary>
@@ -753,6 +781,29 @@ public sealed partial class VgTileMovementSystem : EntitySystem
 
         Step(pulled, new Vector2(toLeft.X, toLeft.Y).GetDir(), glide);
     }
+    /// <summary>
+    ///     vg13 forceMove() onto another thing's tile (a neck grab hauling its victim in): no density checks, gliding
+    ///     there if it's on the same grid. Server only.
+    /// </summary>
+    public void ForceMoveOnto(EntityUid uid, EntityUid onto)
+    {
+        if (!MovesHere(uid))
+            return;
+
+        var xform = Transform(uid);
+        var ontoXform = Transform(onto);
+        if (xform.GridUid is { } gridUid && xform.ParentUid == gridUid && ontoXform.ParentUid == gridUid &&
+            TryComp<MapGridComponent>(gridUid, out var grid))
+        {
+            var target = _map.LocalToTile(gridUid, grid, ontoXform.Coordinates);
+            if (_map.LocalToTile(gridUid, grid, xform.Coordinates) != target)
+                MoveTo(uid, (gridUid, grid), target, PushSwapGlide);
+            return;
+        }
+
+        _transform.SetCoordinates(uid, xform, ontoXform.Coordinates);
+    }
+
     /// <summary>
     ///     vg13 Move_Pulled(), from clicking a tile: what you pull steps one tile towards it, if it's next to you and
     ///     you're free to move. A dense thing won't be pulled onto your own tile.

@@ -289,10 +289,11 @@ public sealed partial class VgGrabSystem : EntitySystem
     /// </summary>
     private void PullOntoTile(EntityUid user, EntityUid victim)
     {
-        if (_buckle.IsBuckled(victim))
+        // vg13 forceMove(assailant.loc), which BYOND still draws gliding. Moving things is the server's.
+        if (_net.IsClient || _buckle.IsBuckled(victim))
             return;
 
-        _transform.SetCoordinates(victim, Transform(user).Coordinates);
+        EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().ForceMoveOnto(victim, user);
     }
 
     /// <summary>
