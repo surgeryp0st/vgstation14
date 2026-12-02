@@ -62,7 +62,6 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     [Dependency] private Robust.Shared.Player.ISharedPlayerManager _player = default!;
     [Dependency] private PullingSystem _pulling = default!;
     [Dependency] private SharedCuffableSystem _cuffable = default!;
-    [Dependency] private Content.Shared.Buckle.SharedBuckleSystem _buckle = default!;
     [Dependency] private SharedDoorSystem _door = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedMapSystem _map = default!;
@@ -163,8 +162,9 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (uid != physicsUid || !Handles(uid, xform) || !TryComp<VgTileMoverComponent>(uid, out var tile))
             return false;
 
-        // From here it's ours: input makes no SS14 velocity. Client frames between ticks don't step either.
-        if (!_timing.InSimulation)
+        // From here it's ours: input makes no SS14 velocity. Client frames between ticks don't step either, and the
+        // client does nothing at all: the server steps (and turns the mob), and the client draws it gliding.
+        if (!_timing.InSimulation || _net.IsClient)
             return true;
 
         // A step needs a direction key held, or a whole tick's input (NPC steering). What's left of a key let go of
@@ -183,24 +183,6 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             ? _transform.GetWorldRotation(onGrid)
             : SpaceFrame(uid).Rotation;
         var dir = (-frameRotation).RotateVec(world).GetDir();
-
-        // The client moves nothing: the server steps, and the client draws it gliding. The one thing it does at once
-        // is turn the mob the way it was told to go, as the step will (the last of a diagonal's two).
-        if (_net.IsClient)
-        {
-            if (!HasComp<VgOfficeChairComponent>(uid) && !_buckle.IsBuckled(uid))
-            {
-                var facing = dir switch
-                {
-                    Direction.NorthEast or Direction.SouthEast => Direction.East,
-                    Direction.NorthWest or Direction.SouthWest => Direction.West,
-                    _ => dir,
-                };
-                _transform.SetLocalRotation(uid, facing.ToVec().ToWorldAngle(), xform);
-            }
-
-            return true;
-        }
 
         if (_timing.CurTime < tile.NextMove)
             return true;

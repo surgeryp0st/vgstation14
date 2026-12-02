@@ -12,7 +12,7 @@ namespace Content.IntegrationTests.Tests._VG;
 
 /// <summary>
 ///     Walking with tile movement through real client input. Nothing spatial is predicted (docs/_VG/port-decisions.md):
-///     the client never moves its mob before the server does, so it never snaps back; it only turns it at once.
+///     the client never moves (or turns) its mob before the server does, so it never snaps back.
 /// </summary>
 [TestFixture]
 [TestOf(typeof(VgTileMovementSystem))]
@@ -39,7 +39,7 @@ public sealed class VgTileMovementPredictionTest : MovementTest
         }
         TestContext.Out.WriteLine(string.Join("; ", turns));
         Assert.That(CEntMan.GetComponent<TransformComponent>(CPlayer).LocalRotation.GetCardinalDir(), Is.EqualTo(Direction.North),
-            "the client turns its mob: " + string.Join("; ", turns));
+            "the mob turns: " + string.Join("; ", turns));
         await SetMovementKey(DirectionFlag.North, BoundKeyState.Up);
         await RunTicks(10);
 
