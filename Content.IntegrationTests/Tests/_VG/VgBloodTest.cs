@@ -86,6 +86,38 @@ public sealed class VgBloodTest
     }
 
     [Test]
+    public async Task OnlySpeciesWithAHeartMissIt()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var mushroom = entMan.SpawnEntity("MobMushroom", map.GridCoords);
+            var human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            entMan.RemoveComponent<VgBreathingComponent>(mushroom);
+            entMan.RemoveComponent<VgBreathingComponent>(human);
+            var body = entMan.GetComponent<VgBodyComponent>(mushroom);
+            Assert.That(body.HasBlood);
+            Assert.That(body.Organs.ContainsKey(VgOrgans.Heart), Is.False);
+            entMan.GetComponent<VgBodyComponent>(human).Organs.Remove(VgOrgans.Heart);
+
+            LifeTick(entMan, mushroom);
+            LifeTick(entMan, human);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(Oxygen(entMan, mushroom), Is.Zero, "never had a heart");
+                Assert.That(Oxygen(entMan, human), Is.EqualTo(8).Within(0.01), "lost theirs");
+            });
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
     public async Task UpstreamBloodstreamLeavesVgBodiesAlone()
     {
         await using var pair = await PoolManager.GetServerClient();

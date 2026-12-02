@@ -51,6 +51,7 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
      * (though in their case it was for an F1 game so used context steering across the width of the road).
      */
 
+    [Dependency] private Content.Shared._VG.Movement.VgTileMovementSystem _vgTileMovement = default!; // VG
     [Dependency] private IAdminManager _admin = default!;
     [Dependency] private IConfigurationManager _configManager = default!;
     [Dependency] private IGameTiming _timing = default!;

@@ -193,7 +193,8 @@ public abstract partial class SharedMoverController : VirtualController
         // If we can't move then just use tile-friction / no movement handling.
         if (!mover.CanMove
             || !PhysicsQuery.TryComp(uid, out var physicsComponent)
-            || PullableQuery.TryGetComponent(uid, out var pullable) && pullable.BeingPulled)
+            || PullableQuery.TryGetComponent(uid, out var pullable) && pullable.BeingPulled
+                && !_vgTileMovement.Handles(uid)) // VG: a vg13 mob that can move walks out of a pull
         {
             UsedMobMovement[uid] = false;
             return;

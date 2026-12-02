@@ -58,8 +58,9 @@ public sealed partial class VgBodySystem
         if (blood > 0 && blood < VgBloodVolumeMax)
             _bloodstream.TryModifyBloodLevel((ent, bloodstream), FixedPoint2.New(0.1f * scale));
 
-        // A damaged heart doesn't pump the blood properly, so it may as well not be there.
-        if (ent.Comp.Organs.Count > 0)
+        // A damaged heart doesn't pump the blood properly, so it may as well not be there. Only for species with a
+        // heart (vg13 has_organ["heart"]): mushroom people have blood but no heart.
+        if (SpeciesHasOrgan(ent, VgOrgans.Heart))
         {
             if (!ent.Comp.Organs.TryGetValue(VgOrgans.Heart, out var heart))
                 blood = 0;

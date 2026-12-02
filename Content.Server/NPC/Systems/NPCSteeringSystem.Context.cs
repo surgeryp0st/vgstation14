@@ -136,7 +136,7 @@ public sealed partial class NPCSteeringSystem
         // We've arrived, nothing else matters.
         if (xform.Coordinates.TryDistance(EntityManager, destinationCoordinates, out var targetDistance) &&
             inLos &&
-            targetDistance <= steering.Range)
+            (targetDistance <= steering.Range || _vgTileMovement.OnSameTile(uid, destinationCoordinates))) // VG: tile movers can't stop between tiles
         {
             steering.Status = SteeringStatus.InRange;
             ResetStuck(steering, ourCoordinates);
@@ -187,7 +187,8 @@ public sealed partial class NPCSteeringSystem
         {
             // What's our tolerance for arrival.
             // If it's a pathfinding node it might be different to the destination.
-            arrived = direction.Length() <= steering.Range;
+            arrived = direction.Length() <= steering.Range ||
+                      _vgTileMovement.OnSameTile(uid, targetCoordinates); // VG: tile movers can't stop between tiles
         }
         // If next node is a free tile then get within its bounds.
         // This is to avoid popping it too early
