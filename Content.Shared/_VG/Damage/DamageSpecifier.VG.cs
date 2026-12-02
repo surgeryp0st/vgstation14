@@ -39,6 +39,12 @@ public sealed partial class DamageSpecifier : ISerializationHooks
     public float VgArmorPenetration;
 
     /// <summary>
+    ///     vg13 run_armor_check()'s modifier: the armor percentage is multiplied by this (stomps 0.5; bites ignore it).
+    /// </summary>
+    [DataField("vgArmorModifier")]
+    public float VgArmorModifier = 1;
+
+    /// <summary>
     ///     Whether vg13 armor_absorb also applies (vg13 only runs it for projectiles and unarmed attacks).
     /// </summary>
     [DataField("vgArmorAbsorb")]
@@ -55,6 +61,7 @@ public sealed partial class DamageSpecifier : ISerializationHooks
         VgArmor ??= other.VgArmor;
         VgArmorPenetration = MathF.Max(VgArmorPenetration, other.VgArmorPenetration);
         VgArmorAbsorb |= other.VgArmorAbsorb;
+        VgArmorModifier = MathF.Min(VgArmorModifier, other.VgArmorModifier);
     }
 
     /// <summary>

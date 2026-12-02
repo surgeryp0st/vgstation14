@@ -1,4 +1,9 @@
 using Content.Shared._VG.Combat;
+using Content.Shared.Damage;
+using Content.Shared.IdentityManagement;
+using Content.Shared.Mobs.Components;
+using Content.Shared.Weapons.Melee;
+using Robust.Shared.Audio;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 
@@ -18,6 +23,13 @@ public abstract partial class SharedGunSystem
     /// </summary>
     public static readonly TimeSpan VgDelayUser = TimeSpan.FromSeconds(0.4);
 
+    /// <summary>
+    ///     vg13 gun force and hitsound: a gun used as a club (pistol whipping) does 5 brute.
+    /// </summary>
+    private const float VgGunForce = 5;
+
+    private static readonly SoundSpecifier VgGunHitSound = new SoundPathSpecifier("/Audio/_VG/weapons/smash.ogg");
+
     private void VgInitialize()
     {
         SubscribeLocalEvent<GunComponent, GunRefreshModifiersEvent>(VgOnRefreshModifiers);
@@ -30,6 +42,17 @@ public abstract partial class SharedGunSystem
         var vg = EnsureComp<VgGunComponent>(gun);
         vg.Automatic = (gun.Comp.AvailableModes & (SelectiveFire.Burst | SelectiveFire.FullAuto)) != 0;
         Dirty(gun.Owner, vg);
+
+        // Pistol whipping: guns without a melee attack of their own get vg13's.
+        if (!HasComp<MeleeWeaponComponent>(gun))
+        {
+            var melee = new MeleeWeaponComponent
+            {
+                Damage = new DamageSpecifier { DamageDict = { ["Blunt"] = VgGunForce } },
+                HitSound = VgGunHitSound,
+            };
+            AddComp(gun, melee);
+        }
 
         gun.Comp.AvailableModes = SelectiveFire.SemiAuto;
         gun.Comp.SelectedMode = SelectiveFire.SemiAuto;
@@ -79,5 +102,14 @@ public abstract partial class SharedGunSystem
     private void VgOnGunShot(Entity<GunComponent> gun, ref GunShotEvent args)
     {
         _vgCombat.DelayNextAttack(args.User, VgDelayUser);
+
+        // vg13 attack(): "X fires the gun point blank at Y!"
+        if (gun.Comp.Target is { } target && target != args.User && HasComp<MobStateComponent>(target) &&
+            _vgCombat.UsesIntents(args.User) && _vgCombat.PointBlank(args.User, target))
+        {
+            var message = Loc.GetString("vg-gun-point-blank", ("user", Identity.Entity(args.User, EntityManager)),
+                ("gun", gun.Owner), ("target", Identity.Entity(target, EntityManager)));
+            EntityManager.System<Content.Shared._VG.Popups.VgPopupSystem>().Visible(target, message, message, args.User);
+        }
     }
 }

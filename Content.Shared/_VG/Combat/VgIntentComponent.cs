@@ -18,6 +18,17 @@ public enum VgIntent : byte
 }
 
 /// <summary>
+///     vg13 attack_type: what an empty-handed harm-intent click does instead of a punch.
+/// </summary>
+[Serializable, NetSerializable]
+public enum VgAttackType : byte
+{
+    Normal,
+    Kick,
+    Bite,
+}
+
+/// <summary>
 ///     vg13 controls: the intent (a_intent) deciding what an empty-handed click on a mob does, and the zone selector
 ///     (zone_sel) deciding where attacks land. Replaces SS14's combat mode for this mob.
 /// </summary>
@@ -27,6 +38,12 @@ public sealed partial class VgIntentComponent : Component
 {
     [DataField, AutoNetworkedField]
     public VgIntent Intent = VgIntent.Help;
+
+    /// <summary>
+    ///     vg13 attack_type: kick or bite toggled on.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public VgAttackType AttackType = VgAttackType.Normal;
 
     /// <summary>
     ///     A limb id from <see cref="VgLimbs"/>, or eyes/mouth.
@@ -91,6 +108,15 @@ public enum VgAimSetting : byte
 public sealed class VgToggleAimSettingEvent(VgAimSetting setting) : EntityEventArgs
 {
     public readonly VgAimSetting Setting = setting;
+}
+
+/// <summary>
+///     Sent by the HUD kick and bite button: toggles that attack type. Predicted.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class VgToggleAttackTypeEvent(VgAttackType type) : EntityEventArgs
+{
+    public readonly VgAttackType Type = type;
 }
 
 /// <summary>

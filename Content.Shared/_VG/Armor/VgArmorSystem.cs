@@ -42,6 +42,12 @@ public sealed partial class VgArmorSystem : EntitySystem
     /// </summary>
     private const float ProjectileMissModifier = -30;
 
+    /// <summary>
+    ///     vg13 point_blank: a shot at an adjacent mob is more accurate and does 30% more damage.
+    /// </summary>
+    private const float PointBlankMissModifier = -50;
+    private const float PointBlankDamage = 1.3f;
+
     private const int SaltProjectile = 30;
 
     public override void Initialize()
@@ -104,7 +110,7 @@ public sealed partial class VgArmorSystem : EntitySystem
             ? GetArmor(ent, limb.BodyPart, type)
             : GetAverageArmor(ent, type);
 
-        armor = MathF.Max(0, armor - args.Damage.VgArmorPenetration);
+        armor = MathF.Max(0, armor - args.Damage.VgArmorPenetration) * args.Damage.VgArmorModifier;
         if (armor <= 0 && (absorb <= 0 || !args.Damage.VgArmorAbsorb))
             return;
 
@@ -164,7 +170,9 @@ public sealed partial class VgArmorSystem : EntitySystem
 
         var zone = shooter != null ? _combat.GetZone(shooter.Value) : VgLimbs.Chest;
         var random = VgPredictedRandom.Create(_timing.CurTick, GetNetEntity(shot).Id, GetNetEntity(target).Id, SaltProjectile);
-        var hit = _combat.ZoneWithMissChance(zone, target, random, ProjectileMissModifier);
+        var pointBlank = shooter != null && _combat.PointBlank(shooter.Value, target);
+        var hit = _combat.ZoneWithMissChance(zone, target, random,
+            ProjectileMissModifier + (pointBlank ? PointBlankMissModifier : 0));
 
         if (hit != null && body.Limbs.TryGetValue(hit, out var limb) && !limb.IsExisting)
             hit = null;
@@ -187,6 +195,9 @@ public sealed partial class VgArmorSystem : EntitySystem
 
         if (vgShot != null)
             projectiles.ApplyEffects(target, vgShot);
+
+        if (pointBlank)
+            damage *= PointBlankDamage;
 
         return damage.WithVgAttack(type, hit, absorb: true);
     }

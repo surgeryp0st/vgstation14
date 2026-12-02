@@ -65,5 +65,14 @@ vg-fuel-tank-stupid = <span class='warning'>That was stupid of you.</span>
 
 ui-options-function-vg-kick = Kick (vg13, not ported yet)
 ui-options-function-vg-bite = Bite (vg13, not ported yet)
-vg-attack-kick-not-ported = Kicking isn't ported yet.
-vg-attack-bite-not-ported = Biting isn't ported yet.
+
+## vg13 kicks and bites (human_attackhand.dm)
+vg-kick-verb-kicks = kicks
+vg-kick-verb-stomps = stomps on
+vg-kick-hit = {CAPITALIZE(THE($user))} {$verb} {THE($target)}!
+vg-kick-miss = {CAPITALIZE(THE($user))} attempts to kick {THE($target)}!
+vg-kick-weaken = {CAPITALIZE(THE($user))} weakens {THE($target)}!
+vg-kick-trip = {CAPITALIZE(THE($user))} trips while attempting to kick {THE($target)}!
+vg-kick-trip-self = While attempting to kick {THE($target)}, you trip and fall!
+vg-bite-hit = {CAPITALIZE(THE($user))} has bitten {THE($target)}!
+vg-kick-bite-button = Bite (left) or kick (right) instead of punching on harm intent

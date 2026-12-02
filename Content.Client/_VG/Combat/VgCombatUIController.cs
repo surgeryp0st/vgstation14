@@ -24,9 +24,11 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
     private static readonly ResPath ScreenRsi = new("/Textures/_VG/mob/screen1_Midnight.rsi");
     private static readonly ResPath ZoneRsi = new("/Textures/_VG/mob/zone_sel.rsi");
     private static readonly ResPath GunRsi = new("/Textures/_VG/mob/screen_gun.rsi");
+    private static readonly ResPath KickBiteRsi = new("/Textures/_VG/mob/screen_kickbite.rsi");
 
     private VgCombatSelector? _selector;
     private VgGunModeButtons? _gunButtons;
+    private VgKickBiteButton? _kickBite;
 
     public void OnStateEntered(GameplayState state)
     {
@@ -67,7 +69,12 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
         _gunButtons = new VgGunModeButtons(state => sprite.Frame0(new SpriteSpecifier.Rsi(GunRsi, state)));
         _gunButtons.OnPressed += setting => EntityManager.RaisePredictiveEvent(new VgToggleAimSettingEvent(setting));
 
+        // vg13's kick and bite toggles.
+        _kickBite = new VgKickBiteButton(state => sprite.Frame0(new SpriteSpecifier.Rsi(KickBiteRsi, state)));
+        _kickBite.OnPressed += type => EntityManager.RaisePredictiveEvent(new VgToggleAttackTypeEvent(type));
+
         var bar = hotbar.FindControl<BoxContainer>("Hotbar");
+        bar.AddChild(_kickBite);
         bar.AddChild(_selector);
         bar.AddChild(_gunButtons);
     }
@@ -78,6 +85,8 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
         _selector = null;
         _gunButtons?.Orphan();
         _gunButtons = null;
+        _kickBite?.Orphan();
+        _kickBite = null;
     }
 
     public override void FrameUpdate(FrameEventArgs args)
@@ -95,6 +104,11 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
         {
             _selector.Visible = true;
             _selector.Update(comp.Intent, comp.Zone);
+            if (_kickBite != null)
+            {
+                _kickBite.Visible = true;
+                _kickBite.Update(comp.AttackType);
+            }
             if (_gunButtons != null)
             {
                 _gunButtons.Visible = true;
@@ -104,6 +118,8 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
         else
         {
             _selector.Visible = false;
+            if (_kickBite != null)
+                _kickBite.Visible = false;
             if (_gunButtons != null)
                 _gunButtons.Visible = false;
         }

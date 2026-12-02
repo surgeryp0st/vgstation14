@@ -202,7 +202,7 @@ public sealed partial class VgHumanExamineSystem : EntitySystem
         }
 
         // vg13's security HUD block. SS14 keeps the criminal status on the person (for the HUD icon), so it's read
-        // from there; SS14 has no medical records for the medical HUD's lines.
+        // from there.
         if (WearsSecurityHud(args.Examiner))
         {
             using (args.PushGroup(nameof(VgHumanExamineSystem) + "Records", -20))
@@ -216,6 +216,12 @@ public sealed partial class VgHumanExamineSystem : EntitySystem
                 args.PushMarkup(VgChatFormat.Wrap("vg-examine-security-data"));
                 args.PushMarkup(VgChatFormat.Wrap("vg-examine-criminal-status", ("status", Robust.Shared.Utility.FormattedMessage.EscapeText(statusName))));
             }
+        }
+
+        // vg13's medical HUD block.
+        using (args.PushGroup(nameof(VgHumanExamineSystem) + "Medical", -21))
+        {
+            EntityManager.System<Content.Shared._VG.Medical.VgMedicalRecordSystem>().Examine(ent, ref args);
         }
     }
 

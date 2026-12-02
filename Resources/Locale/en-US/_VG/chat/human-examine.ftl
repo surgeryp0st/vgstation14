@@ -72,3 +72,9 @@ vg-examine-glasses-stained = <span class='warning'>{CAPITALIZE(SUBJECT($target))
 vg-examine-ears-stained = <span class='warning'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} {$icon}a {$stain} {$item} on {POSS-ADJ($target)} ears! {$examine}</span>
 vg-examine-stain = <span style='color: {$color}'>blood-stained</span>
 vg-examine-bloody-hands = <span class='warning'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} <span style='color: {$color}'>blood-stained</span> hands!</span>
+
+## vg13 medical HUD (VgMedicalRecordSystem)
+vg-examine-medical-data = <span class='deptradio'><b><u>Medical Data</u></b></span>
+vg-examine-medical-status = <span class='deptradio'>Physical status:</span> [{$physical}] <span class='deptradio'>Mental status:</span> [{$mental}]
+vg-medical-record-verb-physical = Physical status
+vg-medical-record-verb-mental = Mental status

@@ -216,7 +216,7 @@ public sealed partial class GunSystem : SharedGunSystem
         var coordinates = TransformSystem.ToCoordinates(entity, mousePos);
 
         // VG: clicking something in reach interacts with it instead, unless it's point blank on harm intent.
-        if (vgIntents && !_vgCombat.ShouldFireGun(entity, coordinates, GetEntity(target)))
+        if (vgIntents && !_vgCombat.ShouldFireGun(entity, gun, coordinates, GetEntity(target)))
         {
             if (gun.Comp.ShotCounter != 0)
                 RaisePredictiveEvent(new RequestStopShootEvent { Gun = GetNetEntity(gun) });

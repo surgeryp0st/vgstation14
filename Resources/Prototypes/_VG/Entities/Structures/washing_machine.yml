@@ -1,0 +1,31 @@
+# vg13's washing machine (code/game/machinery/washing_machine.dm).
+- type: entity
+  id: VgWashingMachine
+  parent: [ BaseMachinePowered, BaseMachineDestructible ]
+  name: washing machine
+  description: Washes clothes. Small animals too, once.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/machines/washing_machine.rsi
+    layers:
+    - state: wm_10
+      map: [ "enum.VgWashingMachineVisuals.State" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgWashingMachineVisuals.State:
+        enum.VgWashingMachineVisuals.State:
+          EmptyOpen: { state: wm_10 }
+          EmptyClosed: { state: wm_20 }
+          FullOpen: { state: wm_30 }
+          FullClosed: { state: wm_40 }
+          Running: { state: wm_50 }
+          BloodOpen: { state: wm_60 }
+          BloodClosed: { state: wm_70 }
+          BloodRunning: { state: wm_80 }
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: VgWashingMachine
+  - type: ContainerContainer
+    containers:
+      vg_washing_machine: !type:Container

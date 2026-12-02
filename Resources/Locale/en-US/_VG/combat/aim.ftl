@@ -40,3 +40,5 @@ vg-aim-button-allow-move = Allow Walking
 vg-aim-button-disallow-move = Disallow Walking
 vg-aim-button-allow-run = Allow Running
 vg-aim-button-disallow-run = Disallow Running
+
+vg-gun-point-blank = {CAPITALIZE(THE($user))} fires {THE($gun)} point blank at {THE($target)}!

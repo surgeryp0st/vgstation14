@@ -9,6 +9,7 @@ using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Buckle;
 using Content.Shared.CombatMode;
+using Content.Shared.CombatMode.Pacification;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Hands.EntitySystems;
@@ -22,6 +23,7 @@ using Content.Shared.Popups;
 using Content.Shared.Standing;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Ranged.Components;
+using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Input.Binding;
@@ -97,6 +99,7 @@ public sealed partial class VgCombatSystem : EntitySystem
         SubscribeLocalEvent<VgIntentComponent, MapInitEvent>(OnMapInit, after: new[] { typeof(SharedCombatModeSystem) });
         SubscribeAllEvent<VgSetIntentEvent>(OnSetIntentEvent);
         SubscribeAllEvent<VgSetZoneEvent>(OnSetZoneEvent);
+        SubscribeAllEvent<VgToggleAttackTypeEvent>((ev, args) => ToggleAttackType(args.SenderSession.AttachedEntity, ev.Type));
 
         var binds = CommandBinds.Builder;
         foreach (var (function, intent) in VgKeyFunctions.Intents)
@@ -110,9 +113,9 @@ public sealed partial class VgCombatSystem : EntitySystem
         }
 
         binds.Bind(VgKeyFunctions.VgIntentCycle, InputCmdHandler.FromDelegate(CycleIntent, handle: false, outsidePrediction: false));
-        // Reserved for vg13's kick and bite; the attacks aren't ported yet.
-        binds.Bind(VgKeyFunctions.VgKick, InputCmdHandler.FromDelegate(s => NotPorted(s, "vg-attack-kick-not-ported"), handle: false, outsidePrediction: false));
-        binds.Bind(VgKeyFunctions.VgBite, InputCmdHandler.FromDelegate(s => NotPorted(s, "vg-attack-bite-not-ported"), handle: false, outsidePrediction: false));
+        // vg13 a-kick / a-bite: toggle the special attack.
+        binds.Bind(VgKeyFunctions.VgKick, InputCmdHandler.FromDelegate(s => ToggleAttackType(s?.AttachedEntity, VgAttackType.Kick), handle: false, outsidePrediction: false));
+        binds.Bind(VgKeyFunctions.VgBite, InputCmdHandler.FromDelegate(s => ToggleAttackType(s?.AttachedEntity, VgAttackType.Bite), handle: false, outsidePrediction: false));
         binds.Register<VgCombatSystem>();
     }
 
@@ -141,12 +144,6 @@ public sealed partial class VgCombatSystem : EntitySystem
     private void OnSetZoneEvent(VgSetZoneEvent ev, EntitySessionEventArgs args)
     {
         SetZone(args.SenderSession.AttachedEntity, ev.Zone);
-    }
-
-    private void NotPorted(ICommonSession? session, string key)
-    {
-        if (session?.AttachedEntity is { } uid && UsesIntents(uid))
-            _vgPopup.Self(uid, Loc.GetString(key), uid);
     }
 
     private void CycleIntent(ICommonSession? session)
@@ -196,15 +193,48 @@ public sealed partial class VgCombatSystem : EntitySystem
 
     /// <summary>
     ///     vg13 gun afterattack()/attack(): a gun fires at anything out of reach whatever the intent. Clicking something in
-    ///     reach is an interaction instead (or a pistol whip), except an adjacent mob on harm intent, which gets shot
-    ///     point blank.
+    ///     reach is an interaction instead, or a pistol whip, unless the gun has a shot and the mob is shot point blank
+    ///     (<see cref="ShootsPointBlank"/>).
     /// </summary>
-    public bool ShouldFireGun(EntityUid user, EntityCoordinates coordinates, EntityUid? target)
+    public bool ShouldFireGun(EntityUid user, EntityUid gun, EntityCoordinates coordinates, EntityUid? target)
     {
         if (target is { } clicked && clicked != user && _interaction.InRangeUnobstructed(user, clicked))
-            return GetIntent(user) == VgIntent.Harm && HasComp<MobStateComponent>(clicked);
+            return ShootsPointBlank(user, gun, clicked);
 
         return target != user && !_interaction.InRangeUnobstructed(user, coordinates);
+    }
+
+    /// <summary>
+    ///     vg13 gun attack(): a loaded gun clicked on an adjacent mob shoots it point blank on harm intent (unless the user
+    ///     is pacified), or if it's one of the gun's gun-mode targets. Otherwise the gun is a club.
+    /// </summary>
+    public bool ShootsPointBlank(EntityUid user, EntityUid gun, EntityUid target)
+    {
+        if (!HasComp<GunComponent>(gun) || !HasComp<MobStateComponent>(target) || !CanDischarge(gun))
+            return false;
+
+        if (TryComp<VgGunComponent>(gun, out var vgGun) && vgGun.Targets.Contains(target))
+            return true;
+
+        return GetIntent(user) == VgIntent.Harm && !HasComp<PacifiedComponent>(user);
+    }
+
+    /// <summary>
+    ///     vg13 point_blank: the shooter is right next to who they shot.
+    /// </summary>
+    public bool PointBlank(EntityUid shooter, EntityUid target)
+    {
+        return shooter != target && _interaction.InRangeUnobstructed(shooter, target);
+    }
+
+    /// <summary>
+    ///     vg13 can_discharge(): the gun has something to fire.
+    /// </summary>
+    public bool CanDischarge(EntityUid gun)
+    {
+        var ev = new GetAmmoCountEvent();
+        RaiseLocalEvent(gun, ref ev);
+        return ev.Count > 0;
     }
 
     /// <summary>
@@ -248,6 +278,10 @@ public sealed partial class VgCombatSystem : EntitySystem
         if (!TryComp<VgIntentComponent>(user, out var comp) || target == user || !HasComp<MobStateComponent>(target))
             return false;
 
+        // vg13 handleSpecialAttack(): a toggled kick or bite on harm intent.
+        if (TrySpecialAttack(user, target, comp))
+            return true;
+
         switch (comp.Intent)
         {
             case VgIntent.Disarm:
@@ -286,8 +320,9 @@ public sealed partial class VgCombatSystem : EntitySystem
         if (!isMob && (comp.Intent != VgIntent.Harm || !HasComp<DamageableComponent>(target)))
             return;
 
-        // On harm intent a gun shoots an adjacent mob point blank instead of clubbing it.
-        if (isMob && comp.Intent == VgIntent.Harm && HasComp<GunComponent>(used))
+        // A loaded gun on harm intent shoots an adjacent mob point blank instead of clubbing it (vg13 pistol whipping
+        // is everything else).
+        if (isMob && ShootsPointBlank(user, used, target))
             return;
 
         if (!_melee.TryGetWeapon(user, out var weaponUid, out var weapon) || weaponUid != used)
