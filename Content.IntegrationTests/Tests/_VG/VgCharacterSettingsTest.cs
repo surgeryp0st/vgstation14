@@ -184,4 +184,34 @@ public sealed class VgCharacterSettingsTest : GameTest
         // The asthma and seizures run on Life() ticks without trouble.
         await Pair.RunSeconds(6);
     }
+
+    [Test]
+    public async Task TheBagFollowsTheChosenStyle()
+    {
+        var server = Pair.Server;
+        var map = await Pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var entities = server.EntMan;
+            var inventory = entities.System<InventorySystem>();
+            var spawn = entities.System<VgSpawnPreferencesSystem>();
+            var mob = entities.SpawnEntity("MobHuman", map.GridCoords);
+            var bag = entities.SpawnEntity("ClothingBackpackDuffelMedical", map.GridCoords);
+            Assert.That(inventory.TryEquip(mob, bag, "back", force: true));
+
+            string Worn()
+            {
+                inventory.TryGetSlotEntity(mob, "back", out var worn);
+                return worn is { } uid ? entities.GetComponent<MetaDataComponent>(uid).EntityPrototype!.ID : "";
+            }
+
+            spawn.SetBackpack(mob, VgBackpackChoice.Satchel);
+            Assert.That(Worn(), Is.EqualTo("ClothingBackpackSatchelMedical"));
+            spawn.SetBackpack(mob, VgBackpackChoice.MessengerBag);
+            Assert.That(Worn(), Is.EqualTo("VgClothingBackpackMessengerMedical"));
+        });
+
+        await Pair.RunTicksSync(5);
+    }
 }

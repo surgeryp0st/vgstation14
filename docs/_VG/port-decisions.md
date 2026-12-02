@@ -140,11 +140,12 @@ Decided 2026-12-02.
 | Lobby | As vg13: a random title screen from `icons/splashworks`, the "New Player Options" window (Setup Character, Manifest Prediction, Declare Ready, crew manifest, Join Game, Observe), time to start and the player list, chat on the right. SS14's side panel and character preview go. | Done (`VgLobbyView`, `VgLobbySystem`; title screens converted by `Tools/_VG/splash/convert.py`). Not ported: manifest prediction, player polls. Observe is disabled before the round, as SS14 only allows it during one. Open: SS14 still opens its guidebook over the lobby for players with under an hour played. |
 | Lobby music | vg13's login folder holds commercial songs the repository's asset licence can't cover, so none is copied; SS14's lobby music plays until decided otherwise. | Open |
 | Main menu | vg13 has none (BYOND connects directly): SS14's fields and buttons stay, with vg13 art. | Done |
-| Character setup | vg13's preferences window (its links and sections), replacing SS14's editor layout. | In progress: the extra options are stored with the profile (`VgCharacterSettings`, `profile.vg_data`); limbs, organs and handicaps are applied at spawn; underwear, backpack, records and the window are still to do |
+| Character setup | vg13's preferences window (its links and sections), replacing SS14's editor layout. | In progress: the extra options are stored with the profile (`VgCharacterSettings`, `profile.vg_data`); limbs, organs, handicaps, backpack and underwear are applied at spawn; records and the window are still to do |
 | SS14-only character options | Voice, pronouns, traits, role loadouts, markings and import/export stay available. | Planned |
 
 vg13 options with no mechanic in the port (handicaps, limbs, organs, underwear, backpack, Nanotrasen relation, records, bank security, wage ratio): implement their mechanics along with the window (user decision, 2026-12-02).
 Bank security and wage ratio are only saved: the vg13 economy is a separate later task (user decision, 2026-12-02).
+The backpack choice decides the bag worn at spawn, in the job's colour where there is one, replacing SS14's backpack loadout groups; vg13's underwear is ported and SS14's undergarment markings stay (user decisions, 2026-12-02).
 
 ## Maps
 
