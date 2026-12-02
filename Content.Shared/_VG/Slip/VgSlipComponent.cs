@@ -47,3 +47,35 @@ public sealed partial class VgIceComponent : Component
     [DataField]
     public float Thickness = 5;
 }
+
+/// <summary>
+///     vg13's slide after a slip: steps on in one direction (lube: four more a decisecond apart; ice: ever slower until
+///     off the ice). Server-only.
+/// </summary>
+[RegisterComponent]
+public sealed partial class VgSlideComponent : Component
+{
+    [ViewVariables]
+    public Direction Direction;
+
+    /// <summary>
+    ///     Steps left (lube); ice slides until it's off the ice.
+    /// </summary>
+    [ViewVariables]
+    public int Remaining;
+
+    [ViewVariables]
+    public TimeSpan Interval;
+
+    [ViewVariables]
+    public TimeSpan NextStep;
+
+    [ViewVariables]
+    public bool Ice;
+
+    /// <summary>
+    ///     The tile the slide left the mob on; anywhere else, it was moved some other way and the slide is over.
+    /// </summary>
+    [ViewVariables]
+    public Vector2i? Expected;
+}

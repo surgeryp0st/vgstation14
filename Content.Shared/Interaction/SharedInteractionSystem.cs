@@ -421,6 +421,11 @@ namespace Content.Shared.Interaction
             if (!altInteract && _vgCombat.AttackDelayed(user))
                 return;
 
+            // VG: vg13 attempt_crawling(), first thing in ClickOn(): lying down, a click on the floor next to you crawls.
+            if (!altInteract && target == null &&
+                EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().TryCrawl(user, coordinates))
+                return;
+
             // VG: someone held up in gun mode clicking on something (not the floor) may set the gun off.
             if (!altInteract && target != null)
                 EntityManager.System<Content.Shared._VG.Combat.VgAimSystem>().TargetActed(user, Content.Shared._VG.Combat.VgHeldUpAction.Clicked);

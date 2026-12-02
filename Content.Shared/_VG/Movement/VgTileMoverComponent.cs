@@ -68,6 +68,12 @@ public sealed partial class VgTileMoverComponent : Component
     public bool Running;
 
     /// <summary>
+    ///     vg13 crawlcounter: crawls since it was last reset (every other Life() tick); the sixth tires you out.
+    /// </summary>
+    [ViewVariables]
+    public int CrawlCounter = 1;
+
+    /// <summary>
     ///     The grid it last stepped on. Open space continues that grid's tiles (same rotation and alignment), and the
     ///     view and movement keys stay lined up with it.
     /// </summary>

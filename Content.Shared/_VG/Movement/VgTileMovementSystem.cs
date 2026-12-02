@@ -104,6 +104,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         SubscribeLocalEvent<PullableComponent, PullStartedMessage>(OnPullStarted);
         SubscribeLocalEvent<VgTileMoverComponent, AttemptMobCollideEvent>(OnMobCollide);
         SubscribeLocalEvent<VgTileMoverComponent, AttemptMobTargetCollideEvent>(OnMobTargetCollide);
+        InitializeCrawl();
     }
 
     /// <summary>
@@ -189,6 +190,10 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             tile.HeldKeys = MoveButtons.None;
 
         if (input.LengthSquared() < 0.0001f)
+            return true;
+
+        // vg13 update_canmove(): on the floor you don't walk; a human crawls by clicking (TryCrawl).
+        if (LyingDown(uid))
             return true;
 
         // SS14 input is relative to the view; turn it into the directions of the tiles being stepped on (the grid's,
@@ -513,7 +518,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     private bool? Blocks(Entity<PhysicsComponent, FixturesComponent> mover, EntityUid other, Vector2 fromCentre, Vector2 toCentre, Vector2 edge)
     {
         if (!TryComp<PhysicsComponent>(other, out var body) || !body.CanCollide || !body.Hard ||
-            (body.CollisionLayer & mover.Comp1.CollisionMask) == 0 && (body.CollisionMask & mover.Comp1.CollisionLayer) == 0 ||
+            (body.CollisionLayer & MoverMask(mover, mover.Comp1.CollisionMask)) == 0 && (body.CollisionMask & mover.Comp1.CollisionLayer) == 0 ||
             !TryComp<FixturesComponent>(other, out var fixtures))
         {
             return null;
@@ -559,11 +564,12 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     /// <summary>
     ///     A hard fixture of the mover's that collides with <paramref name="fixture"/>, if any.
     /// </summary>
-    private static Fixture? Colliding(Entity<PhysicsComponent, FixturesComponent> mover, Entity<PhysicsComponent, FixturesComponent> other, Fixture fixture)
+    private Fixture? Colliding(Entity<PhysicsComponent, FixturesComponent> mover, Entity<PhysicsComponent, FixturesComponent> other, Fixture fixture)
     {
-        foreach (var ours in mover.Comp2.Fixtures.Values)
+        foreach (var (id, ours) in mover.Comp2.Fixtures)
         {
-            if (ours.Hard && ((ours.CollisionLayer & fixture.CollisionMask) != 0 || (ours.CollisionMask & fixture.CollisionLayer) != 0))
+            if (ours.Hard && ((ours.CollisionLayer & fixture.CollisionMask) != 0 ||
+                              (MoverMask(mover, id, ours.CollisionMask) & fixture.CollisionLayer) != 0))
                 return ours;
         }
 
