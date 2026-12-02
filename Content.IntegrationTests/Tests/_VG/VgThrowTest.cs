@@ -38,8 +38,10 @@ public sealed class VgThrowTest
     [Test]
     public async Task ThrowsGoTileByTile()
     {
-        await using var pair = await PoolManager.GetServerClient();
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
+        // vg13 tile throws are off by default for now.
+        await server.WaitPost(() => server.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.TileThrows, true));
         var map = await pair.CreateTestMap();
         var entMan = server.EntMan;
         var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
@@ -93,8 +95,10 @@ public sealed class VgThrowTest
     [Test]
     public async Task ZeroGravityThrowsFlyOn()
     {
-        await using var pair = await PoolManager.GetServerClient();
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
+        // vg13 tile throws are off by default for now.
+        await server.WaitPost(() => server.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.TileThrows, true));
         var map = await pair.CreateTestMap();
         var entMan = server.EntMan;
         var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
@@ -121,8 +125,10 @@ public sealed class VgThrowTest
     [Test]
     public async Task ConveyorsStepItems()
     {
-        await using var pair = await PoolManager.GetServerClient();
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
+        // vg13 tile throws are off by default for now.
+        await server.WaitPost(() => server.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.TileThrows, true));
         var map = await pair.CreateTestMap();
         var entMan = server.EntMan;
         var tileDefs = server.ResolveDependency<ITileDefinitionManager>();

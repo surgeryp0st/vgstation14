@@ -89,6 +89,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     private const int SaltPush = 0x7111;
 
     private bool _enabled;
+    private bool _tileThrows;
     private bool _predict;
     private readonly HashSet<EntityUid> _candidates = new();
 
@@ -97,6 +98,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         base.Initialize();
 
         Subs.CVar(_cfg, VgCCVars.TileMovement, value => _enabled = value, true);
+        Subs.CVar(_cfg, VgCCVars.TileThrows, value => _tileThrows = value, true);
         if (_net.IsClient)
             Subs.CVar(_cfg, VgCCVars.TileMovementPredict, value => _predict = value, true);
         SubscribeLocalEvent<MobMoverComponent, MapInitEvent>(OnMobMapInit);

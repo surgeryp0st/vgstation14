@@ -96,6 +96,13 @@ public sealed class VgCCVars
         CVarDef.Create("vg.show_popups", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
+    ///     vg13 tile throws (a line tile by tile, landing on a tile, flying on in zero-g) and zero-g drift of loose
+    ///     objects. Off: SS14's physics throwing (2026-12-01, the user: revisit later).
+    /// </summary>
+    public static readonly CVarDef<bool> TileThrows =
+        CVarDef.Create("vg.tile_throws", false, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
     ///     Whether this client predicts its own tile-movement steps. Off, a step happens when the server says so and is
     ///     drawn gliding from then: a round trip of input lag, but no snapping back when the client guessed wrong.
     /// </summary>

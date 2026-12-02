@@ -29,7 +29,7 @@ public sealed partial class VgTileMovementSystem
     /// </summary>
     public bool TryStartTileThrow(EntityUid uid, Vector2 direction, EntityUid? thrower, ThrownItemComponent thrown, float speed)
     {
-        if (!_enabled || direction.LengthSquared() < 0.0001f)
+        if (!_enabled || !_tileThrows || direction.LengthSquared() < 0.0001f)
             return false;
 
         var xform = Transform(uid);
@@ -115,6 +115,9 @@ public sealed partial class VgTileMovementSystem
     /// </summary>
     private void DriftObjects()
     {
+        if (!_tileThrows)
+            return;
+
         var now = _timing.CurTime;
         if (now < _nextObjectDrift)
             return;

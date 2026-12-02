@@ -28,7 +28,10 @@ public sealed class ItemThrowingTest : InteractionTest
 
         // Throw it.
         await ThrowItem();
-        // VG: a vg13 throw reaches the wall next to you on its first step, so it's already splatted.
+        await RunTicks(1);
+        AssertExists(egg);
+        AssertComp<ThrownItemComponent>(hasComp: true, egg);
+        Assert.That(Comp<PhysicsComponent>(egg).BodyStatus, Is.EqualTo(BodyStatus.InAir));
 
         // Splat
         await RunTicks(30);
@@ -65,7 +68,8 @@ public sealed class ItemThrowingTest : InteractionTest
         // Egg is egg
         AssertExists(egg);
         AssertPrototype("FoodEgg", egg);
-        // VG: in zero-g a vg13 throw flies on until it hits something, so it's still in flight.
+        AssertComp<ThrownItemComponent>(hasComp: false, egg);
+        Assert.That(Comp<PhysicsComponent>(egg).BodyStatus, Is.Not.EqualTo(BodyStatus.InAir));
     }
 
     /// <summary>
