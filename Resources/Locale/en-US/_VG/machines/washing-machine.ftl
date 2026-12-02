@@ -6,3 +6,4 @@ vg-washing-machine-busy = {CAPITALIZE(THE($machine))} is busy.
 vg-washing-machine-unpowered = Deprived of power, {THE($machine)} is unresponsive.
 vg-washing-machine-cannot-run = {CAPITALIZE(THE($machine))} cannot run in this state.
 vg-washing-machine-verb-start = Start Washing
+vg-washing-machine-dyed = The colors are a bit dodgy.

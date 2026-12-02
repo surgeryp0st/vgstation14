@@ -36,6 +36,11 @@ public sealed partial class VgWashingMachineComponent : Component
 {
     public const string ContainerId = "vg_washing_machine";
 
+    /// <summary>
+    ///     vg13 crayon: one crayon put in to dye the wash.
+    /// </summary>
+    public const string CrayonContainerId = "vg_washing_machine_crayon";
+
     [DataField, AutoNetworkedField]
     public VgWashState State = VgWashState.EmptyOpen;
 

@@ -5,6 +5,8 @@ using Content.Shared._VG.Clothing;
 using Content.Shared._VG.Combat;
 using Content.Shared.Armor;
 using Content.Shared.Clothing.Components;
+using Content.Shared.Crayon;
+using Content.Shared.Inventory;
 using Content.Shared.Forensics.Components;
 using Content.Shared.Gibbing;
 using Content.Shared.Hands.EntitySystems;
@@ -18,6 +20,7 @@ using Content.Shared.Power.EntitySystems;
 using Content.Shared.Verbs;
 using Robust.Shared.Containers;
 using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._VG.Machines;
@@ -30,6 +33,8 @@ public sealed class VgWashingMachineSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private GibbingSystem _gibbing = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedContainerSystem _container = default!;
@@ -59,6 +64,11 @@ public sealed class VgWashingMachineSystem : EntitySystem
     private Container Contents(EntityUid uid)
     {
         return _container.EnsureContainer<Container>(uid, VgWashingMachineComponent.ContainerId);
+    }
+
+    private ContainerSlot Crayon(EntityUid uid)
+    {
+        return _container.EnsureContainer<ContainerSlot>(uid, VgWashingMachineComponent.CrayonContainerId);
     }
 
     private void SetState(Entity<VgWashingMachineComponent> ent, VgWashState state)
@@ -101,6 +111,19 @@ public sealed class VgWashingMachineSystem : EntitySystem
 
         var user = args.User;
         var contents = Contents(ent);
+
+        // vg13: a crayon goes in to dye the wash, one at a time, while the door's open.
+        if (HasComp<CrayonComponent>(args.Used))
+        {
+            args.Handled = true;
+            if (ent.Comp.State is VgWashState.EmptyOpen or VgWashState.FullOpen or VgWashState.BloodOpen &&
+                Crayon(ent).ContainedEntity == null)
+            {
+                _container.Insert(args.Used, Crayon(ent));
+            }
+
+            return;
+        }
 
         // vg13: a grab puts who you're holding in (the machine is hacked by default), and so does a held animal.
         var animal = TryComp<VgGrabItemComponent>(args.Used, out var grab) ? grab.Victim : (EntityUid?) null;
@@ -231,6 +254,7 @@ public sealed class VgWashingMachineSystem : EntitySystem
     private void Empty(Entity<VgWashingMachineComponent> ent)
     {
         _container.EmptyContainer(Contents(ent), force: true);
+        _container.EmptyContainer(Crayon(ent), force: true);
     }
 
     private void OnAltVerbs(Entity<VgWashingMachineComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
@@ -313,6 +337,14 @@ public sealed class VgWashingMachineSystem : EntitySystem
             }
         }
 
+        // vg13: a crayon in the wash dyes the clothes, and is used up whatever its colour.
+        if (Crayon(ent).ContainedEntity is { } crayon)
+        {
+            if (GetDye(crayon) is { } dye)
+                Dye(ent, dye);
+            Del(crayon);
+        }
+
         if (Contents(ent).ContainedEntities.Any(HasComp<MobStateComponent>))
         {
             ent.Comp.GibsReady = true;
@@ -322,5 +354,69 @@ public sealed class VgWashingMachineSystem : EntitySystem
         {
             SetState(ent, VgWashState.FullClosed);
         }
+    }
+
+    /// <summary>
+    ///     The vg13 colour a crayon dyes with, looked up by its prototype and parents.
+    /// </summary>
+    public VgDyePrototype? GetDye(EntityUid crayon)
+    {
+        if (MetaData(crayon).EntityPrototype is not { } entity)
+            return null;
+
+        foreach (var parent in _proto.EnumerateParents<EntityPrototype>(entity.ID, includeSelf: true))
+        {
+            foreach (var dye in _proto.EnumeratePrototypes<VgDyePrototype>())
+            {
+                if (dye.Crayons.Contains(parent.ID))
+                    return dye;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    ///     vg13 start()'s dyeing: each jumpsuit, pair of gloves or shoes, bedsheet and soft cap becomes the item of that
+    ///     colour, with "The colors are a bit dodgy." for a description.
+    /// </summary>
+    private void Dye(Entity<VgWashingMachineComponent> ent, VgDyePrototype dye)
+    {
+        foreach (var item in Contents(ent).ContainedEntities.ToList())
+        {
+            if (DyeResult(item, dye) is not { } result || MetaData(item).EntityPrototype?.ID == result.Id)
+                continue;
+
+            _container.Remove(item, Contents(ent), force: true);
+            Del(item);
+            var dyed = Spawn(result, Transform(ent).Coordinates);
+            _metaData.SetEntityDescription(dyed, Loc.GetString("vg-washing-machine-dyed"));
+            _container.Insert(dyed, Contents(ent));
+        }
+    }
+
+    private EntProtoId? DyeResult(EntityUid item, VgDyePrototype dye)
+    {
+        if (MetaData(item).EntityPrototype is { } entity)
+        {
+            foreach (var parent in _proto.EnumerateParents<EntityPrototype>(entity.ID, includeSelf: true))
+            {
+                if (parent.ID == "BedsheetBase")
+                    return dye.Bedsheet;
+                if (parent.ID == "ClothingHeadHeadHatBaseFlippable")
+                    return dye.Cap;
+            }
+        }
+
+        if (!TryComp<ClothingComponent>(item, out var clothing))
+            return null;
+
+        if ((clothing.Slots & SlotFlags.INNERCLOTHING) != 0)
+            return dye.Jumpsuit;
+        if ((clothing.Slots & SlotFlags.GLOVES) != 0)
+            return dye.Gloves;
+        if ((clothing.Slots & SlotFlags.FEET) != 0)
+            return dye.Shoes;
+        return null;
     }
 }

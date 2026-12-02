@@ -963,6 +963,12 @@
   coverage: [ Mouth ]
 
 - type: vgClothing
+  id: ClothingMaskGas
+  # /obj/item/clothing/mask/gas
+  coverage: [ Eyes, Mouth ]
+  heatConductivity: 0.4
+
+- type: vgClothing
   id: ClothingMaskGasAtmos
   # converted from SS14
   armor: { laser: 20 }
@@ -2357,6 +2363,21 @@
   heatConductivity: 0.6
 
 - type: vgClothing
+  id: ClothingShoesBootsCombat
+  # /obj/item/clothing/shoes/swat
+  armor: { melee: 80, bullet: 60, laser: 50, energy: 25, bomb: 50, bio: 10 }
+  coverage: [ Feet ]
+  heatConductivity: 0.3
+  kickDamage: 3
+
+- type: vgClothing
+  id: ClothingShoesBootsJack
+  # /obj/item/clothing/shoes/jackboots
+  coverage: [ Feet ]
+  heatConductivity: 0.3
+  kickDamage: 3
+
+- type: vgClothing
   id: ClothingShoesBootsMag
   # converted from SS14
   coverage: [ Feet ]
@@ -2385,6 +2406,13 @@
   # converted from SS14
   coverage: [ Feet ]
   slowdown: 1.11
+
+- type: vgClothing
+  id: ClothingShoesBootsMerc
+  # /obj/item/clothing/shoes/jackboots
+  coverage: [ Feet ]
+  heatConductivity: 0.3
+  kickDamage: 3
 
 - type: vgClothing
   id: ClothingShoesBootsSpeed
@@ -2464,6 +2492,14 @@
   # converted from SS14
   coverage: [ Feet ]
   slowdown: 0.77
+
+- type: vgClothing
+  id: ClothingShoesSwat
+  # /obj/item/clothing/shoes/swat
+  armor: { melee: 80, bullet: 60, laser: 50, energy: 25, bomb: 50, bio: 10 }
+  coverage: [ Feet ]
+  heatConductivity: 0.3
+  kickDamage: 3
 
 - type: vgClothing
   id: ClothingUniformJumpsuitClownBanana

@@ -29,3 +29,4 @@
   - type: ContainerContainer
     containers:
       vg_washing_machine: !type:Container
+      vg_washing_machine_crayon: !type:ContainerSlot

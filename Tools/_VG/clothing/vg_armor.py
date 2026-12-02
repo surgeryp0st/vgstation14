@@ -81,6 +81,7 @@ for path in defs:
     out.append({'path': path, 'name': name.strip('"') if name else None, 'armor': armor,
                 'absorb': parse_armor(get(path, 'armor_absorb')), 'covered': get(path, 'body_parts_covered'),
                 'pen': get(path, 'armor_penetration'), 'slowdown': slow,
-                'conductivity': number(path, 'heat_conductivity'), 'maxheat': number(path, 'max_heat_protection_temperature')})
+                'conductivity': number(path, 'heat_conductivity'), 'maxheat': number(path, 'max_heat_protection_temperature'),
+                'kick': number(path, 'bonus_kick_damage')})
 json.dump(out, open(sys.argv[1], 'w'), indent=1)
 print(len(out))

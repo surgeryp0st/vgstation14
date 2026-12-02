@@ -53,6 +53,12 @@ public sealed partial class VgClothingPrototype : IPrototype
     [DataField]
     public float? MaxHeatProtection;
 
+    /// <summary>
+    ///     vg13 bonus_kick_damage: shoes that add this to a kick.
+    /// </summary>
+    [DataField]
+    public float KickDamage;
+
     public VgBodyParts CoverageFlags
     {
         get

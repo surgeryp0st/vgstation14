@@ -83,9 +83,49 @@ public sealed class VgSpecialAttackTest
         {
             Assert.That(Brute(entMan, victim), Is.GreaterThan(0));
 
-            var mask = entMan.SpawnEntity("ClothingMaskGasSecurity", map.GridCoords);
+            var mask = entMan.SpawnEntity("ClothingMaskGas", map.GridCoords);
             Assert.That(entMan.System<InventorySystem>().TryEquip(kicker, mask, "mask", silent: true, force: true));
             Assert.That(combat.CanBite(kicker), Is.False, "a gas mask covers the mouth");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task KickingAGrabbedVictimThrowsThem()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var combat = entMan.System<VgCombatSystem>();
+
+        EntityUid kicker = default;
+        EntityUid victim = default;
+        await server.WaitPost(() =>
+        {
+            kicker = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            victim = entMan.SpawnEntity("MobHuman", map.GridCoords.Offset(new System.Numerics.Vector2(1, 0)));
+            var boots = entMan.SpawnEntity("ClothingShoesBootsJack", map.GridCoords);
+            Assert.That(entMan.System<InventorySystem>().TryEquip(kicker, boots, "shoes", silent: true, force: true));
+            Assert.That(entMan.System<Content.Shared._VG.Clothing.VgClothingSystem>().Get(boots)?.KickDamage, Is.EqualTo(3), "jackboots kick harder");
+            combat.SetIntent(kicker, VgIntent.Grab);
+            Assert.That(entMan.System<VgGrabSystem>().TryGrab(kicker, victim));
+            combat.SetIntent(kicker, VgIntent.Harm);
+            combat.ToggleAttackType(kicker, VgAttackType.Kick);
+        });
+
+        // Until a kick lands (a 0 misses), which lets go and throws them.
+        for (var i = 0; i < 30 && entMan.HasComponent<VgGrabberComponent>(kicker); i++)
+        {
+            await server.WaitPost(() => combat.TryUnarmed(kicker, victim));
+            await server.WaitRunTicks(1);
+        }
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.HasComponent<VgGrabberComponent>(kicker), Is.False, "the grab is gone");
+            Assert.That(entMan.HasComponent<Content.Shared.Throwing.ThrownItemComponent>(victim), "and they're flying");
         });
 
         await pair.CleanReturnAsync();
@@ -222,6 +262,24 @@ public sealed class VgSpecialAttackTest
             interaction.InteractHand(user, machine);
             Assert.That(comp.State, Is.EqualTo(VgWashState.EmptyOpen));
             Assert.That(entMan.System<SharedContainerSystem>().IsEntityInContainer(suit), Is.False, "taken out");
+
+            // Again with a red crayon: the jumpsuit comes out red, and the crayon is used up.
+            var crayon = entMan.SpawnEntity("CrayonRed", map.GridCoords);
+            interaction.InteractUsing(user, suit, machine, map.GridCoords, checkCanInteract: false, checkCanUse: false);
+            interaction.InteractUsing(user, crayon, machine, map.GridCoords, checkCanInteract: false, checkCanUse: false);
+            interaction.InteractHand(user, machine);
+            Assert.That(washing.TryStart((machine, comp), null));
+        });
+
+        await server.WaitRunTicks((int) (21 * server.Timing.TickRate));
+
+        await server.WaitAssertion(() =>
+        {
+            var containers = entMan.System<SharedContainerSystem>();
+            var inside = containers.GetContainer(machine, VgWashingMachineComponent.ContainerId).ContainedEntities;
+            Assert.That(inside, Has.Count.EqualTo(1));
+            Assert.That(entMan.GetComponent<MetaDataComponent>(inside[0]).EntityPrototype?.ID, Is.EqualTo("ClothingUniformJumpsuitColorRed"), "dyed red");
+            Assert.That(containers.GetContainer(machine, VgWashingMachineComponent.CrayonContainerId).ContainedEntities, Is.Empty, "crayon used up");
         });
 
         await pair.CleanReturnAsync();

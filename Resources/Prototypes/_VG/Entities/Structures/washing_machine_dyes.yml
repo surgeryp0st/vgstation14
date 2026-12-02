@@ -1,0 +1,78 @@
+# vg13 washing machine dyes (washing_machine.dm start()): a crayon in the wash turns jumpsuits, gloves, shoes, bedsheets
+# and soft caps into the item of the crayon's colour. Ids are SS14's coloured items; a kind left out isn't dyed.
+
+- type: vgDye
+  id: red
+  crayons: [ CrayonRed ]
+  jumpsuit: ClothingUniformJumpsuitColorRed
+  gloves: ClothingHandsGlovesColorRed
+  shoes: ClothingShoesColorRed
+  bedsheet: BedsheetRed
+  cap: ClothingHeadHatRedsoft
+
+- type: vgDye
+  id: orange
+  crayons: [ CrayonOrange ]
+  jumpsuit: ClothingUniformJumpsuitColorOrange
+  gloves: ClothingHandsGlovesColorOrange
+  shoes: ClothingShoesColorOrange
+  bedsheet: BedsheetOrange
+  cap: ClothingHeadHatOrangesoft
+
+- type: vgDye
+  id: yellow
+  crayons: [ CrayonYellow ]
+  jumpsuit: ClothingUniformJumpsuitColorYellow
+  gloves: ClothingHandsGlovesColorYellow
+  shoes: ClothingShoesColorYellow
+  bedsheet: BedsheetYellow
+  cap: ClothingHeadHatYellowsoft
+
+- type: vgDye
+  id: green
+  crayons: [ CrayonGreen ]
+  jumpsuit: ClothingUniformJumpsuitColorGreen
+  gloves: ClothingHandsGlovesColorGreen
+  shoes: ClothingShoesColorGreen
+  bedsheet: BedsheetGreen
+  cap: ClothingHeadHatGreensoft
+
+- type: vgDye
+  id: blue
+  crayons: [ CrayonBlue ]
+  jumpsuit: ClothingUniformJumpsuitColorBlue
+  gloves: ClothingHandsGlovesColorBlue
+  shoes: ClothingShoesColorBlue
+  bedsheet: BedsheetBlue
+  cap: ClothingHeadHatBluesoft
+
+- type: vgDye
+  id: purple
+  crayons: [ CrayonPurple ]
+  jumpsuit: ClothingUniformJumpsuitColorPurple
+  gloves: ClothingHandsGlovesColorPurple
+  shoes: ClothingShoesColorPurple
+  bedsheet: BedsheetPurple
+  cap: ClothingHeadHatPurplesoft
+
+- type: vgDye
+  id: black
+  crayons: [ CrayonBlack ]
+  jumpsuit: ClothingUniformJumpsuitColorBlack
+  gloves: ClothingHandsGlovesColorBlack
+  shoes: ClothingShoesColorBlack
+  bedsheet: BedsheetBlack
+  cap: ClothingHeadHatBlacksoft
+
+# vg13 has no white crayon (SS14's dyes nothing); the mime's crayon gives white gloves and the mime cap.
+- type: vgDye
+  id: mime
+  crayons: [ CrayonMime ]
+  gloves: ClothingHandsGlovesColorWhite
+  bedsheet: BedsheetMime
+  cap: ClothingHeadHatMimesoft
+
+- type: vgDye
+  id: rainbow
+  crayons: [ CrayonRainbow ]
+  bedsheet: BedsheetRainbow

@@ -30,12 +30,18 @@ public sealed partial class VgCombatSystem
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private Content.Shared.Throwing.ThrowingSystem _throwing = default!;
     [Dependency] private VgClothingSystem _clothing = default!;
 
     private static readonly SoundSpecifier PunchSound = new SoundCollectionSpecifier("Punch");
     private static readonly SoundSpecifier BiteSound = new SoundPathSpecifier("/Audio/_VG/weapons/bite.ogg");
 
     private const int SaltKick = 3;
+
+    /// <summary>
+    ///     vg13 throw_strength = 3 * get_strength(), for an ordinary human.
+    /// </summary>
+    private const float KickThrowRange = 3;
     private const int SaltBite = 4;
 
     /// <summary>
@@ -190,6 +196,10 @@ public sealed partial class VgCombatSystem
             return;
         }
 
+        // vg13 bonus_kick_damage: jackboots and the like.
+        if (_inventory.TryGetSlotEntity(user, "shoes", out var shoes) && _clothing.Get(shoes.Value) is { } shoeStats)
+            damage += (int) shoeStats.KickDamage;
+
         _audio.PlayPredicted(PunchSound, target, user);
         Visible(user, target, Loc.GetString("vg-kick-hit",
             ("user", userIdentity), ("target", targetIdentity), ("verb", Loc.GetString(verb))));
@@ -204,6 +214,10 @@ public sealed partial class VgCombatSystem
             Visible(user, target, Loc.GetString("vg-kick-weaken", ("user", userIdentity), ("target", targetIdentity)));
             _status.Knockdown(target, 3);
         }
+
+        // vg13: kicking someone you have in a grab lets go and sends them flying.
+        if (!stomping && TryComp<VgGrabberComponent>(user, out var grabber) && grabber.Victim == target)
+            KickAway(user, target);
 
         // vg13 after_special_attack(): a landed kick pushes you off the other way in zero-g.
         PushOff(user, target);
@@ -233,6 +247,19 @@ public sealed partial class VgCombatSystem
     private string? ZoneFor(EntityUid target, VgIntentComponent comp)
     {
         return HasComp<VgBodyComponent>(target) ? _body.RandomZone(target, comp.Zone) : null;
+    }
+
+    /// <summary>
+    ///     vg13 kick_act() with the victim in a grab: the grab goes and they're thrown 3 tiles (3 * get_strength()) the
+    ///     way the kicker faces, or away from the kicker if they're on another tile.
+    /// </summary>
+    private void KickAway(EntityUid user, EntityUid target)
+    {
+        _grab.Release(user);
+
+        var away = _transform.GetWorldPosition(target) - _transform.GetWorldPosition(user);
+        var dir = away.LengthSquared() > 0.01f ? Vector2.Normalize(away) : _transform.GetWorldRotation(user).ToWorldVec();
+        _throwing.TryThrow(target, dir * KickThrowRange, user: user, recoil: false, pushbackRatio: 0);
     }
 
     private void PushOff(EntityUid user, EntityUid target)

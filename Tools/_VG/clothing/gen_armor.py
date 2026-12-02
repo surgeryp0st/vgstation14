@@ -54,8 +54,11 @@ MAP = {
     'ClothingHeadHatHoodBioGeneral': 'head/bio_hood/general', 'ClothingHeadHatHoodBioCmo': 'head/bio_hood/cmo',
     'ClothingHeadHatHoodBioJanitor': 'head/bio_hood/janitor', 'ClothingHeadHatHoodBioScientist': 'head/bio_hood/scientist',
     'ClothingHeadHatHoodBioSecurity': 'head/bio_hood/security', 'ClothingHeadHatHoodBioVirology': 'head/bio_hood/virology',
-    'ClothingMaskSterile': 'mask/surgical',
+    'ClothingMaskSterile': 'mask/surgical', 'ClothingMaskGas': 'mask/gas',
     'ClothingShoesGaloshes': 'shoes/galoshes',
+    # Boots (vg13's bonus_kick_damage among the rest)
+    'ClothingShoesSwat': 'shoes/swat', 'ClothingShoesBootsCombat': 'shoes/swat',  # vg13 combat boots are SWAT shoes with galoshes
+    'ClothingShoesBootsJack': 'shoes/jackboots', 'ClothingShoesBootsMerc': 'shoes/jackboots',
     # Armor and coats
     'ClothingOuterArmorBasic': 'suit/armor/vest/security', 'ClothingOuterArmorBasicSlim': 'suit/armor/vest',
     'ClothingOuterArmorRiot': 'suit/armor/riot', 'ClothingOuterArmorBulletproof': 'suit/armor/bulletproof',
@@ -150,7 +153,7 @@ for id_ in ids:
     if id_ in MAP:
         path = MAP[id_]
         if path is None:
-            armor, cov, src, slow = {k: 0 for k in CATS}, None, 'vg13 counterpart has no armor', 1.0
+            armor, cov, src, slow, kick = {k: 0 for k in CATS}, None, 'vg13 counterpart has no armor', 1.0, None
             conductivity, maxheat = convert_heat(ss14.get(id_))
         else:
             v = vg.get(C + path)
@@ -158,6 +161,7 @@ for id_ in ids:
                 missing.append((id_, path)); continue
             armor, cov, src = {k: int(v['armor'].get(k, 0)) for k in CATS}, vg_cov(v['covered']), C + path
             slow = v.get('slowdown', 1.0)
+            kick = v.get('kick')
             conductivity, maxheat = v.get('conductivity'), v.get('maxheat')
         e = ss14.get(id_)
         if cov is None:
@@ -173,6 +177,7 @@ for id_ in ids:
         conductivity, maxheat = convert_heat(e)
         speed = e.get('speed')
         slow = round(1 / speed, 2) if speed else 1.0
+        kick = None
     lines.append('- type: vgClothing')
     lines.append(f'  id: {id_}')
     lines.append(f'  # {src}')
@@ -185,6 +190,8 @@ for id_ in ids:
         lines.append(f'  heatConductivity: {conductivity:g}')
     if maxheat:
         lines.append(f'  maxHeatProtection: {maxheat:g}')
+    if kick:
+        lines.append(f'  kickDamage: {kick:g}')
     lines.append('')
 
 open(sys.argv[2], 'w', encoding='utf-8', newline=chr(10)).write('\n'.join(lines))
