@@ -216,6 +216,18 @@ public sealed partial class VgCombatSystem : EntitySystem
     }
 
     /// <summary>
+    ///     vg13 delayNextAttack(): no clicks for this long from now.
+    /// </summary>
+    public void DelayNextAttack(EntityUid user, TimeSpan delay)
+    {
+        if (!TryComp<VgIntentComponent>(user, out var comp))
+            return;
+
+        comp.NextAttack = _timing.CurTime + delay;
+        Dirty(user, comp);
+    }
+
+    /// <summary>
     ///     vg13 ClickOn(): clicking a mob next to you, with an item or without, starts the attack delay.
     /// </summary>
     public void ClickedMob(EntityUid user, EntityUid target)

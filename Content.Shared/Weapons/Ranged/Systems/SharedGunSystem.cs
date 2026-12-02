@@ -115,6 +115,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         SubscribeLocalEvent<GunComponent, CycleModeEvent>(OnCycleMode);
         SubscribeLocalEvent<GunComponent, HandSelectedEvent>(OnGunSelected);
         SubscribeLocalEvent<GunComponent, MapInitEvent>(OnMapInit);
+        VgInitialize(); // VG: vg13 gun firing
     }
 
     private void OnMapInit(Entity<GunComponent> gun, ref MapInitEvent args)
@@ -126,6 +127,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         DebugTools.Assert((gun.Comp.AvailableModes & gun.Comp.SelectedMode) != 0x0);
 #endif
 
+        VgMapInit(gun); // VG: one shot a click
         RefreshModifiers((gun, gun));
     }
 

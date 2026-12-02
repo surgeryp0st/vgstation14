@@ -79,6 +79,7 @@ public sealed class VgPlasmamanTest
         var map = await pair.CreateTestMap();
         var entMan = server.EntMan;
 
+        EntityUid breather = default;
         await server.WaitAssertion(() =>
         {
             var spawning = server.System<Content.Shared.Station.Systems.StationSpawningSystem>();
@@ -107,6 +108,18 @@ public sealed class VgPlasmamanTest
             }
 
             Assert.That(checkedJobs, Is.GreaterThan(20));
+
+            // One left breathing, to run Life() ticks on internals.
+            breather = spawning.SpawnPlayerMob(map.GridCoords, "Passenger", HumanoidCharacterProfile.DefaultWithSpecies("Plasmaman"), station: null);
+        });
+
+        // A few Life() ticks breathing from the tank (upstream's internals read the respirator; vg breathing has to
+        // give it one).
+        await server.WaitRunTicks(30 * 7);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.EntityExists(breather));
+            Assert.That(server.System<InternalsSystem>().AreInternalsWorking(breather), "still on internals");
         });
 
         await pair.CleanReturnAsync();

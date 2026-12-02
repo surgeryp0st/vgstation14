@@ -298,24 +298,39 @@ public sealed partial class VgTileMovementSystem
     }
 
     /// <summary>
-    ///     A vg mob carried off the grid by SS14 physics (thrown, blown out by airflow) drifts on tile by tile instead.
+    ///     A weightless vg mover given a velocity by SS14 physics (gun recoil, throwing, being thrown off the grid, airflow)
+    ///     is pushed a tile that way instead and drifts on (vg13 apply_inertia()).
     /// </summary>
     private void SpaceVelocityToDrift(EntityUid uid, VgTileMoverComponent tile, TransformComponent xform)
     {
-        if (xform.GridUid != null || !TryComp<PhysicsComponent>(uid, out var body) || body.LinearVelocity.LengthSquared() < 0.01f ||
-            HasComp<Content.Shared.Throwing.ThrownItemComponent>(uid))
+        if (!TryComp<PhysicsComponent>(uid, out var body) || body.LinearVelocity.LengthSquared() < 0.01f ||
+            HasComp<Content.Shared.Throwing.ThrownItemComponent>(uid) ||
+            xform.GridUid != null && !_gravity.IsWeightless(uid))
         {
             return;
         }
 
         var dir = body.LinearVelocity.GetDir();
         _physics.SetLinearVelocity(uid, Vector2.Zero, body: body);
-        var world = _transform.GetWorldPosition(xform);
-        MoveToWorld(uid, xform, new Vector2(MathF.Floor(world.X) + 0.5f, MathF.Floor(world.Y) + 0.5f), DriftDelay);
-        tile.LastMove = dir;
-        tile.DriftDir = dir;
-        tile.NextDrift = _timing.CurTime + DriftDelay;
-        Dirty(uid, tile);
+
+        // Back on a whole square first.
+        if (xform.GridUid is { } gridUid && TryComp<MapGridComponent>(gridUid, out var grid))
+        {
+            MoveTo(uid, (gridUid, grid), _map.LocalToTile(gridUid, grid, xform.Coordinates), DriftDelay);
+        }
+        else
+        {
+            var world = _transform.GetWorldPosition(xform);
+            MoveToWorld(uid, xform, new Vector2(MathF.Floor(world.X) + 0.5f, MathF.Floor(world.Y) + 0.5f), DriftDelay);
+        }
+
+        // vg13 apply_inertia(): a step that way, then the drift carries on (or stops if there's something to hold).
+        if (!Step(uid, dir, DriftDelay))
+        {
+            tile.LastMove = dir;
+            tile.DriftDir = Direction.Invalid;
+            Dirty(uid, tile);
+        }
     }
 
     /// <summary>
@@ -330,7 +345,7 @@ public sealed partial class VgTileMovementSystem
         var query = EntityQueryEnumerator<VgTileMoverComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var tile, out var xform))
         {
-            if (tile.DriftDir == Direction.Invalid && Handles(uid, xform))
+            if (Handles(uid, xform))
                 SpaceVelocityToDrift(uid, tile, xform);
 
             if (tile.DriftDir == Direction.Invalid || now < tile.NextDrift)

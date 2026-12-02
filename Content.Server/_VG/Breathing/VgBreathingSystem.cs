@@ -100,7 +100,9 @@ public sealed partial class VgBreathingSystem : EntitySystem
         else
         {
             // Internals first (SS14 internals and cryo pods answer this), then the air around you.
-            var inhale = new InhaleLocationEvent();
+            // Upstream's handlers read the respirator (internals take its breath volume): ours, or a stand-in with
+            // the default (vg13's) breath volume.
+            var inhale = new InhaleLocationEvent(null, CompOrNull<Content.Server.Body.Components.RespiratorComponent>(ent) ?? StandInRespirator);
             RaiseLocalEvent(ent, ref inhale);
             var source = inhale.Gas ?? environment;
             breath = source?.RemoveVolume(Atmospherics.BreathVolume);
@@ -120,6 +122,8 @@ public sealed partial class VgBreathingSystem : EntitySystem
         if (breath != null && environment != null)
             _atmos.Merge(environment, breath);
     }
+
+    private static readonly Content.Server.Body.Components.RespiratorComponent StandInRespirator = new();
 
     /// <summary>
     ///     vg13 handle_breath() and the lungs' gas handlers.
