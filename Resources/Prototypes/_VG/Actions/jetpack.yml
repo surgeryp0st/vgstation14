@@ -1,0 +1,18 @@
+# vg13 /datum/action/item_action/jetpack_stabilization
+- type: entity
+  parent: BaseAction
+  id: ActionVgToggleJetpackStabilization
+  name: Toggle jetpack stabilization
+  description: Stops you drifting in space while the jetpack is on, for a little gas.
+  components:
+  - type: Action
+  - type: Sprite
+    sprite: Objects/Tanks/Jetpacks/blue.rsi
+    layers:
+    - state: icon
+      map: ["enum.ActionVisuals.Icon"]
+    - state: icon-on
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
+  - type: InstantAction
+    event: !type:VgToggleJetpackStabilizationEvent

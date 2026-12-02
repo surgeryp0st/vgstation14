@@ -31,6 +31,10 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
             if (_timing.CurTime < active.NextGasUsage)
                 continue;
 
+            // VG: a vg13 mob's jetpack burns gas per thrust instead (VgJetpackSystem).
+            if (comp.JetpackUser is { } vgUser && HasComp<Content.Shared._VG.Movement.VgTileMoverComponent>(vgUser))
+                continue;
+
             var gasTank = (uid, gasTankComp);
             active.NextGasUsage = _timing.CurTime + TimeSpan.FromSeconds(comp.GasUsageInterval);
             var usedAir = _gasTank.RemoveAir(gasTank, comp.MoleUsage);

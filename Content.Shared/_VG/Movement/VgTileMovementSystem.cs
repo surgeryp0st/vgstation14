@@ -57,9 +57,12 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private FixtureSystem _fixtures = default!;
     [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private Content.Shared._VG.Species.VgSpeciesSystem _species = default!;
     [Dependency] private Content.Shared.Gravity.SharedGravitySystem _gravity = default!;
     [Dependency] private Robust.Shared.Map.ITileDefinitionManager _tileDefs = default!;
     [Dependency] private Robust.Shared.Player.ISharedPlayerManager _player = default!;
+    [Dependency] private Robust.Shared.Configuration.INetConfigurationManager _netConfig = default!;
     [Dependency] private PullingSystem _pulling = default!;
     [Dependency] private SharedCuffableSystem _cuffable = default!;
     [Dependency] private SharedDoorSystem _door = default!;
@@ -83,6 +86,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     private static readonly TimeSpan PushSwapGlide = TimeSpan.FromSeconds(0.2);
 
     private static readonly EntProtoId RiotShield = "RiotShield";
+    private static readonly EntProtoId Rollerbed = "RollerBed";
 
     /// <summary>
     ///     vg13 rolls for pushing someone past their bulk, or past a riot shield.
@@ -105,6 +109,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         SubscribeLocalEvent<VgTileMoverComponent, AttemptMobCollideEvent>(OnMobCollide);
         SubscribeLocalEvent<VgTileMoverComponent, AttemptMobTargetCollideEvent>(OnMobTargetCollide);
         InitializeCrawl();
+        InitializeRide();
     }
 
     /// <summary>
@@ -208,7 +213,8 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             return true;
 
         var running = mover != null && held != MoveButtons.None ? mover.Sprinting : sprint.LengthSquared() > walk.LengthSquared();
-        if (Delay(uid, running) is not { } delay)
+        var delay = TryComp<VgVehicleComponent>(uid, out var vgVehicle) ? VehicleDelay(uid, vgVehicle) : Delay(uid, running);
+        if (delay == null)
             return true;
         if (HasComp<VgOfficeChairComponent>(uid))
         {
@@ -230,11 +236,14 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             dir = spaceDir;
         }
 
-        tile.NextMove = _timing.CurTime + delay;
+        tile.NextMove = _timing.CurTime + delay.Value;
+        if (Stumbles(uid, tile, delay.Value))
+            tile.NextMove = _timing.CurTime + StumbleDelay;
+        tile.LastMovement = _timing.CurTime;
         Dirty(uid, tile);
 
         tile.Running = running;
-        Step(uid, dir, delay);
+        Step(uid, dir, delay.Value);
         tile.Running = false;
         return true;
     }
@@ -622,11 +631,22 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (!TryComp<VgTileMoverComponent>(uid, out var tile) || tile.Pushing)
             return;
 
+        // vg13 to_bump(): a SIZE_TINY mob (a mouse, a roach) doesn't push anything or open doors by walking into them.
+        if (Tiny(uid))
+            return;
+
         // vg13 airlock Bumped(): try to open it.
         if (TryComp<DoorComponent>(obstacle, out var door))
         {
             if (door.BumpOpen && door.State is DoorState.Closed or DoorState.Denying && _tag.HasTag(uid, SharedDoorSystem.DoorBumpTag))
                 _door.TryOpen(obstacle, door, uid, predicted: true, quiet: door.State == DoorState.Denying);
+            return;
+        }
+
+        // No pushing a rollerbed someone is pulling.
+        if (PulledRollerbedPuller(obstacle) is { } rollerPuller)
+        {
+            _vgPopup.Self(uid, Loc.GetString("vg-move-rollerbed", ("target", rollerPuller), ("bed", obstacle)), uid, PopupType.Small);
             return;
         }
 
@@ -651,6 +671,14 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     {
         var uid = ent.Owner;
         var otherTile = Comp<VgTileMoverComponent>(other);
+
+        // No pushing people pulling a rollerbed.
+        if (TryComp<PullerComponent>(other, out var bedPuller) && bedPuller.Pulling is { } bed &&
+            PulledRollerbedPuller(bed) == other)
+        {
+            _vgPopup.Self(uid, Loc.GetString("vg-move-rollerbed", ("target", other), ("bed", bed)), uid, PopupType.Small);
+            return;
+        }
 
         // No pushing prisoners, or people holding prisoners.
         if (TryComp<PullableComponent>(other, out var pullable) && pullable.Puller is { } puller && Restrained(other) &&
@@ -770,11 +798,69 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     }
 
     /// <summary>
+    ///     vg13 client/Move()'s stumble: the second step waits 3 deciseconds.
+    /// </summary>
+    private static readonly TimeSpan StumbleDelay = TimeSpan.FromSeconds(0.3);
+
+    /// <summary>
+    ///     vg13 client/Move(): with the stumble preference on, a mob that hasn't moved for half a second and moves
+    ///     faster than 2 deciseconds a step waits 3 before its second step.
+    /// </summary>
+    private bool Stumbles(EntityUid uid, VgTileMoverComponent tile, TimeSpan delay)
+    {
+        if (!_net.IsServer || delay >= TimeSpan.FromSeconds(0.2) || _timing.CurTime - tile.LastMovement <= TimeSpan.FromSeconds(0.5) ||
+            !_player.TryGetSessionByEntity(uid, out var session))
+        {
+            return false;
+        }
+
+        return _netConfig.GetClientCVar(session.Channel, VgCCVars.Stumble);
+    }
+
+    /// <summary>
     ///     vg13 M_FAT or an IS_BULKY species.
     /// </summary>
     private bool Bulky(EntityUid uid)
     {
-        return TryComp<VgNutritionComponent>(uid, out var nutrition) && nutrition.Fat;
+        return TryComp<VgNutritionComponent>(uid, out var nutrition) && nutrition.Fat ||
+               _species.Get(uid) is { Bulky: true };
+    }
+
+    /// <summary>
+    ///     vg13 size &lt;= SIZE_TINY. SS14 marks its tiny mobs (mice, roaches, frogs, ...) with the small mob collision
+    ///     mask, which lets them under tables.
+    /// </summary>
+    public bool Tiny(EntityUid uid)
+    {
+        if (!TryComp<FixturesComponent>(uid, out var fixtures) || fixtures.Fixtures.Count == 0)
+            return false;
+
+        foreach (var fixture in fixtures.Fixtures.Values)
+        {
+            if (fixture.Hard && fixture.CollisionMask != (int) Content.Shared.Physics.CollisionGroup.SmallMobMask)
+                return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    ///     vg13 to_bump()'s rollerbed check: whoever is pulling this unfolded rollerbed, if they're free and awake.
+    /// </summary>
+    private EntityUid? PulledRollerbedPuller(EntityUid bed)
+    {
+        if (!TryComp<PullableComponent>(bed, out var pullable) || pullable.Puller is not { } puller ||
+            TryComp<Content.Shared.Foldable.FoldableComponent>(bed, out var foldable) && foldable.IsFolded ||
+            MetaData(bed).EntityPrototype is not { } proto ||
+            proto.ID != Rollerbed.Id && !_proto.EnumerateParents<EntityPrototype>(proto.ID).Any(p => p.ID == Rollerbed.Id))
+        {
+            return null;
+        }
+
+        if (Restrained(puller) || _mobState.IsIncapacitated(puller))
+            return null;
+
+        return puller;
     }
 
     private bool HoldingRiotShield(EntityUid uid)

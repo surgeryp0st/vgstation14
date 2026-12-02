@@ -96,6 +96,13 @@ public sealed class VgCCVars
         CVarDef.Create("vg.attack_animation", "item", CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
+    ///     vg13's "Stumble" preference (off by default): starting to walk after standing still half a second, the second
+    ///     step waits at least 3 deciseconds, so a tap moves exactly one tile on a laggy connection.
+    /// </summary>
+    public static readonly CVarDef<bool> Stumble =
+        CVarDef.Create("vg.stumble", false, CVar.ARCHIVE | CVar.CLIENT | CVar.REPLICATED);
+
+    /// <summary>
     ///     Whether SS14's floating popups show at all. Off by default: vg13 floats only speech (runechat), so popups
     ///     are only in chat (<see cref="PopupsToChat"/>).
     /// </summary>

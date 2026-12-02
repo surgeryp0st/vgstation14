@@ -38,6 +38,12 @@ public sealed partial class VgTileMoverComponent : Component
     public TimeSpan LastSwap;
 
     /// <summary>
+    ///     vg13 last_movement: when this mob last stepped on its own (for the stumble preference).
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan LastMovement;
+
+    /// <summary>
     ///     vg13 now_pushing: a bump is being dealt with, so another doesn't start inside it.
     /// </summary>
     [ViewVariables]

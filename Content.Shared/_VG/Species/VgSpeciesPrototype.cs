@@ -44,6 +44,12 @@ public sealed partial class VgSpeciesPrototype : IPrototype
     public bool Claws;
 
     /// <summary>
+    ///     vg13 anatomy_flags IS_BULKY (golems): pushed past like a fat mob.
+    /// </summary>
+    [DataField]
+    public bool Bulky;
+
+    /// <summary>
     ///     vg13 move_speed_mod: added to the movement delay tally (higher is slower).
     /// </summary>
     [DataField]

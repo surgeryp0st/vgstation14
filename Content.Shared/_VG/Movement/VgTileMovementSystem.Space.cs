@@ -21,6 +21,8 @@ namespace Content.Shared._VG.Movement;
 /// </summary>
 public sealed partial class VgTileMovementSystem
 {
+    [Dependency] private VgJetpackSystem _jetpack = default!;
+
     /// <summary>
     ///     vg13 INERTIA_MOVEDELAY: a drift step every 5 deciseconds.
     /// </summary>
@@ -63,13 +65,15 @@ public sealed partial class VgTileMovementSystem
 
     /// <summary>
     ///     vg13 Process_Spacemove(): whether there's anything to push off (or a jetpack to fly with).
+    ///     <paramref name="checkDrift"/> is vg13's check_drift: whether this is to stop a drift, which a jetpack only
+    ///     does with stabilisation on (<see cref="VgJetpackSystem"/>).
     /// </summary>
-    public bool CanPushOff(EntityUid uid)
+    public bool CanPushOff(EntityUid uid, bool checkDrift = false)
     {
         if (Restrained(uid))
             return false;
 
-        if (HasComp<JetpackUserComponent>(uid))
+        if (_jetpack.Thrusts(uid, checkDrift))
             return true;
 
         var xform = Transform(uid);
@@ -179,7 +183,10 @@ public sealed partial class VgTileMovementSystem
     private void AfterStep(EntityUid uid, Direction dir)
     {
         if (!TryComp<VgTileMoverComponent>(uid, out var tile))
+        {
+            ObjectStepped(uid, dir);
             return;
+        }
 
         // Landed on a grid at another angle: the step's direction in that grid's tiles.
         if (tile.LandedTurn != Angle.Zero)
@@ -196,7 +203,7 @@ public sealed partial class VgTileMovementSystem
         aim.TargetActed(uid, tile.Running ? Content.Shared._VG.Combat.VgHeldUpAction.Ran : Content.Shared._VG.Combat.VgHeldUpAction.Walked);
         aim.RidersMoved(uid);
 
-        var drifting = _gravity.IsWeightless(uid) && !CanPushOff(uid);
+        var drifting = _gravity.IsWeightless(uid) && !CanPushOff(uid, checkDrift: true);
         tile.DriftDir = drifting ? dir : Direction.Invalid;
         tile.NextDrift = _timing.CurTime + DriftDelay;
         Dirty(uid, tile);
@@ -446,7 +453,7 @@ public sealed partial class VgTileMovementSystem
             Dirty(uid, tile);
 
             // vg13 can_apply_inertia(): not anchored, not held by someone pulling it.
-            if (!Handles(uid, xform) || xform.Anchored || !_gravity.IsWeightless(uid) || CanPushOff(uid) ||
+            if (!Handles(uid, xform) || xform.Anchored || !_gravity.IsWeightless(uid) || CanPushOff(uid, checkDrift: true) ||
                 TryComp<PullableComponent>(uid, out var pullable) && pullable.BeingPulled)
             {
                 continue;

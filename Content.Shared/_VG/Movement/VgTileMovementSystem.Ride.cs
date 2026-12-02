@@ -1,4 +1,11 @@
+using Content.Shared._VG.Slip;
+using Content.Shared.Buckle;
 using Content.Shared.Conveyor;
+using Content.Shared.Hands.Components;
+using Content.Shared.Hands;
+using Content.Shared.Popups;
+using Content.Shared.Slippery;
+using Content.Shared.Vehicle;
 using Content.Shared.Physics.Controllers;
 using Content.Shared.Vehicle.Components;
 using Robust.Shared.Map.Components;
@@ -19,6 +26,9 @@ public sealed partial class VgTileMovementSystem
     /// </summary>
     public static readonly TimeSpan ConveyorDelay = TimeSpan.FromSeconds(0.7);
 
+    [Dependency] private SharedBuckleSystem _buckle = default!;
+    [Dependency] private Content.Shared.Vehicle.Systems.VehicleSystem _vehicle = default!;
+
     private TimeSpan _nextConveyor;
     private readonly HashSet<EntityUid> _conveyed = new();
     private readonly HashSet<EntityUid> _onBelt = new();
@@ -33,6 +43,109 @@ public sealed partial class VgTileMovementSystem
             return false;
 
         return TryComp<PhysicsComponent>(uid, out var body) && body.BodyType != Robust.Shared.Physics.BodyType.Static;
+    }
+
+    private void InitializeRide()
+    {
+        SubscribeLocalEvent<VgVehicleComponent, VehicleCanRunEvent>(OnKeyedCanRun,
+            after: [typeof(Content.Shared.Vehicle.Systems.VehicleSystem)]);
+        SubscribeLocalEvent<VehicleOperatorComponent, DidEquipHandEvent>((uid, op, _) => RefreshKeyed(op));
+        SubscribeLocalEvent<VehicleOperatorComponent, DidUnequipHandEvent>((uid, op, _) => RefreshKeyed(op));
+    }
+
+    /// <summary>
+    ///     vg13 check_key(): the key works in the ignition or in one of the driver's hands.
+    /// </summary>
+    private void OnKeyedCanRun(Entity<VgVehicleComponent> ent, ref VehicleCanRunEvent args)
+    {
+        if (args.CanRun || !TryComp<GenericKeyedVehicleComponent>(ent, out var keyed) ||
+            !TryComp<VehicleComponent>(ent, out var vehicle) || vehicle.Operator is not { } driver)
+        {
+            return;
+        }
+
+        var whitelist = EntityManager.System<Content.Shared.Whitelist.EntityWhitelistSystem>();
+        var keys = keyed.KeyWhitelist;
+        foreach (var held in _hands.EnumerateHeld(driver))
+        {
+            if (whitelist.IsWhitelistPass(keys, held))
+            {
+                args.CanRun = true;
+                return;
+            }
+        }
+    }
+
+    private void RefreshKeyed(VehicleOperatorComponent op)
+    {
+        if (_timing.ApplyingState || op.Vehicle is not { } vehicle || !HasComp<GenericKeyedVehicleComponent>(vehicle))
+            return;
+
+        _vehicle.RefreshCanRun(vehicle);
+    }
+
+    /// <summary>
+    ///     vg13 vehicle getMovementDelay() as a step time, or null when the rider can't move it.
+    /// </summary>
+    private TimeSpan? VehicleDelay(EntityUid uid, VgVehicleComponent vehicle)
+    {
+        var delay = vehicle.MovementDelay;
+        if (vehicle.Wheelchair)
+        {
+            var rider = CompOrNull<VehicleComponent>(uid)?.Operator;
+            var hands = rider is { } r ? WheelchairHands(r) : 0;
+            if (hands <= 0)
+            {
+                if (rider != null && _net.IsServer && _timing.CurTime >= vehicle.LastWarn + TimeSpan.FromSeconds(1))
+                {
+                    vehicle.LastWarn = _timing.CurTime;
+                    _vgPopup.Self(rider.Value, Loc.GetString("vg-wheelchair-no-hands", ("chair", uid)), null, PopupType.SmallCaution);
+                }
+
+                return null;
+            }
+
+            delay *= 4f / hands;
+        }
+
+        return Quantize(TimeSpan.FromSeconds(delay / 10));
+    }
+
+    /// <summary>
+    ///     vg13 wheelchair check_hands(): 2 for each empty hand, 1 for each holding something, at most 4. A missing hand
+    ///     counts nothing.
+    /// </summary>
+    public int WheelchairHands(EntityUid rider)
+    {
+        if (!TryComp<HandsComponent>(rider, out var hands))
+            return 0;
+
+        var count = _hands.GetHandCount((rider, hands));
+        return Math.Clamp(count + _hands.CountFreeHands((rider, hands)), 0, 4);
+    }
+
+    /// <summary>
+    ///     vg13 office chair relaymove(): scooting on lube throws the rider off onto it.
+    /// </summary>
+    private bool LubeThrowsRider(EntityUid chair, EntityUid rider, TransformComponent xform)
+    {
+        if (!_net.IsServer || xform.GridUid is not { } gridUid || !TryComp<MapGridComponent>(gridUid, out var grid))
+            return false;
+
+        var here = _map.LocalToTile(gridUid, grid, xform.Coordinates);
+        _onBelt.Clear();
+        _lookup.GetLocalEntitiesIntersecting(gridUid, here, _onBelt, gridComp: grid);
+        foreach (var other in _onBelt)
+        {
+            if (!TryComp<SlipperyComponent>(other, out var slippery) || _vgSlip.KindOf(other) != VgSlipKind.Lube)
+                continue;
+
+            _buckle.Unbuckle(rider, null);
+            _vgSlip.TrySlip(other, slippery, rider);
+            return true;
+        }
+
+        return false;
     }
 
     private void OnVehicleMapInit(Entity<VehicleComponent> ent, ref MapInitEvent args)
@@ -53,6 +166,9 @@ public sealed partial class VgTileMovementSystem
             return;
 
         if (weightless && !CanPushOff(chair))
+            return;
+
+        if (LubeThrowsRider(chair, rider.Value, xform))
             return;
 
         var facing = xform.LocalRotation.GetCardinalDir();
