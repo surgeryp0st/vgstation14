@@ -102,9 +102,16 @@ public sealed partial class VgTileMovementSystem
             _map.FindGridsIntersecting(mapUid, box, ref _nearGrids, includeMap: false);
             foreach (var near in _nearGrids)
             {
+                // Only tiles really next to you: the box is the world's, and a turned grid's tiles in it can be further.
+                var local = Vector2.Transform(world, _transform.GetInvWorldMatrix(near.Owner));
                 foreach (var tileRef in _map.GetTilesIntersecting(near.Owner, near.Comp, box))
                 {
-                    if (!tileRef.Tile.IsEmpty)
+                    if (tileRef.Tile.IsEmpty)
+                        continue;
+
+                    var min = (Vector2) tileRef.GridIndices * near.Comp.TileSize;
+                    var closest = Vector2.Clamp(local, min, min + new Vector2(near.Comp.TileSize));
+                    if ((closest - local).Length() <= 1f)
                         return true;
                 }
             }
@@ -173,6 +180,13 @@ public sealed partial class VgTileMovementSystem
     {
         if (!TryComp<VgTileMoverComponent>(uid, out var tile))
             return;
+
+        // Landed on a grid at another angle: the step's direction in that grid's tiles.
+        if (tile.LandedTurn != Angle.Zero)
+        {
+            dir = tile.LandedTurn.RotateVec(dir.ToVec()).GetDir();
+            tile.LandedTurn = Angle.Zero;
+        }
 
         tile.LastMove = dir;
         _gravity.RefreshWeightless(uid);
@@ -339,6 +353,15 @@ public sealed partial class VgTileMovementSystem
             comp.Start = _timing.CurTime;
             comp.Duration = glide;
             Dirty(uid, comp);
+        }
+
+        // This grid's tiles are the frame now: a drift (and the last move) turned into its directions, so landing on a
+        // grid at another angle keeps going the same way across the world.
+        if (TryComp<VgTileMoverComponent>(uid, out var mover))
+        {
+            mover.LandedTurn = SpaceFrame(uid).Rotation - _transform.GetWorldRotation(grid);
+            mover.SpaceGrid = grid;
+            Dirty(uid, mover);
         }
     }
 

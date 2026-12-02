@@ -430,4 +430,79 @@ public sealed class VgTileMovementTest
 
         await pair.CleanReturnAsync();
     }
+    [Test]
+    public async Task FloatingOntoARotatedGrid()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        EntityUid walker = default, wall = default;
+        Entity<MapGridComponent> other = default;
+
+        await server.WaitPost(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            var mapSys = entMan.System<SharedMapSystem>();
+            var transform = entMan.System<SharedTransformSystem>();
+
+            // A second grid a few tiles east, turned 20 degrees.
+            other = mapSys.CreateGridEntity(map.MapId);
+            var plating = new Tile(tileDefs["Plating"].TileId);
+            for (var x = 0; x < 5; x++)
+            for (var y = 0; y < 5; y++)
+            {
+                mapSys.SetTile(other, new Vector2i(x, y), plating);
+            }
+            var gravity = entMan.EnsureComponent<Content.Shared.Gravity.GravityComponent>(other);
+            gravity.Inherent = true;
+            gravity.Enabled = true;
+            var gridOrigin = transform.GetWorldPosition(map.Grid.Owner);
+            transform.SetWorldPositionRotation(other.Owner, gridOrigin + new Vector2(20, 3), Angle.FromDegrees(20));
+
+            walker = entMan.SpawnEntity("MobHuman", At(map.Grid, 15, 5));
+        });
+        await server.WaitRunTicks(1);
+
+        await server.WaitAssertion(() =>
+        {
+            var tiles = entMan.System<VgTileMovementSystem>();
+            // Off the edge, then a square on, out of reach of anything: drifting east.
+            Assert.That(tiles.Step(walker, Direction.East, TimeSpan.FromSeconds(0.1)));
+            Assert.That(tiles.Step(walker, Direction.East, TimeSpan.FromSeconds(0.1)));
+        });
+
+        // It drifts until it's next to the other grid, and stops there.
+        await server.WaitRunTicks(30 * 4);
+        await server.WaitAssertion(() =>
+        {
+            var tiles = entMan.System<VgTileMovementSystem>();
+            Assert.That(entMan.GetComponent<VgTileMoverComponent>(walker).DriftDir, Is.EqualTo(Direction.Invalid), "stopped");
+            Assert.That(entMan.GetComponent<TransformComponent>(walker).ParentUid, Is.Not.EqualTo(other.Owner), "short of it");
+            Assert.That(tiles.CanPushOff(walker), "next to it");
+
+            // Its walls block like any grid's: find the tile a step east would land on, and wall it.
+            var transform = entMan.System<SharedTransformSystem>();
+            var ahead = transform.GetWorldPosition(walker) + transform.GetWorldRotation(map.Grid.Owner).RotateVec(new Vector2(1, 0));
+            var mapSys = entMan.System<SharedMapSystem>();
+            var landing = mapSys.WorldToTile(other, other.Comp, ahead);
+            wall = entMan.SpawnEntity("WallSolid", mapSys.ToCenterCoordinates(other, landing, other.Comp));
+            Assert.That(tiles.Step(walker, Direction.East, TimeSpan.FromSeconds(0.1)), Is.False, "the wall is in the way");
+            entMan.DeleteEntity(wall);
+
+            // Without it, the step lands on the centre of that tile, aboard the other grid.
+            Assert.That(tiles.Step(walker, Direction.East, TimeSpan.FromSeconds(0.1)));
+            var xform = entMan.GetComponent<TransformComponent>(walker);
+            Assert.That(xform.ParentUid, Is.EqualTo(other.Owner), "aboard");
+            Assert.That(xform.LocalPosition, Is.EqualTo(new Vector2(landing.X + 0.5f, landing.Y + 0.5f)));
+
+            // And walks its rows from there: east is its east now.
+            Assert.That(entMan.GetComponent<VgTileMoverComponent>(walker).LastMove, Is.EqualTo(Direction.East));
+            Assert.That(tiles.Step(walker, Direction.East, TimeSpan.FromSeconds(0.1)));
+            Assert.That(xform.LocalPosition, Is.EqualTo(new Vector2(landing.X + 1.5f, landing.Y + 0.5f)));
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

@@ -63,13 +63,13 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
         _selector.OnIntentPressed += intent => EntityManager.RaisePredictiveEvent(new VgSetIntentEvent(intent));
         _selector.OnZonePressed += zone => EntityManager.RaisePredictiveEvent(new VgSetZoneEvent(zone));
 
-        // vg13's gun mode buttons, before the intent selector.
+        // vg13's gun mode buttons, after the zone selector.
         _gunButtons = new VgGunModeButtons(state => sprite.Frame0(new SpriteSpecifier.Rsi(GunRsi, state)));
         _gunButtons.OnPressed += setting => EntityManager.RaisePredictiveEvent(new VgToggleAimSettingEvent(setting));
 
         var bar = hotbar.FindControl<BoxContainer>("Hotbar");
-        bar.AddChild(_gunButtons);
         bar.AddChild(_selector);
+        bar.AddChild(_gunButtons);
     }
 
     private void Detach()

@@ -58,4 +58,11 @@ public sealed partial class VgTileMoverComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public EntityUid? SpaceGrid;
+
+    /// <summary>
+    ///     A step from open space just landed on a grid turned this much from the old frame; the step's direction is
+    ///     turned to match.
+    /// </summary>
+    [ViewVariables]
+    public Angle LandedTurn;
 }
