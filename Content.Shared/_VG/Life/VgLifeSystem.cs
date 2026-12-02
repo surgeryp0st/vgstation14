@@ -52,6 +52,14 @@ public sealed partial class VgLifeSystem : EntitySystem
         Dirty(ent);
 
         var ev = new VgLifeTickEvent(ent.Comp.LifeTick);
-        RaiseLocalEvent(ent, ref ev);
+        try
+        {
+            RaiseLocalEvent(ent, ref ev);
+        }
+        catch (Exception e)
+        {
+            // One mob's broken tick shouldn't take the server down; log it whole so it can be fixed.
+            Log.Error($"Life() tick {ent.Comp.LifeTick} of {ToPrettyString(ent)} threw: {e}");
+        }
     }
 }
