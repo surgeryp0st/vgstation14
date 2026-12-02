@@ -71,3 +71,9 @@ vg-chat-ping = {$ms}ms
 
 # Server-wide notices (votes, restarts): vg13 to_chat(world, "<span class='notice'><B>...</B></span>").
 vg-chat-world-notice = <span class='notice'><b>{$message}</b></span>
+
+vg-ui-options-drag-dead-zone = Click-drag dead zone
+vg-ui-options-attack-animation = Attack animations
+vg-ui-options-attack-animation-item = Item
+vg-ui-options-attack-animation-person = Person
+vg-ui-options-attack-animation-none = None
