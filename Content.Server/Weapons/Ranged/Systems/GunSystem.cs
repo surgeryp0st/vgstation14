@@ -65,6 +65,10 @@ public sealed partial class GunSystem : SharedGunSystem
             }
         }
 
+        // VG: a vg13 shooter's client runs nothing of the shot, so nobody is left out of its effects.
+        var vgShooter = user is { } shooter && EntityManager.System<Content.Shared._VG.Combat.VgCombatSystem>().UsesIntents(shooter);
+        var predicting = vgShooter ? null : user;
+
         var fromMap = TransformSystem.ToMapCoordinates(fromCoordinates);
         var toMap = TransformSystem.ToMapCoordinates(toCoordinates).Position;
         var mapDirection = toMap - fromMap.Position;
@@ -123,7 +127,7 @@ public sealed partial class GunSystem : SharedGunSystem
                     else
                     {
                         userImpulse = false;
-                        Audio.PlayPredicted(gun.Comp.SoundEmpty, gun, user);
+                        Audio.PlayPredicted(gun.Comp.SoundEmpty, gun, predicting); // VG: predicting
                     }
 
                     // Something like ballistic might want to leave it in the container still
@@ -155,7 +159,8 @@ public sealed partial class GunSystem : SharedGunSystem
 
                     Del(ent);
 
-                    Audio.PlayPredicted(gun.Comp.SoundGunshotModified, gun, user);
+                    Audio.PlayPredicted(gun.Comp.SoundGunshotModified, gun, predicting); // VG: predicting
+                    VgKick(vgShooter, user, mapDirection, gun); // VG
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -193,8 +198,9 @@ public sealed partial class GunSystem : SharedGunSystem
                 shotProjectiles.Add(ammoEnt);
             }
 
-            MuzzleFlash(gun, ammoComp, mapDirection.ToAngle(), user);
-            Audio.PlayPredicted(gun.Comp.SoundGunshotModified, gun, user);
+            MuzzleFlash(gun, ammoComp, mapDirection.ToAngle(), predicting); // VG: predicting
+            Audio.PlayPredicted(gun.Comp.SoundGunshotModified, gun, predicting); // VG: predicting
+            VgKick(vgShooter, user, mapDirection, gun); // VG
         }
     }
 
@@ -251,6 +257,18 @@ public sealed partial class GunSystem : SharedGunSystem
         var angle = new Angle(direction.Theta + component.CurrentAngle.Theta * random);
         DebugTools.Assert(spread <= component.MaxAngleModified.Theta);
         return angle;
+    }
+
+    /// <summary>
+    ///     VG: the camera kick a vg13 shooter's client would have played itself (as SS14's client GunSystem does).
+    /// </summary>
+    private void VgKick(bool vgShooter, EntityUid? user, Vector2 direction, Entity<GunComponent> gun)
+    {
+        if (!vgShooter || user == null || direction == Vector2.Zero || gun.Comp.CameraRecoilScalarModified == 0)
+            return;
+
+        EntityManager.System<Content.Shared.Camera.SharedCameraRecoilSystem>()
+            .KickCamera(user.Value, -direction.Normalized() * 0.5f * gun.Comp.CameraRecoilScalarModified);
     }
 
     protected override void CreateEffect(EntityUid gunUid, MuzzleFlashEvent message, EntityUid? user = null)

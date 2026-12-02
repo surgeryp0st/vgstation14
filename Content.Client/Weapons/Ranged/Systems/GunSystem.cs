@@ -192,10 +192,22 @@ public sealed partial class GunSystem : SharedGunSystem
 
         if (_inputSystem.CmdStates.GetState(useKey) != BoundKeyState.Down && !gun.Comp.BurstActivated)
         {
+            // VG: shooting is server-only for vg13 mobs: tell the server the trigger's let go.
+            if (vgIntents && _vgShootRequested)
+            {
+                _vgShootRequested = false;
+                RaiseNetworkEvent(new RequestStopShootEvent { Gun = GetNetEntity(gun) });
+                return;
+            }
+
             if (gun.Comp.ShotCounter != 0)
                 RaisePredictiveEvent(new RequestStopShootEvent { Gun = GetNetEntity(gun) });
             return;
         }
+
+        // VG: one request a click; the server decides whether and when it fires (vg13 guns are semi-automatic).
+        if (vgIntents && _vgShootRequested)
+            return;
 
         if (gun.Comp.NextFire > Timing.CurTime)
             return;
@@ -225,6 +237,21 @@ public sealed partial class GunSystem : SharedGunSystem
 
         Log.Debug($"Sending shoot request tick {Timing.CurTick} / {Timing.CurTime}");
 
+        // VG: shooting is server-only for vg13 mobs (nothing of it is predicted): the server fires, and sends the shooter
+        // the shot, its sound, muzzle flash and camera kick like everyone else.
+        if (vgIntents)
+        {
+            _vgShootRequested = true;
+            RaiseNetworkEvent(new RequestShootEvent
+            {
+                Target = target,
+                Coordinates = GetNetCoordinates(coordinates),
+                Gun = GetNetEntity(gun),
+                Continuous = false,
+            });
+            return;
+        }
+
 
         RaisePredictiveEvent(new RequestShootEvent
         {
@@ -234,6 +261,8 @@ public sealed partial class GunSystem : SharedGunSystem
             Continuous = _cfg.GetCVar(CCVars.ControlHoldToAttackRanged),
         });
     }
+
+    private bool _vgShootRequested; // VG
 
     public override void Shoot(Entity<GunComponent> gun, List<(EntityUid? Entity, IShootable Shootable)> ammo,
         EntityCoordinates fromCoordinates, EntityCoordinates toCoordinates, out bool userImpulse, EntityUid? user = null, bool throwItems = false)

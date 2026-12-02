@@ -109,7 +109,7 @@ public abstract partial class SharedGunSystem
         {
             var message = Loc.GetString("vg-gun-point-blank", ("user", Identity.Entity(args.User, EntityManager)),
                 ("gun", gun.Owner), ("target", Identity.Entity(target, EntityManager)));
-            EntityManager.System<Content.Shared._VG.Popups.VgPopupSystem>().Visible(target, message, message, args.User);
+            EntityManager.System<Content.Shared._VG.Popups.VgPopupSystem>().Visible(target, message, message, null);
         }
     }
 }
