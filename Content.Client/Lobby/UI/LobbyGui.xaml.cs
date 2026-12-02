@@ -26,6 +26,8 @@ namespace Content.Client.Lobby.UI
 
             CollapseButton.OnPressed += _ => TogglePanel(false);
             ExpandButton.OnPressed += _ => TogglePanel(true);
+
+            SetupVgLobby(); // VG: vg13's lobby
         }
 
         public void SwitchState(LobbyGuiState state)

@@ -1,0 +1,13 @@
+vg-lobby-options-title = New Player Options
+vg-lobby-setup-character = Setup Character
+vg-lobby-declare-ready = Declare Ready
+vg-lobby-cancel-ready = You are ready (Cancel)
+vg-lobby-view-manifest = View the Crew Manifest
+vg-lobby-join-game = Join Game!
+vg-lobby-observe = Observe
+vg-lobby-mode = Game Mode: { $mode }
+vg-lobby-time-to-start = Time To Start: { $time }
+vg-lobby-delayed = DELAYED
+vg-lobby-round-time = Round Time: { $time }
+vg-lobby-counts = Players: { $players }   Players Ready: { $ready }
+vg-lobby-player-playing = { $name } (Playing)
