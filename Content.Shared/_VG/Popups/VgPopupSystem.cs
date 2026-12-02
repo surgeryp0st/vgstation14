@@ -15,6 +15,7 @@ namespace Content.Shared._VG.Popups;
 public sealed partial class VgPopupSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
+    [Dependency] private Robust.Shared.Timing.IGameTiming _timing = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedVgChatLineSystem _chatLines = default!;
 
@@ -34,6 +35,10 @@ public sealed partial class VgPopupSystem : EntitySystem
 
         if (_net.IsClient)
         {
+            // Re-predicting a tick (after a server correction) runs the same code again: show it once.
+            if (!_timing.IsFirstTimePredicted)
+                return;
+
             _popup.PopupClient(predictingUser == uid ? self : others, uid, predictingUser, type);
             if (predictingUser is { } predicting && (predictingUser == uid ? selfMarkup : othersMarkup) is { } line)
                 _chatLines.ToOne(predicting, line, ChatChannel.Visual, uid);

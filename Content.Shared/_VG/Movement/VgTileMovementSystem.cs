@@ -101,6 +101,24 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         SubscribeLocalEvent<MobMoverComponent, MapInitEvent>(OnMobMapInit);
         SubscribeLocalEvent<Content.Shared.Vehicle.Components.VehicleComponent, MapInitEvent>(OnVehicleMapInit);
         SubscribeLocalEvent<PullStartedMessage>(OnPullStarted);
+        SubscribeLocalEvent<VgTileMoverComponent, AttemptMobCollideEvent>(OnMobCollide);
+        SubscribeLocalEvent<VgTileMoverComponent, AttemptMobTargetCollideEvent>(OnMobTargetCollide);
+    }
+
+    /// <summary>
+    ///     SS14's soft mob collision pushes overlapping mobs apart with a velocity. vg13 has none: mobs block, swap or
+    ///     push a whole tile at a time (and a neck grab holds the victim on the grabber's own tile).
+    /// </summary>
+    private void OnMobCollide(Entity<VgTileMoverComponent> ent, ref AttemptMobCollideEvent args)
+    {
+        if (Handles(ent))
+            args.Cancelled = true;
+    }
+
+    private void OnMobTargetCollide(Entity<VgTileMoverComponent> ent, ref AttemptMobTargetCollideEvent args)
+    {
+        if (Handles(ent))
+            args.Cancelled = true;
     }
 
     private void OnMobMapInit(Entity<MobMoverComponent> ent, ref MapInitEvent args)

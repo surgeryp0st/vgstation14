@@ -4,6 +4,7 @@ using Content.Shared._VG.Input;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Input;
 using Content.Shared.Movement.Pulling.Components;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
 
 namespace Content.IntegrationTests.Tests._VG;
@@ -54,9 +55,18 @@ public sealed class VgGrabTest : InteractionTest
 
         // vg13's one second delay between upgrades.
         await RunSeconds(1.1f);
+        var grabberPos = SEntMan.GetComponent<TransformComponent>(SPlayer).LocalPosition;
         await PressKey(ContentKeyFunctions.UseItemInHand);
         await RunTicks(5);
         Assert.That(State, Is.EqualTo(VgGrabState.Neck));
+
+        // A neck grab holds them on the grabber's tile, and nothing shoves the two apart (SS14's mob collision would).
+        await RunSeconds(2.5f);
+        Assert.Multiple(() =>
+        {
+            Assert.That(SEntMan.GetComponent<TransformComponent>(SPlayer).LocalPosition, Is.EqualTo(grabberPos), "the grabber stays put");
+            Assert.That(SEntMan.GetComponent<TransformComponent>(STarget!.Value).LocalPosition, Is.EqualTo(grabberPos), "on the grabber's tile");
+        });
     }
 
     [Test]
