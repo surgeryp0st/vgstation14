@@ -339,3 +339,34 @@ vg-surgery-suture-burn-done-others = {CAPITALIZE($user)} finishes applying new s
 vg-surgery-suture-burn-done-self = You finish applying new skin to {$target}'s {$limb} with {THE($tool)}.
 vg-surgery-suture-fail-others = {CAPITALIZE($user)} pulls on {$target}'s {$limb} too hard and rips the skin!
 vg-surgery-suture-fail-self = You pull on {$target}'s {$limb} so hard, you rip the skin!
+
+# Cavity implants (vg13 implant.dm)
+vg-surgery-cavity-name = { $cavity ->
+    [head] cranial
+    [chest] thoracic
+    [groin] abdominal
+   *[other] {""}
+}
+vg-surgery-cavity-pain = The pain in your chest is living hell!
+vg-surgery-cavity-scrape-others = {CAPITALIZE($user)}'s hand slips, scraping tissue inside {$target}'s {$limb} with {THE($tool)}!
+vg-surgery-cavity-scrape-self = Your hand slips, scraping tissue inside {$target}'s {$limb} with {THE($tool)}!
+vg-surgery-make-cavity-begin-others = {CAPITALIZE($user)} starts making some space inside {$target}'s {$cavity} cavity with {THE($tool)}.
+vg-surgery-make-cavity-begin-self = You start making some space inside {$target}'s {$cavity} cavity with {THE($tool)}.
+vg-surgery-make-cavity-end-others = {CAPITALIZE($user)} makes some space inside {$target}'s {$cavity} cavity with {THE($tool)}.
+vg-surgery-make-cavity-end-self = You make some space inside {$target}'s {$cavity} cavity with {THE($tool)}.
+vg-surgery-close-cavity-begin-others = {CAPITALIZE($user)} starts mending {$target}'s {$cavity} cavity wall with {THE($tool)}.
+vg-surgery-close-cavity-begin-self = You start mending {$target}'s {$cavity} cavity wall with {THE($tool)}.
+vg-surgery-close-cavity-end-others = {CAPITALIZE($user)} mends {$target}'s {$cavity} cavity walls with {THE($tool)}.
+vg-surgery-close-cavity-end-self = You mend {$target}'s {$cavity} cavity walls with {THE($tool)}.
+vg-surgery-place-cavity-begin-others = {CAPITALIZE($user)} starts putting {THE($tool)} inside {$target}'s {$cavity} cavity.
+vg-surgery-place-cavity-begin-self = You start putting {THE($tool)} inside {$target}'s {$cavity} cavity.
+vg-surgery-place-cavity-end-others = {CAPITALIZE($user)} puts {THE($tool)} inside {$target}'s {$cavity} cavity.
+vg-surgery-place-cavity-end-self = You put {THE($tool)} inside {$target}'s {$cavity} cavity.
+vg-surgery-place-cavity-tear = You tear some vessels trying to fit such a big object in this cavity.
+vg-surgery-place-cavity-rip = You feel something rip in your {$limb}!
+vg-surgery-cavity-removal-begin-others = {CAPITALIZE($user)} starts poking around inside the incision on {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-cavity-removal-begin-self = You start poking around inside the incision on {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-cavity-removal-found-others = {CAPITALIZE($user)} takes something out of the incision on {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-cavity-removal-found-self = You take something out of the incision on {$target}'s {$limb} with {THE($tool)}.
+vg-surgery-cavity-removal-nothing-others = {CAPITALIZE($user)} could not find anything inside {$target}'s {$limb}, and pulls {THE($tool)} out.
+vg-surgery-cavity-removal-nothing-self = You could not find anything inside {$target}'s {$limb}.

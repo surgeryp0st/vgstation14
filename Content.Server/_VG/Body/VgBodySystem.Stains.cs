@@ -69,6 +69,12 @@ public sealed partial class VgBodySystem
             StainBody(surgeon, blood);
     }
 
+    public override void BloodyItem(EntityUid patient, EntityUid item)
+    {
+        if (_species.Get(patient)?.NoBlood != true)
+            Stain(item, BloodColor(patient));
+    }
+
     public override void InjectIntoBlood(EntityUid uid, string reagent, float amount)
     {
         if (amount <= 0 || !TryComp<BloodstreamComponent>(uid, out var bloodstream))

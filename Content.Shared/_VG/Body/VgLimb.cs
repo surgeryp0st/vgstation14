@@ -118,6 +118,12 @@ public sealed partial class VgLimb
     [DataField]
     public int Stage;
 
+    /// <summary>
+    ///     vg13 cavity: room has been made inside for an item (cavity implant surgery).
+    /// </summary>
+    [DataField]
+    public bool Cavity;
+
     public float Health => BruteDamage + BurnDamage;
 
     public bool IsRobotic => (Status & VgLimbStatus.Robot) != 0;
@@ -166,5 +172,6 @@ public sealed partial class VgLimb
         GermLevel = other.GermLevel;
         Open = other.Open;
         Stage = other.Stage;
+        Cavity = other.Cavity;
     }
 }

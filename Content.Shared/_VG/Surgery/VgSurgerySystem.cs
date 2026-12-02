@@ -210,6 +210,10 @@ public sealed partial class VgSurgerySystem : EntitySystem
         {
             quality = listed;
         }
+        else if (step.AnyItem && HasComp<Content.Shared.Item.ItemComponent>(args.Tool))
+        {
+            quality = 100;
+        }
         else if (step.Qualities.Count > 0 && TryComp<Content.Shared.Tools.Components.ToolComponent>(args.Tool, out var tool))
         {
             var qualities = tool.Qualities;

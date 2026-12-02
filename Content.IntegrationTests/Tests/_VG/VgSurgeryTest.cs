@@ -616,4 +616,61 @@ public sealed class VgSurgeryTest
 
         await pair.CleanReturnAsync();
     }
+
+    [Test]
+    public async Task CavityImplant()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var body = entMan.System<SharedVgBodySystem>();
+        Theatre t = default!;
+        EntityUid horn = default;
+
+        await server.WaitPost(() =>
+        {
+            t = Setup(entMan, map.GridCoords);
+            t.Body.Comp.Limbs[VgLimbs.Chest].Open = 3;
+            entMan.System<VgCombatSystem>().SetZone(t.Surgeon, VgLimbs.Chest);
+        });
+
+        async Task Step(string tool, float seconds)
+        {
+            await server.WaitPost(() => Assert.That(Use(entMan, t, tool), $"{tool} starts a step"));
+            await pair.RunSeconds(seconds + 0.5f);
+        }
+
+        await Step("VgSurgicalDrill", 6);
+        await server.WaitAssertion(() => Assert.That(t.Body.Comp.Limbs[VgLimbs.Chest].Cavity, "room made"));
+
+        // Any item that fits goes in.
+        await server.WaitPost(() =>
+        {
+            var hands = entMan.System<SharedHandsSystem>();
+            foreach (var held in hands.EnumerateHeld(t.Surgeon).ToList())
+                entMan.DeleteEntity(held);
+            horn = entMan.SpawnEntity("BikeHorn", entMan.GetComponent<TransformComponent>(t.Surgeon).Coordinates);
+            hands.TryPickupAnyHand(t.Surgeon, horn);
+            Assert.That(entMan.System<SharedInteractionSystem>().InteractUsing(t.Surgeon, horn, t.Patient,
+                entMan.GetComponent<TransformComponent>(t.Patient).Coordinates, checkCanInteract: false));
+        });
+        await pair.RunSeconds(8.5f);
+        await server.WaitAssertion(() =>
+        {
+            var chest = t.Body.Comp.Limbs[VgLimbs.Chest];
+            Assert.That(body.HiddenItem(t.Patient, chest), Is.EqualTo(horn), "the horn is inside");
+            Assert.That(chest.Cavity, Is.False, "and the cavity is full");
+        });
+
+        // And comes back out into the surgeon's hands.
+        await Step("VgHemostat", 2);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(body.HiddenItem(t.Patient, t.Body.Comp.Limbs[VgLimbs.Chest]), Is.Null);
+            Assert.That(entMan.System<SharedHandsSystem>().IsHolding(t.Surgeon, horn), "taken out");
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

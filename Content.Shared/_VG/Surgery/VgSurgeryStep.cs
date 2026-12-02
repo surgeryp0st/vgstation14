@@ -52,6 +52,12 @@ public abstract partial class VgSurgeryStep
     public bool Digging;
 
     /// <summary>
+    ///     vg13 <c>allowed_tools = list(/obj/item = 100)</c>: any item will do.
+    /// </summary>
+    [DataField]
+    public bool AnyItem;
+
+    /// <summary>
     ///     vg13 steps that ask which organ (input() in can_use()): the surgeon picks one of
     ///     <see cref="OrganChoices"/> first.
     /// </summary>

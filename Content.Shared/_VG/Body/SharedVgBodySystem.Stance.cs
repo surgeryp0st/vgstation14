@@ -244,6 +244,13 @@ public abstract partial class SharedVgBodySystem
     }
 
     /// <summary>
+    ///     vg13 <c>item.blood_DNA[target's]</c>: the patient's blood on an item. Server-side.
+    /// </summary>
+    public virtual void BloodyItem(EntityUid patient, EntityUid item)
+    {
+    }
+
+    /// <summary>
     ///     vg13 reagents.add_reagent() on a mob: into its blood. Server-side.
     /// </summary>
     public virtual void InjectIntoBlood(EntityUid uid, string reagent, float amount)
