@@ -17,6 +17,21 @@ public sealed partial class VgTileMoverComponent : Component
     public TimeSpan NextMove;
 
     /// <summary>
+    ///     vg13 keypresses: the movement keys held last tick, to tell which was pressed most recently.
+    /// </summary>
+    [ViewVariables]
+    public Content.Shared.Movement.Systems.MoveButtons HeldKeys;
+
+    /// <summary>
+    ///     Of up and down (+1/-1), and right and left, the one pressed last: it wins while both are held.
+    /// </summary>
+    [ViewVariables]
+    public int LastVertical;
+
+    [ViewVariables]
+    public int LastHorizontal;
+
+    /// <summary>
     ///     vg13 last_swap_time: when it last swapped places with someone.
     /// </summary>
     [DataField, AutoNetworkedField]

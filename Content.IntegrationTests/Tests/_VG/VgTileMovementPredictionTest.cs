@@ -106,4 +106,47 @@ public sealed class VgTileMovementPredictionTest : MovementTest
         Assert.That(xs[^1], Is.GreaterThan(xs[0] + 2), "it was dragged along");
         Assert.That(back, Is.Empty, "the dragged body went backwards on the client:\n" + string.Join("\n", back));
     }
+
+    /// <summary>
+    ///     vg13 client/MoveKey(): living mobs don't walk diagonally. Of two opposite keys the newest wins; of two
+    ///     perpendicular ones, north or south.
+    /// </summary>
+    [Test]
+    public async Task HeldKeysMakeOneCardinalDirection()
+    {
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.SpaceWind, false));
+        float X() => SEntMan.GetComponent<TransformComponent>(SPlayer).LocalPosition.X;
+        float Y() => SEntMan.GetComponent<TransformComponent>(SPlayer).LocalPosition.Y;
+
+        // East, then west pressed too: west wins while both are held.
+        var x0 = X();
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Down);
+        await RunTicks(15);
+        var x1 = X();
+        await SetMovementKey(DirectionFlag.West, BoundKeyState.Down);
+        await RunTicks(15);
+        var x2 = X();
+        await SetMovementKey(DirectionFlag.West, BoundKeyState.Up);
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Up);
+        await RunTicks(10);
+        Assert.Multiple(() =>
+        {
+            Assert.That(x1, Is.GreaterThan(x0), "walked east");
+            Assert.That(x2, Is.LessThan(x1), "the newer key, west, won");
+        });
+
+        // East and north held: north wins, so no step east and no diagonal.
+        var before = (X(), Y());
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Down);
+        await SetMovementKey(DirectionFlag.North, BoundKeyState.Down);
+        await RunTicks(15);
+        var after = (X(), Y());
+        await SetMovementKey(DirectionFlag.North, BoundKeyState.Up);
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Up);
+        Assert.Multiple(() =>
+        {
+            Assert.That(after.Item1, Is.EqualTo(before.Item1).Within(0.01f), "no step east");
+            Assert.That(after.Item2, Is.GreaterThan(before.Item2), "went north");
+        });
+    }
 }

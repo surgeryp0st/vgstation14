@@ -170,10 +170,25 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         // A step needs a direction key held, or a whole tick's input (NPC steering). What's left of a key let go of
         // partway through the tick isn't a step: SS14 makes a few pixels of it, here it would be a whole tile (and the
         // client stamps its input ahead, so a key let go of just before getting out of a chair arrives just after).
-        var input = walk + sprint;
         var mover = CompOrNull<InputMoverComponent>(uid);
-        var held = mover != null && (mover.HeldMoveButtons & MoveButtons.AnyDirection) != 0;
-        if (input.LengthSquared() < 0.0001f || !held && mover?.LastInputSubTick != ushort.MaxValue)
+        var held = mover?.HeldMoveButtons & MoveButtons.AnyDirection ?? MoveButtons.None;
+        Vector2 input;
+        if (held != MoveButtons.None)
+        {
+            // vg13 client/Move(): the keys make one direction, and then process_confused() may turn it.
+            var ev = new Content.Shared._VG.Status.VgMoveDirectionEvent(KeyDirection(uid, tile, held), Vector2.Zero);
+            RaiseLocalEvent(uid, ref ev);
+            input = ev.Walk;
+        }
+        else if (mover?.LastInputSubTick == ushort.MaxValue)
+            input = walk + sprint;
+        else
+            input = Vector2.Zero;
+
+        if (held == MoveButtons.None)
+            tile.HeldKeys = MoveButtons.None;
+
+        if (input.LengthSquared() < 0.0001f)
             return true;
 
         // SS14 input is relative to the view; turn it into the directions of the tiles being stepped on (the grid's,
@@ -187,7 +202,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (_timing.CurTime < tile.NextMove)
             return true;
 
-        var running = sprint.LengthSquared() > walk.LengthSquared();
+        var running = mover != null && held != MoveButtons.None ? mover.Sprinting : sprint.LengthSquared() > walk.LengthSquared();
         if (Delay(uid, running) is not { } delay)
             return true;
         if (HasComp<VgOfficeChairComponent>(uid))
@@ -217,6 +232,43 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         Step(uid, dir, delay);
         tile.Running = false;
         return true;
+    }
+
+    /// <summary>
+    ///     vg13 client/MoveKey(): the held movement keys as one direction (still relative to the view). Of two opposite
+    ///     keys the one pressed last wins; of two perpendicular ones, north or south wins (vg13 keeps the lowest direction
+    ///     bit), since only ghosts (CAN_MOVE_DIAGONALLY) walk diagonally.
+    /// </summary>
+    private Vector2 KeyDirection(EntityUid uid, VgTileMoverComponent tile, MoveButtons held)
+    {
+        var pressed = held & ~tile.HeldKeys;
+        tile.HeldKeys = held;
+
+        var vertical = Pick(held, pressed, MoveButtons.Up, MoveButtons.Down, ref tile.LastVertical);
+        var horizontal = Pick(held, pressed, MoveButtons.Right, MoveButtons.Left, ref tile.LastHorizontal);
+
+        if (vertical != 0 && horizontal != 0 && !HasComp<Content.Shared.Ghost.Components.GhostComponent>(uid))
+            horizontal = 0;
+
+        return new Vector2(horizontal, vertical);
+    }
+
+    /// <summary>
+    ///     +1, -1 or 0 along one axis: the held key, or of both, the newer.
+    /// </summary>
+    private static int Pick(MoveButtons held, MoveButtons pressed, MoveButtons plus, MoveButtons minus, ref int last)
+    {
+        var hasPlus = (held & plus) != 0;
+        var hasMinus = (held & minus) != 0;
+        if ((pressed & plus) != 0 && (pressed & minus) == 0)
+            last = 1;
+        else if ((pressed & minus) != 0 && (pressed & plus) == 0)
+            last = -1;
+
+        if (hasPlus && hasMinus)
+            return last;
+
+        return hasPlus ? 1 : hasMinus ? -1 : 0;
     }
 
     /// <summary>
