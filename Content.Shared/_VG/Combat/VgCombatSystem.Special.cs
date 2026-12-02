@@ -171,7 +171,7 @@ public sealed partial class VgCombatSystem
             _vgPopup.Visible(user,
                 Loc.GetString("vg-kick-trip", ("user", userIdentity), ("target", targetIdentity)),
                 Loc.GetString("vg-kick-trip-self", ("target", targetIdentity)),
-                user);
+                null);
             _status.Knockdown(user, trip);
             _status.Stun(user, trip);
             return;
@@ -191,7 +191,7 @@ public sealed partial class VgCombatSystem
 
         if (damage == 0)
         {
-            _audio.PlayPredicted(MissSound, target, user);
+            _audio.PlayPvs(MissSound, target);
             Visible(user, target, Loc.GetString("vg-kick-miss", ("user", userIdentity), ("target", targetIdentity)));
             return;
         }
@@ -200,7 +200,7 @@ public sealed partial class VgCombatSystem
         if (_inventory.TryGetSlotEntity(user, "shoes", out var shoes) && _clothing.Get(shoes.Value) is { } shoeStats)
             damage += (int) shoeStats.KickDamage;
 
-        _audio.PlayPredicted(PunchSound, target, user);
+        _audio.PlayPvs(PunchSound, target);
         Visible(user, target, Loc.GetString("vg-kick-hit",
             ("user", userIdentity), ("target", targetIdentity), ("verb", Loc.GetString(verb))));
 
@@ -236,7 +236,7 @@ public sealed partial class VgCombatSystem
             .WithVgAttack(VgArmorType.Melee, ZoneFor(target, comp), absorb: true);
         spec.VgArmorModifier = 0;
 
-        _audio.PlayPredicted(BiteSound, target, user);
+        _audio.PlayPvs(BiteSound, target);
         Visible(user, target, Loc.GetString("vg-bite-hit", ("user", userIdentity), ("target", targetIdentity)));
         _damageable.TryChangeDamage(target, spec, origin: user);
     }

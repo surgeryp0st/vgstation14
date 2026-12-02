@@ -70,7 +70,8 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
 
     protected override void DoDamageEffect(HashSet<EntityUid> targets, EntityUid? user, TransformComponent targetXform)
     {
-        var filter = Filter.Pvs(targetXform.Coordinates, entityMan: EntityManager).RemoveWhereAttachedEntity(o => o == user);
+        var predicting = VgPredictingUser(user); // VG: vg13 combat isn't predicted, so its attacker sees the flash too
+        var filter = Filter.Pvs(targetXform.Coordinates, entityMan: EntityManager).RemoveWhereAttachedEntity(o => o == predicting);
         _color.RaiseEffect(Color.Red, targets.ToList(), filter);
     }
 

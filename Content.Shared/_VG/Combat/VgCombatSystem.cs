@@ -43,6 +43,7 @@ namespace Content.Shared._VG.Combat;
 public sealed partial class VgCombatSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private Robust.Shared.Network.INetManager _net = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private VgSpeciesSystem _species = default!;
     [Dependency] private ActionBlockerSystem _blocker = default!;
@@ -278,6 +279,23 @@ public sealed partial class VgCombatSystem : EntitySystem
         if (!TryComp<VgIntentComponent>(user, out var comp) || target == user || !HasComp<MobStateComponent>(target))
             return false;
 
+        // Combat is the server's (nothing of it is predicted): the attacking client only says whether the click is
+        // ours, so SS14's hand interaction doesn't run in its place, and swings at once.
+        if (_net.IsClient)
+        {
+            switch (comp.Intent)
+            {
+                case VgIntent.Harm:
+                case VgIntent.Disarm:
+                    _melee.VgSwingFeedback(user, target);
+                    return true;
+                case VgIntent.Grab:
+                    return true;
+                default:
+                    return _standing.IsDown(target) && !_mobState.IsIncapacitated(target) && HasComp<VgStatusComponent>(target);
+            }
+        }
+
         // vg13 handleSpecialAttack(): a toggled kick or bite on harm intent.
         if (TrySpecialAttack(user, target, comp))
             return true;
@@ -300,7 +318,7 @@ public sealed partial class VgCombatSystem : EntitySystem
                     return false;
 
                 _status.Shake(target);
-                _audio.PlayPredicted(ThudSound, target, user);
+                _audio.PlayPvs(ThudSound, target);
                 Visible(user, target, Loc.GetString("vg-shake-awake",
                     ("user", Identity.Entity(user, EntityManager)), ("target", Identity.Entity(target, EntityManager))));
                 return true;
@@ -327,6 +345,13 @@ public sealed partial class VgCombatSystem : EntitySystem
 
         if (!_melee.TryGetWeapon(user, out var weaponUid, out var weapon) || weaponUid != used)
             return;
+
+        // Combat is the server's: the attacking client only swings.
+        if (_net.IsClient)
+        {
+            _melee.VgSwingFeedback(user, target);
+            return;
+        }
 
         _melee.AttemptLightAttack(user, weaponUid, weapon, target);
     }
@@ -371,7 +396,7 @@ public sealed partial class VgCombatSystem : EntitySystem
                     ("target", Identity.Entity(target, EntityManager)),
                     ("item", weapon),
                     ("limb", limbName)));
-                _audio.PlayPredicted(MissSound, target, user);
+                _audio.PlayPvs(MissSound, target);
                 return false;
             }
 
@@ -406,7 +431,7 @@ public sealed partial class VgCombatSystem : EntitySystem
         if (amount == 0)
         {
             Visible(user, target, Loc.GetString("vg-attack-miss-unarmed", ("user", userIdentity), ("target", targetIdentity)));
-            _audio.PlayPredicted(MissSound, target, user);
+            _audio.PlayPvs(MissSound, target);
             return false;
         }
 
@@ -457,18 +482,18 @@ public sealed partial class VgCombatSystem : EntitySystem
             body.Limbs.TryGetValue(VgLimbs.Head, out var head) && head.IsExisting)
         {
             Visible(user, target, Loc.GetString("vg-disarm-slap", ("user", userIdentity), ("target", targetIdentity)));
-            _audio.PlayPredicted(SlapSound, target, user);
+            _audio.PlayPvs(SlapSound, target);
             return;
         }
 
         if (random.Prob(40))
         {
             Visible(user, target, Loc.GetString("vg-disarm-miss", ("user", userIdentity), ("target", targetIdentity)));
-            _audio.PlayPredicted(MissSound, target, user);
+            _audio.PlayPvs(MissSound, target);
             return;
         }
 
-        _audio.PlayPredicted(ThudSound, target, user);
+        _audio.PlayPvs(ThudSound, target);
 
         if (random.Prob(40))
         {
@@ -544,6 +569,7 @@ public sealed partial class VgCombatSystem : EntitySystem
     /// </summary>
     private void Visible(EntityUid user, EntityUid target, string message)
     {
-        _vgPopup.Visible(target, message, message, user);
+        // Nobody predicted it (combat is server-only), so the attacker gets the message from the server too.
+        _vgPopup.Visible(target, message, message, null);
     }
 }

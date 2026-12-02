@@ -21,7 +21,7 @@ public sealed partial class MeleeSoundSystem : EntitySystem
     /// </summary>
     public void PlaySwingSound(EntityUid userUid, EntityUid weaponUid, MeleeWeaponComponent weaponComponent)
     {
-        _audio.PlayPredicted(weaponComponent.SwingSound, weaponUid, userUid);
+        _audio.PlayPredicted(weaponComponent.SwingSound, weaponUid, EntityManager.System<SharedMeleeWeaponSystem>().VgPredictingUser(userUid)); // VG: vg13 combat isn't predicted
     }
 
     /// <summary>
@@ -33,6 +33,7 @@ public sealed partial class MeleeSoundSystem : EntitySystem
     /// <param name="hitSoundOverride"> A sound can be supplied by the <see cref="MeleeHitEvent"/> itself to override everything else </param>
     public void PlayHitSound(EntityUid targetUid, EntityUid? userUid, string? damageType, SoundSpecifier? hitSoundOverride, MeleeWeaponComponent weaponComponent)
     {
+        userUid = EntityManager.System<SharedMeleeWeaponSystem>().VgPredictingUser(userUid); // VG: vg13 combat isn't predicted
         var hitSound      = weaponComponent.HitSound;
         var noDamageSound = weaponComponent.NoDamageSound;
 

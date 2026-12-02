@@ -143,7 +143,7 @@ public sealed partial class VgGrabSystem : EntitySystem
         grabbed.Grabber = user;
         Dirty(target, grabbed);
 
-        _audio.PlayPredicted(GrabSound, target, user);
+        _audio.PlayPvs(GrabSound, target);
         Visible(user, user, Loc.GetString("vg-grab-passive",
             ("user", Identity.Entity(user, EntityManager)),
             ("target", targetIdentity)));
@@ -308,7 +308,8 @@ public sealed partial class VgGrabSystem : EntitySystem
 
     private void OnGrabbedMoveInput(Entity<VgGrabbedComponent> ent, ref MoveInputEvent args)
     {
-        if (!args.HasDirectionalMovement || _timing.ApplyingState)
+        // Struggling free is the server's, like the rest of a grab.
+        if (!args.HasDirectionalMovement || _timing.ApplyingState || _net.IsClient)
             return;
 
         var state = GetState(ent.Comp.Grabber, ent);
@@ -343,7 +344,8 @@ public sealed partial class VgGrabSystem : EntitySystem
             return;
 
         args.Handled = true;
-        Upgrade((args.User, grabber));
+        if (_net.IsServer) // grabs are server-only
+            Upgrade((args.User, grabber));
     }
 
     /// <summary>
@@ -355,7 +357,8 @@ public sealed partial class VgGrabSystem : EntitySystem
             return;
 
         args.Handled = true;
-        Upgrade((args.User, grabber));
+        if (_net.IsServer) // grabs are server-only
+            Upgrade((args.User, grabber));
     }
 
     /// <summary>
@@ -421,6 +424,7 @@ public sealed partial class VgGrabSystem : EntitySystem
 
     private void Visible(EntityUid uid, EntityUid predictingUser, string message)
     {
-        _popup.Visible(uid, message, message, predictingUser, Content.Shared.Popups.PopupType.MediumCaution);
+        // Grabs are server-only: nobody predicted it, so everyone, the grabber included, gets it from the server.
+        _popup.Visible(uid, message, message, null, Content.Shared.Popups.PopupType.MediumCaution);
     }
 }
