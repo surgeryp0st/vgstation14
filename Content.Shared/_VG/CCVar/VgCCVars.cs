@@ -102,4 +102,11 @@ public sealed class VgCCVars
     public static readonly CVarDef<bool> TileThrows =
         CVarDef.Create("vg.tile_throws", false, CVar.SERVER | CVar.REPLICATED);
 
+    /// <summary>
+    ///     Which version of vg's network timing (VgNetTimingSystem) this client has had applied, so a config saved with
+    ///     SS14's values is moved over once and the player's own changes after that stay.
+    /// </summary>
+    public static readonly CVarDef<int> NetTimingVersion =
+        CVarDef.Create("vg.net_timing_version", 0, CVar.CLIENTONLY | CVar.ARCHIVE);
+
 }
