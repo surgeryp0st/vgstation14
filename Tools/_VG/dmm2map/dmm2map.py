@@ -10,6 +10,7 @@ coverage. `--check` validates every prototype in mapping.yml against Resources/P
 import argparse
 import base64
 import collections
+import json
 import glob
 import math
 import os
@@ -237,6 +238,10 @@ def device_state(rule, atom):
     """Extra components setting a pump's or valve's initial state from the vg13 vars (vg13 starts them off/closed)."""
     if "enabled" in rule:
         return ["    - type: " + rule["enabled"], f"      enabled: {str(var_flag(atom, 'on')).lower()}"]
+    if "id_tag" in rule:
+        # `id_tag: Component` copies vg13's id_tag onto that component's idTag (flashers and their buttons).
+        tag = atom.vars.get("id_tag", "").strip().strip('"')
+        return ["    - type: " + rule["id_tag"], f"      idTag: {json.dumps(tag)}"] if tag else None
     if rule.get("valve"):
         is_open = atom.path.endswith("/open") or var_flag(atom, "openDuringInit") or var_flag(atom, "open")
         return ["    - type: GasValve", f"      open: {str(is_open).lower()}"]

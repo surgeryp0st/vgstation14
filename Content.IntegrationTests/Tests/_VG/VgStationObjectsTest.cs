@@ -20,7 +20,7 @@ public sealed class VgStationObjectsTest
         ("VgGirderReinforced", "reinforced"), ("VgSink", "sink"), ("VgMirror", "mirror"),
         ("VgPlasticFlaps", "plasticflaps"), ("VgPlasticFlapsAirtight", "plasticflaps"),
         ("VgFilingCabinet", "filingcabinet"), ("VgChestDrawer", "chestdrawer"), ("VgBeerKeg", "beertank"),
-        ("VgUrinal", "urinal"),
+        ("VgUrinal", "urinal"), ("VgFlasherButton", "launcherbtt"),
     };
 
     [Test]

@@ -8,6 +8,47 @@
   },
   "states": [
     {
+      "name": "mflash1",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "mflash_flash",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "mflash1-p"
+    },
+    {
+      "name": "pflash1"
+    },
+    {
+      "name": "pflash_flash",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "pflash1-p"
+    },
+    {
+      "name": "pflash-s"
+    },
+    {
       "name": "plasticflaps"
     },
     {
