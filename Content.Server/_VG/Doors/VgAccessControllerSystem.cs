@@ -17,6 +17,7 @@ namespace Content.Server._VG.Doors;
 public sealed partial class VgAccessControllerSystem : EntitySystem
 {
     [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private VgAirlockControllerSystem _airlocks = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private PowerReceiverSystem _power = default!;
@@ -56,7 +57,8 @@ public sealed partial class VgAccessControllerSystem : EntitySystem
         _appearance.SetData(uid, VgAccessMachineVisuals.State, state);
     }
 
-    private Entity<DoorComponent>? Door(string tag)
+    /// <summary>The airlock with this vg13 id_tag, if any.</summary>
+    public Entity<DoorComponent>? Door(string tag)
     {
         if (tag.Length == 0)
             return null;
@@ -69,7 +71,7 @@ public sealed partial class VgAccessControllerSystem : EntitySystem
         return null;
     }
 
-    private static bool IsOpen(Entity<DoorComponent>? door)
+    public static bool IsOpen(Entity<DoorComponent>? door)
     {
         return door is { } d && d.Comp.State != DoorState.Closed;
     }
@@ -131,27 +133,64 @@ public sealed partial class VgAccessControllerSystem : EntitySystem
     {
         if (maybeDoor is not { } door)
             return;
-        var open = door.Comp.State != DoorState.Closed;
         if (command == "toggle")
-            command = open ? "close" : "open";
+            command = IsOpen(door) ? "close" : "open";
+        DoorCommand(door, command == "open" ? "secure_open" : "secure_close");
+    }
 
-        TryComp<DoorBoltComponent>(door, out var bolts);
-        var wantOpen = command == "open";
-        if (open != wantOpen)
-        {
-            if (bolts != null)
-                _doors.SetBoltsDown((door, bolts), false);
-            if (wantOpen)
-                _doors.StartOpening(door, door.Comp); // vg13 open(1)
-            else
-                _doors.StartClosing(door, door.Comp); // vg13 close(1): forced, power or not
-        }
-        if (bolts == null)
+    /// <summary>
+    ///     vg13 airlock receive_signal() (airlock_control.dm): open, close, lock, unlock, secure_open, secure_close.
+    ///     Opening and closing are forced, power or not; the secure ones unbolt, move the door and bolt it again.
+    /// </summary>
+    public void DoorCommand(Entity<DoorComponent>? maybeDoor, string command)
+    {
+        if (maybeDoor is not { } door)
             return;
-        if (wantOpen || !open)
-            _doors.SetBoltsDown((door, bolts), true);
-        else
-            _boltWhenShut[door] = _timing.CurTime + BoltTimeout; // SS14 won't finish closing a bolted door
+        TryComp<DoorBoltComponent>(door, out var bolts);
+        var open = IsOpen(door);
+        switch (command)
+        {
+            case "open":
+                if (!open)
+                    _doors.StartOpening(door, door.Comp); // vg13 open(1)
+                break;
+            case "close":
+                if (open)
+                    _doors.StartClosing(door, door.Comp); // vg13 close(1): forced, power or not
+                break;
+            case "lock":
+            case "unlock":
+                if (bolts != null)
+                    _doors.SetBoltsDown((door, bolts), command == "lock");
+                break;
+            case "secure_open":
+            case "secure_close":
+                var wantOpen = command == "secure_open";
+                if (open != wantOpen)
+                {
+                    if (bolts != null)
+                        _doors.SetBoltsDown((door, bolts), false);
+                    if (wantOpen)
+                        _doors.StartOpening(door, door.Comp);
+                    else
+                        _doors.StartClosing(door, door.Comp);
+                }
+                if (bolts == null)
+                    break;
+                if (wantOpen || !open)
+                    _doors.SetBoltsDown((door, bolts), true);
+                else
+                    _boltWhenShut[door] = _timing.CurTime + BoltTimeout; // SS14 won't finish closing a bolted door
+                break;
+        }
+    }
+
+    /// <summary>vg13 door status for an airlock program: whether it's open, and whether it's bolted.</summary>
+    public (bool Open, bool Locked) DoorStatus(Entity<DoorComponent>? door)
+    {
+        if (door is not { } d)
+            return (false, true); // vg13 assumes closed and locked until the door reports in
+        return (IsOpen(d), TryComp<DoorBoltComponent>(d, out var bolts) && bolts.BoltsDown);
     }
 
     /// <summary>vg13 access_button attack_hand().</summary>
@@ -178,23 +217,30 @@ public sealed partial class VgAccessControllerSystem : EntitySystem
         {
             if (controller.IdTag != ent.Comp.MasterTag || !_power.IsPowered(uid))
                 continue;
-            switch (ent.Comp.Command)
-            {
-                case "cycle_exterior":
-                    Command((uid, controller), "cycle_ext_door");
-                    break;
-                case "cycle_interior":
-                    Command((uid, controller), "cycle_int_door");
-                    break;
-                case "cycle":
-                    // vg13's backwards-compatible cycle: to the outside if the inside's open.
-                    Command((uid, controller), IsOpen(Door(controller.InteriorTag)) ? "cycle_ext_door" : "cycle_int_door");
-                    break;
-            }
+            Signal((uid, controller), ent.Comp.Command);
         }
+        _airlocks.Signal(ent.Comp.MasterTag, ent.Comp.Command);
 
         SetButtonState(ent, "access_button_cycle");
         ent.Comp.FlickEnd = _timing.CurTime + FlickTime;
+    }
+
+    /// <summary>vg13 airlock program receive_signal() for an access controller: a button's or sensor's command.</summary>
+    public void Signal(Entity<VgAccessControllerComponent> controller, string command)
+    {
+        switch (command)
+        {
+            case "cycle_exterior":
+                Command(controller, "cycle_ext_door");
+                break;
+            case "cycle_interior":
+                Command(controller, "cycle_int_door");
+                break;
+            case "cycle":
+                // vg13's backwards-compatible cycle: to the outside if the inside's open.
+                Command(controller, IsOpen(Door(controller.Comp.InteriorTag)) ? "cycle_ext_door" : "cycle_int_door");
+                break;
+        }
     }
 
     public override void Update(float frameTime)
@@ -234,3 +280,4 @@ public sealed partial class VgAccessControllerSystem : EntitySystem
         }
     }
 }
+

@@ -658,6 +658,9 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                             lines.append(f"      {field}: " + (json.dumps(v.strip('"')) if v.startswith('"') else v))
                         if lines:
                             extra += ["    - type: " + comp] + lines
+                if rule.get("vent_off"):
+                    # `vent_off: true`: vg13 vents start off unless the map turns them on (dual-port airlock vents).
+                    extra += ["    - type: GasVentPump", f"      enabled: {str(var_flag(a, 'on')).lower()}"]
                 if rule.get("access"):
                     # `access: true` copies vg13's req_access_txt / req_one_access_txt.
                     extra += access_reader(a) or []
