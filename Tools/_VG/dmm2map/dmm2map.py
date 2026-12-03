@@ -111,7 +111,19 @@ def load_prototypes():
         return any(norot(par, seen + (pid,)) for par in _parents(p))
 
     no_rotation = {pid for pid in protos if norot(pid)}
-    return entities, tiles, no_rotation
+
+    def receiver(pid, seen=()):
+        # Takes power from LV cable: an APC power receiver (own or inherited) that isn't marked as needing none.
+        p = protos.get(pid)
+        if p is None or pid in seen:
+            return None
+        for c in p.get("components") or []:
+            if isinstance(c, dict) and c.get("type") in ("ApcPowerReceiver", "ExtensionCableReceiver"):
+                return c.get("needsPower", True) is not False
+        return next((r for r in (receiver(par, seen + (pid,)) for par in _parents(p)) if r is not None), None)
+
+    powered = {pid for pid in protos if receiver(pid)}
+    return entities, tiles, no_rotation, powered
 
 
 class Rules:
@@ -147,7 +159,7 @@ class Rules:
         return self._find(self.atoms, path)
 
     def check(self):
-        entities, tiles, _ = load_prototypes()
+        entities, tiles, _, _ = load_prototypes()
         bad = []
         for table in (self.tiles, self.atoms):
             for k, v in table.items():
@@ -491,6 +503,105 @@ def wire_smes(smes_tiles, terminals, cables, cable_dirs, apc_tiles, placed):
     return hv, substations, anchors, summary
 
 
+def unpowered_areas(vg13):
+    """vg13 areas with requires_power = 0 (own or inherited; code/game/area): shuttles, pods and the like run without
+    an APC."""
+    own = {}
+    for f in glob.glob(os.path.join(vg13, "code", "**", "*.dm"), recursive=True):
+        current = None
+        for line in open(f, encoding="utf-8", errors="replace"):
+            if line.startswith("/area"):
+                current = line.split("//")[0].strip().rstrip("{").strip()
+                continue
+            if current and line.strip() and not line[0].isspace():
+                current = None
+            m = re.match(r"\s+requires_power\s*=\s*(\w+)", line)
+            if current and m:
+                own[current] = m.group(1) not in ("0", "FALSE", "null")
+
+    def requires(path):
+        while path.startswith("/area"):
+            if path in own:
+                return own[path]
+            path = path.rsplit("/", 1)[0]
+        return True
+
+    return requires
+
+
+LV_REACH = 2  # tiles: SS14 cables power receivers within 3 (ExtensionCable ranges); a tile of margin.
+
+
+def route_lv(apc_tiles, areas, tiles, walls, placed, powered):
+    """SS14 LV ("apc extension") cable for each APC: a tree from the APC that comes within LV_REACH of every machine
+    and light in its area that takes power, growing each time by the cheapest path to the nearest one still out of
+    reach. It keeps to the area's floor where it can (walls cost 3, other areas 4) and never crosses space."""
+    import heapq
+    by_area = collections.defaultdict(list)
+    for t in sorted(apc_tiles):
+        if t in areas:
+            by_area[areas[t]].append(t)
+    consumers = collections.defaultdict(set)
+    for proto, entries in placed.items():
+        if proto not in powered:
+            continue
+        for e in entries:
+            t = (e[0], e[1])
+            if areas.get(t) in by_area and t not in apc_tiles:
+                consumers[areas[t]].add(t)
+    reach = [(dx, dy) for dx in range(-LV_REACH, LV_REACH + 1) for dy in range(-LV_REACH, LV_REACH + 1)
+             if dx * dx + dy * dy <= LV_REACH * LV_REACH]
+
+    lv, unreachable, cut_off = set(), 0, []
+    for area, apcs in by_area.items():
+        tree = set(apcs)
+        # cover: cable tile -> machines a cable there powers.
+        cover = collections.defaultdict(set)
+        for (tx, ty) in consumers[area]:
+            for dx, dy in reach:
+                cover[(tx + dx, ty + dy)].add((tx, ty))
+        left = set(consumers[area])
+        for t in tree:
+            left -= cover.get(t, set())
+        while left:
+            dist, prev, heap, goal = {}, {}, [], None
+            for t in tree:
+                dist[t] = 0
+                heap.append((0, t))
+            heapq.heapify(heap)
+            while heap:
+                d, t = heapq.heappop(heap)
+                if d > dist[t]:
+                    continue
+                if cover.get(t, set()) & left:
+                    goal = t
+                    break
+                x, y = t
+                for nb in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if tiles.get(nb, 0) == 0:
+                        continue
+                    step = 3 if nb in walls else 1 if areas.get(nb) == area else 4
+                    if d + step < dist.get(nb, 1 << 30):
+                        dist[nb] = d + step
+                        prev[nb] = t
+                        heapq.heappush(heap, (d + step, nb))
+            if goal is None:
+                unreachable += len(left)
+                cut_off.append(f"{area.rsplit('/', 1)[-1]} ({len(left)})")
+                break
+            t = goal
+            while t not in tree:
+                tree.add(t)
+                left -= cover.get(t, set())
+                t = prev[t]
+            left -= cover.get(goal, set())
+        lv |= tree
+    n = sum(len(c) for c in consumers.values())
+    print(f"LV: {len(lv)} cable tiles for {n} powered machines in {len(by_area)} APC areas, {unreachable} out of reach"
+          + (f": {', '.join(cut_off)}" if cut_off else ""))
+    return lv
+
+
 def convert(src, dst, z, margin, rules, rig_power=False, station=None):
     defs, cells = dmm.parse(src)
     level = {(x, y): k for (x, y, zz), k in cells.items() if zz == z}
@@ -716,12 +827,27 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
     cables |= {t for t in apc_tiles if t in hv_tiles}
     placed["CableMV"] = [(gx, gy, 0.0) for gx, gy in sorted(cables)]
     print(grid_summary + f"; {sum(1 for t in apc_tiles if t in hv_tiles)} of {len(apc_tiles)} APCs sit on the generator side")
-    # vg13 powers an APC's whole area. SS14's machines only take power from LV cable, so every floor tile of an area
-    # with an APC gets LV, which makes the APC's network its area (the decision in docs/_VG/port-decisions.md).
+    # SS14's machines take power from LV cable near them (the decision in docs/_VG/port-decisions.md: SS14's cables,
+    # with real LV runs from each APC to the machines of its area).
     apc_areas = {areas[t] for t in apc_tiles if t in areas}
-    placed["CableApcExtension"] = [(gx, gy, 0.0) for (gx, gy), ap in sorted(areas.items())
-                                   if ap in apc_areas and tiles.get((gx, gy), 0) != 0 and (gx, gy) not in walls
-                                   and (gx, gy) not in smes_tiles]
+    powered = load_prototypes()[3]
+    lv = route_lv(apc_tiles, areas, tiles, walls, placed, powered)
+    placed["CableApcExtension"] = [(gx, gy, 0.0) for gx, gy in sorted(lv)]
+    # vg13 areas that need no power (shuttles, pods): their machines need none either.
+    requires = unpowered_areas(os.path.join(os.path.dirname(os.path.abspath(src)), ".."))
+    free = 0
+    for proto in list(placed):
+        if proto not in powered:
+            continue
+        entries = []
+        for e in placed[proto]:
+            if not requires(areas.get((e[0], e[1]), "/area")):
+                extra = list(e[3]) if len(e) > 3 and e[3] else []
+                e = (e[0], e[1], e[2], extra + ["    - type: ApcPowerReceiver", "      needsPower: false"]) + tuple(e[4:])
+                free += 1
+            entries.append(e)
+        placed[proto] = entries
+    print(f"{free} machines in vg13 areas that need no power")
 
     for gx, gy, name in lattice:
         if tiles.get((gx, gy), 0) == 0:
