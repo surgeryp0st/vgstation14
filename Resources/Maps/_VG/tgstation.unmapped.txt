@@ -102,9 +102,7 @@
 3	/obj/item/weapon/cartridge/signal/toxins
 3	/obj/item/weapon/stock_parts/console_screen
 2	/obj/docking_port/destination/ert/station
-2	/obj/machinery/mass_driver
 2	/obj/structure/reagent_dispensers/peppertank
-2	/obj/machinery/driver_button
 2	/obj/machinery/vending/boozeomat
 2	/obj/machinery/vending/assist
 2	/obj/item/device/silicate_sprayer

@@ -1,0 +1,98 @@
+# vg13 /obj/machinery/mass_driver (mass_driver.dm): see VgMassDriverSystem. A floor plate, walked over; faces its dir.
+- type: entity
+  parent: BaseStructure
+  id: VgMassDriver
+  name: mass driver
+  description: Shoots things into space.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/stationobjs.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: mass_driver
+      map: ["enum.VgMassDriverVisuals.Firing"]
+  - type: Icon
+    sprite: _VG/obj/stationobjs.rsi
+    state: mass_driver
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgMassDriverVisuals.Firing:
+        enum.VgMassDriverVisuals.Firing:
+          True: { state: mass_driver1 }
+          False: { state: mass_driver }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        hard: false
+        mask:
+        - MachineMask
+  - type: ApcPowerReceiver
+    powerLoad: 2
+  - type: ExtensionCableReceiver
+  - type: VgMassDriver
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 /obj/machinery/driver_button (buttons.dm).
+- type: entity
+  parent: BaseStructure
+  id: VgDriverButton
+  name: mass driver button
+  description: A remote control switch for a mass driver.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/objects.rsi
+    noRot: true
+    layers:
+    - state: launcherbtt
+      map: ["enum.VgDriverButtonVisuals.Active"]
+  - type: Icon
+    sprite: _VG/obj/objects.rsi
+    state: launcherbtt
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgDriverButtonVisuals.Active:
+        enum.VgDriverButtonVisuals.Active:
+          True: { state: launcheract }
+          False: { state: launcherbtt }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+        mask:
+        - MachineMask
+  - type: ApcPowerReceiver
+    powerLoad: 2
+  - type: ExtensionCableReceiver
+  - type: VgDriverButton

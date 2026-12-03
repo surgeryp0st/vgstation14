@@ -182,7 +182,7 @@ atoms:
   /obj/machinery/door/window: {proto: VgWindoor, rot: dir, states: {right: VgWindoorRight, leftsecure: VgWindoorSecure, rightsecure: VgWindoorSecureRight}}
   /obj/machinery/door/window/brigdoor: {proto: VgWindoorSecure, id_tag: VgIdTag, rot: dir, states: {right: VgWindoorRight, left: VgWindoor, rightsecure: VgWindoorSecureRight}}
   # Blast doors and shutters mapped with density = 0 start open.
-  /obj/machinery/door/poddoor: {proto: BlastDoor, open: BlastDoorOpen}
+  /obj/machinery/door/poddoor: {proto: BlastDoor, open: BlastDoorOpen, id_tag: VgIdTag}
   /obj/machinery/door/poddoor/shutters: {proto: ShuttersNormal, open: ShuttersNormalOpen}
   /obj/machinery/door/poddoor/glass: {proto: ShuttersWindow, open: ShuttersWindowOpen}
 
@@ -333,6 +333,8 @@ atoms:
   /obj/machinery/igniter: {proto: VgIgniter, id_tag: VgIgniter, on_var: true}
   /obj/machinery/sparker: {proto: VgSparker, id_tag: VgSparker}
   /obj/machinery/ignition_switch: {proto: VgIgnitionSwitch, id_tag: VgIgnitionSwitch}
+  /obj/machinery/mass_driver: {proto: VgMassDriver, rot: dir, id_tag: VgMassDriver}
+  /obj/machinery/driver_button: {proto: VgDriverButton, id_tag: VgDriverButton}
   /obj/machinery/door_timer: {proto: VgDoorTimer, id_tag: VgDoorTimer, pixel_dir: 32}
   /obj/machinery/door_timer/cell_1: {proto: VgDoorTimer, id_tag: VgDoorTimer, pixel_dir: 32, tag: "Cell 1"}
   /obj/machinery/door_timer/cell_2: {proto: VgDoorTimer, id_tag: VgDoorTimer, pixel_dir: 32, tag: "Cell 2"}

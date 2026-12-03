@@ -23,7 +23,8 @@ public sealed class VgStationObjectsTest
         ("VgUrinal", "urinal"), ("VgFlasherButton", "launcherbtt"),
         ("VgDoorTimer", "frame"), ("VgStatusDisplay", "frame"),
         ("VgHolosignMorgue", "base"), ("VgHolosignSwitch", "light-p"), ("VgTankDispenser", "dispenser"), ("VgIgniter", "igniter0"),
-        ("VgSparker", "migniter-p"), ("VgIgnitionSwitch", "launcherbtt"),
+        ("VgSparker", "migniter-p"), ("VgIgnitionSwitch", "launcherbtt"), ("VgDriverButton", "launcherbtt"),
+        ("VgMassDriver", "mass_driver"),
         ("VgLinenBin", "linenbin-full"),
     };
 
