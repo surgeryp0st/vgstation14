@@ -113,7 +113,7 @@ atoms:
   /obj/structure/shuttle/diag_wall/black: {proto: VgShuttleDiagonalWallBlack, rot: dir, under: VgSpaceUnder}
   /obj/structure/shuttle/diag_wall/smooth/black: {proto: VgShuttleDiagonalWallSmoothBlack, rot: dir, under: VgSpaceUnder}
   /obj/structure/lattice: {tile: Lattice}
-  /obj/structure/catwalk: {proto: Catwalk}
+  /obj/structure/catwalk: {proto: VgCatwalk}
   /obj/structure/window/reinforced: {proto: VgWindowReinforcedDirectional, rot: dir}
   /obj/structure/window/reinforced/plasma: {proto: VgPlasmaWindowReinforcedDirectional, rot: dir}
   /obj/structure/window/full/reinforced: {proto: VgWindowReinforced}
@@ -125,11 +125,28 @@ atoms:
   /obj/structure/table/reinforced: {proto: VgTableReinforced}
   /obj/structure/table/glass: {proto: VgTableGlass}
   /obj/structure/table/woodentable/poker: {proto: VgTablePoker}
-  /obj/structure/rack: {proto: Rack}
-  /obj/structure/bed: {proto: Bed}
-  /obj/structure/bed/chair: {proto: Chair, rot: dir}
-  /obj/structure/bed/chair/comfy: {proto: ChairOfficeDark, rot: dir}
-  /obj/structure/bed/chair/office: {proto: ChairOfficeLight, rot: dir}
+  /obj/structure/rack: {proto: VgRack}
+  /obj/structure/bed: {proto: VgBed}
+  /obj/structure/bed/chair: {proto: VgChair, rot: dir}
+  /obj/structure/bed/chair/comfy: {proto: VgComfyChair, rot: dir}
+  /obj/structure/bed/chair/comfy/beige: {proto: VgComfyChairBeige, rot: dir}
+  /obj/structure/bed/chair/comfy/lime: {proto: VgComfyChairLime, rot: dir}
+  /obj/structure/bed/chair/comfy/brown: {proto: VgComfyChairBrown, rot: dir}
+  /obj/structure/bed/chair/comfy/teal: {proto: VgComfyChairTeal, rot: dir}
+  /obj/structure/bed/chair/comfy/black: {proto: VgComfyChairBlack, rot: dir}
+  /obj/structure/bed/chair/comfy/red: {proto: VgComfyChairRed, rot: dir}
+  /obj/structure/bed/chair/office: {proto: VgChairOfficeLight, rot: dir}
+  /obj/structure/bed/chair/office/dark: {proto: VgChairOfficeDark, rot: dir}
+  /obj/structure/bed/chair/wood: {proto: VgChairWood, rot: dir}
+  /obj/structure/bed/chair/wood/wings: {proto: VgChairWoodWings, rot: dir}
+  /obj/structure/bed/chair/wood/pew/mid: {proto: VgPewMid, rot: dir}
+  /obj/structure/bed/chair/wood/pew/left: {proto: VgPewLeft, rot: dir}
+  /obj/structure/bed/chair/wood/pew/right: {proto: VgPewRight, rot: dir}
+  /obj/structure/bed/chair/shuttle: {proto: VgShuttleSeat, rot: dir}
+  /obj/structure/bed/chair/shuttle/red: {proto: VgShuttleSeatRed, rot: dir}
+  /obj/structure/bed/chair/shuttle/blue: {proto: VgShuttleSeatBlue, rot: dir}
+  /obj/structure/bed/chair/shuttle/yellow: {proto: VgShuttleSeatYellow, rot: dir}
+  /obj/structure/bed/chair/shuttle/white: {proto: VgShuttleSeatWhite, rot: dir}
   /obj/structure/closet: {proto: ClosetSteelBase}
   /obj/structure/closet/emcloset: {proto: ClosetEmergency}
   /obj/structure/flora/pottedplant: {proto: PottedPlantRandom}

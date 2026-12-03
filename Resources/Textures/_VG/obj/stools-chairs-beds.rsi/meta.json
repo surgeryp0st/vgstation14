@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/stools-chairs-beds.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "stool"
+    },
+    {
+      "name": "chair",
+      "directions": 4
+    },
+    {
+      "name": "comfychair",
+      "directions": 4
+    },
+    {
+      "name": "comfychair_legs",
+      "directions": 4
+    },
+    {
+      "name": "comfychair_armrest",
+      "directions": 4
+    },
+    {
+      "name": "officechair_white",
+      "directions": 4
+    },
+    {
+      "name": "officechair_white-overlay",
+      "directions": 4
+    },
+    {
+      "name": "officechair_dark",
+      "directions": 4
+    },
+    {
+      "name": "officechair_dark-overlay",
+      "directions": 4
+    },
+    {
+      "name": "wooden_chair",
+      "directions": 4
+    },
+    {
+      "name": "wooden_chair_wings",
+      "directions": 4
+    },
+    {
+      "name": "bed"
+    },
+    {
+      "name": "bar-stool"
+    },
+    {
+      "name": "bench_right",
+      "directions": 4
+    },
+    {
+      "name": "bench_mid",
+      "directions": 4
+    },
+    {
+      "name": "bench_left",
+      "directions": 4
+    },
+    {
+      "name": "shuttleseat_neutral",
+      "directions": 4
+    },
+    {
+      "name": "shuttleseat_neutral_buckle",
+      "directions": 4
+    },
+    {
+      "name": "shuttleseat_red",
+      "directions": 4
+    },
+    {
+      "name": "shuttleseat_red_buckle",
+      "directions": 4
+    },
+    {
+      "name": "shuttleseat_blue",
+      "directions": 4
+    },
+    {
+      "name": "shuttleseat_blue_buckle",
+      "directions": 4
+    },
+    {
+      "name": "shuttleseat_yellow",
+      "directions": 4
+    },
+    {
+      "name": "shuttleseat_yellow_buckle",
+      "directions": 4
+    },
+    {
+      "name": "shuttleseat_white",
+      "directions": 4
+    },
+    {
+      "name": "shuttleseat_white_buckle",
+      "directions": 4
+    },
+    {
+      "name": "psychcouch"
+    }
+  ]
+}
