@@ -241,7 +241,13 @@ def device_state(rule, atom):
     if "id_tag" in rule:
         # `id_tag: Component` copies vg13's id_tag onto that component's idTag (flashers and their buttons).
         tag = atom.vars.get("id_tag", "").strip().strip('"') or rule.get("tag", "")
-        return ["    - type: " + rule["id_tag"], f"      idTag: {json.dumps(tag)}"] if tag else None
+        if not tag:
+            return None
+        lines = ["    - type: " + rule["id_tag"], f"      idTag: {json.dumps(tag)}"]
+        if rule.get("on_var") and var_flag_value(atom, "on") is not None:
+            # `on_var: true` also copies vg13's on var (igniters mapped off).
+            lines.append(f"      on: {str(var_flag_value(atom, 'on')).lower()}")
+        return lines
     if rule.get("valve"):
         is_open = atom.path.endswith("/open") or var_flag(atom, "openDuringInit") or var_flag(atom, "open")
         return ["    - type: GasValve", f"      open: {str(is_open).lower()}"]

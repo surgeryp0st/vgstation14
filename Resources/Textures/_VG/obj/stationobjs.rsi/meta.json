@@ -8,6 +8,19 @@
   },
   "states": [
     {
+      "name": "igniter1",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "igniter0"
+    },
+    {
       "name": "mflash1",
       "delays": [
         [
@@ -50,6 +63,26 @@
     },
     {
       "name": "plasticflaps"
+    },
+    {
+      "name": "migniter"
+    },
+    {
+      "name": "migniter-p"
+    },
+    {
+      "name": "migniter-d"
+    },
+    {
+      "name": "migniter-spark",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
     },
     {
       "name": "plasticflaps_over"

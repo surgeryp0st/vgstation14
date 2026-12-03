@@ -61,7 +61,6 @@
 3	/obj/item/weapon/storage/secure/safe
 3	/obj/item/weapon/reagent_containers/syringe/giant/chloral
 3	/obj/item/weapon/stamp
-3	/obj/machinery/ignition_switch
 3	/obj/machinery/computer/supplycomp
 3	/obj/machinery/embedded_controller/radio/access_controller
 3	/obj/item/weapon/cartridge/quartermaster
@@ -116,7 +115,6 @@
 2	/obj/machinery/bot/mulebot
 2	/obj/item/weapon/barricade_kit
 2	/obj/machinery/r_n_d/fabricator/mechanic_fab/autolathe
-2	/obj/machinery/igniter
 2	/obj/machinery/atmospherics/unary/cap/heat
 2	/obj/machinery/vending/mining
 2	/obj/item/weapon/reagent_containers/glass/metal_bucket/paint
@@ -490,7 +488,6 @@
 1	/obj/item/stack/sheet/wood
 1	/obj/machinery/bookbinder
 1	/obj/docking_port/destination/salvage/south
-1	/obj/machinery/sparker
 1	/obj/item/weapon/reagent_containers/glass/kettle/full
 1	/obj/machinery/r_n_d/server/robotics
 1	/obj/machinery/r_n_d/server/core
