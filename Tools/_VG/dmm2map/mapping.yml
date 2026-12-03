@@ -413,6 +413,7 @@ atoms:
   /obj/structure/painting: {proto: VgPainting, paint: true}
   /obj/structure/painting/narsie: {proto: VgPaintingNarsie}
   /obj/structure/painting/random: {proto: VgPaintingRandom}
+  /obj/structure/stacklifter: {proto: VgStackLifter}
   /obj/machinery/suit_storage_unit/standard_unit: {proto: SuitStorageEVA}
   /obj/machinery/suit_storage_unit/engie: {proto: SuitStorageEngi}
   /obj/machinery/computer/secure_data: {proto: ComputerCriminalRecords, rot: dir}

@@ -1,0 +1,45 @@
+# vg13 /obj/structure/stacklifter (fitness.dm): see VgStackLifterSystem. Wrenches loose.
+- type: entity
+  parent: BaseStructure
+  id: VgStackLifter
+  name: weight machine
+  description: Just looking at this thing makes you feel tired.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/fitness.rsi
+    noRot: true
+    layers:
+    - state: fitnesslifter
+      map: ["enum.VgStackLifterVisuals.InUse"]
+  - type: Icon
+    sprite: _VG/obj/fitness.rsi
+    state: fitnesslifter
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgStackLifterVisuals.InUse:
+        enum.VgStackLifterVisuals.InUse:
+          True: { state: fitnesslifter2 }
+          False: { state: fitnesslifter }
+  - type: InteractionOutline
+  - type: Anchorable
+  - type: VgStackLifter
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetPlasteel1:
+            min: 2
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
