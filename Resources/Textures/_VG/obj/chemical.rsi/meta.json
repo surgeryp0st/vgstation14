@@ -8,7 +8,45 @@
   },
   "states": [
     {
+      "name": "pill_canister"
+    },
+    {
       "name": "brewer"
+    },
+    {
+      "name": "condimaster",
+      "delays": [
+        [
+          2.0,
+          0.6,
+          0.6
+        ]
+      ]
+    },
+    {
+      "name": "condimaster_b"
+    },
+    {
+      "name": "condimaster_nopower"
+    },
+    {
+      "name": "mortar"
+    },
+    {
+      "name": "mortar_crush",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.2,
+          0.1,
+          0.1,
+          0.2,
+          0.1,
+          0.1,
+          0.2
+        ]
+      ]
     },
     {
       "name": "condi_dispenser"

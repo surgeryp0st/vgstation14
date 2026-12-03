@@ -179,8 +179,9 @@ def main():
     b.put("ChemDispenser", x0 + 1, y1)
     b.put("ChemDispenser", x0 + 3, y1)
     b.put("ChemMaster", x0 + 5, y1)
+    b.put("WaterTankFull", x0 + 6, y1)  # vg13's ChemMaster draws from a tank beside it
     b.shelf(["Beaker", "Beaker", "LargeBeaker", "LargeBeaker", "Syringe", "Syringe", "Dropper", "KitchenReagentGrinder", "JugWater",
-             "JugSulfuricAcid"], x0 + 1, y1 - 2, (1, 0))
+             "JugSulfuricAcid", "PillCanister"], x0 + 1, y1 - 2, (1, 0))
     b.shelf(["Bucket", "SprayBottleWater"], x0 + 1, y0 + 1, (1, 0))
 
     # --- rooms S0 and S1: every test pill, one row of tables per 10.
@@ -210,7 +211,8 @@ def main():
     for i, disp in enumerate(["SodaDispenser", "BoozeDispenser", "VgBrewer", "VgCondimentDispenser"]):
         b.put("Table", x0 + 9 + i, y1)
         b.put(disp, x0 + 9 + i, y1)
-    b.shelf(["DrinkGlass", "DrinkGlass", "DrinkMug", "FoodPlate"], x0 + 9, y1 - 2, (1, 0))
+    b.put("VgCondiMaster", x0 + 8, y1)
+    b.shelf(["DrinkGlass", "DrinkGlass", "DrinkMug", "FoodPlate", "FoodCondimentBottleKetchup"], x0 + 8, y1 - 2, (1, 0))
     b.put("VendingMachineCigs", x0 + 1, y0 + 1)
     b.put("VendingMachineVendomat", x0 + 3, y0 + 1)
 
