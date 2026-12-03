@@ -95,6 +95,9 @@ public sealed class PopupOverlay : Overlay
             var distance = (mapPos.Position - ourPos).Length();
 
             // Should handle fade here too wyci.
+            if (!_entManager.System<Content.Client._VG.View.VgViewSystem>().Seen(_transform.ToMapCoordinates(popup.InitialPos))) // VG: not on a tile out of sight
+                continue;
+
             if (!args.WorldBounds.Contains(mapPos.Position) || !_examine.InRangeUnOccluded(viewPos, mapPos, distance,
                     e => e == popup.InitialPos.EntityId || e == ourEntity))
                 continue;
