@@ -1,5 +1,4 @@
 using System.Linq;
-using System.Text.Json;
 using Robust.Shared.Serialization;
 using Robust.Shared.Utility;
 
@@ -90,7 +89,7 @@ public enum VgBankSecurity : byte
 
 /// <summary>
 ///     The character options of vg13's preferences window that SS14's profile doesn't have. Saved with the profile as
-///     one JSON column.
+///     one JSON column (VgCharacterSettingsJson on the server: the client sandbox has no System.Text.Json).
 /// </summary>
 [DataDefinition]
 [Serializable, NetSerializable]
@@ -260,25 +259,5 @@ public sealed partial class VgCharacterSettings : IEquatable<VgCharacterSettings
     public override int GetHashCode()
     {
         return HashCode.Combine(Disabilities, LimbChoices.Count, OrganChoices.Count, Underwear, Backpack, Relation, WageRatio);
-    }
-
-    public string ToJson()
-    {
-        return JsonSerializer.Serialize(this);
-    }
-
-    public static VgCharacterSettings FromJson(string? json)
-    {
-        if (string.IsNullOrEmpty(json))
-            return new VgCharacterSettings();
-
-        try
-        {
-            return JsonSerializer.Deserialize<VgCharacterSettings>(json) ?? new VgCharacterSettings();
-        }
-        catch (JsonException)
-        {
-            return new VgCharacterSettings();
-        }
     }
 }

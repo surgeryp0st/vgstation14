@@ -199,7 +199,7 @@ namespace Content.Server.Preferences.Managers
                 loadouts
             )
             {
-                Vg = Content.Shared._VG.Preferences.VgCharacterSettings.FromJson(profile.VgData), // VG
+                Vg = Content.Server._VG.Preferences.VgCharacterSettingsJson.FromJson(profile.VgData), // VG
             };
         }
 
