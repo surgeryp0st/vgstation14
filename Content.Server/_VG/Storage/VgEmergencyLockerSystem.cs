@@ -10,7 +10,7 @@ namespace Content.Server._VG.Storage;
 /// </summary>
 public sealed class VgEmergencyLockerSystem : EntitySystem
 {
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private PopupSystem _popup = default!;
 
     public override void Initialize()
     {
