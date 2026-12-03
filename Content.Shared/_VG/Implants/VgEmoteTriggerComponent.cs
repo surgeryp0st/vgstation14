@@ -7,8 +7,12 @@ namespace Content.Shared._VG.Implants;
 [RegisterComponent]
 public sealed partial class VgEmoteTriggerComponent : Component
 {
+    /// <summary>
+    ///     The emote that sets it off: a vg13 key (<c>pale</c>, <c>deathgasp</c>) or whatever the implanter typed
+    ///     (<c>coughs</c>, matched against <c>*coughs</c>).
+    /// </summary>
     [DataField]
-    public string Emote = "deathgasp";
+    public string Emote = string.Empty;
 
     /// <summary>
     ///     vg13 freedom implant New(): a random one of <see cref="VgEmotes.Activation"/>.
@@ -17,7 +21,7 @@ public sealed partial class VgEmoteTriggerComponent : Component
     public bool RandomEmote;
 
     /// <summary>
-    ///     vg13 compressed matter and uplink implants: whoever implants it picks the emote.
+    ///     vg13 compressed matter and uplink implants (and SS14's): whoever implants it types the emote.
     /// </summary>
     [DataField]
     public bool ChooseEmote;
@@ -33,23 +37,42 @@ public sealed partial class VgEmoteTriggerComponent : Component
     ///     Gets <c>$emote</c>.
     /// </summary>
     [DataField]
-    public LocId? HowTo;
+    public LocId HowTo = "vg-implant-howto";
 
     [DataField]
     public bool TellImplanter;
+
+    /// <summary>
+    ///     Nobody is told how to set it off (vg13 explosive and chem implants: everyone knows <c>*deathgasp</c>).
+    /// </summary>
+    [DataField]
+    public bool Silent;
 
     /// <summary>
     ///     What the host is told when it goes off.
     /// </summary>
     [DataField]
     public LocId? TriggeredMessage;
+
+    /// <summary>
+    ///     The implant's hotbar button while buttons are turned off (<c>vg.implant_buttons</c>): kept off the hotbar,
+    ///     still used to set SS14's implants off by emote.
+    /// </summary>
+    [ViewVariables]
+    public EntityUid? HiddenAction;
 }
 
 /// <summary>
-///     Raised on a mob that did a vg13 emote, by its key (<c>pale</c>, <c>blink_r</c>, <c>deathgasp</c>).
+///     The hotbar button of an implant set off by emote: does what the emote does.
+/// </summary>
+public sealed partial class VgActivateImplantEvent : Content.Shared.Actions.InstantActionEvent;
+
+/// <summary>
+///     Raised on a mob that did an emote: its vg13 key if it is one (<c>pale</c>, <c>blink_r</c>), and what was typed,
+///     normalised (<see cref="VgEmotes.Normalize"/>).
 /// </summary>
 [ByRefEvent]
-public readonly record struct VgEmoteEvent(string Emote);
+public readonly record struct VgEmoteEvent(string? Emote, string Typed);
 
 /// <summary>
 ///     vg13 imp.activate(): raised on an implant to set it off directly (a botched removal, a remote).
@@ -59,6 +82,15 @@ public record struct VgImplantActivateEvent(bool Handled = false);
 
 public static class VgEmotes
 {
+    /// <summary>
+    ///     An emote as typed, for matching: no leading <c>*</c>, no closing punctuation, lower case, single spaces.
+    /// </summary>
+    public static string Normalize(string text)
+    {
+        text = text.Trim().TrimStart('*').Trim().TrimEnd('.', '!', '?', ',').ToLowerInvariant();
+        return string.Join(' ', text.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+    }
+
     /// <summary>
     ///     The emotes vg13 lets you tie an implant to.
     /// </summary>

@@ -13,6 +13,7 @@
     - state: implant_evil
       map: [ "base" ]
   - type: SubdermalImplant
+    implantAction: ActionVgActivateImplant
     whitelist:
       components:
       - MobState
@@ -21,6 +22,8 @@
     breakOnRemoval: 75
     data: vg-implant-data-explosive
   - type: VgEmoteTrigger
+    emote: deathgasp
+    silent: true
   - type: VgExplosiveImplant
 
 - type: entity
@@ -33,7 +36,11 @@
   - type: VgImplant
     breakOnRemoval: 75
     data: vg-implant-data-chem
+  - type: SubdermalImplant
+    implantAction: ActionVgActivateImplant
   - type: VgEmoteTrigger
+    emote: deathgasp
+    silent: true
   - type: VgChemImplant
   - type: SolutionManager
     solutions:
@@ -104,6 +111,8 @@
   - type: VgImplant
     breakOnRemoval: 75
     data: vg-implant-data-adrenalin
+  - type: SubdermalImplant
+    implantAction: ActionVgActivateImplant
   - type: VgEmoteTrigger
     emote: pale
     uses: 0
@@ -125,6 +134,8 @@
   - type: VgImplant
     breakOnRemoval: 75
     data: vg-implant-data-compressed
+  - type: SubdermalImplant
+    implantAction: ActionVgActivateImplant
   - type: VgEmoteTrigger
     emote: sigh
     chooseEmote: true

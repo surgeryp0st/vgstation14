@@ -62,6 +62,8 @@
     lightMask: ConeSingle
     autoRot: true
   - type: UnpoweredFlashlight
+  - type: VgEmoteTrigger # VG: set off by an emote the implanter types, as well as its button
+    chooseEmote: true
 
 - type: entity
   parent: BaseSubdermalImplant
@@ -81,6 +83,8 @@
         variation: 0.125
 
 #Security implants
+  - type: VgEmoteTrigger # VG: set off by an emote the implanter types, as well as its button
+    chooseEmote: true
 
 - type: entity
   parent: BaseSubdermalImplant
@@ -138,6 +142,8 @@
       interfaces:
         enum.StorageUiKey.Key:
           type: StorageBoundUserInterface
+    - type: VgEmoteTrigger # VG: set off by an emote the implanter types, as well as its button
+      chooseEmote: true
 
 - type: entity
   parent: BaseSubdermalImplant
@@ -146,7 +152,8 @@
   description: Use this to escape from those evil Red Shirts. # VG: vg13's
   categories: [ HideSpawnMenu ]
   components:
-  - type: SubdermalImplant # VG: set off by an emote, not an action
+  - type: SubdermalImplant # VG: set off by an emote, or its button
+    implantAction: ActionVgActivateImplant
     whitelist:
       components:
       - Cuffable # useless if you cant be cuffed
@@ -181,7 +188,8 @@
   description: Summon things. # VG: vg13's
   categories: [ HideSpawnMenu ]
   components:
-  - type: SubdermalImplant # VG: opened by an emote, not an action
+  - type: SubdermalImplant # VG: opened by an emote, or its button
+    implantAction: ActionVgActivateImplant
     whitelist:
       components:
       - Hands # prevent mouse buying grenade penguin since its not telepathic
@@ -211,6 +219,8 @@
     range: 2.75
     energyConsumption: 50000
     disableDuration: 10
+  - type: VgEmoteTrigger # VG: set off by an emote the implanter types, as well as its button
+    chooseEmote: true
 
 - type: entity
   parent: BaseSubdermalImplant
@@ -224,6 +234,8 @@
   - type: TriggerOnActivateImplant
   - type: ScramOnTrigger
     targetUser: true
+  - type: VgEmoteTrigger # VG: set off by an emote the implanter types, as well as its button
+    chooseEmote: true
 
 - type: entity
   parent: BaseSubdermalImplant
@@ -241,6 +253,8 @@
   - type: DnaScrambleOnTrigger
     targetUser: true
   - type: DeleteOnTrigger
+  - type: VgEmoteTrigger # VG: set off by an emote the implanter types, as well as its button
+    chooseEmote: true
 
 - type: entity
   categories: [ HideSpawnMenu, Spawner ]
@@ -258,6 +272,8 @@
     interfaces:
       enum.ChameleonControllerKey.Key:
         type: ChameleonControllerBoundUserInterface
+  - type: VgEmoteTrigger # VG: set off by an emote the implanter types, as well as its button
+    chooseEmote: true
 
 - type: entity
   parent: BaseSubdermalImplant
@@ -277,6 +293,8 @@
         type: VoiceMaskBoundUserInterface
 
 #Nuclear Operative/Special Exclusive implants
+  - type: VgEmoteTrigger # VG: set off by an emote the implanter types, as well as its button
+    chooseEmote: true
 
 - type: entity
   parent: BaseSubdermalImplant
@@ -286,6 +304,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: SubdermalImplant
+    implantAction: ActionVgActivateImplant # VG: *deathgasp, or its button
   - type: Sprite
     layers:
     - state: implant_evil
@@ -294,6 +313,8 @@
     breakOnRemoval: 75
     data: vg-implant-data-explosive
   - type: VgEmoteTrigger
+    emote: deathgasp
+    silent: true
   - type: VgExplosiveImplant
     nuclear: true
   - type: Tag
@@ -360,6 +381,8 @@
   - type: SpawnOnTrigger
     proto: Acidifier
     predicted: true
+  - type: VgEmoteTrigger # VG: set off by an emote the implanter types, as well as its button
+    chooseEmote: true
 
 - type: entity
   parent: BaseSubdermalImplant
@@ -392,6 +415,8 @@
   - type: FakeMindShield
 
 # Sec and Command implants
+  - type: VgEmoteTrigger # VG: set off by an emote the implanter types, as well as its button
+    chooseEmote: true
 
 - type: entity
   parent: BaseSubdermalImplant

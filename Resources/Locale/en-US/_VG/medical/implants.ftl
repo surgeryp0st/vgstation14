@@ -16,8 +16,11 @@ vg-implant-denatures = [color=#ff0000]{ CAPITALIZE(THE($implant)) } releases a d
 vg-implant-denatured-name = denatured implant
 vg-implant-denatured-desc = A dead, hollow implant. Wonder what it used to be...
 
-vg-implant-choose-emote-title = Implant
-vg-implant-choose-emote-prompt = Choose activation emote ({ $emotes }):
+vg-implant-choose-emote-title = { CAPITALIZE($implant) }: activation emote
+vg-implant-choose-emote-prompt = Emote:
+vg-implant-howto = The implanted { $implant } can be activated by using the { $emote } emote, [bold]say *{ $emote }[/bold] to attempt to activate.
+vg-implanter-status-loaded = [color=green]{ $implantName }[/color]
+vg-implanter-status-empty = [color=gray]Empty[/color]
 
 ## Cases, pad, implanters
 

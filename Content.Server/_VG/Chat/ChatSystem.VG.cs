@@ -19,21 +19,20 @@ public sealed partial class ChatSystem
 
     /// <summary>
     ///     vg13 emote(act): a typed emote that is one of vg13's keys (<c>*pale</c>) shows vg13's text for it. Returns
-    ///     the key.
+    ///     the emote, for implants listening for it.
     /// </summary>
-    private string? VgEmoteKey(ref string action)
+    private VgEmoteEvent VgEmoteKey(ref string action)
     {
-        var typed = action.Trim().TrimEnd('.', '!', '?').ToLowerInvariant();
+        var typed = VgEmotes.Normalize(action);
         if (!VgEmotes.Keys.TryGetValue(typed, out var key))
-            return null;
+            return new VgEmoteEvent(null, typed);
 
         action = Loc.GetString($"vg-emote-{key.Replace('_', '-')}");
-        return key;
+        return new VgEmoteEvent(key, typed);
     }
 
-    private void VgRaiseEmote(EntityUid source, string key)
+    private void VgRaiseEmote(EntityUid source, VgEmoteEvent ev)
     {
-        var ev = new VgEmoteEvent(key);
         RaiseLocalEvent(source, ref ev);
     }
 }

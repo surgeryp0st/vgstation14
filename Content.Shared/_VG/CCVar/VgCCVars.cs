@@ -123,4 +123,10 @@ public sealed class VgCCVars
     public static readonly CVarDef<int> NetTimingVersion =
         CVarDef.Create("vg.net_timing_version", 0, CVar.CLIENTONLY | CVar.ARCHIVE);
 
+    /// <summary>
+    ///     Whether implants you can set off also get a button on the hotbar, besides their emote (vg13 has only the
+    ///     emote).
+    /// </summary>
+    public static readonly CVarDef<bool> ImplantButtons =
+        CVarDef.Create("vg.implant_buttons", true, CVar.SERVER | CVar.ARCHIVE);
 }

@@ -1,9 +1,12 @@
 using System.Linq;
 using Content.Server.Administration;
 using Content.Shared._VG.Body;
+using Content.Shared._VG.CCVar;
 using Content.Shared._VG.Damage;
 using Content.Shared._VG.Implants;
 using Content.Shared._VG.Popups;
+using Content.Shared.Actions;
+using Content.Shared.Actions.Components;
 using Content.Shared.Chat;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
@@ -12,7 +15,9 @@ using Content.Shared.Interaction.Events;
 using Content.Shared.Implants;
 using Content.Shared.Implants.Components;
 using Content.Shared.Trigger.Systems;
+using Robust.Shared.Configuration;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
@@ -34,6 +39,8 @@ public sealed partial class VgImplantSystem : EntitySystem
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private Content.Shared.Containers.ItemSlots.ItemSlotsSystem _itemSlots = default!;
     [Dependency] private Content.Shared._VG.Chat.SharedVgChatLineSystem _chatLines = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
 
     /// <summary>
     ///     vg13 <c>spawn(20) malfunction--</c>.
@@ -52,6 +59,8 @@ public sealed partial class VgImplantSystem : EntitySystem
 
         SubscribeLocalEvent<VgEmoteTriggerComponent, MapInitEvent>(OnEmoteTriggerMapInit);
         SubscribeLocalEvent<VgEmoteTriggerComponent, ImplantImplantedEvent>(OnEmoteTriggerImplanted);
+        SubscribeLocalEvent<VgEmoteTriggerComponent, ImplantRemovedEvent>(OnEmoteTriggerRemoved);
+        SubscribeLocalEvent<VgEmoteTriggerComponent, VgActivateImplantEvent>(OnActivateButton);
         SubscribeLocalEvent<ImplantedComponent, VgEmoteEvent>(OnHostEmote);
         SubscribeLocalEvent<ImplantedComponent, EmoteEvent>(OnHostSs14Emote);
 
@@ -240,6 +249,11 @@ public sealed partial class VgImplantSystem : EntitySystem
 
     #region Emotes
 
+    /// <summary>
+    ///     The hotbar button of implants that only had an emote in vg13.
+    /// </summary>
+    public static readonly EntProtoId ActivateAction = "ActionVgActivateImplant";
+
     private void OnEmoteTriggerMapInit(Entity<VgEmoteTriggerComponent> ent, ref MapInitEvent args)
     {
         if (ent.Comp.RandomEmote)
@@ -247,11 +261,21 @@ public sealed partial class VgImplantSystem : EntitySystem
     }
 
     /// <summary>
-    ///     vg13 implanted(): the emote is picked (by whoever implants it, for some) and someone is told how to use it.
+    ///     vg13 implanted(): the emote is picked (typed by whoever implants it, for some) and someone is told how to use
+    ///     it. With <c>vg.implant_buttons</c> off, the hotbar button goes away and only the emote is left.
     /// </summary>
     private void OnEmoteTriggerImplanted(Entity<VgEmoteTriggerComponent> ent, ref ImplantImplantedEvent args)
     {
         var host = args.Implanted;
+        if (!_cfg.GetCVar(VgCCVars.ImplantButtons) &&
+            TryComp<SubdermalImplantComponent>(ent, out var subdermal) && subdermal.Action is { } action)
+        {
+            _actions.RemoveAction(host, action);
+            ent.Comp.HiddenAction = action;
+            subdermal.Action = null;
+            Dirty(ent.Owner, subdermal);
+        }
+
         var implanter = CompOrNull<VgImplantComponent>(ent)?.Implanter;
         if (ent.Comp.ChooseEmote && implanter is { } user && TryComp<ActorComponent>(user, out var actor))
         {
@@ -259,40 +283,51 @@ public sealed partial class VgImplantSystem : EntitySystem
             return;
         }
 
+        if (ent.Comp.Emote.Length == 0)
+            ent.Comp.Emote = _random.Pick(VgEmotes.Activation);
+
         TellHowTo(ent, host, implanter);
+    }
+
+    private void OnEmoteTriggerRemoved(Entity<VgEmoteTriggerComponent> ent, ref ImplantRemovedEvent args)
+    {
+        if (ent.Comp.HiddenAction is { } action)
+            QueueDel(action);
+        ent.Comp.HiddenAction = null;
     }
 
     private void ChooseEmote(Entity<VgEmoteTriggerComponent> ent, ICommonSession session, EntityUid user, EntityUid host)
     {
-        var prompt = Loc.GetString("vg-implant-choose-emote-prompt", ("emotes", string.Join(", ", VgEmotes.Activation)));
         _dialog.OpenDialog<string>(session,
-            Loc.GetString("vg-implant-choose-emote-title"),
-            prompt,
+            Loc.GetString("vg-implant-choose-emote-title", ("implant", ent.Owner)),
+            Loc.GetString("vg-implant-choose-emote-prompt"),
             chosen =>
             {
                 if (TerminatingOrDeleted(ent))
                     return;
 
-                chosen = chosen.Trim().TrimStart('*').ToLowerInvariant();
-                if (!VgEmotes.Activation.Contains(chosen))
-                {
-                    ChooseEmote(ent, session, user, host);
-                    return;
-                }
+                chosen = VgEmotes.Normalize(chosen);
+                if (chosen.Length > 0)
+                    ent.Comp.Emote = chosen;
+                else if (ent.Comp.Emote.Length == 0)
+                    ent.Comp.Emote = _random.Pick(VgEmotes.Activation);
 
-                ent.Comp.Emote = chosen;
                 TellHowTo(ent, host, user);
             },
             () =>
             {
-                if (!TerminatingOrDeleted(ent))
-                    TellHowTo(ent, host, user);
+                if (TerminatingOrDeleted(ent))
+                    return;
+
+                if (ent.Comp.Emote.Length == 0)
+                    ent.Comp.Emote = _random.Pick(VgEmotes.Activation);
+                TellHowTo(ent, host, user);
             });
     }
 
     private void TellHowTo(Entity<VgEmoteTriggerComponent> ent, EntityUid host, EntityUid? implanter)
     {
-        if (ent.Comp.HowTo is not { } howTo)
+        if (ent.Comp.Silent)
             return;
 
         var who = ent.Comp.TellImplanter ? implanter : host;
@@ -301,7 +336,7 @@ public sealed partial class VgImplantSystem : EntitySystem
 
         var subject = who == host ? Loc.GetString("vg-implant-yourself") : Name(host);
         _vgPopup.Self(who.Value,
-            Loc.GetString(howTo, ("emote", ent.Comp.Emote), ("host", subject)),
+            Loc.GetString(ent.Comp.HowTo, ("emote", ent.Comp.Emote), ("host", subject), ("implant", ent.Owner)),
             null,
             Content.Shared.Popups.PopupType.Medium);
     }
@@ -312,35 +347,75 @@ public sealed partial class VgImplantSystem : EntitySystem
     private void OnHostSs14Emote(Entity<ImplantedComponent> ent, ref EmoteEvent args)
     {
         if (args.Emote.ID.EndsWith("Deathgasp"))
-            RelayEmote(ent, "deathgasp");
+            RelayEmote(ent, "deathgasp", "deathgasp");
     }
 
     private void OnHostEmote(Entity<ImplantedComponent> ent, ref VgEmoteEvent args)
     {
-        RelayEmote(ent, args.Emote);
+        // A typed *deathgasp is SS14's emote too, and comes through OnHostSs14Emote.
+        if (args.Typed is "deathgasp" or "deathgasps")
+            return;
+
+        RelayEmote(ent, args.Emote, args.Typed);
     }
 
     /// <summary>
     ///     vg13 <c>/event/emote</c>: every implant listening for this emote goes off.
     /// </summary>
-    private void RelayEmote(Entity<ImplantedComponent> ent, string emote)
+    private void RelayEmote(Entity<ImplantedComponent> ent, string? key, string typed)
     {
         foreach (var implant in ent.Comp.ImplantContainer.ContainedEntities.ToList())
         {
-            if (!TryComp<VgEmoteTriggerComponent>(implant, out var trigger) || trigger.Emote != emote ||
-                !Works(CompOrNull<VgImplantComponent>(implant)) || trigger.Uses == 0)
+            if (TryComp<VgEmoteTriggerComponent>(implant, out var trigger) && trigger.Emote.Length > 0 &&
+                (trigger.Emote == key || trigger.Emote == typed))
             {
-                continue;
+                Fire((implant, trigger), ent);
             }
-
-            if (trigger.Uses > 0)
-                trigger.Uses--;
-
-            if (trigger.TriggeredMessage is { } message)
-                _vgPopup.Self(ent, Loc.GetString(message), null, Content.Shared.Popups.PopupType.Medium);
-
-            _trigger.Trigger(implant, ent, predicted: false);
         }
+    }
+
+    /// <summary>
+    ///     The implant's hotbar button does what its emote does.
+    /// </summary>
+    private void OnActivateButton(Entity<VgEmoteTriggerComponent> ent, ref VgActivateImplantEvent args)
+    {
+        if (args.Handled || Host(ent) != args.Performer)
+            return;
+
+        args.Handled = Fire(ent, args.Performer);
+    }
+
+    /// <summary>
+    ///     vg13 trigger(): sets the implant off, if it works and has uses left. SS14's implants do what their own
+    ///     hotbar button does.
+    /// </summary>
+    public bool Fire(Entity<VgEmoteTriggerComponent> ent, EntityUid host)
+    {
+        if (!Works(CompOrNull<VgImplantComponent>(ent)) || ent.Comp.Uses == 0)
+            return false;
+
+        var actionUid = CompOrNull<SubdermalImplantComponent>(ent)?.Action ?? ent.Comp.HiddenAction;
+        ActionComponent? action = null;
+        if (actionUid != null && (!TryComp(actionUid, out action) ||
+                                  Prototype(actionUid.Value)?.ID == ActivateAction.Id))
+        {
+            action = null;
+        }
+
+        if (action is { Cooldown: { } cooldown } && cooldown.End > _timing.CurTime)
+            return false;
+
+        if (ent.Comp.Uses > 0)
+            ent.Comp.Uses--;
+
+        if (ent.Comp.TriggeredMessage is { } message)
+            _vgPopup.Self(host, Loc.GetString(message), null, Content.Shared.Popups.PopupType.Medium);
+
+        if (action != null)
+            _actions.PerformAction(host, (actionUid!.Value, action), predicted: false);
+        else
+            _trigger.Trigger(ent, host, predicted: false);
+        return true;
     }
 
     #endregion
