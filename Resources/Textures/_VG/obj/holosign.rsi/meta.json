@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/holosign.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "morgue",
+      "delays": [
+        [
+          1.5,
+          0.1,
+          0.1,
+          0.1,
+          2.0,
+          0.1,
+          0.1,
+          0.1,
+          1.5,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "surgery",
+      "delays": [
+        [
+          1.5,
+          0.1,
+          0.1,
+          0.1,
+          2.0,
+          0.1,
+          0.1,
+          0.1,
+          1.5,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "virology",
+      "delays": [
+        [
+          1.2,
+          0.1,
+          0.1,
+          0.1,
+          1.2,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "light1",
+      "delays": [
+        [
+          1.5,
+          0.05,
+          0.05,
+          0.05
+        ]
+      ]
+    },
+    {
+      "name": "light0"
+    },
+    {
+      "name": "light1-overlay",
+      "delays": [
+        [
+          1.5,
+          0.05,
+          0.05,
+          0.05
+        ]
+      ]
+    },
+    {
+      "name": "light0-overlay"
+    },
+    {
+      "name": "light-p"
+    }
+  ]
+}

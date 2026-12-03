@@ -1,0 +1,156 @@
+# vg13 holosigns and switches (holosign.dm): see VgHolosignSystem. The sign hangs over a door on the door's own tile;
+# its lit sign is drawn unshaded, as vg13 draws it above the lighting.
+- type: entity
+  parent: BaseStructure
+  id: VgHolosignBase
+  abstract: true
+  name: holosign
+  description: Small wall-mounted holographic projector.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/holosign.rsi
+    noRot: true
+    drawdepth: Overdoors
+    layers:
+    - state: base
+    - state: surgery
+      map: ["enum.VgHolosignVisuals.Lit"]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    sprite: _VG/obj/holosign.rsi
+    state: base
+  - type: Clickable
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgHolosignVisuals.Lit:
+        enum.VgHolosignVisuals.Lit:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Fixtures
+    fixtures: {}
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: ExtensionCableReceiver
+  - type: PointLight
+    enabled: false
+    radius: 2
+    energy: 2
+    color: "#6496FA"
+  - type: VgHolosign
+
+- type: entity
+  parent: VgHolosignBase
+  id: VgHolosignSurgery
+  name: surgery holosign
+  description: Small wall-mounted holographic projector. This one reads SURGERY.
+  components:
+  - type: Sprite
+    layers:
+    - state: base
+    - state: surgery
+      map: ["enum.VgHolosignVisuals.Lit"]
+      shader: unshaded
+      visible: false
+  - type: VgHolosign
+    idTag: surgery
+
+- type: entity
+  parent: VgHolosignBase
+  id: VgHolosignVirology
+  name: virology holosign
+  description: Small wall-mounted holographic projector. This one reads BIOHAZARD.
+  components:
+  - type: Sprite
+    layers:
+    - state: base
+    - state: virology
+      map: ["enum.VgHolosignVisuals.Lit"]
+      shader: unshaded
+      visible: false
+  - type: PointLight
+    enabled: false
+    radius: 2
+    energy: 2
+    color: "#59FF79"
+  - type: VgHolosign
+    idTag: virology
+
+- type: entity
+  parent: VgHolosignBase
+  id: VgHolosignMorgue
+  name: morgue holosign
+  description: Small wall-mounted holographic projector. This one reads MORGUE.
+  components:
+  - type: Sprite
+    layers:
+    - state: base
+    - state: morgue
+      map: ["enum.VgHolosignVisuals.Lit"]
+      shader: unshaded
+      visible: false
+  - type: VgHolosign
+    idTag: morgue
+    morgue: true
+
+# vg13 holosign_switch: stands on the floor turf and is drawn onto the wall by its pixel offset (see wallmounts.yml).
+- type: entity
+  parent: BaseStructure
+  id: VgHolosignSwitch
+  name: holosign switch
+  description: A remote control switch for holosign.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/holosign.rsi
+    noRot: true
+    layers:
+    - state: light0
+      map: ["base"]
+    - state: light0-overlay
+      map: ["overlay"]
+      shader: unshaded
+  - type: Icon
+    sprite: _VG/obj/holosign.rsi
+    state: light0
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgHolosignSwitchVisuals.State:
+        base:
+          light0: { state: light0 }
+          light1: { state: light1 }
+          light-p: { state: light-p }
+        overlay:
+          light0: { state: light0-overlay, visible: true }
+          light1: { state: light1-overlay, visible: true }
+          light-p: { visible: false }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+        mask:
+        - MachineMask
+  - type: ApcPowerReceiver
+    powerLoad: 2
+  - type: ExtensionCableReceiver
+  - type: VgHolosignSwitch

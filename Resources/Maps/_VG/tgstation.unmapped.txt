@@ -48,8 +48,6 @@
 4	/obj/item/weapon/gun/projectile/glock
 4	/obj/item/weapon/grenade/chem_grenade
 4	/obj/item/weapon/table_parts/wood/poker
-4	/obj/machinery/holosign/morgue
-4	/obj/machinery/holosign/virology
 4	/obj/item/clothing/under/greaser
 3	/obj/item/weapon/storage/bag/plasticbag
 3	/obj/machinery/computer/pda_terminal
@@ -95,7 +93,6 @@
 3	/obj/machinery/computer/general_air_control
 3	/obj/item/device/megaphone
 3	/obj/machinery/computer/operating
-3	/obj/machinery/holosign/surgery
 3	/obj/machinery/computer/slot_machine
 3	/obj/item/weapon/reagent_containers/glass/bottle/antitoxin
 3	/obj/machinery/door/table/reinforced
@@ -178,7 +175,6 @@
 2	/obj/machinery/sweet
 2	/obj/machinery/chem_dispenser/mapping
 2	/obj/item/weapon/storage/bag/chem
-2	/obj/machinery/holosign_switch
 2	/obj/machinery/vending/medical
 2	/obj/machinery/cooking/still
 2	/obj/machinery/suit_storage_unit/medical

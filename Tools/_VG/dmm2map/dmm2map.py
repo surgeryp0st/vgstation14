@@ -497,6 +497,7 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
         if not (x0 <= x <= x1 and y0 <= y <= y1):
             continue
         gx, gy = x - x0, y - y0
+        tile_area = next((a.path for a in defs[key] if a.path.startswith("/area")), "")
         for a in defs[key]:
             if a.path.startswith("/turf"):
                 rule = rules.tile(a.path)
@@ -587,6 +588,9 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                     # Mapped open (density = 0): the open variant.
                     proto = rule["open"]
                 extra = (device_state(rule, a) or []) + pixel_offset(a, rule)
+                if "area_tag" in rule:
+                    # `area_tag: Component` tags it with its vg13 area, for things vg13 links by area (morgue signs).
+                    extra += ["    - type: " + rule["area_tag"], f"      idTag: {json.dumps(tile_area)}"]
                 placed[proto].append((gx, gy, rot, extra) if extra else (gx, gy, rot))
 
     for gx, gy, tag, convdir, extra in switches:
