@@ -145,7 +145,7 @@ public sealed class VgFootstepSystem : EntitySystem
         _audio.PlayPvs(sound, uid, audioParams);
     }
 
-    private VgFootstepShoesPrototype? GetShoes(EntityUid shoes)
+    public VgFootstepShoesPrototype? GetShoes(EntityUid shoes)
     {
         if (MetaData(shoes).EntityPrototype is not { } entityProto)
             return null;
@@ -154,9 +154,10 @@ public sealed class VgFootstepSystem : EntitySystem
             return cached;
 
         VgFootstepShoesPrototype? found = null;
-        foreach (var parent in _proto.EnumerateParents<EntityPrototype>(entityProto.ID, includeSelf: true))
+        // Abstract parents too (ClothingShoesClownBase): EnumerateParents skips those.
+        foreach (var (parentId, _) in _proto.EnumerateAllParents<EntityPrototype>(entityProto.ID, includeSelf: true))
         {
-            if (_proto.TryIndex(parent.ID, out found))
+            if (_proto.TryIndex(parentId, out found))
                 break;
         }
 

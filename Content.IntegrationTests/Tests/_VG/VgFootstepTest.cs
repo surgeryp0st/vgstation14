@@ -44,6 +44,11 @@ public sealed class VgFootstepTest
             Assert.That(entMan.GetComponent<VgFootstepsComponent>(human).StepsTaken, Is.EqualTo(1), "the first running step counts");
             Assert.That(tiles.Step(human, Direction.East, TimeSpan.Zero));
             Assert.That(entMan.GetComponent<VgFootstepsComponent>(human).StepsTaken, Is.EqualTo(0), "the second plays a footstep");
+
+            // Clown shoes get vg13's clownstep through their abstract parent; ninja shoes are silent.
+            var footsteps = entMan.System<VgFootstepSystem>();
+            Assert.That(footsteps.GetShoes(entMan.SpawnEntity("ClothingShoesClown", MapCoordinates.Nullspace))?.Sound, Is.Not.Null, "clown shoes honk");
+            Assert.That(footsteps.GetShoes(entMan.SpawnEntity("ClothingShoesSpaceNinja", MapCoordinates.Nullspace))?.Silent, Is.True, "ninja shoes are silent");
         });
 
         await pair.CleanReturnAsync();
