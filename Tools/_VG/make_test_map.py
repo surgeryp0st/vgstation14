@@ -224,6 +224,7 @@ def main():
                    (x1, "Table")):
         b.put(bed, x, y0 + 1)
         b.put("MobHuman", x, y0 + 1)
+    b.put("VgTestSurgeryDuffel", x0, y0 + 2)  # every basic tool in one bag, by the first table
 
     # --- room S4: organ bank and implants, for transplants, cavity and implant surgery; sleeping pills to put patients under.
     x0, y0, x1, y1 = inner("S", 4)

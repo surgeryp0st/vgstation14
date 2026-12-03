@@ -198,6 +198,9 @@ public sealed partial class VgTileMovementSystem
         tile.LastMove = dir;
         _gravity.RefreshWeightless(uid);
 
+        var stepped = new VgSteppedEvent(dir);
+        RaiseLocalEvent(uid, ref stepped);
+
         // vg13 gun mode: someone held up moving (and riders of something that moved, which counts as running).
         var aim = EntityManager.System<Content.Shared._VG.Combat.VgAimSystem>();
         aim.TargetActed(uid, tile.Running ? Content.Shared._VG.Combat.VgHeldUpAction.Ran : Content.Shared._VG.Combat.VgHeldUpAction.Walked);

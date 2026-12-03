@@ -1,0 +1,23 @@
+# The VgTest map's surgery duffel: every basic vg13 surgery tool in one bag.
+- type: entity
+  parent: ClothingBackpackDuffelMedical
+  id: VgTestSurgeryDuffel
+  name: surgical duffel bag (all tools)
+  description: Every basic surgical tool, for testing surgery.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: VgScalpel
+        - id: VgHemostat
+        - id: VgRetractor
+        - id: VgCautery
+        - id: VgSurgicalDrill
+        - id: VgCircularSaw
+        - id: VgBoneGel
+        - id: VgFixOVein
+        - id: VgBoneSetter
+        - id: VgSurgicalLine
+        - id: VgSynthGraft

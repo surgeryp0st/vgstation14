@@ -1,0 +1,9 @@
+- files: ["floor1.ogg", "floor2.ogg", "floor3.ogg", "floor4.ogg", "floor5.ogg", "hardbarefoot1.ogg", "hardbarefoot2.ogg", "hardbarefoot3.ogg", "hardbarefoot4.ogg", "hardbarefoot5.ogg", "hardclaw1.ogg", "hardclaw2.ogg", "hardclaw3.ogg", "hardclaw4.ogg", "wood1.ogg", "wood2.ogg", "wood3.ogg", "wood4.ogg", "wood5.ogg", "woodbarefoot1.ogg", "woodbarefoot2.ogg", "woodbarefoot3.ogg", "woodbarefoot4.ogg", "woodbarefoot5.ogg", "woodclaw1.ogg", "woodclaw2.ogg", "woodclaw3.ogg", "carpet1.ogg", "carpet2.ogg", "carpet3.ogg", "carpet4.ogg", "carpet5.ogg", "carpetbarefoot1.ogg", "carpetbarefoot2.ogg", "carpetbarefoot3.ogg", "carpetbarefoot4.ogg", "carpetbarefoot5.ogg", "grass1.ogg", "grass2.ogg", "grass3.ogg", "grass4.ogg", "sand1.ogg", "sand2.ogg", "sand3.ogg", "sand4.ogg", "sand5.ogg", "water1.ogg", "water2.ogg", "water3.ogg", "water4.ogg", "asteroid1.ogg", "asteroid2.ogg", "asteroid3.ogg", "asteroid4.ogg", "asteroid5.ogg", "clownstep1.ogg", "clownstep2.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13 (stereo files downmixed to mono)"
+  source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/effects/footstep"
+
+- files: ["snow1.ogg", "snow2.ogg", "snow3.ogg", "snow4.ogg", "snow5.ogg", "snow6.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13 (stereo files downmixed to mono)"
+  source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/misc"
