@@ -86,7 +86,6 @@
 3	/obj/item/weapon/cartridge/signal/toxins
 3	/obj/item/weapon/stock_parts/console_screen
 2	/obj/docking_port/destination/ert/station
-2	/obj/structure/reagent_dispensers/peppertank
 2	/obj/item/device/silicate_sprayer
 2	/obj/item/clothing/under/suit_jacket/female
 2	/obj/item/inflatable/shelter

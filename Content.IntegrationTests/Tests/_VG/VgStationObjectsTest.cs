@@ -24,7 +24,7 @@ public sealed class VgStationObjectsTest
         ("VgDoorTimer", "frame"), ("VgStatusDisplay", "frame"),
         ("VgHolosignMorgue", "base"), ("VgHolosignSwitch", "light-p"), ("VgTankDispenser", "dispenser"), ("VgIgniter", "igniter0"),
         ("VgSparker", "migniter-p"), ("VgIgnitionSwitch", "launcherbtt"), ("VgDriverButton", "launcherbtt"),
-        ("VgMassDriver", "mass_driver"), ("VgTableDoorWood", "wooddoor_closed"), ("VgMorgueDoor", "door_closed"), ("VgDeepFryer", "fryer_off"), ("VgPainting", "blank_old"), ("VgStackLifter", "fitnesslifter"), ("VgPortablePump", "psiphon_0"), ("VgPhotocopier", "bigscanner"), ("VgRequestsConsole", "req_comp_off"),
+        ("VgMassDriver", "mass_driver"), ("VgTableDoorWood", "wooddoor_closed"), ("VgMorgueDoor", "door_closed"), ("VgDeepFryer", "fryer_off"), ("VgPainting", "blank_old"), ("VgStackLifter", "fitnesslifter"), ("VgPortablePump", "psiphon_0"), ("VgPhotocopier", "bigscanner"), ("VgRequestsConsole", "req_comp_off"), ("VgPepperTank", "peppertank"),
         ("VgLinenBin", "linenbin-full"),
     };
 
