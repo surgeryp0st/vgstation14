@@ -484,6 +484,9 @@ atoms:
   /obj/item/tape/atmos: {proto: VgTapeAtmos, fields: {VgTape: {iconState: icon_state}}}
   /obj/item/taperoll/viro: {proto: VgTapeRollViro}
   /obj/item/tape/viro: {proto: VgTapeViro, fields: {VgTape: {iconState: icon_state}}}
+  /obj/item/toy/balloon: {proto: VgBalloon}
+  /obj/item/toy/balloon/glove: {proto: VgBalloonGlove}
+  /obj/item/weapon/storage/box/balloons: {proto: VgBoxBalloons}
   /obj/machinery/computer/general_air_control: {proto: VgGeneralAirControl, name: true, air_control: true}
   /obj/machinery/computer/general_air_control/large_tank_control: {proto: VgLargeTankControl, name: true, air_control: true}
   /obj/machinery/computer/med_data: {proto: ComputerMedicalRecords, rot: dir}
