@@ -180,6 +180,9 @@ def main():
     b.put("ChemDispenser", x0 + 3, y1)
     b.put("ChemMaster", x0 + 5, y1)
     b.put("WaterTankFull", x0 + 6, y1)  # vg13's ChemMaster draws from a tank beside it
+    for i, temper in enumerate(["VgChemHeater", "VgChemCooler"]):
+        b.put("Table", x0 + 8 + i, y1)
+        b.put(temper, x0 + 8 + i, y1)
     b.shelf(["Beaker", "Beaker", "LargeBeaker", "LargeBeaker", "Syringe", "Syringe", "Dropper", "KitchenReagentGrinder", "JugWater",
              "JugSulfuricAcid", "PillCanister"], x0 + 1, y1 - 2, (1, 0))
     b.shelf(["Bucket", "SprayBottleWater"], x0 + 1, y0 + 1, (1, 0))

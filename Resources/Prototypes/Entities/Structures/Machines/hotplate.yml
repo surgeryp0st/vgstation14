@@ -34,35 +34,7 @@
     powerLoad: 300
 
 - type: entity
-  parent: BaseHeaterMachine
+  # VG: replaced by vg13's directed laser heater; this id stays so maps, boards and recipes keep working.
+  parent: VgChemHeater
   id: ChemistryHotplate
-  name: hotplate
-  description: "The descendent of the microwaves, our newest invention in beaker heating technology: the hotplate!"
-  components:
-  - type: Sprite
-    sprite: Structures/Machines/hotplate.rsi
-    drawdepth: SmallObjects
-    snapCardinals: true
-    layers:
-    - state: icon
-    - state: on
-      map: ["enum.SolutionHeaterVisuals.IsOn"]
-      shader: unshaded
-  - type: SolutionHeater
-    heatPerSecond: 160
-  - type: ItemPlacer
-    whitelist:
-      components:
-      - FitsInDispenser
-  - type: PlaceableSurface
-    placeCentered: true
-    positionOffset: 0, 0.25
-  - type: Machine
-    board: HotplateMachineCircuitboard
-  - type: Appearance
-  - type: GenericVisualizer
-    visuals:
-      enum.SolutionHeaterVisuals.IsOn:
-        enum.SolutionHeaterVisuals.IsOn:
-          True: { visible: true }
-          False: { visible: false }
+  categories: [ HideSpawnMenu ]
