@@ -118,12 +118,12 @@
   - type: Sprite
     sprite: Objects/Specific/Medical/implanter.rsi
     state: implanter0
-    layers:
+    layers: # VG: SS14's empty implanter, with the implant drawn in when loaded (reusable)
+    - state: implanter0
+      map: [ "implantOnly" ]
     - state: implanter1
       map: [ "implantFull" ]
       visible: true
-    - state: implanter0
-      map: [ "implantOnly" ]
   - type: Implanter
     currentMode: Inject
     implantOnly: true
@@ -140,13 +140,13 @@
     heldPrefix: implanter
   - type: Sprite
     sprite: Objects/Specific/Medical/syndi_implanter.rsi
-    state: implanter1
-    layers:
+    state: implanter0
+    layers: # VG: SS14's empty implanter, with the implant drawn in when loaded (reusable)
     - state: implanter0
+      map: [ "implantOnly" ]
+    - state: implanter1
       map: [ "implantFull" ]
       visible: true
-    - state: implanter1
-      map: [ "implantOnly" ]
   - type: GenericVisualizer
     visuals:
       enum.ImplanterVisuals.Full:
@@ -155,8 +155,8 @@
           False: {visible: false}
       enum.ImplanterImplantOnlyVisuals.ImplantOnly:
         implantOnly:
-          True: {state: implanter1} # VG: not used up
-          False: {state: implanter1}
+          True: {state: implanter0} # VG: not used up
+          False: {state: implanter0}
   - type: Tag
     tags:
     - SmeltingImmune
