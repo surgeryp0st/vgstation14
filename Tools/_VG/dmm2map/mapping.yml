@@ -349,6 +349,7 @@ atoms:
   /obj/machinery/conveyor_switch: {proto: TwoWayLever, conveyor: switch}
   # vg13 navigation beacons (bot patrol routes) and request consoles have no SS14 counterpart; meters neither.
   /obj/machinery/navbeacon: {drop: true}
+  /obj/machinery/meter: {proto: VgMeter}
   # More fixtures and machines on SS14's counterparts.
   /obj/machinery/air_sensor: {proto: AirSensor}
   /obj/structure/curtain/open: {proto: CurtainsWhiteOpen}

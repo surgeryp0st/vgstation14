@@ -1,4 +1,3 @@
-63	/obj/machinery/meter
 43	/obj/machinery/requests_console
 28	/obj/effect/landmark carpspawn
 24	/obj/item/stack/package_wrap
@@ -184,7 +183,6 @@
 2	/obj/item/weapon/lipstick
 2	/obj/item/weapon/storage/pill_bottle/inaprovaline
 2	/obj/machinery/sweet
-2	/obj/machinery/meter/turf
 2	/obj/machinery/chem_dispenser/mapping
 2	/obj/item/weapon/storage/bag/chem
 2	/obj/machinery/holosign_switch

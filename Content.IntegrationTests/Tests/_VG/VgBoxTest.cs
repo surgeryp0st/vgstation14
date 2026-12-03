@@ -1,9 +1,11 @@
 #nullable enable
 using System.Collections.Generic;
 using Content.Server.Atmos.EntitySystems;
+using Content.Server._VG.Atmos;
 using Content.Server.GameTicking;
 using Content.Server.Light.Components;
 using Content.Server.Power.Components;
+using Content.Shared._VG.Atmos;
 using Content.Shared.Conveyor;
 using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Components;
@@ -74,6 +76,23 @@ public sealed class VgBoxTest
                 links.InvokePort(lever, MiddlePort);
             }
             Assert.That(levers, Is.EqualTo(7));
+
+            // vg13 meters sit on pipes: nearly all find theirs and read a pressure (the dial's first state is meterX).
+            var appearance = entMan.System<SharedAppearanceSystem>();
+            var meters = 0;
+            var reading = 0;
+            var meterQuery = entMan.EntityQueryEnumerator<VgMeterComponent>();
+            while (meterQuery.MoveNext(out var meter, out _))
+            {
+                meters++;
+                if (appearance.TryGetData<string>(meter, VgMeterVisuals.State, out var state) && state != "meterX")
+                    reading++;
+            }
+            TestContext.Out.WriteLine($"{reading} of {meters} meters on a pipe");
+            Assert.That(meters, Is.GreaterThan(50));
+            Assert.That(reading, Is.GreaterThanOrEqualTo(meters * 0.9));
+            // One atmosphere is the dial's fourth notch.
+            Assert.That(VgMeterSystem.DialState(101.325f), Is.EqualTo("meter1_4"));
         });
 
         await pair.CleanReturnAsync();
