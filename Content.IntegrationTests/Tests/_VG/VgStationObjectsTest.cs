@@ -19,7 +19,8 @@ public sealed class VgStationObjectsTest
         ("VgWaterTank", "watertank"), ("VgFuelTank", "weldtank"), ("VgGirder", "girder"),
         ("VgGirderReinforced", "reinforced"), ("VgSink", "sink"), ("VgMirror", "mirror"),
         ("VgPlasticFlaps", "plasticflaps"), ("VgPlasticFlapsAirtight", "plasticflaps"),
-        ("VgFilingCabinet", "filingcabinet"), ("VgChestDrawer", "chestdrawer"),
+        ("VgFilingCabinet", "filingcabinet"), ("VgChestDrawer", "chestdrawer"), ("VgBeerKeg", "beertank"),
+        ("VgUrinal", "urinal"),
     };
 
     [Test]

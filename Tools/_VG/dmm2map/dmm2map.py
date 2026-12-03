@@ -165,9 +165,10 @@ class Rules:
         return bad
 
 
-def dir_of(atom):
+def dir_of(atom, rule=None):
+    """The atom's dir; a rule's `dir` is its type's default (vg13 mapping subtypes like urinal/east set dir by type)."""
     try:
-        return int(atom.vars.get("dir", "2"))
+        return int(atom.vars.get("dir", (rule or {}).get("dir", "2")))
     except ValueError:
         return 2
 
@@ -256,7 +257,9 @@ def pixel_offset(atom, rule):
     if atom.path.startswith("/obj/item") and not rule.get("wall"):
         return []
     try:
-        px, py = int(atom.vars.get("pixel_x", "0")), int(atom.vars.get("pixel_y", "0"))
+        # `pixel: [x, y]` is the type's own default (vg13 urinals hang on the wall by their type, not the map).
+        dx, dy = rule.get("pixel", (0, 0))
+        px, py = int(atom.vars.get("pixel_x", dx)), int(atom.vars.get("pixel_y", dy))
     except ValueError:
         return []
     if not px and not py:
@@ -556,7 +559,7 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                     color = ["    - type: AtmosPipeColor", f"      color: '{rule['color']}'"] if "color" in rule else None
                     placed[proto].append((gx, gy, rot, color) if color else (gx, gy, rot))
                     continue
-                rot = DIR_ROT.get(dir_of(a), 0.0) if rule.get("rot") == "dir" else 0.0
+                rot = DIR_ROT.get(dir_of(a, rule), 0.0) if rule.get("rot") == "dir" else 0.0
                 if rule.get("apc"):
                     apc_tiles.add((gx, gy))
                 if rule.get("smes"):

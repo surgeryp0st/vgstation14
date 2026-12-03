@@ -8,6 +8,10 @@
   },
   "states": [
     {
+      "name": "urinal",
+      "directions": 4
+    },
+    {
       "name": "toilet11",
       "directions": 4
     },
@@ -54,6 +58,28 @@
     },
     {
       "name": "mirror"
+    },
+    {
+      "name": "urinal_flush",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ]
+      ]
     }
   ]
 }
