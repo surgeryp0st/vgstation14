@@ -203,3 +203,81 @@
         enum.OpenableVisuals.Layer:
           True: { visible: false }
           False: { visible: true }
+
+# vg13 emergency locker (walllocker.dm emerglocker): click it with an empty hand and it puts an emergency oxygen tank, a
+# breath mask and a crowbar on the floor, three times over. Its icon has four dirs, picked by the map's dir.
+- type: entity
+  parent: BaseStructure
+  id: VgEmergencyLocker
+  name: emergency locker
+  description: A wall mounted locker with emergency supplies.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/walllocker.rsi
+    state: emerg
+    noRot: true
+    drawdepth: WallMountedItems
+  - type: Icon
+    sprite: _VG/obj/walllocker.rsi
+    state: emerg
+  - type: Clickable
+  - type: InteractionOutline
+  - type: VgEmergencyLocker
+    items:
+    - EmergencyOxygenTankFilled
+    - ClothingMaskBreath
+    - Crowbar
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 emergency defibrillator locker (walllocker.dm defiblocker): holds one defibrillator; click to take it into your
+# hand, click with a defibrillator to put it back. Drawn shut while it holds one and open when empty, as in vg13.
+- type: entity
+  parent: DefibrillatorCabinet
+  id: VgDefibLocker
+  name: emergency defibrillator locker
+  description: A wall mounted locker with a handheld defibrillator.
+  components:
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Openable # vg13's has no door: always open
+    opened: true
+    closeable: false
+    openOnActivate: false
+    openableByHand: false
+  - type: Sprite
+    sprite: _VG/obj/closet.rsi
+    noRot: true
+    offset: 0, 0
+    layers:
+    - state: medical_wall
+      map: ["enum.ItemCabinetVisuals.Layer"]
+  - type: Icon
+    sprite: _VG/obj/closet.rsi
+    state: medical_wall
+  - type: GenericVisualizer
+    visuals:
+      enum.ItemCabinetVisuals.ContainsItem:
+        enum.ItemCabinetVisuals.Layer:
+          True: { state: medical_wall, visible: true }
+          False: { state: medical_wall_open, visible: true }
+  - type: ContainerFill
+    containers:
+      ItemCabinet:
+      - VgDefibrillator
