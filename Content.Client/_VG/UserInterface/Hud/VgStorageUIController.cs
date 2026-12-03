@@ -1,0 +1,237 @@
+using System.Numerics;
+using Content.Client.Examine;
+using Content.Client.Gameplay;
+using Content.Client.Storage;
+using Content.Client.Verbs.UI;
+using Content.Shared._VG.Storage;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Input;
+using Content.Shared.Storage;
+using Content.Shared.Storage.EntitySystems;
+using Robust.Client.GameObjects;
+using Robust.Client.Player;
+using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.Controllers;
+using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Input;
+using Robust.Shared.Timing;
+using Robust.Shared.Utility;
+
+namespace Content.Client._VG.UserInterface.Hud;
+
+/// <summary>
+///     vg13's storage display (storage.dm orient2hud(), standard_orient_objs()): an open bag shows as a row of boxes in
+///     the HUD from tile 4,2, seven to a row, with what's inside in them and a close button after them. A click on an
+///     item takes it (or uses what's in your hand on it); a click on the boxes puts what's in your hand in. Replaces
+///     SS14's storage window while vg13 storage (<see cref="Content.Shared._VG.CCVar.VgCCVars.Storage"/>) is on.
+/// </summary>
+public sealed class VgStorageUIController : UIController, IOnStateExited<GameplayState>
+{
+    [Dependency] private IPlayerManager _player = default!;
+    [UISystemDependency] private readonly SpriteSystem? _sprite = default;
+
+    private static readonly ResPath StorageRsi = new("/Textures/_VG/mob/screen_storage.rsi");
+    private const int Columns = 7;
+
+    private StorageBoundUserInterface? _open;
+    private VgHudLayout? _layout;
+    private readonly List<Control> _controls = new();
+    private readonly List<EntityUid> _shown = new();
+
+    /// <summary>Shows the storage as vg13's boxes; false to leave it to SS14's window.</summary>
+    public bool TryOpen(StorageBoundUserInterface bui)
+    {
+        var layout = UIManager.GetUIController<VgHudUIController>().Layout;
+        if (layout == null || _sprite == null || !EntityManager.System<VgStorageSystem>().Enabled)
+            return false;
+
+        // vg13 shows one storage at a time (s_active).
+        if (_open != null && _open != bui)
+            _open.Close();
+
+        _open = bui;
+        _layout = layout;
+        Rebuild();
+        return true;
+    }
+
+    /// <summary>The storage's interface closed.</summary>
+    public void Closed(StorageBoundUserInterface bui)
+    {
+        if (_open != bui)
+            return;
+        _open = null;
+        Clear();
+    }
+
+    public void OnStateExited(GameplayState state)
+    {
+        _open = null;
+        Clear();
+    }
+
+    private void Clear()
+    {
+        foreach (var control in _controls)
+        {
+            control.Orphan();
+        }
+        _controls.Clear();
+        _shown.Clear();
+    }
+
+    public override void FrameUpdate(FrameEventArgs args)
+    {
+        base.FrameUpdate(args);
+        if (_open == null)
+            return;
+
+        var layout = UIManager.GetUIController<VgHudUIController>().Layout;
+        if (layout != _layout || !EntityManager.TryGetComponent<StorageComponent>(_open.Owner, out var storage))
+        {
+            _layout = layout;
+            if (layout == null)
+            {
+                _open.Close();
+                return;
+            }
+            Rebuild();
+            return;
+        }
+
+        var contents = storage.Container.ContainedEntities;
+        var changed = contents.Count != _shown.Count;
+        for (var i = 0; !changed && i < contents.Count; i++)
+        {
+            changed = contents[i] != _shown[i];
+        }
+        if (changed)
+            Rebuild();
+    }
+
+    private void Rebuild()
+    {
+        Clear();
+        if (_open == null || _layout == null || _sprite == null
+            || !EntityManager.TryGetComponent<StorageComponent>(_open.Owner, out var storage))
+        {
+            return;
+        }
+
+        var storageUid = _open.Owner;
+        var spec = EntityManager.System<VgStorageSystem>().Get(storageUid);
+        var contents = storage.Container.ContainedEntities;
+        _shown.AddRange(contents);
+
+        // orient2hud(): up to seven columns (fewer if it has fewer slots), a row for every seven things.
+        var cols = Math.Min(Columns, spec.StorageSlots) - 1;
+        if (cols < 0)
+            cols = Columns - 1;
+        var rows = contents.Count > Columns ? (contents.Count - 1) / Columns : 0;
+
+        // The boxes, "4:16,2:16 to [4+cols]:16,[2+rows]:16".
+        var block = _sprite.Frame0(new SpriteSpecifier.Rsi(StorageRsi, "block"));
+        for (var x = 0; x <= cols; x++)
+        {
+            for (var y = 0; y <= rows; y++)
+            {
+                var box = new VgScreenButton { Layers = new[] { block } };
+                box.OnClicked += _ => InsertHeld(storageUid);
+                Add(box, $"{4 + x}:16,{2 + y}:16");
+            }
+        }
+
+        // standard_orient_objs(): what's inside, from the top left, a row at a time.
+        var cx = 4;
+        var cy = 2 + rows;
+        foreach (var item in contents)
+        {
+            var piece = new VgStorageItem(item, storageUid);
+            piece.ToolTip = EntityManager.GetComponent<MetaDataComponent>(item).EntityName;
+            Add(piece, $"{cx}:16,{cy}:16");
+            cx++;
+            if (cx > 4 + cols)
+            {
+                cx = 4;
+                cy--;
+            }
+        }
+
+        var closer = new VgScreenButton
+        {
+            Layers = new[] { _sprite.Frame0(new SpriteSpecifier.Rsi(StorageRsi, "x")) },
+            ToolTip = Loc.GetString("vg-hud-storage-close"),
+        };
+        closer.OnClicked += _ => _open?.Close();
+        Add(closer, $"{4 + cols + 1}:16,2:16");
+    }
+
+    private void Add(Control control, string loc)
+    {
+        _layout!.Place(control, loc, Vector2.One);
+        _controls.Add(control);
+    }
+
+    /// <summary>vg13 storage Click(): what's in the active hand goes in.</summary>
+    private void InsertHeld(EntityUid storageUid)
+    {
+        if (_player.LocalEntity is not { } player
+            || !EntityManager.System<SharedHandsSystem>().TryGetActiveItem(player, out var held)
+            || !EntityManager.TryGetComponent<StorageComponent>(storageUid, out var storage))
+        {
+            return;
+        }
+
+        var storageSystem = EntityManager.System<SharedStorageSystem>();
+        if (!storageSystem.TryGetAvailableGridSpace((storageUid, storage), (held.Value, null), out var location))
+            return;
+        EntityManager.RaisePredictiveEvent(new StorageInsertItemIntoLocationEvent(
+            EntityManager.GetNetEntity(held.Value), EntityManager.GetNetEntity(storageUid), location.Value));
+    }
+
+    /// <summary>
+    ///     An item in a box: its sprite, clicked to take it out (or use what's in your hand on it), examined or given
+    ///     its verbs like SS14's storage pieces.
+    /// </summary>
+    private sealed class VgStorageItem : Control
+    {
+        [Dependency] private readonly IEntityManager _entity = default!;
+        [Dependency] private readonly IUserInterfaceManager _ui = default!;
+
+        private readonly EntityUid _item;
+        private readonly EntityUid _storage;
+
+        public VgStorageItem(EntityUid item, EntityUid storage)
+        {
+            IoCManager.InjectDependencies(this);
+            _item = item;
+            _storage = storage;
+            MouseFilter = MouseFilterMode.Stop;
+            var view = new SpriteView
+            {
+                OverrideDirection = Direction.South,
+                Stretch = SpriteView.StretchMode.Fill,
+                MouseFilter = MouseFilterMode.Ignore,
+            };
+            view.SetEntity(item);
+            AddChild(view);
+        }
+
+        protected override void KeyBindDown(GUIBoundKeyEventArgs args)
+        {
+            base.KeyBindDown(args);
+            if (args.Function == EngineKeyFunctions.UIClick)
+            {
+                _entity.RaisePredictiveEvent(new StorageInteractWithItemEvent(
+                    _entity.GetNetEntity(_item), _entity.GetNetEntity(_storage)));
+            }
+            else if (args.Function == ContentKeyFunctions.ExamineEntity)
+                _entity.System<ExamineSystem>().DoExamine(_item);
+            else if (args.Function == EngineKeyFunctions.UseSecondary)
+                _ui.GetUIController<VerbMenuUIController>().OpenVerbMenu(_item);
+            else
+                return;
+            args.Handle();
+        }
+    }
+}

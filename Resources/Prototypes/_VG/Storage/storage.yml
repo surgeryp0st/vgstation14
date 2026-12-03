@@ -1,0 +1,91 @@
+# vg13 storage numbers (code/game/objects/items/weapons/storage) for SS14's containers. Children take their nearest
+# listed parent's entry; storages with none take vg13's defaults (small items, 14 in all, no slot limit), which is what
+# vg13 boxes, belts and first-aid kits use. fitsMaxWClass: 1 tiny, 2 small, 3 medium, 4 large, 5 huge.
+
+# backpack.dm: backpacks and satchels.
+- type: vgStorage
+  id: ClothingBackpack
+  fitsMaxWClass: 3
+  maxCombinedWClass: 21
+
+- type: vgStorage
+  id: ClothingBackpackSatchel
+  fitsMaxWClass: 3
+  maxCombinedWClass: 21
+
+- type: vgStorage
+  id: ClothingBackpackDuffel
+  fitsMaxWClass: 3
+  maxCombinedWClass: 21
+
+# backpack/holding
+- type: vgStorage
+  id: ClothingBackpackHolding
+  fitsMaxWClass: 4
+  maxCombinedWClass: 28
+
+- type: vgStorage
+  id: ClothingBackpackSatchelHolding
+  fitsMaxWClass: 4
+  maxCombinedWClass: 28
+
+- type: vgStorage
+  id: ClothingBackpackDuffelHolding
+  fitsMaxWClass: 4
+  maxCombinedWClass: 28
+
+# belt.dm
+- type: vgStorage
+  id: ClothingBeltUtility
+  fitsMaxWClass: 2
+  maxCombinedWClass: 200
+  storageSlots: 14
+
+- type: vgStorage
+  id: ClothingBeltMedical
+  fitsMaxWClass: 2
+  maxCombinedWClass: 21
+  storageSlots: 21
+
+- type: vgStorage
+  id: ClothingBeltSecurity
+  fitsMaxWClass: 3
+  maxCombinedWClass: 21
+  storageSlots: 14
+
+# toolbox.dm
+- type: vgStorage
+  id: ToolboxBase
+  fitsMaxWClass: 3
+  maxCombinedWClass: 28
+  storageSlots: 14
+
+# briefcase.dm
+- type: vgStorage
+  id: BriefcaseBase
+  fitsMaxWClass: 3
+  maxCombinedWClass: 16
+
+# firstaid.dm pill_bottle
+- type: vgStorage
+  id: PillCanister
+  storageSlots: 14
+
+# bags.dm: trash bag, ore satchel, plant bag.
+- type: vgStorage
+  id: TrashBag
+  fitsMaxWClass: 2
+  maxCombinedWClass: 21
+  storageSlots: 21
+
+- type: vgStorage
+  id: OreBag
+  fitsMaxWClass: 3
+  maxCombinedWClass: 200
+  storageSlots: 50
+
+- type: vgStorage
+  id: PlantBag
+  fitsMaxWClass: 3
+  maxCombinedWClass: 200
+  storageSlots: 50

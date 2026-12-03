@@ -12,6 +12,13 @@ public sealed class VgCCVars
     /// <summary>
     ///     vg13 NO_LOBBY_MUSIC, inverted: its shipped config.txt never plays music in the lobby.
     /// </summary>
+    /// <summary>
+    ///     vg13 storage: what fits in bags, boxes and belts by vg13's item sizes, total size and slots, shown as vg13's
+    ///     row of boxes. Off: SS14's grid storage and windows. Takes effect for storages created after it changes.
+    /// </summary>
+    public static readonly CVarDef<bool> Storage =
+        CVarDef.Create("vg.storage", true, CVar.SERVER | CVar.REPLICATED);
+
     public static readonly CVarDef<bool> LobbyMusic =
         CVarDef.Create("vg.lobby_music", false, CVar.SERVER | CVar.REPLICATED);
 

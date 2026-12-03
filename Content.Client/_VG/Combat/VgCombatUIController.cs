@@ -3,11 +3,18 @@ using Content.Client._VG.UserInterface.Hud;
 using Content.Client.Gameplay;
 using Content.Shared._VG.Body;
 using Content.Shared._VG.Combat;
+using Content.Shared.Input;
+using Content.Shared.Movement.Components;
+using Content.Shared.Movement.Pulling.Components;
 using Robust.Client.GameObjects;
+using Robust.Client.Input;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controllers;
+using Robust.Shared.Input;
+using Robust.Shared.Input.Binding;
+using Robust.Shared.Map;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
@@ -18,10 +25,13 @@ namespace Content.Client._VG.Combat;
 ///     intent and zone selectors, kick and bite, and the gun mode buttons, kept showing the local mob's settings.
 ///     Clicks are sent as predictive events.
 /// </summary>
-public sealed partial class VgCombatUIController : UIController, IOnStateExited<GameplayState>
+public sealed partial class VgCombatUIController : UIController, IOnStateEntered<GameplayState>, IOnStateExited<GameplayState>
 {
     [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IInputManager _inputManager = default!;
+    [Dependency] private IGameTiming _timing = default!;
     [UISystemDependency] private readonly SpriteSystem? _sprite = default;
+    [UISystemDependency] private readonly InputSystem? _input = default;
 
     private static readonly ResPath ZoneRsi = new("/Textures/_VG/mob/zone_sel.rsi");
     private static readonly ResPath GunRsi = new("/Textures/_VG/mob/screen_gun.rsi");
@@ -37,13 +47,63 @@ public sealed partial class VgCombatUIController : UIController, IOnStateExited<
     private VgScreenButton? _gunItem;
     private VgScreenButton? _gunMove;
     private VgScreenButton? _gunRun;
+    private VgScreenButton? _move;
+    private VgScreenButton? _drop;
+    private VgScreenButton? _throw;
+    private VgScreenButton? _pull;
+
+    /// <summary>vg13 in_throw_mode: the next click throws what's in the active hand there.</summary>
+    private bool _throwMode;
 
     private VgIntent? _shownIntent;
     private string? _shownZone;
 
+    public void OnStateEntered(GameplayState state)
+    {
+        CommandBinds.Builder
+            .BindBefore(EngineKeyFunctions.Use, new PointerInputCmdHandler(ThrowModeClick, outsidePrediction: true),
+                typeof(Content.Shared.Interaction.SharedInteractionSystem))
+            .Register<VgCombatUIController>();
+    }
+
     public void OnStateExited(GameplayState state)
     {
+        CommandBinds.Unregister<VgCombatUIController>();
+        _throwMode = false;
         Detach();
+    }
+
+    /// <summary>vg13 ClickOn() in throw mode: throw the held item at the clicked spot, then throw mode goes off.</summary>
+    private bool ThrowModeClick(in PointerInputCmdHandler.PointerInputCmdArgs args)
+    {
+        if (!_throwMode || args.State != BoundKeyState.Down || !_timing.IsFirstTimePredicted)
+            return false;
+        _throwMode = false;
+        PressKey(ContentKeyFunctions.ThrowItemInHand, args.Coordinates);
+        return true;
+    }
+
+    /// <summary>Presses and lets go of a key function, as the key would.</summary>
+    private void PressKey(BoundKeyFunction function, EntityCoordinates? at = null)
+    {
+        SendKey(function, BoundKeyState.Down, at);
+        SendKey(function, BoundKeyState.Up, at);
+    }
+
+    private void SendKey(BoundKeyFunction function, BoundKeyState state, EntityCoordinates? at = null)
+    {
+        if (_input == null || _player.LocalSession is not { } session || _player.LocalEntity is not { } player)
+            return;
+        var coords = at ?? EntityManager.GetComponent<TransformComponent>(player).Coordinates;
+        var id = _inputManager.NetworkBindMap.KeyFunctionID(function);
+        var message = new ClientFullInputCmdMessage(_timing.CurTick, _timing.TickFraction, id)
+        {
+            State = state,
+            Coordinates = coords,
+            ScreenCoordinates = default,
+            Uid = EntityUid.Invalid,
+        };
+        _input.HandleInputCommand(session, function, message);
     }
 
     private Texture Icon(ResPath rsi, string state)
@@ -72,6 +132,28 @@ public sealed partial class VgCombatUIController : UIController, IOnStateExited<
             if (ZoneAt(pos) is { } zone)
                 EntityManager.RaisePredictiveEvent(new VgSetZoneEvent(zone));
         };
+
+        // ui_movi: vg13 m_intent, run or walk; here SS14's walk key held down or let go.
+        _move = Add("EAST-3:24,SOUTH:5", Vector2.One);
+        _move.OnClicked += _ =>
+        {
+            if (EntityManager.TryGetComponent<InputMoverComponent>(_player.LocalEntity, out var mover))
+                SendKey(EngineKeyFunctions.Walk, mover.Sprinting ? BoundKeyState.Down : BoundKeyState.Up);
+        };
+
+        // ui_drop_throw: drop on the tile's left half, throw mode on its right.
+        _drop = Add("EAST-1:28,SOUTH+1:7", new Vector2(0.5f, 1), new UIBox2(0, 0, 16, 32));
+        _drop.ToolTip = Loc.GetString("vg-hud-drop");
+        _drop.OnClicked += _ => PressKey(ContentKeyFunctions.Drop);
+        _throw = Add("EAST-1:44,SOUTH+1:7", new Vector2(0.5f, 1), new UIBox2(16, 0, 32, 32));
+        _throw.ToolTip = Loc.GetString("vg-hud-throw");
+        _throw.OnClicked += _ => _throwMode = !_throwMode;
+
+        // ui_pull_resist: the pull icon (shown while pulling; a click lets go) on the left half. Resist, on the right,
+        // waits for vg13's resist().
+        _pull = Add("EAST-2:26,SOUTH+1:7", new Vector2(0.5f, 1), new UIBox2(0, 0, 16, 32));
+        _pull.ToolTip = Loc.GetString("vg-hud-pull");
+        _pull.OnClicked += _ => PressKey(ContentKeyFunctions.ReleasePulledObject);
 
         // ui_kick_bite (EAST-3:24,SOUTH+1:7). vg13 draws both in the tile's bottom half, bite left and kick right;
         // here bite sits over kick, both in the right half.
@@ -103,6 +185,7 @@ public sealed partial class VgCombatUIController : UIController, IOnStateExited<
         _buttons.Clear();
         _layout = null;
         _intent = _zone = _kick = _bite = _gunMode = _gunItem = _gunMove = _gunRun = null;
+        _move = _drop = _throw = _pull = null;
         _shownIntent = null;
         _shownZone = null;
     }
@@ -136,6 +219,15 @@ public sealed partial class VgCombatUIController : UIController, IOnStateExited<
         _kick!.Layers = new[] { Icon(KickBiteRsi, comp.AttackType == VgAttackType.Kick ? "act_kick_on" : "act_kick") };
         _bite!.Layers = new[] { Icon(KickBiteRsi, comp.AttackType == VgAttackType.Bite ? "act_bite_on" : "act_bite") };
         UpdateGunButtons(comp);
+
+        var walking = EntityManager.TryGetComponent<InputMoverComponent>(_player.LocalEntity, out var mover) && !mover.Sprinting;
+        _move!.Layers = new[] { Icon(VgHudUIController.ScreenRsi, walking ? "walking" : "running") };
+        _move.ToolTip = Loc.GetString(walking ? "vg-hud-walking" : "vg-hud-running");
+        _drop!.Layers = new[] { Icon(VgHudUIController.ScreenRsi, "act_drop") };
+        _throw!.Layers = new[] { Icon(VgHudUIController.ScreenRsi, _throwMode ? "act_throw_on" : "act_throw_off") };
+        var pulling = EntityManager.TryGetComponent<PullerComponent>(_player.LocalEntity, out var puller) && puller.Pulling != null;
+        _pull!.Layers = new[] { Icon(VgHudUIController.ScreenRsi, pulling ? "pull1" : "pull0") };
+        _pull.Shown = pulling;
     }
 
     private void UpdateSelectors(VgIntentComponent comp)

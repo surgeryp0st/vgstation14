@@ -16,9 +16,18 @@ public sealed class StorageInteractionTest : InteractionTest
     /// <summary>
     /// Check that players can interact with items in storage if the storage UI is open
     /// </summary>
+    // VG: these check SS14's storage window, which vg13 storage replaces; they run with it off.
+    [TearDown]
+    public async Task VgStorageBackOn()
+    {
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.Storage, true));
+    }
+
     [Test]
     public async Task UiInteractTest()
     {
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.Storage, false)); // VG
+        await RunTicks(2); // VG
         var sys = Server.System<SharedContainerSystem>();
 
         await SpawnTarget("ClothingBackpack");

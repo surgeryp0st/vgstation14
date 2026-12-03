@@ -23,6 +23,10 @@ public sealed class StorageBoundUserInterface : BoundUserInterface
     {
         base.Open();
 
+        // VG: vg13's row of boxes in the HUD instead of SS14's window.
+        if (IoCManager.Resolve<IUserInterfaceManager>().GetUIController<Content.Client._VG.UserInterface.Hud.VgStorageUIController>().TryOpen(this))
+            return;
+
         _window = IoCManager.Resolve<IUserInterfaceManager>()
             .GetUIController<StorageUIController>()
             .CreateStorageWindow(this);
@@ -54,6 +58,7 @@ public sealed class StorageBoundUserInterface : BoundUserInterface
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);
+        IoCManager.Resolve<IUserInterfaceManager>().GetUIController<Content.Client._VG.UserInterface.Hud.VgStorageUIController>().Closed(this); // VG
         Reclaim();
     }
 

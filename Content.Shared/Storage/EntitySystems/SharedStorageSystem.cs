@@ -254,6 +254,8 @@ public abstract partial class SharedStorageSystem : EntitySystem
         storageComp.Container = ContainerSystem.EnsureContainer<Container>(uid, StorageComponent.ContainerId);
         UpdateAppearance((uid, storageComp, null));
 
+        EntityManager.System<Content.Shared._VG.Storage.VgStorageSystem>().SetGrid(storageComp); // VG: vg13 storage's grid
+
         // Make sure the initial starting grid is okay.
         UpdateOccupied((uid, storageComp));
     }
@@ -1046,14 +1048,23 @@ public abstract partial class SharedStorageSystem : EntitySystem
             return true;
         }
 
+        // VG: vg13's item sizes, total and slots decide instead of SS14's sizes and grid.
+        var vgFits = EntityManager.System<Content.Shared._VG.Storage.VgStorageSystem>().CanInsert(uid, storageComp, insertEnt, item, out var vgReason);
+        if (vgFits == false)
+        {
+            reason = vgReason;
+            return false;
+        }
+
         var maxSize = GetMaxItemSize((uid, storageComp));
-        if (ItemSystem.GetSizePrototype(item.Size) > maxSize)
+        if (vgFits == null && ItemSystem.GetSizePrototype(item.Size) > maxSize) // VG
         {
             reason = "comp-storage-too-big";
             return false;
         }
 
-        if (TryComp<StorageComponent>(insertEnt, out var insertStorage)
+        if (vgFits == null // VG
+            && TryComp<StorageComponent>(insertEnt, out var insertStorage)
             && GetMaxItemSize((insertEnt, insertStorage)) >= maxSize)
         {
             reason = "comp-storage-too-big";

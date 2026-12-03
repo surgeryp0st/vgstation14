@@ -47,6 +47,30 @@
     },
     {
       "name": "hand2"
+    },
+    {
+      "name": "pull0"
+    },
+    {
+      "name": "pull1"
+    },
+    {
+      "name": "act_resist"
+    },
+    {
+      "name": "act_throw_off"
+    },
+    {
+      "name": "act_throw_on"
+    },
+    {
+      "name": "act_drop"
+    },
+    {
+      "name": "walking"
+    },
+    {
+      "name": "running"
     }
   ]
 }

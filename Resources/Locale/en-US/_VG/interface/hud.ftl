@@ -1,3 +1,9 @@
 vg-ui-options-hud-theme-midnight = vg13 Midnight
 vg-hud-toggle-inventory = Show or hide your inventory
 vg-hud-swap-hands = Swap hands
+vg-hud-walking = Walking (click to run)
+vg-hud-running = Running (click to walk)
+vg-hud-drop = Drop
+vg-hud-throw = Throw
+vg-hud-pull = Stop pulling
+vg-hud-storage-close = Close

@@ -28,6 +28,10 @@ public readonly record struct VgScreenLoc(float X, float Y)
             text = text[..colon];
         }
 
+        // A plain number is a tile counted from 1 at the west or south edge.
+        if (int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var tile))
+            return tile - 1 + pixels / 32f;
+
         var sign = text.IndexOfAny(new[] { '+', '-' });
         var name = sign < 0 ? text : text[..sign];
         var offset = sign < 0 ? 0f : float.Parse(text[sign..], NumberStyles.Float, CultureInfo.InvariantCulture);
