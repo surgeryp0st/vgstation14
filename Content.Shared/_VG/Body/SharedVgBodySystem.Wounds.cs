@@ -162,6 +162,38 @@ public abstract partial class SharedVgBodySystem
     }
 
     /// <summary>
+    ///     vg13 morathial: <c>W.heal_damage(amount, TRUE)</c> on every wound of every limb, internal bleeding by
+    ///     <paramref name="internalAmount"/>.
+    /// </summary>
+    public void HealEveryWound(Entity<VgBodyComponent> ent, float amount, float internalAmount)
+    {
+        foreach (var limb in ent.Comp.Limbs.Values)
+        {
+            if (limb.Wounds.Count == 0)
+                continue;
+
+            foreach (var wound in limb.Wounds)
+            {
+                HealWound(wound, IsInternal(wound) ? internalAmount : amount, true);
+            }
+
+            UpdateDamages(ent, limb);
+        }
+
+        Dirty(ent);
+        WriteBackTotals(ent);
+    }
+
+    /// <summary>
+    ///     vg13 <c>owner.reagents.has_reagent(CLOTTING_AGENT)</c>: bleeding wounds don't make the limb bleed. The
+    ///     bloodstream is the server's.
+    /// </summary>
+    protected virtual bool HasClottingAgent(EntityUid uid)
+    {
+        return false;
+    }
+
+    /// <summary>
     ///     vg13 /datum/wound/heal_damage(). Returns the healing left over for other wounds.
     /// </summary>
     private float HealWound(VgWound wound, float amount, bool healsInternal = false)
@@ -242,6 +274,7 @@ public abstract partial class SharedVgBodySystem
     {
         var hasBlood = ent.Comp.HasBlood;
         var clamped = false;
+        var clotting = HasClottingAgent(ent);
 
         limb.NumberWounds = 0;
         limb.BruteDamage = 0;
@@ -262,7 +295,8 @@ public abstract partial class SharedVgBodySystem
             if (limb.IsOrganic && hasBlood && IsBleeding(wound))
             {
                 wound.BleedTimer--;
-                limb.Status |= VgLimbStatus.Bleeding;
+                if (!clotting)
+                    limb.Status |= VgLimbStatus.Bleeding;
             }
 
             clamped |= wound.Clamped;
@@ -270,7 +304,7 @@ public abstract partial class SharedVgBodySystem
         }
 
         // Things tend to bleed if they're cut open.
-        if (limb.Open > 0 && !clamped && limb.IsOrganic && hasBlood)
+        if (limb.Open > 0 && !clamped && limb.IsOrganic && hasBlood && !clotting)
             limb.Status |= VgLimbStatus.Bleeding;
 
         ent.Comp.NumberWounds = 0;

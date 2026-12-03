@@ -103,6 +103,14 @@ public sealed partial class VgRadiationSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp, false) || rads == 0)
             return;
 
+        if (rads > 0)
+        {
+            // vg13 apply_radiation(): lithotorcrazine in the body halves it.
+            var ev = new VgModifyRadiationEvent(rads);
+            RaiseLocalEvent(ent, ref ev);
+            rads = ev.Rads;
+        }
+
         if (rads > 0 && _species.Get(ent) is { } species)
             rads *= species.RadMod;
 
@@ -390,3 +398,9 @@ public sealed partial class VgRadiationSystem : EntitySystem
 /// </summary>
 [ByRefEvent]
 public record struct VgAmbientRadiationEvent(float Rads);
+
+/// <summary>
+///     Raised on a mob about to take radiation, so what's in its body can change how much.
+/// </summary>
+[ByRefEvent]
+public record struct VgModifyRadiationEvent(float Rads);

@@ -1,5 +1,7 @@
 using System.Linq;
 using Content.Server.Body.Components;
+using Content.Server.Chat.Systems;
+using Content.Shared.Chat;
 using Content.Server.Temperature.Components;
 using Content.Server.Temperature.Systems;
 using Content.Shared._VG.Body;
@@ -8,6 +10,7 @@ using Content.Shared._VG.Species;
 using Content.Shared._VG.Chemistry;
 using Content.Shared._VG.Life;
 using Content.Shared._VG.Status;
+using Content.Shared._VG.Radiation;
 using Content.Shared._VG.Damage;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
@@ -41,6 +44,7 @@ public sealed partial class VgMetabolismSystem : EntitySystem
     [Dependency] private VgStatusSystem _status = default!;
     [Dependency] private SharedVgBodySystem _body = default!;
     [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private ChatSystem _chat = default!;
 
     private readonly List<string> _present = new();
 
@@ -75,6 +79,26 @@ public sealed partial class VgMetabolismSystem : EntitySystem
         SubscribeLocalEvent<VgMetabolismComponent, VgLifeTickEvent>(OnLifeTick);
         SubscribeLocalEvent<TemperatureComponent, VgGetBodyTemperatureEvent>(OnGetTemperature);
         SubscribeLocalEvent<TemperatureComponent, VgMoveBodyTemperatureEvent>(OnMoveTemperature);
+        SubscribeLocalEvent<VgMetabolismComponent, VgEmoteEvent>(OnEmote);
+        SubscribeLocalEvent<VgMetabolismComponent, VgModifyRadiationEvent>(OnModifyRadiation);
+    }
+
+    private void OnEmote(Entity<VgMetabolismComponent> ent, ref VgEmoteEvent args)
+    {
+        _chat.TryEmoteWithChat(ent, args.Emote, ChatTransmitRange.HideChat, ignoreActionBlocker: true);
+    }
+
+    /// <summary>
+    ///     vg13 human apply_radiation(): lithotorcrazine in the body halves the radiation taken.
+    /// </summary>
+    private void OnModifyRadiation(Entity<VgMetabolismComponent> ent, ref VgModifyRadiationEvent args)
+    {
+        if (TryComp<BloodstreamComponent>(ent, out var bloodstream) &&
+            _solutions.ResolveSolution(ent.Owner, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals) &&
+            chemicals.ContainsPrototype("lithotorcrazine"))
+        {
+            args.Rads /= 2;
+        }
     }
 
     private bool SpeciesAllows(EntityUid mob, VgReagentEffect effect)

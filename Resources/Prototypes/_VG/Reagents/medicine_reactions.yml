@@ -327,3 +327,155 @@
       amount: 1
   products:
     Water: 2
+
+# Preslomite, morathial, stabilizine, clotting agent, placebo, feverfew and allicin have no vg13 recipe; peptobismol's
+# needs Discount Dan's, which isn't ported.
+
+- type: reaction
+  id: VgSterilizine
+  reactants:
+    Ethanol:
+      amount: 1
+    anti_toxin:
+      amount: 1
+    Chlorine:
+      amount: 1
+  products:
+    sterilizine: 3
+
+- type: reaction
+  id: VgCryptobiolin
+  reactants:
+    Potassium:
+      amount: 1
+    Oxygen:
+      amount: 1
+    Sugar:
+      amount: 1
+  products:
+    Cryptobiolin: 3
+
+- type: reaction
+  id: VgSpaceacillin
+  reactants:
+    Cryptobiolin:
+      amount: 1
+    inaprovaline:
+      amount: 1
+  products:
+    spaceacillin: 2
+
+- type: reaction
+  id: VgInacusiate
+  reactants:
+    Water:
+      amount: 1
+    Carbon:
+      amount: 1
+    anti_toxin:
+      amount: 1
+  products:
+    inacusiate: 3
+
+- type: reaction
+  id: VgGlycerol
+  reactants:
+    Cornoil:
+      amount: 3
+    SulfuricAcid:
+      amount: 1
+  products:
+    glycerol: 1
+
+- type: reaction
+  id: VgTrinitrine
+  reactants:
+    glycerol:
+      amount: 1
+    SulfuricAcid:
+      amount: 1
+    Water:
+      amount: 3
+    Nitrogen:
+      amount: 5
+      catalyst: true
+  products:
+    trinitrine: 5
+
+- type: reaction
+  id: VgDietine
+  reactants:
+    TableSalt:
+      amount: 1
+    Coffee:
+      amount: 3
+    Lithium:
+      amount: 1
+    WeldingFuel:
+      amount: 1
+  products:
+    dietine: 1
+
+- type: reaction
+  id: VgCitalopram
+  reactants:
+    MindbreakerToxin:
+      amount: 1
+    Carbon:
+      amount: 1
+  products:
+    citalopram: 3
+
+- type: reaction
+  id: VgParoxetine
+  reactants:
+    MindbreakerToxin:
+      amount: 1
+    Oxygen:
+      amount: 1
+    inaprovaline:
+      amount: 1
+  products:
+    paroxetine: 3
+
+- type: reaction
+  id: VgLithotorcrazine
+  reactants:
+    Lithium:
+      amount: 1
+    Arithrazine:
+      amount: 3
+    Uranium:
+      amount: 1
+  products:
+    lithotorcrazine: 5
+
+- type: reaction
+  id: VgAlbuterol
+  reactants:
+    tramadol:
+      amount: 1
+    hyperzine:
+      amount: 1
+  products:
+    albuterol: 2
+
+- type: reaction
+  id: VgSaltwater
+  reactants:
+    Water:
+      amount: 20
+    TableSalt:
+      amount: 5
+  products:
+    saltwater: 20
+
+- type: reaction
+  id: VgSaline
+  reactants:
+    saltwater:
+      amount: 10
+    Ammonia:
+      amount: 1
+  products:
+    Saline: 10

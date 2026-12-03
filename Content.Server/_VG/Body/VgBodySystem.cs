@@ -115,8 +115,11 @@ public sealed partial class VgBodySystem : SharedVgBodySystem
             factor -= 0.3f;
         if (chemicals.ContainsReagent("bicaridine", null))
             factor -= 0.3f;
-        if (chemicals.ContainsReagent("biofoam", null))
+        // Clotting agent and biofoam stop bleeding entirely; feverfew, a powerful anticoagulant, overrides them.
+        if (chemicals.ContainsReagent("clotting_agent", null) || chemicals.ContainsReagent("biofoam", null))
             factor = 0;
+        if (chemicals.ContainsReagent("feverfew", null))
+            factor = 1;
 
         if (TryComp<Content.Shared.Temperature.Components.TemperatureComponent>(uid, out var temperature) &&
             temperature.Temperature < 170)
@@ -125,6 +128,13 @@ public sealed partial class VgBodySystem : SharedVgBodySystem
         }
 
         return factor;
+    }
+
+    protected override bool HasClottingAgent(EntityUid uid)
+    {
+        return TryComp<BloodstreamComponent>(uid, out var bloodstream) &&
+               _vgSolutions.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals) &&
+               chemicals.ContainsReagent("clotting_agent", null);
     }
 
     protected override void RemoveBlood(EntityUid uid, float amount)
