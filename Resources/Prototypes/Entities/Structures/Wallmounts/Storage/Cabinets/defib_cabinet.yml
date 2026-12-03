@@ -24,6 +24,7 @@
         whitelist:
           components:
           - Defibrillator
+          - VgDefibrillator # VG: vg13's defibrillator
   - type: Construction
     graph: DefibrillatorCabinetGraph
     node: done

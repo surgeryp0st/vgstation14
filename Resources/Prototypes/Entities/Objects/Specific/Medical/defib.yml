@@ -42,29 +42,22 @@
       guides:
       - MedicalDoctor
 
+# VG: SS14's ordinary defibrillators are aliases of vg13's (VgDefibrillator); these ids stay so maps, fills, cabinets,
+# borg modules and recipes keep working. The compact and Interdyne ones are SS14-only and stay as they are.
 - type: entity
+  parent: VgDefibrillator
   id: Defibrillator
-  parent: [ BaseDefibrillator, PowerCellSlotMediumItem ]
-  components:
-  - type: MultiHandedItem
-  - type: ToggleCellDraw
-  - type: PowerCellDraw
-    useCharge: 100
+  categories: [ HideSpawnMenu ]
 
 - type: entity
+  parent: VgDefibrillator
   id: DefibrillatorEmpty
-  parent: Defibrillator
-  suffix: Empty
-  components:
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        name: power-cell-slot-component-slot-name-default
+  categories: [ HideSpawnMenu ]
 
 - type: entity
+  parent: VgDefibrillator
   id: DefibrillatorOneHandedUnpowered
-  parent: BaseDefibrillator
-  suffix: One-Handed, Always Powered
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   id: DefibrillatorCompact # This should be a research item at some point

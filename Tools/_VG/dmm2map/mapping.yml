@@ -93,6 +93,9 @@ atoms:
   /obj/machinery/sleeper/upgraded: {proto: VgSleeperUpgraded, rot: dir}
   /obj/machinery/sleeper/clown: {proto: VgSleeper, rot: dir}
   /obj/machinery/atmospherics/unary/cryo_cell: {proto: VgCryoCell, rot: dir}
+  /obj/item/weapon/melee/defibrillator: {proto: VgDefibrillator}
+  /obj/machinery/recharger/defibcharger: {proto: VgDefibRecharger, rot: dir}
+  /obj/structure/closet/walllocker/defiblocker: {proto: DefibrillatorCabinetFilled, rot: dir}
   /obj/machinery/alarm: {proto: AirAlarm, rot: dir}
   /obj/machinery/firealarm: {proto: FireAlarm, rot: dir}
   /obj/machinery/power/apc: {proto: APCBasic, rot: dir}
