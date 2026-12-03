@@ -84,6 +84,8 @@ public abstract partial class SharedGunSystem
             {
                 Damage = new DamageSpecifier { DamageDict = { ["Blunt"] = VgGunForce } },
                 HitSound = VgGunHitSound,
+                // vg13 has no delay drawing a gun; a melee cooldown on draw would stop it shooting for a second.
+                ResetOnHandSelected = false,
             };
             AddComp(gun, melee);
         }

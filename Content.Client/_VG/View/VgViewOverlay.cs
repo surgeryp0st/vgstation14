@@ -25,6 +25,7 @@ public sealed class VgViewOverlay : Overlay
             return;
 
         var tileSize = _view.TileSize;
+        var viewBox = args.Viewport.Eye is { } eye ? _view.CameraBox(eye) : _view.ViewBox;
         var local = inv.TransformBox(args.WorldBounds);
         var minX = (int) MathF.Floor(local.Left / tileSize);
         var minY = (int) MathF.Floor(local.Bottom / tileSize);
@@ -42,7 +43,7 @@ public sealed class VgViewOverlay : Overlay
                 if (_view.SeenTile(new Vector2i(x, y)))
                     continue;
 
-                if (_view.ViewBox is { } clip && !clip.Intersects(new Box2(x * tileSize, y * tileSize, (x + 1) * tileSize, (y + 1) * tileSize)))
+                if (viewBox is { } clip && !clip.Intersects(new Box2(x * tileSize, y * tileSize, (x + 1) * tileSize, (y + 1) * tileSize)))
                     continue;
 
                 handle.DrawRect(new Box2(x * tileSize - pad, y * tileSize - pad,
@@ -51,7 +52,7 @@ public sealed class VgViewOverlay : Overlay
         }
 
         // vg13's screen edge, gliding with the camera.
-        if (_view.ViewBox is { } box)
+        if (viewBox is { } box)
         {
             var outer = new Box2(MathF.Min(local.Left, box.Left) - 1, MathF.Min(local.Bottom, box.Bottom) - 1,
                 MathF.Max(local.Right, box.Right) + 1, MathF.Max(local.Top, box.Top) + 1);

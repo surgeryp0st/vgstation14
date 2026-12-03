@@ -83,6 +83,22 @@ public sealed class VgViewSystem : EntitySystem
     /// </summary>
     public Box2? ViewBox { get; private set; }
 
+    private int? _boxRange;
+
+    /// <summary>
+    ///     The view range around where this eye is drawn, in <see cref="Frame"/>: asked again when drawing, so the edge
+    ///     is exactly where the camera is that frame (the camera still moves after this system's update).
+    /// </summary>
+    public Box2? CameraBox(IEye eye)
+    {
+        if (_boxRange is not { } range || !Matrix3x2.Invert(Frame, out var toFrame))
+            return null;
+
+        var camera = Vector2.Transform(eye.Position.Position + eye.Offset, toFrame);
+        var half = (range + 0.5f) * TileSize;
+        return Box2.CenteredAround(camera, new Vector2(half * 2, half * 2));
+    }
+
     public override void Initialize()
     {
         base.Initialize();
@@ -218,15 +234,10 @@ public sealed class VgViewSystem : EntitySystem
             }
         }
 
-        // One ring more than the range, for the row coming into view while the camera glides towards it.
-        Range = Math.Min(_viewRange > 0 ? range + 1 : range, MaxRange);
-        ViewBox = null;
-        if (_viewRange > 0 && Matrix3x2.Invert(Frame, out var toFrame))
-        {
-            var camera = Vector2.Transform(_eye.CurrentEye.Position.Position + _eye.CurrentEye.Offset, toFrame);
-            var half = (range + 0.5f) * TileSize;
-            ViewBox = Box2.CenteredAround(camera, new Vector2(half * 2, half * 2));
-        }
+        // Two rings more than the range, for the rows coming into view while the camera glides behind the mob.
+        Range = Math.Min(_viewRange > 0 ? range + 2 : range, MaxRange);
+        _boxRange = _viewRange > 0 ? range : null;
+        ViewBox = CameraBox(_eye.CurrentEye);
 
         _grids.Clear();
         var reach = (Range + 1) * TileSize * 1.5f;
