@@ -14,8 +14,8 @@ namespace Content.Shared._VG.Storage;
 /// </summary>
 public sealed class VgStorageSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
 
     public const int Tiny = 1;
     public const int Small = 2;

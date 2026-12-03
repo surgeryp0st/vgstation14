@@ -6,6 +6,7 @@ using Content.Client.Verbs.UI;
 using Content.Shared._VG.Storage;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Input;
+using Content.Shared.Interaction;
 using Content.Shared.Storage;
 using Content.Shared.Storage.EntitySystems;
 using Robust.Client.GameObjects;
@@ -34,6 +35,9 @@ public sealed class VgStorageUIController : UIController, IOnStateExited<Gamepla
     private const int Columns = 7;
 
     private StorageBoundUserInterface? _open;
+
+    /// <summary>The bags the open one was opened from, which show again when it closes.</summary>
+    private readonly Stack<StorageBoundUserInterface> _outer = new();
     private VgHudLayout? _layout;
     private readonly List<Control> _controls = new();
     private readonly List<EntityUid> _shown = new();
@@ -45,9 +49,15 @@ public sealed class VgStorageUIController : UIController, IOnStateExited<Gamepla
         if (layout == null || _sprite == null || !EntityManager.System<VgStorageSystem>().Enabled)
             return false;
 
-        // vg13 shows one storage at a time (s_active).
+        // vg13 shows one storage at a time (s_active). A bag opened from inside this one leaves it open underneath, as
+        // SS14's nested storage does.
         if (_open != null && _open != bui)
-            _open.Close();
+        {
+            if (EntityManager.System<Robust.Shared.Containers.SharedContainerSystem>().ContainsEntity(_open.Owner, bui.Owner))
+                _outer.Push(_open);
+            else
+                _open.Close();
+        }
 
         _open = bui;
         _layout = layout;
@@ -62,11 +72,19 @@ public sealed class VgStorageUIController : UIController, IOnStateExited<Gamepla
             return;
         _open = null;
         Clear();
+
+        // Back to the bag it was in, if that's still open.
+        while (_outer.TryPop(out var outer))
+        {
+            if (outer.IsOpened && TryOpen(outer))
+                return;
+        }
     }
 
     public void OnStateExited(GameplayState state)
     {
         _open = null;
+        _outer.Clear();
         Clear();
     }
 
@@ -195,8 +213,8 @@ public sealed class VgStorageUIController : UIController, IOnStateExited<Gamepla
     /// </summary>
     private sealed class VgStorageItem : Control
     {
-        [Dependency] private readonly IEntityManager _entity = default!;
-        [Dependency] private readonly IUserInterfaceManager _ui = default!;
+        [Dependency] private IEntityManager _entity = default!;
+        [Dependency] private IUserInterfaceManager _ui = default!;
 
         private readonly EntityUid _item;
         private readonly EntityUid _storage;
@@ -229,6 +247,11 @@ public sealed class VgStorageUIController : UIController, IOnStateExited<Gamepla
                 _entity.System<ExamineSystem>().DoExamine(_item);
             else if (args.Function == EngineKeyFunctions.UseSecondary)
                 _ui.GetUIController<VerbMenuUIController>().OpenVerbMenu(_item);
+            // Using it where it is (a bag inside the bag opens), as on SS14's storage pieces.
+            else if (args.Function == ContentKeyFunctions.ActivateItemInWorld)
+                _entity.RaisePredictiveEvent(new InteractInventorySlotEvent(_entity.GetNetEntity(_item), altInteract: false));
+            else if (args.Function == ContentKeyFunctions.AltActivateItemInWorld)
+                _entity.RaisePredictiveEvent(new InteractInventorySlotEvent(_entity.GetNetEntity(_item), altInteract: true));
             else
                 return;
             args.Handle();

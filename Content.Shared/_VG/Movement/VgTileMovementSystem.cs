@@ -97,6 +97,9 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     private bool _enabled;
     private bool _tileThrows;
     private readonly HashSet<EntityUid> _candidates = new();
+
+    /// <summary>Set while <see cref="Blocks"/> asks whether something would collide, so it gets the real answer.</summary>
+    private bool _densityCheck;
     private readonly HashSet<EntityUid> _pullingActive = new();
 
     public override void Initialize()
@@ -109,6 +112,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         SubscribeLocalEvent<Content.Shared.Vehicle.Components.VehicleComponent, MapInitEvent>(OnVehicleMapInit);
         SubscribeLocalEvent<PullableComponent, PullStartedMessage>(OnPullStarted);
         SubscribeLocalEvent<VgTileMoverComponent, AttemptMobCollideEvent>(OnMobCollide);
+        SubscribeLocalEvent<VgTileMoverComponent, PreventCollideEvent>(OnPreventCollide);
         SubscribeLocalEvent<VgTileMoverComponent, AttemptMobTargetCollideEvent>(OnMobTargetCollide);
         InitializeCrawl();
         InitializeRide();
@@ -122,6 +126,23 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     {
         if (Handles(ent))
             args.Cancelled = true;
+    }
+
+    /// <summary>
+    ///     vg13 density is per tile: what's in the way stops a step (<see cref="Blocker"/>) and never shoves. A mob on a
+    ///     tile's centre touches a border object on its own tile (a directional window's inner face is 0.36 from the
+    ///     centre, the mob 0.35 round), and physics would push it off the centre, so anchored things don't push tile
+    ///     movers.
+    /// </summary>
+    private void OnPreventCollide(Entity<VgTileMoverComponent> ent, ref PreventCollideEvent args)
+    {
+        if (_densityCheck || args.Cancelled || !args.OurFixture.Hard || !args.OtherFixture.Hard ||
+            args.OtherBody.BodyType != BodyType.Static || !Handles(ent))
+        {
+            return;
+        }
+
+        args.Cancelled = true;
     }
 
     private void OnMobTargetCollide(Entity<VgTileMoverComponent> ent, ref AttemptMobTargetCollideEvent args)
@@ -588,7 +609,9 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             var ev = new PreventCollideEvent(other, mover, body, mover.Comp1, fixture, moverFixture);
             RaiseLocalEvent(other, ref ev);
             var ours = new PreventCollideEvent(mover, other, mover.Comp1, body, moverFixture, fixture);
+            _densityCheck = true;
             RaiseLocalEvent(mover, ref ours);
+            _densityCheck = false;
             if (ev.Cancelled || ours.Cancelled)
                 continue;
 
