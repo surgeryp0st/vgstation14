@@ -11,6 +11,27 @@ public sealed partial class HumanoidCharacterProfile
     [DataField]
     public VgCharacterSettings Vg { get; set; } = new();
 
+    /// <summary>
+    ///     vg13 copy_to() with "Always Random Name" or "Always Random Body": what the character joins as this time.
+    /// </summary>
+    public HumanoidCharacterProfile VgRandomised()
+    {
+        var profile = this;
+        if (Vg.AlwaysRandomBody)
+        {
+            var random = RandomWithSpecies(Species);
+            profile = profile.WithSex(random.Sex)
+                .WithGender(random.Gender)
+                .WithAge(random.Age)
+                .WithCharacterAppearance(random.Appearance);
+        }
+
+        if (Vg.AlwaysRandomName)
+            profile = profile.WithName(GetName(profile.Species, profile.Gender));
+
+        return profile;
+    }
+
     public HumanoidCharacterProfile WithVg(VgCharacterSettings vg)
     {
         return new(this) { Vg = vg };

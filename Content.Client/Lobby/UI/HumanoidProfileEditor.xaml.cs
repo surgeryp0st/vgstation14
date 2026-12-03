@@ -323,6 +323,7 @@ namespace Content.Client.Lobby.UI
 
             UpdateSpeciesGuidebookIcon();
             IsDirty = false;
+            SetupVgCharacterSetup(); // VG: vg13's character setup window
         }
 
         private void SetDirty()
@@ -399,6 +400,8 @@ namespace Content.Client.Lobby.UI
             {
                 PreferenceUnavailableButton.SelectId((int)Profile.PreferenceUnavailable);
             }
+
+            RefreshVgSetup(); // VG
         }
 
         /// <summary>
@@ -435,6 +438,11 @@ namespace Content.Client.Lobby.UI
         {
             SaveButton.Disabled = Profile is null || !IsDirty;
             ResetButton.Disabled = Profile is null || !IsDirty;
+
+            // VG start
+            if (VgSetup is { } setup)
+                setup.SaveButton.Disabled = setup.SaveSlotButton.Disabled = setup.UndoButton.Disabled = SaveButton.Disabled;
+            // VG end
         }
 
         private void SetPreviewRotation(Direction direction)
