@@ -314,3 +314,48 @@
       Active: camera
       Disabled: camera1
       InUse: camera
+
+# vg13 telescreen (/obj/machinery/computer/security/telescreen): a camera monitor on the wall, drawn onto the wall from
+# the floor tile in front of it like vg13's.
+- type: entity
+  parent: WallmountTelescreen
+  id: VgTelescreen
+  name: telescreen
+  suffix: ""
+  description: Used for watching arena fights and variety shows.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/telescreen.rsi
+    noRot: true
+    layers:
+    - state: telescreen
+    - state: telescreen
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      shader: unshaded
+
+# vg13 entertainment monitor (/obj/machinery/computer/security/telescreen/entertainment).
+- type: entity
+  parent: WallmountTelevision
+  id: VgEntertainmentMonitor
+  name: entertainment monitor
+  suffix: ""
+  description: Damn, they better have chicken-channel on these things.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/entertainment_monitor.rsi
+    noRot: true
+    layers:
+    - state: entertainment
+    - state: entertainment
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      shader: unshaded

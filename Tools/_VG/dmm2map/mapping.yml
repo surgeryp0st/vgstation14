@@ -434,6 +434,9 @@ atoms:
   /obj/machinery/suit_storage_unit/engie: {proto: SuitStorageEngi}
   /obj/machinery/computer/secure_data: {proto: ComputerCriminalRecords, rot: dir}
   /obj/machinery/computer/security: {proto: ComputerSurveillanceCameraMonitor, rot: dir}
+  /obj/machinery/computer/security/telescreen: {proto: VgTelescreen}
+  /obj/machinery/computer/security/telescreen/entertainment: {proto: VgEntertainmentMonitor}
+  /obj/machinery/computer/security/wooden_tv: {proto: ComputerTelevision, rot: dir}
   /obj/machinery/computer/arcade: {proto: RandomArcade, rot: dir}
   /obj/machinery/station_map: {proto: StationMap}
   # vg13 conveyors move things along their dir (a diagonal one is a corner: its first dir); switches run the belts with
