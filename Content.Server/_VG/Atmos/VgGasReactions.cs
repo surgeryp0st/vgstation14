@@ -14,11 +14,37 @@ namespace Content.Server._VG.Atmos;
 public static class VgGasReactions
 {
     /// <summary>
+    ///     vg13's specific heats (XGM_gases.dm), J/(mol K), for gases whose SS14 value differs.
+    /// </summary>
+    private static readonly Dictionary<Gas, float> SpecificHeats = new()
+    {
+        [Gas.Oxygen] = 20,
+        [Gas.Nitrogen] = 20,
+        [Gas.CarbonDioxide] = 30,
+    };
+
+    /// <summary>
+    ///     vg13 heat_capacity(): what heat made by a reaction or a fire is divided by. SS14's scaled heat capacity is
+    ///     divided by atmos.heat_scale to speed up heat transfer, and must not be used for heat that's made.
+    /// </summary>
+    public static float HeatCapacity(AtmosphereSystem atmos, GasMixture mixture)
+    {
+        var capacity = atmos.GetHeatCapacity(mixture, false);
+        foreach (var (gas, specificHeat) in SpecificHeats)
+        {
+            var moles = mixture.GetMoles(gas);
+            if (moles > 0)
+                capacity += moles * (specificHeat - atmos.GetGas(gas).MolarHeatCapacity);
+        }
+        return capacity;
+    }
+
+    /// <summary>
     ///     vg13 add_thermal_energy(): changes the temperature by this much energy, but never takes it below the floor.
     /// </summary>
     public static void AddThermalEnergy(AtmosphereSystem atmos, GasMixture mixture, float energy, float minTemperature)
     {
-        var capacity = atmos.GetHeatCapacity(mixture, true);
+        var capacity = HeatCapacity(atmos, mixture);
         if (capacity <= 0)
             return;
 
