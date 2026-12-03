@@ -180,7 +180,7 @@ atoms:
   /obj/machinery/door/airlock/highsecurity: {proto: VgAirlockHighSecurity}
   /obj/machinery/door/firedoor/border_only: {proto: VgFirelockEdge, rot: dir}
   /obj/machinery/door/window: {proto: VgWindoor, rot: dir, states: {right: VgWindoorRight, leftsecure: VgWindoorSecure, rightsecure: VgWindoorSecureRight}}
-  /obj/machinery/door/window/brigdoor: {proto: VgWindoorSecure, rot: dir, states: {right: VgWindoorRight, left: VgWindoor, rightsecure: VgWindoorSecureRight}}
+  /obj/machinery/door/window/brigdoor: {proto: VgWindoorSecure, id_tag: VgIdTag, rot: dir, states: {right: VgWindoorRight, left: VgWindoor, rightsecure: VgWindoorSecureRight}}
   # Blast doors and shutters mapped with density = 0 start open.
   /obj/machinery/door/poddoor: {proto: BlastDoor, open: BlastDoorOpen}
   /obj/machinery/door/poddoor/shutters: {proto: ShuttersNormal, open: ShuttersNormalOpen}
@@ -297,7 +297,7 @@ atoms:
   /obj/machinery/power/treadmill: {proto: VgTreadmill, rot: dir}
   /obj/machinery/disposal: {proto: DisposalUnit}
   /obj/machinery/newscaster: {drop: true}
-  /obj/machinery/status_display: {drop: true}
+  /obj/machinery/status_display: {proto: VgStatusDisplay}
   /obj/machinery/light_switch: {proto: VgLightSwitch}
   /obj/machinery/door_control: {proto: VgDoorControl}
   /obj/machinery/hologram/holopad: {drop: true}
@@ -330,6 +330,14 @@ atoms:
   /obj/machinery/flasher: {proto: VgFlasher, id_tag: VgFlasher}
   /obj/machinery/flasher/portable: {proto: VgPortableFlasher}
   /obj/machinery/flasher_button: {proto: VgFlasherButton, id_tag: VgFlasherButton}
+  /obj/machinery/door_timer: {proto: VgDoorTimer, id_tag: VgDoorTimer, pixel_dir: 32}
+  /obj/machinery/door_timer/cell_1: {proto: VgDoorTimer, id_tag: VgDoorTimer, pixel_dir: 32, tag: "Cell 1"}
+  /obj/machinery/door_timer/cell_2: {proto: VgDoorTimer, id_tag: VgDoorTimer, pixel_dir: 32, tag: "Cell 2"}
+  /obj/machinery/door_timer/cell_3: {proto: VgDoorTimer, id_tag: VgDoorTimer, pixel_dir: 32, tag: "Cell 3"}
+  /obj/machinery/door_timer/cell_4: {proto: VgDoorTimer, id_tag: VgDoorTimer, pixel_dir: 32, tag: "Cell 4"}
+  /obj/machinery/door_timer/cell_5: {proto: VgDoorTimer, id_tag: VgDoorTimer, pixel_dir: 32, tag: "Cell 5"}
+  /obj/machinery/door_timer/cell_6: {proto: VgDoorTimer, id_tag: VgDoorTimer, pixel_dir: 32, tag: "Cell 6", dir: 4}
+  /obj/structure/closet/secure_closet/brig: {proto: VgSecureClosetBrig, id_tag: VgIdTag}
   /obj/structure/wc/toilet: {proto: ToiletEmpty, rot: dir}
   /obj/structure/wc/urinal: {proto: VgUrinal, rot: dir, pixel: [0, 32]}
   /obj/structure/wc/urinal/north: {proto: VgUrinal, rot: dir, pixel: [0, -32]}
