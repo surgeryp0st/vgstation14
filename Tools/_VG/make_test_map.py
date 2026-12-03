@@ -207,6 +207,10 @@ def main():
     # --- room S3: food and drink, to watch hunger.
     x0, y0, x1, y1 = inner("S", 3)
     b.shelf(["FoodBurgerBacon", "FoodPizzaPineapple", "FoodApple", "DrinkBeerglass", "DrinkColaCan"], x0 + DOOR, y1, (1, 0))
+    for i, disp in enumerate(["SodaDispenser", "BoozeDispenser", "VgBrewer", "VgCondimentDispenser"]):
+        b.put("Table", x0 + 9 + i, y1)
+        b.put(disp, x0 + 9 + i, y1)
+    b.shelf(["DrinkGlass", "DrinkGlass", "DrinkMug", "FoodPlate"], x0 + 9, y1 - 2, (1, 0))
     b.put("VendingMachineCigs", x0 + 1, y0 + 1)
     b.put("VendingMachineVendomat", x0 + 3, y0 + 1)
 

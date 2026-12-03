@@ -27,29 +27,28 @@
   - type: StealTarget
     stealGroup:
     - BoozeDispenser
+  # VG: vg13's booze dispenser makes its drinks from energy (VgChemDispenserSystem). Not ported: triple sec, bitters,
+  # cinnamon whisky and schnapps (no reagents yet); kahlua is SS14's coffee liqueur.
+  - type: VgChemDispenser
+    reagents: [ Beer, Whiskey, Tequila, Vodka, Vermouth, Rum, Cognac, Wine, Sake, BlueCuracao, CoffeeLiqueur, Ale, Ice, Water,
+      Gin, SodaWater, Cola, Cream, JuiceTomato, JuiceOrange, JuiceLime, TonicWater ]
+    temperatures:
+      Ice: 273.15
+  - type: ActivatableUI
+    key: enum.VgChemDispenserUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.VgChemDispenserUiKey.Key:
+        type: VgChemDispenserBoundUserInterface
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
 
 - type: entity
   id: BoozeDispenser
   suffix: Filled
   parent: BoozeDispenserEmpty
   components:
-  - type: EntityTableContainerFill
-    containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: DrinkAbsintheBottleFull
-        - id: DrinkAleBottleFullGrowler
-        - id: DrinkBeerGrowler
-        - id: DrinkBlueCuracaoBottleFull
-        - id: DrinkChampagneBottleFull
-        - id: DrinkCoffeeLiqueurBottleFull
-        - id: DrinkCognacBottleFull
-        - id: DrinkGinBottleFull
-        - id: DrinkMeadJug
-        - id: DrinkMelonLiquorBottleFull
-        - id: DrinkRumBottleFull
-        - id: DrinkTequilaBottleFull
-        - id: DrinkVermouthBottleFull
-        - id: DrinkVodkaBottleFull
-        - id: DrinkWhiskeyBottleFull
-        - id: DrinkWineBottleFull
+  # VG: vg13's mapped dispenser: 100 energy, full. No bottles: it makes its drinks.
+  - type: VgChemDispenser
+    energy: 100
+    maxEnergy: 100

@@ -37,36 +37,26 @@
         layer:
         - MachineLayer
   - type: AmbientMusicMarkerMedical
+  # VG: vg13's chem dispenser makes its reagents from energy (VgChemDispenserSystem), in its own window. Built ones
+  # start empty with 50 energy at most.
+  - type: VgChemDispenser
+    reagents: [ Hydrogen, Lithium, Carbon, Nitrogen, Oxygen, Fluorine, Sodium, Aluminium, Silicon, Phosphorus, Sulfur,
+      Chlorine, Potassium, Iron, Copper, Mercury, Radium, Water, Ethanol, Sugar, SulfuricAcid ]
+  - type: ActivatableUI
+    key: enum.VgChemDispenserUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.VgChemDispenserUiKey.Key:
+        type: VgChemDispenserBoundUserInterface
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
 
 - type: entity
   id: ChemDispenser
   suffix: Filled
   parent: ChemDispenserEmpty
   components:
-  - type: ReagentDispenser
-  - type: EntityTableContainerFill
-    containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: JugAluminium
-        - id: JugCarbon
-        - id: JugChlorine
-        - id: JugCopper
-        - id: JugEthanol
-        - id: JugFluorine
-        - id: JugSugar
-        - id: JugHydrogen
-        # VG: vg13's dispenser has no iodine, but water and sulfuric acid (and tungsten, which has no reagent yet).
-        - id: JugWater
-        - id: JugSulfuricAcid
-        - id: JugIron
-        - id: JugLithium
-        - id: JugMercury
-        - id: JugNitrogen
-        - id: JugOxygen
-        - id: JugPhosphorus
-        - id: JugPotassium
-        - id: JugRadium
-        - id: JugSilicon
-        - id: JugSodium
-        - id: JugSulfur
+  # VG: vg13's mapped dispenser (chem_dispenser/mapping): 100 energy, full. No jugs: it makes its reagents.
+  - type: VgChemDispenser
+    energy: 100
+    maxEnergy: 100
