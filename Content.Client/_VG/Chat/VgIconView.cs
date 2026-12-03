@@ -1,3 +1,4 @@
+using Robust.Client.Utility;
 using System.Numerics;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -117,11 +118,13 @@ public sealed class VgIconView : EntityPrototypeView
                 int minX = int.MaxValue, minY = int.MaxValue, maxX = -1, maxY = -1;
                 var width = Math.Min(rsi.Size.X, image.Width);
                 var height = Math.Min(rsi.Size.Y, image.Height);
+                // The sandbox doesn't allow the image indexer; the engine's pixel span is fine.
+                var pixels = image.GetPixelSpan();
                 for (var y = 0; y < height; y++)
                 {
                     for (var x = 0; x < width; x++)
                     {
-                        if (image[x, y].A < 16)
+                        if (pixels[y * image.Width + x].A < 16)
                             continue;
                         minX = Math.Min(minX, x);
                         minY = Math.Min(minY, y);
