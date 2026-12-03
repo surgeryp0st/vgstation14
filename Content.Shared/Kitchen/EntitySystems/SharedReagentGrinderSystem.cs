@@ -152,6 +152,9 @@ public abstract partial class SharedReagentGrinderSystem : EntitySystem
 
     private void OnInteractUsing(Entity<ReagentGrinderComponent> ent, ref InteractUsingEvent args)
     {
+        if (VgInteractUsing(ent, ref args)) // VG: vg13's grinder takes what vg13 can refine, by w_class
+            return;
+
         var heldEnt = args.Used;
 
         if (!HasComp<ExtractableComponent>(heldEnt))
@@ -244,6 +247,13 @@ public abstract partial class SharedReagentGrinderSystem : EntitySystem
             return;
 
         SoundSpecifier? sound;
+        if (HasComp<_VG.Kitchen.VgGrinderComponent>(ent)) // VG: vg13 runs on whatever's inside, unless the beaker is full
+        {
+            if (!VgCanStart(beaker!.Value))
+                return;
+            sound = program == GrinderProgram.Grind ? ent.Comp.GrindSound : ent.Comp.JuiceSound;
+        }
+        else
         switch (program)
         {
             case GrinderProgram.Grind when ent.Comp.InputContainer.ContainedEntities.All(x => CanGrind(x)):
@@ -260,7 +270,7 @@ public abstract partial class SharedReagentGrinderSystem : EntitySystem
         _jitter.AddJitter(ent, -10, 100);
         _powerState.TrySetWorkingState(ent.Owner, true); // Not all grinders need power.
         ent.Comp.Program = program;
-        ent.Comp.EndTime = _timing.CurTime + ent.Comp.WorkTime * ent.Comp.WorkTimeMultiplier;
+        ent.Comp.EndTime = _timing.CurTime + VgWorkTime(ent, program) * ent.Comp.WorkTimeMultiplier; // VG: vg13's grind and juice times
         Dirty(ent);
         UpdateUi(ent);
 
@@ -293,6 +303,9 @@ public abstract partial class SharedReagentGrinderSystem : EntitySystem
 
         var beaker = _itemSlotsSystem.GetItemOrNull(ent.Owner, ReagentGrinderComponent.BeakerSlotId);
         if (beaker is null || !_solutionContainersSystem.TryGetFitsInDispenser(beaker.Value, out var beakerSolutionEntity, out var beakerSolution))
+            return;
+
+        if (VgFinish(ent, program, beakerSolutionEntity.Value)) // VG: vg13's grind() and juice()
             return;
 
         // Convert items into reagents.

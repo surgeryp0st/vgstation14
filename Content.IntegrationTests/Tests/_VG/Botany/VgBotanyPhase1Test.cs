@@ -196,19 +196,22 @@ public sealed class VgBotanyPhase1Test : InteractionTest
     }
 
     [Test]
-    public async Task PlantBagEmptiesIntoGrinderUpTo15()
+    public async Task PlantBagEmptiesIntoGrinderToTheBrim()
     {
         await SpawnTarget("KitchenReagentGrinder");
         await SpawnEntity("APCBasic", SEntMan.GetCoordinates(TargetCoords));
         var grinder = SEntMan.GetComponent<ReagentGrinderComponent>(SEntMan.GetEntity(Target!.Value));
-        Assert.That(grinder.StorageMaxEntities, Is.EqualTo(15));
 
         var bag = await HoldPlantBag(Tomato, 20);
+        var wClass = 0;
+        await Server.WaitPost(() =>
+            wClass = SEntMan.System<Content.Shared._VG.Kitchen.VgGrinderSystem>().WClass(SEntMan.GetComponent<StorageComponent>(bag).Container.ContainedEntities[0]));
         await Interact();
         await RunTicks(5);
 
-        // Fills the grinder to capacity; the rest stays in the bag.
-        Assert.That(grinder.InputContainer.ContainedEntities, Has.Count.EqualTo(15));
-        Assert.That(SEntMan.GetComponent<StorageComponent>(bag).Container.ContainedEntities, Has.Count.EqualTo(5));
+        // vg13: a bag fills the grinder up to a combined w_class of 20; the rest stays in the bag.
+        var fits = 20 / wClass;
+        Assert.That(grinder.InputContainer.ContainedEntities, Has.Count.EqualTo(fits));
+        Assert.That(SEntMan.GetComponent<StorageComponent>(bag).Container.ContainedEntities, Has.Count.EqualTo(20 - fits));
     }
 }
