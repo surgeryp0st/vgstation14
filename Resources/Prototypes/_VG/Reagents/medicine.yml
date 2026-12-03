@@ -995,3 +995,21 @@
     - !type:VgAdjustDamage
       type: Toxin
       amount: 2
+
+# vg13 soporific rejuvenant (stoxin2), the sleeper's sedative: drowsy anywhere, but it only puts you under and heals
+# you in a sleeper or below 170 K.
+- type: reagent
+  id: stoxin2
+  name: reagent-name-vg-stoxin2
+  group: Medicine
+  desc: reagent-desc-vg-stoxin2
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: stoxin2
+  metabolism: 0.2
+  overdoseAmount: 30
+  effects:
+  - !type:VgSoporificRejuvenant

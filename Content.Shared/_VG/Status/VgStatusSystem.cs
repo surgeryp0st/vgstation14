@@ -637,6 +637,50 @@ public sealed partial class VgStatusSystem : EntitySystem
     }
 
     /// <summary>
+    ///     vg13 soporific rejuvenant in a sleeper: <c>dizziness = drowsyness = stuttering = confused = 0</c>,
+    ///     remove_jitter() and <c>hallucination = 0</c>.
+    /// </summary>
+    public void Settle(EntityUid uid)
+    {
+        if (!TryComp<VgStatusComponent>(uid, out var comp))
+            return;
+
+        comp.Dizziness = 0;
+        comp.Drowsiness = 0;
+        comp.Confused = 0;
+        comp.Hallucination = 0;
+        Dirty(uid, comp);
+        _statusEffects.TryRemoveStatusEffect(uid, StutterKey);
+        _oldStatus.TryRemoveStatusEffect(uid, "Jitter");
+    }
+
+    /// <summary>
+    ///     vg13 <c>sleeping = 0</c> and <c>paralysis = 0</c>, as a sleeper's wake-up cycle does.
+    /// </summary>
+    public void WakeUp(EntityUid uid)
+    {
+        if (!TryComp<VgStatusComponent>(uid, out var comp))
+            return;
+
+        comp.SleepingUntil = _timing.CurTime;
+        comp.ParalysedUntil = _timing.CurTime;
+        Dirty(uid, comp);
+        RefreshSleep((uid, comp));
+    }
+
+    /// <summary>
+    ///     vg13 <c>max(paralysis, sleeping)</c>, in Life() ticks.
+    /// </summary>
+    public int UnconsciousTicks(EntityUid uid)
+    {
+        if (!TryComp<VgStatusComponent>(uid, out var comp))
+            return 0;
+
+        var left = Max(comp.SleepingUntil, comp.ParalysedUntil) - _timing.CurTime;
+        return left <= TimeSpan.Zero ? 0 : (int) Math.Ceiling(left / LifeTick);
+    }
+
+    /// <summary>
     ///     vg13 AdjustDizzy(): <c>dizziness = max(dizziness + amount, 0)</c>.
     /// </summary>
     public void AddDizziness(EntityUid uid, float amount)

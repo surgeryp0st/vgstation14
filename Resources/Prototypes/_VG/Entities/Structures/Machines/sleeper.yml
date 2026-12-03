@@ -1,0 +1,73 @@
+# vg13 /obj/machinery/sleeper (Sleeper.dm). Plugins, the clown sleeper's awakening and the mancrowave aren't ported.
+- type: entity
+  id: VgSleeper
+  parent: [ BaseMachinePowered, BaseConstructibleMachineDestructible ]
+  name: sleeper
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cryogenics3.rsi
+    layers:
+    - state: sleeper_0
+      map: [ "enum.VgSleeperVisuals.Occupied" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgSleeperVisuals.Occupied:
+        enum.VgSleeperVisuals.Occupied:
+          True: { state: sleeper_1 }
+          False: { state: sleeper_0 }
+  - type: VgSleeper
+  - type: ContainerContainer
+    containers:
+      vg-sleeper: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vg-sleeper
+  - type: Machine
+    board: VgSleeperMachineCircuitboard
+  - type: Construction
+    graph: Machine
+    node: machine
+    containers:
+    - machine_parts
+    - machine_board
+  - type: PointLight
+    enabled: false
+    color: "#7DE1E1"
+    radius: 3
+    energy: 2
+  - type: UserInterface
+    interfaces:
+      enum.VgSleeperUiKey.Key:
+        type: VgSleeperBoundUserInterface
+  - type: Physics
+    bodyType: Static
+  - type: Climbable
+  - type: GuideHelp
+    guides:
+    - MedicalDoctor
+
+# vg13 /obj/machinery/sleeper/upgraded: a phasic scanning module and pico manipulators (T 12).
+- type: entity
+  parent: VgSleeper
+  id: VgSleeperUpgraded
+  name: advanced sleeper
+  components:
+  - type: VgSleeper
+    tier: 12
+
+# vg13 /obj/item/weapon/circuitboard/sleeper. SS14 has no scanning modules: a manipulator stands in.
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgSleeperMachineCircuitboard
+  name: Circuit board (Sleeper)
+  description: A circuit board used to run a medical sleeper.
+  components:
+  - type: Sprite
+    state: medical
+  - type: MachineBoard
+    prototype: VgSleeper
+    stackRequirements:
+      Manipulator: 3

@@ -101,3 +101,5 @@ reagent-name-vg-glycerol = glycerol
 reagent-desc-vg-glycerol = Glycerol is a simple polyol compound. Glycerol is sweet-tasting and of low toxicity.
 reagent-name-vg-saltwater = salt water
 reagent-desc-vg-saltwater = It's water mixed with salt. It's probably not healthy to drink.
+reagent-name-vg-stoxin2 = soporific rejuvenant
+reagent-desc-vg-stoxin2 = Puts people to sleep, and heals them.

@@ -89,6 +89,9 @@ atoms:
   /obj/machinery/camera: {proto: SurveillanceCameraGeneral, rot: dir}
   /obj/machinery/bodyscanner: {proto: VgBodyScanner, rot: dir}
   /obj/machinery/bodyscanner/upgraded: {proto: VgBodyScannerUpgraded, rot: dir}
+  /obj/machinery/sleeper: {proto: VgSleeper, rot: dir}
+  /obj/machinery/sleeper/upgraded: {proto: VgSleeperUpgraded, rot: dir}
+  /obj/machinery/sleeper/clown: {proto: VgSleeper, rot: dir}
   /obj/machinery/alarm: {proto: AirAlarm, rot: dir}
   /obj/machinery/firealarm: {proto: FireAlarm, rot: dir}
   /obj/machinery/power/apc: {proto: APCBasic, rot: dir}
