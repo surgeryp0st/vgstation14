@@ -57,6 +57,16 @@ public sealed partial class VgMetabolismSystem : EntitySystem
     private const string Water = "Water";
 
     /// <summary>
+    ///     vg13 BODYTEMP_DEFAULT.
+    /// </summary>
+    private const float BodyTempDefault = 310.055f;
+
+    /// <summary>
+    ///     vg13 TEMPERATURE_DAMAGE_COEFFICIENT.
+    /// </summary>
+    private const float TemperatureDamageCoefficient = 1.5f;
+
+    /// <summary>
     ///     vg13 ANTI_TOXINS.
     /// </summary>
     private static readonly string[] AntiToxins = { "anti_toxin", "Allicin" };
@@ -158,7 +168,9 @@ public sealed partial class VgMetabolismSystem : EntitySystem
             ent.Comp.Ticks[id] = tick;
 
             var metabolism = VgReagentPrototype.DefaultMetabolism;
-            if (_proto.TryIndex<VgReagentPrototype>(id, out var vg))
+            _proto.TryIndex<VgReagentPrototype>(id, out var vg);
+            AdjustTemperature(ent, id, vg);
+            if (vg != null)
             {
                 metabolism = vg.Metabolism;
                 painResistance += vg.PainResistance;
@@ -203,7 +215,7 @@ public sealed partial class VgMetabolismSystem : EntitySystem
 
         _status.SetPainResistance(ent, painResistance);
 
-        // Reagents that left the body forget how long they were in it.
+        // Reagents that left the body forget how long they were in it, and how hot they went in.
         if (ent.Comp.Ticks.Count > _present.Count)
         {
             foreach (var id in ent.Comp.Ticks.Keys.ToArray())
@@ -212,6 +224,45 @@ public sealed partial class VgMetabolismSystem : EntitySystem
                     ent.Comp.Ticks.Remove(id);
             }
         }
+
+        foreach (var id in ent.Comp.ConsumedTemperature.Keys.ToArray())
+        {
+            if (!_present.Contains(id))
+                ent.Comp.ConsumedTemperature.Remove(id);
+        }
+    }
+
+    /// <summary>
+    ///     vg13 on_mob_life()'s adj_temp: warms or cools the body by adj_temp * TEMPERATURE_DAMAGE_COEFFICIENT, but no
+    ///     further than max_temp_adj from BODYTEMP_DEFAULT.
+    /// </summary>
+    private void AdjustTemperature(Entity<VgMetabolismComponent> ent, string id, VgReagentPrototype? vg)
+    {
+        var adj = vg?.AdjTemp ?? 0;
+        if (adj == 0)
+            adj = ent.Comp.ConsumedTemperature.GetValueOrDefault(id);
+        if (adj == 0 || !TryComp<TemperatureComponent>(ent, out var temperature))
+            return;
+
+        var max = vg?.MaxTempAdj ?? MathF.Abs(adj);
+        var current = temperature.Temperature;
+        float next;
+        if (adj > 0)
+        {
+            var limit = BodyTempDefault + max;
+            if (current >= limit)
+                return;
+            next = MathF.Min(limit, current + adj * TemperatureDamageCoefficient);
+        }
+        else
+        {
+            var limit = BodyTempDefault - max;
+            if (current <= limit)
+                return;
+            next = MathF.Max(limit, current + adj * TemperatureDamageCoefficient);
+        }
+
+        _temperature.VgSetTemperature((ent.Owner, temperature), next);
     }
 
     /// <summary>

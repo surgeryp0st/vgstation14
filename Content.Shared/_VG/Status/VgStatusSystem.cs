@@ -186,7 +186,8 @@ public sealed partial class VgStatusSystem : EntitySystem
     }
 
     /// <summary>
-    ///     vg13 <c>sleeping = min(sleeping + ticks, max)</c>.
+    ///     vg13 <c>sleeping = min(sleeping + ticks, max)</c>; negative ticks wake the mob sooner
+    ///     (<c>sleeping = max(0, sleeping + ticks)</c>, coffee's adj_sleepy).
     /// </summary>
     public void AddSleeping(EntityUid uid, float ticks, float max = float.MaxValue)
     {
@@ -196,7 +197,8 @@ public sealed partial class VgStatusSystem : EntitySystem
         var now = _timing.CurTime;
         var current = comp.SleepingUntil > now ? comp.SleepingUntil - now : TimeSpan.Zero;
         var ticksNow = (float) (current / LifeTick);
-        comp.SleepingUntil = now + MathF.Max(ticksNow, MathF.Min(ticksNow + ticks, max)) * LifeTick;
+        var next = ticks < 0 ? MathF.Max(0, ticksNow + ticks) : MathF.Max(ticksNow, MathF.Min(ticksNow + ticks, max));
+        comp.SleepingUntil = now + next * LifeTick;
         Dirty(uid, comp);
         RefreshSleep((uid, comp));
     }

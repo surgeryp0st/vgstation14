@@ -85,8 +85,7 @@
     ticks: 5
     add: true
 
-# vg13 /datum/reagent/drink/tea/redtea: tea's adj_dizzy -2 and adj_drowsy -1, and a little toxin healing. Tea's
-# adj_sleepy waits for a way to cut sleep short.
+# vg13 /datum/reagent/drink/tea/redtea: tea's base, as in soft_drinks.yml.
 - type: reagent
   id: redtea
   name: reagent-name-vg-redtea
@@ -100,6 +99,7 @@
   id: redtea
   metabolism: 0.4  # FOOD_METABOLISM
   nutrimentFactor: 0.1
+  adjTemp: 20
   effects:
   - !type:VgStatusEffect
     kind: Dizzy
@@ -108,6 +108,10 @@
   - !type:VgStatusEffect
     kind: Drowsiness
     ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
     add: true
   - !type:VgAdjustDamage
     chance: 20

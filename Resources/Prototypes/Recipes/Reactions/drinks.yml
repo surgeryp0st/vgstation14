@@ -268,8 +268,8 @@
 
 - type: reaction
   id: CafeLatte
-  reactants:
-    Coffee:
+  reactants: # VG: vg13 makes lattes from espresso
+    espresso:
       amount: 1
     Milk:
       amount: 1
@@ -591,13 +591,13 @@
 
 - type: reaction
   id: IcedCoffee
-  reactants:
+  reactants: # VG: vg13's recipe (ice 1, coffee 3 makes 4)
     Coffee:
-      amount: 2
+      amount: 3
     Ice:
       amount: 1
   products:
-    IcedCoffee: 3
+    IcedCoffee: 4
 
 - type: reaction
   id: IcedGreenTea
@@ -611,13 +611,13 @@
 
 - type: reaction
   id: IcedTea
-  reactants:
+  reactants: # VG: vg13's recipe (ice 1, tea 3 makes 4)
     Ice:
       amount: 1
     Tea:
-      amount: 2
+      amount: 3
   products:
-    IcedTea: 3
+    IcedTea: 4
 
 - type: reaction
   id: IrishBool
@@ -721,8 +721,7 @@
 
 - type: reaction
   id: Lemonade
-  requiredMixerCategories:
-  - Stir
+  # VG: no stirring needed, as in vg13.
   reactants:
     JuiceLemon:
       amount: 1
@@ -874,13 +873,13 @@
 
 - type: reaction
   id: NuclearCola
-  reactants:
+  reactants: # VG: vg13's recipe (uranium 1, cola 6 makes 6)
     Cola:
-      amount: 5
+      amount: 6
     Uranium:
       amount: 1
   products:
-    NuclearCola: 5
+    NuclearCola: 6
 
 # VG: NuclearColaBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
@@ -1083,8 +1082,8 @@
 
 - type: reaction
   id: SoyLatte
-  reactants:
-    Coffee:
+  reactants: # VG: vg13 makes lattes from espresso
+    espresso:
       amount: 1
     MilkSoy:
       amount: 1
