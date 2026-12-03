@@ -93,7 +93,12 @@ class Rules:
     def __init__(self, path):
         data = yaml.safe_load(open(path, encoding="utf-8"))
         self.tiles = data["tiles"]
-        self.atoms = data["atoms"]
+        # Generated rules (vg13 closets and crates) under the hand-written ones.
+        self.atoms = {}
+        closets = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "closets", "rules.yml")
+        if os.path.exists(closets):
+            self.atoms.update(yaml.safe_load(open(closets, encoding="utf-8")) or {})
+        self.atoms.update(data["atoms"])
 
     @staticmethod
     def _find(table, path):
