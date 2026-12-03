@@ -23,6 +23,7 @@ public sealed class VgStationObjectsTest
         ("VgUrinal", "urinal"), ("VgFlasherButton", "launcherbtt"),
         ("VgDoorTimer", "frame"), ("VgStatusDisplay", "frame"),
         ("VgHolosignMorgue", "base"), ("VgHolosignSwitch", "light-p"),
+        ("VgLinenBin", "linenbin-full"),
     };
 
     [Test]
