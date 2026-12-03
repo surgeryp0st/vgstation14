@@ -1,0 +1,55 @@
+# vg13 /obj/structure/wc/urinal (watercloset.dm): see VgUrinalSystem. Stands on the floor turf and is drawn onto the wall
+# behind it by its pixel offset (see wallmounts.yml); faces its dir. density 0, as vg13's.
+- type: entity
+  parent: BaseStructure
+  id: VgUrinal
+  name: urinal
+  description: The HU-452, an experimental urinal.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/watercloset.rsi
+    noRot: true
+    layers:
+    - state: urinal
+    - state: urinal_flush
+      map: ["enum.VgUrinalVisuals.Flushing"]
+      visible: false
+  - type: Icon
+    sprite: _VG/obj/watercloset.rsi
+    state: urinal
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgUrinalVisuals.Flushing:
+        enum.VgUrinalVisuals.Flushing:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.3"
+        hard: false
+        mask:
+        - MachineMask
+  - type: VgUrinal
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

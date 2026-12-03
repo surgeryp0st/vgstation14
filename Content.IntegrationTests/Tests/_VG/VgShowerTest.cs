@@ -7,6 +7,7 @@ using Content.Shared.Temperature.Systems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
+using System;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -61,6 +62,44 @@ public sealed class VgShowerTest
             var temp = entMan.GetComponent<TemperatureComponent>(human).Temperature;
             Assert.That(temp, Is.GreaterThan(start + 1f));
         });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>vg13 urinal: a click flushes it for ten seconds; a click while it flushes doesn't start another.</summary>
+    [Test]
+    public async Task UrinalFlushes()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var map = await pair.CreateTestMap();
+
+        EntityUid urinal = default, user = default;
+        await server.WaitPost(() =>
+        {
+            urinal = entMan.SpawnEntity("VgUrinal", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+            user = entMan.SpawnEntity(null, new EntityCoordinates(map.Grid, 0.5f, -0.5f));
+        });
+        await pair.RunTicksSync(5);
+
+        TimeSpan? end = null;
+        await server.WaitAssertion(() =>
+        {
+            for (var i = 0; i < 2; i++)
+            {
+                var ev = new InteractHandEvent(user, urinal);
+                entMan.EventBus.RaiseLocalEvent(urinal, ev);
+                Assert.That(ev.Handled, Is.True);
+                end ??= entMan.GetComponent<VgUrinalComponent>(urinal).FlushEnd;
+            }
+            Assert.That(end, Is.Not.Null);
+            Assert.That(entMan.GetComponent<VgUrinalComponent>(urinal).FlushEnd, Is.EqualTo(end));
+        });
+
+        await pair.RunSeconds(11);
+        await server.WaitAssertion(() =>
+            Assert.That(entMan.GetComponent<VgUrinalComponent>(urinal).FlushEnd, Is.Null));
 
         await pair.CleanReturnAsync();
     }
