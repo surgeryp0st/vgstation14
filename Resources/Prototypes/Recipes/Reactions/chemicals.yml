@@ -12,29 +12,9 @@
     - !type:AdjustSolutionThermalEnergy # remove heat to stop reaction on repeated recombination during electrolysis
       delta: -92.28 # actual energy requirement of reaction, works surprisingly well.
 
-- type: reaction
-  id: AmmoniaBreakdown
-  source: true
-  requiredMixerCategories:
-  - Electrolysis
-  reactants:
-    Ammonia:
-      amount: 4
-  products:
-    Hydrogen: 3
-    Nitrogen: 1
+# VG: AmmoniaBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
-- type: reaction
-  id: CelluloseBreakdown
-  source: true
-  requiredMixerCategories:
-  - Electrolysis
-  reactants:
-    Cellulose:
-      amount: 3
-  products:
-    Sugar: 2
-    Carbon: 1
+# VG: CelluloseBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
 - type: reaction
   id: Diethylamine
@@ -255,17 +235,7 @@
   products:
     TableSalt: 2
 
-- type: reaction
-  id: TableSaltBreakdown
-  source: true
-  requiredMixerCategories:
-  - Electrolysis
-  reactants:
-    TableSalt:
-      amount: 2
-  products:
-    Chlorine: 1
-    Sodium: 1
+# VG: TableSaltBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
 - type: reaction
   id: Thermite

@@ -446,18 +446,7 @@
   products:
     ErikaSurprise: 6
 
-- type: reaction
-  id: EthanolBreakdown
-  source: true
-  requiredMixerCategories:
-  - Electrolysis
-  reactants:
-    Ethanol:
-      amount: 9
-  products:
-    Hydrogen: 6
-    Carbon: 2
-    Oxygen: 1
+# VG: EthanolBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
 - type: reaction
   id: FourteenLoko
@@ -893,19 +882,7 @@
   products:
     NuclearCola: 5
 
-- type: reaction
-  id: NuclearColaBreakdown
-  source: true
-  requiredMixerCategories:
-  - Centrifuge
-  reactants:
-    NuclearCola:
-      amount: 10 # assuming we loose all o2 released as gas in the centrifugal process
-  products:
-    Ipecac: 2
-    Water: 2
-    Sugar: 2
-    Uranium: 1
+# VG: NuclearColaBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
 - type: reaction
   id: Patron
@@ -1349,17 +1326,7 @@
   products:
     Vodka: 2
 
-- type: reaction
-  id: WaterBreakdown
-  source: true
-  requiredMixerCategories:
-  - Electrolysis
-  reactants:
-    Water:
-      amount: 3
-  products:
-    Hydrogen: 2
-    Oxygen: 1
+# VG: WaterBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
 - type: reaction
   id: WhiteGilgamesh
@@ -1549,19 +1516,7 @@
   products:
     BacchusBlessing: 4
 
-- type: reaction
-  id: TeaPowderBreakdown
-  source: true
-  requiredMixerCategories:
-  - Electrolysis
-  reactants:
-    TeaPowder:
-      amount: 5
-  products:
-    Carbon: 2
-    Fluorine: 2
-    Hydrogen: 0.5
-    Oxygen: 0.5
+# VG: TeaPowderBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
 - type: reaction
   id: ChangelingSting

@@ -962,33 +962,17 @@
         Cable: 3
         Steel: 2
 
+# VG: no electrolysis unit machine to build; the board left on maps is vg13's electrolyzer.
 - type: entity
   id: ElectrolysisUnitMachineCircuitboard
-  parent: BaseMachineCircuitboard
-  name: electrolysis unit machine board
-  description: A machine printed circuit board for an electrolysis unit.
-  components:
-  - type: Sprite
-    state: medical
-  - type: MachineBoard
-    prototype: MachineElectrolysisUnit
-    stackRequirements:
-      Manipulator: 2
-      Cable: 1
+  parent: VgElectrolyzer
+  categories: [ HideSpawnMenu ]
 
+# VG: no centrifuge machine to build; the board left on maps is vg13's mortar.
 - type: entity
   id: CentrifugeMachineCircuitboard
-  parent: BaseMachineCircuitboard
-  name: centrifuge machine board
-  description: A machine printed circuit board for a centrifuge.
-  components:
-  - type: Sprite
-    state: medical
-  - type: MachineBoard
-    prototype: MachineCentrifuge
-    stackRequirements:
-      Manipulator: 1
-      Steel: 1
+  parent: VgMortar
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   id: MaterialSiloMachineCircuitboard

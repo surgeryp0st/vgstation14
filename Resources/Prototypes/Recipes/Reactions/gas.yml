@@ -1,23 +1,4 @@
-- type: reaction
-  id: CarbonDioxideBreakdown
-  source: true
-  requiredMixerCategories:
-  - Electrolysis
-  reactants:
-    CarbonDioxide:
-      amount: 3
-  products:
-    Carbon: 1
-    Oxygen: 2
+# VG: CarbonDioxideBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
-- type: reaction
-  id: NitrousOxideBreakdown
-  source: true
-  requiredMixerCategories:
-  - Electrolysis
-  reactants:
-    NitrousOxide:
-      amount: 3
-  products:
-    Nitrogen: 2
-    Oxygen: 1
+# VG: NitrousOxideBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
+
