@@ -1,91 +1,48 @@
 63	/obj/machinery/meter
 56	/obj/machinery/conveyor
 43	/obj/machinery/requests_console
-39	/obj/machinery/computer/security/telescreen/entertainment
-30	/obj/structure/reagent_dispensers/watertank
-29	/obj/structure/wc/sink
 28	/obj/effect/landmark carpspawn
 28	/obj/machinery/navbeacon
-26	/obj/machinery/portable_atmospherics/hydroponics
-25	/obj/structure/reagent_dispensers/fueltank
-24	/obj/machinery/portable_atmospherics/canister/oxygen
 24	/obj/item/stack/package_wrap
 20	/obj/effect/landmark blobstart
-19	/obj/machinery/space_heater/air_conditioner
 17	/obj/machinery/shower
 17	/obj/effect/landmark xeno_spawn
-14	/obj/machinery/vending/coffee
-14	/obj/structure/plasticflaps/mining
 13	/obj/machinery/media/receiver/boombox/wallmount/muzak
-13	/obj/machinery/space_heater
-13	/obj/structure/bookcase
-12	/obj/machinery/suit_storage_unit/standard_unit
-12	/obj/structure/mirror
-12	/obj/machinery/recharger
-12	/obj/machinery/portable_atmospherics/scrubber
 12	/obj/item/ammo_storage/magazine/m380auto
-12	/obj/structure/morgue
-11	/obj/structure/wc/toilet
 11	/mob/living/carbon/monkey
-11	/obj/machinery/recharge_station
 11	/obj/machinery/portable_atmospherics/pump
-11	/obj/structure/plasticflaps
 11	/obj/item/weapon/camera_assembly
-11	/obj/machinery/portable_atmospherics/canister/nitrogen
-10	/obj/machinery/vending/snack
-10	/obj/structure/girder
-10	/obj/machinery/cell_charger
 10	/obj/machinery/washing_machine
 10	/obj/item/weapon/storage/box/labels
 10	/obj/machinery/photocopier
 10	/obj/item/device/eftpos
 10	/obj/machinery/air_sensor
 10	/obj/machinery/computer/general_air_control/large_tank_control
-10	/obj/machinery/portable_atmospherics/canister/plasma
-9	/obj/machinery/computer/arcade
-9	/obj/structure/noticeboard
 9	/obj/machinery/atm
 9	/obj/item/device/camera
 9	/obj/machinery/turret
-8	/obj/machinery/vending/wallmed1
 8	/obj/docking_port/shuttle
-8	/obj/machinery/vending/cola
-8	/obj/machinery/vending/cigarette
 8	/obj/item/device/taperecorder
-8	/obj/structure/filingcabinet/chestdrawer
 8	/obj/machinery/ai_status_display
 8	/obj/item/ammo_storage/magazine/m380auto/rubber
 8	/obj/structure/curtain/open/bed
-7	/obj/machinery/station_map
 7	/obj/machinery/airlock_sensor
 7	/obj/machinery/conveyor_switch/oneway
-7	/obj/machinery/computer/secure_data
-7	/obj/machinery/microwave
-7	/obj/machinery/reagentgrinder
 7	/obj/structure/window/barricade/full/block
 7	/obj/machinery/access_button
-7	/obj/machinery/computer/security/telescreen
 7	/obj/machinery/flasher
 6	/obj/item/beacon
-6	/obj/machinery/computer/security
-6	/obj/machinery/portable_atmospherics/hydroponics/soil
 6	/obj/structure/reagent_dispensers/silicate
 6	/obj/structure/window/barricade/full
-6	/obj/structure/ore_box
 6	/obj/item/weapon/book/manual/security_antag_guide
-6	/obj/structure/filingcabinet
 6	/obj/item/device/camera_film
-6	/obj/machinery/portable_atmospherics/canister/carbon_dioxide
 6	/obj/machinery/pos
-6	/obj/machinery/suit_storage_unit/engie
 6	/obj/machinery/keycard_auth
 6	/obj/item/clothing/ears/earmuffs
 6	/obj/item/weapon/storage/bag/gadgets
 6	/obj/machinery/shieldwallgen
 5	/obj/effect/landmark lightsout
 5	/obj/structure/bedsheetbin
-5	/obj/structure/girder/reinforced
-5	/obj/machinery/portable_atmospherics/canister/air
 5	/obj/structure/block
 5	/obj/machinery/suit_storage_unit/security
 5	/obj/item/weapon/stock_parts/subspace/filter
@@ -100,7 +57,6 @@
 4	/obj/structure/wc/urinal
 4	/obj/effect/landmark/start Mobile MMI
 4	/obj/machinery/r_n_d/fabricator/circuit_imprinter
-4	/obj/structure/wc/sink/kitchen
 4	/obj/structure/reagent_dispensers/beerkeg
 4	/obj/item/taperoll/atmos
 4	/mob/living/simple_animal/mouse/common
@@ -140,7 +96,6 @@
 3	/obj/item/weapon/book/manual/engineering_guide
 3	/obj/item/weapon/hair_dye
 3	/obj/machinery/computer/area_atmos
-3	/obj/machinery/computer/security/mining
 3	/obj/item/weapon/storage/secure/safe
 3	/obj/item/weapon/reagent_containers/syringe/giant/chloral
 3	/obj/item/weapon/stamp
@@ -199,7 +154,6 @@
 2	/obj/item/clothing/under/suit_jacket/female
 2	/obj/machinery/media/jukebox/bar
 2	/obj/machinery/vending/tool
-2	/obj/machinery/portable_atmospherics/scrubber/huge
 2	/obj/item/inflatable/shelter
 2	/obj/machinery/bot/mulebot
 2	/obj/item/weapon/barricade_kit
@@ -212,12 +166,10 @@
 2	/obj/item/weapon/chisel
 2	/obj/machinery/atmospherics/trinary/tvalve/digital/mirrored
 2	/obj/item/weapon/beartrap
-2	/obj/machinery/computer/secure_data/detective_computer
 2	/obj/item/weapon/storage/photo_album
 2	/obj/structure/easel
 2	/obj/item/stack/package_wrap/gift
 2	/obj/item/weapon/newspaper
-2	/obj/machinery/portable_atmospherics/scrubber/huge/stationary
 2	/obj/machinery/shield_gen
 2	/obj/machinery/computer/tetris
 2	/obj/machinery/shield_capacitor
@@ -253,7 +205,6 @@
 2	/obj/machinery/computer/atmoscontrol
 2	/obj/machinery/atmospherics/pipe/layer_adapter/supply/visible
 2	/obj/machinery/atmospherics/pipe/layer_adapter/scrubbers/visible
-2	/obj/machinery/computer/security/engineering
 2	/obj/item/device/device_analyser
 2	/obj/item/ammo_storage/magazine/m380auto/practice
 2	/obj/item/device/modkit/gold_rig
@@ -341,7 +292,6 @@
 1	/obj/machinery/embedded_controller/radio/advanced_airlock_controller
 1	/obj/machinery/computer/general_air_control/atmos_automation/burnchamber
 1	/obj/machinery/computer/atmoscontrol/gas_chamber
-1	/obj/machinery/computer/security/wooden_tv
 1	/obj/structure/coatrack
 1	/obj/item/clothing/head/helmet/tactical/sec
 1	/obj/machinery/embedded_controller/radio/airlock_controller
@@ -377,7 +327,6 @@
 1	/obj/machinery/photobooth
 1	/obj/item/weapon/book/manual/engineering_hacking
 1	/obj/item/weapon/book/manual/engineering_construction
-1	/obj/structure/filingcabinet/filingcabinet
 1	/obj/machinery/nuclearbomb
 1	/obj/machinery/telecomms/processor/preset_one
 1	/obj/machinery/telecomms/processor/preset_two
@@ -396,7 +345,6 @@
 1	/obj/machinery/door_timer/cell_1
 1	/obj/machinery/door_timer/cell_2
 1	/obj/structure/safe
-1	/obj/structure/filingcabinet/chestdrawer/hop
 1	/obj/machinery/telecomms/server/presets/engineering
 1	/obj/machinery/telecomms/broadcaster/preset_left
 1	/obj/machinery/telecomms/relay/preset/station
@@ -462,7 +410,6 @@
 1	/obj/machinery/particle_accelerator/control_box
 1	/obj/structure/particle_accelerator/particle_emitter/left
 1	/obj/machinery/bot/secbot/beepsky
-1	/obj/machinery/station_map/strategic
 1	/obj/effect/landmark/start AI
 1	/obj/structure/particle_accelerator/end_cap
 1	/obj/structure/particle_accelerator/fuel_chamber
@@ -503,7 +450,6 @@
 1	/obj/item/toy/gasha/femsec
 1	/obj/machinery/teleport/hub
 1	/obj/item/toy/gasha/bangerboy
-1	/obj/machinery/space_heater/campfire/stove/fireplace
 1	/obj/machinery/computer/rdconsole/mechanic
 1	/obj/machinery/r_n_d/fabricator/mechanic_fab
 1	/obj/item/device/pipe_painter
@@ -556,7 +502,6 @@
 1	/obj/machinery/chem_dispenser/brewer/mapping
 1	/obj/docking_port/destination/elite_syndie/near_station
 1	/obj/machinery/cooking/icemachine
-1	/obj/structure/filingcabinet/medical
 1	/obj/item/weapon/reagent_containers/glass/bottle/inaprovaline
 1	/obj/item/device/rcd/matter/rsf
 1	/obj/item/device/breathalyzer
@@ -588,7 +533,6 @@
 1	/obj/machinery/disease2/centrifuge
 1	/obj/machinery/disease2/incubator
 1	/obj/item/weapon/book/manual/medical_cloning
-1	/obj/structure/bookcase/manuals/medical
 1	/obj/machinery/media/transmitter/broadcast
 1	/obj/machinery/computer/HolodeckControl
 1	/obj/item/weapon/storage/lockbox/diskettebox/open/cloning

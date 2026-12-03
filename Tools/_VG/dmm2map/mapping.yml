@@ -302,3 +302,44 @@ atoms:
   /obj/machinery/door_control: {proto: VgDoorControl}
   /obj/machinery/hologram/holopad: {drop: true}
   /obj/item/device/radio/intercom: {proto: VgIntercom, rot: dir, wall: true}
+  # Station fixtures: vg13 icons where Resources/Prototypes/_VG/Entities/Structures/station_objects.yml has them,
+  # SS14's own otherwise.
+  /obj/structure/reagent_dispensers/watertank: {proto: VgWaterTank}
+  /obj/structure/reagent_dispensers/fueltank: {proto: VgFuelTank}
+  /obj/structure/girder: {proto: VgGirder}
+  /obj/structure/girder/reinforced: {proto: VgGirderReinforced}
+  /obj/structure/wc/sink: {proto: VgSink, rot: dir}
+  /obj/structure/wc/toilet: {proto: ToiletEmpty, rot: dir}
+  /obj/structure/mirror: {proto: VgMirror}
+  /obj/structure/plasticflaps: {proto: VgPlasticFlaps}
+  /obj/structure/plasticflaps/mining: {proto: VgPlasticFlapsAirtight}
+  /obj/structure/filingcabinet: {proto: VgFilingCabinet}
+  /obj/structure/filingcabinet/chestdrawer: {proto: VgChestDrawer}
+  /obj/structure/bookcase: {proto: Bookshelf}
+  /obj/structure/morgue: {proto: Morgue, rot: dir}
+  /obj/structure/ore_box: {proto: OreBox}
+  /obj/structure/noticeboard: {proto: NoticeBoard}
+  /obj/machinery/portable_atmospherics/canister/oxygen: {proto: OxygenCanister}
+  /obj/machinery/portable_atmospherics/canister/nitrogen: {proto: NitrogenCanister}
+  /obj/machinery/portable_atmospherics/canister/plasma: {proto: PlasmaCanister}
+  /obj/machinery/portable_atmospherics/canister/carbon_dioxide: {proto: CarbonDioxideCanister}
+  /obj/machinery/portable_atmospherics/canister/air: {proto: AirCanister}
+  /obj/machinery/portable_atmospherics/scrubber: {proto: PortableScrubber}
+  /obj/machinery/portable_atmospherics/hydroponics: {proto: HydroponicsTrayEmpty}
+  /obj/machinery/space_heater: {proto: SpaceHeater}
+  /obj/machinery/recharger: {proto: WeaponCapacitorRecharger}
+  /obj/machinery/recharge_station: {proto: BorgCharger}
+  /obj/machinery/cell_charger: {proto: PowerCellRecharger}
+  /obj/machinery/microwave: {proto: KitchenMicrowave}
+  /obj/machinery/reagentgrinder: {proto: KitchenReagentGrinder}
+  /obj/machinery/vending/coffee: {proto: VendingMachineCoffee}
+  /obj/machinery/vending/snack: {proto: VendingMachineSnack}
+  /obj/machinery/vending/cola: {proto: VendingMachineCola}
+  /obj/machinery/vending/cigarette: {proto: VendingMachineCigs}
+  /obj/machinery/vending/wallmed1: {proto: VendingMachineWallMedical}
+  /obj/machinery/suit_storage_unit/standard_unit: {proto: SuitStorageEVA}
+  /obj/machinery/suit_storage_unit/engie: {proto: SuitStorageEngi}
+  /obj/machinery/computer/secure_data: {proto: ComputerCriminalRecords, rot: dir}
+  /obj/machinery/computer/security: {proto: ComputerSurveillanceCameraMonitor, rot: dir}
+  /obj/machinery/computer/arcade: {proto: RandomArcade, rot: dir}
+  /obj/machinery/station_map: {proto: StationMap}

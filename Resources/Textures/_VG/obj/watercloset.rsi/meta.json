@@ -10,6 +10,13 @@
     {
       "name": "toilet11",
       "directions": 4
+    },
+    {
+      "name": "sink",
+      "directions": 4
+    },
+    {
+      "name": "mirror"
     }
   ]
 }
