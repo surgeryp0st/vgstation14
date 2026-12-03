@@ -1,0 +1,173 @@
+# vg13's small chemistry tools: thermometer.dm, mortar.dm and electrolyzer.dm.
+
+# vg13 /obj/item/weapon/thermometer: 5u of mercury that rises at 100 C and falls at 0 C.
+- type: entity
+  parent: [Solution, BaseItem]
+  id: VgThermometer
+  name: thermometer
+  description: A device that measures temperature using the expansion of mercury when exposed to heat.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    layers:
+    - state: therm_mercury
+      map: ["enum.VgThermometerVisuals.Reading"]
+  - type: Icon
+    sprite: _VG/obj/items.rsi
+    state: therm_mercury
+  - type: Item
+    size: Tiny
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgThermometerVisuals.Reading:
+        enum.VgThermometerVisuals.Reading:
+          Normal: { state: therm_mercury }
+          High: { state: therm_mercury_high }
+          Low: { state: therm_mercury_low }
+  - type: Solution
+    id: thermometer
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: Mercury
+        Quantity: 5
+  - type: VgThermometer
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 50
+
+# vg13 /obj/item/weapon/thermometer/byond: blood instead of mercury.
+- type: entity
+  parent: VgThermometer
+  id: VgThermometerByond
+  description: A device that measures temperature using the expansion of blood when exposed to heat. There's an imprint on the glass that says "Made in BYOND".
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    layers:
+    - state: therm_byond
+      map: ["enum.VgThermometerVisuals.Reading"]
+  - type: Icon
+    sprite: _VG/obj/items.rsi
+    state: therm_byond
+  - type: GenericVisualizer
+    visuals:
+      enum.VgThermometerVisuals.Reading:
+        enum.VgThermometerVisuals.Reading:
+          Normal: { state: therm_byond }
+          High: { state: therm_byond_high }
+          Low: { state: therm_byond_low }
+  - type: Solution
+    id: thermometer
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: Blood
+        Quantity: 5
+
+# vg13 /obj/item/weapon/thermometer/electronic: exact, in C and K, no mercury, and it won't smash.
+- type: entity
+  parent: BaseItem
+  id: VgThermometerElectronic
+  name: electronic thermometer
+  description: An electronic thermal probe, boasting greater precision and less mercury than its analogue counterparts.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    state: therm_digi_1
+  - type: Item
+    size: Tiny
+  - type: VgThermometer
+    electronic: true
+    broken: null
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 100
+      Glass: 40
+
+# vg13 /obj/item/weapon/broken_thermometer: force 9, sharp like a glass shard.
+- type: entity
+  parent: BaseItem
+  id: VgBrokenThermometer
+  name: broken thermometer
+  description: Once used to measure temperature, now it just grows cold.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    state: therm_mercury_broke
+  - type: Item
+    size: Tiny
+  - type: MeleeWeapon
+    attackRate: 1
+    damage:
+      types:
+        Slash: 9
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Slash: 5
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 50
+
+# vg13 /obj/item/weapon/reagent_containers/glass/mortar: a 50u bowl, 5u a pour, that crushes one thing at a time.
+- type: entity
+  parent: [Solution, BaseItem]
+  id: VgMortar
+  name: mortar
+  description: This is a reinforced bowl, used for crushing stuff into reagents.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/chemical.rsi
+    state: mortar
+  - type: Item
+    size: Small
+  - type: Solution
+    id: mortar
+    solution:
+      maxVol: 50
+  - type: RefillableSolution
+    solution: mortar
+  - type: DrainableSolution
+    solution: mortar
+  - type: DrawableSolution
+    solution: mortar
+  - type: ExaminableSolution
+    solution: mortar
+  - type: MixableSolution
+    solution: mortar
+  - type: FitsInDispenser
+    solution: mortar
+  - type: SolutionTransfer
+    transferAmount: 5
+    canChangeTransferAmount: true
+  - type: UserInterface
+    interfaces:
+      enum.TransferAmountUiKey.Key:
+        type: TransferAmountBoundUserInterface
+  - type: Spillable
+    solution: mortar
+  - type: VgMortar
+  - type: ContainerContainer
+    containers:
+      vg_mortar: !type:ContainerSlot
+
+# vg13 /obj/item/weapon/electrolyzer: a grenade casing wired to split simple chemicals.
+- type: entity
+  parent: BaseItem
+  id: VgElectrolyzer
+  name: Electrolyzer
+  description: A refurbished grenade-casing jury rigged to split simple chemicals.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/chemical.rsi
+    state: chemg_wired
+  - type: Item
+    size: Small
+  - type: VgElectrolyzer
+  - type: ContainerContainer
+    containers:
+      vg_electrolyzer: !type:Container

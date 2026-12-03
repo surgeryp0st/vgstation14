@@ -50,6 +50,9 @@
     },
     {
       "name": "condi_dispenser"
+    },
+    {
+      "name": "chemg_wired"
     }
   ]
 }

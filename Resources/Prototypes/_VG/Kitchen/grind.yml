@@ -60,26 +60,36 @@
   id: Matchstick
   grind: { Phosphorus: 2 }
 
-# --- Produce: ground from its nutriment (times the factor), and juiced by potency.
+# --- The mortar only (mortar.dm): soda cans, full or empty, crush into aluminium.
+- type: vgGrind
+  id: DrinkCanBase
+  mortar: { Aluminium: 10 }
+
+# --- Produce: ground from its nutriment (times the factor), and juiced by potency; the mortar makes a fixed amount.
 - type: vgGrind
   id: FoodSoybeans
+  mortar: { MilkSoy: 1 }
   nutriment: { MilkSoy: 10 }
 
 - type: vgGrind
   id: FoodTomato
+  mortar: { Ketchup: 2 }
   nutriment: { Ketchup: 7 }
   juice: JuiceTomato
 
 - type: vgGrind
   id: FoodCorn
+  mortar: { Cornoil: 3 }
   nutriment: { Cornoil: 1 }
 
 - type: vgGrind
   id: WheatBushel
+  mortar: { Flour: 5 }
   nutriment: { Flour: 5 }
 
 - type: vgGrind
   id: RiceBushel
+  mortar: { Rice: 5 }
   nutriment: { Rice: 5 }
 
 - type: vgGrind

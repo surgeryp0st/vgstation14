@@ -186,6 +186,10 @@ def main():
     b.shelf(["Beaker", "Beaker", "LargeBeaker", "LargeBeaker", "Syringe", "Syringe", "Dropper", "KitchenReagentGrinder", "JugWater",
              "JugSulfuricAcid", "PillCanister"], x0 + 1, y1 - 2, (1, 0))
     b.shelf(["Bucket", "SprayBottleWater"], x0 + 1, y0 + 1, (1, 0))
+    # vg13's small tools: thermometers, the mortar (and things to crush), the electrolyzer (and a cell), the centrifuge.
+    b.shelf(["VgThermometer", "VgThermometerElectronic", "VgMortar", "SheetSteel10", "FoodTomato", "DrinkColaCan", "VgElectrolyzer",
+             "PowerCellHigh"], x0 + 1, y1 - 4, (1, 0))
+    b.put("VgCentrifuge", x1 - 1, y0 + 1)
 
     # --- rooms S0 and S1: every test pill, one row of tables per 10.
     for i, key in enumerate([("S", 0), ("S", 1)]):

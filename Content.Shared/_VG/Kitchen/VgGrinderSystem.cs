@@ -45,12 +45,30 @@ public sealed class VgGrinderSystem : EntitySystem
         ["Ginormous"] = 6,
     };
 
+    /// <summary>
+    ///     SS14's chemistry glassware, which it builds as drinks: vg13's <c>/obj/item/weapon/reagent_containers/glass</c>,
+    ///     not food.
+    /// </summary>
+    private static readonly HashSet<string> GlasswareParents = new()
+    {
+        "BaseBeaker",
+        "BaseBeakerMetallic",
+        "BaseChemistryEmptyBottle",
+        "BaseChemistryVial",
+        "Jug",
+    };
+
     private readonly Dictionary<string, VgGrindPrototype?> _cache = new();
+    private readonly Dictionary<string, bool> _glassware = new();
 
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<PrototypesReloadedEventArgs>(_ => _cache.Clear());
+        SubscribeLocalEvent<PrototypesReloadedEventArgs>(_ =>
+        {
+            _cache.Clear();
+            _glassware.Clear();
+        });
     }
 
     /// <summary>The item's vg13 grinder entry, through its prototype's parents.</summary>
@@ -76,7 +94,36 @@ public sealed class VgGrinderSystem : EntitySystem
     /// <summary>vg13 is_type_in_list(blend_items or juice_items): an entry, or food, drink or a pill.</summary>
     public bool CanRefine(EntityUid item)
     {
-        return Get(item) != null || HasComp<EdibleComponent>(item);
+        return Get(item) != null || IsFood(item);
+    }
+
+    /// <summary>vg13 <c>/obj/item/weapon/reagent_containers/food</c> and pills: edible, and not glassware.</summary>
+    public bool IsFood(EntityUid item)
+    {
+        return HasComp<EdibleComponent>(item) && !IsGlassware(item);
+    }
+
+    /// <summary>Beakers, bottles, vials and jugs: vg13's <c>reagent_containers/glass</c>.</summary>
+    public bool IsGlassware(EntityUid item)
+    {
+        if (MetaData(item).EntityPrototype is not { } proto)
+            return false;
+
+        if (_glassware.TryGetValue(proto.ID, out var cached))
+            return cached;
+
+        var found = false;
+        foreach (var (id, _) in _proto.EnumerateAllParents<EntityPrototype>(proto.ID, includeSelf: true))
+        {
+            if (GlasswareParents.Contains(id))
+            {
+                found = true;
+                break;
+            }
+        }
+
+        _glassware[proto.ID] = found;
+        return found;
     }
 
     public int WClass(EntityUid item)
@@ -122,7 +169,7 @@ public sealed class VgGrinderSystem : EntitySystem
     }
 
     /// <summary>Adds a reagent at vg13's 20 C, its heat mixed in by amount.</summary>
-    private FixedPoint2 Add(Entity<SolutionComponent> beaker, ProtoId<ReagentPrototype> reagent, FixedPoint2 amount)
+    public FixedPoint2 Add(Entity<SolutionComponent> beaker, ProtoId<ReagentPrototype> reagent, FixedPoint2 amount)
     {
         var solution = beaker.Comp.Solution;
         amount = FixedPoint2.Min(amount, solution.AvailableVolume);
@@ -139,7 +186,7 @@ public sealed class VgGrinderSystem : EntitySystem
         return added;
     }
 
-    private Entity<SolutionComponent>? Contents(EntityUid item)
+    public Entity<SolutionComponent>? Contents(EntityUid item)
     {
         var name = CompOrNull<EdibleComponent>(item)?.Solution ?? CompOrNull<ProduceComponent>(item)?.TargetSolution ?? "food";
         return _solutions.TryGetSolution(item, name, out var soln, out _) ? soln : null;

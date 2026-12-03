@@ -30,6 +30,13 @@ public sealed partial class VgGrindPrototype : IPrototype
     [DataField]
     public Dictionary<ProtoId<ReagentPrototype>, float> Nutriment = new();
 
+    /// <summary>
+    ///     What vg13's mortar (mortar.dm <c>blend_items</c>) makes of it instead of <see cref="Grind"/>: a fixed amount,
+    ///     once, where the grinder works from nutriment or doesn't take it (soda cans).
+    /// </summary>
+    [DataField]
+    public Dictionary<ProtoId<ReagentPrototype>, float> Mortar = new();
+
     /// <summary>The reagent juicing makes.</summary>
     [DataField]
     public ProtoId<ReagentPrototype>? Juice;

@@ -67,6 +67,36 @@
           0.2
         ]
       ]
+    },
+    {
+      "name": "therm_digi_1",
+      "delays": [
+        [
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "therm_mercury"
+    },
+    {
+      "name": "therm_mercury_broke"
+    },
+    {
+      "name": "therm_mercury_high"
+    },
+    {
+      "name": "therm_mercury_low"
+    },
+    {
+      "name": "therm_byond"
+    },
+    {
+      "name": "therm_byond_high"
+    },
+    {
+      "name": "therm_byond_low"
     }
   ]
 }
