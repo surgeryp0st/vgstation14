@@ -13,6 +13,7 @@ import collections
 import glob
 import math
 import os
+import re
 import struct
 import sys
 
@@ -26,6 +27,27 @@ CHUNK = 16
 
 # BYOND dir -> SS14 rotation (radians, counterclockwise from facing south).
 DIR_ROT = {1: math.pi, 2: 0.0, 4: math.pi / 2, 8: 3 * math.pi / 2}
+
+# vg13 conveyor_directions(): a conveyor's forward and backward dirs by its dir; a diagonal one is a corner.
+CONVEYOR_DIRS = {1: (1, 2), 2: (2, 1), 4: (4, 8), 8: (8, 4), 5: (1, 4), 9: (8, 1), 6: (4, 2), 10: (2, 8)}
+
+
+def conveyor_forward(atom):
+    """The dir a vg13 conveyor moves things when running forward (in_reverse swaps its two dirs)."""
+    fwd, back = CONVEYOR_DIRS.get(dir_of(atom), (2, 1))
+    return back if var_flag(atom, "in_reverse") else fwd
+
+
+def switch_links(belts, convdir):
+    """DeviceLinkSource lines linking an SS14 two-way lever to the belts (their uid keys) of a vg13 conveyor switch.
+    The lever's right is forward and its left reverse; a one-way switch (convdir 1 or -1) runs one way either side."""
+    right = "Reverse" if convdir == -1 else "Forward"
+    left = "Forward" if convdir == 1 else "Reverse"
+    lines = ["    - type: DeviceLinkSource", "      linkedPorts:"]
+    for key in belts:
+        lines += [f"        {{uid:{key}}}:", "        - source: Middle", "          sink: Off",
+                  "        - source: Right", f"          sink: {right}", "        - source: Left", f"          sink: {left}"]
+    return lines
 
 
 class _Loader(yaml.SafeLoader):
@@ -293,6 +315,13 @@ def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False,
 
     # The engine refuses to start a noRot entity with a rotation.
     no_rotation = load_prototypes()[2]
+    # An entry may end with a key, which other entries' extra lines name as {uid:KEY} (device links).
+    keys, uid = {}, 3
+    for proto in sorted(placed):
+        for entry in placed[proto]:
+            if len(entry) > 4:
+                keys[entry[4]] = uid
+            uid += 1
     uid = 3
     for proto in sorted(placed):
         if not placed[proto]:
@@ -305,8 +334,8 @@ def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False,
             if rot:
                 out.append(f"      rot: {rot} rad")
             out += [f"      pos: {gx + 0.5},{gy + 0.5}", f"      parent: {grid_uid}"]
-            if extra:
-                out += extra[0]
+            if extra and extra[0]:
+                out += [re.sub(r"\{uid:([^}]+)\}", lambda m: str(keys[m.group(1)]), line) for line in extra[0]]
             uid += 1
 
     os.makedirs(os.path.dirname(os.path.abspath(dst)), exist_ok=True)
@@ -442,6 +471,9 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
     docks = []  # (x, y, proto, rot)
     terminals = []  # (x, y, vg13 dir): the dir points at the machine the terminal feeds
     cable_dirs = collections.defaultdict(list)
+    belts = collections.defaultdict(list)  # vg13 conveyor id_tag -> uid keys of its belts
+    conveyor_keys = []
+    switches = []  # (x, y, id_tag, convdir, extra)
 
     def tile_id(name):
         if name not in tilemap:
@@ -485,6 +517,17 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                         placed[proto].append((gx, gy, 0.0))
                     continue
                 if rule.get("drop"):
+                    continue
+                if "conveyor" in rule:
+                    tag = a.vars.get("id_tag", "").strip('"')
+                    if rule["conveyor"] == "switch":
+                        convdir = int(a.vars.get("convdir", "1" if "/oneway" in a.path else "0"))
+                        switches.append((gx, gy, tag, convdir, pixel_offset(a, rule)))
+                    else:
+                        key = f"conveyor{len(conveyor_keys)}"
+                        conveyor_keys.append(key)
+                        belts[tag].append(key)
+                        placed[rule["proto"]].append((gx, gy, DIR_ROT[conveyor_forward(a)], [], key))
                     continue
                 if "tile" in rule:
                     # Lattice and the like are tiles in SS14; they only apply over bare space.
@@ -533,6 +576,9 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                 extra = (device_state(rule, a) or []) + pixel_offset(a, rule)
                 placed[proto].append((gx, gy, rot, extra) if extra else (gx, gy, rot))
 
+    for gx, gy, tag, convdir, extra in switches:
+        placed["TwoWayLever"].append((gx, gy, 0.0, extra + (switch_links(belts[tag], convdir) if belts[tag] else [])))
+    print(f"{len(conveyor_keys)} conveyor belts, {len(switches)} switches")
     for dx, dy, proto, rot in docks:
         for other in placed:
             if "Airlock" in other:

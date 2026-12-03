@@ -4,6 +4,10 @@ using Content.Server.Atmos.EntitySystems;
 using Content.Server.GameTicking;
 using Content.Server.Light.Components;
 using Content.Server.Power.Components;
+using Content.Shared.Conveyor;
+using Content.Shared.DeviceLinking;
+using Content.Shared.DeviceLinking.Components;
+using Content.Shared.DeviceLinking.Systems;
 using Content.Shared.Light.Components;
 using Content.Shared.Maps;
 using Content.Shared.Power.Components;
@@ -20,6 +24,9 @@ namespace Content.IntegrationTests.Tests._VG;
 [TestFixture]
 public sealed class VgBoxTest
 {
+    private static readonly ProtoId<SourcePortPrototype> RightPort = "Right";
+    private static readonly ProtoId<SourcePortPrototype> MiddlePort = "Middle";
+
     [Test]
     public async Task BoxIsPowered()
     {
@@ -52,6 +59,21 @@ public sealed class VgBoxTest
             TestContext.Out.WriteLine($"{lit} of {lights} lights powered");
             Assert.That(lights, Is.GreaterThan(100));
             Assert.That(lit, Is.GreaterThanOrEqualTo(lights * 0.8), $"only {lit} of {lights} lights are powered");
+
+            // vg13 conveyor switches are levers linked to the belts with their id_tag: every lever runs its belts.
+            var links = entMan.System<DeviceLinkSystem>();
+            var levers = 0;
+            var leverQuery = entMan.EntityQueryEnumerator<TwoWayLeverComponent, DeviceLinkSourceComponent>();
+            while (leverQuery.MoveNext(out var lever, out _, out var source))
+            {
+                levers++;
+                Assert.That(source.LinkedPorts.Count, Is.GreaterThan(0), entMan.ToPrettyString(lever).ToString());
+                links.InvokePort(lever, RightPort);
+                foreach (var belt in source.LinkedPorts.Keys)
+                    Assert.That(entMan.GetComponent<ConveyorComponent>(belt).State, Is.Not.EqualTo(ConveyorState.Off));
+                links.InvokePort(lever, MiddlePort);
+            }
+            Assert.That(levers, Is.EqualTo(7));
         });
 
         await pair.CleanReturnAsync();

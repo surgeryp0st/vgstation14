@@ -343,3 +343,9 @@ atoms:
   /obj/machinery/computer/security: {proto: ComputerSurveillanceCameraMonitor, rot: dir}
   /obj/machinery/computer/arcade: {proto: RandomArcade, rot: dir}
   /obj/machinery/station_map: {proto: StationMap}
+  # vg13 conveyors move things along their dir (a diagonal one is a corner: its first dir); switches run the belts with
+  # their id_tag, linked as SS14 levers to belts. One-way switches run one way from either side.
+  /obj/machinery/conveyor: {proto: ConveyorBelt, conveyor: belt}
+  /obj/machinery/conveyor_switch: {proto: TwoWayLever, conveyor: switch}
+  # vg13 navigation beacons (bot patrol routes) and request consoles have no SS14 counterpart; meters neither.
+  /obj/machinery/navbeacon: {drop: true}

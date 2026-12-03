@@ -1,8 +1,6 @@
 63	/obj/machinery/meter
-56	/obj/machinery/conveyor
 43	/obj/machinery/requests_console
 28	/obj/effect/landmark carpspawn
-28	/obj/machinery/navbeacon
 24	/obj/item/stack/package_wrap
 20	/obj/effect/landmark blobstart
 17	/obj/machinery/shower
@@ -27,7 +25,6 @@
 8	/obj/item/ammo_storage/magazine/m380auto/rubber
 8	/obj/structure/curtain/open/bed
 7	/obj/machinery/airlock_sensor
-7	/obj/machinery/conveyor_switch/oneway
 7	/obj/structure/window/barricade/full/block
 7	/obj/machinery/access_button
 7	/obj/machinery/flasher
