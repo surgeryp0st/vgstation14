@@ -40,7 +40,6 @@
 4	/obj/structure/painting/random
 4	/obj/item/weapon/stock_parts/micro_laser/high
 4	/obj/machinery/shieldgen
-4	/obj/structure/dispenser
 4	/obj/item/tape/engineering
 4	/obj/machinery/vending
 4	/obj/item/clothing/mask/balaclava
@@ -65,7 +64,6 @@
 3	/obj/machinery/ignition_switch
 3	/obj/machinery/computer/supplycomp
 3	/obj/machinery/embedded_controller/radio/access_controller
-3	/obj/structure/dispenser/oxygen
 3	/obj/item/weapon/cartridge/quartermaster
 3	/obj/effect/landmark/grinchstart 
 3	/obj/item/weapon/stock_parts/subspace/ansible

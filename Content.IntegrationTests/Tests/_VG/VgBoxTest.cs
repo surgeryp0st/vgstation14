@@ -121,6 +121,15 @@ public sealed class VgBoxTest
                 Assert.That(timer.Flashers, Has.Count.EqualTo(1), name);
             }
             Assert.That(timers, Is.EqualTo(4));
+
+            // vg13's seven tank storage units, three of them oxygen only.
+            var dispensers = 0;
+            var dispenserQuery = entMan.EntityQueryEnumerator<Content.Shared._VG.Atmos.VgTankDispenserComponent>();
+            while (dispenserQuery.MoveNext(out _, out _))
+            {
+                dispensers++;
+            }
+            Assert.That(dispensers, Is.EqualTo(7));
         });
 
         await pair.CleanReturnAsync();

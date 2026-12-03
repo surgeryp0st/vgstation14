@@ -343,6 +343,10 @@ atoms:
   /obj/machinery/holosign/morgue: {proto: VgHolosignMorgue, area_tag: VgIdTag}
   /obj/machinery/holosign_switch: {proto: VgHolosignSwitch, id_tag: VgHolosignSwitch}
   /obj/structure/bedsheetbin: {proto: VgLinenBin}
+  /obj/structure/dispenser: {proto: VgTankDispenser}
+  /obj/structure/dispenser/oxygen: {proto: VgTankDispenserOxygen}
+  /obj/structure/dispenser/plasma: {proto: VgTankDispenserPlasma}
+  /obj/structure/dispenser/empty: {proto: VgTankDispenserEmpty}
   /obj/structure/wc/toilet: {proto: ToiletEmpty, rot: dir}
   /obj/structure/wc/urinal: {proto: VgUrinal, rot: dir, pixel: [0, 32]}
   /obj/structure/wc/urinal/north: {proto: VgUrinal, rot: dir, pixel: [0, -32]}
