@@ -14,12 +14,13 @@
     snapCardinals: true
   - type: Machine
     board: VgBrewerMachineCircuitboard
-  # vg13 brewer: everything comes out hot (COOKTEMP_READY, 100 C). Not ported: red tea (no reagent yet).
+  # vg13 brewer: everything comes out hot (COOKTEMP_READY, 100 C).
   - type: VgChemDispenser
-    reagents: [ Tea, GreenTea, Coffee, Milk, Cream, Water, HotCocoa, MilkSoy ]
+    reagents: [ Tea, GreenTea, redtea, Coffee, Milk, Cream, Water, HotCocoa, MilkSoy ]
     temperatures:
       Tea: 373.15
       GreenTea: 373.15
+      redtea: 373.15
       Coffee: 373.15
       Milk: 373.15
       Cream: 373.15

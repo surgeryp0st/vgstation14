@@ -120,6 +120,14 @@ public sealed partial class VgStatusSystem : EntitySystem
     }
 
     /// <summary>
+    ///     vg13 AdjustStunned(): this many more Life() ticks of stun.
+    /// </summary>
+    public void AddStun(EntityUid uid, float ticks)
+    {
+        _stun.TryAddStunDuration(uid, ticks * LifeTick, true);
+    }
+
+    /// <summary>
     ///     vg13 Knockdown() (Weaken() in older code): lying on the floor for at least this many Life() ticks.
     /// </summary>
     public void Knockdown(EntityUid uid, float ticks)

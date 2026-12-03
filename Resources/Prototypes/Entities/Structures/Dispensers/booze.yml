@@ -27,11 +27,11 @@
   - type: StealTarget
     stealGroup:
     - BoozeDispenser
-  # VG: vg13's booze dispenser makes its drinks from energy (VgChemDispenserSystem). Not ported: triple sec, bitters,
-  # cinnamon whisky and schnapps (no reagents yet); kahlua is SS14's coffee liqueur.
+  # VG: vg13's booze dispenser makes its drinks from energy (VgChemDispenserSystem). Kahlua is SS14's coffee liqueur.
   - type: VgChemDispenser
-    reagents: [ Beer, Whiskey, Tequila, Vodka, Vermouth, Rum, Cognac, Wine, Sake, BlueCuracao, CoffeeLiqueur, Ale, Ice, Water,
-      Gin, SodaWater, Cola, Cream, JuiceTomato, JuiceOrange, JuiceLime, TonicWater ]
+    reagents: [ Beer, Whiskey, Tequila, Vodka, Vermouth, Rum, Cognac, Wine, Sake, triplesec, bitters, cinnamonwhisky, schnapps,
+      BlueCuracao, CoffeeLiqueur, Ale, Ice, Water, Gin, SodaWater, Cola, Cream, JuiceTomato, JuiceOrange, JuiceLime,
+      TonicWater ]
     temperatures:
       Ice: 273.15
   - type: ActivatableUI

@@ -1,0 +1,14 @@
+reagent-name-vg-triplesec = triple sec
+reagent-desc-vg-triplesec = Clear, dry, tastes like oranges. A necessity in any bartender's shelves.
+reagent-name-vg-schnapps = schnapps
+reagent-desc-vg-schnapps = Tastes like all the fruits in the galaxy.
+reagent-name-vg-bitters = bitters
+reagent-desc-vg-bitters = Dark, bitter alcohol. Who in their right mind drinks this straight?
+reagent-name-vg-cinnamonwhisky = cinnamon whisky
+reagent-desc-vg-cinnamonwhisky = Cinnamon whisky. Feel the burn.
+reagent-name-vg-redtea = red tea
+reagent-desc-vg-redtea = Tasty red tea.
+reagent-name-vg-relish = relish
+reagent-desc-vg-relish = A pickled cucumber jam. Tasty!
+reagent-name-vg-sprinkles = sprinkles
+reagent-desc-vg-sprinkles = Multi-colored little bits of sugar, commonly found on donuts. Loved by cops.

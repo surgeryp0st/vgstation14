@@ -1,0 +1,143 @@
+# vgstation13 drinks and condiments SS14 doesn't have (reagents_ethanol.dm, reagents_drink.dm, reagents_food.dm).
+# The liquors are SS14 alcohols (BaseAlcohol) with vg13 drink drunkenness.
+
+- type: reagent
+  id: triplesec
+  name: reagent-name-vg-triplesec
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-triplesec
+  physicalDesc: reagent-physical-desc-syrupy
+  flavor: orange
+  color: "#D1D1D1"
+
+- type: reagent
+  id: schnapps
+  name: reagent-name-vg-schnapps
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-schnapps
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: fruity
+  color: "#FFAC38"
+
+- type: reagent
+  id: bitters
+  name: reagent-name-vg-bitters
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-bitters
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: bitter
+  color: "#361412"
+
+- type: reagent
+  id: cinnamonwhisky
+  name: reagent-name-vg-cinnamonwhisky
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-cinnamonwhisky
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: spicy
+  color: "#f29224"
+
+- type: vgReagent
+  id: triplesec
+  # /datum/reagent/ethanol/drink/triplesec
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: vgReagent
+  id: schnapps
+  # /datum/reagent/ethanol/drink/schnapps
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: vgReagent
+  id: bitters
+  # /datum/reagent/ethanol/drink/bitters
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: vgReagent
+  id: cinnamonwhisky
+  # /datum/reagent/ethanol/drink/cinnamonwhisky
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+# vg13 /datum/reagent/drink/tea/redtea: tea's adj_dizzy -2 and adj_drowsy -1, and a little toxin healing. Tea's
+# adj_sleepy waits for a way to cut sleep short.
+- type: reagent
+  id: redtea
+  name: reagent-name-vg-redtea
+  parent: BaseDrink
+  desc: reagent-desc-vg-redtea
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: tea
+  color: "#770000"
+
+- type: vgReagent
+  id: redtea
+  metabolism: 0.4  # FOOD_METABOLISM
+  nutrimentFactor: 0.1
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1
+    add: true
+  - !type:VgAdjustDamage
+    chance: 20
+    type: Toxin
+    amount: -1
+    flat: true
+
+- type: reagent
+  id: relish
+  name: reagent-name-vg-relish
+  group: Foods
+  desc: reagent-desc-vg-relish
+  physicalDesc: reagent-physical-desc-saucey
+  flavor: sour
+  color: "#336600"
+
+- type: vgReagent
+  id: relish
+  nutrimentFactor: 0.8
+
+# vg13 sprinkles: security officers also heal and get double nutrition from them; jobs aren't checked yet.
+- type: reagent
+  id: sprinkles
+  name: reagent-name-vg-sprinkles
+  group: Foods
+  desc: reagent-desc-vg-sprinkles
+  physicalDesc: reagent-physical-desc-sugary
+  flavor: sweet
+  color: "#FF00FF"
+
+- type: vgReagent
+  id: sprinkles
+  nutrimentFactor: 0.1

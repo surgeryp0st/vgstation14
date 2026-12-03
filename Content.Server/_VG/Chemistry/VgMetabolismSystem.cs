@@ -125,6 +125,9 @@ public sealed partial class VgMetabolismSystem : EntitySystem
     {
         var current = ent.Comp.Temperature;
         var target = args.Target;
+        if (args.WarmOnly && current >= target)
+            return;
+
         var next = current > target ? Math.Max(target, current - args.Rate) : Math.Min(target, current + args.Rate);
         _temperature.VgSetTemperature(ent.AsNullable(), next);
     }
