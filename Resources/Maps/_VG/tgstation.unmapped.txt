@@ -22,13 +22,11 @@
 6	/obj/item/device/camera_film
 6	/obj/machinery/pos
 6	/obj/machinery/keycard_auth
-6	/obj/item/clothing/ears/earmuffs
 6	/obj/item/weapon/storage/bag/gadgets
 6	/obj/machinery/shieldwallgen
 5	/obj/effect/landmark lightsout
 5	/obj/structure/block
 5	/obj/item/weapon/stock_parts/subspace/filter
-5	/obj/item/clothing/glasses/welding
 4	/obj/machinery/media/receiver/boombox/wallmount/shuttle
 4	/obj/machinery/podcomputer
 4	/obj/effect/landmark/start Mobile MMI
@@ -38,11 +36,9 @@
 4	/obj/machinery/shieldgen
 4	/obj/item/tape/engineering
 4	/obj/machinery/vending
-4	/obj/item/clothing/mask/balaclava
 4	/obj/item/weapon/gun/projectile/glock
 4	/obj/item/weapon/grenade/chem_grenade
 4	/obj/item/weapon/table_parts/wood/poker
-4	/obj/item/clothing/under/greaser
 3	/obj/item/weapon/storage/bag/plasticbag
 3	/obj/machinery/computer/pda_terminal
 3	/obj/item/toy/balloon/glove
@@ -90,7 +86,6 @@
 3	/obj/item/weapon/cartridge/signal/toxins
 3	/obj/item/weapon/stock_parts/console_screen
 2	/obj/docking_port/destination/ert/station
-2	/obj/structure/reagent_dispensers/peppertank
 2	/obj/item/device/silicate_sprayer
 2	/obj/item/clothing/under/suit_jacket/female
 2	/obj/item/inflatable/shelter
@@ -492,7 +487,6 @@
 1	/obj/machinery/computer/rdconsole/core
 1	/obj/item/weapon/storage/lockbox/diskettebox/open/research
 1	/obj/machinery/smartfridge/extract
-1	/obj/item/clothing/glasses/welding/superior
 1	/obj/item/toy/gasha/borertoy
 1	/obj/machinery/computer/robotics
 1	/obj/machinery/computer/mecha

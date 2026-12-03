@@ -362,6 +362,7 @@ atoms:
   /obj/structure/wc/urinal/east: {proto: VgUrinal, rot: dir, dir: 4, pixel: [-30, 0]}
   /obj/structure/wc/urinal/west: {proto: VgUrinal, rot: dir, dir: 8, pixel: [30, 0]}
   /obj/structure/reagent_dispensers/beerkeg: {proto: VgBeerKeg}
+  /obj/structure/reagent_dispensers/peppertank: {proto: VgPepperTank}
   /obj/structure/mirror: {proto: VgMirror}
   /obj/structure/plasticflaps: {proto: VgPlasticFlaps}
   /obj/structure/plasticflaps/mining: {proto: VgPlasticFlapsAirtight}
@@ -379,6 +380,10 @@ atoms:
   /obj/machinery/portable_atmospherics/scrubber: {proto: PortableScrubber}
   /obj/machinery/portable_atmospherics/pump: {proto: VgPortablePump}
   /obj/machinery/photocopier: {proto: VgPhotocopier}
+  /obj/item/clothing/ears/earmuffs: {proto: VgClothingEarsEarmuffs}
+  /obj/item/clothing/glasses/welding: {proto: VgClothingEyesWeldingGoggles}
+  /obj/item/clothing/mask/balaclava: {proto: VgClothingMaskBalaclava}
+  /obj/item/clothing/under/greaser: {proto: VgClothingUniformGreaser}
   /obj/machinery/requests_console: {proto: VgRequestsConsole, fields: {VgRequestsConsole: {department: department, departmentType: departmentType, announcementConsole: "?announcementConsole"}}}
   /obj/machinery/requests_console/mechanic: {proto: VgRequestsConsoleMechanics}
   /obj/item/device/toner: {proto: VgTonerCartridge}

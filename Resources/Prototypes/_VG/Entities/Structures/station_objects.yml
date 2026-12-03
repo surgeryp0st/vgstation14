@@ -48,6 +48,49 @@
       - ReagentId: Beer
         Quantity: 1000
 
+# vg13 /obj/structure/reagent_dispensers/peppertank (reagent_dispenser.dm): a wall tank of 1000 units of condensed
+# capsaicin that fills sprays 45 units at a time.
+- type: entity
+  parent: StorageTank
+  id: VgPepperTank
+  name: Pepper Spray Refiller
+  description: Refill pepper spray canisters.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/objects.rsi
+    drawdepth: WallMountedItems
+    layers:
+    - state: peppertank
+  - type: Icon
+    sprite: _VG/obj/objects.rsi
+    state: peppertank
+  - type: Fixtures # vg13: density 0
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.3"
+        hard: false
+        mask:
+        - MachineMask
+  - type: ReagentTank
+    transferAmount: 45
+  - type: Solution
+    solution:
+      maxVol: 1000
+      reagents:
+      - ReagentId: condensedcapsaicin
+        Quantity: 1000
+
 # vg13 /obj/structure/girder and girder/reinforced (structures.dmi).
 - type: entity
   parent: Girder
