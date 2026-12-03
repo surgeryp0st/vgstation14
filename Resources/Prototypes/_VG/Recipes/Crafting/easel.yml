@@ -1,0 +1,27 @@
+# vg13 stack_recipes.dm: an easel from three planks, 1.5 seconds.
+
+- type: constructionGraph
+  id: VgEasel
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: easel
+      steps:
+      - material: WoodPlank
+        amount: 3
+        doAfter: 1.5
+  - node: easel
+    entity: VgEasel
+
+- type: construction
+  id: VgEasel
+  graph: VgEasel
+  startNode: start
+  targetNode: easel
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked

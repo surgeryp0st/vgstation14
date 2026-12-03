@@ -1,0 +1,53 @@
+# vg13 /obj/structure/easel (painting/easel.dm): a dense wooden stand; a wrench takes it apart into three planks.
+# Not ported: custom canvases to paint and rest on it (vg13's painting editor), burning.
+- type: entity
+  parent: BaseStructure
+  id: VgEasel
+  name: easel
+  description: Painters' best friend, always there to support their art.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/painting_items.rsi
+    noRot: true
+    layers:
+    - state: easel
+    # vg13 update_icon() with no canvas: the rest at 10-2 px up, the holder at 24.
+    - state: easel_rest
+      offset: 0,0.25
+    - state: easel_holder
+      offset: 0,0.75
+  - type: Icon
+    sprite: _VG/obj/painting_items.rsi
+    state: easel
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.45,0.3,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: VgWrenchDismantle
+    stack: WoodPlank
+    amount: 3
+  - type: Construction
+    graph: VgEasel
+    node: easel

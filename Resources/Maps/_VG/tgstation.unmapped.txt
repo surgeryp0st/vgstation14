@@ -91,7 +91,6 @@
 2	/obj/machinery/atmospherics/trinary/tvalve/digital/mirrored
 2	/obj/item/weapon/beartrap
 2	/obj/item/weapon/storage/photo_album
-2	/obj/structure/easel
 2	/obj/item/stack/package_wrap/gift
 2	/obj/item/weapon/newspaper
 2	/obj/machinery/shield_gen
