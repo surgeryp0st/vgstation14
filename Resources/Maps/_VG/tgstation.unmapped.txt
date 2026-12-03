@@ -5,7 +5,6 @@
 17	/obj/effect/landmark xeno_spawn
 13	/obj/machinery/media/receiver/boombox/wallmount/muzak
 12	/obj/item/ammo_storage/magazine/m380auto
-11	/mob/living/carbon/monkey
 11	/obj/machinery/portable_atmospherics/pump
 11	/obj/item/weapon/camera_assembly
 10	/obj/item/weapon/storage/box/labels
@@ -39,7 +38,6 @@
 4	/obj/machinery/podcomputer
 4	/obj/effect/landmark/start Mobile MMI
 4	/obj/item/taperoll/atmos
-4	/mob/living/simple_animal/mouse/common
 4	/obj/machinery/atmospherics/pipe/layer_adapter/scrubbers/hidden
 4	/obj/structure/painting/random
 4	/obj/item/weapon/stock_parts/micro_laser/high
@@ -148,7 +146,6 @@
 2	/obj/item/weapon/book/manual/chef_recipes
 2	/obj/machinery/prism
 2	/obj/structure/reagent_dispensers/water_cooler
-2	/mob/living/simple_animal/chick
 2	/obj/machinery/atmospherics/binary/circulator
 2	/obj/item/device/aicard
 2	/obj/item/weapon/aiModule/reset
@@ -191,7 +188,6 @@
 2	/obj/item/clothing/under/waiter
 2	/obj/machinery/processor
 2	/obj/machinery/computer/scan_consolenew
-2	/mob/living/carbon/slime
 2	/obj/machinery/r_n_d/fabricator/mech
 2	/obj/item/device/robotanalyzer
 2	/obj/machinery/constructable_frame/machine_frame
@@ -317,7 +313,6 @@
 1	/obj/machinery/power/generator
 1	/obj/machinery/account_database
 1	/obj/machinery/pdapainter
-1	/mob/living/simple_animal/corgi/Ian
 1	/obj/machinery/telecomms/server/presets/security
 1	/obj/machinery/telecomms/hub/preset
 1	/obj/machinery/telecomms/server/presets/command
@@ -365,7 +360,6 @@
 1	/obj/item/device/rcd/matter/engineering/pre_loaded/adv
 1	/obj/machinery/suit_storage_unit/elite
 1	/obj/item/toy/plushie/parrot
-1	/mob/living/simple_animal/parrot/Poly
 1	/obj/item/toy/gasha/miner
 1	/obj/machinery/r_n_d/fabricator/mechanic_fab/autolathe/ammolathe
 1	/obj/machinery/computer/prisoner
@@ -385,7 +379,6 @@
 1	/obj/item/weapon/secbot_assembly
 1	/obj/machinery/computer/aiupload/longrange
 1	/obj/structure/particle_accelerator/particle_emitter/right
-1	/mob/living/simple_animal/mouse/Tom
 1	/obj/item/weapon/aiModule/standard/oxygen
 1	/obj/item/weapon/aiModule/targetted/oneHuman
 1	/obj/item/weapon/aiModule/purge
@@ -430,7 +423,6 @@
 1	/obj/item/toy/gasha/mommi
 1	/obj/machinery/computer/supermatter
 1	/obj/item/weapon/book/manual/engineering_supermatter_guide
-1	/mob/living/simple_animal/corgi/sasha
 1	/obj/docking_port/destination/pod3/station
 1	/obj/item/toy/plushie/spacebear
 1	/obj/item/toy/gasha/sec
@@ -456,7 +448,6 @@
 1	/obj/machinery/bioprinter/prosthetics
 1	/obj/item/toy/gasha/plasman
 1	/obj/item/weapon/book/manual/barman_recipes
-1	/mob/living/carbon/monkey/punpun
 1	/obj/item/taperoll/viro
 1	/obj/machinery/atmospherics/miner/sleeping_agent
 1	/obj/machinery/atmospherics/miner/toxins
@@ -476,8 +467,6 @@
 1	/obj/item/clothing/accessory/storage/webbing/paramed
 1	/obj/structure/reagent_dispensers/virusfood
 1	/obj/item/weapon/book/manual/virology_encyclopedia
-1	/mob/living/simple_animal/mouse/dessert
-1	/mob/living/simple_animal/cat/snek/corpus
 1	/obj/item/weapon/reagent_containers/food/snacks/snackbar/nutriment
 1	/obj/item/clothing/under/rank/chef
 1	/obj/item/clothing/under/sundress
@@ -498,7 +487,6 @@
 1	/obj/machinery/media/transmitter/broadcast
 1	/obj/machinery/computer/HolodeckControl
 1	/obj/item/weapon/storage/lockbox/diskettebox/open/cloning
-1	/mob/living/simple_animal/cat/Runtime
 1	/obj/item/weapon/cartridge/chemistry
 1	/obj/item/clothing/suit/wizrobe/magician/fake
 1	/obj/machinery/computer/cloning
@@ -508,14 +496,12 @@
 1	/obj/item/toy/plushie/cat
 1	/obj/item/weapon/reagent_containers/food/drinks/flagmug/britcup
 1	/obj/item/weapon/reagent_containers/blood/chemo
-1	/mob/living/simple_animal/mouse/common/gray
 1	/obj/machinery/botany/extractor
 1	/obj/machinery/botany/editor
 1	/obj/item/weapon/storage/lockbox/diskettebox/open/botanydisk
 1	/obj/item/clothing/under/owl
 1	/obj/item/stack/sheet/wood
 1	/obj/machinery/bookbinder
-1	/mob/living/simple_animal/cockroach
 1	/obj/docking_port/destination/salvage/south
 1	/obj/machinery/sparker
 1	/obj/item/weapon/reagent_containers/glass/kettle/full
@@ -523,7 +509,6 @@
 1	/obj/machinery/r_n_d/server/core
 1	/obj/structure/windoor_assembly/secure
 1	/obj/machinery/vending/games
-1	/mob/living/simple_animal/cat/salem
 1	/obj/machinery/telepad
 1	/obj/machinery/researcharchive
 1	/obj/item/weapon/storage/lockbox/diskettebox/large/full
@@ -553,7 +538,6 @@
 1	/obj/item/weapon/nullrod
 1	/obj/machinery/bunsen_burner/mapped
 1	/obj/item/toy/gasha/minibutt
-1	/mob/living/simple_animal/crab/norris
 1	/obj/machinery/media/jukebox/holyjuke
 1	/obj/machinery/r_n_d/destructive_analyzer
 1	/obj/machinery/computer/rdconsole/core
@@ -577,7 +561,6 @@
 1	/obj/structure/hanging_lantern
 1	/obj/structure/curtain/black
 1	/obj/item/weapon/lipstick/random
-1	/mob/living/simple_animal/mouse/common/black
 1	/obj/item/device/assembly/light_tile_control
 1	/obj/item/device/assembly/speaker
 1	/obj/item/device/assembly/voice

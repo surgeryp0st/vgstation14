@@ -93,6 +93,20 @@ public sealed class VgBoxTest
             Assert.That(reading, Is.GreaterThanOrEqualTo(meters * 0.9));
             // One atmosphere is the dial's fourth notch.
             Assert.That(VgMeterSystem.DialState(101.325f), Is.EqualTo("meter1_4"));
+
+            // vg13's station pets come out of their spawners.
+            var pets = new Dictionary<string, int>();
+            var metaQuery = entMan.EntityQueryEnumerator<MetaDataComponent>();
+            while (metaQuery.MoveNext(out _, out var meta))
+            {
+                if (meta.EntityPrototype?.ID is { } id && id.StartsWith("Mob"))
+                    pets[id] = pets.GetValueOrDefault(id) + 1;
+            }
+            foreach (var pet in new[] { "MobCorgiIan", "MobCatRuntime", "MobMonkeyPunpun", "MobParrot" })
+            {
+                Assert.That(pets.GetValueOrDefault(pet), Is.EqualTo(1), pet);
+            }
+            Assert.That(pets.GetValueOrDefault("MobMonkey"), Is.EqualTo(11));
         });
 
         await pair.CleanReturnAsync();

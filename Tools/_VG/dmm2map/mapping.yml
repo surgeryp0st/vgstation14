@@ -309,6 +309,24 @@ atoms:
   /obj/structure/girder: {proto: VgGirder}
   /obj/structure/girder/reinforced: {proto: VgGirderReinforced}
   /obj/structure/wc/sink: {proto: VgSink, rot: dir}
+  # vg13 animals and station pets on SS14's mobs, through SS14's spawners where one spawns exactly that mob (slimes, the decoy AI, the mimic and the vox monkey stay out).
+  /mob/living/carbon/monkey: {proto: SpawnMobMonkey}
+  /mob/living/carbon/monkey/punpun: {proto: SpawnMobMonkeyPunpun}
+  /mob/living/carbon/monkey/vox: {drop: true}
+  /mob/living/carbon/slime: {drop: true}
+  /mob/living/silicon/decoy: {drop: true}
+  /mob/living/simple_animal/hostile/mimic: {drop: true}
+  /mob/living/simple_animal/corgi: {proto: MobCorgi}
+  /mob/living/simple_animal/corgi/Ian: {proto: MobCorgiIan}
+  /mob/living/simple_animal/cat: {proto: MobCat}
+  /mob/living/simple_animal/cat/Runtime: {proto: SpawnMobCatRuntime}
+  /mob/living/simple_animal/cat/snek: {drop: true}
+  /mob/living/simple_animal/parrot: {proto: SpawnMobParrot}
+  /mob/living/simple_animal/mouse: {proto: SpawnMobMouse}
+  /mob/living/simple_animal/chick: {proto: MobChicken}
+  /mob/living/simple_animal/cow: {proto: SpawnMobCow}
+  /mob/living/simple_animal/crab: {proto: SpawnMobCrab}
+  /mob/living/simple_animal/cockroach: {proto: SpawnMobCockroach}
   /obj/structure/wc/toilet: {proto: ToiletEmpty, rot: dir}
   /obj/structure/wc/urinal: {proto: VgUrinal, rot: dir, pixel: [0, 32]}
   /obj/structure/wc/urinal/north: {proto: VgUrinal, rot: dir, pixel: [0, -32]}
