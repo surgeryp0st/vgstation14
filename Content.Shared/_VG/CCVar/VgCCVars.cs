@@ -129,4 +129,11 @@ public sealed class VgCCVars
     /// </summary>
     public static readonly CVarDef<bool> ImplantButtons =
         CVarDef.Create("vg.implant_buttons", true, CVar.SERVER | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     BYOND's view: from the tile you're on, each tile is seen or black, walls seen and nothing behind them,
+    ///     instead of SS14's soft field-of-view shadows.
+    /// </summary>
+    public static readonly CVarDef<bool> ByondView =
+        CVarDef.Create("vg.byond_view", true, CVar.SERVER | CVar.REPLICATED);
 }
