@@ -6,6 +6,7 @@ using Content.Server.GameTicking;
 using Content.Server.Light.Components;
 using Content.Server.Power.Components;
 using Content.Shared._VG.Atmos;
+using Content.Shared._VG.Security;
 using Content.Shared.Conveyor;
 using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Components;
@@ -107,6 +108,19 @@ public sealed class VgBoxTest
                 Assert.That(pets.GetValueOrDefault(pet), Is.EqualTo(1), pet);
             }
             Assert.That(pets.GetValueOrDefault("MobMonkey"), Is.EqualTo(11));
+
+            // vg13's four brig cell timers each found their cell's door, locker and flasher.
+            var timers = 0;
+            var timerQuery = entMan.EntityQueryEnumerator<VgDoorTimerComponent>();
+            while (timerQuery.MoveNext(out var timerUid, out var timer))
+            {
+                timers++;
+                var name = entMan.ToPrettyString(timerUid).ToString();
+                Assert.That(timer.Doors, Has.Count.EqualTo(1), name);
+                Assert.That(timer.Lockers, Has.Count.EqualTo(1), name);
+                Assert.That(timer.Flashers, Has.Count.EqualTo(1), name);
+            }
+            Assert.That(timers, Is.EqualTo(4));
         });
 
         await pair.CleanReturnAsync();

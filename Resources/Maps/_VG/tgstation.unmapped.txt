@@ -300,8 +300,6 @@
 1	/obj/machinery/telecomms/bus/preset_three
 1	/obj/machinery/telecomms/bus/preset_four
 1	/obj/machinery/bot/farmbot
-1	/obj/machinery/door_timer/cell_1
-1	/obj/machinery/door_timer/cell_2
 1	/obj/structure/safe
 1	/obj/machinery/telecomms/server/presets/engineering
 1	/obj/machinery/telecomms/broadcaster/preset_left
@@ -393,8 +391,6 @@
 1	/obj/item/toy/gasha/AI
 1	/obj/machinery/r_n_d/blueprinter
 1	/obj/machinery/r_n_d/fabricator/mechanic_fab/flatpacker
-1	/obj/machinery/door_timer/cell_3
-1	/obj/machinery/door_timer/cell_4
 1	/obj/machinery/vending/engivend
 1	/obj/item/ammo_storage/box/b380auto/practice
 1	/obj/machinery/suit_storage_unit/captain

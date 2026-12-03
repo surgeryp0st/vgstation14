@@ -1,0 +1,59 @@
+# vg13 /obj/machinery/door_timer (brigdoors.dm): see VgDoorTimerSystem. Stands on the floor turf and is drawn onto the
+# wall by its pixel offset (vg13 sets it from the timer's dir). The client draws the screen's text over the frame.
+- type: entity
+  parent: BaseStructure
+  id: VgDoorTimer
+  name: Door Timer
+  description: A remote control for a door.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/status_display.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    layers:
+    - state: frame
+  - type: Icon
+    sprite: _VG/obj/status_display.rsi
+    state: frame
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+        mask:
+        - MachineMask
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: ExtensionCableReceiver
+  - type: AccessReader
+    access: [["Brig"]]
+  - type: ActivatableUI
+    key: enum.VgDoorTimerUiKey.Key
+    requiresComplex: true
+  - type: UserInterface
+    interfaces:
+      enum.VgDoorTimerUiKey.Key:
+        type: VgDoorTimerBoundUserInterface
+  - type: VgDoorTimer
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

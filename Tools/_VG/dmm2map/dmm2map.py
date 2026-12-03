@@ -240,7 +240,7 @@ def device_state(rule, atom):
         return ["    - type: " + rule["enabled"], f"      enabled: {str(var_flag(atom, 'on')).lower()}"]
     if "id_tag" in rule:
         # `id_tag: Component` copies vg13's id_tag onto that component's idTag (flashers and their buttons).
-        tag = atom.vars.get("id_tag", "").strip().strip('"')
+        tag = atom.vars.get("id_tag", "").strip().strip('"') or rule.get("tag", "")
         return ["    - type: " + rule["id_tag"], f"      idTag: {json.dumps(tag)}"] if tag else None
     if rule.get("valve"):
         is_open = atom.path.endswith("/open") or var_flag(atom, "openDuringInit") or var_flag(atom, "open")
@@ -261,6 +261,11 @@ def pixel_offset(atom, rule):
     objects stand on the floor and are drawn onto the wall."""
     if atom.path.startswith("/obj/item") and not rule.get("wall"):
         return []
+    if "pixel_dir" in rule:
+        # vg13 door timers set their own offset from their dir at initialize(), whatever the map says.
+        d, n = dir_of(atom, rule), rule["pixel_dir"]
+        px, py = {1: (0, n), 2: (0, -n), 4: (n, 0), 8: (-n, 0)}.get(d, (0, -n))
+        return ["    - type: VgPixelOffset", f"      pixels: {px},{py}"]
     try:
         # `pixel: [x, y]` is the type's own default (vg13 urinals hang on the wall by their type, not the map).
         dx, dy = rule.get("pixel", (0, 0))

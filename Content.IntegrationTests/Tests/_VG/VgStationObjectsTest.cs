@@ -21,6 +21,7 @@ public sealed class VgStationObjectsTest
         ("VgPlasticFlaps", "plasticflaps"), ("VgPlasticFlapsAirtight", "plasticflaps"),
         ("VgFilingCabinet", "filingcabinet"), ("VgChestDrawer", "chestdrawer"), ("VgBeerKeg", "beertank"),
         ("VgUrinal", "urinal"), ("VgFlasherButton", "launcherbtt"),
+        ("VgDoorTimer", "frame"),
     };
 
     [Test]
