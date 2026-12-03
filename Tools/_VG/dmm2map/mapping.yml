@@ -371,3 +371,5 @@ atoms:
   /obj/machinery/deployable/barrier: {proto: DeployableBarrier}
   /obj/structure/window/barricade/full: {proto: Barricade}
   /obj/machinery/ai_status_display: {drop: true}
+  /obj/machinery/shower: {proto: VgShower, rot: dir}
+  /obj/machinery/washing_machine: {proto: VgWashingMachine}

@@ -12,6 +12,43 @@
       "directions": 4
     },
     {
+      "name": "shower",
+      "directions": 4
+    },
+    {
+      "name": "water",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "mist"
+    },
+    {
       "name": "sink",
       "directions": 4
     },

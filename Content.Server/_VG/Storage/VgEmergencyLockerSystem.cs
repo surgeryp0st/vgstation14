@@ -8,7 +8,7 @@ namespace Content.Server._VG.Storage;
 ///     vg13 emerglocker/attack_hand(): each click puts one set of the supplies on the locker's turf until it runs out.
 ///     Server-only, since spawning isn't predicted.
 /// </summary>
-public sealed class VgEmergencyLockerSystem : EntitySystem
+public sealed partial class VgEmergencyLockerSystem : EntitySystem
 {
     [Dependency] private PopupSystem _popup = default!;
 

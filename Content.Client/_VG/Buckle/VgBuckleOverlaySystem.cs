@@ -8,7 +8,7 @@ namespace Content.Client._VG.Buckle;
 ///     Draws a chair's vg13 buckle overlay as the top layers of the mobs buckled into it, so it covers them as vg13's
 ///     ABOVE_HUMAN_PLANE overlay does. The mob faces the way the chair does, so the layer's direction matches the chair's.
 /// </summary>
-public sealed class VgBuckleOverlaySystem : EntitySystem
+public sealed partial class VgBuckleOverlaySystem : EntitySystem
 {
     [Dependency] private SpriteSystem _sprite = default!;
 

@@ -3,14 +3,12 @@
 28	/obj/effect/landmark carpspawn
 24	/obj/item/stack/package_wrap
 20	/obj/effect/landmark blobstart
-17	/obj/machinery/shower
 17	/obj/effect/landmark xeno_spawn
 13	/obj/machinery/media/receiver/boombox/wallmount/muzak
 12	/obj/item/ammo_storage/magazine/m380auto
 11	/mob/living/carbon/monkey
 11	/obj/machinery/portable_atmospherics/pump
 11	/obj/item/weapon/camera_assembly
-10	/obj/machinery/washing_machine
 10	/obj/item/weapon/storage/box/labels
 10	/obj/machinery/photocopier
 10	/obj/item/device/eftpos
