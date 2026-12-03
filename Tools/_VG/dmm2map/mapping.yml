@@ -451,6 +451,17 @@ atoms:
   /obj/machinery/computer/station_alert: {proto: ComputerAlert, rot: dir}
   /obj/machinery/computer/atmos_alert: {proto: ComputerAlert, rot: dir}
   /obj/item/weapon/hair_dye: {proto: VgHairDye}
+  /obj/machinery/computer/fluff/shuttle_control: {proto: VgFluffShuttleControl, name: true}
+  /obj/machinery/computer/fluff/shuttle_control/syndicate: {proto: VgFluffShuttleControlSyndicate, name: true}
+  /obj/machinery/computer/fluff/shuttle_engines: {proto: VgFluffShuttleEngines, name: true}
+  /obj/machinery/computer/fluff/starmap: {proto: VgFluffStarmap, name: true}
+  /obj/machinery/computer/fluff/communications: {proto: VgFluffCommunications, name: true}
+  /obj/machinery/computer/fluff/security: {proto: VgFluffSecurity, name: true}
+  /obj/machinery/computer/fluff/medical: {proto: VgFluffMedical, name: true}
+  /obj/machinery/computer/fluff/factory: {proto: VgFluffFactory, name: true}
+  /obj/machinery/computer/fluff/terminal: {proto: VgFluffTerminal, name: true}
+  /obj/machinery/computer/fluff/terminal/old: {proto: VgFluffTerminalOld, name: true}
+  /obj/machinery/computer/fluff/terminal/compact: {proto: VgFluffTerminalCompact, name: true}
   /obj/machinery/computer/general_air_control: {proto: VgGeneralAirControl, name: true, air_control: true}
   /obj/machinery/computer/general_air_control/large_tank_control: {proto: VgLargeTankControl, name: true, air_control: true}
   /obj/machinery/computer/med_data: {proto: ComputerMedicalRecords, rot: dir}

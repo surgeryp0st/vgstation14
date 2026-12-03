@@ -151,9 +151,6 @@
 1	/obj/docking_port/destination/exploration/station
 1	/obj/docking_port/destination/salvage/arrivals
 1	/obj/docking_port/destination/deathsquad/near_station
-1	/obj/machinery/computer/fluff/shuttle_engines
-1	/obj/machinery/computer/fluff/starmap
-1	/obj/machinery/computer/fluff/shuttle_control
 1	/obj/docking_port/destination/pod1/station
 1	/obj/docking_port/destination/arrival/station
 1	/obj/docking_port/destination/pod2/station

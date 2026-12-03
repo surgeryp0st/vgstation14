@@ -36,7 +36,7 @@
   - type: PointLight
     radius: 1.5
     energy: 1.6
-    color: "#00ffff" # vg13 LIGHT_COLOR_CYAN
+    color: "#7DE1E1" # vg13 LIGHT_COLOR_CYAN
   - type: VgAirControl
   - type: ActivatableUI
     key: enum.VgAirControlUiKey.Key
