@@ -1,0 +1,12 @@
+reagent-name-vg-condensedcapsaicin = condensed capsaicin
+reagent-desc-vg-condensedcapsaicin = This shit goes in pepperspray.
+vg-capsaicin-hot = Your face feels a little hot!
+vg-capsaicin-fire = Your face feels like it's on fire!
+vg-emote-dry-heaves = dry heaves!
+vg-emote-splutters = splutters!
+vg-pepper-spray-protects-one = Your {THE($item)} protects you from the pepperspray!
+vg-pepper-spray-protects-both = Your {THE($mouth)} and {THE($eyes)} protect you from the pepperspray!
+vg-pepper-spray-protects-mouth = Your {THE($item)} protects your mouth from the pepperspray!
+vg-pepper-spray-protects-eyes = Your {THE($item)} protects your eyes from the pepperspray!
+vg-pepper-spray-eyes = You are sprayed directly in the eyes with pepperspray!
+vg-emote-coughs = coughs!

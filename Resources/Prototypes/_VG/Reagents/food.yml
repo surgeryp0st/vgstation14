@@ -86,3 +86,124 @@
       catalyst: true
   products:
     sprinkles: 5
+
+# vg13 capsaicin and frost oil (reagents_food.dm), on SS14's CapsaicinOil and FrostOil: they heat or chill the body
+# harder the longer they're in, and each removes the other for the first ticks. TEMPERATURE_DAMAGE_COEFFICIENT (1.5) is
+# worked into the rates. Not ported: slime extras (no vg slimes' temperature rolls), capsaicin dripped in the eyes.
+- type: vgReagent
+  id: CapsaicinOil
+  metabolism: 0.4
+  effects:
+  - !type:VgMessage
+    chance: 5
+    message: vg-capsaicin-hot
+  - !type:VgRemoveReagents
+    minTick: 1
+    maxTick: 15
+    reagents: [ FrostOil ]
+    amount: 10 # 5 units
+  - !type:VgMoveBodyTemperature
+    minTick: 1
+    maxTick: 15
+    target: 10000
+    rate: 0.9
+  - !type:VgMoveBodyTemperature
+    minTick: 16
+    maxTick: 25
+    target: 10000
+    rate: 1.35
+  - !type:VgMoveBodyTemperature
+    minTick: 26
+    target: 10000
+    rate: 1.8
+
+- type: vgReagent
+  id: FrostOil
+  metabolism: 0.4
+  effects:
+  - !type:VgRemoveReagents
+    minTick: 1
+    maxTick: 15
+    reagents: [ CapsaicinOil ]
+    amount: 10 # 5 units
+  - !type:VgMoveBodyTemperature
+    minTick: 1
+    maxTick: 15
+    target: 293.15
+    rate: 0.45
+  - !type:VgMoveBodyTemperature
+    minTick: 16
+    maxTick: 25
+    target: 293.15
+    rate: 0.9
+  - !type:VgMoveBodyTemperature
+    minTick: 26
+    target: 293.15
+    rate: 1.35
+  - !type:VgEmote
+    minTick: 26
+    chance: 1
+    lines: [vg-emote-shiver]
+
+- type: reagent
+  id: condensedcapsaicin
+  name: reagent-name-vg-condensedcapsaicin
+  group: Toxins
+  desc: reagent-desc-vg-condensedcapsaicin
+  physicalDesc: reagent-physical-desc-oily
+  flavor: spicy
+  color: "#B31008"
+  reactiveEffects:
+    Acidic:
+      methods: [ Touch ]
+      effects:
+      - !type:VgPepperSpray
+
+- type: vgReagent
+  id: condensedcapsaicin
+  effects:
+  - !type:VgGroup
+    chance: 5
+    effects:
+    - !type:VgMessage
+      message: vg-capsaicin-fire
+    - !type:VgEmote
+      lines: [vg-emote-dry-heaves, vg-emote-coughs, vg-emote-splutters]
+  - !type:VgRemoveReagents
+    minTick: 1
+    maxTick: 15
+    reagents: [ FrostOil ]
+    amount: 10
+  - !type:VgMoveBodyTemperature
+    minTick: 1
+    maxTick: 15
+    target: 10000
+    rate: 1.35
+  - !type:VgMoveBodyTemperature
+    minTick: 16
+    maxTick: 30
+    target: 10000
+    rate: 1.65
+  - !type:VgVomit
+    minTick: 16
+    maxTick: 30
+    chance: 6
+  - !type:VgVomit
+    minTick: 31
+    maxTick: 45
+    chance: 9
+
+- type: reaction
+  id: VgCondensedCapsaicin
+  reactants:
+    CapsaicinOil:
+      amount: 1
+    Ethanol:
+      amount: 5
+  products:
+    condensedcapsaicin: 5
+
+# vg13 holy water: its only work in the body is against cult infections, which aren't ported.
+- type: vgReagent
+  id: Holywater
+  metabolism: 2
