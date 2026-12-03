@@ -212,7 +212,7 @@ def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False)
             "    - type: GasTileOverlay", "    - type: SpreaderGrid", "    - type: GridPathfinding", "    - type: NavMap",
             *(["    - type: BecomesStation", f"      id: {station}"] if station else []),
             f"  - uid: {map_uid}", "    components:", "    - type: MetaData", "    - type: Transform", "    - type: Map",
-            "      mapPaused: True", "    - type: PhysicsMap", "    - type: GridTree", "    - type: MovedGrids",
+            "      mapPaused: True", "    - type: GridTree",
             "    - type: Broadphase", "    - type: OccluderTree", "    - type: LoadedMap"]
 
     uid = 3

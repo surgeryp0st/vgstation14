@@ -86,7 +86,7 @@ class Builder:
 def main():
     pills = write_pills(reagent_ids())
     b = Builder()
-    W, N_ROOMS = 14, 4
+    W, N_ROOMS = 14, 5
 
     # Main corridor: walls at y=0 and y=4, floor y=1..3.
     length = W * N_ROOMS
@@ -209,6 +209,32 @@ def main():
     b.shelf(["FoodBurgerBacon", "FoodPizzaPineapple", "FoodApple", "DrinkBeerglass", "DrinkColaCan"], x0 + DOOR, y1, (1, 0))
     b.put("VendingMachineCigs", x0 + 1, y0 + 1)
     b.put("VendingMachineVendomat", x0 + 3, y0 + 1)
+
+    # --- room N4: surgery. Every vg13 tool, three patients on an operating table, a roller bed (75%) and a table (66%).
+    x0, y0, x1, y1 = inner("N", 4)
+    b.shelf(["VgScalpel", "VgHemostat", "VgRetractor", "VgCautery", "VgSurgicalDrill", "VgCircularSaw", "VgBoneGel", "VgFixOVein",
+             "VgBoneSetter", "VgSurgicalLine", "VgSynthGraft"], x0, y1, (1, 0))
+    b.shelf(["VgIncisionManager", "VgPicoGrasper", "VgPlasmaSaw", "VgDiamondDrill", "VgBoneMender", "VgClot", "ClothingHandsGlovesLatex",
+             "ClothingMaskSterile", "ClothingHeadHatSurgcapGreen", "NitrousOxideTankFilled", "ClothingMaskBreathMedical"], x0, y1 - 2, (1, 0),
+            table="Rack")
+    # Stand-ins vg13 accepts (screwdriver, wrench, wirecutters, cable, a hot tool, a shard), and planks for a peg limb.
+    b.shelf(["Screwdriver", "Wrench", "Wirecutter", "CableApcStack", "Welder", "Shiv", "MaterialWoodPlank", "VgBruisePack",
+             "VgAdvancedTraumaKit"], x0 + 3, y1 - 4, (1, 0))
+    for x, bed in ((x0 + 1, "OperatingTable"), (x0 + 4, "OperatingTable"), (x0 + 7, "RollerBed"), (x0 + 9, "OperatingTable"),
+                   (x1, "Table")):
+        b.put(bed, x, y0 + 1)
+        b.put("MobHuman", x, y0 + 1)
+
+    # --- room S4: organ bank and implants, for transplants, cavity and implant surgery; sleeping pills to put patients under.
+    x0, y0, x1, y1 = inner("S", 4)
+    b.shelf(["VgOrganHeart", "VgOrganLungs", "VgOrganLiver", "VgOrganKidneys", "VgOrganBrain", "VgOrganAppendix", "VgOrganEyes"],
+            x0 + 3, y1, (1, 0))
+    b.shelf(["Implanter", "VgImplanterExplosive", "VgImplanterPax", "VgImplanterHoly", "VgImplanterCompressed", "VgTestPillStoxin",
+             "VgTestPillChloralhydrate", "VgTestPillStoxin"], x0 + 3, y1 - 2, (1, 0))
+    b.put("LockerFreezer", x0, y1)
+    for i in range(3):
+        b.put("OperatingTable", x0 + 3 + i * 3, y0 + 1)
+        b.put("MobHuman", x0 + 3 + i * 3, y0 + 1)
 
     dest = os.path.join(ROOT, "Resources", "Maps", "_VG", "vg_test.yml")
     # No gravity generator: the test grid has gravity of its own, so it doesn't depend on power.

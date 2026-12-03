@@ -32,6 +32,21 @@ public abstract partial class SharedGunSystem
     private static readonly SoundSpecifier VgGunHitSound = new SoundPathSpecifier("/Audio/_VG/weapons/smash.ogg");
 
     /// <summary>
+    ///     vg13 ClickOn() calls face_atom() on what was clicked, so a shooter turns to the shot and stays turned. The
+    ///     client doesn't predict it (shooting is server-only), so the server turns them; not while they hold a move
+    ///     key, as SS14's interaction facing.
+    /// </summary>
+    private void VgFaceShot(EntityUid user, EntityCoordinates coordinates)
+    {
+        if (TryComp<Content.Shared.Movement.Components.InputMoverComponent>(user, out var mover) &&
+            (mover.HeldMoveButtons & Content.Shared.Movement.Systems.MoveButtons.AnyDirection) != 0)
+            return;
+
+        EntityManager.System<Content.Shared.Interaction.RotateToFaceSystem>()
+            .TryFaceCoordinates(user, TransformSystem.ToMapCoordinates(coordinates).Position);
+    }
+
+    /// <summary>
     ///     vg13 Fire(): a shot goes from the shooter's tile to the tile of what was clicked (projectile OnFired()
     ///     target = get_turf(original), then a Bresenham line between the two turfs); where on the tile the click
     ///     landed doesn't change its path. So a vg13 shooter's aim is the centre of the clicked thing's tile, or of the
