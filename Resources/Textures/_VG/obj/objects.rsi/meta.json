@@ -8,6 +8,12 @@
   },
   "states": [
     {
+      "name": "launcherbtt"
+    },
+    {
+      "name": "launcheract"
+    },
+    {
       "name": "weldtank"
     },
     {
