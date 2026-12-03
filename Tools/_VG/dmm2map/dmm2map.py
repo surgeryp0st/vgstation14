@@ -254,6 +254,32 @@ def device_state(rule, atom):
     return None
 
 
+# vg13 access numbers (code/modules/jobs/access.dm) as SS14 access levels, for the ones Box's mapped things use.
+VG_ACCESS = {
+    "5": "Medical",
+    "20": "Captain",
+    "25": "Bar",
+    "28": "Kitchen",
+    "35": "Hydroponics",
+    "37": "Service",  # access_library: SS14 has no library access; the librarian has Service.
+}
+
+
+def access_reader(atom):
+    """vg13 req_access_txt (all of them) or req_one_access_txt (any of them) as an AccessReader, or None if open."""
+    def levels(name):
+        raw = atom.vars.get(name, "").strip().strip('"')
+        return [VG_ACCESS[a] for a in raw.split(";") if a.strip() in VG_ACCESS] if raw and raw != "0" else []
+    every, one = levels("req_access_txt"), levels("req_one_access_txt")
+    if every:
+        groups = [every]
+    elif one:
+        groups = [[a] for a in one]
+    else:
+        return None
+    return ["    - type: AccessReader", "      access: " + json.dumps(groups)]
+
+
 def var_flag_value(atom, name):
     """A vg13 boolean var as mapped: True, False, or None when the map leaves it at the type's default."""
     v = atom.vars.get(name)
@@ -594,6 +620,9 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                     # Mapped open (density = 0): the open variant.
                     proto = rule["open"]
                 extra = (device_state(rule, a) or []) + pixel_offset(a, rule)
+                if rule.get("access"):
+                    # `access: true` copies vg13's req_access_txt / req_one_access_txt.
+                    extra += access_reader(a) or []
                 if "area_tag" in rule:
                     # `area_tag: Component` tags it with its vg13 area, for things vg13 links by area (morgue signs).
                     extra += ["    - type: " + rule["area_tag"], f"      idTag: {json.dumps(tile_area)}"]
