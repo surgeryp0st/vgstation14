@@ -1,0 +1,77 @@
+# vg13 /obj/machinery/requests_console (requests_console.dm): see VgRequestsConsoleSystem. Mapped with its department,
+# departmentType and announcementConsole; named for the department. Not ported: the landline telephone, the configure
+# panel, hacking and deconstruction.
+- type: entity
+  parent: BaseStructure
+  id: VgRequestsConsole
+  name: requests console
+  description: A console intended to send requests to various departments on the station.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/terminals.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    layers:
+    - state: req_comp0
+      map: ["enum.VgRequestsConsoleVisuals.State"]
+  - type: Icon
+    sprite: _VG/obj/terminals.rsi
+    state: req_comp0
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgRequestsConsoleVisuals.State:
+        enum.VgRequestsConsoleVisuals.State:
+          req_comp0: { state: req_comp0 }
+          req_comp2: { state: req_comp2 }
+          req_comp3: { state: req_comp3 }
+          req_comp_off: { state: req_comp_off }
+  - type: Fixtures # vg13: density 0
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.3"
+        hard: false
+        mask:
+        - MachineMask
+  - type: ApcPowerReceiver
+    powerLoad: 10
+  - type: ExtensionCableReceiver
+  - type: VgRequestsConsole
+  - type: ActivatableUI
+    key: enum.VgRequestsConsoleUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.VgRequestsConsoleUiKey.Key:
+        type: VgRequestsConsoleBoundUserInterface
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 /obj/machinery/requests_console/mechanic.
+- type: entity
+  parent: VgRequestsConsole
+  id: VgRequestsConsoleMechanics
+  suffix: Mechanics
+  components:
+  - type: VgRequestsConsole
+    department: Mechanics
+    departmentType: 4

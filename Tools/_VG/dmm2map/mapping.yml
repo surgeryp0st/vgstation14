@@ -180,6 +180,7 @@ atoms:
   /obj/machinery/door/airlock/highsecurity: {proto: VgAirlockHighSecurity}
   /obj/machinery/door/firedoor/border_only: {proto: VgFirelockEdge, rot: dir}
   /obj/machinery/door/window: {proto: VgWindoor, rot: dir, states: {right: VgWindoorRight, leftsecure: VgWindoorSecure, rightsecure: VgWindoorSecureRight}}
+  /obj/machinery/door/morgue: {proto: VgMorgueDoor, rot: dir, access: true, name: true}
   /obj/machinery/door/table: {proto: VgTableDoor, rot: dir, access: true}
   /obj/machinery/door/table/wood: {proto: VgTableDoorWood, rot: dir, access: true}
   /obj/machinery/door/table/reinforced: {proto: VgTableDoorReinforced, rot: dir, access: true}
@@ -376,6 +377,11 @@ atoms:
   /obj/machinery/portable_atmospherics/canister/carbon_dioxide: {proto: CarbonDioxideCanister}
   /obj/machinery/portable_atmospherics/canister/air: {proto: AirCanister}
   /obj/machinery/portable_atmospherics/scrubber: {proto: PortableScrubber}
+  /obj/machinery/portable_atmospherics/pump: {proto: VgPortablePump}
+  /obj/machinery/photocopier: {proto: VgPhotocopier}
+  /obj/machinery/requests_console: {proto: VgRequestsConsole, fields: {VgRequestsConsole: {department: department, departmentType: departmentType, announcementConsole: "?announcementConsole"}}}
+  /obj/machinery/requests_console/mechanic: {proto: VgRequestsConsoleMechanics}
+  /obj/item/device/toner: {proto: VgTonerCartridge}
   /obj/machinery/portable_atmospherics/hydroponics: {proto: HydroponicsTrayEmpty}
   /obj/machinery/space_heater: {proto: SpaceHeater}
   /obj/machinery/recharger: {proto: WeaponCapacitorRecharger}
@@ -388,6 +394,31 @@ atoms:
   /obj/machinery/vending/cola: {proto: VendingMachineCola}
   /obj/machinery/vending/cigarette: {proto: VendingMachineCigs}
   /obj/machinery/vending/wallmed1: {proto: VendingMachineWallMedical}
+  /obj/machinery/vending/wallmed2: {proto: VendingMachineWallMedical}
+  /obj/machinery/vending/boozeomat: {proto: VendingMachineBooze}
+  /obj/machinery/vending/assist: {proto: VendingMachineVendomat}
+  /obj/machinery/vending/tool: {proto: VendingMachineYouTool}
+  /obj/machinery/vending/mining: {proto: VendingMachineSalvage}
+  /obj/machinery/vending/hydronutrients: {proto: VendingMachineNutri}
+  /obj/machinery/vending/hydroseeds: {proto: VendingMachineSeeds}
+  /obj/machinery/vending/security: {proto: VendingMachineSec}
+  /obj/machinery/vending/medical: {proto: VendingMachineMedical}
+  /obj/machinery/vending/engivend: {proto: VendingMachineEngivend}
+  /obj/machinery/vending/autodrobe: {proto: VendingMachineTheater}
+  /obj/machinery/vending/suitdispenser: {proto: VendingMachineClothing}
+  /obj/machinery/vending/dinnerware: {proto: VendingMachineDinnerware}
+  /obj/machinery/vending/games: {proto: VendingMachineGames}
+  /obj/machinery/vending/chapel: {proto: VendingMachineChapel}
+  /obj/machinery/seed_extractor: {proto: SeedExtractor}
+  /obj/machinery/biogenerator: {proto: Biogenerator}
+  /obj/machinery/cooking/deepfryer: {proto: VgDeepFryer}
+  /obj/machinery/computer/supplycomp: {proto: ComputerCargoOrders, rot: dir}
+  /obj/machinery/r_n_d/fabricator/mechanic_fab/autolathe: {proto: Autolathe}
+  /obj/machinery/media/jukebox/bar: {proto: Jukebox}
+  /obj/structure/painting: {proto: VgPainting, paint: true}
+  /obj/structure/painting/narsie: {proto: VgPaintingNarsie}
+  /obj/structure/painting/random: {proto: VgPaintingRandom}
+  /obj/structure/stacklifter: {proto: VgStackLifter}
   /obj/machinery/suit_storage_unit/standard_unit: {proto: SuitStorageEVA}
   /obj/machinery/suit_storage_unit/engie: {proto: SuitStorageEngi}
   /obj/machinery/computer/secure_data: {proto: ComputerCriminalRecords, rot: dir}

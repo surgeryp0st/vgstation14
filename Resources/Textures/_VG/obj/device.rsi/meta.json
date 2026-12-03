@@ -8,6 +8,12 @@
   },
   "states": [
     {
+      "name": "health"
+    },
+    {
+      "name": "tonercartridge"
+    },
+    {
       "name": "implant",
       "delays": [
         [
@@ -27,9 +33,6 @@
     },
     {
       "name": "implant_melted"
-    },
-    {
-      "name": "health"
     }
   ]
 }

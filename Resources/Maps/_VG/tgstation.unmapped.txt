@@ -1,14 +1,11 @@
-43	/obj/machinery/requests_console
 28	/obj/effect/landmark carpspawn
 24	/obj/item/stack/package_wrap
 20	/obj/effect/landmark blobstart
 17	/obj/effect/landmark xeno_spawn
 13	/obj/machinery/media/receiver/boombox/wallmount/muzak
 12	/obj/item/ammo_storage/magazine/m380auto
-11	/obj/machinery/portable_atmospherics/pump
 11	/obj/item/weapon/camera_assembly
 10	/obj/item/weapon/storage/box/labels
-10	/obj/machinery/photocopier
 10	/obj/item/device/eftpos
 10	/obj/machinery/computer/general_air_control/large_tank_control
 9	/obj/machinery/atm
@@ -37,7 +34,6 @@
 4	/obj/effect/landmark/start Mobile MMI
 4	/obj/item/taperoll/atmos
 4	/obj/machinery/atmospherics/pipe/layer_adapter/scrubbers/hidden
-4	/obj/structure/painting/random
 4	/obj/item/weapon/stock_parts/micro_laser/high
 4	/obj/machinery/shieldgen
 4	/obj/item/tape/engineering
@@ -49,18 +45,15 @@
 4	/obj/item/clothing/under/greaser
 3	/obj/item/weapon/storage/bag/plasticbag
 3	/obj/machinery/computer/pda_terminal
-3	/obj/machinery/cooking/deepfryer
 3	/obj/item/toy/balloon/glove
 3	/obj/item/weapon/storage/belt/slim
 3	/obj/machinery/computer/shuttle_control/mining
-3	/obj/structure/stacklifter
 3	/obj/item/weapon/book/manual/engineering_guide
 3	/obj/item/weapon/hair_dye
 3	/obj/machinery/computer/area_atmos
 3	/obj/item/weapon/storage/secure/safe
 3	/obj/item/weapon/reagent_containers/syringe/giant/chloral
 3	/obj/item/weapon/stamp
-3	/obj/machinery/computer/supplycomp
 3	/obj/machinery/embedded_controller/radio/access_controller
 3	/obj/item/weapon/cartridge/quartermaster
 3	/obj/effect/landmark/grinchstart 
@@ -68,11 +61,9 @@
 3	/obj/item/weapon/stock_parts/subspace/crystal
 3	/obj/item/weapon/stock_parts/micro_laser
 3	/obj/item/weapon/stock_parts/capacitor
-3	/obj/machinery/seed_extractor
 3	/obj/item/weapon/stock_parts/subspace/analyzer
 3	/obj/item/weapon/stock_parts/subspace/treatment
 3	/obj/item/weapon/stock_parts/subspace/amplifier
-3	/obj/machinery/biogenerator
 3	/obj/item/weapon/cartridge/engineering
 3	/obj/machinery/computer/message_monitor
 3	/obj/machinery/media/receiver/boombox/wallmount
@@ -96,23 +87,16 @@
 3	/obj/machinery/dna_scannernew
 3	/obj/machinery/light_construct/small
 3	/obj/item/weapon/reagent_containers/food/snacks/grown/harebell
-3	/obj/machinery/door/morgue
 3	/obj/item/weapon/cartridge/signal/toxins
 3	/obj/item/weapon/stock_parts/console_screen
 2	/obj/docking_port/destination/ert/station
 2	/obj/structure/reagent_dispensers/peppertank
-2	/obj/machinery/vending/boozeomat
-2	/obj/machinery/vending/assist
 2	/obj/item/device/silicate_sprayer
 2	/obj/item/clothing/under/suit_jacket/female
-2	/obj/machinery/media/jukebox/bar
-2	/obj/machinery/vending/tool
 2	/obj/item/inflatable/shelter
 2	/obj/machinery/bot/mulebot
 2	/obj/item/weapon/barricade_kit
-2	/obj/machinery/r_n_d/fabricator/mechanic_fab/autolathe
 2	/obj/machinery/atmospherics/unary/cap/heat
-2	/obj/machinery/vending/mining
 2	/obj/item/weapon/reagent_containers/glass/metal_bucket/paint
 2	/obj/item/device/rcd/tile_painter
 2	/obj/item/weapon/chisel
@@ -136,8 +120,6 @@
 2	/obj/machinery/atmospherics/binary/circulator
 2	/obj/item/device/aicard
 2	/obj/item/weapon/aiModule/reset
-2	/obj/machinery/vending/hydronutrients
-2	/obj/machinery/vending/hydroseeds
 2	/obj/item/toy/gasha/comdom
 2	/obj/machinery/detector
 2	/obj/machinery/computer/aifixer
@@ -158,15 +140,12 @@
 2	/obj/item/ammo_storage/magazine/m380auto/practice
 2	/obj/item/device/modkit/gold_rig
 2	/obj/machinery/computer/general_air_control/atmos_automation
-2	/obj/machinery/vending/security
 2	/obj/item/weapon/cartridge/atmos
-2	/obj/structure/painting
 2	/obj/item/weapon/lipstick
 2	/obj/item/weapon/storage/pill_bottle/inaprovaline
 2	/obj/machinery/sweet
 2	/obj/machinery/chem_dispenser/mapping
 2	/obj/item/weapon/storage/bag/chem
-2	/obj/machinery/vending/medical
 2	/obj/machinery/cooking/still
 2	/obj/machinery/suit_storage_unit/medical
 2	/obj/item/weapon/book/manual/virology_guide
@@ -210,14 +189,12 @@
 1	/obj/item/toy/gasha/greyshirt
 1	/obj/item/clothing/glasses/kaminaglasses
 1	/obj/item/clothing/monkeyclothes/cultrobes
-1	/obj/structure/painting/narsie
 1	/obj/machinery/mineral/processing_unit/recycle
 1	/obj/machinery/computer/smelting/recycling
 1	/obj/machinery/computer/rdconsole/mommi
 1	/obj/item/toy/gasha/shard
 1	/obj/machinery/sorting_machine/recycling
 1	/obj/machinery/vending/hatdispenser
-1	/obj/machinery/vending/suitdispenser
 1	/obj/machinery/vending/shoedispenser
 1	/obj/item/weapon/table_parts/wood
 1	/obj/docking_port/destination/supply/station
@@ -344,7 +321,6 @@
 1	/obj/machinery/suit_storage_unit/elite
 1	/obj/item/toy/plushie/parrot
 1	/obj/item/toy/gasha/miner
-1	/obj/machinery/r_n_d/fabricator/mechanic_fab/autolathe/ammolathe
 1	/obj/machinery/computer/prisoner
 1	/obj/machinery/computer/bhangmeter
 1	/obj/machinery/computer/borgupload
@@ -370,7 +346,6 @@
 1	/obj/item/weapon/aiModule/freeform
 1	/obj/item/weapon/aiModule/standard/protectStation
 1	/obj/item/weapon/paper_pack/nano
-1	/obj/machinery/requests_console/mechanic
 1	/obj/machinery/magnetic_controller
 1	/obj/machinery/r_n_d/reverse_engine
 1	/obj/machinery/magnetic_module
@@ -378,7 +353,6 @@
 1	/obj/item/toy/gasha/AI
 1	/obj/machinery/r_n_d/blueprinter
 1	/obj/machinery/r_n_d/fabricator/mechanic_fab/flatpacker
-1	/obj/machinery/vending/engivend
 1	/obj/item/ammo_storage/box/b380auto/practice
 1	/obj/machinery/suit_storage_unit/captain
 1	/obj/structure/displaycase/captains_laser
@@ -414,8 +388,6 @@
 1	/obj/item/weapon/cartridge/detective
 1	/obj/machinery/bunsen_burner
 1	/obj/machinery/floodlight
-1	/obj/machinery/vending/autodrobe
-1	/obj/machinery/vending/wallmed2
 1	/obj/item/weapon/cartridge/clown
 1	/obj/item/clothing/accessory/waterflower
 1	/obj/item/device/soundsynth
@@ -441,7 +413,6 @@
 1	/obj/item/weapon/reagent_containers/glass/bottle/inaprovaline
 1	/obj/item/device/rcd/matter/rsf
 1	/obj/item/device/breathalyzer
-1	/obj/machinery/vending/dinnerware
 1	/obj/machinery/cooking/grill
 1	/obj/item/weapon/reagent_containers/pan
 1	/obj/item/toy/gasha/doctor
@@ -488,7 +459,6 @@
 1	/obj/machinery/r_n_d/server/robotics
 1	/obj/machinery/r_n_d/server/core
 1	/obj/structure/windoor_assembly/secure
-1	/obj/machinery/vending/games
 1	/obj/machinery/telepad
 1	/obj/machinery/researcharchive
 1	/obj/item/weapon/storage/lockbox/diskettebox/large/full
@@ -507,7 +477,6 @@
 1	/obj/item/device/silicate_sprayer/empty
 1	/obj/item/weapon/book/manual/robotics_cyborgs
 1	/obj/item/toy/gasha/mime
-1	/obj/machinery/vending/chapel
 1	/obj/item/weapon/stamp/chaplain
 1	/obj/structure/cult_legacy/tome
 1	/obj/item/clothing/under/suit_jacket/red

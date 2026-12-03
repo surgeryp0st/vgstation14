@@ -1,0 +1,101 @@
+# vg13 /obj/structure/painting (paintings.dm): see VgPaintingSystem. Hung on the wall it stands next to (WallMount,
+# drawn at the map's pixel offset); the picture sets its name and description.
+- type: entity
+  parent: BaseStructure
+  id: VgPainting
+  name: painting
+  description: So perfectly blank you dare not paint on it.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/paintings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    layers:
+    - state: blank_old
+      map: ["enum.VgPaintingVisuals.Paint"]
+  - type: Icon
+    sprite: _VG/obj/paintings.rsi
+    state: blank_old
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgPaintingVisuals.Paint:
+        enum.VgPaintingVisuals.Paint:
+          blank_old: { state: blank_old }
+          monkey: { state: monkey }
+          narsie: { state: narsie }
+          duck: { state: duck }
+          mario: { state: mario }
+          gradius: { state: gradius }
+          justice: { state: justice }
+          kudzu: { state: kudzu }
+          dwarf: { state: dwarf }
+          xenolisa: { state: xenolisa }
+          bottles: { state: bottles }
+          aymao: { state: aymao }
+          flowey: { state: flowey }
+          sunset: { state: sunset }
+          Flowereater: { state: Flowereater }
+          Sadclown: { state: Sadclown }
+          hospital: { state: hospital }
+          prophecy: { state: prophecy }
+          anatomy: { state: anatomy }
+          Mime: { state: Mime }
+          wizard: { state: wizard }
+          bland: { state: bland }
+          Blu: { state: Blu }
+          Kate: { state: Kate }
+          daddy: { state: daddy }
+          carp: { state: carp }
+          jmwt0: { state: jmwt0 }
+          jmwt1: { state: jmwt1 }
+          jmwt2: { state: jmwt2 }
+          jmwt3: { state: jmwt3 }
+          jmwt4: { state: jmwt4 }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+        mask:
+        - MachineMask
+  - type: VgPainting
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 /obj/structure/painting/random: one of vg13's available_paintings.
+- type: entity
+  parent: VgPainting
+  id: VgPaintingRandom
+  suffix: Random
+  components:
+  - type: VgPainting
+    random: true
+
+# vg13 /obj/structure/painting/narsie.
+- type: entity
+  parent: VgPainting
+  id: VgPaintingNarsie
+  suffix: Nar-Sie
+  components:
+  - type: VgPainting
+    paint: narsie
