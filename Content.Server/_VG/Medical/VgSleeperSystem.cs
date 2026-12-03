@@ -54,7 +54,7 @@ public sealed class VgSleeperSystem : SharedVgSleeperSystem
     [Dependency] private VgPopupSystem _vgPopup = default!;
     [Dependency] private VgStatusSystem _status = default!;
 
-    private const float MaxHealth = 100;
+    public const float MaxHealth = 100;
 
     /// <summary>
     ///     vg13 RefreshParts()'s chemical tiers: T1 for every sleeper, then at T 6, 9 and 12 (ids are ours, names
@@ -415,7 +415,7 @@ public sealed class VgSleeperSystem : SharedVgSleeperSystem
     /// <summary>
     ///     vg13 health: 100 minus every damage and halloss.
     /// </summary>
-    private float Health(EntityUid uid)
+    public float Health(EntityUid uid)
     {
         var damage = _damageable.GetAllDamage(uid).DamageDict;
         var halloss = CompOrNull<VgStatusComponent>(uid)?.Halloss ?? 0;
@@ -427,7 +427,7 @@ public sealed class VgSleeperSystem : SharedVgSleeperSystem
     /// <summary>
     ///     vg13 stat: 0 conscious, 1 unconscious, 2 dead.
     /// </summary>
-    private int Stat(EntityUid uid)
+    public int Stat(EntityUid uid)
     {
         if (_mobState.IsDead(uid))
             return 2;

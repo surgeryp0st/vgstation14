@@ -520,18 +520,10 @@
         Cable: 2
 
 - type: entity
+  # VG: replaced by vg13's cryo cell board (VgCryoCellMachineCircuitboard); this id stays for the lathe and fills.
   id: CryoPodMachineCircuitboard
-  parent: BaseMachineCircuitboard
-  name: cryo pod machine board
-  description: A machine printed circuit board for a cryo pod.
-  components:
-    - type: Sprite
-      state: medical
-    - type: MachineBoard
-      prototype: CryoPod
-      stackRequirements:
-        Glass: 5
-        Cable: 1
+  parent: VgCryoCellMachineCircuitboard
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   id: ChemMasterMachineCircuitboard
