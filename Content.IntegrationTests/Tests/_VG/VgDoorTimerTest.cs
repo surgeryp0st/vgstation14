@@ -5,6 +5,9 @@ using Content.Shared.Doors;
 using Content.Shared.Doors.Components;
 using Content.Shared.Lock;
 using Content.Shared.Power.EntitySystems;
+using System.Collections.Generic;
+using System.Linq;
+using System.Numerics;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
@@ -91,6 +94,41 @@ public sealed class VgDoorTimerTest
         await pair.RunSeconds(2);
         await server.WaitAssertion(() =>
             Assert.That(entMan.GetComponent<DoorComponent>(door).State, Is.EqualTo(DoorState.Open)));
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>vg13 update_display(): "SET" over "TIME" in status display characters, 5 pixels apart.</summary>
+    [Test]
+    public async Task ScreenShowsSetTime()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var map = await pair.CreateTestMap();
+
+        EntityUid timer = default;
+        await server.WaitPost(() =>
+        {
+            timer = entMan.SpawnEntity("VgDoorTimer", map.GridCoords);
+            entMan.GetComponent<VgDoorTimerComponent>(timer).IdTag = "Cell 1";
+            var door = entMan.SpawnEntity("VgWindoorSecure", map.GridCoords.Offset(new Vector2(1, 0)));
+            entMan.AddComponent<VgIdTagComponent>(door).IdTag = "Cell 1";
+            entMan.System<SharedPowerReceiverSystem>().SetNeedsPower(timer, false);
+            entMan.System<VgDoorTimerSystem>().FindTargets((timer, entMan.GetComponent<VgDoorTimerComponent>(timer)));
+        });
+        await pair.RunTicksSync(10);
+
+        await pair.Client.WaitAssertion(() =>
+        {
+            var sprite = pair.Client.EntMan.GetComponent<Robust.Client.GameObjects.SpriteComponent>(pair.ToClientUid(timer));
+            var states = new List<string>();
+            for (var i = 1; i < sprite.AllLayers.Count(); i++)
+            {
+                states.Add(sprite[i].RsiState.Name ?? "");
+            }
+            Assert.That(states, Is.EqualTo(new[] { "T", "E", "S", "E", "M", "I", "T" }));
+        });
 
         await pair.CleanReturnAsync();
     }
