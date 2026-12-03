@@ -1,4 +1,3 @@
-74	/obj/machinery/door_control
 70	/obj/machinery/door/window
 63	/obj/machinery/meter
 58	/obj/item/weapon/stool
@@ -758,7 +757,6 @@
 1	/obj/machinery/computer/borgupload
 1	/obj/machinery/particle_accelerator/control_box
 1	/obj/structure/particle_accelerator/particle_emitter/left
-1	/obj/machinery/door_control/mapped/box_armoury
 1	/obj/item/weapon/paper/inventory/armory
 1	/obj/item/weapon/stamp/warden
 1	/obj/machinery/bot/secbot/beepsky

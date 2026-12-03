@@ -72,6 +72,7 @@ namespace Content.Shared.Interaction
         [Dependency] private SharedPlayerRateLimitManager _rateLimit = default!;
         [Dependency] private TagSystem _tagSystem = default!;
         [Dependency] private Content.Shared._VG.Combat.VgCombatSystem _vgCombat = default!; // VG
+        [Dependency] private Content.Shared._VG.WallMount.VgWallObjectSystem _vgWallObject = default!; // VG
         [Dependency] private UseDelaySystem _useDelay = default!;
 
         [Dependency] private EntityQuery<IgnoreUIRangeComponent> _ignoreUiRangeQuery = default!;
@@ -856,6 +857,10 @@ namespace Content.Shared.Interaction
             {
                 originPos = _transform.GetMapCoordinates(origin, origin);
             }
+
+            // VG: vg13 wall objects are used from the turfs Adjacent() to the floor turf they stand on.
+            if (inRange && ShouldCheckAccess(origin) && !_vgWallObject.IsAdjacent(origin, other, otherCoordinates))
+                inRange = false;
 
             // Do a raycast to check if relevant
             if (inRange)

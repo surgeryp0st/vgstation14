@@ -109,10 +109,11 @@ atoms:
   /obj/structure/window/full/reinforced/plasma: {proto: ReinforcedPlasmaWindow}
   /obj/structure/window/full/reinforced/tinted: {proto: ReinforcedWindow}
 
-  /obj/structure/table: {proto: Table}
-  /obj/structure/table/woodentable: {proto: TableWood}
-  /obj/structure/table/reinforced: {proto: TableReinforced}
-  /obj/structure/table/glass: {proto: TableGlass}
+  /obj/structure/table: {proto: VgTable}
+  /obj/structure/table/woodentable: {proto: VgTableWood}
+  /obj/structure/table/reinforced: {proto: VgTableReinforced}
+  /obj/structure/table/glass: {proto: VgTableGlass}
+  /obj/structure/table/woodentable/poker: {proto: VgTablePoker}
   /obj/structure/rack: {proto: Rack}
   /obj/structure/bed: {proto: Bed}
   /obj/structure/bed/chair: {proto: Chair, rot: dir}
@@ -121,17 +122,24 @@ atoms:
   /obj/structure/closet: {proto: ClosetSteelBase}
   /obj/structure/closet/emcloset: {proto: ClosetEmergency}
   /obj/structure/flora/pottedplant: {proto: PottedPlantRandom}
-  /obj/structure/extinguisher_cabinet: {proto: ExtinguisherCabinetFilled, rot: dir}
+  /obj/structure/extinguisher_cabinet: {proto: VgExtinguisherCabinet, rot: dir}
 
   /obj/machinery/door/airlock: {proto: Airlock}
   /obj/machinery/door/airlock/glass: {proto: AirlockGlass}
   /obj/machinery/door/airlock/maintenance: {proto: AirlockMaintLocked}
   /obj/machinery/door/airlock/external: {proto: AirlockExternal}
   /obj/machinery/door/firedoor/border_only: {proto: FirelockGlass, rot: dir}
-  /obj/machinery/door/poddoor: {proto: BlastDoor}
+  # Blast doors and shutters mapped with density = 0 start open.
+  /obj/machinery/door/poddoor: {proto: BlastDoor, open: BlastDoorOpen}
+  /obj/machinery/door/poddoor/shutters: {proto: ShuttersNormal, open: ShuttersNormalOpen}
+  /obj/machinery/door/poddoor/glass: {proto: ShuttersWindow, open: ShuttersWindowOpen}
 
-  /obj/machinery/light: {proto: PoweredlightLED, rot: dir}
-  /obj/machinery/light/small: {proto: SmallLight, rot: dir}
+  # vg13 light fixtures: the dir is the wall they hang on.
+  /obj/machinery/light: {proto: VgLightFixture, rot: dir}
+  /obj/machinery/light/built: {proto: VgLightFixtureEmpty, rot: dir}
+  /obj/machinery/light/he: {proto: VgLightFixtureHighEfficiency, rot: dir}
+  /obj/machinery/light/small: {proto: VgLightFixtureSmall, rot: dir}
+  /obj/machinery/light/small/built: {proto: VgLightFixtureSmallEmpty, rot: dir}
   /obj/machinery/camera: {proto: SurveillanceCameraGeneral, rot: dir}
   /obj/machinery/bodyscanner: {proto: VgBodyScanner, rot: dir}
   /obj/machinery/bodyscanner/upgraded: {proto: VgBodyScannerUpgraded, rot: dir}
@@ -148,9 +156,10 @@ atoms:
   /obj/structure/closet/body_bag/cryobag: {proto: VgStasisBag}
   /obj/item/bodybag/cryobag: {proto: VgStasisBagFolded}
   /obj/machinery/stasis_bed: {proto: CryogenicSleepUnit}
-  /obj/machinery/alarm: {proto: AirAlarm, rot: dir}
-  /obj/machinery/firealarm: {proto: FireAlarm, rot: dir}
-  /obj/machinery/power/apc: {proto: APCBasic, rot: dir}
+  # Wall objects stand on the floor turf and are drawn onto the wall by their pixel offset (VgPixelOffset).
+  /obj/machinery/alarm: {proto: VgAirAlarm, rot: dir}
+  /obj/machinery/firealarm: {proto: VgFireAlarm, rot: dir}
+  /obj/machinery/power/apc: {proto: VgAPC, rot: dir, apc: true}
   /obj/machinery/power/solar/panel: {proto: SolarPanel}
   /obj/structure/cable: {cable: true}
 
@@ -236,6 +245,7 @@ atoms:
   /obj/machinery/disposal: {proto: DisposalUnit}
   /obj/machinery/newscaster: {drop: true}
   /obj/machinery/status_display: {drop: true}
-  /obj/machinery/light_switch: {drop: true}
+  /obj/machinery/light_switch: {proto: VgLightSwitch}
+  /obj/machinery/door_control: {proto: VgDoorControl}
   /obj/machinery/hologram/holopad: {drop: true}
-  /obj/item/device/radio/intercom: {proto: IntercomCommon, rot: dir}
+  /obj/item/device/radio/intercom: {proto: VgIntercom, rot: dir, wall: true}

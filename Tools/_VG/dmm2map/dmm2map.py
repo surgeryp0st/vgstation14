@@ -122,8 +122,9 @@ class Rules:
                 for name, proto in (v.get("names") or {}).items():
                     if proto not in entities:
                         bad.append(f"{k} {name}: unknown entity {proto}")
-                if "proto" in v and v["proto"] not in entities:
-                    bad.append(f"{k}: unknown entity {v['proto']}")
+                for key in ("proto", "open"):
+                    if key in v and v[key] not in entities:
+                        bad.append(f"{k}: unknown entity {v[key]}")
                 if "tile" in v and v["tile"] not in tiles:
                     bad.append(f"{k}: unknown tile {v['tile']}")
         return bad
@@ -204,6 +205,28 @@ def device_state(rule, atom):
         is_open = atom.path.endswith("/open") or var_flag(atom, "openDuringInit") or var_flag(atom, "open")
         return ["    - type: GasValve", f"      open: {str(is_open).lower()}"]
     return None
+
+
+def var_flag_value(atom, name):
+    """A vg13 boolean var as mapped: True, False, or None when the map leaves it at the type's default."""
+    v = atom.vars.get(name)
+    if v is None:
+        return None
+    return v.strip() not in ("0", "null", "FALSE")
+
+
+def pixel_offset(atom, rule):
+    """vg13 pixel_x/pixel_y on anything that isn't an item (or is a wall object under an item path, `wall: true`): wall
+    objects stand on the floor and are drawn onto the wall."""
+    if atom.path.startswith("/obj/item") and not rule.get("wall"):
+        return []
+    try:
+        px, py = int(atom.vars.get("pixel_x", "0")), int(atom.vars.get("pixel_y", "0"))
+    except ValueError:
+        return []
+    if not px and not py:
+        return []
+    return ["    - type: VgPixelOffset", f"      pixels: {px},{py}"]
 
 
 def atmosphere_lines(tiles, size=4):
@@ -472,7 +495,7 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                     placed[proto].append((gx, gy, rot, color) if color else (gx, gy, rot))
                     continue
                 rot = DIR_ROT.get(dir_of(a), 0.0) if rule.get("rot") == "dir" else 0.0
-                if rule["proto"] == "APCBasic":
+                if rule.get("apc"):
                     apc_tiles.add((gx, gy))
                 if rule.get("smes"):
                     smes_tiles.add((gx, gy))
@@ -480,8 +503,12 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                 if rule.get("terminal"):
                     terminals.append((gx, gy, dir_of(a)))
                     continue
-                extra = device_state(rule, a)
-                placed[rule["proto"]].append((gx, gy, rot, extra) if extra else (gx, gy, rot))
+                proto = rule["proto"]
+                if "open" in rule and var_flag_value(a, "density") is False:
+                    # Mapped open (density = 0): the open variant.
+                    proto = rule["open"]
+                extra = (device_state(rule, a) or []) + pixel_offset(a, rule)
+                placed[proto].append((gx, gy, rot, extra) if extra else (gx, gy, rot))
 
     for dx, dy, proto, rot in docks:
         for other in placed:

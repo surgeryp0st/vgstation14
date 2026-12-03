@@ -1,0 +1,192 @@
+# vg13 wall objects. In vg13 they stand on the floor turf next to the wall and are drawn onto it by their pixel_x/
+# pixel_y (VgPixelOffset, set by the map); their dir picks the icon's direction. They're used from wherever that floor
+# turf can be reached, so SS14's wall-mount facing arc is opened to a full circle. SS14 behaviour, vg13 icons.
+
+- type: entity
+  parent: APCBasic
+  id: VgAPC
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: VgWallObject
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/apc.rsi
+    noRot: true
+    offset: 0, 0
+    layers:
+    - state: base
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      visible: false
+    - state: display-charging
+      shader: unshaded
+      map: ["enum.ApcVisualLayers.ChargeState"]
+    - state: channel-on
+      shader: unshaded
+      map: ["enum.ApcVisualLayers.Equipment"]
+      visible: false
+
+- type: entity
+  parent: AirAlarm
+  id: VgAirAlarm
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: VgWallObject
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/air_alarm.rsi
+    noRot: true
+    offset: 0, 0
+    layers:
+    - state: alarmp
+    - state: alarm0
+      map: ["airAlarmState"]
+    - state: blank
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  # vg13 update_icon(): alarm0 normal, alarm2 the yellow (minor) alarm, alarm1 the red one.
+  - type: AtmosAlarmableVisuals
+    layerMap: "airAlarmState"
+    alarmStates:
+      Normal: alarm0
+      Warning: alarm2
+      Danger: alarm1
+    hideOnDepowered: [ "airAlarmState" ]
+
+- type: entity
+  parent: FireAlarm
+  id: VgFireAlarm
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: VgWallObject
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/fire_alarm.rsi
+    noRot: true
+    offset: 0, 0
+    layers:
+    - state: firep
+      map: ["fireAlarmBase"]
+    - state: fire0s
+      map: ["fireAlarmState"]
+    - state: blank
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: AtmosAlarmableVisuals
+    layerMap: "fireAlarmState"
+    alarmStates:
+      Normal: fire0s
+      Warning: fire0s
+      Danger: fire1s
+    hideOnDepowered: [ "fireAlarmState" ]
+
+- type: entity
+  parent: IntercomCommon
+  id: VgIntercom
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: VgWallObject
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/intercom.rsi
+    noRot: true
+    offset: 0, 0
+    layers:
+    - state: intercom-p
+    - state: intercom
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: blank
+      map: ["enum.RadioDeviceVisualLayers.Broadcasting"]
+      visible: false
+    - state: blank
+      map: ["enum.RadioDeviceVisualLayers.Speaker"]
+      visible: false
+    - state: intercom-open
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      visible: false
+
+# vg13 light switch: turns the area's lights on and off. Here it switches the lights on its APC's network.
+- type: entity
+  parent: ApcNetSwitch
+  id: VgLightSwitch
+  name: light switch
+  description: It turns lights on and off. What are you, simple?
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: VgWallObject
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/light_switch.rsi
+    noRot: true
+    offset: 0, 0
+    layers:
+    - map: [ "shaded" ]
+      state: light0
+    - map: [ "unshaded" ]
+      state: light0
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.SwitchVisuals.Visuals:
+        shaded:
+          True: { state: light1 }
+          False: { state: light0 }
+
+# vg13 door_control: a button that opens and closes the blast doors and airlocks it's linked to.
+- type: entity
+  parent: SignalButton
+  id: VgDoorControl
+  name: remote door control
+  description: A remote control-switch for a door.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: VgWallObject
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/door_control.rsi
+    noRot: true
+    offset: 0, 0
+    layers:
+    - state: doorctrl0
+
+- type: entity
+  parent: ExtinguisherCabinetFilled
+  id: VgExtinguisherCabinet
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: VgWallObject
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/extinguisher_cabinet.rsi
+    noRot: true
+    offset: 0, 0
+    layers:
+    - state: extinguisher_empty
+    - state: extinguisher
+      map: ["enum.ItemCabinetVisuals.Layer"]
+      visible: true
+    - state: extinguisher_closed
+      map: ["enum.OpenableVisuals.Layer"]
