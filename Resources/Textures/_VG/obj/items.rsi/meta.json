@@ -1,30 +1,12 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/23f25f386f7a6c75b1a604029848d798e8b7ec06/icons/obj/items.dmi",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/items.dmi",
   "size": {
     "x": 32,
     "y": 32
   },
   "states": [
-    {
-      "name": "ointment"
-    },
-    {
-      "name": "brutepack"
-    },
-    {
-      "name": "bandaid"
-    },
-    {
-      "name": "burnkit"
-    },
-    {
-      "name": "traumakit"
-    },
-    {
-      "name": "splint"
-    },
     {
       "name": "implantcase-0"
     },
@@ -51,6 +33,15 @@
       ]
     },
     {
+      "name": "ointment"
+    },
+    {
+      "name": "brutepack"
+    },
+    {
+      "name": "bandaid"
+    },
+    {
       "name": "cimplanter1"
     },
     {
@@ -67,6 +58,21 @@
           0.2
         ]
       ]
+    },
+    {
+      "name": "burnkit"
+    },
+    {
+      "name": "traumakit"
+    },
+    {
+      "name": "splint"
+    },
+    {
+      "name": "hair_dye"
+    },
+    {
+      "name": "dye_color_overlay"
     },
     {
       "name": "therm_digi_1",

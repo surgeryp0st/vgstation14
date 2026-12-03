@@ -41,7 +41,6 @@
 3	/obj/item/weapon/storage/belt/slim
 3	/obj/machinery/computer/shuttle_control/mining
 3	/obj/item/weapon/book/manual/engineering_guide
-3	/obj/item/weapon/hair_dye
 3	/obj/machinery/computer/area_atmos
 3	/obj/item/weapon/storage/secure/safe
 3	/obj/item/weapon/reagent_containers/syringe/giant/chloral

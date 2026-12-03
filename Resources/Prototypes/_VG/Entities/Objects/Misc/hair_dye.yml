@@ -1,0 +1,26 @@
+# vg13 /obj/item/weapon/hair_dye (cosmetics.dm): see VgHairDyeSystem.
+- type: entity
+  parent: BaseItem
+  id: VgHairDye
+  name: can of hair dye
+  description: A can of sprayable hair dye. There is a dial on the top for color selection.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    layers:
+    - state: hair_dye
+    - state: dye_color_overlay
+      map: [ "dye" ]
+  - type: Icon
+    sprite: _VG/obj/items.rsi
+    state: hair_dye
+  - type: Item
+    size: Small
+  - type: VgHairDye
+  - type: ActivatableUI
+    key: enum.VgHairDyeUiKey.Key
+    inHandsOnly: true
+  - type: UserInterface
+    interfaces:
+      enum.VgHairDyeUiKey.Key:
+        type: VgHairDyeBoundUserInterface
