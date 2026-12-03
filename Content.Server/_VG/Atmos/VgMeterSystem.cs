@@ -79,7 +79,7 @@ public sealed partial class VgMeterSystem : EntitySystem
     }
 
     /// <summary>The air in the pipe the meter sits on (vg13 target.return_air()), found on its tile.</summary>
-    private GasMixture? Air(Entity<VgMeterComponent> ent)
+    public GasMixture? Air(Entity<VgMeterComponent> ent)
     {
         var xform = Transform(ent);
         if (xform.GridUid is not { } grid || !TryComp<MapGridComponent>(grid, out var gridComp))

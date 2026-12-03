@@ -7,7 +7,6 @@
 11	/obj/item/weapon/camera_assembly
 10	/obj/item/weapon/storage/box/labels
 10	/obj/item/device/eftpos
-10	/obj/machinery/computer/general_air_control/large_tank_control
 9	/obj/machinery/atm
 9	/obj/item/device/camera
 9	/obj/machinery/turret
@@ -68,7 +67,6 @@
 3	/obj/machinery/turretid
 3	/obj/item/device/rcd/rpd
 3	/obj/machinery/vending/groans
-3	/obj/machinery/computer/general_air_control
 3	/obj/item/device/megaphone
 3	/obj/machinery/computer/operating
 3	/obj/machinery/computer/slot_machine
@@ -130,7 +128,6 @@
 2	/obj/item/device/device_analyser
 2	/obj/item/ammo_storage/magazine/m380auto/practice
 2	/obj/item/device/modkit/gold_rig
-2	/obj/machinery/computer/general_air_control/atmos_automation
 2	/obj/item/weapon/cartridge/atmos
 2	/obj/item/weapon/lipstick
 2	/obj/item/weapon/storage/pill_bottle/inaprovaline
@@ -203,7 +200,6 @@
 1	/obj/item/clothing/suit/simonjacket
 1	/obj/item/clothing/under/simonpants
 1	/obj/item/clothing/glasses/simonglasses
-1	/obj/machinery/computer/general_air_control/atmos_automation/burnchamber
 1	/obj/machinery/computer/atmoscontrol/gas_chamber
 1	/obj/structure/coatrack
 1	/obj/item/clothing/head/helmet/tactical/sec

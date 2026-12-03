@@ -658,6 +658,24 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                             lines.append(f"      {field}: " + (json.dumps(v.strip('"')) if v.startswith('"') else v))
                         if lines:
                             extra += ["    - type: " + comp] + lines
+                if rule.get("gas_sensor"):
+                    # `gas_sensor: true`: vg13 air sensors report pressure and temperature, plus what the map adds.
+                    metrics = re.findall(r'"([^"]*)"', a.vars.get("metrics_monitored", ""))
+                    extra += ["    - type: VgGasSensor"] + (["      metrics: " + json.dumps(metrics)] if metrics else [])
+                if rule.get("air_control"):
+                    # `air_control: true`: a vg13 air control console's sensors (id_tag = name) and tank devices.
+                    lines = []
+                    sensors = re.findall(r'"([^"]*)"\s*=\s*"([^"]*)"', a.vars.get("sensors", ""))
+                    if sensors:
+                        lines.append("      sensors:")
+                        for tag, name in sensors:
+                            lines += [f"      - tag: {json.dumps(tag)}", f"        name: {json.dumps(name)}"]
+                    for field, var in (("inputTag", "input_tag"), ("outputTag", "output_tag")):
+                        v = a.vars.get(var, "").strip().strip('"')
+                        if v:
+                            lines.append(f"      {field}: {json.dumps(v)}")
+                    if lines:
+                        extra += ["    - type: VgAirControl"] + lines
                 if rule.get("vent_off"):
                     # `vent_off: true`: vg13 vents start off unless the map turns them on (dual-port airlock vents).
                     extra += ["    - type: GasVentPump", f"      enabled: {str(var_flag(a, 'on')).lower()}"]
