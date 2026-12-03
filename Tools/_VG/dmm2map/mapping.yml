@@ -463,6 +463,8 @@ atoms:
   /obj/machinery/computer/fluff/terminal/old: {proto: VgFluffTerminalOld, name: true}
   /obj/machinery/computer/fluff/terminal/compact: {proto: VgFluffTerminalCompact, name: true}
   /obj/structure/easel: {proto: VgEasel}
+  /obj/structure/coatrack: {proto: VgCoatRack}
+  /obj/structure/coatrack/full: {proto: VgCoatRackFull}
   /obj/item/weapon/beartrap: {proto: VgBearTrap}
   /obj/item/weapon/beartrap/armed: {proto: VgBearTrapArmed}
   /obj/item/weapon/lipstick: {proto: VgLipstick}

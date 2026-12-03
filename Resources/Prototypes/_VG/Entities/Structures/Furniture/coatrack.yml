@@ -1,0 +1,116 @@
+# vg13 /obj/structure/coatrack (coatrack.dm): a wooden rack holding one coat and one hat from its lists; a wrench
+# takes it apart into two planks, dropping what hangs on it. Not ported: explosions (SS14's destructible takes
+# their place), burning.
+- type: entity
+  parent: BaseStructureDynamic
+  id: VgCoatRack
+  name: coat rack
+  description: For a detective to hang his coat and hat.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/coatrack.rsi
+    noRot: true
+    layers:
+    - state: coatrack
+    - state: coat-detective
+      map: [ "coatrack-suit" ]
+      visible: false
+  - type: Icon
+    sprite: _VG/obj/coatrack.rsi
+    state: coatrack
+  - type: InteractionOutline
+  - type: Appearance
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.45,0.25,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: ContainerContainer
+    containers:
+      coatrack-suit: !type:ContainerSlot
+      coatrack-hat: !type:ContainerSlot
+  - type: VgWrenchDismantle
+    stack: WoodPlank
+    amount: 2
+  - type: VgCoatRack
+    # vg13 allowed_suits that SS14 has, with "coat-" + their vg13 icon_state.
+    suits:
+      ClothingOuterCoatDetective: detective
+      ClothingOuterCoatDetectiveLoadoutGrey: noir_detective
+      ClothingOuterCoatHoSTrench: jensencoat
+      ClothingOuterCoatLab: labcoat
+      ClothingOuterCoatLabOpened: labcoat_open
+      ClothingOuterCoatLabChem: labcoat_chem
+      ClothingOuterCoatLabChemOpened: labcoat_chem_open
+      ClothingOuterCoatLabViro: labcoat_vir
+      ClothingOuterCoatLabViroOpened: labcoat_vir_open
+      ClothingOuterCoatLabGene: labcoat_gen
+      ClothingOuterCoatLabGeneOpened: labcoat_gen_open
+      ClothingOuterCoatLabCmo: labcoat_cmo
+      ClothingOuterCoatLabCmoOpened: labcoat_cmo_open
+      ClothingOuterCoatRnd: labcoat_tox
+      ClothingOuterCoatRndOpened: labcoat_tox_open
+      ClothingOuterCoatRobo: labcoat
+      ClothingOuterCoatRoboOpened: labcoat_open
+      # vg13 has no coat rack sprite for the RD's labcoat or the captain's armoured jacket.
+      ClothingOuterCoatRD: ""
+      ClothingOuterCoatRDOpened: ""
+      ClothingOuterArmorCaptainCarapace: ""
+      ClothingOuterWinterCoat: coatwinter
+      ClothingOuterWinterCoatToggleable: coatwinter
+      ClothingOuterWinterBar: coatbar
+      ClothingOuterWinterCap: coatcaptain
+      ClothingOuterWinterCargo: coatwinter
+      ClothingOuterWinterClown: coatwinter
+      ClothingOuterWinterMime: coatwinter
+      ClothingOuterWinterCE: coatce
+      ClothingOuterWinterCMO: coatcmo
+      ClothingOuterWinterEngi: coatengineer
+      ClothingOuterWinterAtmos: coatatmos
+      ClothingOuterWinterHoP: coathop
+      ClothingOuterWinterHoS: coathos
+      ClothingOuterWinterHydro: coatwinter
+      ClothingOuterWinterJani: coatwinter
+      ClothingOuterWinterMed: coatmedical
+      ClothingOuterWinterPara: coatpara
+      ClothingOuterWinterMiner: coatminer
+      ClothingOuterWinterSec: coatsecurity
+      ClothingOuterWinterWarden: coatwarden
+    # vg13 allowed_hats: det_hat, caphat, centhat, beret, that, flatcap, warden, HoS.
+    hats:
+    - ClothingHeadHatFedoraBrown
+    - ClothingHeadHatFedoraGrey
+    - ClothingHeadHatCaptain
+    - ClothingHeadHatCentcom
+    - ClothingHeadHatBeret
+    - ClothingHeadHatTophat
+    - ClothingHeadHatGreyFlatcap
+    - ClothingHeadHatBrownFlatcap
+    - ClothingHeadHatWarden
+    - ClothingHeadHatHoshat
+
+# vg13 /obj/structure/coatrack/full: with the detective's coat and hat.
+- type: entity
+  parent: VgCoatRack
+  id: VgCoatRackFull
+  suffix: Full
+  components:
+  - type: VgCoatRack
+    startingSuit: ClothingOuterCoatDetective
+    startingHat: ClothingHeadHatFedoraBrown
