@@ -621,6 +621,9 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                     # Mapped open (density = 0): the open variant.
                     proto = rule["open"]
                 extra = (device_state(rule, a) or []) + pixel_offset(a, rule)
+                if rule.get("paint") and a.vars.get("icon_state"):
+                    # `paint: true`: a painting's picture is its icon_state.
+                    extra += ["    - type: VgPainting", "      paint: " + json.dumps(a.vars["icon_state"].strip().strip('"'))]
                 if rule.get("name") and a.vars.get("name"):
                     # `name: true` keeps the name vg13's map gives it ("Confession Booth").
                     extra += ["    - type: MetaData", "      name: " + json.dumps(a.vars["name"].strip().strip('"'))]

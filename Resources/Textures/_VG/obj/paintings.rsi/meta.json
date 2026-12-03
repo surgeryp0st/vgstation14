@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/paintings.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "item"
+    },
+    {
+      "name": "blank_old"
+    },
+    {
+      "name": "blank"
+    },
+    {
+      "name": "blank_landscape"
+    },
+    {
+      "name": "blank_portrait"
+    },
+    {
+      "name": "blank_large"
+    },
+    {
+      "name": "blank-nano"
+    },
+    {
+      "name": "blank_landscape-nano"
+    },
+    {
+      "name": "blank_portrait-nano"
+    },
+    {
+      "name": "blank_large-nano"
+    },
+    {
+      "name": "monkey"
+    },
+    {
+      "name": "narsie"
+    },
+    {
+      "name": "duck"
+    },
+    {
+      "name": "mario"
+    },
+    {
+      "name": "gradius"
+    },
+    {
+      "name": "justice"
+    },
+    {
+      "name": "kudzu"
+    },
+    {
+      "name": "dwarf"
+    },
+    {
+      "name": "xenolisa"
+    },
+    {
+      "name": "bottles"
+    },
+    {
+      "name": "aymao"
+    },
+    {
+      "name": "flowey"
+    },
+    {
+      "name": "sunset"
+    },
+    {
+      "name": "Flowereater"
+    },
+    {
+      "name": "Sadclown"
+    },
+    {
+      "name": "hospital"
+    },
+    {
+      "name": "prophecy"
+    },
+    {
+      "name": "anatomy"
+    },
+    {
+      "name": "Mime"
+    },
+    {
+      "name": "wizard"
+    },
+    {
+      "name": "bland"
+    },
+    {
+      "name": "Blu"
+    },
+    {
+      "name": "Kate"
+    },
+    {
+      "name": "daddy"
+    },
+    {
+      "name": "carp"
+    },
+    {
+      "name": "jmwt0"
+    },
+    {
+      "name": "jmwt1"
+    },
+    {
+      "name": "jmwt2"
+    },
+    {
+      "name": "jmwt3"
+    },
+    {
+      "name": "jmwt4"
+    },
+    {
+      "name": "deer"
+    },
+    {
+      "name": "deer_flesh",
+      "delays": [
+        [
+          8.5,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    }
+  ]
+}
