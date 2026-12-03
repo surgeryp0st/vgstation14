@@ -56,3 +56,15 @@ vg-centrifuge-needs-containers = {CAPITALIZE(THE($centrifuge))} needs an active 
 vg-centrifuge-groans = {CAPITALIZE(THE($centrifuge))} groans as it spits out containers.
 vg-centrifuge-drain = With no remaining containers, the rest of the concoction swirls down the drain...
 vg-centrifuge-plops = The now-empty active container plops out.
+
+reagent-name-vg-silica = silica
+reagent-desc-vg-silica = Fine particles of silicon dioxide, often found as a component of rock.
+reagent-name-vg-ethylcyanoacrylate = ethyl cyanoacrylate
+reagent-desc-vg-ethylcyanoacrylate = An esther of low viscosity used as an intermediate component of glue production.
+reagent-name-vg-luminol = luminol
+reagent-desc-vg-luminol = A chemical that exhibits chemiluminescence in the presence of blood due to the iron and copper in the hemoglobin.
+reagent-name-vg-nitroglycerin = nitroglycerin
+reagent-desc-vg-nitroglycerin = Nitroglycerin is a heavy, colorless, oily, explosive liquid obtained by nitrating glycerol.
+vg-reagent-nitroglycerin-headache = You feel a throbbing pain in your head
+vg-reagent-explosion-small = The solution violently explodes.
+vg-reagent-explosion-knockdown = The explosion knocks you down.

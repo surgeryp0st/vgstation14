@@ -2,7 +2,7 @@
 # entity prototype id, found through parents. Food, drinks and pills need no entry: grinding pours out their reagents.
 # U_PER_SHEET is 20.
 #
-# Not ported, the reagent or item doesn't exist yet: glass (silica), wood and logs (sawdust; pulp when juiced), paper,
+# Not ported, the reagent or item doesn't exist yet: wood and logs (sawdust; pulp when juiced), paper,
 # newspapers and books (pulp), diamond (diamond dust), phazon, reticulite, lead, wax and candles, nettles (formic acid),
 # death nettles (phenol), charcoal and bone sheets, scrap, cherries (cherry jelly), plastellium, ectoplasm, egg shells,
 # rock slivers, ice crystals, novaflowers, the butt, green grapes, jungle and poison berries, potatoes, plump helmets,
@@ -22,6 +22,12 @@
 - type: vgGrind
   id: SheetUranium
   grind: { Uranium: 20 }
+  perSheet: true
+
+- type: vgGrind
+  id: SheetGlass
+  grind: { silica: 20 }
+  mortar: { silica: 20 }
   perSheet: true
 
 - type: vgGrind

@@ -45,16 +45,13 @@
 
 - type: reaction
   id: SpaceGlue
-  requiredMixerCategories:
-  - Stir # prevents turning slimes to glue, TODO: make it react only X units per second; make bloodstream an open thermal system
-  minTemp: 370
-  reactants:
-    SpaceLube:
+  reactants: # VG: vg13's recipe
+    ethylcyanoacrylate:
       amount: 1
-    Slime:
+    Silicon:
       amount: 1
   products:
-    SpaceGlue: 2
+    SpaceGlue: 1
 
 # VG: disabled (SS14-only, docs/_VG/port-decisions.md)
 #- type: reaction
