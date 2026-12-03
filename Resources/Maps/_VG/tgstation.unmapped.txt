@@ -29,7 +29,6 @@
 6	/obj/item/weapon/storage/bag/gadgets
 6	/obj/machinery/shieldwallgen
 5	/obj/effect/landmark lightsout
-5	/obj/structure/bedsheetbin
 5	/obj/structure/block
 5	/obj/item/weapon/stock_parts/subspace/filter
 5	/obj/item/clothing/glasses/welding

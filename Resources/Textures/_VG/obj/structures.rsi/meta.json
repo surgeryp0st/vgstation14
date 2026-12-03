@@ -63,6 +63,15 @@
     },
     {
       "name": "grille0-b"
+    },
+    {
+      "name": "linenbin-full"
+    },
+    {
+      "name": "linenbin-half"
+    },
+    {
+      "name": "linenbin-empty"
     }
   ]
 }

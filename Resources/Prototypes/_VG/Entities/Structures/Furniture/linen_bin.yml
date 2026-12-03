@@ -1,0 +1,55 @@
+# vg13 /obj/structure/bedsheetbin (bedsheet_bin.dm): see VgLinenBinSystem. Wrenches loose in 2 s.
+- type: entity
+  parent: BaseStructure
+  id: VgLinenBin
+  name: linen bin
+  description: A linen bin. It looks rather cosy.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/structures.rsi
+    noRot: true
+    layers:
+    - state: linenbin-full
+      map: ["enum.VgLinenBinVisuals.State"]
+  - type: Icon
+    sprite: _VG/obj/structures.rsi
+    state: linenbin-full
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgLinenBinVisuals.State:
+        enum.VgLinenBinVisuals.State:
+          linenbin-full: { state: linenbin-full }
+          linenbin-half: { state: linenbin-half }
+          linenbin-empty: { state: linenbin-empty }
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.3"
+        hard: false
+        mask:
+        - MachineMask
+  - type: Anchorable
+    delay: 2
+  - type: ContainerContainer
+    containers:
+      vg_linen_sheets: !type:Container
+      vg_linen_hidden: !type:ContainerSlot
+  - type: VgLinenBin
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
