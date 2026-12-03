@@ -349,3 +349,25 @@ atoms:
   /obj/machinery/conveyor_switch: {proto: TwoWayLever, conveyor: switch}
   # vg13 navigation beacons (bot patrol routes) and request consoles have no SS14 counterpart; meters neither.
   /obj/machinery/navbeacon: {drop: true}
+  # More fixtures and machines on SS14's counterparts.
+  /obj/machinery/air_sensor: {proto: AirSensor}
+  /obj/structure/curtain/open: {proto: CurtainsWhiteOpen}
+  /obj/machinery/suit_storage_unit/security: {proto: SuitStorageSec}
+  /obj/machinery/suit_storage_unit/atmos: {proto: SuitStorageAtmos}
+  /obj/machinery/computer/station_alert: {proto: ComputerAlert, rot: dir}
+  /obj/machinery/computer/atmos_alert: {proto: ComputerAlert, rot: dir}
+  /obj/machinery/computer/med_data: {proto: ComputerMedicalRecords, rot: dir}
+  /obj/machinery/computer/crew: {proto: ComputerCrewMonitoring, rot: dir}
+  /obj/machinery/computer/card: {proto: ComputerId, rot: dir}
+  /obj/machinery/optable: {proto: OperatingTable}
+  /obj/machinery/portable_atmospherics/canister: {proto: StorageCanister}
+  /obj/machinery/portable_atmospherics/canister/sleeping_agent: {proto: NitrousOxideCanister}
+  /obj/machinery/vending/discount: {proto: VendingMachineDiscount}
+  /obj/machinery/r_n_d/fabricator/circuit_imprinter: {proto: CircuitImprinter}
+  /obj/machinery/r_n_d/fabricator/protolathe: {proto: Protolathe}
+  /obj/machinery/faxmachine: {proto: FaxMachineBase}
+  /obj/machinery/chem_master: {proto: ChemMaster}
+  /obj/structure/kitchenspike: {proto: KitchenSpike}
+  /obj/machinery/deployable/barrier: {proto: DeployableBarrier}
+  /obj/structure/window/barricade/full: {proto: Barricade}
+  /obj/machinery/ai_status_display: {drop: true}
