@@ -1,0 +1,236 @@
+using Content.Server.Popups;
+using Content.Server.Power.EntitySystems;
+using Content.Shared._VG.Doors;
+using Content.Shared._VG.Security;
+using Content.Shared.Access.Systems;
+using Content.Shared.Doors.Components;
+using Content.Shared.Doors.Systems;
+using Content.Shared.Interaction;
+using Robust.Server.GameObjects;
+using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
+using Robust.Shared.Timing;
+
+namespace Content.Server._VG.Doors;
+
+/// <summary>vg13 access controllers and their buttons. See <see cref="VgAccessControllerComponent"/>.</summary>
+public sealed partial class VgAccessControllerSystem : EntitySystem
+{
+    [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private PowerReceiverSystem _power = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedDoorSystem _doors = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+
+    private static readonly SoundSpecifier ClickSound = new SoundPathSpecifier("/Audio/_VG/Misc/click.ogg");
+    private static readonly SoundSpecifier DeniedSound = new SoundPathSpecifier("/Audio/Machines/buzz-two.ogg");
+    private static readonly TimeSpan FlickTime = TimeSpan.FromSeconds(1);
+    private static readonly TimeSpan BoltTimeout = TimeSpan.FromSeconds(5);
+
+    /// <summary>Doors closing under a secure_close, bolted once they're shut (or given up on if something holds them).</summary>
+    private readonly Dictionary<EntityUid, TimeSpan> _boltWhenShut = new();
+    private readonly List<EntityUid> _done = new();
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<VgAccessControllerComponent, MapInitEvent>((uid, _, _) => UpdateIcon(uid));
+        SubscribeLocalEvent<VgAccessControllerComponent, Content.Shared.Power.PowerChangedEvent>((uid, _, _) => UpdateIcon(uid));
+        SubscribeLocalEvent<VgAccessControllerComponent, BoundUIOpenedEvent>((uid, comp, _) => UpdateUi((uid, comp)));
+        SubscribeLocalEvent<VgAccessControllerComponent, VgAccessControllerCommandMessage>(OnCommand);
+        SubscribeLocalEvent<VgAccessButtonComponent, MapInitEvent>((uid, _, _) => SetButtonState(uid, "access_button_standby"));
+        SubscribeLocalEvent<VgAccessButtonComponent, ActivateInWorldEvent>(OnButtonActivate);
+    }
+
+    private void UpdateIcon(EntityUid uid)
+    {
+        _appearance.SetData(uid, VgAccessMachineVisuals.State,
+            _power.IsPowered(uid) ? "access_control_standby" : "access_control_off");
+    }
+
+    private void SetButtonState(EntityUid uid, string state)
+    {
+        _appearance.SetData(uid, VgAccessMachineVisuals.State, state);
+    }
+
+    private Entity<DoorComponent>? Door(string tag)
+    {
+        if (tag.Length == 0)
+            return null;
+        var query = EntityQueryEnumerator<VgIdTagComponent, DoorComponent>();
+        while (query.MoveNext(out var uid, out var idTag, out var door))
+        {
+            if (idTag.IdTag == tag)
+                return (uid, door);
+        }
+        return null;
+    }
+
+    private static bool IsOpen(Entity<DoorComponent>? door)
+    {
+        return door is { } d && d.Comp.State != DoorState.Closed;
+    }
+
+    private void UpdateUi(Entity<VgAccessControllerComponent> ent)
+    {
+        _ui.SetUiState(ent.Owner, VgAccessControllerUiKey.Key,
+            new VgAccessControllerState(IsOpen(Door(ent.Comp.ExteriorTag)), IsOpen(Door(ent.Comp.InteriorTag))));
+    }
+
+    /// <summary>vg13 access_controller Topic(): forcing a door shut only while the other one's shut.</summary>
+    private void OnCommand(Entity<VgAccessControllerComponent> ent, ref VgAccessControllerCommandMessage args)
+    {
+        if (!_power.IsPowered(ent.Owner))
+            return;
+        switch (args.Command)
+        {
+            case "cycle_ext_door":
+            case "cycle_int_door":
+                Command(ent, args.Command);
+                break;
+            case "force_ext" when !IsOpen(Door(ent.Comp.InteriorTag)):
+            case "force_int" when !IsOpen(Door(ent.Comp.ExteriorTag)):
+                Command(ent, args.Command);
+                break;
+        }
+    }
+
+    /// <summary>vg13 receive_user_command() for an access controller.</summary>
+    public void Command(Entity<VgAccessControllerComponent> ent, string command)
+    {
+        var exterior = Door(ent.Comp.ExteriorTag);
+        var interior = Door(ent.Comp.InteriorTag);
+        switch (command)
+        {
+            case "cycle_ext_door":
+                Toggle(interior, "close");
+                Toggle(exterior, "open");
+                break;
+            case "cycle_int_door":
+                Toggle(exterior, "close");
+                Toggle(interior, "open");
+                break;
+            case "force_ext":
+                Toggle(exterior, "toggle");
+                break;
+            case "force_int":
+                Toggle(interior, "toggle");
+                break;
+        }
+        UpdateUi(ent);
+    }
+
+    /// <summary>
+    ///     vg13 toggleDoor() with the secure flag, and the airlock's secure_open / secure_close: unbolt, open or close,
+    ///     bolt; an already right door just gets bolted.
+    /// </summary>
+    private void Toggle(Entity<DoorComponent>? maybeDoor, string command)
+    {
+        if (maybeDoor is not { } door)
+            return;
+        var open = door.Comp.State != DoorState.Closed;
+        if (command == "toggle")
+            command = open ? "close" : "open";
+
+        TryComp<DoorBoltComponent>(door, out var bolts);
+        var wantOpen = command == "open";
+        if (open != wantOpen)
+        {
+            if (bolts != null)
+                _doors.SetBoltsDown((door, bolts), false);
+            if (wantOpen)
+                _doors.StartOpening(door, door.Comp); // vg13 open(1)
+            else
+                _doors.StartClosing(door, door.Comp); // vg13 close(1): forced, power or not
+        }
+        if (bolts == null)
+            return;
+        if (wantOpen || !open)
+            _doors.SetBoltsDown((door, bolts), true);
+        else
+            _boltWhenShut[door] = _timing.CurTime + BoltTimeout; // SS14 won't finish closing a bolted door
+    }
+
+    /// <summary>vg13 access_button attack_hand().</summary>
+    private void OnButtonActivate(Entity<VgAccessButtonComponent> ent, ref ActivateInWorldEvent args)
+    {
+        if (args.Handled || !args.Complex)
+            return;
+        args.Handled = true;
+        Press(ent, args.User);
+    }
+
+    public void Press(Entity<VgAccessButtonComponent> ent, EntityUid user)
+    {
+        _audio.PlayPvs(ClickSound, ent, AudioParams.Default.WithVolume(-5f));
+        if (!_access.IsAllowed(user, ent))
+        {
+            _popup.PopupEntity(Loc.GetString("vg-access-button-denied"), ent, user);
+            _audio.PlayPvs(DeniedSound, ent, AudioParams.Default.WithVolume(-8f));
+            return;
+        }
+
+        var query = EntityQueryEnumerator<VgAccessControllerComponent>();
+        while (query.MoveNext(out var uid, out var controller))
+        {
+            if (controller.IdTag != ent.Comp.MasterTag || !_power.IsPowered(uid))
+                continue;
+            switch (ent.Comp.Command)
+            {
+                case "cycle_exterior":
+                    Command((uid, controller), "cycle_ext_door");
+                    break;
+                case "cycle_interior":
+                    Command((uid, controller), "cycle_int_door");
+                    break;
+                case "cycle":
+                    // vg13's backwards-compatible cycle: to the outside if the inside's open.
+                    Command((uid, controller), IsOpen(Door(controller.InteriorTag)) ? "cycle_ext_door" : "cycle_int_door");
+                    break;
+            }
+        }
+
+        SetButtonState(ent, "access_button_cycle");
+        ent.Comp.FlickEnd = _timing.CurTime + FlickTime;
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        var now = _timing.CurTime;
+        foreach (var (uid, until) in _boltWhenShut)
+        {
+            if (!TryComp<DoorComponent>(uid, out var door) || !TryComp<DoorBoltComponent>(uid, out var bolts))
+            {
+                _done.Add(uid);
+                continue;
+            }
+            if (door.State == DoorState.Closed)
+            {
+                _doors.SetBoltsDown((uid, bolts), true);
+                _done.Add(uid);
+            }
+            else if (now > until)
+            {
+                _done.Add(uid);
+            }
+        }
+        foreach (var uid in _done)
+        {
+            _boltWhenShut.Remove(uid);
+        }
+        _done.Clear();
+
+        var query = EntityQueryEnumerator<VgAccessButtonComponent>();
+        while (query.MoveNext(out var uid, out var button))
+        {
+            if (button.FlickEnd is not { } end || now < end)
+                continue;
+            button.FlickEnd = null;
+            SetButtonState(uid, "access_button_standby");
+        }
+    }
+}

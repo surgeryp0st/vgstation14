@@ -1,0 +1,95 @@
+# vg13 /obj/machinery/embedded_controller/radio/access_controller and /obj/machinery/access_button
+# (airlock_controllers.dm, airlock_control.dm): see VgAccessControllerSystem. Linked to their airlocks and each other by
+# vg13's tags. Not ported: the radio frequencies, multitool linking, building them from frames.
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: VgAccessMachineBase
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: Fixtures # vg13: density 0
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+        mask:
+        - MachineMask
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: VgAccessMachineBase
+  id: VgAccessController
+  name: Access Controller
+  components:
+  - type: Sprite
+    sprite: _VG/obj/airlock_machines.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    layers:
+    - state: access_control_standby
+      map: ["enum.VgAccessMachineVisuals.State"]
+  - type: Icon
+    sprite: _VG/obj/airlock_machines.rsi
+    state: access_control_standby
+  - type: GenericVisualizer
+    visuals:
+      enum.VgAccessMachineVisuals.State:
+        enum.VgAccessMachineVisuals.State:
+          access_control_standby: { state: access_control_standby }
+          access_control_process: { state: access_control_process }
+          access_control_off: { state: access_control_off }
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: ExtensionCableReceiver
+  - type: VgAccessController
+  - type: ActivatableUI
+    key: enum.VgAccessControllerUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.VgAccessControllerUiKey.Key:
+        type: VgAccessControllerBoundUserInterface
+
+- type: entity
+  parent: VgAccessMachineBase
+  id: VgAccessButton
+  name: access button
+  components:
+  - type: Sprite
+    sprite: _VG/obj/airlock_machines.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    layers:
+    - state: access_button_standby
+      map: ["enum.VgAccessMachineVisuals.State"]
+  - type: Icon
+    sprite: _VG/obj/airlock_machines.rsi
+    state: access_button_standby
+  - type: GenericVisualizer
+    visuals:
+      enum.VgAccessMachineVisuals.State:
+        enum.VgAccessMachineVisuals.State:
+          access_button_standby: { state: access_button_standby }
+          access_button_cycle: { state: access_button_cycle }
+          access_button_off: { state: access_button_off }
+  - type: VgAccessButton

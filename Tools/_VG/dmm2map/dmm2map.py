@@ -627,6 +627,14 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                 if rule.get("name") and a.vars.get("name"):
                     # `name: true` keeps the name vg13's map gives it ("Confession Booth").
                     extra += ["    - type: MetaData", "      name: " + json.dumps(a.vars["name"].strip().strip('"'))]
+                if a.path.startswith("/obj/machinery/door/airlock") and "id_tag" not in rule:
+                    # vg13 airlocks keep their id_tag (access controllers find them by it) and start bolted when
+                    # mapped locked.
+                    tag = a.vars.get("id_tag", "").strip().strip('"')
+                    if tag:
+                        extra += ["    - type: VgIdTag", f"      idTag: {json.dumps(tag)}"]
+                    if var_flag_value(a, "locked"):
+                        extra += ["    - type: DoorBolt", "      boltsDown: true"]
                 if "fields" in rule:
                     # `fields: {Component: {yamlField: dmVar}}` copies vg13 vars the map sets (a requests console's
                     # department). Text stays text; numbers stay numbers.

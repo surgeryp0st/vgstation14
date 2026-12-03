@@ -15,7 +15,6 @@
 8	/obj/item/device/taperecorder
 8	/obj/item/ammo_storage/magazine/m380auto/rubber
 7	/obj/machinery/airlock_sensor
-7	/obj/machinery/access_button
 6	/obj/item/beacon
 6	/obj/structure/reagent_dispensers/silicate
 6	/obj/item/weapon/book/manual/security_antag_guide
@@ -50,7 +49,6 @@
 3	/obj/item/weapon/storage/secure/safe
 3	/obj/item/weapon/reagent_containers/syringe/giant/chloral
 3	/obj/item/weapon/stamp
-3	/obj/machinery/embedded_controller/radio/access_controller
 3	/obj/item/weapon/cartridge/quartermaster
 3	/obj/effect/landmark/grinchstart 
 3	/obj/item/weapon/stock_parts/subspace/ansible
