@@ -93,9 +93,15 @@ class Rules:
     def __init__(self, path):
         data = yaml.safe_load(open(path, encoding="utf-8"))
         self.tiles = data["tiles"]
-        # Generated rules (vg13 closets and crates) under the hand-written ones.
+        # Generated rules under the hand-written ones: vg13 items (Tools/_VG/items/items.yml; null, no SS14
+        # counterpart, stays unmapped instead of falling back to a parent's entity), then closets and crates.
         self.atoms = {}
-        closets = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "closets", "rules.yml")
+        here = os.path.dirname(os.path.abspath(__file__))
+        items = os.path.join(here, "..", "items", "items.yml")
+        if os.path.exists(items):
+            for path, proto in (yaml.safe_load(open(items, encoding="utf-8")) or {}).items():
+                self.atoms[path] = {"proto": proto} if proto else None
+        closets = os.path.join(here, "..", "closets", "rules.yml")
         if os.path.exists(closets):
             self.atoms.update(yaml.safe_load(open(closets, encoding="utf-8")) or {})
         self.atoms.update(data["atoms"])
@@ -120,6 +126,8 @@ class Rules:
         bad = []
         for table in (self.tiles, self.atoms):
             for k, v in table.items():
+                if v is None:
+                    continue
                 if "disposal" in v and v["disposal"] not in ("segment", "junction", "sort", "trunk"):
                     bad.append(f"{k}: unknown disposal kind {v['disposal']}")
                 if "pipe" in v and v["pipe"] not in ("simple", "manifold", "manifold4w", "unary"):

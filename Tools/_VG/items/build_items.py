@@ -16,7 +16,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def main():
     ents = ss14_entities.load()
-    table = {}
+    # The current table first, so a run with new matches adds to it instead of replacing it.
+    current = os.path.join(HERE, 'items.yml')
+    table = {p: i for p, i in (yaml.safe_load(open(current, encoding='utf-8')) or {}).items() if i}         if os.path.exists(current) else {}
     for line in open(sys.argv[1], encoding='utf-8'):
         m = re.match(r'(\S+): (\w+)\s', line)
         if m and m.group(2) != 'None':
