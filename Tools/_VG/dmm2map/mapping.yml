@@ -389,6 +389,21 @@ atoms:
   /obj/machinery/vending/cola: {proto: VendingMachineCola}
   /obj/machinery/vending/cigarette: {proto: VendingMachineCigs}
   /obj/machinery/vending/wallmed1: {proto: VendingMachineWallMedical}
+  /obj/machinery/vending/wallmed2: {proto: VendingMachineWallMedical}
+  /obj/machinery/vending/boozeomat: {proto: VendingMachineBooze}
+  /obj/machinery/vending/assist: {proto: VendingMachineVendomat}
+  /obj/machinery/vending/tool: {proto: VendingMachineYouTool}
+  /obj/machinery/vending/mining: {proto: VendingMachineSalvage}
+  /obj/machinery/vending/hydronutrients: {proto: VendingMachineNutri}
+  /obj/machinery/vending/hydroseeds: {proto: VendingMachineSeeds}
+  /obj/machinery/vending/security: {proto: VendingMachineSec}
+  /obj/machinery/vending/medical: {proto: VendingMachineMedical}
+  /obj/machinery/vending/engivend: {proto: VendingMachineEngivend}
+  /obj/machinery/vending/autodrobe: {proto: VendingMachineTheater}
+  /obj/machinery/vending/suitdispenser: {proto: VendingMachineClothing}
+  /obj/machinery/vending/dinnerware: {proto: VendingMachineDinnerware}
+  /obj/machinery/vending/games: {proto: VendingMachineGames}
+  /obj/machinery/vending/chapel: {proto: VendingMachineChapel}
   /obj/machinery/suit_storage_unit/standard_unit: {proto: SuitStorageEVA}
   /obj/machinery/suit_storage_unit/engie: {proto: SuitStorageEngi}
   /obj/machinery/computer/secure_data: {proto: ComputerCriminalRecords, rot: dir}
