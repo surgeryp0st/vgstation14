@@ -463,6 +463,8 @@ atoms:
   /obj/machinery/computer/fluff/terminal/old: {proto: VgFluffTerminalOld, name: true}
   /obj/machinery/computer/fluff/terminal/compact: {proto: VgFluffTerminalCompact, name: true}
   /obj/structure/easel: {proto: VgEasel}
+  /obj/item/weapon/beartrap: {proto: VgBearTrap}
+  /obj/item/weapon/beartrap/armed: {proto: VgBearTrapArmed}
   /obj/machinery/computer/general_air_control: {proto: VgGeneralAirControl, name: true, air_control: true}
   /obj/machinery/computer/general_air_control/large_tank_control: {proto: VgLargeTankControl, name: true, air_control: true}
   /obj/machinery/computer/med_data: {proto: ComputerMedicalRecords, rot: dir}
