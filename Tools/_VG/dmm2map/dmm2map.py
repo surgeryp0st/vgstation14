@@ -510,6 +510,10 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                     terminals.append((gx, gy, dir_of(a)))
                     continue
                 proto = rule["proto"]
+                if "states" in rule:
+                    # A variant picked by the map's icon_state (or base_state): a windoor's hinge side.
+                    var = (a.vars.get("base_state") or a.vars.get("icon_state") or "").strip('"')
+                    proto = rule["states"].get(var, proto)
                 if "open" in rule and var_flag_value(a, "density") is False:
                     # Mapped open (density = 0): the open variant.
                     proto = rule["open"]
@@ -518,7 +522,7 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
 
     for dx, dy, proto, rot in docks:
         for other in placed:
-            if other.startswith("Airlock"):
+            if "Airlock" in other:
                 placed[other] = [e for e in placed[other] if (e[0], e[1]) != (dx, dy)]
         placed[proto].append((dx, dy, rot))
     print(f"{len(docks)} docks")

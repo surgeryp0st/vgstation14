@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/structures.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "grille0"
+    },
+    {
+      "name": "grille1"
+    },
+    {
+      "name": "grille2"
+    },
+    {
+      "name": "grille3"
+    },
+    {
+      "name": "grille4"
+    },
+    {
+      "name": "grille5"
+    },
+    {
+      "name": "grille6"
+    },
+    {
+      "name": "grille7"
+    },
+    {
+      "name": "grille8"
+    },
+    {
+      "name": "grille9"
+    },
+    {
+      "name": "grille10"
+    },
+    {
+      "name": "grille11"
+    },
+    {
+      "name": "grille12"
+    },
+    {
+      "name": "grille13"
+    },
+    {
+      "name": "grille14"
+    },
+    {
+      "name": "grille15"
+    },
+    {
+      "name": "grille0-b"
+    }
+  ]
+}

@@ -101,7 +101,7 @@ atoms:
   /obj/abstract: {drop: true}
   /obj/structure/sign: {drop: true}
 
-  /obj/structure/grille: {proto: Grille}
+  /obj/structure/grille: {proto: VgGrille}
   # vg13 shuttle fittings. The nozzles and diagonal corner walls stand on space; `under` gives them a clear tile.
   /obj/machinery/door/unpowered/shuttle: {proto: VgShuttleDoor}
   /obj/structure/shuttle/engine/heater: {proto: VgShuttleEngineHeater, rot: dir}
@@ -114,11 +114,11 @@ atoms:
   /obj/structure/shuttle/diag_wall/smooth/black: {proto: VgShuttleDiagonalWallSmoothBlack, rot: dir, under: VgSpaceUnder}
   /obj/structure/lattice: {tile: Lattice}
   /obj/structure/catwalk: {proto: Catwalk}
-  /obj/structure/window/reinforced: {proto: WindowReinforcedDirectional, rot: dir}
-  /obj/structure/window/reinforced/plasma: {proto: PlasmaReinforcedWindowDirectional, rot: dir}
-  /obj/structure/window/full/reinforced: {proto: ReinforcedWindow}
-  /obj/structure/window/full/reinforced/plasma: {proto: ReinforcedPlasmaWindow}
-  /obj/structure/window/full/reinforced/tinted: {proto: ReinforcedWindow}
+  /obj/structure/window/reinforced: {proto: VgWindowReinforcedDirectional, rot: dir}
+  /obj/structure/window/reinforced/plasma: {proto: VgPlasmaWindowReinforcedDirectional, rot: dir}
+  /obj/structure/window/full/reinforced: {proto: VgWindowReinforced}
+  /obj/structure/window/full/reinforced/plasma: {proto: VgPlasmaWindowReinforced}
+  /obj/structure/window/full/reinforced/tinted: {proto: VgWindowReinforced}
 
   /obj/structure/table: {proto: VgTable}
   /obj/structure/table/woodentable: {proto: VgTableWood}
@@ -135,11 +135,35 @@ atoms:
   /obj/structure/flora/pottedplant: {proto: PottedPlantRandom}
   /obj/structure/extinguisher_cabinet: {proto: VgExtinguisherCabinet, rot: dir}
 
-  /obj/machinery/door/airlock: {proto: Airlock}
-  /obj/machinery/door/airlock/glass: {proto: AirlockGlass}
-  /obj/machinery/door/airlock/maintenance: {proto: AirlockMaintLocked}
-  /obj/machinery/door/airlock/external: {proto: AirlockExternal}
-  /obj/machinery/door/firedoor/border_only: {proto: FirelockGlass, rot: dir}
+  /obj/machinery/door/airlock: {proto: VgAirlock}
+  /obj/machinery/door/airlock/glass: {proto: VgAirlockGlass}
+  /obj/machinery/door/airlock/maintenance: {proto: VgAirlockMaintenance}
+  /obj/machinery/door/airlock/external: {proto: VgAirlockExternal}
+  /obj/machinery/door/airlock/command: {proto: VgAirlockCommand}
+  /obj/machinery/door/airlock/security: {proto: VgAirlockSecurity}
+  /obj/machinery/door/airlock/engineering: {proto: VgAirlockEngineering}
+  /obj/machinery/door/airlock/medical: {proto: VgAirlockMedical}
+  /obj/machinery/door/airlock/centcom: {proto: VgAirlockCentcom}
+  /obj/machinery/door/airlock/vault: {proto: VgAirlockVault}
+  /obj/machinery/door/airlock/hatch: {proto: VgAirlockHatch}
+  /obj/machinery/door/airlock/maintenance_hatch: {proto: VgAirlockMaintenanceHatch}
+  /obj/machinery/door/airlock/glass_command: {proto: VgAirlockCommandGlass}
+  /obj/machinery/door/airlock/glass_engineering: {proto: VgAirlockEngineeringGlass}
+  /obj/machinery/door/airlock/glass_security: {proto: VgAirlockSecurityGlass}
+  /obj/machinery/door/airlock/glass_medical: {proto: VgAirlockMedicalGlass}
+  /obj/machinery/door/airlock/mining: {proto: VgAirlockMining}
+  /obj/machinery/door/airlock/atmos: {proto: VgAirlockAtmos}
+  /obj/machinery/door/airlock/research: {proto: VgAirlockResearch}
+  /obj/machinery/door/airlock/glass_research: {proto: VgAirlockResearchGlass}
+  /obj/machinery/door/airlock/glass_mining: {proto: VgAirlockMiningGlass}
+  /obj/machinery/door/airlock/glass_atmos: {proto: VgAirlockAtmosGlass}
+  /obj/machinery/door/airlock/silver: {proto: VgAirlockSilver}
+  /obj/machinery/door/airlock/science: {proto: VgAirlockScience}
+  /obj/machinery/door/airlock/glass_science: {proto: VgAirlockScienceGlass}
+  /obj/machinery/door/airlock/highsecurity: {proto: VgAirlockHighSecurity}
+  /obj/machinery/door/firedoor/border_only: {proto: VgFirelockEdge, rot: dir}
+  /obj/machinery/door/window: {proto: VgWindoor, rot: dir, states: {right: VgWindoorRight, leftsecure: VgWindoorSecure, rightsecure: VgWindoorSecureRight}}
+  /obj/machinery/door/window/brigdoor: {proto: VgWindoorSecure, rot: dir, states: {right: VgWindoorRight, left: VgWindoor, rightsecure: VgWindoorSecureRight}}
   # Blast doors and shutters mapped with density = 0 start open.
   /obj/machinery/door/poddoor: {proto: BlastDoor, open: BlastDoorOpen}
   /obj/machinery/door/poddoor/shutters: {proto: ShuttersNormal, open: ShuttersNormalOpen}
