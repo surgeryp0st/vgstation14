@@ -231,6 +231,23 @@ public sealed partial class VgStatusSystem : EntitySystem
             _stun.SetKnockdownTime((uid, knocked), Max(TimeSpan.Zero, knocked.NextUpdate - _timing.CurTime - 3 * LifeTick));
     }
 
+    /// <summary>
+    ///     vg13 SetStunned(0), SetKnockdown(0), SetParalysis(0).
+    /// </summary>
+    public void ClearStuns(EntityUid uid)
+    {
+        _statusEffects.TryRemoveStatusEffect(uid, StunKey);
+        if (TryComp<KnockedDownComponent>(uid, out var knocked))
+            _stun.SetKnockdownTime((uid, knocked), TimeSpan.Zero);
+
+        if (!TryComp<VgStatusComponent>(uid, out var comp))
+            return;
+
+        comp.ParalysedUntil = _timing.CurTime;
+        Dirty(uid, comp);
+        RefreshSleep((uid, comp));
+    }
+
     private static TimeSpan Max(TimeSpan a, TimeSpan b)
     {
         return a > b ? a : b;

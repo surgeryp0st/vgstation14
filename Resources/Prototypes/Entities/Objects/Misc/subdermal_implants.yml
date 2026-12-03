@@ -8,9 +8,18 @@
   # VG: vg13 implants are items: surgery takes them out into your hands, and they load into implanters.
   - type: Sprite
     sprite: _VG/obj/device.rsi
-    state: implant
+    layers:
+    - state: implant
+      map: [ "base" ]
   - type: Item
     size: Tiny
+  - type: VgImplant # VG: vg13 melting, breaking when taken out, implant pad data
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgImplantVisuals.Melted:
+        base:
+          True: { state: implant_melted }
   - type: Tag
     tags:
     - SubdermalImplant
@@ -77,9 +86,12 @@
   parent: BaseSubdermalImplant
   id: TrackingImplant
   name: tracking implant
-  description: This implant has a tracking device attached to the suit sensor network.
+  description: Track with this. # VG: vg13's
   categories: [ HideSpawnMenu ]
   components:
+    - type: VgImplant # VG: vg13 emp_act()
+      empMeltdown: 60
+      data: vg-implant-data-tracking
     - type: SubdermalImplant
       whitelist:
         components:
@@ -130,16 +142,23 @@
 - type: entity
   parent: BaseSubdermalImplant
   id: FreedomImplant
-  name: freedom implant
-  description: This implant lets the user break out of hand restraints up to three times before ceasing to function anymore.
+  name: freedom # VG: vg13's
+  description: Use this to escape from those evil Red Shirts. # VG: vg13's
   categories: [ HideSpawnMenu ]
   components:
-  - type: SubdermalImplant
-    implantAction: ActionActivateFreedomImplant
+  - type: SubdermalImplant # VG: set off by an emote, not an action
     whitelist:
       components:
       - Cuffable # useless if you cant be cuffed
-  - type: TriggerOnActivateImplant
+  - type: VgImplant # VG: vg13 freedom implant
+    color: r
+    breakOnRemoval: 75
+    data: vg-implant-data-freedom
+  - type: VgEmoteTrigger
+    randomEmote: true
+    uses: 5
+    howTo: vg-implant-freedom-howto
+    triggeredMessage: vg-implant-freedom-click
   - type: UncuffOnTrigger
     targetUser: true
 
@@ -158,12 +177,11 @@
 - type: entity
   parent: BaseSubdermalImplant
   id: UplinkImplant
-  name: uplink implant
-  description: This implant lets the user access a hidden Syndicate uplink at will.
+  name: uplink # VG: vg13's
+  description: Summon things. # VG: vg13's
   categories: [ HideSpawnMenu ]
   components:
-  - type: SubdermalImplant
-    implantAction: ActionOpenUplinkImplant
+  - type: SubdermalImplant # VG: opened by an emote, not an action
     whitelist:
       components:
       - Hands # prevent mouse buying grenade penguin since its not telepathic
@@ -172,6 +190,12 @@
     interfaces:
       enum.StoreUiKey.Key:
         type: StoreBoundUserInterface
+  - type: VgImplant # VG: vg13 uplink implant
+    breakOnRemoval: 75
+  - type: VgEmoteTrigger
+    chooseEmote: true
+    howTo: vg-implant-uplink-howto
+  - type: VgOpenUplinkOnTrigger
 
 - type: entity
   parent: BaseSubdermalImplant
@@ -257,32 +281,25 @@
 - type: entity
   parent: BaseSubdermalImplant
   id: MicroBombImplant
-  name: micro-bomb implant
-  description: This implant detonates the user upon activation or upon death.
+  name: explosive implant # VG: vg13 explosive/nuclear, set off by *deathgasp (and dying), EMP-proof, comes out by surgery
+  description: A military grade micro bio-explosive. Highly dangerous.
   categories: [ HideSpawnMenu ]
   components:
   - type: SubdermalImplant
-    permanent: true
-    implantAction: ActionActivateMicroBomb
-  - type: TriggerOnMobstateChange
-    mobState:
-    - Dead
-  - type: TriggerOnActivateImplant
-  - type: ExplodeOnTrigger
-  - type: GibOnTrigger
-    targetUser: true
-    deleteItems: true
-  - type: Explosive
-    explosionType: MicroBomb
-    totalIntensity: 120
-    intensitySlope: 5
-    maxIntensity: 30
-    canCreateVacuum: false
+  - type: Sprite
+    layers:
+    - state: implant_evil
+      map: [ "base" ]
+  - type: VgImplant
+    breakOnRemoval: 75
+    data: vg-implant-data-explosive
+  - type: VgEmoteTrigger
+  - type: VgExplosiveImplant
+    nuclear: true
   - type: Tag
     tags:
     - SubdermalImplant
-    - HideContextMenu
-    - MicroBomb
+    - MicroBomb # VG: an item you can take out
 
 
 - type: entity
@@ -379,10 +396,15 @@
 - type: entity
   parent: BaseSubdermalImplant
   id: MindShieldImplant
-  name: mindshield implant
-  description: This implant will ensure loyalty to Nanotrasen and prevent mind control devices.
+  name: loyalty implant # VG: vg13's
+  description: Induces constant thoughts of loyalty to Nanotrasen. # VG: vg13's
   categories: [ HideSpawnMenu ]
   components:
+   - type: VgImplant # VG: vg13 loyalty implant
+     color: r
+     breakOnRemoval: 15
+     implantedMessage: vg-implant-loyalty-implanted
+     data: vg-implant-data-loyalty
    - type: SubdermalImplant
    - type: MindShieldImplant
    - type: MindShield

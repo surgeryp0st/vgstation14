@@ -9,4 +9,10 @@ public sealed partial class VgImplantCountdownComponent : Component
 {
     [DataField]
     public TimeSpan At;
+
+    /// <summary>
+    ///     vg13 explosive implant small_boom() rather than activate().
+    /// </summary>
+    [DataField]
+    public bool SmallBoom;
 }

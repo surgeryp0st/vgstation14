@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Shared._VG.Combat;
+using Content.Shared._VG.Implants;
 using Content.Shared.Implants;
 using Content.Shared.Implants.Components;
 using Content.Shared.Projectiles;
@@ -30,12 +31,33 @@ public abstract partial class SharedVgBodySystem
     /// </summary>
     private void OnAddImplantAttempt(Entity<VgBodyComponent> ent, ref AddImplantAttemptEvent args)
     {
-        var zone = EntityManager.System<VgCombatSystem>().GetZone(args.User);
-        if (!TryGetLimbForZone((ent, ent.Comp), zone, out var limb) || !limb.IsExisting)
+        var vgImplant = CompOrNull<VgImplantComponent>(args.Implant);
+        if (VgImplantCaseSystem.Broken(vgImplant) || CompOrNull<VgPaxImplantComponent>(args.Implant)?.Alive == true)
         {
+            _vgPopup.Self(args.User, Loc.GetString("vg-implant-broken"), args.User);
             args.Cancel();
             return;
         }
+
+        // vg13 implanter/compressed/attack(): nothing to compress yet.
+        if (HasComp<VgCompressedImplantComponent>(args.Implant) &&
+            EntityManager.System<VgImplantCaseSystem>().CompressedItem(args.Implant) == null)
+        {
+            _vgPopup.Self(args.User, Loc.GetString("vg-implanter-compressed-empty"), args.User);
+            args.Cancel();
+            return;
+        }
+
+        var zone = EntityManager.System<VgCombatSystem>().GetZone(args.User);
+        if (!TryGetLimbForZone((ent, ent.Comp), zone, out var limb) || !limb.IsExisting)
+        {
+            _vgPopup.Self(args.User, Loc.GetString("vg-implant-no-limb"), args.User);
+            args.Cancel();
+            return;
+        }
+
+        if (vgImplant != null)
+            vgImplant.Implanter = args.User;
 
         var inLimb = EnsureComp<VgInLimbComponent>(args.Implant);
         inLimb.Limb = limb.Id;

@@ -15,6 +15,18 @@
           0.1
         ]
       ]
+    },
+    {
+      "name": "implant_evil",
+      "delays": [
+        [
+          1.0,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "implant_melted"
     }
   ]
 }

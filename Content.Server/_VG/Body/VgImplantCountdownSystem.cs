@@ -1,4 +1,6 @@
+using Content.Server._VG.Implants;
 using Content.Shared._VG.Body;
+using Content.Shared._VG.Implants;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
 using Content.Shared.Implants.Components;
@@ -13,6 +15,7 @@ public sealed class VgImplantCountdownSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private VgImplantSystem _implants = default!;
 
     public override void Update(float frameTime)
     {
@@ -26,6 +29,18 @@ public sealed class VgImplantCountdownSystem : EntitySystem
                 continue;
 
             RemCompDeferred<VgImplantCountdownComponent>(uid);
+            if (countdown.SmallBoom)
+            {
+                _implants.SmallBoomGoesOff(uid);
+                continue;
+            }
+
+            // vg13 implants go off their own way; SS14's through their action.
+            var ev = new VgImplantActivateEvent();
+            RaiseLocalEvent(uid, ref ev);
+            if (HasComp<VgImplantComponent>(uid))
+                continue;
+
             if (implant.ImplantedEntity is not { } owner ||
                 implant.Action is not { } action ||
                 !TryComp<ActionComponent>(action, out var actionComp))
