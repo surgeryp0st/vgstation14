@@ -6,6 +6,7 @@ using Robust.Client.GameObjects;
 using Robust.Shared.Animations;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
+using Robust.Shared.Utility;
 
 namespace Content.Client._VG.Combat;
 
@@ -13,7 +14,7 @@ namespace Content.Client._VG.Combat;
 ///     vg13's do_attack_animation() (code/game/atoms_movable.dm), drawn as this player's "Attack animations" setting
 ///     says (vg13's preference, <see cref="VgCCVars.AttackAnimation"/>):
 ///     <list type="bullet">
-///         <item>item (vg13's default): a copy of the tool at alpha 128, on the target, starts half a tile off it on the
+///         <item>item (vg13's default): a copy of the tool (a fist for an unarmed attack) at alpha 128, on the target, starts half a tile off it on the
 ///         attacker's side and slides onto it over 3 deciseconds, then goes.</item>
 ///         <item>person: the attacker's sprite moves 3 pixels towards the target over a decisecond and back over
 ///         another.</item>
@@ -39,6 +40,10 @@ public sealed class VgAttackAnimationSystem : EntitySystem
     /// </summary>
     private const string ItemImage = "WeaponArcStatic";
 
+    /// <summary>vg13 /mob/attack_icon() and /mob/living/carbon/human/attack_icon(): the "default" fist.</summary>
+    private static readonly SpriteSpecifier UnarmedIcon =
+        new SpriteSpecifier.Rsi(new ResPath("/Textures/_VG/mob/attackanims.rsi"), "default");
+
     public override void Initialize()
     {
         base.Initialize();
@@ -53,9 +58,8 @@ public sealed class VgAttackAnimationSystem : EntitySystem
             return;
         }
 
-        // vg13 get_dir(src, target), as one step on each axis.
-        var offset = _transform.GetWorldPosition(target.Value) - _transform.GetWorldPosition(attacker.Value);
-        var direction = new Vector2(Step(offset.X), Step(offset.Y));
+        // vg13 get_dir(src, target), worked out on the server: here the attacker may still be gliding between tiles.
+        var direction = ev.Direction;
 
         switch (_cfg.GetCVar(VgCCVars.AttackAnimation))
         {
@@ -65,14 +69,9 @@ public sealed class VgAttackAnimationSystem : EntitySystem
             case "none":
                 break;
             default:
-                ItemAnimation(target.Value, tool.Value, direction);
+                ItemAnimation(target.Value, tool.Value, tool == attacker, direction);
                 break;
         }
-    }
-
-    private static float Step(float axis)
-    {
-        return axis > 0.01f ? 1 : axis < -0.01f ? -1 : 0;
     }
 
     private void PersonAnimation(EntityUid attacker, Vector2 direction)
@@ -102,9 +101,10 @@ public sealed class VgAttackAnimationSystem : EntitySystem
         }, PersonKey);
     }
 
-    private void ItemAnimation(EntityUid target, EntityUid tool, Vector2 direction)
+    private void ItemAnimation(EntityUid target, EntityUid tool, bool unarmed, Vector2 direction)
     {
-        if (!TryComp(tool, out SpriteComponent? toolSprite))
+        SpriteComponent? toolSprite = null;
+        if (!unarmed && !TryComp(tool, out toolSprite))
             return;
 
         // item.loc = target: it's on the target and goes where the target goes.
@@ -115,7 +115,11 @@ public sealed class VgAttackAnimationSystem : EntitySystem
         // Upright, as vg13 images are, whichever way the target faces.
         _transform.SetWorldRotation(image, Angle.Zero);
 
-        _sprite.CopySprite((tool, toolSprite), (image, imageSprite));
+        // A mob's attack_icon() is attackanims.dmi's fist, not the mob itself.
+        if (toolSprite == null)
+            _sprite.LayerSetSprite((image, imageSprite), 0, UnarmedIcon);
+        else
+            _sprite.CopySprite((tool, toolSprite), (image, imageSprite));
         var color = imageSprite.Color.WithAlpha(128 / 255f);
         _sprite.SetColor((image, imageSprite), color);
 

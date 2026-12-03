@@ -1,3 +1,4 @@
+using System.Numerics;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._VG.Combat;
@@ -8,7 +9,7 @@ namespace Content.Shared._VG.Combat;
 ///     of the tool sliding onto the target (vg13's default), the attacker's sprite bumping towards the target, or none.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class VgAttackAnimationEvent(NetEntity attacker, NetEntity target, NetEntity tool) : EntityEventArgs
+public sealed class VgAttackAnimationEvent(NetEntity attacker, NetEntity target, NetEntity tool, Vector2 direction) : EntityEventArgs
 {
     public readonly NetEntity Attacker = attacker;
     public readonly NetEntity Target = target;
@@ -17,4 +18,7 @@ public sealed class VgAttackAnimationEvent(NetEntity attacker, NetEntity target,
     ///     What hit: the item, or for an unarmed attack the attacker (vg13 passes the mob itself).
     /// </summary>
     public readonly NetEntity Tool = tool;
+
+    /// <summary>vg13 get_dir(attacker, target) as -1, 0 or 1 on each axis, from the server's positions.</summary>
+    public readonly Vector2 Direction = direction;
 }

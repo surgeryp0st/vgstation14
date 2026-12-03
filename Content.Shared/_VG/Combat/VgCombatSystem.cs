@@ -331,8 +331,18 @@ public sealed partial class VgCombatSystem : EntitySystem
         if (!_net.IsServer || attacker == target)
             return;
 
-        RaiseNetworkEvent(new VgAttackAnimationEvent(GetNetEntity(attacker), GetNetEntity(target), GetNetEntity(tool)),
+        // vg13 get_dir(src, target), from where the server has them (the client may be mid-glide).
+        var xforms = EntityManager.System<SharedTransformSystem>();
+        var offset = xforms.GetWorldPosition(target) - xforms.GetWorldPosition(attacker);
+        var direction = new System.Numerics.Vector2(Step(offset.X), Step(offset.Y));
+
+        RaiseNetworkEvent(new VgAttackAnimationEvent(GetNetEntity(attacker), GetNetEntity(target), GetNetEntity(tool), direction),
             Robust.Shared.Player.Filter.Pvs(target, entityManager: EntityManager));
+    }
+
+    private static float Step(float axis)
+    {
+        return axis > 0.01f ? 1 : axis < -0.01f ? -1 : 0;
     }
 
     /// <summary>
