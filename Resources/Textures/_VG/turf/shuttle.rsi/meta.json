@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/turf/shuttle.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "diagonalWall",
+      "directions": 4
+    },
+    {
+      "name": "diagonalWallS",
+      "directions": 4
+    },
+    {
+      "name": "wall3",
+      "directions": 8
+    },
+    {
+      "name": "diagonalWall3",
+      "directions": 4
+    },
+    {
+      "name": "diagonalWall3S",
+      "directions": 4
+    },
+    {
+      "name": "swall0"
+    },
+    {
+      "name": "swall1"
+    },
+    {
+      "name": "swall2"
+    },
+    {
+      "name": "swall3"
+    },
+    {
+      "name": "swall4"
+    },
+    {
+      "name": "swall7"
+    },
+    {
+      "name": "swall8"
+    },
+    {
+      "name": "swall11"
+    },
+    {
+      "name": "swall12"
+    },
+    {
+      "name": "swall13"
+    },
+    {
+      "name": "swall14"
+    },
+    {
+      "name": "swall15"
+    },
+    {
+      "name": "swall10"
+    },
+    {
+      "name": "swall6"
+    },
+    {
+      "name": "swall5"
+    },
+    {
+      "name": "swall9"
+    },
+    {
+      "name": "bswall0"
+    },
+    {
+      "name": "bswall1"
+    },
+    {
+      "name": "bswall2"
+    },
+    {
+      "name": "bswall3"
+    },
+    {
+      "name": "bswall4"
+    },
+    {
+      "name": "bswall7"
+    },
+    {
+      "name": "bswall8"
+    },
+    {
+      "name": "bswall11"
+    },
+    {
+      "name": "bswall12"
+    },
+    {
+      "name": "bswall13"
+    },
+    {
+      "name": "bswall14"
+    },
+    {
+      "name": "bswall15"
+    },
+    {
+      "name": "bswall10"
+    },
+    {
+      "name": "bswall6"
+    },
+    {
+      "name": "bswall5"
+    },
+    {
+      "name": "bswall9"
+    },
+    {
+      "name": "heater",
+      "directions": 4
+    },
+    {
+      "name": "heater_on",
+      "directions": 4
+    },
+    {
+      "name": "propulsion_l",
+      "directions": 4
+    },
+    {
+      "name": "propulsion",
+      "directions": 4
+    },
+    {
+      "name": "propulsion_r",
+      "directions": 4
+    },
+    {
+      "name": "propulsion_dead",
+      "directions": 4
+    }
+  ]
+}

@@ -41,11 +41,12 @@ tiles:
   /turf/unsimulated/mineral: {tile: FloorAsteroidSand, proto: WallRock}
   /turf/unsimulated/mineral/snow: {tile: FloorSnow, proto: WallRockSnow}
   /turf/unsimulated/mineral/random/snow: {tile: FloorSnow, proto: WallRockSnow}
-  /turf/unsimulated/wall: {tile: Plating, proto: WallSolid}
+  /turf/unsimulated/wall: {tile: Plating, proto: VgWallRiveted}
   /turf/unsimulated/wall/rock/ice: {tile: FloorIce, proto: WallRockSnow}
-  /turf/simulated/wall: {tile: Plating, proto: WallSolid}
-  /turf/simulated/wall/r_wall: {tile: Plating, proto: WallReinforced}
-  /turf/simulated/wall/shuttle: {tile: Plating, proto: WallShuttle}
+  /turf/simulated/wall: {tile: Plating, proto: VgWall}
+  /turf/simulated/wall/r_wall: {tile: Plating, proto: VgWallReinforced}
+  /turf/simulated/wall/shuttle: {tile: Plating, proto: VgWallShuttle}
+  /turf/simulated/wall/shuttle/unsmoothed/black: {tile: Plating, proto: VgWallShuttleBlackUnsmoothed}
 
 atoms:
   /area: {drop: true}
@@ -101,6 +102,16 @@ atoms:
   /obj/structure/sign: {drop: true}
 
   /obj/structure/grille: {proto: Grille}
+  # vg13 shuttle fittings. The nozzles and diagonal corner walls stand on space; `under` gives them a clear tile.
+  /obj/machinery/door/unpowered/shuttle: {proto: VgShuttleDoor}
+  /obj/structure/shuttle/engine/heater: {proto: VgShuttleEngineHeater, rot: dir}
+  /obj/structure/shuttle/engine/propulsion: {proto: VgShuttleEnginePropulsion, rot: dir, under: VgSpaceUnder}
+  /obj/structure/shuttle/engine/propulsion/left: {proto: VgShuttleEnginePropulsionLeft, rot: dir, under: VgSpaceUnder}
+  /obj/structure/shuttle/engine/propulsion/right: {proto: VgShuttleEnginePropulsionRight, rot: dir, under: VgSpaceUnder}
+  /obj/structure/shuttle/diag_wall: {proto: VgShuttleDiagonalWall, rot: dir, under: VgSpaceUnder}
+  /obj/structure/shuttle/diag_wall/smooth: {proto: VgShuttleDiagonalWallSmooth, rot: dir, under: VgSpaceUnder}
+  /obj/structure/shuttle/diag_wall/black: {proto: VgShuttleDiagonalWallBlack, rot: dir, under: VgSpaceUnder}
+  /obj/structure/shuttle/diag_wall/smooth/black: {proto: VgShuttleDiagonalWallSmoothBlack, rot: dir, under: VgSpaceUnder}
   /obj/structure/lattice: {tile: Lattice}
   /obj/structure/catwalk: {proto: Catwalk}
   /obj/structure/window/reinforced: {proto: WindowReinforcedDirectional, rot: dir}

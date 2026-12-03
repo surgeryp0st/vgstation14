@@ -229,11 +229,11 @@ def pixel_offset(atom, rule):
     return ["    - type: VgPixelOffset", f"      pixels: {px},{py}"]
 
 
-def atmosphere_lines(tiles, size=4):
-    """Standard air (one unique mix) on every tile that has a floor."""
+def atmosphere_lines(tiles, vacuum=(), size=4):
+    """Standard air (one unique mix) on every tile that has a floor, except vg13's airless ones (vacuum)."""
     flags = collections.defaultdict(int)
     for (x, y), t in tiles.items():
-        if t != 0:
+        if t != 0 and (x, y) not in vacuum:
             flags[(x // size, y // size)] |= 1 << (x % size + (y % size) * size)
     out = ["      data:", "        tiles:"]
     for (cx, cy), f in sorted(flags.items()):
@@ -245,7 +245,7 @@ def atmosphere_lines(tiles, size=4):
     return out
 
 
-def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False):
+def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False, vacuum=()):
     """Writes an SS14 map: tilemap {name: id}, tiles {(x, y): id}, placed {proto: [(x, y, rot)]}.
 
     inherent_gravity gives the grid gravity without a gravity generator."""
@@ -271,7 +271,7 @@ def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False)
     out += ["    - type: Broadphase", "    - type: Physics", "      bodyStatus: InAir", "      angularDamping: 0.05",
             "      linearDamping: 0.05", "      fixedRotation: False", "      bodyType: Dynamic", "    - type: Fixtures",
             "      fixtures: {}", "    - type: Gravity", "      enabled: true", *(["      inherent: true"] if inherent_gravity else []), "    - type: DecalGrid", "    - type: OccluderTree",
-            "    - type: Shuttle", "    - type: RadiationGridResistance", "    - type: GridAtmosphere", "      version: 2", *atmosphere_lines(tiles),
+            "    - type: Shuttle", "    - type: RadiationGridResistance", "    - type: GridAtmosphere", "      version: 2", *atmosphere_lines(tiles, vacuum),
             "    - type: GasTileOverlay", "    - type: SpreaderGrid", "    - type: GridPathfinding", "    - type: NavMap",
             *(["    - type: BecomesStation", f"      id: {station}"] if station else []),
             f"  - uid: {map_uid}", "    components:", "    - type: MetaData", "    - type: Transform", "    - type: Map",
@@ -418,6 +418,7 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
     placed = collections.defaultdict(list)  # proto -> [(x, y, rot)]
     unmapped = collections.Counter()
     lattice = []
+    vacuum = set()  # vg13 airless turfs: floor without air
     areas = {}  # tile -> area path
     walls = set()
     apc_tiles = set()
@@ -445,6 +446,8 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                     unmapped[a.path] += 1
                     continue
                 tiles[(gx, gy)] = tile_id(rule["tile"])
+                if "airless" in a.path or a.path.endswith("/vacuum"):
+                    vacuum.add((gx, gy))
                 if "proto" in rule:
                     walls.add((gx, gy))
                     placed[rule["proto"]].append((gx, gy, 0.0))
@@ -474,6 +477,9 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                     # Lattice and the like are tiles in SS14; they only apply over bare space.
                     lattice.append((gx, gy, rule["tile"]))
                     continue
+                if "under" in rule:
+                    # An object vg13 stands on bare space: a clear tile for it to anchor to (still space to atmos).
+                    lattice.append((gx, gy, rule["under"]))
                 if "disposal" in rule:
                     placed[disposal_proto(rule["disposal"], a)].append((gx, gy, DIR_ROT.get(dir_of(a), 0.0)))
                     continue
@@ -544,9 +550,11 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
     for gx, gy, name in lattice:
         if tiles.get((gx, gy), 0) == 0:
             tiles[(gx, gy)] = tile_id(name)
+            vacuum.add((gx, gy))
 
     # vg13 has gravity per area, not from a generator, so a station grid gets gravity of its own.
-    entities = write_map(dst, tilemap, tiles, placed, station=station, inherent_gravity=station is not None)
+    entities = write_map(dst, tilemap, tiles, placed, station=station, inherent_gravity=station is not None,
+                         vacuum=vacuum)
 
     # SS14 splits a grid into pieces that touch only at corners; report them, since cables and pipes do not cross.
     todo = {t for t, i in tiles.items() if i != 0}

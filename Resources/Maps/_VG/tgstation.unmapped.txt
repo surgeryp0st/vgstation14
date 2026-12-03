@@ -4,7 +4,6 @@
 56	/obj/machinery/conveyor
 43	/obj/machinery/requests_console
 43	/obj/item/weapon/pen
-42	/obj/structure/shuttle/diag_wall/smooth
 39	/obj/machinery/computer/security/telescreen/entertainment
 38	/obj/item/clothing/mask/gas
 32	/obj/machinery/door/window/brigdoor
@@ -49,8 +48,6 @@
 12	/obj/item/device/am_shielding_container
 12	/obj/item/weapon/folder/white
 12	/obj/structure/morgue
-11	/obj/structure/shuttle/engine/propulsion
-11	/obj/machinery/door/unpowered/shuttle
 11	/obj/structure/wc/toilet
 11	/mob/living/carbon/monkey
 11	/obj/machinery/recharge_station
@@ -150,9 +147,6 @@
 6	/obj/item/device/flash/synthetic
 5	/obj/item/device/flashlight/lantern
 5	/obj/item/device/gps/planetary
-5	/obj/structure/shuttle/engine/propulsion/left
-5	/obj/structure/shuttle/engine/propulsion/right
-5	/obj/structure/shuttle/engine/heater
 5	/obj/item/tool/wirecutters
 5	/obj/effect/landmark lightsout
 5	/obj/structure/bedsheetbin

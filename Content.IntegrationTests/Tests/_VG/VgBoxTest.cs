@@ -1,4 +1,6 @@
 #nullable enable
+using System.Collections.Generic;
+using Content.Server.Atmos.EntitySystems;
 using Content.Server.GameTicking;
 using Content.Server.Light.Components;
 using Content.Server.Power.Components;
@@ -50,6 +52,65 @@ public sealed class VgBoxTest
             TestContext.Out.WriteLine($"{lit} of {lights} lights powered");
             Assert.That(lights, Is.GreaterThan(100));
             Assert.That(lit, Is.GreaterThanOrEqualTo(lights * 0.8), $"only {lit} of {lights} lights are powered");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    ///     vg13's airless turfs (the shuttles' engine bays, outside catwalks) start as vacuum, and the tiles under
+    ///     objects that stand on space are space; the arrivals shuttle's cabin has air.
+    /// </summary>
+    [Test]
+    public async Task AirlessTilesAreVacuum()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var entMan = server.EntMan;
+
+        await server.WaitPost(() =>
+        {
+            var ticker = entMan.System<ServerGameTicker>();
+            var opts = DeserializationOptions.Default with { InitializeMaps = true };
+            ticker.LoadGameMap(server.ProtoMan.Index<GameMapPrototype>("VgBox"), out _, opts);
+        });
+
+        await pair.RunTicksSync(30 * 3);
+
+        await server.WaitAssertion(() =>
+        {
+            var atmos = entMan.System<AtmosphereSystem>();
+            var xforms = entMan.System<SharedTransformSystem>();
+
+            float Moles(EntityUid uid)
+            {
+                var xform = entMan.GetComponent<TransformComponent>(uid);
+                var tile = entMan.System<SharedMapSystem>().TileIndicesFor(xform.GridUid!.Value,
+                    entMan.GetComponent<Robust.Shared.Map.Components.MapGridComponent>(xform.GridUid!.Value),
+                    xform.Coordinates);
+                return atmos.GetTileMixture(xform.GridUid, xform.MapUid, tile)?.TotalMoles ?? 0f;
+            }
+
+            var heaters = 0;
+            var query = entMan.AllEntityQueryEnumerator<MetaDataComponent>();
+            var cabin = new List<float>();
+            while (query.MoveNext(out var uid, out var meta))
+            {
+                switch (meta.EntityPrototype?.ID)
+                {
+                    case "VgShuttleEngineHeater":
+                        heaters++;
+                        Assert.That(Moles(uid), Is.LessThan(1f), $"{entMan.ToPrettyString(uid)} has air");
+                        break;
+                    case "SpawnPointLatejoin":
+                        cabin.Add(Moles(uid));
+                        break;
+                }
+            }
+
+            Assert.That(heaters, Is.GreaterThan(0));
+            Assert.That(cabin, Is.Not.Empty);
+            Assert.That(cabin, Has.All.GreaterThan(50f), "the arrivals shuttle's cabin has air");
         });
 
         await pair.CleanReturnAsync();
