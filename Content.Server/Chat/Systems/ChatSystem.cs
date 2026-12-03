@@ -31,6 +31,7 @@ namespace Content.Server.Chat.Systems;
 public sealed partial class ChatSystem : SharedChatSystem
 {
     [Dependency] private Content.Server._VG.Telepathy.VgTelepathySystem _vgTelepathy = default!; // VG
+    [Dependency] private Content.Server._VG.Preferences.VgHandicapSystem _vgHandicaps = default!; // VG
     [Dependency] private IReplayRecordingManager _replay = default!;
     [Dependency] private IConfigurationManager _configurationManager = default!;
     [Dependency] private IChatManager _chatManager = default!;

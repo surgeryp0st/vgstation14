@@ -1,0 +1,100 @@
+# vg13's messenger bags (backpack.dm), made by Tools/_VG/preferences/convert.py.
+
+- type: entity
+  id: VgClothingBackpackMessenger
+  parent: ClothingBackpack
+  name: messenger bag
+  description: A sturdy backpack worn over one shoulder.
+  components:
+  - type: Sprite
+    sprite: _VG/clothing/back/courierbag.rsi
+  - type: Clothing
+    sprite: _VG/clothing/back/courierbag.rsi
+
+- type: entity
+  id: VgClothingBackpackMessengerChemistry
+  parent: ClothingBackpackChemistry
+  name: chemistry messenger bag
+  description: A sturdy backpack worn over one shoulder.
+  components:
+  - type: Sprite
+    sprite: _VG/clothing/back/courierbagchem.rsi
+  - type: Clothing
+    sprite: _VG/clothing/back/courierbagchem.rsi
+
+- type: entity
+  id: VgClothingBackpackMessengerMedical
+  parent: ClothingBackpackMedical
+  name: medical messenger bag
+  description: A sturdy backpack worn over one shoulder.
+  components:
+  - type: Sprite
+    sprite: _VG/clothing/back/courierbagmed.rsi
+  - type: Clothing
+    sprite: _VG/clothing/back/courierbagmed.rsi
+
+- type: entity
+  id: VgClothingBackpackMessengerVirology
+  parent: ClothingBackpackVirology
+  name: virology messenger bag
+  description: A sturdy backpack worn over one shoulder.
+  components:
+  - type: Sprite
+    sprite: _VG/clothing/back/courierbagviro.rsi
+  - type: Clothing
+    sprite: _VG/clothing/back/courierbagviro.rsi
+
+- type: entity
+  id: VgClothingBackpackMessengerScience
+  parent: ClothingBackpackScience
+  name: science messenger bag
+  description: A sturdy backpack worn over one shoulder.
+  components:
+  - type: Sprite
+    sprite: _VG/clothing/back/courierbagtox.rsi
+  - type: Clothing
+    sprite: _VG/clothing/back/courierbagtox.rsi
+
+- type: entity
+  id: VgClothingBackpackMessengerCaptain
+  parent: ClothingBackpackCaptain
+  name: captain messenger bag
+  description: A sturdy backpack worn over one shoulder.
+  components:
+  - type: Sprite
+    sprite: _VG/clothing/back/courierbagcom.rsi
+  - type: Clothing
+    sprite: _VG/clothing/back/courierbagcom.rsi
+
+- type: entity
+  id: VgClothingBackpackMessengerEngineering
+  parent: ClothingBackpackEngineering
+  name: engineering messenger bag
+  description: A sturdy backpack worn over one shoulder.
+  components:
+  - type: Sprite
+    sprite: _VG/clothing/back/courierbagengi.rsi
+  - type: Clothing
+    sprite: _VG/clothing/back/courierbagengi.rsi
+
+- type: entity
+  id: VgClothingBackpackMessengerHydroponics
+  parent: ClothingBackpackHydroponics
+  name: hydroponics messenger bag
+  description: A sturdy backpack worn over one shoulder.
+  components:
+  - type: Sprite
+    sprite: _VG/clothing/back/courierbaghyd.rsi
+  - type: Clothing
+    sprite: _VG/clothing/back/courierbaghyd.rsi
+
+- type: entity
+  id: VgClothingBackpackMessengerSecurity
+  parent: ClothingBackpackSecurity
+  name: security messenger bag
+  description: A sturdy backpack worn over one shoulder.
+  components:
+  - type: Sprite
+    sprite: _VG/clothing/back/courierbagsec.rsi
+  - type: Clothing
+    sprite: _VG/clothing/back/courierbagsec.rsi

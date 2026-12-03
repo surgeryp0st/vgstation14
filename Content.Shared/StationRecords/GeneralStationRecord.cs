@@ -67,4 +67,12 @@ public sealed partial record GeneralStationRecord : StationRecord
     /// </summary>
     [DataField]
     public string? DNA;
+
+    // VG start: the records written in character setup (vg13 gen_record, sec_record)
+    [DataField]
+    public string VgEmploymentNotes = string.Empty;
+
+    [DataField]
+    public string VgSecurityNotes = string.Empty;
+    // VG end
 }

@@ -1,0 +1,15 @@
+- type: entity
+  id: VgInhaler
+  parent: BaseItem
+  name: inhaler
+  description: Breathe deep!
+  components:
+  - type: Sprite
+    sprite: _VG/obj/inhaler.rsi
+    state: inhaler
+  - type: Item
+    size: Tiny
+  - type: Clothing
+    quickEquip: false
+    slots: [ belt ]
+  - type: VgInhaler

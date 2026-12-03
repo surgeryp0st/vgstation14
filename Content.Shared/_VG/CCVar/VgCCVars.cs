@@ -10,6 +10,12 @@ namespace Content.Shared._VG.CCVar;
 public sealed class VgCCVars
 {
     /// <summary>
+    ///     vg13 NO_LOBBY_MUSIC, inverted: its shipped config.txt never plays music in the lobby.
+    /// </summary>
+    public static readonly CVarDef<bool> LobbyMusic =
+        CVarDef.Create("vg.lobby_music", false, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
     ///     vg13 BONES_CAN_BREAK: limbs fracture after enough brute damage.
     /// </summary>
     public static readonly CVarDef<bool> BonesCanBreak =

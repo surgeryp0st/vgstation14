@@ -58,5 +58,7 @@ public sealed partial class MainMenuControl : Control
 
         var currentUserName = configMan.GetCVar(CVars.PlayerName);
         UsernameBox.Text = currentUserName;
+
+        SetupVgMainMenu(); // VG: vg13 title screen behind the menu
     }
 }

@@ -927,7 +927,7 @@
   - !type:CleanTileReaction {}
   - !type:CleanDecalsReaction {}
 
-# vg13 inacusiate heals ear damage and albuterol clears mucus; neither is in yet, so for now they only metabolise.
+# vg13 inacusiate heals ear damage, which isn't in yet, so for now it only metabolises. Albuterol is in handicaps.yml.
 - type: reagent
   id: inacusiate
   name: reagent-name-vg-inacusiate
@@ -939,19 +939,6 @@
 
 - type: vgReagent
   id: inacusiate
-  overdoseAmount: 30
-
-- type: reagent
-  id: albuterol
-  name: reagent-name-vg-albuterol
-  group: Medicine
-  desc: reagent-desc-vg-albuterol
-  physicalDesc: reagent-physical-desc-translucent
-  flavor: medicine
-  color: "#C8A5DC"
-
-- type: vgReagent
-  id: albuterol
   overdoseAmount: 30
 
 # vg13 glycerol, for trinitrine.

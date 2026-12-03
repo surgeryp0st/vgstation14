@@ -1,0 +1,155 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from vgstation13, icons/mob/human.dmi at https://github.com/vgstation-coders/vgstation13/tree/23f25f386f7a6c75b1a604029848d798e8b7ec06",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "underwear2_m",
+            "directions": 4
+        },
+        {
+            "name": "underwear3_m",
+            "directions": 4
+        },
+        {
+            "name": "underwear4_m",
+            "directions": 4
+        },
+        {
+            "name": "underwear5_m",
+            "directions": 4
+        },
+        {
+            "name": "underwear6_m",
+            "directions": 4
+        },
+        {
+            "name": "underwear7_m",
+            "directions": 4
+        },
+        {
+            "name": "underwear8_m",
+            "directions": 4
+        },
+        {
+            "name": "underwear9_m",
+            "directions": 4
+        },
+        {
+            "name": "underwear10_m",
+            "directions": 4
+        },
+        {
+            "name": "underwear11_m",
+            "directions": 4
+        },
+        {
+            "name": "underwear12_m",
+            "directions": 4
+        },
+        {
+            "name": "underwear13_m",
+            "directions": 4
+        },
+        {
+            "name": "underwear14_m",
+            "directions": 4
+        },
+        {
+            "name": "underwear15_m",
+            "directions": 4
+        },
+        {
+            "name": "underwear16_m",
+            "directions": 4
+        },
+        {
+            "name": "underwear17_m",
+            "directions": 4
+        },
+        {
+            "name": "underwear18_m",
+            "directions": 4
+        },
+        {
+            "name": "underwear19_m",
+            "directions": 4
+        },
+        {
+            "name": "underwear2_f",
+            "directions": 4
+        },
+        {
+            "name": "underwear3_f",
+            "directions": 4
+        },
+        {
+            "name": "underwear4_f",
+            "directions": 4
+        },
+        {
+            "name": "underwear5_f",
+            "directions": 4
+        },
+        {
+            "name": "underwear6_f",
+            "directions": 4
+        },
+        {
+            "name": "underwear7_f",
+            "directions": 4
+        },
+        {
+            "name": "underwear8_f",
+            "directions": 4
+        },
+        {
+            "name": "underwear9_f",
+            "directions": 4
+        },
+        {
+            "name": "underwear10_f",
+            "directions": 4
+        },
+        {
+            "name": "underwear11_f",
+            "directions": 4
+        },
+        {
+            "name": "underwear12_f",
+            "directions": 4
+        },
+        {
+            "name": "underwear13_f",
+            "directions": 4
+        },
+        {
+            "name": "underwear14_f",
+            "directions": 4
+        },
+        {
+            "name": "underwear15_f",
+            "directions": 4
+        },
+        {
+            "name": "underwear16_f",
+            "directions": 4
+        },
+        {
+            "name": "underwear17_f",
+            "directions": 4
+        },
+        {
+            "name": "underwear18_f",
+            "directions": 4
+        },
+        {
+            "name": "underwear19_f",
+            "directions": 4
+        }
+    ]
+}

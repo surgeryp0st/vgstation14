@@ -1,0 +1,33 @@
+# The reagents behind vg13's asthma (reagents_bio.dm, reagents_medical.dm).
+
+- type: reagent
+  id: mucus
+  name: reagent-name-vg-mucus
+  group: Biological
+  desc: reagent-desc-vg-mucus
+  physicalDesc: reagent-physical-desc-mucus-like
+  flavor: bitter
+  color: "#13BC5E"
+
+- type: vgReagent
+  id: mucus
+  metabolism: 0.01
+  effects:
+  - !type:VgAsthmaMucus
+
+- type: reagent
+  id: albuterol
+  name: reagent-name-vg-albuterol
+  group: Medicine
+  desc: reagent-desc-vg-albuterol
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: albuterol
+  overdoseAmount: 30
+  effects:
+  - !type:VgRemoveReagents
+    reagents: [mucus]
+    amount: 20 # vg13 removes 10 units; amounts are multiples of REM (0.5)

@@ -1,33 +1,55 @@
 <p align="center"> <img alt="Space Station 14" width="880" height="300" src="https://raw.githubusercontent.com/space-wizards/asset-dump/de329a7898bb716b9d5ba9a0cd07f38e61f1ed05/github-logo.svg" /></p>
 
-/vg/station14 is a remake of /vg/station13 that runs on [Robust Toolbox](https://github.com/space-wizards/RobustToolbox), an engine written in C#.
+# /vg/station14 (work-in-progress port)
 
-This is the primary repo for /vg/station14. To prevent people forking RobustToolbox, a "content" pack is loaded by the client and server. This content pack contains everything needed to play the game on one specific server.
+A fork of [vgstation-coders/vgstation14](https://github.com/vgstation-coders/vgstation14) where [/vg/station13](https://github.com/vgstation-coders/vgstation13) (BYOND) is being ported to [Robust Toolbox](https://github.com/space-wizards/RobustToolbox), the C# engine of Space Station 14. The goal is for the game to play like /vg/station13: its rules, numbers, sprites and interface, on top of SS14's codebase.
 
-If you want to host or create content for /vg/station14, this is the repo you need. It contains both RobustToolbox and the content pack for development of new content packs.
+**It is not finished or ready to host a server.**
 
-## Links
+## Status
 
-[Website](https://ss13.moe/) | [Discord](https://discord.gg/RYnQZvxrmH) | [Forum](http://ss13.moe/forum/)
+Under way (much of it still partial):
 
-## Documentation/Wiki
+- Health, damage and combat: limbs, organs, blood, pain, grabs, guns, surgery, implants
+- Medical equipment: health analyzer, body scanner, sleeper, cryo cell, defibrillator, IV drip
+- Chemistry, metabolism, atmospherics, fire and body temperature
+- Species, tile-based movement, slipping, reach and view
+- Power (APC area channels, vg13 numbers) and hydroponics
+- Chat, examine, lobby and character options
+- /vg/station13's Box station as the main map, converted with its walls, doors, furniture and closets
 
-Our [wiki](http://ss13.moe/wiki/index.php?title=Main_Page) contains information specific to our server and codesbase, while the SS14 [docs site](https://docs.spacestation14.io/) has documentation on SS14's content, engine, game design, and resources for new contributors to the project.
+Not started or barely started: most departments (research, mining, virology, genetics, robotics, cargo and others) and antagonists.
 
-## Building
+What was decided for each system, and what is done or planned, is in [docs/_VG/port-decisions.md](docs/_VG/port-decisions.md).
 
-1. Clone this repo.
-2. Run `RUN_THIS.py` to init submodules and download the engine.
-3. Compile the solution.
+## How the code is organised
 
-[More detailed instructions on building the project.](https://docs.spacestation14.com/en/general-development/setup.html)
+Ported and new code lives in `_VG` folders. Upstream SS14 files are edited as little as possible, with each change marked `// VG` (`# VG:` in YAML), so upstream can still be merged.
+
+## Building and running
+
+You need the .NET 10 SDK (see `global.json`). After cloning this repository, from its folder:
+
+```
+python3 RUN_THIS.py
+dotnet build Content.Server
+dotnet build Content.Client
+./runserver.sh
+./runclient.sh
+```
+
+The client connects to `localhost:1212`. More on the engine and setup is in the [SS14 documentation](https://docs.spacestation14.com/en/general-development/setup.html).
+
+## /vg/station
+
+[Website](https://ss13.moe/) | [Wiki](https://ss13.moe/wiki/index.php?title=Main_Page) | [Discord](https://discord.gg/RYnQZvxrmH)
 
 ## License
 
-Code inherited from upstream Space Station 14 is licensed under [MIT](https://github.com/vgstation-coders/vgstation14/blob/master/LICENSE.TXT).
+Code inherited from upstream Space Station 14 is licensed under [MIT](LICENSE.TXT).
 
-Code in `_VG` folders (anything ported from [vgstation13](https://github.com/vgstation-coders/vgstation13) or written for vgstation14) is licensed under the [GNU AGPL v3](https://github.com/vgstation-coders/vgstation14/blob/master/LICENSE-AGPLv3.txt), as is the project as a whole when distributed.
+Code in `_VG` folders (anything ported from [vgstation13](https://github.com/vgstation-coders/vgstation13) or written for vgstation14) is licensed under the [GNU AGPL v3](LICENSE-AGPLv3.txt), as is the project as a whole when distributed.
 
-Most assets are licensed under [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) unless stated otherwise. Assets have their license and the copyright in the metadata file. [Example](https://github.com/vgstation-coders/vgstation14/blob/master/Resources/Textures/Objects/Tools/crowbar.rsi/meta.json).
+Most assets are licensed under [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) unless stated otherwise. Assets have their license and the copyright in the metadata file. [Example](Resources/Textures/Objects/Tools/crowbar.rsi/meta.json).
 
 Note that some assets are licensed under the non-commercial [CC-BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) or similar non-commercial licenses and will need to be removed if you wish to use this project commercially.
