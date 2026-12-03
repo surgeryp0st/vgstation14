@@ -671,7 +671,14 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (TryComp<DoorComponent>(obstacle, out var door))
         {
             if (door.BumpOpen && door.State is DoorState.Closed or DoorState.Denying && _tag.HasTag(uid, SharedDoorSystem.DoorBumpTag))
-                _door.TryOpen(obstacle, door, uid, predicted: false, quiet: door.State == DoorState.Denying); // server-only, so the bumper hears it too
+            {
+                // server-only, so the bumper hears it too
+                if (_door.TryOpen(obstacle, door, uid, predicted: false, quiet: door.State == DoorState.Denying))
+                {
+                    var opened = new VgDoorBumpOpenedEvent(uid);
+                    RaiseLocalEvent(obstacle, ref opened);
+                }
+            }
             return;
         }
 
@@ -1102,3 +1109,9 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         return Step(pulled, dir, glide);
     }
 }
+
+/// <summary>
+///     Raised on a door a mob's bump just opened (vg13 Bumped()), for doors that shut again after a bump.
+/// </summary>
+[ByRefEvent]
+public readonly record struct VgDoorBumpOpenedEvent(EntityUid User);

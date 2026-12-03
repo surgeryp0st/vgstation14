@@ -1,0 +1,138 @@
+# vg13 /obj/machinery/door/table (table.dm): see VgTableDoorSystem. Shut, it blocks like a table (you can see past
+# it); it has no opening animation, so the door states are the open and closed icons, facing its dir.
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: VgTableDoorBase
+  name: table door
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _VG/obj/doors/tabledoor.rsi
+    drawdepth: SmallObjects
+    layers:
+    - state: metaldoor_closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Icon
+    sprite: _VG/obj/doors/tabledoor.rsi
+    state: metaldoor_closed
+  - type: AnimationPlayer
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 100
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+  - type: Door
+    bumpOpen: true
+    clickOpen: true
+    canCrush: false
+    occludes: false
+    closeTimeOne: 0.1
+    closeTimeTwo: 0.1
+    openTimeOne: 0.1
+    openTimeTwo: 0.1
+    openingAnimationTime: 0.2
+    closingAnimationTime: 0.2
+    openSpriteState: metaldoor_open
+    closedSpriteState: metaldoor_closed
+    openingSpriteState: metaldoor_open
+    closingSpriteState: metaldoor_closed
+    openSound:
+      path: /Audio/_VG/Effects/wood_door_slam.ogg
+    closeSound:
+      path: /Audio/_VG/Effects/wood_door_slam.ogg
+  - type: Appearance
+  - type: VgTableDoor
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: VgTableDoorBase
+  id: VgTableDoor
+
+# vg13 /obj/machinery/door/table/wood: 50 health, two planks.
+- type: entity
+  parent: VgTableDoorBase
+  id: VgTableDoorWood
+  name: wooden table door
+  components:
+  - type: Sprite
+    layers:
+    - state: wooddoor_closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Icon
+    state: wooddoor_closed
+  - type: Door
+    openSpriteState: wooddoor_open
+    closedSpriteState: wooddoor_closed
+    openingSpriteState: wooddoor_open
+    closingSpriteState: wooddoor_closed
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 2
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 /obj/machinery/door/table/reinforced: 200 health, two plasteel sheets.
+- type: entity
+  parent: VgTableDoorBase
+  id: VgTableDoorReinforced
+  name: reinforced table door
+  components:
+  - type: Sprite
+    layers:
+    - state: rmetaldoor_closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Icon
+    state: rmetaldoor_closed
+  - type: Door
+    openSpriteState: rmetaldoor_open
+    closedSpriteState: rmetaldoor_closed
+    openingSpriteState: rmetaldoor_open
+    closingSpriteState: rmetaldoor_closed
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetPlasteel1:
+            min: 2
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

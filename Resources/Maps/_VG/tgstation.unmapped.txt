@@ -50,7 +50,6 @@
 3	/obj/item/weapon/storage/bag/plasticbag
 3	/obj/machinery/computer/pda_terminal
 3	/obj/machinery/cooking/deepfryer
-3	/obj/machinery/door/table/wood
 3	/obj/item/toy/balloon/glove
 3	/obj/item/weapon/storage/belt/slim
 3	/obj/machinery/computer/shuttle_control/mining
@@ -91,7 +90,6 @@
 3	/obj/machinery/computer/operating
 3	/obj/machinery/computer/slot_machine
 3	/obj/item/weapon/reagent_containers/glass/bottle/antitoxin
-3	/obj/machinery/door/table/reinforced
 3	/obj/item/device/antibody_scanner
 3	/obj/item/weapon/virusdish/random
 3	/obj/item/weapon/cartridge/medical

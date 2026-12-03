@@ -180,6 +180,9 @@ atoms:
   /obj/machinery/door/airlock/highsecurity: {proto: VgAirlockHighSecurity}
   /obj/machinery/door/firedoor/border_only: {proto: VgFirelockEdge, rot: dir}
   /obj/machinery/door/window: {proto: VgWindoor, rot: dir, states: {right: VgWindoorRight, leftsecure: VgWindoorSecure, rightsecure: VgWindoorSecureRight}}
+  /obj/machinery/door/table: {proto: VgTableDoor, rot: dir, access: true}
+  /obj/machinery/door/table/wood: {proto: VgTableDoorWood, rot: dir, access: true}
+  /obj/machinery/door/table/reinforced: {proto: VgTableDoorReinforced, rot: dir, access: true}
   /obj/machinery/door/window/brigdoor: {proto: VgWindoorSecure, id_tag: VgIdTag, rot: dir, states: {right: VgWindoorRight, left: VgWindoor, rightsecure: VgWindoorSecureRight}}
   # Blast doors and shutters mapped with density = 0 start open.
   /obj/machinery/door/poddoor: {proto: BlastDoor, open: BlastDoorOpen, id_tag: VgIdTag}

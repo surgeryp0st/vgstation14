@@ -24,7 +24,7 @@ public sealed class VgStationObjectsTest
         ("VgDoorTimer", "frame"), ("VgStatusDisplay", "frame"),
         ("VgHolosignMorgue", "base"), ("VgHolosignSwitch", "light-p"), ("VgTankDispenser", "dispenser"), ("VgIgniter", "igniter0"),
         ("VgSparker", "migniter-p"), ("VgIgnitionSwitch", "launcherbtt"), ("VgDriverButton", "launcherbtt"),
-        ("VgMassDriver", "mass_driver"),
+        ("VgMassDriver", "mass_driver"), ("VgTableDoorWood", "wooddoor_closed"),
         ("VgLinenBin", "linenbin-full"),
     };
 
