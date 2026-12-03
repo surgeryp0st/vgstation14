@@ -82,6 +82,12 @@ public sealed class VgMedicalRecordSystem : EntitySystem
 
         args.PushMarkup(Chat.VgChatFormat.Wrap("vg-examine-medical-status",
             ("physical", FormattedMessage.EscapeText(physical)), ("mental", FormattedMessage.EscapeText(mental))));
+
+        if (!string.IsNullOrWhiteSpace(record?.Notes))
+        {
+            args.PushMarkup(Chat.VgChatFormat.Wrap("vg-examine-medical-notes",
+                ("notes", FormattedMessage.EscapeText(record.Notes))));
+        }
     }
 
     private void OnGetVerbs(Entity<VgMedicalRecordComponent> ent, ref GetVerbsEvent<Verb> args)
@@ -112,6 +118,15 @@ public sealed class VgMedicalRecordSystem : EntitySystem
                 Act = () => SetStatus(ent, ent.Comp.Physical, value),
             });
         }
+    }
+
+    /// <summary>
+    ///     vg13 med_record, from character setup.
+    /// </summary>
+    public void SetNotes(Entity<VgMedicalRecordComponent> ent, string notes)
+    {
+        ent.Comp.Notes = notes;
+        Dirty(ent);
     }
 
     public void SetStatus(Entity<VgMedicalRecordComponent> ent, string physical, string mental)

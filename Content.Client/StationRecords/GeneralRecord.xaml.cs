@@ -27,6 +27,8 @@ public sealed partial class GeneralRecord : Control
         Dna.Text = Loc.GetString("general-station-record-console-record-dna",
             ("dna", record.DNA ?? Loc.GetString("generic-not-available-shorthand")));
 
+        AddVgNotes(record); // VG
+
         if (canDelete && id != null)
         {
             DeleteButton.Visible = true;

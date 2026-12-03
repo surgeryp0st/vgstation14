@@ -21,4 +21,10 @@ public sealed partial class VgMedicalRecordComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public string Mental = "Stable";
+
+    /// <summary>
+    ///     vg13 med_record: the notes written in character setup.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public string Notes = string.Empty;
 }

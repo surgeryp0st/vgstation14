@@ -9,6 +9,8 @@ using Content.Shared.Speech.Components;
 using Content.Shared.Traits.Assorted;
 using Content.Server.Preferences.Managers;
 using Content.Shared._VG.Body;
+using Content.Shared._VG.Medical;
+using Content.Shared.StationRecords;
 using Content.Shared.Hands.Components;
 using Robust.Shared.GameObjects;
 using Content.Shared._VG.Preferences;
@@ -183,6 +185,35 @@ public sealed class VgCharacterSettingsTest : GameTest
 
         // The asthma and seizures run on Life() ticks without trouble.
         await Pair.RunSeconds(6);
+    }
+
+    [Test]
+    public async Task WrittenRecordsReachTheStationAndTheCharacter()
+    {
+        var server = Pair.Server;
+        var map = await Pair.CreateTestMap();
+        var profile = new HumanoidCharacterProfile().WithVg(new VgCharacterSettings
+        {
+            EmploymentRecord = "Worked at Box.",
+            SecurityRecord = "Stole a pen.",
+        });
+
+        await server.WaitAssertion(() =>
+        {
+            var entities = server.EntMan;
+            var record = new GeneralStationRecord();
+            entities.System<VgSpawnPreferencesSystem>().ApplyRecords(record, profile.Vg);
+
+            var mob = entities.SpawnEntity("MobHuman", map.GridCoords);
+            entities.System<VgSpawnPreferencesSystem>().ApplyMedicalNotes(mob, "Allergic to honk.");
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(record.VgEmploymentNotes, Is.EqualTo("Worked at Box."));
+                Assert.That(record.VgSecurityNotes, Is.EqualTo("Stole a pen."));
+                Assert.That(entities.GetComponent<VgMedicalRecordComponent>(mob).Notes, Is.EqualTo("Allergic to honk."));
+            });
+        });
     }
 
     [Test]

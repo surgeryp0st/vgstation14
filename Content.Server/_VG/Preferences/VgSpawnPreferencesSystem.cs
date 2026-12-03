@@ -1,6 +1,9 @@
 using System.Linq;
 using System.Text.RegularExpressions;
 using Content.Shared._VG.Body;
+using Content.Shared._VG.Medical;
+using Content.Shared.StationRecords;
+using Content.Shared.StationRecords.Events;
 using Content.Shared._VG.Preferences;
 using Content.Shared.GameTicking;
 using Content.Shared.Humanoid;
@@ -26,6 +29,7 @@ public sealed partial class VgSpawnPreferencesSystem : EntitySystem
     [Dependency] private SharedStorageSystem _storage = default!;
     [Dependency] private SharedVgBodySystem _body = default!;
     [Dependency] private VgHandicapSystem _handicaps = default!;
+    [Dependency] private VgMedicalRecordSystem _medicalRecords = default!;
 
     private static readonly EntProtoId Inhaler = "VgInhaler";
 
@@ -39,12 +43,33 @@ public sealed partial class VgSpawnPreferencesSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnSpawnComplete);
+        SubscribeLocalEvent<GeneralRecordCreatedEvent>(OnRecordCreated);
     }
 
     private void OnSpawnComplete(PlayerSpawnCompleteEvent ev)
     {
         Apply(ev.Mob, ev.Profile.Vg);
         ApplyUnderwear(ev.Mob, ev.Profile);
+        ApplyMedicalNotes(ev.Mob, ev.Profile.Vg.MedicalRecord);
+    }
+
+    private void OnRecordCreated(ref GeneralRecordCreatedEvent ev)
+    {
+        ApplyRecords(ev.Record, ev.Profile.Vg);
+    }
+
+    public void ApplyRecords(GeneralStationRecord record, VgCharacterSettings vg)
+    {
+        record.VgEmploymentNotes = vg.EmploymentRecord;
+        record.VgSecurityNotes = vg.SecurityRecord;
+    }
+
+    public void ApplyMedicalNotes(EntityUid mob, string notes)
+    {
+        if (string.IsNullOrWhiteSpace(notes))
+            return;
+
+        _medicalRecords.SetNotes((mob, EnsureComp<VgMedicalRecordComponent>(mob)), notes);
     }
 
     private void ApplyUnderwear(EntityUid mob, HumanoidCharacterProfile profile)
