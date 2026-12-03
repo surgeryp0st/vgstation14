@@ -177,6 +177,7 @@ public sealed partial class ServerGameTicker
         }
 
         _playerGameStatuses[player.UserId] = ready ? PlayerGameStatus.ReadyToPlay : PlayerGameStatus.NotReadyToPlay;
+        RaiseLocalEvent(new _VG.Lobby.VgReadyChangedEvent(player, ready)); // VG
         RaiseNetworkEvent(GetStatusMsg(player), player.Channel);
         // update server info to reflect new ready count
         UpdateInfoText();

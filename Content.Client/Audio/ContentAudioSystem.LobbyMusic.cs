@@ -163,6 +163,9 @@ public sealed partial class ContentAudioSystem
         if (_lobbySoundtrackInfo != null || !_configManager.GetCVar(CCVars.LobbyMusicEnabled))
             return;
 
+        if (!_configManager.GetCVar(Content.Shared._VG.CCVar.VgCCVars.LobbyMusic)) // VG: vg13's NO_LOBBY_MUSIC
+            return;
+
         _lobbyPlaylist = playlist;
         if (_lobbyPlaylist.Length == 0)
         {

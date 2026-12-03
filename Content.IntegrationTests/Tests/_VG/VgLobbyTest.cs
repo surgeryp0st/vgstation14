@@ -1,7 +1,16 @@
 #nullable enable
+using System;
 using System.Linq;
+using System.Reflection;
+using Robust.Client.UserInterface.Controls;
 using Content.Client._VG.Lobby;
 using Content.Client.Lobby;
+using Content.Client.UserInterface.Systems.Guidebook;
+using Content.Client.Guidebook.Controls;
+using Content.Server._VG.Lobby;
+using Content.Shared._VG.CCVar;
+using Content.Shared.Preferences;
+using Robust.Client.UserInterface;
 using Content.Shared._VG.Lobby;
 using Content.Shared.CCVar;
 using Robust.Client.State;
@@ -46,6 +55,10 @@ public sealed class VgLobbyTest
             var lobby = client.ResolveDependency<IStateManager>().CurrentState as LobbyState;
             Assert.That(lobby?.Lobby, Is.Not.Null, "in the lobby");
             var view = lobby!.Lobby!.VgView;
+            Assert.That(view.PredictButton.Visible, "prediction before the round");
+            Assert.That(client.CfgMan.GetCVar(VgCCVars.LobbyMusic), Is.False, "vg13 plays no lobby music");
+            var windows = client.ResolveDependency<IUserInterfaceManager>().WindowRoot.Children;
+            Assert.That(windows.OfType<GuidebookWindow>().Any(w => w.IsOpen), Is.False, "no guidebook over the lobby");
             Assert.That(view.ReadyButton.Visible, "ready before the round");
             Assert.That(view.JoinButton.Visible, Is.False);
             Assert.That(view.ObserveButton.Disabled);
@@ -68,7 +81,68 @@ public sealed class VgLobbyTest
             Assert.That(view.ReadyButton.Text, Does.Contain("Cancel"));
         });
 
+        // vg13 predict_manifest(): the ready player's high preference job.
+        await server.WaitAssertion(() =>
+        {
+            var predicted = server.System<VgLobbySystem>().PredictManifest();
+            Assert.That(predicted, Is.Not.Empty);
+            Assert.That(predicted.Select(c => c.Quantity), Is.All.EqualTo(1));
+        });
+
+        // Opening Setup Character leaves you ready.
+        await client.WaitPost(() =>
+        {
+            var view = ((LobbyState) client.ResolveDependency<IStateManager>().CurrentState).Lobby!.VgView;
+            Press(view.SetupButton);
+        });
+        await pair.RunTicksSync(30);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(server.System<VgLobbySystem>().GetState().Players.Single().Ready, "still ready");
+        });
+
         await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task LateJoinTableListsTheOpenPositions()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings
+        {
+            Connected = true,
+            InLobby = true,
+            DummyTicker = false,
+            Dirty = true,
+        });
+        var server = pair.Server;
+        var client = pair.Client;
+
+        // The round starts with the player still in the lobby.
+        await server.WaitPost(() => server.System<Content.Server.GameTicking.ServerGameTicker>().StartRound());
+        await pair.RunTicksSync(30);
+
+        VgJobTableWindow window = default!;
+        await client.WaitPost(() =>
+        {
+            window = new VgJobTableWindow(false);
+            window.OpenCentered();
+        });
+        await pair.RunTicksSync(30);
+
+        await client.WaitAssertion(() =>
+        {
+            // The header, at least one department heading and its jobs.
+            Assert.That(window.Table.ChildCount, Is.GreaterThan(2));
+            window.Close();
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    private static void Press(BaseButton button)
+    {
+        var field = typeof(BaseButton).GetField("OnPressed", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        ((Action<BaseButton.ButtonEventArgs>) field.GetValue(button)!).Invoke(null!);
     }
 
     [Test]

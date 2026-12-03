@@ -399,6 +399,7 @@ namespace Content.Server.GameTicking
             if (DummyTicker)
                 return;
 
+            RaiseLocalEvent(new _VG.Lobby.VgObservingEvent(player)); // VG
             PlayerJoinGame(player);
             SpawnObserver(player);
         }

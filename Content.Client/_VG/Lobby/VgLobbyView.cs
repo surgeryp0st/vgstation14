@@ -1,8 +1,6 @@
 using System.Numerics;
 using Content.Client.CrewManifest;
 using Content.Client.GameTicking;
-using Content.Client.LateJoin;
-using Content.Client.Lobby.UI;
 using Content.Client.Stylesheets;
 using Content.Shared._VG.Lobby;
 using Content.Shared.CCVar;
@@ -33,6 +31,7 @@ public sealed partial class VgLobbyView : Control
     private TimeSpan _nextRequest;
 
     public readonly Button SetupButton = Option("vg-lobby-setup-character");
+    public readonly Button PredictButton = Option("vg-lobby-predict-manifest");
     public readonly Button ReadyButton = Option("vg-lobby-declare-ready");
     public readonly Button ManifestButton = Option("vg-lobby-view-manifest");
     public readonly Button JoinButton = Option("vg-lobby-join-game");
@@ -59,6 +58,7 @@ public sealed partial class VgLobbyView : Control
         var options = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, Margin = new Thickness(10), SeparationOverride = 6 };
         options.AddChild(new Label { Text = Loc.GetString("vg-lobby-options-title"), StyleClasses = { StyleClass.LabelHeading }, Align = Label.AlignMode.Center });
         options.AddChild(SetupButton);
+        options.AddChild(PredictButton);
         options.AddChild(ReadyButton);
         options.AddChild(ManifestButton);
         options.AddChild(JoinButton);
@@ -81,14 +81,11 @@ public sealed partial class VgLobbyView : Control
         Status.AddChild(_counts);
         Status.AddChild(scroll);
 
-        SetupButton.OnPressed += _ =>
-        {
-            SetReady(false);
-            openCharacterSetup();
-        };
+        SetupButton.OnPressed += _ => openCharacterSetup();
+        PredictButton.OnPressed += _ => new VgJobTableWindow(true).OpenCentered();
         ReadyButton.OnPressed += _ => SetReady(!Ticker.AreWeReady);
-        JoinButton.OnPressed += _ => new LateJoinGui().OpenCentered();
-        ObserveButton.OnPressed += _ => new ObserveWarningWindow().OpenCentered();
+        JoinButton.OnPressed += _ => new VgJobTableWindow(false).OpenCentered();
+        ObserveButton.OnPressed += _ => new VgObserveWindow().OpenCentered();
         ManifestButton.OnPressed += _ =>
         {
             foreach (var station in Ticker.StationNames.Keys)
@@ -138,6 +135,7 @@ public sealed partial class VgLobbyView : Control
 
         // vg13 new_player_panel_proc(): ready before the round, join and the manifest during it.
         ReadyButton.Visible = !started;
+        PredictButton.Visible = !started;
         ReadyButton.Text = Loc.GetString(ticker.AreWeReady ? "vg-lobby-cancel-ready" : "vg-lobby-declare-ready");
         JoinButton.Visible = started;
         JoinButton.Disabled = ticker.DisallowedLateJoin;

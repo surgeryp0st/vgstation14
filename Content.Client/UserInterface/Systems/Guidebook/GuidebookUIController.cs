@@ -41,6 +41,9 @@ public sealed partial class GuidebookUIController : UIController, IOnStateEntere
         HandleStateEntered(state);
     }
 
+    // VG: kept as a flag so upstream merges still see their code
+    private static readonly bool VgLobbyGuidebook = false;
+
     private void HandleStateEntered(State state)
     {
         DebugTools.Assert(_guideWindow == null);
@@ -51,6 +54,7 @@ public sealed partial class GuidebookUIController : UIController, IOnStateEntere
         _guideWindow.OnOpen += OnWindowOpen;
 
         if (state is LobbyState &&
+            VgLobbyGuidebook && // VG: vg13 opens no guide over the lobby
             _jobRequirements.FetchOverallPlaytime() < TimeSpan.FromMinutes(PlaytimeOpenGuidebook))
         {
             OpenGuidebook();

@@ -14,6 +14,14 @@ public sealed class VgLobbyClientSystem : EntitySystem
         base.Initialize();
 
         SubscribeNetworkEvent<VgLobbyStateEvent>(ev => State = ev);
+        SubscribeNetworkEvent<VgJobTableEvent>(ev => JobTableReceived?.Invoke(ev));
+    }
+
+    public event Action<VgJobTableEvent>? JobTableReceived;
+
+    public void RequestJobTable(bool prediction)
+    {
+        RaiseNetworkEvent(new VgJobTableRequestEvent(prediction));
     }
 
     public void Request()

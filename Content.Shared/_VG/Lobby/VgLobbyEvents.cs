@@ -22,3 +22,26 @@ public sealed class VgLobbyStateEvent(string? splash, string mode, List<VgLobbyP
 
 [Serializable, NetSerializable]
 public readonly record struct VgLobbyPlayer(string Name, bool Ready);
+
+/// <summary>
+///     Asks for vg13's late join table (new_player.dm LateChoices()) or its Manifest Prediction (ViewPrediction()).
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class VgJobTableRequestEvent(bool prediction) : EntityEventArgs
+{
+    public readonly bool Prediction = prediction;
+}
+
+[Serializable, NetSerializable]
+public sealed class VgJobTableEvent(bool prediction, List<VgJobCount> jobs) : EntityEventArgs
+{
+    public readonly bool Prediction = prediction;
+    public readonly List<VgJobCount> Jobs = jobs;
+}
+
+/// <summary>
+///     For the prediction, <see cref="Quantity"/> is the ready players with the job as their high preference; for late
+///     joining, those who hold it, and <see cref="Active"/> those of them who aren't away.
+/// </summary>
+[Serializable, NetSerializable]
+public readonly record struct VgJobCount(string Job, int Quantity, int Active);
