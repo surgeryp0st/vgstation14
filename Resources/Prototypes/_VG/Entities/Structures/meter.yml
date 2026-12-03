@@ -1,0 +1,61 @@
+# vg13 /obj/machinery/meter (atmoalter/meter.dm): a dial on the pipe under it; see VgMeterSystem.
+- type: entity
+  parent: BaseStructure
+  id: VgMeter
+  name: meter
+  description: A gas flow meter.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/meter.rsi
+    noRot: true
+    drawdepth: FloorObjects
+    layers:
+    - state: meterX
+      map: ["enum.VgMeterVisuals.State"]
+  - type: Icon
+    sprite: _VG/obj/meter.rsi
+    state: meter1_4
+  - type: Fixtures # vg13: density 0
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        hard: false
+        mask:
+        - MachineMask
+  - type: InteractionOutline
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: ExtensionCableReceiver
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgMeterVisuals.State:
+        enum.VgMeterVisuals.State:
+          meterX: { state: meterX }
+          meter0: { state: meter0 }
+          meter1_1: { state: meter1_1 }
+          meter1_2: { state: meter1_2 }
+          meter1_3: { state: meter1_3 }
+          meter1_4: { state: meter1_4 }
+          meter1_5: { state: meter1_5 }
+          meter1_6: { state: meter1_6 }
+          meter2_1: { state: meter2_1 }
+          meter2_2: { state: meter2_2 }
+          meter2_3: { state: meter2_3 }
+          meter2_4: { state: meter2_4 }
+          meter2_5: { state: meter2_5 }
+          meter2_6: { state: meter2_6 }
+          meter3_1: { state: meter3_1 }
+          meter3_2: { state: meter3_2 }
+          meter3_3: { state: meter3_3 }
+          meter3_4: { state: meter3_4 }
+          meter3_5: { state: meter3_5 }
+          meter3_6: { state: meter3_6 }
+          meter4: { state: meter4 }
+  - type: VgMeter

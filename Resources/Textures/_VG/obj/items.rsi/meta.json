@@ -24,6 +24,79 @@
     },
     {
       "name": "splint"
+    },
+    {
+      "name": "implantcase-0"
+    },
+    {
+      "name": "implantcase-r"
+    },
+    {
+      "name": "implantcase-b"
+    },
+    {
+      "name": "implantcase-o"
+    },
+    {
+      "name": "implantpad-0"
+    },
+    {
+      "name": "implantpad-1",
+      "delays": [
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "cimplanter1"
+    },
+    {
+      "name": "cimplanter0"
+    },
+    {
+      "name": "cimplanter2",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "therm_digi_1",
+      "delays": [
+        [
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "therm_mercury"
+    },
+    {
+      "name": "therm_mercury_broke"
+    },
+    {
+      "name": "therm_mercury_high"
+    },
+    {
+      "name": "therm_mercury_low"
+    },
+    {
+      "name": "therm_byond"
+    },
+    {
+      "name": "therm_byond_high"
+    },
+    {
+      "name": "therm_byond_low"
     }
   ]
 }

@@ -1,0 +1,81 @@
+# vg13 windows and grilles (code/game/objects/structures/window.dm, fullwindow.dm, grille.dm). SS14 behaviour, vg13
+# icons: a grille is "grille" + junction with the grilles around it; a full window "frwindow" + junction with full
+# windows; a directional window joins windows beside it facing the same way and is cut at the corners where another
+# window shares its tile (VgDirectionalWindowIcon).
+
+- type: entity
+  parent: Grille
+  id: VgGrille
+  components:
+  - type: Sprite
+    sprite: _VG/obj/structures.rsi
+  - type: Icon
+    sprite: _VG/obj/structures.rsi
+    state: grille0
+  - type: IconSmooth
+    key: grilles
+    states:
+    - !type:VgJunctionSpriteSmoothing
+      base: grille
+      mask: [ grilles ]
+      index: 0
+
+- type: entity
+  parent: WindowReinforcedDirectional
+  id: VgWindowReinforcedDirectional
+  components:
+  - type: Sprite
+    sprite: _VG/obj/structures/window.rsi
+    state: rwindow0
+    noRot: true
+  - type: Icon
+    sprite: _VG/obj/structures/window.rsi
+    state: rwindow0
+  - type: VgDirectionalWindowIcon
+    base: rwindow
+
+- type: entity
+  parent: PlasmaReinforcedWindowDirectional
+  id: VgPlasmaWindowReinforcedDirectional
+  components:
+  - type: Sprite
+    sprite: _VG/obj/structures/window.rsi
+    state: plasmarwindow0
+    noRot: true
+  - type: Icon
+    sprite: _VG/obj/structures/window.rsi
+    state: plasmarwindow0
+  - type: VgDirectionalWindowIcon
+    base: plasmarwindow
+
+- type: entity
+  parent: ReinforcedWindow
+  id: VgWindowReinforced
+  components:
+  - type: Sprite
+    sprite: _VG/obj/structures/window.rsi
+  - type: Icon
+    sprite: _VG/obj/structures/window.rsi
+    state: frwindow0
+  - type: IconSmooth
+    key: vgFullWindow
+    states:
+    - !type:VgJunctionSpriteSmoothing
+      base: frwindow
+      mask: [ vgFullWindow ]
+
+- type: entity
+  parent: ReinforcedPlasmaWindow
+  id: VgPlasmaWindowReinforced
+  components:
+  - type: Sprite
+    sprite: _VG/obj/structures/window.rsi
+  - type: Icon
+    sprite: _VG/obj/structures/window.rsi
+    state: fplasmarwindow0
+  - type: IconSmooth
+    key: vgFullWindow
+    states:
+    - !type:VgJunctionSpriteSmoothing
+      base: fplasmarwindow
+      mask: [ vgFullWindow ]

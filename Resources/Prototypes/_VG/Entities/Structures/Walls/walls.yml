@@ -1,0 +1,233 @@
+# vg13 walls (code/game/turfs/simulated/walls.dm, shuttle.dm). The icon is walltype + junction (smoothwall.dm): the
+# BYOND dirs of the neighbours it joins. Plain and reinforced walls join each other; shuttle walls join shuttle walls,
+# doors, grilles and the shuttle's own structures (engines, diagonal walls). SS14 behaviour, vg13 icons.
+
+- type: entity
+  parent: WallSolid
+  id: VgWall
+  components:
+  - type: Sprite
+    sprite: _VG/turf/walls.rsi
+  - type: Icon
+    sprite: _VG/turf/walls.rsi
+    state: metal0
+  - type: IconSmooth
+    key: vgWall
+    states:
+    - !type:VgJunctionSpriteSmoothing
+      base: metal
+      mask: [ vgWall ]
+
+- type: entity
+  parent: WallReinforced
+  id: VgWallReinforced
+  components:
+  - type: Sprite
+    sprite: _VG/turf/walls.rsi
+  - type: Icon
+    sprite: _VG/turf/walls.rsi
+    state: rwall0
+  - type: IconSmooth
+    key: vgWall
+    states:
+    - !type:VgJunctionSpriteSmoothing
+      base: rwall
+      mask: [ vgWall ]
+
+- type: entity
+  parent: WallShuttle
+  id: VgWallShuttle
+  components:
+  - type: Sprite
+    sprite: _VG/turf/shuttle.rsi
+  - type: Icon
+    sprite: _VG/turf/shuttle.rsi
+    state: swall0
+  - type: IconSmooth
+    key: vgShuttleWall
+    states:
+    - !type:VgJunctionSpriteSmoothing
+      base: swall
+      mask: [ vgShuttleWall, vgShuttle, doors, grilles ]
+
+# vg13 /turf/simulated/wall/shuttle/unsmoothed/black: one icon, turned by its dir.
+- type: entity
+  parent: WallShuttle
+  id: VgWallShuttleBlackUnsmoothed
+  suffix: Black, unsmoothed
+  components:
+  - type: Sprite
+    sprite: _VG/turf/shuttle.rsi
+    state: wall3
+    noRot: true
+  - type: Icon
+    sprite: _VG/turf/shuttle.rsi
+    state: wall3
+  - type: IconSmooth # only says what it is, for the shuttle walls around it to join up with
+    key: vgShuttleWall
+    states: []
+
+# vg13 /obj/structure/shuttle: the shuttle's fittings, here only to look the part. Shuttle walls join up with them.
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: VgShuttleStructureBase
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _VG/turf/shuttle.rsi
+    noRot: true
+    drawdepth: Walls
+  - type: IconSmooth # only says what it is, for the shuttle walls around it to join up with
+    key: vgShuttle
+    states: []
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 1000
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: PlasteelStaticMod
+
+# The heater sits behind the shuttle's glass on airless plating; the propulsion nozzle hangs off the hull in space.
+- type: entity
+  parent: VgShuttleStructureBase
+  id: VgShuttleEngineHeater
+  name: heater
+  components:
+  - type: Sprite
+    state: heater
+
+- type: entity
+  parent: VgShuttleStructureBase
+  id: VgShuttleEnginePropulsion
+  name: propulsion
+  components:
+  - type: Transform
+    anchored: false # it stands on space, which has no tile to anchor to
+  - type: Sprite
+    state: propulsion
+  - type: Occluder
+
+- type: entity
+  parent: VgShuttleEnginePropulsion
+  id: VgShuttleEnginePropulsionLeft
+  suffix: Left
+  components:
+  - type: Sprite
+    state: propulsion_l
+
+- type: entity
+  parent: VgShuttleEnginePropulsion
+  id: VgShuttleEnginePropulsionRight
+  suffix: Right
+  components:
+  - type: Sprite
+    state: propulsion_r
+
+# vg13 diag_wall: a shuttle's rounded corner, on space. Its dir picks which corner is cut away (south: the south-west).
+- type: entity
+  parent: VgShuttleStructureBase
+  id: VgShuttleDiagonalWall
+  name: wall
+  description: A huge chunk of metal used to separate rooms.
+  components:
+  - type: Transform
+    anchored: false # it stands on space, which has no tile to anchor to
+  - type: Sprite
+    state: diagonalWall
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PolygonShape
+          vertices:
+          - "-0.5,0.5"
+          - "0.5,0.5"
+          - "0.5,-0.5"
+        density: 1000
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+  - type: Occluder
+    boundingBox: "-0.5,-0.5,0.5,0.5"
+
+- type: entity
+  parent: VgShuttleDiagonalWall
+  id: VgShuttleDiagonalWallSmooth
+  suffix: Smooth
+  components:
+  - type: Sprite
+    state: diagonalWallS
+
+- type: entity
+  parent: VgShuttleDiagonalWall
+  id: VgShuttleDiagonalWallBlack
+  suffix: Black
+  components:
+  - type: Sprite
+    state: diagonalWall3
+
+- type: entity
+  parent: VgShuttleDiagonalWall
+  id: VgShuttleDiagonalWallSmoothBlack
+  suffix: Smooth, black
+  components:
+  - type: Sprite
+    state: diagonalWall3S
+
+# vg13 /turf/unsimulated/wall: the riveted wall of CentCom and the like, one icon that doesn't join up.
+- type: entity
+  parent: WallReinforced
+  id: VgWallRiveted
+  name: riveted wall
+  components:
+  - type: Sprite
+    sprite: _VG/turf/walls.rsi
+    state: riveted
+  - type: Icon
+    sprite: _VG/turf/walls.rsi
+    state: riveted
+  - type: IconSmooth
+    enabled: false
+    key: vgWallRiveted
+    states: []
+
+# vg13 /obj/machinery/door/unpowered/shuttle: a shuttle's door, no power, opens when walked into or clicked.
+- type: entity
+  parent: BaseMaterialDoorNavMap
+  id: VgShuttleDoor
+  name: shuttle door
+  description: It opens and closes.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/doors/shuttle.rsi
+    layers:
+    - state: door_closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Door
+    bumpOpen: true
+    openSpriteState: door_open
+    closedSpriteState: door_closed
+    openingSpriteState: door_opening
+    closingSpriteState: door_closing
+    openTimeOne: 0.4
+    openTimeTwo: 0.3
+    closeTimeOne: 0.3
+    closeTimeTwo: 0.4
+    openingAnimationTime: 0.8 # animation_delay 7 ticks; the icon's 8 frames
+    closingAnimationTime: 0.8
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: PlasteelStaticMod

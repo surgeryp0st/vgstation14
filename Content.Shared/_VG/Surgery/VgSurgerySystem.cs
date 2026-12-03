@@ -203,12 +203,16 @@ public sealed partial class VgSurgerySystem : EntitySystem
     /// <summary>
     ///     vg13 tool_quality(): how likely this tool is to get the step right, in percent.
     /// </summary>
-    private float ToolQuality(VgSurgeryStep step, VgSurgeryArgs args)
+    public float ToolQuality(VgSurgeryStep step, VgSurgeryArgs args)
     {
         float quality = 0;
         if (ToolId(args.Tool) is { } id && step.Tools.TryGetValue(id, out var listed))
         {
             quality = listed;
+        }
+        else if (step.AnyItem && HasComp<Content.Shared.Item.ItemComponent>(args.Tool))
+        {
+            quality = 100;
         }
         else if (step.Qualities.Count > 0 && TryComp<Content.Shared.Tools.Components.ToolComponent>(args.Tool, out var tool))
         {

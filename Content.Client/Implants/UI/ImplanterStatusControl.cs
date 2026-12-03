@@ -39,6 +39,15 @@ public sealed partial class ImplanterStatusControl : Control
     {
         _parent.UiUpdateNeeded = false;
 
+        // VG: vg13 implanters only implant: just what's loaded, no mode.
+        if (_parent.ImplantOnly)
+        {
+            _label.SetMarkup(_parent.ImplanterSlot.HasItem
+                ? Loc.GetString("vg-implanter-status-loaded", ("implantName", _parent.ImplantData.Item1))
+                : Loc.GetString("vg-implanter-status-empty"));
+            return;
+        }
+
         var modeStringLocalized = _parent.CurrentMode switch
         {
             ImplanterToggleMode.Draw => Loc.GetString("implanter-draw-text"),

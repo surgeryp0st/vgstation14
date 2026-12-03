@@ -1,0 +1,139 @@
+# vg13 reagentgrinder.dm blend_items and juice_items, on the SS14 items that match them (see VgGrindPrototype). Keyed by
+# entity prototype id, found through parents. Food, drinks and pills need no entry: grinding pours out their reagents.
+# U_PER_SHEET is 20.
+#
+# Not ported, the reagent or item doesn't exist yet: wood and logs (sawdust; pulp when juiced), paper,
+# newspapers and books (pulp), diamond (diamond dust), phazon, reticulite, lead, wax and candles, nettles (formic acid),
+# death nettles (phenol), charcoal and bone sheets, scrap, cherries (cherry jelly), plastellium, ectoplasm, egg shells,
+# rock slivers, ice crystals, novaflowers, the butt, green grapes, jungle and poison berries, potatoes, plump helmets,
+# pomegranates and pomegrenades.
+
+# --- Grind: sheets, per sheet.
+- type: vgGrind
+  id: SheetSteel
+  grind: { Iron: 20 }
+  perSheet: true
+
+- type: vgGrind
+  id: SheetPlasma
+  grind: { Plasma: 20 }
+  perSheet: true
+
+- type: vgGrind
+  id: SheetUranium
+  grind: { Uranium: 20 }
+  perSheet: true
+
+- type: vgGrind
+  id: SheetGlass
+  grind: { silica: 20 }
+  mortar: { silica: 20 }
+  perSheet: true
+
+- type: vgGrind
+  id: MaterialBananium
+  grind: { JuiceBanana: 20 }
+  perSheet: true
+
+- type: vgGrind
+  id: IngotSilver
+  grind: { Silver: 20 }
+  perSheet: true
+
+- type: vgGrind
+  id: IngotGold
+  grind: { Gold: 20 }
+  perSheet: true
+
+# --- Grind: other things, once each (a cable coil gives 10 copper however long it is).
+- type: vgGrind
+  id: SeedBase
+  grind: { Blackpepper: 5 }
+
+- type: vgGrind
+  id: Flare
+  grind: { Sulfur: 10 }
+
+- type: vgGrind
+  id: CableStack
+  grind: { Copper: 10 }
+
+- type: vgGrind
+  id: BasePowerCell
+  grind: { Lithium: 10 }
+
+- type: vgGrind
+  id: Matchstick
+  grind: { Phosphorus: 2 }
+
+# --- The mortar only (mortar.dm): soda cans, full or empty, crush into aluminium.
+- type: vgGrind
+  id: DrinkCanBase
+  mortar: { Aluminium: 10 }
+
+# --- Produce: ground from its nutriment (times the factor), and juiced by potency; the mortar makes a fixed amount.
+- type: vgGrind
+  id: FoodSoybeans
+  mortar: { MilkSoy: 1 }
+  nutriment: { MilkSoy: 10 }
+
+- type: vgGrind
+  id: FoodTomato
+  mortar: { Ketchup: 2 }
+  nutriment: { Ketchup: 7 }
+  juice: JuiceTomato
+
+- type: vgGrind
+  id: FoodCorn
+  mortar: { Cornoil: 3 }
+  nutriment: { Cornoil: 1 }
+
+- type: vgGrind
+  id: WheatBushel
+  mortar: { Flour: 5 }
+  nutriment: { Flour: 5 }
+
+- type: vgGrind
+  id: RiceBushel
+  mortar: { Rice: 5 }
+  nutriment: { Rice: 5 }
+
+- type: vgGrind
+  id: FoodCarrot
+  juice: JuiceCarrot
+
+- type: vgGrind
+  id: FoodGrape
+  juice: JuiceGrape
+
+- type: vgGrind
+  id: FoodBerries
+  juice: JuiceBerry
+
+- type: vgGrind
+  id: FoodBanana
+  juice: JuiceBanana
+
+- type: vgGrind
+  id: FoodApple
+  juice: JuiceApple
+
+- type: vgGrind
+  id: FoodLemon
+  juice: JuiceLemon
+
+- type: vgGrind
+  id: FoodOrange
+  juice: JuiceOrange
+
+- type: vgGrind
+  id: FoodLime
+  juice: JuiceLime
+
+- type: vgGrind
+  id: FoodWatermelon
+  juice: JuiceWatermelon
+
+- type: vgGrind
+  id: FoodWatermelonSlice
+  juice: JuiceWatermelon

@@ -155,7 +155,7 @@ public sealed partial class VgBodyTemperatureSystem : EntitySystem
         var comp = ent.Comp;
         var species = _species.Get(uid);
         var alive = !_mobState.IsDead(uid);
-        var inCryo = HasComp<InsideCryoPodComponent>(uid);
+        var inCryo = HasComp<InsideCryoPodComponent>(uid) || HasComp<Content.Shared._VG.Medical.VgInsideCryoCellComponent>(uid);
         var temperature = temperatureComp.Temperature;
         var stage = Stage(temperature, species, inCryo);
 

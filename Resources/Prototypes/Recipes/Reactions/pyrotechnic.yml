@@ -61,15 +61,5 @@
   products:
     Ash: 1
 
-- type: reaction
-  id: WeldingFuelBreakdown
-  source: true
-  requiredMixerCategories:
-  - Centrifuge
-  reactants:
-    WeldingFuel:
-      amount: 10
-  products:
-    Ethanol: 5
-    Hydrogen: 3
-    Sulfur: 2
+# VG: WeldingFuelBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
+

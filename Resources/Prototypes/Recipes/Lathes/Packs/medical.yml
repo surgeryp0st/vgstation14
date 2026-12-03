@@ -82,12 +82,12 @@
 - type: latheRecipePack
   id: MedicalBoardsStatic
   recipes:
-  - ElectrolysisUnitMachineCircuitboard
-  - CentrifugeMachineCircuitboard
+  # VG: electrolysis unit and centrifuge boards removed
   - ChemDispenserMachineCircuitboard
   - ChemMasterMachineCircuitboard
   - CondenserMachineCircuitBoard
   - HotplateMachineCircuitboard
+  - VgChemCoolerMachineCircuitboard # VG: vg13's cooler
 
 ## Dynamic
 
@@ -107,6 +107,6 @@
 - type: latheRecipePack
   id: MedicalBoards
   recipes:
-  - StasisBedMachineCircuitboard
+  # VG: stasis bed board removed (SS14's stasis bed is disabled)
   - CryoPodMachineCircuitboard
   - BiomassReclaimerMachineCircuitboard

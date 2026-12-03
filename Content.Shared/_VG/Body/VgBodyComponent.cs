@@ -59,6 +59,44 @@ public sealed partial class VgBodyComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool Pale;
+
+    /// <summary>
+    ///     vg13 op_stage.eyes: how far eye surgery has got (0 none, 1 corneas cut, 2 lifted, 3 mended).
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public int EyesStage;
+
+    /// <summary>
+    ///     vg13 pulse: how fast the heart beats, worked out by the server every 5 Life() ticks (handle_pulse()).
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public VgPulse Pulse = VgPulse.Normal;
+
+    /// <summary>
+    ///     vg13 life_tick when <see cref="Pulse"/> was read, for get_pulse()'s wobble.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public int PulseTick;
+
+    /// <summary>
+    ///     vg13 tod: the station time of death, cleared when revived.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public string? TimeOfDeath;
+}
+
+/// <summary>
+///     vg13 PULSE_NONE to PULSE_THREADY.
+/// </summary>
+public enum VgPulse : byte
+{
+    None,
+    TooSlow,
+    Slow,
+    Normal,
+    Fast,
+    TooFast,
+    Thready,
 }
 
 /// <summary>

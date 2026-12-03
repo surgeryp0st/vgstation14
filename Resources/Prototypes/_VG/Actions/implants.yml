@@ -1,0 +1,11 @@
+# The hotbar button of implants vg13 sets off only by emote (vg.implant_buttons). Its icon is the implant.
+- type: entity
+  parent: BaseAction
+  id: ActionVgActivateImplant
+  name: Activate implant
+  description: Does what the implant's activation emote does.
+  components:
+  - type: Action
+    useDelay: 1
+  - type: InstantAction
+    event: !type:VgActivateImplantEvent

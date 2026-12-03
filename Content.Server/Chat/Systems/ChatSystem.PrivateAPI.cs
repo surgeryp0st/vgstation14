@@ -194,6 +194,9 @@ public sealed partial class ChatSystem
         var ent = Identity.Entity(source, EntityManager);
         string name = FormattedMessage.EscapeText(nameOverride ?? Name(ent));
 
+        // VG: vg13 emote keys (*pale) show vg13's text; implants listen for any emote.
+        Content.Shared._VG.Implants.VgEmoteEvent? vgEmote = checkEmote ? VgEmoteKey(ref action) : null;
+
         // Emotes use Identity.Name, since it doesn't actually involve your voice at all.
         // VG: vg13's emote line.
         var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-emote-wrap",
@@ -201,8 +204,11 @@ public sealed partial class ChatSystem
             ("entity", ent),
             ("message", FormattedMessage.EscapeText(FormattedMessage.RemoveMarkupOrThrow(action))));
 
-        if (checkEmote &&
-            !TryEmoteChatInput(source, action))
+        var vgShow = !checkEmote || TryEmoteChatInput(source, action); // VG: implants hear emotes SS14 doesn't show too
+        if (vgEmote is { } vgEv) // VG
+            VgRaiseEmote(source, vgEv);
+
+        if (!vgShow) // VG
             return;
 
         SendInVoiceRange(ChatChannel.Emotes, action, wrappedMessage, source, range, author);

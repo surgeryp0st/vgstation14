@@ -1,0 +1,120 @@
+# vg13 footsteps.dm sound lists (sounds_floor, sounds_floor_barefoot, ...).
+
+- type: soundCollection
+  id: VgFootstepFloor
+  files:
+  - /Audio/_VG/Effects/footstep/floor1.ogg
+  - /Audio/_VG/Effects/footstep/floor2.ogg
+  - /Audio/_VG/Effects/footstep/floor3.ogg
+  - /Audio/_VG/Effects/footstep/floor4.ogg
+  - /Audio/_VG/Effects/footstep/floor5.ogg
+
+- type: soundCollection
+  id: VgFootstepFloorBarefoot
+  files:
+  - /Audio/_VG/Effects/footstep/hardbarefoot1.ogg
+  - /Audio/_VG/Effects/footstep/hardbarefoot2.ogg
+  - /Audio/_VG/Effects/footstep/hardbarefoot3.ogg
+  - /Audio/_VG/Effects/footstep/hardbarefoot4.ogg
+  - /Audio/_VG/Effects/footstep/hardbarefoot5.ogg
+
+- type: soundCollection
+  id: VgFootstepFloorClaw
+  files:
+  - /Audio/_VG/Effects/footstep/hardclaw1.ogg
+  - /Audio/_VG/Effects/footstep/hardclaw2.ogg
+  - /Audio/_VG/Effects/footstep/hardclaw3.ogg
+  - /Audio/_VG/Effects/footstep/hardclaw4.ogg
+
+- type: soundCollection
+  id: VgFootstepWood
+  files:
+  - /Audio/_VG/Effects/footstep/wood1.ogg
+  - /Audio/_VG/Effects/footstep/wood2.ogg
+  - /Audio/_VG/Effects/footstep/wood3.ogg
+  - /Audio/_VG/Effects/footstep/wood4.ogg
+  - /Audio/_VG/Effects/footstep/wood5.ogg
+
+- type: soundCollection
+  id: VgFootstepWoodBarefoot
+  files:
+  - /Audio/_VG/Effects/footstep/woodbarefoot1.ogg
+  - /Audio/_VG/Effects/footstep/woodbarefoot2.ogg
+  - /Audio/_VG/Effects/footstep/woodbarefoot3.ogg
+  - /Audio/_VG/Effects/footstep/woodbarefoot4.ogg
+  - /Audio/_VG/Effects/footstep/woodbarefoot5.ogg
+
+- type: soundCollection
+  id: VgFootstepWoodClaw
+  files:
+  - /Audio/_VG/Effects/footstep/woodclaw1.ogg
+  - /Audio/_VG/Effects/footstep/woodclaw2.ogg
+  - /Audio/_VG/Effects/footstep/woodclaw3.ogg
+
+- type: soundCollection
+  id: VgFootstepCarpet
+  files:
+  - /Audio/_VG/Effects/footstep/carpet1.ogg
+  - /Audio/_VG/Effects/footstep/carpet2.ogg
+  - /Audio/_VG/Effects/footstep/carpet3.ogg
+  - /Audio/_VG/Effects/footstep/carpet4.ogg
+  - /Audio/_VG/Effects/footstep/carpet5.ogg
+
+- type: soundCollection
+  id: VgFootstepCarpetBarefoot
+  files:
+  - /Audio/_VG/Effects/footstep/carpetbarefoot1.ogg
+  - /Audio/_VG/Effects/footstep/carpetbarefoot2.ogg
+  - /Audio/_VG/Effects/footstep/carpetbarefoot3.ogg
+  - /Audio/_VG/Effects/footstep/carpetbarefoot4.ogg
+  - /Audio/_VG/Effects/footstep/carpetbarefoot5.ogg
+
+- type: soundCollection
+  id: VgFootstepGrass
+  files:
+  - /Audio/_VG/Effects/footstep/grass1.ogg
+  - /Audio/_VG/Effects/footstep/grass2.ogg
+  - /Audio/_VG/Effects/footstep/grass3.ogg
+  - /Audio/_VG/Effects/footstep/grass4.ogg
+
+- type: soundCollection
+  id: VgFootstepSnow
+  files:
+  - /Audio/_VG/Effects/footstep/snow1.ogg
+  - /Audio/_VG/Effects/footstep/snow2.ogg
+  - /Audio/_VG/Effects/footstep/snow3.ogg
+  - /Audio/_VG/Effects/footstep/snow4.ogg
+  - /Audio/_VG/Effects/footstep/snow5.ogg
+  - /Audio/_VG/Effects/footstep/snow6.ogg
+
+- type: soundCollection
+  id: VgFootstepSand
+  files:
+  - /Audio/_VG/Effects/footstep/sand1.ogg
+  - /Audio/_VG/Effects/footstep/sand2.ogg
+  - /Audio/_VG/Effects/footstep/sand3.ogg
+  - /Audio/_VG/Effects/footstep/sand4.ogg
+  - /Audio/_VG/Effects/footstep/sand5.ogg
+
+- type: soundCollection
+  id: VgFootstepWater
+  files:
+  - /Audio/_VG/Effects/footstep/water1.ogg
+  - /Audio/_VG/Effects/footstep/water2.ogg
+  - /Audio/_VG/Effects/footstep/water3.ogg
+  - /Audio/_VG/Effects/footstep/water4.ogg
+
+- type: soundCollection
+  id: VgFootstepAsteroid
+  files:
+  - /Audio/_VG/Effects/footstep/asteroid1.ogg
+  - /Audio/_VG/Effects/footstep/asteroid2.ogg
+  - /Audio/_VG/Effects/footstep/asteroid3.ogg
+  - /Audio/_VG/Effects/footstep/asteroid4.ogg
+  - /Audio/_VG/Effects/footstep/asteroid5.ogg
+
+- type: soundCollection
+  id: VgFootstepClown
+  files:
+  - /Audio/_VG/Effects/footstep/clownstep1.ogg
+  - /Audio/_VG/Effects/footstep/clownstep2.ogg

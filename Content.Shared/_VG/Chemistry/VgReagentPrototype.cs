@@ -49,6 +49,21 @@ public sealed partial class VgReagentPrototype : IPrototype
     public float NutrimentFactor;
 
     /// <summary>
+    ///     vg13 adj_temp: every Life() tick the body warms (positive) or cools (negative) by this times
+    ///     TEMPERATURE_DAMAGE_COEFFICIENT, up to <see cref="MaxTempAdj"/> away from 310 K. 0 lets how hot or cold the
+    ///     reagent was eaten or drunk decide (<see cref="VgMetabolismComponent.ConsumedTemperature"/>).
+    /// </summary>
+    [DataField]
+    public float AdjTemp;
+
+    /// <summary>
+    ///     vg13 max_temp_adj: how far from 310 K <see cref="AdjTemp"/> can take the body. Unset is the size of
+    ///     <see cref="AdjTemp"/>.
+    /// </summary>
+    [DataField]
+    public float? MaxTempAdj;
+
+    /// <summary>
     ///     vg13 on_mob_life(), every Life() tick the reagent is in the body.
     /// </summary>
     [DataField]

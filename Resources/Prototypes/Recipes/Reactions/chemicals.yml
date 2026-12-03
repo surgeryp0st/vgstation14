@@ -1,40 +1,17 @@
 - type: reaction
   id: Ammonia
-  minTemp: 370 # prevents electrolyzed ammonia from recombining.
+  # VG: vg13's recipe, no heat needed (SS14's electrolysis is vg13's electrolyzer now)
   reactants:
     Hydrogen:
       amount: 3
     Nitrogen:
       amount: 1
   products:
-    Ammonia: 4
-  effects:
-    - !type:AdjustSolutionThermalEnergy # remove heat to stop reaction on repeated recombination during electrolysis
-      delta: -92.28 # actual energy requirement of reaction, works surprisingly well.
+    Ammonia: 3 # VG: vg13 makes 3
 
-- type: reaction
-  id: AmmoniaBreakdown
-  source: true
-  requiredMixerCategories:
-  - Electrolysis
-  reactants:
-    Ammonia:
-      amount: 4
-  products:
-    Hydrogen: 3
-    Nitrogen: 1
+# VG: AmmoniaBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
-- type: reaction
-  id: CelluloseBreakdown
-  source: true
-  requiredMixerCategories:
-  - Electrolysis
-  reactants:
-    Cellulose:
-      amount: 3
-  products:
-    Sugar: 2
-    Carbon: 1
+# VG: CelluloseBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
 - type: reaction
   id: Diethylamine
@@ -76,7 +53,7 @@
     Hydrogen:
       amount: 1
   products:
-    FoamingAgent: 2
+    FoamingAgent: 1 # VG: vg13 makes 1
 
 # VG: disabled (SS14-only, docs/_VG/port-decisions.md)
 #- type: reaction
@@ -93,15 +70,15 @@
 
 - type: reaction
   id: SulfuricAcid
-  reactants:
-    Hydrogen:
-      amount: 1
+  reactants: # VG: vg13's recipe
     Sulfur:
       amount: 1
     Oxygen:
-      amount: 2
+      amount: 3
+    Water:
+      amount: 1
   products:
-    SulfuricAcid: 3
+    SulfuricAcid: 1
 
 # VG: disabled (SS14-only, docs/_VG/port-decisions.md)
 #- type: reaction
@@ -182,7 +159,7 @@
       amount: 3
     FoamingAgent:
       amount: 1
-    FluorosulfuricAcid:
+    PolytrinicAcid: # VG: vg13 uses polytrinic acid
       amount: 1
   effects:
     - !type:AreaReactionEffect
@@ -201,7 +178,7 @@
       amount: 3
     FoamingAgent:
       amount: 1
-    FluorosulfuricAcid:
+    PolytrinicAcid: # VG: vg13 uses polytrinic acid
       amount: 1
   effects:
     - !type:AreaReactionEffect
@@ -255,17 +232,7 @@
   products:
     TableSalt: 2
 
-- type: reaction
-  id: TableSaltBreakdown
-  source: true
-  requiredMixerCategories:
-  - Electrolysis
-  reactants:
-    TableSalt:
-      amount: 2
-  products:
-    Chlorine: 1
-    Sodium: 1
+# VG: TableSaltBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
 - type: reaction
   id: Thermite

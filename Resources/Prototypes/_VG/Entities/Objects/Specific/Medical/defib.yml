@@ -1,0 +1,28 @@
+# vg13 /obj/item/weapon/melee/defibrillator (defib.dm). SS14's Defibrillator, DefibrillatorEmpty and
+# DefibrillatorOneHandedUnpowered are aliases of it (see Medical/defib.yml). Not ported: the improvised (pie tin)
+# defibrillator and the trader's advanced one.
+- type: entity
+  parent: BaseItem
+  id: VgDefibrillator
+  name: emergency defibrillator
+  description: Used to restore fibrillating patients.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/defib.rsi
+    layers:
+    - state: defibpaddlein_full
+      map: [ "enum.VgDefibLayers.Base" ]
+    - state: defib_emag
+      map: [ "enum.VgDefibLayers.Emag" ]
+      visible: false
+  - type: Appearance
+  - type: Item
+    sprite: _VG/mob/in-hand/surgery_tools.rsi
+    heldPrefix: defib
+    size: Normal
+  - type: VgDefibrillator
+  - type: StaticPrice
+    price: 30
+  - type: GuideHelp
+    guides:
+    - MedicalDoctor

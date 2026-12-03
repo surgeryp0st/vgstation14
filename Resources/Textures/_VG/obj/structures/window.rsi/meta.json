@@ -1,0 +1,355 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/structures/window.dmi. Directional windows pre-blended with vg13's cmask corner masks (window.dm relativewall()); full windows as they are.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "rwindow0",
+      "directions": 4
+    },
+    {
+      "name": "rwindow0-c4",
+      "directions": 4
+    },
+    {
+      "name": "rwindow0-c8",
+      "directions": 4
+    },
+    {
+      "name": "rwindow0-c12",
+      "directions": 4
+    },
+    {
+      "name": "rwindow4",
+      "directions": 4
+    },
+    {
+      "name": "rwindow4-c4",
+      "directions": 4
+    },
+    {
+      "name": "rwindow4-c8",
+      "directions": 4
+    },
+    {
+      "name": "rwindow4-c12",
+      "directions": 4
+    },
+    {
+      "name": "rwindow8",
+      "directions": 4
+    },
+    {
+      "name": "rwindow8-c4",
+      "directions": 4
+    },
+    {
+      "name": "rwindow8-c8",
+      "directions": 4
+    },
+    {
+      "name": "rwindow8-c12",
+      "directions": 4
+    },
+    {
+      "name": "rwindow12",
+      "directions": 4
+    },
+    {
+      "name": "rwindow12-c4",
+      "directions": 4
+    },
+    {
+      "name": "rwindow12-c8",
+      "directions": 4
+    },
+    {
+      "name": "rwindow12-c12",
+      "directions": 4
+    },
+    {
+      "name": "rwindow0-c1",
+      "directions": 4
+    },
+    {
+      "name": "rwindow0-c2",
+      "directions": 4
+    },
+    {
+      "name": "rwindow0-c3",
+      "directions": 4
+    },
+    {
+      "name": "rwindow1",
+      "directions": 4
+    },
+    {
+      "name": "rwindow1-c1",
+      "directions": 4
+    },
+    {
+      "name": "rwindow1-c2",
+      "directions": 4
+    },
+    {
+      "name": "rwindow1-c3",
+      "directions": 4
+    },
+    {
+      "name": "rwindow2",
+      "directions": 4
+    },
+    {
+      "name": "rwindow2-c1",
+      "directions": 4
+    },
+    {
+      "name": "rwindow2-c2",
+      "directions": 4
+    },
+    {
+      "name": "rwindow2-c3",
+      "directions": 4
+    },
+    {
+      "name": "rwindow3",
+      "directions": 4
+    },
+    {
+      "name": "rwindow3-c1",
+      "directions": 4
+    },
+    {
+      "name": "rwindow3-c2",
+      "directions": 4
+    },
+    {
+      "name": "rwindow3-c3",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow0",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow0-c4",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow0-c8",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow0-c12",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow4",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow4-c4",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow4-c8",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow4-c12",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow8",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow8-c4",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow8-c8",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow8-c12",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow12",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow12-c4",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow12-c8",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow12-c12",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow0-c1",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow0-c2",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow0-c3",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow1",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow1-c1",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow1-c2",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow1-c3",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow2",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow2-c1",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow2-c2",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow2-c3",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow3",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow3-c1",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow3-c2",
+      "directions": 4
+    },
+    {
+      "name": "plasmarwindow3-c3",
+      "directions": 4
+    },
+    {
+      "name": "frwindow0"
+    },
+    {
+      "name": "frwindow1"
+    },
+    {
+      "name": "frwindow2"
+    },
+    {
+      "name": "frwindow3"
+    },
+    {
+      "name": "frwindow4"
+    },
+    {
+      "name": "frwindow5"
+    },
+    {
+      "name": "frwindow6"
+    },
+    {
+      "name": "frwindow7"
+    },
+    {
+      "name": "frwindow8"
+    },
+    {
+      "name": "frwindow9"
+    },
+    {
+      "name": "frwindow10"
+    },
+    {
+      "name": "frwindow11"
+    },
+    {
+      "name": "frwindow12"
+    },
+    {
+      "name": "frwindow13"
+    },
+    {
+      "name": "frwindow14"
+    },
+    {
+      "name": "frwindow15"
+    },
+    {
+      "name": "fplasmarwindow0"
+    },
+    {
+      "name": "fplasmarwindow1"
+    },
+    {
+      "name": "fplasmarwindow2"
+    },
+    {
+      "name": "fplasmarwindow3"
+    },
+    {
+      "name": "fplasmarwindow4"
+    },
+    {
+      "name": "fplasmarwindow5"
+    },
+    {
+      "name": "fplasmarwindow6"
+    },
+    {
+      "name": "fplasmarwindow7"
+    },
+    {
+      "name": "fplasmarwindow8"
+    },
+    {
+      "name": "fplasmarwindow9"
+    },
+    {
+      "name": "fplasmarwindow10"
+    },
+    {
+      "name": "fplasmarwindow11"
+    },
+    {
+      "name": "fplasmarwindow12"
+    },
+    {
+      "name": "fplasmarwindow13"
+    },
+    {
+      "name": "fplasmarwindow14"
+    },
+    {
+      "name": "fplasmarwindow15"
+    }
+  ]
+}

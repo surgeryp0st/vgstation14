@@ -1,3 +1,5 @@
+using Content.Shared._VG.Medical;
+using Robust.Shared.Containers;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
@@ -9,6 +11,7 @@ public sealed partial class VgLifeSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
+    [Dependency] private SharedContainerSystem _containers = default!;
 
     public override void Initialize()
     {
@@ -44,6 +47,15 @@ public sealed partial class VgLifeSystem : EntitySystem
     }
 
     /// <summary>
+    ///     vg13 in_stasis: inside a closed stasis bag (its contents are only inside while it's closed).
+    /// </summary>
+    public bool InStasis(EntityUid uid)
+    {
+        return _containers.TryGetContainingContainer(uid, out var container) &&
+               HasComp<VgStasisBagComponent>(container.Owner);
+    }
+
+    /// <summary>
     ///     Runs one Life() tick now, without moving the schedule (the debug verbs use this).
     /// </summary>
     public void RunTick(Entity<VgLifeComponent> ent)
@@ -51,7 +63,7 @@ public sealed partial class VgLifeSystem : EntitySystem
         ent.Comp.LifeTick++;
         Dirty(ent);
 
-        var ev = new VgLifeTickEvent(ent.Comp.LifeTick);
+        var ev = new VgLifeTickEvent(ent.Comp.LifeTick, InStasis(ent));
         try
         {
             RaiseLocalEvent(ent, ref ev);

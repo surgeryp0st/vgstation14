@@ -114,8 +114,15 @@ def copyright_for(dmi_path: str) -> str:
         return f"Taken from vgstation13 ({REPO_URL})"
 
 
-def convert(dmi_path: str, out_path: str, only_states: Optional[List[str]] = None, quiet: bool = False) -> int:
-    """Returns the number of problems found (states skipped or renamed)."""
+def convert(dmi_path: str, out_path: str, only_states: Optional[List[str]] = None, quiet: bool = False,
+            merge: bool = False) -> int:
+    """Returns the number of problems found (states skipped or renamed). With `merge`, the states already in out_path's
+    meta.json are converted again too, so adding states to an RSI keeps the ones other prototypes use."""
+    meta_path = os.path.join(out_path, "meta.json")
+    if merge and only_states is not None and os.path.exists(meta_path):
+        with open(meta_path, encoding="utf-8") as f:
+            existing = [s["name"] for s in json.load(f)["states"]]
+        only_states = existing + [s for s in only_states if s not in existing]
     sheet = Image.open(dmi_path)
     desc = sheet.info.get("Description")
     if desc is None:

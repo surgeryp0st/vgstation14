@@ -1,0 +1,119 @@
+# vgstation13 utility chemicals (code/modules/reagents/reagents/reagents_tools.dm and reagents_reactive.dm). Fuel, lube,
+# cleaner, bleach, ammonia, the acids, thermite, glue and the foam precursors are SS14's reagents, so their puddles,
+# slipping, cleaning, gluing and foam work as SS14's do; these give them vg13's behaviour in the body.
+# Not ported: thermite melting walls, acids melting masks and items, luminol showing blood, bleach in the eyes.
+
+- type: vgReagent
+  id: WeldingFuel
+  effects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 1
+    flat: true
+
+- type: vgReagent
+  id: SpaceLube
+  overdoseAmount: 30
+
+# Burns the soft tissue for the first ten ticks, then makes you sick; always toxic.
+- type: vgReagent
+  id: Bleach
+  effects:
+  - !type:VgAdjustDamage
+    minTick: 1
+    maxTick: 10
+    type: Brute
+    amount: 3
+  - !type:VgVomit
+    minTick: 11
+    chance: 5
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 4
+
+- type: vgReagent
+  id: PolytrinicAcid
+  metabolism: 0.5
+  effects:
+  - !type:VgAdjustDamage
+    type: Burn
+    amount: 3
+
+# adjustFireLoss(REM) and take_organ_damage(0, REM).
+- type: vgReagent
+  id: SulfuricAcid
+  metabolism: 0.5
+  effects:
+  - !type:VgAdjustDamage
+    type: Burn
+    amount: 2
+
+- type: vgReagent
+  id: Thermite
+  effects:
+  - !type:VgAdjustDamage
+    type: Burn
+    amount: 2
+
+- type: reagent
+  id: silica
+  name: reagent-name-vg-silica
+  group: Elements
+  desc: reagent-desc-vg-silica
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: chalky
+  color: "#FFBB88"
+
+- type: reagent
+  id: ethylcyanoacrylate
+  name: reagent-name-vg-ethylcyanoacrylate
+  group: Elements
+  desc: reagent-desc-vg-ethylcyanoacrylate
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#DDDDDD"
+
+- type: reagent
+  id: luminol
+  name: reagent-name-vg-luminol
+  group: Elements
+  desc: reagent-desc-vg-luminol
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#FFFFFF"
+
+# Mixing it blows up and leaves nothing, so it only exists where it's put.
+- type: reagent
+  id: nitroglycerin
+  name: reagent-name-vg-nitroglycerin
+  group: Toxins
+  desc: reagent-desc-vg-nitroglycerin
+  physicalDesc: reagent-physical-desc-oily
+  flavor: bitter
+  color: "#808080"
+
+- type: vgReagent
+  id: nitroglycerin
+  effects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 2
+  - !type:VgAdjustDamage
+    chance: 80
+    type: Oxygen
+    amount: 2
+  - !type:VgHealInternalOrgans
+    organ: heart
+    amount: 0.2
+    skipRobotic: true
+  - !type:VgGroup
+    chance: 15
+    effects:
+    - !type:VgPain
+      message: vg-reagent-nitroglycerin-headache
+    - !type:VgAdjustBrainLoss
+      amount: 2
+  - !type:VgStatusEffect
+    chance: 50
+    kind: Drowsiness
+    ticks: 4

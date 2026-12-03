@@ -1,0 +1,60 @@
+# vg13 /obj/machinery/shower (watercloset.dm): see VgShowerSystem. Drawn over whoever stands under it, as vg13 draws
+# its water and mist above mobs; faces its dir.
+- type: entity
+  parent: BaseStructure
+  id: VgShower
+  name: shower
+  description: The HS-451. Installed in the 2550s by the Nanotrasen Hygiene Division.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/watercloset.rsi
+    noRot: true
+    drawdepth: Overdoors
+    layers:
+    - state: shower
+    - state: water
+      map: ["enum.VgShowerVisuals.On"]
+      visible: false
+    - state: mist
+      map: ["enum.VgShowerVisuals.Mist"]
+      visible: false
+  - type: Icon
+    sprite: _VG/obj/watercloset.rsi
+    state: shower
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgShowerVisuals.On:
+        enum.VgShowerVisuals.On:
+          True: { visible: true }
+          False: { visible: false }
+      enum.VgShowerVisuals.Mist:
+        enum.VgShowerVisuals.Mist:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Fixtures # vg13: density 0, you walk through it
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        hard: false
+        mask:
+        - MachineMask
+  - type: VgShower
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

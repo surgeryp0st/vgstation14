@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/storage/storage.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "crate"
+    },
+    {
+      "name": "crateopen"
+    },
+    {
+      "name": "medicalcrate"
+    },
+    {
+      "name": "medicalcrateopen"
+    },
+    {
+      "name": "o2crate"
+    },
+    {
+      "name": "o2crateopen"
+    },
+    {
+      "name": "rustysecurecrate"
+    },
+    {
+      "name": "rustysecurecrateopen"
+    },
+    {
+      "name": "hydrocrate"
+    },
+    {
+      "name": "hydrocrateopen"
+    },
+    {
+      "name": "freezer"
+    },
+    {
+      "name": "freezeropen"
+    },
+    {
+      "name": "weaponcrate"
+    },
+    {
+      "name": "weaponcrateopen"
+    },
+    {
+      "name": "engicrate"
+    },
+    {
+      "name": "engicrateopen"
+    },
+    {
+      "name": "surgeryfreezer"
+    },
+    {
+      "name": "surgeryfreezeropen"
+    },
+    {
+      "name": "largermetal"
+    },
+    {
+      "name": "largermetalopen"
+    },
+    {
+      "name": "largebin"
+    },
+    {
+      "name": "largebinopen"
+    },
+    {
+      "name": "securecrater"
+    },
+    {
+      "name": "securecrateg"
+    },
+    {
+      "name": "largemetalr"
+    },
+    {
+      "name": "largemetalg"
+    },
+    {
+      "name": "trashcart"
+    },
+    {
+      "name": "trashcartopen"
+    }
+  ]
+}

@@ -392,6 +392,32 @@
 
 - type: entity
   parent: Pill
+  id: VgTestPillEthylredoxrazine
+  name: test pill (Ethylredoxrazine)
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Ethylredoxrazine
+          Quantity: 20
+
+- type: entity
+  parent: Pill
+  id: VgTestPillBiofoam
+  name: test pill (biofoam)
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: biofoam
+          Quantity: 20
+
+- type: entity
+  parent: Pill
   id: VgTestPillSpacedrugs
   name: test pill (SpaceDrugs)
   components:
@@ -557,6 +583,19 @@
         maxVol: 20
         reagents:
         - ReagentId: HeartbreakerToxin
+          Quantity: 20
+
+- type: entity
+  parent: Pill
+  id: VgTestPillMindbreakertoxin
+  name: test pill (MindbreakerToxin)
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: MindbreakerToxin
           Quantity: 20
 
 - type: entity

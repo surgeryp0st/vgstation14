@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/closet.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "closed"
+    },
+    {
+      "name": "open"
+    },
+    {
+      "name": "welded"
+    },
+    {
+      "name": "blue"
+    },
+    {
+      "name": "mixed"
+    },
+    {
+      "name": "grey"
+    },
+    {
+      "name": "green"
+    },
+    {
+      "name": "orange"
+    },
+    {
+      "name": "red"
+    },
+    {
+      "name": "white"
+    },
+    {
+      "name": "viro"
+    },
+    {
+      "name": "yellow"
+    },
+    {
+      "name": "black"
+    },
+    {
+      "name": "bio_general"
+    },
+    {
+      "name": "bio_generalopen"
+    },
+    {
+      "name": "bio_virology"
+    },
+    {
+      "name": "bio_virologyopen"
+    },
+    {
+      "name": "bio_security"
+    },
+    {
+      "name": "bio_securityopen"
+    },
+    {
+      "name": "bio_janitor"
+    },
+    {
+      "name": "bio_janitoropen"
+    },
+    {
+      "name": "bio_scientist"
+    },
+    {
+      "name": "bio_scientistopen"
+    },
+    {
+      "name": "syndicate"
+    },
+    {
+      "name": "syndicateopen"
+    },
+    {
+      "name": "emergency"
+    },
+    {
+      "name": "emergencyopen"
+    },
+    {
+      "name": "secure"
+    },
+    {
+      "name": "secure1"
+    },
+    {
+      "name": "secureopen"
+    },
+    {
+      "name": "medical"
+    },
+    {
+      "name": "medical1"
+    },
+    {
+      "name": "medicalopen"
+    },
+    {
+      "name": "coffin_open"
+    },
+    {
+      "name": "coffin"
+    },
+    {
+      "name": "fridge1"
+    },
+    {
+      "name": "fridgeopen"
+    },
+    {
+      "name": "fridge"
+    },
+    {
+      "name": "firecloset"
+    },
+    {
+      "name": "fireclosetopen"
+    },
+    {
+      "name": "toolcloset"
+    },
+    {
+      "name": "radsuitcloset"
+    },
+    {
+      "name": "toolclosetopen"
+    },
+    {
+      "name": "miningsec"
+    },
+    {
+      "name": "miningsec1"
+    },
+    {
+      "name": "miningsecopen"
+    },
+    {
+      "name": "bombsuit"
+    },
+    {
+      "name": "bombsuitopen"
+    },
+    {
+      "name": "hydrant"
+    },
+    {
+      "name": "hydrant_open"
+    },
+    {
+      "name": "medical_wall"
+    },
+    {
+      "name": "medical_wall_open"
+    },
+    {
+      "name": "acloset"
+    },
+    {
+      "name": "aclosetopen"
+    },
+    {
+      "name": "cabinet_closed"
+    },
+    {
+      "name": "cabinet_open"
+    },
+    {
+      "name": "cabinetdetective"
+    },
+    {
+      "name": "cabinetdetective_open"
+    },
+    {
+      "name": "cabinetdetective_locked"
+    },
+    {
+      "name": "secureeng"
+    },
+    {
+      "name": "secureeng1"
+    },
+    {
+      "name": "secureengopen"
+    },
+    {
+      "name": "secureatmos"
+    },
+    {
+      "name": "secureatmos1"
+    },
+    {
+      "name": "secureatmosopen"
+    },
+    {
+      "name": "securece"
+    },
+    {
+      "name": "securece1"
+    },
+    {
+      "name": "secureceopen"
+    },
+    {
+      "name": "secureengelec"
+    },
+    {
+      "name": "secureengelec1"
+    },
+    {
+      "name": "secureengweld"
+    },
+    {
+      "name": "secureengweld1"
+    },
+    {
+      "name": "securemed"
+    },
+    {
+      "name": "securemed1"
+    },
+    {
+      "name": "securemedopen"
+    },
+    {
+      "name": "secureres"
+    },
+    {
+      "name": "secureres1"
+    },
+    {
+      "name": "secureresopen"
+    },
+    {
+      "name": "securexen0"
+    },
+    {
+      "name": "securexen1"
+    },
+    {
+      "name": "securexenopen"
+    },
+    {
+      "name": "securecargo"
+    },
+    {
+      "name": "securecargo1"
+    },
+    {
+      "name": "securecargoopen"
+    },
+    {
+      "name": "secureqm"
+    },
+    {
+      "name": "secureqm1"
+    },
+    {
+      "name": "secureqmopen"
+    },
+    {
+      "name": "secureqmopen_2"
+    },
+    {
+      "name": "sec"
+    },
+    {
+      "name": "sec1"
+    },
+    {
+      "name": "secopen"
+    },
+    {
+      "name": "wardensecure"
+    },
+    {
+      "name": "wardensecure1"
+    },
+    {
+      "name": "wardensecureopen"
+    },
+    {
+      "name": "capsecure"
+    },
+    {
+      "name": "capsecure1"
+    },
+    {
+      "name": "capsecureopen"
+    },
+    {
+      "name": "hopsecure"
+    },
+    {
+      "name": "hopsecure1"
+    },
+    {
+      "name": "hopsecureopen"
+    },
+    {
+      "name": "hossecure"
+    },
+    {
+      "name": "hossecure1"
+    },
+    {
+      "name": "hossecureopen"
+    },
+    {
+      "name": "cmosecure"
+    },
+    {
+      "name": "cmosecure1"
+    },
+    {
+      "name": "cmosecureopen"
+    },
+    {
+      "name": "rdsecure"
+    },
+    {
+      "name": "rdsecure1"
+    },
+    {
+      "name": "rdsecureopen"
+    },
+    {
+      "name": "hydrosecure"
+    },
+    {
+      "name": "hydrosecure1"
+    },
+    {
+      "name": "hydrosecureopen"
+    },
+    {
+      "name": "securemechni"
+    },
+    {
+      "name": "securemechni1"
+    },
+    {
+      "name": "securemechniopen"
+    },
+    {
+      "name": "vault"
+    },
+    {
+      "name": "vault1"
+    },
+    {
+      "name": "vaultopen"
+    },
+    {
+      "name": "emergencyvox"
+    },
+    {
+      "name": "emergencyvoxopen"
+    }
+  ]
+}

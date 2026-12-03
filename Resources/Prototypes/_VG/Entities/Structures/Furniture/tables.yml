@@ -1,0 +1,99 @@
+# vg13 tables: SS14's tables with vg13's icons, joined up by vg13's update_icon() (VgTableIcon, drawn client-side).
+
+- type: entity
+  parent: Table
+  id: VgTable
+  components:
+  - type: IconSmooth # vg13's joining is VgTableIcon's.
+    enabled: false
+    key: vgTable
+    states: []
+  - type: Sprite
+    sprite: _VG/obj/tables.rsi
+    noRot: true
+    layers:
+    - state: table
+  - type: Icon
+    sprite: _VG/obj/tables.rsi
+    state: table
+  - type: VgTableIcon
+    base: table
+
+- type: entity
+  parent: TableWood
+  id: VgTableWood
+  name: wooden table
+  description: Do not apply fire to this. Rumour says it burns easily.
+  components:
+  - type: IconSmooth # vg13's joining is VgTableIcon's.
+    enabled: false
+    key: vgTable
+    states: []
+  - type: Sprite
+    sprite: _VG/obj/tables.rsi
+    noRot: true
+    layers:
+    - state: woodtable
+  - type: Icon
+    sprite: _VG/obj/tables.rsi
+    state: woodtable
+  - type: VgTableIcon
+    base: woodtable
+
+- type: entity
+  parent: TableWood
+  id: VgTablePoker
+  name: gambling table
+  components:
+  - type: IconSmooth # vg13's joining is VgTableIcon's.
+    enabled: false
+    key: vgTable
+    states: []
+  - type: Sprite
+    sprite: _VG/obj/tables.rsi
+    noRot: true
+    layers:
+    - state: pokertable
+  - type: Icon
+    sprite: _VG/obj/tables.rsi
+    state: pokertable
+  - type: VgTableIcon
+    base: pokertable
+
+- type: entity
+  parent: TableReinforced
+  id: VgTableReinforced
+  components:
+  - type: IconSmooth # vg13's joining is VgTableIcon's.
+    enabled: false
+    key: vgTable
+    states: []
+  - type: Sprite
+    sprite: _VG/obj/tables.rsi
+    noRot: true
+    layers:
+    - state: reinftable
+  - type: Icon
+    sprite: _VG/obj/tables.rsi
+    state: reinftable
+  - type: VgTableIcon
+    base: reinftable
+
+- type: entity
+  parent: TableGlass
+  id: VgTableGlass
+  components:
+  - type: IconSmooth # vg13's joining is VgTableIcon's.
+    enabled: false
+    key: vgTable
+    states: []
+  - type: Sprite
+    sprite: _VG/obj/tables.rsi
+    noRot: true
+    layers:
+    - state: glass_table
+  - type: Icon
+    sprite: _VG/obj/tables.rsi
+    state: glass_table
+  - type: VgTableIcon
+    base: glass_table

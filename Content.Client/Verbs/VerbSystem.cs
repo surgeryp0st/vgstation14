@@ -75,7 +75,7 @@ namespace Content.Client.Verbs
                 return false;
 
             // If FOV drawing is disabled, we will modify the visibility option to ignore visiblity checks.
-            var visibility = _eyeManager.CurrentEye.DrawFov ? Visibility : Visibility | MenuVisibility.NoFov;
+            var visibility = EntityManager.System<Content.Client._VG.View.VgViewSystem>().FovOn(_eyeManager.CurrentEye) ? Visibility : Visibility | MenuVisibility.NoFov; // VG: BYOND's view counts
 
             var ev = new MenuVisibilityEvent
             {

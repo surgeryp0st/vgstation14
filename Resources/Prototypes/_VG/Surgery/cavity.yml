@@ -1,0 +1,43 @@
+# vg13 cavity implants (code/modules/surgery/implant.dm): make room in the head, chest or groin, put an item in, close
+# it; or take out whatever's in there, implants and shrapnel first.
+
+- type: vgSurgeryStep
+  id: MakeCavity
+  step: !type:VgMakeCavityStep
+    priority: 1
+    duration: 6
+    digging: true
+    tools:
+      VgSurgicalDrill: 100
+      Pen: 75
+      PartRodMetal: 50
+
+- type: vgSurgeryStep
+  id: CloseCavity
+  step: !type:VgCloseCavityStep
+    priority: 2
+    duration: 6
+    tools:
+      VgCautery: 100
+      ScalpelLaser: 100
+      Cigarette: 75
+      Lighter: 50
+      Welder: 25
+
+- type: vgSurgeryStep
+  id: PlaceInCavity
+  step: !type:VgPlaceInCavityStep
+    priority: 0
+    duration: 8
+    anyItem: true
+
+- type: vgSurgeryStep
+  id: CavityRemoval
+  step: !type:VgCavityRemovalStep
+    priority: 1
+    duration: 2
+    tools:
+      VgHemostat: 100
+      Fork: 20
+    qualities:
+      Cutting: 75

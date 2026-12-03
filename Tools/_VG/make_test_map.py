@@ -86,7 +86,7 @@ class Builder:
 def main():
     pills = write_pills(reagent_ids())
     b = Builder()
-    W, N_ROOMS = 14, 4
+    W, N_ROOMS = 14, 5
 
     # Main corridor: walls at y=0 and y=4, floor y=1..3.
     length = W * N_ROOMS
@@ -179,9 +179,17 @@ def main():
     b.put("ChemDispenser", x0 + 1, y1)
     b.put("ChemDispenser", x0 + 3, y1)
     b.put("ChemMaster", x0 + 5, y1)
+    b.put("WaterTankFull", x0 + 6, y1)  # vg13's ChemMaster draws from a tank beside it
+    for i, temper in enumerate(["VgChemHeater", "VgChemCooler"]):
+        b.put("Table", x0 + 8 + i, y1)
+        b.put(temper, x0 + 8 + i, y1)
     b.shelf(["Beaker", "Beaker", "LargeBeaker", "LargeBeaker", "Syringe", "Syringe", "Dropper", "KitchenReagentGrinder", "JugWater",
-             "JugSulfuricAcid"], x0 + 1, y1 - 2, (1, 0))
+             "JugSulfuricAcid", "PillCanister"], x0 + 1, y1 - 2, (1, 0))
     b.shelf(["Bucket", "SprayBottleWater"], x0 + 1, y0 + 1, (1, 0))
+    # vg13's small tools: thermometers, the mortar (and things to crush), the electrolyzer (and a cell), the centrifuge.
+    b.shelf(["VgThermometer", "VgThermometerElectronic", "VgMortar", "SheetSteel10", "FoodTomato", "DrinkColaCan", "VgElectrolyzer",
+             "PowerCellHigh"], x0 + 1, y1 - 4, (1, 0))
+    b.put("VgCentrifuge", x1 - 1, y0 + 1)
 
     # --- rooms S0 and S1: every test pill, one row of tables per 10.
     for i, key in enumerate([("S", 0), ("S", 1)]):
@@ -207,8 +215,40 @@ def main():
     # --- room S3: food and drink, to watch hunger.
     x0, y0, x1, y1 = inner("S", 3)
     b.shelf(["FoodBurgerBacon", "FoodPizzaPineapple", "FoodApple", "DrinkBeerglass", "DrinkColaCan"], x0 + DOOR, y1, (1, 0))
+    for i, disp in enumerate(["SodaDispenser", "BoozeDispenser", "VgBrewer", "VgCondimentDispenser"]):
+        b.put("Table", x0 + 9 + i, y1)
+        b.put(disp, x0 + 9 + i, y1)
+    b.put("VgCondiMaster", x0 + 8, y1)
+    b.shelf(["DrinkGlass", "DrinkGlass", "DrinkMug", "FoodPlate", "FoodCondimentBottleKetchup"], x0 + 8, y1 - 2, (1, 0))
     b.put("VendingMachineCigs", x0 + 1, y0 + 1)
     b.put("VendingMachineVendomat", x0 + 3, y0 + 1)
+
+    # --- room N4: surgery. Every vg13 tool, three patients on an operating table, a roller bed (75%) and a table (66%).
+    x0, y0, x1, y1 = inner("N", 4)
+    b.shelf(["VgScalpel", "VgHemostat", "VgRetractor", "VgCautery", "VgSurgicalDrill", "VgCircularSaw", "VgBoneGel", "VgFixOVein",
+             "VgBoneSetter", "VgSurgicalLine", "VgSynthGraft"], x0, y1, (1, 0))
+    b.shelf(["VgIncisionManager", "VgPicoGrasper", "VgPlasmaSaw", "VgDiamondDrill", "VgBoneMender", "VgClot", "ClothingHandsGlovesLatex",
+             "ClothingMaskSterile", "ClothingHeadHatSurgcapGreen", "NitrousOxideTankFilled", "ClothingMaskBreathMedical"], x0, y1 - 2, (1, 0),
+            table="Rack")
+    # Stand-ins vg13 accepts (screwdriver, wrench, wirecutters, cable, a hot tool, a shard), and planks for a peg limb.
+    b.shelf(["Screwdriver", "Wrench", "Wirecutter", "CableApcStack", "Welder", "Shiv", "MaterialWoodPlank", "VgBruisePack",
+             "VgAdvancedTraumaKit"], x0 + 3, y1 - 4, (1, 0))
+    for x, bed in ((x0 + 1, "OperatingTable"), (x0 + 4, "OperatingTable"), (x0 + 7, "RollerBed"), (x0 + 9, "OperatingTable"),
+                   (x1, "Table")):
+        b.put(bed, x, y0 + 1)
+        b.put("MobHuman", x, y0 + 1)
+    b.put("VgTestSurgeryDuffel", x0, y0 + 2)  # every basic tool in one bag, by the first table
+
+    # --- room S4: organ bank and implants, for transplants, cavity and implant surgery; sleeping pills to put patients under.
+    x0, y0, x1, y1 = inner("S", 4)
+    b.shelf(["VgOrganHeart", "VgOrganLungs", "VgOrganLiver", "VgOrganKidneys", "VgOrganBrain", "VgOrganAppendix", "VgOrganEyes"],
+            x0 + 3, y1, (1, 0))
+    b.shelf(["Implanter", "VgImplanterExplosive", "VgImplanterPax", "VgImplanterHoly", "VgImplanterCompressed", "VgTestPillStoxin",
+             "VgTestPillChloralhydrate", "VgTestPillStoxin"], x0 + 3, y1 - 2, (1, 0))
+    b.put("LockerFreezer", x0, y1)
+    for i in range(3):
+        b.put("OperatingTable", x0 + 3 + i * 3, y0 + 1)
+        b.put("MobHuman", x0 + 3 + i * 3, y0 + 1)
 
     dest = os.path.join(ROOT, "Resources", "Maps", "_VG", "vg_test.yml")
     # No gravity generator: the test grid has gravity of its own, so it doesn't depend on power.

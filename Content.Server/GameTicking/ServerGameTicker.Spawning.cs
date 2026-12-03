@@ -235,6 +235,10 @@ namespace Content.Server.GameTicking
             if (jobBans != null)
                 restrictedRoles.UnionWith(jobBans);
 
+            // VG: development can join everyone as one job (vg.dev_join_job).
+            if (!LobbyEnabled && Cfg.GetCVar(Content.Shared._VG.CCVar.VgCCVars.DevJoinJob) is { Length: > 0 } devJob &&
+                _stationJobs.TryGetJobSlot(station, devJob, out var devSlots) && devSlots != 0)
+                jobId ??= devJob;
             // Pick best job best on prefs.
             jobId ??= _stationJobs.PickBestAvailableJobWithPriority(station,
                 character.JobPriorities,

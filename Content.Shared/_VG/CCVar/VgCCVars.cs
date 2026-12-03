@@ -129,4 +129,31 @@ public sealed class VgCCVars
     public static readonly CVarDef<int> NetTimingVersion =
         CVarDef.Create("vg.net_timing_version", 0, CVar.CLIENTONLY | CVar.ARCHIVE);
 
+    /// <summary>
+    ///     Whether implants you can set off also get a button on the hotbar, besides their emote (vg13 has only the
+    ///     emote).
+    /// </summary>
+    public static readonly CVarDef<bool> ImplantButtons =
+        CVarDef.Create("vg.implant_buttons", true, CVar.SERVER | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     BYOND's view: from the tile you're on, each tile is seen or black, walls seen and nothing behind them,
+    ///     instead of SS14's soft field-of-view shadows.
+    /// </summary>
+    public static readonly CVarDef<bool> ByondView =
+        CVarDef.Create("vg.byond_view", true, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    ///     vg13 world.view (15x15): how many tiles out BYOND's view reaches (more while zoomed out, as vg13's scopes
+    ///     widen it). 0 for as far as the screen goes.
+    /// </summary>
+    public static readonly CVarDef<int> ViewRange =
+        CVarDef.Create("vg.view_range", 7, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    ///     Development: with the lobby off, everyone joining is given this job (if the station has it open), e.g.
+    ///     "Captain" for an all-access ID. Empty for the normal pick from the character's job priorities.
+    /// </summary>
+    public static readonly CVarDef<string> DevJoinJob =
+        CVarDef.Create("vg.dev_join_job", "", CVar.SERVERONLY);
 }

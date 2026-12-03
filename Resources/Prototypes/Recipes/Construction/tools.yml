@@ -58,9 +58,5 @@
   graph: MakeshiftJuicer
   targetNode: juicer
 
-- type: construction
-  parent: BaseTool
-  id: MakeshiftCentrifuge
-  graph: MakeshiftCentrifuge
-  targetNode: makeshiftCentrifuge
+# VG: the makeshift (paper) centrifuge isn't made: it's vg13's mortar now.
 # endregion Miscellaneous

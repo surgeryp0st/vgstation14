@@ -1,0 +1,159 @@
+#nullable enable
+using System.Collections.Generic;
+using Content.Server.Atmos.EntitySystems;
+using Content.Server._VG.Atmos;
+using Content.Server.GameTicking;
+using Content.Server.Light.Components;
+using Content.Server.Power.Components;
+using Content.Shared._VG.Atmos;
+using Content.Shared.Conveyor;
+using Content.Shared.DeviceLinking;
+using Content.Shared.DeviceLinking.Components;
+using Content.Shared.DeviceLinking.Systems;
+using Content.Shared.Light.Components;
+using Content.Shared.Maps;
+using Content.Shared.Power.Components;
+using Robust.Shared.EntitySerialization;
+using Robust.Shared.GameObjects;
+using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
+
+namespace Content.IntegrationTests.Tests._VG;
+
+/// <summary>
+///     vg13's Box, the port's main map: the station runs on the rigged debug generators without the engine.
+/// </summary>
+[TestFixture]
+public sealed class VgBoxTest
+{
+    private static readonly ProtoId<SourcePortPrototype> RightPort = "Right";
+    private static readonly ProtoId<SourcePortPrototype> MiddlePort = "Middle";
+
+    [Test]
+    public async Task BoxIsPowered()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var entMan = server.EntMan;
+
+        await server.WaitPost(() =>
+        {
+            var ticker = entMan.System<ServerGameTicker>();
+            var opts = DeserializationOptions.Default with { InitializeMaps = true };
+            ticker.LoadGameMap(server.ProtoMan.Index<GameMapPrototype>("VgBox"), out _, opts);
+        });
+
+        // Power ramps up over a few seconds.
+        await pair.RunTicksSync(30 * 10);
+
+        await server.WaitAssertion(() =>
+        {
+            var lights = 0;
+            var lit = 0;
+            var query = entMan.EntityQueryEnumerator<PoweredLightComponent, ApcPowerReceiverComponent>();
+            while (query.MoveNext(out _, out _, out var receiver))
+            {
+                lights++;
+                if (receiver.Powered)
+                    lit++;
+            }
+
+            TestContext.Out.WriteLine($"{lit} of {lights} lights powered");
+            Assert.That(lights, Is.GreaterThan(100));
+            Assert.That(lit, Is.GreaterThanOrEqualTo(lights * 0.8), $"only {lit} of {lights} lights are powered");
+
+            // vg13 conveyor switches are levers linked to the belts with their id_tag: every lever runs its belts.
+            var links = entMan.System<DeviceLinkSystem>();
+            var levers = 0;
+            var leverQuery = entMan.EntityQueryEnumerator<TwoWayLeverComponent, DeviceLinkSourceComponent>();
+            while (leverQuery.MoveNext(out var lever, out _, out var source))
+            {
+                levers++;
+                Assert.That(source.LinkedPorts.Count, Is.GreaterThan(0), entMan.ToPrettyString(lever).ToString());
+                links.InvokePort(lever, RightPort);
+                foreach (var belt in source.LinkedPorts.Keys)
+                    Assert.That(entMan.GetComponent<ConveyorComponent>(belt).State, Is.Not.EqualTo(ConveyorState.Off));
+                links.InvokePort(lever, MiddlePort);
+            }
+            Assert.That(levers, Is.EqualTo(7));
+
+            // vg13 meters sit on pipes: nearly all find theirs and read a pressure (the dial's first state is meterX).
+            var appearance = entMan.System<SharedAppearanceSystem>();
+            var meters = 0;
+            var reading = 0;
+            var meterQuery = entMan.EntityQueryEnumerator<VgMeterComponent>();
+            while (meterQuery.MoveNext(out var meter, out _))
+            {
+                meters++;
+                if (appearance.TryGetData<string>(meter, VgMeterVisuals.State, out var state) && state != "meterX")
+                    reading++;
+            }
+            TestContext.Out.WriteLine($"{reading} of {meters} meters on a pipe");
+            Assert.That(meters, Is.GreaterThan(50));
+            Assert.That(reading, Is.GreaterThanOrEqualTo(meters * 0.9));
+            // One atmosphere is the dial's fourth notch.
+            Assert.That(VgMeterSystem.DialState(101.325f), Is.EqualTo("meter1_4"));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    ///     vg13's airless turfs (the shuttles' engine bays, outside catwalks) start as vacuum, and the tiles under
+    ///     objects that stand on space are space; the arrivals shuttle's cabin has air.
+    /// </summary>
+    [Test]
+    public async Task AirlessTilesAreVacuum()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var entMan = server.EntMan;
+
+        await server.WaitPost(() =>
+        {
+            var ticker = entMan.System<ServerGameTicker>();
+            var opts = DeserializationOptions.Default with { InitializeMaps = true };
+            ticker.LoadGameMap(server.ProtoMan.Index<GameMapPrototype>("VgBox"), out _, opts);
+        });
+
+        await pair.RunTicksSync(30 * 3);
+
+        await server.WaitAssertion(() =>
+        {
+            var atmos = entMan.System<AtmosphereSystem>();
+            var xforms = entMan.System<SharedTransformSystem>();
+
+            float Moles(EntityUid uid)
+            {
+                var xform = entMan.GetComponent<TransformComponent>(uid);
+                var tile = entMan.System<SharedMapSystem>().TileIndicesFor(xform.GridUid!.Value,
+                    entMan.GetComponent<Robust.Shared.Map.Components.MapGridComponent>(xform.GridUid!.Value),
+                    xform.Coordinates);
+                return atmos.GetTileMixture(xform.GridUid, xform.MapUid, tile)?.TotalMoles ?? 0f;
+            }
+
+            var heaters = 0;
+            var query = entMan.AllEntityQueryEnumerator<MetaDataComponent>();
+            var cabin = new List<float>();
+            while (query.MoveNext(out var uid, out var meta))
+            {
+                switch (meta.EntityPrototype?.ID)
+                {
+                    case "VgShuttleEngineHeater":
+                        heaters++;
+                        Assert.That(Moles(uid), Is.LessThan(1f), $"{entMan.ToPrettyString(uid)} has air");
+                        break;
+                    case "SpawnPointLatejoin":
+                        cabin.Add(Moles(uid));
+                        break;
+                }
+            }
+
+            Assert.That(heaters, Is.GreaterThan(0));
+            Assert.That(cabin, Is.Not.Empty);
+            Assert.That(cabin, Has.All.GreaterThan(50f), "the arrivals shuttle's cabin has air");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+}

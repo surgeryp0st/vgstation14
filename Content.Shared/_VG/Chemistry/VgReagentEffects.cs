@@ -260,6 +260,8 @@ public enum VgStatusKind
     Slur,
     Sleep,
     Hallucination,
+    Stutter,
+    Mute,
 }
 
 /// <summary>
@@ -342,13 +344,19 @@ public sealed partial class VgStatusEffect : VgReagentEffect
                 status.Paralyse(args.Target, Ticks);
                 break;
             case VgStatusKind.Stun:
-                status.Stun(args.Target, Ticks);
+                if (Add)
+                    status.AddStun(args.Target, Ticks);
+                else
+                    status.Stun(args.Target, Ticks);
                 break;
             case VgStatusKind.Knockdown:
                 status.Knockdown(args.Target, Ticks);
                 break;
             case VgStatusKind.Dizzy:
-                status.Dizzy(args.Target, Ticks);
+                if (Add)
+                    status.AddDizziness(args.Target, Ticks);
+                else
+                    status.Dizzy(args.Target, Ticks);
                 break;
             case VgStatusKind.Confused:
                 if (Add)
@@ -367,6 +375,12 @@ public sealed partial class VgStatusEffect : VgReagentEffect
                 break;
             case VgStatusKind.Slur:
                 status.Slur(args.Target, Ticks);
+                break;
+            case VgStatusKind.Stutter:
+                status.Stutter(args.Target, Ticks);
+                break;
+            case VgStatusKind.Mute:
+                status.Mute(args.Target, Ticks);
                 break;
         }
     }
@@ -491,7 +505,7 @@ public sealed partial class VgActivatedCharcoal : VgReagentEffect
 ///     Answered server-side, where temperature lives.
 /// </summary>
 [ByRefEvent]
-public record struct VgMoveBodyTemperatureEvent(float Target, float Rate);
+public record struct VgMoveBodyTemperatureEvent(float Target, float Rate, bool WarmOnly = false);
 
 /// <summary>
 ///     Leporazine's pull towards 310 K, in vg13 as <c>40 * TEMPERATURE_DAMAGE_COEFFICIENT</c> per Life() tick.
@@ -504,9 +518,15 @@ public sealed partial class VgMoveBodyTemperature : VgReagentEffect
     [DataField]
     public float Rate = 60;
 
+    /// <summary>
+    ///     Only warms up to <see cref="Target"/>, never cools (sbiten's <c>if(bodytemperature &lt; x)</c>).
+    /// </summary>
+    [DataField]
+    public bool WarmOnly;
+
     public override void Apply(VgReagentArgs args)
     {
-        var ev = new VgMoveBodyTemperatureEvent(Target, Rate);
+        var ev = new VgMoveBodyTemperatureEvent(Target, Rate, WarmOnly);
         args.EntityManager.EventBus.RaiseLocalEvent(args.Target, ref ev);
     }
 }

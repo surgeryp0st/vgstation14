@@ -41,55 +41,178 @@ tiles:
   /turf/unsimulated/mineral: {tile: FloorAsteroidSand, proto: WallRock}
   /turf/unsimulated/mineral/snow: {tile: FloorSnow, proto: WallRockSnow}
   /turf/unsimulated/mineral/random/snow: {tile: FloorSnow, proto: WallRockSnow}
-  /turf/unsimulated/wall: {tile: Plating, proto: WallSolid}
-  /turf/unsimulated/wall/rock/ice: {tile: FloorIce, proto: WallIce}
-  /turf/simulated/wall: {tile: Plating, proto: WallSolid}
-  /turf/simulated/wall/r_wall: {tile: Plating, proto: WallReinforced}
-  /turf/simulated/wall/shuttle: {tile: Plating, proto: WallShuttle}
+  /turf/unsimulated/wall: {tile: Plating, proto: VgWallRiveted}
+  /turf/unsimulated/wall/rock/ice: {tile: FloorIce, proto: WallRockSnow}
+  /turf/simulated/wall: {tile: Plating, proto: VgWall}
+  /turf/simulated/wall/r_wall: {tile: Plating, proto: VgWallReinforced}
+  /turf/simulated/wall/shuttle: {tile: Plating, proto: VgWallShuttle}
+  /turf/simulated/wall/shuttle/unsmoothed/black: {tile: Plating, proto: VgWallShuttleBlackUnsmoothed}
 
 atoms:
   /area: {drop: true}
   /obj/effect/decal: {drop: true}
-  /obj/effect/landmark: {drop: true}
+  # Landmarks by name. Job starts go to the nearest SS14 job's spawn until vg13's jobs are ported; vg13-only jobs
+  # (AI, Mobile MMI, Trader, Prisoner) have none. Science's vg13-only jobs start where scientists do, medbay's where
+  # doctors do, the Mechanic where engineers do.
+  /obj/effect/landmark/start:
+    names:
+      Assistant: SpawnPointPassenger
+      Captain: SpawnPointCaptain
+      Head of Personnel: SpawnPointHeadOfPersonnel
+      Head of Security: SpawnPointHeadOfSecurity
+      Chief Engineer: SpawnPointChiefEngineer
+      Chief Medical Officer: SpawnPointChiefMedicalOfficer
+      Research Director: SpawnPointResearchDirector
+      Quartermaster: SpawnPointQuartermaster
+      Bartender: SpawnPointBartender
+      Chef: SpawnPointChef
+      Botanist: SpawnPointBotanist
+      Clown: SpawnPointClown
+      Mime: SpawnPointMime
+      Janitor: SpawnPointJanitor
+      Librarian: SpawnPointLibrarian
+      Chaplain: SpawnPointChaplain
+      Internal Affairs Agent: SpawnPointLawyer
+      Cargo Technician: SpawnPointCargoTechnician
+      Shaft Miner: SpawnPointSalvageSpecialist
+      Station Engineer: SpawnPointStationEngineer
+      Mechanic: SpawnPointStationEngineer
+      Atmospheric Technician: SpawnPointAtmos
+      Medical Doctor: SpawnPointMedicalDoctor
+      Orderly: SpawnPointMedicalDoctor
+      Geneticist: SpawnPointMedicalDoctor
+      Virologist: SpawnPointMedicalDoctor
+      Paramedic: SpawnPointParamedic
+      Chemist: SpawnPointChemist
+      Scientist: SpawnPointScientist
+      Roboticist: SpawnPointScientist
+      Xenoarchaeologist: SpawnPointScientist
+      Xenobiologist: SpawnPointScientist
+      Warden: SpawnPointWarden
+      Detective: SpawnPointDetective
+      Security Officer: SpawnPointSecurityOfficer
+      Cyborg: SpawnPointBorg
+  # The escape shuttle's dock on the station: SS14's emergency shuttle docks to this airlock.
+  /obj/docking_port/destination/escape/shuttle/station: {dock: AirlockExternalGlassShuttleEmergencyLocked}
+  /obj/effect/landmark:
+    names:
+      JoinLate: SpawnPointLatejoin
+      Observer-Start: SpawnPointObserver
   /obj/abstract: {drop: true}
   /obj/structure/sign: {drop: true}
 
-  /obj/structure/grille: {proto: Grille}
+  /obj/structure/grille: {proto: VgGrille}
+  # vg13 shuttle fittings. The nozzles and diagonal corner walls stand on space; `under` gives them a clear tile.
+  /obj/machinery/door/unpowered/shuttle: {proto: VgShuttleDoor}
+  /obj/structure/shuttle/engine/heater: {proto: VgShuttleEngineHeater, rot: dir}
+  /obj/structure/shuttle/engine/propulsion: {proto: VgShuttleEnginePropulsion, rot: dir, under: VgSpaceUnder}
+  /obj/structure/shuttle/engine/propulsion/left: {proto: VgShuttleEnginePropulsionLeft, rot: dir, under: VgSpaceUnder}
+  /obj/structure/shuttle/engine/propulsion/right: {proto: VgShuttleEnginePropulsionRight, rot: dir, under: VgSpaceUnder}
+  /obj/structure/shuttle/diag_wall: {proto: VgShuttleDiagonalWall, rot: dir, under: VgSpaceUnder}
+  /obj/structure/shuttle/diag_wall/smooth: {proto: VgShuttleDiagonalWallSmooth, rot: dir, under: VgSpaceUnder}
+  /obj/structure/shuttle/diag_wall/black: {proto: VgShuttleDiagonalWallBlack, rot: dir, under: VgSpaceUnder}
+  /obj/structure/shuttle/diag_wall/smooth/black: {proto: VgShuttleDiagonalWallSmoothBlack, rot: dir, under: VgSpaceUnder}
   /obj/structure/lattice: {tile: Lattice}
-  /obj/structure/catwalk: {proto: Catwalk}
-  /obj/structure/window/reinforced: {proto: WindowReinforcedDirectional, rot: dir}
-  /obj/structure/window/reinforced/plasma: {proto: PlasmaReinforcedWindowDirectional, rot: dir}
-  /obj/structure/window/full/reinforced: {proto: ReinforcedWindow}
-  /obj/structure/window/full/reinforced/plasma: {proto: ReinforcedPlasmaWindow}
-  /obj/structure/window/full/reinforced/tinted: {proto: ReinforcedWindow}
+  /obj/structure/catwalk: {proto: VgCatwalk}
+  /obj/structure/window/reinforced: {proto: VgWindowReinforcedDirectional, rot: dir}
+  /obj/structure/window/reinforced/plasma: {proto: VgPlasmaWindowReinforcedDirectional, rot: dir}
+  /obj/structure/window/full/reinforced: {proto: VgWindowReinforced}
+  /obj/structure/window/full/reinforced/plasma: {proto: VgPlasmaWindowReinforced}
+  /obj/structure/window/full/reinforced/tinted: {proto: VgWindowReinforced}
 
-  /obj/structure/table: {proto: Table}
-  /obj/structure/table/woodentable: {proto: TableWood}
-  /obj/structure/table/reinforced: {proto: TableReinforced}
-  /obj/structure/table/glass: {proto: TableGlass}
-  /obj/structure/rack: {proto: Rack}
-  /obj/structure/bed: {proto: Bed}
-  /obj/structure/bed/chair: {proto: Chair, rot: dir}
-  /obj/structure/bed/chair/comfy: {proto: ChairOfficeDark, rot: dir}
-  /obj/structure/bed/chair/office: {proto: ChairOfficeLight, rot: dir}
-  /obj/structure/closet: {proto: ClosetSteelBase}
-  /obj/structure/closet/emcloset: {proto: ClosetEmergency}
-  /obj/structure/flora/pottedplant: {proto: PottedPlantRandom}
-  /obj/structure/extinguisher_cabinet: {proto: ExtinguisherCabinetFilled, rot: dir}
+  /obj/structure/table: {proto: VgTable}
+  /obj/structure/table/woodentable: {proto: VgTableWood}
+  /obj/structure/table/reinforced: {proto: VgTableReinforced}
+  /obj/structure/table/glass: {proto: VgTableGlass}
+  /obj/structure/table/woodentable/poker: {proto: VgTablePoker}
+  /obj/structure/rack: {proto: VgRack}
+  /obj/structure/bed: {proto: VgBed}
+  /obj/structure/bed/chair: {proto: VgChair, rot: dir}
+  /obj/structure/bed/chair/comfy: {proto: VgComfyChair, rot: dir}
+  /obj/structure/bed/chair/comfy/beige: {proto: VgComfyChairBeige, rot: dir}
+  /obj/structure/bed/chair/comfy/lime: {proto: VgComfyChairLime, rot: dir}
+  /obj/structure/bed/chair/comfy/brown: {proto: VgComfyChairBrown, rot: dir}
+  /obj/structure/bed/chair/comfy/teal: {proto: VgComfyChairTeal, rot: dir}
+  /obj/structure/bed/chair/comfy/black: {proto: VgComfyChairBlack, rot: dir}
+  /obj/structure/bed/chair/comfy/red: {proto: VgComfyChairRed, rot: dir}
+  /obj/structure/bed/chair/office: {proto: VgChairOfficeLight, rot: dir}
+  /obj/structure/bed/chair/office/dark: {proto: VgChairOfficeDark, rot: dir}
+  /obj/structure/bed/chair/wood: {proto: VgChairWood, rot: dir}
+  /obj/structure/bed/chair/wood/wings: {proto: VgChairWoodWings, rot: dir}
+  /obj/structure/bed/chair/wood/pew/mid: {proto: VgPewMid, rot: dir}
+  /obj/structure/bed/chair/wood/pew/left: {proto: VgPewLeft, rot: dir}
+  /obj/structure/bed/chair/wood/pew/right: {proto: VgPewRight, rot: dir}
+  /obj/structure/bed/chair/shuttle: {proto: VgShuttleSeat, rot: dir}
+  /obj/structure/bed/chair/shuttle/red: {proto: VgShuttleSeatRed, rot: dir}
+  /obj/structure/bed/chair/shuttle/blue: {proto: VgShuttleSeatBlue, rot: dir}
+  /obj/structure/bed/chair/shuttle/yellow: {proto: VgShuttleSeatYellow, rot: dir}
+  /obj/structure/bed/chair/shuttle/white: {proto: VgShuttleSeatWhite, rot: dir}
+  # /obj/structure/closet and its subtypes: generated by Tools/_VG/closets/gen_closets.py (closets/rules.yml).
+  /obj/structure/flora/pottedplant: {proto: VgPottedPlant26}
+  /obj/structure/flora/pottedplant/random: {proto: VgPottedPlantRandom}
+  /obj/structure/extinguisher_cabinet: {proto: VgExtinguisherCabinet, rot: dir}
 
-  /obj/machinery/door/airlock: {proto: Airlock}
-  /obj/machinery/door/airlock/glass: {proto: AirlockGlass}
-  /obj/machinery/door/airlock/maintenance: {proto: AirlockMaintLocked}
-  /obj/machinery/door/airlock/external: {proto: AirlockExternal}
-  /obj/machinery/door/firedoor/border_only: {proto: FirelockGlass, rot: dir}
-  /obj/machinery/door/poddoor: {proto: BlastDoor}
+  /obj/machinery/door/airlock: {proto: VgAirlock}
+  /obj/machinery/door/airlock/glass: {proto: VgAirlockGlass}
+  /obj/machinery/door/airlock/maintenance: {proto: VgAirlockMaintenance}
+  /obj/machinery/door/airlock/external: {proto: VgAirlockExternal}
+  /obj/machinery/door/airlock/command: {proto: VgAirlockCommand}
+  /obj/machinery/door/airlock/security: {proto: VgAirlockSecurity}
+  /obj/machinery/door/airlock/engineering: {proto: VgAirlockEngineering}
+  /obj/machinery/door/airlock/medical: {proto: VgAirlockMedical}
+  /obj/machinery/door/airlock/centcom: {proto: VgAirlockCentcom}
+  /obj/machinery/door/airlock/vault: {proto: VgAirlockVault}
+  /obj/machinery/door/airlock/hatch: {proto: VgAirlockHatch}
+  /obj/machinery/door/airlock/maintenance_hatch: {proto: VgAirlockMaintenanceHatch}
+  /obj/machinery/door/airlock/glass_command: {proto: VgAirlockCommandGlass}
+  /obj/machinery/door/airlock/glass_engineering: {proto: VgAirlockEngineeringGlass}
+  /obj/machinery/door/airlock/glass_security: {proto: VgAirlockSecurityGlass}
+  /obj/machinery/door/airlock/glass_medical: {proto: VgAirlockMedicalGlass}
+  /obj/machinery/door/airlock/mining: {proto: VgAirlockMining}
+  /obj/machinery/door/airlock/atmos: {proto: VgAirlockAtmos}
+  /obj/machinery/door/airlock/research: {proto: VgAirlockResearch}
+  /obj/machinery/door/airlock/glass_research: {proto: VgAirlockResearchGlass}
+  /obj/machinery/door/airlock/glass_mining: {proto: VgAirlockMiningGlass}
+  /obj/machinery/door/airlock/glass_atmos: {proto: VgAirlockAtmosGlass}
+  /obj/machinery/door/airlock/silver: {proto: VgAirlockSilver}
+  /obj/machinery/door/airlock/science: {proto: VgAirlockScience}
+  /obj/machinery/door/airlock/glass_science: {proto: VgAirlockScienceGlass}
+  /obj/machinery/door/airlock/highsecurity: {proto: VgAirlockHighSecurity}
+  /obj/machinery/door/firedoor/border_only: {proto: VgFirelockEdge, rot: dir}
+  /obj/machinery/door/window: {proto: VgWindoor, rot: dir, states: {right: VgWindoorRight, leftsecure: VgWindoorSecure, rightsecure: VgWindoorSecureRight}}
+  /obj/machinery/door/window/brigdoor: {proto: VgWindoorSecure, rot: dir, states: {right: VgWindoorRight, left: VgWindoor, rightsecure: VgWindoorSecureRight}}
+  # Blast doors and shutters mapped with density = 0 start open.
+  /obj/machinery/door/poddoor: {proto: BlastDoor, open: BlastDoorOpen}
+  /obj/machinery/door/poddoor/shutters: {proto: ShuttersNormal, open: ShuttersNormalOpen}
+  /obj/machinery/door/poddoor/glass: {proto: ShuttersWindow, open: ShuttersWindowOpen}
 
-  /obj/machinery/light: {proto: PoweredlightLED, rot: dir}
-  /obj/machinery/light/small: {proto: SmallLight, rot: dir}
+  # vg13 light fixtures: the dir is the wall they hang on.
+  /obj/machinery/light: {proto: VgLightFixture, rot: dir}
+  /obj/machinery/light/built: {proto: VgLightFixtureEmpty, rot: dir}
+  /obj/machinery/light/he: {proto: VgLightFixtureHighEfficiency, rot: dir}
+  /obj/machinery/light/small: {proto: VgLightFixtureSmall, rot: dir}
+  /obj/machinery/light/small/built: {proto: VgLightFixtureSmallEmpty, rot: dir}
   /obj/machinery/camera: {proto: SurveillanceCameraGeneral, rot: dir}
-  /obj/machinery/alarm: {proto: AirAlarm, rot: dir}
-  /obj/machinery/firealarm: {proto: FireAlarm, rot: dir}
-  /obj/machinery/power/apc: {proto: APCBasic, rot: dir}
+  /obj/machinery/bodyscanner: {proto: VgBodyScanner, rot: dir}
+  /obj/machinery/bodyscanner/upgraded: {proto: VgBodyScannerUpgraded, rot: dir}
+  /obj/machinery/sleeper: {proto: VgSleeper, rot: dir}
+  /obj/machinery/sleeper/upgraded: {proto: VgSleeperUpgraded, rot: dir}
+  /obj/machinery/sleeper/clown: {proto: VgSleeper, rot: dir}
+  /obj/machinery/atmospherics/unary/cryo_cell: {proto: VgCryoCell, rot: dir}
+  /obj/item/weapon/melee/defibrillator: {proto: VgDefibrillator}
+  /obj/machinery/recharger/defibcharger: {proto: VgDefibRecharger, rot: dir}
+  /obj/structure/closet/walllocker/defiblocker: {proto: VgDefibLocker, rot: dir}
+  /obj/structure/closet/walllocker/emerglocker: {proto: VgEmergencyLocker, rot: dir}
+  /obj/machinery/iv_drip: {proto: VgIVDrip}
+  /obj/structure/bed/roller: {proto: VgRollerBed}
+  /obj/item/roller: {proto: VgRollerBedFolded}
+  /obj/structure/closet/body_bag/cryobag: {proto: VgStasisBag}
+  /obj/item/bodybag/cryobag: {proto: VgStasisBagFolded}
+  /obj/machinery/stasis_bed: {proto: CryogenicSleepUnit}
+  # Wall objects stand on the floor turf and are drawn onto the wall by their pixel offset (VgPixelOffset).
+  /obj/machinery/alarm: {proto: VgAirAlarm, rot: dir}
+  /obj/machinery/firealarm: {proto: VgFireAlarm, rot: dir}
+  /obj/machinery/power/apc: {proto: VgAPC, rot: dir, apc: true}
   /obj/machinery/power/solar/panel: {proto: SolarPanel}
   /obj/structure/cable: {cable: true}
 
@@ -175,6 +298,79 @@ atoms:
   /obj/machinery/disposal: {proto: DisposalUnit}
   /obj/machinery/newscaster: {drop: true}
   /obj/machinery/status_display: {drop: true}
-  /obj/machinery/light_switch: {drop: true}
+  /obj/machinery/light_switch: {proto: VgLightSwitch}
+  /obj/machinery/door_control: {proto: VgDoorControl}
   /obj/machinery/hologram/holopad: {drop: true}
-  /obj/item/device/radio/intercom: {proto: IntercomCommon, rot: dir}
+  /obj/item/device/radio/intercom: {proto: VgIntercom, rot: dir, wall: true}
+  # Station fixtures: vg13 icons where Resources/Prototypes/_VG/Entities/Structures/station_objects.yml has them,
+  # SS14's own otherwise.
+  /obj/structure/reagent_dispensers/watertank: {proto: VgWaterTank}
+  /obj/structure/reagent_dispensers/fueltank: {proto: VgFuelTank}
+  /obj/structure/girder: {proto: VgGirder}
+  /obj/structure/girder/reinforced: {proto: VgGirderReinforced}
+  /obj/structure/wc/sink: {proto: VgSink, rot: dir}
+  /obj/structure/wc/toilet: {proto: ToiletEmpty, rot: dir}
+  /obj/structure/mirror: {proto: VgMirror}
+  /obj/structure/plasticflaps: {proto: VgPlasticFlaps}
+  /obj/structure/plasticflaps/mining: {proto: VgPlasticFlapsAirtight}
+  /obj/structure/filingcabinet: {proto: VgFilingCabinet}
+  /obj/structure/filingcabinet/chestdrawer: {proto: VgChestDrawer}
+  /obj/structure/bookcase: {proto: Bookshelf}
+  /obj/structure/morgue: {proto: Morgue, rot: dir}
+  /obj/structure/ore_box: {proto: OreBox}
+  /obj/structure/noticeboard: {proto: NoticeBoard}
+  /obj/machinery/portable_atmospherics/canister/oxygen: {proto: OxygenCanister}
+  /obj/machinery/portable_atmospherics/canister/nitrogen: {proto: NitrogenCanister}
+  /obj/machinery/portable_atmospherics/canister/plasma: {proto: PlasmaCanister}
+  /obj/machinery/portable_atmospherics/canister/carbon_dioxide: {proto: CarbonDioxideCanister}
+  /obj/machinery/portable_atmospherics/canister/air: {proto: AirCanister}
+  /obj/machinery/portable_atmospherics/scrubber: {proto: PortableScrubber}
+  /obj/machinery/portable_atmospherics/hydroponics: {proto: HydroponicsTrayEmpty}
+  /obj/machinery/space_heater: {proto: SpaceHeater}
+  /obj/machinery/recharger: {proto: WeaponCapacitorRecharger}
+  /obj/machinery/recharge_station: {proto: BorgCharger}
+  /obj/machinery/cell_charger: {proto: PowerCellRecharger}
+  /obj/machinery/microwave: {proto: KitchenMicrowave}
+  /obj/machinery/reagentgrinder: {proto: KitchenReagentGrinder}
+  /obj/machinery/vending/coffee: {proto: VendingMachineCoffee}
+  /obj/machinery/vending/snack: {proto: VendingMachineSnack}
+  /obj/machinery/vending/cola: {proto: VendingMachineCola}
+  /obj/machinery/vending/cigarette: {proto: VendingMachineCigs}
+  /obj/machinery/vending/wallmed1: {proto: VendingMachineWallMedical}
+  /obj/machinery/suit_storage_unit/standard_unit: {proto: SuitStorageEVA}
+  /obj/machinery/suit_storage_unit/engie: {proto: SuitStorageEngi}
+  /obj/machinery/computer/secure_data: {proto: ComputerCriminalRecords, rot: dir}
+  /obj/machinery/computer/security: {proto: ComputerSurveillanceCameraMonitor, rot: dir}
+  /obj/machinery/computer/arcade: {proto: RandomArcade, rot: dir}
+  /obj/machinery/station_map: {proto: StationMap}
+  # vg13 conveyors move things along their dir (a diagonal one is a corner: its first dir); switches run the belts with
+  # their id_tag, linked as SS14 levers to belts. One-way switches run one way from either side.
+  /obj/machinery/conveyor: {proto: ConveyorBelt, conveyor: belt}
+  /obj/machinery/conveyor_switch: {proto: TwoWayLever, conveyor: switch}
+  # vg13 navigation beacons (bot patrol routes) and request consoles have no SS14 counterpart; meters neither.
+  /obj/machinery/navbeacon: {drop: true}
+  /obj/machinery/meter: {proto: VgMeter}
+  # More fixtures and machines on SS14's counterparts.
+  /obj/machinery/air_sensor: {proto: AirSensor}
+  /obj/structure/curtain/open: {proto: CurtainsWhiteOpen}
+  /obj/machinery/suit_storage_unit/security: {proto: SuitStorageSec}
+  /obj/machinery/suit_storage_unit/atmos: {proto: SuitStorageAtmos}
+  /obj/machinery/computer/station_alert: {proto: ComputerAlert, rot: dir}
+  /obj/machinery/computer/atmos_alert: {proto: ComputerAlert, rot: dir}
+  /obj/machinery/computer/med_data: {proto: ComputerMedicalRecords, rot: dir}
+  /obj/machinery/computer/crew: {proto: ComputerCrewMonitoring, rot: dir}
+  /obj/machinery/computer/card: {proto: ComputerId, rot: dir}
+  /obj/machinery/optable: {proto: OperatingTable}
+  /obj/machinery/portable_atmospherics/canister: {proto: StorageCanister}
+  /obj/machinery/portable_atmospherics/canister/sleeping_agent: {proto: NitrousOxideCanister}
+  /obj/machinery/vending/discount: {proto: VendingMachineDiscount}
+  /obj/machinery/r_n_d/fabricator/circuit_imprinter: {proto: CircuitImprinter}
+  /obj/machinery/r_n_d/fabricator/protolathe: {proto: Protolathe}
+  /obj/machinery/faxmachine: {proto: FaxMachineBase}
+  /obj/machinery/chem_master: {proto: ChemMaster}
+  /obj/structure/kitchenspike: {proto: KitchenSpike}
+  /obj/machinery/deployable/barrier: {proto: DeployableBarrier}
+  /obj/structure/window/barricade/full: {proto: Barricade}
+  /obj/machinery/ai_status_display: {drop: true}
+  /obj/machinery/shower: {proto: VgShower, rot: dir}
+  /obj/machinery/washing_machine: {proto: VgWashingMachine}

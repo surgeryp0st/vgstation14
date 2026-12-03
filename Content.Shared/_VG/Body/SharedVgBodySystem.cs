@@ -90,6 +90,7 @@ public abstract partial class SharedVgBodySystem : EntitySystem
 
         InitializeExamine();
         InitializeStance();
+        InitializeImplants();
 
         Subs.CVar(_cfg, VgCCVars.BonesCanBreak, value => _bonesCanBreak = value, true);
         Subs.CVar(_cfg, VgCCVars.LimbsCanBreak, value => _limbsCanBreak = value, true);
@@ -186,6 +187,7 @@ public abstract partial class SharedVgBodySystem : EntitySystem
 
     private void OnRejuvenate(Entity<VgBodyComponent> ent, ref RejuvenateEvent args)
     {
+        DropEmbedded(ent);
         foreach (var limb in ent.Comp.Limbs.Values)
         {
             // vg13 rejuvenate(): robotic limbs stay robotic.
@@ -418,6 +420,51 @@ public abstract partial class SharedVgBodySystem : EntitySystem
     /// </summary>
     protected virtual void HandleBlood(Entity<VgBodyComponent> ent)
     {
+    }
+
+    /// <summary>
+    ///     vg13 handle_pulse(). Server-only: it reads the blood and the reagents in it.
+    /// </summary>
+    protected virtual void HandlePulse(Entity<VgBodyComponent> ent, int lifeTick)
+    {
+    }
+
+    /// <summary>
+    ///     vg13 get_pulse(): the pulse in beats per minute, as a hand (<paramref name="tool"/> false, less accurate) or a
+    ///     scanner reads it.
+    /// </summary>
+    public string GetPulse(VgBodyComponent body, bool tool, System.Random? random = null)
+    {
+        // sin() in DM takes degrees.
+        var wobble = MathF.Sin(body.PulseTick / 2f * MathF.PI / 180f);
+        float beats;
+        switch (body.Pulse)
+        {
+            case VgPulse.None:
+                return "0";
+            case VgPulse.TooSlow:
+                beats = 30 + wobble * 10;
+                break;
+            case VgPulse.Slow:
+                beats = 50 + wobble * 10;
+                break;
+            case VgPulse.Normal:
+                beats = 75 + wobble * 15;
+                break;
+            case VgPulse.Fast:
+                beats = 105 + wobble * 15;
+                break;
+            case VgPulse.TooFast:
+                beats = 140 + wobble * 20;
+                break;
+            default:
+                return tool ? ">250" : Loc.GetString("vg-pulse-thready-hand");
+        }
+
+        if (!tool)
+            beats += (random ?? new System.Random()).Next(-10, 11);
+        // DM round() rounds halves up.
+        return MathF.Floor(beats + 0.5f).ToString(System.Globalization.CultureInfo.InvariantCulture);
     }
 
     /// <summary>

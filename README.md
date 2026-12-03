@@ -10,12 +10,13 @@ A fork of [vgstation-coders/vgstation14](https://github.com/vgstation-coders/vgs
 
 Under way (much of it still partial):
 
-- Health, damage and combat: limbs, organs, blood, pain, grabs, guns, surgery
+- Health, damage and combat: limbs, organs, blood, pain, grabs, guns, surgery, implants
+- Medical equipment: health analyzer, body scanner, sleeper, cryo cell, defibrillator, IV drip
 - Chemistry, metabolism, atmospherics, fire and body temperature
-- Species, tile-based movement and slipping
+- Species, tile-based movement, slipping, reach and view
 - Power (APC area channels, vg13 numbers) and hydroponics
 - Chat, examine, lobby and character options
-- A converter for /vg/station13 maps
+- /vg/station13's Box station as the main map, converted with its walls, doors, furniture and closets
 
 Not started or barely started: most departments (research, mining, virology, genetics, robotics, cargo and others) and antagonists.
 

@@ -91,6 +91,7 @@ public sealed class DoAfterOverlay : Overlay
                 continue;
 
             var worldPosition = _transform.GetWorldPosition(xform, xformQuery);
+            worldPosition += _entManager.System<Content.Client._VG.Movement.VgGlideSystem>().DrawOffset(uid); // VG: follow the tile glide
             if (!bounds.Contains(worldPosition))
                 continue;
 

@@ -19,10 +19,12 @@
       - Guardian # no holoparasite macrobomb wombo combo
       tags:
       - Unimplantable
-    currentMode: Draw
+    # VG: vg13 implanters only implant (surgery takes implants out), stay usable, and are loaded with an implant.
+    currentMode: Inject
+    implantOnly: true
     implanterSlot:
       name: Implant
-      locked: True
+      locked: False
       priority: 0
       whitelist:
         tags:
@@ -75,7 +77,7 @@
           False: {visible: false}
       enum.ImplanterImplantOnlyVisuals.ImplantOnly:
         implantOnly:
-          True: {state: broken}
+          True: {state: implanter0} # VG: not used up
           False: {state: implanter0}
   - type: UserInterface
     interfaces:
@@ -88,8 +90,8 @@
 - type: entity
   id: Implanter
   parent: BaseImplanter
-  name: implant extractor
-  description: "A dual-purpose syringe designed for the removal of specific subdermal implants. Once an implant is extracted, it is stored within and can be re-administered.\nWARNING: Operator error, such as selecting a non-present implant type, causes severe genetic trauma to the operator."
+  name: implanter # VG: vg13's
+  description: A small device used to apply implants to people. # VG: vg13's
   components:
   - type: Tag
     tags:
@@ -110,18 +112,18 @@
 - type: entity
   id: BaseImplantOnlyImplanter
   parent: Implanter
-  description: A disposable syringe exclusively designed for the injection of subdermal implants.
+  description: A small device used to apply implants to people. # VG: vg13's, reusable
   abstract: true
   components:
   - type: Sprite
     sprite: Objects/Specific/Medical/implanter.rsi
     state: implanter0
-    layers:
+    layers: # VG: SS14's empty implanter, with the implant drawn in when loaded (reusable)
+    - state: implanter0
+      map: [ "implantOnly" ]
     - state: implanter1
       map: [ "implantFull" ]
       visible: true
-    - state: implanter0
-      map: [ "implantOnly" ]
   - type: Implanter
     currentMode: Inject
     implantOnly: true
@@ -138,13 +140,13 @@
     heldPrefix: implanter
   - type: Sprite
     sprite: Objects/Specific/Medical/syndi_implanter.rsi
-    state: implanter1
-    layers:
+    state: implanter0
+    layers: # VG: SS14's empty implanter, with the implant drawn in when loaded (reusable)
     - state: implanter0
+      map: [ "implantOnly" ]
+    - state: implanter1
       map: [ "implantFull" ]
       visible: true
-    - state: implanter1
-      map: [ "implantOnly" ]
   - type: GenericVisualizer
     visuals:
       enum.ImplanterVisuals.Full:
@@ -153,8 +155,8 @@
           False: {visible: false}
       enum.ImplanterImplantOnlyVisuals.ImplantOnly:
         implantOnly:
-          True: {state: broken}
-          False: {state: implanter1}
+          True: {state: implanter0} # VG: not used up
+          False: {state: implanter0}
   - type: Tag
     tags:
     - SmeltingImmune
@@ -189,7 +191,7 @@
 
 - type: entity
   id: TrackingImplanter
-  name: tracking implanter
+  name: implanter # VG: vg13's
   parent: BaseImplantOnlyImplanter
   components:
   - type: Implanter
@@ -207,7 +209,7 @@
 
 - type: entity
   id: FreedomImplanter
-  name: freedom implanter
+  name: implanter # VG: vg13's
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -223,7 +225,7 @@
 
 - type: entity
   id: UplinkImplanter
-  name: uplink implanter
+  name: implanter # VG: vg13's
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -315,7 +317,8 @@
 
 - type: entity
   id: MindShieldImplanter
-  name: mindshield implanter
+  name: implanter-loyalty # VG: vg13's
+  description: Any humanoid injected with this implant will become somewhat loyal to Nanotrasen and the local Heads of Staff. # VG: vg13's
   parent: BaseImplantOnlyImplanter
   components:
   - type: Implanter

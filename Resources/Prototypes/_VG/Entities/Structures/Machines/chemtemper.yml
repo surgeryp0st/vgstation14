@@ -1,0 +1,129 @@
+# vg13 chemHandC.dm: the directed laser heater and the cryonic wave projector. SS14's hotplate is an alias of the heater
+# (hotplate.yml). The container sits on top, as on SS14's hotplate.
+
+- type: entity
+  abstract: true
+  parent: BaseHeaterMachine
+  id: VgChemTemperBase
+  components:
+  - type: ItemPlacer
+    maxEntities: 1
+    whitelist:
+      components:
+      - FitsInDispenser
+  - type: PlaceableSurface
+    placeCentered: true
+  - type: PowerState
+    idlePowerDraw: 25
+    workingPowerDraw: 5000
+  - type: Appearance
+  - type: GuideHelp
+    guides:
+    - Chemicals
+    - Chemist
+
+- type: entity
+  parent: VgChemTemperBase
+  id: VgChemHeater
+  name: directed laser heater
+  description: A platform with an integrated laser that uses high-energy photons to heat a subject through atomic vibrations. In a practical sense, it has no upper limit to how much thermal energy can be induced this way, as it is capable of reaching temperatures which could rapidly destroy any laboratory-approved container.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/chemHandC.rsi
+    drawdepth: SmallObjects
+    snapCardinals: true
+    layers:
+    - state: heater_off
+    - state: heater
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: t1_laser
+    - state: t1_beam
+      map: ["enum.VgChemTemperVisuals.Working"]
+      visible: false
+  - type: Icon
+    sprite: _VG/obj/chemHandC.rsi
+    state: heater
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+      enum.VgChemTemperVisuals.Working:
+        enum.VgChemTemperVisuals.Working:
+          True: { visible: true }
+          False: { visible: false }
+  - type: VgChemTemper
+    energy: 27000
+  - type: Machine
+    board: VgChemHeaterMachineCircuitboard
+
+- type: entity
+  parent: VgChemTemperBase
+  id: VgChemCooler
+  name: cryonic wave projector
+  description: Ever want to see a microwave work in reverse? Well this machine is basically that. This machine could technically keep removing energy forever until it reaches absolute zero. Breaking physics and physicists since 2314 to current year and counting.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/chemHandC.rsi
+    drawdepth: SmallObjects
+    snapCardinals: true
+    layers:
+    - state: t1_waveBack
+      map: ["waveBack"]
+      visible: false
+    - state: cooler_off
+    - state: cooler
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: t1_scanner
+    - state: t1_waveFront
+      map: ["enum.VgChemTemperVisuals.Working"]
+      visible: false
+  - type: Icon
+    sprite: _VG/obj/chemHandC.rsi
+    state: cooler
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+      enum.VgChemTemperVisuals.Working:
+        enum.VgChemTemperVisuals.Working:
+          True: { visible: true }
+          False: { visible: false }
+        waveBack:
+          True: { visible: true }
+          False: { visible: false }
+  - type: VgChemTemper
+    energy: -27000
+  - type: Machine
+    board: VgChemCoolerMachineCircuitboard
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgChemHeaterMachineCircuitboard
+  name: directed laser heater machine board
+  description: A machine printed circuit board for a directed laser heater.
+  components:
+  - type: Sprite
+    state: medical
+  - type: MachineBoard
+    prototype: VgChemHeater
+    stackRequirements:
+      Manipulator: 2
+      Glass: 1
+
+- type: entity
+  parent: VgChemHeaterMachineCircuitboard
+  id: VgChemCoolerMachineCircuitboard
+  name: cryonic wave projector machine board
+  description: A machine printed circuit board for a cryonic wave projector.
+  components:
+  - type: MachineBoard
+    prototype: VgChemCooler
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
+  id: VgChemCoolerMachineCircuitboard
+  result: VgChemCoolerMachineCircuitboard

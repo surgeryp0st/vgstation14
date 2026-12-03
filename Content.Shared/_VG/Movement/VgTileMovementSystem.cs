@@ -671,7 +671,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (TryComp<DoorComponent>(obstacle, out var door))
         {
             if (door.BumpOpen && door.State is DoorState.Closed or DoorState.Denying && _tag.HasTag(uid, SharedDoorSystem.DoorBumpTag))
-                _door.TryOpen(obstacle, door, uid, predicted: true, quiet: door.State == DoorState.Denying);
+                _door.TryOpen(obstacle, door, uid, predicted: false, quiet: door.State == DoorState.Denying); // server-only, so the bumper hears it too
             return;
         }
 

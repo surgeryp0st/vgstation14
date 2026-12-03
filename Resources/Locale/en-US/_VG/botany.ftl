@@ -97,3 +97,5 @@ reagent-name-vg-opium = opium
 reagent-desc-vg-opium = An exceptional natural analgesic. Like bicaridine, it makes plants mutate their environmental tolerances.
 reagent-name-vg-tannic-acid = tannic acid
 reagent-desc-vg-tannic-acid = A natural burn remedy. Like kelotane, it makes plants mutate their hardiness.
+vg-grinder-cannot-refine = Cannot refine into a reagent.
+vg-grinder-too-full = {CAPITALIZE(THE($machine))} is too full for {THE($item)}.

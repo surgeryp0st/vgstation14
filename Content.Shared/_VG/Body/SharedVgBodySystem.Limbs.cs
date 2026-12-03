@@ -19,17 +19,24 @@ public abstract partial class SharedVgBodySystem
         // A mob's own client predicts its Life() tick.
         BeginPrediction(ent, ent, 4);
 
-        foreach (var limb in ent.Comp.Limbs.Values)
+        // vg13 handle_organs() and handle_blood() are skipped in_stasis.
+        if (!args.InStasis)
         {
-            if (limb.Wounds.Count == 0 && limb.Health <= 0 && limb.Status == VgLimbStatus.None)
-                continue;
+            foreach (var limb in ent.Comp.Limbs.Values)
+            {
+                if (limb.Wounds.Count == 0 && limb.Health <= 0 && limb.Status == VgLimbStatus.None)
+                    continue;
 
-            ProcessLimb(ent, limb);
+                ProcessLimb(ent, limb);
+            }
+
+            HandleBleeding(ent);
+            HandleBlood(ent);
         }
 
-        HandleBleeding(ent);
-        HandleBlood(ent);
-        ProcessOrgans(ent, args.LifeTick);
+        HandlePulse(ent, args.LifeTick);
+        if (!args.InStasis)
+            ProcessOrgans(ent, args.LifeTick);
         UpdateStance(ent);
 
         Dirty(ent);
@@ -92,8 +99,15 @@ public abstract partial class SharedVgBodySystem
 
         limb.Status |= VgLimbStatus.Broken;
         limb.PermaInjury = limb.BruteDamage;
+        var random = Content.Shared._VG.Random.VgPredictedRandom.Create(Timing.CurTick, GetNetEntity(ent).Id, (int) limb.BodyPart);
+        limb.BrokenDescription = BrokenDescriptions[random.Next(BrokenDescriptions.Length)];
         Dirty(ent);
     }
+
+    /// <summary>
+    ///     vg13 fracture(): <c>broken_description = pick("broken", "fracture", "hairline fracture")</c>.
+    /// </summary>
+    private static readonly string[] BrokenDescriptions = { "broken", "fracture", "hairline fracture" };
 
     /// <summary>
     ///     vg13 process_grasp(): you can't keep holding things with a broken arm or hand.
@@ -149,6 +163,8 @@ public abstract partial class SharedVgBodySystem
             if (ent.Comp.Limbs.TryGetValue(childId, out var child))
                 DropLimb(ent, child, true, spawnLimb: false, message: false);
         }
+
+        DestroyImplants(ent, limb);
 
         limb.Status &= ~(VgLimbStatus.Broken | VgLimbStatus.Bleeding | VgLimbStatus.Splinted |
                          VgLimbStatus.Dead | VgLimbStatus.Malfunctioning);

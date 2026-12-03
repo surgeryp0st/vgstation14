@@ -1,0 +1,14 @@
+# vg13 shoes with their own footsteps (step_sound, footsteps_range, modulo_steps, SILENT_SHOES), keyed by entity id;
+# children inherit through their parents. See VgFootstepSystem.
+
+# vg13 clown_shoes: sounds_clownstep, heard across the screen (footsteps_range 0).
+- type: vgFootstepShoes
+  id: ClothingShoesClownBase
+  sound:
+    collection: VgFootstepClown
+  range: 0
+
+# vg13 ninja shoes: SILENT_SHOES.
+- type: vgFootstepShoes
+  id: ClothingShoesSpaceNinja
+  silent: true

@@ -3,6 +3,7 @@
 - type: vgProjectile
   id: BulletPistol
   # /obj/item/projectile/bullet/midbullet2
+  embed: true
   damage: 25
   damageType: Brute
   armor: Bullet
@@ -17,6 +18,7 @@
 - type: vgProjectile
   id: BulletMagnum
   # /obj/item/projectile/bullet
+  embed: true
   damage: 60
   damageType: Brute
   armor: Bullet
@@ -24,6 +26,7 @@
 - type: vgProjectile
   id: BulletMagnumAP
   # /obj/item/projectile/bullet
+  embed: true
   damage: 60
   damageType: Brute
   armor: Bullet
@@ -39,6 +42,7 @@
 - type: vgProjectile
   id: BulletLightRifle
   # /obj/item/projectile/bullet/a762
+  embed: true
   damage: 25
   damageType: Brute
   armor: Bullet
@@ -54,6 +58,7 @@
 - type: vgProjectile
   id: BulletRifle
   # /obj/item/projectile/bullet/a762
+  embed: true
   damage: 25
   damageType: Brute
   armor: Bullet
@@ -69,6 +74,7 @@
 - type: vgProjectile
   id: BulletCaselessRifle
   # /obj/item/projectile/bullet/midbullet2
+  embed: true
   damage: 25
   damageType: Brute
   armor: Bullet
@@ -84,6 +90,7 @@
 - type: vgProjectile
   id: BulletHeavyRifle
   # /obj/item/projectile/bullet/a762x55
+  embed: true
   damage: 65
   damageType: Brute
   armor: Bullet
@@ -93,6 +100,7 @@
 - type: vgProjectile
   id: BulletMinigun
   # /obj/item/projectile/bullet/gatling
+  embed: true
   damage: 30
   damageType: Brute
   armor: Bullet
@@ -100,6 +108,7 @@
 - type: vgProjectile
   id: BulletAntiMateriel
   # /obj/item/projectile/bullet/hecate
+  embed: true
   damage: 101
   damageType: Brute
   armor: Bullet
@@ -110,6 +119,7 @@
 - type: vgProjectile
   id: PelletShotgun
   # /obj/item/projectile/bullet/pellet
+  embed: true
   damage: 10
   damageType: Brute
   armor: Bullet
@@ -117,6 +127,7 @@
 - type: vgProjectile
   id: PelletShotgunSpread
   # /obj/item/projectile/bullet/pellet
+  embed: true
   damage: 10
   damageType: Brute
   armor: Bullet
@@ -124,6 +135,7 @@
 - type: vgProjectile
   id: PelletShotgunSlug
   # /obj/item/projectile/bullet
+  embed: true
   damage: 60
   damageType: Brute
   armor: Bullet

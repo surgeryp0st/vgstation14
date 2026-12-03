@@ -1,0 +1,236 @@
+# vg13 potted plants (flora.dm /obj/structure/flora/pottedplant): vg13 icons plant-1 to plant-26 on SS14's potted plant,
+# which hides a small item in the pot as vg13's does. The plain vg13 potted plant is plant-26; vg13's random one picks
+# any of the 26 when made (VgPottedPlantRandom).
+
+- type: entity
+  abstract: true
+  parent: PottedPlantBase
+  id: VgPottedPlantBase
+  description: Oh, no. Not again.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/plants.rsi
+    offset: "0,0"
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant1
+  components:
+  - type: Sprite
+    state: plant-1
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant2
+  components:
+  - type: Sprite
+    state: plant-2
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant3
+  components:
+  - type: Sprite
+    state: plant-3
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant4
+  components:
+  - type: Sprite
+    state: plant-4
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant5
+  components:
+  - type: Sprite
+    state: plant-5
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant6
+  components:
+  - type: Sprite
+    state: plant-6
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant7
+  components:
+  - type: Sprite
+    state: plant-7
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant8
+  components:
+  - type: Sprite
+    state: plant-8
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant9
+  components:
+  - type: Sprite
+    state: plant-9
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant10
+  components:
+  - type: Sprite
+    state: plant-10
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant11
+  components:
+  - type: Sprite
+    state: plant-11
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant12
+  components:
+  - type: Sprite
+    state: plant-12
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant13
+  components:
+  - type: Sprite
+    state: plant-13
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant14
+  components:
+  - type: Sprite
+    state: plant-14
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant15
+  components:
+  - type: Sprite
+    state: plant-15
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant16
+  components:
+  - type: Sprite
+    state: plant-16
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant17
+  components:
+  - type: Sprite
+    state: plant-17
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant18
+  components:
+  - type: Sprite
+    state: plant-18
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant19
+  components:
+  - type: Sprite
+    state: plant-19
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant20
+  components:
+  - type: Sprite
+    state: plant-20
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant21
+  components:
+  - type: Sprite
+    state: plant-21
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant22
+  components:
+  - type: Sprite
+    state: plant-22
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant23
+  components:
+  - type: Sprite
+    state: plant-23
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant24
+  components:
+  - type: Sprite
+    state: plant-24
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant25
+  components:
+  - type: Sprite
+    state: plant-25
+
+- type: entity
+  parent: VgPottedPlantBase
+  id: VgPottedPlant26
+  components:
+  - type: Sprite
+    state: plant-26
+
+- type: entity
+  parent: MarkerBase
+  id: VgPottedPlantRandom
+  name: random vg13 potted plant spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: _VG/obj/plants.rsi
+      state: plant-26
+  - type: EntityTableSpawner
+    offset: 0
+    table: !type:GroupSelector
+      children:
+      - id: VgPottedPlant1
+      - id: VgPottedPlant2
+      - id: VgPottedPlant3
+      - id: VgPottedPlant4
+      - id: VgPottedPlant5
+      - id: VgPottedPlant6
+      - id: VgPottedPlant7
+      - id: VgPottedPlant8
+      - id: VgPottedPlant9
+      - id: VgPottedPlant10
+      - id: VgPottedPlant11
+      - id: VgPottedPlant12
+      - id: VgPottedPlant13
+      - id: VgPottedPlant14
+      - id: VgPottedPlant15
+      - id: VgPottedPlant16
+      - id: VgPottedPlant17
+      - id: VgPottedPlant18
+      - id: VgPottedPlant19
+      - id: VgPottedPlant20
+      - id: VgPottedPlant21
+      - id: VgPottedPlant22
+      - id: VgPottedPlant23
+      - id: VgPottedPlant24
+      - id: VgPottedPlant25
+      - id: VgPottedPlant26

@@ -196,6 +196,10 @@ public sealed partial class VgArmorSystem : EntitySystem
         if (vgShot != null)
             projectiles.ApplyEffects(target, vgShot);
 
+        // vg13 apply_damage(): a bullet that embeds leaves shrapnel in the limb it hit (75%, brute only).
+        if (vgShot is { Embed: true, DamageType: "Brute" } && hitLimb != null && random.Prob(75))
+            EntityManager.System<SharedVgBodySystem>().EmbedShrapnel((target, body), hitLimb, shot);
+
         if (pointBlank)
             damage *= PointBlankDamage;
 

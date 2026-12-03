@@ -2,7 +2,7 @@
 # Straight in-game baby
 lobbyenabled = false
 # Dev map for faster loading & convenience
-map = "VgTest" # VG: the vg port test map (Tools/_VG/make_test_map.py)
+map = "VgBox" # VG: vg13's Box, the port's main map (VgTest is the per-system test map)
 role_timers = false
 admin_job_tracking = true
 role_loadout_timers = false
@@ -60,3 +60,7 @@ pg_password = "postgres"
 [net]
 max_rapid_connections = 413
 max_ip_connections = 413
+
+[vg]
+# Join as Captain (all-access ID) while developing.
+dev_join_job = "Captain"
