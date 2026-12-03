@@ -1,0 +1,109 @@
+# vg13 ready-made medicine (bottle.dm, pill.dm, firstaid.dm, syringes.dm), with the port's vg13 reagents.
+
+# vg13 /obj/item/weapon/reagent_containers/glass/bottle/antitoxin.
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: VgBottleAntiToxin
+  name: anti-toxin bottle
+  description: A small bottle of Anti-toxins. Counters poisons, and repairs damage, a wonder drug.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: anti_toxin
+        Quantity: 30
+
+# vg13 /obj/item/weapon/reagent_containers/glass/bottle/inaprovaline.
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: VgBottleInaprovaline
+  name: inaprovaline bottle
+  description: A small bottle. Contains inaprovaline - used to stabilize patients.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: inaprovaline
+        Quantity: 30
+
+# vg13 /obj/item/weapon/reagent_containers/pill/inaprovaline: pill9, the magenta and yellow oblong.
+- type: entity
+  parent: VgPill
+  id: VgPillInaprovaline
+  name: Inaprovaline pill
+  description: Used to stabilize patients.
+  components:
+  - type: Pill
+    pillType: 8
+  - type: Sprite
+    state: pill9
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: inaprovaline
+          Quantity: 30
+
+# vg13 /obj/item/weapon/storage/pill_bottle/inaprovaline: seven pills.
+- type: entity
+  parent: PillCanister
+  id: VgPillBottleInaprovaline
+  name: pill bottle (inaprovaline)
+  description: Contains pills used to stabilize patients.
+  components:
+  - type: StorageFill
+    contents:
+    - id: VgPillInaprovaline
+      amount: 7
+
+# vg13 /obj/item/weapon/reagent_containers/syringe/giant: 50 units at once, 30 seconds to inject a person, drawn
+# 1.2 times the size. Not ported: it can't draw blood.
+- type: injectorMode
+  id: VgGiantSyringeInjectMode
+  parent: BaseInjectMode
+  transferAmounts: [ 50 ]
+  mobTime: 30
+  delayPerVolume: 0
+  downedModifier: 1
+  selfModifier: 1
+
+- type: injectorMode
+  id: VgGiantSyringeDrawMode
+  parent: BaseDrawMode
+  transferAmounts: [ 50 ]
+  mobTime: 30
+  delayPerVolume: 0
+  downedModifier: 1
+  selfModifier: 1
+
+- type: entity
+  parent: Syringe
+  id: VgGiantSyringe
+  name: giant syringe
+  description: A syringe commonly used for lethal injections.
+  components:
+  - type: Sprite
+    scale: 1.2,1.2
+  - type: Solution
+    solution:
+      maxVol: 50
+  - type: Injector
+    activeModeProtoId: VgGiantSyringeInjectMode
+    allowedModes:
+    - VgGiantSyringeInjectMode
+    - VgGiantSyringeDrawMode
+
+# vg13 /obj/item/weapon/reagent_containers/syringe/giant/chloral: set to inject.
+- type: entity
+  parent: VgGiantSyringe
+  id: VgGiantSyringeChloral
+  name: lethal injection syringe
+  description: Puts people into a sleep they'll never wake up from.
+  components:
+  - type: Solution
+    solution:
+      maxVol: 50
+      reagents:
+      - ReagentId: ChloralHydrate
+        Quantity: 50

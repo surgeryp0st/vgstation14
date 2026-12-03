@@ -95,14 +95,17 @@
 
 # Medical and chemistry
 /obj/item/weapon/storage/box/syringes: BoxSyringe
-/obj/item/weapon/reagent_containers/glass/bottle/inaprovaline: null
-/obj/item/weapon/reagent_containers/glass/bottle/antitoxin: null
+/obj/item/weapon/reagent_containers/glass/bottle/inaprovaline: VgBottleInaprovaline
+/obj/item/weapon/reagent_containers/glass/bottle/antitoxin: VgBottleAntiToxin
 /obj/item/weapon/storage/fancy/vials: null
 /obj/item/weapon/storage/box/pillbottles: BoxPillCanister
 /obj/item/weapon/book/manual/chemistry_manual: null
 /obj/item/weapon/reagent_containers/glass/jar/erlenmeyer: null
 /obj/item/weapon/reagent_containers/hypospray: Hypospray
-/obj/item/weapon/reagent_containers/syringe/giant/chloral: null
+/obj/item/weapon/reagent_containers/syringe/giant/chloral: VgGiantSyringeChloral
+/obj/item/weapon/reagent_containers/syringe/giant: VgGiantSyringe
+/obj/item/weapon/storage/pill_bottle/inaprovaline: VgPillBottleInaprovaline
+/obj/item/weapon/reagent_containers/pill/inaprovaline: VgPillInaprovaline
 /obj/item/clothing/glasses/hud/health: ClothingEyesHudMedical
 /obj/item/clothing/glasses/hud/health/prescription: ClothingEyesHudMedical
 /obj/item/clothing/glasses/hud/health/cmo: ClothingEyesHudMedical

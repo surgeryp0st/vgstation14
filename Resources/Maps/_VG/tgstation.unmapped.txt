@@ -40,7 +40,6 @@
 3	/obj/item/weapon/book/manual/engineering_guide
 3	/obj/machinery/computer/area_atmos
 3	/obj/item/weapon/storage/secure/safe
-3	/obj/item/weapon/reagent_containers/syringe/giant/chloral
 3	/obj/item/weapon/stamp
 3	/obj/item/weapon/cartridge/quartermaster
 3	/obj/effect/landmark/grinchstart 
@@ -66,7 +65,6 @@
 3	/obj/item/device/megaphone
 3	/obj/machinery/computer/operating
 3	/obj/machinery/computer/slot_machine
-3	/obj/item/weapon/reagent_containers/glass/bottle/antitoxin
 3	/obj/item/device/antibody_scanner
 3	/obj/item/weapon/virusdish/random
 3	/obj/item/weapon/cartridge/medical
@@ -123,7 +121,6 @@
 2	/obj/item/ammo_storage/magazine/m380auto/practice
 2	/obj/item/device/modkit/gold_rig
 2	/obj/item/weapon/cartridge/atmos
-2	/obj/item/weapon/storage/pill_bottle/inaprovaline
 2	/obj/machinery/sweet
 2	/obj/machinery/chem_dispenser/mapping
 2	/obj/item/weapon/storage/bag/chem
@@ -383,7 +380,6 @@
 1	/obj/machinery/chem_dispenser/brewer/mapping
 1	/obj/docking_port/destination/elite_syndie/near_station
 1	/obj/machinery/cooking/icemachine
-1	/obj/item/weapon/reagent_containers/glass/bottle/inaprovaline
 1	/obj/item/device/rcd/matter/rsf
 1	/obj/item/device/breathalyzer
 1	/obj/machinery/cooking/grill
