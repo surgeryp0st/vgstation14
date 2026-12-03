@@ -123,6 +123,19 @@
       ]
     },
     {
+      "name": "Shield_Gen"
+    },
+    {
+      "name": "Shield_Gen +a",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
       "name": "plasticflaps_over"
     }
   ]

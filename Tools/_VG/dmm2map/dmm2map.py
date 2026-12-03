@@ -263,6 +263,7 @@ VG_ACCESS = {
     "28": "Kitchen",
     "35": "Hydroponics",
     "37": "Service",  # access_library: SS14 has no library access; the librarian has Service.
+    "55": "Research",  # access_xenobiology
 }
 
 
@@ -272,6 +273,10 @@ def access_reader(atom):
         raw = atom.vars.get(name, "").strip().strip('"')
         return [VG_ACCESS[a] for a in raw.split(";") if a.strip() in VG_ACCESS] if raw and raw != "0" else []
     every, one = levels("req_access_txt"), levels("req_one_access_txt")
+    listed = re.fullmatch(r"list\((.*)\)", atom.vars.get("req_access", "").strip())
+    if listed and not every:
+        # A map that sets req_access itself (as a list of numbers) rather than req_access_txt.
+        every = [VG_ACCESS[a.strip()] for a in listed.group(1).split(",") if a.strip() in VG_ACCESS]
     if every:
         groups = [every]
     elif one:
