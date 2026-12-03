@@ -7,7 +7,6 @@
 12	/obj/item/ammo_storage/magazine/m380auto
 11	/obj/item/weapon/camera_assembly
 10	/obj/item/weapon/storage/box/labels
-10	/obj/machinery/photocopier
 10	/obj/item/device/eftpos
 10	/obj/machinery/computer/general_air_control/large_tank_control
 9	/obj/machinery/atm
