@@ -1,0 +1,65 @@
+# vg13 /obj/machinery/door/morgue (door.dm): vg13's plain door with the morgue door icons. It opens when walked into
+# or clicked (with access, if it has any), takes 1.5 s to open (animation_delay 15) and stays open until shut.
+- type: entity
+  parent: BaseStructure
+  id: VgMorgueDoor
+  name: door
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _VG/obj/doors/morgue.rsi
+    drawdepth: Doors
+    layers:
+    - state: door_closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Icon
+    sprite: _VG/obj/doors/morgue.rsi
+    state: door_closed
+  - type: AnimationPlayer
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,0.49"
+        density: 100
+        mask:
+        - FullTileMask
+        layer:
+        - AirlockLayer
+  - type: Door
+    bumpOpen: true
+    clickOpen: true
+    canCrush: false
+    openTimeOne: 1.0
+    openTimeTwo: 0.5
+    closeTimeOne: 0.5
+    closeTimeTwo: 1.0
+    openingAnimationTime: 1.5
+    closingAnimationTime: 1.5
+    openSpriteState: door_open
+    closedSpriteState: door_closed
+    openingSpriteState: door_opening
+    closingSpriteState: door_closing
+    openSound:
+      path: /Audio/_VG/Machines/airlock.ogg
+    closeSound:
+      path: /Audio/_VG/Machines/airlock.ogg
+  - type: Appearance
+  - type: Airtight
+  - type: Occluder
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

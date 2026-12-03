@@ -258,6 +258,7 @@ def device_state(rule, atom):
 VG_ACCESS = {
     "5": "Medical",
     "20": "Captain",
+    "22": "Chapel",  # access_chapel_office
     "25": "Bar",
     "28": "Kitchen",
     "35": "Hydroponics",
@@ -620,6 +621,9 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                     # Mapped open (density = 0): the open variant.
                     proto = rule["open"]
                 extra = (device_state(rule, a) or []) + pixel_offset(a, rule)
+                if rule.get("name") and a.vars.get("name"):
+                    # `name: true` keeps the name vg13's map gives it ("Confession Booth").
+                    extra += ["    - type: MetaData", "      name: " + json.dumps(a.vars["name"].strip().strip('"'))]
                 if rule.get("access"):
                     # `access: true` copies vg13's req_access_txt / req_one_access_txt.
                     extra += access_reader(a) or []

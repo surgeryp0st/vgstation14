@@ -96,7 +96,6 @@
 3	/obj/machinery/dna_scannernew
 3	/obj/machinery/light_construct/small
 3	/obj/item/weapon/reagent_containers/food/snacks/grown/harebell
-3	/obj/machinery/door/morgue
 3	/obj/item/weapon/cartridge/signal/toxins
 3	/obj/item/weapon/stock_parts/console_screen
 2	/obj/docking_port/destination/ert/station

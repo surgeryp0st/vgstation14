@@ -5,6 +5,7 @@ using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using System.Collections.Generic;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -54,6 +55,44 @@ public sealed class VgTableDoorTest
         {
             Assert.That(entMan.GetComponent<DoorComponent>(bumped).State, Is.EqualTo(DoorState.Closed));
             Assert.That(entMan.GetComponent<DoorComponent>(clicked).State, Is.EqualTo(DoorState.Open));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>vg13 morgue door: opens and stays open; one mapped with chapel access keeps out someone without it.</summary>
+    [Test]
+    public async Task MorgueDoor()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var map = await pair.CreateTestMap();
+
+        EntityUid open = default, chapel = default, user = default;
+        await server.WaitPost(() =>
+        {
+            open = entMan.SpawnEntity("VgMorgueDoor", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+            chapel = entMan.SpawnEntity("VgMorgueDoor", new EntityCoordinates(map.Grid, 1.5f, 0.5f));
+            var reader = entMan.EnsureComponent<AccessReaderComponent>(chapel);
+            entMan.System<Content.Shared.Access.Systems.AccessReaderSystem>().TrySetAccesses((chapel, reader),
+                new List<Robust.Shared.Prototypes.ProtoId<Content.Shared.Access.AccessLevelPrototype>> { "Chapel" });
+            user = entMan.SpawnEntity("MobHuman", new EntityCoordinates(map.Grid, 0.5f, -0.5f));
+        });
+        await pair.RunTicksSync(5);
+
+        await server.WaitAssertion(() =>
+        {
+            var doors = entMan.System<SharedDoorSystem>();
+            Assert.That(doors.TryOpen(open, user: user), Is.True);
+            Assert.That(doors.TryOpen(chapel, user: user), Is.False);
+        });
+
+        await pair.RunSeconds(5);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.GetComponent<DoorComponent>(open).State, Is.EqualTo(DoorState.Open));
+            Assert.That(entMan.GetComponent<DoorComponent>(chapel).State, Is.EqualTo(DoorState.Closed));
         });
 
         await pair.CleanReturnAsync();
