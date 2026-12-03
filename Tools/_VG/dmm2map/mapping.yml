@@ -87,6 +87,8 @@ atoms:
   /obj/machinery/light: {proto: PoweredlightLED, rot: dir}
   /obj/machinery/light/small: {proto: SmallLight, rot: dir}
   /obj/machinery/camera: {proto: SurveillanceCameraGeneral, rot: dir}
+  /obj/machinery/bodyscanner: {proto: VgBodyScanner, rot: dir}
+  /obj/machinery/bodyscanner/upgraded: {proto: VgBodyScannerUpgraded, rot: dir}
   /obj/machinery/alarm: {proto: AirAlarm, rot: dir}
   /obj/machinery/firealarm: {proto: FireAlarm, rot: dir}
   /obj/machinery/power/apc: {proto: APCBasic, rot: dir}

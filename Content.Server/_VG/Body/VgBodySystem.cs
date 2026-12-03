@@ -42,6 +42,7 @@ public sealed partial class VgBodySystem : SharedVgBodySystem
         SubscribeLocalEvent<VgBodyComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<VgBodyComponent, ComponentShutdown>((uid, _, _) => _lastScreamSound.Remove(uid));
         SubscribeLocalEvent<VgBodyComponent, Content.Shared._VG.Radiation.VgNosebleedEvent>(OnNosebleed);
+        SubscribeLocalEvent<VgBodyComponent, Content.Shared.Mobs.MobStateChangedEvent>(OnMobStateChanged);
     }
 
     /// <summary>

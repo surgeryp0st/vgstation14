@@ -29,6 +29,7 @@ public abstract partial class SharedVgBodySystem
 
         HandleBleeding(ent);
         HandleBlood(ent);
+        HandlePulse(ent, args.LifeTick);
         ProcessOrgans(ent, args.LifeTick);
         UpdateStance(ent);
 
@@ -92,8 +93,15 @@ public abstract partial class SharedVgBodySystem
 
         limb.Status |= VgLimbStatus.Broken;
         limb.PermaInjury = limb.BruteDamage;
+        var random = Content.Shared._VG.Random.VgPredictedRandom.Create(Timing.CurTick, GetNetEntity(ent).Id, (int) limb.BodyPart);
+        limb.BrokenDescription = BrokenDescriptions[random.Next(BrokenDescriptions.Length)];
         Dirty(ent);
     }
+
+    /// <summary>
+    ///     vg13 fracture(): <c>broken_description = pick("broken", "fracture", "hairline fracture")</c>.
+    /// </summary>
+    private static readonly string[] BrokenDescriptions = { "broken", "fracture", "hairline fracture" };
 
     /// <summary>
     ///     vg13 process_grasp(): you can't keep holding things with a broken arm or hand.
