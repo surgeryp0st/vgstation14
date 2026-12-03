@@ -75,4 +75,5 @@ vg-kick-weaken = {CAPITALIZE(THE($user))} weakens {THE($target)}!
 vg-kick-trip = {CAPITALIZE(THE($user))} trips while attempting to kick {THE($target)}!
 vg-kick-trip-self = While attempting to kick {THE($target)}, you trip and fall!
 vg-bite-hit = {CAPITALIZE(THE($user))} has bitten {THE($target)}!
-vg-kick-bite-button = Bite (left) or kick (right) instead of punching on harm intent
+vg-kick-button = Kick instead of punching on harm intent
+vg-bite-button = Bite instead of punching on harm intent

@@ -2,7 +2,7 @@ using Content.Client.UserInterface.Controls;
 
 namespace Content.Client.UserInterface.Systems.Inventory.Controls;
 
-public sealed class ItemSlotButtonContainer : ItemSlotUIContainer<SlotControl>
+public class ItemSlotButtonContainer : ItemSlotUIContainer<SlotControl> // VG: not sealed, for VgHudSlotContainer
 {
     private readonly InventoryUIController _inventoryController;
     private string _slotGroup = "";

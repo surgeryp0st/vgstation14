@@ -1,0 +1,4 @@
+- files: ["SlotBackground.png", "blocked.png", "slot_highlight.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/screen1_Midnight.dmi"
+  source: "https://github.com/vgstation-coders/vgstation13"

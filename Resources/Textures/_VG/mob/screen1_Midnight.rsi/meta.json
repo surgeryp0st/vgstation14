@@ -41,6 +41,12 @@
     },
     {
       "name": "zone_sel"
+    },
+    {
+      "name": "hand1"
+    },
+    {
+      "name": "hand2"
     }
   ]
 }
