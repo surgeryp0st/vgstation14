@@ -107,6 +107,6 @@
 - type: latheRecipePack
   id: MedicalBoards
   recipes:
-  - StasisBedMachineCircuitboard
+  # VG: stasis bed board removed (SS14's stasis bed is disabled)
   - CryoPodMachineCircuitboard
   - BiomassReclaimerMachineCircuitboard

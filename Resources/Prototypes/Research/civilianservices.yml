@@ -138,7 +138,7 @@
   tier: 2
   cost: 7500
   recipeUnlocks:
-  - StasisBedMachineCircuitboard
+  # VG: SS14's stasis bed is disabled (vg13 has none; its stasis is the stasis bag)
   - CryoPodMachineCircuitboard
   - CryostasisBeaker
   - SyringeCryostasis

@@ -123,7 +123,8 @@ public sealed partial class VgRadiationSystem : EntitySystem
     /// </summary>
     private void OnLifeTick(Entity<VgRadiationComponent> ent, ref VgLifeTickEvent args)
     {
-        if (_mobState.IsDead(ent))
+        // vg13 handle_mutations_and_radiation() is skipped in_stasis.
+        if (_mobState.IsDead(ent) || args.InStasis)
             return;
 
         var comp = ent.Comp;

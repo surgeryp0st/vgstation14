@@ -569,8 +569,12 @@ public sealed partial class VgStatusSystem : EntitySystem
 
         HandleHallucination(ent);
         HandleHalloss(ent);
-        HandleShock(ent, args.LifeTick, random);
-        HandlePain(ent, random);
+        // vg13 handle_shock() and handle_pain() are skipped in_stasis.
+        if (!args.InStasis)
+        {
+            HandleShock(ent, args.LifeTick, random);
+            HandlePain(ent, random);
+        }
         HandleEyeBlurry(ent);
 
         Dirty(ent);

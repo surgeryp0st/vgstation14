@@ -150,8 +150,9 @@ public sealed partial class VgMetabolismSystem : EntitySystem
             return;
         }
 
-        // Dead mobs don't process anything, as the Life() tick stops for them in vg13.
-        if (_mobState.IsDead(ent))
+        // Dead mobs don't process anything, as the Life() tick stops for them in vg13; nor does stasis
+        // (handle_chemicals_in_body() is skipped in_stasis).
+        if (_mobState.IsDead(ent) || args.InStasis)
             return;
 
         var painResistance = 0f;

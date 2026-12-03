@@ -19,18 +19,24 @@ public abstract partial class SharedVgBodySystem
         // A mob's own client predicts its Life() tick.
         BeginPrediction(ent, ent, 4);
 
-        foreach (var limb in ent.Comp.Limbs.Values)
+        // vg13 handle_organs() and handle_blood() are skipped in_stasis.
+        if (!args.InStasis)
         {
-            if (limb.Wounds.Count == 0 && limb.Health <= 0 && limb.Status == VgLimbStatus.None)
-                continue;
+            foreach (var limb in ent.Comp.Limbs.Values)
+            {
+                if (limb.Wounds.Count == 0 && limb.Health <= 0 && limb.Status == VgLimbStatus.None)
+                    continue;
 
-            ProcessLimb(ent, limb);
+                ProcessLimb(ent, limb);
+            }
+
+            HandleBleeding(ent);
+            HandleBlood(ent);
         }
 
-        HandleBleeding(ent);
-        HandleBlood(ent);
         HandlePulse(ent, args.LifeTick);
-        ProcessOrgans(ent, args.LifeTick);
+        if (!args.InStasis)
+            ProcessOrgans(ent, args.LifeTick);
         UpdateStance(ent);
 
         Dirty(ent);

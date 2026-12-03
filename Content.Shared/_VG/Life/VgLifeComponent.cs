@@ -29,5 +29,9 @@ public sealed partial class VgLifeComponent : Component
 /// <summary>
 ///     Raised on a mob every vg13 Life() tick. Predicted for the client's own mob.
 /// </summary>
+/// <param name="InStasis">
+///     vg13 in_stasis: the mob is in a closed stasis bag, so it doesn't breathe, process chemicals, organs, blood,
+///     shock or pain this tick.
+/// </param>
 [ByRefEvent]
-public readonly record struct VgLifeTickEvent(int LifeTick);
+public readonly record struct VgLifeTickEvent(int LifeTick, bool InStasis = false);

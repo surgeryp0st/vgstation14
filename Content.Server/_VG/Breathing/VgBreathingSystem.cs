@@ -75,8 +75,8 @@ public sealed partial class VgBreathingSystem : EntitySystem
         if (_mobState.IsDead(ent))
             return;
 
-        // vg13 needs_to_breathe(): nobody breathes in a cryo cell.
-        if (HasComp<Content.Shared._VG.Medical.VgInsideCryoCellComponent>(ent))
+        // vg13 needs_to_breathe(): nobody breathes in a cryo cell; nor in a stasis bag (in_stasis).
+        if (args.InStasis || HasComp<Content.Shared._VG.Medical.VgInsideCryoCellComponent>(ent))
             return;
 
         // vg13: profound hypothermia stops the breathing.

@@ -1,0 +1,53 @@
+# vg13 /obj/machinery/iv_drip (iv_drip.dm): not anchored and not dense, a container hung on it, dragged onto someone
+# to put the needle in. Injecting, it drips each reagent in at its metabolism rate (blood alone, 12 units a time);
+# drawing, it takes up to 12 units of blood. Alt-click toggles the mode, a wrench takes it apart.
+- type: entity
+  parent: BaseStructureDynamic
+  id: VgIVDrip
+  name: IV drip
+  description: ""
+  components:
+  - type: Sprite
+    sprite: _VG/obj/iv_drip.rsi
+    noRot: true
+    layers:
+    - state: unhooked_inject
+      map: [ "enum.VgIVDripLayers.Base" ]
+    - state: reagent0
+      map: [ "enum.VgIVDripLayers.Filling" ]
+      visible: false
+  - type: Transform
+    noRot: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.45,0.2,0.3"
+        density: 30
+        hard: false
+        mask:
+        - MachineMask
+  - type: InteractionOutline
+  - type: Pullable
+  - type: Appearance
+  - type: VgIVDrip
+  - type: ContainerContainer
+    containers:
+      vg-iv-drip-beaker: !type:ContainerSlot
+  - type: Damageable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
