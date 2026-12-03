@@ -1,4 +1,3 @@
-43	/obj/machinery/requests_console
 28	/obj/effect/landmark carpspawn
 24	/obj/item/stack/package_wrap
 20	/obj/effect/landmark blobstart
@@ -347,7 +346,6 @@
 1	/obj/item/weapon/aiModule/freeform
 1	/obj/item/weapon/aiModule/standard/protectStation
 1	/obj/item/weapon/paper_pack/nano
-1	/obj/machinery/requests_console/mechanic
 1	/obj/machinery/magnetic_controller
 1	/obj/machinery/r_n_d/reverse_engine
 1	/obj/machinery/magnetic_module

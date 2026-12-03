@@ -627,6 +627,24 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                 if rule.get("name") and a.vars.get("name"):
                     # `name: true` keeps the name vg13's map gives it ("Confession Booth").
                     extra += ["    - type: MetaData", "      name: " + json.dumps(a.vars["name"].strip().strip('"'))]
+                if "fields" in rule:
+                    # `fields: {Component: {yamlField: dmVar}}` copies vg13 vars the map sets (a requests console's
+                    # department). Text stays text; numbers stay numbers.
+                    for comp, fields in rule["fields"].items():
+                        lines = []
+                        for field, var in fields.items():
+                            # A `?` in front marks a vg13 boolean (1/0) for a bool field.
+                            flag = var.startswith("?")
+                            v = a.vars.get(var.lstrip("?"))
+                            if v is None:
+                                continue
+                            v = v.strip()
+                            if flag:
+                                lines.append(f"      {field}: " + ("false" if v in ("0", "null", "FALSE") else "true"))
+                                continue
+                            lines.append(f"      {field}: " + (json.dumps(v.strip('"')) if v.startswith('"') else v))
+                        if lines:
+                            extra += ["    - type: " + comp] + lines
                 if rule.get("access"):
                     # `access: true` copies vg13's req_access_txt / req_one_access_txt.
                     extra += access_reader(a) or []

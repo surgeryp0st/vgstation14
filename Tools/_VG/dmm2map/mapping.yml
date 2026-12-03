@@ -379,6 +379,8 @@ atoms:
   /obj/machinery/portable_atmospherics/scrubber: {proto: PortableScrubber}
   /obj/machinery/portable_atmospherics/pump: {proto: VgPortablePump}
   /obj/machinery/photocopier: {proto: VgPhotocopier}
+  /obj/machinery/requests_console: {proto: VgRequestsConsole, fields: {VgRequestsConsole: {department: department, departmentType: departmentType, announcementConsole: "?announcementConsole"}}}
+  /obj/machinery/requests_console/mechanic: {proto: VgRequestsConsoleMechanics}
   /obj/item/device/toner: {proto: VgTonerCartridge}
   /obj/machinery/portable_atmospherics/hydroponics: {proto: HydroponicsTrayEmpty}
   /obj/machinery/space_heater: {proto: SpaceHeater}
