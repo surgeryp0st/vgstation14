@@ -42,9 +42,23 @@ public sealed class VgViewOverlay : Overlay
                 if (_view.SeenTile(new Vector2i(x, y)))
                     continue;
 
+                if (_view.ViewBox is { } clip && !clip.Intersects(new Box2(x * tileSize, y * tileSize, (x + 1) * tileSize, (y + 1) * tileSize)))
+                    continue;
+
                 handle.DrawRect(new Box2(x * tileSize - pad, y * tileSize - pad,
                     (x + 1) * tileSize + pad, (y + 1) * tileSize + pad), Color.Black);
             }
+        }
+
+        // vg13's screen edge, gliding with the camera.
+        if (_view.ViewBox is { } box)
+        {
+            var outer = new Box2(MathF.Min(local.Left, box.Left) - 1, MathF.Min(local.Bottom, box.Bottom) - 1,
+                MathF.Max(local.Right, box.Right) + 1, MathF.Max(local.Top, box.Top) + 1);
+            handle.DrawRect(new Box2(outer.Left, outer.Bottom, outer.Right, box.Bottom), Color.Black);
+            handle.DrawRect(new Box2(outer.Left, box.Top, outer.Right, outer.Top), Color.Black);
+            handle.DrawRect(new Box2(outer.Left, box.Bottom, box.Left, box.Top), Color.Black);
+            handle.DrawRect(new Box2(box.Right, box.Bottom, outer.Right, box.Top), Color.Black);
         }
 
         handle.SetTransform(Matrix3x2.Identity);

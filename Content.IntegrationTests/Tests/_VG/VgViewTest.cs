@@ -1,5 +1,6 @@
 using Content.Client._VG.View;
 using Content.IntegrationTests.Tests.Interaction;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
 
@@ -38,7 +39,9 @@ public sealed class VgViewTest : InteractionTest
             Assert.That(view.SeenTile(origin + new Vector2i(2, 0)), "the wall itself is seen");
             Assert.That(view.SeenTile(origin + new Vector2i(3, 0)), Is.False, "behind it is black");
             Assert.That(view.SeenTile(origin + new Vector2i(0, 3)), "open floor is seen");
-            Assert.That(view.SeenTile(origin + new Vector2i(0, 8)), Is.False, "past vg13's 7 tiles is black");
+            var player = CEntMan.System<SharedTransformSystem>().GetMapCoordinates(CPlayer);
+            // The test grid may be rotated: 10 tiles is past 7.5 whichever way.
+            Assert.That(view.Seen(player.Offset(new System.Numerics.Vector2(0, 10f))), Is.False, "past vg13's 7 tiles of the camera is black");
             Assert.That(view.Seen(ToClient(behind)), Is.False, "popups and bubbles behind the wall don't show");
             Assert.That(view.Seen(ToClient(open)));
             Assert.That(view.Seen(ToClient(wall)));

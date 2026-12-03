@@ -76,11 +76,19 @@ public sealed class VgViewSystem : EntitySystem
     public int Range { get; private set; }
     public MapId MapId { get; private set; }
 
+    /// <summary>
+    ///     vg13's screen: the view range around where the camera is drawn this frame (in <see cref="Frame"/>), so its
+    ///     edge glides with the camera like the edge of BYOND's screen instead of stepping a row at a time. Null for no
+    ///     range limit.
+    /// </summary>
+    public Box2? ViewBox { get; private set; }
+
     public override void Initialize()
     {
         base.Initialize();
 
         _occluders = GetEntityQuery<OccluderComponent>();
+        UpdatesAfter.Add(typeof(Content.Client._VG.Movement.VgGlideSystem));
         _overlay = new VgViewOverlay(this);
         _overlays.AddOverlay(_overlay);
         Subs.CVar(_cfg, VgCCVars.ByondView, value => _enabled = value, true);
@@ -139,6 +147,9 @@ public sealed class VgViewSystem : EntitySystem
             return false;
 
         var local = Vector2.Transform(coords.Position, inv);
+        if (ViewBox is { } box && !box.Contains(local))
+            return false;
+
         return SeenTile(new Vector2i((int) MathF.Floor(local.X / TileSize), (int) MathF.Floor(local.Y / TileSize)));
     }
 
@@ -207,7 +218,15 @@ public sealed class VgViewSystem : EntitySystem
             }
         }
 
-        Range = Math.Min(range, MaxRange);
+        // One ring more than the range, for the row coming into view while the camera glides towards it.
+        Range = Math.Min(_viewRange > 0 ? range + 1 : range, MaxRange);
+        ViewBox = null;
+        if (_viewRange > 0 && Matrix3x2.Invert(Frame, out var toFrame))
+        {
+            var camera = Vector2.Transform(_eye.CurrentEye.Position.Position + _eye.CurrentEye.Offset, toFrame);
+            var half = (range + 0.5f) * TileSize;
+            ViewBox = Box2.CenteredAround(camera, new Vector2(half * 2, half * 2));
+        }
 
         _grids.Clear();
         var reach = (Range + 1) * TileSize * 1.5f;
