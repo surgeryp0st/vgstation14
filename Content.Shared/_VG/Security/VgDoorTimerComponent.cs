@@ -46,7 +46,8 @@ public sealed partial class VgDoorTimerComponent : Component
 }
 
 /// <summary>
-///     vg13 id_tag on things a door timer controls (brig doors and brig lockers).
+///     vg13 id_tag on things a door timer controls (brig doors and brig lockers), or the vg13 area of things vg13
+///     links by area (morgues and their holosign).
 /// </summary>
 [RegisterComponent]
 public sealed partial class VgIdTagComponent : Component

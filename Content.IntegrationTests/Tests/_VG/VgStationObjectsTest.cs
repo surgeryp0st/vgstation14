@@ -22,6 +22,7 @@ public sealed class VgStationObjectsTest
         ("VgFilingCabinet", "filingcabinet"), ("VgChestDrawer", "chestdrawer"), ("VgBeerKeg", "beertank"),
         ("VgUrinal", "urinal"), ("VgFlasherButton", "launcherbtt"),
         ("VgDoorTimer", "frame"), ("VgStatusDisplay", "frame"),
+        ("VgHolosignMorgue", "base"), ("VgHolosignSwitch", "light-p"),
     };
 
     [Test]
