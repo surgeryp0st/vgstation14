@@ -8,7 +8,6 @@
   placement:
     mode: SnapgridCenter
   components:
-  - type: VgWallObject
   - type: WallMount
     arc: 6.2831855
     directionalVisibility: false
@@ -35,7 +34,6 @@
   placement:
     mode: SnapgridCenter
   components:
-  - type: VgWallObject
   - type: WallMount
     arc: 6.2831855
     directionalVisibility: false
@@ -64,7 +62,6 @@
   placement:
     mode: SnapgridCenter
   components:
-  - type: VgWallObject
   - type: WallMount
     arc: 6.2831855
     directionalVisibility: false
@@ -102,7 +99,6 @@
   placement:
     mode: SnapgridCenter
   components:
-  - type: VgWallObject
   - type: WallMount
     arc: 6.2831855
     directionalVisibility: false
@@ -135,7 +131,6 @@
   components:
   - type: Transform
     anchored: true
-  - type: VgWallObject
   - type: WallMount
     arc: 6.2831855
     directionalVisibility: false
@@ -167,7 +162,6 @@
   components:
   - type: Transform
     anchored: true
-  - type: VgWallObject
   - type: WallMount
     arc: 6.2831855
     directionalVisibility: false
@@ -184,7 +178,6 @@
   placement:
     mode: SnapgridCenter
   components:
-  - type: VgWallObject
   - type: WallMount
     arc: 6.2831855
     directionalVisibility: false

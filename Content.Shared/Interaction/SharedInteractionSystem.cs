@@ -72,7 +72,7 @@ namespace Content.Shared.Interaction
         [Dependency] private SharedPlayerRateLimitManager _rateLimit = default!;
         [Dependency] private TagSystem _tagSystem = default!;
         [Dependency] private Content.Shared._VG.Combat.VgCombatSystem _vgCombat = default!; // VG
-        [Dependency] private Content.Shared._VG.WallMount.VgWallObjectSystem _vgWallObject = default!; // VG
+        [Dependency] private Content.Shared._VG.Interaction.VgAdjacencySystem _vgAdjacency = default!; // VG
         [Dependency] private UseDelaySystem _useDelay = default!;
 
         [Dependency] private EntityQuery<IgnoreUIRangeComponent> _ignoreUiRangeQuery = default!;
@@ -791,6 +791,15 @@ namespace Content.Shared.Interaction
             bool popup = false,
             bool overlapCheck = true)
         {
+            // VG: an interaction's reach is vg13's Adjacent(), turf to turf, instead of SS14's 1.5 tiles between bodies.
+            if (MathHelper.CloseTo(range, InteractionRange) && ShouldCheckAccess(origin) &&
+                _vgAdjacency.TryAdjacent(origin, other, otherCoordinates, out var vgAdjacent))
+            {
+                if (!vgAdjacent && popup && _gameTiming.IsFirstTimePredicted)
+                    _popupSystem.PopupEntity(Loc.GetString("interaction-system-user-interaction-cannot-reach"), origin, origin);
+                return vgAdjacent;
+            }
+
             Ignored combinedPredicate = e => e == origin.Owner || (predicate?.Invoke(e) ?? false);
             var inRange = true;
             MapCoordinates originPos = default;
@@ -857,10 +866,6 @@ namespace Content.Shared.Interaction
             {
                 originPos = _transform.GetMapCoordinates(origin, origin);
             }
-
-            // VG: vg13 wall objects are used from the turfs Adjacent() to the floor turf they stand on.
-            if (inRange && ShouldCheckAccess(origin) && !_vgWallObject.IsAdjacent(origin, other, otherCoordinates))
-                inRange = false;
 
             // Do a raycast to check if relevant
             if (inRange)
@@ -1017,6 +1022,15 @@ namespace Content.Shared.Interaction
             Ignored? predicate = null,
             bool popup = false)
         {
+            // VG: a turf is reached when it's Adjacent() (vg13).
+            if (MathHelper.CloseTo(range, InteractionRange) && ShouldCheckAccess(origin) &&
+                _vgAdjacency.TryAdjacent(origin, other, out var vgAdjacent))
+            {
+                if (!vgAdjacent && popup && _gameTiming.IsFirstTimePredicted)
+                    _popupSystem.PopupEntity(Loc.GetString("interaction-system-user-interaction-cannot-reach"), origin, origin);
+                return vgAdjacent;
+            }
+
             Ignored combinedPredicate = e => e == origin || (predicate?.Invoke(e) ?? false);
             var originPosition = _transform.GetMapCoordinates(origin);
             var inRange = InRangeUnobstructed(originPosition, other, range, collisionMask, combinedPredicate, ShouldCheckAccess(origin));

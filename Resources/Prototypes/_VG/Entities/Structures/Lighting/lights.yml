@@ -42,7 +42,6 @@
       broken: ltube-broken
       burned: ltube-burned
   - type: VgLightTint
-  - type: VgWallObject
 
 - type: entity
   parent: VgLightFixtureEmpty
