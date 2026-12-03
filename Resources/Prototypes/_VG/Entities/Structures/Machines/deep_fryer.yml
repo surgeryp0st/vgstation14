@@ -1,0 +1,60 @@
+# vg13 /obj/machinery/cooking/deepfryer (cooking_machines.dm): see VgDeepFryerSystem. Mapped with 300 units of corn
+# oil; reagent containers pour into it.
+- type: entity
+  parent: BaseStructure
+  id: VgDeepFryer
+  name: deep fryer
+  description: Deep fried everything.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/cooking_machines.rsi
+    noRot: true
+    layers:
+    - state: fryer_off
+      map: ["enum.VgDeepFryerVisuals.State"]
+  - type: Icon
+    sprite: _VG/obj/cooking_machines.rsi
+    state: fryer_off
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgDeepFryerVisuals.State:
+        enum.VgDeepFryerVisuals.State:
+          fryer_off: { state: fryer_off }
+          fryer_on: { state: fryer_on }
+          fryer_empty: { state: fryer_empty }
+  - type: InteractionOutline
+  - type: Anchorable
+  - type: ApcPowerReceiver
+    powerLoad: 20
+  - type: ExtensionCableReceiver
+  - type: Solution
+    id: fryer
+    solution:
+      maxVol: 400
+      reagents:
+      - ReagentId: Cornoil
+        Quantity: 300
+  - type: RefillableSolution
+    solution: fryer
+  - type: ExaminableSolution
+    solution: fryer
+  - type: ContainerContainer
+    containers:
+      vg_fryer_ingredient: !type:ContainerSlot
+  - type: VgDeepFryer
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

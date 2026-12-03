@@ -404,6 +404,9 @@ atoms:
   /obj/machinery/vending/dinnerware: {proto: VendingMachineDinnerware}
   /obj/machinery/vending/games: {proto: VendingMachineGames}
   /obj/machinery/vending/chapel: {proto: VendingMachineChapel}
+  /obj/machinery/seed_extractor: {proto: SeedExtractor}
+  /obj/machinery/biogenerator: {proto: Biogenerator}
+  /obj/machinery/cooking/deepfryer: {proto: VgDeepFryer}
   /obj/machinery/suit_storage_unit/standard_unit: {proto: SuitStorageEVA}
   /obj/machinery/suit_storage_unit/engie: {proto: SuitStorageEngi}
   /obj/machinery/computer/secure_data: {proto: ComputerCriminalRecords, rot: dir}

@@ -49,7 +49,6 @@
 4	/obj/item/clothing/under/greaser
 3	/obj/item/weapon/storage/bag/plasticbag
 3	/obj/machinery/computer/pda_terminal
-3	/obj/machinery/cooking/deepfryer
 3	/obj/item/toy/balloon/glove
 3	/obj/item/weapon/storage/belt/slim
 3	/obj/machinery/computer/shuttle_control/mining
@@ -68,11 +67,9 @@
 3	/obj/item/weapon/stock_parts/subspace/crystal
 3	/obj/item/weapon/stock_parts/micro_laser
 3	/obj/item/weapon/stock_parts/capacitor
-3	/obj/machinery/seed_extractor
 3	/obj/item/weapon/stock_parts/subspace/analyzer
 3	/obj/item/weapon/stock_parts/subspace/treatment
 3	/obj/item/weapon/stock_parts/subspace/amplifier
-3	/obj/machinery/biogenerator
 3	/obj/item/weapon/cartridge/engineering
 3	/obj/machinery/computer/message_monitor
 3	/obj/machinery/media/receiver/boombox/wallmount
