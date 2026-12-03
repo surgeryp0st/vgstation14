@@ -297,7 +297,7 @@ atoms:
   /obj/machinery/power/treadmill: {proto: VgTreadmill, rot: dir}
   /obj/machinery/disposal: {proto: DisposalUnit}
   /obj/machinery/newscaster: {drop: true}
-  /obj/machinery/status_display: {drop: true}
+  /obj/machinery/status_display: {proto: VgStatusDisplay}
   /obj/machinery/light_switch: {proto: VgLightSwitch}
   /obj/machinery/door_control: {proto: VgDoorControl}
   /obj/machinery/hologram/holopad: {drop: true}
