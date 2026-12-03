@@ -290,3 +290,27 @@
     containers:
       ItemCabinet:
       - VgDefibrillator
+
+# vg13 /obj/machinery/camera: it stands on the floor next to the wall, its eight-direction icon facing the room.
+- type: entity
+  parent: SurveillanceCameraGeneral
+  id: VgSurveillanceCamera
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/camera.rsi
+    noRot: true
+    offset: 0, 0
+    layers:
+    - map: [ "enum.SurveillanceCameraVisualsKey.Layer" ]
+      state: camera
+  # vg13 update_icon(): "camera" working, "camera1" switched off; it has no look for being watched.
+  - type: SurveillanceCameraVisuals
+    sprites:
+      Active: camera
+      Disabled: camera1
+      InUse: camera

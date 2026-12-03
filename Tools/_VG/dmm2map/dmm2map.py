@@ -28,6 +28,8 @@ CHUNK = 16
 
 # BYOND dir -> SS14 rotation (radians, counterclockwise from facing south).
 DIR_ROT = {1: math.pi, 2: 0.0, 4: math.pi / 2, 8: 3 * math.pi / 2}
+# With the diagonals, for vg13 icons drawn in 8 directions (`rot: dir8`).
+DIR8_ROT = {**DIR_ROT, 6: math.pi / 4, 5: 3 * math.pi / 4, 9: 5 * math.pi / 4, 10: 7 * math.pi / 4}
 
 # vg13 conveyor_directions(): a conveyor's forward and backward dirs by its dir; a diagonal one is a corner.
 CONVEYOR_DIRS = {1: (1, 2), 2: (2, 1), 4: (4, 8), 8: (8, 4), 5: (1, 4), 9: (8, 1), 6: (4, 2), 10: (2, 8)}
@@ -608,7 +610,7 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                     color = ["    - type: AtmosPipeColor", f"      color: '{rule['color']}'"] if "color" in rule else None
                     placed[proto].append((gx, gy, rot, color) if color else (gx, gy, rot))
                     continue
-                rot = DIR_ROT.get(dir_of(a, rule), 0.0) if rule.get("rot") == "dir" else 0.0
+                rot = DIR_ROT.get(dir_of(a, rule), 0.0) if rule.get("rot") == "dir" else                     DIR8_ROT.get(dir_of(a, rule), 0.0) if rule.get("rot") == "dir8" else 0.0
                 if rule.get("apc"):
                     apc_tiles.add((gx, gy))
                 if rule.get("smes"):

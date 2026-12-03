@@ -196,7 +196,7 @@ atoms:
   /obj/machinery/light/he: {proto: VgLightFixtureHighEfficiency, rot: dir}
   /obj/machinery/light/small: {proto: VgLightFixtureSmall, rot: dir}
   /obj/machinery/light/small/built: {proto: VgLightFixtureSmallEmpty, rot: dir}
-  /obj/machinery/camera: {proto: SurveillanceCameraGeneral, rot: dir}
+  /obj/machinery/camera: {proto: VgSurveillanceCamera, rot: dir8}
   /obj/machinery/bodyscanner: {proto: VgBodyScanner, rot: dir}
   /obj/machinery/bodyscanner/upgraded: {proto: VgBodyScannerUpgraded, rot: dir}
   /obj/machinery/sleeper: {proto: VgSleeper, rot: dir}

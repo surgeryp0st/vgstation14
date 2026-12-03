@@ -259,11 +259,12 @@ public sealed partial class VgCombatSystem : EntitySystem
     }
 
     /// <summary>
-    ///     vg13 ClickOn(): clicking a mob next to you, with an item or without, starts the attack delay.
+    ///     vg13 ClickOn(): clicking a mob next to you, yourself included, with an item or without, starts the attack
+    ///     delay.
     /// </summary>
     public void ClickedMob(EntityUid user, EntityUid target)
     {
-        if (target == user || !HasComp<MobStateComponent>(target) || !TryComp<VgIntentComponent>(user, out var comp))
+        if (!HasComp<MobStateComponent>(target) || !TryComp<VgIntentComponent>(user, out var comp))
             return;
 
         comp.NextAttack = _timing.CurTime + comp.AttackDelay;
@@ -386,9 +387,11 @@ public sealed partial class VgCombatSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        // vg13 obj/item on_attack(): the attack animation, hit or miss.
+        // vg13 obj/item on_attack(): the attack animation, hit or miss, and delayNextAttack(attack_delay), also when
+        // the thing hit is an object (a window, a machine).
         if (_melee.AttemptLightAttack(user, weaponUid, weapon, target))
             AttackAnimation(user, target, used);
+        DelayNextAttack(user, comp.AttackDelay);
     }
 
     /// <summary>

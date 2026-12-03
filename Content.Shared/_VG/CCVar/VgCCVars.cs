@@ -40,6 +40,13 @@ public sealed class VgCCVars
         CVarDef.Create("vg.organ_regeneration_multiplier", 2f, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
+    ///     vg13 ZAS airflow_lightest_pressure: percent of an atmosphere two connected areas must differ by before air
+    ///     blows anything (or makes SS14's space wind sound) between them.
+    /// </summary>
+    public static readonly CVarDef<float> AirflowLightestPressure =
+        CVarDef.Create("vg.airflow_lightest_pressure", 20f, CVar.SERVER);
+
+    /// <summary>
     ///     vg13 ZAS CLOTH_CONTAMINATION: plasma in the air gets into the clothes of people not sealed against it.
     /// </summary>
     public static readonly CVarDef<bool> PlasmaClothContamination =
