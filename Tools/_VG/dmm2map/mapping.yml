@@ -42,7 +42,7 @@ tiles:
   /turf/unsimulated/mineral/snow: {tile: FloorSnow, proto: WallRockSnow}
   /turf/unsimulated/mineral/random/snow: {tile: FloorSnow, proto: WallRockSnow}
   /turf/unsimulated/wall: {tile: Plating, proto: WallSolid}
-  /turf/unsimulated/wall/rock/ice: {tile: FloorIce, proto: WallIce}
+  /turf/unsimulated/wall/rock/ice: {tile: FloorIce, proto: WallRockSnow}
   /turf/simulated/wall: {tile: Plating, proto: WallSolid}
   /turf/simulated/wall/r_wall: {tile: Plating, proto: WallReinforced}
   /turf/simulated/wall/shuttle: {tile: Plating, proto: WallShuttle}
@@ -50,7 +50,53 @@ tiles:
 atoms:
   /area: {drop: true}
   /obj/effect/decal: {drop: true}
-  /obj/effect/landmark: {drop: true}
+  # Landmarks by name. Job starts go to the nearest SS14 job's spawn until vg13's jobs are ported; vg13-only jobs
+  # (AI, Mobile MMI, Trader, Prisoner) have none. Science's vg13-only jobs start where scientists do, medbay's where
+  # doctors do, the Mechanic where engineers do.
+  /obj/effect/landmark/start:
+    names:
+      Assistant: SpawnPointPassenger
+      Captain: SpawnPointCaptain
+      Head of Personnel: SpawnPointHeadOfPersonnel
+      Head of Security: SpawnPointHeadOfSecurity
+      Chief Engineer: SpawnPointChiefEngineer
+      Chief Medical Officer: SpawnPointChiefMedicalOfficer
+      Research Director: SpawnPointResearchDirector
+      Quartermaster: SpawnPointQuartermaster
+      Bartender: SpawnPointBartender
+      Chef: SpawnPointChef
+      Botanist: SpawnPointBotanist
+      Clown: SpawnPointClown
+      Mime: SpawnPointMime
+      Janitor: SpawnPointJanitor
+      Librarian: SpawnPointLibrarian
+      Chaplain: SpawnPointChaplain
+      Internal Affairs Agent: SpawnPointLawyer
+      Cargo Technician: SpawnPointCargoTechnician
+      Shaft Miner: SpawnPointSalvageSpecialist
+      Station Engineer: SpawnPointStationEngineer
+      Mechanic: SpawnPointStationEngineer
+      Atmospheric Technician: SpawnPointAtmos
+      Medical Doctor: SpawnPointMedicalDoctor
+      Orderly: SpawnPointMedicalDoctor
+      Geneticist: SpawnPointMedicalDoctor
+      Virologist: SpawnPointMedicalDoctor
+      Paramedic: SpawnPointParamedic
+      Chemist: SpawnPointChemist
+      Scientist: SpawnPointScientist
+      Roboticist: SpawnPointScientist
+      Xenoarchaeologist: SpawnPointScientist
+      Xenobiologist: SpawnPointScientist
+      Warden: SpawnPointWarden
+      Detective: SpawnPointDetective
+      Security Officer: SpawnPointSecurityOfficer
+      Cyborg: SpawnPointBorg
+  # The escape shuttle's dock on the station: SS14's emergency shuttle docks to this airlock.
+  /obj/docking_port/destination/escape/shuttle/station: {dock: AirlockExternalGlassShuttleEmergencyLocked}
+  /obj/effect/landmark:
+    names:
+      JoinLate: SpawnPointLatejoin
+      Observer-Start: SpawnPointObserver
   /obj/abstract: {drop: true}
   /obj/structure/sign: {drop: true}
 

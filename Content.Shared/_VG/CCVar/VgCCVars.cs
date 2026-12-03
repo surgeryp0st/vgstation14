@@ -143,4 +143,11 @@ public sealed class VgCCVars
     /// </summary>
     public static readonly CVarDef<int> ViewRange =
         CVarDef.Create("vg.view_range", 7, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    ///     Development: with the lobby off, everyone joining is given this job (if the station has it open), e.g.
+    ///     "Captain" for an all-access ID. Empty for the normal pick from the character's job priorities.
+    /// </summary>
+    public static readonly CVarDef<string> DevJoinJob =
+        CVarDef.Create("vg.dev_join_job", "", CVar.SERVERONLY);
 }

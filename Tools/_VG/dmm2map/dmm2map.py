@@ -32,11 +32,33 @@ class _Loader(yaml.SafeLoader):
     pass
 
 
-_Loader.add_multi_constructor("!", lambda loader, suffix, node: None)
+def _tagged(loader, suffix, node):
+    # Keep what a tagged node holds (e.g. `id: !type:CreateVariants {values: [...]}`), dropping the tag.
+    if isinstance(node, yaml.MappingNode):
+        return loader.construct_mapping(node, deep=True)
+    if isinstance(node, yaml.SequenceNode):
+        return loader.construct_sequence(node, deep=True)
+    return loader.construct_scalar(node)
+
+
+_Loader.add_multi_constructor("!", _tagged)
+
+
+def _parents(p):
+    par = p.get("parent")
+    return par if isinstance(par, list) else [par] if par else []
+
+
+def _norot(p):
+    for c in p.get("components") or []:
+        if isinstance(c, dict) and c.get("type") == "Transform" and "noRot" in c:
+            return bool(c["noRot"])
+    return None
 
 
 def load_prototypes():
-    entities, tiles = set(), set()
+    """Entity and tile ids, and the entities whose Transform is noRot (own or inherited), which must not be rotated."""
+    entities, tiles, protos = set(), set(), {}
     for f in glob.glob(os.path.join(ROOT, "Resources", "Prototypes", "**", "*.yml"), recursive=True):
         try:
             data = yaml.load(open(f, encoding="utf-8"), Loader=_Loader)
@@ -46,10 +68,25 @@ def load_prototypes():
             if not isinstance(p, dict):
                 continue
             if p.get("type") == "entity" and not p.get("abstract"):
-                entities.add(p["id"])
+                pid = p["id"]
+                # CreateVariants: one prototype per listed id.
+                entities.update(pid.get("values", []) if isinstance(pid, dict) else [pid])
+            if p.get("type") == "entity" and isinstance(p.get("id"), str):
+                protos[p["id"]] = p
             elif p.get("type") == "tile":
                 tiles.add(p["id"])
-    return entities, tiles
+
+    def norot(pid, seen=()):
+        p = protos.get(pid)
+        if p is None or pid in seen:
+            return False
+        own = _norot(p)
+        if own is not None:
+            return own
+        return any(norot(par, seen + (pid,)) for par in _parents(p))
+
+    no_rotation = {pid for pid in protos if norot(pid)}
+    return entities, tiles, no_rotation
 
 
 class Rules:
@@ -74,7 +111,7 @@ class Rules:
         return self._find(self.atoms, path)
 
     def check(self):
-        entities, tiles = load_prototypes()
+        entities, tiles, _ = load_prototypes()
         bad = []
         for table in (self.tiles, self.atoms):
             for k, v in table.items():
@@ -82,6 +119,9 @@ class Rules:
                     bad.append(f"{k}: unknown disposal kind {v['disposal']}")
                 if "pipe" in v and v["pipe"] not in ("simple", "manifold", "manifold4w", "unary"):
                     bad.append(f"{k}: unknown pipe kind {v['pipe']}")
+                for name, proto in (v.get("names") or {}).items():
+                    if proto not in entities:
+                        bad.append(f"{k} {name}: unknown entity {proto}")
                 if "proto" in v and v["proto"] not in entities:
                     bad.append(f"{k}: unknown entity {v['proto']}")
                 if "tile" in v and v["tile"] not in tiles:
@@ -215,12 +255,16 @@ def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False)
             "      mapPaused: True", "    - type: GridTree",
             "    - type: Broadphase", "    - type: OccluderTree", "    - type: LoadedMap"]
 
+    # The engine refuses to start a noRot entity with a rotation.
+    no_rotation = load_prototypes()[2]
     uid = 3
     for proto in sorted(placed):
         if not placed[proto]:
             continue
         out += [f"- proto: {proto}", "  entities:"]
         for gx, gy, rot, *extra in placed[proto]:
+            if proto in no_rotation:
+                rot = 0.0
             out += [f"  - uid: {uid}", "    components:", "    - type: Transform"]
             if rot:
                 out.append(f"      rot: {rot} rad")
@@ -288,7 +332,7 @@ def wire_smes(smes_tiles, terminals, cables, cable_dirs, apc_tiles, placed):
     def apcs_in(comp):
         return len({(x, y) for x, y, _ in comp} & apc_tiles)
 
-    substations, hv, notes = set(), set(), []
+    substations, hv, notes, anchors = set(), set(), [], []
     paired = looped = 0
     for sx, sy in sorted(smes_tiles):
         term = next(((tx, ty, d) for tx, ty, d in terminals
@@ -319,16 +363,17 @@ def wire_smes(smes_tiles, terminals, cables, cable_dirs, apc_tiles, placed):
                  and not (terminal_is_station is False and c in {(x, y) for x, y, _ in gen})]
         if cands:
             substations.add(cands[0])
+            anchors.append(anchor)
     for sub in substations:
         placed["SubstationBasic"].append((sub[0], sub[1], 0.0))
     # A substation tile's own cable is on the station side.
     hv = {c for c in hv if (c[0], c[1]) not in substations}
     summary = (f"{paired} SMES with a terminal, {len(substations)} substations, {looped} bypassed (both sides one network), "
                f"{len(hv)} generator-side cables of {sum(len(v) for v in cable_dirs.values())}")
-    return hv, substations, summary
+    return hv, substations, anchors, summary
 
 
-def convert(src, dst, z, margin, rules):
+def convert(src, dst, z, margin, rules, rig_power=False, station=None):
     defs, cells = dmm.parse(src)
     level = {(x, y): k for (x, y, zz), k in cells.items() if zz == z}
     if not level:
@@ -357,6 +402,7 @@ def convert(src, dst, z, margin, rules):
     pipe_tiles = set()
     pipe_conflicts = 0
     smes_tiles = set()
+    docks = []  # (x, y, proto, rot)
     terminals = []  # (x, y, vg13 dir): the dir points at the machine the terminal feeds
     cable_dirs = collections.defaultdict(list)
 
@@ -385,6 +431,19 @@ def convert(src, dst, z, margin, rules):
                 rule = rules.atom(a.path)
                 if rule is None:
                     unmapped[a.path] += 1
+                    continue
+                if "dock" in rule:
+                    # A docking port on an airlock: SS14's docking airlock replaces it, facing the port's dir.
+                    docks.append((gx, gy, rule["dock"], DIR_ROT.get(dir_of(a), 0.0)))
+                    continue
+                if "names" in rule:
+                    # Landmarks say what they are by name (a job's start, latejoin, the observer start).
+                    name = a.vars.get("name", "").strip('"')
+                    proto = rule["names"].get(name)
+                    if proto is None:
+                        unmapped[f"{a.path} {name}"] += 1
+                    else:
+                        placed[proto].append((gx, gy, 0.0))
                     continue
                 if rule.get("drop"):
                     continue
@@ -424,7 +483,18 @@ def convert(src, dst, z, margin, rules):
                 extra = device_state(rule, a)
                 placed[rule["proto"]].append((gx, gy, rot, extra) if extra else (gx, gy, rot))
 
-    hv, substations, grid_summary = wire_smes(smes_tiles, terminals, cables, cable_dirs, apc_tiles, placed)
+    for dx, dy, proto, rot in docks:
+        for other in placed:
+            if other.startswith("Airlock"):
+                placed[other] = [e for e in placed[other] if (e[0], e[1]) != (dx, dy)]
+        placed[proto].append((dx, dy, rot))
+    print(f"{len(docks)} docks")
+    hv, substations, anchors, grid_summary = wire_smes(smes_tiles, terminals, cables, cable_dirs, apc_tiles, placed)
+    if rig_power:
+        # Development: a debug generator on each SMES that feeds a substation, so the station has power without the
+        # engine. It sits on the HV cable the substation takes from.
+        placed["DebugGenerator"] = [(x, y, 0.0) for x, y in anchors]
+        print(f"rigged power: {len(anchors)} debug generators")
     hv_tiles = {(x, y) for x, y, _ in hv}
     # A tile whose cables are all on the generator side is HV only; one that also has a station cable keeps both.
     all_hv = {t for t in hv_tiles if all((t[0], t[1], i) in hv for i in range(len(cable_dirs[t])))}
@@ -448,7 +518,8 @@ def convert(src, dst, z, margin, rules):
         if tiles.get((gx, gy), 0) == 0:
             tiles[(gx, gy)] = tile_id(name)
 
-    entities = write_map(dst, tilemap, tiles, placed)
+    # vg13 has gravity per area, not from a generator, so a station grid gets gravity of its own.
+    entities = write_map(dst, tilemap, tiles, placed, station=station, inherent_gravity=station is not None)
 
     # SS14 splits a grid into pieces that touch only at corners; report them, since cables and pipes do not cross.
     todo = {t for t, i in tiles.items() if i != 0}
@@ -483,6 +554,9 @@ def main():
     ap.add_argument("--margin", type=int, default=3)
     ap.add_argument("--mapping", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "mapping.yml"))
     ap.add_argument("--check", action="store_true", help="validate mapping.yml against the prototypes and exit")
+    ap.add_argument("--rig-power", action="store_true",
+                    help="development: a debug generator on each SMES, so the station is powered without the engine")
+    ap.add_argument("--station", help="make the grid this station (the gameMap's station id), with inherent gravity")
     args = ap.parse_args()
 
     rules = Rules(args.mapping)
@@ -495,7 +569,7 @@ def main():
         sys.exit("fix mapping.yml first")
     if not args.src or not args.dst:
         ap.error("src and dst are required")
-    convert(args.src, args.dst, args.z, args.margin, rules)
+    convert(args.src, args.dst, args.z, args.margin, rules, args.rig_power, args.station)
 
 
 if __name__ == "__main__":

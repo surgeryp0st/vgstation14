@@ -11,6 +11,7 @@
 32	/obj/machinery/door/window/brigdoor
 30	/obj/structure/reagent_dispensers/watertank
 29	/obj/structure/wc/sink
+28	/obj/effect/landmark carpspawn
 28	/obj/machinery/navbeacon
 26	/obj/item/device/radio
 26	/obj/machinery/portable_atmospherics/hydroponics
@@ -18,10 +19,12 @@
 24	/obj/machinery/portable_atmospherics/canister/oxygen
 24	/obj/item/stack/sheet/metal
 24	/obj/item/stack/package_wrap
+20	/obj/effect/landmark blobstart
 19	/obj/item/weapon/folder/red
 19	/obj/machinery/space_heater/air_conditioner
 19	/obj/item/stack/cable_coil
 17	/obj/machinery/shower
+17	/obj/effect/landmark xeno_spawn
 17	/obj/item/device/multitool
 16	/obj/item/tool/crowbar
 16	/obj/item/weapon/stool/bar
@@ -144,7 +147,6 @@
 6	/obj/item/weapon/storage/bag/gadgets
 6	/obj/machinery/shieldwallgen
 6	/obj/item/weapon/paper_bin/white
-6	/obj/machinery/iv_drip
 6	/obj/item/clothing/glasses/hud/health
 6	/obj/item/device/flash/synthetic
 5	/obj/item/device/flashlight/lantern
@@ -153,6 +155,7 @@
 5	/obj/structure/shuttle/engine/propulsion/right
 5	/obj/structure/shuttle/engine/heater
 5	/obj/item/tool/wirecutters
+5	/obj/effect/landmark lightsout
 5	/obj/structure/bedsheetbin
 5	/obj/structure/girder/reinforced
 5	/obj/machinery/portable_atmospherics/canister/air
@@ -165,7 +168,6 @@
 5	/obj/machinery/suit_storage_unit/security
 5	/obj/item/weapon/storage/firstaid/o2
 5	/obj/item/weapon/storage/box
-5	/obj/machinery/recharger/defibcharger/wallcharger
 5	/obj/item/clothing/suit/storage/hazardvest
 5	/obj/item/weapon/stock_parts/subspace/filter
 5	/obj/item/clothing/glasses/welding
@@ -180,13 +182,13 @@
 5	/obj/item/weapon/storage/box/monkeycubes
 5	/obj/item/weapon/bedsheet/green
 5	/obj/item/device/gps/science
-4	/obj/machinery/sleeper
 4	/obj/machinery/media/receiver/boombox/wallmount/shuttle
 4	/obj/machinery/podcomputer
 4	/obj/machinery/vending/discount
 4	/obj/item/weapon/folder
 4	/obj/structure/wc/urinal
 4	/obj/item/weapon/reagent_containers/glass/beaker/large
+4	/obj/effect/landmark/start Mobile MMI
 4	/obj/machinery/r_n_d/fabricator/circuit_imprinter
 4	/obj/structure/wc/sink/kitchen
 4	/obj/structure/reagent_dispensers/beerkeg
@@ -277,6 +279,7 @@
 3	/obj/item/weapon/tank/jetpack
 3	/obj/item/weapon/reagent_containers/syringe/inaprovaline
 3	/obj/item/weapon/cartridge/quartermaster
+3	/obj/effect/landmark/grinchstart 
 3	/obj/item/weapon/storage/firstaid/fire
 3	/obj/item/clothing/mask/cigarette
 3	/obj/item/weapon/stock_parts/subspace/ansible
@@ -342,7 +345,6 @@
 3	/obj/item/weapon/storage/firstaid/toxin
 3	/obj/item/weapon/storage/box/rxglasses
 3	/obj/item/weapon/storage/belt/medical
-3	/obj/machinery/atmospherics/unary/cryo_cell
 3	/obj/item/weapon/reagent_containers/glass/beaker/cryoxadone
 3	/obj/item/device/antibody_scanner
 3	/obj/item/weapon/virusdish/random
@@ -435,6 +437,7 @@
 2	/obj/item/weapon/storage/lockbox/loyalty
 2	/obj/item/weapon/tank/jetpack/carbondioxide
 2	/obj/item/clothing/shoes/magboots
+2	/obj/effect/landmark tripai
 2	/obj/structure/window/barricade
 2	/obj/item/weapon/paper_pack
 2	/obj/machinery/flasher/portable
@@ -492,7 +495,6 @@
 2	/obj/item/device/deskbell/signaler/medbay
 2	/obj/item/weapon/storage/box/masks
 2	/obj/item/weapon/storage/box/gloves
-2	/obj/machinery/bodyscanner
 2	/obj/item/weapon/lighter/random
 2	/obj/machinery/cooking/still
 2	/obj/item/stack/rcd_ammo
@@ -605,6 +607,7 @@
 1	/obj/item/device/deskbell/signaler/cargo
 1	/obj/machinery/vending/sale
 1	/obj/item/paint_roller
+1	/obj/effect/landmark/xtra_cleanergrenades 
 1	/obj/machinery/computer/ordercomp
 1	/obj/item/device/mining_scanner
 1	/obj/item/weapon/reagent_containers/syringe/antitoxin
@@ -760,6 +763,7 @@
 1	/obj/item/weapon/stamp/warden
 1	/obj/machinery/bot/secbot/beepsky
 1	/obj/machinery/station_map/strategic
+1	/obj/effect/landmark/start AI
 1	/obj/item/weapon/stamp/ce
 1	/obj/structure/particle_accelerator/end_cap
 1	/obj/structure/particle_accelerator/fuel_chamber
@@ -891,7 +895,6 @@
 1	/obj/machinery/vending/dinnerware
 1	/obj/machinery/cooking/grill
 1	/obj/item/weapon/reagent_containers/pan
-1	/obj/machinery/sleeper/mancrowave
 1	/obj/item/weapon/gun/syringe
 1	/obj/item/toy/gasha/doctor
 1	/obj/item/clothing/accessory/storage/webbing/paramed
@@ -1028,7 +1031,6 @@
 1	/obj/effect/alien/resin/membrane
 1	/obj/item/device/assembly/infra
 1	/obj/structure/hanging_lantern
-1	/obj/docking_port/destination/escape/shuttle/station
 1	/obj/structure/curtain/black
 1	/obj/item/weapon/lipstick/random
 1	/mob/living/simple_animal/mouse/common/black
