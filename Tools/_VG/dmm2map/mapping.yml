@@ -377,6 +377,7 @@ atoms:
   /obj/machinery/portable_atmospherics/canister/carbon_dioxide: {proto: CarbonDioxideCanister}
   /obj/machinery/portable_atmospherics/canister/air: {proto: AirCanister}
   /obj/machinery/portable_atmospherics/scrubber: {proto: PortableScrubber}
+  /obj/machinery/portable_atmospherics/pump: {proto: VgPortablePump}
   /obj/machinery/portable_atmospherics/hydroponics: {proto: HydroponicsTrayEmpty}
   /obj/machinery/space_heater: {proto: SpaceHeater}
   /obj/machinery/recharger: {proto: WeaponCapacitorRecharger}
