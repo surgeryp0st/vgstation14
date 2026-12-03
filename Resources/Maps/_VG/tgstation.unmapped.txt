@@ -126,7 +126,6 @@
 2	/obj/item/ammo_storage/magazine/m380auto/practice
 2	/obj/item/device/modkit/gold_rig
 2	/obj/item/weapon/cartridge/atmos
-2	/obj/item/weapon/lipstick
 2	/obj/item/weapon/storage/pill_bottle/inaprovaline
 2	/obj/machinery/sweet
 2	/obj/machinery/chem_dispenser/mapping
@@ -487,7 +486,6 @@
 1	/obj/item/device/assembly/infra
 1	/obj/structure/hanging_lantern
 1	/obj/structure/curtain/black
-1	/obj/item/weapon/lipstick/random
 1	/obj/item/device/assembly/light_tile_control
 1	/obj/item/device/assembly/speaker
 1	/obj/item/device/assembly/voice

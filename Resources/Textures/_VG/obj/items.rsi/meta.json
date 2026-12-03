@@ -48,6 +48,27 @@
       "name": "beartrap1"
     },
     {
+      "name": "lipstick"
+    },
+    {
+      "name": "lipstick_red"
+    },
+    {
+      "name": "lipstick_purple"
+    },
+    {
+      "name": "lipstick_jade"
+    },
+    {
+      "name": "lipstick_blue"
+    },
+    {
+      "name": "lipstick_black"
+    },
+    {
+      "name": "eyeshadow_brush"
+    },
+    {
       "name": "cimplanter1"
     },
     {
@@ -76,6 +97,9 @@
     },
     {
       "name": "hair_dye"
+    },
+    {
+      "name": "face_paint"
     },
     {
       "name": "dye_color_overlay"

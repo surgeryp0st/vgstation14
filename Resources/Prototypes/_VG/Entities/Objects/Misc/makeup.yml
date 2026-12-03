@@ -1,0 +1,130 @@
+# vg13 cosmetics.dm: lipstick, eyeshadow and face paint; see VgMakeupSystem. Paper wipes them off.
+
+# vg13 /obj/item/weapon/lipstick
+- type: entity
+  parent: BaseItem
+  id: VgLipstick
+  name: red lipstick
+  description: A generic brand of lipstick.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    state: lipstick
+  - type: Icon
+    sprite: _VG/obj/items.rsi
+    state: lipstick
+  - type: Item
+    size: Tiny
+  - type: VgCosmetic
+    kind: Lipstick
+    colour: red
+
+- type: entity
+  parent: VgLipstick
+  id: VgLipstickPurple
+  name: purple lipstick
+  components:
+  - type: VgCosmetic
+    kind: Lipstick
+    colour: purple
+
+- type: entity
+  parent: VgLipstick
+  id: VgLipstickJade
+  name: jade lipstick
+  components:
+  - type: VgCosmetic
+    kind: Lipstick
+    colour: jade
+
+- type: entity
+  parent: VgLipstick
+  id: VgLipstickBlack
+  name: black lipstick
+  components:
+  - type: VgCosmetic
+    kind: Lipstick
+    colour: black
+
+- type: entity
+  parent: VgLipstick
+  id: VgLipstickBlue
+  name: blue lipstick
+  components:
+  - type: VgCosmetic
+    kind: Lipstick
+    colour: blue
+
+# vg13 /obj/item/weapon/lipstick/random
+- type: entity
+  parent: VgLipstick
+  id: VgLipstickRandom
+  name: lipstick
+  components:
+  - type: VgCosmetic
+    kind: Lipstick
+    randomColours: [ red, purple, jade, black, blue ]
+
+# vg13 /obj/item/weapon/eyeshadow
+- type: entity
+  parent: BaseItem
+  id: VgEyeshadow
+  name: black eyeshadow
+  description: A generic brand of eyeshadow.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    state: eyeshadow_brush
+  - type: Icon
+    sprite: _VG/obj/items.rsi
+    state: eyeshadow_brush
+  - type: Item
+    size: Tiny
+  - type: VgCosmetic
+    kind: Eyeshadow
+    colour: black
+
+- type: entity
+  parent: VgEyeshadow
+  id: VgEyeshadowPurple
+  name: purple eyeshadow
+  components:
+  - type: VgCosmetic
+    kind: Eyeshadow
+    colour: purple
+
+- type: entity
+  parent: VgEyeshadow
+  id: VgEyeshadowJade
+  name: jade eyeshadow
+  components:
+  - type: VgCosmetic
+    kind: Eyeshadow
+    colour: jade
+
+- type: entity
+  parent: VgEyeshadow
+  id: VgEyeshadowRandom
+  name: eyeshadow
+  components:
+  - type: VgCosmetic
+    kind: Eyeshadow
+    randomColours: [ purple, jade, black ]
+
+# vg13 /obj/item/weapon/facepaint_spray
+- type: entity
+  parent: BaseItem
+  id: VgFacePaintSpray
+  name: face paint spray
+  description: A can of Dr. Frankenstein's instant facepaint. There is a dial on the top for pattern selection.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    state: face_paint
+  - type: Icon
+    sprite: _VG/obj/items.rsi
+    state: face_paint
+  - type: Item
+    size: Tiny
+  - type: VgCosmetic
+    kind: FacePaint

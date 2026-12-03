@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/makeup.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "lips_red_s",
+      "directions": 4
+    },
+    {
+      "name": "lips_purple_s",
+      "directions": 4
+    },
+    {
+      "name": "lips_jade_s",
+      "directions": 4
+    },
+    {
+      "name": "lips_black_s",
+      "directions": 4
+    },
+    {
+      "name": "lips_blue_s",
+      "directions": 4
+    },
+    {
+      "name": "eyeshadow_black_light_s",
+      "directions": 4
+    },
+    {
+      "name": "eyeshadow_jade_light_s",
+      "directions": 4
+    },
+    {
+      "name": "eyeshadow_purple_light_s",
+      "directions": 4
+    },
+    {
+      "name": "facepaint_pallor_s",
+      "directions": 4
+    },
+    {
+      "name": "facepaint_zombie_s",
+      "directions": 4
+    },
+    {
+      "name": "facepaint_alien_s",
+      "directions": 4
+    },
+    {
+      "name": "facepaint_devil_s",
+      "directions": 4
+    }
+  ]
+}
