@@ -152,10 +152,11 @@ public sealed class VgCCVars
 
     /// <summary>
     ///     BYOND's view: from the tile you're on, each tile is seen or black, walls seen and nothing behind them,
-    ///     instead of SS14's soft field-of-view shadows.
+    ///     instead of SS14's soft field-of-view shadows. Off for now (the user, 2026-12-03): SS14's plays better with
+    ///     SS14's lighting.
     /// </summary>
     public static readonly CVarDef<bool> ByondView =
-        CVarDef.Create("vg.byond_view", true, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("vg.byond_view", false, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
     ///     vg13 world.view (15x15): how many tiles out BYOND's view reaches (more while zoomed out, as vg13's scopes

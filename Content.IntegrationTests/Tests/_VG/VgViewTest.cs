@@ -1,4 +1,5 @@
 using Content.Client._VG.View;
+using Content.Shared._VG.CCVar;
 using Content.IntegrationTests.Tests.Interaction;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -16,9 +17,18 @@ public sealed class VgViewTest : InteractionTest
 {
     protected override string PlayerPrototype => "MobHuman";
 
+    protected override async Task TearDown()
+    {
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(VgCCVars.ByondView, false));
+        await base.TearDown();
+    }
+
     [Test]
     public async Task WallsHideWhatsBehindThem()
     {
+        // Off by default for now; on for this test.
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(VgCCVars.ByondView, true));
+
         for (var x = -1; x <= 4; x++)
         {
             for (var y = -1; y <= 4; y++)
