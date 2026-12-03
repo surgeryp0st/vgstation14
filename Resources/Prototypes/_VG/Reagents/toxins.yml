@@ -211,3 +211,83 @@
     perTick: 1
     flat: true
     minTick: 80
+
+# vg13 alpha-amanitin: sits in the body for a minute or more, then ravages the liver; deadly after ten minutes.
+- type: reagent
+  id: amanitin
+  name: reagent-name-vg-amanitin
+  group: Toxins
+  desc: reagent-desc-vg-amanitin
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#792300"
+
+- type: vgReagent
+  id: amanitin
+  metabolism: 0.01
+  effects:
+  - !type:VgAmanitin {}
+
+# vg13 spiritbreaker toxin: harmless for 165 ticks, then breaks the mind.
+- type: reagent
+  id: spiritbreaker
+  name: reagent-name-vg-spiritbreaker
+  group: Toxins
+  desc: reagent-desc-vg-spiritbreaker
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#3B0805"
+
+- type: vgReagent
+  id: spiritbreaker
+  metabolism: 0.05
+  effects:
+  - !type:VgGroup
+    minTick: 165
+    effects:
+    - !type:VgAdjustDamage
+      type: Toxin
+      amount: 0.2
+      flat: true
+    - !type:VgAdjustBrainLoss
+      amount: 10  # 5, flat
+    - !type:VgStatusEffect
+      kind: Hallucination
+      ticks: 100
+    - !type:VgStatusEffect
+      kind: Dizzy
+      ticks: 100
+      add: true
+    - !type:VgStatusEffect
+      kind: Confused
+      ticks: 2
+      add: true
+
+# vg13 zombie powder: a death-like state. vg13's FAKEDEATH (looking dead on examine) isn't ported.
+- type: reagent
+  id: zombiepowder
+  name: reagent-name-vg-zombiepowder
+  group: Toxins
+  desc: reagent-desc-vg-zombiepowder
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: bitter
+  color: "#669900"
+
+- type: vgReagent
+  id: zombiepowder
+  effects:
+  - !type:VgAdjustDamage
+    type: Oxygen
+    amount: 0.5
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 0.5
+  - !type:VgStatusEffect
+    kind: Knockdown
+    ticks: 10
+  - !type:VgStatusEffect
+    kind: Stun
+    ticks: 10
+  - !type:VgStatusEffect
+    kind: Mute
+    ticks: 10

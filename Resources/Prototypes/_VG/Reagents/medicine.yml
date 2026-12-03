@@ -30,7 +30,9 @@
     amount: 2
   - !type:VgLucidity
     amount: 5
-  # Zombie powder (removed 0.5) comes back when it is ported.
+  - !type:VgRemoveReagents
+    reagents: [zombiepowder]
+    amount: 1  # 0.5, flat
   - !type:VgAdjustDamage
     type: Toxin
     amount: -2
@@ -817,6 +819,9 @@
   - !type:VgRemoveReagents
     reagents: [ChloralHydrate]
     amount: 5
+  - !type:VgRemoveReagents
+    reagents: [zombiepowder]
+    amount: 0.5
   - !type:VgLucidity
     amount: 5
   - !type:VgAdjustDamage

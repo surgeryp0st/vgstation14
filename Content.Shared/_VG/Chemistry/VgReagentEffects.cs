@@ -260,6 +260,8 @@ public enum VgStatusKind
     Slur,
     Sleep,
     Hallucination,
+    Stutter,
+    Mute,
 }
 
 /// <summary>
@@ -348,7 +350,10 @@ public sealed partial class VgStatusEffect : VgReagentEffect
                 status.Knockdown(args.Target, Ticks);
                 break;
             case VgStatusKind.Dizzy:
-                status.Dizzy(args.Target, Ticks);
+                if (Add)
+                    status.AddDizziness(args.Target, Ticks);
+                else
+                    status.Dizzy(args.Target, Ticks);
                 break;
             case VgStatusKind.Confused:
                 if (Add)
@@ -367,6 +372,12 @@ public sealed partial class VgStatusEffect : VgReagentEffect
                 break;
             case VgStatusKind.Slur:
                 status.Slur(args.Target, Ticks);
+                break;
+            case VgStatusKind.Stutter:
+                status.Stutter(args.Target, Ticks);
+                break;
+            case VgStatusKind.Mute:
+                status.Mute(args.Target, Ticks);
                 break;
         }
     }

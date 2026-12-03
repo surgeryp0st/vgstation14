@@ -94,22 +94,28 @@ public sealed partial class VgPain : VgReagentEffect
 }
 
 /// <summary>
-///     vg13 <c>M.say("*cough")</c> and the like: the mob does an emote. Chat is the server's.
+///     vg13 <c>M.say("*cough")</c> and <c>M.emote(pick(...))</c>: the mob does an emote, SS14's
+///     <see cref="Emote"/> or one of vg13's emote <see cref="Lines"/> (picked at random) where SS14 has no such emote.
+///     Chat is the server's.
 /// </summary>
 public sealed partial class VgEmote : VgReagentEffect
 {
-    [DataField(required: true)]
-    public string Emote = string.Empty;
+    [DataField]
+    public string? Emote;
+
+    [DataField]
+    public List<LocId> Lines = new();
 
     public override void Apply(VgReagentArgs args)
     {
-        var ev = new VgEmoteEvent(Emote);
+        var line = Lines.Count > 0 ? Loc.GetString(IoCManager.Resolve<IRobustRandom>().Pick(Lines)) : null;
+        var ev = new VgEmoteEvent(Emote, line);
         args.EntityManager.EventBus.RaiseLocalEvent(args.Target, ref ev);
     }
 }
 
 [ByRefEvent]
-public readonly record struct VgEmoteEvent(string Emote);
+public readonly record struct VgEmoteEvent(string? Emote, string? Line = null);
 
 /// <summary>
 ///     vg13 <c>to_chat(M, message)</c> from a reagent: a message only the mob sees.
@@ -213,6 +219,68 @@ public sealed partial class VgGroup : VgReagentEffect
         foreach (var effect in Effects)
         {
             effect.Apply(args);
+        }
+    }
+}
+
+/// <summary>
+///     vg13 alpha-amanitin: sits in the body, then ravages the liver. Active once at most 3 units are left after a
+///     minute (both only move one way, so it stays active); the switch on the tick runs regardless. vg13's speed-up of
+///     the tick once the liver is gone isn't copied.
+/// </summary>
+public sealed partial class VgAmanitin : VgReagentEffect
+{
+    public override void Apply(VgReagentArgs args)
+    {
+        var random = IoCManager.Resolve<IRobustRandom>();
+        var popup = args.System<VgPopupSystem>();
+        var tick = args.Tick;
+        var activated = args.Volume.Float() <= 3 && tick >= 60;
+        args.EntityManager.TryGetComponent(args.Target, out VgBodyComponent? body);
+        var bodySystem = args.System<SharedVgBodySystem>();
+        VgOrgan? liver = null;
+        if (body != null && bodySystem.TryGetOrgan((args.Target, body), VgOrgans.Liver, out var found))
+            liver = found;
+        var liverWorks = liver != null && liver.Damage < liver.MinBrokenDamage;
+
+        if (activated && body != null)
+        {
+            if (random.Prob(0.08f))
+                popup.Self(args.Target, Loc.GetString("vg-reagent-amanitin-ill"), null, PopupType.MediumCaution);
+            if (random.Prob(Math.Min(tick / 10f, 100) / 100))
+                new VgVomit().Apply(args);
+
+            if (liverWorks)
+            {
+                bodySystem.AdjustOrganDamage((args.Target, body), liver!, tick * 0.01f);
+                new VgAdjustDamage { Type = "Toxin", Amount = MathF.Round(tick / 20f), Flat = true }.Apply(args);
+            }
+            else
+            {
+                new VgAdjustDamage { Type = "Toxin", Amount = MathF.Round(tick / 10f), Flat = true }.Apply(args);
+            }
+        }
+
+        if (tick is >= 1 and <= 30)
+        {
+            args.System<VgStatusSystem>().Druggy(args.Target, 10);
+        }
+        else if (tick is >= 540 and <= 600 && body != null)
+        {
+            if (random.Prob(0.12f))
+                popup.Self(args.Target, Loc.GetString("vg-reagent-amanitin-ill"), null, PopupType.MediumCaution);
+            new VgAdjustDamage { Type = "Toxin", Amount = 0.1f, Flat = true }.Apply(args);
+            if (random.Prob(0.08f))
+                new VgVomit().Apply(args);
+        }
+        else if (tick >= 601 && body != null)
+        {
+            if (random.Prob(0.2f))
+                popup.Self(args.Target, Loc.GetString("vg-reagent-amanitin-deathly"), null, PopupType.LargeCaution);
+            if (liverWorks)
+                bodySystem.AdjustOrganDamage((args.Target, body), liver!, 10);
+            else
+                new VgAdjustDamage { Type = "Toxin", Amount = 60, Flat = true }.Apply(args);
         }
     }
 }

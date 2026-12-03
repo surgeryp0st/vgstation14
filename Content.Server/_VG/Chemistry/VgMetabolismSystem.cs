@@ -63,13 +63,13 @@ public sealed partial class VgMetabolismSystem : EntitySystem
 
     /// <summary>
     ///     The toxins a bruised liver can't cope with (vg13 handle_toxins(): plasma, cyanide, amatoxin, chloral hydrate,
-    ///     carpotoxin, mindbreaker, SACIDS, PACIDS, TOXINS, LEXORINS). Zombie powder, formic acid, solanine and
+    ///     carpotoxin, mindbreaker, zombie powder, SACIDS, PACIDS, TOXINS, LEXORINS). Formic acid, solanine and
     ///     coriamyrtin aren't ported yet.
     /// </summary>
     private static readonly string[] LiverToxinList =
     {
-        "Plasma", "cyanide", "Amatoxin", "ChloralHydrate", "CarpoToxin", "MindbreakerToxin",
-        "SulfuricAcid", "FluorosulfuricAcid", "Phenol", "Toxin", "lexorin",
+        "Plasma", "cyanide", "Amatoxin", "ChloralHydrate", "CarpoToxin", "MindbreakerToxin", "zombiepowder",
+        "SulfuricAcid", "FluorosulfuricAcid", "PolytrinicAcid", "Phenol", "Toxin", "lexorin",
     };
 
     public override void Initialize()
@@ -85,7 +85,10 @@ public sealed partial class VgMetabolismSystem : EntitySystem
 
     private void OnEmote(Entity<VgMetabolismComponent> ent, ref VgEmoteEvent args)
     {
-        _chat.TryEmoteWithChat(ent, args.Emote, ChatTransmitRange.HideChat, ignoreActionBlocker: true);
+        if (args.Line != null)
+            _chat.VgEmoteLine(ent, args.Line);
+        else if (args.Emote != null)
+            _chat.TryEmoteWithChat(ent, args.Emote, ChatTransmitRange.HideChat, ignoreActionBlocker: true);
     }
 
     /// <summary>
