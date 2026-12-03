@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/policetape.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "police_start"
+    },
+    {
+      "name": "police_stop"
+    },
+    {
+      "name": "police_door"
+    },
+    {
+      "name": "police_h"
+    },
+    {
+      "name": "police_v"
+    },
+    {
+      "name": "engineering_start"
+    },
+    {
+      "name": "engineering_stop"
+    },
+    {
+      "name": "engineering_door"
+    },
+    {
+      "name": "engineering_v"
+    },
+    {
+      "name": "engineering_h"
+    },
+    {
+      "name": "atmos_start"
+    },
+    {
+      "name": "atmos_stop"
+    },
+    {
+      "name": "atmos_h"
+    },
+    {
+      "name": "atmos_v"
+    },
+    {
+      "name": "atmos_door"
+    },
+    {
+      "name": "viro_start"
+    },
+    {
+      "name": "viro_stop"
+    },
+    {
+      "name": "viro_door"
+    },
+    {
+      "name": "viro_v"
+    },
+    {
+      "name": "viro_h"
+    }
+  ]
+}

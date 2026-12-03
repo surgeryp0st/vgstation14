@@ -26,11 +26,9 @@
 4	/obj/machinery/media/receiver/boombox/wallmount/shuttle
 4	/obj/machinery/podcomputer
 4	/obj/effect/landmark/start Mobile MMI
-4	/obj/item/taperoll/atmos
 4	/obj/machinery/atmospherics/pipe/layer_adapter/scrubbers/hidden
 4	/obj/item/weapon/stock_parts/micro_laser/high
 4	/obj/machinery/shieldgen
-4	/obj/item/tape/engineering
 4	/obj/machinery/vending
 4	/obj/item/weapon/gun/projectile/glock
 4	/obj/item/weapon/grenade/chem_grenade
@@ -379,7 +377,6 @@
 1	/obj/machinery/bioprinter/prosthetics
 1	/obj/item/toy/gasha/plasman
 1	/obj/item/weapon/book/manual/barman_recipes
-1	/obj/item/taperoll/viro
 1	/obj/machinery/atmospherics/miner/sleeping_agent
 1	/obj/machinery/atmospherics/miner/toxins
 1	/obj/machinery/atmospherics/miner/carbon_dioxide

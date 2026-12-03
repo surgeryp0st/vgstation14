@@ -476,6 +476,14 @@ atoms:
   /obj/item/weapon/eyeshadow/jade: {proto: VgEyeshadowJade}
   /obj/item/weapon/eyeshadow/random: {proto: VgEyeshadowRandom}
   /obj/item/weapon/facepaint_spray: {proto: VgFacePaintSpray}
+  /obj/item/taperoll/police: {proto: VgTapeRollPolice}
+  /obj/item/tape/police: {proto: VgTapePolice, fields: {VgTape: {iconState: icon_state}}}
+  /obj/item/taperoll/engineering: {proto: VgTapeRollEngineering}
+  /obj/item/tape/engineering: {proto: VgTapeEngineering, fields: {VgTape: {iconState: icon_state}}}
+  /obj/item/taperoll/atmos: {proto: VgTapeRollAtmos}
+  /obj/item/tape/atmos: {proto: VgTapeAtmos, fields: {VgTape: {iconState: icon_state}}}
+  /obj/item/taperoll/viro: {proto: VgTapeRollViro}
+  /obj/item/tape/viro: {proto: VgTapeViro, fields: {VgTape: {iconState: icon_state}}}
   /obj/machinery/computer/general_air_control: {proto: VgGeneralAirControl, name: true, air_control: true}
   /obj/machinery/computer/general_air_control/large_tank_control: {proto: VgLargeTankControl, name: true, air_control: true}
   /obj/machinery/computer/med_data: {proto: ComputerMedicalRecords, rot: dir}
