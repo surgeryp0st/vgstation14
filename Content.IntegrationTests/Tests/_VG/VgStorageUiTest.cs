@@ -87,4 +87,54 @@ public sealed class VgStorageUiTest : InteractionTest
         await RunTicks(10);
         Assert.That(Holder(crowbar), Is.EqualTo(SPlayer), "taken out of the backpack");
     }
+
+    [Test]
+    public async Task NumberedContentsAndTheXtraBox()
+    {
+        // An ore bag shows ore of one kind in one box, with how much.
+        await SpawnTarget("OreBag");
+        var bag = Target!.Value;
+        await Server.WaitPost(() => SEntMan.RemoveComponent<UseDelayComponent>(STarget!.Value));
+        await Server.WaitPost(() =>
+        {
+            var storage = Server.System<Content.Shared.Storage.EntitySystems.SharedStorageSystem>();
+            for (var i = 0; i < 3; i++)
+            {
+                var ore = SEntMan.SpawnEntity("SteelOre1", SEntMan.GetComponent<TransformComponent>(STarget!.Value).Coordinates);
+                Assert.That(storage.Insert(STarget!.Value, ore, out _, playSound: false));
+            }
+        });
+        await RunTicks(5);
+        await Activate();
+        await RunTicks(5);
+        var pieces = Ui.Controls.OfType<VgStorageUIController.VgStorageItem>().ToList();
+        Assert.That(pieces, Has.Count.EqualTo(1), "one box for the ore");
+        Assert.That(pieces[0].Children.OfType<Robust.Client.UserInterface.Controls.Label>().Single().Text, Is.EqualTo("3"));
+        await Activate();
+
+        // Seven small things in a backpack: a full row, but room for more, so the xtra box takes the next.
+        await SpawnTarget("ClothingBackpack");
+        var backpack = Target!.Value;
+        await Server.WaitPost(() =>
+        {
+            SEntMan.RemoveComponent<UseDelayComponent>(STarget!.Value);
+            var storage = Server.System<Content.Shared.Storage.EntitySystems.SharedStorageSystem>();
+            for (var i = 0; i < 7; i++)
+            {
+                var thing = SEntMan.SpawnEntity("Crowbar", SEntMan.GetComponent<TransformComponent>(STarget!.Value).Coordinates);
+                Assert.That(storage.Insert(STarget!.Value, thing, out _, playSound: false));
+            }
+        });
+        await RunTicks(5);
+        await Activate();
+        await RunTicks(5);
+        Assert.That(Ui.OpenStorage?.Owner, Is.EqualTo(CEntMan.GetEntity(backpack)));
+        var xtra = Ui.Controls.OfType<VgScreenButton>().Last();
+        Assert.That(xtra.ToolTip, Does.Contain("normal-sized"), "room for a medium thing");
+        var crowbar = await PlaceInHands("Crowbar");
+        await RunTicks(5);
+        await ClickControl(xtra);
+        await RunTicks(10);
+        Assert.That(Holder(crowbar), Is.EqualTo(ToServer(backpack)), "the xtra box stores it");
+    }
 }

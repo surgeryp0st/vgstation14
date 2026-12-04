@@ -7,6 +7,7 @@ using Content.Shared._VG.Storage;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Input;
 using Content.Shared.Interaction;
+using Content.Shared.Stacks;
 using Content.Shared.Storage;
 using Content.Shared.Storage.EntitySystems;
 using Robust.Client.GameObjects;
@@ -41,6 +42,7 @@ public sealed class VgStorageUIController : UIController, IOnStateExited<Gamepla
     private VgHudLayout? _layout;
     private readonly List<Control> _controls = new();
     private readonly List<EntityUid> _shown = new();
+    private int _shownStacks;
 
     /// <summary>The storage shown, for tests.</summary>
     public StorageBoundUserInterface? OpenStorage => _open;
@@ -129,7 +131,7 @@ public sealed class VgStorageUIController : UIController, IOnStateExited<Gamepla
         {
             changed = contents[i] != _shown[i];
         }
-        if (changed)
+        if (changed || StackTotal(contents) != _shownStacks)
             Rebuild();
     }
 
@@ -143,15 +145,32 @@ public sealed class VgStorageUIController : UIController, IOnStateExited<Gamepla
         }
 
         var storageUid = _open.Owner;
-        var spec = EntityManager.System<VgStorageSystem>().Get(storageUid);
+        var vg = EntityManager.System<VgStorageSystem>();
+        var spec = vg.Get(storageUid);
         var contents = storage.Container.ContainedEntities;
         _shown.AddRange(contents);
+        _shownStacks = StackTotal(contents);
+
+        // vg13 display_contents_with_number: one box per kind, with how many.
+        var shown = new List<(EntityUid Item, int Number)>();
+        foreach (var item in contents)
+        {
+            var number = EntityManager.TryGetComponent<StackComponent>(item, out var stack) ? stack.Count : 1;
+            var proto = EntityManager.GetComponent<MetaDataComponent>(item).EntityPrototype?.ID;
+            var index = spec.DisplayContentsWithNumber && proto != null
+                ? shown.FindIndex(s => EntityManager.GetComponent<MetaDataComponent>(s.Item).EntityPrototype?.ID == proto)
+                : -1;
+            if (index >= 0)
+                shown[index] = (shown[index].Item, shown[index].Number + number);
+            else
+                shown.Add((item, number));
+        }
 
         // orient2hud(): up to seven columns (fewer if it has fewer slots), a row for every seven things.
         var cols = Math.Min(Columns, spec.StorageSlots) - 1;
         if (cols < 0)
             cols = Columns - 1;
-        var rows = contents.Count > Columns ? (contents.Count - 1) / Columns : 0;
+        var rows = shown.Count > Columns ? (shown.Count - 1) / Columns : 0;
 
         // The boxes, "4:16,2:16 to [4+cols]:16,[2+rows]:16".
         var block = _sprite.Frame0(new SpriteSpecifier.Rsi(StorageRsi, "block"));
@@ -168,9 +187,9 @@ public sealed class VgStorageUIController : UIController, IOnStateExited<Gamepla
         // standard_orient_objs(): what's inside, from the top left, a row at a time.
         var cx = 4;
         var cy = 2 + rows;
-        foreach (var item in contents)
+        foreach (var (item, number) in shown)
         {
-            var piece = new VgStorageItem(item, storageUid);
+            var piece = new VgStorageItem(item, storageUid, spec.DisplayContentsWithNumber && number > 1 ? number : null);
             piece.ToolTip = EntityManager.GetComponent<MetaDataComponent>(item).EntityName;
             Add(piece, $"{cx}:16,{cy}:16");
             cx++;
@@ -188,6 +207,32 @@ public sealed class VgStorageUIController : UIController, IOnStateExited<Gamepla
         };
         closer.OnClicked += _ => _open?.Close();
         Add(closer, $"{4 + cols + 1}:16,2:16");
+
+        // vg13 xtra: a full row of things but still room, so the box over the close button takes more.
+        if (shown.Count > 0 && shown.Count % Columns == 0 && !vg.IsFull(storageUid, storage))
+        {
+            var size = Math.Clamp(vg.BiggestFit(storageUid, storage), VgStorageSystem.Tiny, VgStorageSystem.Huge);
+            var xtra = new VgScreenButton
+            {
+                Layers = new[] { _sprite.Frame0(new SpriteSpecifier.Rsi(StorageRsi, "xtra_inv")) },
+                ToolTip = Loc.GetString("vg-hud-storage-xtra", ("size", Loc.GetString($"vg-hud-storage-size-{size}"))),
+                Modulate = Color.White.WithAlpha(210 / 255f),
+            };
+            xtra.OnClicked += _ => InsertHeld(storageUid);
+            Add(xtra, $"{4 + cols + 1}:16,2:16");
+        }
+    }
+
+    /// <summary>What the stacks inside add up to, so the numbers update when one grows or shrinks.</summary>
+    private int StackTotal(IReadOnlyList<EntityUid> contents)
+    {
+        var total = 0;
+        foreach (var item in contents)
+        {
+            if (EntityManager.TryGetComponent<StackComponent>(item, out var stack))
+                total += stack.Count;
+        }
+        return total;
     }
 
     private void Add(Control control, string loc)
@@ -227,7 +272,7 @@ public sealed class VgStorageUIController : UIController, IOnStateExited<Gamepla
 
         public EntityUid Item => _item;
 
-        public VgStorageItem(EntityUid item, EntityUid storage)
+        public VgStorageItem(EntityUid item, EntityUid storage, int? number = null)
         {
             IoCManager.InjectDependencies(this);
             _item = item;
@@ -241,6 +286,19 @@ public sealed class VgStorageUIController : UIController, IOnStateExited<Gamepla
             };
             view.SetEntity(item);
             AddChild(view);
+
+            // vg13's maptext count, white at the bottom left.
+            if (number != null)
+            {
+                AddChild(new Label
+                {
+                    Text = number.Value.ToString(),
+                    FontColorOverride = Color.White,
+                    VerticalAlignment = VAlignment.Bottom,
+                    HorizontalAlignment = HAlignment.Left,
+                    MouseFilter = MouseFilterMode.Ignore,
+                });
+            }
         }
 
         protected override void KeyBindDown(GUIBoundKeyEventArgs args)

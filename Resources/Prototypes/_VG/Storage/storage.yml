@@ -94,6 +94,7 @@
 
 - type: vgStorage
   id: OreBag
+  displayContentsWithNumber: true
   wClass: 3
   fitsMaxWClass: 3
   maxCombinedWClass: 200
@@ -101,6 +102,7 @@
 
 - type: vgStorage
   id: PlantBag
+  displayContentsWithNumber: true
   wClass: 1
   fitsMaxWClass: 3
   maxCombinedWClass: 200

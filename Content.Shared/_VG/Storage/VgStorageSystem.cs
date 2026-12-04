@@ -152,6 +152,20 @@ public sealed class VgStorageSystem : EntitySystem
         return true;
     }
 
+    /// <summary>vg13 is_full(): out of slots, or the sizes already add up to the total.</summary>
+    public bool IsFull(EntityUid uid, StorageComponent storage)
+    {
+        var spec = Get(uid);
+        var total = 0;
+        foreach (var contained in storage.Container.ContainedEntities)
+        {
+            if (TryComp<ItemComponent>(contained, out var containedItem))
+                total += WClass(contained, containedItem);
+        }
+        return spec.StorageSlots > 0 && storage.Container.ContainedEntities.Count >= spec.StorageSlots
+               || total >= spec.MaxCombinedWClass;
+    }
+
     /// <summary>The space left, as vg13's xtra box says it: the biggest size that still fits.</summary>
     public int BiggestFit(EntityUid uid, StorageComponent storage)
     {

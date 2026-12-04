@@ -27,6 +27,13 @@ public sealed partial class VgStoragePrototype : IPrototype
     [DataField]
     public int MaxCombinedWClass = 14;
 
+    /// <summary>
+    ///     vg13 display_contents_with_number: things of the same kind share a box, with how many (stacks counted by
+    ///     amount) written on it.
+    /// </summary>
+    [DataField]
+    public bool DisplayContentsWithNumber;
+
     /// <summary>vg13 storage_slots: how many things it holds; 0 for no limit but the sizes.</summary>
     [DataField]
     public int StorageSlots;
