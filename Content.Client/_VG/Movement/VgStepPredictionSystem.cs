@@ -68,6 +68,7 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
     /// </summary>
     private GameTick? _handoff;
 
+
     /// <summary>
     ///     Server slides that started before this (server time) were drawn already by prediction, and aren't replayed.
     /// </summary>
@@ -96,8 +97,21 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
     private Direction? _facing;
     private bool _overriding;
 
+    /// <param name="DrawFrom">Where the step is drawn from, if not <paramref name="From"/>: the first guess after the
+    ///     server had the mob starts where it was drawn, partway through a server slide (a push, a swap), so it carries on
+    ///     from there instead of jumping to the tile.</param>
     private record struct PredictedStep(GameTick Tick, TimeSpan Time, Vector2 From, Vector2 To, Direction Dir, TimeSpan StartReal,
-        TimeSpan Duration);
+        TimeSpan Duration, Vector2? DrawFrom = null);
+
+    /// <summary>
+    ///     Where the local mob was drawn last frame, in its grid's coordinates.
+    /// </summary>
+    private (EntityUid Grid, Vector2 Pos)? _lastDrawn;
+
+    /// <summary>
+    ///     How long a guess that doesn't move takes to settle from where the mob was drawn onto its tile.
+    /// </summary>
+    private static readonly TimeSpan SettleTime = TimeSpan.FromSeconds(0.1);
 
     public override void Initialize()
     {
@@ -167,7 +181,17 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
                 startReal = end;
         }
 
-        _steps.Add(new PredictedStep(tick, _timing.CurTime, from, to, args.Dir, startReal, to == from ? TimeSpan.Zero : args.Glide));
+        var duration = to == from ? TimeSpan.Zero : args.Glide;
+        Vector2? drawFrom = null;
+        if (_steps.Count == 0 && _lastDrawn is { } last && last.Grid == grid.Owner && !Close(last.Pos, from) &&
+            (last.Pos - from).LengthSquared() < 2)
+        {
+            drawFrom = last.Pos;
+            if (duration == TimeSpan.Zero)
+                duration = SettleTime;
+        }
+
+        _steps.Add(new PredictedStep(tick, _timing.CurTime, from, to, args.Dir, startReal, duration, drawFrom));
         if (to != from)
         {
             _drawn.RemoveAll(x => _timing.CurTime - x.Time > TimeSpan.FromSeconds(1));
@@ -236,17 +260,23 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
             if (progress >= 1)
             {
                 _correcting = false;
+                _lastDrawn = (xform.ParentUid, target);
                 return false;
             }
 
             drawn = Vector2.Lerp(_correctionFrom, target, progress);
+            _lastDrawn = (xform.ParentUid, drawn);
             return true;
         }
 
         if (_steps.Count == 0)
+        {
+            _lastDrawn = (xform.ParentUid, serverDrawn ?? xform.LocalPosition);
             return false;
+        }
 
         drawn = PathAt(realNow);
+        _lastDrawn = (xform.ParentUid, drawn);
         return true;
     }
 
@@ -254,11 +284,12 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
     {
         foreach (var step in _steps)
         {
+            var from = step.DrawFrom ?? step.From;
             if (realNow < step.StartReal)
-                return step.From;
+                return from;
 
             if (realNow < step.StartReal + step.Duration)
-                return Vector2.Lerp(step.From, step.To, (float) ((realNow - step.StartReal) / step.Duration));
+                return Vector2.Lerp(from, step.To, (float) ((realNow - step.StartReal) / step.Duration));
         }
 
         return _steps[^1].To;
@@ -404,6 +435,7 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
         _drawn.Clear();
         _correcting = false;
         _handoff = null;
+        _lastDrawn = null;
         ReleaseFacing();
         _owner = null;
         _grid = null;
