@@ -33,14 +33,14 @@ Loader.add_multi_constructor("!", lambda l, s, n: l.construct_mapping(n) if isin
 
 protos = {}
 for f in glob.glob(os.path.join(ROOT, "Resources", "Prototypes", "**", "*.yml"), recursive=True):
-    if "/_VG/" in f:
+    if "/_VG/" in f.replace("\\", "/"):
         continue
     try:
         docs = yaml.load(open(f, encoding="utf-8"), Loader=Loader)
     except Exception:
         continue
     for e in docs or []:
-        if isinstance(e, dict) and e.get("type") == "entity" and "id" in e:
+        if isinstance(e, dict) and e.get("type") == "entity" and isinstance(e.get("id"), str):
             protos[e["id"]] = e
 
 

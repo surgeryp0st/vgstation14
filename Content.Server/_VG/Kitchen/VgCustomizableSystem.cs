@@ -4,6 +4,7 @@ using Content.Shared._VG.Botany.Hydroponics;
 using Content.Shared._VG.Kitchen;
 using Content.Shared._VG.Popups;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Robust.Server.GameObjects;
 using Robust.Shared.Containers;
@@ -25,6 +26,8 @@ public sealed class VgCustomizableSystem : EntitySystem
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
+    [Dependency] private VgPlateSystem _plate = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
 
     /// <summary>vg13 global ingredientLimit.</summary>
     public const int IngredientLimit = 10;
@@ -33,6 +36,7 @@ public sealed class VgCustomizableSystem : EntitySystem
     private const string Sandwich = "VgFoodCustomizableSandwich";
     private const string BreadSlice = "VgFoodBreadslice";
     private const string DefaultPlate = "fullycustom";
+    private const string Devil = "VgFoodDevil";
 
     private static readonly string[] Refusals =
     {
@@ -88,6 +92,13 @@ public sealed class VgCustomizableSystem : EntitySystem
             return null;
         }
 
+        // vg13 try_to_put_on_plate(): the plate doesn't call after_consume.
+        if (plate && IsA(snack, Devil))
+        {
+            Say(user, Loc.GetString("vg-custom-devil", ("snack", snack)), null);
+            return null;
+        }
+
         var dish = Spawn(ent.Comp.Result, _transform.GetMapCoordinates(ent));
         _transform.SetLocalRotation(dish, Transform(ent).LocalRotation);
         var custom = Comp<VgCustomizableComponent>(dish);
@@ -95,6 +106,13 @@ public sealed class VgCustomizableSystem : EntitySystem
         {
             QueueDel(dish);
             return null;
+        }
+
+        // vg13 try_to_put_on_plate(): on a stack, the top plate goes under it and the dish goes in your hands.
+        if (TryComp<VgPlateComponent>(ent, out var plates) && _plate.UseTopPlate((ent, plates)))
+        {
+            _hands.PickupOrDrop(user, dish);
+            return dish;
         }
 
         TransferReagents(ent, dish);

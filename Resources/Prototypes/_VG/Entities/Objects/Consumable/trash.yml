@@ -223,6 +223,30 @@
     state: plate
   - type: VgCustomizableStarter
     result: VgFoodCustomizableFullycustom
+  - type: VgPlate
+  - type: ContainerContainer
+    containers:
+      vg_plates: !type:Container
+
+- type: entity
+  parent: VgTrashPlate
+  id: VgTrashPlateClean
+  description: Clean enough to eat on, probably.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/trash.rsi
+    state: cleanplate
+  - type: VgPlate
+    clean: true
+
+- type: entity
+  parent: VgTrashPlateClean
+  id: VgTrashPlateCleanStack
+  name: plates
+  components:
+  - type: VgPlate
+    clean: true
+    newStack: 9
 
 - type: entity
   parent: VgTrashBase

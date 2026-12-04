@@ -96,6 +96,15 @@
     },
     {
       "name": "dangles"
+    },
+    {
+      "name": "cleanplate"
+    },
+    {
+      "name": "brokenplate"
+    },
+    {
+      "name": "plate-remains"
     }
   ]
 }

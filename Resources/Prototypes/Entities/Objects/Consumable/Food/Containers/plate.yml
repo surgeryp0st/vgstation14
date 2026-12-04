@@ -45,8 +45,14 @@
   - type: SpaceGarbage
 
 - type: entity
-  parent: BaseFoodPlate
   id: FoodPlate
+  parent: VgTrashPlateClean # VG: vg13's plate, in _VG/Entities/Objects/Consumable/trash.yml
+  categories: [ HideSpawnMenu ]
+
+- type: entity # VG: SS14's large plate, dormant
+  parent: BaseFoodPlate
+  id: SS14FoodPlate
+  categories: [ HideSpawnMenu ]
   name: large plate
   description: A large plate, excellent for bread.
   components:
@@ -96,8 +102,14 @@
 # Small Plate
 
 - type: entity
-  parent: BaseFoodPlate
   id: FoodPlateSmall
+  parent: VgTrashPlateClean # VG: vg13's plate, in _VG/Entities/Objects/Consumable/trash.yml
+  categories: [ HideSpawnMenu ]
+
+- type: entity # VG: SS14's small plate, dormant
+  parent: BaseFoodPlate
+  id: SS14FoodPlateSmall
+  categories: [ HideSpawnMenu ]
   name: small plate
   description: A small plate. Delicate.
   components:
