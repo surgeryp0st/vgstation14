@@ -116,6 +116,14 @@ public sealed class VgCCVars
         CVarDef.Create("vg.attack_animation", "item", CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
+    ///     Own-step prediction: the client draws its own mob's tile steps at once instead of a round trip later, and the
+    ///     server still decides (a step it didn't make glides back). Only plain steps onto clear tiles are predicted;
+    ///     bumps, pushes, swaps, pulls, space and vehicles wait for the server.
+    /// </summary>
+    public static readonly CVarDef<bool> StepPrediction =
+        CVarDef.Create("vg.step_prediction", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
     ///     vg13's "Stumble" preference (off by default): starting to walk after standing still half a second, the second
     ///     step waits at least 3 deciseconds, so a tap moves exactly one tile on a laggy connection.
     /// </summary>

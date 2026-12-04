@@ -500,7 +500,7 @@ public sealed class VgFireTest
             Assert.That(plasmaBurn.Ignite((near, comp), 290), Is.False, "too cool to set it off");
             Assert.That(plasmaBurn.Ignite((near, comp), Content.Server._VG.Fire.VgPlasmaBurnSystem.WelderTemperature), Is.True);
         });
-        await server.WaitRunTicks(30);
+        await server.WaitRunTicks(pair.SecondsToTicks(1));
 
         await server.WaitAssertion(() =>
         {

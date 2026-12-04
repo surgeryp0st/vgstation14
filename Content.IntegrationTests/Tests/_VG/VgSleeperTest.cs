@@ -78,7 +78,7 @@ public sealed class VgSleeperTest
         });
 
         // vg13 sleeptime for a basic sleeper: 6 seconds.
-        await server.WaitRunTicks(6 * 30 + 10);
+        await server.WaitRunTicks(pair.SecondsToTicks((6 * 30 + 10) / 30f));
 
         await server.WaitAssertion(() =>
         {

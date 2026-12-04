@@ -1,0 +1,339 @@
+using System.Linq;
+using System.Numerics;
+using Content.Shared._VG.CCVar;
+using Content.Shared._VG.Movement;
+using Content.Shared.Movement.Pulling.Components;
+using Robust.Client.GameObjects;
+using Robust.Client.Graphics;
+using Robust.Client.Player;
+using Robust.Client.Timing;
+using Robust.Shared.Configuration;
+using Robust.Shared.Map;
+using Robust.Shared.Player;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Timing;
+
+namespace Content.Client._VG.Movement;
+
+/// <summary>
+///     Own-step prediction (<c>vg.step_prediction</c>): the local player's mob is drawn stepping the tick its key is
+///     pressed, instead of a round trip later. Draw-only: the server still makes every step, and the transform stays the
+///     server's. The shared step checks tell this system, on the tick the server will step, that a step will be tried
+///     (<see cref="VgStepPredictedEvent"/>); this guesses whether it's clear with the same <c>Blocker</c> the server uses,
+///     and the mob is drawn along the guessed steps. Each server state is checked against the guess for its tick; if the
+///     server did something else (someone stepped in the way, a push, a door), the mob glides back to where the server
+///     has it, and prediction waits for the server to catch up before guessing again.
+/// </summary>
+public sealed partial class VgStepPredictionSystem : EntitySystem
+{
+    [Dependency] private IClientGameTiming _timing = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IEyeManager _eye = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private VgTileMovementSystem _tile = default!;
+
+    /// <summary>
+    ///     How long a correction back to the server's position takes.
+    /// </summary>
+    private static readonly TimeSpan CorrectionTime = TimeSpan.FromSeconds(0.1);
+
+    /// <summary>
+    ///     How late the server may make a guessed step (its input arriving a little late) before the guess counts as
+    ///     wrong.
+    /// </summary>
+    private static readonly TimeSpan Grace = TimeSpan.FromSeconds(0.1);
+
+    private readonly List<PredictedStep> _steps = new();
+    private EntityUid? _owner;
+    private EntityUid? _grid;
+
+    /// <summary>
+    ///     The last tick a step was tried that isn't in <see cref="_steps"/>: until the server's state has passed it,
+    ///     where the server has the mob says nothing about where it's going, so nothing is guessed.
+    /// </summary>
+    private GameTick _unpredicted;
+
+    /// <summary>
+    ///     Server slides that started before this (server time) were drawn already by prediction, and aren't replayed.
+    /// </summary>
+    public TimeSpan PredictedUntil { get; private set; } = TimeSpan.MinValue;
+
+    /// <summary>
+    ///     How many times the guess was wrong and the mob glided back (for tests and debugging).
+    /// </summary>
+    [ViewVariables]
+    public int Corrections { get; private set; }
+
+    /// <summary>
+    ///     Whether guessed steps are being drawn.
+    /// </summary>
+    public bool Predicting => _steps.Count > 0;
+
+    /// <summary>
+    ///     Where the last guessed step ends, in the grid's coordinates.
+    /// </summary>
+    public Vector2? PredictedTo => _steps.Count > 0 ? _steps[^1].To : null;
+
+    private Vector2 _correctionFrom;
+    private TimeSpan _correctionStart;
+    private bool _correcting;
+
+    private Direction? _facing;
+    private bool _overriding;
+
+    private record struct PredictedStep(GameTick Tick, TimeSpan Time, Vector2 From, Vector2 To, Direction Dir, TimeSpan StartReal,
+        TimeSpan Duration);
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        Subs.CVar(_cfg, VgCCVars.StepPrediction, value =>
+        {
+            _tile.PredictLocalSteps = value;
+            if (!value)
+                Reset();
+        }, true);
+        SubscribeLocalEvent<VgTileMoverComponent, VgStepPredictedEvent>(OnStepPredicted);
+        SubscribeLocalEvent<LocalPlayerDetachedEvent>(_ => Reset());
+    }
+
+    public override void Shutdown()
+    {
+        base.Shutdown();
+        _tile.PredictLocalSteps = false;
+    }
+
+    private void OnStepPredicted(Entity<VgTileMoverComponent> ent, ref VgStepPredictedEvent args)
+    {
+        var tick = _timing.CurTick;
+        var xform = Transform(ent);
+        if (_owner != ent.Owner)
+        {
+            Reset();
+            _owner = ent.Owner;
+        }
+
+        // Things the server moves along with the step (what you pull), diagonal steps (ghosts) and steps between
+        // grids aren't guessed.
+        if (!Guessable(ent, xform, args.Dir, out var grid) || _correcting || _unpredicted > _timing.LastRealTick ||
+            _steps.Count > 0 && _grid != grid.Owner)
+        {
+            Unpredicted(tick);
+            return;
+        }
+
+        _grid = grid.Owner;
+        var from = _steps.Count > 0 ? _steps[^1].To : _map.TileCenterToVector(grid, _map.LocalToTile(grid, grid.Comp, xform.Coordinates));
+        var fromTile = _map.LocalToTile(grid, grid.Comp, new EntityCoordinates(grid, from));
+        var toTile = fromTile + args.Dir.ToIntVec();
+        var to = _tile.Blocker(ent, grid, fromTile, toTile) == null ? _map.TileCenterToVector(grid, toTile) : from;
+
+        // Back to back with the step before, so a walk is one slide; otherwise from now.
+        var realNow = _timing.RealTime;
+        var startReal = realNow;
+        if (_steps.Count > 0)
+        {
+            var end = _steps[^1].StartReal + _steps[^1].Duration;
+            if (end > realNow - _timing.TickPeriod)
+                startReal = end;
+        }
+
+        _steps.Add(new PredictedStep(tick, _timing.CurTime, from, to, args.Dir, startReal, to == from ? TimeSpan.Zero : args.Glide));
+        _facing = args.Dir;
+    }
+
+    private bool Guessable(EntityUid uid, TransformComponent xform, Direction dir, out Entity<MapGridComponent> grid)
+    {
+        grid = default;
+        if (dir is not (Direction.North or Direction.South or Direction.East or Direction.West))
+            return false;
+
+        if (TryComp<PullerComponent>(uid, out var puller) && puller.Pulling != null)
+            return false;
+
+        if (xform.GridUid is not { } gridUid || xform.ParentUid != gridUid || !TryComp<MapGridComponent>(gridUid, out var gridComp))
+            return false;
+
+        grid = (gridUid, gridComp);
+        return true;
+    }
+
+    private void Unpredicted(GameTick tick)
+    {
+        if (tick > _unpredicted)
+            _unpredicted = tick;
+    }
+
+    /// <summary>
+    ///     Where the local player's mob is drawn this frame, in its parent's coordinates, while prediction (or a
+    ///     correction) has it; otherwise false, and its slides are drawn as anyone's.
+    /// </summary>
+    public bool TryGetDrawn(EntityUid uid, TransformComponent xform, Vector2? serverDrawn, TimeSpan realNow, out Vector2 drawn)
+    {
+        drawn = default;
+        if (uid != _owner || uid != _player.LocalEntity)
+            return false;
+
+        Reconcile(uid, xform, realNow);
+
+        if (_correcting)
+        {
+            var target = serverDrawn ?? xform.LocalPosition;
+            var progress = (float) Math.Clamp((realNow - _correctionStart) / CorrectionTime, 0, 1);
+            if (progress >= 1)
+            {
+                _correcting = false;
+                return false;
+            }
+
+            drawn = Vector2.Lerp(_correctionFrom, target, progress);
+            return true;
+        }
+
+        if (_steps.Count == 0)
+            return false;
+
+        drawn = PathAt(realNow);
+        return true;
+    }
+
+    private Vector2 PathAt(TimeSpan realNow)
+    {
+        foreach (var step in _steps)
+        {
+            if (realNow < step.StartReal)
+                return step.From;
+
+            if (realNow < step.StartReal + step.Duration)
+                return Vector2.Lerp(step.From, step.To, (float) ((realNow - step.StartReal) / step.Duration));
+        }
+
+        return _steps[^1].To;
+    }
+
+    /// <summary>
+    ///     Checks the guess against the latest server state, and lets go of steps the server has made and that have
+    ///     been drawn.
+    /// </summary>
+    private void Reconcile(EntityUid uid, TransformComponent xform, TimeSpan realNow)
+    {
+        if (_steps.Count == 0)
+            return;
+
+        if (xform.ParentUid != _grid || !TryComp<MapGridComponent>(_grid, out var gridComp))
+        {
+            // Moved off the grid some other way: just show where it is.
+            _steps.Clear();
+            ReleaseFacing();
+            return;
+        }
+
+        var grid = new Entity<MapGridComponent>(_grid.Value, gridComp);
+        var server = _map.TileCenterToVector(grid, _map.LocalToTile(grid, grid.Comp, xform.Coordinates));
+        var lastServer = _timing.LastRealTick;
+
+        if (Close(server, Expected(lastServer)))
+        {
+            // Confirmed so far: drop the steps the server has made and that are drawn.
+            while (_steps.Count > 0 && _steps[0].Tick <= lastServer && realNow >= _steps[0].StartReal + _steps[0].Duration)
+            {
+                var done = _steps[0];
+                _steps.RemoveAt(0);
+                if (_steps.Count == 0)
+                {
+                    // Its slides on the server were drawn already.
+                    PredictedUntil = done.Time + _timing.TickPeriod / 2;
+                    ReleaseFacing();
+                }
+            }
+
+            return;
+        }
+
+        // A step can reach the server a little late; wait a moment before calling it wrong. A client that isn't ahead
+        // of the server (the integration tests' lockstep) guesses a step a tick after the server made it.
+        var graceTicks = (uint) Math.Ceiling(Grace / _timing.TickPeriod);
+        for (uint i = 1; i <= graceTicks; i++)
+        {
+            if (i < lastServer.Value && Close(server, Expected(new GameTick(lastServer.Value - i))) ||
+                i <= 2 && Close(server, Expected(new GameTick(lastServer.Value + i))))
+            {
+                return;
+            }
+        }
+
+        // Wrong: glide back to the server's position, and wait for the server before guessing again.
+        Log.Debug($"Step guess wrong at server tick {lastServer} (client {_timing.CurTick}): server {server}, guessed " +
+                  string.Join(", ", _steps.Select(x => $"{x.Tick}:{x.From}->{x.To}")));
+        _correctionFrom = PathAt(realNow);
+        _correctionStart = realNow;
+        _correcting = true;
+        Corrections++;
+        // The server's slides up to its latest state are where it has the mob now; later ones are drawn as they come.
+        PredictedUntil = _timing.CurTime - _timing.TickPeriod * (_timing.CurTick.Value - lastServer.Value) + _timing.TickPeriod / 2;
+        Unpredicted(_timing.CurTick);
+        _steps.Clear();
+        ReleaseFacing();
+    }
+
+    /// <summary>
+    ///     Where the guess has the mob after the server's tick <paramref name="tick"/>.
+    /// </summary>
+    private Vector2 Expected(GameTick tick)
+    {
+        var expected = _steps[0].From;
+        foreach (var step in _steps)
+        {
+            if (step.Tick > tick)
+                break;
+            expected = step.To;
+        }
+
+        return expected;
+    }
+
+    private static bool Close(Vector2 a, Vector2 b)
+    {
+        return (a - b).LengthSquared() < 0.0001f;
+    }
+
+    public override void FrameUpdate(float frameTime)
+    {
+        base.FrameUpdate(frameTime);
+
+        // Face the way of the last guessed step: the server turns the mob when it steps (or bumps), a round trip later.
+        if (_facing is not { } facing || _owner is not { } owner || _grid is not { } grid || !TryComp<SpriteComponent>(owner, out var sprite))
+            return;
+
+        if (!_overriding && sprite.EnableDirectionOverride)
+            return;
+
+        var world = _transform.GetWorldRotation(grid) + facing.ToAngle();
+        sprite.DirectionOverride = (world + _eye.CurrentEye.Rotation).GetCardinalDir();
+        sprite.EnableDirectionOverride = true;
+        _overriding = true;
+    }
+
+    private void ReleaseFacing()
+    {
+        _facing = null;
+        if (!_overriding)
+            return;
+
+        _overriding = false;
+        if (_owner is { } owner && TryComp<SpriteComponent>(owner, out var sprite))
+            sprite.EnableDirectionOverride = false;
+    }
+
+    private void Reset()
+    {
+        _steps.Clear();
+        _correcting = false;
+        ReleaseFacing();
+        _owner = null;
+        _grid = null;
+    }
+}

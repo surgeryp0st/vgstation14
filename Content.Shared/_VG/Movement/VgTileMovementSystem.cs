@@ -96,6 +96,12 @@ public sealed partial class VgTileMovementSystem : EntitySystem
 
     private bool _enabled;
     private bool _tileThrows;
+
+    /// <summary>
+    ///     Set by the client's VgStepPredictionSystem from <c>vg.step_prediction</c>: the client runs its own mob's step
+    ///     checks and raises <see cref="VgStepPredictedEvent"/>.
+    /// </summary>
+    public bool PredictLocalSteps;
     private readonly HashSet<EntityUid> _candidates = new();
 
     /// <summary>Set while <see cref="Blocks"/> asks whether something would collide, so it gets the real answer.</summary>
@@ -207,9 +213,14 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (uid != physicsUid || !Handles(uid, xform) || !TryComp<VgTileMoverComponent>(uid, out var tile))
             return false;
 
-        // From here it's ours: input makes no SS14 velocity. Client frames between ticks don't step either, and the
-        // client does nothing at all: the server steps (and turns the mob), and the client draws it gliding.
-        if (!_timing.InSimulation || _net.IsClient)
+        // From here it's ours: input makes no SS14 velocity. Client frames between ticks don't step either. The
+        // server steps (and turns the mob), and the client draws it gliding. With own-step prediction the client
+        // goes through the same checks for its own mob, once a tick, to tell VgStepPredictionSystem about a step the
+        // server will make on this same tick (it applies input on the tick it's stamped with); it moves nothing.
+        if (!_timing.InSimulation)
+            return true;
+        var predicting = _net.IsClient;
+        if (predicting && (!PredictLocalSteps || !_timing.IsFirstTimePredicted || _player.LocalEntity != uid))
             return true;
 
         // A step needs a direction key held, or a whole tick's input (NPC steering). What's left of a key let go of
@@ -248,7 +259,11 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             : SpaceFrame(uid).Rotation;
         var dir = (-frameRotation).RotateVec(world).GetDir();
 
-        if (_timing.CurTime < tile.NextMove)
+        if (_timing.CurTime < tile.NextMove || predicting && _timing.CurTime < tile.PredictedNextMove)
+            return true;
+
+        // Vehicles, office chairs and space are the server's alone.
+        if (predicting && (HasComp<VgVehicleComponent>(uid) || HasComp<VgOfficeChairComponent>(uid) || weightless))
             return true;
 
         var running = mover != null && held != MoveButtons.None ? mover.Sprinting : sprint.LengthSquared() > walk.LengthSquared();
@@ -273,6 +288,15 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             if (SpaceStep(uid, tile, dir) is not { } spaceDir)
                 return true;
             dir = spaceDir;
+        }
+
+        if (predicting)
+        {
+            tile.PredictedNextMove = _timing.CurTime + (Stumbles(uid, tile, delay.Value) ? StumbleDelay : delay.Value);
+            tile.LastMovement = _timing.CurTime;
+            var predicted = new VgStepPredictedEvent(dir, delay.Value);
+            RaiseLocalEvent(uid, ref predicted);
+            return true;
         }
 
         tile.NextMove = _timing.CurTime + delay.Value;
@@ -346,13 +370,15 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     }
 
     /// <summary>
-    ///     Rounds up to whole server ticks (vg13's world ticks, 30 a second, are SS14's): a step lasts exactly as many
-    ///     ticks as its glide, so back-to-back slides join up with no gap.
+    ///     Rounds up to whole vg13 world ticks (<see cref="TickLag"/>), as vg13's delays are, then to whole server ticks
+    ///     (60 a second, so one vg13 tick is two): a step lasts exactly as many ticks as its glide, so back-to-back
+    ///     slides join up with no gap.
     /// </summary>
     private TimeSpan Quantize(TimeSpan time)
     {
+        var vgTicks = Math.Max(1, Math.Ceiling(time.TotalSeconds / TickLag.TotalSeconds - 0.0001));
         var period = _timing.TickPeriod;
-        var ticks = Math.Max(1, Math.Ceiling(time.TotalSeconds / period.TotalSeconds - 0.0001));
+        var ticks = Math.Max(1, Math.Ceiling(vgTicks * TickLag.TotalSeconds / period.TotalSeconds - 0.0001));
         return period * ticks;
     }
 
@@ -902,13 +928,14 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     /// </summary>
     private bool Stumbles(EntityUid uid, VgTileMoverComponent tile, TimeSpan delay)
     {
-        if (!_net.IsServer || delay >= TimeSpan.FromSeconds(0.2) || _timing.CurTime - tile.LastMovement <= TimeSpan.FromSeconds(0.5) ||
-            !_player.TryGetSessionByEntity(uid, out var session))
-        {
+        if (delay >= TimeSpan.FromSeconds(0.2) || _timing.CurTime - tile.LastMovement <= TimeSpan.FromSeconds(0.5))
             return false;
-        }
 
-        return _netConfig.GetClientCVar(session.Channel, VgCCVars.Stumble);
+        // The predicting client reads its own preference.
+        if (_net.IsClient)
+            return _cfg.GetCVar(VgCCVars.Stumble);
+
+        return _player.TryGetSessionByEntity(uid, out var session) && _netConfig.GetClientCVar(session.Channel, VgCCVars.Stumble);
     }
 
     /// <summary>

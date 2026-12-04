@@ -144,7 +144,7 @@ public sealed class VgThrowTest
             item = entMan.SpawnEntity("Crowbar", At(map.Grid, 4, 4));
         });
 
-        await server.WaitRunTicks(30);
+        await server.WaitRunTicks(pair.SecondsToTicks(1));
         await server.WaitAssertion(() =>
         {
             var moved = Pos(entMan, item) - new Vector2(4.5f, 4.5f);

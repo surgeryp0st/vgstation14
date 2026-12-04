@@ -114,7 +114,7 @@ public sealed class VgDefibrillatorTest
             Assert.That(containers.Insert(defib, containers.GetContainer(recharger, VgDefibRechargerComponent.ContainerId)));
         });
 
-        await server.WaitRunTicks(3 * 60 + 10);
+        await server.WaitRunTicks(pair.SecondsToTicks((3 * 60 + 10) / 30f));
 
         await server.WaitAssertion(() =>
         {

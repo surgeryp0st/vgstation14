@@ -11,8 +11,8 @@ using Robust.Shared.Maths;
 namespace Content.IntegrationTests.Tests._VG;
 
 /// <summary>
-///     Walking with tile movement through real client input. Nothing spatial is predicted (docs/_VG/port-decisions.md):
-///     the client never moves (or turns) its mob before the server does, so it never snaps back.
+///     Walking with tile movement through real client input. The client never moves (or turns) its mob's transform
+///     before the server does, so it never snaps back; own-step prediction (vg.step_prediction) only draws it ahead.
 /// </summary>
 [TestFixture]
 [TestOf(typeof(VgTileMovementSystem))]
@@ -148,5 +148,107 @@ public sealed class VgTileMovementPredictionTest : MovementTest
             Assert.That(after.Item1, Is.EqualTo(before.Item1).Within(0.01f), "no step east");
             Assert.That(after.Item2, Is.GreaterThan(before.Item2), "went north");
         });
+    }
+
+    /// <summary>
+    ///     Own-step prediction: the client guesses its own steps on the tick it presses the key, the server makes the
+    ///     same ones, and the guess is never wrong on a clear floor or against a wall.
+    /// </summary>
+    [Test]
+    public async Task OwnStepsArePredicted()
+    {
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.SpaceWind, false));
+        var prediction = CEntMan.System<Content.Client._VG.Movement.VgStepPredictionSystem>();
+        var glide = CEntMan.System<Content.Client._VG.Movement.VgGlideSystem>();
+        await Client.WaitPost(() => Client.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.StepPrediction, true));
+
+        float? predictedTo = null;
+        async Task Tick()
+        {
+            await RunTicks(1);
+            await Client.WaitPost(() =>
+            {
+                glide.FrameUpdate(0);
+                predictedTo ??= prediction.PredictedTo?.X;
+            });
+        }
+
+        // Walking east along a clear floor, into the wall at its end (Tiles east of the start).
+        var start = SEntMan.GetComponent<TransformComponent>(SPlayer).LocalPosition.X;
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Down);
+        var trace = new List<string>();
+        for (var i = 0; i < 6 && predictedTo == null; i++)
+        {
+            await Tick();
+            trace.Add($"{i}: client tick {Client.Timing.CurTick} server {SEntMan.GetComponent<TransformComponent>(SPlayer).LocalPosition.X:0.00} predicted {predictedTo}");
+        }
+        TestContext.Out.WriteLine(string.Join("; ", trace));
+        Assert.That(predictedTo, Is.Not.Null, "a step was guessed: " + string.Join("; ", trace));
+        Assert.That(predictedTo!.Value, Is.EqualTo(start + 1).Within(0.01f), "a tile east");
+
+        for (var i = 0; i < 400; i++)
+        {
+            await Tick();
+        }
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Up);
+
+        // Guessed steps are drawn on the real clock, which the test's ticks outrun: let them finish.
+        var stopwatch = System.Diagnostics.Stopwatch.StartNew();
+        while (prediction.Predicting && stopwatch.Elapsed < TimeSpan.FromSeconds(10))
+        {
+            await Tick();
+            await Task.Delay(20);
+        }
+
+        var end = SEntMan.GetComponent<TransformComponent>(SPlayer).LocalPosition.X;
+        Assert.Multiple(() =>
+        {
+            Assert.That(end, Is.EqualTo(start + Tiles - 1).Within(0.01f), "walked up to the wall");
+            Assert.That(prediction.Corrections, Is.Zero, "no guess was wrong");
+            Assert.That(prediction.Predicting, Is.False, "every guessed step was confirmed");
+        });
+    }
+
+    /// <summary>
+    ///     Something the client can't know about in the way (here, a wall only the server has yet): the guess is wrong,
+    ///     the mob is drawn back where the server has it, and prediction goes on after.
+    /// </summary>
+    [Test]
+    public async Task WrongGuessIsCorrected()
+    {
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.SpaceWind, false));
+        var prediction = CEntMan.System<Content.Client._VG.Movement.VgStepPredictionSystem>();
+        var glide = CEntMan.System<Content.Client._VG.Movement.VgGlideSystem>();
+        await Client.WaitPost(() => Client.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.StepPrediction, true));
+
+        async Task Tick()
+        {
+            await RunTicks(1);
+            await Client.WaitPost(() => glide.FrameUpdate(0));
+        }
+
+        // The wall goes up on the server and the key goes down in the same tick: the client guesses the step before
+        // it hears of the wall.
+        var start = SEntMan.GetComponent<TransformComponent>(SPlayer).LocalPosition.X;
+        await Server.WaitPost(() => SEntMan.SpawnEntity(WallPrototype, SEntMan.GetCoordinates(PlayerCoords).Offset(new System.Numerics.Vector2(1, 0))));
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Down);
+        for (var i = 0; i < 30; i++)
+        {
+            await Tick();
+        }
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Up);
+        for (var i = 0; i < 30; i++)
+        {
+            await Tick();
+        }
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(SEntMan.GetComponent<TransformComponent>(SPlayer).LocalPosition.X, Is.EqualTo(start).Within(0.01f));
+            Assert.That(prediction.Predicting, Is.False);
+            Assert.That(CEntMan.GetComponent<VgGlideComponent>(CPlayer).WorldOffset.X, Is.EqualTo(0).Within(0.01f),
+                "drawn where the server has it");
+        });
+        TestContext.Out.WriteLine($"corrections: {prediction.Corrections}");
     }
 }

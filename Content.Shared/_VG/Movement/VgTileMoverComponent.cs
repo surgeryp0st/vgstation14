@@ -17,6 +17,13 @@ public sealed partial class VgTileMoverComponent : Component
     public TimeSpan NextMove;
 
     /// <summary>
+    ///     The predicting client's own <see cref="NextMove"/> (own-step prediction, <c>vg.step_prediction</c>): the
+    ///     networked one is a round trip old. Not networked.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan PredictedNextMove;
+
+    /// <summary>
     ///     vg13 keypresses: the movement keys held last tick, to tell which was pressed most recently.
     /// </summary>
     [ViewVariables]
@@ -93,3 +100,10 @@ public sealed partial class VgTileMoverComponent : Component
     [ViewVariables]
     public Angle LandedTurn;
 }
+
+/// <summary>
+///     Raised on the client's own mob, on the client, when the server will try a step this tick (own-step prediction):
+///     the direction and the step's glide. Whether the step is clear is for the client's VgStepPredictionSystem.
+/// </summary>
+[ByRefEvent]
+public readonly record struct VgStepPredictedEvent(Direction Dir, TimeSpan Glide);

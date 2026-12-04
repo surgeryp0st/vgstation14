@@ -28,6 +28,7 @@ public sealed partial class VgGlideSystem : EntitySystem
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private SharedContentEyeSystem _eye = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private VgStepPredictionSystem _prediction = default!;
 
     /// <summary>
     ///     How far the server-to-real clock offset eases back earlier with each sample, when states arrive sooner than
@@ -115,7 +116,10 @@ public sealed partial class VgGlideSystem : EntitySystem
             MapStart(glide);
 
             var delta = Vector2.Zero;
-            if (Drawn(glide, xform, realNow) is { } drawn)
+            var serverDrawn = Drawn(uid == local, glide, xform, realNow);
+            if (uid == local && _prediction.TryGetDrawn(uid, xform, serverDrawn, realNow, out var predicted))
+                serverDrawn = predicted;
+            if (serverDrawn is { } drawn)
             {
                 var local2 = drawn - xform.LocalPosition;
                 if (local2.LengthSquared() > 0.000001f)
@@ -162,9 +166,13 @@ public sealed partial class VgGlideSystem : EntitySystem
     ///     Where the slide has the thing this frame, in its parent's coordinates; null if the thing isn't on its slide
     ///     (it was moved some other way since: teleported, thrown, picked up), and is drawn where it is.
     /// </summary>
-    private Vector2? Drawn(VgGlideComponent glide, TransformComponent xform, TimeSpan realNow)
+    private Vector2? Drawn(bool local, VgGlideComponent glide, TransformComponent xform, TimeSpan realNow)
     {
         if (glide.Duration <= TimeSpan.Zero || glide.Parent != xform.ParentUid)
+            return null;
+
+        // The local player's own steps, drawn already when they were predicted (VgStepPredictionSystem).
+        if (local && glide.Start <= _prediction.PredictedUntil)
             return null;
 
         // On the slide's end tile, or the engine already easing it off towards a move whose slide hasn't arrived yet.

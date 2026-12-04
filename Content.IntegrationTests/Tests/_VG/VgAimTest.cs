@@ -93,7 +93,7 @@ public sealed class VgAimTest
             Assert.That(Ammo(entMan, gun), Is.EqualTo(startAmmo), "two seconds to stop");
         });
 
-        await server.WaitRunTicks(30 * 3);
+        await server.WaitRunTicks(pair.SecondsToTicks(3));
         await server.WaitAssertion(() =>
         {
             // After that, moving (walking isn't allowed) sets it off.

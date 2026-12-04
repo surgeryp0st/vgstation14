@@ -87,7 +87,7 @@ public sealed class VgTileMovementTest
             Assert.That(glide.Offset, Is.EqualTo(new Vector2(0, -1)), "drawn gliding from where it was");
         });
 
-        await server.WaitRunTicks(29);
+        await server.WaitRunTicks(pair.SecondsToTicks(29 / 30f));
         await server.WaitAssertion(() =>
         {
             var run = Pos(entMan, runner);
@@ -651,7 +651,7 @@ public sealed class VgTileMovementTest
             Assert.That(entMan.GetComponent<VgTileMoverComponent>(latticeWalker).DriftDir, Is.EqualTo(Direction.East));
         });
 
-        await server.WaitRunTicks(35); // a bit over 1 s at 30 ticks
+        await server.WaitRunTicks(pair.SecondsToTicks(35 / 30f)); // a bit over 1 s
         await server.WaitAssertion(() =>
         {
             Assert.That(Pos(entMan, floater), Is.EqualTo(new Vector2(6.5f, 3.5f)), "two drift steps");

@@ -86,7 +86,7 @@ public sealed class VgCrawlTest
             Assert.That(tile.TryCrawl(human, At(grid, 3, 1)), Is.False, "not again until the crawl is done (2 deciseconds)");
         });
 
-        await server.WaitRunTicks(10);
+        await server.WaitRunTicks(pair.SecondsToTicks(10 / 30f));
         await server.WaitAssertion(() =>
         {
             Assert.That(tile.TryCrawl(human, At(grid, 3, 1)), "a crawl onto the table's tile is tried");
