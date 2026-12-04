@@ -28,7 +28,7 @@ if (-not $NoBuild) {
     if (-not $Server) { $projects += 'Content.Client' }
     foreach ($project in $projects) {
         Write-Host "Building $project (Tools)..."
-        dotnet build $project -c Tools -p:TreatWarningsAsErrors=false -v q -nologo
+        dotnet build $project -c Tools -p:TreatWarningsAsErrors=false -v q -nologo -clp:ErrorsOnly
         if ($LASTEXITCODE -ne 0) { Write-Host "$project failed to build."; exit 1 }
     }
 }
