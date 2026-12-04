@@ -17,6 +17,7 @@ using Content.Shared.Examine;
 using Content.Shared.FixedPoint;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Storage;
 using Content.Shared.Storage.EntitySystems;
 using Content.Shared.Tag;
@@ -351,7 +352,11 @@ public sealed partial class VgHydroTraySystem
 
         var line = ent.Comp.SeedProto != null ? seed : seed.Clone();
         for (var i = 0; i < seed.Yield; i++)
-            _grown.SpawnProduct(_random.Pick(seed.Products), coords, line);
+        {
+            var product = _grown.SpawnProduct(_random.Pick(seed.Products), coords, line);
+            if (HasComp<MobStateComponent>(product))
+                _seedMobs.HandleLivingProduct(product, line, ent.Comp.SeedProto);
+        }
     }
 
     private void AfterHarvest(Entity<VgHydroTrayComponent> ent)

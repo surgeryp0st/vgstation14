@@ -1573,7 +1573,7 @@
 - type: entity
   name: diona nymph
   parent: [BaseMobAnimal, SimpleMobBase, StripableInventoryBase, BaseSlicingRefinableButchering, BaseMobDestructible]
-  id: MobDionaNymph
+  id: SS14MobDionaNymph # VG: dormant; MobDionaNymph is vg13's nymph
   description: It's like a cat, only.... branch-ier.
   components:
   - type: Sprite
@@ -1651,7 +1651,12 @@
     reformPrototype: MobDionaReformed
 
 - type: entity
-  parent: MobDionaNymph
+  parent: VgMobDionaNymph # VG: vg13's nymph (VgSeedMobSystem) stands in for SS14's
+  id: MobDionaNymph
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: SS14MobDionaNymph # VG
   id: MobDionaNymphAccent # No talky. For non-brain & wild nymphs
   suffix: Accent
   components:

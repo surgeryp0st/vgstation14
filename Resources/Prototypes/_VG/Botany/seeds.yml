@@ -1242,6 +1242,9 @@
   visibleRoots: false
   large: true
   constrained: true
+  productRequiresPlayer: true
+  products:
+  - VgMobClown
 
 - type: vgSeed
   id: VgSeedCocoa
@@ -1767,6 +1770,11 @@
   visibleRoots: false
   large: true
   constrained: true
+  productRequiresPlayer: true
+  productKillInactive: false
+  products:
+  - VgMobDionaNymph
+  mobDrop: VgSeedsDionanode
 
 - type: vgSeed
   id: VgSeedEggplant
@@ -3022,6 +3030,11 @@
   visibleRoots: false
   large: true
   constrained: true
+  productRequiresPlayer: true
+  productKillInactive: false
+  products:
+  - VgMobMoshrum
+  mobDrop: VgSeedsMushroommanspore
 
 - type: vgSeed
   id: VgSeedMtear

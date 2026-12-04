@@ -207,6 +207,19 @@ public sealed partial class VgSeedData
     [DataField]
     public bool Constrained;
 
+    // vg13 seed_mobs.dm: lines that harvest into mobs.
+    /// <summary>vg13 product_requires_player: a harvested mob asks the ghosts for a player.</summary>
+    [DataField]
+    public bool ProductRequiresPlayer;
+
+    /// <summary>vg13 product_kill_inactive: a mob nobody took dies after 67.5 s, leaving seeds.</summary>
+    [DataField]
+    public bool ProductKillInactive = true;
+
+    /// <summary>vg13 mob_drop: the packet such a mob leaves; a packet of this line when null.</summary>
+    [DataField]
+    public EntProtoId? MobDrop;
+
     public VgSeedData Clone()
     {
         var copy = (VgSeedData) MemberwiseClone();

@@ -38,6 +38,7 @@ public sealed partial class VgHydroTraySystem : EntitySystem
     [Dependency] private SharedPointLightSystem _light = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private VgGrownSystem _grown = default!;
+    [Dependency] private SeedMobs.VgSeedMobSystem _seedMobs = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
 
     /// <summary>vg13 HYDRO_SPEED_MULTIPLIER.</summary>

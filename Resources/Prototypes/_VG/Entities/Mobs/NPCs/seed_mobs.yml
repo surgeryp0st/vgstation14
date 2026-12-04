@@ -1,0 +1,204 @@
+# vg13 seed_mobs.dm mobs (VgSeedMobSystem): what the replica pod, laughing clown and moshrum lines harvest into.
+# SS14's MobDionaNymph is an alias of the vg13 nymph; the original is kept dormant as SS14MobDionaNymph.
+
+# vg13 /mob/living/carbon/monkey/diona: a monkey with 2.5x burn damage that doesn't breathe; light feeds and heals it.
+- type: entity
+  parent: [ SimpleMobBase, StripableInventoryBase, BaseSlicingRefinableButchering, BaseMobDestructible ]
+  id: VgMobDionaNymph
+  name: diona nymph
+  description: It's like a cat, only.... branch-ier.
+  components:
+  - type: Sprite
+    sprite: _VG/mob/monkey.rsi
+    drawdepth: Mobs
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: nymph1
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: nymph1
+      Critical:
+        Base: nymph1_sleep
+      Dead:
+        Base: nymph1_dead
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 100
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Inventory
+    speciesId: cat
+    templateId: pet
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Sap
+        Quantity: 60
+  - type: ToolRefinable
+    refineResult:
+    - id: VgFoodMeatNymphmeat
+      amount: 1
+  - type: InteractionPopup
+    successChance: 0.7
+    interactSuccessString: petting-success-nymph
+    interactFailureString: petting-failure-nymph
+    interactSuccessSound:
+      path: /Audio/Animals/nymph_chirp.ogg
+  # vg13 monkey: 100 health, dead at -100.
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Critical
+      200: Dead
+  - type: Damageable
+    damageModifierSet: VgDionaNymph
+  - type: MovementSpeedModifier
+    baseWalkSpeed : 2.5
+    baseSprintSpeed : 4.5
+  - type: Grammar
+    attributes:
+      gender: epicene
+  - type: Speech
+    speechVerb: Plant
+    speechSounds: Alto
+    allowedEmotes: ['Chirp']
+  - type: Vocal
+    emoteSounds: UnisexDiona
+  - type: Emoting
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - VimPilot
+  - type: VgLife
+  - type: VgNutrition
+  - type: VgDionaNymph
+  - type: ActionGrant
+    actions:
+    - ActionVgNymphFertilize
+    - ActionVgNymphEatWeeds
+    - ActionVgNymphStealBlood
+    - ActionVgNymphEvolve
+
+- type: damageModifierSet
+  id: VgDionaNymph
+  coefficients:
+    Burn: 2.5
+
+# vg13 /mob/living/carbon/monkey/mushroom: can't talk or hold anything; played, it grows into a mushroom person.
+- type: entity
+  parent: [ SimpleMobBase, BaseSlicingRefinableButchering, BaseMobDestructible ]
+  id: VgMobMoshrum
+  name: walking mushroom
+  description: A walking mushroom.
+  components:
+  - type: Sprite
+    sprite: _VG/mob/animal.rsi
+    drawdepth: Mobs
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: mushroom
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: mushroom
+      Critical:
+        Base: mushroom_dead
+      Dead:
+        Base: mushroom_dead
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.3
+        density: 50
+        mask:
+        - SmallMobMask
+        layer:
+        - SmallMobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Critical
+      200: Dead
+  - type: ToolRefinable
+    refineResult:
+    - id: VgFoodMeatHugemushroomsliceMushroomMan
+      amount: 1
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Sap
+        Quantity: 30
+  - type: VgLife
+  - type: VgNutrition
+  - type: VgMoshrum
+
+# vg13 /mob/living/simple_animal/hostile/retaliate/clown: 75 health, hits back for 10 with a honk.
+- type: entity
+  parent: [ SimpleMobBase, MobCombat, BaseMobDestructible ]
+  id: VgMobClown
+  name: clown
+  description: A denizen of Clown Planet.
+  components:
+  - type: Sprite
+    sprite: _VG/mob/animal.rsi
+    drawdepth: Mobs
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: clown
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: clown
+      Critical:
+        Base: clown_dead
+      Dead:
+        Base: clown_dead
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 100
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      75: Dead
+  - type: MeleeWeapon
+    angle: 0
+    animation: WeaponArcFist
+    soundHit:
+      path: /Audio/Items/bikehorn.ogg
+    damage:
+      types:
+        Brute: 10
+  - type: NPCRetaliation
+  - type: FactionException
+  - type: NpcFactionMember
+    factions:
+    - Passive
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+  - type: Speech
+    speechSounds: Bass
+
+- type: ghostRoleRaffleSettings
+  id: VgSeedMob
+  settings:
+    initialDuration: 60
+    joinExtendsDurationBy: 0
+    maxDuration: 60

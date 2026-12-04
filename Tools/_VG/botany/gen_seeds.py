@@ -54,8 +54,14 @@ FIELDS = {
     'ligneous': ('ligneous', 'bool'), 'teleporting': ('teleporting', 'bool'), 'juicy': ('juicy', 'int'),
     'noreact': ('noReact', 'bool'), 'gas_absorb': ('gasAbsorb', 'bool'), 'plant_icon_state': ('produceState', 'str'),
     'biolum': ('biolum', 'bool'), 'visible_roots_in_hydro_tray': ('visibleRoots', 'bool'), 'large': ('large', 'bool'),
-    'constrained': ('constrained', 'bool'),
+    'constrained': ('constrained', 'bool'), 'product_requires_player': ('productRequiresPlayer', 'bool'),
+    'product_kill_inactive': ('productKillInactive', 'bool'),
 }
+
+# vg13 seed_mobs.dm: the mobs some lines harvest into (VgSeedMobSystem).
+MOBS = {'/mob/living/carbon/monkey/diona': 'VgMobDionaNymph',
+        '/mob/living/simple_animal/hostile/retaliate/clown': 'VgMobClown',
+        '/mob/living/carbon/monkey/mushroom': 'VgMobMoshrum'}
 DEFAULTS = {'seed_noun': '"seeds"', 'large': '1', 'plant_dmi': "'icons/obj/hydroponics/apple.dmi'"}
 
 
@@ -176,6 +182,8 @@ def main():
             if kind == 'str':
                 lines.append(f'  {field}: {yaml_str(unq(v))}')
             elif kind == 'bool':
+                if dm == 'product_kill_inactive' and v not in ('0', 'FALSE'):
+                    continue  # VgSeedData's default
                 lines.append(f'  {field}: {"true" if v not in ("0", "FALSE") else "false"}')
             else:
                 try:
@@ -190,7 +198,7 @@ def main():
 
         prods = []
         for p, _ in vg_recipes.parse_list(resolve(seeds, path, 'products') or ''):
-            pid = produce_id(p) or (food_id(p) if p.startswith(SNACKS) and p in food_all else None) or (item_id(p) if p.startswith('/obj') else None)
+            pid = MOBS.get(p) or produce_id(p) or (food_id(p) if p.startswith(SNACKS) and p in food_all else None) or (item_id(p) if p.startswith('/obj') else None)
             if pid is None:
                 missing_products.setdefault(p, []).append(name)
                 continue
@@ -200,6 +208,9 @@ def main():
         if prods:
             lines.append('  products:')
             lines += [f'  - {p}' for p in prods]
+        drop = resolve(seeds, path, 'mob_drop')
+        if drop and drop.startswith(SEEDS + '/'):
+            lines.append(f'  mobDrop: VgSeeds{camel(drop[len(SEEDS):])}')
         levels = resolve(seeds, path, 'products_per_maturation_level')
         if levels and levels.startswith('list('):
             lvl_out = []

@@ -36,6 +36,13 @@
       "name": "chicken_white_dead"
     },
     {
+      "name": "clown",
+      "directions": 4
+    },
+    {
+      "name": "clown_dead"
+    },
+    {
       "name": "heart-ani2",
       "delays": [
         [
@@ -45,6 +52,39 @@
           1.0
         ]
       ]
+    },
+    {
+      "name": "mushroom",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "mushroom_dead"
     }
   ]
 }
