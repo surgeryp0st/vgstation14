@@ -37,13 +37,12 @@
     pillType: 8
   - type: Sprite
     state: pill9
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 30
-        reagents:
-        - ReagentId: inaprovaline
-          Quantity: 30
+  - type: Solution
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: inaprovaline
+        Quantity: 30
 
 # vg13 /obj/item/weapon/storage/pill_bottle/inaprovaline: seven pills.
 - type: entity

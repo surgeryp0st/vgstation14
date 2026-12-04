@@ -33,7 +33,20 @@ public sealed class DefibrillatorTest : InteractionTest
     // We need two hands to use a defbrillator.
     protected override string PlayerPrototype => "MobHuman";
 
-    private static readonly EntProtoId DefibrillatorProtoId = "Defibrillator";
+    // VG: "Defibrillator" is vg13's now (VgDefibrillator), so this is SS14's original two-handed one.
+    private static readonly EntProtoId DefibrillatorProtoId = "TestSS14Defibrillator";
+
+    [TestPrototypes]
+    private const string Prototypes = @"
+- type: entity
+  id: TestSS14Defibrillator
+  parent: [ BaseDefibrillator, PowerCellSlotMediumItem ]
+  components:
+  - type: MultiHandedItem
+  - type: ToggleCellDraw
+  - type: PowerCellDraw
+    useCharge: 100
+";
     private static readonly EntProtoId TargetProtoId = "MobHuman";
     private static readonly EntProtoId BedProtoId = "Bed";
     private static readonly ProtoId<DamageTypePrototype> BluntDamageTypeId = "Blunt";

@@ -68,7 +68,8 @@ public sealed class VgBearTrapSystem : EntitySystem
     {
         ent.Comp.Armed = armed;
         _appearance.SetData(ent, VgBearTrapVisuals.Armed, armed);
-        _stepTrigger.SetActive(ent, armed);
+        if (TryComp<Content.Shared.StepTrigger.Components.StepTriggerComponent>(ent, out var trigger)) // a bare trap component has none
+            _stepTrigger.SetActive(ent, armed, trigger);
         UpdateAnchor(ent);
     }
 

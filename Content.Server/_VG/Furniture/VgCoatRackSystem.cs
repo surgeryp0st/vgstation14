@@ -28,7 +28,7 @@ public sealed class VgCoatRackSystem : EntitySystem
         SubscribeLocalEvent<VgCoatRackComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<VgCoatRackComponent, InteractHandEvent>(OnInteractHand);
         SubscribeLocalEvent<VgCoatRackComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<VgCoatRackComponent, EntityTerminatingEvent>(OnTerminating);
+        SubscribeLocalEvent<VgCoatRackComponent, Content.Shared.Destructible.DestructionEventArgs>(OnDestroyed);
     }
 
     private void OnInit(Entity<VgCoatRackComponent> ent, ref ComponentInit args)
@@ -132,11 +132,9 @@ public sealed class VgCoatRackSystem : EntitySystem
         UpdateVisuals(ent);
     }
 
-    /// <summary>vg13 Destroy(): what's on the rack drops.</summary>
-    private void OnTerminating(Entity<VgCoatRackComponent> ent, ref EntityTerminatingEvent args)
+    /// <summary>vg13 Destroy(): what's on the rack drops when it's broken (a plain deletion takes it along).</summary>
+    private void OnDestroyed(Entity<VgCoatRackComponent> ent, ref Content.Shared.Destructible.DestructionEventArgs args)
     {
-        if (TerminatingOrDeleted(Transform(ent).ParentUid))
-            return;
         foreach (var id in new[] { VgCoatRackComponent.SuitContainer, VgCoatRackComponent.HatContainer })
         {
             if (_container.TryGetContainer(ent, id, out var container))

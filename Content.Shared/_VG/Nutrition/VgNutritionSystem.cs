@@ -43,6 +43,7 @@ public sealed partial class VgNutritionSystem : EntitySystem
         RemComp<Content.Shared.Nutrition.Components.SatiationSpeedModifierComponent>(ent);
         RemComp<Content.Shared.Nutrition.Components.ExaminableSatiationComponent>(ent);
         RemComp<Content.Shared.Nutrition.Components.SatiationCounterAlertComponent>(ent);
+        RemComp<Content.Shared.Nutrition.Components.SatiationGrantComponent>(ent); // would add types to the removed SatiationComponent
                 UpdateAlert(ent);
     }
 

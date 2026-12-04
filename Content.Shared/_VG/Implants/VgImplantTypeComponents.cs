@@ -77,7 +77,7 @@ public sealed partial class VgPaxImplantComponent : Component
 [RegisterComponent]
 public sealed partial class VgHolyImplantComponent : Component
 {
-    [DataField]
+    [DataField, Content.Shared.Audio.AllowStereo] // played globally to the host
     public List<SoundSpecifier> Chants = new();
 }
 

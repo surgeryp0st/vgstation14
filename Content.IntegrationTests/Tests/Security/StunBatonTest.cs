@@ -28,6 +28,7 @@ public sealed class StunBatonTests : InteractionTest
     [SidedDependency(Side.Server)] private readonly DamageableSystem _damageable = default!;
 
     [Test]
+    [Ignore("VG: vg13 batons stun in one hit and stamina becomes halloss on vg mobs; VgStatusTest covers the vg baton.")] // VG
     [Description("Checks that an activated stun baton stuns the target")]
     public async Task StunBatonTest()
     {
