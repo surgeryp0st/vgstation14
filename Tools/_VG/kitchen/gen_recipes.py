@@ -34,6 +34,8 @@ EXTRA_ITEMS = {
     '/obj/item/stack/sheet/glass/glass': 'SheetGlass1',
     '/obj/item/stack/sheet/mineral/clown': 'BananiumOre1',
     '/obj/item/clothing/mask/fakemoustache': 'ClothingMaskItalianMoustache',
+    '/obj/item/stack/ore/glass': 'SpaceQuartz',  # any amount, as vg13's istype() takes the whole stack
+    '/obj/item/claypot': 'VgClayPot',
 }
 
 OUT = os.path.join(ROOT, 'Resources', 'Prototypes', '_VG', 'Kitchen', 'recipes.yml')

@@ -1,0 +1,105 @@
+# vg13 /obj/item/claypot (hydro_tools.dm): an empty clay pot, from three sandstone bricks or sand and water in a
+# microwave. On the floor next to you, a shovel on a tray moves the plant into it (VgClayPotSystem,
+# VgHydroTraySystem.Plots). Thrown, it may smash.
+- type: entity
+  parent: BaseItem
+  id: VgClayPot
+  name: clay pot
+  description: Plants placed in those stop aging, but cannot be retrieved either.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/hydroponics/hydro_tools.rsi
+    state: claypot-item
+  - type: Item
+    size: Normal
+    sprite: _VG/obj/hydroponics/hydro_tools.rsi
+    heldPrefix: claypot
+  - type: VgClayPot
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 5
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 20
+  - type: Construction
+    graph: VgClayPot
+    node: pot
+
+# vg13 /obj/structure/flora/pottedplant/claypot (flora.dm): a transplanted plant. It doesn't grow or age; a shovel digs
+# it out, leaving the pot, and a wrench fixes it in place.
+- type: entity
+  id: VgPottedPlantClaypot
+  name: clay pot
+  description: Plants placed in those stop aging, but cannot be retrieved either.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: false
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.4,0.3,0.1"
+        density: 100
+        hard: false
+        mask:
+        - ItemMask
+  - type: Pullable
+  - type: Anchorable
+    delay: 3
+  - type: Sprite
+    sprite: _VG/obj/hydroponics/hydro_tools.rsi
+    noRot: true
+    layers:
+    - state: claypot
+    - sprite: _VG/obj/hydroponics/apple.rsi
+      state: stage-1
+      map: [ "enum.VgPottedPlantLayers.Plant" ]
+      visible: false
+  - type: VgPottedPlant
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/_VG/Effects/hit_on_shattered_glass.ogg
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          VgClayFragments:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 /obj/effect/decal/cleanable/clay_fragments (misc.dm): what a smashed clay pot leaves.
+- type: entity
+  id: VgClayFragments
+  name: clay fragments
+  description: Pieces from a broken clay pot.
+  components:
+  - type: Sprite
+    sprite: _VG/effects/clay.rsi
+    state: clay_fragments
+    drawdepth: FloorObjects
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Tag
+    tags:
+    - Trash
+  - type: SpaceGarbage

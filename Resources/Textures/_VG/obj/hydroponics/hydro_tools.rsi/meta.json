@@ -8,67 +8,7 @@
   },
   "states": [
     {
-      "name": "plantbag"
-    },
-    {
-      "name": "seedbag"
-    },
-    {
-      "name": "portaseeder"
-    },
-    {
-      "name": "hydrotray_plastic"
-    },
-    {
-      "name": "hydrotray"
-    },
-    {
-      "name": "hydrotray_mobile_static",
-      "directions": 4
-    },
-    {
-      "name": "hydrotray_mobile_move",
-      "directions": 4,
-      "delays": [
-        [
-          0.1,
-          0.1,
-          0.1
-        ],
-        [
-          0.1,
-          0.1,
-          0.1
-        ],
-        [
-          0.1,
-          0.1,
-          0.1
-        ],
-        [
-          0.1,
-          0.1,
-          0.1
-        ]
-      ]
-    },
-    {
-      "name": "connector"
-    },
-    {
-      "name": "lightsoff"
-    },
-    {
-      "name": "lightson"
-    },
-    {
-      "name": "hydrotray-open-moody"
-    },
-    {
-      "name": "hydrotray-closed-moody"
-    },
-    {
-      "name": "moody_plant_mask"
+      "name": "_blank"
     },
     {
       "name": "back_anim",
@@ -84,26 +24,6 @@
       ]
     },
     {
-      "name": "front_anim",
-      "delays": [
-        [
-          0.25,
-          0.05,
-          0.05,
-          0.05,
-          0.025,
-          0.025,
-          0.1
-        ]
-      ]
-    },
-    {
-      "name": "lid_front"
-    },
-    {
-      "name": "lid_back"
-    },
-    {
       "name": "back_anim_rewind",
       "delays": [
         [
@@ -117,52 +37,57 @@
       ]
     },
     {
-      "name": "front_anim_rewind",
-      "delays": [
-        [
-          0.025,
-          0.025,
-          0.05,
-          0.05,
-          0.05,
-          0.35
-        ]
-      ]
+      "name": "blank"
     },
     {
-      "name": "waterlevel_0"
+      "name": "blank_toxin"
     },
     {
-      "name": "waterlevel_1"
+      "name": "claypot"
     },
     {
-      "name": "waterlevel_2"
+      "name": "claypot-inhand-left",
+      "directions": 4
     },
     {
-      "name": "waterlevel_3"
+      "name": "claypot-inhand-right",
+      "directions": 4
     },
     {
-      "name": "waterlevel_4"
+      "name": "claypot-item"
     },
     {
-      "name": "plasma",
-      "delays": [
-        [
-          0.2,
-          0.2,
-          0.2
-        ]
-      ]
+      "name": "claypot-item-paint-full"
     },
     {
-      "name": "sleeping_agent",
-      "delays": [
-        [
-          0.2,
-          0.2,
-          0.2
-        ]
-      ]
+      "name": "claypot-item-paint-rim"
+    },
+    {
+      "name": "claypot-item-paint-stripe"
+    },
+    {
+      "name": "claypot-large"
+    },
+    {
+      "name": "claypot-large-paint-full"
+    },
+    {
+      "name": "claypot-large-paint-rim"
+    },
+    {
+      "name": "claypot-large-paint-stripe"
+    },
+    {
+      "name": "claypot-paint-full"
+    },
+    {
+      "name": "claypot-paint-rim"
+    },
+    {
+      "name": "claypot-paint-stripe"
+    },
+    {
+      "name": "connector"
     },
     {
       "name": "cryotheum",
@@ -178,175 +103,31 @@
       ]
     },
     {
-      "name": "soil"
+      "name": "cyan"
     },
     {
-      "name": "hydrotray_plastic_toxin"
+      "name": "cyan black stripe"
     },
     {
-      "name": "hydrotray_toxin"
+      "name": "cyan blue stripe"
     },
     {
-      "name": "blank_toxin"
+      "name": "cyan lime stripe"
     },
     {
-      "name": "soil_toxin"
+      "name": "cyan purple stripe"
     },
     {
-      "name": "over_lownutri3",
-      "delays": [
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ]
-      ]
+      "name": "cyan red stripe"
     },
     {
-      "name": "over_lowwater3",
-      "delays": [
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ]
-      ]
+      "name": "cyan white stripe"
     },
     {
-      "name": "over_harvest3",
-      "delays": [
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ]
-      ]
-    },
-    {
-      "name": "over_lowhealth3",
-      "delays": [
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ]
-      ]
-    },
-    {
-      "name": "over_alert3",
-      "delays": [
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ]
-      ]
-    },
-    {
-      "name": "over_lownutri3-moody"
-    },
-    {
-      "name": "over_lowwater3-moody"
-    },
-    {
-      "name": "over_harvest3-moody"
-    },
-    {
-      "name": "over_lowhealth3-moody"
-    },
-    {
-      "name": "over_alert3-moody"
-    },
-    {
-      "name": "moldcreep0"
-    },
-    {
-      "name": "moldcreep1"
-    },
-    {
-      "name": "moldcreep2"
-    },
-    {
-      "name": "sextractor",
-      "delays": [
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ]
-      ]
-    },
-    {
-      "name": "sextractor-off"
-    },
-    {
-      "name": "sprayparts"
-    },
-    {
-      "name": "nolabelspray"
-    },
-    {
-      "name": "pestspray"
-    },
-    {
-      "name": "weedspray"
+      "name": "cyan yellow stripe"
     },
     {
       "name": "deathspray"
-    },
-    {
-      "name": "spaceworms",
-      "delays": [
-        [
-          0.4,
-          0.4,
-          0.4,
-          0.4
-        ]
-      ]
-    },
-    {
-      "name": "vine_fruit"
-    },
-    {
-      "name": "vine_flowers"
-    },
-    {
-      "name": "traitscanner"
-    },
-    {
-      "name": "traitcopier"
-    },
-    {
-      "name": "traitcopier-off"
-    },
-    {
-      "name": "traitgun"
     },
     {
       "name": "disk",
@@ -357,105 +138,6 @@
           0.1
         ]
       ]
-    },
-    {
-      "name": "claypot-large"
-    },
-    {
-      "name": "claypot-large-paint-full"
-    },
-    {
-      "name": "claypot-large-paint-rim"
-    },
-    {
-      "name": "claypot-large-paint-stripe"
-    },
-    {
-      "name": "claypot"
-    },
-    {
-      "name": "claypot-paint-full"
-    },
-    {
-      "name": "claypot-paint-rim"
-    },
-    {
-      "name": "claypot-paint-stripe"
-    },
-    {
-      "name": "claypot-item"
-    },
-    {
-      "name": "claypot-item-paint-full"
-    },
-    {
-      "name": "claypot-item-paint-rim"
-    },
-    {
-      "name": "claypot-item-paint-stripe"
-    },
-    {
-      "name": "plantbgone"
-    },
-    {
-      "name": "spawner"
-    },
-    {
-      "name": "_blank"
-    },
-    {
-      "name": "blank"
-    },
-    {
-      "name": "green red stripe"
-    },
-    {
-      "name": "green blue stripe"
-    },
-    {
-      "name": "green yellow stripe"
-    },
-    {
-      "name": "green purple stripe"
-    },
-    {
-      "name": "green lime stripe"
-    },
-    {
-      "name": "green black stripe"
-    },
-    {
-      "name": "green white stripe"
-    },
-    {
-      "name": "cyan"
-    },
-    {
-      "name": "cyan red stripe"
-    },
-    {
-      "name": "cyan blue stripe"
-    },
-    {
-      "name": "cyan yellow stripe"
-    },
-    {
-      "name": "cyan purple stripe"
-    },
-    {
-      "name": "cyan lime stripe"
-    },
-    {
-      "name": "cyan black stripe"
-    },
-    {
-      "name": "cyan white stripe"
-    },
-    {
-      "name": "matsbag"
-    },
-    {
-      "name": "reaperbag"
     },
     {
       "name": "floral_somatoray",
@@ -469,6 +151,9 @@
           0.1
         ]
       ]
+    },
+    {
+      "name": "floral_somatoray-emagged"
     },
     {
       "name": "floral_somatoray-modechange",
@@ -500,9 +185,6 @@
       ]
     },
     {
-      "name": "floral_somatoray-emagged"
-    },
-    {
       "name": "floral_somatoray_ray",
       "delays": [
         [
@@ -512,6 +194,332 @@
           0.075
         ]
       ]
+    },
+    {
+      "name": "front_anim",
+      "delays": [
+        [
+          0.25,
+          0.05,
+          0.05,
+          0.05,
+          0.025,
+          0.025,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "front_anim_rewind",
+      "delays": [
+        [
+          0.025,
+          0.025,
+          0.05,
+          0.05,
+          0.05,
+          0.35
+        ]
+      ]
+    },
+    {
+      "name": "green black stripe"
+    },
+    {
+      "name": "green blue stripe"
+    },
+    {
+      "name": "green lime stripe"
+    },
+    {
+      "name": "green purple stripe"
+    },
+    {
+      "name": "green red stripe"
+    },
+    {
+      "name": "green white stripe"
+    },
+    {
+      "name": "green yellow stripe"
+    },
+    {
+      "name": "hydrotray"
+    },
+    {
+      "name": "hydrotray-closed-moody"
+    },
+    {
+      "name": "hydrotray-open-moody"
+    },
+    {
+      "name": "hydrotray_mobile_move",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "hydrotray_mobile_static",
+      "directions": 4
+    },
+    {
+      "name": "hydrotray_plastic"
+    },
+    {
+      "name": "hydrotray_plastic_toxin"
+    },
+    {
+      "name": "hydrotray_toxin"
+    },
+    {
+      "name": "lid_back"
+    },
+    {
+      "name": "lid_front"
+    },
+    {
+      "name": "lightsoff"
+    },
+    {
+      "name": "lightson"
+    },
+    {
+      "name": "matsbag"
+    },
+    {
+      "name": "moldcreep0"
+    },
+    {
+      "name": "moldcreep1"
+    },
+    {
+      "name": "moldcreep2"
+    },
+    {
+      "name": "moody_plant_mask"
+    },
+    {
+      "name": "nolabelspray"
+    },
+    {
+      "name": "over_alert3",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "over_alert3-moody"
+    },
+    {
+      "name": "over_harvest3",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "over_harvest3-moody"
+    },
+    {
+      "name": "over_lowhealth3",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "over_lowhealth3-moody"
+    },
+    {
+      "name": "over_lownutri3",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "over_lownutri3-moody"
+    },
+    {
+      "name": "over_lowwater3",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "over_lowwater3-moody"
+    },
+    {
+      "name": "pestspray"
+    },
+    {
+      "name": "plantbag"
+    },
+    {
+      "name": "plantbgone"
+    },
+    {
+      "name": "plasma",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "portaseeder"
+    },
+    {
+      "name": "reaperbag"
+    },
+    {
+      "name": "seedbag"
+    },
+    {
+      "name": "sextractor",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "sextractor-off"
+    },
+    {
+      "name": "sleeping_agent",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "soil"
+    },
+    {
+      "name": "soil_toxin"
+    },
+    {
+      "name": "spaceworms",
+      "delays": [
+        [
+          0.4,
+          0.4,
+          0.4,
+          0.4
+        ]
+      ]
+    },
+    {
+      "name": "spawner"
+    },
+    {
+      "name": "sprayparts"
+    },
+    {
+      "name": "traitcopier"
+    },
+    {
+      "name": "traitcopier-off"
+    },
+    {
+      "name": "traitgun"
+    },
+    {
+      "name": "traitscanner"
+    },
+    {
+      "name": "vine_flowers"
+    },
+    {
+      "name": "vine_fruit"
+    },
+    {
+      "name": "waterlevel_0"
+    },
+    {
+      "name": "waterlevel_1"
+    },
+    {
+      "name": "waterlevel_2"
+    },
+    {
+      "name": "waterlevel_3"
+    },
+    {
+      "name": "waterlevel_4"
+    },
+    {
+      "name": "weedspray"
     }
   ]
 }

@@ -29,7 +29,7 @@ public sealed class VgHydroTrayVisualsSystem : EntitySystem
         var ent = (uid, sprite);
         var v = tray.Visuals;
 
-        Set(ent, VgHydroTrayLayers.Lights, !tray.IsSoil, v.Powered && tray.LightOn ? "lightson" : "lightsoff");
+        Set(ent, VgHydroTrayLayers.Lights, !tray.Simple, v.Powered && tray.LightOn ? "lightson" : "lightsoff");
         if (_sprite.LayerMapTryGet(ent, VgHydroTrayLayers.Toxin, out var toxin, false))
             _sprite.LayerSetColor(ent, toxin, Color.White.WithAlpha(v.ToxinAlpha / 255f));
         Set(ent, VgHydroTrayLayers.Water, !tray.IsSoil, $"waterlevel_{v.Water}");

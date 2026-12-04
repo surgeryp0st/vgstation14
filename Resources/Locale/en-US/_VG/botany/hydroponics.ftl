@@ -172,3 +172,21 @@ vg-plant-analyzer-very-juicy = Its fruit is excessively soft and juicy.
 vg-plant-analyzer-biolum = It is bio-luminescent.
 vg-plant-analyzer-biolum-white = It is bio-luminescent and glows pure white.
 vg-plant-analyzer-biolum-colour = It is <font color='{$colour}'>bio-luminescent</font>.
+
+## Soil, plastic trays and clay pots (soil.dm, hydro_tools.dm, flora.dm)
+vg-tray-soil-clear = You clear up {THE($tray)}!
+vg-tray-plastic-deconstruct = You deconstruct {THE($tray)}!
+vg-tray-claypot-hint = <span class='warning'>You must place the pot on the ground and use a spade on {THE($tray)} to make a transplant.</span>
+vg-tray-claypot-busy = <span class='warning'>You must finish transplanting your current plant before starting another.</span>
+vg-tray-transplant-others = <span class='notice'>{CAPITALIZE(THE($user))} transplants the {$plant} into {THE($pot)}.</span>
+vg-tray-transplant-self = <span class='notice'>You transplant the {$plant} into {THE($pot)}.</span>
+vg-potted-plant-name = potted {$plant}
+vg-potted-examine = <span class='info'>You can see {$plant} planted in it.</span>
+vg-potted-already = <span class='warning'>There is already a plant in {THE($pot)}</span>
+vg-potted-dig-start = <span class='notice'>You start removing the {$plant} from {THE($pot)}.</span>
+vg-potted-dig-others = <span class='notice'>{CAPITALIZE(THE($user))} removes the {$plant} from {THE($pot)}.</span>
+vg-potted-dig-self = <span class='notice'>You remove the {$plant} from {THE($pot)}.</span>
+vg-claypot-transplant-hint = <span class='warning'>You have to transplant the plant into the pot directly from the hydroponic tray, using a spade.</span>
+vg-claypot-nothing = <span class='warning'>There is no plant to remove in {THE($pot)}.</span>
+vg-claypot-smashed = <span class='warning'>{CAPITALIZE(THE($pot))} has been smashed.</span>
+vg-stack-sandstone = sandstone brick

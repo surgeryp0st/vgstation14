@@ -942,6 +942,16 @@
   time: 10
 
 - type: vgRecipe
+  id: VgRecipeClaypot
+  result: VgClayPot
+  items:
+  - SpaceQuartz
+  reagents:
+  - reagents: [ Water ]
+    amount: 10
+  time: 10
+
+- type: vgRecipe
   id: VgRecipeCloverconcarne
   result: VgFoodCloverconcarne
   items:
@@ -2739,6 +2749,17 @@
     amount: 5
   - reagents: [ Cream ]
     amount: 5
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipeMudPie
+  result: VgFoodPieMudpie
+  items:
+  - SpaceQuartz
+  - SpaceQuartz
+  reagents:
+  - reagents: [ Water ]
+    amount: 25
   time: 10
 
 - type: vgRecipe

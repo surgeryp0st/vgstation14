@@ -1,0 +1,7 @@
+# vg13 sandstone bricks: a stack of 50 (MAX_SHEET_STACK_AMOUNT).
+- type: stack
+  id: VgSandstone
+  name: vg-stack-sandstone
+  icon: { sprite: "/Textures/_VG/obj/sandstone.rsi", state: sheet-sandstone }
+  spawn: VgSheetSandstone1
+  maxCount: 50

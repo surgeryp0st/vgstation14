@@ -49,9 +49,17 @@
   - type: Appearance
   - type: PlantTrayVisuals
 
+# VG: SS14's soil is an alias of vg13's (VgSoil, Resources/Prototypes/_VG/Entities/Structures/Hydroponics/trays.yml), so
+# maps get it; the original stays dormant as SS14HydroponicsSoil, which fungal soil still builds on.
+- type: entity
+  parent: VgSoil
+  id: HydroponicsSoil
+  categories: [ HideSpawnMenu ]
+
 - type: entity
   parent: [ BaseHydroponicsSoil, StructureHealthContainer ]
-  id: HydroponicsSoil
+  id: SS14HydroponicsSoil # VG: was HydroponicsSoil
+  categories: [ HideSpawnMenu ] # VG
   name: soil
   description: A mix of organic matter and minerals creating a soil to grow your plant in space. Seems to be dry.
   components:
@@ -71,7 +79,7 @@
     state: soil
 
 - type: entity
-  parent: HydroponicsSoil
+  parent: SS14HydroponicsSoil # VG: was HydroponicsSoil
   id: FungalSoil
   name: fungal soil
   description: A mix of organic matter and fungal root creating a soil to grow your plant in space. Seems to be dry.

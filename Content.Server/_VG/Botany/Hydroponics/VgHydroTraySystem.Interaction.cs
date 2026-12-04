@@ -8,6 +8,7 @@ using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Botany.Items.Components;
 using Content.Shared.Burial.Components;
+using Content.Shared.Construction.EntitySystems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -51,7 +52,8 @@ public sealed partial class VgHydroTraySystem
 
     private void InitializeInteraction()
     {
-        SubscribeLocalEvent<VgHydroTrayComponent, InteractUsingEvent>(OnInteractUsing);
+        SubscribeLocalEvent<VgHydroTrayComponent, InteractUsingEvent>(OnInteractUsing, before: [typeof(AnchorableSystem)]);
+        SubscribeLocalEvent<VgHydroTrayComponent, VgTransplantDoAfterEvent>(OnTransplant);
         SubscribeLocalEvent<VgHydroTrayComponent, InteractHandEvent>(OnInteractHand);
         SubscribeLocalEvent<VgHydroTrayComponent, AttackedEvent>(OnAttacked);
         SubscribeLocalEvent<VgHydroTrayComponent, ExaminedEvent>(OnExamined);
@@ -85,7 +87,26 @@ public sealed partial class VgHydroTraySystem
         if (HasComp<ShovelComponent>(used) || _tag.HasTag(used, BotanyShovelTag))
         {
             args.Handled = true;
-            Dig(ent, user);
+            // vg13 soil/attackby(): an empty plot is cleared up.
+            if (tray.IsSoil && tray.Seed == null)
+                Scrap(ent, user, used);
+            else
+                Dig(ent, user);
+            return;
+        }
+
+        // vg13 plastic/attackby(): an empty plastic tray wrenches apart; with a plant, the wrench anchors it.
+        if (tray.IsPlastic && tray.Seed == null && _tool.HasQuality(used, "Anchoring"))
+        {
+            args.Handled = true;
+            Scrap(ent, user, used);
+            return;
+        }
+
+        if (TryComp<VgClayPotComponent>(used, out _))
+        {
+            args.Handled = true;
+            Self(user, "vg-tray-claypot-hint", ("tray", ent.Owner));
             return;
         }
 
@@ -167,9 +188,8 @@ public sealed partial class VgHydroTraySystem
             return;
         }
 
-        // vg13 transplants into a clay pot next to you; clay pots aren't ported yet.
         if (ent.Comp.Seed != null)
-            Self(user, "vg-tray-need-claypot");
+            StartTransplant(ent, user);
     }
 
     private void Sample(Entity<VgHydroTrayComponent> ent, EntityUid user, EntityUid tool)
@@ -398,7 +418,7 @@ public sealed partial class VgHydroTraySystem
 
     private void OnAltVerbs(Entity<VgHydroTrayComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
-        if (!args.CanAccess || !args.CanInteract || ent.Comp.IsSoil)
+        if (!args.CanAccess || !args.CanInteract || ent.Comp.Simple)
             return;
 
         var user = args.User;
@@ -413,7 +433,7 @@ public sealed partial class VgHydroTraySystem
 
     private void OnVerbs(Entity<VgHydroTrayComponent> ent, ref GetVerbsEvent<Verb> args)
     {
-        if (!args.CanAccess || !args.CanInteract || ent.Comp.IsSoil)
+        if (!args.CanAccess || !args.CanInteract || ent.Comp.Simple)
             return;
 
         var user = args.User;
@@ -490,7 +510,7 @@ public sealed partial class VgHydroTraySystem
             else if (tray.Seed != null)
                 args.PushMarkup(Loc.GetString("vg-tray-examine-dead", ("tray", ent.Owner)));
             else
-                args.PushMarkup(Loc.GetString(tray.IsSoil ? "vg-tray-examine-empty-soil" : "vg-tray-examine-empty"));
+                args.PushMarkup(Loc.GetString(tray.Simple ? "vg-tray-examine-empty-soil" : "vg-tray-examine-empty"));
 
             if (!args.IsInDetailsRange)
                 return;
@@ -518,7 +538,7 @@ public sealed partial class VgHydroTraySystem
                     args.PushMarkup(Loc.GetString("vg-tray-examine-alert-gas"));
             }
 
-            if (!tray.IsSoil)
+            if (!tray.Simple)
             {
                 var air = Environment(ent);
                 args.PushMarkup(Loc.GetString("vg-tray-examine-sensors", ("light", MathF.Round(tray.LastLight, 1)), ("temperature", MathF.Round(air?.Temperature ?? tray.LastTemperature, 2))));

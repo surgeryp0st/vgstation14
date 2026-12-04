@@ -352,7 +352,7 @@ public sealed partial class VgHydroTraySystem : EntitySystem
     private void CheckLight(Entity<VgHydroTrayComponent> ent)
     {
         var tray = ent.Comp;
-        var on = tray.LightOn && !tray.IsSoil && Powered(ent);
+        var on = tray.LightOn && !tray.Simple && Powered(ent);
         var range = on ? tray.InternalLightRange : 0f;
         Color? colour = null;
         if (tray.Seed is { Biolum: true } glow && !tray.Dead)

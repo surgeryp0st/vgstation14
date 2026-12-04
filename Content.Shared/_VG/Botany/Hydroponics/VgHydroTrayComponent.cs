@@ -123,6 +123,27 @@ public sealed partial class VgHydroTrayComponent : Component
     [DataField]
     public bool IsSoil;
 
+    /// <summary>vg13 is_plastic: a plastic tray, with no sensors, lid or light, that wrenches apart.</summary>
+    [DataField]
+    public bool IsPlastic;
+
+    /// <summary>
+    ///     What an empty soil plot (dug up with a shovel) or plastic tray (wrenched apart) leaves (vg13 drop_stack()):
+    ///     null for a machine tray.
+    /// </summary>
+    [DataField]
+    public EntProtoId? Scrap;
+
+    [DataField]
+    public int ScrapAmount;
+
+    /// <summary>vg13 do_after(user, src, 50): digging a plant out into a clay pot.</summary>
+    [DataField]
+    public TimeSpan TransplantDelay = TimeSpan.FromSeconds(5);
+
+    /// <summary>Soil and plastic trays have no sensors, lid or light (vg13 is_soil || is_plastic).</summary>
+    public bool Simple => IsSoil || IsPlastic;
+
     [DataField]
     public string? Label;
 

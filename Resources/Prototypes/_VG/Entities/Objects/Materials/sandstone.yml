@@ -1,0 +1,31 @@
+# vg13 /obj/item/stack/sheet/mineral/sandstone (mineral.dm): bricks made one for one from sand (the port's space quartz),
+# and made into soil plots and clay pots.
+- type: entity
+  parent: BaseSheet
+  id: VgSheetSandstone
+  name: sandstone bricks
+  description: This appears to be a combination of both sand and stone.
+  suffix: Full
+  components:
+  - type: Sprite
+    sprite: _VG/obj/sandstone.rsi
+    state: sheet-sandstone
+  - type: Item
+    sprite: _VG/obj/sandstone.rsi
+  - type: Stack
+    stackType: VgSandstone
+  - type: Tag
+    tags:
+    - Sheet
+    - ConstructionMaterial
+  - type: Construction
+    graph: VgSandstone
+    node: sandstone
+
+- type: entity
+  parent: VgSheetSandstone
+  id: VgSheetSandstone1
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
