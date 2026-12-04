@@ -103,7 +103,7 @@ public sealed class VgCookingMachineSystem : EntitySystem
             return;
 
         var user = args.User;
-        if (ent.Comp.Active)
+        if (ent.Comp.Active || ent.Comp.CooktopActive)
         {
             args.Handled = true;
             _vgPopup.Self(user, Loc.GetString("vg-cook-busy", ("machine", ent.Owner)), null);
@@ -474,9 +474,16 @@ public sealed class VgCookingMachineSystem : EntitySystem
             _solutions.SetTemperature(soln.Value, temperature);
     }
 
+    /// <summary>vg13 on_cook_start() and on_cook_stop() for a pan on top.</summary>
+    public void SetCooktopActive(Entity<VgCookingMachineComponent> ent, bool active)
+    {
+        ent.Comp.CooktopActive = active;
+        UpdateIcon(ent);
+    }
+
     private void UpdateIcon(Entity<VgCookingMachineComponent> ent)
     {
-        var state = ent.Comp.Active
+        var state = ent.Comp.Active || ent.Comp.CooktopActive
             ? ent.Comp.OnState
             : ent.Comp.EmptyState != null && Reagents(ent) < ent.Comp.MinReagent
                 ? ent.Comp.EmptyState

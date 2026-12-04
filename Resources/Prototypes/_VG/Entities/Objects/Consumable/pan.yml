@@ -1,0 +1,98 @@
+# vg13 pan.dm: the frying pan. VgPanSystem cooks it on a cooktop (the grill), dumps it out and pours it over whoever
+# wears it.
+
+- type: soundCollection
+  id: VgPanHit
+  files:
+  - /Audio/_VG/weapons/pan_01.ogg
+  - /Audio/_VG/weapons/pan_02.ogg
+  - /Audio/_VG/weapons/pan_03.ogg
+  - /Audio/_VG/weapons/pan_04.ogg
+
+- type: soundCollection
+  id: VgPanMiss
+  files:
+  - /Audio/_VG/weapons/pan_miss_01.ogg
+  - /Audio/_VG/weapons/pan_miss_02.ogg
+
+- type: entity
+  parent: BaseItem
+  id: VgPan
+  name: frying pan
+  description: A sturdy iron frying pan used for cooking.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/pan.rsi
+    state: pan_frying
+  - type: Item
+    sprite: _VG/obj/pan.rsi
+    size: Normal
+  - type: Clothing
+    sprite: _VG/obj/pan.rsi
+    slots: [ HEAD ]
+  - type: Solution
+    id: pan
+    solution:
+      maxVol: 100
+  - type: RefillableSolution
+    solution: pan
+  - type: DrainableSolution
+    solution: pan
+  - type: ExaminableSolution
+    solution: pan
+  - type: SolutionTransfer
+    canChangeTransferAmount: true
+    minTransferAmount: 10
+    maxTransferAmount: 100
+    transferAmount: 10
+  - type: ContainerContainer
+    containers:
+      vg_pan: !type:Container
+  - type: VgPan
+  - type: MeleeWeapon
+    attackRate: 1
+    damage:
+      types:
+        Blunt: 12
+    soundHit:
+      collection: VgPanHit
+    soundSwing:
+      collection: VgPanMiss
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 10
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 1000
+  - type: Construction
+    graph: VgPan
+    node: pan
+
+- type: vgClothing
+  id: VgPan
+  armor: { melee: 30, bullet: 30, laser: 30, energy: 10, bomb: 25 }
+  coverage: [ Head ]
+
+# vg13 stack_recipes.dm: a frying pan from ten metal sheets, 4 seconds.
+- type: constructionGraph
+  id: VgPan
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: pan
+      steps:
+      - material: Steel
+        amount: 10
+        doAfter: 4
+  - node: pan
+    entity: VgPan
+
+- type: construction
+  id: VgPan
+  graph: VgPan
+  startNode: start
+  targetNode: pan
+  category: construction-category-utilities
+  objectType: Item

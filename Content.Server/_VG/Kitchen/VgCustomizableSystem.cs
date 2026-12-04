@@ -27,6 +27,7 @@ public sealed class VgCustomizableSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
     [Dependency] private VgPlateSystem _plate = default!;
+    [Dependency] private VgPanSystem _pan = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
 
     /// <summary>vg13 global ingredientLimit.</summary>
@@ -70,11 +71,15 @@ public sealed class VgCustomizableSystem : EntitySystem
     /// <summary>vg13 handle_customizable_addition().</summary>
     private void OnStarterInteractUsing(Entity<VgCustomizableStarterComponent> ent, ref InteractUsingEvent args)
     {
-        if (args.Handled || !IsSnack(args.Used))
+        var snack = FromPan(args.Used);
+        if (args.Handled || !IsSnack(snack))
             return;
         args.Handled = true;
-        Start(ent, args.Used, args.User);
+        Start(ent, snack, args.User);
     }
+
+    /// <summary>vg13 handle_customizable_addition() and plates: a frying pan offers what's on top of it.</summary>
+    private EntityUid FromPan(EntityUid used) => _pan.Top(used) ?? used;
 
     public EntityUid? Start(Entity<VgCustomizableStarterComponent> ent, EntityUid snack, EntityUid user)
     {
@@ -122,21 +127,22 @@ public sealed class VgCustomizableSystem : EntitySystem
 
     private void OnInteractUsing(Entity<VgCustomizableComponent> ent, ref InteractUsingEvent args)
     {
-        if (args.Handled || !IsSnack(args.Used))
+        var used = FromPan(args.Used);
+        if (args.Handled || !IsSnack(used))
             return;
         args.Handled = true;
 
         // vg13 sandwich attackby(): the first bread slice goes on top.
-        if (!ent.Comp.AddTop && IsA(ent, Sandwich) && IsA(args.Used, BreadSlice))
+        if (!ent.Comp.AddTop && IsA(ent, Sandwich) && IsA(used, BreadSlice))
         {
-            TransferReagents(args.Used, ent);
-            QueueDel(args.Used);
+            TransferReagents(used, ent);
+            QueueDel(used);
             ent.Comp.AddTop = true;
             Dirty(ent);
             return;
         }
 
-        AddIngredient(ent, args.Used, args.User);
+        AddIngredient(ent, used, args.User);
     }
 
     /// <summary>vg13 customizable attackby() with a snack.</summary>

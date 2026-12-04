@@ -51,11 +51,11 @@ public sealed class VgMicrowaveSystem : EntitySystem
     [Dependency] private VgChemTemperSystem _temper = default!;
     [Dependency] private VgMultispawnerSystem _multispawner = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
+    [Dependency] private VgRecipeSystem _recipe = default!;
 
-    private const string BadRecipe = "VgFoodBadrecipe";
+    private const VgCookingMethod Methods = VgCookingMethod.Microwave | VgCookingMethod.Mixing;
+
     private const string Slag = "VgTrashSlag";
-    private const string CarpSliders = "VgFoodMultispawnerSliderCarp";
-    private const string ToxicCarpSliders = "VgFoodMultispawnerSliderToxiccarp";
 
     /// <summary>vg13 COOKTEMP_READY: food comes out at 100 C at least.</summary>
     public const float CookTempReady = Atmospherics.T0C + 100;
@@ -63,10 +63,6 @@ public sealed class VgMicrowaveSystem : EntitySystem
     /// <summary>vg13 COOKTEMP_HUMANSAFE: the cooking itself heats no further than this.</summary>
     public const float CookTempHumanSafe = 360.15f - 1;
 
-    private List<VgRecipePrototype> _recipes = new();
-    private readonly HashSet<string> _acceptableReagents = new();
-    private readonly HashSet<EntProtoId> _acceptableItems = new();
-    private readonly Dictionary<string, HashSet<string>> _ancestors = new();
 
     public override void Initialize()
     {
@@ -84,59 +80,13 @@ public sealed class VgMicrowaveSystem : EntitySystem
         SubscribeLocalEvent<VgMicrowaveComponent, SolutionChangedEvent>((Entity<VgMicrowaveComponent> ent, ref SolutionChangedEvent _) => UpdateUi(ent));
         SubscribeLocalEvent<VgMicrowaveComponent, EntInsertedIntoContainerMessage>((uid, comp, _) => UpdateUi((uid, comp)));
         SubscribeLocalEvent<VgMicrowaveComponent, EntRemovedFromContainerMessage>((uid, comp, _) => UpdateUi((uid, comp)));
-        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
 
         Subs.BuiEvents<VgMicrowaveComponent>(VgMicrowaveUiKey.Key, subs =>
         {
             subs.Event<BoundUIOpenedEvent>((uid, comp, _) => UpdateUi((uid, comp)));
             subs.Event<VgMicrowaveActionMessage>(OnAction);
         });
-
-        LoadRecipes();
     }
-
-    private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
-    {
-        if (args.WasModified<VgRecipePrototype>() || args.WasModified<EntityPrototype>())
-            LoadRecipes();
-    }
-
-    /// <summary>vg13 New(): the recipes a microwave can make, highest priority first, and what it takes in.</summary>
-    private void LoadRecipes()
-    {
-        _ancestors.Clear();
-        _recipes = _proto.EnumeratePrototypes<VgRecipePrototype>()
-            .Where(r => (r.CookableWith & (VgCookingMethod.Microwave | VgCookingMethod.Mixing)) != 0)
-            .OrderByDescending(r => r.Priority)
-            .ThenBy(r => r.ID)
-            .ToList();
-        _acceptableReagents.Clear();
-        _acceptableItems.Clear();
-        foreach (var recipe in _recipes)
-        {
-            _acceptableItems.UnionWith(recipe.Items);
-            foreach (var r in recipe.Reagents)
-                _acceptableReagents.UnionWith(r.Reagents.Select(x => x.Id));
-        }
-    }
-
-    /// <summary>The entity's prototype and every parent: vg13 istype().</summary>
-    private HashSet<string> Ancestors(EntityUid uid)
-    {
-        var id = MetaData(uid).EntityPrototype?.ID;
-        if (id == null)
-            return new HashSet<string>();
-        if (_ancestors.TryGetValue(id, out var set))
-            return set;
-
-        set = new HashSet<string> { id };
-        foreach (var parent in _proto.EnumerateAllParents<EntityPrototype>(id))
-            set.Add(parent.id);
-        _ancestors[id] = set;
-        return set;
-    }
-
-    private bool IsA(EntityUid uid, EntProtoId type) => Ancestors(uid).Contains(type.Id);
 
     private Container Contents(EntityUid uid, VgMicrowaveComponent comp) => _container.EnsureContainer<Container>(uid, comp.Container);
 
@@ -214,7 +164,7 @@ public sealed class VgMicrowaveSystem : EntitySystem
         if (_solutions.TryGetDrainableSolution(used, out _, out var poured) && !HasComp<VgFoodComponent>(used) && !HasComp<VgGrownComponent>(used))
         {
             // vg13: every reagent in the container must be one some recipe uses.
-            if (poured.Contents.Any(r => !_acceptableReagents.Contains(r.Reagent.Prototype)))
+            if (poured.Contents.Any(r => !_recipe.AcceptableReagent(Methods, r.Reagent.Prototype)))
             {
                 args.Handled = true;
                 _vgPopup.Self(user, Loc.GetString("vg-microwave-unsuitable", ("item", used)), null);
@@ -248,8 +198,7 @@ public sealed class VgMicrowaveSystem : EntitySystem
     {
         if (HasComp<VgFoodComponent>(item) || HasComp<VgGrownComponent>(item) || HasComp<Content.Shared.Nutrition.Components.EdibleComponent>(item))
             return true;
-        var ancestors = Ancestors(item);
-        return _acceptableItems.Any(i => ancestors.Contains(i.Id));
+        return _recipe.AcceptableItem(Methods, item);
     }
 
     /// <summary>vg13: soap, or a container of nothing but space cleaner, 5 units or more.</summary>
@@ -327,75 +276,9 @@ public sealed class VgMicrowaveSystem : EntitySystem
 
     // ---------------------------------------------------------------- recipes (recipe.dm)
 
-    /// <summary>vg13 check_reagents(): 1 exactly, 0 not enough, -1 too much.</summary>
-    private static int CheckReagents(VgRecipePrototype recipe, Solution? available)
-    {
-        var result = 1;
-        foreach (var required in recipe.Reagents)
-        {
-            var found = false;
-            foreach (var id in required.Reagents)
-            {
-                var amount = available?.GetTotalPrototypeQuantity(id).Float() ?? 0;
-                if (MathF.Abs(amount - required.Amount) < 0.1f)
-                {
-                    found = true;
-                    if (amount > required.Amount)
-                        result = -1;
-                    break;
-                }
-            }
-
-            if (!found)
-                return 0;
-        }
-
-        if (recipe.Reagents.Count < (available?.Contents.Count ?? 0))
-            return -1;
-        return result;
-    }
-
-    /// <summary>vg13 check_items(): every item ticks off one the recipe wants.</summary>
-    private int CheckItems(VgRecipePrototype recipe, IReadOnlyList<EntityUid> contents)
-    {
-        if (recipe.Items.Count == 0)
-            return contents.Count > 0 ? -1 : 1;
-
-        var result = 1;
-        var checklist = recipe.Items.ToList();
-        foreach (var item in contents)
-        {
-            var index = checklist.FindIndex(type => IsA(item, type));
-            if (index >= 0)
-                checklist.RemoveAt(index);
-            else
-                result = -1;
-        }
-
-        return checklist.Count > 0 ? 0 : result;
-    }
-
-    /// <summary>vg13 select_recipe(): what the contents make exactly; with several, the one with most items, then reagents.</summary>
-    public VgRecipePrototype? SelectRecipe(Entity<VgMicrowaveComponent> ent)
-    {
-        var reagents = Reagents(ent, ent.Comp);
-        var contents = Contents(ent, ent.Comp).ContainedEntities;
-        VgRecipePrototype? best = null;
-        int items = 0, reagentCount = 0;
-        foreach (var recipe in _recipes)
-        {
-            if (CheckReagents(recipe, reagents) != 1 || CheckItems(recipe, contents) != 1)
-                continue;
-            if (best == null || recipe.Items.Count > items || recipe.Items.Count == items && recipe.Reagents.Count > reagentCount)
-            {
-                best = recipe;
-                items = recipe.Items.Count;
-                reagentCount = recipe.Reagents.Count;
-            }
-        }
-
-        return best;
-    }
+    /// <summary>vg13 select_recipe().</summary>
+    public VgRecipePrototype? SelectRecipe(Entity<VgMicrowaveComponent> ent) =>
+        _recipe.Select(Methods, Reagents(ent, ent.Comp), Contents(ent, ent.Comp).ContainedEntities);
 
     // ---------------------------------------------------------------- cooking (vg13 cook())
 
@@ -620,71 +503,14 @@ public sealed class VgMicrowaveSystem : EntitySystem
             _solutions.RemoveAllSolution(soln.Value);
     }
 
-    /// <summary>vg13 fail(): a burned mess of carbon, as much as there was stuff, and a tenth of that in toxin.</summary>
-    private EntityUid Fail(Entity<VgMicrowaveComponent> ent)
-    {
-        var amount = 0f;
-        foreach (var item in Contents(ent, ent.Comp).ContainedEntities.ToList())
-        {
-            amount++;
-            if (_solutions.TryGetSolution(item, VgGrownSystem.Solution, out _, out var solution) && solution.Contents.Count > 0)
-            {
-                var master = solution.GetPrimaryReagentId();
-                if (master != null)
-                    amount += solution.GetReagentQuantity(master.Value).Float();
-            }
-            QueueDel(item);
-        }
+    private Entity<SolutionComponent>? OwnSolution(Entity<VgMicrowaveComponent> ent) =>
+        _solutions.TryGetSolution(ent.Owner, ent.Comp.Solution, out var soln, out _) ? soln : null;
 
-        if (_solutions.TryGetSolution(ent.Owner, ent.Comp.Solution, out var own, out _))
-            _solutions.RemoveAllSolution(own.Value);
+    private EntityUid Fail(Entity<VgMicrowaveComponent> ent) =>
+        _recipe.Fail(Contents(ent, ent.Comp), OwnSolution(ent), Transform(ent).Coordinates);
 
-        var mess = Spawn(BadRecipe, Transform(ent).Coordinates);
-        _container.Insert(mess, Contents(ent, ent.Comp));
-        if (_solutions.TryGetSolution(mess, VgGrownSystem.Solution, out var messSoln, out var messSolution))
-        {
-            _solutions.RemoveAllSolution(messSoln.Value);
-            messSolution.MaxVolume = FixedPoint2.Max(messSolution.MaxVolume, FixedPoint2.New(amount * 1.1f));
-            _solutions.TryAddReagent(messSoln.Value, "Carbon", FixedPoint2.New(amount), out _);
-            _solutions.TryAddReagent(messSoln.Value, "Toxin", FixedPoint2.New(amount / 10), out _);
-            if (messSolution.Temperature < CookTempReady)
-                _solutions.SetTemperature(messSoln.Value, CookTempReady);
-        }
-
-        return mess;
-    }
-
-    /// <summary>vg13 make_food(): the result, with every ingredient's reagents (minus the forbidden ones).</summary>
-    private EntityUid MakeFood(Entity<VgMicrowaveComponent> ent, VgRecipePrototype recipe)
-    {
-        var contents = Contents(ent, ent.Comp);
-        var ingredients = contents.ContainedEntities.ToList();
-        var resultId = recipe.Result;
-        // vg13 /datum/recipe/sliders/carp/make_food(): carp that still has its poison sacs makes toxic sliders.
-        if (resultId == CarpSliders && ingredients.Any(HasComp<VgPoisonSacsComponent>))
-            resultId = ToxicCarpSliders;
-        var result = Spawn(resultId, Transform(ent).Coordinates);
-        _container.Insert(result, contents);
-
-        _solutions.TryGetSolution(result, VgGrownSystem.Solution, out var resultSoln, out var resultSolution);
-        foreach (var item in ingredients)
-        {
-            if (resultSoln != null && _solutions.TryGetSolution(item, VgGrownSystem.Solution, out var soln, out var solution))
-            {
-                foreach (var forbidden in recipe.ReagentsForbidden)
-                    _solutions.RemoveReagent(soln.Value, forbidden, solution.GetTotalPrototypeQuantity(forbidden));
-                var split = _solutions.SplitSolution(soln.Value, solution.Volume);
-                resultSolution!.MaxVolume = FixedPoint2.Max(resultSolution.MaxVolume, resultSolution.Volume + split.Volume);
-                _solutions.TryAddSolution(resultSoln.Value, split);
-            }
-            QueueDel(item);
-        }
-
-        // vg13 clear_reagents(): what the recipe needed in the microwave is used up.
-        if (_solutions.TryGetSolution(ent.Owner, ent.Comp.Solution, out var own, out _))
-            _solutions.RemoveAllSolution(own.Value);
-        return result;
-    }
+    private EntityUid MakeFood(Entity<VgMicrowaveComponent> ent, VgRecipePrototype recipe) =>
+        _recipe.MakeFood(recipe, Contents(ent, ent.Comp), OwnSolution(ent), Transform(ent).Coordinates);
 
     /// <summary>
     ///     vg13 adjust_cooked_food_reagents_temperature(): the cooking's energy (time x 500 W x 90%) heats the food up to
@@ -833,65 +659,8 @@ public sealed class VgMicrowaveSystem : EntitySystem
             args.PushMarkup(line);
     }
 
-    /// <summary>vg13 build_list_of_contents(): "Name: N things" a kind, then "Reagent: N units".</summary>
-    private List<string> ContentsList(Entity<VgMicrowaveComponent> ent)
-    {
-        var counts = new Dictionary<string, (int Count, string? One, string? Many)>();
-        var order = new List<string>();
-        foreach (var item in Contents(ent, ent.Comp).ContainedEntities)
-        {
-            var name = Name(item);
-            string? one = null, many = null;
-            foreach (var (type, key) in Measures)
-            {
-                if (IsA(item, type))
-                {
-                    one = Loc.GetString($"vg-microwave-measure-{key}");
-                    many = Loc.GetString($"vg-microwave-measure-{key}-plural");
-                }
-            }
-
-            if (!counts.TryGetValue(name, out var entry))
-                order.Add(name);
-            counts[name] = (entry.Count + 1, one ?? entry.One, many ?? entry.Many);
-        }
-
-        var lines = new List<string>();
-        foreach (var name in order)
-        {
-            var (n, one, many) = counts[name];
-            var what = one == null ? (n == 1 ? name.ToLowerInvariant() : name.ToLowerInvariant() + "s") : n == 1 ? one : many!;
-            lines.Add($"[bold]{FormattedEscape(char.ToUpperInvariant(name[0]) + name[1..])}:[/bold] {n} {FormattedEscape(what)}");
-        }
-
-        if (Reagents(ent, ent.Comp) is { } solution)
-        {
-            foreach (var reagent in solution.Contents)
-            {
-                var id = reagent.Reagent.Prototype;
-                var display = id == "CapsaicinOil" ? Loc.GetString("vg-microwave-hotsauce")
-                    : id == "FrostOil" ? Loc.GetString("vg-microwave-coldsauce")
-                    : _proto.TryIndex<Content.Shared.Chemistry.Reagent.ReagentPrototype>(id, out var proto) ? proto.LocalizedName : id;
-                lines.Add($"[bold]{FormattedEscape(display)}:[/bold] {Loc.GetString("vg-microwave-units", ("units", reagent.Quantity))}");
-            }
-        }
-
-        return lines;
-    }
-
-    private static string FormattedEscape(string s) => Robust.Shared.Utility.FormattedMessage.EscapeText(s);
-
-    private static readonly (EntProtoId Type, string Key)[] Measures =
-    {
-        ("VgFoodMeat", "meat"),
-        ("VgFoodMeatCarpmeat", "fish"),
-        ("VgFoodEgg", "egg"),
-        ("VgFoodTofu", "tofu"),
-        ("VgFoodDonkpocket", "turnover"),
-        ("VgProduceSoybeans", "soybean"),
-        ("VgProduceGrapes", "grapes"),
-        ("VgProduceGreengrapes", "greengrapes"),
-    };
+    private List<string> ContentsList(Entity<VgMicrowaveComponent> ent) =>
+        _recipe.ContentsList(Contents(ent, ent.Comp).ContainedEntities, Reagents(ent, ent.Comp));
 
     private void UpdateUi(Entity<VgMicrowaveComponent> ent)
     {

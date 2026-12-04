@@ -90,6 +90,10 @@ public sealed partial class VgCookingMachineComponent : Component
     [ViewVariables]
     public bool Active;
 
+    /// <summary>vg13 on_cook_start(): a frying pan cooking on top (<see cref="VgCooktopComponent"/>) keeps it busy and lit.</summary>
+    [ViewVariables]
+    public bool CooktopActive;
+
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan CookEnd;
 

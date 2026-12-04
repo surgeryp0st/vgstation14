@@ -191,6 +191,9 @@
         enum.VgCookingMachineVisuals.State:
           grill_off: { state: grill_off }
           grill_on: { state: grill_on }
+  - type: VgCooktop # vg13 is_cooktop: a frying pan cooks on it (500 W, 90%, a 0.5 s tick)
+    energy: 225
+    needsPower: true
   - type: VgCookingMachine
     mode: Grill
     offState: grill_off
