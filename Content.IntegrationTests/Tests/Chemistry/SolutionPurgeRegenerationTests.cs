@@ -43,7 +43,8 @@ public sealed class SolutionPurgeRegenerationTests : GameTest
         });
 
         Assert.That(solution.Comp, Is.Not.Null);
-        await PoolManager.WaitUntil(Server, () => !solution.Comp.Solution.ContainsPrototype(NotWater));
-        await PoolManager.WaitUntil(Server, () => solution.Comp.Solution.Volume == solution.Comp.Solution.MaxVolume);
+        // VG: WaitUntil's default 600 ticks is 20 s at 30 Hz; the server runs at 60.
+        await PoolManager.WaitUntil(Server, () => !solution.Comp.Solution.ContainsPrototype(NotWater), maxTicks: Pair.SecondsToTicks(20));
+        await PoolManager.WaitUntil(Server, () => solution.Comp.Solution.Volume == solution.Comp.Solution.MaxVolume, maxTicks: Pair.SecondsToTicks(20));
     }
 }

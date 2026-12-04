@@ -78,6 +78,7 @@ public sealed partial class SharedGasTileOverlayTest
             "Client grid is missing GasTileOverlayComponent");
 
         // Check if the server actually sent the gas chunks
+        await RunSeconds(0.5f); // VG: past a 3 Hz overlay update; the few ticks of syncing only reached one at 30 Hz
         await RunUntilSynced();
         Assert.That(cOverlay, Is.Not.Null, "Gas overlay is null on the client.");
         Assert.That(cOverlay.Chunks, Is.Not.Empty, "Gas overlay chunks are empty on the client.");
