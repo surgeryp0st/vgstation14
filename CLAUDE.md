@@ -21,7 +21,7 @@ export PATH=$HOME/.dotnet:$PATH DOTNET_ROOT=$HOME/.dotnet MSBUILDDISABLENODEREUS
 ## Commands
 
 - Build (one project per `dotnet build`; it rejects several): `dotnet build Content.Server`, `dotnet build Content.Client`
-- Run: `./runserver.sh` and `./runclient.sh` (connects to localhost:1212)
+- Run: `./runserver.sh` and `./runclient.sh` (connects to localhost:1212). For playtesting use `Tools/_VG/playtest.ps1` (`-NoBuild`, `-Server`): it builds the Tools configuration, which loads the development preset (no lobby, Box, Captain), and starts both. Release builds skip that preset and come up in the lobby.
 - YAML/prototype linter (~2 min): `dotnet run --project Content.YAMLLinter`
 - Unit tests: `dotnet test Content.Tests`
 - Integration tests (slow; each test spins up a server+client pair): `dotnet build Content.IntegrationTests && dotnet test Content.IntegrationTests --no-build --filter "FullyQualifiedName~_VG" -- NUnit.NumberOfTestWorkers=1`. Keep one worker: this machine has 7 GB of RAM, and parallel pairs get the test host OOM-killed ("Test host process crashed"). Even with one worker, runs of more than ~150 tests can run out of memory, so split broad regression runs into batches. `InteractionTest` subclasses drive real client input, which exercises prediction; test maps are vacuum unless you call `AddAtmosphere()`, so barotrauma adds damage.

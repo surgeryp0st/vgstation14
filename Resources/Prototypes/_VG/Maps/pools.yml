@@ -1,0 +1,5 @@
+# The maps the game picks from (game.map_pool): vg13's Box for now. SS14's DefaultMapPool stays for upstream's maps.
+- type: gameMapPool
+  id: VgMapPool
+  maps:
+  - VgBox

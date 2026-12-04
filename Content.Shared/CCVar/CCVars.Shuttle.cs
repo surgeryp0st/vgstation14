@@ -31,7 +31,7 @@ public sealed partial class CCVars
     ///     Whether the arrivals shuttle is enabled.
     /// </summary>
     public static readonly CVarDef<bool> ArrivalsShuttles =
-        CVarDef.Create("shuttle.arrivals", true);
+        CVarDef.Create("shuttle.arrivals", false); // VG: vg13 latejoiners arrive at the station's own arrivals shuttle (JoinLate spawn points), no arrivals terminal or FTL
 
     /// <summary>
     ///     The map to use for the arrivals station.

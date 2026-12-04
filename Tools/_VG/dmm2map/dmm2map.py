@@ -361,6 +361,9 @@ def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False,
     for (gx, gy), t in tiles.items():
         chunks[(gx // CHUNK, gy // CHUNK)][(gx % CHUNK, gy % CHUNK)] = t
     for (cx, cy), tl in sorted(chunks.items()):
+        # A chunk of nothing but space is left out (the engine warns about empty chunks while loading).
+        if not any(tl.values()):
+            continue
         raw = bytearray()
         # The engine reads a chunk row by row: y is the outer loop.
         for ly in range(CHUNK):
