@@ -1,3 +1,4 @@
+using Content.Shared.Doors.Components;
 using System.Linq;
 using System.Numerics;
 using Content.Shared._VG.CCVar;
@@ -62,6 +63,12 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
     private GameTick _unpredicted;
 
     /// <summary>
+    ///     The tick of a step left to the server (a bump) while guessed steps were still out: from the server's state
+    ///     for it on, the server has the mob, and the guesses only finish being drawn.
+    /// </summary>
+    private GameTick? _handoff;
+
+    /// <summary>
     ///     Server slides that started before this (server time) were drawn already by prediction, and aren't replayed.
     /// </summary>
     public TimeSpan PredictedUntil { get; private set; } = TimeSpan.MinValue;
@@ -124,7 +131,7 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
 
         // Things the server moves along with the step (what you pull), diagonal steps (ghosts) and steps between
         // grids aren't guessed.
-        if (!Guessable(ent, xform, args.Dir, out var grid) || _correcting || _unpredicted > _timing.LastRealTick ||
+        if (!Guessable(ent, xform, args.Dir, out var grid) || _correcting || _handoff != null || _unpredicted > _timing.LastRealTick ||
             _steps.Count > 0 && _grid != grid.Owner)
         {
             Unpredicted(tick);
@@ -135,7 +142,20 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
         var from = _steps.Count > 0 ? _steps[^1].To : _map.TileCenterToVector(grid, _map.LocalToTile(grid, grid.Comp, xform.Coordinates));
         var fromTile = _map.LocalToTile(grid, grid.Comp, new EntityCoordinates(grid, from));
         var toTile = fromTile + args.Dir.ToIntVec();
-        var to = _tile.Blocker(ent, grid, fromTile, toTile) == null ? _map.TileCenterToVector(grid, toTile) : from;
+        var blocker = _tile.Blocker(ent, grid, fromTile, toTile);
+
+        // Bumping what can move (a mob, a crate) or a door is the server's to settle: a push, a swap or a door that
+        // opens. Guessing "blocked" there makes the mob stop and then lurch after the server's step, so it isn't
+        // guessed, and the step is drawn when the server makes it.
+        if (blocker is { } obstacle && (!Transform(obstacle).Anchored || HasComp<VgTileMoverComponent>(obstacle) || HasComp<DoorComponent>(obstacle)))
+        {
+            if (_steps.Count > 0)
+                _handoff = tick;
+            Unpredicted(tick);
+            return;
+        }
+
+        var to = blocker == null ? _map.TileCenterToVector(grid, toTile) : from;
 
         // Back to back with the step before, so a walk is one slide; otherwise from now.
         var realNow = _timing.RealTime;
@@ -251,12 +271,16 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
     private void Reconcile(EntityUid uid, TransformComponent xform, TimeSpan realNow)
     {
         if (_steps.Count == 0)
+        {
+            _handoff = null;
             return;
+        }
 
         if (xform.ParentUid != _grid || !TryComp<MapGridComponent>(_grid, out var gridComp))
         {
             // Moved off the grid some other way: just show where it is.
             _steps.Clear();
+            _handoff = null;
             ReleaseFacing();
             return;
         }
@@ -264,6 +288,21 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
         var grid = new Entity<MapGridComponent>(_grid.Value, gridComp);
         var server = _map.TileCenterToVector(grid, _map.LocalToTile(grid, grid.Comp, xform.Coordinates));
         var lastServer = _timing.LastRealTick;
+
+        // Handed off to the server: once it has the step, let the guesses finish drawing, then draw the server's.
+        if (_handoff is { } handoff && lastServer >= handoff)
+        {
+            var last = _steps[^1];
+            if (realNow >= last.StartReal + last.Duration)
+            {
+                PredictedUntil = last.Time + _timing.TickPeriod / 2;
+                _steps.Clear();
+                _handoff = null;
+                ReleaseFacing();
+            }
+
+            return;
+        }
 
         if (Close(server, Expected(lastServer)))
         {
@@ -306,6 +345,7 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
         PredictedUntil = _timing.CurTime - _timing.TickPeriod * (_timing.CurTick.Value - lastServer.Value) + _timing.TickPeriod / 2;
         Unpredicted(_timing.CurTick);
         _steps.Clear();
+        _handoff = null;
         ReleaseFacing();
     }
 
@@ -363,6 +403,7 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
         _steps.Clear();
         _drawn.Clear();
         _correcting = false;
+        _handoff = null;
         ReleaseFacing();
         _owner = null;
         _grid = null;

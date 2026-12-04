@@ -30,6 +30,19 @@ public sealed partial class VgTileMoverComponent : Component
     public Content.Shared.Movement.Systems.MoveButtons HeldKeys;
 
     /// <summary>
+    ///     Input buffering: movement keys pressed while the mob couldn't step yet, taken as the next step when it can,
+    ///     even if they were let go of by then (a tap during the move delay isn't lost). Not networked.
+    /// </summary>
+    [ViewVariables]
+    public Content.Shared.Movement.Systems.MoveButtons BufferedKeys;
+
+    /// <summary>
+    ///     When <see cref="BufferedKeys"/> were pressed. Not networked.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan BufferedAt;
+
+    /// <summary>
     ///     Of up and down (+1/-1), and right and left, the one pressed last: it wins while both are held.
     /// </summary>
     [ViewVariables]

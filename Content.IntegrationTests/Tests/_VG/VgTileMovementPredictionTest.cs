@@ -251,4 +251,68 @@ public sealed class VgTileMovementPredictionTest : MovementTest
         });
         TestContext.Out.WriteLine($"corrections: {prediction.Corrections}");
     }
+
+    /// <summary>
+    ///     Input buffering: a key tapped during the move delay, and let go of before it ends, is still the next step.
+    /// </summary>
+    [Test]
+    public async Task TapDuringMoveDelayIsBuffered()
+    {
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.SpaceWind, false));
+        float X() => SEntMan.GetComponent<TransformComponent>(SPlayer).LocalPosition.X;
+        var start = X();
+
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Down);
+        await RunTicks(1);
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Up);
+        await RunTicks(2);
+        Assert.That(X(), Is.EqualTo(start + 1).Within(0.01f), "one step");
+        Assert.That(Server.Timing.CurTime, Is.LessThan(SEntMan.GetComponent<VgTileMoverComponent>(SPlayer).NextMove), "still in the move delay");
+
+        // Tapped and let go of within the delay.
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Down);
+        await RunTicks(1);
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Up);
+        await RunTicks(Pair.SecondsToTicks(1));
+        Assert.That(X(), Is.EqualTo(start + 2).Within(0.01f), "the tap was the next step");
+
+        // A key held across a step and let go of isn't kept: the mob stops.
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Down);
+        await RunTicks(3);
+        var held = X();
+        Assert.That(held, Is.EqualTo(start + 3).Within(0.01f));
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Up);
+        await RunTicks(Pair.SecondsToTicks(1));
+        Assert.That(X(), Is.EqualTo(held).Within(0.01f), "no step after letting go");
+    }
+
+    /// <summary>
+    ///     Walking into a mob is the server's to settle (a push or a swap): it isn't guessed, so it's never a wrong
+    ///     guess the mob is drawn back from.
+    /// </summary>
+    [TestCase("MobMouse")]
+    [TestCase("MobHuman")]
+    [TestCase("CrateGenericSteel")]
+    public async Task BumpingAMobIsNotGuessed(string proto)
+    {
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.SpaceWind, false));
+        var prediction = CEntMan.System<Content.Client._VG.Movement.VgStepPredictionSystem>();
+        var glide = CEntMan.System<Content.Client._VG.Movement.VgGlideSystem>();
+        await Client.WaitPost(() => Client.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.StepPrediction, true));
+
+        await SpawnEntity(proto, SEntMan.GetCoordinates(PlayerCoords).Offset(new System.Numerics.Vector2(2, 0)));
+        await RunTicks(5);
+
+        var trace = new List<string>();
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Down);
+        for (var i = 0; i < Pair.SecondsToTicks(3); i++)
+        {
+            await RunTicks(1);
+            await Client.WaitPost(() => glide.FrameUpdate(0));
+            trace.Add($"{i}: server {SEntMan.GetComponent<TransformComponent>(SPlayer).LocalPosition.X:0.00} guess {prediction.PredictedTo?.X:0.00} corrections {prediction.Corrections}");
+        }
+        await SetMovementKey(DirectionFlag.East, BoundKeyState.Up);
+
+        Assert.That(prediction.Corrections, Is.Zero, "no wrong guess: " + string.Join("; ", trace));
+    }
 }

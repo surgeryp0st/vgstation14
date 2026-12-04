@@ -228,6 +228,25 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         // client stamps its input ahead, so a key let go of just before getting out of a chair arrives just after).
         var mover = CompOrNull<InputMoverComponent>(uid);
         var held = mover?.HeldMoveButtons & MoveButtons.AnyDirection ?? MoveButtons.None;
+        var reallyHeld = held;
+
+        // Input buffering: a key pressed while the mob can't step yet is kept for the step it can make next, so a
+        // tap during the move delay isn't lost. Only new presses: a key held all along and let go of stops the mob.
+        var waiting = _timing.CurTime < tile.NextMove || predicting && _timing.CurTime < tile.PredictedNextMove;
+        var pressed = held & ~tile.HeldKeys;
+        if (waiting && pressed != MoveButtons.None)
+        {
+            tile.BufferedKeys = pressed;
+            tile.BufferedAt = _timing.CurTime;
+        }
+        if (held == MoveButtons.None && tile.BufferedKeys != MoveButtons.None)
+        {
+            if (_timing.CurTime - tile.BufferedAt <= InputBuffer)
+                held = tile.BufferedKeys;
+            else
+                tile.BufferedKeys = MoveButtons.None;
+        }
+
         Vector2 input;
         if (held != MoveButtons.None)
         {
@@ -241,7 +260,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         else
             input = Vector2.Zero;
 
-        if (held == MoveButtons.None)
+        if (reallyHeld == MoveButtons.None)
             tile.HeldKeys = MoveButtons.None;
 
         if (input.LengthSquared() < 0.0001f)
@@ -259,8 +278,9 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             : SpaceFrame(uid).Rotation;
         var dir = (-frameRotation).RotateVec(world).GetDir();
 
-        if (_timing.CurTime < tile.NextMove || predicting && _timing.CurTime < tile.PredictedNextMove)
+        if (waiting)
             return true;
+        tile.BufferedKeys = MoveButtons.None;
 
         // Vehicles, office chairs and space are the server's alone.
         if (predicting && (HasComp<VgVehicleComponent>(uid) || HasComp<VgOfficeChairComponent>(uid) || weightless))
@@ -920,6 +940,11 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     /// <summary>
     ///     vg13 client/Move()'s stumble: the second step waits 3 deciseconds.
     /// </summary>
+    /// <summary>
+    ///     How long a key pressed during the move delay is kept for the next step.
+    /// </summary>
+    private static readonly TimeSpan InputBuffer = TimeSpan.FromSeconds(0.4);
+
     private static readonly TimeSpan StumbleDelay = TimeSpan.FromSeconds(0.3);
 
     /// <summary>
