@@ -125,15 +125,25 @@ public readonly record struct VgEmoteEvent(string? Emote, string? Line = null);
 /// </summary>
 public sealed partial class VgMessage : VgReagentEffect
 {
-    [DataField(required: true)]
-    public LocId Message;
+    [DataField]
+    public LocId? Message;
+
+    /// <summary>
+    ///     vg13 <c>to_chat(M, pick(...))</c>: one of these, at random, in place of <see cref="Message"/>.
+    /// </summary>
+    [DataField]
+    public List<LocId> Messages = new();
 
     [DataField]
     public bool Warning;
 
     public override void Apply(VgReagentArgs args)
     {
-        args.System<VgPopupSystem>().Self(args.Target, Loc.GetString(Message), null,
+        var message = Messages.Count > 0 ? IoCManager.Resolve<IRobustRandom>().Pick(Messages) : Message;
+        if (message == null)
+            return;
+
+        args.System<VgPopupSystem>().Self(args.Target, Loc.GetString(message.Value), null,
             Warning ? PopupType.MediumCaution : PopupType.Medium);
     }
 }
@@ -212,6 +222,29 @@ public sealed partial class VgBurnCalories : VgReagentEffect
 /// <summary>
 ///     Several effects behind one <c>if(prob(x))</c> or tick range: they all happen together or not at all.
 /// </summary>
+/// <summary>
+///     vg13 <c>if(prob(a)) ... else if(prob(b)) ... else ...</c>: the first of <see cref="Effects"/> whose own
+///     <c>chance</c> rolls true is applied, and none after it.
+/// </summary>
+public sealed partial class VgFirstOf : VgReagentEffect
+{
+    [DataField]
+    public List<VgReagentEffect> Effects = new();
+
+    public override void Apply(VgReagentArgs args)
+    {
+        var random = IoCManager.Resolve<IRobustRandom>();
+        foreach (var effect in Effects)
+        {
+            if (effect.Chance < 100 && !random.Prob(effect.Chance / 100))
+                continue;
+
+            effect.Apply(args);
+            return;
+        }
+    }
+}
+
 public sealed partial class VgGroup : VgReagentEffect
 {
     [DataField]

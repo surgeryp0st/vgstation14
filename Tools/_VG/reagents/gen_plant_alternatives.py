@@ -2,7 +2,7 @@
 import glob,re,itertools
 alts={'SulfuricAcid':'formic_acid','PolytrinicAcid':'phenol','Toxin':'solanine','dexalin':'thymol','bicaridine':'opium','Cryptobiolin':'physostigmine','stoxin':'valerenic_acid'}
 group={'SulfuricAcid':'SACIDS','PolytrinicAcid':'PACIDS','Toxin':'TOXINS','dexalin':'DEXALINS','bicaridine':'BICARIDINES','Cryptobiolin':'CRYPTOBIOLINS','stoxin':'STOXINS'}
-ids=['Fluorosurfactant','AcidSpit','CookingSoysauce','VgAcidTea','VgCharcoal','VgGlycerol','VgTrinitrine','VgPolytrinicAcid','VgNitroglycerin','IronMetalFoam','AluminiumMetalFoam','PlantBGone','VgSuxameth','VgDexalinP','VgCryoxadone','VgSynthocarisol','VgSpaceacillin','VgZombiePowder']
+ids=['Fluorosurfactant','AcidSpit','CookingSoysauce','VgAcidTea','VgCharcoal','VgGlycerol','VgTrinitrine','VgPolytrinicAcid','VgNitroglycerin','IronMetalFoam','AluminiumMetalFoam','PlantBGone','VgSuxameth','VgDexalinP','VgCryoxadone','VgSynthocarisol','VgSpaceacillin','VgZombiePowder','VgZamMild','VgZamSpicyToxin']
 blocks={}
 for f in glob.glob('Resources/Prototypes/**/*.yml',recursive=True):
     t=open(f,encoding='utf-8').read()

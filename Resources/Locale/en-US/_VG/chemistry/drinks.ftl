@@ -56,3 +56,7 @@ reagent-name-vg-gatormix = Gator Mix
 reagent-desc-vg-gatormix = A vile sludge of mixed carbohydrates. Makes people more alert. May cause kidney damage in large doses.
 
 vg-emote-shiver = shivers.
+reagent-name-vg-tonio = Tonio
+reagent-desc-vg-tonio = This coffee seems uncannily good.
+reagent-name-vg-passione = Passione
+reagent-desc-vg-passione = Rejuvenating!

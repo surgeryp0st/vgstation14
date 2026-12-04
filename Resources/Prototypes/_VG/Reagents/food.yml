@@ -71,7 +71,7 @@
   id: Egg
   nutrimentFactor: 3
 
-# vg13 sprinkles: sugar and water with an enzyme. Cinnamon whisky's recipe (whiskey and cinnamon) waits for cinnamon.
+# vg13 sprinkles: sugar and water with an enzyme.
 - type: reaction
   id: VgSprinkles
   # Ahead of SS14's Mead (sugar + enzyme), which would eat the catalyst.
