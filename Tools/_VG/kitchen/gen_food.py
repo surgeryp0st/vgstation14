@@ -248,7 +248,16 @@ def main():
         tout += ['  components:', '  - type: Sprite', f'    sprite: _VG/{rsi}', f'    state: {yaml_str(state)}']
         if path in TRASH_STARTERS:
             tout += ['  - type: VgCustomizableStarter', f'    result: {food_id(TRASH_STARTERS[path])}']
+        if path == TRASH + '/plate':
+            # vg13 plates stack, get cleaned with soap and smash when thrown (VgPlateSystem).
+            tout += ['  - type: VgPlate', '  - type: ContainerContainer', '    containers:', '      vg_plates: !type:Container']
         tout.append('')
+        if path == TRASH + '/plate':
+            tout += ['- type: entity', f'  parent: {trash_id(path)}', f'  id: {trash_id(path)}Clean',
+                     '  description: Clean enough to eat on, probably.', '  components:', '  - type: Sprite',
+                     f'    sprite: _VG/{rsi}', '    state: cleanplate', '  - type: VgPlate', '    clean: true', '',
+                     '- type: entity', f'  parent: {trash_id(path)}Clean', f'  id: {trash_id(path)}CleanStack',
+                     '  name: plates', '  components:', '  - type: VgPlate', '    clean: true', '    newStack: 9', '']
     open(os.path.join(OUT_DIR, 'trash.yml'), 'w', encoding='utf-8').write('\n'.join(tout))
 
     # Sprites.
