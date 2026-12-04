@@ -1,0 +1,272 @@
+# vg13's plant-specific reagents (vgstation13 code/modules/reagents/reagents/reagents_plant.dm). Each is a subtype of
+# another vg13 reagent with only its name, description and colour changed, so both the reagent and its vgReagent
+# entry inherit from the parent's.
+
+# vg13 Kathalai: a dermaline subtype.
+- type: reagent
+  parent: dermaline
+  id: kathalai
+  name: reagent-name-vg-kathalai
+  group: Medicine
+  desc: reagent-desc-vg-kathalai
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#32BD08"
+
+- type: vgReagent
+  parent: dermaline
+  id: kathalai
+
+# vg13 Mescaline: a space drugs subtype.
+- type: reagent
+  parent: SpaceDrugs
+  id: mescaline
+  name: reagent-name-vg-mescaline
+  group: Narcotics
+  desc: reagent-desc-vg-mescaline
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#B8CD93"
+
+- type: vgReagent
+  parent: SpaceDrugs
+  id: mescaline
+
+# vg13 Cytisine: a synaptizine subtype.
+- type: reagent
+  parent: synaptizine
+  id: cytisine
+  name: reagent-name-vg-cytisine
+  group: Medicine
+  desc: reagent-desc-vg-cytisine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#A49B50"
+
+- type: vgReagent
+  parent: synaptizine
+  id: cytisine
+
+# vg13 Zeaxanthin: a imidazoline subtype.
+- type: reagent
+  parent: imidazoline
+  id: zeaxanthin
+  name: reagent-name-vg-zeaxanthin
+  group: Medicine
+  desc: reagent-desc-vg-zeaxanthin
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#CC4303"
+
+- type: vgReagent
+  parent: imidazoline
+  id: zeaxanthin
+
+# vg13 Valerenic Acid: a sleep toxin subtype.
+- type: reagent
+  parent: stoxin
+  id: valerenic_acid
+  name: reagent-name-vg-valerenic-acid
+  group: Toxins
+  desc: reagent-desc-vg-valerenic-acid
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#EAB160"
+
+- type: vgReagent
+  parent: stoxin
+  id: valerenic_acid
+
+# vg13 Formic Acid: a sulphuric acid subtype.
+- type: reagent
+  parent: SulfuricAcid
+  id: formic_acid
+  name: reagent-name-vg-formic-acid
+  group: Toxins
+  desc: reagent-desc-vg-formic-acid
+  physicalDesc: reagent-physical-desc-acidic
+  flavor: bitter
+  color: "#9B3D00"
+
+- type: vgReagent
+  parent: SulfuricAcid
+  id: formic_acid
+
+# vg13 Phenol: a polytrinic acid subtype.
+- type: reagent
+  parent: PolytrinicAcid
+  id: phenol
+  name: reagent-name-vg-phenol
+  group: Toxins
+  desc: reagent-desc-vg-phenol
+  physicalDesc: reagent-physical-desc-acidic
+  flavor: bitter
+  color: "#C71839"
+
+- type: vgReagent
+  parent: PolytrinicAcid
+  id: phenol
+
+# vg13 Curare: a Neurotoxin drink subtype (SS14 has no Neurotoxin reagent, only its vgReagent entry).
+- type: reagent
+  id: curare
+  name: reagent-name-vg-curare
+  group: Toxins
+  desc: reagent-desc-vg-curare
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#94DC76"
+
+- type: vgReagent
+  parent: Neurotoxin
+  id: curare
+
+# vg13 Solanine: a toxin subtype.
+- type: reagent
+  parent: Toxin
+  id: solanine
+  name: reagent-name-vg-solanine
+  group: Toxins
+  desc: reagent-desc-vg-solanine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#6C8347"
+
+- type: vgReagent
+  parent: Toxin
+  id: solanine
+
+# vg13 Physostigmine: a cryptobiolin subtype.
+- type: reagent
+  parent: Cryptobiolin
+  id: physostigmine
+  name: reagent-name-vg-physostigmine
+  group: Toxins
+  desc: reagent-desc-vg-physostigmine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#0098D7"
+
+- type: vgReagent
+  parent: Cryptobiolin
+  id: physostigmine
+
+# vg13 Hyoscyamine: a impedrezene subtype.
+- type: reagent
+  parent: Impedrezene
+  id: hyoscyamine
+  name: reagent-name-vg-hyoscyamine
+  group: Narcotics
+  desc: reagent-desc-vg-hyoscyamine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#BBD0C9"
+
+- type: vgReagent
+  parent: Impedrezene
+  id: hyoscyamine
+
+# vg13 Coriamyrtin: a lexorin subtype.
+- type: reagent
+  parent: lexorin
+  id: coriamyrtin
+  name: reagent-name-vg-coriamyrtin
+  group: Toxins
+  desc: reagent-desc-vg-coriamyrtin
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#FB6892"
+
+- type: vgReagent
+  parent: lexorin
+  id: coriamyrtin
+
+# vg13 Thymol: a dexalin subtype.
+- type: reagent
+  parent: dexalin
+  id: thymol
+  name: reagent-name-vg-thymol
+  group: Medicine
+  desc: reagent-desc-vg-thymol
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#790D27"
+
+- type: vgReagent
+  parent: dexalin
+  id: thymol
+
+# vg13 Phytocarisol: a synthocarisol subtype.
+- type: reagent
+  parent: synthocarisol
+  id: phytocarisol
+  name: reagent-name-vg-phytocarisol
+  group: Medicine
+  desc: reagent-desc-vg-phytocarisol
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#34D3B6"
+
+- type: vgReagent
+  parent: synthocarisol
+  id: phytocarisol
+
+# vg13 Defalexorin: a heartbreaker toxin subtype.
+- type: reagent
+  parent: HeartbreakerToxin
+  id: defalexorin
+  name: reagent-name-vg-defalexorin
+  group: Narcotics
+  desc: reagent-desc-vg-defalexorin
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#000000"
+
+- type: vgReagent
+  parent: HeartbreakerToxin
+  id: defalexorin
+
+# vg13 Phytosine: a alkycosine subtype.
+- type: reagent
+  parent: alkycosine
+  id: phytosine
+  name: reagent-name-vg-phytosine
+  group: Medicine
+  desc: reagent-desc-vg-phytosine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#9000ff"
+
+- type: vgReagent
+  parent: alkycosine
+  id: phytosine
+
+# vg13 Dandelion Petals Dye: a nutriment subtype.
+- type: reagent
+  parent: Nutriment
+  id: dandelion_dye
+  name: reagent-name-vg-dandelion-dye
+  group: Foods
+  desc: reagent-desc-vg-dandelion-dye
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: sweet
+  color: "#FECC23"
+
+- type: vgReagent
+  parent: Nutriment
+  id: dandelion_dye
+# vg13 hemoscyanine (reagents_toxin.dm), made from solanine, hyoscyamine and phenol: drains 2 units of blood a tick.
+- type: reagent
+  id: hemoscyanine
+  name: reagent-name-vg-hemoscyanine
+  group: Toxins
+  desc: reagent-desc-vg-hemoscyanine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#600000"
+
+- type: vgReagent
+  id: hemoscyanine
+  effects:
+  - !type:VgDrainBlood
+    amount: 2

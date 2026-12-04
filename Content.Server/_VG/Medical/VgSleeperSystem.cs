@@ -88,7 +88,7 @@ public sealed class VgSleeperSystem : SharedVgSleeperSystem
     /// <summary>
     ///     vg13 wakeup(): <c>remove_reagents(list(STOXIN, STOXIN2, VALERENIC_ACID, CHLORALHYDRATE), 1000)</c>.
     /// </summary>
-    private static readonly string[] SleepChemicals = { "stoxin", "stoxin2", "ChloralHydrate" };
+    private static readonly string[] SleepChemicals = { "stoxin", "stoxin2", "valerenic_acid", "ChloralHydrate" };
 
     private const int SedativeExcuses = 8;
 

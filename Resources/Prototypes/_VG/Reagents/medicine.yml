@@ -17,10 +17,10 @@
   overdoseAmount: 60
   effects:
   - !type:VgRemoveReagents
-    reagents: [Toxin, PlantBGone, stoxin, cyanide, Amatoxin, potassium_hydroxide]  # not ported yet: insecticide, solanine
+    reagents: [Toxin, PlantBGone, insecticide, solanine, stoxin, valerenic_acid, cyanide, Amatoxin, potassium_hydroxide]
     amount: 2
   - !type:VgRemoveReagents
-    reagents: [Plasma, SulfuricAcid, suxameth, CarpoToxin]
+    reagents: [Plasma, SulfuricAcid, formic_acid, suxameth, CarpoToxin]
     amount: 1
   - !type:VgRemoveReagents
     reagents: [ChloralHydrate]
@@ -811,10 +811,10 @@
     ticks: -1  # 2 * REM
     add: true
   - !type:VgRemoveReagents
-    reagents: [Toxin, PlantBGone, insecticide, stoxin, potassium_hydroxide, Amatoxin, MindbreakerToxin]  # not ported yet: solanine
+    reagents: [Toxin, PlantBGone, insecticide, solanine, stoxin, valerenic_acid, potassium_hydroxide, Amatoxin, MindbreakerToxin]
     amount: 2
   - !type:VgRemoveReagents
-    reagents: [Plasma, SulfuricAcid, cyanide, CarpoToxin]
+    reagents: [Plasma, SulfuricAcid, formic_acid, cyanide, CarpoToxin]
     amount: 1
   - !type:VgRemoveReagents
     reagents: [ChloralHydrate]

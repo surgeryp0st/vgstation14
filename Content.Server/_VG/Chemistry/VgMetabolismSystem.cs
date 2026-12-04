@@ -73,13 +73,13 @@ public sealed partial class VgMetabolismSystem : EntitySystem
 
     /// <summary>
     ///     The toxins a bruised liver can't cope with (vg13 handle_toxins(): plasma, cyanide, amatoxin, chloral hydrate,
-    ///     carpotoxin, mindbreaker, zombie powder, SACIDS, PACIDS, TOXINS, LEXORINS). Formic acid, solanine and
-    ///     coriamyrtin aren't ported yet.
+    ///     carpotoxin, mindbreaker, zombie powder, SACIDS, PACIDS, TOXINS, LEXORINS).
     /// </summary>
     private static readonly string[] LiverToxinList =
     {
         "Plasma", "cyanide", "Amatoxin", "ChloralHydrate", "CarpoToxin", "MindbreakerToxin", "zombiepowder",
-        "SulfuricAcid", "FluorosulfuricAcid", "PolytrinicAcid", "Phenol", "Toxin", "lexorin",
+        "SulfuricAcid", "FluorosulfuricAcid", "formic_acid", "PolytrinicAcid", "Phenol", "phenol", "Toxin", "solanine",
+        "lexorin", "coriamyrtin",
     };
 
     public override void Initialize()

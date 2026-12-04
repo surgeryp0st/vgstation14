@@ -40,6 +40,12 @@ public sealed partial class VgBreathingSystem : EntitySystem
     [Dependency] private SharedVgBodySystem _body = default!;
     [Dependency] private VgPopupSystem _popup = default!;
     [Dependency] private VgStatusSystem _status = default!;
+    [Dependency] private Content.Shared.Chemistry.EntitySystems.SharedSolutionContainerSystem _solutions = default!;
+
+    /// <summary>
+    ///     vg13 LEXORINS: while any is in the blood, the mob doesn't need to breathe (needs_to_breathe()).
+    /// </summary>
+    private static readonly string[] Lexorins = { "lexorin", "coriamyrtin" };
 
     private static readonly ProtoId<DamageTypePrototype> Oxygen = "Asphyxiation";
     private static readonly ProtoId<DamageTypePrototype> Toxin = "Poison";
@@ -78,6 +84,17 @@ public sealed partial class VgBreathingSystem : EntitySystem
         // vg13 needs_to_breathe(): nobody breathes in a cryo cell; nor in a stasis bag (in_stasis).
         if (args.InStasis || HasComp<Content.Shared._VG.Medical.VgInsideCryoCellComponent>(ent))
             return;
+
+        // vg13 needs_to_breathe(): nor with lexorin in the blood.
+        if (TryComp<Content.Shared.Body.Components.BloodstreamComponent>(ent, out var bloodstream)
+            && _solutions.ResolveSolution(ent.Owner, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals))
+        {
+            foreach (var lexorin in Lexorins)
+            {
+                if (chemicals.ContainsReagent(lexorin, null))
+                    return;
+            }
+        }
 
         // vg13: profound hypothermia stops the breathing.
         if (CompOrNull<VgBodyTemperatureComponent>(ent)?.Hypothermia == VgHypothermia.Profound)

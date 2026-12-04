@@ -2,7 +2,10 @@ using Content.Shared._VG.Body;
 using Content.Shared._VG.Nutrition;
 using Content.Shared._VG.Popups;
 using Content.Shared._VG.Status;
+using Content.Shared.Body.Components;
+using Content.Shared.Body.Systems;
 using Content.Shared.Damage.Systems;
+using Content.Shared.FixedPoint;
 using Content.Shared.Popups;
 using Robust.Shared.Random;
 
@@ -282,5 +285,31 @@ public sealed partial class VgAmanitin : VgReagentEffect
             else
                 new VgAdjustDamage { Type = "Toxin", Amount = 60, Flat = true }.Apply(args);
         }
+    }
+}
+
+/// <summary>
+///     vg13 hemoscyanine: <c>H.vessel.remove_reagent(BLOOD, x)</c>, in vg13 blood units (a full human has 560), scaled
+///     onto the SS14 bloodstream. Nothing for bloodless species.
+/// </summary>
+public sealed partial class VgDrainBlood : VgReagentEffect
+{
+    private const float VgBloodVolumeMax = 560f;
+
+    [DataField(required: true)]
+    public float Amount;
+
+    public override void Apply(VgReagentArgs args)
+    {
+        if (!args.EntityManager.TryGetComponent(args.Target, out VgBodyComponent? body) || !body.HasBlood
+            || !args.EntityManager.TryGetComponent(args.Target, out BloodstreamComponent? bloodstream))
+        {
+            return;
+        }
+
+        var reference = bloodstream.BloodReferenceSolution;
+        var max = reference.Volume.Float() * bloodstream.MaxVolumeModifier;
+        args.System<BloodstreamSystem>()
+            .TryModifyBloodLevel((args.Target, bloodstream), FixedPoint2.New(-Amount * max / VgBloodVolumeMax));
     }
 }
