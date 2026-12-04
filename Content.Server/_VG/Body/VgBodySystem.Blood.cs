@@ -40,6 +40,30 @@ public sealed partial class VgBodySystem
     private static readonly string[] FaintWords = { "dizzy", "woosey", "faint" };
 
     /// <summary>
+    ///     vg13 handle_blood()'s regeneration, in vg13 units: 0.1 a tick, 0.6 more with nutriment in the body and 1.2
+    ///     more with iron (hematogen candy) or, for greys, zeta dust. Zeta dust drains 0.2 from anyone else instead.
+    /// </summary>
+    private float RegenerateBlood(EntityUid uid, BloodstreamComponent bloodstream)
+    {
+        if (!_vgSolutions.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals))
+            return 0.1f;
+
+        var grey = _species.Get(uid)?.ID == "Grey";
+        var zeta = chemicals.ContainsPrototype("zetadust");
+        if (zeta && !grey)
+            return -0.2f;
+
+        var amount = 0.1f;
+        if (chemicals.ContainsPrototype("Nutriment"))
+            amount += 0.6f;
+        if (chemicals.ContainsPrototype("Iron"))
+            amount += 1.2f;
+        if (zeta)
+            amount += 1.2f;
+        return amount;
+    }
+
+    /// <summary>
     ///     vg13 handle_blood(). The SS14 bloodstream's blood solution is the vessel; vg13 amounts are scaled onto it.
     /// </summary>
     protected override void HandleBlood(Entity<VgBodyComponent> ent)
@@ -55,14 +79,13 @@ public sealed partial class VgBodySystem
         var blood = _bloodstream.GetBloodLevel((ent, bloodstream)) * VgBloodVolumeMax;
 
         // Very slow regeneration.
-        // TODO VG: nutriment and iron speed it up, once vg13 chemistry is in.
         // vg13 anaemics only make blood up to just above the safe level, and lose what's over it now and then.
         var anemic = TryComp<VgHandicapsComponent>(ent, out var handicaps) && handicaps.Has(VgDisability.Anemia);
         if (anemic && blood > BloodVolumeSafe + 10 && Random.Prob(0.04f))
             _bloodstream.TryModifyBloodLevel((ent, bloodstream), FixedPoint2.New(-10 * scale));
 
         if (blood > 0 && blood < (anemic ? BloodVolumeSafe + 10 : VgBloodVolumeMax))
-            _bloodstream.TryModifyBloodLevel((ent, bloodstream), FixedPoint2.New(0.1f * scale));
+            _bloodstream.TryModifyBloodLevel((ent, bloodstream), FixedPoint2.New(RegenerateBlood(ent, bloodstream) * scale));
 
         // A damaged heart doesn't pump the blood properly, so it may as well not be there. Only for species with a
         // heart (vg13 has_organ["heart"]): mushroom people have blood but no heart.

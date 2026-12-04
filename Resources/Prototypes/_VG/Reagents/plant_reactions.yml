@@ -290,6 +290,21 @@
   products:
     zamspicytoxin: 3
 
+# VgSolidifyPlastic (_VG/Reagents/materials.yml) with phenol for PACIDS.
+- type: reaction
+  id: VgSolidifyPlasticPhenol
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    plasticide:
+      amount: 20
+    phenol:
+      amount: 10
+  effects:
+  - !type:SpawnEntity
+    entity: SheetPlastic1
+    number: 10
+
 # vg13 robustharvest: EZ nutrient with a formic acid catalyst (SS14's takes sulphuric acid, kept).
 - type: reaction
   id: RobustHarvestFormicAcid
