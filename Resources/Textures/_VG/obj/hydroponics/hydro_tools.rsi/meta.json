@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/hydroponics/hydro_tools.dmi",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/hydroponics/hydro_tools.dmi; claypot-inhand-* from icons/mob/in-hand/left|right/misc_tools.dmi, floramut-inhand-* from guninhands_left|right.dmi (floramut100)",
   "size": {
     "x": 32,
     "y": 32
@@ -194,6 +194,14 @@
           0.075
         ]
       ]
+    },
+    {
+      "name": "floramut-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "floramut-inhand-right",
+      "directions": 4
     },
     {
       "name": "front_anim",

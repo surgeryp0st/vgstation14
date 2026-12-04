@@ -50,3 +50,14 @@ vg-flora-disk-desc-gene = {$desc} The label reads 'gene {$gene}, sampled from {$
 vg-flora-disk-examine = It holds genes sampled from {$source}.
 vg-flora-disk-wipe-verb = Wipe disk data
 vg-flora-disk-wiped = You wipe the disk data.
+
+## vg13 floral_somatoray.dm
+vg-somatoray-mode = <span class='warning'>{CAPITALIZE(THE($ray))} is now set to modify {$gene} traits.</span>
+vg-somatoray-mode-emagged = <span class='warning'>You try to change {THE($ray)}'s mode but it doesn't seem to cooperate.</span>
+vg-somatoray-examine = It's set to modify {$gene} traits.
+vg-somatoray-examine-emagged = It seems to have its safety features de-activated.
+vg-somatoray-cant-aim = <span class='warning'>You can't aim at {THE($target)} from here.</span>
+vg-somatoray-plant-writhes = <span class='warning'>{CAPITALIZE(THE($target))} writhes in pain as their vacuoles boil.</span>
+vg-somatoray-plant-nourished = <span class='notice'>The radiation stimulates your cells and you feel well nourrished.</span>
+vg-somatoray-harmless = <span class='notice'>The radiation beam dissipates harmlessly through your body.</span>
+vg-somatoray-singes = <span class='warning'>The radiation beam singes you!</span>

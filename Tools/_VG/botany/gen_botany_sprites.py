@@ -28,6 +28,9 @@ def main():
     for side in ('left', 'right'):
         add_states(os.path.join(vg, 'icons', 'mob', 'in-hand', side, 'sheets_n_ores.dmi'), sheets, ['sheet-sandstone'],
                    rename=lambda n, s=side: f'inhand-{s}')
+    for side in ('left', 'right'):
+        add_states(os.path.join(vg, 'icons', 'mob', 'in-hand', side, f'guninhands_{side}.dmi'), tools, ['floramut100'],
+                   rename=lambda n, s=side: f'floramut-inhand-{s}')  # vg13's item_state "floramut" has no state
     disks = os.path.join(TEX, 'obj', 'datadisks.rsi')
     add_states(os.path.join(vg, 'icons', 'obj', 'datadisks.dmi'), disks, ['disk_botany'])
     add_states(os.path.join(vg, 'icons', 'obj', 'storage', 'smallboxes.dmi'), os.path.join(TEX, 'obj', 'storage', 'smallboxes.rsi'),

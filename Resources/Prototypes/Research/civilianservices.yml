@@ -36,6 +36,7 @@
   - ReagentGrinderIndustrialMachineCircuitboard
   - VgBotanyExtractorMachineCircuitboard # VG: vg13's gene machines
   - VgBotanyEditorMachineCircuitboard # VG
+  - VgFloralSomatoray # VG: vg13's floral somatoray
 
 - type: technology
   id: CritterMechs

@@ -38,6 +38,7 @@
 - type: vgSpecies
   id: Diona
   dionaLiver: true
+  isPlant: true
   sweats: true
   hypothermiaImmune: true
   attackVerb: vg-attack-verb-slashes
