@@ -398,7 +398,7 @@
     minimumPlayers: 15
     weight: 7
     duration: 240
-  - type: KudzuGrowthRule
+  - type: VgSpaceVineRule # VG: was KudzuGrowthRule
   - type: DynamicRuleCost
     cost: 40 #this shit can get insane
 

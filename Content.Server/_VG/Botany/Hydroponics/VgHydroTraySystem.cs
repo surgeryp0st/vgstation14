@@ -38,6 +38,7 @@ public sealed partial class VgHydroTraySystem : EntitySystem
     [Dependency] private SharedPointLightSystem _light = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private VgGrownSystem _grown = default!;
+    [Dependency] private Vines.VgVineSystem _vines = default!;
     [Dependency] private SeedMobs.VgSeedMobSystem _seedMobs = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
 
@@ -241,6 +242,28 @@ public sealed partial class VgHydroTraySystem : EntitySystem
             CheckKpa(ent, environment);
             CheckTemperature(ent, environment);
         }
+
+        // vg13: a spreading line may grow out of its tray as vines.
+        if (tray.Seed is { } grown && !tray.Dead && TrySpread(ent, grown))
+            _vines.SpreadFromTray(ent, grown, tray.SeedProto);
+    }
+
+    /// <summary>vg13 try_spread(): a hungry or thirsty vine climbs out, one cycle in five.</summary>
+    private bool TrySpread(Entity<VgHydroTrayComponent> ent, VgSeedData seed)
+    {
+        var tray = ent.Comp;
+        if (seed.Spread == 0 || _random.Prob(0.8f) || tray.LidClosed || tray.Age < seed.Maturation)
+            return false;
+        if (seed.Hematophage || seed.Voracious > 0)
+            return true;
+        const float well = VgHydroTrayComponent.LevelMax * 0.8f;
+        if (tray.NutrientLevel < well)
+            return true;
+        if (seed.ToxinAffinity < 5)
+            return tray.WaterLevel < well;
+        if (seed.ToxinAffinity <= 7)
+            return tray.WaterLevel < well || tray.ToxinLevel < well;
+        return tray.ToxinLevel < well;
     }
 
     /// <summary>The air the plant lives in: the sealed air under a shut lid, else the tile's.</summary>

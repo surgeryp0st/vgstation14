@@ -257,7 +257,6 @@ public sealed partial class VgHydroTraySystem
                         Message(ent, "vg-plant-mutate-generic", ("text", Loc.GetString("vg-plant-mutate-wriggles")));
                         break;
                     case 2:
-                        // Spreading vines aren't ported yet: the gene still changes and shows.
                         seed.Spread = (seed.Spread + 1) % 3;
                         Message(ent, seed.Spread switch
                         {
