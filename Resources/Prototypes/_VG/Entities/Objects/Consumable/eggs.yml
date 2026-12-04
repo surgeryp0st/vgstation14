@@ -1,0 +1,54 @@
+# vg13 egg.dm extras: VgFarmSystem. SS14's FoodEgg and FoodEggChickenFertilized are aliases of these (the originals
+# are kept dormant as SS14FoodEgg and SS14FoodEggChickenFertilized).
+
+# A fertile egg (one in ten a chicken lays): it grows on the floor and hatches into a chick.
+- type: entity
+  parent: VgFoodEgg
+  id: VgFoodEggFertile
+  suffix: Fertile
+  components:
+  - type: VgEgg
+    fertile: true
+
+# vg13 /obj/item/trash/egg
+- type: entity
+  parent: VgTrashBase
+  id: VgTrashEgg
+  name: egg shell
+  description: Pieces of calcium carbonate.
+  components:
+  - type: Sprite
+    state: egg
+  - type: Item
+    sprite: _VG/obj/food.rsi
+    heldPrefix: egg
+
+# vg13 /obj/effect/decal/cleanable/egg_smudge
+- type: entity
+  id: VgEggSmudge
+  name: smashed egg
+  description: Seems like this one won't hatch.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _VG/effects/egg.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: smashed_egg1
+      map: [ "random" ]
+  - type: RandomSprite
+    available:
+    - random:
+        smashed_egg1: ""
+        smashed_egg2: ""
+        smashed_egg3: ""
+        smashed_egg4: ""
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Tag
+    tags:
+    - Trash
+  - type: SpaceGarbage

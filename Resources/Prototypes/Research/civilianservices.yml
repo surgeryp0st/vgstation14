@@ -37,6 +37,7 @@
   - VgBotanyExtractorMachineCircuitboard # VG: vg13's gene machines
   - VgBotanyEditorMachineCircuitboard # VG
   - VgFloralSomatoray # VG: vg13's floral somatoray
+  - VgEggIncubatorMachineCircuitboard # VG: vg13's egg incubator
 
 - type: technology
   id: CritterMechs

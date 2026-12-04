@@ -38,6 +38,10 @@ TRASH_STARTERS = {'/obj/item/trash/plate': CUSTOM + '/fullycustom',
                   '/obj/item/trash/bowl': CUSTOM + '/soup'}
 
 # vg13 meat whose New() makes poisonsacs: the gland a food processor takes out.
+# vg13 egg.dm: chicken eggs (and the crayon-coloured ones) crack, squash and hatch into chicks (VgFarmSystem).
+EGGS = {SNACKS + '/egg'} | {SNACKS + '/egg/' + c for c in
+                            ('blue', 'green', 'mime', 'orange', 'purple', 'rainbow', 'red', 'yellow')}
+
 POISON_SACS = {SNACKS + '/meat/carpmeat': SNACKS + '/carppoisongland',
                SNACKS + '/meat/spiderleg': SNACKS + '/spiderpoisongland',
                SNACKS + '/meat/spidermeat': SNACKS + '/spiderpoisongland'}
@@ -210,6 +214,13 @@ def main():
             comps += ['  - type: VgPlateIcon', f'    state: {yaml_str(plate_icon)}']
         if path == SNACKS + '/icecream' or path.startswith(SNACKS + '/icecream/'):
             comps += ['  - type: VgIcecream']
+        if path in EGGS:
+            # vg13 egg boxes hold 12: tiny, and tagged for SS14's egg carton.
+            comps += ['  - type: VgEgg', '  - type: Tag', '    tags:', '    - Egg', '    - Meat']
+            if any(c == '  - type: Item' for c in comps):
+                comps.insert(comps.index('  - type: Item') + 1, '    size: Tiny')
+            else:
+                comps += ['  - type: Item', '    size: Tiny']
         if path in POISON_SACS:
             comps += ['  - type: VgPoisonSacs', f'    gland: {food_id(POISON_SACS[path])}']
         flags = set(re.findall(r'FOOD_\w+', f.food_flags))

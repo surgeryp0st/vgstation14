@@ -128,7 +128,7 @@
         Base: dead-2
 
 - type: entity
-  parent: FoodEgg
+  parent: SS14FoodEgg # VG
   id: FoodEggDuckFertilized
   suffix: Fertilized, Duck
   components:

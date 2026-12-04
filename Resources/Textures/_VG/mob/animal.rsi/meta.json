@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/animal.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "chick",
+      "directions": 4
+    },
+    {
+      "name": "chick_dead"
+    },
+    {
+      "name": "chicken_black",
+      "directions": 4
+    },
+    {
+      "name": "chicken_black_dead"
+    },
+    {
+      "name": "chicken_brown",
+      "directions": 4
+    },
+    {
+      "name": "chicken_brown_dead"
+    },
+    {
+      "name": "chicken_white",
+      "directions": 4
+    },
+    {
+      "name": "chicken_white_dead"
+    },
+    {
+      "name": "heart-ani2",
+      "delays": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+# vg13 farm_animals.dm: VgFarmSystem. SS14's chickens (MobChicken, MobChicken1, MobChicken2) are aliases of the vg13
+# chicken; the originals are kept dormant as SS14MobChicken*.
+- type: entity
+  abstract: true
+  parent: [ SimpleMobBase, BaseSlicingRefinableButchering, BaseMobDestructible ]
+  id: VgMobFarmBirdBase
+  components:
+  - type: Sprite
+    sprite: _VG/mob/animal.rsi
+    drawdepth: Mobs
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.3
+        density: 8
+        mask:
+        - SmallMobMask
+        layer:
+        - SmallMobLayer
+  - type: Speech
+    speechVerb: SmallMob
+    speechSounds: Cluck
+  - type: Appearance
+  - type: InteractionPopup
+    successChance: 1
+    interactSuccessString: petting-success-bird
+    interactFailureString: petting-failure-generic
+    interactSuccessSpawn: EffectHearts
+    interactSuccessSound:
+      path: /Audio/_VG/Voice/chick.ogg
+  - type: ToolRefinable
+    refineResult:
+    - id: VgFoodMeatRawchicken
+      amount: 1
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 50
+  - type: ReplacementAccent
+    accent: chicken
+  - type: SentienceTarget
+    flavorKind: station-event-random-sentience-flavor-organic
+  - type: NpcFactionMember
+    factions:
+    - Passive
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - Chicken
+    - VimPilot
+
+# vg13 /mob/living/simple_animal/chicken: 10 health; fed wheat, it lays eggs.
+- type: entity
+  parent: VgMobFarmBirdBase
+  id: VgMobChicken
+  name: chicken
+  description: Hopefully the eggs are good this season.
+  components:
+  - type: Sprite
+    layers:
+    - state: chicken_brown
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      10: Dead
+  - type: VgChicken
+
+# vg13 /mob/living/simple_animal/chick: 1 health; grows into a chicken.
+- type: entity
+  parent: VgMobFarmBirdBase
+  id: VgMobChick
+  name: chick
+  description: Adorable! They make such a racket though.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: chick
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: chick
+      Critical:
+        Base: chick_dead
+      Dead:
+        Base: chick_dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      1: Dead
+  - type: VgChick

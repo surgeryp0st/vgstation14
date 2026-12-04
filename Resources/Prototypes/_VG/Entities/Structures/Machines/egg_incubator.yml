@@ -1,0 +1,60 @@
+# vg13 /obj/machinery/egg_incubator (eggincubator.dm): VgFarmSystem. Holds an egg (a matter bin's worth) and grows it
+# by rand(2,3) every 2 s while powered; it pings when one hatches.
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
+  id: VgEggIncubator
+  name: egg incubator
+  components:
+  - type: Sprite
+    sprite: _VG/obj/virology.rsi
+    snapCardinals: true
+    state: incubator_old
+  - type: Appearance
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ContainerContainer
+    containers:
+      vg_incubator: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vg_incubator
+  - type: ApcPowerReceiver
+    powerLoad: 500
+  - type: VgEggIncubator
+  - type: Machine
+    board: VgEggIncubatorMachineCircuitboard
+
+# vg13's board asks for a matter bin and two capacitors, which SS14's machine parts don't have: a manipulator, glass
+# and cable stand in for them.
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgEggIncubatorMachineCircuitboard
+  name: egg incubator machine board
+  description: A circuit board used to run a machine that incubates eggs.
+  components:
+  - type: Sprite
+    state: service
+  - type: MachineBoard
+    prototype: VgEggIncubator
+    stackRequirements:
+      Manipulator: 1
+      Glass: 1
+      Cable: 1
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: VgEggIncubatorMachineCircuitboard
+  result: VgEggIncubatorMachineCircuitboard

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Converts vg13's botany sprites the generated seeds don't cover: clay pot in-hands, clay fragments, sandstone
-sheets (soil.dm, hydro_tools.dm), flora data disks and their box (seed_machines.dm).
+sheets (soil.dm, hydro_tools.dm), flora data disks and their box (seed_machines.dm), chickens, eggs and the egg
+incubator (farm_animals.dm, egg.dm, eggincubator.dm).
 
     python3 Tools/_VG/botany/gen_botany_sprites.py [../vgstation13]
 """
@@ -35,6 +36,15 @@ def main():
     add_states(os.path.join(vg, 'icons', 'obj', 'datadisks.dmi'), disks, ['disk_botany'])
     add_states(os.path.join(vg, 'icons', 'obj', 'storage', 'smallboxes.dmi'), os.path.join(TEX, 'obj', 'storage', 'smallboxes.rsi'),
                ['botanydisk'])
+    # Farm animals (farm_animals.dm, egg.dm, eggincubator.dm).
+    add_states(os.path.join(vg, 'icons', 'mob', 'animal.dmi'), os.path.join(TEX, 'mob', 'animal.rsi'),
+               ['chick', 'chick_dead', 'chicken_white', 'chicken_white_dead', 'chicken_brown', 'chicken_brown_dead',
+                'chicken_black', 'chicken_black_dead', 'heart-ani2'])
+    add_states(os.path.join(vg, 'icons', 'obj', 'trash.dmi'), os.path.join(TEX, 'obj', 'trash.rsi'), ['egg'])
+    add_states(os.path.join(vg, 'icons', 'effects', 'tomatodecal.dmi'), os.path.join(TEX, 'effects', 'egg.rsi'),
+               ['smashed_egg1', 'smashed_egg2', 'smashed_egg3', 'smashed_egg4'])
+    add_states(os.path.join(vg, 'icons', 'obj', 'virology.dmi'), os.path.join(TEX, 'obj', 'virology.rsi'),
+               ['incubator_old', 'incubator_old_on'])
 
 
 if __name__ == '__main__':

@@ -4941,6 +4941,7 @@
     sprite: _VG/obj/food.rsi
     state: egg
   - type: Item
+    size: Tiny
     heldPrefix: egg
   - type: Solution
     solution:
@@ -4950,6 +4951,11 @@
         Quantity: 4
   - type: Edible
     transferAmount: 3
+  - type: VgEgg
+  - type: Tag
+    tags:
+    - Egg
+    - Meat
 
 - type: entity
   parent: VgFoodEgg
@@ -4979,6 +4985,7 @@
     sprite: _VG/obj/food.rsi
     state: egg-blue
   - type: Item
+    size: Tiny
     heldPrefix: egg-blue
   - type: Solution
     solution:
@@ -4988,6 +4995,11 @@
         Quantity: 4
   - type: Edible
     transferAmount: 3
+  - type: VgEgg
+  - type: Tag
+    tags:
+    - Egg
+    - Meat
 
 - type: entity
   parent: VgFoodEgg
@@ -5059,6 +5071,7 @@
     sprite: _VG/obj/food.rsi
     state: egg-green
   - type: Item
+    size: Tiny
     heldPrefix: egg-green
   - type: Solution
     solution:
@@ -5068,6 +5081,11 @@
         Quantity: 4
   - type: Edible
     transferAmount: 3
+  - type: VgEgg
+  - type: Tag
+    tags:
+    - Egg
+    - Meat
 
 - type: entity
   parent: VgFoodEgg
@@ -5079,6 +5097,7 @@
     sprite: _VG/obj/food.rsi
     state: egg-mime
   - type: Item
+    size: Tiny
     heldPrefix: egg-mime
   - type: Solution
     solution:
@@ -5088,6 +5107,11 @@
         Quantity: 4
   - type: Edible
     transferAmount: 3
+  - type: VgEgg
+  - type: Tag
+    tags:
+    - Egg
+    - Meat
 
 - type: entity
   parent: VgFoodEgg
@@ -5099,6 +5123,7 @@
     sprite: _VG/obj/food.rsi
     state: egg-orange
   - type: Item
+    size: Tiny
     heldPrefix: egg-orange
   - type: Solution
     solution:
@@ -5108,6 +5133,11 @@
         Quantity: 4
   - type: Edible
     transferAmount: 3
+  - type: VgEgg
+  - type: Tag
+    tags:
+    - Egg
+    - Meat
 
 - type: entity
   parent: VgFoodEgg
@@ -5159,6 +5189,7 @@
     sprite: _VG/obj/food.rsi
     state: egg-purple
   - type: Item
+    size: Tiny
     heldPrefix: egg-purple
   - type: Solution
     solution:
@@ -5168,6 +5199,11 @@
         Quantity: 4
   - type: Edible
     transferAmount: 3
+  - type: VgEgg
+  - type: Tag
+    tags:
+    - Egg
+    - Meat
 
 - type: entity
   parent: VgFoodEgg
@@ -5179,6 +5215,7 @@
     sprite: _VG/obj/food.rsi
     state: egg-rainbow
   - type: Item
+    size: Tiny
     heldPrefix: egg-rainbow
   - type: Solution
     solution:
@@ -5188,6 +5225,11 @@
         Quantity: 4
   - type: Edible
     transferAmount: 3
+  - type: VgEgg
+  - type: Tag
+    tags:
+    - Egg
+    - Meat
 
 - type: entity
   parent: VgFoodEgg
@@ -5199,6 +5241,7 @@
     sprite: _VG/obj/food.rsi
     state: egg-red
   - type: Item
+    size: Tiny
     heldPrefix: egg-red
   - type: Solution
     solution:
@@ -5208,6 +5251,11 @@
         Quantity: 4
   - type: Edible
     transferAmount: 3
+  - type: VgEgg
+  - type: Tag
+    tags:
+    - Egg
+    - Meat
 
 - type: entity
   parent: VgFoodEgg
@@ -5273,6 +5321,7 @@
     sprite: _VG/obj/food.rsi
     state: egg-yellow
   - type: Item
+    size: Tiny
     heldPrefix: egg-yellow
   - type: Solution
     solution:
@@ -5282,6 +5331,11 @@
         Quantity: 4
   - type: Edible
     transferAmount: 3
+  - type: VgEgg
+  - type: Tag
+    tags:
+    - Egg
+    - Meat
 
 - type: entity
   parent: VgFoodBase
