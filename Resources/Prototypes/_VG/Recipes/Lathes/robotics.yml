@@ -1,0 +1,18 @@
+# vg13 robotics designs (code/modules/research/designs/robotics.dm), printed at the exosuit fabricator. Materials are
+# vg13's, at 3750 cm3 to a sheet (100 SS14 units).
+
+- type: latheRecipePack
+  id: VgRoboticOrgans
+  recipes:
+  - VgOrganKidneysFilter
+
+# vg13 adv_kidneys: 2000 iron, 500 glass.
+- type: latheRecipe
+  id: VgOrganKidneysFilter
+  result: VgOrganKidneysFilter
+  categories:
+  - Robotics
+  completetime: 5
+  materials:
+    Steel: 53
+    Glass: 13

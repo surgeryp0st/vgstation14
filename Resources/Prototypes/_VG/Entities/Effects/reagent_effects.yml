@@ -1,0 +1,33 @@
+# Things vg13 reagents leave on the floor.
+
+# Anthracene spilled on a floor: a green glow (vg13 set_light(4) in LIGHT_COLOR_GREEN) that goes out after a second
+# per unit (VgGlowTileReaction sets the despawn time).
+- type: entity
+  id: VgAnthraceneGlow
+  name: anthracene glow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: PointLight
+    color: "#64C864"
+    radius: 4
+  - type: TimedDespawn
+    lifetime: 1
+
+# vg13 /obj/effect/decal/cleanable/molten_item: what untable mutagen leaves of a table.
+- type: entity
+  id: VgMoltenItem
+  name: gooey grey mass
+  description: It looks like a melted... something.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/chemical.rsi
+    state: molten
+    drawdepth: FloorObjects
+  - type: Clickable
+  - type: InteractionOutline

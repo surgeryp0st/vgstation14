@@ -2,7 +2,9 @@ using System.Linq;
 using System.Collections.Generic;
 using Content.Shared._VG.Breathing;
 using Content.Shared._VG.Chemistry;
+using Content.Shared._VG.Body;
 using Content.Shared._VG.Life;
+using Content.Server._VG.Chemistry;
 using Content.Shared.Botany.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
@@ -199,6 +201,94 @@ public sealed class VgPlantChemicalsTest
                 Assert.That(Chems("FlyAmanitaPlants"), Is.EquivalentTo(new[] { "Nutriment", "Amatoxin", "psilocybin" }));
             });
         });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    ///     vg13 toxin filters (kidney/filter.dm): the robotic kidney upgrade takes toxins out of the blood every tick.
+    /// </summary>
+    [Test]
+    public async Task ToxinFiltersFilterTheBlood()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var item = entMan.SpawnEntity("VgOrganKidneysFilter", map.GridCoords);
+            var data = entMan.GetComponent<VgOrganItemComponent>(item).Data;
+            Assert.That(data, Is.Not.Null);
+            Assert.That(data!.Filter && data.Robotic == 2 && data.Id == VgOrgans.Kidneys);
+
+            var solutions = entMan.System<SharedSolutionContainerSystem>();
+            float Left(bool filter)
+            {
+                var human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+                entMan.RemoveComponent<VgBreathingComponent>(human);
+                entMan.GetComponent<VgBodyComponent>(human).Organs[VgOrgans.Kidneys].Filter = filter;
+                var bloodstream = entMan.GetComponent<Content.Shared.Body.Components.BloodstreamComponent>(human);
+                entMan.System<BloodstreamSystem>().TryAddToBloodstream(human, new Solution("cyanide", FixedPoint2.New(10)));
+                var ev = new VgLifeTickEvent(1);
+                entMan.EventBus.RaiseLocalEvent(human, ref ev);
+                Assert.That(solutions.ResolveSolution(human, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var blood));
+                return blood!.GetTotalPrototypeQuantity("cyanide").Float();
+            }
+
+            // vg13 removes REM of cyanide a tick.
+            Assert.That(Left(false) - Left(true), Is.EqualTo(VgChemistry.Rem).Within(0.01));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task AnthraceneUntableAndColorful()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        EntityUid table = default;
+        await server.WaitAssertion(() =>
+        {
+            var solutions = entMan.System<SharedSolutionContainerSystem>();
+            float Mix(string product, params (string Id, float Amount)[] reagents)
+            {
+                var beaker = entMan.SpawnEntity("LargeBeaker", map.GridCoords);
+                Assert.That(solutions.TryGetSolution(beaker, "beaker", out var soln, out _));
+                foreach (var (id, amount) in reagents)
+                {
+                    solutions.TryAddReagent(soln!.Value, id, FixedPoint2.New(amount), out _);
+                }
+                return soln!.Value.Comp.Solution.GetTotalPrototypeQuantity(product).Float();
+            }
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(Mix("anthracene", ("zeaxanthin", 2), ("Radium", 2)), Is.EqualTo(4).Within(0.01));
+                Assert.That(Mix("untable_mutagen", ("formic_acid", 1), ("phenol", 1), ("Radium", 1)), Is.EqualTo(3).Within(0.01));
+                Assert.That(Mix("colorful_reagent", ("mescaline", 1), ("psilocybin", 1), ("Amatoxin", 1)), Is.EqualTo(3).Within(0.01));
+            });
+
+            var glowing = Dosed(entMan, map.GridCoords, "anthracene", 5);
+            Assert.That(entMan.HasComponent<VgReagentGlowComponent>(glowing));
+            Assert.That(entMan.System<SharedPointLightSystem>().TryGetLight(glowing, out var light) && light.Enabled);
+
+            var colorful = Dosed(entMan, map.GridCoords, "colorful_reagent", 5);
+            Assert.That(entMan.TryGetComponent<VgReagentColorComponent>(colorful, out var color));
+            Assert.That(VgReagentColorSystem.Colors, Does.Contain(color!.Color));
+
+            table = entMan.SpawnEntity("Table", map.GridCoords);
+            Assert.That(entMan.GetComponent<TransformComponent>(table).Anchored);
+            var untable = server.ProtoMan.Index<ReagentPrototype>("untable_mutagen");
+            new VgMeltTablesTileReaction().TileReact(map.Tile, untable, FixedPoint2.New(5), entMan, null);
+        });
+        await server.WaitRunTicks(2);
+        await server.WaitAssertion(() => Assert.That(entMan.Deleted(table), "untable mutagen melts the table"));
 
         await pair.CleanReturnAsync();
     }

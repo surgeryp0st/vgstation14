@@ -214,6 +214,8 @@ public sealed partial class VgMetabolismSystem : EntitySystem
         if (args.LifeTick % LiverAccuracy == 0)
             LiverToxins(ent, chemicals);
 
+        KidneyFilter(ent, bloodstream.BloodSolution!.Value);
+
         _status.SetPainResistance(ent, painResistance);
 
         // Reagents that left the body forget how long they were in it, and how hot they went in.
@@ -335,5 +337,33 @@ public sealed partial class VgMetabolismSystem : EntitySystem
 
         if (tox > 0)
             _damageable.TryChangeDamage(ent.Owner, new DamageSpecifier(_proto.Index<DamageTypePrototype>(VgDamageTranslation.Toxin), tox), true);
+    }
+
+    /// <summary>
+    ///     vg13 /datum/organ/internal/kidney/filter process(): toxin filters take toxins out of the blood every Life()
+    ///     tick, at these multiples of REM (cheesy gloop isn't ported).
+    /// </summary>
+    private static readonly (string[] Reagents, float Amount)[] FilteredToxins =
+    {
+        (new[] { "Toxin", "PlantBGone", "insecticide", "solanine" }, 1),
+        (new[] { "stoxin", "stoxin2", "valerenic_acid" }, 2),
+        (new[] { "SulfuricAcid", "formic_acid" }, 0.5f),
+        (new[] { "Plasma", "suxameth", "CarpoToxin" }, 0.5f),
+        (new[] { "potassium_hydroxide", "cyanide", "Amatoxin", "MindbreakerToxin" }, 1),
+        (new[] { "ChloralHydrate" }, 2),
+    };
+
+    private void KidneyFilter(Entity<VgMetabolismComponent> ent, Entity<SolutionComponent> soln)
+    {
+        if (!_body.TryGetOrgan(ent.Owner, VgOrgans.Kidneys, out var kidneys) || !kidneys.Filter || kidneys.CutAway)
+            return;
+
+        foreach (var (reagents, amount) in FilteredToxins)
+        {
+            foreach (var reagent in reagents)
+            {
+                _solutions.RemoveReagent(soln, reagent, FixedPoint2.New(amount * VgChemistry.Rem));
+            }
+        }
     }
 }

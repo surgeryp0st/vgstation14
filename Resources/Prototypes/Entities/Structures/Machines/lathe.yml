@@ -319,6 +319,7 @@
     - MechParts
     - MechEquipment
     - PowerCells
+    - VgRoboticOrgans # VG: vg13 robotic organs
   - type: MaterialStorage
     whitelist: *StandardMaterialWhitelist
   - type: OreSiloClient

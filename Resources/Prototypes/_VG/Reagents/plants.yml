@@ -270,3 +270,67 @@
   effects:
   - !type:VgDrainBlood
     amount: 2
+
+# vg13 anthracene (reagents_misc.dm), made from zeaxanthin and radium: glows green (light range 4) while in the body,
+# and for a second a unit where it's splashed or spilled.
+- type: reagent
+  id: anthracene
+  name: reagent-name-vg-anthracene
+  group: Toxins
+  desc: reagent-desc-vg-anthracene
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: bitter
+  color: "#00ff00"
+  reactiveEffects:
+    Acidic:
+      methods: [ Touch ]
+      effects:
+      - !type:VgGlowTouch
+  tileReactions:
+  - !type:VgGlowTileReaction { }
+
+- type: vgReagent
+  id: anthracene
+  effects:
+  - !type:VgGlow
+
+# vg13 untable mutagen (reagents_toxin.dm), made from formic acid, phenol and radium: an unstable mutagen subtype that
+# melts tables. In the body it is mutagen's 10 radiation a tick (mutagen's genetics wait on genetics), overdosing at
+# vg13's REAGENTS_OVERDOSE; in a tray it mutates plants like unstable mutagen.
+- type: reagent
+  parent: UnstableMutagen
+  id: untable_mutagen
+  name: reagent-name-vg-untable-mutagen
+  group: Toxins
+  desc: reagent-desc-vg-untable-mutagen
+  color: "#84121D"
+  tileReactions:
+  - !type:VgMeltTablesTileReaction { }
+
+- type: vgReagent
+  id: untable_mutagen
+  overdoseAmount: 30
+  effects:
+  - !type:VgAdjustRadiation
+    amount: 10
+
+# vg13 colorful reagent (reagents_misc.dm), made from mescaline, psilocybin and amatoxin: whoever has it in them takes
+# a random colour every Life() tick, and what it's splashed on takes one too. Its floor paint isn't ported (no paint).
+- type: reagent
+  id: colorful_reagent
+  name: reagent-name-vg-colorful-reagent
+  group: Narcotics
+  desc: reagent-desc-vg-colorful-reagent
+  physicalDesc: reagent-physical-desc-vibrant
+  flavor: sweet
+  color: "#C8A5DC"
+  reactiveEffects:
+    Acidic:
+      methods: [ Touch ]
+      effects:
+      - !type:VgColorTouch
+
+- type: vgReagent
+  id: colorful_reagent
+  effects:
+  - !type:VgRandomColor

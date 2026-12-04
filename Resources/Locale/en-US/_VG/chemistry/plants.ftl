@@ -36,3 +36,12 @@ reagent-name-vg-dandelion-dye = dandelion petals dye
 reagent-desc-vg-dandelion-dye = Dandelion petals mixed into fine pigments, ready for use in arts & crafts.
 reagent-name-vg-hemoscyanine = hemoscyanine
 reagent-desc-vg-hemoscyanine = Hemoscyanine is a toxin which can destroy blood cells.
+reagent-name-vg-anthracene = anthracene
+reagent-desc-vg-anthracene = Anthracene is a fluorophore which emits a weak green glow.
+reagent-name-vg-untable-mutagen = untable mutagen
+reagent-desc-vg-untable-mutagen = Untable Mutagen is a substance that is highly corrosive to tables.
+reagent-name-vg-colorful-reagent = colorful reagent
+reagent-desc-vg-colorful-reagent = Thoroughly sample the rainbow.
+
+vg-untable-melts = The {$table} melts.
+vg-molten-item-desc = Looks like this was {INDEFINITE($item)} {$item} some time ago.
