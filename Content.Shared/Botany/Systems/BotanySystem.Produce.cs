@@ -1,3 +1,4 @@
+using Content.Shared._VG.Chemistry; // VG
 using Content.Shared.Botany.Components;
 using Content.Shared.Botany.Events;
 using Content.Shared.Botany.Items.Components;
@@ -57,7 +58,7 @@ public sealed partial class BotanySystem
                 amount += plant.Potency / quantity.PotencyDivisor;
             amount = FixedPoint2.Clamp(amount, quantity.Min, quantity.Max);
             solution.Comp.Solution.MaxVolume += amount;
-            solution.Comp.Solution.AddReagent(chem, amount);
+            solution.Comp.Solution.AddReagent(VgReagentTranslation.Translate(chem), amount); // VG: vg13 reagents
         }
     }
 
