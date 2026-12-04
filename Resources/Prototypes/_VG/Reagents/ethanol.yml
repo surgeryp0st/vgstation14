@@ -1039,3 +1039,231 @@
   metabolism: 0.4
   effects:
   - !type:VgEthanol
+
+# Added 2026-12-03 from the same generator: SS14 alcohols merged from upstream since.
+
+- type: vgReagent
+  id: AlienBrainHemorrhage
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: BacchusBlessing
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: Bronx
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: Caipirinha
+  # /datum/reagent/ethanol/drink/minty/caipirinha
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+  - !type:VgAddReagent  # /datum/reagent/ethanol/drink/minty: M.reagents.add_reagent(MINTESSENCE, 0.1)
+    reagent: mintessence
+    amount: 0.1
+
+- type: vgReagent
+  id: ChangelingSting
+  # /datum/reagent/ethanol/drink/changelingsting
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+  - !type:VgStatusEffect  # its own on_mob_life: dizziness += 5 more
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: vgReagent
+  id: CrushDepth
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: Daiquiri
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: DarkandStormy
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: DeathInTheAfternoon
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: Eggnog
+  # /datum/reagent/ethanol/drink/eggnog
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: vgReagent
+  id: ElectricShark
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: Empress75
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: EspressoMartini
+  # /datum/reagent/ethanol/drink/espressomartini
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: vgReagent
+  id: IrishSlammer
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: JackRose
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: JungleBird
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: Kalimotxo
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: Mayojito
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: Mimeosa
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: Mimosa
+  # /datum/reagent/ethanol/drink/mimosa
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: vgReagent
+  id: MonkeyBusiness
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: MoscowMule
+  # /datum/reagent/ethanol/drink/moscowmule
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: vgReagent
+  id: Radler
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: TheSunAlsoRises
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: Vampiro
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: WhiskeySour
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: vgReagent
+  id: WhiteGilgamesh
+  # SS14-only: plain vg13 ethanol
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol

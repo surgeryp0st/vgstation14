@@ -319,6 +319,12 @@ public sealed partial class VgStatusEffect : VgReagentEffect
     [DataField]
     public bool Add;
 
+    /// <summary>
+    ///     For hallucination, which otherwise adds: <c>hallucination = max(hallucination, x)</c> (Bad Touch).
+    /// </summary>
+    [DataField]
+    public bool AtLeast;
+
     public override void Apply(VgReagentArgs args)
     {
         var status = args.System<VgStatusSystem>();
@@ -365,7 +371,7 @@ public sealed partial class VgStatusEffect : VgReagentEffect
                     status.Confuse(args.Target, Ticks);
                 break;
             case VgStatusKind.Hallucination:
-                status.AddHallucination(args.Target, Ticks);
+                status.AddHallucination(args.Target, AtLeast ? MathF.Max(0, Ticks - status.GetHallucination(args.Target)) : Ticks);
                 break;
             case VgStatusKind.Sleep:
                 if (Add)
@@ -406,9 +412,15 @@ public sealed partial class VgAdjustRadiation : VgReagentEffect
 /// </summary>
 public sealed partial class VgVomit : VgReagentEffect
 {
+    /// <summary>
+    ///     vg13 <c>vomit(0, 1)</c>: at once, without the retching first (Suicide).
+    /// </summary>
+    [DataField]
+    public bool Instant;
+
     public override void Apply(VgReagentArgs args)
     {
-        var ev = new VgVomitEvent();
+        var ev = new VgVomitEvent(Instant);
         args.EntityManager.EventBus.RaiseLocalEvent(args.Target, ref ev);
     }
 }

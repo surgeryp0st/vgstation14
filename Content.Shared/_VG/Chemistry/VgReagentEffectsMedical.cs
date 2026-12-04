@@ -137,13 +137,20 @@ public sealed partial class VgMessage : VgReagentEffect
     [DataField]
     public bool Warning;
 
+    /// <summary>
+    ///     vg13 <c>visible_message(others, self)</c>: what everyone else sees, given the drinker as "target".
+    /// </summary>
+    [DataField]
+    public LocId? Others;
+
     public override void Apply(VgReagentArgs args)
     {
         var message = Messages.Count > 0 ? IoCManager.Resolve<IRobustRandom>().Pick(Messages) : Message;
         if (message == null)
             return;
 
-        args.System<VgPopupSystem>().Self(args.Target, Loc.GetString(message.Value), null,
+        var others = Others == null ? null : Loc.GetString(Others.Value, ("target", args.Target));
+        args.System<VgPopupSystem>().Visible(args.Target, others, Loc.GetString(message.Value), null,
             Warning ? PopupType.MediumCaution : PopupType.Medium);
     }
 }

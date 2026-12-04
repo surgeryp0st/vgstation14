@@ -1,0 +1,409 @@
+# vg13 recipes (Chemistry-Recipes.dm) for drinks_more.yml. SS14 ids where both games have the ingredient: kahlua is
+# CoffeeLiqueur, egg yolk Egg, welding fuel WeldingFuel, coco CocoaPowder.
+
+- type: reaction
+  id: VgBwine
+  reactants:
+    JuiceBerry:
+      amount: 10
+    Enzyme:
+      amount: 5
+      catalyst: true
+  products:
+    bwine: 10
+
+- type: reaction
+  id: VgRagstoriches
+  reactants:
+    Vodka:
+      amount: 1
+    Cognac:
+      amount: 1
+    karmotrine:
+      amount: 3
+  products:
+    ragstoriches: 5
+
+- type: reaction
+  id: VgBadTouch
+  reactants:
+    Rum:
+      amount: 2
+    CoffeeLiqueur:
+      amount: 1
+    Ice:
+      amount: 1
+    karmotrine:
+      amount: 1
+  products:
+    bad_touch: 5
+
+- type: reaction
+  id: VgElectricSheep
+  reactants:
+    Wine:
+      amount: 1
+    Silicon:
+      amount: 1
+    karmotrine:
+      amount: 3
+  products:
+    electric_sheep: 5
+
+- type: reaction
+  id: VgSuicide
+  reactants:
+    SpaceMountainWind:
+      amount: 1
+    DrGibb:
+      amount: 1
+    Cola:
+      amount: 1
+    LemonLime:
+      amount: 1
+    karmotrine:
+      amount: 1
+  products:
+    suicide: 5
+
+- type: reaction
+  id: VgMetabuddy
+  reactants:
+    TonicWater:
+      amount: 2
+    karmotrine:
+      amount: 3
+  products:
+    metabuddy: 5
+
+- type: reaction
+  id: VgWaifu
+  reactants:
+    Sake:
+      amount: 1
+    karmotrine:
+      amount: 4
+  products:
+    waifu: 5
+
+- type: reaction
+  id: VgHusbando
+  reactants:
+    ManlyDorf:
+      amount: 1
+    karmotrine:
+      amount: 4
+  products:
+    husbando: 5
+
+- type: reaction
+  id: VgTomboy
+  reactants:
+    husbando:
+      amount: 1
+    waifu:
+      amount: 1
+  products:
+    tomboy: 2
+
+- type: reaction
+  id: VgBeepskyClassic
+  reactants:
+    BeepskySmash:
+      amount: 2
+    karmotrine:
+      amount: 3
+  products:
+    beepsky_classic: 5
+
+- type: reaction
+  id: VgSpiders
+  reactants:
+    clonexadone:
+      amount: 3
+    karmotrine:
+      amount: 2
+  products:
+    spiders: 5
+
+- type: reaction
+  id: VgWeedEater
+  reactants:
+    SpaceDrugs:
+      amount: 1
+    Amatoxin:
+      amount: 1
+    psilocybin:
+      amount: 1
+    karmotrine:
+      amount: 2
+  products:
+    weed_eater: 5
+
+- type: reaction
+  id: VgGravitationalsingulo
+  reactants:
+    Singulo:
+      amount: 1
+    karmotrine:
+      amount: 4
+  products:
+    gravitationalsingulo: 1
+
+- type: reaction
+  id: VgCider
+  reactants:
+    JuiceApple:
+      amount: 10
+    Enzyme:
+      amount: 5
+      catalyst: true
+  products:
+    cider: 10
+
+- type: reaction
+  id: VgPinklady
+  reactants:
+    Gin:
+      amount: 3
+    cherryjelly:
+      amount: 1
+  products:
+    pinklady: 4
+
+- type: reaction
+  id: VgSnakebite
+  reactants:
+    Beer:
+      amount: 5
+    cider:
+      amount: 5
+  products:
+    snakebite: 10
+
+- type: reaction
+  id: VgMudslide
+  reactants:
+    Antifreeze:
+      amount: 1
+    BlackRussian:
+      amount: 1
+    IrishCream:
+      amount: 1
+  products:
+    mudslide: 3
+
+- type: reaction
+  id: VgBoysenberryBlizzard
+  reactants:
+    Plasma:
+      amount: 1
+    SnowWhite:
+      amount: 4
+    JuiceBerry:
+      amount: 1
+  products:
+    boysenberry_blizzard: 5
+
+- type: reaction
+  id: VgMidnightkiss
+  reactants:
+    Vodka:
+      amount: 1
+    BlueCuracao:
+      amount: 1
+    Champagne:
+      amount: 3
+  products:
+    midnightkiss: 5
+
+- type: reaction
+  id: VgCorpsereviver
+  reactants:
+    Gin:
+      amount: 1
+    JuiceLemon:
+      amount: 1
+    triplesec:
+      amount: 1
+    Wine:
+      amount: 1
+    Absinthe:
+      amount: 1
+  products:
+    corpsereviver: 5
+
+- type: reaction
+  id: VgChampagnecocktail
+  reactants:
+    Champagne:
+      amount: 2
+    Cognac:
+      amount: 1
+    bitters:
+      amount: 1
+    Sugar:
+      amount: 1
+  products:
+    champagnecocktail: 5
+
+- type: reaction
+  id: VgKamikaze
+  reactants:
+    Vodka:
+      amount: 1
+    triplesec:
+      amount: 1
+    JuiceLime:
+      amount: 1
+  products:
+    kamikaze: 3
+
+- type: reaction
+  id: VgWhiskeytonic
+  reactants:
+    Whiskey:
+      amount: 1
+    TonicWater:
+      amount: 1
+  products:
+    whiskeytonic: 2
+
+- type: reaction
+  id: VgDragonsblood
+  reactants:
+    cinnamonwhisky:
+      amount: 2
+    JuiceBerry:
+      amount: 1
+  products:
+    dragonsblood: 3
+
+- type: reaction
+  id: VgFireballcider
+  reactants:
+    JuiceApple:
+      amount: 2
+    cinnamonwhisky:
+      amount: 1
+  products:
+    fireballcider: 3
+
+- type: reaction
+  id: VgManhattanfireball
+  reactants:
+    cinnamonwhisky:
+      amount: 2
+    Vermouth:
+      amount: 1
+  products:
+    manhattanfireball: 3
+
+- type: reaction
+  id: VgFirerita
+  reactants:
+    cinnamonwhisky:
+      amount: 1
+    triplesec:
+      amount: 1
+    Tequila:
+      amount: 3
+  products:
+    firerita: 5
+
+- type: reaction
+  id: VgSangria
+  reactants:
+    Wine:
+      amount: 2
+    JuiceOrange:
+      amount: 1
+    SodaWater:
+      amount: 1
+  products:
+    sangria: 4
+
+- type: reaction
+  id: VgChangelingstab
+  reactants:
+    ChangelingSting:
+      amount: 1
+    Nothing:
+      amount: 1
+    karmotrine:
+      amount: 3
+  products:
+    changelingstab: 5
+
+- type: reaction
+  id: VgPintpointer
+  reactants:
+    AtomicBomb:
+      amount: 1
+    SyndicateBomb:
+      amount: 1
+  products:
+    pintpointer: 2
+
+- type: reaction
+  id: VgMintymule
+  reactants:
+    mintessence:
+      amount: 1
+    IcedBeer:
+      amount: 1
+    JuiceLime:
+      amount: 1
+  products:
+    mintymule: 3
+
+- type: reaction
+  id: VgEtank
+  reactants:
+    Coffee:
+      amount: 1
+    Iron:
+      amount: 1
+    Lithium:
+      amount: 1
+    WeldingFuel:
+      amount: 1
+    Aluminium:
+      amount: 1
+  products:
+    etank: 5
+
+- type: reaction
+  id: VgFrostbite
+  reactants:
+    minttoxin:
+      amount: 1
+    Ice:
+      amount: 1
+    JuiceLime:
+      amount: 1
+    FrostOil:
+      amount: 1
+  products:
+    frostbite: 5
+
+- type: reaction
+  id: VgHotCocoSubhuman
+  minTemp: 353.15
+  reactants:
+    Water:
+      amount: 2
+    CocoaPowder:
+      amount: 1
+  products:
+    hot_coco_subhuman: 2
+
+- type: reaction
+  id: VgGravitationalsingularitea
+  reactants:
+    singularitea:
+      amount: 1
+    karmotrine:
+      amount: 4
+  products:
+    gravitationalsingularitea: 1
