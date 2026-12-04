@@ -12,11 +12,13 @@ Under way (much of it still partial):
 
 - Health, damage and combat: limbs, organs, blood, pain, grabs, guns, surgery, implants
 - Medical equipment: health analyzer, body scanner, sleeper, cryo cell, defibrillator, IV drip
-- Chemistry, metabolism, atmospherics, fire and body temperature
-- Species, tile-based movement, slipping, reach and view
-- Power (APC area channels, vg13 numbers) and hydroponics
+- Chemistry, metabolism, atmospherics (including air control consoles and airlock cycling), fire and body temperature
+- Species, tile-based movement (with optional prediction of your own steps), slipping, reach and view
+- Power (APC area channels, vg13 numbers)
+- Kitchen and hydroponics: food, recipes, custom dishes, cooking machines, trays, seeds and plant chemicals
+- vg13's HUD: inventory, hands, combat controls and bag storage
 - Chat, examine, lobby and character options
-- /vg/station13's Box station as the main map, converted with its walls, doors, furniture and closets
+- /vg/station13's Box station as the default map, with arrivals, converted with its walls, doors, furniture, closets and many of its objects
 
 Not started or barely started: most departments (research, mining, virology, genetics, robotics, cargo and others) and antagonists.
 
@@ -38,7 +40,7 @@ dotnet build Content.Client
 ./runclient.sh
 ```
 
-The client connects to `localhost:1212`. More on the engine and setup is in the [SS14 documentation](https://docs.spacestation14.com/en/general-development/setup.html).
+The client connects to `localhost:1212`. For a quick playtest on Windows, `Tools/_VG/playtest.ps1` builds and starts both, skipping the lobby (Box, as Captain). More on the engine and setup is in the [SS14 documentation](https://docs.spacestation14.com/en/general-development/setup.html).
 
 ## /vg/station
 
