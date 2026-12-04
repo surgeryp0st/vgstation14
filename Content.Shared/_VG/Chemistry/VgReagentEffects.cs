@@ -505,7 +505,7 @@ public sealed partial class VgActivatedCharcoal : VgReagentEffect
 ///     Answered server-side, where temperature lives.
 /// </summary>
 [ByRefEvent]
-public record struct VgMoveBodyTemperatureEvent(float Target, float Rate, bool WarmOnly = false);
+public record struct VgMoveBodyTemperatureEvent(float Target, float Rate, bool WarmOnly = false, bool CoolOnly = false);
 
 /// <summary>
 ///     Leporazine's pull towards 310 K, in vg13 as <c>40 * TEMPERATURE_DAMAGE_COEFFICIENT</c> per Life() tick.
@@ -524,9 +524,15 @@ public sealed partial class VgMoveBodyTemperature : VgReagentEffect
     [DataField]
     public bool WarmOnly;
 
+    /// <summary>
+    ///     Only cools down to <see cref="Target"/>, never warms (mint's <c>if(bodytemperature &gt; 310)</c>).
+    /// </summary>
+    [DataField]
+    public bool CoolOnly;
+
     public override void Apply(VgReagentArgs args)
     {
-        var ev = new VgMoveBodyTemperatureEvent(Target, Rate, WarmOnly);
+        var ev = new VgMoveBodyTemperatureEvent(Target, Rate, WarmOnly, CoolOnly);
         args.EntityManager.EventBus.RaiseLocalEvent(args.Target, ref ev);
     }
 }

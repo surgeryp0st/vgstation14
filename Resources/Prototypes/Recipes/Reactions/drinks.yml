@@ -529,7 +529,7 @@
   reactants:
     GargleBlaster:
       amount: 1
-    THC:
+    psilocybin: # VG: vg13's recipe (psilocybin, not THC)
       amount: 1
   products:
     HippiesDelight: 2

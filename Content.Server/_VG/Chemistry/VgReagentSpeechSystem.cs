@@ -14,11 +14,12 @@ using Robust.Shared.Random;
 namespace Content.Server._VG.Chemistry;
 
 /// <summary>
+///     Reagents that make a mob speak: vg13 <c>M.say()</c> from a reagent (<see cref="VgReagentSayEvent"/>), and
 ///     vg13 piccolyn on_mob_life(): a conscious mob with health of 90 or more and under 10 brain damage thanks the
 ///     nearest conscious human in sight wearing a medical uniform, by first name, and the piccolyn is gone. Not ported:
 ///     thanking medical borgs (no vg13 borg modules).
 /// </summary>
-public sealed class VgPiccolynSystem : EntitySystem
+public sealed class VgReagentSpeechSystem : EntitySystem
 {
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private DamageableSystem _damageable = default!;
@@ -43,6 +44,12 @@ public sealed class VgPiccolynSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<TransformComponent, VgThankDoctorEvent>(OnThank);
+        SubscribeLocalEvent<TransformComponent, VgReagentSayEvent>(OnSay);
+    }
+
+    private void OnSay(EntityUid uid, TransformComponent xform, ref VgReagentSayEvent args)
+    {
+        _chat.TrySendInGameICMessage(uid, args.Line, InGameICChatType.Speak, false);
     }
 
     private void OnThank(EntityUid uid, TransformComponent xform, ref VgThankDoctorEvent args)

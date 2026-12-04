@@ -1,3 +1,4 @@
+using Robust.Shared.Random;
 using Content.Shared._VG.Chemistry;
 using Content.Shared.Chemistry.Reaction;
 using Content.Shared.Chemistry.Reagent;
@@ -186,7 +187,7 @@ public sealed partial class VgMeltTablesTileReaction : ITileReaction
     }
 
     /// <summary>vg13 /obj/structure/table: SS14's tables (and vg13's, which are SS14's with vg13's icons).</summary>
-    private static bool IsTable(Robust.Shared.Prototypes.IPrototypeManager proto, string id)
+    public static bool IsTable(Robust.Shared.Prototypes.IPrototypeManager proto, string id)
     {
         foreach (var (parent, _) in proto.EnumerateAllParents<Robust.Shared.Prototypes.EntityPrototype>(id, includeSelf: true))
         {
@@ -194,5 +195,58 @@ public sealed partial class VgMeltTablesTileReaction : ITileReaction
                 return true;
         }
         return false;
+    }
+}
+
+/// <summary>
+///     vg13 metatable mutagen reaction_obj(): spilled on a table, the table turns into another kind of table.
+/// </summary>
+[UsedImplicitly]
+[DataDefinition]
+public sealed partial class VgReshapeTablesTileReaction : ITileReaction
+{
+    /// <summary>vg13's tabletypes: plain, wooden, poker, glass, plasma glass, reinforced, clockwork.</summary>
+    [DataField]
+    public List<string> Tables = new()
+        { "Table", "TableWood", "TableCard", "TableGlass", "TablePlasmaGlass", "TableReinforced", "TableBrass" };
+
+    public FixedPoint2 TileReact(TileRef tile,
+        ReagentPrototype reagent,
+        FixedPoint2 reactVolume,
+        IEntityManager entityManager,
+        List<ReagentData>? data)
+    {
+        if (reactVolume <= FixedPoint2.Zero ||
+            !entityManager.TryGetComponent<MapGridComponent>(tile.GridUid, out var grid))
+        {
+            return FixedPoint2.Zero;
+        }
+
+        var proto = IoCManager.Resolve<Robust.Shared.Prototypes.IPrototypeManager>();
+        var random = IoCManager.Resolve<Robust.Shared.Random.IRobustRandom>();
+        var popup = entityManager.System<Content.Shared.Popups.SharedPopupSystem>();
+        var tables = entityManager.System<SharedMapSystem>()
+            .GetAnchoredEntities(tile.GridUid, grid, tile.GridIndices).ToList();
+
+        foreach (var table in tables)
+        {
+            if (entityManager.GetComponent<MetaDataComponent>(table).EntityPrototype is not { } tableProto
+                || !VgMeltTablesTileReaction.IsTable(proto, tableProto.ID))
+            {
+                continue;
+            }
+
+            var xform = entityManager.GetComponent<TransformComponent>(table);
+            var coords = xform.Coordinates;
+            var rotation = xform.LocalRotation;
+            popup.PopupCoordinates(Loc.GetString("vg-metatable-reshapes",
+                ("table", entityManager.GetComponent<MetaDataComponent>(table).EntityName)), coords,
+                Content.Shared.Popups.PopupType.Medium);
+            entityManager.QueueDeleteEntity(table);
+            var replacement = entityManager.SpawnEntity(random.Pick(Tables), coords);
+            entityManager.System<SharedTransformSystem>().SetLocalRotation(replacement, rotation);
+        }
+
+        return FixedPoint2.Zero;
     }
 }
