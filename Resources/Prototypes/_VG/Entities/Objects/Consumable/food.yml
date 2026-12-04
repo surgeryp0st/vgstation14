@@ -6777,6 +6777,7 @@
         Quantity: 1
   - type: Edible
     transferAmount: 1
+  - type: VgIcecream
   - type: VgFood
     flags: [Sweet]
 
@@ -6801,6 +6802,7 @@
         Quantity: 2
   - type: Edible
     transferAmount: 3
+  - type: VgIcecream
   - type: VgFood
     flags: [Sweet]
 
@@ -6825,6 +6827,7 @@
         Quantity: 2
   - type: Edible
     transferAmount: 6
+  - type: VgIcecream
   - type: VgFood
     flags: [Sweet]
 

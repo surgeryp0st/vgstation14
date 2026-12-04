@@ -208,6 +208,8 @@ def main():
         plate_icon = (vg_food.strip(f.var('plate_icon')) or '').strip()
         if plate_icon and plate_icon != 'fullycustom':
             comps += ['  - type: VgPlateIcon', f'    state: {yaml_str(plate_icon)}']
+        if path == SNACKS + '/icecream' or path.startswith(SNACKS + '/icecream/'):
+            comps += ['  - type: VgIcecream']
         if path in POISON_SACS:
             comps += ['  - type: VgPoisonSacs', f'    gland: {food_id(POISON_SACS[path])}']
         flags = set(re.findall(r'FOOD_\w+', f.food_flags))
