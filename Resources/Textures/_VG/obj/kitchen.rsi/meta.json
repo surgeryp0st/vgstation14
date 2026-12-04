@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/kitchen.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "rolling_pin"
+    },
+    {
+      "name": "spoon"
+    },
+    {
+      "name": "spoon_bent"
+    },
+    {
+      "name": "pspoon"
+    },
+    {
+      "name": "spork"
+    },
+    {
+      "name": "pspork"
+    },
+    {
+      "name": "fork"
+    },
+    {
+      "name": "pfork"
+    },
+    {
+      "name": "knife"
+    },
+    {
+      "name": "pknife"
+    },
+    {
+      "name": "smallknife"
+    },
+    {
+      "name": "butch"
+    },
+    {
+      "name": "mcleaver"
+    },
+    {
+      "name": "mw"
+    },
+    {
+      "name": "mwo",
+      "delays": [
+        [
+          1.5,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "mw1"
+    },
+    {
+      "name": "mw0"
+    },
+    {
+      "name": "mwb"
+    },
+    {
+      "name": "mwbloody"
+    },
+    {
+      "name": "mwbloodyo"
+    },
+    {
+      "name": "mwbloody-flick",
+      "delays": [
+        [
+          0.5,
+          1.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "mwbloody0"
+    },
+    {
+      "name": "icecream_cone"
+    },
+    {
+      "name": "icecream_cup"
+    },
+    {
+      "name": "grinder"
+    },
+    {
+      "name": "grbloody"
+    },
+    {
+      "name": "grjam"
+    },
+    {
+      "name": "gruse"
+    },
+    {
+      "name": "gridle"
+    },
+    {
+      "name": "fridge"
+    },
+    {
+      "name": "fridgeopen"
+    },
+    {
+      "name": "fridgeg"
+    },
+    {
+      "name": "fridger"
+    },
+    {
+      "name": "processor"
+    },
+    {
+      "name": "processor1",
+      "delays": [
+        [
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "autogibber",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    }
+  ]
+}

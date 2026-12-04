@@ -41,9 +41,9 @@ public sealed class VgFurnitureTest
             mob = At("MobHuman", 3, 2);
         });
 
-        await pair.RunTicksSync(10);
+        await pair.RunTicksSync(pair.SecondsToTicks(10 / 30f));
         await server.WaitPost(() => Assert.That(buckle.TryBuckle(mob, null, seat, popup: false)));
-        await pair.RunTicksSync(10);
+        await pair.RunTicksSync(pair.SecondsToTicks(10 / 30f));
 
         bool Belted()
         {
@@ -62,7 +62,7 @@ public sealed class VgFurnitureTest
         });
 
         await server.WaitPost(() => Assert.That(buckle.TryUnbuckle(mob, null, popup: false)));
-        await pair.RunTicksSync(10);
+        await pair.RunTicksSync(pair.SecondsToTicks(10 / 30f));
         await pair.Client.WaitAssertion(() => Assert.That(Belted(), Is.False, "seatbelt gone when unbuckled"));
 
         await pair.CleanReturnAsync();

@@ -17,3 +17,16 @@
   - VgBoneMender
   - VgClot
   - VgDiamondDrill
+
+# vg13's advanced kidneys need programming 2 and biotech 4.
+- type: technology
+  id: VgToxinFilters
+  name: research-technology-vg-toxin-filters
+  icon:
+    sprite: _VG/obj/surgery.rsi
+    state: advanced-kidneys
+  discipline: CivilianServices
+  tier: 2
+  cost: 5000
+  recipeUnlocks:
+  - VgOrganKidneysFilter

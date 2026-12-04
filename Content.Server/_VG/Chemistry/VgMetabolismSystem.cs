@@ -73,13 +73,13 @@ public sealed partial class VgMetabolismSystem : EntitySystem
 
     /// <summary>
     ///     The toxins a bruised liver can't cope with (vg13 handle_toxins(): plasma, cyanide, amatoxin, chloral hydrate,
-    ///     carpotoxin, mindbreaker, zombie powder, SACIDS, PACIDS, TOXINS, LEXORINS). Formic acid, solanine and
-    ///     coriamyrtin aren't ported yet.
+    ///     carpotoxin, mindbreaker, zombie powder, SACIDS, PACIDS, TOXINS, LEXORINS).
     /// </summary>
     private static readonly string[] LiverToxinList =
     {
         "Plasma", "cyanide", "Amatoxin", "ChloralHydrate", "CarpoToxin", "MindbreakerToxin", "zombiepowder",
-        "SulfuricAcid", "FluorosulfuricAcid", "PolytrinicAcid", "Phenol", "Toxin", "lexorin",
+        "SulfuricAcid", "FluorosulfuricAcid", "formic_acid", "PolytrinicAcid", "Phenol", "phenol", "Toxin", "solanine",
+        "lexorin", "coriamyrtin",
     };
 
     public override void Initialize()
@@ -135,7 +135,7 @@ public sealed partial class VgMetabolismSystem : EntitySystem
     {
         var current = ent.Comp.Temperature;
         var target = args.Target;
-        if (args.WarmOnly && current >= target)
+        if (args.WarmOnly && current >= target || args.CoolOnly && current <= target)
             return;
 
         var next = current > target ? Math.Max(target, current - args.Rate) : Math.Min(target, current + args.Rate);
@@ -187,7 +187,7 @@ public sealed partial class VgMetabolismSystem : EntitySystem
 
                 foreach (var effect in vg.Effects)
                 {
-                    if (effect.InTickRange(vgTick) && SpeciesAllows(ent, effect) && (effect.Chance >= 100 || _random.Prob(effect.Chance / 100)))
+                    if (effect.InTickRange(vgTick) && effect.InVolumeRange(volume.Float()) && SpeciesAllows(ent, effect) && (effect.Chance >= 100 || _random.Prob(effect.Chance / 100)))
                         effect.Apply(args2);
                 }
 
@@ -213,6 +213,8 @@ public sealed partial class VgMetabolismSystem : EntitySystem
 
         if (args.LifeTick % LiverAccuracy == 0)
             LiverToxins(ent, chemicals);
+
+        KidneyFilter(ent, bloodstream.BloodSolution!.Value);
 
         _status.SetPainResistance(ent, painResistance);
 
@@ -335,5 +337,33 @@ public sealed partial class VgMetabolismSystem : EntitySystem
 
         if (tox > 0)
             _damageable.TryChangeDamage(ent.Owner, new DamageSpecifier(_proto.Index<DamageTypePrototype>(VgDamageTranslation.Toxin), tox), true);
+    }
+
+    /// <summary>
+    ///     vg13 /datum/organ/internal/kidney/filter process(): toxin filters take toxins out of the blood every Life()
+    ///     tick, at these multiples of REM (cheesy gloop isn't ported).
+    /// </summary>
+    private static readonly (string[] Reagents, float Amount)[] FilteredToxins =
+    {
+        (new[] { "Toxin", "PlantBGone", "insecticide", "solanine" }, 1),
+        (new[] { "stoxin", "stoxin2", "valerenic_acid" }, 2),
+        (new[] { "SulfuricAcid", "formic_acid" }, 0.5f),
+        (new[] { "Plasma", "suxameth", "CarpoToxin" }, 0.5f),
+        (new[] { "potassium_hydroxide", "cyanide", "Amatoxin", "MindbreakerToxin" }, 1),
+        (new[] { "ChloralHydrate" }, 2),
+    };
+
+    private void KidneyFilter(Entity<VgMetabolismComponent> ent, Entity<SolutionComponent> soln)
+    {
+        if (!_body.TryGetOrgan(ent.Owner, VgOrgans.Kidneys, out var kidneys) || !kidneys.Filter || kidneys.CutAway)
+            return;
+
+        foreach (var (reagents, amount) in FilteredToxins)
+        {
+            foreach (var reagent in reagents)
+            {
+                _solutions.RemoveReagent(soln, reagent, FixedPoint2.New(amount * VgChemistry.Rem));
+            }
+        }
     }
 }

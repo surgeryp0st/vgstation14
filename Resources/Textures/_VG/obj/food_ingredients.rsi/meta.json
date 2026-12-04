@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/food_ingredients.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "dough"
+    },
+    {
+      "name": "flat dough"
+    },
+    {
+      "name": "doughslice"
+    },
+    {
+      "name": "bun"
+    },
+    {
+      "name": "bun_robo"
+    },
+    {
+      "name": "bun_ass"
+    },
+    {
+      "name": "bun_clown"
+    },
+    {
+      "name": "bun_mime"
+    },
+    {
+      "name": "bun_ghost"
+    },
+    {
+      "name": "bun_donut"
+    },
+    {
+      "name": "bun_spell"
+    },
+    {
+      "name": "novadough"
+    },
+    {
+      "name": "bun_nova"
+    }
+  ]
+}

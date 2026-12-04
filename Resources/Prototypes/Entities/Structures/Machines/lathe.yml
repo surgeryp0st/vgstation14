@@ -319,6 +319,7 @@
     - MechParts
     - MechEquipment
     - PowerCells
+    - VgRoboticOrgans # VG: vg13 robotic organs
   - type: MaterialStorage
     whitelist: *StandardMaterialWhitelist
   - type: OreSiloClient
@@ -540,7 +541,13 @@
 
 - type: entity
   id: Biogenerator
+  parent: VgBiogenerator # VG: vg13's, in _VG/Entities/Structures/Machines/biogenerator.yml
+  categories: [ HideSpawnMenu ]
+
+- type: entity # VG: SS14's biogenerator, dormant
+  id: SS14Biogenerator
   parent: BaseLathe
+  categories: [ HideSpawnMenu ]
   name: biogenerator
   description: Converts plants into biomass, which can be used to construct useful items.
   components:

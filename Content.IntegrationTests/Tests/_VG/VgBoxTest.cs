@@ -63,6 +63,26 @@ public sealed class VgBoxTest
             Assert.That(lights, Is.GreaterThan(100));
             Assert.That(lit, Is.GreaterThanOrEqualTo(lights * 0.8), $"only {lit} of {lights} lights are powered");
 
+            // The converter's LV runs reach every anchored machine that takes power (bar Box's gas chambers across
+            // space, and the shuttles that dock).
+            var machines = 0;
+            var wired = 0;
+            var machineQuery = entMan.EntityQueryEnumerator<ApcPowerReceiverComponent, Content.Server.Power.Components.ExtensionCableReceiverComponent>();
+            var unwired = new List<string>();
+            while (machineQuery.MoveNext(out var machine, out var power, out var cable))
+            {
+                // Portable machines (space heaters, scrubbers) only plug in once anchored.
+                if (!power.NeedsPower || !entMan.GetComponent<TransformComponent>(machine).Anchored)
+                    continue;
+                machines++;
+                if (cable.Provider != null)
+                    wired++;
+                else
+                    unwired.Add(entMan.GetComponent<MetaDataComponent>(machine).EntityPrototype?.ID ?? "?");
+            }
+            TestContext.Out.WriteLine($"{wired} of {machines} machines on LV cable; not: {string.Join(", ", unwired)}");
+            Assert.That(machines - wired, Is.LessThanOrEqualTo(20), $"{machines - wired} of {machines} machines aren't on LV cable: {string.Join(", ", unwired)}");
+
             // vg13 conveyor switches are levers linked to the belts with their id_tag: every lever runs its belts.
             var links = entMan.System<DeviceLinkSystem>();
             var levers = 0;

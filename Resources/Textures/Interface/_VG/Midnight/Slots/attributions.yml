@@ -1,0 +1,4 @@
+- files: ["back.png", "belt.png", "ears.png", "glasses.png", "gloves.png", "hand_l.png", "hand_l_no_letter.png", "hand_m.png", "hand_r.png", "hand_r_no_letter.png", "head.png", "id.png", "mask.png", "neck.png", "pocket.png", "shoes.png", "suit.png", "suit_storage.png", "toggle.png", "uniform.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/screen1_Midnight.dmi"
+  source: "https://github.com/vgstation-coders/vgstation13"

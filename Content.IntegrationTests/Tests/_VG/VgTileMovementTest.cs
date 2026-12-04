@@ -1,4 +1,5 @@
 #nullable enable
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Content.Shared._VG.Combat;
@@ -86,7 +87,7 @@ public sealed class VgTileMovementTest
             Assert.That(glide.Offset, Is.EqualTo(new Vector2(0, -1)), "drawn gliding from where it was");
         });
 
-        await server.WaitRunTicks(29);
+        await server.WaitRunTicks(pair.SecondsToTicks(29 / 30f));
         await server.WaitAssertion(() =>
         {
             var run = Pos(entMan, runner);
@@ -100,6 +101,74 @@ public sealed class VgTileMovementTest
                 // vg13 humans run at most 7.6 tiles a second.
                 Assert.That(run.Y - 0.5f, Is.InRange(4f, 8f), "about vg13's running speed");
             });
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    ///     Border objects (directional windows, windoors) stop only steps across their edge: a mob standing beside
+    ///     them stays on its tile's centre, and walks along a row of them, on its own tiles or the next ones.
+    /// </summary>
+    [Test]
+    [TestCase("VgWindowReinforcedDirectional")]
+    [TestCase("VgWindoor")]
+    public async Task BorderObjectsDontShoveOrBlockWalkingAlong(string proto)
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        var dirs = new[] { Direction.North, Direction.East, Direction.South, Direction.West };
+        var humans = new List<(EntityUid Mob, Direction Along)>();
+
+        await server.WaitPost(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            var xforms = entMan.System<SharedTransformSystem>();
+            // Per window direction, a row of them along their edge, a mob on the windows' tiles and one on the tiles
+            // beside, each walking along the row.
+            for (var i = 0; i < dirs.Length; i++)
+            {
+                var facing = dirs[i];
+                var vertical = facing is Direction.East or Direction.West;
+                var along = vertical ? Direction.North : Direction.East;
+                var beside = facing.ToIntVec();
+                var start = vertical ? new Vector2i(8 + i * 2, 1) : new Vector2i(1, 1 + i * 2);
+                for (var n = 0; n < 6; n++)
+                {
+                    var tile = start + along.ToIntVec() * n;
+                    var window = entMan.SpawnEntity(proto, At(map.Grid, tile.X, tile.Y));
+                    xforms.SetLocalRotation(window, facing.ToAngle() - Direction.South.ToAngle());
+                }
+                humans.Add((entMan.SpawnEntity("MobHuman", At(map.Grid, start.X, start.Y)), along));
+                humans.Add((entMan.SpawnEntity("MobHuman", At(map.Grid, start.X + beside.X, start.Y + beside.Y)), along));
+            }
+        });
+
+        await server.WaitRunTicks(60);
+        var starts = new List<Vector2>();
+        await server.WaitPost(() =>
+        {
+            foreach (var (mob, along) in humans)
+            {
+                var pos = Pos(entMan, mob);
+                starts.Add(pos);
+                Assert.That(pos.X % 1, Is.EqualTo(0.5f).Within(0.001f), "not shoved off its tile's centre");
+                Assert.That(pos.Y % 1, Is.EqualTo(0.5f).Within(0.001f), "not shoved off its tile's centre");
+                Walk(entMan, mob, along);
+            }
+        });
+
+        await server.WaitRunTicks(20);
+        await server.WaitAssertion(() =>
+        {
+            for (var i = 0; i < humans.Count; i++)
+            {
+                var moved = Pos(entMan, humans[i].Mob) - starts[i];
+                Assert.That(moved.Length(), Is.GreaterThanOrEqualTo(2f), $"mob {i} walks along the {proto}s");
+            }
         });
 
         await pair.CleanReturnAsync();
@@ -582,7 +651,7 @@ public sealed class VgTileMovementTest
             Assert.That(entMan.GetComponent<VgTileMoverComponent>(latticeWalker).DriftDir, Is.EqualTo(Direction.East));
         });
 
-        await server.WaitRunTicks(35); // a bit over 1 s at 30 ticks
+        await server.WaitRunTicks(pair.SecondsToTicks(35 / 30f)); // a bit over 1 s
         await server.WaitAssertion(() =>
         {
             Assert.That(Pos(entMan, floater), Is.EqualTo(new Vector2(6.5f, 3.5f)), "two drift steps");

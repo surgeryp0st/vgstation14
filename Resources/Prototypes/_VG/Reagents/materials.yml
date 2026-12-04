@@ -1,0 +1,457 @@
+# vg13 material reagents (vgstation13 code/modules/reagents/reagents/reagents_material.dm): what they do in the body,
+# on SS14's element reagents where both games have one. VgAdjustRadiation amounts are multiples of REM, so vg13's flat
+# apply_radiation(x) is 2x here. Iron (and nutriment, and zeta dust for greys) speed up blood regeneration in
+# VgBodySystem.Blood.cs. Gold, silver and iron do nothing in the body, as in vg13.
+# Not ported: phazon's random mutations (wait on genetics), diamond dust healing golems (no golems), zeta dust's
+# reticulite and its burning splash on wounds, wax taking dyes, uranium's green glow decal and plant mutations,
+# thallium being unremovable, fission (no reactor), and killer pheromones (retaliating mobs).
+
+# vg13 plasma: 3 REM of toxin a tick (not for plasmamen), and it eats inaprovaline.
+- type: vgReagent
+  id: Plasma
+  effects:
+  - !type:VgAdjustDamage
+    exceptSpecies: [ Plasmaman ]
+    type: Toxin
+    amount: 3
+  - !type:VgRemoveReagents
+    exceptSpecies: [ Plasmaman ]
+    reagents: [ inaprovaline ]
+    amount: 2
+
+- type: vgReagent
+  id: Uranium
+  effects:
+  - !type:VgAdjustRadiation
+    amount: 2 # 1, flat
+
+# vg13 lead: a weaker mercury.
+- type: vgReagent
+  id: Lead
+  effects:
+  - !type:VgAdjustBrainLoss
+    amount: 2 # 1, flat
+
+# vg13 diamond dust: not a good idea to eat crystal powder.
+- type: reagent
+  id: diamond
+  name: reagent-name-vg-diamond
+  group: Elements
+  desc: reagent-desc-vg-diamond
+  physicalDesc: reagent-physical-desc-crystalline
+  flavor: chalky
+  color: "#C4D4E0"
+
+- type: vgReagent
+  id: diamond
+  effects:
+  - !type:VgAdjustDamage
+    type: Brute
+    amount: 5
+  - !type:VgEmote
+    chance: 30
+    emote: Scream
+
+# vg13 zeta dust: grey food. Others take a little burn and heat now and then (and half the time it treats toxins),
+# and it drains their blood instead of letting it regenerate. Spilled, it cleans blood off the floor.
+- type: reagent
+  id: zetadust
+  name: reagent-name-vg-zetadust
+  group: Elements
+  desc: reagent-desc-vg-zetadust
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: chalky
+  color: "#336666"
+  tileReactions:
+  - !type:CleanDecalsReaction
+    cleanCost: 0.01
+
+- type: vgReagent
+  id: zetadust
+  effects:
+  - !type:VgGroup
+    exceptSpecies: [ Grey ]
+    chance: 25
+    effects:
+    - !type:VgAdjustDamage
+      type: Burn
+      amount: 0.5
+    - !type:VgMoveBodyTemperature
+      target: 10000
+      rate: 1.5
+  - !type:VgAdjustDamage
+    exceptSpecies: [ Grey ]
+    chance: 12.5 # prob(25) then prob(50)
+    type: Toxin
+    amount: -1
+
+- type: reagent
+  id: phazon
+  name: reagent-name-vg-phazon
+  group: Elements
+  desc: reagent-desc-vg-phazon
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: metallic
+  color: "#5E02F8"
+
+- type: vgReagent
+  id: phazon
+  effects:
+  - !type:VgAdjustRadiation
+    amount: 10 # 5, flat
+
+# vg13 plasticide: really weak, but lasts very long untreated.
+- type: reagent
+  id: plasticide
+  name: reagent-name-vg-plasticide
+  group: Toxins
+  desc: reagent-desc-vg-plasticide
+  physicalDesc: reagent-physical-desc-oily
+  flavor: bitter
+  color: "#CF3600"
+
+- type: vgReagent
+  id: plasticide
+  metabolism: 0.01
+  effects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 0.2
+    flat: true
+
+- type: reagent
+  id: sawdust
+  name: reagent-name-vg-sawdust
+  group: Elements
+  desc: reagent-desc-vg-sawdust
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: chalky
+  color: "#FFBB88"
+
+- type: reagent
+  id: pulp
+  name: reagent-name-vg-pulp
+  group: Elements
+  desc: reagent-desc-vg-pulp
+  physicalDesc: reagent-physical-desc-pulpy
+  flavor: bitter
+  color: "#FFBB88"
+
+- type: reagent
+  id: silicate
+  name: reagent-name-vg-silicate
+  group: Elements
+  desc: reagent-desc-vg-silicate
+  physicalDesc: reagent-physical-desc-reflective
+  flavor: chalky
+  color: "#C7FFFF"
+
+- type: reagent
+  id: potassium_carbonate
+  name: reagent-name-vg-potassium-carbonate
+  group: Elements
+  desc: reagent-desc-vg-potassium-carbonate
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: salty
+  color: "#A0A0A0"
+
+# vg13 ferrouranium: uranium with iron in it, as radioactive.
+- type: reagent
+  id: ferrouranium
+  name: reagent-name-vg-ferrouranium
+  group: Elements
+  desc: reagent-desc-vg-ferrouranium
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#A0C0C0"
+
+- type: vgReagent
+  parent: Uranium
+  id: ferrouranium
+
+- type: reagent
+  id: wax
+  name: reagent-name-vg-wax
+  group: Elements
+  desc: reagent-desc-vg-wax
+  physicalDesc: reagent-physical-desc-sticky
+  flavor: bitter
+  color: "#FFB700"
+
+- type: vgReagent
+  id: wax
+  nutrimentFactor: 0.4 # 2 * REAGENTS_METABOLISM
+
+- type: reagent
+  id: plutonium
+  name: reagent-name-vg-plutonium
+  group: Elements
+  desc: reagent-desc-vg-plutonium
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#CACAD2"
+
+- type: vgReagent
+  id: plutonium
+  effects:
+  - !type:VgAdjustRadiation
+    amount: 8 # 4, flat
+
+# vg13 radon: decays really fast, so it doesn't linger long.
+- type: reagent
+  id: radon
+  name: reagent-name-vg-radon
+  group: Elements
+  desc: reagent-desc-vg-radon
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#808080"
+
+- type: vgReagent
+  id: radon
+  metabolism: 1
+  effects:
+  - !type:VgAdjustRadiation
+    amount: 15 # 7.5, flat
+
+# vg13 thallium: a nuisance that stays in you.
+- type: reagent
+  id: thallium
+  name: reagent-name-vg-thallium
+  group: Toxins
+  desc: reagent-desc-vg-thallium
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#CACAD2"
+
+- type: vgReagent
+  id: thallium
+  metabolism: 0.1
+  effects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 0.5
+    flat: true
+
+- type: reagent
+  id: thorium
+  name: reagent-name-vg-thorium
+  group: Elements
+  desc: reagent-desc-vg-thorium
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#BABAA2"
+
+- type: vgReagent
+  id: thorium
+  effects:
+  - !type:VgAdjustRadiation
+    amount: 1 # 0.5, flat
+
+- type: reagent
+  id: agentw
+  name: reagent-name-vg-agentw
+  group: Elements
+  desc: reagent-desc-vg-agentw
+  physicalDesc: reagent-physical-desc-ionizing
+  flavor: metallic
+  color: "#FCCAD2"
+
+- type: vgReagent
+  id: agentw
+  effects:
+  - !type:VgAdjustRadiation
+    amount: 50 # 25, flat
+
+# vg13 recipes (Chemistry-Recipes.dm).
+- type: reaction
+  id: VgSilicate
+  reactants:
+    Aluminium:
+      amount: 2
+    silica:
+      amount: 3
+    Silicon:
+      amount: 1
+  products:
+    silicate: 18
+
+- type: reaction
+  id: VgPotassiumCarbonate
+  reactants:
+    Potassium:
+      amount: 2
+    Carbon:
+      amount: 1
+    Oxygen:
+      amount: 3
+  products:
+    potassium_carbonate: 1
+
+# vg13 solidification: silicate and frost oil set a material back into sheets, one per U_PER_SHEET (20) units.
+- type: reaction
+  id: VgSolidifySteel
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    silicate:
+      amount: 10
+    FrostOil:
+      amount: 10
+    Iron:
+      amount: 20
+  effects:
+  - !type:SpawnEntity
+    entity: SheetSteel1
+
+- type: reaction
+  id: VgSolidifyPlasma
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    silicate:
+      amount: 10
+    FrostOil:
+      amount: 10
+    Plasma:
+      amount: 20
+  effects:
+  - !type:SpawnEntity
+    entity: SheetPlasma1
+
+- type: reaction
+  id: VgSolidifySilver
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    silicate:
+      amount: 10
+    FrostOil:
+      amount: 10
+    Silver:
+      amount: 20
+  effects:
+  - !type:SpawnEntity
+    entity: IngotSilver1
+
+- type: reaction
+  id: VgSolidifyGold
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    silicate:
+      amount: 10
+    FrostOil:
+      amount: 10
+    Gold:
+      amount: 20
+  effects:
+  - !type:SpawnEntity
+    entity: IngotGold1
+
+- type: reaction
+  id: VgSolidifyUranium
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    silicate:
+      amount: 10
+    FrostOil:
+      amount: 10
+    Uranium:
+      amount: 20
+  effects:
+  - !type:SpawnEntity
+    entity: SheetUranium1
+
+- type: reaction
+  id: VgSolidifyDiamond
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    silicate:
+      amount: 10
+    FrostOil:
+      amount: 10
+    diamond:
+      amount: 20
+  effects:
+  - !type:SpawnEntity
+    entity: MaterialDiamond1
+
+- type: reaction
+  id: VgSolidifyBananium
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    silicate:
+      amount: 10
+    FrostOil:
+      amount: 10
+    JuiceBanana:
+      amount: 20
+    phazon:
+      amount: 1
+      catalyst: true
+  effects:
+  - !type:SpawnEntity
+    entity: MaterialBananium1
+
+- type: reaction
+  id: VgSolidifyWood
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    silicate:
+      amount: 10
+    FrostOil:
+      amount: 10
+    pulp:
+      amount: 20
+  effects:
+  - !type:SpawnEntity
+    entity: MaterialWoodPlank1
+
+# vg13 glass: silicate melted with capsaicin; plasma glass needs condensed capsaicin's heat.
+- type: reaction
+  id: VgSolidifyGlass
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    silicate:
+      amount: 20
+    CapsaicinOil:
+      amount: 10
+  effects:
+  - !type:SpawnEntity
+    entity: SheetGlass1
+
+- type: reaction
+  id: VgSolidifyPlasmaGlass
+  priority: 1 # Ahead of the plasma sheet.
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    silicate:
+      amount: 20
+    condensedcapsaicin:
+      amount: 10
+    Plasma:
+      amount: 20
+  effects:
+  - !type:SpawnEntity
+    entity: SheetPGlass1
+
+- type: reaction
+  id: VgSolidifyPlastic
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    plasticide:
+      amount: 20
+    PolytrinicAcid:
+      amount: 10
+  effects:
+  - !type:SpawnEntity
+    entity: SheetPlastic1
+    number: 10

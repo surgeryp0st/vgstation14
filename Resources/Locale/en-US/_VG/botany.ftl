@@ -30,10 +30,50 @@ vg-produce-teleport-splat = {CAPITALIZE(THE($produce))} splatters, causing a dis
 # Seed storage
 vg-seed-storage-empty = No seeds in storage!
 vg-seed-storage-unpowered = {CAPITALIZE(THE($machine))} has no power.
-vg-seed-storage-bag-emptied = You empty {$count} {$count ->
-    [one] item
-   *[other] items
-} into {THE($machine)}.
+vg-seed-storage-bag-emptied = You put the seeds into {THE($machine)}.
+vg-seed-storage-bag-no-seeds = There are no seeds in the bag.
+vg-seed-storage-brim = You fill {THE($machine)} to the brim.
+vg-seed-storage-full = {CAPITALIZE(THE($machine))} is full.
+vg-seed-storage-added = You add {THE($item)} to {THE($machine)}.
+vg-seed-storage-extracted = You extract some seeds from {THE($item)}.
+vg-seed-note-lum = LUM
+vg-seed-note-lum-desc = This plant is bioluminescent.
+vg-seed-note-creep = CREEP
+vg-seed-note-creep-desc = This plant is capable of growing beyond the confines of a tray.
+vg-seed-note-vine = VINE
+vg-seed-note-vine-desc = This plant is a robust and vigorous vine that will spread rapidly.
+vg-seed-note-vora = VORA
+vg-seed-note-vora-desc = This plant is voracious and will eat tray pests and weeds for sustenance.
+vg-seed-note-carn = CARN
+vg-seed-note-carn-desc = This plant is carnivorous and poses a significant threat to living things around it.
+vg-seed-note-splat = SPLAT
+vg-seed-note-splat-desc = This plant's fruit is soft-skinned and abundantly juicy.
+vg-seed-note-slip = SLIP
+vg-seed-note-slip-desc = This plant's fruit is excessively soft and juicy.
+vg-seed-note-nomut = NOMUT
+vg-seed-note-nomut-desc = This plant does not possess genetics that are alterable.
+vg-seed-note-blood = BLOOD
+vg-seed-note-blood-desc = This plant is a highly specialized hematophage that will only draw nutrients from blood.
+vg-seed-note-temp = TEMP
+vg-seed-note-temp-desc = This plant will gradually alter the local room temperature to match its ideal habitat.
+vg-seed-note-cgas = CGAS
+vg-seed-note-cgas-desc = This plant will consume gas from the environment.
+vg-seed-note-absor = ABSOR
+vg-seed-note-absor-desc = This plant will convert consumed gas to reagents.
+vg-seed-note-egas = EGAS
+vg-seed-note-egas-desc = This plant will exude gas into the environment.
+vg-seed-note-thorn = THORN
+vg-seed-note-thorn-desc = This plant possesses a cover of sharp thorns.
+vg-seed-note-sting = STING
+vg-seed-note-sting-desc = This plant possesses a cover of fine stingers capable of releasing chemicals on touch.
+vg-seed-note-wood = WOOD
+vg-seed-note-wood-desc = This is a ligneous plant with strong and robust stems.
+vg-seed-note-tele = TELE
+vg-seed-note-tele-desc = This plant possesses a high degree of temporal/spatial instability and may cause spontaneous bluespace disruptions.
+vg-seed-note-htox = HTOX
+vg-seed-note-htox-desc = This plant can only survive in extremely toxic environments.
+vg-seed-note-tox = TOX
+vg-seed-note-tox-desc = This plant requires a balanced toxin and water environment.
 vg-seed-storage-sort-tooltip = Click to sort by this column. Click again to reverse.
 vg-seed-storage-column-name = Name
 vg-seed-storage-column-lifespan = Lifespan
@@ -65,26 +105,10 @@ reagent-name-vg-ammonium-nitrate = ammonium nitrate
 reagent-desc-vg-ammonium-nitrate = A nitrogen-rich fertilizer. Works on plants much like diethylamine.
 reagent-name-vg-insecticide = insecticide
 reagent-desc-vg-insecticide = A broad pesticide that clears pests out of hydroponics trays. Do not ingest!
-reagent-name-vg-metastable-mutagen = metastable mutagen
-reagent-desc-vg-metastable-mutagen = A modified variant of unstable mutagen that causes controlled mutations in plants: only their chemicals change.
 
-# Hydroponics tray (Content.Shared/_VG/Botany/Trays)
-vg-tray-verb-close-lid = Close lid
-vg-tray-verb-open-lid = Open lid
-vg-tray-verb-light-on = Turn grow light on
-vg-tray-verb-light-off = Turn grow light off
+# Hydroponics tray (Content.Server/_VG/Botany/Hydroponics/VgHydroTraySystem)
 vg-tray-verb-label = Set tray label
 vg-tray-tank-slot = Gas tank
-vg-tray-lid-closed = You close {THE($tray)}'s lid, sealing the plant in.
-vg-tray-lid-opened = You open {THE($tray)}'s lid.
-vg-tray-lid-in-the-way = {CAPITALIZE(THE($tray))}'s lid is closed.
-vg-tray-examine-lid-closed = Its lid is [color=cyan]closed[/color]; the plant is sealed in its own air.
-vg-tray-examine-light-on = Its grow light is [color=yellow]on[/color].
-vg-tray-examine-tank = It has {THE($tank)} connected to it.
-vg-tray-bagged-produce = You put {$count} {$count ->
-    [one] item
-   *[other] items
-} of produce into {THE($bag)}.
 vg-tray-label-title = Hydroponics tray label
 vg-tray-label-prompt = What should the tray's label say? Leave it empty to remove the label.
 reagent-name-vg-hyperzine = hyperzine
@@ -99,3 +123,5 @@ reagent-name-vg-tannic-acid = tannic acid
 reagent-desc-vg-tannic-acid = A natural burn remedy. Like kelotane, it makes plants mutate their hardiness.
 vg-grinder-cannot-refine = Cannot refine into a reagent.
 vg-grinder-too-full = {CAPITALIZE(THE($machine))} is too full for {THE($item)}.
+
+vg-vending-category-seeds = Seeds

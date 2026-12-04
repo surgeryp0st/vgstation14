@@ -500,39 +500,7 @@
   - type: Shovel
 
 - type: entity
-  parent: BaseItem
   id: RollingPin
-  name: rolling pin
-  description: A tool used to shape and flatten dough.
-  components:
-  - type: Sprite
-    sprite: Objects/Tools/rolling_pin.rsi
-    state: icon
-  - type: Item
-    sprite: Objects/Tools/rolling_pin.rsi
-    size: Small
-    storedRotation: -45
-  - type: Clothing
-    sprite: Objects/Tools/rolling_pin.rsi
-    quickEquip: false
-    slots:
-    - Belt
-  - type: MeleeWeapon
-    wideAnimationRotation: -135
-    damage:
-      types:
-        Blunt: 7
-    soundHit:
-      collection: MetalThud
-  - type: Tool
-    qualities:
-    - Rolling
-  - type: PhysicalComposition
-    materialComposition:
-      Wood: 100
-  - type: Tag
-    tags:
-    - RollingPin
-  - type: Construction
-    graph: WoodenRollingPin
-    node: rollingpin
+  parent: VgRollingPin # VG: vg13's, in _VG/Entities/Objects/Specific/Kitchen/utensils.yml
+  categories: [ HideSpawnMenu ]
+

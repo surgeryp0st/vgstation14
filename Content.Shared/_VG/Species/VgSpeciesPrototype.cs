@@ -115,6 +115,12 @@ public sealed partial class VgSpeciesPrototype : IPrototype
     public bool NoMouth;
 
     /// <summary>
+    ///     vg13 anatomy_flags HAS_LIPS: lipstick goes on lips rather than a lipless face.
+    /// </summary>
+    [DataField]
+    public bool Lips;
+
+    /// <summary>
     ///     vg13 IS_PLANT. With no mouth, a plant person absorbs food it stands on.
     /// </summary>
     [DataField]

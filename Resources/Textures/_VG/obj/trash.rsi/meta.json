@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/trash.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "4no_raisins"
+    },
+    {
+      "name": "candy"
+    },
+    {
+      "name": "chips"
+    },
+    {
+      "name": "popcorn"
+    },
+    {
+      "name": "hoppers"
+    },
+    {
+      "name": "cheesie_honkers"
+    },
+    {
+      "name": "sosjerky"
+    },
+    {
+      "name": "syndi_cakes"
+    },
+    {
+      "name": "waffles"
+    },
+    {
+      "name": "plate"
+    },
+    {
+      "name": "snack_bowl"
+    },
+    {
+      "name": "tray"
+    },
+    {
+      "name": "busta_nut"
+    },
+    {
+      "name": "danbar"
+    },
+    {
+      "name": "danitos"
+    },
+    {
+      "name": "kfc_bucket"
+    },
+    {
+      "name": "pietin"
+    },
+    {
+      "name": "old_empire_bar"
+    },
+    {
+      "name": "monkey_bowl"
+    },
+    {
+      "name": "donitos"
+    },
+    {
+      "name": "donitos_coolranch"
+    },
+    {
+      "name": "tray_plastic_used"
+    },
+    {
+      "name": "tray_plastic2_used"
+    },
+    {
+      "name": "zam_notraisins_rubbish"
+    },
+    {
+      "name": "used_cone"
+    },
+    {
+      "name": "used_punnet"
+    },
+    {
+      "name": "zamitos_o"
+    },
+    {
+      "name": "zamitos_sj"
+    },
+    {
+      "name": "emptybowl"
+    },
+    {
+      "name": "dangles"
+    }
+  ]
+}

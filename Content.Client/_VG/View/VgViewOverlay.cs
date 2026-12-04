@@ -5,7 +5,8 @@ using Robust.Shared.Enums;
 namespace Content.Client._VG.View;
 
 /// <summary>
-///     Blacks out the tiles the local mob can't see (<see cref="VgViewSystem"/>), over everything drawn in the world.
+///     Blacks out the tiles the local mob can't see (<see cref="VgViewSystem"/>), over everything drawn in the world;
+///     partly, for tiles coming into or going out of view as the mob glides.
 /// </summary>
 public sealed class VgViewOverlay : Overlay
 {
@@ -40,14 +41,15 @@ public sealed class VgViewOverlay : Overlay
         {
             for (var y = minY; y <= maxY; y++)
             {
-                if (_view.SeenTile(new Vector2i(x, y)))
+                var darkness = _view.Darkness(new Vector2i(x, y));
+                if (darkness <= 0)
                     continue;
 
                 if (viewBox is { } clip && !clip.Intersects(new Box2(x * tileSize, y * tileSize, (x + 1) * tileSize, (y + 1) * tileSize)))
                     continue;
 
                 handle.DrawRect(new Box2(x * tileSize - pad, y * tileSize - pad,
-                    (x + 1) * tileSize + pad, (y + 1) * tileSize + pad), Color.Black);
+                    (x + 1) * tileSize + pad, (y + 1) * tileSize + pad), Color.Black.WithAlpha(darkness));
             }
         }
 

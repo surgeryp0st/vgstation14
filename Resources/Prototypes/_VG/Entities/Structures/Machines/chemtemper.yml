@@ -16,6 +16,8 @@
   - type: PowerState
     idlePowerDraw: 25
     workingPowerDraw: 5000
+  - type: ApcPowerReceiver
+    powerLoad: 25 # idle; PowerState sets the working draw
   - type: Appearance
   - type: GuideHelp
     guides:

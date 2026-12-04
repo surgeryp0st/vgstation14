@@ -1,6 +1,12 @@
 - type: entity
-  parent: BaseHeaterMachine
   id: KitchenElectricGrill
+  parent: VgGrill # VG: vg13's, in _VG/Entities/Structures/Machines/cooking_machines.yml
+  categories: [ HideSpawnMenu ]
+
+- type: entity # VG: SS14's electric grill, dormant
+  parent: BaseHeaterMachine
+  id: SS14KitchenElectricGrill
+  categories: [ HideSpawnMenu ]
   name: electric grill
   description: A microwave? No, a real man cooks steaks on a grill!
   components:

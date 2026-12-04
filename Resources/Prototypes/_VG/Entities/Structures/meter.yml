@@ -59,3 +59,5 @@
           meter3_6: { state: meter3_6 }
           meter4: { state: meter4 }
   - type: VgMeter
+  - type: VgGasSensor # vg13 meter metrics_monitored
+    metrics: [ pressure, temperature, oxygen, plasma, nitrogen, carbon_dioxide ]

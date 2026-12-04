@@ -9,7 +9,6 @@ namespace Content.Shared._VG.Botany.SeedStorage;
 /// inside the machine, stacked by strain, and dispensed from a sortable table.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
-[Access(typeof(SharedVgSeedStorageSystem))]
 public sealed partial class VgSeedStorageComponent : Component
 {
     [DataField]
@@ -20,6 +19,17 @@ public sealed partial class VgSeedStorageComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public List<VgSeedPile> Piles = new();
+
+    /// <summary>vg13 min_seeds and max_seeds: packets a piece of produce makes.</summary>
+    [DataField]
+    public int MinSeeds = 1;
+
+    [DataField]
+    public int MaxSeeds = 4;
+
+    /// <summary>vg13 MAX_N_OF_ITEMS.</summary>
+    [DataField]
+    public int Capacity = 999;
 
     [DataField]
     public SoundSpecifier? InsertSound = new SoundCollectionSpecifier("MachineInsert");
@@ -44,12 +54,15 @@ public sealed partial class VgSeedPile
     [DataField] public float Endurance;
     [DataField] public float Maturation;
     [DataField] public float Production;
-    [DataField] public int Yield;
+    [DataField] public float Yield;
     [DataField] public float Potency;
     [DataField] public int Count;
 
-    /// <summary>Localised trait names, for the notes column.</summary>
+    /// <summary>vg13's notes (LUM, VINE, THORN...), for the notes column.</summary>
     [DataField] public List<string> Traits = new();
+
+    /// <summary>What each note means, shown on mouseover.</summary>
+    [DataField] public string Tooltip = string.Empty;
 
     [DataField] public List<NetEntity> Seeds = new();
 }

@@ -178,7 +178,7 @@ public sealed partial class VgFireSystem : EntitySystem
         if (!recombustible)
             return 0;
 
-        var startingEnergy = air.Temperature * _atmos.GetHeatCapacity(air, true);
+        var startingEnergy = air.Temperature * Content.Server._VG.Atmos.VgGasReactions.HeatCapacity(_atmos, air);
         var totalFuel = 0f;
         var totalOxygen = 0f;
         var usedFuelRatio = 0f;
@@ -226,7 +226,7 @@ public sealed partial class VgFireSystem : EntitySystem
         air.AdjustMoles(Gas.VolatileFuel, -MathF.Min(volatileFuel, volatileFuel * usedFuelRatio * usedReactantsRatio * 5));
 
         var efficiency = MathF.Max(1 - air.Temperature / maxTemperature, 0);
-        var capacity = _atmos.GetHeatCapacity(air, true);
+        var capacity = Content.Server._VG.Atmos.VgGasReactions.HeatCapacity(_atmos, air);
         if (capacity > 0)
         {
             air.Temperature = (startingEnergy
@@ -536,39 +536,54 @@ public sealed partial class VgFireSystem : EntitySystem
     }
 
     /// <summary>
-    ///     vg13 hotspot_expose(): something hot touches the tile, starting a fire if there's anything there that burns.
+    ///     vg13 hotspot_expose(): something hot touches the tile. Fuel gas in the air may catch; with surfaces, so may
+    ///     spilt fuel, the floor and one thing lying there.
     /// </summary>
     private void OnHotspotExpose(ref VgHotspotExposeEvent args)
     {
         if (FireAt(args.Grid, args.Tile) != null)
             return;
 
-        var air = Mixture(args.Grid, args.Tile, true);
+        var air = Mixture(args.Grid, args.Tile);
         if (air == null)
             return;
 
+        // vg13 try_hotspot_expose(surfaces = -1): only a heat source lying on the floor lights what's on it. Fires,
+        // explosions and machines have no holder.
+        var surfaces = args.Source is not { } source
+                       || TerminatingOrDeleted(source)
+                       || Transform(source) is var xform && (xform.ParentUid == xform.GridUid || xform.ParentUid == xform.MapUid);
+
         var burnables = new List<Entity<VgBurnableComponent>>();
         var liquids = new List<EntityUid>();
-        GetTileBurnables(args.Grid, args.Tile, burnables, liquids);
+        if (surfaces)
+            GetTileBurnables(args.Grid, args.Tile, burnables, liquids);
 
         var combustability = Combustability(air, burnables, liquids);
         if (combustability == 0)
             return;
 
-        var chance = args.Volume * 100 / Atmospherics.CellVolume;
+        var chance = args.Volume / Atmospherics.CellVolume;
         var igniting = false;
 
-        if (combustability == 2 && _random.Prob(chance / 100))
+        if (combustability == 2 && _random.Prob(chance))
             igniting = true;
 
-        // Spilt fuel always catches.
-        if (liquids.Count > 0)
-            igniting = true;
-
-        foreach (var burnable in burnables)
+        if (surfaces)
         {
-            if (_random.Prob(chance / 100) && !burnable.Comp.OnFire && args.Temperature >= _burnable.GetAutoignitionTemperature(burnable.Comp) && Ignite(burnable))
+            // Spilt fuel always catches.
+            if (liquids.Count > 0)
                 igniting = true;
+
+            // vg13 lights at most one thing a time.
+            foreach (var burnable in burnables)
+            {
+                if (_random.Prob(chance) && !burnable.Comp.OnFire && args.Temperature >= _burnable.GetAutoignitionTemperature(burnable.Comp) && Ignite(burnable))
+                {
+                    igniting = true;
+                    break;
+                }
+            }
         }
 
         if (igniting)
@@ -895,4 +910,6 @@ public sealed partial class VgFireSystem : EntitySystem
 ///     Raised when something hot touches a tile (what SS14 calls a hotspot expose; vg13 hotspot_expose()).
 /// </summary>
 [ByRefEvent]
-public record struct VgHotspotExposeEvent(EntityUid Grid, Vector2i Tile, float Temperature, float Volume);
+/// <param name="Source">What gave off the heat. vg13 lets a heat source light things on the floor only while it lies
+///     there itself; one held or in a container lights only fuel gas.</param>
+public record struct VgHotspotExposeEvent(EntityUid Grid, Vector2i Tile, float Temperature, float Volume, EntityUid? Source = null);

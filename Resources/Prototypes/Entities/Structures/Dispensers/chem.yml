@@ -41,7 +41,7 @@
   # start empty with 50 energy at most.
   - type: VgChemDispenser
     reagents: [ Hydrogen, Lithium, Carbon, Nitrogen, Oxygen, Fluorine, Sodium, Aluminium, Silicon, Phosphorus, Sulfur,
-      Chlorine, Potassium, Iron, Copper, Mercury, Radium, Water, Ethanol, Sugar, SulfuricAcid ]
+      Chlorine, Potassium, Iron, Copper, Mercury, Radium, Water, Ethanol, Sugar, SulfuricAcid, tungsten ]
   - type: ActivatableUI
     key: enum.VgChemDispenserUiKey.Key
   - type: UserInterface

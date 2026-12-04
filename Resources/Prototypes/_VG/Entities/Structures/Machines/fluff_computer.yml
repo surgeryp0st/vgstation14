@@ -1,0 +1,279 @@
+# vg13 /obj/machinery/computer/fluff (fluff.dm): unusable decorative computers; see VgFluffComputerSystem.
+# Not ported: admin-ghost custom HTML pages, and building one from a random fluff circuit board.
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: VgFluffComputerBase
+  name: computer
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/computer.rsi
+    noRot: true
+    layers:
+    - state: computer_generic
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Icon
+    sprite: _VG/obj/computer.rsi
+    state: computer_generic
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ApcPowerReceiver
+    powerLoad: 300
+  - type: ExtensionCableReceiver
+  - type: Appearance
+  - type: LitOnPowered
+  - type: PointLight
+    radius: 3 # vg13 light_range_on
+    energy: 1
+  - type: VgFluffComputer
+
+# vg13 /obj/machinery/computer/fluff/shuttle_control
+- type: entity
+  parent: VgFluffComputerBase
+  id: VgFluffShuttleControl
+  name: shuttle console
+  description: This one appears to be password protected and heavily encrypted.
+  components:
+  - type: Sprite
+    layers:
+    - state: shuttle
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Icon
+    state: shuttle
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { state: shuttle }
+          False: { state: shuttle0 }
+  - type: PointLight
+    radius: 3
+    energy: 1
+    color: "#7DE1E1"
+
+# vg13 /obj/machinery/computer/fluff/shuttle_control/syndicate
+- type: entity
+  parent: VgFluffShuttleControl
+  id: VgFluffShuttleControlSyndicate
+  components:
+  - type: Sprite
+    layers:
+    - state: syndishuttle
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Icon
+    state: syndishuttle
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { state: syndishuttle }
+          False: { state: syndishuttle0 }
+  - type: PointLight
+    radius: 3
+    energy: 1
+    color: "#FA8282"
+
+# vg13 /obj/machinery/computer/fluff/shuttle_engines
+- type: entity
+  parent: VgFluffComputerBase
+  id: VgFluffShuttleEngines
+  name: Engine Control
+  description: A computer that controls this shuttle's engines and power systems.
+  components:
+  - type: Sprite
+    layers:
+    - state: airtunnel01
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Icon
+    state: airtunnel01
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { state: airtunnel01 }
+          False: { state: airtunnel010 }
+  - type: PointLight
+    radius: 3
+    energy: 1
+    color: "#FA8282"
+  - type: VgFluffComputer
+    tooOld: true
+
+# vg13 /obj/machinery/computer/fluff/starmap
+- type: entity
+  parent: VgFluffComputerBase
+  id: VgFluffStarmap
+  name: Starmap
+  description: A console with a map of the local area. Just by looking at this thing you can tell it is years out of date and is too old to be used.
+  components:
+  - type: Sprite
+    layers:
+    - state: comm_serv
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Icon
+    state: comm_serv
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { state: comm_serv }
+          False: { state: comm_serv0 }
+  - type: PointLight
+    radius: 3
+    energy: 1
+    color: "#64C864"
+
+# vg13 /obj/machinery/computer/fluff/communications
+- type: entity
+  parent: VgFluffComputerBase
+  id: VgFluffCommunications
+  name: communications console
+  components:
+  - type: Sprite
+    layers:
+    - state: comm_logs
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Icon
+    state: comm_logs
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { state: comm_logs }
+          False: { state: comm_logs0 }
+  - type: PointLight
+    radius: 3
+    energy: 1
+    color: "#64C864"
+
+# vg13 /obj/machinery/computer/fluff/security
+- type: entity
+  parent: VgFluffComputerBase
+  id: VgFluffSecurity
+  name: security records
+  components:
+  - type: Sprite
+    layers:
+    - state: security
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Icon
+    state: security
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { state: security }
+          False: { state: security0 }
+
+# vg13 /obj/machinery/computer/fluff/medical
+- type: entity
+  parent: VgFluffComputerBase
+  id: VgFluffMedical
+  name: medical records
+  components:
+  - type: Sprite
+    layers:
+    - state: medcomp
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Icon
+    state: medcomp
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { state: medcomp }
+          False: { state: medcomp0 }
+
+# vg13 /obj/machinery/computer/fluff/factory
+- type: entity
+  parent: VgFluffComputerBase
+  id: VgFluffFactory
+  name: machinery control
+  components:
+  - type: Sprite
+    layers:
+    - state: engineeringcameras
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Icon
+    state: engineeringcameras
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { state: engineeringcameras }
+          False: { state: engineeringcameras0 }
+  - type: PointLight
+    radius: 3
+    energy: 1
+    color: "#E1E17D"
+
+# vg13 /obj/machinery/computer/fluff/terminal
+- type: entity
+  parent: VgFluffComputerBase
+  id: VgFluffTerminal
+  name: computer
+  components:
+  - type: Sprite
+    layers:
+    - state: computer_generic
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Icon
+    state: computer_generic
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { state: computer_generic }
+          False: { state: computer_generic0 }
+
+# vg13 /obj/machinery/computer/fluff/terminal/old
+- type: entity
+  parent: VgFluffTerminal
+  id: VgFluffTerminalOld
+  components:
+  - type: Sprite
+    layers:
+    - state: old
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Icon
+    state: old
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { state: old }
+          False: { state: old0 }
+  - type: VgFluffComputer
+    tooOld: true
+
+# vg13 /obj/machinery/computer/fluff/terminal/compact
+- type: entity
+  parent: VgFluffTerminal
+  id: VgFluffTerminalCompact
+  components:
+  - type: Sprite
+    layers:
+    - state: pdaterm
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Icon
+    state: pdaterm
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { state: pdaterm }
+          False: { state: pdaterm0 }

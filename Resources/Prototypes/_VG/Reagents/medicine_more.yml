@@ -1,0 +1,136 @@
+# The last of vg13's medicines (vgstation13 code/modules/reagents/reagents/reagents_medical.dm), and tungsten for
+# piccolyn's recipe and vg13's chem dispenser. Not ported: ryetalyn (genetics), tomato soup, nanofloxacin, vaccines
+# and virus food (virology), nanobots, simpolinol (vg13's randomized reagents), mahkoexpitol (clears whatever
+# container it's added to; no SS14 hook for that), adminordrazine's disease cure (sterilizine is in medicine.yml).
+
+# vg13 adminordrazine: heals everything, every tick.
+- type: reagent
+  id: adminordrazine
+  name: reagent-name-vg-adminordrazine
+  group: Medicine
+  desc: reagent-desc-vg-adminordrazine
+  physicalDesc: reagent-physical-desc-enigmatic
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: adminordrazine
+  effects:
+  - !type:VgAdjustDamage # setCloneLoss(0), setOxyLoss(0)
+    type: Clone
+    amount: -10000
+    flat: true
+  - !type:VgAdjustDamage
+    type: Oxygen
+    amount: -10000
+    flat: true
+  - !type:VgAdjustRadiation # radiation = 0
+    amount: -10000
+  - !type:VgHealOrgan
+    brute: 10 # 5, flat
+    burn: 10
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -5
+    flat: true
+  - !type:VgRemoveReagents
+    reagents: [ Toxin, solanine, stoxin, stoxin2, valerenic_acid, Plasma, SulfuricAcid, formic_acid, PolytrinicAcid,
+      phenol, cyanide, lexorin, coriamyrtin, Amatoxin, ChloralHydrate, CarpoToxin, zombiepowder, MindbreakerToxin,
+      spiritbreaker ]
+    amount: 10 # 5 units
+  - !type:VgAdjustBrainLoss # setBrainLoss(0)
+    amount: -10000
+  - !type:VgClearStatuses
+
+# vg13 panacea: a sip rejuvenates you.
+- type: reagent
+  id: panacea
+  name: reagent-name-vg-panacea
+  group: Medicine
+  desc: reagent-desc-vg-panacea
+  physicalDesc: reagent-physical-desc-holy
+  flavor: medicine
+  color: "#EECE19"
+  reactiveEffects:
+    Acidic:
+      methods: [ Ingestion ]
+      effects:
+      - !type:VgRejuvenate
+
+# vg13 degenerate calcium: heals brute fast, hardens the bones of the badly hurt and shatters the healthy's.
+- type: reagent
+  id: degeneratecalcium
+  name: reagent-name-vg-degeneratecalcium
+  group: Medicine
+  desc: reagent-desc-vg-degeneratecalcium
+  physicalDesc: reagent-physical-desc-milky
+  flavor: medicine
+  color: "#ccffb3"
+
+- type: vgReagent
+  id: degeneratecalcium
+  metabolism: 0.1
+  effects:
+  - !type:VgDegenerateCalcium
+
+- type: reagent
+  id: equalizone
+  name: reagent-name-vg-equalizone
+  group: Medicine
+  desc: reagent-desc-vg-equalizone
+  physicalDesc: reagent-physical-desc-bubbling
+  flavor: medicine
+  color: "#4ee7e6"
+
+- type: vgReagent
+  id: equalizone
+  effects:
+  - !type:VgEqualize
+
+- type: reagent
+  id: piccolyn
+  name: reagent-name-vg-piccolyn
+  group: Medicine
+  desc: reagent-desc-vg-piccolyn
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#00FF00"
+
+- type: vgReagent
+  id: piccolyn
+  metabolism: 0.01
+  effects:
+  - !type:VgThankDoctor
+
+- type: reagent
+  id: tungsten
+  name: reagent-name-vg-tungsten
+  group: Elements
+  desc: reagent-desc-vg-tungsten
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#DCDCDC"
+
+- type: reaction
+  id: VgPiccolyn
+  reactants:
+    Copper:
+      amount: 1
+    tungsten:
+      amount: 1
+    Fluorine:
+      amount: 1
+  products:
+    piccolyn: 1
+
+# vg13 degenerate calcium: milk and mutagen at 88 C.
+- type: reaction
+  id: VgDegenerateCalcium
+  minTemp: 361.15
+  reactants:
+    Milk:
+      amount: 1
+    UnstableMutagen: # vg13 mutagen
+      amount: 1
+  products:
+    degeneratecalcium: 1

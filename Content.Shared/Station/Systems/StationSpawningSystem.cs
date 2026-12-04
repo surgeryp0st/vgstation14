@@ -182,6 +182,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
                     _storageQuery.TryComp(slotEnt, out var storage))
                 {
 
+                    using var vgSpawning = EntityManager.System<Content.Shared._VG.Storage.VgStorageSystem>().SpawningContents(); // VG: spawned contents skip vg13's limits
                     foreach (var entProto in entProtos)
                     {
                         var spawnedEntity = Spawn(entProto, coords);

@@ -1,14 +1,16 @@
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
 
 namespace Content.Shared._VG.Chemistry;
 
 /// <summary>
 ///     vg13's per-reagent mob behaviour (<c>on_mob_life</c>, <c>on_overdose</c>, <c>custom_metabolism</c>), keyed by the
 ///     id of the <c>reagent</c> prototype it belongs to. The reagent itself stays an ordinary SS14 reagent so SS14's
-///     solution and reaction engine keeps working.
+///     solution and reaction engine keeps working. vg13 subtypes (<c>/datum/reagent/dermaline/kathalai</c>) inherit
+///     their parent's entry through <c>parent</c>.
 /// </summary>
 [Prototype]
-public sealed partial class VgReagentPrototype : IPrototype
+public sealed partial class VgReagentPrototype : IPrototype, IInheritingPrototype
 {
     /// <summary>
     ///     vg13 REAGENTS_METABOLISM.
@@ -17,6 +19,13 @@ public sealed partial class VgReagentPrototype : IPrototype
 
     [IdDataField]
     public string ID { get; private set; } = default!;
+
+    [ParentDataField(typeof(AbstractPrototypeIdArraySerializer<VgReagentPrototype>))]
+    public string[]? Parents { get; private set; }
+
+    [NeverPushInheritance]
+    [AbstractDataField]
+    public bool Abstract { get; private set; }
 
     /// <summary>
     ///     vg13 custom_metabolism: units removed from the body per Life() tick.

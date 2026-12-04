@@ -129,6 +129,9 @@ public sealed class PrototypeTests : GameTest
         try
         {
             first = seriMan.WriteValue(kind, proto, alwaysWrite: true, context:ctx);
+            // VG: C# default damage specifiers keep SS14's type names until they're read, when VgDamageTranslation
+            // turns them into vg13's; read and write once so the comparison starts from translated damage.
+            first = seriMan.WriteValue(kind, seriMan.Read(kind, first, context: ctx)!, alwaysWrite: true, context: ctx);
         }
         catch (Exception e)
         {

@@ -22,7 +22,7 @@ public sealed class MicrowaveRecipeTest : InteractionTest
     [SidedDependency(Side.Server)] private readonly SolutionContainerSystem _sSolution = null!;
 
     private static readonly string[] Recipes = GameDataScrounger.PrototypesOfKind<MicrowaveMealRecipePrototype>();
-    private static readonly EntProtoId MicrowavePrototype = "KitchenMicrowave";
+    private static readonly EntProtoId MicrowavePrototype = "SS14KitchenMicrowave"; // VG: KitchenMicrowave is vg13's
     private const uint MaxSeconds = 30;
 
     private const string TestReagent = "TestReagent";

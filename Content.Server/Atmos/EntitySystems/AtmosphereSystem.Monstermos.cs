@@ -61,6 +61,8 @@ namespace Content.Server.Atmos.EntitySystems
             var gridAtmosphere = ent.Comp1;
             var queueCycle = ++gridAtmosphere.EqualizationQueueCycleControl;
             var totalMoles = 0f;
+            var vgMinPressure = float.MaxValue; // VG
+            var vgMaxPressure = 0f; // VG
             _equalizeTiles[0] = tile;
             tile.MonstermosInfo.LastQueueCycle = queueCycle;
             var tileCount = 1;
@@ -75,6 +77,7 @@ namespace Content.Server.Atmos.EntitySystems
                     var tileMoles = exploring.Air!.TotalMoles;
                     exploring.MonstermosInfo.MoleDelta = tileMoles;
                     totalMoles += tileMoles;
+                    VgTrackPressure(exploring.Air, ref vgMinPressure, ref vgMaxPressure); // VG
                 }
 
                 for (var j = 0; j < Atmospherics.Directions; j++)
@@ -115,6 +118,7 @@ namespace Content.Server.Atmos.EntitySystems
                 tileCount = Atmospherics.MonstermosTileLimit;
             }
 
+            _vgQuietAirflow = VgQuietAirflow(vgMinPressure, vgMaxPressure); // VG
             var averageMoles = totalMoles / (tileCount);
             var giverTilesLength = 0;
             var takerTilesLength = 0;
@@ -364,6 +368,7 @@ namespace Content.Server.Atmos.EntitySystems
             }
 
             // We do cleanup.
+            _vgQuietAirflow = false; // VG
             Array.Clear(_equalizeTiles, 0, Atmospherics.MonstermosHardTileLimit);
             Array.Clear(_equalizeGiverTiles, 0, Atmospherics.MonstermosTileLimit);
             Array.Clear(_equalizeTakerTiles, 0, Atmospherics.MonstermosTileLimit);
@@ -646,7 +651,8 @@ namespace Content.Server.Atmos.EntitySystems
                 Merge(otherTile.Air, tile.Air.Remove(amount));
                 InvalidateVisuals(ent, tile);
                 InvalidateVisuals(ent, otherTile);
-                ConsiderPressureDifference(ent, tile, direction, amount);
+                if (!_vgQuietAirflow) // VG: vg13 ZAS blows nothing below airflow_lightest_pressure
+                    ConsiderPressureDifference(ent, tile, direction, amount);
             }
         }
 

@@ -196,7 +196,7 @@ atoms:
   /obj/machinery/light/he: {proto: VgLightFixtureHighEfficiency, rot: dir}
   /obj/machinery/light/small: {proto: VgLightFixtureSmall, rot: dir}
   /obj/machinery/light/small/built: {proto: VgLightFixtureSmallEmpty, rot: dir}
-  /obj/machinery/camera: {proto: SurveillanceCameraGeneral, rot: dir}
+  /obj/machinery/camera: {proto: VgSurveillanceCamera, rot: dir8}
   /obj/machinery/bodyscanner: {proto: VgBodyScanner, rot: dir}
   /obj/machinery/bodyscanner/upgraded: {proto: VgBodyScannerUpgraded, rot: dir}
   /obj/machinery/sleeper: {proto: VgSleeper, rot: dir}
@@ -243,7 +243,7 @@ atoms:
   /obj/machinery/atmospherics/pipe/manifold4w/supply: {pipe: manifold4w, color: "#0000B7"}
   /obj/machinery/atmospherics/pipe/manifold4w/scrubbers: {pipe: manifold4w, color: "#B70000"}
   /obj/machinery/atmospherics/pipe/cap: {pipe: unary, color: "#B4B4B4"}
-  /obj/machinery/atmospherics/unary/vent_pump: {proto: GasVentPump, rot: dir}
+  /obj/machinery/atmospherics/unary/vent_pump: {proto: GasVentPump, rot: dir, id_tag: VgIdTag}
   /obj/machinery/atmospherics/unary/vent_scrubber: {proto: GasVentScrubber, rot: dir}
   /obj/machinery/atmospherics/unary/portables_connector: {proto: GasPort, rot: dir}
   # Devices that sit in a pipe line. vg13's binary devices take gas in opposite their dir and put it out along it, which
@@ -252,12 +252,12 @@ atoms:
   /obj/machinery/atmospherics/binary/volume_pump: {proto: GasVolumePump, rot: dir, enabled: GasVolumePump}
   /obj/machinery/atmospherics/binary/valve: {proto: GasValve, rot: dir, valve: true}
   /obj/machinery/atmospherics/binary/valve/digital: {proto: SignalControlledValve, rot: dir}
-  /obj/machinery/atmospherics/binary/dp_vent_pump: {proto: GasDualPortVentPump, rot: dir}
+  /obj/machinery/atmospherics/binary/dp_vent_pump: {proto: GasDualPortVentPump, rot: dir, id_tag: VgIdTag, vent_off: true}
   /obj/machinery/atmospherics/trinary/filter: {proto: GasFilter, rot: dir}
   /obj/machinery/atmospherics/trinary/filter/mirrored: {proto: GasFilterFlipped, rot: dir}
   /obj/machinery/atmospherics/trinary/mixer: {proto: GasMixer, rot: dir}
   /obj/machinery/atmospherics/trinary/mixer/mirrored: {proto: GasMixerFlipped, rot: dir}
-  /obj/machinery/atmospherics/unary/outlet_injector: {proto: GasOutletInjector, rot: dir}
+  /obj/machinery/atmospherics/unary/outlet_injector: {proto: GasOutletInjector, rot: dir, id_tag: VgIdTag}
   /obj/machinery/atmospherics/unary/vent: {proto: GasPassiveVent, rot: dir}
   /obj/machinery/atmospherics/unary/cold_sink/freezer: {proto: GasThermoMachineFreezer, rot: dir}
 
@@ -380,6 +380,12 @@ atoms:
   /obj/machinery/portable_atmospherics/scrubber: {proto: PortableScrubber}
   /obj/machinery/portable_atmospherics/pump: {proto: VgPortablePump}
   /obj/machinery/photocopier: {proto: VgPhotocopier}
+  /obj/machinery/shieldwallgen: {proto: VgShieldWallGen, access: true}
+  /obj/machinery/embedded_controller/radio/access_controller: {proto: VgAccessController, name: true, access: true, fields: {VgAccessController: {idTag: id_tag, exteriorTag: tag_exterior_door, interiorTag: tag_interior_door}}}
+  /obj/machinery/embedded_controller/radio/airlock_controller: {proto: VgAirlockController, name: true, fields: {VgAirlockController: {idTag: id_tag, exteriorTag: tag_exterior_door, interiorTag: tag_interior_door, pumpTag: tag_airpump, chamberSensorTag: tag_chamber_sensor, exteriorSensorTag: tag_exterior_sensor, interiorSensorTag: tag_interior_sensor}}}
+  /obj/machinery/embedded_controller/radio/advanced_airlock_controller: {proto: VgAdvancedAirlockController, name: true, fields: {VgAirlockController: {idTag: id_tag, exteriorTag: tag_exterior_door, interiorTag: tag_interior_door, pumpTag: tag_airpump, chamberSensorTag: tag_chamber_sensor, exteriorSensorTag: tag_exterior_sensor, interiorSensorTag: tag_interior_sensor}}}
+  /obj/machinery/airlock_sensor: {proto: VgAirlockSensor, id_tag: VgIdTag, fields: {VgAirlockSensor: {masterTag: master_tag, command: command}}}
+  /obj/machinery/access_button: {proto: VgAccessButton, name: true, access: true, fields: {VgAccessButton: {masterTag: master_tag, command: command}}}
   /obj/item/clothing/ears/earmuffs: {proto: VgClothingEarsEarmuffs}
   /obj/item/clothing/glasses/welding: {proto: VgClothingEyesWeldingGoggles}
   /obj/item/clothing/mask/balaclava: {proto: VgClothingMaskBalaclava}
@@ -428,6 +434,9 @@ atoms:
   /obj/machinery/suit_storage_unit/engie: {proto: SuitStorageEngi}
   /obj/machinery/computer/secure_data: {proto: ComputerCriminalRecords, rot: dir}
   /obj/machinery/computer/security: {proto: ComputerSurveillanceCameraMonitor, rot: dir}
+  /obj/machinery/computer/security/telescreen: {proto: VgTelescreen}
+  /obj/machinery/computer/security/telescreen/entertainment: {proto: VgEntertainmentMonitor}
+  /obj/machinery/computer/security/wooden_tv: {proto: ComputerTelevision, rot: dir}
   /obj/machinery/computer/arcade: {proto: RandomArcade, rot: dir}
   /obj/machinery/station_map: {proto: StationMap}
   # vg13 conveyors move things along their dir (a diagonal one is a corner: its first dir); switches run the belts with
@@ -436,14 +445,55 @@ atoms:
   /obj/machinery/conveyor_switch: {proto: TwoWayLever, conveyor: switch}
   # vg13 navigation beacons (bot patrol routes) and request consoles have no SS14 counterpart; meters neither.
   /obj/machinery/navbeacon: {drop: true}
-  /obj/machinery/meter: {proto: VgMeter}
+  /obj/machinery/meter: {proto: VgMeter, id_tag: VgIdTag}
   # More fixtures and machines on SS14's counterparts.
-  /obj/machinery/air_sensor: {proto: AirSensor}
+  /obj/machinery/air_sensor: {proto: AirSensor, id_tag: VgIdTag, gas_sensor: true}
   /obj/structure/curtain/open: {proto: CurtainsWhiteOpen}
   /obj/machinery/suit_storage_unit/security: {proto: SuitStorageSec}
   /obj/machinery/suit_storage_unit/atmos: {proto: SuitStorageAtmos}
   /obj/machinery/computer/station_alert: {proto: ComputerAlert, rot: dir}
   /obj/machinery/computer/atmos_alert: {proto: ComputerAlert, rot: dir}
+  /obj/item/weapon/hair_dye: {proto: VgHairDye}
+  /obj/machinery/computer/fluff/shuttle_control: {proto: VgFluffShuttleControl, name: true}
+  /obj/machinery/computer/fluff/shuttle_control/syndicate: {proto: VgFluffShuttleControlSyndicate, name: true}
+  /obj/machinery/computer/fluff/shuttle_engines: {proto: VgFluffShuttleEngines, name: true}
+  /obj/machinery/computer/fluff/starmap: {proto: VgFluffStarmap, name: true}
+  /obj/machinery/computer/fluff/communications: {proto: VgFluffCommunications, name: true}
+  /obj/machinery/computer/fluff/security: {proto: VgFluffSecurity, name: true}
+  /obj/machinery/computer/fluff/medical: {proto: VgFluffMedical, name: true}
+  /obj/machinery/computer/fluff/factory: {proto: VgFluffFactory, name: true}
+  /obj/machinery/computer/fluff/terminal: {proto: VgFluffTerminal, name: true}
+  /obj/machinery/computer/fluff/terminal/old: {proto: VgFluffTerminalOld, name: true}
+  /obj/machinery/computer/fluff/terminal/compact: {proto: VgFluffTerminalCompact, name: true}
+  /obj/structure/easel: {proto: VgEasel}
+  /obj/structure/coatrack: {proto: VgCoatRack}
+  /obj/structure/coatrack/full: {proto: VgCoatRackFull}
+  /obj/item/weapon/beartrap: {proto: VgBearTrap}
+  /obj/item/weapon/beartrap/armed: {proto: VgBearTrapArmed}
+  /obj/item/weapon/lipstick: {proto: VgLipstick}
+  /obj/item/weapon/lipstick/purple: {proto: VgLipstickPurple}
+  /obj/item/weapon/lipstick/jade: {proto: VgLipstickJade}
+  /obj/item/weapon/lipstick/black: {proto: VgLipstickBlack}
+  /obj/item/weapon/lipstick/blue: {proto: VgLipstickBlue}
+  /obj/item/weapon/lipstick/random: {proto: VgLipstickRandom}
+  /obj/item/weapon/eyeshadow: {proto: VgEyeshadow}
+  /obj/item/weapon/eyeshadow/purple: {proto: VgEyeshadowPurple}
+  /obj/item/weapon/eyeshadow/jade: {proto: VgEyeshadowJade}
+  /obj/item/weapon/eyeshadow/random: {proto: VgEyeshadowRandom}
+  /obj/item/weapon/facepaint_spray: {proto: VgFacePaintSpray}
+  /obj/item/taperoll/police: {proto: VgTapeRollPolice}
+  /obj/item/tape/police: {proto: VgTapePolice, fields: {VgTape: {iconState: icon_state}}}
+  /obj/item/taperoll/engineering: {proto: VgTapeRollEngineering}
+  /obj/item/tape/engineering: {proto: VgTapeEngineering, fields: {VgTape: {iconState: icon_state}}}
+  /obj/item/taperoll/atmos: {proto: VgTapeRollAtmos}
+  /obj/item/tape/atmos: {proto: VgTapeAtmos, fields: {VgTape: {iconState: icon_state}}}
+  /obj/item/taperoll/viro: {proto: VgTapeRollViro}
+  /obj/item/tape/viro: {proto: VgTapeViro, fields: {VgTape: {iconState: icon_state}}}
+  /obj/item/toy/balloon: {proto: VgBalloon}
+  /obj/item/toy/balloon/glove: {proto: VgBalloonGlove}
+  /obj/item/weapon/storage/box/balloons: {proto: VgBoxBalloons}
+  /obj/machinery/computer/general_air_control: {proto: VgGeneralAirControl, name: true, air_control: true}
+  /obj/machinery/computer/general_air_control/large_tank_control: {proto: VgLargeTankControl, name: true, air_control: true}
   /obj/machinery/computer/med_data: {proto: ComputerMedicalRecords, rot: dir}
   /obj/machinery/computer/crew: {proto: ComputerCrewMonitoring, rot: dir}
   /obj/machinery/computer/card: {proto: ComputerId, rot: dir}

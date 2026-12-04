@@ -404,15 +404,15 @@
   id: Eggnog
   requiredMixerCategories:
   - Shake
-  reactants:
+  reactants: # VG: vg13's recipe (milk 2, cream 1, egg yolk 0.4 makes 3)
     Egg:
-      amount: 1
+      amount: 0.4
     Milk:
-      amount: 4
-    Rum:
-      amount: 5
+      amount: 2
+    Cream:
+      amount: 1
   products:
-    Eggnog: 10
+    Eggnog: 3
 
 - type: reaction
   id: ElectricShark
@@ -529,7 +529,7 @@
   reactants:
     GargleBlaster:
       amount: 1
-    THC:
+    psilocybin: # VG: vg13's recipe (psilocybin, not THC)
       amount: 1
   products:
     HippiesDelight: 2
@@ -548,14 +548,14 @@
 
 - type: reaction
   id: HotCocoa
-  minTemp: 350
+  minTemp: 333.15 # VG: vg13's recipe (milk 5, coco 1 at 60 C makes 5); water and coco make vg13's subhuman cocoa
   reactants:
-    Water:
-      amount: 1
+    Milk:
+      amount: 5
     CocoaPowder:
       amount: 1
   products:
-    HotCocoa: 2
+    HotCocoa: 5
 
 - type: reaction
   id: IceCream
@@ -1355,17 +1355,17 @@
   id: Caipirinha
   requiredMixerCategories:
   - Shake
-  reactants:
+  reactants: # VG: vg13's recipe (rum 4, lime juice 1, mint essence 2, sugar 1 makes 6)
     Rum:
-      amount: 1
+      amount: 4
     JuiceLime:
       amount: 1
+    mintessence:
+      amount: 2
     Sugar:
       amount: 1
-    Ice:
-      amount: 1
   products:
-    Caipirinha: 4
+    Caipirinha: 6
 
 - type: reaction
   id: Daiquiri
@@ -1441,13 +1441,13 @@
 
 - type: reaction
   id: Mimosa
-  reactants:
+  reactants: # VG: vg13's recipe (champagne 1, orange juice 1 makes 2)
     JuiceOrange:
-      amount: 2
+      amount: 1
     Champagne:
       amount: 1
   products:
-    Mimosa: 3
+    Mimosa: 2
 
 - type: reaction
   id: MoscowMule
@@ -1519,14 +1519,12 @@
 
 - type: reaction
   id: ChangelingSting
-  reactants:
-    AcidSpit:
+  reactants: # VG: vg13's recipe (screwdriver, lime and lemon juice, 1 each, make 5)
+    ScrewdriverCocktail:
       amount: 1
-    Whiskey:
+    JuiceLime:
       amount: 1
-    SodaWater:
-      amount: 1
-    Ice:
+    JuiceLemon:
       amount: 1
   products:
-    ChangelingSting: 2
+    ChangelingSting: 5

@@ -1,0 +1,14 @@
+vg-tape-space = You can't place {THE($roll)} in space
+vg-tape-first-end = You place the first end of {THE($roll)}.
+vg-tape-straight = {CAPITALIZE(THE($roll))} can only be laid in a straight line.
+vg-tape-blocked = You can't run {THE($roll)} through that!
+vg-tape-finish-self = You finish placing {THE($roll)}.
+vg-tape-finish-others = {CAPITALIZE(THE($user))} finishes placing {THE($roll)}.
+vg-tape-already = It's already taped with {THE($tape)}!
+vg-tape-door-start = You start placing {THE($roll)}.
+vg-tape-door-done = You placed {THE($roll)}.
+vg-tape-lift = {CAPITALIZE(THE($user))} lifts {THE($tape)}, allowing passage.
+vg-tape-pull-down = {CAPITALIZE(THE($user))} pulls {THE($tape)} back down.
+vg-tape-need-force = You can't break {THE($tape)} unless you use force.
+vg-tape-need-force-with = You can't break {THE($tape)} with {THE($item)} unless you use force.
+vg-tape-break = {CAPITALIZE(THE($user))} breaks {THE($tape)}!

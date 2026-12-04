@@ -1,0 +1,585 @@
+# vg13 food reagents SS14 doesn't have (vgstation13 code/modules/reagents/reagents/reagents_food.dm), with vg13's
+# nutriment_factor and on_mob_life(). vg13's egg yolk, liquid butter and coco are SS14's Egg, Butter and CocoaPowder
+# (food.yml). Not ported yet: mint toxin (waits for mint essence), diabeetusol, rogan, blockizine, novaflour and the
+# pancake mixes, the slime cores, fish bleach, syndicream (commented out in vg13).
+
+# vg13 honey: heals brute (60%), burns and toxins (50% each) by its quality, 2 a tick.
+- type: reagent
+  id: honey
+  name: reagent-name-vg-honey
+  group: Foods
+  desc: reagent-desc-vg-honey
+  physicalDesc: reagent-physical-desc-syrupy
+  flavor: honey
+  color: "#FEAE00"
+  recognizable: true
+
+- type: vgReagent
+  id: honey
+  nutrimentFactor: 3 # 15 * REAGENTS_METABOLISM
+  effects:
+  - !type:VgHealOrgan
+    chance: 60
+    brute: 4 # quality 2, flat
+  - !type:VgHealOrgan
+    chance: 50
+    burn: 4
+  - !type:VgAdjustDamage
+    chance: 50
+    type: Toxin
+    amount: -2
+    flat: true
+
+# vg13 royal jelly: honey of quality 3.
+- type: reagent
+  id: royaljelly
+  name: reagent-name-vg-royaljelly
+  group: Foods
+  desc: reagent-desc-vg-royaljelly
+  physicalDesc: reagent-physical-desc-sticky
+  flavor: sweet
+  color: "#FFDA6A"
+
+- type: vgReagent
+  id: royaljelly
+  nutrimentFactor: 3 # 15 * REAGENTS_METABOLISM
+  effects:
+  - !type:VgHealOrgan
+    chance: 60
+    brute: 6
+  - !type:VgHealOrgan
+    chance: 50
+    burn: 6
+  - !type:VgAdjustDamage
+    chance: 50
+    type: Toxin
+    amount: -3
+    flat: true
+
+# vg13 chill wax: honey of quality 1 that gets you high.
+- type: reagent
+  id: chillwax
+  name: reagent-name-vg-chillwax
+  group: Foods
+  desc: reagent-desc-vg-chillwax
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: sweet
+  color: "#4C78C1"
+
+- type: vgReagent
+  id: chillwax
+  nutrimentFactor: 2 # 10 * REAGENTS_METABOLISM
+  effects:
+  - !type:VgStatusEffect
+    kind: Druggy
+    ticks: 5
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: 2
+  - !type:VgEmote
+    chance: 10
+    lines: [ vg-emote-stare, vg-emote-giggle ]
+  - !type:VgMessage
+    chance: 5
+    messages: [ vg-chillwax-peace, vg-chillwax-awesome, vg-chillwax-high ]
+  - !type:VgHealOrgan
+    chance: 60
+    brute: 2
+  - !type:VgHealOrgan
+    chance: 50
+    burn: 2
+  - !type:VgAdjustDamage
+    chance: 50
+    type: Toxin
+    amount: -1
+    flat: true
+
+# vg13 gravy: chicken and gravy, for vox.
+- type: reagent
+  id: gravy
+  name: reagent-name-vg-gravy
+  group: Foods
+  desc: reagent-desc-vg-gravy
+  physicalDesc: reagent-physical-desc-saucey
+  flavor: savory
+  color: "#E7A568"
+  recognizable: true
+
+- type: vgReagent
+  id: gravy
+  nutrimentFactor: 2 # 10 * REAGENTS_METABOLISM
+  effects:
+  - !type:VgAdjustDamage
+    onlySpecies: [ Vox ]
+    type: Toxin
+    amount: -4
+
+- type: reagent
+  id: cinnamon
+  name: reagent-name-vg-cinnamon
+  group: Foods
+  desc: reagent-desc-vg-cinnamon
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: spicy
+  color: "#D2691E"
+  recognizable: true
+
+- type: vgReagent
+  id: cinnamon
+  nutrimentFactor: 1 # 5 * REAGENTS_METABOLISM
+
+- type: reagent
+  id: caramel
+  name: reagent-name-vg-caramel
+  group: Foods
+  desc: reagent-desc-vg-caramel
+  physicalDesc: reagent-physical-desc-sticky
+  flavor: sweet
+  color: "#844b06"
+  recognizable: true
+
+- type: vgReagent
+  id: caramel
+  nutrimentFactor: 1 # 5 * REAGENTS_METABOLISM
+
+- type: reagent
+  id: cherryjelly
+  name: reagent-name-vg-cherryjelly
+  group: Foods
+  desc: reagent-desc-vg-cherryjelly
+  physicalDesc: reagent-physical-desc-sticky
+  flavor: cherry
+  color: "#801E28"
+  recognizable: true
+
+- type: vgReagent
+  id: cherryjelly
+  nutrimentFactor: 0.2 # 1 * REAGENTS_METABOLISM
+
+# vg13 maple syrup: heals a bit of everything.
+- type: reagent
+  id: maple_syrup
+  name: reagent-name-vg-maple-syrup
+  group: Foods
+  desc: reagent-desc-vg-maple-syrup
+  physicalDesc: reagent-physical-desc-syrupy
+  flavor: syrupy
+  color: "#7C1C04"
+  recognizable: true
+
+- type: vgReagent
+  id: maple_syrup
+  nutrimentFactor: 4 # 20 * REAGENTS_METABOLISM
+  effects:
+  - !type:VgAdjustDamage
+    type: Oxygen
+    amount: -2
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -2
+  - !type:VgHealOrgan
+    brute: 3
+    burn: 3
+
+- type: reagent
+  id: mustard_powder
+  name: reagent-name-vg-mustard-powder
+  group: Foods
+  desc: reagent-desc-vg-mustard-powder
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: mustard
+  color: "#C8D07D"
+
+- type: vgReagent
+  id: mustard_powder
+  nutrimentFactor: 0.6 # 3 * REAGENTS_METABOLISM
+
+# vg13 spaghetti: mom's spaghetti. Not ported: the spilled spaghetti on the floor and its splat.
+- type: reagent
+  id: spaghetti
+  name: reagent-name-vg-spaghetti
+  group: Foods
+  desc: reagent-desc-vg-spaghetti
+  physicalDesc: reagent-physical-desc-starchy
+  flavor: pasta
+  color: "#FFCD9A"
+  recognizable: true
+
+- type: vgReagent
+  id: spaghetti
+  nutrimentFactor: 1.6 # 8 * REAGENTS_METABOLISM
+  effects:
+  - !type:VgFirstOf
+    effects:
+    - !type:VgStatusEffect
+      chance: 80
+      kind: Stutter
+      ticks: 1
+    - !type:VgStatusEffect
+      chance: 50
+      kind: Mute
+      ticks: 1
+    - !type:VgGroup
+      effects:
+      - !type:VgEmote
+        lines: [ vg-emote-spills-spaghetti ]
+      - !type:VgMessage
+        message: vg-spaghetti-spill
+
+- type: reagent
+  id: dippingsauce
+  name: reagent-name-vg-dippingsauce
+  group: Foods
+  desc: reagent-desc-vg-dippingsauce
+  physicalDesc: reagent-physical-desc-saucey
+  flavor: savory
+  color: "#33cc33"
+
+- type: vgReagent
+  id: dippingsauce
+  nutrimentFactor: 0.6 # 3 * REAGENTS_METABOLISM
+
+- type: reagent
+  id: zamspices
+  name: reagent-name-vg-zamspices
+  group: Foods
+  desc: reagent-desc-vg-zamspices
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: spicy
+  color: "#850E0E"
+
+- type: vgReagent
+  id: zamspices
+  nutrimentFactor: 0.2 # 1 * REAGENTS_METABOLISM
+
+- type: reagent
+  id: zammild
+  name: reagent-name-vg-zammild
+  group: Foods
+  desc: reagent-desc-vg-zammild
+  physicalDesc: reagent-physical-desc-saucey
+  flavor: spicy
+  color: "#B38B26"
+
+- type: vgReagent
+  id: zammild
+  nutrimentFactor: 0.8 # 4 * REAGENTS_METABOLISM
+
+# vg13 Zam's spicy sauce: warms the body and burns harder the more of it there is; greys take more of it.
+# TEMPERATURE_DAMAGE_COEFFICIENT (1.5) is worked into the rates.
+- type: reagent
+  id: zamspicytoxin
+  name: reagent-name-vg-zamspicytoxin
+  group: Foods
+  desc: reagent-desc-vg-zamspicytoxin
+  physicalDesc: reagent-physical-desc-spicy
+  flavor: spicy
+  color: "#D35A0D"
+
+- type: vgReagent
+  id: zamspicytoxin
+  nutrimentFactor: 1.2 # 6 * REAGENTS_METABOLISM
+  effects:
+  # Greys.
+  - !type:VgMoveBodyTemperature
+    onlySpecies: [ Grey ]
+    target: 10000
+    rate: 2.1
+  - !type:VgMessage
+    onlySpecies: [ Grey ]
+    minVolume: 1
+    maxVolume: 15
+    chance: 10
+    message: vg-zam-throat-hot
+  - !type:VgMessage
+    onlySpecies: [ Grey ]
+    minVolume: 1
+    maxVolume: 15
+    chance: 5
+    messages: [ vg-zam-zing, vg-zam-perfect, vg-zam-flavor, vg-zam-goodness ]
+  - !type:VgGroup
+    onlySpecies: [ Grey ]
+    minVolume: 16
+    maxVolume: 30
+    chance: 10
+    effects:
+    - !type:VgMessage
+      message: vg-zam-throat-fire
+    - !type:VgEmote
+      lines: [ vg-emote-dry-heaves, vg-emote-coughs, vg-emote-splutters ]
+  - !type:VgMessage
+    onlySpecies: [ Grey ]
+    minVolume: 16
+    maxVolume: 30
+    chance: 5
+    warning: true
+    messages: [ vg-zam-serious, vg-zam-burn, vg-zam-overpowering, vg-zam-embers ]
+  - !type:VgGroup
+    onlySpecies: [ Grey ]
+    minVolume: 16
+    maxVolume: 30
+    chance: 5
+    effects:
+    - !type:VgMessage
+      message: vg-zam-chest-slight
+      warning: true
+    - !type:VgAdjustDamage
+      type: Toxin
+      amount: 1
+      flat: true
+  - !type:VgStatusEffect
+    onlySpecies: [ Grey ]
+    minVolume: 31
+    kind: Jitter
+    ticks: 5
+  - !type:VgGroup
+    onlySpecies: [ Grey ]
+    minVolume: 31
+    chance: 15
+    effects:
+    - !type:VgPain
+      message: vg-zam-chest-awful
+    - !type:VgAdjustDamage
+      type: Toxin
+      amount: 3
+      flat: true
+  - !type:VgVomit
+    onlySpecies: [ Grey ]
+    minVolume: 31
+    chance: 10
+  - !type:VgMessage
+    onlySpecies: [ Grey ]
+    minVolume: 31
+    chance: 5
+    warning: true
+    messages: [ vg-zam-too-much, vg-zam-mothership-burns, vg-zam-flaming, vg-zam-gut-fire ]
+  - !type:VgDamageOrgan
+    onlySpecies: [ Grey ]
+    minVolume: 31
+    chance: 5
+    organ: liver
+    amount: 1
+  # Everyone else.
+  - !type:VgMoveBodyTemperature
+    exceptSpecies: [ Grey ]
+    target: 10000
+    rate: 2.4
+  - !type:VgGroup
+    exceptSpecies: [ Grey ]
+    minVolume: 1
+    maxVolume: 15
+    chance: 10
+    effects:
+    - !type:VgMessage
+      message: vg-zam-throat-fire
+    - !type:VgEmote
+      lines: [ vg-emote-dry-heaves, vg-emote-coughs, vg-emote-splutters ]
+  - !type:VgGroup
+    exceptSpecies: [ Grey ]
+    minVolume: 1
+    maxVolume: 15
+    chance: 5
+    effects:
+    - !type:VgMessage
+      message: vg-zam-chest-slight
+      warning: true
+    - !type:VgAdjustDamage
+      type: Toxin
+      amount: 1
+      flat: true
+  - !type:VgStatusEffect
+    exceptSpecies: [ Grey ]
+    minVolume: 16
+    kind: Jitter
+    ticks: 5
+  - !type:VgGroup
+    exceptSpecies: [ Grey ]
+    minVolume: 16
+    chance: 15
+    effects:
+    - !type:VgPain
+      message: vg-zam-chest-awful
+    - !type:VgAdjustDamage
+      type: Toxin
+      amount: 3
+      flat: true
+  - !type:VgVomit
+    exceptSpecies: [ Grey ]
+    minVolume: 16
+    chance: 10
+  - !type:VgDamageOrgan
+    exceptSpecies: [ Grey ]
+    minVolume: 16
+    chance: 5
+    organ: liver
+    amount: 1
+
+# vg13 polyp gelatin: now and then heals a little burn.
+- type: reagent
+  id: polypgelatin
+  name: reagent-name-vg-polypgelatin
+  group: Foods
+  desc: reagent-desc-vg-polypgelatin
+  physicalDesc: reagent-physical-desc-slimy
+  flavor: jelly
+  color: "#00FFFF"
+
+- type: vgReagent
+  id: polypgelatin
+  nutrimentFactor: 2 # 10 * REAGENTS_METABOLISM
+  effects:
+  - !type:VgHealOrgan
+    chance: 20
+    burn: 2 # 1, flat
+
+# vg13 tendies. Not ported: janitors' heal and double nutrition (waits for job checks).
+- type: reagent
+  id: tendies
+  name: reagent-name-vg-tendies
+  group: Foods
+  desc: reagent-desc-vg-tendies
+  physicalDesc: reagent-physical-desc-crisp
+  flavor: chicken
+  color: "#AB6F0E"
+
+- type: vgReagent
+  id: tendies
+  nutrimentFactor: 0.1 # 0.5 * REAGENTS_METABOLISM
+
+# vg13 hell ramen: 10 * TEMPERATURE_DAMAGE_COEFFICIENT degrees a tick.
+- type: reagent
+  id: hell_ramen
+  name: reagent-name-vg-hell-ramen
+  group: Foods
+  desc: reagent-desc-vg-hell-ramen
+  physicalDesc: reagent-physical-desc-spicy
+  flavor: spicy
+  color: "#302000"
+  recognizable: true
+
+- type: vgReagent
+  id: hell_ramen
+  nutrimentFactor: 1 # 5 * REAGENTS_METABOLISM
+  effects:
+  - !type:VgMoveBodyTemperature
+    target: 10000
+    rate: 15
+
+# vg13 recipes (Chemistry-Recipes.dm).
+- type: reaction
+  id: VgMead
+  reactants:
+    honey:
+      amount: 1
+    Water:
+      amount: 1
+    Enzyme:
+      amount: 5
+      catalyst: true
+  products:
+    Mead: 2
+
+- type: reaction
+  id: VgCinnamonWhisky
+  reactants:
+    Whiskey:
+      amount: 5
+    cinnamon:
+      amount: 1
+  products:
+    cinnamonwhisky: 5
+
+- type: reaction
+  id: VgPriaxate
+  reactants:
+    gravy:
+      amount: 1
+    Tricordrazine:
+      amount: 1
+  products:
+    priaxate: 2
+
+# vg13 caramel: sugar heated past 170 C.
+- type: reaction
+  id: VgCaramel
+  minTemp: 443.15
+  reactants:
+    Sugar:
+      amount: 1
+  products:
+    caramel: 1
+
+- type: reaction
+  id: VgMustard
+  reactants:
+    mustard_powder:
+      amount: 4
+    TableSalt:
+      amount: 1
+    Vinegar:
+      amount: 1
+  products:
+    Mustard: 8
+
+- type: reaction
+  id: VgZamMild
+  reactants:
+    zamspices:
+      amount: 3
+    SulfuricAcid:
+      amount: 2
+  products:
+    zammild: 5
+
+- type: reaction
+  id: VgZamSpicyToxin
+  reactants:
+    zammild:
+      amount: 3
+    PolytrinicAcid:
+      amount: 2
+    UnstableMutagen: # vg13 mutagen
+      amount: 5
+      catalyst: true
+  products:
+    zamspicytoxin: 3
+
+- type: reaction
+  id: VgHellRamen
+  reactants:
+    CapsaicinOil:
+      amount: 1
+    HotRamen:
+      amount: 6
+  products:
+    hell_ramen: 6
+
+- type: reaction
+  id: VgTonio
+  reactants:
+    Coffee:
+      amount: 5
+    JuiceLime:
+      amount: 1
+    JuiceTomato:
+      amount: 1
+    JuiceLemon:
+      amount: 1
+    JuiceWatermelon:
+      amount: 1
+    honey:
+      amount: 1
+  products:
+    tonio: 10
+
+- type: reaction
+  id: VgPassione
+  reactants:
+    cappuccino:
+      amount: 5
+    Gold:
+      amount: 1
+    honey:
+      amount: 5
+  products:
+    passione: 10

@@ -2,10 +2,12 @@
 
 - type: vgSpecies
   id: Human
+  lips: true # vg13 HAS_LIPS
   sweats: true
 
 - type: vgSpecies
   id: Unathi
+  lips: true # vg13 HAS_LIPS
   attackVerb: vg-attack-verb-scratches
   punchDamage: 2
   claws: true
@@ -73,6 +75,7 @@
 
 - type: vgSpecies
   id: Tajaran
+  lips: true # vg13 HAS_LIPS
   darkVision: 155
   sweats: true
   attackVerb: vg-attack-verb-scratches
@@ -87,10 +90,12 @@
 
 - type: vgSpecies
   id: Skrell
+  lips: true # vg13 HAS_LIPS
   sweats: true
 
 - type: vgSpecies
   id: Grey
+  lips: true # vg13 HAS_LIPS
   sweats: true
   maxHurtDamage: 3
 

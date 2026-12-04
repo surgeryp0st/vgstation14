@@ -96,7 +96,16 @@ public sealed partial class VgTileMovementSystem : EntitySystem
 
     private bool _enabled;
     private bool _tileThrows;
+
+    /// <summary>
+    ///     Set by the client's VgStepPredictionSystem from <c>vg.step_prediction</c>: the client runs its own mob's step
+    ///     checks and raises <see cref="VgStepPredictedEvent"/>.
+    /// </summary>
+    public bool PredictLocalSteps;
     private readonly HashSet<EntityUid> _candidates = new();
+
+    /// <summary>Set while <see cref="Blocks"/> asks whether something would collide, so it gets the real answer.</summary>
+    private bool _densityCheck;
     private readonly HashSet<EntityUid> _pullingActive = new();
 
     public override void Initialize()
@@ -109,6 +118,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         SubscribeLocalEvent<Content.Shared.Vehicle.Components.VehicleComponent, MapInitEvent>(OnVehicleMapInit);
         SubscribeLocalEvent<PullableComponent, PullStartedMessage>(OnPullStarted);
         SubscribeLocalEvent<VgTileMoverComponent, AttemptMobCollideEvent>(OnMobCollide);
+        SubscribeLocalEvent<VgTileMoverComponent, PreventCollideEvent>(OnPreventCollide);
         SubscribeLocalEvent<VgTileMoverComponent, AttemptMobTargetCollideEvent>(OnMobTargetCollide);
         InitializeCrawl();
         InitializeRide();
@@ -122,6 +132,23 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     {
         if (Handles(ent))
             args.Cancelled = true;
+    }
+
+    /// <summary>
+    ///     vg13 density is per tile: what's in the way stops a step (<see cref="Blocker"/>) and never shoves. A mob on a
+    ///     tile's centre touches a border object on its own tile (a directional window's inner face is 0.36 from the
+    ///     centre, the mob 0.35 round), and physics would push it off the centre, so anchored things don't push tile
+    ///     movers.
+    /// </summary>
+    private void OnPreventCollide(Entity<VgTileMoverComponent> ent, ref PreventCollideEvent args)
+    {
+        if (_densityCheck || args.Cancelled || !args.OurFixture.Hard || !args.OtherFixture.Hard ||
+            args.OtherBody.BodyType != BodyType.Static || !Handles(ent))
+        {
+            return;
+        }
+
+        args.Cancelled = true;
     }
 
     private void OnMobTargetCollide(Entity<VgTileMoverComponent> ent, ref AttemptMobTargetCollideEvent args)
@@ -186,9 +213,14 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (uid != physicsUid || !Handles(uid, xform) || !TryComp<VgTileMoverComponent>(uid, out var tile))
             return false;
 
-        // From here it's ours: input makes no SS14 velocity. Client frames between ticks don't step either, and the
-        // client does nothing at all: the server steps (and turns the mob), and the client draws it gliding.
-        if (!_timing.InSimulation || _net.IsClient)
+        // From here it's ours: input makes no SS14 velocity. Client frames between ticks don't step either. The
+        // server steps (and turns the mob), and the client draws it gliding. With own-step prediction the client
+        // goes through the same checks for its own mob, once a tick, to tell VgStepPredictionSystem about a step the
+        // server will make on this same tick (it applies input on the tick it's stamped with); it moves nothing.
+        if (!_timing.InSimulation)
+            return true;
+        var predicting = _net.IsClient;
+        if (predicting && (!PredictLocalSteps || !_timing.IsFirstTimePredicted || _player.LocalEntity != uid))
             return true;
 
         // A step needs a direction key held, or a whole tick's input (NPC steering). What's left of a key let go of
@@ -196,11 +228,31 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         // client stamps its input ahead, so a key let go of just before getting out of a chair arrives just after).
         var mover = CompOrNull<InputMoverComponent>(uid);
         var held = mover?.HeldMoveButtons & MoveButtons.AnyDirection ?? MoveButtons.None;
+        var pressed = held & ~tile.HeldKeys;
+        OrderKeys(tile, held, pressed);
+        tile.HeldKeys = held;
+
+        // Input buffering: a key pressed while the mob can't step yet is the next step, even if it's let go of before
+        // then (a tap during the move delay isn't lost, whatever else is held). Only new presses: a key held all along
+        // and let go of stops the mob.
+        var waiting = _timing.CurTime < tile.NextMove || predicting && _timing.CurTime < tile.PredictedNextMove;
+        if (waiting && pressed != MoveButtons.None)
+        {
+            tile.BufferedKeys = Newest(pressed);
+            tile.BufferedAt = _timing.CurTime;
+        }
+        if (tile.BufferedKeys != MoveButtons.None && _timing.CurTime - tile.BufferedAt > InputBuffer)
+            tile.BufferedKeys = MoveButtons.None;
+
+        var stepKey = tile.BufferedKeys != MoveButtons.None
+            ? tile.BufferedKeys
+            : tile.KeyOrder.Count > 0 ? tile.KeyOrder[^1] : MoveButtons.None;
+
         Vector2 input;
-        if (held != MoveButtons.None)
+        if (stepKey != MoveButtons.None)
         {
             // vg13 client/Move(): the keys make one direction, and then process_confused() may turn it.
-            var ev = new Content.Shared._VG.Status.VgMoveDirectionEvent(KeyDirection(uid, tile, held), Vector2.Zero);
+            var ev = new Content.Shared._VG.Status.VgMoveDirectionEvent(KeyDirection(uid, tile, held | stepKey, pressed, stepKey), Vector2.Zero);
             RaiseLocalEvent(uid, ref ev);
             input = ev.Walk;
         }
@@ -208,9 +260,6 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             input = walk + sprint;
         else
             input = Vector2.Zero;
-
-        if (held == MoveButtons.None)
-            tile.HeldKeys = MoveButtons.None;
 
         if (input.LengthSquared() < 0.0001f)
             return true;
@@ -227,10 +276,15 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             : SpaceFrame(uid).Rotation;
         var dir = (-frameRotation).RotateVec(world).GetDir();
 
-        if (_timing.CurTime < tile.NextMove)
+        if (waiting)
+            return true;
+        tile.BufferedKeys = MoveButtons.None;
+
+        // Vehicles, office chairs and space are the server's alone.
+        if (predicting && (HasComp<VgVehicleComponent>(uid) || HasComp<VgOfficeChairComponent>(uid) || weightless))
             return true;
 
-        var running = mover != null && held != MoveButtons.None ? mover.Sprinting : sprint.LengthSquared() > walk.LengthSquared();
+        var running = mover != null && stepKey != MoveButtons.None ? mover.Sprinting : sprint.LengthSquared() > walk.LengthSquared();
         var delay = TryComp<VgVehicleComponent>(uid, out var vgVehicle) ? VehicleDelay(uid, vgVehicle) : Delay(uid, running);
         if (delay == null)
             return true;
@@ -254,6 +308,15 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             dir = spaceDir;
         }
 
+        if (predicting)
+        {
+            tile.PredictedNextMove = _timing.CurTime + (Stumbles(uid, tile, delay.Value) ? StumbleDelay : delay.Value);
+            tile.LastMovement = _timing.CurTime;
+            var predicted = new VgStepPredictedEvent(dir, delay.Value);
+            RaiseLocalEvent(uid, ref predicted);
+            return true;
+        }
+
         tile.NextMove = _timing.CurTime + delay.Value;
         if (Stumbles(uid, tile, delay.Value))
             tile.NextMove = _timing.CurTime + StumbleDelay;
@@ -272,22 +335,57 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     }
 
     /// <summary>
-    ///     vg13 client/MoveKey(): the held movement keys as one direction (still relative to the view). Of two opposite
-    ///     keys the one pressed last wins; of two perpendicular ones, north or south wins (vg13 keeps the lowest direction
-    ///     bit), since only ghosts (CAN_MOVE_DIAGONALLY) walk diagonally.
+    ///     The held movement keys as one direction (still relative to the view): the key pressed last, so tapping a
+    ///     turn while walking always turns. vg13's client/MoveKey() lets north or south win over east or west whichever
+    ///     came last (it keeps the lowest direction bit), which made a turn tapped while walking north or south do
+    ///     nothing; changed for feel (the user, 2026-12-04). Ghosts (CAN_MOVE_DIAGONALLY) still go diagonally.
     /// </summary>
-    private Vector2 KeyDirection(EntityUid uid, VgTileMoverComponent tile, MoveButtons held)
+    private Vector2 KeyDirection(EntityUid uid, VgTileMoverComponent tile, MoveButtons held, MoveButtons pressed, MoveButtons stepKey)
     {
-        var pressed = held & ~tile.HeldKeys;
-        tile.HeldKeys = held;
+        if (HasComp<Content.Shared.Ghost.Components.GhostComponent>(uid))
+        {
+            var vertical = Pick(held, pressed, MoveButtons.Up, MoveButtons.Down, ref tile.LastVertical);
+            var horizontal = Pick(held, pressed, MoveButtons.Right, MoveButtons.Left, ref tile.LastHorizontal);
+            return new Vector2(horizontal, vertical);
+        }
 
-        var vertical = Pick(held, pressed, MoveButtons.Up, MoveButtons.Down, ref tile.LastVertical);
-        var horizontal = Pick(held, pressed, MoveButtons.Right, MoveButtons.Left, ref tile.LastHorizontal);
+        return stepKey switch
+        {
+            MoveButtons.Up => new Vector2(0, 1),
+            MoveButtons.Down => new Vector2(0, -1),
+            MoveButtons.Right => new Vector2(1, 0),
+            MoveButtons.Left => new Vector2(-1, 0),
+            _ => Vector2.Zero,
+        };
+    }
 
-        if (vertical != 0 && horizontal != 0 && !HasComp<Content.Shared.Ghost.Components.GhostComponent>(uid))
-            horizontal = 0;
+    /// <summary>
+    ///     Keeps <see cref="VgTileMoverComponent.KeyOrder"/>: drops keys let go of, adds keys pressed.
+    /// </summary>
+    private static void OrderKeys(VgTileMoverComponent tile, MoveButtons held, MoveButtons pressed)
+    {
+        tile.KeyOrder.RemoveAll(k => (held & k) == 0);
+        foreach (var key in PressOrder)
+        {
+            if ((pressed & key) != 0 && !tile.KeyOrder.Contains(key))
+                tile.KeyOrder.Add(key);
+        }
+    }
 
-        return new Vector2(horizontal, vertical);
+    /// <summary>
+    ///     Keys pressed on the same tick go in this order, so of those north or south ends up last, as in vg13.
+    /// </summary>
+    private static readonly MoveButtons[] PressOrder = { MoveButtons.Left, MoveButtons.Right, MoveButtons.Down, MoveButtons.Up };
+
+    private static MoveButtons Newest(MoveButtons pressed)
+    {
+        for (var i = PressOrder.Length - 1; i >= 0; i--)
+        {
+            if ((pressed & PressOrder[i]) != 0)
+                return PressOrder[i];
+        }
+
+        return MoveButtons.None;
     }
 
     /// <summary>
@@ -325,13 +423,15 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     }
 
     /// <summary>
-    ///     Rounds up to whole server ticks (vg13's world ticks, 30 a second, are SS14's): a step lasts exactly as many
-    ///     ticks as its glide, so back-to-back slides join up with no gap.
+    ///     Rounds up to whole vg13 world ticks (<see cref="TickLag"/>), as vg13's delays are, then to whole server ticks
+    ///     (60 a second, so one vg13 tick is two): a step lasts exactly as many ticks as its glide, so back-to-back
+    ///     slides join up with no gap.
     /// </summary>
     private TimeSpan Quantize(TimeSpan time)
     {
+        var vgTicks = Math.Max(1, Math.Ceiling(time.TotalSeconds / TickLag.TotalSeconds - 0.0001));
         var period = _timing.TickPeriod;
-        var ticks = Math.Max(1, Math.Ceiling(time.TotalSeconds / period.TotalSeconds - 0.0001));
+        var ticks = Math.Max(1, Math.Ceiling(vgTicks * TickLag.TotalSeconds / period.TotalSeconds - 0.0001));
         return period * ticks;
     }
 
@@ -588,7 +688,9 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             var ev = new PreventCollideEvent(other, mover, body, mover.Comp1, fixture, moverFixture);
             RaiseLocalEvent(other, ref ev);
             var ours = new PreventCollideEvent(mover, other, mover.Comp1, body, moverFixture, fixture);
+            _densityCheck = true;
             RaiseLocalEvent(mover, ref ours);
+            _densityCheck = false;
             if (ev.Cancelled || ours.Cancelled)
                 continue;
 
@@ -871,6 +973,11 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     /// <summary>
     ///     vg13 client/Move()'s stumble: the second step waits 3 deciseconds.
     /// </summary>
+    /// <summary>
+    ///     How long a key pressed during the move delay is kept for the next step.
+    /// </summary>
+    private static readonly TimeSpan InputBuffer = TimeSpan.FromSeconds(0.4);
+
     private static readonly TimeSpan StumbleDelay = TimeSpan.FromSeconds(0.3);
 
     /// <summary>
@@ -879,13 +986,14 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     /// </summary>
     private bool Stumbles(EntityUid uid, VgTileMoverComponent tile, TimeSpan delay)
     {
-        if (!_net.IsServer || delay >= TimeSpan.FromSeconds(0.2) || _timing.CurTime - tile.LastMovement <= TimeSpan.FromSeconds(0.5) ||
-            !_player.TryGetSessionByEntity(uid, out var session))
-        {
+        if (delay >= TimeSpan.FromSeconds(0.2) || _timing.CurTime - tile.LastMovement <= TimeSpan.FromSeconds(0.5))
             return false;
-        }
 
-        return _netConfig.GetClientCVar(session.Channel, VgCCVars.Stumble);
+        // The predicting client reads its own preference.
+        if (_net.IsClient)
+            return _cfg.GetCVar(VgCCVars.Stumble);
+
+        return _player.TryGetSessionByEntity(uid, out var session) && _netConfig.GetClientCVar(session.Channel, VgCCVars.Stumble);
     }
 
     /// <summary>

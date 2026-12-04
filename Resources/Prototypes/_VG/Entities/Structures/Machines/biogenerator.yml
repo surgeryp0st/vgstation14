@@ -1,0 +1,50 @@
+# vg13 /obj/machinery/biogenerator (biogenerator.dm). SS14's Biogenerator is an alias of it.
+- type: entity
+  id: VgBiogenerator
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  name: biogenerator
+  description: Converts plants into biomass, which can be used to construct useful items.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/biogenerator.rsi
+    snapCardinals: true
+    layers:
+    - state: biogen-stand
+  - type: Icon
+    sprite: _VG/obj/biogenerator.rsi
+    state: biogen-stand
+  - type: VgBiogenerator
+  - type: ItemSlots
+    slots:
+      beaker_slot:
+        name: lathe-component-output-slot-beaker-name
+        startingItem: LargeBeaker
+        whitelist:
+          components:
+          - FitsInDispenser
+  - type: ContainerContainer
+    containers:
+      vg_biogenerator: !type:Container
+      beaker_slot: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vg_biogenerator
+    - beaker_slot
+  - type: ActivatableUI
+    key: enum.VgBiogeneratorUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.VgBiogeneratorUiKey.Key:
+        type: VgBiogeneratorBoundUserInterface
+  - type: ApcPowerReceiver
+    powerLoad: 40
+  - type: PointLight
+    radius: 2
+    energy: 2
+    color: "#7DE1E1"
+  - type: LitOnPowered
+  - type: Machine
+    board: BiogeneratorMachineCircuitboard

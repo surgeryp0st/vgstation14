@@ -112,7 +112,7 @@ public sealed class VgMovementLeftoversTest
         await server.WaitPost(() => Assert.That(tile.Step(crate, Direction.East, TimeSpan.FromSeconds(0.2))));
 
         // A tile every half second.
-        await server.WaitRunTicks(50);
+        await server.WaitRunTicks(pair.SecondsToTicks(50 / 30f));
         await server.WaitAssertion(() =>
         {
             Assert.That(TileOf(entMan, grid, crate).X, Is.GreaterThanOrEqualTo(4), "it carries on drifting the way it was pushed");

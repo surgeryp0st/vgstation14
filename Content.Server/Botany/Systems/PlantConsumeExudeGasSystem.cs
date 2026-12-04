@@ -18,7 +18,7 @@ public sealed partial class PlantConsumeExudeGasSystem : SharedPlantConsumeExude
             || !TryComp<PlantHolderComponent>(ent.Owner, out var plantHolder))
             return;
 
-        var environment = _atmosphere.GetContainingMixture(ent.Owner, false, true) /* VG: false so a closed tray lid can supply sealed air (Content.Server/_VG/Botany/VgTraySystem.cs) */ ?? GasMixture.SpaceGas;
+        var environment = _atmosphere.GetContainingMixture(ent.Owner, true, true) ?? GasMixture.SpaceGas;
 
         // Consume Gasses.
         plantHolder.MissingGas = false;

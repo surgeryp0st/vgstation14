@@ -116,6 +116,9 @@
   name: peg limb
   description: A wooden stake crudely shaped like a limb. It's not pretty, but it works.
   components:
+  - type: Construction
+    graph: VgPegLimb
+    node: peglimb
   - type: Sprite
     sprite: _VG/obj/weapons.rsi
     state: peg_limb

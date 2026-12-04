@@ -1,0 +1,6 @@
+# vg13 Rags to Riches: pick('sound/items/polaroid1.ogg', 'sound/items/polaroid2.ogg').
+- type: soundCollection
+  id: VgPolaroid
+  files:
+  - /Audio/_VG/Items/polaroid1.ogg
+  - /Audio/_VG/Items/polaroid2.ogg

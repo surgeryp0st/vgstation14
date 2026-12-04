@@ -75,6 +75,7 @@ vg-chat-world-notice = <span class='notice'><b>{$message}</b></span>
 vg-ui-options-drag-dead-zone = Click-drag dead zone
 vg-ui-options-attack-animation = Attack animations
 vg-ui-options-stumble = Stumble (a short pause after your first step, for precise moves on high ping)
+vg-ui-options-step-prediction = Movement prediction (draw your own steps before the server confirms them)
 vg-ui-options-attack-animation-item = Item
 vg-ui-options-attack-animation-person = Person
 vg-ui-options-attack-animation-none = None

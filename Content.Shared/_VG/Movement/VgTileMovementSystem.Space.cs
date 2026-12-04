@@ -196,7 +196,8 @@ public sealed partial class VgTileMovementSystem
         }
 
         tile.LastMove = dir;
-        _gravity.RefreshWeightless(uid);
+        if (TryComp<Content.Shared.Gravity.GravityAffectedComponent>(uid, out var gravity)) // not everything that drifts feels gravity
+            _gravity.RefreshWeightless((uid, gravity));
 
         var stepped = new VgSteppedEvent(dir);
         RaiseLocalEvent(uid, ref stepped);

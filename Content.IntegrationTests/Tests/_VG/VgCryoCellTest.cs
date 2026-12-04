@@ -117,7 +117,7 @@ public sealed class VgCryoCellTest
         });
 
         // Three process() cycles.
-        await server.WaitRunTicks(3 * 60 + 10);
+        await server.WaitRunTicks(pair.SecondsToTicks((3 * 60 + 10) / 30f));
 
         await server.WaitAssertion(() =>
         {
@@ -141,7 +141,7 @@ public sealed class VgCryoCellTest
         });
 
         // The 4 second regulation cycle.
-        await server.WaitRunTicks(4 * 30 + 10);
+        await server.WaitRunTicks(pair.SecondsToTicks((4 * 30 + 10) / 30f));
 
         await server.WaitAssertion(() =>
         {

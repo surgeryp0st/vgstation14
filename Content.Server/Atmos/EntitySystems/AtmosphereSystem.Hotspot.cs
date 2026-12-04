@@ -204,7 +204,7 @@ public sealed partial class AtmosphereSystem
         // VG: vg13 fire (VgFireSystem) replaces SS14's hotspots.
         if (VgReplacesHotspots)
         {
-            var vgExpose = new Content.Server._VG.Fire.VgHotspotExposeEvent(tile.GridIndex, tile.GridIndices, exposedTemperature, exposedVolume);
+            var vgExpose = new Content.Server._VG.Fire.VgHotspotExposeEvent(tile.GridIndex, tile.GridIndices, exposedTemperature, exposedVolume, sparkSourceUid);
             RaiseLocalEvent(ref vgExpose);
             return;
         }

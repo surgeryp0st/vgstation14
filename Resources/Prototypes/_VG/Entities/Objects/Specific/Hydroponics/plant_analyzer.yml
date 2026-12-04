@@ -1,0 +1,20 @@
+# vg13 /obj/item/device/analyzer/plant_analyzer (hydro_tools.dm). SS14's PlantAnalyzer is an alias of it.
+- type: entity
+  parent: BaseItem
+  id: VgPlantAnalyzer
+  name: plant analyzer
+  description: A hand-held botanical scanner that reports detailed information about seeds, plants and produce.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/device.rsi
+    state: hydro
+  - type: Item
+    size: Small
+  - type: VgPlantAnalyzer
+  - type: UserInterface
+    interfaces:
+      enum.VgPlantAnalyzerUiKey.Key:
+        type: VgPlantAnalyzerBoundUserInterface
+  - type: GuideHelp
+    guides:
+    - Botany

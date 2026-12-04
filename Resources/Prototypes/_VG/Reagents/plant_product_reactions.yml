@@ -1,0 +1,38 @@
+# vgstation13 recipes (code/modules/reagents/Chemistry-Recipes.dm) for reagents made from plant chemicals.
+
+# vg13 anthracene.
+- type: reaction
+  id: VgAnthracene
+  reactants:
+    zeaxanthin:
+      amount: 1
+    Radium:
+      amount: 1
+  products:
+    anthracene: 2
+
+# vg13 untable mutagen.
+- type: reaction
+  id: VgUntableMutagen
+  reactants:
+    formic_acid:
+      amount: 1
+    phenol:
+      amount: 1
+    Radium:
+      amount: 1
+  products:
+    untable_mutagen: 3
+
+# vg13 colorful reagent.
+- type: reaction
+  id: VgColorfulReagent
+  reactants:
+    mescaline:
+      amount: 1
+    psilocybin:
+      amount: 1
+    Amatoxin:
+      amount: 1
+  products:
+    colorful_reagent: 3

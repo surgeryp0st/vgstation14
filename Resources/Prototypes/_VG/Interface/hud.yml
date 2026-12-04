@@ -1,0 +1,24 @@
+# vg13's Midnight HUD (icons/mob/screen1_Midnight.dmi), the port's default theme. Generated textures: Tools/_VG/hud/make_theme.py
+- type: uiTheme
+  id: VgMidnightTheme
+  path: /Textures/Interface/_VG/Midnight/
+  colors:
+    whiteText: "#FFF5EE"
+    slotSelectedGold: "#e6b812"
+    slotColor: "#0f1215"
+    slotOutline: "#333850"
+    slotText: "#333850"
+    nanoGold: "#A88B5E"
+    goodGreenFore: "#31843E"
+    concerningOrangeFore: "#A5762F"
+    dangerousRedFore: "#BB3232"
+    disabledFore: "#5A5A5A"
+    _itemstatus_content_margin_right: "#06060404"
+    _itemstatus_content_margin_left: "#04060604"
+    _itemstatus_patch_margin: "#07060404"
+
+- type: hudTheme
+  id: VgMidnightTheme
+  name: vg-ui-options-hud-theme-midnight
+  path: _VG/Midnight
+  order: -2

@@ -593,6 +593,9 @@ binds:
 - function: VgBite
   type: State
   key: Num6
+- function: VgResist
+  type: State
+  key: B
 - function: VgZoneHead
   type: State
   key: NumpadNum8

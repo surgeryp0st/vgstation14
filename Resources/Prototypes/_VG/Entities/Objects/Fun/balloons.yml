@@ -1,0 +1,112 @@
+# vg13 toys.dm balloons; see VgBalloonSystem.
+
+# vg13 /obj/item/toy/balloon
+- type: entity
+  parent: BaseItem
+  id: VgBalloon
+  name: balloon
+  description: A simple balloon.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/toy.rsi
+    layers:
+    - state: balloon_deflated
+      map: ["balloon"]
+  - type: Icon
+    sprite: _VG/obj/toy.rsi
+    state: balloon_deflated
+  - type: Item
+    size: Tiny
+  - type: VgBalloon
+    randomColor: true
+    inflated: VgBalloonInflated
+
+# vg13 /obj/item/toy/balloon/inflated
+- type: entity
+  parent: BaseItem
+  id: VgBalloonInflated
+  name: balloon
+  description: An inflated balloon. You have an urge to pop it.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/toy.rsi
+    layers:
+    - state: balloon
+      map: ["balloon"]
+    - state: balloon_shine
+  - type: Icon
+    sprite: _VG/obj/toy.rsi
+    state: balloon
+  - type: Item
+    size: Normal
+  - type: VgBalloon
+    strung: VgBalloonString
+
+# vg13 /obj/item/toy/balloon/inflated/string
+- type: entity
+  parent: VgBalloonInflated
+  id: VgBalloonString
+  description: An inflated balloon with a string hanging from it. You have an urge to pop it.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/toy.rsi
+    layers:
+    - state: balloon_with_string
+      map: ["balloon"]
+    - state: balloon_with_string_shine
+    - state: balloon_string
+  - type: Icon
+    sprite: _VG/obj/toy.rsi
+    state: balloon_with_string
+  - type: VgBalloon
+
+# vg13 /obj/item/toy/balloon/glove
+- type: entity
+  parent: BaseItem
+  id: VgBalloonGlove
+  name: latex glove
+  description: A latex glove.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    layers:
+    - state: latexballoon
+      map: ["balloon"]
+  - type: Icon
+    sprite: _VG/obj/items.rsi
+    state: latexballoon
+  - type: Item
+    size: Tiny
+  - type: VgBalloon
+    inflated: VgBalloonGloveInflated
+
+# vg13 /obj/item/toy/balloon/inflated/glove
+- type: entity
+  parent: BaseItem
+  id: VgBalloonGloveInflated
+  name: latex glove balloon
+  description: An inflated latex glove.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    layers:
+    - state: latexballoon_blow
+      map: ["balloon"]
+  - type: Icon
+    sprite: _VG/obj/items.rsi
+    state: latexballoon_blow
+  - type: Item
+    size: Normal
+  - type: VgBalloon
+
+# vg13 /obj/item/weapon/storage/box/balloons: seven balloons of various colours.
+- type: entity
+  parent: BoxCardboard
+  id: VgBoxBalloons
+  name: box of balloons
+  description: A box containing seven balloons of various colors.
+  components:
+  - type: StorageFill
+    contents:
+    - id: VgBalloon
+      amount: 7

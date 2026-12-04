@@ -58,7 +58,7 @@ public sealed partial class VgIconTag : IMarkupTagHandler
 
     private static void Style(SpriteView view)
     {
-        view.SetSize = new Vector2(Size, Size);
+        // VgIconView sizes itself to the sprite it draws.
         view.MouseFilter = Control.MouseFilterMode.Ignore;
     }
 }

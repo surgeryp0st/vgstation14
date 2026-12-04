@@ -2,15 +2,14 @@
   id: SeedExtractor
   name: seed extractor
   parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
-  description: Extracts seeds from produce.
+  description: Extracts and bags seeds from produce. # VG: vg13 desc
   components:
-  - type: Sprite
-    sprite: Structures/Machines/seed_extractor.rsi
+  - type: Sprite # VG: vg13 sextractor sprite
+    sprite: _VG/obj/hydroponics/hydro_tools.rsi
     snapCardinals: true
     layers:
-    - state: seedextractor-off
-    - state: seedextractor-unlit
-      shader: unshaded
+    - state: sextractor-off
+    - state: sextractor
       map: ["enum.PowerDeviceVisualLayers.Powered"]
   - type: Physics
     bodyType: Static
@@ -41,6 +40,12 @@
           True: { visible: true }
           False: { visible: false }
   - type: SeedExtractor
+  # VG: vg13 light_range_on 2, LIGHT_COLOR_CYAN
+  - type: PointLight
+    radius: 2
+    energy: 0.8
+    color: "#7DE1E1"
+  - type: LitOnPowered
   # VG: extracted seeds are stored inside and dispensed from a table (Content.Shared/_VG/Botany/SeedStorage).
   - type: VgSeedStorage
   - type: ContainerContainer

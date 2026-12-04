@@ -70,6 +70,8 @@ namespace Content.IntegrationTests.Tests
             {"/Maps/Shuttles/ShuttleEvent/cruiser.yml", ["ShuttleGunPerforator"]},
             {"/Maps/Shuttles/ShuttleEvent/instigator.yml", ["ShuttleGunFriendship"]},
             {"/Maps/Nonstations/wizardsden.yml", ["RubberStampWizard"]},
+            // VG: vg13's Box has the heads' stamps on their desks.
+            {"/Maps/_VG/tgstation.yml", ["RubberStampCE", "RubberStampCMO", "RubberStampCaptain", "RubberStampHop", "RubberStampHos", "RubberStampRd", "RubberStampWarden"]},
         };
 
         /// <summary>

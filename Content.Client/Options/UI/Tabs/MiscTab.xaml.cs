@@ -69,6 +69,7 @@ public sealed partial class MiscTab : Control
             new("none", Loc.GetString("vg-ui-options-attack-animation-none")),
         });
         Control.AddOptionCheckBox(Content.Shared._VG.CCVar.VgCCVars.Stumble, VgStumbleCheckBox); // VG
+        Control.AddOptionCheckBox(Content.Shared._VG.CCVar.VgCCVars.StepPrediction, VgStepPredictionCheckBox); // VG
         Control.AddOptionCheckBox(CCVars.OpaqueStorageWindow, OpaqueStorageWindowCheckBox);
         Control.AddOptionCheckBox(CCVars.ChatEnableFancyBubbles, FancySpeechBubblesCheckBox);
         Control.AddOptionCheckBox(CCVars.ChatFancyNameBackground, FancyNameBackgroundsCheckBox);

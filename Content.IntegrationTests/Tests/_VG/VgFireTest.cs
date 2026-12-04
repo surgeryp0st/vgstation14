@@ -14,6 +14,7 @@ using System.Numerics;
 using Robust.Shared.Maths;
 using Robust.Shared.EntitySerialization.Systems;
 using Content.Shared.Atmos.Components;
+using Content.Shared.Hands.EntitySystems;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -133,6 +134,77 @@ public sealed class VgFireTest
         await server.WaitAssertion(() =>
         {
             Assert.That(entMan.Deleted(paper), Is.True, "the paper burnt away");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    ///     vg13 try_hotspot_expose(surfaces = -1): a held flame lights only fuel gas; one lying on the floor lights what
+    ///     lies there too.
+    /// </summary>
+    [Test]
+    public async Task HeldFlameLightsOnlyGas()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var mapLoader = entMan.System<MapLoaderSystem>();
+        var mapSys = entMan.System<SharedMapSystem>();
+
+        EntityUid grid = default;
+        EntityUid paper = default;
+        EntityUid torch = default;
+        await server.WaitPost(() =>
+        {
+            mapSys.CreateMap(out var mapId);
+            Assert.That(mapLoader.TryLoadGrid(mapId, new Robust.Shared.Utility.ResPath("Maps/Test/Breathing/3by3-20oxy-80nit.yml"), out var gridEnt));
+            grid = gridEnt!.Value.Owner;
+            var coords = new EntityCoordinates(grid, new Vector2(0.5f, 0.5f));
+            paper = entMan.SpawnEntity("Paper", coords);
+            var human = entMan.SpawnEntity("MobHuman", coords);
+            torch = entMan.SpawnEntity("Torch", coords);
+            Assert.That(entMan.System<SharedHandsSystem>().TryPickupAnyHand(human, torch));
+        });
+
+        await server.WaitAssertion(() =>
+        {
+            for (var i = 0; i < 20; i++)
+            {
+                var ev = new VgHotspotExposeEvent(grid, new Vector2i(0, 0), 800, Atmospherics.CellVolume, torch);
+                entMan.EventBus.RaiseEvent(EventSource.Local, ref ev);
+            }
+            Assert.That(entMan.GetComponent<VgBurnableComponent>(paper).OnFire, Is.False, "a held flame doesn't light the paper");
+            Assert.That(entMan.EntityQuery<VgFireComponent>().Count(), Is.EqualTo(0));
+
+            entMan.System<SharedTransformSystem>().SetCoordinates(torch, new EntityCoordinates(grid, new Vector2(0.5f, 0.5f)));
+            var dropped = new VgHotspotExposeEvent(grid, new Vector2i(0, 0), 800, Atmospherics.CellVolume, torch);
+            entMan.EventBus.RaiseEvent(EventSource.Local, ref dropped);
+            Assert.That(entMan.GetComponent<VgBurnableComponent>(paper).OnFire, Is.True, "a flame on the floor does");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    ///     Burning things heat the air by vg13's numbers: vg13 specific heats, not SS14's heat_scale-divided ones.
+    /// </summary>
+    [Test]
+    public async Task BurningHeatsAirByVg13Numbers()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+
+        await server.WaitAssertion(() =>
+        {
+            var fire = server.System<VgFireSystem>();
+            var air = Air(21.8f, 82.2f);
+            var start = air.Temperature;
+            fire.ZBurn(air, true, new List<VgFireSystem.BurnProducts> { new(1000, 0, 0, 1773.15f) }, true);
+
+            // vg13: (1000 ** 1.45) * (1 - T / 1773.15) / (20 J/mol K * 104 mol)
+            var expected = MathF.Pow(1000, 1.45f) * (1 - start / 1773.15f) / (20 * 104f);
+            Assert.That(air.Temperature - start, Is.EqualTo(expected).Within(expected * 0.05f));
         });
 
         await pair.CleanReturnAsync();
@@ -428,7 +500,7 @@ public sealed class VgFireTest
             Assert.That(plasmaBurn.Ignite((near, comp), 290), Is.False, "too cool to set it off");
             Assert.That(plasmaBurn.Ignite((near, comp), Content.Server._VG.Fire.VgPlasmaBurnSystem.WelderTemperature), Is.True);
         });
-        await server.WaitRunTicks(30);
+        await server.WaitRunTicks(pair.SecondsToTicks(1));
 
         await server.WaitAssertion(() =>
         {

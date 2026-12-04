@@ -1,0 +1,68 @@
+# vg13 /obj/machinery/computer/general_air_control (atmo_control.dm): see VgAirControlSystem. Reads its air sensors
+# and meters by id_tag. Not ported: radio frequencies, multitool linking, the fuel injection console.
+- type: entity
+  parent: BaseStructure
+  id: VgGeneralAirControl
+  name: Computer
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/computer.rsi
+    noRot: true
+    layers:
+    - state: tank
+  - type: Icon
+    sprite: _VG/obj/computer.rsi
+    state: tank
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ApcPowerReceiver
+    powerLoad: 300
+  - type: ExtensionCableReceiver
+  - type: LitOnPowered
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#7DE1E1" # vg13 LIGHT_COLOR_CYAN
+  - type: VgAirControl
+  - type: ActivatableUI
+    key: enum.VgAirControlUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.VgAirControlUiKey.Key:
+        type: VgAirControlBoundUserInterface
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 large_tank_control: also runs its tank's input injector and output vent.
+- type: entity
+  parent: VgGeneralAirControl
+  id: VgLargeTankControl
+  components:
+  - type: VgAirControl
+    tankControl: true

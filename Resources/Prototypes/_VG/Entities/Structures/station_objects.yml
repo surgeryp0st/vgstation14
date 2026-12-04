@@ -13,6 +13,8 @@
   - type: Icon
     sprite: _VG/obj/objects.rsi
     state: watertank
+  - type: SolutionContainerVisuals
+    maxFillLevels: 0 # vg13 draws it the same whatever it holds
 
 - type: entity
   parent: WeldingFuelTankFull
@@ -25,6 +27,8 @@
   - type: Icon
     sprite: _VG/obj/objects.rsi
     state: weldtank
+  - type: SolutionContainerVisuals
+    maxFillLevels: 0 # vg13's tank shows no fill level
 
 # vg13 /obj/structure/reagent_dispensers/beerkeg (reagent_dispenser.dm): 1000 units of beer.
 - type: entity
@@ -41,6 +45,8 @@
   - type: Icon
     sprite: _VG/obj/objects.rsi
     state: beertank
+  - type: SolutionContainerVisuals
+    maxFillLevels: 0 # vg13's keg shows no fill level
   - type: Solution
     solution:
       maxVol: 1000
@@ -129,6 +135,8 @@
   - type: Icon
     sprite: _VG/obj/watercloset.rsi
     state: sink
+  - type: SolutionContainerVisuals
+    maxFillLevels: 0 # vg13 draws it the same whatever it holds
 
 # vg13 /obj/structure/mirror: on the floor turf, drawn onto the wall by its pixel offset (see wallmounts.yml).
 - type: entity

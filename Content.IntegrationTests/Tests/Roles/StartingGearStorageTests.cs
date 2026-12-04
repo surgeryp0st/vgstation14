@@ -45,6 +45,8 @@ public sealed class StartingGearPrototypeStorageTest : GameTest
                 ents.Add(SSpawn(ent));
             }
 
+            // VG: starting gear goes in as spawned contents, which vg13's storage limits don't apply to.
+            using var vgSpawning = SEntMan.System<Content.Shared._VG.Storage.VgStorageSystem>().SpawningContents();
             foreach (var ent in ents)
             {
                 Assert.That(_sStorageSystem.CanInsert(bag, ent, out var reason),

@@ -28,6 +28,8 @@ CHUNK = 16
 
 # BYOND dir -> SS14 rotation (radians, counterclockwise from facing south).
 DIR_ROT = {1: math.pi, 2: 0.0, 4: math.pi / 2, 8: 3 * math.pi / 2}
+# With the diagonals, for vg13 icons drawn in 8 directions (`rot: dir8`).
+DIR8_ROT = {**DIR_ROT, 6: math.pi / 4, 5: 3 * math.pi / 4, 9: 5 * math.pi / 4, 10: 7 * math.pi / 4}
 
 # vg13 conveyor_directions(): a conveyor's forward and backward dirs by its dir; a diagonal one is a corner.
 CONVEYOR_DIRS = {1: (1, 2), 2: (2, 1), 4: (4, 8), 8: (8, 4), 5: (1, 4), 9: (8, 1), 6: (4, 2), 10: (2, 8)}
@@ -109,7 +111,19 @@ def load_prototypes():
         return any(norot(par, seen + (pid,)) for par in _parents(p))
 
     no_rotation = {pid for pid in protos if norot(pid)}
-    return entities, tiles, no_rotation
+
+    def receiver(pid, seen=()):
+        # Takes power from LV cable: an APC power receiver (own or inherited) that isn't marked as needing none.
+        p = protos.get(pid)
+        if p is None or pid in seen:
+            return None
+        for c in p.get("components") or []:
+            if isinstance(c, dict) and c.get("type") in ("ApcPowerReceiver", "ExtensionCableReceiver"):
+                return c.get("needsPower", True) is not False
+        return next((r for r in (receiver(par, seen + (pid,)) for par in _parents(p)) if r is not None), None)
+
+    powered = {pid for pid in protos if receiver(pid)}
+    return entities, tiles, no_rotation, powered
 
 
 class Rules:
@@ -145,7 +159,7 @@ class Rules:
         return self._find(self.atoms, path)
 
     def check(self):
-        entities, tiles, _ = load_prototypes()
+        entities, tiles, _, _ = load_prototypes()
         bad = []
         for table in (self.tiles, self.atoms):
             for k, v in table.items():
@@ -263,6 +277,7 @@ VG_ACCESS = {
     "28": "Kitchen",
     "35": "Hydroponics",
     "37": "Service",  # access_library: SS14 has no library access; the librarian has Service.
+    "55": "Research",  # access_xenobiology
 }
 
 
@@ -272,6 +287,10 @@ def access_reader(atom):
         raw = atom.vars.get(name, "").strip().strip('"')
         return [VG_ACCESS[a] for a in raw.split(";") if a.strip() in VG_ACCESS] if raw and raw != "0" else []
     every, one = levels("req_access_txt"), levels("req_one_access_txt")
+    listed = re.fullmatch(r"list\((.*)\)", atom.vars.get("req_access", "").strip())
+    if listed and not every:
+        # A map that sets req_access itself (as a list of numbers) rather than req_access_txt.
+        every = [VG_ACCESS[a.strip()] for a in listed.group(1).split(",") if a.strip() in VG_ACCESS]
     if every:
         groups = [every]
     elif one:
@@ -342,6 +361,9 @@ def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False,
     for (gx, gy), t in tiles.items():
         chunks[(gx // CHUNK, gy // CHUNK)][(gx % CHUNK, gy % CHUNK)] = t
     for (cx, cy), tl in sorted(chunks.items()):
+        # A chunk of nothing but space is left out (the engine warns about empty chunks while loading).
+        if not any(tl.values()):
+            continue
         raw = bytearray()
         # The engine reads a chunk row by row: y is the outer loop.
         for ly in range(CHUNK):
@@ -484,6 +506,105 @@ def wire_smes(smes_tiles, terminals, cables, cable_dirs, apc_tiles, placed):
     return hv, substations, anchors, summary
 
 
+def unpowered_areas(vg13):
+    """vg13 areas with requires_power = 0 (own or inherited; code/game/area): shuttles, pods and the like run without
+    an APC."""
+    own = {}
+    for f in glob.glob(os.path.join(vg13, "code", "**", "*.dm"), recursive=True):
+        current = None
+        for line in open(f, encoding="utf-8", errors="replace"):
+            if line.startswith("/area"):
+                current = line.split("//")[0].strip().rstrip("{").strip()
+                continue
+            if current and line.strip() and not line[0].isspace():
+                current = None
+            m = re.match(r"\s+requires_power\s*=\s*(\w+)", line)
+            if current and m:
+                own[current] = m.group(1) not in ("0", "FALSE", "null")
+
+    def requires(path):
+        while path.startswith("/area"):
+            if path in own:
+                return own[path]
+            path = path.rsplit("/", 1)[0]
+        return True
+
+    return requires
+
+
+LV_REACH = 2  # tiles: SS14 cables power receivers within 3 (ExtensionCable ranges); a tile of margin.
+
+
+def route_lv(apc_tiles, areas, tiles, walls, placed, powered):
+    """SS14 LV ("apc extension") cable for each APC: a tree from the APC that comes within LV_REACH of every machine
+    and light in its area that takes power, growing each time by the cheapest path to the nearest one still out of
+    reach. It keeps to the area's floor where it can (walls cost 3, other areas 4) and never crosses space."""
+    import heapq
+    by_area = collections.defaultdict(list)
+    for t in sorted(apc_tiles):
+        if t in areas:
+            by_area[areas[t]].append(t)
+    consumers = collections.defaultdict(set)
+    for proto, entries in placed.items():
+        if proto not in powered:
+            continue
+        for e in entries:
+            t = (e[0], e[1])
+            if areas.get(t) in by_area and t not in apc_tiles:
+                consumers[areas[t]].add(t)
+    reach = [(dx, dy) for dx in range(-LV_REACH, LV_REACH + 1) for dy in range(-LV_REACH, LV_REACH + 1)
+             if dx * dx + dy * dy <= LV_REACH * LV_REACH]
+
+    lv, unreachable, cut_off = set(), 0, []
+    for area, apcs in by_area.items():
+        tree = set(apcs)
+        # cover: cable tile -> machines a cable there powers.
+        cover = collections.defaultdict(set)
+        for (tx, ty) in consumers[area]:
+            for dx, dy in reach:
+                cover[(tx + dx, ty + dy)].add((tx, ty))
+        left = set(consumers[area])
+        for t in tree:
+            left -= cover.get(t, set())
+        while left:
+            dist, prev, heap, goal = {}, {}, [], None
+            for t in tree:
+                dist[t] = 0
+                heap.append((0, t))
+            heapq.heapify(heap)
+            while heap:
+                d, t = heapq.heappop(heap)
+                if d > dist[t]:
+                    continue
+                if cover.get(t, set()) & left:
+                    goal = t
+                    break
+                x, y = t
+                for nb in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if tiles.get(nb, 0) == 0:
+                        continue
+                    step = 3 if nb in walls else 1 if areas.get(nb) == area else 4
+                    if d + step < dist.get(nb, 1 << 30):
+                        dist[nb] = d + step
+                        prev[nb] = t
+                        heapq.heappush(heap, (d + step, nb))
+            if goal is None:
+                unreachable += len(left)
+                cut_off.append(f"{area.rsplit('/', 1)[-1]} ({len(left)})")
+                break
+            t = goal
+            while t not in tree:
+                tree.add(t)
+                left -= cover.get(t, set())
+                t = prev[t]
+            left -= cover.get(goal, set())
+        lv |= tree
+    n = sum(len(c) for c in consumers.values())
+    print(f"LV: {len(lv)} cable tiles for {n} powered machines in {len(by_area)} APC areas, {unreachable} out of reach"
+          + (f": {', '.join(cut_off)}" if cut_off else ""))
+    return lv
+
+
 def convert(src, dst, z, margin, rules, rig_power=False, station=None):
     defs, cells = dmm.parse(src)
     level = {(x, y): k for (x, y, zz), k in cells.items() if zz == z}
@@ -603,7 +724,7 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                     color = ["    - type: AtmosPipeColor", f"      color: '{rule['color']}'"] if "color" in rule else None
                     placed[proto].append((gx, gy, rot, color) if color else (gx, gy, rot))
                     continue
-                rot = DIR_ROT.get(dir_of(a, rule), 0.0) if rule.get("rot") == "dir" else 0.0
+                rot = DIR_ROT.get(dir_of(a, rule), 0.0) if rule.get("rot") == "dir" else                     DIR8_ROT.get(dir_of(a, rule), 0.0) if rule.get("rot") == "dir8" else 0.0
                 if rule.get("apc"):
                     apc_tiles.add((gx, gy))
                 if rule.get("smes"):
@@ -627,6 +748,14 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                 if rule.get("name") and a.vars.get("name"):
                     # `name: true` keeps the name vg13's map gives it ("Confession Booth").
                     extra += ["    - type: MetaData", "      name: " + json.dumps(a.vars["name"].strip().strip('"'))]
+                if a.path.startswith("/obj/machinery/door/airlock") and "id_tag" not in rule:
+                    # vg13 airlocks keep their id_tag (access controllers find them by it) and start bolted when
+                    # mapped locked.
+                    tag = a.vars.get("id_tag", "").strip().strip('"')
+                    if tag:
+                        extra += ["    - type: VgIdTag", f"      idTag: {json.dumps(tag)}"]
+                    if var_flag_value(a, "locked"):
+                        extra += ["    - type: DoorBolt", "      boltsDown: true"]
                 if "fields" in rule:
                     # `fields: {Component: {yamlField: dmVar}}` copies vg13 vars the map sets (a requests console's
                     # department). Text stays text; numbers stay numbers.
@@ -645,6 +774,27 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                             lines.append(f"      {field}: " + (json.dumps(v.strip('"')) if v.startswith('"') else v))
                         if lines:
                             extra += ["    - type: " + comp] + lines
+                if rule.get("gas_sensor"):
+                    # `gas_sensor: true`: vg13 air sensors report pressure and temperature, plus what the map adds.
+                    metrics = re.findall(r'"([^"]*)"', a.vars.get("metrics_monitored", ""))
+                    extra += ["    - type: VgGasSensor"] + (["      metrics: " + json.dumps(metrics)] if metrics else [])
+                if rule.get("air_control"):
+                    # `air_control: true`: a vg13 air control console's sensors (id_tag = name) and tank devices.
+                    lines = []
+                    sensors = re.findall(r'"([^"]*)"\s*=\s*"([^"]*)"', a.vars.get("sensors", ""))
+                    if sensors:
+                        lines.append("      sensors:")
+                        for tag, name in sensors:
+                            lines += [f"      - tag: {json.dumps(tag)}", f"        name: {json.dumps(name)}"]
+                    for field, var in (("inputTag", "input_tag"), ("outputTag", "output_tag")):
+                        v = a.vars.get(var, "").strip().strip('"')
+                        if v:
+                            lines.append(f"      {field}: {json.dumps(v)}")
+                    if lines:
+                        extra += ["    - type: VgAirControl"] + lines
+                if rule.get("vent_off"):
+                    # `vent_off: true`: vg13 vents start off unless the map turns them on (dual-port airlock vents).
+                    extra += ["    - type: GasVentPump", f"      enabled: {str(var_flag(a, 'on')).lower()}"]
                 if rule.get("access"):
                     # `access: true` copies vg13's req_access_txt / req_one_access_txt.
                     extra += access_reader(a) or []
@@ -680,12 +830,27 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
     cables |= {t for t in apc_tiles if t in hv_tiles}
     placed["CableMV"] = [(gx, gy, 0.0) for gx, gy in sorted(cables)]
     print(grid_summary + f"; {sum(1 for t in apc_tiles if t in hv_tiles)} of {len(apc_tiles)} APCs sit on the generator side")
-    # vg13 powers an APC's whole area. SS14's machines only take power from LV cable, so every floor tile of an area
-    # with an APC gets LV, which makes the APC's network its area (the decision in docs/_VG/port-decisions.md).
+    # SS14's machines take power from LV cable near them (the decision in docs/_VG/port-decisions.md: SS14's cables,
+    # with real LV runs from each APC to the machines of its area).
     apc_areas = {areas[t] for t in apc_tiles if t in areas}
-    placed["CableApcExtension"] = [(gx, gy, 0.0) for (gx, gy), ap in sorted(areas.items())
-                                   if ap in apc_areas and tiles.get((gx, gy), 0) != 0 and (gx, gy) not in walls
-                                   and (gx, gy) not in smes_tiles]
+    powered = load_prototypes()[3]
+    lv = route_lv(apc_tiles, areas, tiles, walls, placed, powered)
+    placed["CableApcExtension"] = [(gx, gy, 0.0) for gx, gy in sorted(lv)]
+    # vg13 areas that need no power (shuttles, pods): their machines need none either.
+    requires = unpowered_areas(os.path.join(os.path.dirname(os.path.abspath(src)), ".."))
+    free = 0
+    for proto in list(placed):
+        if proto not in powered:
+            continue
+        entries = []
+        for e in placed[proto]:
+            if not requires(areas.get((e[0], e[1]), "/area")):
+                extra = list(e[3]) if len(e) > 3 and e[3] else []
+                e = (e[0], e[1], e[2], extra + ["    - type: ApcPowerReceiver", "      needsPower: false"]) + tuple(e[4:])
+                free += 1
+            entries.append(e)
+        placed[proto] = entries
+    print(f"{free} machines in vg13 areas that need no power")
 
     for gx, gy, name in lattice:
         if tiles.get((gx, gy), 0) == 0:

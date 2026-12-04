@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/coatrack.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "coatrack"
+    },
+    {
+      "name": "coat-coatengineer"
+    },
+    {
+      "name": "coat-coatwinter"
+    },
+    {
+      "name": "coat-capjacket"
+    },
+    {
+      "name": "coat-detective"
+    },
+    {
+      "name": "coat-raincoat"
+    },
+    {
+      "name": "coat-noir_detective"
+    },
+    {
+      "name": "coat-forensics_blue"
+    },
+    {
+      "name": "coat-forensics_red"
+    },
+    {
+      "name": "coat-labcoat"
+    },
+    {
+      "name": "coat-labcoat_open"
+    },
+    {
+      "name": "coat-labcoat_burnt"
+    },
+    {
+      "name": "coat-labcoat_burnt_open"
+    },
+    {
+      "name": "coat-labcoat_chem"
+    },
+    {
+      "name": "coat-labcoat_chem_open"
+    },
+    {
+      "name": "coat-labcoat_cmo"
+    },
+    {
+      "name": "coat-labcoat_cmo_open"
+    },
+    {
+      "name": "coat-labcoat_gen"
+    },
+    {
+      "name": "coat-labcoat_gen_open"
+    },
+    {
+      "name": "coat-labcoat_onc"
+    },
+    {
+      "name": "coat-labcoat_onc_open"
+    },
+    {
+      "name": "coat-labcoat_tox"
+    },
+    {
+      "name": "coat-labcoat_tox_open"
+    },
+    {
+      "name": "coat-labcoat_vir"
+    },
+    {
+      "name": "coat-labcoat_vir_open"
+    },
+    {
+      "name": "coat-labgreen"
+    },
+    {
+      "name": "coat-labgreen_open"
+    },
+    {
+      "name": "coat-coatmedical"
+    },
+    {
+      "name": "coat-coatcaptain"
+    },
+    {
+      "name": "coat-coatcargo"
+    },
+    {
+      "name": "coat-coathydro"
+    },
+    {
+      "name": "coat-coatsecurity"
+    },
+    {
+      "name": "coat-coatminer"
+    },
+    {
+      "name": "coat-coatscience"
+    },
+    {
+      "name": "coat-coatatmos"
+    },
+    {
+      "name": "coat-slimecoat"
+    },
+    {
+      "name": "coat-coathop"
+    },
+    {
+      "name": "coat-coatprisoner"
+    },
+    {
+      "name": "coat-coatce"
+    },
+    {
+      "name": "coat-coatpara"
+    },
+    {
+      "name": "coat-coatcmo"
+    },
+    {
+      "name": "coat-coatbar"
+    },
+    {
+      "name": "coat-coatwarden"
+    },
+    {
+      "name": "coat-coatmech"
+    },
+    {
+      "name": "coat-sundowner_coat_allblack"
+    },
+    {
+      "name": "coat-hos"
+    },
+    {
+      "name": "coat-coathos"
+    },
+    {
+      "name": "coat-coatclown"
+    },
+    {
+      "name": "coat-jensencoat"
+    },
+    {
+      "name": "coat-draculacoat"
+    },
+    {
+      "name": "coat-pirate"
+    },
+    {
+      "name": "coat-tradercoat"
+    }
+  ]
+}

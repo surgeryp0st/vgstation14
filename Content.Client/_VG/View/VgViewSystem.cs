@@ -34,6 +34,11 @@ namespace Content.Client._VG.View;
 ///         Tiles are those of the grid the mob is on (world-aligned ones in space); a tile is opaque if any grid has
 ///         a wall at its centre, so a docked shuttle's walls block sight too.
 ///     </para>
+///     <para>
+///         The view follows the mob as it's drawn (its glide, and its own predicted steps), not the tile the server
+///         has it on: between two tiles it's the view from each, blended by how far along the glide the mob is
+///         (<see cref="Darkness"/>), so the view slides with the mob instead of snapping a tile at a time.
+///     </para>
 /// </remarks>
 public sealed class VgViewSystem : EntitySystem
 {
@@ -57,6 +62,12 @@ public sealed class VgViewSystem : EntitySystem
 
     private bool[] _seen = Array.Empty<bool>();
     private sbyte[] _opaque = Array.Empty<sbyte>();
+
+    /// <summary>The view from the tile the mob glides towards, and how far it has got there (0 for none).</summary>
+    private bool[] _nextSeen = Array.Empty<bool>();
+    private sbyte[] _nextOpaque = Array.Empty<sbyte>();
+    private Vector2i _next;
+    private float _blend;
     private List<Entity<MapGridComponent>> _grids = new();
     private EntityUid? _originGrid;
 
@@ -179,9 +190,28 @@ public sealed class VgViewSystem : EntitySystem
     /// </summary>
     public bool SeenTile(Vector2i tile)
     {
-        var dx = tile.X - Origin.X;
-        var dy = tile.Y - Origin.Y;
-        return Math.Abs(dx) <= Range && Math.Abs(dy) <= Range && _seen[Index(dx, dy)];
+        return Darkness(tile) < 0.5f;
+    }
+
+    /// <summary>
+    ///     How dark this tile (in <see cref="Frame"/>) is drawn: 0 seen, 1 unseen, in between while the mob glides
+    ///     from a tile it's seen from to one it isn't (or back).
+    /// </summary>
+    public float Darkness(Vector2i tile)
+    {
+        var dark = SeenFrom(_seen, Origin, tile) ? 0f : 1f;
+        if (_blend <= 0)
+            return dark;
+
+        var nextDark = SeenFrom(_nextSeen, _next, tile) ? 0f : 1f;
+        return dark + (nextDark - dark) * _blend;
+    }
+
+    private bool SeenFrom(bool[] seen, Vector2i origin, Vector2i tile)
+    {
+        var dx = tile.X - origin.X;
+        var dy = tile.Y - origin.Y;
+        return Math.Abs(dx) <= Range && Math.Abs(dy) <= Range && seen[Index(dx, dy)];
     }
 
     private int Index(int dx, int dy)
@@ -190,7 +220,8 @@ public sealed class VgViewSystem : EntitySystem
     }
 
     /// <summary>
-    ///     Works out what's seen from the tile the server has the mob on (what it stands in, if it's in a locker).
+    ///     Works out what's seen from where the mob is drawn (what it stands in, if it's in a locker): from the tile
+    ///     it's on, and while it glides, the next one too.
     /// </summary>
     private bool Compute(Entity<EyeComponent> eye)
     {
@@ -199,20 +230,53 @@ public sealed class VgViewSystem : EntitySystem
         if (coords.MapId == MapId.Nullspace)
             return false;
 
+        // Where it's drawn: its glide (the slide, or its own predicted steps) is a world offset from its position.
+        if (TryComp<Content.Shared._VG.Movement.VgGlideComponent>(viewer, out var glide))
+            coords = new MapCoordinates(coords.Position + glide.WorldOffset, coords.MapId);
+
         MapId = coords.MapId;
         _originGrid = Transform(viewer).GridUid;
         if (_originGrid is { } gridUid && TryComp<MapGridComponent>(gridUid, out var gridComp))
         {
             Frame = _transform.GetWorldMatrix(gridUid);
             TileSize = gridComp.TileSize;
-            Origin = _map.TileIndicesFor((gridUid, gridComp), coords);
         }
         else
         {
             _originGrid = null;
             Frame = Matrix3x2.Identity;
             TileSize = 1;
-            Origin = new Vector2i((int) MathF.Floor(coords.Position.X), (int) MathF.Floor(coords.Position.Y));
+        }
+
+        // Between the centres of two neighbouring tiles: the one behind and the one ahead, and how far along. A glide
+        // is along one axis; off-centre on both (a correction), the nearer tile on the lesser one.
+        Matrix3x2.Invert(Frame, out var toFrame);
+        var centres = Vector2.Transform(coords.Position, toFrame) / TileSize - new Vector2(0.5f, 0.5f);
+        var floor = new Vector2((float) Math.Floor(centres.X), (float) Math.Floor(centres.Y));
+        var frac = centres - floor;
+        var horizontal = MathF.Min(frac.X, 1 - frac.X) >= MathF.Min(frac.Y, 1 - frac.Y);
+        Origin = new Vector2i((int) floor.X, (int) floor.Y);
+        float along;
+        Vector2i step;
+        if (horizontal)
+        {
+            Origin += new Vector2i(0, frac.Y >= 0.5f ? 1 : 0);
+            along = frac.X;
+            step = new Vector2i(1, 0);
+        }
+        else
+        {
+            Origin += new Vector2i(frac.X >= 0.5f ? 1 : 0, 0);
+            along = frac.Y;
+            step = new Vector2i(0, 1);
+        }
+
+        _next = Origin + step;
+        _blend = along < 0.001f ? 0 : along > 0.999f ? 1 : along;
+        if (_blend >= 1)
+        {
+            Origin = _next;
+            _blend = 0;
         }
 
         // vg13's view (wider while zoomed out, as vg13's scopes widen it), or as far as the screen reaches.
@@ -249,11 +313,35 @@ public sealed class VgViewSystem : EntitySystem
         {
             _seen = new bool[size * size];
             _opaque = new sbyte[size * size];
+            _nextSeen = new bool[size * size];
+            _nextOpaque = new sbyte[size * size];
         }
 
-        Array.Clear(_seen, 0, size * size);
-        Array.Clear(_opaque, 0, size * size);
+        Spread(Origin, _seen, _opaque);
+        if (_blend > 0)
+            Spread(_next, _nextSeen, _nextOpaque);
 
+        return true;
+    }
+
+    // What Spread is working on.
+    private Vector2i _from;
+    private bool[] _spreadSeen = Array.Empty<bool>();
+    private sbyte[] _spreadOpaque = Array.Empty<sbyte>();
+
+    /// <summary>
+    ///     Works out what's seen from one tile, into these arrays.
+    /// </summary>
+    private void Spread(Vector2i from, bool[] seenInto, sbyte[] opaqueInto)
+    {
+        _from = from;
+        _spreadSeen = seenInto;
+        _spreadOpaque = opaqueInto;
+        var size = Range * 2 + 1;
+        Array.Clear(seenInto, 0, size * size);
+        Array.Clear(opaqueInto, 0, size * size);
+
+        var _seen = seenInto;
         _seen[Index(0, 0)] = true;
         for (var d = 1; d <= Range; d++)
         {
@@ -287,13 +375,11 @@ public sealed class VgViewSystem : EntitySystem
                 }
             }
         }
-
-        return true;
     }
 
     private bool SeesPast(int dx, int dy)
     {
-        return _seen[Index(dx, dy)] && Clear(dx, dy);
+        return _spreadSeen[Index(dx, dy)] && Clear(dx, dy);
     }
 
     private bool Clear(int dx, int dy)
@@ -302,9 +388,9 @@ public sealed class VgViewSystem : EntitySystem
             return true;
 
         var i = Index(dx, dy);
-        if (_opaque[i] == 0)
-            _opaque[i] = (sbyte) (Opaque(Origin + new Vector2i(dx, dy)) ? 2 : 1);
-        return _opaque[i] == 1;
+        if (_spreadOpaque[i] == 0)
+            _spreadOpaque[i] = (sbyte) (Opaque(_from + new Vector2i(dx, dy)) ? 2 : 1);
+        return _spreadOpaque[i] == 1;
     }
 
     /// <summary>

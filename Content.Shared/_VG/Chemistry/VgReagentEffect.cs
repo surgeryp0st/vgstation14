@@ -39,9 +39,27 @@ public abstract partial class VgReagentEffect
     [DataField]
     public List<string>? ExceptSpecies;
 
+    /// <summary>
+    ///     vg13 <c>switch(volume)</c> ranges: only applies while at least this much of the reagent is in the body.
+    /// </summary>
+    [DataField]
+    public float? MinVolume;
+
+    /// <summary>
+    ///     Only applies while at most this much is in the body. Copied as vg13 writes them, gaps included
+    ///     (<c>if(1 to 15)</c>, <c>if(16 to 30)</c> match nothing at 15.5).
+    /// </summary>
+    [DataField]
+    public float? MaxVolume;
+
     public bool InTickRange(int tick)
     {
         return tick >= MinTick && (MaxTick == null || tick <= MaxTick);
+    }
+
+    public bool InVolumeRange(float volume)
+    {
+        return (MinVolume == null || volume >= MinVolume) && (MaxVolume == null || volume <= MaxVolume);
     }
 
     public abstract void Apply(VgReagentArgs args);

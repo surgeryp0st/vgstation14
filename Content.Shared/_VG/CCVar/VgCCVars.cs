@@ -12,6 +12,13 @@ public sealed class VgCCVars
     /// <summary>
     ///     vg13 NO_LOBBY_MUSIC, inverted: its shipped config.txt never plays music in the lobby.
     /// </summary>
+    /// <summary>
+    ///     vg13 storage: what fits in bags, boxes and belts by vg13's item sizes, total size and slots, shown as vg13's
+    ///     row of boxes. Off: SS14's grid storage and windows. Takes effect for storages created after it changes.
+    /// </summary>
+    public static readonly CVarDef<bool> Storage =
+        CVarDef.Create("vg.storage", true, CVar.SERVER | CVar.REPLICATED);
+
     public static readonly CVarDef<bool> LobbyMusic =
         CVarDef.Create("vg.lobby_music", false, CVar.SERVER | CVar.REPLICATED);
 
@@ -38,6 +45,13 @@ public sealed class VgCCVars
     /// </summary>
     public static readonly CVarDef<float> OrganRegenerationMultiplier =
         CVarDef.Create("vg.organ_regeneration_multiplier", 2f, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    ///     vg13 ZAS airflow_lightest_pressure: percent of an atmosphere two connected areas must differ by before air
+    ///     blows anything (or makes SS14's space wind sound) between them.
+    /// </summary>
+    public static readonly CVarDef<float> AirflowLightestPressure =
+        CVarDef.Create("vg.airflow_lightest_pressure", 20f, CVar.SERVER);
 
     /// <summary>
     ///     vg13 ZAS CLOTH_CONTAMINATION: plasma in the air gets into the clothes of people not sealed against it.
@@ -102,6 +116,14 @@ public sealed class VgCCVars
         CVarDef.Create("vg.attack_animation", "item", CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
+    ///     Own-step prediction: the client draws its own mob's tile steps at once instead of a round trip later, and the
+    ///     server still decides (a step it didn't make glides back). Only plain steps onto clear tiles are predicted;
+    ///     bumps, pushes, swaps, pulls, space and vehicles wait for the server.
+    /// </summary>
+    public static readonly CVarDef<bool> StepPrediction =
+        CVarDef.Create("vg.step_prediction", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
     ///     vg13's "Stumble" preference (off by default): starting to walk after standing still half a second, the second
     ///     step waits at least 3 deciseconds, so a tap moves exactly one tile on a laggy connection.
     /// </summary>
@@ -138,10 +160,11 @@ public sealed class VgCCVars
 
     /// <summary>
     ///     BYOND's view: from the tile you're on, each tile is seen or black, walls seen and nothing behind them,
-    ///     instead of SS14's soft field-of-view shadows.
+    ///     instead of SS14's soft field-of-view shadows. Off for now (the user, 2026-12-03): SS14's plays better with
+    ///     SS14's lighting.
     /// </summary>
     public static readonly CVarDef<bool> ByondView =
-        CVarDef.Create("vg.byond_view", true, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("vg.byond_view", false, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
     ///     vg13 world.view (15x15): how many tiles out BYOND's view reaches (more while zoomed out, as vg13's scopes

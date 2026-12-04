@@ -1287,3 +1287,97 @@
   # /datum/reagent/drink/grenadine
   metabolism: 0.4
   nutrimentFactor: 0.5
+
+# vg13 tonio and passione (coffees with honey).
+- type: reagent
+  id: tonio
+  name: reagent-name-vg-tonio
+  parent: BaseDrink
+  desc: reagent-desc-vg-tonio
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: coffee
+  color: "#990F29"
+
+- type: vgReagent
+  id: tonio
+  # /datum/reagent/drink/coffee/tonio
+  metabolism: 0.1
+  nutrimentFactor: 0.6
+  adjTemp: 20
+  maxTempAdj: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+  - !type:VgRemoveReagents  # holder.remove_reagent("frostoil", 10 * REAGENTS_METABOLISM)
+    reagents: [ FrostOil ]
+    amount: 4
+  - !type:VgVomit
+    chance: 5
+  - !type:VgPurgeOthers  # tonio_doesnt_remove
+    amount: 3
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -2
+  - !type:VgHealOrgan
+    chance: 20
+    brute: 2 # 1, flat
+
+- type: reagent
+  id: passione
+  name: reagent-name-vg-passione
+  parent: BaseDrink
+  desc: reagent-desc-vg-passione
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: coffee
+  color: "#B28A17"
+
+- type: vgReagent
+  id: passione
+  # /datum/reagent/drink/coffee/passione
+  metabolism: 0.1
+  nutrimentFactor: 0.9
+  adjTemp: 20
+  maxTempAdj: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+  - !type:VgRemoveReagents  # holder.remove_reagent("frostoil", 10 * REAGENTS_METABOLISM)
+    reagents: [ FrostOil ]
+    amount: 4
+  - !type:VgStatusEffect  # H.sleeping = 0
+    kind: Sleep
+    ticks: -10000
+    add: true
+  - !type:VgHealOrgan
+    chance: 60
+    brute: 2 # 1, flat
+  - !type:VgHealOrgan
+    chance: 50
+    burn: 2
+  - !type:VgAdjustDamage
+    chance: 50
+    type: Toxin
+    amount: -1
+    flat: true

@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/hydroponics/ambrosiadeus.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "dead"
+    },
+    {
+      "name": "dead-constrained"
+    },
+    {
+      "name": "dead-constrained-moody"
+    },
+    {
+      "name": "dead-moody"
+    },
+    {
+      "name": "harvest",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "harvest-constrained",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "harvest-constrained-moody",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "harvest-moody",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "produce"
+    },
+    {
+      "name": "seed"
+    },
+    {
+      "name": "stage-1"
+    },
+    {
+      "name": "stage-1-constrained"
+    },
+    {
+      "name": "stage-1-constrained-moody"
+    },
+    {
+      "name": "stage-1-moody"
+    },
+    {
+      "name": "stage-2"
+    },
+    {
+      "name": "stage-2-constrained"
+    },
+    {
+      "name": "stage-2-constrained-moody"
+    },
+    {
+      "name": "stage-2-moody"
+    },
+    {
+      "name": "stage-3"
+    },
+    {
+      "name": "stage-3-constrained"
+    },
+    {
+      "name": "stage-3-constrained-moody"
+    },
+    {
+      "name": "stage-3-moody"
+    },
+    {
+      "name": "stage-4"
+    },
+    {
+      "name": "stage-4-constrained"
+    },
+    {
+      "name": "stage-4-constrained-moody"
+    },
+    {
+      "name": "stage-4-moody"
+    },
+    {
+      "name": "stage-5"
+    },
+    {
+      "name": "stage-5-constrained"
+    },
+    {
+      "name": "stage-5-constrained-moody"
+    },
+    {
+      "name": "stage-5-moody"
+    },
+    {
+      "name": "stage-6"
+    },
+    {
+      "name": "stage-6-constrained"
+    },
+    {
+      "name": "stage-6-constrained-moody"
+    },
+    {
+      "name": "stage-6-moody"
+    }
+  ]
+}

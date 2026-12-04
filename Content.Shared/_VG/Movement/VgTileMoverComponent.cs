@@ -17,10 +17,30 @@ public sealed partial class VgTileMoverComponent : Component
     public TimeSpan NextMove;
 
     /// <summary>
+    ///     The predicting client's own <see cref="NextMove"/> (own-step prediction, <c>vg.step_prediction</c>): the
+    ///     networked one is a round trip old. Not networked.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan PredictedNextMove;
+
+    /// <summary>
     ///     vg13 keypresses: the movement keys held last tick, to tell which was pressed most recently.
     /// </summary>
     [ViewVariables]
     public Content.Shared.Movement.Systems.MoveButtons HeldKeys;
+
+    /// <summary>
+    ///     Input buffering: movement keys pressed while the mob couldn't step yet, taken as the next step when it can,
+    ///     even if they were let go of by then (a tap during the move delay isn't lost). Not networked.
+    /// </summary>
+    [ViewVariables]
+    public Content.Shared.Movement.Systems.MoveButtons BufferedKeys;
+
+    /// <summary>
+    ///     When <see cref="BufferedKeys"/> were pressed. Not networked.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan BufferedAt;
 
     /// <summary>
     ///     Of up and down (+1/-1), and right and left, the one pressed last: it wins while both are held.
@@ -30,6 +50,13 @@ public sealed partial class VgTileMoverComponent : Component
 
     [ViewVariables]
     public int LastHorizontal;
+
+    /// <summary>
+    ///     The movement keys held, in the order they were pressed: the last one is the way the mob walks. Not
+    ///     networked.
+    /// </summary>
+    [ViewVariables]
+    public List<Content.Shared.Movement.Systems.MoveButtons> KeyOrder = new();
 
     /// <summary>
     ///     vg13 last_swap_time: when it last swapped places with someone.
@@ -93,3 +120,10 @@ public sealed partial class VgTileMoverComponent : Component
     [ViewVariables]
     public Angle LandedTurn;
 }
+
+/// <summary>
+///     Raised on the client's own mob, on the client, when the server will try a step this tick (own-step prediction):
+///     the direction and the step's glide. Whether the step is clear is for the client's VgStepPredictionSystem.
+/// </summary>
+[ByRefEvent]
+public readonly record struct VgStepPredictedEvent(Direction Dir, TimeSpan Glide);

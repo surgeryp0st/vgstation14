@@ -12,13 +12,18 @@ using SixLabors.ImageSharp.PixelFormats;
 namespace Content.Client._VG.Chat;
 
 /// <summary>
-///     A chat icon (<see cref="VgIconTag"/>): the sprite's south-facing look, cropped to its visible pixels and scaled to
-///     fill the icon, so a pill drawn in a corner of its 32-pixel frame isn't a speck.
+///     A chat icon (<see cref="VgIconTag"/>): the sprite's south-facing look, cropped to its visible pixels, so a pill
+///     drawn in a corner of its 32-pixel frame isn't a speck. It's drawn at whole pixels (or exactly half, for what's
+///     too big), never at a fraction that smears pixel art, up to <see cref="IconHeight"/> tall and
+///     <see cref="IconMaxWidth"/> wide, and the control is as wide as what's drawn.
 /// </summary>
 public sealed class VgIconView : EntityPrototypeView
 {
     /// <summary>Visible pixel bounds of a state's first south frame, in frame pixels, by RSI path and state.</summary>
     private static readonly Dictionary<(ResPath, string), Box2i?> Bounds = new();
+
+    public const float IconHeight = 16;
+    public const float IconMaxWidth = 32;
 
     private readonly IEntityManager _entMan;
     private readonly IResourceManager _resources;
@@ -41,12 +46,7 @@ public sealed class VgIconView : EntityPrototypeView
 
         var sprite = ent.Comp1;
         var frame = Frame(sprite);
-
-        // Fill the control with the visible part, keeping whole-pixel steps where the sprite is small.
-        var size = new Vector2(bounds.Width, bounds.Height);
-        var scale = MathF.Min(PixelSize.X / size.X, PixelSize.Y / size.Y);
-        if (scale > 1)
-            scale = MathF.Floor(scale);
+        var scale = IconScale(bounds) * UIScale;
 
         // Sprite pixels are drawn around the frame's centre (plus the sprite's offset); put the visible part's centre
         // at the control's.
@@ -60,6 +60,28 @@ public sealed class VgIconView : EntityPrototypeView
         renderHandle.DrawEntity(ent, position, new Vector2(scale), Angle.Zero, Angle.Zero, Direction.South, sprite, ent.Comp2,
             _entMan.System<SharedTransformSystem>());
         world.Modulate = oldModulate;
+    }
+
+    /// <summary>
+    ///     The largest whole-pixel scale (1, 2, ...) or exact fraction (1/2, 1/3, ...) that fits the visible part in the
+    ///     icon.
+    /// </summary>
+    private static float IconScale(Box2i bounds)
+    {
+        var fit = MathF.Min(IconMaxWidth / bounds.Width, IconHeight / bounds.Height);
+        return fit >= 1 ? MathF.Floor(fit) : 1f / MathF.Ceiling(1f / fit);
+    }
+
+    /// <summary>
+    ///     As tall as the icon and as wide as what's drawn. Rich text measures inline controls against the font's height
+    ///     (shorter than the icon) and would squeeze it, so the available size isn't a limit here.
+    /// </summary>
+    protected override Vector2 MeasureCore(Vector2 availableSize)
+    {
+        if (Entity is { } ent && _entMan.EntityExists(ent) && VisibleBounds(ent.Comp1) is { } bounds)
+            return new Vector2(MathF.Ceiling(bounds.Width * IconScale(bounds)), IconHeight);
+
+        return new Vector2(IconHeight, IconHeight);
     }
 
     private static Vector2 Frame(SpriteComponent sprite)

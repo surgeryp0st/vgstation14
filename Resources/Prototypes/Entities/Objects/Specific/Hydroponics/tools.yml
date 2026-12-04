@@ -177,4 +177,6 @@
       components:
         - Produce
         - Seed
+        - VgGrown # VG: vg13 produce and seed packets
+        - VgSeedPacket
   - type: Dumpable

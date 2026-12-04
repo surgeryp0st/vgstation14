@@ -73,6 +73,7 @@ public sealed partial class VgGrabSystem : EntitySystem
     private static readonly TimeSpan GrabDelay = TimeSpan.FromSeconds(1);
 
     private const int SaltEscape = 20;
+    private const int SaltResist = 21;
 
     public override void Initialize()
     {
@@ -360,6 +361,39 @@ public sealed partial class VgGrabSystem : EntitySystem
             ("target", Identity.Entity(ent, EntityManager)),
             ("user", Identity.Entity(ent.Comp.Grabber, EntityManager))));
         Release(ent.Comp.Grabber);
+    }
+
+    /// <summary>
+    ///     vg13 resist() on grabs: a passive grab ends, an aggressive one breaks one time in four, a headlock one in
+    ///     twenty. Whether there was a grab to resist. Server only.
+    /// </summary>
+    public bool Resist(EntityUid victim)
+    {
+        if (!TryComp<VgGrabbedComponent>(victim, out var grabbed) || grabbed.LifeStage > ComponentLifeStage.Running)
+            return false;
+
+        var grabber = grabbed.Grabber;
+        var state = GetState(grabber, victim);
+        if (state == null)
+            return false;
+
+        if (state == VgGrabState.Passive)
+        {
+            Release(grabber);
+            return true;
+        }
+
+        var random = VgPredictedRandom.Create(_timing.CurTick, GetNetEntity(victim).Id, SaltResist);
+        if (state is VgGrabState.Aggressive or VgGrabState.Neck && random.Prob(state == VgGrabState.Aggressive ? 25 : 5))
+        {
+            var key = state == VgGrabState.Aggressive ? "vg-grab-break-free" : "vg-grab-break-headlock";
+            Visible(victim, victim, Loc.GetString(key,
+                ("target", Identity.Entity(victim, EntityManager)),
+                ("user", Identity.Entity(grabber, EntityManager))));
+            Release(grabber);
+        }
+
+        return true;
     }
 
     /// <summary>

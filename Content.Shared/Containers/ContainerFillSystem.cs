@@ -24,6 +24,7 @@ public sealed partial class ContainerFillSystem : EntitySystem
 
     private void OnMapInit(EntityUid uid, ContainerFillComponent component, MapInitEvent args)
     {
+        using var vgSpawning = EntityManager.System<Content.Shared._VG.Storage.VgStorageSystem>().SpawningContents(); // VG: spawned contents skip vg13's limits
         if (!TryComp(uid, out ContainerManagerComponent? containerComp))
             return;
 
@@ -55,6 +56,7 @@ public sealed partial class ContainerFillSystem : EntitySystem
 
     private void OnTableMapInit(Entity<EntityTableContainerFillComponent> ent, ref MapInitEvent args)
     {
+        using var vgSpawning = EntityManager.System<Content.Shared._VG.Storage.VgStorageSystem>().SpawningContents(); // VG: spawned contents skip vg13's limits
         if (!TryComp(ent, out ContainerManagerComponent? containerComp))
             return;
 

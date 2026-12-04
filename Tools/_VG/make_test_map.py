@@ -31,8 +31,8 @@ def write_pills(ids):
     for r in ids:
         name = "".join(p.capitalize() for p in re.split(r"[_\-]", r))
         out += [f"- type: entity", f"  parent: Pill", f"  id: VgTestPill{name}", f"  name: test pill ({r})",
-                f"  components:", f"  - type: SolutionContainerManager", f"    solutions:", f"      food:", f"        maxVol: 20",
-                f"        reagents:", f"        - ReagentId: {r}", f"          Quantity: 20", ""]
+                f"  components:", f"  - type: Solution", f"    solution:",
+                f"      reagents:", f"      - ReagentId: {r}", f"        Quantity: 20", ""]
     path = os.path.join(ROOT, "Resources", "Prototypes", "_VG", "Entities", "Test", "pills.yml")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w", encoding="utf-8").write("\n".join(out))

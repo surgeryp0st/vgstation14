@@ -25,7 +25,7 @@ public sealed partial class VgBodySystem
     /// </summary>
     private static readonly HashSet<string> Bradycardics = new()
     {
-        "Neurotoxin", "cryoxadone", "clonexadone", "SpaceDrugs", "stoxin",
+        "Neurotoxin", "cryoxadone", "clonexadone", "SpaceDrugs", "stoxin", "curare", "mescaline", "valerenic_acid",
     };
 
     /// <summary>

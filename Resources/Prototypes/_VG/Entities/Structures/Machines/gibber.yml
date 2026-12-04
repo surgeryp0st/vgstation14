@@ -1,0 +1,68 @@
+# vg13 /obj/machinery/gibber (gibber.dm).
+- type: entity
+  id: VgGibber
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  name: gibber
+  description: The name isn't descriptive enough?
+  components:
+  - type: Sprite
+    sprite: _VG/obj/kitchen.rsi
+    snapCardinals: true
+    layers:
+    - state: grinder
+    - state: grjam
+      map: [ "enum.VgGibberVisualLayers.Overlay" ]
+  - type: Icon
+    sprite: _VG/obj/kitchen.rsi
+    state: grinder
+  - type: VgGibber
+  - type: ContainerContainer
+    containers:
+      vg_gibber: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vg_gibber
+  - type: ApcPowerReceiver
+    powerLoad: 20
+  - type: Machine
+    board: VgGibberMachineCircuitboard
+
+- type: entity
+  id: VgAutogibber
+  parent: VgGibber
+  name: autogibber
+  description: Keep far, far away.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/kitchen.rsi
+    layers:
+    - state: autogibber
+    - state: grjam
+      map: [ "enum.VgGibberVisualLayers.Overlay" ]
+      visible: false
+  - type: Icon
+    sprite: _VG/obj/kitchen.rsi
+    state: autogibber
+  - type: VgGibber
+    auto: true
+    gibTime: 2
+
+- type: entity
+  id: VgGibberMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: gibber machine board
+  description: A machine printed circuit board for a gibber.
+  components:
+  - type: Sprite
+    state: service
+  - type: MachineBoard
+    prototype: VgGibber
+    stackRequirements:
+      Manipulator: 4
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: VgGibberMachineCircuitboard
+  result: VgGibberMachineCircuitboard

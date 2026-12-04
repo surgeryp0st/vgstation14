@@ -32,7 +32,7 @@ public sealed class VgChemDispenserTest
             var dispenser = entMan.SpawnEntity("ChemDispenser", map.GridCoords);
             var comp = entMan.GetComponent<VgChemDispenserComponent>(dispenser);
             Assert.That(comp.Energy, Is.EqualTo(100), "a mapped dispenser starts full");
-            Assert.That(comp.Reagents, Has.Count.EqualTo(21), "vg13's list");
+            Assert.That(comp.Reagents, Has.Count.EqualTo(22), "vg13's list, tungsten included");
 
             var beaker = entMan.SpawnEntity("Beaker", map.GridCoords);
             Assert.That(slots.TryInsert(dispenser, SharedReagentDispenser.OutputSlotName, beaker, null));

@@ -85,7 +85,7 @@ public sealed partial class SharedGasTileOverlayTest : AtmosTest
                 SAtmos.InvalidateVisuals(gridEnt, tileIndices);
             }
         });
-        await Server.WaitRunTicks(10);
+        await Server.WaitRunTicks(Pair.SecondsToTicks(0.5f)); // VG: in seconds, past a 3 Hz overlay update (60 Hz server)
         await RunUntilSynced();
     }
 }

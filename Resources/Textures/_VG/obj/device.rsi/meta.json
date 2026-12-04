@@ -11,7 +11,7 @@
       "name": "health"
     },
     {
-      "name": "tonercartridge"
+      "name": "hydro"
     },
     {
       "name": "implant",
@@ -33,6 +33,9 @@
     },
     {
       "name": "implant_melted"
+    },
+    {
+      "name": "tonercartridge"
     }
   ]
 }
