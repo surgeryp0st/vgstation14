@@ -172,7 +172,7 @@ public sealed partial class VgGlideSystem : EntitySystem
             return null;
 
         // The local player's own steps, drawn already when they were predicted (VgStepPredictionSystem).
-        if (local && glide.Start <= _prediction.PredictedUntil)
+        if (local && _prediction.DrawnAlready(glide))
             return null;
 
         // On the slide's end tile, or the engine already easing it off towards a move whose slide hasn't arrived yet.

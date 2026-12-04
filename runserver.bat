@@ -1,3 +1,4 @@
 @echo off
-dotnet run --project Content.Server
+rem VG: 60 ticks a second. The engine's example server_config.toml, copied next to the build, says 30.
+dotnet run --project Content.Server -- --cvar net.tickrate=60
 pause

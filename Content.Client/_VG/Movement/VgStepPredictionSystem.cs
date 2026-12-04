@@ -46,6 +46,12 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
     private static readonly TimeSpan Grace = TimeSpan.FromSeconds(0.1);
 
     private readonly List<PredictedStep> _steps = new();
+
+    /// <summary>
+    ///     Guessed steps that moved the mob, kept a moment after they're drawn: the server's slide for each of them is
+    ///     the same step, already drawn, and isn't replayed (<see cref="DrawnAlready"/>).
+    /// </summary>
+    private readonly List<(TimeSpan Time, Vector2 To)> _drawn = new();
     private EntityUid? _owner;
     private EntityUid? _grid;
 
@@ -142,6 +148,11 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
         }
 
         _steps.Add(new PredictedStep(tick, _timing.CurTime, from, to, args.Dir, startReal, to == from ? TimeSpan.Zero : args.Glide));
+        if (to != from)
+        {
+            _drawn.RemoveAll(x => _timing.CurTime - x.Time > TimeSpan.FromSeconds(1));
+            _drawn.Add((_timing.CurTime, to));
+        }
         _facing = args.Dir;
     }
 
@@ -165,6 +176,25 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
     {
         if (tick > _unpredicted)
             _unpredicted = tick;
+    }
+
+    /// <summary>
+    ///     Whether a server slide of the local player's mob is one of the guessed steps, drawn already: one that ends
+    ///     where a guessed step ended and started within <see cref="Grace"/> of it (the server makes a step a tick or
+    ///     two later than guessed when the key press reaches it late).
+    /// </summary>
+    public bool DrawnAlready(VgGlideComponent glide)
+    {
+        if (glide.Start <= PredictedUntil)
+            return true;
+
+        foreach (var (time, to) in _drawn)
+        {
+            if (Close(glide.To, to) && (glide.Start - time).Duration() <= Grace)
+                return true;
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -331,6 +361,7 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
     private void Reset()
     {
         _steps.Clear();
+        _drawn.Clear();
         _correcting = false;
         ReleaseFacing();
         _owner = null;

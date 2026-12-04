@@ -34,7 +34,8 @@ if (-not $NoBuild) {
 }
 
 Write-Host 'Starting the server...'
-Start-Process dotnet -ArgumentList 'run', '--project', 'Content.Server', '-c', 'Tools', '--no-build' -WorkingDirectory $root
+# 60 ticks a second: the engine's example server_config.toml, which the build copies next to the server, says 30.
+Start-Process dotnet -ArgumentList 'run', '--project', 'Content.Server', '-c', 'Tools', '--no-build', '--', '--cvar', 'net.tickrate=60' -WorkingDirectory $root
 if ($Server) { exit 0 }
 
 # The client connects once the server answers on its status port, which it opens as the round starts loading.
