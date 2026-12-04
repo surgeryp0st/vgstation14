@@ -1,0 +1,234 @@
+# vg13 /mob/living/simple_animal/bee (bees_mob.dm): a swarm of bugs, see VgBeeSystem. The swarm's health is its bugs'
+# (10 each, 15 for a queen); it keeps no damage of its own.
+- type: entity
+  id: VgMobBeeSwarm
+  name: swarm of bees
+  description: Buzzing bugs.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+  - type: Sprite
+    sprite: _VG/obj/apiary_bees_etc.rsi
+    drawdepth: Mobs
+    noRot: true
+    layers:
+    - state: bees1
+      map: [ "base" ]
+    - state: queen_bee
+      map: [ "queen" ]
+      visible: false
+  - type: Appearance
+  - type: VgBeeSwarmVisuals
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: KinematicController
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.2
+        density: 1
+        hard: false
+        mask:
+        - FlyingMobMask
+        layer:
+        - FlyingMobLayer
+  - type: Damageable
+    damageContainer: Biological
+  - type: VgBeeSwarm
+
+# vg13 bees_presets.dm.
+- type: entity
+  parent: VgMobBeeSwarm
+  id: VgMobBee
+  name: bee
+  categories: [ ]
+  components:
+  - type: VgBeeSwarm
+    startBees: 1
+
+- type: entity
+  parent: VgMobBeeSwarm
+  id: VgMobBeeQueen
+  name: queen bee
+  categories: [ ]
+  components:
+  - type: VgBeeSwarm
+    startQueen: true
+
+- type: entity
+  parent: VgMobBeeSwarm
+  id: VgMobBeeSwarmFull
+  suffix: 20 bees
+  categories: [ ]
+  components:
+  - type: VgBeeSwarm
+    startBees: 20
+
+- type: entity
+  parent: VgMobBeeSwarm
+  id: VgMobBeeSwarmAngry
+  suffix: 20 bees, angry
+  categories: [ ]
+  components:
+  - type: VgBeeSwarm
+    startBees: 20
+    startIntent: OutForEnemies
+
+# A single angry bee, as bee grenades throw.
+- type: entity
+  parent: VgMobBeeSwarm
+  id: VgMobBeeAngry
+  name: angry bee
+  categories: [ ]
+  components:
+  - type: VgBeeSwarm
+    startBees: 1
+    startToxic: 50
+    startDamage: 2
+    startIntent: OutForEnemies
+
+# The Bee-iefcase's swarm: twenty wild, poisonous bees.
+- type: entity
+  parent: VgMobBeeSwarm
+  id: VgMobBeeSwarmWild
+  suffix: 20 bees, wild
+  categories: [ ]
+  components:
+  - type: VgBeeSwarm
+    startBees: 20
+    startToxic: 50
+    startDamage: 2
+    startWild: true
+    startIntent: OutForEnemies
+
+- type: entity
+  parent: VgMobBeeSwarm
+  id: VgMobChillBug
+  name: chill bug
+  categories: [ ]
+  components:
+  - type: VgBeeSwarm
+    startBees: 1
+    startSpecies: VgBeesChill
+
+- type: entity
+  parent: VgMobBeeSwarm
+  id: VgMobChillBugQueen
+  name: chill bug queen
+  categories: [ ]
+  components:
+  - type: VgBeeSwarm
+    startQueen: true
+    startSpecies: VgBeesChill
+
+- type: entity
+  parent: VgMobBeeSwarm
+  id: VgMobChillBugSwarm
+  suffix: 20 chill bugs
+  categories: [ ]
+  components:
+  - type: VgBeeSwarm
+    startBees: 20
+    startSpecies: VgBeesChill
+
+- type: entity
+  parent: VgMobBeeSwarm
+  id: VgMobHornet
+  name: hornet
+  categories: [ ]
+  components:
+  - type: VgBeeSwarm
+    startBees: 1
+    startSpecies: VgBeesHornet
+
+- type: entity
+  parent: VgMobBeeSwarm
+  id: VgMobHornetAngry
+  name: angry hornet
+  categories: [ ]
+  components:
+  - type: VgBeeSwarm
+    startBees: 1
+    startSpecies: VgBeesHornet
+    startIntent: OutForEnemies
+
+- type: entity
+  parent: VgMobBeeSwarm
+  id: VgMobHornetQueen
+  name: hornet queen
+  categories: [ ]
+  components:
+  - type: VgBeeSwarm
+    startQueen: true
+    startSpecies: VgBeesHornet
+
+- type: entity
+  parent: VgMobBeeSwarm
+  id: VgMobHornetSwarm
+  suffix: 20 hornets, angry
+  categories: [ ]
+  components:
+  - type: VgBeeSwarm
+    startBees: 20
+    startSpecies: VgBeesHornet
+    startToxic: 25
+    startDamage: 4
+    startIntent: OutForEnemies
+
+# vg13 bees_corpses.dm.
+- type: entity
+  parent: BaseItem
+  id: VgBeeCorpse
+  name: dead bee
+  description: This one stung for the last time.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/apiary_bees_etc.rsi
+    state: bee_dead
+  - type: Item
+    size: Tiny
+  - type: Tag
+    tags:
+    - Trash
+
+- type: entity
+  parent: VgBeeCorpse
+  id: VgBeeCorpseQueen
+  name: dead queen bee
+  components:
+  - type: Sprite
+    state: queen_bee_dead
+
+- type: entity
+  parent: VgBeeCorpse
+  id: VgBeeCorpseChill
+  name: dead chill bug
+  components:
+  - type: Sprite
+    state: chill_bee_dead
+
+- type: entity
+  parent: VgBeeCorpse
+  id: VgBeeCorpseChillQueen
+  name: dead chill bug queen
+  components:
+  - type: Sprite
+    state: chill_queen_bee_dead
+
+- type: entity
+  parent: VgBeeCorpse
+  id: VgBeeCorpseHornet
+  name: dead hornet
+  components:
+  - type: Sprite
+    state: hornet_bee_dead
+
+- type: entity
+  parent: VgBeeCorpse
+  id: VgBeeCorpseHornetQueen
+  name: dead hornet queen
+  components:
+  - type: Sprite
+    state: hornet_queen_bee_dead

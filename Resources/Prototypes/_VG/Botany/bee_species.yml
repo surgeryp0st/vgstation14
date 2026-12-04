@@ -1,0 +1,75 @@
+# vg13 bees_species.dm: see VgBeeSystem.
+- type: vgBeeSpecies
+  id: VgBees
+  commonName: vg-bee-species-bee
+  commonNamePlural: vg-bee-species-bees
+  toxicReagents:
+    Toxin: 2
+    stoxin: 1
+    Fluorine: 1
+    Radium: 3
+    WeldingFuel: 2
+    Vomit: 1
+    Bleach: 2
+    PlantBGone: 3
+    Plasma: 2
+    SulfuricAcid: 1
+    PolytrinicAcid: 3
+    cyanide: 4
+    Amatoxin: 2
+    amanitin: 3
+    JuiceBerryPoison: 2
+    CarpoToxin: 2
+    zombiepowder: 3
+    MindbreakerToxin: 1
+    plasticide: 2
+
+# Vox chill bugs: never angry, breathe nitrogen, sting harmlessly with chill wax, make chill wax.
+- type: vgBeeSpecies
+  id: VgBeesChill
+  commonName: vg-bee-species-chill
+  commonNamePlural: vg-bee-species-chills
+  prefix: chill_
+  workerProduct: chillwax
+  queenProduct: chillwax
+  toxicReagents:
+    Bleach: 2
+    PlantBGone: 3
+    cyanide: 4
+    plasticide: 2
+  angery: false
+  toxicThresholdAnger: 90
+  maxQueenInside: 2
+  queenWanders: false
+  minOxygen: 0
+  maxOxygen: 1
+  minNitrogen: 5
+  maxBodyTemp: 400
+  corpse: VgBeeCorpseChill
+  queenCorpse: VgBeeCorpseChillQueen
+  damageCoef: 0
+  toxicCoef: 0
+  stingReagent: chillwax
+  honeycomb: VgFoodHoneycombChill
+  wildHive: VgApiaryWildChill
+  wildHiveInProgress: VgApiaryWildInProgressChill
+
+# Hornets: no honey, fast, three times the sting, sometimes through protection, always angry.
+- type: vgBeeSpecies
+  id: VgBeesHornet
+  commonName: vg-bee-species-hornet
+  commonNamePlural: vg-bee-species-hornets
+  prefix: hornet_
+  workerProduct: null
+  toxicThresholdAnger: 90
+  queenWanders: false
+  corpse: VgBeeCorpseHornet
+  queenCorpse: VgBeeCorpseHornetQueen
+  slow: false
+  damageCoef: 3
+  toxicCoef: 0.75
+  pierceChance: 20
+  pierceDamage: 40
+  wild: true
+  wildHive: VgApiaryWildHornet
+  wildHiveInProgress: VgApiaryWildInProgressHornet

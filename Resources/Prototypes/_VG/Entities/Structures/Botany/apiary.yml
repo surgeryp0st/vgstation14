@@ -1,0 +1,218 @@
+# vg13 /obj/machinery/apiary (bees_apiary.dm): see VgApiarySystem. Wrench to anchor; a hatchet or crowbar takes it
+# apart into its kit.
+- type: entity
+  parent: BaseStructure
+  id: VgApiary
+  name: apiary
+  description: A home for bees.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/apiary_bees_etc.rsi
+    noRot: true
+    layers:
+    - state: apiary
+      map: [ "base" ]
+    - state: apiary_honey_1
+      map: [ "honey" ]
+      visible: false
+  - type: Appearance
+  - type: VgApiaryVisuals
+  - type: Anchorable
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 100
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+  - type: Solution
+    id: apiary
+    solution:
+      maxVol: 100
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: VgApiary
+
+# vg13 /obj/machinery/apiary/wild: built by a homeless queen's swarm; broken open to harvest.
+- type: entity
+  parent: VgApiary
+  id: VgApiaryWild
+  name: hive
+  description: A wild bug hive.
+  components:
+  - type: Sprite
+    layers:
+    - state: apiary-wild
+      map: [ "base" ]
+    - state: apiary_honey_1
+      map: [ "honey" ]
+      visible: false
+  - type: Transform
+    anchored: true
+  - type: VgApiary
+    icon: apiary-wild
+    wild: 1
+    nutriLevel: 15
+    kit: null
+
+- type: entity
+  parent: VgApiaryWild
+  id: VgApiaryWildChill
+  components:
+  - type: VgApiary
+    icon: chill_apiary-wild
+    wild: 1
+    nutriLevel: 15
+    kit: null
+
+- type: entity
+  parent: VgApiaryWild
+  id: VgApiaryWildHornet
+  components:
+  - type: VgApiary
+    icon: hornet_apiary-wild
+    wild: 1
+    nutriLevel: 15
+    kit: null
+
+# vg13 /obj/machinery/apiary/wild/angry: full of bees from the start, and every one that leaves is out for blood.
+- type: entity
+  parent: VgApiaryWild
+  id: VgApiaryAngry
+  name: angry-bee hive
+  components:
+  - type: Solution
+    id: apiary
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: royaljelly
+        Quantity: 5
+      - ReagentId: honey
+        Quantity: 75
+      - ReagentId: Nutriment
+        Quantity: 4
+      - ReagentId: Sugar
+        Quantity: 16
+  - type: VgApiary
+    icon: apiary-wild
+    wild: 2
+    angryProcess: true
+    nutriLevel: 100
+    damage: 1.5
+    toxic: 25
+    cycleDelay: 5
+    queensInside: 1
+    workersInside: 20
+    species: VgBees
+    kit: null
+
+- type: entity
+  parent: VgApiaryAngry
+  id: VgApiaryAngryHornet
+  name: deadly hornet hive
+  components:
+  - type: Sprite
+    layers:
+    - state: hornet_apiary-wild
+      map: [ "base" ]
+    - state: apiary_honey_1
+      map: [ "honey" ]
+      visible: false
+  - type: Solution
+    id: apiary
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: royaljelly
+        Quantity: 15
+      - ReagentId: Nutriment
+        Quantity: 64
+      - ReagentId: Sugar
+        Quantity: 21
+  - type: VgApiary
+    icon: hornet_apiary-wild
+    wild: 2
+    angryProcess: true
+    nutriLevel: 100
+    damage: 1
+    cycleDelay: 5
+    queensInside: 1
+    workersInside: 20
+    species: VgBeesHornet
+    kit: null
+
+# Dropped from a deployable hornet hive: it starts with fewer hornets.
+- type: entity
+  parent: VgApiaryAngryHornet
+  id: VgApiaryWildHornetDeployable
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VgApiary
+    icon: hornet_apiary-wild
+    wild: 2
+    angryProcess: true
+    nutriLevel: 100
+    damage: 1
+    cycleDelay: 5
+    queensInside: 1
+    workersInside: 8
+    species: VgBeesHornet
+    kit: null
+
+# vg13 /obj/structure/wild_apiary: a hive a swarm is building.
+- type: entity
+  id: VgApiaryWildInProgress
+  name: wild bug hive
+  description: A hive under construction.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/apiary_bees_etc.rsi
+    noRot: true
+    layers:
+    - state: apiary-wild-inprogress0
+      map: [ "base" ]
+  - type: Appearance
+  - type: VgApiaryVisuals
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.3"
+        hard: false
+        layer:
+        - LowImpassable
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: VgWildApiaryBuild
+
+- type: entity
+  parent: VgApiaryWildInProgress
+  id: VgApiaryWildInProgressChill
+  components:
+  - type: VgWildApiaryBuild
+    prefix: chill_
+    hive: VgApiaryWildChill
+
+- type: entity
+  parent: VgApiaryWildInProgress
+  id: VgApiaryWildInProgressHornet
+  components:
+  - type: VgWildApiaryBuild
+    prefix: hornet_
+    hive: VgApiaryWildHornet

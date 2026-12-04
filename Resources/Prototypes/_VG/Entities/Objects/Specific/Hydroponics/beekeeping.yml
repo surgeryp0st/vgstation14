@@ -1,0 +1,117 @@
+# vg13 bees_items.dm: see VgBeeItemSystem and VgApiarySystem.
+- type: entity
+  parent: BaseItem
+  id: VgQueenBeePacket
+  name: queen bee packet
+  description: Place her into an apiary so she can get busy.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/apiary_bees_etc.rsi
+    state: queen_larvae
+  - type: Item
+    size: Tiny
+  - type: VgQueenBeePacket
+
+- type: entity
+  parent: VgQueenBeePacket
+  id: VgQueenBeePacketChill
+  name: chill bug queen packet
+  description: Place her into an apiary so she can get busy. This species is particularly non-violent. Produces wax with calming properties.
+  components:
+  - type: Sprite
+    state: chill_queen_larvae
+  - type: VgQueenBeePacket
+    species: VgBeesChill
+
+- type: entity
+  parent: VgQueenBeePacket
+  id: VgQueenBeePacketHornet
+  name: hornet queen packet
+  description: Place her into an apiary so she can get busy. The queen will remember you and teach its spawn not to attack you. Don't forget to pour some beez-ez as hornets do not pollinate.
+  components:
+  - type: Sprite
+    state: hornet_queen_larvae
+  - type: VgQueenBeePacket
+    species: VgBeesHornet
+    befriendUser: true
+
+- type: entity
+  parent: BaseItem
+  id: VgBeeNet
+  name: bug net
+  description: For catching insects.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/apiary_bees_etc.rsi
+    state: bee_net
+  - type: Item
+    size: Normal
+    inhandVisuals:
+      left:
+      - state: bee_net-inhand-left
+      right:
+      - state: bee_net-inhand-right
+  - type: VgBeeNet
+
+- type: entity
+  parent: BaseItem
+  id: VgApiaryKit
+  name: apiary kit
+  description: You must build this kit on an empty and adjacent floor.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/apiary_bees_etc.rsi
+    state: apiary_item
+  - type: Item
+    size: Huge
+    inhandVisuals:
+      left:
+      - state: apiary-inhand-left
+      right:
+      - state: apiary-inhand-right
+  - type: VgApiaryKit
+
+- type: entity
+  parent: BaseItem
+  id: VgDeployableHornetHive
+  name: deployable wild hornet hive
+  description: Cannot be picked up anymore once dropped or thrown.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/apiary_bees_etc.rsi
+    state: hornet_apiary-wild
+  - type: Item
+    size: Small
+  - type: VgDeployableHive
+
+# vg13 /datum/supply_packs/bee_keeper. SS14 has no beekeeping suit, so the crate has a bio suit and hood (vg13's
+# beekeeping suit is one). vg13 costs 20 points; SS14's cargo prices aren't on vg13's scale, so this is a placeholder.
+- type: entity
+  parent: CrateHydroSecure
+  id: VgCrateBeekeeping
+  name: beekeeping crate
+  description: A starter kit for raising your own bees! Has everything you'd ever need to get started. Comes with three queen bees.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: VgFoodBeezeez
+          amount: 2
+        - id: VgBeeNet
+        - id: FireExtinguisherMini
+        - id: VgApiaryKit
+        - id: VgQueenBeePacket
+          amount: 3
+        - id: ClothingOuterBioGeneral
+        - id: ClothingHeadHatHoodBioGeneral
+
+- type: cargoProduct
+  id: VgBeekeeping
+  icon:
+    sprite: _VG/obj/apiary_bees_etc.rsi
+    state: apiary_item
+  product: VgCrateBeekeeping
+  cost: 1000
+  category: cargoproduct-category-name-hydroponics
+  group: market

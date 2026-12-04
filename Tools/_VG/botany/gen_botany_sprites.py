@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Converts vg13's botany sprites the generated seeds don't cover: clay pot in-hands, clay fragments, sandstone
 sheets (soil.dm, hydro_tools.dm), flora data disks and their box (seed_machines.dm), chickens, eggs and the egg
-incubator (farm_animals.dm, egg.dm, eggincubator.dm), the seed mobs (seed_mobs.dm) and vines (spacevines.dmi).
+incubator (farm_animals.dm, egg.dm, eggincubator.dm), the seed mobs (seed_mobs.dm), beekeeping
+(apiary_bees_etc.dmi) and vines (spacevines.dmi).
 
     python3 Tools/_VG/botany/gen_botany_sprites.py [../vgstation13]
 """
@@ -48,6 +49,16 @@ def main():
                ['smashed_egg1', 'smashed_egg2', 'smashed_egg3', 'smashed_egg4'])
     add_states(os.path.join(vg, 'icons', 'obj', 'virology.dmi'), os.path.join(TEX, 'obj', 'virology.rsi'),
                ['incubator_old', 'incubator_old_on'])
+    # Beekeeping (bees_apiary.dm, bees_mob.dm, bees_items.dm): every state but the blank one.
+    from PIL import Image
+    import re
+    bees_dmi = os.path.join(vg, 'icons', 'obj', 'apiary_bees_etc.dmi')
+    bee_states = [s for s in re.findall(r'state = "([^"]*)"', Image.open(bees_dmi).info.get('Description', '')) if s]
+    add_states(bees_dmi, os.path.join(TEX, 'obj', 'apiary_bees_etc.rsi'), bee_states)
+    for side in ('left', 'right'):
+        add_states(os.path.join(vg, 'icons', 'mob', 'in-hand', side, 'beekeeping.dmi'),
+                   os.path.join(TEX, 'obj', 'apiary_bees_etc.rsi'), ['bee_net', 'apiary'],
+                   rename=lambda n, s=side: f'{n}-inhand-{s}')
     # Vines (hydroponics/spreading).
     add_states(os.path.join(vg, 'icons', 'effects', 'spacevines.dmi'), os.path.join(TEX, 'effects', 'spacevines.rsi'),
                [f'{lush}{n}' for lush in ('Light', 'Med', 'Hvy', 'Hvst') for n in (1, 2, 3)])
