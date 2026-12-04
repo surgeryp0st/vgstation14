@@ -1,3 +1,4 @@
+using Content.Shared._VG.Input;
 using System.Numerics;
 using Content.Client._VG.UserInterface.Hud;
 using Content.Client.Gameplay;
@@ -50,6 +51,7 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
     private VgScreenButton? _move;
     private VgScreenButton? _drop;
     private VgScreenButton? _throw;
+    private VgScreenButton? _resist;
     private VgScreenButton? _pull;
 
     /// <summary>vg13 in_throw_mode: the next click throws what's in the active hand there.</summary>
@@ -149,11 +151,13 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
         _throw.ToolTip = Loc.GetString("vg-hud-throw");
         _throw.OnClicked += _ => _throwMode = !_throwMode;
 
-        // ui_pull_resist: the pull icon (shown while pulling; a click lets go) on the left half. Resist, on the right,
-        // waits for vg13's resist().
+        // ui_pull_resist: the pull icon (shown while pulling; a click lets go) on the left half, resist on the right.
         _pull = Add("EAST-2:26,SOUTH+1:7", new Vector2(0.5f, 1), new UIBox2(0, 0, 16, 32));
         _pull.ToolTip = Loc.GetString("vg-hud-pull");
         _pull.OnClicked += _ => PressKey(ContentKeyFunctions.ReleasePulledObject);
+        _resist = Add("EAST-2:42,SOUTH+1:7", new Vector2(0.5f, 1), new UIBox2(16, 0, 32, 32));
+        _resist.ToolTip = Loc.GetString("vg-hud-resist");
+        _resist.OnClicked += _ => PressKey(VgKeyFunctions.VgResist);
 
         // ui_kick_bite (EAST-3:24,SOUTH+1:7). vg13 draws both in the tile's bottom half, bite left and kick right;
         // here bite sits over kick, both in the right half.
@@ -185,7 +189,7 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
         _buttons.Clear();
         _layout = null;
         _intent = _zone = _kick = _bite = _gunMode = _gunItem = _gunMove = _gunRun = null;
-        _move = _drop = _throw = _pull = null;
+        _move = _drop = _throw = _pull = _resist = null;
         _shownIntent = null;
         _shownZone = null;
     }
@@ -224,6 +228,7 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
         _move!.Layers = new[] { Icon(VgHudUIController.ScreenRsi, walking ? "walking" : "running") };
         _move.ToolTip = Loc.GetString(walking ? "vg-hud-walking" : "vg-hud-running");
         _drop!.Layers = new[] { Icon(VgHudUIController.ScreenRsi, "act_drop") };
+        _resist!.Layers = new[] { Icon(VgHudUIController.ScreenRsi, "act_resist") };
         _throw!.Layers = new[] { Icon(VgHudUIController.ScreenRsi, _throwMode ? "act_throw_on" : "act_throw_off") };
         var pulling = EntityManager.TryGetComponent<PullerComponent>(_player.LocalEntity, out var puller) && puller.Pulling != null;
         _pull!.Layers = new[] { Icon(VgHudUIController.ScreenRsi, pulling ? "pull1" : "pull0") };

@@ -77,3 +77,16 @@ vg-kick-trip-self = While attempting to kick {THE($target)}, you trip and fall!
 vg-bite-hit = {CAPITALIZE(THE($user))} has bitten {THE($target)}!
 vg-kick-button = Kick instead of punching on harm intent
 vg-bite-button = Bite instead of punching on harm intent
+
+## vg13 resist() (living.dm)
+ui-options-function-vg-resist = Resist
+vg-resist-resists = [color=red][bold]{CAPITALIZE(THE($user))} resists![/bold][/color]
+vg-resist-unbuckle-start = {CAPITALIZE(THE($user))} attempts to unbuckle {REFLEXIVE($user)}!
+vg-resist-unbuckle-start-self = You attempt to unbuckle yourself (this will take around one minute, and you need to stay still).
+vg-resist-unbuckle-done = [color=red][bold]{CAPITALIZE(THE($user))} manages to unbuckle {REFLEXIVE($user)}![/bold][/color]
+vg-resist-unbuckle-done-self = You successfully unbuckle yourself.
+vg-resist-unbuckle-interrupted = Your unbuckling attempt was interrupted.
+vg-resist-roll = [color=red][bold]{CAPITALIZE(THE($user))} rolls on the floor, trying to put {REFLEXIVE($user)} out![/bold][/color]
+vg-resist-roll-self = You stop, drop, and roll!
+vg-resist-roll-done = [color=red][bold]{CAPITALIZE(THE($user))} has successfully extinguished {REFLEXIVE($user)}![/bold][/color]
+vg-resist-roll-done-self = You extinguish yourself.

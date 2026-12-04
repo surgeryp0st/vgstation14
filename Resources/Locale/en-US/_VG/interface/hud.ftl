@@ -7,3 +7,4 @@ vg-hud-drop = Drop
 vg-hud-throw = Throw
 vg-hud-pull = Stop pulling
 vg-hud-storage-close = Close
+vg-hud-resist = Resist

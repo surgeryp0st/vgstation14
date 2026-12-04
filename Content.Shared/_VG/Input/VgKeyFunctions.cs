@@ -19,6 +19,9 @@ public static class VgKeyFunctions
     public static readonly BoundKeyFunction VgKick = "VgKick";
     public static readonly BoundKeyFunction VgBite = "VgBite";
 
+    // vg13 resist (B in hotkey mode, and the HUD's resist button).
+    public static readonly BoundKeyFunction VgResist = "VgResist";
+
     public static readonly BoundKeyFunction VgZoneHead = "VgZoneHead";
     public static readonly BoundKeyFunction VgZoneEyes = "VgZoneEyes";
     public static readonly BoundKeyFunction VgZoneMouth = "VgZoneMouth";
