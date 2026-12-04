@@ -52,6 +52,13 @@ public sealed partial class VgTileMoverComponent : Component
     public int LastHorizontal;
 
     /// <summary>
+    ///     The movement keys held, in the order they were pressed: the last one is the way the mob walks. Not
+    ///     networked.
+    /// </summary>
+    [ViewVariables]
+    public List<Content.Shared.Movement.Systems.MoveButtons> KeyOrder = new();
+
+    /// <summary>
     ///     vg13 last_swap_time: when it last swapped places with someone.
     /// </summary>
     [DataField, AutoNetworkedField]

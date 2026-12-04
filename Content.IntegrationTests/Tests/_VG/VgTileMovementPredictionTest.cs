@@ -315,4 +315,47 @@ public sealed class VgTileMovementPredictionTest : MovementTest
 
         Assert.That(prediction.Corrections, Is.Zero, "no wrong guess: " + string.Join("; ", trace));
     }
+
+    /// <summary>
+    ///     Tapping a turn while walking takes one step that way, whichever way the walk goes (vg13 lets north or
+    ///     south win, so a turn tapped while walking north was lost), even a tap let go of before the step, and the
+    ///     guesses match the server's steps.
+    /// </summary>
+    [TestCase(DirectionFlag.North, DirectionFlag.East)]
+    [TestCase(DirectionFlag.East, DirectionFlag.North)]
+    public async Task TappedTurnWhileWalking(DirectionFlag walk, DirectionFlag turn)
+    {
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.SpaceWind, false));
+        var prediction = CEntMan.System<Content.Client._VG.Movement.VgStepPredictionSystem>();
+        var glide = CEntMan.System<Content.Client._VG.Movement.VgGlideSystem>();
+        await Client.WaitPost(() => Client.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.StepPrediction, true));
+        System.Numerics.Vector2 Pos() => SEntMan.GetComponent<TransformComponent>(SPlayer).LocalPosition;
+        async Task Ticks(int n)
+        {
+            for (var i = 0; i < n; i++)
+            {
+                await RunTicks(1);
+                await Client.WaitPost(() => glide.FrameUpdate(0));
+            }
+        }
+
+        var start = Pos();
+        await SetMovementKey(walk, BoundKeyState.Down);
+        await Ticks(3);
+        // Tapped for two ticks, during the move delay.
+        await SetMovementKey(turn, BoundKeyState.Down);
+        await Ticks(2);
+        await SetMovementKey(turn, BoundKeyState.Up);
+        await Ticks(Pair.SecondsToTicks(0.3f));
+        await SetMovementKey(walk, BoundKeyState.Up);
+        await Ticks(Pair.SecondsToTicks(1));
+
+        var moved = Pos() - start;
+        var turnAxis = turn == DirectionFlag.East ? moved.X : moved.Y;
+        Assert.Multiple(() =>
+        {
+            Assert.That(turnAxis, Is.EqualTo(1).Within(0.01f), $"one step {turn}: moved {moved}");
+            Assert.That(prediction.Corrections, Is.Zero, "no wrong guess");
+        });
+    }
 }

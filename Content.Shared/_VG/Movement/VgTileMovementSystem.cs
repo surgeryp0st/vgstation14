@@ -228,30 +228,31 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         // client stamps its input ahead, so a key let go of just before getting out of a chair arrives just after).
         var mover = CompOrNull<InputMoverComponent>(uid);
         var held = mover?.HeldMoveButtons & MoveButtons.AnyDirection ?? MoveButtons.None;
-        var reallyHeld = held;
-
-        // Input buffering: a key pressed while the mob can't step yet is kept for the step it can make next, so a
-        // tap during the move delay isn't lost. Only new presses: a key held all along and let go of stops the mob.
-        var waiting = _timing.CurTime < tile.NextMove || predicting && _timing.CurTime < tile.PredictedNextMove;
         var pressed = held & ~tile.HeldKeys;
+        OrderKeys(tile, held, pressed);
+        tile.HeldKeys = held;
+
+        // Input buffering: a key pressed while the mob can't step yet is the next step, even if it's let go of before
+        // then (a tap during the move delay isn't lost, whatever else is held). Only new presses: a key held all along
+        // and let go of stops the mob.
+        var waiting = _timing.CurTime < tile.NextMove || predicting && _timing.CurTime < tile.PredictedNextMove;
         if (waiting && pressed != MoveButtons.None)
         {
-            tile.BufferedKeys = pressed;
+            tile.BufferedKeys = Newest(pressed);
             tile.BufferedAt = _timing.CurTime;
         }
-        if (held == MoveButtons.None && tile.BufferedKeys != MoveButtons.None)
-        {
-            if (_timing.CurTime - tile.BufferedAt <= InputBuffer)
-                held = tile.BufferedKeys;
-            else
-                tile.BufferedKeys = MoveButtons.None;
-        }
+        if (tile.BufferedKeys != MoveButtons.None && _timing.CurTime - tile.BufferedAt > InputBuffer)
+            tile.BufferedKeys = MoveButtons.None;
+
+        var stepKey = tile.BufferedKeys != MoveButtons.None
+            ? tile.BufferedKeys
+            : tile.KeyOrder.Count > 0 ? tile.KeyOrder[^1] : MoveButtons.None;
 
         Vector2 input;
-        if (held != MoveButtons.None)
+        if (stepKey != MoveButtons.None)
         {
             // vg13 client/Move(): the keys make one direction, and then process_confused() may turn it.
-            var ev = new Content.Shared._VG.Status.VgMoveDirectionEvent(KeyDirection(uid, tile, held), Vector2.Zero);
+            var ev = new Content.Shared._VG.Status.VgMoveDirectionEvent(KeyDirection(uid, tile, held | stepKey, pressed, stepKey), Vector2.Zero);
             RaiseLocalEvent(uid, ref ev);
             input = ev.Walk;
         }
@@ -259,9 +260,6 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             input = walk + sprint;
         else
             input = Vector2.Zero;
-
-        if (reallyHeld == MoveButtons.None)
-            tile.HeldKeys = MoveButtons.None;
 
         if (input.LengthSquared() < 0.0001f)
             return true;
@@ -286,7 +284,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (predicting && (HasComp<VgVehicleComponent>(uid) || HasComp<VgOfficeChairComponent>(uid) || weightless))
             return true;
 
-        var running = mover != null && held != MoveButtons.None ? mover.Sprinting : sprint.LengthSquared() > walk.LengthSquared();
+        var running = mover != null && stepKey != MoveButtons.None ? mover.Sprinting : sprint.LengthSquared() > walk.LengthSquared();
         var delay = TryComp<VgVehicleComponent>(uid, out var vgVehicle) ? VehicleDelay(uid, vgVehicle) : Delay(uid, running);
         if (delay == null)
             return true;
@@ -337,22 +335,57 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     }
 
     /// <summary>
-    ///     vg13 client/MoveKey(): the held movement keys as one direction (still relative to the view). Of two opposite
-    ///     keys the one pressed last wins; of two perpendicular ones, north or south wins (vg13 keeps the lowest direction
-    ///     bit), since only ghosts (CAN_MOVE_DIAGONALLY) walk diagonally.
+    ///     The held movement keys as one direction (still relative to the view): the key pressed last, so tapping a
+    ///     turn while walking always turns. vg13's client/MoveKey() lets north or south win over east or west whichever
+    ///     came last (it keeps the lowest direction bit), which made a turn tapped while walking north or south do
+    ///     nothing; changed for feel (the user, 2026-12-04). Ghosts (CAN_MOVE_DIAGONALLY) still go diagonally.
     /// </summary>
-    private Vector2 KeyDirection(EntityUid uid, VgTileMoverComponent tile, MoveButtons held)
+    private Vector2 KeyDirection(EntityUid uid, VgTileMoverComponent tile, MoveButtons held, MoveButtons pressed, MoveButtons stepKey)
     {
-        var pressed = held & ~tile.HeldKeys;
-        tile.HeldKeys = held;
+        if (HasComp<Content.Shared.Ghost.Components.GhostComponent>(uid))
+        {
+            var vertical = Pick(held, pressed, MoveButtons.Up, MoveButtons.Down, ref tile.LastVertical);
+            var horizontal = Pick(held, pressed, MoveButtons.Right, MoveButtons.Left, ref tile.LastHorizontal);
+            return new Vector2(horizontal, vertical);
+        }
 
-        var vertical = Pick(held, pressed, MoveButtons.Up, MoveButtons.Down, ref tile.LastVertical);
-        var horizontal = Pick(held, pressed, MoveButtons.Right, MoveButtons.Left, ref tile.LastHorizontal);
+        return stepKey switch
+        {
+            MoveButtons.Up => new Vector2(0, 1),
+            MoveButtons.Down => new Vector2(0, -1),
+            MoveButtons.Right => new Vector2(1, 0),
+            MoveButtons.Left => new Vector2(-1, 0),
+            _ => Vector2.Zero,
+        };
+    }
 
-        if (vertical != 0 && horizontal != 0 && !HasComp<Content.Shared.Ghost.Components.GhostComponent>(uid))
-            horizontal = 0;
+    /// <summary>
+    ///     Keeps <see cref="VgTileMoverComponent.KeyOrder"/>: drops keys let go of, adds keys pressed.
+    /// </summary>
+    private static void OrderKeys(VgTileMoverComponent tile, MoveButtons held, MoveButtons pressed)
+    {
+        tile.KeyOrder.RemoveAll(k => (held & k) == 0);
+        foreach (var key in PressOrder)
+        {
+            if ((pressed & key) != 0 && !tile.KeyOrder.Contains(key))
+                tile.KeyOrder.Add(key);
+        }
+    }
 
-        return new Vector2(horizontal, vertical);
+    /// <summary>
+    ///     Keys pressed on the same tick go in this order, so of those north or south ends up last, as in vg13.
+    /// </summary>
+    private static readonly MoveButtons[] PressOrder = { MoveButtons.Left, MoveButtons.Right, MoveButtons.Down, MoveButtons.Up };
+
+    private static MoveButtons Newest(MoveButtons pressed)
+    {
+        for (var i = PressOrder.Length - 1; i >= 0; i--)
+        {
+            if ((pressed & PressOrder[i]) != 0)
+                return PressOrder[i];
+        }
+
+        return MoveButtons.None;
     }
 
     /// <summary>
