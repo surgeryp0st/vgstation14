@@ -17,29 +17,12 @@
 
 # vg13 /obj/item/weapon/reagent_containers/food/condiment, from the CondiMaster.
 - type: entity
-  parent: BaseFoodCondimentBottle
+  parent: VgCondimentBase
   id: VgCondimentBottle
   name: condiment bottle
-  components:
-  - type: Openable
-    opened: true
-  - type: Sprite
-    layers:
-    - state: bottle-empty
-      map: ["enum.OpenableVisuals.Layer"]
-    - state: bottle-alpha-1
-      map: ["enum.SolutionContainerLayers.Fill"]
-      visible: false
-  - type: Icon
-    state: bottle-empty
 
 # vg13 /obj/item/weapon/reagent_containers/food/condiment/small, from the CondiMaster.
 - type: entity
-  parent: BaseFoodCondimentPacket
+  parent: VgCondimentPacketBase
   id: VgCondimentPacket
   name: condiment packet
-  description: A small condiment packet.
-  components:
-  - type: Solution
-    solution:
-      maxVol: 5

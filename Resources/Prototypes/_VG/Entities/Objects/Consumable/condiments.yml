@@ -1,0 +1,741 @@
+# vg13 condiments (condiment.dm): bottles, jars and sacks that take their look from their main reagent
+# (Resources/Prototypes/_VG/Kitchen/condiments.yml), and single-use packets. VgCondimentSystem does the rest.
+
+- type: entity
+  abstract: true
+  parent: [SolutionFood, BaseItem]
+  id: VgCondimentBase
+  name: condiment container
+  description: Just your average condiment container.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/food_condiment.rsi
+    state: emptycondiment
+  - type: Item
+    sprite: _VG/obj/food_condiment.rsi
+    size: Small
+    heldPrefix: emptycondiment
+  - type: Solution
+    solution:
+      maxVol: 50
+  - type: DrawableSolution
+    solution: food
+  - type: DrainableSolution
+    solution: food
+  - type: RefillableSolution
+    solution: food
+  - type: ExaminableSolution
+    solution: food
+  - type: SolutionTransfer
+    canChangeTransferAmount: true
+    minTransferAmount: 1
+    maxTransferAmount: 10
+    transferAmount: 5
+  - type: Edible
+    edible: Drink
+    destroyOnEmpty: false
+    utensil: None
+  - type: VgCondiment
+  - type: Tag
+    tags:
+    - Ingredient
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 50
+
+# vg13 condiment/small: 5 units, not an open container, and used packets are trash.
+- type: entity
+  abstract: true
+  parent: [SolutionFood, BaseItem]
+  id: VgCondimentPacketBase
+  name: condiment packet
+  description: A small condiment packet.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/food_condiment.rsi
+    state: packet_
+  - type: Item
+    size: Tiny
+  - type: Solution
+    solution:
+      maxVol: 5
+  - type: InjectableSolution
+    solution: food
+  - type: ExaminableSolution
+    solution: food
+    exactVolume: true
+  - type: SolutionTransfer
+    canChangeTransferAmount: true
+    minTransferAmount: 1
+    maxTransferAmount: 5
+    transferAmount: 1
+  - type: Edible
+    edible: Drink
+    destroyOnEmpty: false
+    utensil: None
+    transferAmount: 1
+  - type: VgCondiment
+    packet: true
+  - type: Tag
+    tags:
+    - Ingredient
+    - Packet
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentEnzyme
+  name: universal enzyme
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Enzyme
+        Quantity: 50
+  - type: Tag
+    tags:
+    - Ingredient
+    - Enzyme
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentKetchup
+  name: ketchup
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ketchup
+        Quantity: 50
+  - type: Tag
+    tags:
+    - Ingredient
+    - Ketchup
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentMustard
+  name: mustard
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Mustard
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentRelish
+  name: relish
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: relish
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentHotsauce
+  name: hotsauce
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CapsaicinOil
+        Quantity: 50
+  - type: Tag
+    tags:
+    - Ingredient
+    - Hotsauce
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentFlour
+  name: flour sack
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Flour
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentSpacemilk
+  name: space milk
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Milk
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentSoymilk
+  name: soy milk
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MilkSoy
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentRice
+  name: rice sack
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Rice
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentSoysauce
+  name: soy sauce
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Soysauce
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentColdsauce
+  name: coldsauce
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: FrostOil
+        Quantity: 50
+  - type: Tag
+    tags:
+    - Ingredient
+    - Coldsauce
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentCornoil
+  name: corn oil
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Cornoil
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentSugar
+  name: sugar
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Sugar
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentCaramel
+  name: caramel
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: caramel
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentHoney
+  name: honey pot
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: honey
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentRoyaljelly
+  name: royal jelly pot
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: royaljelly
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentCinnamon
+  name: cinnamon shaker
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: cinnamon
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentSaltshaker
+  name: salt shaker
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: TableSalt
+        Quantity: 50
+  - type: SolutionTransfer
+    minTransferAmount: 1
+    maxTransferAmount: 50
+    transferAmount: 1
+  - type: Tag
+    tags:
+    - Ingredient
+    - SaltShaker
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentPeppermill
+  name: pepper mill
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Blackpepper
+        Quantity: 50
+  - type: SolutionTransfer
+    minTransferAmount: 1
+    maxTransferAmount: 50
+    transferAmount: 1
+  - type: Tag
+    tags:
+    - Ingredient
+    - PepperShaker
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentSyndisauce
+  name: "Chef Excellence's Special Sauce"
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: chefspecial
+        Quantity: 20
+  - type: SolutionTransfer
+    transferAmount: 1
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentVinegar
+  name: malt vinegar bottle
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Vinegar
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentGravy
+  name: gravy boat
+  components:
+  - type: Solution
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: gravy
+        Quantity: 10
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentGravybig
+  name: gravy cruise
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: gravy
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentCoco
+  name: cocoa powder
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CocoaPowder
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentMayo
+  name: mayonnaise jar
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Mayo
+        Quantity: 50
+  - type: Tag
+    tags:
+    - Ingredient
+    - Mayo
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentZamspices
+  name: Zam Spice Bottle
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: zamspices
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentZammild
+  name: "Zam's Mild Sauce"
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: zammild
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentZamspicytoxin
+  name: "Zam's Spicy Sauce"
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: zamspicytoxin
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentPolypgelatin
+  name: Polyp Gelatin Bottle
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: polypgelatin
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentCream
+  name: whipped cream dispenser
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Cream
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentLiquidbutter
+  name: liquid butter bottle
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Butter
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentMapleSyrup
+  name: maple syrup
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: maple_syrup
+        Quantity: 50
+
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentChillwax
+  name: chill wax pot
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: chillwax
+        Quantity: 50
+
+# vg13 condiment/exotic: ~6.5% chance of each, 0.65% of Chef Excellence's (Discount Dan's waits for its reagent).
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentExotic
+  name: exotic bottle
+  description: If you can see this label, something is wrong.
+  components:
+  - type: VgCondimentRandomFill
+    reagents:
+      Enzyme: 10
+      Blackpepper: 10
+      Vinegar: 10
+      TableSalt: 10
+      cinnamon: 10
+      FrostOil: 10
+      Soysauce: 10
+      CapsaicinOil: 10
+      honey: 10
+      Ketchup: 10
+      Mustard: 10
+      relish: 10
+      CocoaPowder: 10
+      zamspices: 10
+      zammild: 5
+      zamspicytoxin: 3
+      royaljelly: 5
+      chefspecial: 1
+
+# vg13 condiment/holysalts: 10 at a time. Its reagent isn't ported yet, so it starts empty.
+- type: entity
+  parent: VgCondimentBase
+  id: VgCondimentHolysalts
+  name: holy salts
+  description: Blessed salts have been used for centuries as a sacramental. Pouring it on the floor in large enough quantity will offer protection from sources of evil and mend boundaries.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    state: holysalts
+  - type: SolutionTransfer
+    minTransferAmount: 1
+    maxTransferAmount: 50
+    transferAmount: 10
+
+- type: entity
+  parent: VgCondimentPacketBase
+  id: VgCondimentPacketKetchup
+  name: ketchup packet
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ketchup
+        Quantity: 5
+  - type: VgCondiment
+    packet: true
+    trash: VgTrashPacketKetchup
+
+- type: entity
+  parent: VgCondimentPacketBase
+  id: VgCondimentPacketMayo
+  name: mayonnaise packet
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Mayo
+        Quantity: 5
+  - type: VgCondiment
+    packet: true
+    trash: VgTrashPacketMayo
+
+- type: entity
+  parent: VgCondimentPacketBase
+  id: VgCondimentPacketSoysauce
+  name: soy sauce packet
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Soysauce
+        Quantity: 5
+  - type: VgCondiment
+    packet: true
+    trash: VgTrashPacketSoysauce
+
+- type: entity
+  parent: VgCondimentPacketBase
+  id: VgCondimentPacketVinegar
+  name: malt vinegar packet
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Vinegar
+        Quantity: 5
+  - type: VgCondiment
+    packet: true
+    trash: VgTrashPacketVinegar
+
+- type: entity
+  parent: VgCondimentPacketBase
+  id: VgCondimentPacketHotsauce
+  name: hotsauce packet
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CapsaicinOil
+        Quantity: 5
+  - type: VgCondiment
+    packet: true
+    trash: VgTrashPacketHotsauce
+
+- type: entity
+  parent: VgCondimentPacketBase
+  id: VgCondimentPacketZamspices
+  name: Zam Spice packet
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: zamspices
+        Quantity: 5
+  - type: VgCondiment
+    packet: true
+    trash: VgTrashPacketZamspices
+
+- type: entity
+  parent: VgCondimentPacketBase
+  id: VgCondimentPacketZammild
+  name: "Zam's Mild Sauce packet"
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: zammild
+        Quantity: 5
+  - type: VgCondiment
+    packet: true
+    trash: VgTrashPacketZammild
+
+- type: entity
+  parent: VgCondimentPacketBase
+  id: VgCondimentPacketZamspicytoxin
+  name: "Zam's Spicy Sauce packet"
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: zamspicytoxin
+        Quantity: 5
+  - type: VgCondiment
+    packet: true
+    trash: VgTrashPacketZamspicytoxin
+
+# vg13 /obj/item/trash/packet: what a used packet leaves.
+- type: entity
+  parent: VgTrashBase
+  id: VgTrashPacket
+  name: condiment packet
+  description: A used condiment packet.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/trash.rsi
+    state: misc_small
+  - type: Item
+    size: Tiny
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 50
+      Steel: 25
+      Cardboard: 25
+
+- type: entity
+  parent: VgTrashPacket
+  id: VgTrashPacketKetchup
+  name: ketchup packet
+  description: A used ketchup packet.
+  components:
+  - type: Sprite
+    state: ketchup_small
+
+- type: entity
+  parent: VgTrashPacket
+  id: VgTrashPacketMayo
+  name: mayonnaise packet
+  description: A used mayonnaise packet.
+  components:
+  - type: Sprite
+    state: mayo_small
+
+- type: entity
+  parent: VgTrashPacket
+  id: VgTrashPacketSoysauce
+  name: soy sauce packet
+  description: A used soy sauce packet.
+  components:
+  - type: Sprite
+    state: soysauce_small
+
+- type: entity
+  parent: VgTrashPacket
+  id: VgTrashPacketVinegar
+  name: malt vinegar packet
+  description: A used malt vinegar packet.
+  components:
+  - type: Sprite
+    state: vinegar_small
+
+- type: entity
+  parent: VgTrashPacket
+  id: VgTrashPacketHotsauce
+  name: hotsauce packet
+  description: A used hotsauce packet.
+  components:
+  - type: Sprite
+    state: hotsauce_small
+
+- type: entity
+  parent: VgTrashPacket
+  id: VgTrashPacketZamspices
+  name: zam spices packet
+  description: A used zam spices packet.
+  components:
+  - type: Sprite
+    state: zamspices_small
+
+- type: entity
+  parent: VgTrashPacket
+  id: VgTrashPacketZammild
+  name: "zam's mild sauce packet"
+  description: "A used zam's mild sauce packet."
+  components:
+  - type: Sprite
+    state: zammild_small
+
+- type: entity
+  parent: VgTrashPacket
+  id: VgTrashPacketZamspicytoxin
+  name: "zam's spicy sauce packet"
+  description: "A used zam's spicy sauce packet."
+  components:
+  - type: Sprite
+    state: zamspicytoxin_small
+
+- type: entity
+  parent: VgTrashPacket
+  id: VgTrashPacketDiscount
+  name: Discount Dan's Special Sauce
+  description: Contained 40% less sauce than competing products!
+  components:
+  - type: Sprite
+    state: discount_small

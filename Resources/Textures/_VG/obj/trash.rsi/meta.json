@@ -11,58 +11,34 @@
       "name": "4no_raisins"
     },
     {
-      "name": "candy"
-    },
-    {
-      "name": "chips"
-    },
-    {
-      "name": "popcorn"
-    },
-    {
-      "name": "hoppers"
-    },
-    {
-      "name": "cheesie_honkers"
-    },
-    {
-      "name": "sosjerky"
-    },
-    {
-      "name": "syndi_cakes"
-    },
-    {
-      "name": "waffles"
-    },
-    {
-      "name": "plate"
-    },
-    {
-      "name": "snack_bowl"
-    },
-    {
-      "name": "tray"
+      "name": "brokenplate"
     },
     {
       "name": "busta_nut"
     },
     {
+      "name": "candy"
+    },
+    {
+      "name": "cheesie_honkers"
+    },
+    {
+      "name": "chips"
+    },
+    {
+      "name": "cleanplate"
+    },
+    {
       "name": "danbar"
+    },
+    {
+      "name": "dangles"
     },
     {
       "name": "danitos"
     },
     {
-      "name": "kfc_bucket"
-    },
-    {
-      "name": "pietin"
-    },
-    {
-      "name": "old_empire_bar"
-    },
-    {
-      "name": "monkey_bowl"
+      "name": "discount_small"
     },
     {
       "name": "donitos"
@@ -71,13 +47,64 @@
       "name": "donitos_coolranch"
     },
     {
-      "name": "tray_plastic_used"
+      "name": "emptybowl"
+    },
+    {
+      "name": "hoppers"
+    },
+    {
+      "name": "hotsauce_small"
+    },
+    {
+      "name": "ketchup_small"
+    },
+    {
+      "name": "kfc_bucket"
+    },
+    {
+      "name": "mayo_small"
+    },
+    {
+      "name": "misc_small"
+    },
+    {
+      "name": "monkey_bowl"
+    },
+    {
+      "name": "old_empire_bar"
+    },
+    {
+      "name": "pietin"
+    },
+    {
+      "name": "plate"
+    },
+    {
+      "name": "plate-remains"
+    },
+    {
+      "name": "popcorn"
+    },
+    {
+      "name": "snack_bowl"
+    },
+    {
+      "name": "sosjerky"
+    },
+    {
+      "name": "soysauce_small"
+    },
+    {
+      "name": "syndi_cakes"
+    },
+    {
+      "name": "tray"
     },
     {
       "name": "tray_plastic2_used"
     },
     {
-      "name": "zam_notraisins_rubbish"
+      "name": "tray_plastic_used"
     },
     {
       "name": "used_cone"
@@ -86,25 +113,28 @@
       "name": "used_punnet"
     },
     {
+      "name": "vinegar_small"
+    },
+    {
+      "name": "waffles"
+    },
+    {
+      "name": "zam_notraisins_rubbish"
+    },
+    {
       "name": "zamitos_o"
     },
     {
       "name": "zamitos_sj"
     },
     {
-      "name": "emptybowl"
+      "name": "zammild_small"
     },
     {
-      "name": "dangles"
+      "name": "zamspices_small"
     },
     {
-      "name": "cleanplate"
-    },
-    {
-      "name": "brokenplate"
-    },
-    {
-      "name": "plate-remains"
+      "name": "zamspicytoxin_small"
     }
   ]
 }

@@ -106,7 +106,7 @@ public sealed class VgChemMasterTest
             var packets = masters.CreatePackets(condiEnt, 20, "ketchup", null);
             Assert.That(packets, Has.Count.EqualTo(10));
             Assert.That(condiBuffer.Comp.Solution.Volume, Is.EqualTo(FixedPoint2.Zero), "ten packets of 5");
-            Assert.That(entMan.GetComponent<MetaDataComponent>(packets[0]).EntityName, Is.EqualTo("ketchup packet"));
+            Assert.That(entMan.GetComponent<MetaDataComponent>(packets[0]).EntityName, Is.EqualTo("ketchup")); // vg13 renames a ketchup packet "ketchup"
         });
 
         await pair.CleanReturnAsync();

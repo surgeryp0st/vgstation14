@@ -186,8 +186,14 @@
     fillBaseName: packet-solid-
 
 - type: entity
-  parent: BaseFoodCondimentPacketDrink
   id: FoodCondimentPacketHotsauce
+  parent: VgCondimentPacketHotsauce # VG: vg13's condiment, in _VG/Entities/Objects/Consumable/condiments.yml
+  categories: [ HideSpawnMenu ]
+
+- type: entity # VG: SS14's, dormant
+  parent: BaseFoodCondimentPacketDrink
+  id: SS14FoodCondimentPacketHotsauce
+  categories: [ HideSpawnMenu ]
   name: hotsauce
   description: You can almost TASTE the stomach ulcers now!
   components:
@@ -204,8 +210,14 @@
     fillBaseName: packet-trans-
 
 - type: entity
-  parent: BaseFoodCondimentPacketDrink
   id: FoodCondimentPacketKetchup
+  parent: VgCondimentPacketKetchup # VG: vg13's condiment, in _VG/Entities/Objects/Consumable/condiments.yml
+  categories: [ HideSpawnMenu ]
+
+- type: entity # VG: SS14's, dormant
+  parent: BaseFoodCondimentPacketDrink
+  id: SS14FoodCondimentPacketKetchup
+  categories: [ HideSpawnMenu ]
   name: ketchup
   description: You feel more American already.
   components:
@@ -286,8 +298,14 @@
     fillBaseName: packet-solid-
 
 - type: entity
-  parent: BaseFoodCondimentPacketDrink
   id: FoodCondimentPacketSoy
+  parent: VgCondimentPacketSoysauce # VG: vg13's condiment, in _VG/Entities/Objects/Consumable/condiments.yml
+  categories: [ HideSpawnMenu ]
+
+- type: entity # VG: SS14's, dormant
+  parent: BaseFoodCondimentPacketDrink
+  id: SS14FoodCondimentPacketSoy
+  categories: [ HideSpawnMenu ]
   name: soy sauce
   description: A salty soy-based flavoring.
   components:
@@ -367,8 +385,14 @@
       Glass: 50
 
 - type: entity
-  parent: BaseFoodCondimentBottle
   id: FoodCondimentBottleColdsauce
+  parent: VgCondimentColdsauce # VG: vg13's condiment, in _VG/Entities/Objects/Consumable/condiments.yml
+  categories: [ HideSpawnMenu ]
+
+- type: entity # VG: SS14's, dormant
+  parent: BaseFoodCondimentBottle
+  id: SS14FoodCondimentBottleColdsauce
+  categories: [ HideSpawnMenu ]
   name: coldsauce bottle
   description: Leaves the tongue numb in its passage.
   components:
@@ -393,8 +417,14 @@
       - Ingredient
 
 - type: entity
-  parent: BaseFoodCondimentBottle
   id: FoodCondimentBottleEnzyme
+  parent: VgCondimentEnzyme # VG: vg13's condiment, in _VG/Entities/Objects/Consumable/condiments.yml
+  categories: [ HideSpawnMenu ]
+
+- type: entity # VG: SS14's, dormant
+  parent: BaseFoodCondimentBottle
+  id: SS14FoodCondimentBottleEnzyme
+  categories: [ HideSpawnMenu ]
   name: universal enzyme
   description: Used in cooking various dishes.
   components:
@@ -419,8 +449,14 @@
     - Ingredient
 
 - type: entity
-  parent: BaseFoodCondimentBottle
   id: FoodCondimentBottleVinegar
+  parent: VgCondimentVinegar # VG: vg13's condiment, in _VG/Entities/Objects/Consumable/condiments.yml
+  categories: [ HideSpawnMenu ]
+
+- type: entity # VG: SS14's, dormant
+  parent: BaseFoodCondimentBottle
+  id: SS14FoodCondimentBottleVinegar
+  categories: [ HideSpawnMenu ]
   name: vinegar bottle
   description: Used in cooking to enhance flavor.
   components:
@@ -441,8 +477,14 @@
     state: bottle-vinegar
 
 - type: entity
-  parent: BaseFoodCondimentBottle
   id: FoodCondimentBottleHotsauce
+  parent: VgCondimentHotsauce # VG: vg13's condiment, in _VG/Entities/Objects/Consumable/condiments.yml
+  categories: [ HideSpawnMenu ]
+
+- type: entity # VG: SS14's, dormant
+  parent: BaseFoodCondimentBottle
+  id: SS14FoodCondimentBottleHotsauce
+  categories: [ HideSpawnMenu ]
   name: hotsauce bottle
   description: You can almost TASTE the stomach ulcers now!
   components:
@@ -467,8 +509,14 @@
     - Ingredient
 
 - type: entity
-  parent: BaseFoodCondimentBottle
   id: FoodCondimentBottleKetchup
+  parent: VgCondimentKetchup # VG: vg13's condiment, in _VG/Entities/Objects/Consumable/condiments.yml
+  categories: [ HideSpawnMenu ]
+
+- type: entity # VG: SS14's, dormant
+  parent: BaseFoodCondimentBottle
+  id: SS14FoodCondimentBottleKetchup
+  categories: [ HideSpawnMenu ]
   name: ketchup bottle
   description: You feel more American already.
   components:
@@ -561,8 +609,14 @@
     solution: food
 
 - type: entity
-  parent: BaseFoodShaker
   id: FoodShakerSalt
+  parent: VgCondimentSaltshaker # VG: vg13's condiment, in _VG/Entities/Objects/Consumable/condiments.yml
+  categories: [ HideSpawnMenu ]
+
+- type: entity # VG: SS14's, dormant
+  parent: BaseFoodShaker
+  id: SS14FoodShakerSalt
+  categories: [ HideSpawnMenu ]
   name: salt shaker
   description: Salt. From space oceans, presumably.
   components:
@@ -581,8 +635,14 @@
     - SaltShaker
 
 - type: entity
-  parent: BaseFoodShaker
   id: FoodShakerPepper
+  parent: VgCondimentPeppermill # VG: vg13's condiment, in _VG/Entities/Objects/Consumable/condiments.yml
+  categories: [ HideSpawnMenu ]
+
+- type: entity # VG: SS14's, dormant
+  parent: BaseFoodShaker
+  id: SS14FoodShakerPepper
+  categories: [ HideSpawnMenu ]
   name: pepper shaker
   description: Often used to flavor food or make people sneeze.
   components:

@@ -101,8 +101,14 @@
         Blunt: 1
 
 - type: entity
-  parent: [ReagentPacket, ItemHeftyBase]
   id: ReagentContainerFlour
+  parent: VgCondimentFlour # VG: vg13's condiment, in _VG/Entities/Objects/Consumable/condiments.yml
+  categories: [ HideSpawnMenu ]
+
+- type: entity # VG: SS14's, dormant
+  parent: [ReagentPacket, ItemHeftyBase]
+  id: SS14ReagentContainerFlour
+  categories: [ HideSpawnMenu ]
   name: flour bag
   description: A big bag of flour. Good for baking!
   components:
@@ -175,8 +181,14 @@
         Quantity: 60
 
 - type: entity
-  parent: [ReagentPacket, ItemHeftyBase]
   id: ReagentContainerRice
+  parent: VgCondimentRice # VG: vg13's condiment, in _VG/Entities/Objects/Consumable/condiments.yml
+  categories: [ HideSpawnMenu ]
+
+- type: entity # VG: SS14's, dormant
+  parent: [ReagentPacket, ItemHeftyBase]
+  id: SS14ReagentContainerRice
+  categories: [ HideSpawnMenu ]
   name: rice bag
   description: A big bag of rice. Good for cooking!
   components:
@@ -212,8 +224,14 @@
         Quantity: 60
 
 - type: entity
-  parent: [ReagentPacket, ItemHeftyBase]
   id: ReagentContainerSugar
+  parent: VgCondimentSugar # VG: vg13's condiment, in _VG/Entities/Objects/Consumable/condiments.yml
+  categories: [ HideSpawnMenu ]
+
+- type: entity # VG: SS14's, dormant
+  parent: [ReagentPacket, ItemHeftyBase]
+  id: SS14ReagentContainerSugar
+  categories: [ HideSpawnMenu ]
   name: sugar bag
   description: A big bag of tasty spacey sugar.
   components:
@@ -335,8 +353,14 @@
     closeable: true
 
 - type: entity
-  parent: ReagentPacketBase # TODO Move to condiments.yml and parent off of BaseFoodCondimentBottle
   id: ReagentContainerMayo
+  parent: VgCondimentMayo # VG: vg13's condiment, in _VG/Entities/Objects/Consumable/condiments.yml
+  categories: [ HideSpawnMenu ]
+
+- type: entity # VG: SS14's, dormant
+  parent: ReagentPacketBase # TODO Move to condiments.yml and parent off of BaseFoodCondimentBottle
+  id: SS14ReagentContainerMayo
+  categories: [ HideSpawnMenu ]
   name: mayonnaise
   description: Bottle of mayonnaise.
   components:
