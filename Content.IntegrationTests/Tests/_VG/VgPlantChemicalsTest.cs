@@ -1,7 +1,9 @@
+using System.Linq;
 using System.Collections.Generic;
 using Content.Shared._VG.Breathing;
 using Content.Shared._VG.Chemistry;
 using Content.Shared._VG.Life;
+using Content.Shared.Botany.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
@@ -162,6 +164,39 @@ public sealed class VgPlantChemicalsTest
                 Assert.That(Mix("suxameth", ("solanine", 2), ("Chlorine", 2)), Is.EqualTo(4).Within(0.01));
                 Assert.That(Mix("cryoxadone", ("thymol", 3), ("Water", 3), ("Oxygen", 3)), Is.GreaterThan(0));
                 Assert.That(Mix("glycerol", ("Cornoil", 3), ("formic_acid", 1)), Is.GreaterThan(0));
+            });
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    ///     SS14's plants grow their vg13 counterparts' chemicals (seeds.dm), from Tools/_VG/botany/gen_plant_chemicals.py.
+    /// </summary>
+    [Test]
+    public async Task PlantsGrowVg13Chemicals()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var proto = server.ResolveDependency<IPrototypeManager>();
+        var factory = server.ResolveDependency<IComponentFactory>();
+
+        await server.WaitAssertion(() =>
+        {
+            List<string> Chems(string plant)
+            {
+                Assert.That(proto.Index<EntityPrototype>(plant).TryGetComponent<PlantChemicalsComponent>(out var chems, factory), plant);
+                return chems!.Chemicals.Keys.Select(k => k.Id).ToList();
+            }
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(Chems("CarrotPlants"), Is.EquivalentTo(new[] { "Nutriment", "zeaxanthin" }));
+                Assert.That(Chems("NettlePlants"), Is.EquivalentTo(new[] { "Nutriment", "formic_acid" }));
+                Assert.That(Chems("DeathNettlePlants"), Is.EquivalentTo(new[] { "Nutriment", "phenol" }));
+                Assert.That(Chems("AmbrosiaDeusPlants"), Is.EquivalentTo(new[] { "Nutriment", "phytocarisol", "kathalai", "cocaine", "mescaline" }));
+                Assert.That(Chems("PoppyPlants"), Is.EquivalentTo(new[] { "Nutriment", "opium" }));
+                Assert.That(Chems("FlyAmanitaPlants"), Is.EquivalentTo(new[] { "Nutriment", "Amatoxin", "psilocybin" }));
             });
         });
 

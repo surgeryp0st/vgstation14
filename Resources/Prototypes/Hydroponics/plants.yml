@@ -66,16 +66,13 @@
     potency: 5
   - type: PlantGrowth
     nutrientConsumption: 0.4
+  # VG: vg13's chemicals (/datum/seed/wheat), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 20
-        potencyDivisor: 20
-      Flour:
-        min: 5
-        max: 20
-        potencyDivisor: 20
+        max: 5
+        potencyDivisor: 25
 
 - type: entity
   parent: BasePlant
@@ -164,16 +161,13 @@
   - type: PlantAtmospheric
     lowHeatTolerance: 288 # 15°C
     highHeatTolerance: 308 # 35°C
+  # VG: vg13's chemicals (/datum/seed/banana), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
-      Vitamin:
+      JuiceBanana:
         min: 1
-        max: 4
-        potencyDivisor: 25
-      Nutriment:
-        min: 1
-        max: 2
-        potencyDivisor: 50
+        max: 11
+        potencyDivisor: 10
 
 - type: entity
   parent: BasePlant
@@ -231,20 +225,17 @@
     growthStages: 3
   - type: PlantGrowth
     waterConsumption: 0.6
+  # VG: vg13's chemicals (/datum/seed/carrots), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
-      JuiceCarrot:
+      Nutriment:
         min: 1
-        max: 5
-        potencyDivisor: 20
-      Oculine:
-        min: 2
         max: 6
         potencyDivisor: 20
-      Vitamin:
-        min: 1
-        max: 4
-        potencyDivisor: 25
+      zeaxanthin:
+        min: 3
+        max: 23
+        potencyDivisor: 5
 
 - type: entity
   parent: BasePlant
@@ -307,16 +298,13 @@
     potency: 10
   - type: PlantHarvest
     harvestRepeat: Repeat
+  # VG: vg13's chemicals (/datum/seed/lemon), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 5
+        max: 6
         potencyDivisor: 20
-      Vitamin:
-        min: 1
-        max: 4
-        potencyDivisor: 25
 
 - type: entity
   parent: BasePlant
@@ -370,16 +358,13 @@
     potency: 10
   - type: PlantHarvest
     harvestRepeat: Repeat
+  # VG: vg13's chemicals (/datum/seed/lime), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 5
+        max: 6
         potencyDivisor: 20
-      Vitamin:
-        min: 1
-        max: 4
-        potencyDivisor: 25
 
 - type: entity
   parent: BasePlant
@@ -402,16 +387,13 @@
     potency: 10
   - type: PlantHarvest
     harvestRepeat: Repeat
+  # VG: vg13's chemicals (/datum/seed/orange), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 5
+        max: 6
         potencyDivisor: 20
-      Vitamin:
-        min: 1
-        max: 4
-        potencyDivisor: 25
 
 - type: entity
   parent: BasePlant
@@ -505,16 +487,13 @@
     growthStages: 4
   - type: PlantGrowth
     waterConsumption: 0.6
+  # VG: vg13's chemicals (/datum/seed/potato), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 10
+        max: 11
         potencyDivisor: 10
-      Vitamin:
-        min: 1
-        max: 4
-        potencyDivisor: 25
 
 - type: entity
   parent: BasePlant
@@ -541,11 +520,12 @@
   - type: PlantAtmospheric
     lowHeatTolerance: 288 # 15°C
     highHeatTolerance: 308 # 35°C
+  # VG: vg13's chemicals (/datum/seed/sugarcane), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Sugar:
         min: 4
-        max: 5
+        max: 24
         potencyDivisor: 5
 
 - type: entity
@@ -691,20 +671,13 @@
   - type: PlantAtmospheric
     lowHeatTolerance: 288 # 15°C
     highHeatTolerance: 308 # 35°C
+  # VG: vg13's chemicals (/datum/seed/tomato), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 7
-        potencyDivisor: 14
-      Vitamin:
-        min: 1
-        max: 3
-        potencyDivisor: 33
-      Water:
-        min: 1
-        max: 4
-        potencyDivisor: 25
+        max: 11
+        potencyDivisor: 10
 
 - type: entity
   parent: BasePlant
@@ -733,20 +706,17 @@
   - type: PlantAtmospheric
     lowHeatTolerance: 288 # 15°C
     highHeatTolerance: 308 # 35°C
+  # VG: vg13's chemicals (/datum/seed/tomato/blue), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 5
+        max: 6
         potencyDivisor: 20
       SpaceLube:
-        min: 5
-        max: 15
-        potencyDivisor: 10
-      Vitamin:
         min: 1
-        max: 4
-        potencyDivisor: 25
+        max: 21
+        potencyDivisor: 5
 
 - type: entity
   parent: BasePlant
@@ -776,16 +746,17 @@
   - type: PlantAtmospheric
     lowHeatTolerance: 288 # 15°C
     highHeatTolerance: 308 # 35°C
+  # VG: vg13's chemicals (/datum/seed/tomato/blood), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
-      Blood:
+      Nutriment:
         min: 1
-        max: 10
+        max: 11
         potencyDivisor: 10
-      Vitamin:
-        min: 1
-        max: 4
-        potencyDivisor: 25
+      Blood:
+        min: 10
+        max: 60
+        potencyDivisor: 2
 
 - type: entity
   parent: BasePlant
@@ -817,16 +788,13 @@
   - type: PlantAtmospheric
     lowHeatTolerance: 288 # 15°C
     highHeatTolerance: 308 # 35°C
+  # VG: vg13's chemicals (/datum/seed/tomato/killer), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
-      Blood:
+      Nutriment:
         min: 1
-        max: 10
+        max: 11
         potencyDivisor: 10
-      JuiceTomato:
-        min: 1
-        max: 4
-        potencyDivisor: 25
 
 - type: entity
   parent: BasePlant
@@ -853,16 +821,13 @@
   - type: PlantAtmospheric
     lowHeatTolerance: 288 # 15°C
     highHeatTolerance: 308 # 35°C
+  # VG: vg13's chemicals (/datum/seed/eggplant), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 10
+        max: 11
         potencyDivisor: 10
-      Vitamin:
-        min: 1
-        max: 4
-        potencyDivisor: 25
 
 - type: entity
   parent: BasePlant
@@ -883,16 +848,13 @@
     yield: 3
     potency: 10
     growthStages: 1
+  # VG: vg13's chemicals (/datum/seed/cabbage), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 10
+        max: 11
         potencyDivisor: 10
-      Vitamin:
-        min: 1
-        max: 4
-        potencyDivisor: 25
 
 - type: entity
   parent: BasePlant
@@ -913,20 +875,21 @@
     yield: 3
     potency: 25
     growthStages: 3
+  # VG: vg13's chemicals (/datum/seed/garlic), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
+      Holywater:
+        min: 1
+        max: 5
+        potencyDivisor: 25
       Nutriment:
         min: 1
-        max: 10
+        max: 11
         potencyDivisor: 10
-      Vitamin:
-        min: 1
-        max: 4
-        potencyDivisor: 25
       Allicin:
-        min: 1
-        max: 8
-        potencyDivisor: 25
+        min: 5
+        max: 15
+        potencyDivisor: 10
 
 - type: entity
   parent: BasePlant
@@ -949,16 +912,13 @@
     potency: 10
   - type: PlantHarvest
     harvestRepeat: Repeat
+  # VG: vg13's chemicals (/datum/seed/apple), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 10
+        max: 11
         potencyDivisor: 10
-      Vitamin:
-        min: 1
-        max: 4
-        potencyDivisor: 25
 
 - type: entity
   parent: BasePlant
@@ -982,20 +942,17 @@
     harvestRepeat: Repeat
   - type: PlantGrowth
     waterConsumption: 0.75
+  # VG: vg13's chemicals (/datum/seed/apple/gold), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 10
+        max: 11
         potencyDivisor: 10
-      Vitamin:
+      Gold:
         min: 1
-        max: 4
-        potencyDivisor: 25
-      DoctorsDelight:
-        min: 3
-        max: 13
-        potencyDivisor: 10
+        max: 21
+        potencyDivisor: 5
 
 - type: entity
   parent: BasePlant
@@ -1021,15 +978,12 @@
   - type: PlantAtmospheric
     lowHeatTolerance: 288 # 15°C
     highHeatTolerance: 308 # 35°C
+  # VG: vg13's chemicals (/datum/seed/corn), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 10
-        potencyDivisor: 20
-      Cornmeal:
-        min: 5
-        max: 15
+        max: 11
         potencyDivisor: 10
 
 - type: entity
@@ -1142,11 +1096,12 @@
   - type: PlantAtmospheric
     lowHeatTolerance: 288 # 15°C
     highHeatTolerance: 308 # 35°C
+  # VG: vg13's chemicals (/datum/seed/mushroom), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 25
+        max: 5
         potencyDivisor: 25
 
 - type: entity
@@ -1321,12 +1276,17 @@
   - type: PlantAtmospheric
     lowHeatTolerance: 288 # 15°C
     highHeatTolerance: 308 # 35°C
+  # VG: vg13's chemicals (/datum/seed/nettle), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
-      Histamine:
+      Nutriment:
         min: 1
-        max: 25
-        potencyDivisor: 4
+        max: 3
+        potencyDivisor: 50
+      formic_acid:
+        min: 0
+        max: 100
+        potencyDivisor: 1
 
 - type: entity
   parent: BasePlant
@@ -1355,16 +1315,17 @@
   - type: PlantAtmospheric
     lowHeatTolerance: 288 # 15°C
     highHeatTolerance: 308 # 35°C
+  # VG: vg13's chemicals (/datum/seed/nettle/death), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
-      SulfuricAcid:
+      Nutriment:
         min: 1
-        max: 15
-        potencyDivisor: 6
-      FluorosulfuricAcid:
-        min: 1
-        max: 15
-        potencyDivisor: 6
+        max: 3
+        potencyDivisor: 50
+      phenol:
+        min: 0
+        max: 100
+        potencyDivisor: 1
 
 - type: entity
   parent: BasePlant
@@ -1390,19 +1351,16 @@
   - type: PlantAtmospheric
     lowHeatTolerance: 288 # 15°C
     highHeatTolerance: 308 # 35°C
+  # VG: vg13's chemicals (/datum/seed/chili), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       CapsaicinOil:
-        min: 1
-        max: 10
-        potencyDivisor: 10
+        min: 3
+        max: 23
+        potencyDivisor: 5
       Nutriment:
         min: 1
-        max: 4
-        potencyDivisor: 25
-      Vitamin:
-        min: 1
-        max: 4
+        max: 5
         potencyDivisor: 25
 
 - type: entity
@@ -1428,20 +1386,17 @@
   - type: PlantAtmospheric
     lowHeatTolerance: 288 # 15°C
     highHeatTolerance: 308 # 35°C
+  # VG: vg13's chemicals (/datum/seed/chili/ice), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       FrostOil:
-        min: 1
-        max: 10
-        potencyDivisor: 10
+        min: 3
+        max: 23
+        potencyDivisor: 5
       Nutriment:
         min: 1
-        max: 4
-        potencyDivisor: 25
-      Vitamin:
-        min: 1
-        max: 4
-        potencyDivisor: 25
+        max: 3
+        potencyDivisor: 50
 
 - type: entity
   parent: BasePlant
@@ -1465,16 +1420,17 @@
     growthStages: 3
   - type: PlantGrowth
     waterConsumption: 0.6
+  # VG: vg13's chemicals (/datum/seed/flower/poppy), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 2
-        potencyDivisor: 50
-      Bicaridine:
+        max: 6
+        potencyDivisor: 20
+      opium:
         min: 1
-        max: 20
-        potencyDivisor: 5
+        max: 11
+        potencyDivisor: 10
 
 - type: entity
   parent: BasePlant
@@ -1658,24 +1614,24 @@
     growthStages: 6
   - type: PlantGrowth
     waterConsumption: 0.6
+  # VG: vg13's chemicals (/datum/seed/ambrosia), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 2
+        max: 1
+      mescaline:
+        min: 1
+        max: 13.5
+        potencyDivisor: 8
+      tannic_acid:
+        min: 1
+        max: 13.5
+        potencyDivisor: 8
+      opium:
+        min: 1
+        max: 11
         potencyDivisor: 10
-      Bicaridine:
-        min: 1
-        max: 5
-        potencyDivisor: 20
-      Kelotane:
-        min: 1
-        max: 5
-        potencyDivisor: 20
-      Vitamin:
-        min: 1
-        max: 2
-        potencyDivisor: 50
 
 - type: entity
   parent: BasePlant
@@ -1698,20 +1654,28 @@
     growthStages: 6
   - type: PlantGrowth
     waterConsumption: 0.6
+  # VG: vg13's chemicals (/datum/seed/ambrosia/deus), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 2
+        max: 1
+      phytocarisol:
+        min: 1
+        max: 13.5
+        potencyDivisor: 8
+      kathalai:
+        min: 1
+        max: 13.5
+        potencyDivisor: 8
+      cocaine:
+        min: 1
+        max: 11
         potencyDivisor: 10
-      ApotheosoticEnzymes:
+      mescaline:
         min: 1
-        max: 3
-        potencyDivisor: 35
-      SpaceDrugs:
-        min: 1
-        max: 5
-        potencyDivisor: 20
+        max: 11
+        potencyDivisor: 10
 
 - type: entity
   parent: BasePlant
@@ -1795,16 +1759,20 @@
   - type: PlantGrowth
     waterConsumption: 0.6
     nutrientConsumption: 0.5
+  # VG: vg13's chemicals (/datum/seed/mushroom/poison), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
-      Amatoxin:
+      Nutriment:
         min: 1
-        max: 10
-        potencyDivisor: 12
-      Nutriment: ## yumby :)
+        max: 1
+      Amatoxin:
+        min: 3
+        max: 36.33
+        potencyDivisor: 3
+      psilocybin:
         min: 1
         max: 5
-        potencyDivisor: 20
+        potencyDivisor: 25
 
 - type: entity
   parent: BasePlant
@@ -1919,16 +1887,13 @@
   - type: PlantGrowth
     waterConsumption: 0.6
     nutrientConsumption: 0.4
+  # VG: vg13's chemicals (/datum/seed/rice), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 20
-        potencyDivisor: 20
-      Rice:
-        min: 5
-        max: 20
-        potencyDivisor: 20
+        max: 5
+        potencyDivisor: 25
 
 - type: entity
   parent: BasePlant
@@ -1952,12 +1917,13 @@
     growthStages: 4
   - type: PlantGrowth
     nutrientConsumption: 0.4
+  # VG: vg13's chemicals (/datum/seed/soybean), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 2
-        potencyDivisor: 50
+        max: 6
+        potencyDivisor: 20
 
 - type: entity
   parent: BasePlant
@@ -2012,16 +1978,17 @@
     growthStages: 4
   - type: PlantGrowth
     nutrientConsumption: 0.4
+  # VG: vg13's chemicals (/datum/seed/koiseed), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 5
-        potencyDivisor: 20
+        max: 11
+        potencyDivisor: 10
       CarpoToxin:
         min: 1
-        max: 4
-        potencyDivisor: 30
+        max: 5
+        potencyDivisor: 25
 
 - type: entity
   parent: BasePlant
@@ -2042,16 +2009,17 @@
     yield: 3
     potency: 10
     growthStages: 2
+  # VG: vg13's chemicals (/datum/seed/grapes), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 5
-        potencyDivisor: 20
-      Vitamin:
+        max: 11
+        potencyDivisor: 10
+      Sugar:
         min: 1
-        max: 4
-        potencyDivisor: 25
+        max: 21
+        potencyDivisor: 5
 
 - type: entity
   parent: BasePlant
@@ -2072,20 +2040,13 @@
     production: 3
     yield: 1
     potency: 1
+  # VG: vg13's chemicals (/datum/seed/watermelon), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 10
-        potencyDivisor: 10
-      Water:
-        min: 1
-        max: 10
-        potencyDivisor: 10
-      Vitamin:
-        min: 1
-        max: 5
-        potencyDivisor: 20
+        max: 17.67
+        potencyDivisor: 6
 
 - type: entity
   parent: BasePlant
@@ -2145,16 +2106,17 @@
   - type: PlantAtmospheric
     lowHeatTolerance: 288 # 15°C
     highHeatTolerance: 308 # 35°C
+  # VG: vg13's chemicals (/datum/seed/cocoa), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
-      Vitamin:
-        min: 1
-        max: 4
-        potencyDivisor: 25
       Nutriment:
         min: 1
-        max: 2
-        potencyDivisor: 50
+        max: 11
+        potencyDivisor: 10
+      CocoaPowder:
+        min: 4
+        max: 24
+        potencyDivisor: 5
 
 - type: entity
   parent: BasePlant
@@ -2177,16 +2139,13 @@
     harvestRepeat: Repeat
   - type: PlantGrowth
     nutrientConsumption: 0.6
+  # VG: vg13's chemicals (/datum/seed/berry), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
-        min: 2
-        max: 5
-        potencyDivisor: 30
-      Vitamin:
         min: 1
-        max: 4
-        potencyDivisor: 40
+        max: 11
+        potencyDivisor: 10
 
 - type: entity
   parent: BasePlant
@@ -2321,16 +2280,13 @@
   - type: PlantAtmospheric
     lowHeatTolerance: 288 # 15°C
     highHeatTolerance: 308 # 35°C
+  # VG: vg13's chemicals (/datum/seed/pumpkin), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
-      PumpkinFlesh:
+      Nutriment:
         min: 1
-        max: 20
-        potencyDivisor: 5
-      Vitamin:
-        min: 1
-        max: 5
-        potencyDivisor: 20
+        max: 17.67
+        potencyDivisor: 6
 
 - type: entity
   parent: BasePlant
@@ -2453,16 +2409,13 @@
     potency: 10
   - type: PlantHarvest
     harvestRepeat: Repeat
+  # VG: vg13's chemicals (/datum/seed/cherries), by Tools/_VG/botany/gen_plant_chemicals.py
   - type: PlantChemicals
     chemicals:
       Nutriment:
         min: 1
-        max: 3
-        potencyDivisor: 30
-      Vitamin:
-        min: 1
-        max: 3
-        potencyDivisor: 40
+        max: 7.67
+        potencyDivisor: 15
 
 - type: entity
   parent: BasePlant
