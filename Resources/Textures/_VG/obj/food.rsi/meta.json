@@ -1,0 +1,2442 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/food.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "4no_raisins"
+    },
+    {
+      "name": "COOKIE!!!"
+    },
+    {
+      "name": "aesirsalad"
+    },
+    {
+      "name": "amanita_pie"
+    },
+    {
+      "name": "amanitajelly",
+      "delays": [
+        [
+          5.0,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          1.0,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "ambrosia_brownie"
+    },
+    {
+      "name": "ambrosia_brownies"
+    },
+    {
+      "name": "angerpuddi",
+      "delays": [
+        [
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025
+        ]
+      ]
+    },
+    {
+      "name": "applecake"
+    },
+    {
+      "name": "applecakeslice"
+    },
+    {
+      "name": "applepie"
+    },
+    {
+      "name": "assburger"
+    },
+    {
+      "name": "assburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "assburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "asspie"
+    },
+    {
+      "name": "avocadoburger"
+    },
+    {
+      "name": "avocadoburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "avocadoburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "avocadomilkshake"
+    },
+    {
+      "name": "avocadosoup"
+    },
+    {
+      "name": "avocadotoast"
+    },
+    {
+      "name": "bacon"
+    },
+    {
+      "name": "badrecipe"
+    },
+    {
+      "name": "bagel"
+    },
+    {
+      "name": "baguette"
+    },
+    {
+      "name": "baguette-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "baguette-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "bakedpears"
+    },
+    {
+      "name": "bananabread"
+    },
+    {
+      "name": "bananabreadslice"
+    },
+    {
+      "name": "beans"
+    },
+    {
+      "name": "bearburger"
+    },
+    {
+      "name": "bearburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "bearburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "bearmeat"
+    },
+    {
+      "name": "beetsoup"
+    },
+    {
+      "name": "benedict"
+    },
+    {
+      "name": "berryclafoutis"
+    },
+    {
+      "name": "berrymuffin"
+    },
+    {
+      "name": "big_eclair"
+    },
+    {
+      "name": "bigbiteburger"
+    },
+    {
+      "name": "bigbiteburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "bigbiteburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "bigroachmeat"
+    },
+    {
+      "name": "birthdaycake"
+    },
+    {
+      "name": "birthdaycakeslice"
+    },
+    {
+      "name": "bleachkipper"
+    },
+    {
+      "name": "blethernoodlesoup_closed"
+    },
+    {
+      "name": "blethernoodlesoup_open"
+    },
+    {
+      "name": "blingpizza",
+      "delays": [
+        [
+          2.0,
+          0.12,
+          0.12,
+          0.12,
+          0.12,
+          0.12,
+          0.12,
+          0.12,
+          0.12,
+          0.12,
+          0.12,
+          0.12,
+          0.12,
+          0.12,
+          0.12
+        ]
+      ]
+    },
+    {
+      "name": "blingpizzaslice",
+      "delays": [
+        [
+          4.0,
+          0.13,
+          0.13,
+          0.13,
+          0.13,
+          0.13,
+          0.13,
+          0.13
+        ]
+      ]
+    },
+    {
+      "name": "blob_core_meat",
+      "delays": [
+        [
+          1.0,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "blob_meat"
+    },
+    {
+      "name": "blobburger"
+    },
+    {
+      "name": "blobburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "blobburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "blobegg"
+    },
+    {
+      "name": "blobkabob"
+    },
+    {
+      "name": "blobpudding"
+    },
+    {
+      "name": "blobsoup"
+    },
+    {
+      "name": "bluespace",
+      "delays": [
+        [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ]
+      ]
+    },
+    {
+      "name": "boiledrice"
+    },
+    {
+      "name": "booberrymuffin"
+    },
+    {
+      "name": "box_tvdinner1"
+    },
+    {
+      "name": "box_tvdinner2"
+    },
+    {
+      "name": "box_tvdinner3"
+    },
+    {
+      "name": "box_tvdinnerclassic"
+    },
+    {
+      "name": "brainburger"
+    },
+    {
+      "name": "brainburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "brainburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "braincake"
+    },
+    {
+      "name": "braincakeslice"
+    },
+    {
+      "name": "bread"
+    },
+    {
+      "name": "breadslice"
+    },
+    {
+      "name": "bruschetta"
+    },
+    {
+      "name": "buche"
+    },
+    {
+      "name": "buche_slice"
+    },
+    {
+      "name": "bugburger",
+      "delays": [
+        [
+          4.0,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "bugburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "bugburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "bugkabob"
+    },
+    {
+      "name": "bulgogi"
+    },
+    {
+      "name": "busta_nut"
+    },
+    {
+      "name": "butter"
+    },
+    {
+      "name": "butter_stick"
+    },
+    {
+      "name": "butteredtoast"
+    },
+    {
+      "name": "butterfingers_l"
+    },
+    {
+      "name": "butterfingers_r"
+    },
+    {
+      "name": "candiedapple"
+    },
+    {
+      "name": "candiedpear"
+    },
+    {
+      "name": "candiedwoodapple"
+    },
+    {
+      "name": "candy"
+    },
+    {
+      "name": "candy_corn"
+    },
+    {
+      "name": "caramelapple"
+    },
+    {
+      "name": "caramelburger"
+    },
+    {
+      "name": "caramelburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "caramelburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "caramelcake"
+    },
+    {
+      "name": "caramelcake_slice"
+    },
+    {
+      "name": "caramelcookie"
+    },
+    {
+      "name": "carrotcake"
+    },
+    {
+      "name": "carrotcake_slice"
+    },
+    {
+      "name": "carrotfries"
+    },
+    {
+      "name": "chawanmushi"
+    },
+    {
+      "name": "cheap_raisins"
+    },
+    {
+      "name": "cheddar_chips"
+    },
+    {
+      "name": "cheesecake"
+    },
+    {
+      "name": "cheesecake_slice"
+    },
+    {
+      "name": "cheesewedge"
+    },
+    {
+      "name": "cheesewheel"
+    },
+    {
+      "name": "cheesie_honkers"
+    },
+    {
+      "name": "cheesybroth"
+    },
+    {
+      "name": "cheesyfries"
+    },
+    {
+      "name": "cheesyfries_punnet"
+    },
+    {
+      "name": "cherrypie"
+    },
+    {
+      "name": "chicken_drumstick"
+    },
+    {
+      "name": "chicken_drumstick-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "chicken_drumstick-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "chickensalad"
+    },
+    {
+      "name": "chilaquiles"
+    },
+    {
+      "name": "chiliconcarne"
+    },
+    {
+      "name": "chinesecoldsalad"
+    },
+    {
+      "name": "chips"
+    },
+    {
+      "name": "chips-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "chips-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "chococherrycake"
+    },
+    {
+      "name": "chococherrycake_slice"
+    },
+    {
+      "name": "chococoin_unwrapped"
+    },
+    {
+      "name": "chococoin_wrapped",
+      "delays": [
+        [
+          1.0,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "chocolatebar"
+    },
+    {
+      "name": "chocolatebarunwrapped"
+    },
+    {
+      "name": "chocolatecake"
+    },
+    {
+      "name": "chocolatecake_slice"
+    },
+    {
+      "name": "chocolateegg"
+    },
+    {
+      "name": "chocostrawberry"
+    },
+    {
+      "name": "cinnamon_pie"
+    },
+    {
+      "name": "cinnamon_roll"
+    },
+    {
+      "name": "cloverconcarne"
+    },
+    {
+      "name": "clovercreampie"
+    },
+    {
+      "name": "clovercreampie-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "clovercreampie-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cloverpie"
+    },
+    {
+      "name": "cloverpieslice"
+    },
+    {
+      "name": "clown_chips"
+    },
+    {
+      "name": "clownburger"
+    },
+    {
+      "name": "clownburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "clownburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "clownleg"
+    },
+    {
+      "name": "clownstears"
+    },
+    {
+      "name": "cockroachsalad",
+      "delays": [
+        [
+          4.0,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "coldchili"
+    },
+    {
+      "name": "coleslaw"
+    },
+    {
+      "name": "commie_chips"
+    },
+    {
+      "name": "confederatespirit"
+    },
+    {
+      "name": "cookiebowl"
+    },
+    {
+      "name": "copypasta",
+      "delays": [
+        [
+          0.5,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "corndog"
+    },
+    {
+      "name": "cornydog"
+    },
+    {
+      "name": "crab_sticks"
+    },
+    {
+      "name": "crabcake"
+    },
+    {
+      "name": "crabspaghetti"
+    },
+    {
+      "name": "cracker"
+    },
+    {
+      "name": "creamcheesebread"
+    },
+    {
+      "name": "creamcheesebreadslice"
+    },
+    {
+      "name": "croissant"
+    },
+    {
+      "name": "cubancarp"
+    },
+    {
+      "name": "curry_balti"
+    },
+    {
+      "name": "curry_crab"
+    },
+    {
+      "name": "curry_lemon"
+    },
+    {
+      "name": "curry_vindaloo"
+    },
+    {
+      "name": "curry_xeno"
+    },
+    {
+      "name": "danbar"
+    },
+    {
+      "name": "danburrito"
+    },
+    {
+      "name": "dangles"
+    },
+    {
+      "name": "danitos"
+    },
+    {
+      "name": "deluxebugburger",
+      "delays": [
+        [
+          4.0,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "deluxebugburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "deluxebugburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "diamondfries"
+    },
+    {
+      "name": "dindumuffins"
+    },
+    {
+      "name": "dinonuggies"
+    },
+    {
+      "name": "diona_meat"
+    },
+    {
+      "name": "dionaroast"
+    },
+    {
+      "name": "discountmint"
+    },
+    {
+      "name": "donitos"
+    },
+    {
+      "name": "donitos_coolranch"
+    },
+    {
+      "name": "donkpocket"
+    },
+    {
+      "name": "donkpocket_wrapped"
+    },
+    {
+      "name": "donut1"
+    },
+    {
+      "name": "donut1-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "donut1-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "donutburger"
+    },
+    {
+      "name": "donutburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "donutburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "eclair"
+    },
+    {
+      "name": "egg"
+    },
+    {
+      "name": "egg-bigroach"
+    },
+    {
+      "name": "egg-blue"
+    },
+    {
+      "name": "egg-blue-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "egg-blue-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "egg-chaos",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "egg-chaos-inhand-left",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "egg-chaos-inhand-right",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "egg-cockatrice"
+    },
+    {
+      "name": "egg-cockatrice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "egg-cockatrice-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "egg-green"
+    },
+    {
+      "name": "egg-green-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "egg-green-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "egg-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "egg-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "egg-mime"
+    },
+    {
+      "name": "egg-mime-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "egg-mime-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "egg-orange"
+    },
+    {
+      "name": "egg-orange-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "egg-orange-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "egg-purple"
+    },
+    {
+      "name": "egg-purple-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "egg-purple-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "egg-rainbow"
+    },
+    {
+      "name": "egg-rainbow-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "egg-rainbow-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "egg-red"
+    },
+    {
+      "name": "egg-red-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "egg-red-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "egg-snail"
+    },
+    {
+      "name": "egg-snail-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "egg-snail-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "egg-vox"
+    },
+    {
+      "name": "egg-yellow"
+    },
+    {
+      "name": "egg-yellow-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "egg-yellow-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "eggplantparm"
+    },
+    {
+      "name": "eggplantsushi"
+    },
+    {
+      "name": "enchiladas"
+    },
+    {
+      "name": "es_cargo_closed"
+    },
+    {
+      "name": "es_cargo_closed-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "es_cargo_closed-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "escargot"
+    },
+    {
+      "name": "escargot-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "escargot-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "eucharist"
+    },
+    {
+      "name": "excitingsuppermatter",
+      "delays": [
+        [
+          0.8,
+          0.4,
+          0.8,
+          0.4
+        ]
+      ]
+    },
+    {
+      "name": "excitingsuppermattershard",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "faggot"
+    },
+    {
+      "name": "faggot-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "faggot-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "fishandchips"
+    },
+    {
+      "name": "fishburger"
+    },
+    {
+      "name": "fishburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "fishburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "fishfillet"
+    },
+    {
+      "name": "fishfingers"
+    },
+    {
+      "name": "fishtacosupreme"
+    },
+    {
+      "name": "flammkuchen"
+    },
+    {
+      "name": "flan"
+    },
+    {
+      "name": "fortune_cookie"
+    },
+    {
+      "name": "friedegg"
+    },
+    {
+      "name": "fries"
+    },
+    {
+      "name": "fries_cone"
+    },
+    {
+      "name": "fries_cone-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "fries_cone-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "frog_leg"
+    },
+    {
+      "name": "fruitsalad"
+    },
+    {
+      "name": "gappletart"
+    },
+    {
+      "name": "garlicbread"
+    },
+    {
+      "name": "gazpacho"
+    },
+    {
+      "name": "gelatin"
+    },
+    {
+      "name": "ghostburger"
+    },
+    {
+      "name": "ghostburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "ghostburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "ghostjam",
+      "delays": [
+        [
+          3.0,
+          0.1,
+          0.2,
+          0.3,
+          0.2,
+          0.1,
+          0.5,
+          0.2,
+          0.3,
+          0.2,
+          0.3,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "gigapuddi",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "glassburger"
+    },
+    {
+      "name": "glassburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "glassburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "goburger"
+    },
+    {
+      "name": "goburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "goburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "grapesalad"
+    },
+    {
+      "name": "greygreens"
+    },
+    {
+      "name": "greymeat"
+    },
+    {
+      "name": "gunkbread"
+    },
+    {
+      "name": "gunkbreadslice"
+    },
+    {
+      "name": "gunkcake"
+    },
+    {
+      "name": "gunkcakeslice"
+    },
+    {
+      "name": "gunkpie"
+    },
+    {
+      "name": "gunkslider",
+      "delays": [
+        [
+          4.0,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "gunksoup",
+      "delays": [
+        [
+          2.4,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "gunksoup_embassy_2",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.2,
+          0.1,
+          0.2,
+          0.1,
+          0.2,
+          0.2,
+          0.1,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "halfeaten_wedge"
+    },
+    {
+      "name": "happypuddi",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "hburger"
+    },
+    {
+      "name": "hburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "hburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "herbsalad"
+    },
+    {
+      "name": "higashikata"
+    },
+    {
+      "name": "hivemeat"
+    },
+    {
+      "name": "hoboburger"
+    },
+    {
+      "name": "homemademint"
+    },
+    {
+      "name": "honeycitruschicken"
+    },
+    {
+      "name": "honeycomb"
+    },
+    {
+      "name": "honeyflan"
+    },
+    {
+      "name": "hoppers"
+    },
+    {
+      "name": "hot_chips"
+    },
+    {
+      "name": "hotchili"
+    },
+    {
+      "name": "hotdog"
+    },
+    {
+      "name": "hugemushroomslice"
+    },
+    {
+      "name": "icecreamsandwich"
+    },
+    {
+      "name": "ijzerkoekje"
+    },
+    {
+      "name": "insectoidmeat"
+    },
+    {
+      "name": "irondonut"
+    },
+    {
+      "name": "jdonut1"
+    },
+    {
+      "name": "jectie_red"
+    },
+    {
+      "name": "jellyburger"
+    },
+    {
+      "name": "jellyburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "jellyburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "jellysandwich"
+    },
+    {
+      "name": "jellytoast"
+    },
+    {
+      "name": "kabob"
+    },
+    {
+      "name": "kfc_nuggets"
+    },
+    {
+      "name": "lasagna"
+    },
+    {
+      "name": "lemoncake"
+    },
+    {
+      "name": "lemoncake_slice"
+    },
+    {
+      "name": "limecake"
+    },
+    {
+      "name": "limecake_slice"
+    },
+    {
+      "name": "loadedbakedpotato"
+    },
+    {
+      "name": "lobster_dumplings"
+    },
+    {
+      "name": "lobster_roll"
+    },
+    {
+      "name": "lobster_steamed_deluxe"
+    },
+    {
+      "name": "lobster_steamed_simple"
+    },
+    {
+      "name": "lobster_sushi"
+    },
+    {
+      "name": "lobster_tail_baked"
+    },
+    {
+      "name": "magbites"
+    },
+    {
+      "name": "mapleleaf"
+    },
+    {
+      "name": "mc_chicken"
+    },
+    {
+      "name": "mc_chicken-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "mc_chicken-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "meat"
+    },
+    {
+      "name": "meat_scraps"
+    },
+    {
+      "name": "meat_vox"
+    },
+    {
+      "name": "meatballsoup"
+    },
+    {
+      "name": "meatballspaghetti"
+    },
+    {
+      "name": "meatblob"
+    },
+    {
+      "name": "meatbread"
+    },
+    {
+      "name": "meatbreadslice"
+    },
+    {
+      "name": "meatbun"
+    },
+    {
+      "name": "meatpie"
+    },
+    {
+      "name": "meatpie-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "meatpie-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "meatpizza"
+    },
+    {
+      "name": "meatpizza-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "meatpizza-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "meatpizzaslice"
+    },
+    {
+      "name": "meatpizzaslice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "meatpizzaslice-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "meatsteak"
+    },
+    {
+      "name": "mexicansalad"
+    },
+    {
+      "name": "midnightsnack"
+    },
+    {
+      "name": "milosoup"
+    },
+    {
+      "name": "mimeburger"
+    },
+    {
+      "name": "mimeburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "mimeburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "minestrone"
+    },
+    {
+      "name": "mint"
+    },
+    {
+      "name": "mommispaghetti",
+      "delays": [
+        [
+          4.0,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "monkeycube"
+    },
+    {
+      "name": "monkeycubewrap"
+    },
+    {
+      "name": "monkeysdelight"
+    },
+    {
+      "name": "monkeysoup"
+    },
+    {
+      "name": "mothershipbroth"
+    },
+    {
+      "name": "mothershipbroth_spicy"
+    },
+    {
+      "name": "mud_pie"
+    },
+    {
+      "name": "muffin"
+    },
+    {
+      "name": "mushroompizza"
+    },
+    {
+      "name": "mushroompizza-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "mushroompizza-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "mushroompizzaslice"
+    },
+    {
+      "name": "mushroompizzaslice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "mushroompizzaslice-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "mushroomsoup"
+    },
+    {
+      "name": "mysterysoup"
+    },
+    {
+      "name": "nanomint"
+    },
+    {
+      "name": "nettlesoup"
+    },
+    {
+      "name": "nofruitpie"
+    },
+    {
+      "name": "nofruitsalad"
+    },
+    {
+      "name": "notasandwich"
+    },
+    {
+      "name": "nothingburger",
+      "delays": [
+        [
+          0.7,
+          0.7,
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "name": "nova_chips"
+    },
+    {
+      "name": "novabread"
+    },
+    {
+      "name": "novabreadslice"
+    },
+    {
+      "name": "novaburger"
+    },
+    {
+      "name": "nuclear_chips",
+      "delays": [
+        [
+          0.2,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "nutsnbugs"
+    },
+    {
+      "name": "nymphmeat"
+    },
+    {
+      "name": "old_empire_bar"
+    },
+    {
+      "name": "omelette"
+    },
+    {
+      "name": "omurice"
+    },
+    {
+      "name": "omuriceface"
+    },
+    {
+      "name": "omuriceheart"
+    },
+    {
+      "name": "orangecake"
+    },
+    {
+      "name": "orangecake_slice"
+    },
+    {
+      "name": "orzosalad"
+    },
+    {
+      "name": "paincake"
+    },
+    {
+      "name": "pancake"
+    },
+    {
+      "name": "pannacotta"
+    },
+    {
+      "name": "pastatomato"
+    },
+    {
+      "name": "phelmbiscuit"
+    },
+    {
+      "name": "pickledbeets"
+    },
+    {
+      "name": "pickledpears"
+    },
+    {
+      "name": "pie"
+    },
+    {
+      "name": "pie-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "pie-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "pierogi"
+    },
+    {
+      "name": "pimiento"
+    },
+    {
+      "name": "pizzamargherita"
+    },
+    {
+      "name": "pizzamargherita-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "pizzamargherita-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "pizzamargheritaslice"
+    },
+    {
+      "name": "pizzamargheritaslice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "pizzamargheritaslice-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "plain_chips"
+    },
+    {
+      "name": "plaincake"
+    },
+    {
+      "name": "plaincake_slice"
+    },
+    {
+      "name": "plasmaman_meat"
+    },
+    {
+      "name": "plasmastew"
+    },
+    {
+      "name": "plump_pie"
+    },
+    {
+      "name": "poachedaloe"
+    },
+    {
+      "name": "poissoncru"
+    },
+    {
+      "name": "polypburger"
+    },
+    {
+      "name": "polyppudding"
+    },
+    {
+      "name": "polypwich"
+    },
+    {
+      "name": "popcorn"
+    },
+    {
+      "name": "poppypretzel"
+    },
+    {
+      "name": "poppypretzel_2"
+    },
+    {
+      "name": "porktenderloin"
+    },
+    {
+      "name": "potato_salad"
+    },
+    {
+      "name": "potentham"
+    },
+    {
+      "name": "poutine"
+    },
+    {
+      "name": "poutinebarrel"
+    },
+    {
+      "name": "poutinedangerous"
+    },
+    {
+      "name": "poutinesyrup"
+    },
+    {
+      "name": "primordialsoup"
+    },
+    {
+      "name": "pumpkinbread"
+    },
+    {
+      "name": "pumpkinbreadslice"
+    },
+    {
+      "name": "pumpkinpie"
+    },
+    {
+      "name": "pumpkinpieslice"
+    },
+    {
+      "name": "quiche"
+    },
+    {
+      "name": "raw_chicken"
+    },
+    {
+      "name": "raw_crab"
+    },
+    {
+      "name": "raw_jellyfish"
+    },
+    {
+      "name": "raw_lobster_meat"
+    },
+    {
+      "name": "raw_lobster_tail"
+    },
+    {
+      "name": "raw_vox_chicken"
+    },
+    {
+      "name": "riceball"
+    },
+    {
+      "name": "risotto"
+    },
+    {
+      "name": "roach_eggs1"
+    },
+    {
+      "name": "roachesonastick"
+    },
+    {
+      "name": "roachmeat"
+    },
+    {
+      "name": "roboticiststears",
+      "delays": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "roburger"
+    },
+    {
+      "name": "roburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "roburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "rofflewaffles"
+    },
+    {
+      "name": "rosolli"
+    },
+    {
+      "name": "rottenmeat"
+    },
+    {
+      "name": "royal_gingjelly"
+    },
+    {
+      "name": "rpudding"
+    },
+    {
+      "name": "salt_vinegar_chips"
+    },
+    {
+      "name": "sandwich"
+    },
+    {
+      "name": "sashimi"
+    },
+    {
+      "name": "sauerkraut"
+    },
+    {
+      "name": "sausage"
+    },
+    {
+      "name": "silicatesoup"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "slider_carp"
+    },
+    {
+      "name": "slider_chicken"
+    },
+    {
+      "name": "slider_clown"
+    },
+    {
+      "name": "slider_mime"
+    },
+    {
+      "name": "slider_nothing",
+      "delays": [
+        [
+          0.7,
+          0.7,
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "name": "slider_slippery"
+    },
+    {
+      "name": "slider_spider"
+    },
+    {
+      "name": "slider_xeno"
+    },
+    {
+      "name": "slime_meat"
+    },
+    {
+      "name": "slimesoup"
+    },
+    {
+      "name": "slug0",
+      "delays": [
+        [
+          5.0,
+          0.1,
+          6.0,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "snackbar"
+    },
+    {
+      "name": "snail_meat"
+    },
+    {
+      "name": "snail_meat-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "snail_meat-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "sosigroll"
+    },
+    {
+      "name": "sosjerky"
+    },
+    {
+      "name": "soydope"
+    },
+    {
+      "name": "soylent_green"
+    },
+    {
+      "name": "soylent_yellow"
+    },
+    {
+      "name": "space_twinkie"
+    },
+    {
+      "name": "spacylibertyduff",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "spaghetti"
+    },
+    {
+      "name": "spaghettiboiled"
+    },
+    {
+      "name": "spellburger"
+    },
+    {
+      "name": "spellburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "spellburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "spesslaw"
+    },
+    {
+      "name": "spicycoldnoodles"
+    },
+    {
+      "name": "spidereggs"
+    },
+    {
+      "name": "spidereggsham"
+    },
+    {
+      "name": "spiderleg"
+    },
+    {
+      "name": "spiderlegcooked"
+    },
+    {
+      "name": "spidermeat"
+    },
+    {
+      "name": "spidermeatbread"
+    },
+    {
+      "name": "starrynight"
+    },
+    {
+      "name": "stew"
+    },
+    {
+      "name": "stewedsoymeat"
+    },
+    {
+      "name": "stuffedpitcher"
+    },
+    {
+      "name": "stuffing"
+    },
+    {
+      "name": "sugarcookie"
+    },
+    {
+      "name": "sugarsaltcube"
+    },
+    {
+      "name": "sundae"
+    },
+    {
+      "name": "sundaeramen"
+    },
+    {
+      "name": "superbiteburger"
+    },
+    {
+      "name": "superbiteburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "superbiteburger-inhand-right",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "supergunkburger",
+      "delays": [
+        [
+          4.0,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "supergunkburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "supergunkburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "suppermatter",
+      "delays": [
+        [
+          0.4,
+          0.4,
+          0.4,
+          0.2,
+          0.2,
+          0.2,
+          0.4,
+          0.4
+        ]
+      ]
+    },
+    {
+      "name": "suppermattershard"
+    },
+    {
+      "name": "sweetroll"
+    },
+    {
+      "name": "sweetsourpork"
+    },
+    {
+      "name": "sweetsundaeramen"
+    },
+    {
+      "name": "swimmingcarp"
+    },
+    {
+      "name": "swimmingcarp_spicy"
+    },
+    {
+      "name": "syndi_cakes"
+    },
+    {
+      "name": "syndiemint"
+    },
+    {
+      "name": "telebacon",
+      "delays": [
+        [
+          1.8,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "tendies"
+    },
+    {
+      "name": "toastedsandwich"
+    },
+    {
+      "name": "tofu"
+    },
+    {
+      "name": "tofubread"
+    },
+    {
+      "name": "tofubreadslice"
+    },
+    {
+      "name": "tofuburger"
+    },
+    {
+      "name": "tofuburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "tofuburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "tofurkey"
+    },
+    {
+      "name": "tomatomeat"
+    },
+    {
+      "name": "tomatosoup"
+    },
+    {
+      "name": "tontesdepelouse"
+    },
+    {
+      "name": "tortillachip"
+    },
+    {
+      "name": "toxicsac"
+    },
+    {
+      "name": "toxicspine"
+    },
+    {
+      "name": "tray"
+    },
+    {
+      "name": "turkey"
+    },
+    {
+      "name": "turkey_drumstick"
+    },
+    {
+      "name": "turkish_eggs1"
+    },
+    {
+      "name": "tvdinner_1"
+    },
+    {
+      "name": "tvdinner_2"
+    },
+    {
+      "name": "tvdinner_3"
+    },
+    {
+      "name": "twobread"
+    },
+    {
+      "name": "valentinebar"
+    },
+    {
+      "name": "validsalad"
+    },
+    {
+      "name": "vanishingstew",
+      "delays": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "vegetablepizza"
+    },
+    {
+      "name": "vegetablepizza-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "vegetablepizza-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "vegetablepizzaslice"
+    },
+    {
+      "name": "vegetablepizzaslice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "vegetablepizzaslice-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "vegetablesoup"
+    },
+    {
+      "name": "veggieburger"
+    },
+    {
+      "name": "veggieburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "veggieburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "vox_drumstick"
+    },
+    {
+      "name": "vox_nuggets"
+    },
+    {
+      "name": "vox_tendies"
+    },
+    {
+      "name": "voxbiscuit"
+    },
+    {
+      "name": "voxjam"
+    },
+    {
+      "name": "voxmush"
+    },
+    {
+      "name": "voxpie"
+    },
+    {
+      "name": "voxroast"
+    },
+    {
+      "name": "voxstew"
+    },
+    {
+      "name": "vreemdkoekje"
+    },
+    {
+      "name": "waffles"
+    },
+    {
+      "name": "watermelonslice"
+    },
+    {
+      "name": "welcomepie"
+    },
+    {
+      "name": "wendigo_meat"
+    },
+    {
+      "name": "winepear"
+    },
+    {
+      "name": "wingfangchu"
+    },
+    {
+      "name": "wishsoup"
+    },
+    {
+      "name": "wrap"
+    },
+    {
+      "name": "xburger"
+    },
+    {
+      "name": "xburger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "xburger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "xeno_chips"
+    },
+    {
+      "name": "xenobreadslice"
+    },
+    {
+      "name": "xenomeat"
+    },
+    {
+      "name": "xenomeatbread"
+    },
+    {
+      "name": "xenomeatpie"
+    },
+    {
+      "name": "yahireatsbugs"
+    },
+    {
+      "name": "yellowcake",
+      "delays": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "yellowcupcake",
+      "delays": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "yoghurt"
+    },
+    {
+      "name": "zam_mooncheese"
+    },
+    {
+      "name": "zam_mooncheese_wrapped"
+    },
+    {
+      "name": "zam_notraisins"
+    },
+    {
+      "name": "zam_spiderslider"
+    },
+    {
+      "name": "zam_spiderslider_wrapped"
+    },
+    {
+      "name": "zambiscuit"
+    },
+    {
+      "name": "zambiscuit_buttery"
+    },
+    {
+      "name": "zambiscuit_radical",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "zamitos_original"
+    },
+    {
+      "name": "zamitos_stokjerky"
+    },
+    {
+      "name": "zhulongcaofan"
+    }
+  ]
+}

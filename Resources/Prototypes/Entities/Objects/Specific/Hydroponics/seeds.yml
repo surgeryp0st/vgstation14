@@ -25,14 +25,9 @@
     - type: PhysicalComposition
 
 - type: entity
-  parent: SeedBase
-  name: packet of wheat seeds
   id: WheatSeeds
-  components:
-    - type: Seed
-      plantId: WheatPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/wheat.rsi
+  parent: VgSeedsWheatseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: SeedBase
@@ -56,14 +51,9 @@
       sprite: Objects/Specific/Hydroponics/oat.rsi
 
 - type: entity
-  parent: SeedBase
-  name: packet of banana seeds
   id: BananaSeeds
-  components:
-    - type: Seed
-      plantId: BananaPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/banana.rsi
+  parent: VgSeedsBananaseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: SeedBase
@@ -76,34 +66,19 @@
       sprite: Objects/Specific/Hydroponics/mimana.rsi
 
 - type: entity
-  parent: SeedBase
-  name: packet of carrot seeds
   id: CarrotSeeds
-  components:
-    - type: Seed
-      plantId: CarrotPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/carrot.rsi
+  parent: VgSeedsCarrotseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of cabbage seeds
   id: CabbageSeeds
-  components:
-    - type: Seed
-      plantId: CabbagePlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/cabbage.rsi
+  parent: VgSeedsCabbageseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of garlic seeds
   id: GarlicSeeds
-  components:
-    - type: Seed
-      plantId: GarlicPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/garlic.rsi
+  parent: VgSeedsGarlic # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: SeedBase
@@ -117,14 +92,9 @@
       sprite: Objects/Specific/Hydroponics/laughin_pea.rsi
 
 - type: entity
-  parent: SeedBase
-  name: packet of lemon seeds
   id: LemonSeeds
-  components:
-    - type: Seed
-      plantId: LemonPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/lemon.rsi
+  parent: VgSeedsLemonseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: SeedBase
@@ -137,24 +107,14 @@
       sprite: Objects/Specific/Hydroponics/lemoon.rsi
 
 - type: entity
-  parent: SeedBase
-  name: packet of lime seeds
   id: LimeSeeds
-  components:
-    - type: Seed
-      plantId: LimePlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/lime.rsi
+  parent: VgSeedsLimeseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of orange seeds
   id: OrangeSeeds
-  components:
-    - type: Seed
-      plantId: OrangePlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/orange.rsi
+  parent: VgSeedsOrangeseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: SeedBase
@@ -178,24 +138,14 @@
       sprite: Objects/Specific/Hydroponics/pineapple.rsi
 
 - type: entity
-  parent: SeedBase
-  name: packet of potato seeds
   id: PotatoSeeds
-  components:
-    - type: Seed
-      plantId: PotatoPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/potato.rsi
+  parent: VgSeedsPotatoseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of sugarcane seeds
   id: SugarcaneSeeds
-  components:
-    - type: Seed
-      plantId: SugarcanePlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/sugarcane.rsi
+  parent: VgSeedsSugarcaneseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: SeedBase
@@ -218,14 +168,9 @@
       sprite: Objects/Specific/Hydroponics/papercane.rsi
 
 - type: entity
-  parent: SeedBase
-  name: packet of tower cap spores
   id: TowercapSeeds
-  components:
-    - type: Seed
-      plantId: TowercapPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/towercap.rsi
+  parent: VgSeedsTowermycelium # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: SeedBase
@@ -238,104 +183,54 @@
       sprite: Objects/Specific/Hydroponics/steelcap.rsi
 
 - type: entity
-  parent: SeedBase
-  name: packet of tomato seeds
   id: TomatoSeeds
-  components:
-    - type: Seed
-      plantId: TomatoPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/tomato.rsi
+  parent: VgSeedsTomatoseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of blue tomato seeds
   id: BlueTomatoSeeds
-  components:
-    - type: Seed
-      plantId: BlueTomatoPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/blue_tomato.rsi
+  parent: VgSeedsBluetomatoseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of blood tomato seeds
   id: BloodTomatoSeeds
-  components:
-    - type: Seed
-      plantId: BloodTomatoPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/blood_tomato.rsi
+  parent: VgSeedsBloodtomatoseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of killer tomato seeds
   id: KillerTomatoSeeds
-  components:
-    - type: Seed
-      plantId: KillerTomatoPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/tomatokiller.rsi
+  parent: VgSeedsKillertomatoseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of eggplant seeds
   id: EggplantSeeds
-  components:
-    - type: Seed
-      plantId: EggplantPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/eggplant.rsi
+  parent: VgSeedsEggplantseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of apple seeds
   id: AppleSeeds
-  components:
-    - type: Seed
-      plantId: ApplePlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/apple.rsi
+  parent: VgSeedsAppleseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of golden apple seeds
   id: GoldenAppleSeeds
-  components:
-    - type: Seed
-      plantId: GoldenApplePlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/golden_apple.rsi
+  parent: VgSeedsGoldappleseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of corn seeds
   id: CornSeeds
-  components:
-    - type: Seed
-      plantId: CornPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/corn.rsi
+  parent: VgSeedsCornseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of chanterelle spores
   id: ChanterelleSeeds
-  components:
-    - type: Seed
-      plantId: ChanterellePlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/chanterelle.rsi
+  parent: VgSeedsChantermycelium # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of egg-plant seeds
   id: EggySeeds
-  components:
-    - type: Seed
-      plantId: EggyPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/eggy.rsi
+  parent: VgSeedsEggyseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: SeedBase
@@ -371,70 +266,34 @@
       sprite: Objects/Specific/Hydroponics/rainbow_cannabis.rsi
 
 - type: entity
-  parent: SeedBase
-  name: packet of nettle seeds
-  description: "Handle with gloves."
   id: NettleSeeds
-  components:
-    - type: Seed
-      plantId: NettlePlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/nettle.rsi
+  parent: VgSeedsNettleseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of death nettle seeds
-  description: "Handle with very thick gloves."
   id: DeathNettleSeeds
-  components:
-    - type: Seed
-      plantId: DeathNettlePlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/death_nettle.rsi
+  parent: VgSeedsDeathnettleseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of chili seeds
-  description: "Spicy."
   id: ChiliSeeds
-  components:
-    - type: Seed
-      plantId: ChiliPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/chili.rsi
+  parent: VgSeedsChiliseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of chilly seeds
-  description: "Frostburn."
   id: ChillySeeds
-  components:
-    - type: Seed
-      plantId: ChillyPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/chilly.rsi
+  parent: VgSeedsIcepepperseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of aloe seeds
-  description: "Soothing."
   id: AloeSeeds
-  components:
-    - type: Seed
-      plantId: AloePlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/aloe.rsi
+  parent: VgSeedsAloe # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of poppy seeds
-  description: "Do not eat within 72 hours of a drug test."
   id: PoppySeeds
-  components:
-    - type: Seed
-      plantId: PoppyPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/poppy.rsi
+  parent: VgSeedsPoppyseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: SeedBase
@@ -479,26 +338,14 @@
       sprite: Objects/Specific/Hydroponics/lingzhi.rsi
 
 - type: entity
-  parent: SeedBase
-  name: packet of ambrosia vulgaris seeds
-  description: "A medicinal plant for the common folk."
   id: AmbrosiaVulgarisSeeds
-  components:
-    - type: Seed
-      plantId: AmbrosiaVulgarisPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/ambrosia_vulgaris.rsi
+  parent: VgSeedsAmbrosiavulgarisseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of ambrosia deus seeds
-  description: "A medicinal plant for the gods themselves."
   id: AmbrosiaDeusSeeds
-  components:
-    - type: Seed
-      plantId: AmbrosiaDeusPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/ambrosia_deus.rsi
+  parent: VgSeedsAmbrosiadeusseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: SeedBase
@@ -523,15 +370,9 @@
       sprite: Objects/Specific/Hydroponics/glasstle.rsi
 
 - type: entity
-  parent: SeedBase
-  name: packet of fly amanita spores
-  description: "The iconic, extremely deadly mushroom to be used for purely ornamental purposes."
   id: FlyAmanitaSeeds
-  components:
-    - type: Seed
-      plantId: FlyAmanitaPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/fly_amanita.rsi
+  parent: VgSeedsAmanitamycelium # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: [SeedBase, BaseSyndicateContraband]
@@ -556,24 +397,14 @@
       sprite: Objects/Specific/Hydroponics/onion.rsi
 
 - type: entity
-  parent: SeedBase
-  name: packet of rice seeds
   id: RiceSeeds
-  components:
-    - type: Seed
-      plantId: RicePlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/rice.rsi
+  parent: VgSeedsRiceseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of soybean seeds
   id: SoybeanSeeds
-  components:
-    - type: Seed
-      plantId: SoybeanPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/soybeans.rsi
+  parent: VgSeedsSoyaseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: SeedBase
@@ -586,14 +417,9 @@
       sprite: Objects/Specific/Hydroponics/spacemans_trumpet.rsi
 
 - type: entity
-  parent: SeedBase
-  name: packet of koibean seeds
   id: KoibeanSeeds
-  components:
-    - type: Seed
-      plantId: KoibeanPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/koibean.rsi
+  parent: VgSeedsKoiseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: SeedBase
@@ -607,14 +433,9 @@
       sprite: Objects/Specific/Hydroponics/onion_red.rsi
 
 - type: entity
-  parent: SeedBase
-  name: packet of watermelon seeds
   id: WatermelonSeeds
-  components:
-    - type: Seed
-      plantId: WatermelonPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/watermelon.rsi
+  parent: VgSeedsWatermelonseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: SeedBase
@@ -627,34 +448,19 @@
       sprite: Objects/Specific/Hydroponics/holymelon.rsi
 
 - type: entity
-  parent: SeedBase
-  name: packet of grape seeds
   id: GrapeSeeds
-  components:
-    - type: Seed
-      plantId: GrapePlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/grape.rsi
+  parent: VgSeedsGrapeseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of cocoa seeds
   id: CocoaSeeds
-  components:
-    - type: Seed
-      plantId: CocoaPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/cocoa.rsi
+  parent: VgSeedsCocoapodseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: SeedBase
-  name: packet of berry seeds
   id: BerrySeeds
-  components:
-    - type: Seed
-      plantId: BerryPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/berries.rsi
+  parent: VgSeedsBerryseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: SeedBase
@@ -690,14 +496,9 @@
       sprite: Objects/Specific/Hydroponics/world_pea.rsi
 
 - type: entity
-  parent: SeedBase
-  name: packet of pumpkin seeds
   id: PumpkinSeeds
-  components:
-    - type: Seed
-      plantId: PumpkinPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/pumpkin.rsi
+  parent: VgSeedsPumpkinseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: SeedBase
@@ -749,14 +550,9 @@
       plantId: FakeCapfruitPlants
 
 - type: entity
-  parent: SeedBase
-  name: packet of cherry seeds
   id: CherrySeeds
-  components:
-    - type: Seed
-      plantId: CherryPlants
-    - type: Sprite
-      sprite: Objects/Specific/Hydroponics/cherry.rsi
+  parent: VgSeedsCherryseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: SeedBase
@@ -779,14 +575,9 @@
       sprite: Objects/Specific/Hydroponics/bloonion.rsi
 
 - type: entity
-  parent: SeedBase
   id: SunflowerSeeds
-  name: packet of sunflower seeds
-  components:
-  - type: Seed
-    plantId: SunflowerPlants
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/sunflower.rsi
+  parent: VgSeedsSunflowerseed # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: SeedBase

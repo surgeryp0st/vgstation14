@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/seafood.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "feederfish"
+    },
+    {
+      "name": "fishfillet"
+    },
+    {
+      "name": "salmonsteak"
+    },
+    {
+      "name": "shrimp_cooked"
+    },
+    {
+      "name": "shrimp_raw"
+    },
+    {
+      "name": "sushi_avocado"
+    },
+    {
+      "name": "sushi_Ebi"
+    },
+    {
+      "name": "sushi_Hokki"
+    },
+    {
+      "name": "sushi_Ikura"
+    },
+    {
+      "name": "sushi_Inari"
+    },
+    {
+      "name": "sushi_Masago"
+    },
+    {
+      "name": "sushi_Sake"
+    },
+    {
+      "name": "sushi_SmokedSalmon"
+    },
+    {
+      "name": "sushi_Tai"
+    },
+    {
+      "name": "sushi_Tamago"
+    },
+    {
+      "name": "sushi_TobikoEgg"
+    },
+    {
+      "name": "planksalmon"
+    },
+    {
+      "name": "soyscampi"
+    },
+    {
+      "name": "akutaq"
+    },
+    {
+      "name": "shrimpcocktail"
+    },
+    {
+      "name": "friedcatfish"
+    },
+    {
+      "name": "catfishgumbo"
+    },
+    {
+      "name": "catfishcourtbouillon"
+    },
+    {
+      "name": "shrimp_fried"
+    },
+    {
+      "name": "carpconsomme"
+    },
+    {
+      "name": "citrussalmon"
+    },
+    {
+      "name": "carpcurry"
+    },
+    {
+      "name": "rumshark"
+    },
+    {
+      "name": "salmonavocado"
+    },
+    {
+      "name": "smokedsalmon"
+    }
+  ]
+}

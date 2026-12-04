@@ -34,7 +34,7 @@ public sealed class DefibrillatorTest : InteractionTest
     protected override string PlayerPrototype => "MobHuman";
 
     // VG: "Defibrillator" is vg13's now (VgDefibrillator), so this is SS14's original two-handed one.
-    private static readonly EntProtoId DefibrillatorProtoId = "TestSS14Defibrillator";
+    private const string DefibrillatorProtoId = "TestSS14Defibrillator";
 
     [TestPrototypes]
     private const string Prototypes = @"

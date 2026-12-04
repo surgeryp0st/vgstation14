@@ -17,7 +17,7 @@ public sealed class VgSeedStorageBoundUserInterface : BoundUserInterface
 
         _window = this.CreateWindow<VgSeedStorageWindow>();
         _window.Title = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
-        _window.OnDispense += (key, amount) => SendPredictedMessage(new VgSeedStorageDispenseMessage(key, amount));
+        _window.OnDispense += (key, amount) => SendMessage(new VgSeedStorageDispenseMessage(key, amount));
         Refresh();
     }
 

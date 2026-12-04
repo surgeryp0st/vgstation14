@@ -1,0 +1,43 @@
+# vg13 /obj/item/weapon/reagent_containers/food/snacks: the base of every generated vg13 food (food.yml, made by
+# Tools/_VG/kitchen/gen_food.py). Eaten a bite (bitesize units) at a time through SS14's Edible, which vg13
+# ingestion routes into the bloodstream; 100 units, like vg13 snacks.
+- type: entity
+  abstract: true
+  parent: FoodInjectableBase
+  id: VgFoodBase
+  name: snack
+  description: Yummy.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+  - type: Item
+    sprite: _VG/obj/food.rsi
+    size: Small
+  - type: Solution
+    solution:
+      maxVol: 100
+  - type: Edible
+    transferAmount: 1
+  - type: VgFood
+  - type: FlavorProfile
+    flavors:
+    - food
+
+# vg13 /obj/item/trash: what eaten food leaves behind.
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: VgTrashBase
+  name: trash
+  description: This is rubbish.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/trash.rsi
+  - type: Item
+    size: Tiny
+  - type: Tag
+    tags:
+    - Trash
+  - type: SpaceGarbage
+  - type: StaticPrice
+    price: 0

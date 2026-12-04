@@ -23,7 +23,7 @@
   copyright: "Taken from vgstation13"
   source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/machines"
 
-- files: ["deep_fryer.ogg", "ding.ogg"]
+- files: ["deep_fryer.ogg", "ding.ogg", "ya_dun_clucked.ogg"]
   license: "CC-BY-SA-3.0"
   copyright: "Taken from vgstation13"
   source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/machines"

@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/food_custom.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "barcustom"
+    },
+    {
+      "name": "breadcustom"
+    },
+    {
+      "name": "breadslicecustom"
+    },
+    {
+      "name": "c_burger"
+    },
+    {
+      "name": "c_burger_ass"
+    },
+    {
+      "name": "c_burger_clown"
+    },
+    {
+      "name": "c_burger_donut"
+    },
+    {
+      "name": "c_burger_ghost"
+    },
+    {
+      "name": "c_burger_mime"
+    },
+    {
+      "name": "c_burger_nova"
+    },
+    {
+      "name": "c_burger_robo"
+    },
+    {
+      "name": "c_burger_spell"
+    },
+    {
+      "name": "c_sandwich"
+    },
+    {
+      "name": "c_sandwich_nova"
+    },
+    {
+      "name": "cakecustom"
+    },
+    {
+      "name": "cakeslicecustom"
+    },
+    {
+      "name": "candycanecustom"
+    },
+    {
+      "name": "cashcustom"
+    },
+    {
+      "name": "cereal_box"
+    },
+    {
+      "name": "coincustom"
+    },
+    {
+      "name": "cookiecustom"
+    },
+    {
+      "name": "cottoncandycustom"
+    },
+    {
+      "name": "deepfried_holder_icon"
+    },
+    {
+      "name": "donkcustom"
+    },
+    {
+      "name": "donutcustom"
+    },
+    {
+      "name": "fullycustom"
+    },
+    {
+      "name": "gumcustom"
+    },
+    {
+      "name": "gummybearcustom"
+    },
+    {
+      "name": "gummywormcustom"
+    },
+    {
+      "name": "jawbreakercustom"
+    },
+    {
+      "name": "jellybeancustom"
+    },
+    {
+      "name": "jellycustom"
+    },
+    {
+      "name": "kababcustom"
+    },
+    {
+      "name": "pasta_bot"
+    },
+    {
+      "name": "personal_pizza"
+    },
+    {
+      "name": "piecustom"
+    },
+    {
+      "name": "saladcustom"
+    },
+    {
+      "name": "soup"
+    },
+    {
+      "name": "suckercustom"
+    },
+    {
+      "name": "wafflecustom"
+    }
+  ]
+}

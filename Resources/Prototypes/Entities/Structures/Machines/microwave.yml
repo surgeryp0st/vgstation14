@@ -1,6 +1,14 @@
+# VG: KitchenMicrowave is vg13's microwave (Resources/Prototypes/_VG/Entities/Structures/Machines/microwave.yml);
+# SS14's is kept, dormant, as SS14KitchenMicrowave.
 - type: entity
   id: KitchenMicrowave
+  parent: VgMicrowave
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  id: SS14KitchenMicrowave # VG: was KitchenMicrowave
   parent: [ BaseMachinePowered, SmallConstructibleMachine, BaseSmallConstructibleMachineDestructible ]
+  categories: [ HideSpawnMenu ] # VG
   name: microwave
   description: It's magic.
   components:
@@ -154,7 +162,7 @@
 
 - type: entity
   id: SyndicateMicrowave
-  parent: [ KitchenMicrowave, BaseSyndicateContraband ]
+  parent: [ SS14KitchenMicrowave, BaseSyndicateContraband ] # VG: SS14's microwave
   name: donk co. microwave
   description: So advanced, it can cook donk-pockets in a mere 2.5 seconds!
   components:

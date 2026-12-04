@@ -1,0 +1,120 @@
+# vg13 /obj/machinery/portable_atmospherics/hydroponics (hydro_tray.dm): VgHydroTraySystem runs it at vg13's numbers.
+# SS14's HydroponicsTray is an alias of this one (Entities/Structures/hydro_tray.yml), so maps and boards build it.
+- type: entity
+  parent: [ SmallConstructibleMachine, BaseSmallConstructibleMachineDestructible ]
+  id: VgHydroponicsTray
+  name: hydroponics tray
+  description: You can grow plants in there. It's full of sensors that will inform you of the plant's well-being.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.1"
+        density: 190
+        hard: true
+        mask:
+        - MachineMask
+        layer:
+        - BulletImpassable
+  - type: Transform
+    anchored: true
+  - type: Anchorable
+  - type: Pullable
+  - type: Sprite
+    sprite: _VG/obj/hydroponics/hydro_tools.rsi
+    noRot: true
+    layers:
+    - state: hydrotray
+    - state: lightsoff
+      map: [ "enum.VgHydroTrayLayers.Lights" ]
+    - state: hydrotray_toxin
+      map: [ "enum.VgHydroTrayLayers.Toxin" ]
+      color: "#FFFFFF00"
+    - state: waterlevel_4
+      map: [ "enum.VgHydroTrayLayers.Water" ]
+    - state: over_lowhealth3
+      map: [ "enum.VgHydroTrayLayers.LowHealth" ]
+      visible: false
+    - sprite: _VG/obj/hydroponics/apple.rsi
+      state: stage-1
+      map: [ "enum.VgHydroTrayLayers.Roots" ]
+      visible: false
+    - sprite: _VG/obj/hydroponics/apple.rsi
+      state: stage-1
+      map: [ "enum.VgHydroTrayLayers.Plant" ]
+      visible: false
+    - state: lid_back
+      map: [ "enum.VgHydroTrayLayers.LidBack" ]
+      visible: false
+    - state: lid_front
+      map: [ "enum.VgHydroTrayLayers.LidFront" ]
+      visible: false
+    - state: over_lownutri3
+      map: [ "enum.VgHydroTrayLayers.LowNutrient" ]
+      visible: false
+      shader: unshaded
+    - state: over_alert3
+      map: [ "enum.VgHydroTrayLayers.Alert" ]
+      visible: false
+      shader: unshaded
+    - state: over_lowwater3
+      map: [ "enum.VgHydroTrayLayers.LowWater" ]
+      visible: false
+      shader: unshaded
+    - state: over_harvest3
+      map: [ "enum.VgHydroTrayLayers.Harvest" ]
+      visible: false
+      shader: unshaded
+  - type: VgHydroTray
+  - type: Solution
+    id: tray
+    solution:
+      maxVol: 200
+  - type: RefillableSolution
+    solution: tray
+  - type: ApcPowerReceiver
+    powerLoad: 10
+  - type: ExtensionCableReceiver
+  - type: PointLight
+    enabled: false
+    radius: 1.5
+    energy: 1.2
+    color: "#FFF4D6"
+    castShadows: false
+  - type: ItemSlots
+    slots:
+      vg_tray_tank:
+        name: vg-tray-tank-slot
+        whitelist:
+          components:
+          - GasTank
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      vg_tray_tank: !type:ContainerSlot
+  - type: Machine
+    board: HydroponicsTrayMachineCircuitboard
+  - type: WiresPanel
+  - type: AmbientSound
+    volume: -9
+    range: 5
+    sound:
+      path: /Audio/Ambience/Objects/flowing_water_open.ogg
+
+- type: entity
+  parent: VgHydroponicsTray
+  id: VgHydroponicsTrayEmpty
+  suffix: Empty
+  components:
+  - type: VgHydroTray
+    waterLevel: 0
+    nutrientLevel: 0

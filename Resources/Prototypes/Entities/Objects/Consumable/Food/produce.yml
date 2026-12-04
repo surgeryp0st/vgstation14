@@ -52,26 +52,9 @@
 # Subclasses
 
 - type: entity
-  parent: ProduceBaseRuminant
   id: WheatBushel
-  name: wheat bushel
-  description: Sigh... wheat... a-grain?
-  components:
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/wheat.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Flour
-        Quantity: 15
-  - type: Produce
-    plantId: WheatPlants
-  - type: Tag
-    tags:
-    - Wheat
-    - Ruminant
+  parent: VgProduceWheat # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: ProduceBaseRuminant
@@ -120,22 +103,9 @@
         Quantity: 5
 
 - type: entity
-  parent: ProduceBaseRuminant
   id: Sugarcane
-  name: sugarcane
-  description: Sickly sweet.
-  components:
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/sugarcane.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Sugar
-        Quantity: 15
-  - type: Produce
-    plantId: SugarcanePlants
+  parent: VgProduceSugarcane # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: [ProduceBase, BaseSlicingRefinable]
@@ -189,26 +159,9 @@
     - Ruminant
 
 - type: entity
-  parent: [ProduceBase, BaseSlicingRefinable]
   id: Log
-  name: tower-cap log
-  description: It's better than bad, it's good!
-  components:
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/towercap.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: MeleeWeapon
-    damage:
-      types:
-        Blunt: 10
-  - type: Produce
-    plantId: TowercapPlants
-  - type: ToolRefinable
-    qualityNeeded: Slicing
-    refineResult:
-    - id: MaterialWoodPlank1
-      amount: 2
+  parent: VgGrownLog # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: [ProduceBase, BaseSlicingRefinable]
@@ -232,144 +185,19 @@
     - id: SheetSteel1
 
 - type: entity
-  parent: ProduceBaseRuminant
   id: Nettle
-  name: nettle
-  description: Stingy little prick.
-  components:
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/nettle.rsi
-  - type: Item
-    size: Small
-    sprite: Objects/Specific/Hydroponics/nettle.rsi
-    heldPrefix: produce
-  - type: MeleeWeapon
-    damage:
-      types:
-        Heat: 10
-  - type: Solution
-    solution:
-      maxVol: 6
-      reagents:
-      - ReagentId: Histamine
-        Quantity: 3
-  - type: Produce
-    plantId: NettlePlants
-  - type: MeleeChemicalInjector
-    transferAmount: 3 #TODO someone you would need 2 nettles and about 6-7 hits, the DOT is likely to crit them if they are running away with almost no health
-    solution: food
-    pierceArmor: false
-  - type: Extractable
-    grindableSolutionName: food
+  parent: VgGrownNettle # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: [ ProduceBase, BaseMajorContraband ]
   id: DeathNettle
-  name: death nettle
-  description: This nettle's out for blood.
-  components:
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/death_nettle.rsi
-  - type: Item
-    size: Small
-    sprite: Objects/Specific/Hydroponics/death_nettle.rsi
-    heldPrefix: produce
-  - type: MeleeWeapon
-    damage:
-      types:
-        Heat: 8
-        Caustic: 8
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: SulfuricAcid
-        Quantity: 7.5
-      - ReagentId: FluorosulfuricAcid
-        Quantity: 7.5
-  - type: Produce
-    plantId: DeathNettlePlants
-  - type: MeleeChemicalInjector
-    transferAmount: 5
-    solution: food
-    pierceArmor: true
-  - type: Extractable
-    grindableSolutionName: food
-  - type: DamageOnInteract
-    damage:
-      types:
-        Heat: 4
-        Caustic: 4
-    throw: true
-    throwSpeed: 3
-    interactTimer: 2 # Stop the player from spam clicking the entity
-    ignoreResistances: false
-    popupText: powered-light-component-burn-hand
-    interactSound: /Audio/Effects/lightburn.ogg
-    stunChance: 0.10
-    stunSeconds: 1.5
-  - type: Damageable
-  - type: Injurable
-    damageContainer: Inorganic
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 25
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          path: /Audio/Voice/Diona/diona_salute.ogg
-          params:
-            volume: -5
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-  - type: DamageOnHit
-    damage:
-      types:
-        Blunt: 5 # The nettle will "wilt" after 5 hits.
+  parent: VgGrownDeathnettle # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: banana
-  parent: [FoodProduceBase, BaseSlicingRefinableFood]
   id: FoodBanana
-  description: Rich in potassium.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - banana
-  - type: Edible
-    trash:
-    - TrashBananaPeel
-  - type: ToolRefinable
-    refineResult: [] # Spawns trash on refine
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 8
-      - ReagentId: Vitamin
-        Quantity: 2
-      - ReagentId: JuiceBanana
-        Quantity: 5
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/banana.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: BananaPlants
-  - type: Extractable
-    juiceSolution:
-      reagents:
-      - ReagentId: JuiceBanana
-        Quantity: 10
-  - type: Tag
-    tags:
-    - Fruit
-    - Banana
-  - type: FoodSequenceElement
-    entries:
-      Burger: Banana
-      Taco: Banana
+  parent: VgProduceBanana # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   name: mimana
@@ -537,144 +365,24 @@
     equippedPrefix: peel
 
 - type: entity
-  name: carrot
-  parent: FoodProduceBase
   id: FoodCarrot
-  description: It's good for the eyes!
-  components:
-  - type: FlavorProfile
-    flavors:
-      - carrot
-  - type: Tag
-    tags:
-    - Carrot
-    - Vegetable
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: JuiceCarrot
-        Quantity: 5
-      - ReagentId: Vitamin
-        Quantity: 7
-      - ReagentId: Oculine
-        Quantity: 3
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/carrot.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: CarrotPlants
-  - type: Extractable
-    juiceSolution:
-      reagents:
-      - ReagentId: JuiceCarrot
-        Quantity: 10
-      - ReagentId: Oculine
-        Quantity: 2
-  - type: FoodSequenceElement
-    entries:
-      Burger: CarrotBurger
-      Taco: Carrot
+  parent: VgProduceCarrot # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: cabbage
-  parent: FoodProduceBase
   id: FoodCabbage
-  description: Ewwwwwwwwww. Cabbage.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - cabbage
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 5
-      - ReagentId: Vitamin
-        Quantity: 5
-      - ReagentId: Water
-        Quantity: 5
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/cabbage.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: CabbagePlants
-  - type: Tag
-    tags:
-    - Vegetable
-  - type: FoodSequenceElement
-    entries:
-      Burger: CabbageBurger
-      Taco: Cabbage
+  parent: VgProduceCabbage # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: garlic
-  parent: FoodProduceBase
   id: FoodGarlic
-  description: Delicious, but with a potentially overwhelming odor.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - garlic
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 6
-      - ReagentId: Vitamin
-        Quantity: 4
-      - ReagentId: Allicin
-        Quantity: 4
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/garlic.rsi
-  - type: Produce
-    plantId: GarlicPlants
-  - type: Tag
-    tags:
-    - Vegetable
-  - type: FoodSequenceElement
-    entries:
-      Burger: GarlicBurger
-      Taco: Garlic
+  parent: VgProduceGarlic # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: lemon
-  parent: FoodProduceBase
   id: FoodLemon
-  description: When life gives you lemons, be grateful they aren't limes.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - sour
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 5
-      - ReagentId: Vitamin
-        Quantity: 5
-      - ReagentId: JuiceLemon
-        Quantity: 5
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/lemon.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: LemonPlants
-  - type: Extractable
-    juiceSolution:
-      reagents:
-      - ReagentId: JuiceLemon
-        Quantity: 10
-  - type: Tag
-    tags:
-    - Lemon
-    - Fruit
-  - type: FoodSequenceElement
-    entries:
-      Burger: Lemon
-      Taco: Lemon
+  parent: VgProduceLemon # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   name: lemoon
@@ -712,79 +420,14 @@
       Taco: Lemoon
 
 - type: entity
-  name: lime
-  parent: FoodLemon
   id: FoodLime
-  description: Cures Space Scurvy, allows you to act like a Space Pirate.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - sour
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 5
-      - ReagentId: Vitamin
-        Quantity: 5
-      - ReagentId: JuiceLime
-        Quantity: 5
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/lime.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: LimePlants
-  - type: Extractable
-    juiceSolution:
-      reagents:
-      - ReagentId: JuiceLime
-        Quantity: 10
-  - type: Tag
-    tags:
-    - Lime
-    - Fruit
-  - type: FoodSequenceElement
-    entries:
-      Burger: Lime
-      Taco: Lime
+  parent: VgProduceLime # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: orange
-  parent: FoodLemon
   id: FoodOrange
-  description: Healthy, very orange.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - orange
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 5
-      - ReagentId: Vitamin
-        Quantity: 5
-      - ReagentId: JuiceOrange
-        Quantity: 5
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/orange.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: OrangePlants
-  - type: Extractable
-    juiceSolution:
-      reagents:
-      - ReagentId: JuiceOrange
-        Quantity: 10
-  - type: Tag
-    tags:
-    - Fruit
-  - type: FoodSequenceElement
-    entries:
-      Burger: Orange
-      Taco: Orange
+  parent: VgProduceOrange # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   name: extradimensional orange
@@ -865,357 +508,49 @@
     - Fruit
 
 - type: entity
-  name: potato
-  parent: FoodProduceBase
   id: FoodPotato
-  description: The space Irish starved to death after their potato crops died. Sadly they were unable to fish for space carp due to it being the queen's space. Bringing this up to any space IRA member will drive them insane with anger.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - potatoes
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/potato.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: PotatoPlants
-  - type: Tag
-    tags:
-    - Potato
-    - Vegetable
-  - type: FoodSequenceElement
-    entries:
-      Burger: Potato
-      Taco: Potato
+  parent: VgProducePotato # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: tomato
-  parent: [FoodProduceBase, ItemHeftyBase]
   id: FoodTomato
-  description: I say to-mah-to, you say tom-mae-to.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - tomato
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 7
-      - ReagentId: Vitamin
-        Quantity: 3
-      - ReagentId: Water
-        Quantity: 5
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/tomato.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: TomatoPlants
-  - type: Extractable
-    grindableSolutionName: food
-    juiceSolution:
-      reagents:
-      - ReagentId: JuiceTomato
-        Quantity: 10
-  - type: Damageable
-  - type: Injurable
-    damageContainer: Biological
-  - type: DamageOnHighSpeedImpact
-    minimumSpeed: 0.1
-    damage:
-      types:
-        Blunt: 1
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 1
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: desecration
-      - !type:SpillBehavior
-        solution: food
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-  - type: Tag
-    tags:
-    - Fruit
-    - Vegetable
-  - type: FoodSequenceElement
-    entries:
-      Skewer: TomatoSkewer
-      Burger: TomatoBurger
-      Taco: Tomato
+  parent: VgProduceTomato # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: blue tomato
-  parent: FoodTomato
   id: FoodBlueTomato
-  description: This one is blue.
-  components:
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 5
-      - ReagentId: SpaceLube
-        Quantity: 15
-      - ReagentId: Vitamin
-        Quantity: 5
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/blue_tomato.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: BlueTomatoPlants
-  - type: Extractable
-    grindableSolutionName: food
-    juiceSolution:
-      reagents:
-      - ReagentId: SpaceLube
-        Quantity: 10
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 1
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: desecration
-      - !type:SpillBehavior
-        solution: food
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-  - type: Tag
-    tags:
-    - Fruit
-    - Vegetable
-  - type: FoodSequenceElement
-    entries:
-      Burger: BlueTomatoBurger
-      Taco: BlueTomato
+  parent: VgProduceBluetomato # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: blood tomato
-  parent: FoodTomato
   id: FoodBloodTomato
-  description: Wait, that's not ketchup...
-  components:
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Blood
-        Quantity: 10
-      - ReagentId: Vitamin
-        Quantity: 5
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/blood_tomato.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: BloodTomatoPlants
-  - type: Extractable
-    grindableSolutionName: food
-    juiceSolution:
-      reagents:
-      - ReagentId: Blood
-        Quantity: 10
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 1
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: desecration
-      - !type:SpillBehavior
-        solution: food
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-  - type: Tag
-    tags:
-    - Fruit # Fuck you they're a fruit
-    - Vegetable
-  - type: FoodSequenceElement
-    entries:
-      Skewer: TomatoSkewer
-      Burger: BloodTomatoBurger
-      Taco: BloodTomato
+  parent: VgProduceBloodtomato # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: eggplant
-  parent: FoodProduceBase
   id: FoodEggplant
-  description: Maybe there's a chicken inside?
-  components:
-  - type: FlavorProfile
-    flavors:
-      - eggplant
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/eggplant.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: EggplantPlants
-  - type: Tag
-    tags:
-    - Fruit
-    - Vegetable
+  parent: VgProduceEggplant # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: apple
-  parent: FoodProduceBase
   id: FoodApple
-  description: It's a little piece of Eden.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - apple
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 5
-      - ReagentId: Vitamin
-        Quantity: 5
-      - ReagentId: JuiceApple
-        Quantity: 5
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/apple.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: ApplePlants
-  - type: Extractable
-    juiceSolution:
-      reagents:
-      - ReagentId: JuiceApple
-        Quantity: 10
-  - type: Tag
-    tags:
-    - Fruit
-  - type: FoodSequenceElement
-    entries:
-      Burger: Apple
-      Taco: Apple
+  parent: VgProduceApple # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: golden apple
-  parent: FoodProduceBase
   id: FoodGoldenApple
-  description: It should be shaped like a cube, shouldn't it?
-  components:
-  - type: FlavorProfile
-    flavors:
-      - apple
-      - metallic
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 10
-      - ReagentId: Vitamin
-        Quantity: 5
-      - ReagentId: DoctorsDelight
-        Quantity: 15
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/golden_apple.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: GoldenApplePlants
-  - type: Extractable
-    juiceSolution:
-      reagents:
-      - ReagentId: JuiceApple
-        Quantity: 10
-      - ReagentId: Gold
-        Quantity: 10
-  - type: Tag
-    tags:
-    - Fruit
-  - type: FoodSequenceElement
-    entries:
-      Burger: GoldenApple
-      Taco: GoldenApple
+  parent: VgProduceGoldapple # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: cocoa pod
-  parent: FoodProduceBase
   id: FoodCocoaPod
-  description: You can never have too much chocolate!
-  components:
-  - type: FlavorProfile
-    flavors:
-      - chocolate
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 6
-      - ReagentId: Vitamin
-        Quantity: 3
-      - ReagentId: CocoaPowder
-        Quantity: 6
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/cocoa.rsi
-  - type: Produce
-    plantId: CocoaPlants
-  - type: SpawnItemsOnUse
-    items:
-      - id: FoodCocoaBeans
-    sound:
-      path: /Audio/Effects/packetrip.ogg
-  - type: Tag
-    tags:
-    - Fruit
+  parent: VgProduceCocoapod # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: ear of corn
-  parent: [FoodProduceBase, BaseSlicingRefinable]
   id: FoodCorn
-  description: Needs some butter! And some cooking...
-  components:
-  - type: FlavorProfile
-    flavors:
-      - corn
-  - type: Edible
-    trash:
-    - FoodCornTrash
-  - type: ToolRefinable
-    refineResult: [] # Spawns trash on refine
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Cornmeal
-        Quantity: 15
-      - ReagentId: Nutriment
-        Quantity: 5
-  - type: Tag
-    tags:
-    - Corn
-    - Vegetable
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/corn.rsi
-  - type: Produce
-    plantId: CornPlants
-  - type: Extractable
-    grindableSolutionName: food
-    juiceSolution:
-      reagents:
-      - ReagentId: Cornoil
-        Quantity: 3
-      - ReagentId: Enzyme
-        Quantity: 2
-  - type: FoodSequenceElement
-    entries:
-      Burger: Corn
-      Taco: Corn
-      Skewer: CornSkewer
+  parent: VgProduceCorn # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   name: corn cob
@@ -1302,35 +637,11 @@
     - Vegetable
 
 - type: entity
-  name: chanterelle cluster
-  parent: FoodProduceBase
   id: FoodMushroom
-  description: "Cantharellus Cibarius: These jolly yellow little shrooms sure look tasty!"
-  components:
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 12
-      - ReagentId: Vitamin
-        Quantity: 8
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/chanterelle.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: ChanterellePlants
-  - type: Tag
-    tags:
-    - Vegetable
-    - Mushroom
-  - type: FoodSequenceElement
-    entries:
-      Burger: ChanterelleBurger
-      Taco: Chanterelle
+  parent: VgProduceMushroomChanterelle # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 # Slices
-
 - type: entity
   parent: FoodInjectableBase
   id: ProduceSliceBase
@@ -1436,100 +747,19 @@
       Taco: OnionRedSlice
 
 - type: entity
-  name: chili pepper
-  parent: FoodProduceBase
   id: FoodChiliPepper
-  description: Spicy, best not touch your eyes.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - spicy
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 2
-      - ReagentId: CapsaicinOil
-        Quantity: 10
-      - ReagentId: Vitamin
-        Quantity: 3
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/chili.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: ChiliPlants
-  - type: Tag
-    tags:
-    - Vegetable
-  - type: FoodSequenceElement
-    entries:
-      Taco: ChiliPepper
-      Burger: ChiliPepperBurger
-      Skewer: ChiliPepperSkewer
+  parent: VgProduceChili # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: chilly pepper
-  parent: FoodProduceBase
   id: FoodChillyPepper
-  description: Icy hot.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - spicy
-      - cold
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 4
-      - ReagentId: FrostOil
-        Quantity: 10
-      - ReagentId: Vitamin
-        Quantity: 4
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/chilly.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: ChillyPlants
-  - type: FoodSequenceElement
-    entries:
-      Taco: ChillyPepper
-      Burger: ChillyPepperBurger
-      Skewer: ChillyPepperSkewer
+  parent: VgProduceIcepepper # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: aloe
-  parent: FoodProduceBase
   id: FoodAloe
-  description: A fragrant plant with soothing properties.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - medicine
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Aloe
-        Quantity: 10
-      - ReagentId: dermaline
-        Quantity: 10
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/aloe.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: AloePlants
-  - type: Extractable
-    grindableSolutionName: food
-  - type: Tag
-    tags:
-    - Vegetable
-  - type: FoodSequenceElement
-    entries:
-      Taco: Aloe
-      Burger: Aloe
+  parent: VgProduceAloe # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: FoodProduceBase
@@ -1702,84 +932,14 @@
     - Mushroom
 
 - type: entity
-  name: ambrosia vulgaris
-  parent: FoodProduceBase
   id: FoodAmbrosiaVulgaris
-  description: A medicinal plant. May make you feel a little funny.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - leafy
-      - medicine
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: bicaridine
-        Quantity: 5
-      - ReagentId: kelotane
-        Quantity: 5
-      - ReagentId: Nutriment
-        Quantity: 3
-      - ReagentId: Vitamin
-        Quantity: 2
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/ambrosia_vulgaris.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: AmbrosiaVulgarisPlants
-  - type: Extractable
-    grindableSolutionName: food
-  - type: Clothing
-    sprite: Objects/Specific/Hydroponics/ambrosia_vulgaris.rsi
-    slots:
-    - HEAD
-  - type: Tag
-    tags:
-    - Ambrosia
-  - type: FoodSequenceElement
-    entries:
-      Taco: AmbrosiaVulgaris
-      Burger: AmbrosiaVulgarisBurger
+  parent: VgProduceAmbrosiavulgaris # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: ambrosia deus
-  parent: FoodProduceBase
   id: FoodAmbrosiaDeus
-  description: An extremely sought-after medicinal plant. May have some funky side effects.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - leafy
-      - medicine
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: ApotheosoticEnzymes
-        Quantity: 3
-      - ReagentId: SpaceDrugs
-        Quantity: 10
-      - ReagentId: Nutriment
-        Quantity: 2
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/ambrosia_deus.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: AmbrosiaDeusPlants
-  - type: Extractable
-    grindableSolutionName: food
-  - type: Clothing
-    sprite: Objects/Specific/Hydroponics/ambrosia_deus.rsi
-    slots:
-    - HEAD
-  - type: Tag
-    tags:
-    - Ambrosia
-  - type: FoodSequenceElement
-    entries:
-      Taco: AmbrosiaDeus
-      Burger: AmbrosiaDeusBurger
+  parent: VgProduceAmbrosiavulgarisDeus # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   name: galaxythistle
@@ -1882,37 +1042,9 @@
       Burger: GlasstleBurger
 
 - type: entity
-  name: fly amanita
-  parent: FoodProduceBase
   id: FoodFlyAmanita
-  description: A delicious-looking mushroom like you see in those cartoons.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - mushroom
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Amatoxin
-        Quantity: 10
-      - ReagentId: Nutriment
-        Quantity: 5
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/fly_amanita.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: FlyAmanitaPlants
-  - type: Extractable
-    grindableSolutionName: food
-  - type: BadFood
-  - type: FoodSequenceElement
-    entries:
-      Taco: FlyAmanita
-      Burger: FlyAmanita
-  - type: Tag
-    tags:
-    - Mushroom
+  parent: VgProduceMushroomAmanita # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   name: gatfruit
@@ -2001,52 +1133,14 @@
     refineResult: [] # Spawns trash on refine
 
 - type: entity
-  name: rice bushel
-  description: Can be ground into rice, perfect for pudding or sake.
   id: RiceBushel
-  parent: ProduceBaseRuminant
-  components:
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/rice.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Rice
-        Quantity: 15
-  - type: Produce
-    plantId: RicePlants
+  parent: VgProduceRicestalk # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: soybeans
-  description: For those who can't stand seeing good old meat.
   id: FoodSoybeans
-  parent: ProduceBaseRuminant
-  components:
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/soybeans.rsi
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Protein
-        Quantity: 12
-      - ReagentId: Nutriment
-        Quantity: 8
-  - type: Produce
-    plantId: SoybeanPlants
-  - type: Extractable
-    juiceSolution:
-      reagents:
-      - ReagentId: MilkSoy
-        Quantity: 15
-  - type: Tag
-    tags:
-    - Vegetable
-  - type: FoodSequenceElement
-    entries:
-      Taco: Soybeans
-      Burger: SoybeansBurger
+  parent: VgProduceSoybeans # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   name: spaceman's trumpet
@@ -2083,101 +1177,14 @@
       Burger: SpacemansTrumpetBurger
 
 - type: entity
-  name: koibean
-  description: These beans seem a little bit fishy.
   id: FoodKoibean
-  parent: ProduceBaseRuminant
-  components:
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/koibean.rsi
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Protein
-        Quantity: 12
-      - ReagentId: Nutriment
-        Quantity: 4
-      - ReagentId: CarpoToxin
-        Quantity: 4
-  - type: Produce
-    plantId: KoibeanPlants
-  - type: Extractable
-    juiceSolution:
-      reagents:
-      - ReagentId: CarpoToxin
-        Quantity: 2
-  - type: Tag
-    tags:
-    - Vegetable
-  - type: FoodSequenceElement
-    entries:
-      Taco: Koibean
-      Burger: KoibeanBurger
+  parent: VgProduceKoibeans # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: watermelon
-  parent: [FoodProduceBase, ItemHeftyBase, BaseSlicingRefinableFood]
   id: FoodWatermelon
-  description: Round green object that you can slice and eat.
-  components:
-  - type: Item
-    size: Normal
-    heldPrefix: produce
-  - type: FlavorProfile
-    flavors:
-      - watermelon
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 4
-      - ReagentId: Vitamin
-        Quantity: 4
-      - ReagentId: Sugar
-        Quantity: 4
-      - ReagentId: JuiceWatermelon
-        Quantity: 8
-      - ReagentId: Water
-        Quantity: 40
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/watermelon.rsi
-  - type: Produce
-    plantId: WatermelonPlants
-  - type: Extractable
-    juiceSolution:
-      reagents:
-      - ReagentId: JuiceWatermelon
-        Quantity: 40
-  - type: Damageable
-  - type: Injurable
-    damageContainer: Biological
-  - type: DamageOnHighSpeedImpact
-    minimumSpeed: 0.1
-    damage:
-      types:
-        Blunt: 1
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 1
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: desecration
-      - !type:SpillBehavior
-        solution: food
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-  - type: ToolRefinable
-    refineResult:
-    - id: FoodWatermelonSlice
-      amount: 4
-    - id: ClothingHeadHatWatermelon
-      prob: 0.5
-  - type: Tag
-    tags:
-    - Fruit
+  parent: VgProduceWatermelon # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   name: watermelon slice
@@ -2325,74 +1332,14 @@
       Skewer: HolymelonSliceSkewer
 
 - type: entity
-  name: grapes
-  parent: FoodProduceBase
   id: FoodGrape
-  description: The food of emperors, Space France inhabitants (usually as wine) and soccer moms. One day it could be used in wine production for the bartender if he ever runs out.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - grape
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 5
-      - ReagentId: Vitamin
-        Quantity: 5
-      - ReagentId: JuiceGrape
-        Quantity: 5
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/grape.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: GrapePlants
-  - type: Extractable
-    juiceSolution:
-      reagents:
-      - ReagentId: JuiceGrape
-        Quantity: 10
-  - type: Tag
-    tags:
-    - Fruit
+  parent: VgProduceGrapes # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
-  name: berries
-  parent: FoodProduceBase
   id: FoodBerries
-  description: A handful of various types of berries.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - berry
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 5
-      - ReagentId: Vitamin
-        Quantity: 5
-      - ReagentId: JuiceBerry
-        Quantity: 5
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/berries.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: BerryPlants
-  - type: Extractable
-    juiceSolution:
-      reagents:
-      - ReagentId: JuiceBerry
-        Quantity: 10
-  - type: Tag
-    tags:
-    - Fruit
-  - type: FoodSequenceElement
-    entries:
-      Taco: Berries
-      Burger: BerriesBurger
+  parent: VgProduceBerries # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   name: bungo fruit
@@ -2522,54 +1469,9 @@
       Burger: WorldPeaBurger
 
 - type: entity
-  name: pumpkin
-  parent: [FoodProduceBase, BaseSlicingRefinable]
   id: FoodPumpkin
-  description: A large, orange... berry. Seriously.
-  components:
-  - type: Item
-    size: Normal
-    heldPrefix: produce
-  - type: FlavorProfile
-    flavors:
-      - pumpkin
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: PumpkinFlesh # Mostly empty space
-        Quantity: 20
-      - ReagentId: Nutriment
-        Quantity: 5
-      - ReagentId: Vitamin
-        Quantity: 5
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/pumpkin.rsi
-  - type: Produce
-    plantId: PumpkinPlants
-  - type: Damageable
-  - type: Injurable
-    damageContainer: Biological
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 16
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: desecration
-      - !type:SpillBehavior
-        solution: food
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-  - type: ToolRefinable
-    refineResult:
-    - id: CarvedPumpkin
-    - id: PumpkinSeeds
-  - type: Tag
-    tags:
-    - Fruit
-    - Vegetable
+  parent: VgProducePumpkin # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   name: blue pumpkin
@@ -2701,43 +1603,9 @@
       CottonBurger: PyrottonBol
 
 - type: entity
-  name: cherry
-  parent: [FoodProduceBase, BaseSlicingRefinable]
   id: FoodCherry
-  description: Juicy red cherry with a pit inside.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - cherry
-  - type: Edible
-    trash:
-    - TrashCherryPit
-  - type: ToolRefinable
-    refineResult: [] # Spawns trash on refine
-  - type: Solution
-    solution:
-      maxVol: 15
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 3.5
-      - ReagentId: Vitamin
-        Quantity: 3.5
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/cherry.rsi
-  - type: Produce
-    plantId: CherryPlants
-  - type: Extractable
-    juiceSolution:
-      reagents:
-      - ReagentId: JuiceCherry
-        Quantity: 5
-  - type: Tag
-    tags:
-    - Fruit
-  - type: FoodSequenceElement
-    entries:
-      Taco: Cherry
-      Burger: Cherry
+  parent: VgProduceCherries # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   name: cherry pit
@@ -2886,37 +1754,9 @@
         - MobLayer
 
 - type: entity
-  parent: FoodProduceBase
   id: FoodSunflower
-  name: sunflower
-  description: A bulky flower filled with natural oils.
-  components:
-  - type: FlavorProfile
-    flavors:
-    - oily
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 5
-      - ReagentId: Vitamin
-        Quantity: 10
-      - ReagentId: Oil
-        Quantity: 15
-  - type: Sprite
-    sprite: Objects/Specific/Hydroponics/sunflower.rsi
-    state: produce
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    plantId: SunflowerPlants
-  - type: FoodSequenceElement
-    entries:
-      Taco: Sunflower
-      Burger: Sunflower
-  - type: Tag
-    tags:
-    - Flower
+  parent: VgGrownSunflower # VG: vg13's, in Resources/Prototypes/_VG
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: [ FoodProduceBase, GlowstickBase ]

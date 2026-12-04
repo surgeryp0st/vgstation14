@@ -34,6 +34,8 @@
   - BiogeneratorMachineCircuitboard
   - UniformPrinterMachineCircuitboard
   - MicrowaveMachineCircuitboard
+  - VgFoodProcessorMachineCircuitboard # VG: vg13's food processor
+  - VgGibberMachineCircuitboard # VG: vg13's gibber
   - ReagentGrinderMachineCircuitboard
   - ElectricGrillMachineCircuitboard
   - BoozeDispenserMachineCircuitboard

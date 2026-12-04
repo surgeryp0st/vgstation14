@@ -1,0 +1,71 @@
+## vg13 microwave (Content.Server/_VG/Kitchen/VgMicrowaveSystem.cs)
+vg-microwave-title = Microwave Controls
+vg-microwave-ui-broken = Bzzzzttttt
+vg-microwave-ui-operating = Microwaving in progress!<br>Please wait...!
+vg-microwave-ui-dirty = This microwave is dirty!<br>Please clean it before use!
+vg-microwave-ui-empty = <b>The microwave is empty</b>
+vg-microwave-ui-ingredients = <b>Ingredients:</b>
+vg-microwave-ui-no-recipe = <font color='red'>ERROR: No matching recipe found!</font>
+vg-microwave-ui-hazard = <font color='red'>ALERT: Hazardous contents! Do not microwave!</font>
+vg-microwave-ui-expected = <b>Expected result: </b>{$result}
+vg-microwave-ui-auto-on = Toggle auto-cooking on
+vg-microwave-ui-auto-off = Toggle auto-cooking off
+vg-microwave-ui-cook = Turn on!
+vg-microwave-ui-dispose = Eject ingredients!
+vg-microwave-ui-disposal-off = Disable reagent disposal
+vg-microwave-ui-disposal-on = Enable reagent disposal
+vg-microwave-verb-cook = Cook
+vg-microwave-verb-eject = Eject Ingredients
+vg-microwave-verb-reagent-disposal = Toggle Reagent Disposal
+vg-microwave-dump-verb = Empty into {THE($machine)}
+vg-microwave-fix-start = You start to fix part of the microwave.
+vg-microwave-fix-start-others = {CAPITALIZE(THE($user))} starts to fix part of the microwave.
+vg-microwave-fix-part = You have fixed part of the microwave.
+vg-microwave-fix-part-others = {CAPITALIZE(THE($user))} fixes part of the microwave.
+vg-microwave-fixed = You have fixed the microwave.
+vg-microwave-fixed-others = {CAPITALIZE(THE($user))} fixes the microwave.
+vg-microwave-broken = It's broken!
+vg-microwave-clean-start = You start to clean the microwave.
+vg-microwave-clean-start-others = {CAPITALIZE(THE($user))} starts to clean the microwave.
+vg-microwave-cleaned = You have cleaned the microwave.
+vg-microwave-cleaned-others = {CAPITALIZE(THE($user))} has cleaned the microwave.
+vg-microwave-too-dirty = It's too dirty!
+vg-microwave-busy = The microwave is currently on, you'll have to try again later.
+vg-microwave-full = The machine cannot hold anymore items.
+vg-microwave-brim = You fill the microwave to the brim.
+vg-microwave-unsuitable = {CAPITALIZE(THE($item))} contains substances unsuitable for cookery.
+vg-microwave-no-idea = You have no idea what you can cook with {THE($item)}.
+vg-microwave-add = You add {THE($item)} to the microwave.
+vg-microwave-add-others = {CAPITALIZE(THE($user))} adds {THE($item)} to the microwave.
+vg-microwave-on = The microwave turns on.
+vg-microwave-muck = The microwave gets covered in muck!
+vg-microwave-breaks = The microwave breaks!
+vg-microwave-sparks = {CAPITALIZE(THE($item))} sparks in the microwave!
+vg-microwave-sparks-violently = {CAPITALIZE(THE($item))} sparks violently in the microwave!
+vg-microwave-recover = You recover the reagents from the microwave inside your {$item}!
+vg-microwave-disposed = You dispose of the microwave contents.
+vg-microwave-examine-far = You can't make out the contents.
+vg-microwave-examine-empty = It's empty.
+vg-microwave-examine-contains = It contains:
+vg-microwave-units = {$units} {$units ->
+    [one] unit
+   *[other] units
+}
+vg-microwave-hotsauce = Hotsauce
+vg-microwave-coldsauce = Coldsauce
+vg-microwave-measure-meat = slab of meat
+vg-microwave-measure-meat-plural = slabs of meat
+vg-microwave-measure-fish = fillet of fish
+vg-microwave-measure-fish-plural = fillets of fish
+vg-microwave-measure-egg = egg
+vg-microwave-measure-egg-plural = eggs
+vg-microwave-measure-tofu = tofu chunk
+vg-microwave-measure-tofu-plural = tofu chunks
+vg-microwave-measure-turnover = turnover
+vg-microwave-measure-turnover-plural = turnovers
+vg-microwave-measure-soybean = soybean
+vg-microwave-measure-soybean-plural = soybeans
+vg-microwave-measure-grapes = bunch of grapes
+vg-microwave-measure-grapes-plural = bunches of grapes
+vg-microwave-measure-greengrapes = bunch of green grapes
+vg-microwave-measure-greengrapes-plural = bunches of green grapes
