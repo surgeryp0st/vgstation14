@@ -5,6 +5,7 @@ using Content.Shared.Movement.Systems;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
+using Robust.Shared.Map;
 using Robust.Shared.Timing;
 
 namespace Content.Client._VG.Movement;
@@ -26,7 +27,6 @@ public sealed partial class VgGlideSystem : EntitySystem
     [Dependency] private IEyeManager _eyeManager = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPlayerManager _player = default!;
-    [Dependency] private SharedContentEyeSystem _eye = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private VgStepPredictionSystem _prediction = default!;
 
@@ -41,7 +41,6 @@ public sealed partial class VgGlideSystem : EntitySystem
     /// </summary>
     private static readonly TimeSpan ClockResync = TimeSpan.FromSeconds(0.25);
 
-    private bool _eyeGliding;
     private TimeSpan? _serverToReal;
 
     public override void Initialize()
@@ -50,9 +49,9 @@ public sealed partial class VgGlideSystem : EntitySystem
 
         UpdatesAfter.Add(typeof(TransformSystem));
         UpdatesAfter.Add(typeof(AnimationPlayerSystem));
+        UpdatesAfter.Add(typeof(EyeSystem));
 
         SubscribeLocalEvent<VgGlideComponent, AfterAutoHandleStateEvent>(OnHandleState);
-        SubscribeLocalEvent<VgGlideComponent, GetEyeOffsetEvent>(OnGetEyeOffset);
     }
 
     private void OnHandleState(Entity<VgGlideComponent> ent, ref AfterAutoHandleStateEvent args)
@@ -93,12 +92,6 @@ public sealed partial class VgGlideSystem : EntitySystem
         glide.SlideTo = glide.To;
         glide.SlideOffset = glide.Offset;
         glide.SlideDuration = glide.Duration;
-    }
-
-    private void OnGetEyeOffset(Entity<VgGlideComponent> ent, ref GetEyeOffsetEvent args)
-    {
-        if (ent.Owner == _player.LocalEntity)
-            args.Offset += ent.Comp.EyeOffset;
     }
 
     public override void FrameUpdate(float frameTime)
@@ -155,11 +148,16 @@ public sealed partial class VgGlideSystem : EntitySystem
             }
         }
 
-        // Once more after the slide ends, to settle the view back.
-        if (local != null && (localGliding || _eyeGliding))
-            if (TryComp<EyeComponent>(local.Value, out var eyeComp))
-                _eye.UpdateEyeOffset((local.Value, eyeComp));
-        _eyeGliding = localGliding;
+        // The eye itself glides (after the engine put it on the mob's tile this frame), not just its offset: the
+        // field of view is cast from the eye's position, so it slides with the mob instead of stepping a tile.
+        if (localGliding &&
+            TryComp<EyeComponent>(local, out var eyeComp) &&
+            eyeComp.Eye is { } eye &&
+            (eyeComp.Target == null || eyeComp.Target == local) &&
+            TryComp<VgGlideComponent>(local, out var localGlide))
+        {
+            eye.Position = new MapCoordinates(eye.Position.Position + localGlide.EyeOffset, eye.Position.MapId);
+        }
     }
 
     /// <summary>
