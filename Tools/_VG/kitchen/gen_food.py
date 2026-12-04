@@ -28,6 +28,15 @@ TEX = os.path.join(ROOT, 'Resources', 'Textures', '_VG')
 # vg13 attackby() special cases: dough + rolling pin = flat dough.
 ROLLABLE = {SNACKS + '/dough': SNACKS + '/sliceable/flatdough'}
 
+# vg13 customizables.dm: what a snack starts when a snack is put on it (handle_customizable_addition()).
+CUSTOM = SNACKS + '/customizable'
+STARTERS = {SNACKS + '/breadslice': CUSTOM + '/sandwich',
+            SNACKS + '/breadslice/nova': CUSTOM + '/sandwich/nova',
+            SNACKS + '/sliceable/flatdough': CUSTOM + '/pizza',
+            SNACKS + '/boiledspaghetti': CUSTOM + '/pasta'}
+TRASH_STARTERS = {'/obj/item/trash/plate': CUSTOM + '/fullycustom',
+                  '/obj/item/trash/bowl': CUSTOM + '/soup'}
+
 # vg13 meat whose New() makes poisonsacs: the gland a food processor takes out.
 POISON_SACS = {SNACKS + '/meat/carpmeat': SNACKS + '/carppoisongland',
                SNACKS + '/meat/spiderleg': SNACKS + '/spiderpoisongland',
@@ -179,6 +188,26 @@ def main():
                 pass
         if path in ROLLABLE:
             comps += ['  - type: VgRollable', f'    result: {food_id(ROLLABLE[path])}']
+        starter = STARTERS.get(path)
+        if path == SNACKS + '/bun' or path.startswith(SNACKS + '/bun/'):
+            starter = (vg_food.strip(f.var('custom_burger_path')) or '').strip() or CUSTOM + '/burger'
+        if starter:
+            comps += ['  - type: VgCustomizableStarter', f'    result: {food_id(starter)}']
+        if path == CUSTOM or path.startswith(CUSTOM + '/'):
+            def flag(key):
+                return (vg_food.strip(f.var(key)) or '0').strip() not in ('0', '', 'FALSE', 'null')
+            custom = ['  - type: VgCustomizable', f'    baseState: {yaml_str(f.icon_state or "")}',
+                      f'    ingMax: {int(float(vg_food.strip(f.var("ingMax")) or 100))}']
+            if flag('stackIngredients'):
+                custom.append('    stack: true')
+            if flag('addTop'):
+                custom.append('    addTop: true')
+            if flag('fullyCustom'):
+                custom.append('    fullyCustom: true')
+            comps += custom
+        plate_icon = (vg_food.strip(f.var('plate_icon')) or '').strip()
+        if plate_icon and plate_icon != 'fullycustom':
+            comps += ['  - type: VgPlateIcon', f'    state: {yaml_str(plate_icon)}']
         if path in POISON_SACS:
             comps += ['  - type: VgPoisonSacs', f'    gland: {food_id(POISON_SACS[path])}']
         flags = set(re.findall(r'FOOD_\w+', f.food_flags))
@@ -214,7 +243,10 @@ def main():
                  f'  name: {yaml_str(vg_food.clean_name(tv("name") or "trash"))}']
         if tv('desc'):
             tout.append(f'  description: {yaml_str(tv("desc"))}')
-        tout += ['  components:', '  - type: Sprite', f'    sprite: _VG/{rsi}', f'    state: {yaml_str(state)}', '']
+        tout += ['  components:', '  - type: Sprite', f'    sprite: _VG/{rsi}', f'    state: {yaml_str(state)}']
+        if path in TRASH_STARTERS:
+            tout += ['  - type: VgCustomizableStarter', f'    result: {food_id(TRASH_STARTERS[path])}']
+        tout.append('')
     open(os.path.join(OUT_DIR, 'trash.yml'), 'w', encoding='utf-8').write('\n'.join(tout))
 
     # Sprites.

@@ -126,6 +126,162 @@
     },
     {
       "name": "wafflecustom"
+    },
+    {
+      "name": "breadcustom_filling"
+    },
+    {
+      "name": "breadslicecustom_filling"
+    },
+    {
+      "name": "jellycustom_filling"
+    },
+    {
+      "name": "donkcustom_filling"
+    },
+    {
+      "name": "donutcustom_filling"
+    },
+    {
+      "name": "saladcustom_filling"
+    },
+    {
+      "name": "kababcustom_filling"
+    },
+    {
+      "name": "novacustom"
+    },
+    {
+      "name": "bluecustom"
+    },
+    {
+      "name": "cookiecustom_filling"
+    },
+    {
+      "name": "wafflecustom_filling"
+    },
+    {
+      "name": "barcustom_filling"
+    },
+    {
+      "name": "suckercustom_filling"
+    },
+    {
+      "name": "coincustom_filling"
+    },
+    {
+      "name": "cashcustom_filling"
+    },
+    {
+      "name": "gummybearcustom_filling"
+    },
+    {
+      "name": "cottoncandycustom_filling"
+    },
+    {
+      "name": "candycanecustom_filling"
+    },
+    {
+      "name": "jellybeancustom_filling"
+    },
+    {
+      "name": "gummywormcustom_filling"
+    },
+    {
+      "name": "jawbreakercustom_filling"
+    },
+    {
+      "name": "gumcustom_filling"
+    },
+    {
+      "name": "c_burger_filling"
+    },
+    {
+      "name": "c_burger_top"
+    },
+    {
+      "name": "personal_pizza_filling"
+    },
+    {
+      "name": "soup_filling"
+    },
+    {
+      "name": "pasta_bot_filling"
+    },
+    {
+      "name": "cakecustom_filling"
+    },
+    {
+      "name": "cakeslicecustom_filling"
+    },
+    {
+      "name": "piecustom_filling"
+    },
+    {
+      "name": "c_sandwich_filling"
+    },
+    {
+      "name": "c_sandwich_nova_filling"
+    },
+    {
+      "name": "c_sandwich_top"
+    },
+    {
+      "name": "c_sandwich_nova_top"
+    },
+    {
+      "name": "cburger"
+    },
+    {
+      "name": "c_burger_robo_filling"
+    },
+    {
+      "name": "c_burger_ass_filling"
+    },
+    {
+      "name": "c_burger_clown_filling"
+    },
+    {
+      "name": "c_burger_mime_filling"
+    },
+    {
+      "name": "c_burger_ghost_filling"
+    },
+    {
+      "name": "c_burger_donut_filling"
+    },
+    {
+      "name": "c_burger_spell_filling"
+    },
+    {
+      "name": "c_burger_robo_top"
+    },
+    {
+      "name": "c_burger_ass_top"
+    },
+    {
+      "name": "c_burger_clown_top"
+    },
+    {
+      "name": "c_burger_mime_top"
+    },
+    {
+      "name": "c_burger_ghost_top"
+    },
+    {
+      "name": "c_burger_donut_top"
+    },
+    {
+      "name": "c_burger_spell_top"
+    },
+    {
+      "name": "hburger"
+    },
+    {
+      "name": "c_burger_nova_filling"
+    },
+    {
+      "name": "c_burger_nova_top"
     }
   ]
 }

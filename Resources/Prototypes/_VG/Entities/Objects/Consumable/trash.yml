@@ -19,6 +19,8 @@
   - type: Sprite
     sprite: _VG/obj/food_custom.rsi
     state: soup
+  - type: VgCustomizableStarter
+    result: VgFoodCustomizableSoup
 
 - type: entity
   parent: VgTrashBase
@@ -219,6 +221,8 @@
   - type: Sprite
     sprite: _VG/obj/trash.rsi
     state: plate
+  - type: VgCustomizableStarter
+    result: VgFoodCustomizableFullycustom
 
 - type: entity
   parent: VgTrashBase
