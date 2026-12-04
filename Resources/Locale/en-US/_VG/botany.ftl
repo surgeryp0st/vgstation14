@@ -105,8 +105,6 @@ reagent-name-vg-ammonium-nitrate = ammonium nitrate
 reagent-desc-vg-ammonium-nitrate = A nitrogen-rich fertilizer. Works on plants much like diethylamine.
 reagent-name-vg-insecticide = insecticide
 reagent-desc-vg-insecticide = A broad pesticide that clears pests out of hydroponics trays. Do not ingest!
-reagent-name-vg-metastable-mutagen = metastable mutagen
-reagent-desc-vg-metastable-mutagen = A modified variant of unstable mutagen that causes controlled mutations in plants: only their chemicals change.
 
 # Hydroponics tray (Content.Server/_VG/Botany/Hydroponics/VgHydroTraySystem)
 vg-tray-verb-label = Set tray label

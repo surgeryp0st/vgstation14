@@ -15,6 +15,14 @@ public sealed partial class VgCustomizableComponent : Component
     [DataField]
     public string Container = "vg_ingredients";
 
+    /// <summary>The solution the ingredients' reagents go into ("drink" for the still's bottles).</summary>
+    [DataField]
+    public string Solution = "food";
+
+    /// <summary>vg13 customizable bottles draw their filling at 80% opacity.</summary>
+    [DataField]
+    public float FillingAlpha = 1f;
+
     /// <summary>vg13 initial(icon_state): its "_filling" and "_top" states are named after it.</summary>
     [DataField, AutoNetworkedField]
     public string BaseState = string.Empty;

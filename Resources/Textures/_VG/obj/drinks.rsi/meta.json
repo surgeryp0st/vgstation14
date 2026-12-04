@@ -9,6 +9,42 @@
   "states": [
     {
       "name": "groans"
+    },
+    {
+      "name": "winecustom"
+    },
+    {
+      "name": "whiskeycustom"
+    },
+    {
+      "name": "vermouthcustom"
+    },
+    {
+      "name": "vodkacustom"
+    },
+    {
+      "name": "alecustom"
+    },
+    {
+      "name": "winecustom_filling"
+    },
+    {
+      "name": "whiskeycustom_filling"
+    },
+    {
+      "name": "vermouthcustom_filling"
+    },
+    {
+      "name": "vodkacustom_filling"
+    },
+    {
+      "name": "alecustom_filling"
+    },
+    {
+      "name": "degreasercustom"
+    },
+    {
+      "name": "degreasercustom_filling"
     }
   ]
 }

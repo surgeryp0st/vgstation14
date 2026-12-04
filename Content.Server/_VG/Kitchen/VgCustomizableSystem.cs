@@ -29,7 +29,6 @@ public sealed class VgCustomizableSystem : EntitySystem
     /// <summary>vg13 global ingredientLimit.</summary>
     public const int IngredientLimit = 10;
 
-    private const string Food = VgGrownSystem.Solution;
     private const string SnackBase = "VgFoodBase";
     private const string Sandwich = "VgFoodCustomizableSandwich";
     private const string BreadSlice = "VgFoodBreadslice";
@@ -79,13 +78,13 @@ public sealed class VgCustomizableSystem : EntitySystem
         var plate = _proto.Index(ent.Comp.Result).TryGetComponent<VgCustomizableComponent>(out var resultComp, Factory) && resultComp.FullyCustom;
         if (!plate && HasComp<VgCustomizableComponent>(snack))
         {
-            _vgPopup.Self(user, Loc.GetString("vg-custom-no-recursive"), null);
+            Say(user, Loc.GetString("vg-custom-no-recursive"), null);
             return null;
         }
 
         if (plate && TryComp<VgCustomizableComponent>(snack, out var snackCustom) && snackCustom.FullyCustom)
         {
-            _vgPopup.Self(user, Loc.GetString("vg-custom-already-plated"), null);
+            Say(user, Loc.GetString("vg-custom-already-plated"), null);
             return null;
         }
 
@@ -123,13 +122,13 @@ public sealed class VgCustomizableSystem : EntitySystem
     }
 
     /// <summary>vg13 customizable attackby() with a snack.</summary>
-    public bool AddIngredient(Entity<VgCustomizableComponent> ent, EntityUid snack, EntityUid user)
+    public bool AddIngredient(Entity<VgCustomizableComponent> ent, EntityUid snack, EntityUid? user)
     {
         var comp = ent.Comp;
         var contents = _container.EnsureContainer<Container>(ent, comp.Container);
         if (contents.Count >= comp.IngMax || contents.Count >= IngredientLimit)
         {
-            _vgPopup.Self(user, Loc.GetString("vg-custom-stuffed"), null);
+            Say(user, Loc.GetString("vg-custom-stuffed"), null);
             return false;
         }
 
@@ -137,13 +136,13 @@ public sealed class VgCustomizableSystem : EntitySystem
         {
             if (comp.FullyCustom && other.FullyCustom)
             {
-                _vgPopup.Self(user, Loc.GetString("vg-custom-plates"), null);
+                Say(user, Loc.GetString("vg-custom-plates"), null);
                 return false;
             }
 
             if (!comp.FullyCustom)
             {
-                _vgPopup.Self(user, Loc.GetString(_random.Pick(Refusals)), null);
+                Say(user, Loc.GetString(_random.Pick(Refusals)), null);
                 return false;
             }
         }
@@ -151,7 +150,7 @@ public sealed class VgCustomizableSystem : EntitySystem
         var snackName = Name(snack);
         if (!_container.Insert(snack, contents))
             return false;
-        TransferReagents(snack, ent);
+        TransferReagents(snack, ent, comp.Solution);
         comp.Names.Add(snackName);
 
         if (comp.FullyCustom)
@@ -162,7 +161,7 @@ public sealed class VgCustomizableSystem : EntitySystem
         }
         else
         {
-            var color = FillingColor(snack);
+            var color = FillingColor(snack).WithAlpha(comp.FillingAlpha);
             if (comp.Stack || comp.Fillings.Count == 0)
             {
                 comp.Fillings.Add(new VgCustomFilling { Color = color, OffsetY = comp.Stack ? comp.Names.Count * 2 : 0 });
@@ -177,8 +176,14 @@ public sealed class VgCustomizableSystem : EntitySystem
 
         Dirty(ent);
         UpdateName(ent);
-        _vgPopup.Self(user, Loc.GetString("vg-custom-add", ("item", snackName), ("dish", Name(ent))), null);
+        Say(user, Loc.GetString("vg-custom-add", ("item", snackName), ("dish", Name(ent))), null);
         return true;
+    }
+
+    private void Say(EntityUid? user, string message, EntityUid? predicting)
+    {
+        if (user != null)
+            _vgPopup.Self(user.Value, message, predicting);
     }
 
     /// <summary>vg13 filling_color, or (where vg13 averages the sprite) a plain tint.</summary>
@@ -189,10 +194,11 @@ public sealed class VgCustomizableSystem : EntitySystem
         return Color.FromHex("#D8B880");
     }
 
-    private void TransferReagents(EntityUid from, EntityUid to)
+    /// <summary>All of a snack's reagents (its food solution) go into the dish's solution, which grows to fit.</summary>
+    public void TransferReagents(EntityUid from, EntityUid to, string toSolutionName = VgGrownSystem.Solution)
     {
-        if (!_solutions.TryGetSolution(from, Food, out var fromSoln, out var fromSolution) ||
-            !_solutions.TryGetSolution(to, Food, out var toSoln, out var toSolution))
+        if (!_solutions.TryGetSolution(from, VgGrownSystem.Solution, out var fromSoln, out var fromSolution) ||
+            !_solutions.TryGetSolution(to, toSolutionName, out var toSoln, out var toSolution))
         {
             return;
         }

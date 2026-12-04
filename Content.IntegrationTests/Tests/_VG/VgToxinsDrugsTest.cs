@@ -146,7 +146,7 @@ public sealed class VgToxinsDrugsTest
                 Assert.That(Mix("honkserum", 0, ("JuiceBanana", 1), ("inacusiate", 1), ("alkysine", 1)), Is.EqualTo(3).Within(0.01));
                 Assert.That(Mix("liquidpcp", 480, ("hyperzine", 5), ("MindbreakerToxin", 5)), Is.EqualTo(5).Within(0.01));
                 Assert.That(Mix("bicarodyne", 0, ("bicarodyne", 1), ("bicaridine", 5)), Is.EqualTo(6).Within(0.01));
-                Assert.That(Mix("metastable_mutagen", 0, ("UnstableMutagen", 1), ("charcoal", 1), ("Enzyme", 5)), Is.EqualTo(2).Within(0.01));
+                Assert.That(Mix("metastable", 0, ("UnstableMutagen", 1), ("charcoal", 1), ("Enzyme", 5)), Is.EqualTo(2).Within(0.01));
                 Assert.That(Mix("metatable_mutagen", 0, ("untable_mutagen", 1), ("charcoal", 1), ("Enzyme", 5)), Is.EqualTo(2).Within(0.01));
                 Assert.That(Mix("HippiesDelight", 0, ("psilocybin", 1), ("GargleBlaster", 1)), Is.EqualTo(2).Within(0.01));
             });

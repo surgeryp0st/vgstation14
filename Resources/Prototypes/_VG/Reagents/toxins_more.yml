@@ -259,26 +259,9 @@
   id: grugzone
   metabolism: 0.1
 
-# vg13 metastable mutagen: mutagen that brings radiation sickness on sooner. Metatable mutagen also reshapes tables.
+# vg13 metatable mutagen: metastable mutagen (_VG/Reagents/botany.yml) that also reshapes tables.
 - type: reagent
-  parent: UnstableMutagen
-  id: metastable_mutagen
-  name: reagent-name-vg-metastable-mutagen
-  group: Toxins
-  desc: reagent-desc-vg-metastable-mutagen
-  color: "#13BC5E"
-
-- type: vgReagent
-  id: metastable_mutagen
-  overdoseAmount: 30
-  effects:
-  - !type:VgAdjustRadiation
-    amount: 16 # mutagen's, and 3 flat
-  - !type:VgAdvanceRadTick
-    amount: 20
-
-- type: reagent
-  parent: metastable_mutagen
+  parent: metastable
   id: metatable_mutagen
   name: reagent-name-vg-metatable-mutagen
   desc: reagent-desc-vg-metatable-mutagen
@@ -286,7 +269,7 @@
   - !type:VgReshapeTablesTileReaction { }
 
 - type: vgReagent
-  parent: metastable_mutagen
+  parent: metastable
   id: metatable_mutagen
 
 # vg13 recipes (Chemistry-Recipes.dm).
@@ -376,7 +359,7 @@
       amount: 5
       catalyst: true
   products:
-    metastable_mutagen: 2
+    metastable: 2
 
 - type: reaction
   id: VgMetatableMutagen
