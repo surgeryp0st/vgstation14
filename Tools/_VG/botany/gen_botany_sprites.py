@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Converts vg13's clay pot in-hands, clay fragments and sandstone sheet sprites (soil.dm, hydro_tools.dm).
+"""Converts vg13's botany sprites the generated seeds don't cover: clay pot in-hands, clay fragments, sandstone
+sheets (soil.dm, hydro_tools.dm), flora data disks and their box (seed_machines.dm).
 
-    python3 Tools/_VG/botany/gen_claypot_sprites.py [../vgstation13]
+    python3 Tools/_VG/botany/gen_botany_sprites.py [../vgstation13]
 """
 import os
 import sys
@@ -27,6 +28,10 @@ def main():
     for side in ('left', 'right'):
         add_states(os.path.join(vg, 'icons', 'mob', 'in-hand', side, 'sheets_n_ores.dmi'), sheets, ['sheet-sandstone'],
                    rename=lambda n, s=side: f'inhand-{s}')
+    disks = os.path.join(TEX, 'obj', 'datadisks.rsi')
+    add_states(os.path.join(vg, 'icons', 'obj', 'datadisks.dmi'), disks, ['disk_botany'])
+    add_states(os.path.join(vg, 'icons', 'obj', 'storage', 'smallboxes.dmi'), os.path.join(TEX, 'obj', 'storage', 'smallboxes.rsi'),
+               ['botanydisk'])
 
 
 if __name__ == '__main__':

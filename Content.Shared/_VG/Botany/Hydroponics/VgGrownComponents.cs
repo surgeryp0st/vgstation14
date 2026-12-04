@@ -43,6 +43,10 @@ public sealed partial class VgSeedPacketComponent : Component
     [ViewVariables]
     public VgSeedData? Data;
 
+    /// <summary>vg13 modified: the percent chance the next bioballistic delivery fails (101 once one has).</summary>
+    [ViewVariables]
+    public int Modified;
+
     /// <summary>The plant RSI drawn (its "seed" state), for packets of lines that aren't prototypes.</summary>
     [DataField, AutoNetworkedField]
     public string? Rsi;

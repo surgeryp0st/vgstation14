@@ -799,7 +799,7 @@ public sealed partial class VgHydroTraySystem : EntitySystem
     }
 
     /// <summary>vg13 add_newline_to_controller(): a line gets its variety number the first time something of it leaves the tray.</summary>
-    private void RegisterLine(VgSeedData seed)
+    public void RegisterLine(VgSeedData seed)
     {
         if (seed.Roundstart || seed.Uid != 0)
             return;

@@ -34,6 +34,8 @@
   - SeedExtractorMachineCircuitboard
   - HydroponicsTrayMachineCircuitboard
   - ReagentGrinderIndustrialMachineCircuitboard
+  - VgBotanyExtractorMachineCircuitboard # VG: vg13's gene machines
+  - VgBotanyEditorMachineCircuitboard # VG
 
 - type: technology
   id: CritterMechs

@@ -1,0 +1,122 @@
+# vg13 /obj/machinery/botany (seed_machines.dm): VgGeneMachineSystem. Each takes a seed packet and a flora disk.
+- type: entity
+  abstract: true
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
+  id: VgGeneMachineBase
+  components:
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ContainerContainer
+    containers:
+      vg_gene_seed: !type:ContainerSlot
+      vg_gene_disk: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vg_gene_seed
+    - vg_gene_disk
+  - type: ActivatableUI
+    key: enum.VgGeneMachineUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.VgGeneMachineUiKey.Key:
+        type: VgGeneMachineBoundUserInterface
+  - type: ApcPowerReceiver
+    powerLoad: 100
+
+# vg13 /obj/machinery/botany/extractor: scans a packet (destroying it) and copies a gene group onto a blank disk.
+- type: entity
+  parent: VgGeneMachineBase
+  id: VgBotanyExtractor
+  name: lysis-isolation centrifuge
+  description: A machine that isolates aspects of plants.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/hydroponics/hydro_tools.rsi
+    snapCardinals: true
+    layers:
+    - state: traitcopier-off
+    - state: traitcopier
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: VgGeneMachine
+    kind: Extractor
+  - type: Machine
+    board: VgBotanyExtractorMachineCircuitboard
+
+# vg13 /obj/machinery/botany/editor: fires a disk's genes into a packet, splicing or purging.
+- type: entity
+  parent: VgGeneMachineBase
+  id: VgBotanyEditor
+  name: bioballistic delivery system
+  description: A machine that can modify plants.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/hydroponics/hydro_tools.rsi
+    snapCardinals: true
+    state: traitgun
+  - type: VgGeneMachine
+    kind: Editor
+  - type: Machine
+    board: VgBotanyEditorMachineCircuitboard
+
+# vg13's boards ask for scanning modules, micro lasers, console screens and a matter bin, which SS14's machine parts
+# don't have: a manipulator, glass and cable stand in for them.
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgBotanyExtractorMachineCircuitboard
+  name: lysis-isolation centrifuge machine board
+  description: A circuit board used to run a machine that isolates aspects of plants.
+  components:
+  - type: Sprite
+    state: service
+  - type: MachineBoard
+    prototype: VgBotanyExtractor
+    stackRequirements:
+      Manipulator: 1
+      Glass: 2
+      Cable: 1
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgBotanyEditorMachineCircuitboard
+  name: bioballistic delivery system machine board
+  description: A circuit board used to run a machine that can modify plants.
+  components:
+  - type: Sprite
+    state: service
+  - type: MachineBoard
+    prototype: VgBotanyEditor
+    stackRequirements:
+      Manipulator: 1
+      Glass: 1
+      Cable: 1
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: VgBotanyExtractorMachineCircuitboard
+  result: VgBotanyExtractorMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: VgBotanyEditorMachineCircuitboard
+  result: VgBotanyEditorMachineCircuitboard

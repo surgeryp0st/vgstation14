@@ -53,6 +53,7 @@
   - HydroponicsToolSpade
   - HydroponicsToolClippers
   - PlantAnalyzer
+  - VgFloraDisk # VG: vg13's flora data disk
 
 ## Dynamic
 
@@ -88,6 +89,8 @@
   - FatExtractorMachineCircuitboard
   - HydroponicsTrayMachineCircuitboard # roundstart gear being unlocked roundstart when
   - SeedExtractorMachineCircuitboard # ^
+  - VgBotanyExtractorMachineCircuitboard # VG: vg13's gene machines
+  - VgBotanyEditorMachineCircuitboard # VG
   - MassMediaCircuitboard
   - ReagentGrinderIndustrialMachineCircuitboard
   - JukeboxCircuitBoard

@@ -1,0 +1,40 @@
+# vg13 /obj/item/weapon/disk/botany (seed_machines.dm): carries gene groups from the lysis-isolation centrifuge to the
+# bioballistic delivery system (VgGeneMachineSystem).
+- type: entity
+  parent: BaseItem
+  id: VgFloraDisk
+  name: flora data disk
+  description: A small disk used for carrying data on plant genetics.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/datadisks.rsi
+    state: disk_botany
+  - type: Item
+    size: Tiny
+  - type: VgFloraDisk
+
+# vg13 /obj/item/weapon/storage/box/botanydisk: a box of seven flora disks.
+- type: entity
+  parent: BoxCardboard
+  id: VgBoxFloraDisk
+  name: flora disk box
+  description: A box of flora data disks.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/storage/smallboxes.rsi
+    layers:
+    - state: botanydisk
+  - type: StorageFill
+    contents:
+    - id: VgFloraDisk
+      amount: 7
+
+- type: latheRecipe
+  id: VgFloraDisk
+  result: VgFloraDisk
+  categories:
+  - Tools
+  completetime: 1
+  materials:
+    Steel: 30
+    Glass: 10
