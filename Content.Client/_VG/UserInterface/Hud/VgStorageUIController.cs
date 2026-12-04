@@ -42,6 +42,12 @@ public sealed class VgStorageUIController : UIController, IOnStateExited<Gamepla
     private readonly List<Control> _controls = new();
     private readonly List<EntityUid> _shown = new();
 
+    /// <summary>The storage shown, for tests.</summary>
+    public StorageBoundUserInterface? OpenStorage => _open;
+
+    /// <summary>The boxes, items and close button shown (boxes first), for tests.</summary>
+    public IReadOnlyList<Control> Controls => _controls;
+
     /// <summary>Shows the storage as vg13's boxes; false to leave it to SS14's window.</summary>
     public bool TryOpen(StorageBoundUserInterface bui)
     {
@@ -211,13 +217,15 @@ public sealed class VgStorageUIController : UIController, IOnStateExited<Gamepla
     ///     An item in a box: its sprite, clicked to take it out (or use what's in your hand on it), examined or given
     ///     its verbs like SS14's storage pieces.
     /// </summary>
-    private sealed class VgStorageItem : Control
+    public sealed class VgStorageItem : Control
     {
         [Dependency] private IEntityManager _entity = default!;
         [Dependency] private IUserInterfaceManager _ui = default!;
 
         private readonly EntityUid _item;
         private readonly EntityUid _storage;
+
+        public EntityUid Item => _item;
 
         public VgStorageItem(EntityUid item, EntityUid storage)
         {

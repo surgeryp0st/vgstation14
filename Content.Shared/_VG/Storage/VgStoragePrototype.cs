@@ -12,6 +12,13 @@ public sealed partial class VgStoragePrototype : IPrototype
     [IdDataField]
     public string ID { get; private set; } = default!;
 
+    /// <summary>
+    ///     vg13 w_class of the container itself (storage.dm: medium), in place of SS14's item size: SS14 makes boxes
+    ///     large, vg13 medium, so they go in backpacks.
+    /// </summary>
+    [DataField]
+    public int WClass = VgStorageSystem.Medium;
+
     /// <summary>vg13 fits_max_w_class: the biggest item size it takes (1 tiny to 5 huge).</summary>
     [DataField]
     public int FitsMaxWClass = VgStorageSystem.Small;

@@ -86,6 +86,12 @@ public sealed class VgStorageSystem : EntitySystem
     }
 
     /// <summary>vg13 w_class, from SS14's item size.</summary>
+    /// <summary>vg13 w_class of this item: a storage's own from its vgStorage entry, otherwise from its SS14 size.</summary>
+    public int WClass(EntityUid uid, ItemComponent item)
+    {
+        return HasComp<StorageComponent>(uid) ? Get(uid).WClass : WClass(item);
+    }
+
     public static int WClass(ItemComponent item)
     {
         return item.Size.Id switch
@@ -110,7 +116,7 @@ public sealed class VgStorageSystem : EntitySystem
             return null;
 
         var spec = Get(uid);
-        var size = WClass(item);
+        var size = WClass(insert, item);
         if (size > spec.FitsMaxWClass)
         {
             reason = "comp-storage-too-big";
@@ -120,7 +126,7 @@ public sealed class VgStorageSystem : EntitySystem
         // A storage item doesn't go in a storage item as big as it.
         if (HasComp<StorageComponent>(insert)
             && TryComp<ItemComponent>(uid, out var own)
-            && size >= WClass(own))
+            && size >= WClass(uid, own))
         {
             reason = "comp-storage-too-big";
             return false;
@@ -135,7 +141,7 @@ public sealed class VgStorageSystem : EntitySystem
         {
             count++;
             if (TryComp<ItemComponent>(contained, out var containedItem))
-                total += WClass(containedItem);
+                total += WClass(contained, containedItem);
         }
         if (spec.StorageSlots > 0 && count >= spec.StorageSlots || total + size > spec.MaxCombinedWClass)
         {
@@ -154,7 +160,7 @@ public sealed class VgStorageSystem : EntitySystem
         foreach (var contained in storage.Container.ContainedEntities)
         {
             if (TryComp<ItemComponent>(contained, out var containedItem))
-                total += WClass(containedItem);
+                total += WClass(contained, containedItem);
         }
         return Math.Min(spec.FitsMaxWClass, spec.MaxCombinedWClass - total);
     }
