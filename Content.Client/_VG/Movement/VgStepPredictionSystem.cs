@@ -69,6 +69,7 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
     private GameTick? _handoff;
 
 
+
     /// <summary>
     ///     Server slides that started before this (server time) were drawn already by prediction, and aren't replayed.
     /// </summary>
@@ -394,13 +395,14 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
             return;
         }
 
-        // A step can reach the server a little late; wait a moment before calling it wrong. A client that isn't ahead
-        // of the server (the integration tests' lockstep) guesses a step a tick after the server made it.
+        // A step can reach the server a little late; wait a moment before calling it wrong. It can be made a little
+        // early too: the server steps on its own move delay while the key is held, so after a hitch on the client (or
+        // in the integration tests' lockstep) its steps come a few ticks before the guessed ones.
         var graceTicks = (uint) Math.Ceiling(Grace / _timing.TickPeriod);
         for (uint i = 1; i <= graceTicks; i++)
         {
             if (i < lastServer.Value && Close(server, Expected(new GameTick(lastServer.Value - i))) ||
-                i <= 2 && Close(server, Expected(new GameTick(lastServer.Value + i))))
+                Close(server, Expected(new GameTick(lastServer.Value + i))))
             {
                 return;
             }
