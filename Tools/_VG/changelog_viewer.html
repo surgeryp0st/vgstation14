@@ -1,0 +1,230 @@
+<!doctype html>
+<!--
+  Upstream (wizden) changelog viewer, drawn like the in-game changelog window
+  (Content.Client/Changelog). Open this file in a browser; it fetches the
+  changelogs live from GitHub. "new changes" marks entries newer than the last
+  time you opened the Changelog tab here (kept in localStorage per source).
+  Add ?repo=owner/name&branch=x to the URL to read another fork.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog</title>
+<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+<style>
+  :root {
+    --bg: #0e0e10;
+    --window: #25252a;
+    --titlebar: #1b1b1e;
+    --gold: #a88b5e;
+    --text: #e0e0e0;
+    --sub: #888;
+    --tab: #35353c;
+    --tab-active: #4c4c55;
+    --divider: #3e3e45;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 13px/1.35 "Noto Sans", "Segoe UI", system-ui, sans-serif; }
+  .window { max-width: 760px; height: calc(100vh - 32px); margin: 16px auto; display: flex; flex-direction: column;
+    background: var(--window); border: 1px solid #000; box-shadow: 0 4px 24px #000a; }
+  .titlebar { background: var(--titlebar); padding: 6px 10px; display: flex; align-items: center; gap: 8px;
+    border-bottom: 2px solid var(--gold); }
+  .titlebar h1 { margin: 0; font-size: 15px; font-weight: 700; color: var(--gold); flex: 1; }
+  .titlebar select, .titlebar button { background: var(--tab); color: var(--text); border: 1px solid #000;
+    font: inherit; padding: 2px 6px; cursor: pointer; }
+  .tabs { display: flex; gap: 2px; padding: 4px 4px 0; }
+  .tabs button { background: var(--tab); color: var(--text); border: 0; padding: 4px 12px; font: inherit; cursor: pointer; }
+  .tabs button.active { background: var(--tab-active); }
+  .body { flex: 1; overflow-y: auto; margin: 0 4px; padding: 5px; background: #202024; }
+  .heading { color: var(--gold); font-weight: 700; font-size: 15px; margin: 6px 0 0 4px; }
+  .author { margin: 0 0 0 6px; color: #aaa; }
+  .author b { color: #eee; font-weight: 400; }
+  .gap { height: 8px; }
+  .entry { display: flex; margin: 1px 10px 2px 14px; }
+  .entry .icon { width: 16px; height: 16px; flex: none; margin: 2px 0 0 2px; }
+  .entry .icon svg { width: 16px; height: 16px; display: block; }
+  .entry .text { margin-left: 6px; white-space: pre-wrap; }
+  .entry a { color: inherit; text-decoration: none; }
+  .entry a:hover { text-decoration: underline; }
+  .newdiv { display: flex; justify-content: center; align-items: flex-end; gap: 4px; color: var(--sub); margin-top: 6px; }
+  .newdiv .icon svg { width: 8px; height: 8px; margin: 0 4px 3px; }
+  hr { border: 0; border-top: 2px solid var(--divider); margin: 2px 0; }
+  .footer { text-align: right; color: var(--sub); padding: 0 8px 4px; font-size: 12px; }
+  .msg { color: var(--sub); padding: 16px; }
+</style>
+</head>
+<body>
+<div class="window">
+  <div class="titlebar">
+    <h1>Changelog</h1>
+    <select id="source" title="Which repository to read"></select>
+    <button id="unread" title="Forget what you've read, so everything counts as new">Mark unread</button>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="body" id="body"><div class="msg">Loading…</div></div>
+  <hr>
+  <div class="footer" id="footer"></div>
+</div>
+<script>
+const params = new URLSearchParams(location.search);
+const SOURCES = [
+  { repo: "space-wizards/space-station-14", branch: "master", label: "Upstream (wizden)" },
+  { repo: "surgeryp0st/vgstation14", branch: "master", label: "vgstation14 fork" },
+];
+if (params.get("repo") && !SOURCES.some(s => s.repo === params.get("repo")))
+  SOURCES.unshift({ repo: params.get("repo"), branch: params.get("branch") || "master", label: params.get("repo") });
+const source = SOURCES.find(s => s.repo === params.get("repo")) || SOURCES[0];
+if (params.get("branch")) source.branch = params.get("branch");
+
+const raw = p => `https://raw.githubusercontent.com/${source.repo}/${source.branch}/${p}`;
+const TABS = ["Changelog", "Maps", "Rules", "Admin"]; // the game hides Admin from non-admins
+const ICONS = {
+  Add: ["plus", "#6ED18D"], Remove: ["minus", "#D16E6E"], Fix: ["bug", "#D1BA6E"], Tweak: ["wrench", "#6E96D1"],
+};
+const svgs = {};
+const readKey = `changelog-last-read:${source.repo}@${source.branch}`;
+
+const sel = document.getElementById("source");
+for (const s of SOURCES) {
+  const o = new Option(s.label, s.repo, false, s === source);
+  sel.add(o);
+}
+sel.onchange = () => { location.search = "?repo=" + encodeURIComponent(sel.value); };
+document.getElementById("unread").onclick = () => { localStorage.removeItem(readKey); location.reload(); };
+
+async function icon(name, color) {
+  if (!(name in svgs)) {
+    svgs[name] = fetch(raw(`Resources/Textures/Interface/Changelog/${name}.svg`))
+      .then(r => r.ok ? r.text() : "")
+      .then(t => t.replace(/<\?xml[^>]*>/, "").replace(/fill:#ffffff/gi, "fill:currentColor"))
+      .catch(() => "");
+  }
+  const span = document.createElement("span");
+  span.className = "icon";
+  span.style.color = color;
+  span.innerHTML = await svgs[name];
+  return span;
+}
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+async function render(name, entries, lastRead) {
+  const body = document.getElementById("body");
+  body.replaceChildren();
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const yesterday = new Date(today); yesterday.setDate(today.getDate() - 1);
+  const maxId = Math.max(0, ...entries.map(e => e.id ?? 0));
+  let hasRead = name !== "Changelog" || maxId <= lastRead;
+
+  const byDay = new Map();
+  for (const e of entries) {
+    const k = dayKey(new Date(e.time));
+    if (!byDay.has(k)) byDay.set(k, []);
+    byDay.get(k).push(e);
+  }
+  const days = [...byDay.keys()].sort().reverse();
+
+  for (const day of days) {
+    const groups = new Map();
+    for (const e of byDay.get(day)) {
+      const read = (e.id ?? 0) <= lastRead;
+      const k = JSON.stringify([e.author, read]);
+      if (!groups.has(k)) groups.set(k, { author: e.author, read, entries: [] });
+      groups.get(k).entries.push(e);
+    }
+    const ordered = [...groups.values()].sort((a, b) =>
+      (a.read - b.read) || a.author.localeCompare(b.author));
+
+    const heading = el("div", "heading",
+      day === dayKey(today) ? "Today" : day === dayKey(yesterday) ? "Yesterday" : day);
+    body.append(heading);
+
+    let first = true;
+    for (const g of ordered) {
+      if (!first) body.append(el("div", "gap"));
+      if (g.read && !hasRead) {
+        hasRead = true;
+        const div = el("div");
+        const row = el("div", "newdiv");
+        row.append(await icon("up_arrow", "#888"), el("span", null, "new changes"), await icon("up_arrow", "#888"));
+        div.append(row, el("hr"));
+        if (first) body.insertBefore(div, heading); else body.append(div);
+      }
+      first = false;
+
+      const author = el("div", "author");
+      author.append(el("b", null, g.author), " changed:");
+      body.append(author);
+
+      for (const e of g.entries) {
+        for (const c of e.changes || []) {
+          const row = el("div", "entry");
+          const [file, color] = ICONS[c.type] || ICONS.Tweak;
+          row.append(await icon(file, color));
+          if ((e.labels || []).includes("Intent: Experimental"))
+            row.append(await icon("test-tube", "#A0D16E"));
+          const text = el("span", "text");
+          if (e.url) {
+            const a = el("a", null, c.message);
+            a.href = e.url; a.target = "_blank"; a.rel = "noopener";
+            a.title = `#${e.id} · ${new Date(e.time).toLocaleString()}`;
+            text.append(a);
+          } else text.textContent = c.message;
+          row.append(text);
+          body.append(row);
+        }
+      }
+    }
+  }
+  if (!entries.length) body.append(el("div", "msg", "No entries."));
+  body.scrollTop = 0;
+  return maxId;
+}
+
+async function main() {
+  const lastRead = Number(localStorage.getItem(readKey) ?? 0);
+  const logs = {};
+  await Promise.all(TABS.map(async t => {
+    try {
+      const r = await fetch(raw(`Resources/Changelog/${t}.yml`));
+      if (!r.ok) return;
+      logs[t] = jsyaml.load(await r.text())?.Entries || [];
+    } catch { /* tab missing */ }
+  }));
+
+  const tabsEl = document.getElementById("tabs");
+  const shown = TABS.filter(t => logs[t]);
+  if (!shown.length) {
+    document.getElementById("body").innerHTML =
+      `<div class="msg">Couldn't load the changelog from ${source.repo}@${source.branch}.</div>`;
+    return;
+  }
+  const open = async t => {
+    for (const b of tabsEl.children) b.classList.toggle("active", b.textContent === t);
+    const maxId = await render(t, logs[t], lastRead);
+    if (t === "Changelog") localStorage.setItem(readKey, String(Math.max(lastRead, maxId)));
+  };
+  for (const t of shown) {
+    const b = el("button", null, t);
+    b.onclick = () => open(t);
+    tabsEl.append(b);
+  }
+  const main = logs.Changelog || [];
+  const newest = main.reduce((a, e) => (e.id ?? 0) > (a?.id ?? 0) ? e : a, null);
+  document.getElementById("footer").textContent =
+    `${source.repo}@${source.branch}` + (newest ? ` · latest #${newest.id}, ${new Date(newest.time).toLocaleDateString()}` : "");
+  await open(shown[0]);
+}
+main();
+</script>
+</body>
+</html>
