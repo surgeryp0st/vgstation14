@@ -109,6 +109,13 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
     private (EntityUid Grid, Vector2 Pos)? _lastDrawn;
 
     /// <summary>
+    ///     Steps made while waiting for the server to catch up, guessed once it has.
+    /// </summary>
+    private readonly List<PendingStep> _pending = new();
+
+    private record struct PendingStep(GameTick Tick, TimeSpan Time, Direction Dir, TimeSpan Glide);
+
+    /// <summary>
     ///     How long a guess that doesn't move takes to settle from where the mob was drawn onto its tile.
     /// </summary>
     private static readonly TimeSpan SettleTime = TimeSpan.FromSeconds(0.1);
@@ -145,17 +152,51 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
 
         // Things the server moves along with the step (what you pull), diagonal steps (ghosts) and steps between
         // grids aren't guessed.
-        if (!Guessable(ent, xform, args.Dir, out var grid) || _correcting || _handoff != null || _unpredicted > _timing.LastRealTick ||
-            _steps.Count > 0 && _grid != grid.Owner)
+        if (!Guessable(ent, xform, args.Dir, out var grid) || _steps.Count > 0 && _grid != grid.Owner)
         {
             Unpredicted(tick);
+            _pending.Clear();
             return;
         }
 
+        // Waiting for the server to catch up (after a step it settled, or a wrong guess): the step is kept, to be
+        // guessed once the server's state has caught up, instead of pushing the wait further out (a walk faster than
+        // the round trip would never catch up).
+        if (_correcting || _handoff != null || _unpredicted > _timing.LastRealTick)
+        {
+            _pending.Add(new PendingStep(tick, _timing.CurTime, args.Dir, args.Glide));
+            return;
+        }
+
+        // Steps made while waiting that the server's state doesn't have yet: guessed now, from where it has the mob.
         _grid = grid.Owner;
+        foreach (var pending in _pending)
+        {
+            if (pending.Tick <= _timing.LastRealTick)
+                continue;
+
+            if (!Guess(ent, grid, xform, pending.Tick, pending.Time, pending.Dir, pending.Glide))
+            {
+                _pending.Clear();
+                Unpredicted(tick);
+                return;
+            }
+        }
+
+        _pending.Clear();
+        if (!Guess(ent, grid, xform, tick, _timing.CurTime, args.Dir, args.Glide))
+            Unpredicted(tick);
+    }
+
+    /// <summary>
+    ///     Guesses a step the server makes on <paramref name="tick"/>. False if it's the server's to settle.
+    /// </summary>
+    private bool Guess(EntityUid ent, Entity<MapGridComponent> grid, TransformComponent xform, GameTick tick, TimeSpan time,
+        Direction dir, TimeSpan glide)
+    {
         var from = _steps.Count > 0 ? _steps[^1].To : _map.TileCenterToVector(grid, _map.LocalToTile(grid, grid.Comp, xform.Coordinates));
         var fromTile = _map.LocalToTile(grid, grid.Comp, new EntityCoordinates(grid, from));
-        var toTile = fromTile + args.Dir.ToIntVec();
+        var toTile = fromTile + dir.ToIntVec();
         var blocker = _tile.Blocker(ent, grid, fromTile, toTile);
 
         // Bumping what can move (a mob, a crate) or a door is the server's to settle: a push, a swap or a door that
@@ -165,8 +206,7 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
         {
             if (_steps.Count > 0)
                 _handoff = tick;
-            Unpredicted(tick);
-            return;
+            return false;
         }
 
         var to = blocker == null ? _map.TileCenterToVector(grid, toTile) : from;
@@ -181,7 +221,7 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
                 startReal = end;
         }
 
-        var duration = to == from ? TimeSpan.Zero : args.Glide;
+        var duration = to == from ? TimeSpan.Zero : glide;
         Vector2? drawFrom = null;
         if (_steps.Count == 0 && _lastDrawn is { } last && last.Grid == grid.Owner && !Close(last.Pos, from) &&
             (last.Pos - from).LengthSquared() < 2)
@@ -191,13 +231,14 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
                 duration = SettleTime;
         }
 
-        _steps.Add(new PredictedStep(tick, _timing.CurTime, from, to, args.Dir, startReal, duration, drawFrom));
+        _steps.Add(new PredictedStep(tick, time, from, to, dir, startReal, duration, drawFrom));
         if (to != from)
         {
             _drawn.RemoveAll(x => _timing.CurTime - x.Time > TimeSpan.FromSeconds(1));
-            _drawn.Add((_timing.CurTime, to));
+            _drawn.Add((time, to));
         }
-        _facing = args.Dir;
+        _facing = dir;
+        return true;
     }
 
     private bool Guessable(EntityUid uid, TransformComponent xform, Direction dir, out Entity<MapGridComponent> grid)
@@ -436,6 +477,7 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
         _correcting = false;
         _handoff = null;
         _lastDrawn = null;
+        _pending.Clear();
         ReleaseFacing();
         _owner = null;
         _grid = null;
