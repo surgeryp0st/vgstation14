@@ -16,6 +16,8 @@ public sealed class VgChickenVisualsSystem : VisualizerSystem<VgChickenComponent
 
         var dead = AppearanceSystem.TryGetData<MobState>(uid, MobStateVisuals.State, out var state, args.Component) &&
                    state != MobState.Alive;
+        if (AppearanceSystem.TryGetData<bool>(uid, VgChickenVisuals.Plucked, out var plucked, args.Component) && plucked)
+            color = "plucked";
         SpriteSystem.LayerSetRsiState((uid, args.Sprite), 0, dead ? $"chicken_{color}_dead" : $"chicken_{color}");
     }
 }
@@ -29,5 +31,16 @@ public sealed class VgEggIncubatorVisualsSystem : VisualizerSystem<VgEggIncubato
             return;
         AppearanceSystem.TryGetData<bool>(uid, VgEggIncubatorVisuals.Active, out var active, args.Component);
         SpriteSystem.LayerSetRsiState((uid, args.Sprite), 0, active ? "incubator_old_on" : "incubator_old");
+    }
+}
+
+/// <summary>vg13 egg icon_state "egg-[colour]" once a crayon's coloured it.</summary>
+public sealed class VgEggVisualsSystem : VisualizerSystem<VgEggComponent>
+{
+    protected override void OnAppearanceChange(EntityUid uid, VgEggComponent component, ref AppearanceChangeEvent args)
+    {
+        if (args.Sprite == null || !AppearanceSystem.TryGetData<string>(uid, VgEggVisuals.Color, out var color, args.Component))
+            return;
+        SpriteSystem.LayerSetRsiState((uid, args.Sprite), 0, $"egg-{color}");
     }
 }

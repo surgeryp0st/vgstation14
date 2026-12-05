@@ -9,6 +9,7 @@
       RollingPin: 4
       MortarAndPestle: 1
       HandheldJuicer: 1
+      VgCanOpener: 2 # VG: vg13 can opener
   - name: vending-machine-category-cutlery
     icon: { entity: Fork }
     startingInventory:

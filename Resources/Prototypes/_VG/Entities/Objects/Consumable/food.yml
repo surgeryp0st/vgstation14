@@ -259,6 +259,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 4
+    utensil: [ Spoon ]
   - type: VgFood
     flags: [Animal, Lactose, Liquid, Sweet]
 
@@ -281,6 +282,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 5
+    utensil: [ Spoon ]
     trash:
     - VgTrashSnackBowl
   - type: VgFood
@@ -485,6 +487,7 @@
         Quantity: 8
   - type: Edible
     transferAmount: 2
+    utensil: [ Spoon ]
     trash:
     - VgTrashSnackBowl
   - type: VgFood
@@ -628,6 +631,7 @@
       maxVol: 100
   - type: Edible
     transferAmount: 3
+    utensil: [ Fork, Spoon ]
   - type: VgFood
     flags: [Liquid, Meat]
     fillingColor: "#FF9700"
@@ -646,6 +650,7 @@
       maxVol: 100
   - type: Edible
     transferAmount: 3
+    utensil: [ Fork, Spoon ]
   - type: VgFood
     flags: [Liquid, Meat]
     fillingColor: "#FF9700"
@@ -708,6 +713,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 3
+    utensil: [ Fork, Spoon ]
     trash:
     - VgTrashEmptybowl
   - type: VgFood
@@ -754,6 +760,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 1
+    utensil: [ Fork, Spoon ]
     trash:
     - VgTrashEmptybowl
   - type: VgFood
@@ -778,6 +785,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 3
+    utensil: [ Fork, Spoon ]
     trash:
     - VgTrashEmptybowl
   - type: VgFood
@@ -804,6 +812,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 5
+    utensil: [ Spoon ]
   - type: VgFood
     flags: [Animal, Liquid]
     fillingColor: "#FF3300"
@@ -1334,6 +1343,7 @@
         Quantity: 6
   - type: Edible
     transferAmount: 1
+    utensil: None
     trash:
     - VgTrashBustanuts
 
@@ -1923,6 +1933,7 @@
         Quantity: 2
   - type: Edible
     transferAmount: 1
+    utensil: None
 
 - type: entity
   parent: VgFoodBase
@@ -1997,6 +2008,7 @@
         Quantity: 4
   - type: Edible
     transferAmount: 2
+    utensil: None
     trash:
     - VgTrashChipsCheesie
   - type: VgFood
@@ -2022,6 +2034,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 3
+    utensil: [ Spoon ]
     trash:
     - VgTrashEmptybowl
   - type: VgFood
@@ -2263,6 +2276,7 @@
         Quantity: 3
   - type: Edible
     transferAmount: 1
+    utensil: None
     trash:
     - VgTrashChips
   - type: VgFood
@@ -2285,6 +2299,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 1
+    utensil: None
   - type: VgFood
     fillingColor: "#FFB700"
 
@@ -2305,6 +2320,7 @@
         Quantity: 7
   - type: Edible
     transferAmount: 1
+    utensil: None
   - type: VgFood
     flags: [Animal, Lactose]
     fillingColor: "#FFB700"
@@ -2328,6 +2344,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 2
+    utensil: None
   - type: VgFood
     fillingColor: "#FFB700"
 
@@ -2350,6 +2367,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 2
+    utensil: None
   - type: VgFood
     fillingColor: "#FFB700"
 
@@ -2372,6 +2390,7 @@
         Quantity: 7
   - type: Edible
     transferAmount: 2
+    utensil: None
   - type: VgFood
     fillingColor: "#FFB700"
 
@@ -2396,6 +2415,7 @@
         Quantity: 2
   - type: Edible
     transferAmount: 2
+    utensil: None
   - type: VgFood
     fillingColor: "#FFB700"
 
@@ -2418,6 +2438,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 2
+    utensil: None
   - type: VgFood
     fillingColor: "#FFB700"
 
@@ -2438,6 +2459,7 @@
         Quantity: 7
   - type: Edible
     transferAmount: 1
+    utensil: None
   - type: VgFood
     fillingColor: "#FFB700"
 
@@ -2458,6 +2480,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 2
+    utensil: None
   - type: VgFood
     flags: [Meat]
     fillingColor: "#FFB700"
@@ -2864,6 +2887,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 5
+    utensil: [ Spoon ]
   - type: VgFood
     flags: [Liquid, Sweet]
 
@@ -2888,6 +2912,7 @@
         Quantity: 2
   - type: Edible
     transferAmount: 5
+    utensil: [ Spoon ]
     trash:
     - VgTrashSnackBowl
   - type: VgFood
@@ -3223,6 +3248,7 @@
         Quantity: 20
   - type: Edible
     transferAmount: 3
+    utensil: [ Spoon ]
   - type: VgFood
     flags: [Meat]
 
@@ -3243,6 +3269,7 @@
         Quantity: 20
   - type: Edible
     transferAmount: 3
+    utensil: [ Spoon ]
   - type: VgFood
     flags: [Meat]
 
@@ -3263,6 +3290,7 @@
         Quantity: 20
   - type: Edible
     transferAmount: 3
+    utensil: [ Spoon ]
   - type: VgFood
     flags: [Meat]
 
@@ -3285,6 +3313,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 3
+    utensil: [ Spoon ]
   - type: VgFood
     flags: [Meat]
 
@@ -3305,6 +3334,7 @@
         Quantity: 20
   - type: Edible
     transferAmount: 3
+    utensil: [ Spoon ]
   - type: VgFood
     flags: [Meat]
 
@@ -3672,6 +3702,7 @@
         Quantity: 3
   - type: Edible
     transferAmount: 2
+    utensil: None
   - type: VgCustomizable
     baseState: cookiecustom
     ingMax: 100
@@ -3695,6 +3726,7 @@
         Quantity: 3
   - type: Edible
     transferAmount: 2
+    utensil: None
   - type: VgCustomizable
     baseState: cottoncandycustom
     ingMax: 100
@@ -3940,6 +3972,7 @@
         Quantity: 3
   - type: Edible
     transferAmount: 2
+    utensil: [ Fork, Spoon ]
     trash:
     - VgTrashPlate
   - type: VgCustomizable
@@ -4227,6 +4260,7 @@
         Quantity: 3
   - type: Edible
     transferAmount: 2
+    utensil: [ Spoon ]
     trash:
     - VgTrashBowl
   - type: VgCustomizable
@@ -4501,6 +4535,7 @@
         Quantity: 2
   - type: Edible
     transferAmount: 2
+    utensil: None
     trash:
     - VgTrashDiscountchocolate
   - type: VgFood
@@ -5806,6 +5841,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 2
+    utensil: [ Fork, Spoon ]
   - type: VgFood
     flags: [Animal, Lactose]
     fillingColor: "#FFEC4D"
@@ -6091,6 +6127,7 @@
         Quantity: 6
   - type: Edible
     transferAmount: 4
+    utensil: [ Spoon ]
   - type: VgFood
     fillingColor: "#FF3300"
 
@@ -6151,6 +6188,7 @@
         Quantity: 20
   - type: Edible
     transferAmount: 2
+    utensil: [ Fork, Spoon ]
   - type: VgFood
     flags: [Animal, Lactose, Sweet]
     fillingColor: "#FFEC4D"
@@ -6172,6 +6210,7 @@
         Quantity: 20
   - type: Edible
     transferAmount: 2
+    utensil: [ Fork, Spoon ]
   - type: VgFood
     flags: [Animal, Lactose, Sweet]
     fillingColor: "#FFEC4D"
@@ -6193,6 +6232,7 @@
         Quantity: 20
   - type: Edible
     transferAmount: 2
+    utensil: [ Fork, Spoon ]
   - type: VgFood
     flags: [Animal, Lactose, Sweet]
     fillingColor: "#FFEC4D"
@@ -6304,6 +6344,7 @@
         Quantity: 1
   - type: Edible
     transferAmount: 1
+    utensil: None
   - type: VgFood
     flags: [Meat]
 
@@ -6629,6 +6670,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 5
+    utensil: [ Fork, Spoon ]
     trash:
     - VgTrashSnackBowl
   - type: VgFood
@@ -6656,6 +6698,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 5
+    utensil: [ Fork, Spoon ]
     trash:
     - VgTrashSnackBowl
   - type: VgFood
@@ -6727,6 +6770,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 3
+    utensil: [ Spoon ]
   - type: VgFood
     flags: [Animal, Lactose, Sweet]
 
@@ -6839,6 +6883,7 @@
         Quantity: 6
   - type: Edible
     transferAmount: 3
+    utensil: [ Fork, Spoon ]
   - type: VgFood
     flags: [Animal, Lactose, Sweet]
 
@@ -6863,6 +6908,7 @@
         Quantity: 2
   - type: Edible
     transferAmount: 5
+    utensil: [ Spoon ]
     trash:
     - VgTrashSnackBowl
   - type: VgFood
@@ -7470,6 +7516,7 @@
       maxVol: 20
   - type: Edible
     transferAmount: 5
+    utensil: None
     trash:
     - VgTrashLollipopstick
   - type: VgFood
@@ -7489,6 +7536,7 @@
       maxVol: 20
   - type: Edible
     transferAmount: 5
+    utensil: None
     trash:
     - VgTrashLollipopstick
   - type: VgFood
@@ -7508,6 +7556,7 @@
       maxVol: 20
   - type: Edible
     transferAmount: 5
+    utensil: None
     trash:
     - VgTrashLollipopstick
   - type: VgFood
@@ -8727,6 +8776,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 5
+    utensil: [ Fork, Spoon ]
     trash:
     - VgTrashSnackBowl
   - type: VgFood
@@ -8952,6 +9002,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 4
+    utensil: [ Spoon ]
     trash:
     - VgTrashSnackBowl
   - type: VgFood
@@ -9228,6 +9279,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 12
+    utensil: None
   - type: VgFood
     flags: [Meat]
 
@@ -9248,6 +9300,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 12
+    utensil: None
   - type: VgFood
     flags: [Meat]
 
@@ -9268,6 +9321,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 12
+    utensil: None
   - type: VgFood
     flags: [Meat]
 
@@ -9288,6 +9342,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 12
+    utensil: None
   - type: VgFood
     flags: [Meat]
 
@@ -9308,6 +9363,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 12
+    utensil: None
   - type: VgFood
     flags: [Meat]
 
@@ -9328,6 +9384,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 12
+    utensil: None
   - type: VgFood
     flags: [Meat]
 
@@ -9348,6 +9405,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 12
+    utensil: None
   - type: VgFood
     flags: [Meat]
 
@@ -9368,6 +9426,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 12
+    utensil: None
   - type: VgFood
     flags: [Meat]
 
@@ -9388,6 +9447,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 12
+    utensil: None
   - type: VgFood
     flags: [Meat]
 
@@ -9408,6 +9468,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 12
+    utensil: None
   - type: VgFood
     flags: [Meat]
 
@@ -9428,6 +9489,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 12
+    utensil: None
   - type: VgFood
     flags: [Meat]
 
@@ -9448,6 +9510,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 12
+    utensil: None
   - type: VgFood
     flags: [Meat]
 
@@ -9468,6 +9531,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 12
+    utensil: None
   - type: VgFood
     flags: [Meat]
 
@@ -9488,6 +9552,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 12
+    utensil: None
   - type: VgFood
     flags: [Meat]
 
@@ -9508,6 +9573,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 12
+    utensil: None
   - type: VgFood
     flags: [Meat]
 
@@ -9528,6 +9594,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 12
+    utensil: None
   - type: VgFood
     flags: [Meat]
 
@@ -9548,6 +9615,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 12
+    utensil: None
   - type: VgFood
     flags: [Meat]
 
@@ -9640,6 +9708,7 @@
         Quantity: 4
   - type: Edible
     transferAmount: 5
+    utensil: [ Spoon ]
     trash:
     - VgTrashMonkeyBowl
   - type: VgFood
@@ -9660,6 +9729,7 @@
       maxVol: 100
   - type: Edible
     transferAmount: 1
+    utensil: [ Spoon ]
     trash:
     - VgTrashEmptybowl
   - type: VgFood
@@ -9680,6 +9750,7 @@
       maxVol: 100
   - type: Edible
     transferAmount: 1
+    utensil: [ Spoon ]
     trash:
     - VgTrashEmptybowl
   - type: VgFood
@@ -9700,6 +9771,7 @@
       maxVol: 100
   - type: Edible
     transferAmount: 1
+    utensil: [ Spoon ]
     trash:
     - VgTrashEmptybowl
   - type: VgFood
@@ -9720,6 +9792,7 @@
       maxVol: 100
   - type: Edible
     transferAmount: 1
+    utensil: [ Spoon ]
     trash:
     - VgTrashEmptybowl
   - type: VgFood
@@ -10376,6 +10449,7 @@
         Quantity: 4
   - type: Edible
     transferAmount: 2
+    utensil: [ Fork, Spoon ]
   - type: VgFood
     fillingColor: "#A5782D"
 
@@ -10434,6 +10508,7 @@
       maxVol: 100
   - type: Edible
     transferAmount: 5
+    utensil: [ Spoon ]
     trash:
     - VgTrashSnackBowl
   - type: VgFood
@@ -10461,6 +10536,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 5
+    utensil: [ Spoon ]
     trash:
     - VgTrashSnackBowl
   - type: VgFood
@@ -10484,6 +10560,7 @@
         Quantity: 6
   - type: Edible
     transferAmount: 1
+    utensil: None
     trash:
     - VgTrashRaisins
 
@@ -10648,6 +10725,7 @@
         Quantity: 6
   - type: Edible
     transferAmount: 2
+    utensil: None
     trash:
     - VgTrashOldempirebar
 
@@ -10688,6 +10766,7 @@
         Quantity: 8
   - type: Edible
     transferAmount: 1
+    utensil: [ Fork, Spoon ]
   - type: VgFood
     flags: [Animal]
 
@@ -10708,6 +10787,7 @@
         Quantity: 8
   - type: Edible
     transferAmount: 1
+    utensil: [ Fork, Spoon ]
   - type: VgFood
     flags: [Animal]
 
@@ -10728,6 +10808,7 @@
         Quantity: 8
   - type: Edible
     transferAmount: 1
+    utensil: [ Fork, Spoon ]
   - type: VgFood
     flags: [Animal]
 
@@ -11616,6 +11697,7 @@
         Quantity: 2
   - type: Edible
     transferAmount: 5
+    utensil: [ Spoon ]
     trash:
     - VgTrashSnackBowl
   - type: VgFood
@@ -11731,6 +11813,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 3
+    utensil: [ Fork, Spoon ]
     trash:
     - VgTrashEmptybowl
   - type: VgFood
@@ -11771,6 +11854,7 @@
       maxVol: 100
   - type: Edible
     transferAmount: 1
+    utensil: None
     trash:
     - VgTrashPopcorn
   - type: VgFood
@@ -11790,6 +11874,7 @@
       maxVol: 100
   - type: Edible
     transferAmount: 1
+    utensil: None
     trash:
     - VgTrashPopcorn
   - type: VgFood
@@ -11809,6 +11894,7 @@
       maxVol: 100
   - type: Edible
     transferAmount: 1
+    utensil: None
     trash:
     - VgTrashPopcornHoppers
   - type: VgFood
@@ -11828,6 +11914,7 @@
       maxVol: 100
   - type: Edible
     transferAmount: 1
+    utensil: None
     trash:
     - VgTrashSnackBowl
   - type: VgFood
@@ -12013,6 +12100,7 @@
         Quantity: 8
   - type: Edible
     transferAmount: 2
+    utensil: [ Spoon ]
   - type: VgFood
     flags: [Animal, Liquid]
     fillingColor: "#720D00"
@@ -12190,6 +12278,7 @@
         Quantity: 4
   - type: Edible
     transferAmount: 2
+    utensil: [ Fork, Spoon ]
     trash:
     - VgTrashSnackBowl
   - type: VgFood
@@ -12326,6 +12415,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 5
+    utensil: [ Spoon ]
   - type: VgFood
     flags: [Liquid]
 
@@ -12692,6 +12782,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 5
+    utensil: [ Spoon ]
   - type: VgFood
     flags: [Liquid]
     fillingColor: "#C5C5FF"
@@ -14022,6 +14113,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 5
+    utensil: [ Spoon ]
   - type: VgFood
     flags: [Liquid]
     fillingColor: "#B2B2B2"
@@ -14117,6 +14209,7 @@
         Quantity: 4
   - type: Edible
     transferAmount: 2
+    utensil: None
     trash:
     - VgTrashSosjerky
   - type: VgFood
@@ -14238,6 +14331,7 @@
         Quantity: 4
   - type: Edible
     transferAmount: 2
+    utensil: None
   - type: VgFood
     flags: [Dippable]
 
@@ -14260,6 +14354,7 @@
         Quantity: 6
   - type: Edible
     transferAmount: 3
+    utensil: [ Fork, Spoon ]
     trash:
     - VgTrashSnackBowl
 
@@ -14499,6 +14594,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 10
+    utensil: [ Fork, Spoon ]
   - type: VgFood
     flags: [Liquid, Meat]
     fillingColor: "#EB7C28"
@@ -14651,6 +14747,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 3
+    utensil: [ Spoon ]
   - type: VgFood
     flags: [Animal, Lactose, Sweet]
 
@@ -15036,6 +15133,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 3
+    utensil: [ Fork, Spoon ]
     trash:
     - VgTrashEmptybowl
   - type: VgFood
@@ -15061,6 +15159,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 3
+    utensil: [ Fork, Spoon ]
     trash:
     - VgTrashEmptybowl
   - type: VgFood
@@ -15086,6 +15185,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 3
+    utensil: None
     trash:
     - VgTrashSyndiCakes
 
@@ -15279,6 +15379,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 3
+    utensil: [ Spoon ]
     trash:
     - VgTrashSnackBowl
   - type: VgFood
@@ -15397,6 +15498,7 @@
         Quantity: 3
   - type: Edible
     transferAmount: 2
+    utensil: [ Spoon ]
   - type: VgFood
     fillingColor: "#FF9933"
 
@@ -15438,6 +15540,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 5
+    utensil: [ Spoon ]
     trash:
     - VgTrashSnackBowl
   - type: VgFood
@@ -15694,6 +15797,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 5
+    utensil: [ Spoon ]
     trash:
     - VgTrashSnackBowl
   - type: VgFood
@@ -15717,6 +15821,7 @@
         Quantity: 10
   - type: Edible
     transferAmount: 5
+    utensil: [ Spoon ]
     trash:
     - VgTrashSnackBowl
   - type: VgFood
@@ -15873,6 +15978,7 @@
         Quantity: 2
   - type: Edible
     transferAmount: 2
+    utensil: [ Spoon ]
   - type: VgFood
     flags: [Animal, Lactose]
 

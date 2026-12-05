@@ -145,4 +145,40 @@ public sealed class VgCookingMachineTest : InteractionTest
         await Interact();
         Assert.That(sys.Within((uid, oven)), Is.Null);
     }
+
+    [Test]
+    public async Task RemoveIngredientsEmptiesTheFryer()
+    {
+        await SpawnTarget("VgDeepFryer");
+        var fryer = STarget!.Value;
+        var comp = SEntMan.GetComponent<VgDeepFryerComponent>(fryer);
+        var solutions = SEntMan.System<SharedSolutionContainerSystem>();
+        solutions.TryGetSolution(fryer, comp.Solution, out _, out var oil);
+        Assert.That(oil!.Volume.Float(), Is.GreaterThan(0), "mapped with corn oil");
+
+        // vg13: a tenth of a second a unit.
+        await Server.WaitPost(() => SEntMan.System<VgFlushReagentsSystem>().StartFlush(fryer, SPlayer, comp.Solution, false));
+        await AwaitDoAfters();
+        solutions.TryGetSolution(fryer, comp.Solution, out _, out oil);
+        Assert.That(oil!.Volume.Float(), Is.Zero);
+    }
+
+    [Test]
+    public async Task DeepFriedMouse()
+    {
+        await SpawnTarget("VgDeepFryer");
+        await SpawnEntity("APCBasic", SEntMan.GetCoordinates(TargetCoords));
+        await RunTicks(1);
+        var fryer = STarget!.Value;
+        var mouse = SEntMan.GetEntity(await PlaceInHands("MobMouse"));
+        await Interact();
+        Assert.That(SEntMan.GetComponent<VgDeepFryerComponent>(fryer).CookEnd, Is.Not.Null, "a held mouse goes in");
+
+        await RunTicks(Pair.SecondsToTicks(18));
+        Assert.That(SEntMan.Deleted(mouse), "it's gone");
+        var fried = Find("VgFoodDeepfryholder");
+        Assert.That(fried, Is.Not.Null);
+        Assert.That(NameOf(fried!.Value), Does.StartWith("deep fried"));
+        Assert.That(SEntMan.GetComponent<VgFoodCopyComponent>(fried.Value).Proto, Is.EqualTo("MobMouse"));
+    }
 }

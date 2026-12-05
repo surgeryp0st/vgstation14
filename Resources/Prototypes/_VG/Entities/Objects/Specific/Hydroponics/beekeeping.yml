@@ -84,8 +84,7 @@
     size: Small
   - type: VgDeployableHive
 
-# vg13 /datum/supply_packs/bee_keeper. SS14 has no beekeeping suit, so the crate has a bio suit and hood (vg13's
-# beekeeping suit is one). vg13 costs 20 points; SS14's cargo prices aren't on vg13's scale, so this is a placeholder.
+# vg13 /datum/supply_packs/bee_keeper, with vg13's beekeeping suit and hood. vg13 costs 20 points; SS14's cargo prices aren't on vg13's scale, so this is a placeholder.
 - type: entity
   parent: CrateHydroSecure
   id: VgCrateBeekeeping
@@ -103,8 +102,8 @@
         - id: VgApiaryKit
         - id: VgQueenBeePacket
           amount: 3
-        - id: ClothingOuterBioGeneral
-        - id: ClothingHeadHatHoodBioGeneral
+        - id: VgClothingOuterBeekeeping
+        - id: VgClothingHeadBeekeeping
 
 - type: cargoProduct
   id: VgBeekeeping
@@ -115,3 +114,41 @@
   cost: 1000
   category: cargoproduct-category-name-hydroponics
   group: market
+
+# vg13 /obj/item/clothing/suit/bio_suit/beekeeping and /head/bio_hood/beekeeping: lighter bio gear (bio 70 and 30),
+# which keeps most stings out.
+- type: entity
+  parent: ClothingOuterBioGeneral
+  id: VgClothingOuterBeekeeping
+  name: beekeeping suit
+  description: A suit that protects against biological contamination.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/beekeeping_suit.rsi
+  - type: Clothing
+    sprite: _VG/obj/clothing/beekeeping_suit.rsi
+
+- type: entity
+  parent: ClothingHeadHatHoodBioGeneral
+  id: VgClothingHeadBeekeeping
+  name: beekeeping hood
+  description: A hood that protects the head and face from biological contaminants.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/beekeeping_hood.rsi
+  - type: Clothing
+    sprite: _VG/obj/clothing/beekeeping_hood.rsi
+
+- type: vgClothing
+  id: VgClothingOuterBeekeeping
+  # /obj/item/clothing/suit/bio_suit/beekeeping
+  armor: { bio: 70 }
+  coverage: [ Arms, Feet, FullTorso, Hands, Legs ]
+  slowdown: 1.4
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingHeadBeekeeping
+  # /obj/item/clothing/head/bio_hood/beekeeping
+  armor: { bio: 30 }
+  coverage: [ Ears, Eyes, Head, Mouth ]

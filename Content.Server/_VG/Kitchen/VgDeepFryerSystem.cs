@@ -8,6 +8,7 @@ using Content.Shared.Examine;
 using Content.Shared.FixedPoint;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Nutrition.Components;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -93,7 +94,8 @@ public sealed partial class VgDeepFryerSystem : EntitySystem
             return;
 
         args.Handled = true;
-        if (!_grinder.IsFood(args.Used))
+        var held = HasComp<MobStateComponent>(args.Used); // vg13 /obj/item/weapon/holder
+        if (!held && !_grinder.IsFood(args.Used))
         {
             Refuse(ent, args.User, args.Used, Loc.GetString("vg-fryer-not-food"));
             return;
@@ -164,7 +166,11 @@ public sealed partial class VgDeepFryerSystem : EntitySystem
     private void Finish(Entity<VgDeepFryerComponent> ent)
     {
         ent.Comp.CookEnd = null;
-        if (Ingredient(ent) is { } food)
+        if (Ingredient(ent) is { } held && HasComp<MobStateComponent>(held))
+        {
+            FryHeld(ent, held);
+        }
+        else if (Ingredient(ent) is { } food)
         {
             _container.Remove(food, _container.GetContainer(ent, ent.Comp.Container), destination: Transform(ent).Coordinates);
 
@@ -192,6 +198,45 @@ public sealed partial class VgDeepFryerSystem : EntitySystem
         _audio.PlayPvs(DingSound, ent);
         UpdateIcon(ent);
     }
+
+    /// <summary>
+    ///     vg13 makeFood() for anything but food (a held mob): a deepfryholder that looks like it, oil-coloured and named
+    ///     "deep fried", with the vat's share of reagents; the mob dies and is gone.
+    /// </summary>
+    private void FryHeld(Entity<VgDeepFryerComponent> ent, EntityUid mob)
+    {
+        var copy = Spawn(DeepFryHolder, Transform(ent).Coordinates);
+        _meta.SetEntityName(copy, Loc.GetString("vg-fryer-fried-name", ("name", Name(mob))));
+        var look = EnsureComp<VgFoodCopyComponent>(copy);
+        look.Proto = MetaData(mob).EntityPrototype?.ID;
+        look.Replace = true;
+        look.Color = Color.FromHex("#FFAD33");
+        Dirty(copy, look);
+        EnsureComp<VgDeepFriedComponent>(copy);
+
+        if (TryComp<EdibleComponent>(copy, out var edible) &&
+            _solutions.TryGetSolution(copy, edible.Solution, out var foodSoln) &&
+            _solutions.TryGetSolution(ent.Owner, ent.Comp.Solution, out var vatSoln, out var vat) &&
+            vat.Contents.Count > 0)
+        {
+            var each = FixedPoint2.New(Math.Max(5f, _grinder.WClass(mob) * 5f) / vat.Contents.Count);
+            // vg13: no hotter than COOKTEMP_HUMANSAFE.
+            var temperature = Math.Min(vat.Temperature, HumanSafe);
+            foreach (var reagent in vat.Contents.ToArray())
+            {
+                var taken = _solutions.RemoveReagent(vatSoln.Value, reagent.Reagent, FixedPoint2.Min(each, reagent.Quantity));
+                if (taken > 0)
+                    _solutions.TryAddReagent(foodSoln.Value, reagent.Reagent, taken, out _, temperature);
+            }
+        }
+
+        QueueDel(mob);
+    }
+
+    private const string DeepFryHolder = "VgFoodDeepfryholder";
+
+    /// <summary>vg13 COOKTEMP_HUMANSAFE.</summary>
+    private const float HumanSafe = 359.15f; // BODYTEMP_HEAT_DAMAGE_LIMIT - 1
 
     private void UpdateIcon(Entity<VgDeepFryerComponent> ent)
     {

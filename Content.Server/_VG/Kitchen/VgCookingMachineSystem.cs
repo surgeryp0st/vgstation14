@@ -31,6 +31,7 @@ public sealed class VgCookingMachineSystem : EntitySystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private MetaDataSystem _meta = default!;
+    [Dependency] private Content.Shared.Mobs.Systems.MobStateSystem _mobState = default!;
     [Dependency] private PowerReceiverSystem _power = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -167,7 +168,8 @@ public sealed class VgCookingMachineSystem : EntitySystem
         {
             return "vg-cook-topological";
         }
-        else if (_custom.IsSnack(item) || _grinder.IsFood(item))
+        // vg13 /obj/item/weapon/holder: a small mob held in the hand cooks like food.
+        else if (_custom.IsSnack(item) || _grinder.IsFood(item) || HasComp<Content.Shared.Mobs.Components.MobStateComponent>(item))
         {
             reason = null;
         }
@@ -356,6 +358,9 @@ public sealed class VgCookingMachineSystem : EntitySystem
         _container.Remove(food, Slot(ent), destination: Transform(ent).Coordinates);
         var choice = CompOrNull<VgCookingChoiceComponent>(food)?.Choice;
         RemComp<VgCookingChoiceComponent>(food);
+        // vg13 makeFood(): a held mob dies in there (vg13 deletes it from its holder; here the body is what's cooked).
+        if (TryComp<Content.Shared.Mobs.Components.MobStateComponent>(food, out var mob))
+            _mobState.ChangeMobState(food, Content.Shared.Mobs.MobState.Dead, mob);
 
         switch (Mode(ent.Comp))
         {

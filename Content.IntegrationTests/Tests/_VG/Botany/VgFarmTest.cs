@@ -106,4 +106,52 @@ public sealed class VgFarmTest : InteractionTest
         Assert.That(SEntMan.System<SharedSolutionContainerSystem>().TryGetRefillableSolution(beaker, out _, out var solution));
         Assert.That(solution!.GetTotalPrototypeQuantity("Egg").Float(), Is.EqualTo(4f));
     }
+
+    [Test]
+    public async Task CrayonColoursAnEgg()
+    {
+        await SpawnTarget("VgFoodEgg");
+        var egg = SEntMan.GetEntity(Target!.Value);
+        await InteractUsing("CrayonBlue");
+        var appearance = SEntMan.System<SharedAppearanceSystem>();
+        Assert.That(appearance.TryGetData<string>(egg, VgEggVisuals.Color, out var color) && color == "blue");
+
+        await InteractUsing("CrayonBlack");
+        Assert.That(appearance.TryGetData<string>(egg, VgEggVisuals.Color, out color) && color == "blue", "black doesn't take");
+    }
+}
+
+/// <summary>vg13 chicken attack_hand() on grab intent: plucking feathers, which grow back.</summary>
+public sealed class VgChickenPluckTest : InteractionTest
+{
+    protected override string PlayerPrototype => "MobHuman";
+
+    private int Count(string id) =>
+        SEntMan.EntityQuery<MetaDataComponent>().Count(m => m.EntityPrototype?.ID == id && !m.EntityDeleted);
+
+    [Test]
+    public async Task GrabPlucksFeathersThatRegrow()
+    {
+        await AddAtmosphere();
+        await SpawnTarget("VgMobChicken");
+        var chicken = SEntMan.GetEntity(Target!.Value);
+        var comp = SEntMan.GetComponent<VgChickenComponent>(chicken);
+        comp.LayChance = 0f;
+        await Server.WaitPost(() => SEntMan.System<VgCombatSystem>().SetIntent(SPlayer, VgIntent.Grab));
+        await RunTicks(2);
+
+        var stack = $"VgFeather{char.ToUpper(comp.Color![0])}{comp.Color[1..]}1";
+        for (var i = 0; i < 4; i++)
+        {
+            await Interact();
+            await RunTicks(Pair.SecondsToTicks(1));
+        }
+        Assert.That(comp.Feathers, Is.Zero);
+        Assert.That(Count(stack), Is.EqualTo(3), "three feathers, then no more");
+        Assert.That(SEntMan.HasComponent<VgGrabbedComponent>(chicken), Is.False, "plucking, not grabbing");
+
+        comp.RegrowTime = System.TimeSpan.FromSeconds(4);
+        await RunTicks(Pair.SecondsToTicks(7));
+        Assert.That(comp.Feathers, Is.EqualTo(3));
+    }
 }

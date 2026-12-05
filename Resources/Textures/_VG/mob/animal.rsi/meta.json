@@ -85,6 +85,13 @@
     },
     {
       "name": "mushroom_dead"
+    },
+    {
+      "name": "chicken_plucked",
+      "directions": 4
+    },
+    {
+      "name": "chicken_plucked_dead"
     }
   ]
 }

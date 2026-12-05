@@ -179,6 +179,14 @@ def main():
             for pid, amount in reagents:
                 comps += [f'      - ReagentId: {pid}', f'        Quantity: {fmt_num(amount)}']
         edible = ['  - type: Edible', f'    transferAmount: {fmt_num(f.bitesize)}']
+        # vg13 valid_utensils (default UTENSILE_FORK, as SS14's Edible): what a fork, spoon or spork loads a bite from.
+        utensils = f.var('valid_utensils')
+        if utensils is not None:
+            kinds = [k for k, flag in (('Fork', 'UTENSILE_FORK'), ('Spoon', 'UTENSILE_SPOON')) if flag in utensils]
+            if utensils.strip() == '0':
+                edible.append('    utensil: None')
+            elif kinds and kinds != ['Fork']:
+                edible.append('    utensil: [ ' + ', '.join(kinds) + ' ]')
         trash = (f.trash or '').strip()
         if trash.startswith(TRASH):
             trash_used.add(trash)

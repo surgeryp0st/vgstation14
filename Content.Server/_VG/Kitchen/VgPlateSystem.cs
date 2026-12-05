@@ -38,6 +38,7 @@ public sealed class VgPlateSystem : EntitySystem
         SubscribeLocalEvent<VgPlateComponent, InteractUsingEvent>(OnInteractUsing, before: new[] { typeof(VgCustomizableSystem) });
         SubscribeLocalEvent<VgPlateComponent, GetVerbsEvent<AlternativeVerb>>(OnAltVerbs);
         SubscribeLocalEvent<VgPlateComponent, LandEvent>(OnLand);
+        SubscribeLocalEvent<VgPlateComponent, Content.Shared.Chemistry.ReactionEntityEvent>(OnReaction);
     }
 
     /// <summary>vg13 New(): mapped stacks (new_stack) fill themselves.</summary>
@@ -105,6 +106,14 @@ public sealed class VgPlateSystem : EntitySystem
         if (user != null)
             _vgPopup.Self(user.Value, Loc.GetString("vg-plate-stack"), null);
         return true;
+    }
+
+    /// <summary>vg13 clean_act(CLEANLINESS_SPACECLEANER): space cleaner (or bleach) sprayed or splashed on it.</summary>
+    private void OnReaction(Entity<VgPlateComponent> ent, ref Content.Shared.Chemistry.ReactionEntityEvent args)
+    {
+        if (args.Method != Content.Shared.Chemistry.ReactionMethod.Touch || args.Reagent.ID is not ("SpaceCleaner" or "Bleach"))
+            return;
+        CleanAll(ent);
     }
 
     private void CleanAll(Entity<VgPlateComponent> ent)

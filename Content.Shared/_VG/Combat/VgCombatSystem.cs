@@ -305,7 +305,10 @@ public sealed partial class VgCombatSystem : EntitySystem
                 Disarm(user, target, comp);
                 return true;
             case VgIntent.Grab:
-                _grab.TryGrab(user, target);
+                var hand = new Content.Shared._VG.Farm.VgGrabIntentHandEvent(user);
+                RaiseLocalEvent(target, ref hand);
+                if (!hand.Handled)
+                    _grab.TryGrab(user, target);
                 return true;
             case VgIntent.Harm:
                 if (_melee.TryGetWeapon(user, out var weaponUid, out var weapon))
@@ -358,6 +361,10 @@ public sealed partial class VgCombatSystem : EntitySystem
         {
             return false;
         }
+
+        // vg13 utensil attack(): a loaded spoon or fork feeds them instead.
+        if (TryComp<Content.Shared._VG.Kitchen.VgUtensilComponent>(used, out var utensil) && utensil.Loaded != null)
+            return false;
 
         return _melee.GetDamage(used, user, weapon).GetTotal() > 0;
     }

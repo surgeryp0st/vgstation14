@@ -1,0 +1,117 @@
+# vg13 /obj/item/stack/sheet/feather (stacks/feathers.dm): plucked from a chicken (grab intent, empty hand), coloured
+# by its plumage and stacking only with feathers of the same colour (a stack type each). vg13's black chicken feathers
+# are grey. Not ported: the feather recipes (coat, vest, headdress, pillow, duster, quill, wreath) and vox plucking.
+
+- type: entity
+  abstract: true
+  parent: MaterialBase
+  id: VgFeatherBase
+  name: feather
+  description: A locally-sourced feather.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/butchering_products.rsi
+    state: feather-single
+    layers:
+    - state: feather-single
+      map: [ "base" ]
+  - type: Item
+    sprite: _VG/obj/butchering_products.rsi
+    size: Tiny
+  - type: Appearance
+  - type: Tag
+    tags:
+    - RawMaterial
+
+- type: stack
+  id: VgFeatherBrown
+  name: stack-vg-feather-brown
+  icon: { sprite: /Textures/_VG/obj/butchering_products.rsi, state: feather-stack }
+  spawn: VgFeatherBrown1
+  maxCount: 50
+
+- type: entity
+  parent: VgFeatherBase
+  id: VgFeatherBrown
+  name: brown feather
+  suffix: Full
+  components:
+  - type: Sprite
+    color: "#a67c52"
+  - type: Stack
+    stackType: VgFeatherBrown
+    count: 50
+    baseLayer: base
+    layerStates:
+    - feather-single
+    - feather-stack
+
+- type: entity
+  parent: VgFeatherBrown
+  id: VgFeatherBrown1
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: stack
+  id: VgFeatherWhite
+  name: stack-vg-feather-white
+  icon: { sprite: /Textures/_VG/obj/butchering_products.rsi, state: feather-stack }
+  spawn: VgFeatherWhite1
+  maxCount: 50
+
+- type: entity
+  parent: VgFeatherBase
+  id: VgFeatherWhite
+  name: white feather
+  suffix: Full
+  components:
+  - type: Sprite
+    color: "#ffffff"
+  - type: Stack
+    stackType: VgFeatherWhite
+    count: 50
+    baseLayer: base
+    layerStates:
+    - feather-single
+    - feather-stack
+
+- type: entity
+  parent: VgFeatherWhite
+  id: VgFeatherWhite1
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: stack
+  id: VgFeatherBlack
+  name: stack-vg-feather-black
+  icon: { sprite: /Textures/_VG/obj/butchering_products.rsi, state: feather-stack }
+  spawn: VgFeatherBlack1
+  maxCount: 50
+
+- type: entity
+  parent: VgFeatherBase
+  id: VgFeatherBlack
+  name: black feather
+  suffix: Full
+  components:
+  - type: Sprite
+    color: "#808080"
+  - type: Stack
+    stackType: VgFeatherBlack
+    count: 50
+    baseLayer: base
+    layerStates:
+    - feather-single
+    - feather-stack
+
+- type: entity
+  parent: VgFeatherBlack
+  id: VgFeatherBlack1
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1

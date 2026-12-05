@@ -89,7 +89,38 @@ public sealed partial class VgChickenComponent : Component
     /// <summary>vg13 New(): prob(5) to be a white "Pomf chicken".</summary>
     [DataField]
     public float PomfChance = 0.05f;
+
+    /// <summary>vg13 /datum/butchering_product/feathers/chicken amount: plucked one at a time with a grab-intent hand.</summary>
+    [DataField]
+    public int Feathers = 3;
+
+    [DataField]
+    public int MaxFeathers = 3;
+
+    /// <summary>vg13 feather_regen: a second a Life() tick while it has 2 feathers or fewer.</summary>
+    [DataField]
+    public TimeSpan FeatherRegen;
+
+    /// <summary>vg13: feathers grow back after 5 minutes.</summary>
+    [DataField]
+    public TimeSpan RegrowTime = TimeSpan.FromMinutes(5);
+
+    /// <summary>vg13 feather_colors by body_color: the feather stack plucked from it.</summary>
+    [DataField]
+    public Dictionary<string, EntProtoId> FeatherProtos = new()
+    {
+        { "brown", "VgFeatherBrown1" },
+        { "white", "VgFeatherWhite1" },
+        { "black", "VgFeatherBlack1" },
+    };
 }
+
+/// <summary>
+///     Raised on a mob clicked by an empty hand on grab intent, before vg13's grab: handled, it doesn't grab (vg13
+///     attack_hand() overrides such as plucking a chicken).
+/// </summary>
+[ByRefEvent]
+public record struct VgGrabIntentHandEvent(EntityUid User, bool Handled = false);
 
 /// <summary>vg13 /obj/machinery/egg_incubator: grows the eggs in it while powered, dinging when one hatches.</summary>
 [RegisterComponent, NetworkedComponent]
@@ -124,6 +155,15 @@ public static class VgFarm
 
 [Serializable, NetSerializable]
 public enum VgChickenVisuals : byte
+{
+    Color,
+    /// <summary>vg13 chicken_plucked: the last feather is gone.</summary>
+    Plucked,
+}
+
+/// <summary>vg13 egg attackby() with a crayon: icon_state "egg-[colourName]".</summary>
+[Serializable, NetSerializable]
+public enum VgEggVisuals : byte
 {
     Color,
 }

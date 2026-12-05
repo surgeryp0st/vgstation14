@@ -53,6 +53,7 @@ public sealed class VgFarmSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<VgChickenComponent, MapInitEvent>(OnChickenMapInit);
         SubscribeLocalEvent<VgChickenComponent, InteractUsingEvent>(OnChickenInteractUsing);
+        SubscribeLocalEvent<VgChickenComponent, VgGrabIntentHandEvent>(OnChickenPluck);
 
         SubscribeLocalEvent<VgEggComponent, AfterInteractEvent>(OnEggAfterInteract);
         SubscribeLocalEvent<VgEggComponent, InteractUsingEvent>(OnEggInteractUsing);
@@ -135,10 +136,60 @@ public sealed class VgFarmSystem : EntitySystem
         ent.Comp.EggsLeft += _random.Next(1, 5);
     }
 
+    /// <summary>vg13 chicken attack_hand() on grab intent: a feather, while it has any and is alive.</summary>
+    private void OnChickenPluck(Entity<VgChickenComponent> ent, ref VgGrabIntentHandEvent args)
+    {
+        if (args.Handled || _mobState.IsDead(ent))
+            return;
+        args.Handled = true;
+        Pluck(ent, args.User);
+    }
+
+    public bool Pluck(Entity<VgChickenComponent> ent, EntityUid user)
+    {
+        var comp = ent.Comp;
+        if (comp.Feathers <= 0)
+        {
+            Self(user, "vg-chicken-no-feathers", ("chicken", ent.Owner));
+            return false;
+        }
+
+        _vgPopup.Visible(user, Loc.GetString("vg-chicken-pluck-others", ("user", user), ("chicken", ent.Owner)),
+            Loc.GetString("vg-chicken-pluck-self", ("chicken", ent.Owner)), null);
+        comp.Feathers--;
+        // vg13: only brown, black or white feathers; anything else is brown.
+        var feather = comp.FeatherProtos.GetValueOrDefault(comp.Color ?? "brown", comp.FeatherProtos["brown"]);
+        Spawn(feather, Transform(ent).Coordinates);
+        if (comp.Feathers == 0)
+            _appearance.SetData(ent, VgChickenVisuals.Plucked, true);
+        return true;
+    }
+
+    /// <summary>vg13 chicken Life(): feathers grow back 5 minutes after it's down to 2.</summary>
+    private void RegrowFeathers(Entity<VgChickenComponent> ent)
+    {
+        var comp = ent.Comp;
+        if (comp.Feathers > 2)
+            return;
+
+        comp.FeatherRegen += TickTime;
+        if (comp.FeatherRegen == TickTime)
+            Visible(ent, "vg-chicken-regrowing", ("chicken", ent.Owner));
+        if (comp.FeatherRegen < comp.RegrowTime)
+            return;
+
+        comp.Feathers = comp.MaxFeathers;
+        comp.FeatherRegen = TimeSpan.Zero;
+        Visible(ent, "vg-chicken-regrown", ("chicken", ent.Owner));
+        _appearance.SetData(ent, VgChickenVisuals.Plucked, false);
+    }
+
     /// <summary>vg13 chicken Life(): laying.</summary>
     private void ChickenLife(Entity<VgChickenComponent> ent, ref int chickens)
     {
         var comp = ent.Comp;
+        if (!_mobState.IsDead(ent))
+            RegrowFeathers(ent);
         if (comp.EggsLeft <= 0 || _mobState.IsDead(ent) || !_random.Prob(comp.LayChance))
             return;
 
@@ -202,10 +253,32 @@ public sealed class VgFarmSystem : EntitySystem
     }
 
     /// <summary>vg13 egg attackby(): a container of nothing but 5+ units of flour makes dough.</summary>
+    /// <summary>vg13 egg attackby() with a crayon: these colours take, the rest don't.</summary>
+    private static readonly Dictionary<string, string> EggColors = new()
+    {
+        { "CrayonBlue", "blue" }, { "CrayonGreen", "green" }, { "CrayonMime", "mime" }, { "CrayonOrange", "orange" },
+        { "CrayonPurple", "purple" }, { "CrayonRainbow", "rainbow" }, { "CrayonRed", "red" }, { "CrayonYellow", "yellow" },
+    };
+
     private void OnEggInteractUsing(Entity<VgEggComponent> ent, ref InteractUsingEvent args)
     {
         if (args.Handled)
             return;
+
+        if (HasComp<Content.Shared.Crayon.CrayonComponent>(args.Used))
+        {
+            args.Handled = true;
+            if (Prototype(args.Used) is not { } crayon || !EggColors.TryGetValue(crayon.ID, out var color))
+            {
+                Self(args.User, "vg-egg-refuses-colour", ("egg", ent.Owner));
+                return;
+            }
+
+            Self(args.User, "vg-egg-colour", ("egg", ent.Owner), ("colour", color));
+            EnsureComp<AppearanceComponent>(ent);
+            _appearance.SetData(ent, VgEggVisuals.Color, color);
+            return;
+        }
         if (!_solution.TryGetDrainableSolution(args.Used, out var soln, out var solution) &&
             !_solution.TryGetRefillableSolution(args.Used, out soln, out solution))
             return;

@@ -1,3 +1,4 @@
+using Content.Shared.DoAfter;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
 
@@ -59,3 +60,7 @@ public enum VgDeepFryerVisuals : byte
     /// <summary>fryer_off, fryer_on (frying) or fryer_empty (under 50 units of oil).</summary>
     State,
 }
+
+/// <summary>vg13 flush_reagents(): emptying a machine that cooks in reagents.</summary>
+[Serializable, NetSerializable]
+public sealed partial class VgFlushReagentsDoAfterEvent : SimpleDoAfterEvent;

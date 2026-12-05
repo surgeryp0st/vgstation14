@@ -62,4 +62,17 @@ public sealed class VgPlateTest : InteractionTest
             Assert.That(SEntMan.GetComponent<VgPlateComponent>(plate).Clean);
         });
     }
+
+    [Test]
+    public async Task SpaceCleanerCleans()
+    {
+        await SpawnTarget("VgTrashPlate");
+        var uid = STarget!.Value;
+        var comp = SEntMan.GetComponent<VgPlateComponent>(uid);
+        Assert.That(comp.Clean, Is.False);
+        await Server.WaitPost(() => SEntMan.System<Content.Shared.Chemistry.ReactiveSystem>().ReactionEntity(uid,
+            Content.Shared.Chemistry.ReactionMethod.Touch,
+            new Content.Shared.Chemistry.Reagent.ReagentQuantity("SpaceCleaner", Content.Shared.FixedPoint.FixedPoint2.New(5))));
+        Assert.That(comp.Clean);
+    }
 }

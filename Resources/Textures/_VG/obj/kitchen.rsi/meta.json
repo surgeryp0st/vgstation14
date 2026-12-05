@@ -144,6 +144,12 @@
     },
     {
       "name": "icecream_color"
+    },
+    {
+      "name": "spoon-fillings"
+    },
+    {
+      "name": "can_opener"
     }
   ]
 }
