@@ -61,10 +61,10 @@
   id: VgBodyScannerUpgraded
   name: advanced body scanner
   components:
-  - type: VgBodyScanner
-    scanning: 3
+  - type: Machine
+    board: VgBodyScannerUpgradedMachineCircuitboard
 
-# vg13 /obj/item/weapon/circuitboard/fullbodyscanner. SS14 has no scanning modules: manipulators stand in for them.
+# vg13 /obj/item/weapon/circuitboard/fullbodyscanner: three scanning modules.
 - type: entity
   parent: BaseMachineCircuitboard
   id: VgBodyScannerMachineCircuitboard
@@ -75,5 +75,20 @@
     state: medical
   - type: MachineBoard
     prototype: VgBodyScanner
-    stackRequirements:
-      Manipulator: 3
+    tagRequirements:
+      VgScanningModule:
+        amount: 3
+        defaultPrototype: VgScanningModule
+
+# vg13 /obj/machinery/bodyscanner/upgraded: built with three phasic scanning modules (scanning 3).
+- type: entity
+  parent: VgBodyScannerMachineCircuitboard
+  id: VgBodyScannerUpgradedMachineCircuitboard
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MachineBoard
+    prototype: VgBodyScanner
+    tagRequirements:
+      VgScanningModule:
+        amount: 3
+        defaultPrototype: VgScanningModulePhasic

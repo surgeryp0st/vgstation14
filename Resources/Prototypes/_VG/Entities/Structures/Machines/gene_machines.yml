@@ -79,8 +79,7 @@
   - type: Machine
     board: VgBotanyEditorMachineCircuitboard
 
-# vg13's boards ask for scanning modules, micro lasers, console screens and a matter bin, which SS14's machine parts
-# don't have: a manipulator, glass and cable stand in for them.
+# vg13's boards: scanning modules, micro lasers, console screens, a manipulator and (the centrifuge) a matter bin.
 - type: entity
   parent: BaseMachineCircuitboard
   id: VgBotanyExtractorMachineCircuitboard
@@ -92,9 +91,24 @@
   - type: MachineBoard
     prototype: VgBotanyExtractor
     stackRequirements:
-      Manipulator: 1
       Glass: 2
       Cable: 1
+    tagRequirements:
+      VgScanningModule:
+        amount: 2
+        defaultPrototype: VgScanningModule
+      VgManipulator:
+        amount: 1
+        defaultPrototype: VgManipulator
+      VgMicroLaser:
+        amount: 2
+        defaultPrototype: VgMicroLaser
+      VgConsoleScreen:
+        amount: 2
+        defaultPrototype: VgConsoleScreen
+      VgMatterBin:
+        amount: 1
+        defaultPrototype: VgMatterBin
 
 - type: entity
   parent: BaseMachineCircuitboard
@@ -107,9 +121,21 @@
   - type: MachineBoard
     prototype: VgBotanyEditor
     stackRequirements:
-      Manipulator: 1
       Glass: 1
       Cable: 1
+    tagRequirements:
+      VgScanningModule:
+        amount: 2
+        defaultPrototype: VgScanningModule
+      VgManipulator:
+        amount: 1
+        defaultPrototype: VgManipulator
+      VgMicroLaser:
+        amount: 2
+        defaultPrototype: VgMicroLaser
+      VgConsoleScreen:
+        amount: 1
+        defaultPrototype: VgConsoleScreen
 
 - type: latheRecipe
   parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]

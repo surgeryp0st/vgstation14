@@ -47,5 +47,17 @@
   - type: MachineBoard
     prototype: VgDefibRecharger
     stackRequirements:
-      Manipulator: 5
       Glass: 1
+    tagRequirements:
+      VgMatterBin:
+        amount: 2
+        defaultPrototype: VgMatterBin
+      VgManipulator:
+        amount: 2
+        defaultPrototype: VgManipulator
+      VgMicroLaser:
+        amount: 1
+        defaultPrototype: VgMicroLaser
+      VgConsoleScreen:
+        amount: 1
+        defaultPrototype: VgConsoleScreen

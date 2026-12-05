@@ -113,8 +113,14 @@
   - type: MachineBoard
     prototype: VgChemHeater
     stackRequirements:
-      Manipulator: 2
       Glass: 1
+    tagRequirements:
+      VgMicroLaser:
+        amount: 1
+        defaultPrototype: VgMicroLaser
+      VgCapacitor:
+        amount: 1
+        defaultPrototype: VgCapacitor
 
 - type: entity
   parent: VgChemHeaterMachineCircuitboard
@@ -124,6 +130,13 @@
   components:
   - type: MachineBoard
     prototype: VgChemCooler
+    tagRequirements:
+      VgScanningModule:
+        amount: 1
+        defaultPrototype: VgScanningModule
+      VgCapacitor:
+        amount: 1
+        defaultPrototype: VgCapacitor
 
 - type: latheRecipe
   parent: [ BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]

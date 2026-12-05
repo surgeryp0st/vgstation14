@@ -30,6 +30,7 @@ public sealed partial class VgSeedStorageSystem : SharedVgSeedStorageSystem
 
         SubscribeLocalEvent<VgSeedStorageComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<VgSeedStorageComponent, InteractUsingEvent>(OnInteractUsing);
+        SubscribeLocalEvent<VgSeedStorageComponent, Content.Shared._VG.Movement.VgConveyorActEvent>(OnConveyorAct);
         SubscribeLocalEvent<VgSeedStorageComponent, EntInsertedIntoContainerMessage>(OnContentsChanged);
         SubscribeLocalEvent<VgSeedStorageComponent, EntRemovedFromContainerMessage>(OnContentsChanged);
         SubscribeLocalEvent<VgSeedStorageComponent, GetDumpableVerbEvent>(OnGetDumpableVerb);
@@ -73,6 +74,36 @@ public sealed partial class VgSeedStorageSystem : SharedVgSeedStorageSystem
 
         if (Seedify(ent, args.Used))
             _popup.PopupEntity(Loc.GetString("vg-seed-storage-extracted", ("item", args.Used)), ent, args.User);
+    }
+
+    /// <summary>
+    ///     vg13 conveyor_act(): a plant bag on the belt gives up its packets, a packet is stored, produce is seedify()'d.
+    /// </summary>
+    private void OnConveyorAct(Entity<VgSeedStorageComponent> ent, ref Content.Shared._VG.Movement.VgConveyorActEvent args)
+    {
+        if (Storage(ent).Count >= ent.Comp.Capacity)
+            return;
+
+        if (TryComp<Content.Shared.Storage.StorageComponent>(args.Item, out var bag))
+        {
+            foreach (var item in System.Linq.Enumerable.ToList(bag.Container.ContainedEntities))
+            {
+                if (Storage(ent).Count >= ent.Comp.Capacity)
+                    break;
+                if (HasComp<VgSeedPacketComponent>(item))
+                    Store(ent, item);
+            }
+            return;
+        }
+
+        if (HasComp<VgSeedPacketComponent>(args.Item))
+        {
+            args.Handled = Store(ent, args.Item);
+            return;
+        }
+
+        if (HasComp<VgGrownComponent>(args.Item))
+            args.Handled = Seedify(ent, args.Item);
     }
 
     private void OnGetDumpableVerb(Entity<VgSeedStorageComponent> ent, ref GetDumpableVerbEvent args)

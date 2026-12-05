@@ -126,6 +126,7 @@
     staticPacks:
     - ToolsStatic
     - PartsStatic
+    - VgStockPartsStatic # VG: vg13 stock parts
     - AtmosStatic
     - CablesStatic
     - PaperworkStatic
@@ -199,6 +200,7 @@
     staticPacks:
     - ChemistryStatic
     - SurgeryStatic
+    - VgStockPartsStatic # VG: vg13 stock parts
     dynamicPacks:
     - AdvancedTools
     - ScienceEquipment
@@ -213,6 +215,9 @@
     - Janitor
     - Instruments
     - VgBotanyEquipment # VG: vg13's floral somatoray
+    - VgStockPartsAdvanced # VG: vg13 stock parts, better tiers by research
+    - VgStockPartsSuper
+    - VgStockPartsBluespace
     - Equipment
   - type: EmagLatheRecipes
     emagDynamicPacks:

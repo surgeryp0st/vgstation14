@@ -55,10 +55,10 @@
   id: VgSleeperUpgraded
   name: advanced sleeper
   components:
-  - type: VgSleeper
-    tier: 12
+  - type: Machine
+    board: VgSleeperUpgradedMachineCircuitboard
 
-# vg13 /obj/item/weapon/circuitboard/sleeper. SS14 has no scanning modules: a manipulator stands in.
+# vg13 /obj/item/weapon/circuitboard/sleeper: a scanning module and two manipulators.
 - type: entity
   parent: BaseMachineCircuitboard
   id: VgSleeperMachineCircuitboard
@@ -69,5 +69,26 @@
     state: medical
   - type: MachineBoard
     prototype: VgSleeper
-    stackRequirements:
-      Manipulator: 3
+    tagRequirements:
+      VgScanningModule:
+        amount: 1
+        defaultPrototype: VgScanningModule
+      VgManipulator:
+        amount: 2
+        defaultPrototype: VgManipulator
+
+# vg13 /obj/machinery/sleeper/upgraded: built with a phasic scanning module and two pico-manipulators (T 9).
+- type: entity
+  parent: VgSleeperMachineCircuitboard
+  id: VgSleeperUpgradedMachineCircuitboard
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MachineBoard
+    prototype: VgSleeper
+    tagRequirements:
+      VgScanningModule:
+        amount: 1
+        defaultPrototype: VgScanningModulePhasic
+      VgManipulator:
+        amount: 2
+        defaultPrototype: VgManipulatorPico

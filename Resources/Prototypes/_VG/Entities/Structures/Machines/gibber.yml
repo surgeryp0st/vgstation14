@@ -59,8 +59,22 @@
     state: service
   - type: MachineBoard
     prototype: VgGibber
-    stackRequirements:
-      Manipulator: 4
+    tagRequirements:
+      VgMatterBin:
+        amount: 2
+        defaultPrototype: VgMatterBin
+      VgCapacitor:
+        amount: 2
+        defaultPrototype: VgCapacitor
+      VgScanningModule:
+        amount: 2
+        defaultPrototype: VgScanningModule
+      VgManipulator:
+        amount: 4
+        defaultPrototype: VgManipulator
+      VgMicroLaser:
+        amount: 4
+        defaultPrototype: VgMicroLaser
 
 - type: latheRecipe
   parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]

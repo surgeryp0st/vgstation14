@@ -93,6 +93,8 @@ public sealed class VgCryoCellSystem : SharedVgCryoCellSystem
         base.Initialize();
 
         SubscribeLocalEvent<VgCryoCellComponent, AtmosDeviceUpdateEvent>(OnAtmosUpdate);
+
+        SubscribeLocalEvent<VgCryoCellComponent, Content.Shared._VG.Movement.VgConveyorActEvent>(OnConveyorAct);
         SubscribeLocalEvent<VgCryoCellComponent, EntInsertedIntoContainerMessage>(OnInserted);
         SubscribeLocalEvent<VgCryoCellComponent, EntRemovedFromContainerMessage>(OnRemoved);
         SubscribeLocalEvent<VgCryoCellComponent, EntityTerminatingEvent>(OnTerminating);
@@ -390,6 +392,14 @@ public sealed class VgCryoCellSystem : SharedVgCryoCellSystem
         var victim = grab.Comp.Victim;
         if (PutMob(ent, victim, user))
             _grab.Release(grab.Comp.Grabber);
+    }
+
+    /// <summary>vg13 conveyor_act(): a living mob lying on the belt is put in (or one with clone damage).</summary>
+    private void OnConveyorAct(Entity<VgCryoCellComponent> ent, ref Content.Shared._VG.Movement.VgConveyorActEvent args)
+    {
+        if (!HasComp<Content.Shared.Mobs.Components.MobStateComponent>(args.Item) || !(EntityManager.System<Content.Shared.Standing.StandingStateSystem>().IsDown(args.Item) || EntityManager.System<Content.Shared.Damage.Systems.DamageableSystem>().GetAllDamage(args.Item).DamageDict.GetValueOrDefault("Clone") > 0))
+            return;
+        args.Handled = PutMob(ent, args.Item, null);
     }
 
     /// <summary>

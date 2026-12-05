@@ -48,3 +48,16 @@
   components:
   - type: MachineBoard
     prototype: VgCondiMaster
+    tagRequirements:
+      VgManipulator:
+        amount: 1
+        defaultPrototype: VgManipulator
+      VgScanningModule:
+        amount: 2
+        defaultPrototype: VgScanningModule
+      VgMicroLaser:
+        amount: 2
+        defaultPrototype: VgMicroLaser
+      VgConsoleScreen:
+        amount: 2
+        defaultPrototype: VgConsoleScreen

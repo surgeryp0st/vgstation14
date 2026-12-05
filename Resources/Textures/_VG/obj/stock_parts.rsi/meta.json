@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/stock_parts.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "screen"
+    },
+    {
+      "name": "rscreen"
+    },
+    {
+      "name": "pscreen"
+    },
+    {
+      "name": "scan_module",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "micro_mani"
+    },
+    {
+      "name": "nano_mani"
+    },
+    {
+      "name": "pico_mani"
+    },
+    {
+      "name": "femto_mani"
+    },
+    {
+      "name": "micro_laser"
+    },
+    {
+      "name": "high_micro_laser"
+    },
+    {
+      "name": "ultra_high_micro_laser"
+    },
+    {
+      "name": "giga_micro_laser"
+    },
+    {
+      "name": "matter_bin"
+    },
+    {
+      "name": "advanced_matter_bin"
+    },
+    {
+      "name": "super_matter_bin"
+    },
+    {
+      "name": "capacitor2_basic"
+    },
+    {
+      "name": "capacitor2_adv"
+    },
+    {
+      "name": "capacitor2_super"
+    },
+    {
+      "name": "capacitor2_ultra"
+    },
+    {
+      "name": "adv_scan_module",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "super_scan_module",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "ultra_scan_module",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "bluespace_matter_bin",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    }
+  ]
+}

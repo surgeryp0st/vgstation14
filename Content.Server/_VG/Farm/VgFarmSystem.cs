@@ -60,6 +60,8 @@ public sealed class VgFarmSystem : EntitySystem
         SubscribeLocalEvent<VgEggComponent, LandEvent>(OnEggLand);
 
         SubscribeLocalEvent<VgEggIncubatorComponent, InteractUsingEvent>(OnIncubatorInteractUsing);
+
+        SubscribeLocalEvent<VgEggIncubatorComponent, Content.Shared._VG.Movement.VgConveyorActEvent>(OnIncubatorConveyorAct);
         SubscribeLocalEvent<VgBoxComponent, MapInitEvent>((uid, comp, _) => SetBoxSize((uid, comp), comp.Size));
         SubscribeLocalEvent<VgBoxComponent, Content.Shared.Mobs.MobStateChangedEvent>((uid, _, args) =>
             _appearance.SetData(uid, VgBoxVisuals.Dead, args.NewMobState == Content.Shared.Mobs.MobState.Dead));
@@ -373,6 +375,21 @@ public sealed class VgFarmSystem : EntitySystem
         _vgPopup.Visible(args.User,
             Loc.GetString("vg-incubator-add-others", ("user", args.User), ("egg", args.Used), ("incubator", ent.Owner)),
             Loc.GetString("vg-incubator-add-self", ("egg", args.Used), ("incubator", ent.Owner)), null);
+    }
+
+    /// <summary>vg13 conveyor_act(): an egg (box meat) on the belt goes in if there's room.</summary>
+    private void OnIncubatorConveyorAct(Entity<VgEggIncubatorComponent> ent, ref Content.Shared._VG.Movement.VgConveyorActEvent args)
+    {
+        if (!Accepts(ent, args.Item))
+            return;
+        var slots = Slots(ent);
+        if (slots.ContainedEntities.Count >= ent.Comp.Limit || ChickenCount() >= VgFarm.AnimalChildCap)
+            return;
+        if (!_container.Insert(args.Item, slots))
+            return;
+        if (ent.Comp.Spawn != null)
+            EnsureComp<VgCloningProgressComponent>(args.Item);
+        args.Handled = true;
     }
 
     /// <summary>vg13 input_path: eggs, or the box cloner's box meat.</summary>

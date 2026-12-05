@@ -50,6 +50,7 @@ public sealed class VgBiogeneratorSystem : EntitySystem
         SubscribeLocalEvent<VgBiogeneratorComponent, MapInitEvent>((uid, comp, _) => UpdateIcon((uid, comp)));
         SubscribeLocalEvent<VgBiogeneratorComponent, PowerChangedEvent>((uid, comp, _) => Changed((uid, comp)));
         SubscribeLocalEvent<VgBiogeneratorComponent, InteractUsingEvent>(OnInteractUsing);
+        SubscribeLocalEvent<VgBiogeneratorComponent, Content.Shared._VG.Movement.VgConveyorActEvent>(OnConveyorAct);
         SubscribeLocalEvent<VgBiogeneratorComponent, GetDumpableVerbEvent>((uid, _, args) => args.Verb = Loc.GetString("vg-biogenerator-dump-verb", ("machine", uid)));
         SubscribeLocalEvent<VgBiogeneratorComponent, DumpEvent>(OnDump);
         SubscribeLocalEvent<VgBiogeneratorComponent, GetVerbsEvent<AlternativeVerb>>(OnAltVerbs);
@@ -97,6 +98,38 @@ public sealed class VgBiogeneratorSystem : EntitySystem
 
         if (_container.Insert(args.Used, contents))
             _vgPopup.Self(args.User, Loc.GetString("vg-biogenerator-put", ("item", args.Used), ("machine", ent.Owner)), null);
+    }
+
+    /// <summary>
+    ///     vg13 conveyor_act(): a beaker on the belt goes in its slot if empty; otherwise, while it isn't processing, a
+    ///     plant bag gives up its produce and produce goes in, up to 20.
+    /// </summary>
+    private void OnConveyorAct(Entity<VgBiogeneratorComponent> ent, ref Content.Shared._VG.Movement.VgConveyorActEvent args)
+    {
+        if (!HasComp<VgGrownComponent>(args.Item) && !HasComp<Content.Shared.Storage.StorageComponent>(args.Item))
+        {
+            if (Beaker(ent) == null && _itemSlots.TryInsert(ent.Owner, ent.Comp.BeakerSlot, args.Item, null))
+                args.Handled = true;
+            return;
+        }
+
+        if (Processing(ent.Comp))
+            return;
+        var contents = Contents(ent);
+        if (TryComp<Content.Shared.Storage.StorageComponent>(args.Item, out var bag))
+        {
+            foreach (var item in System.Linq.Enumerable.ToList(bag.Container.ContainedEntities))
+            {
+                if (contents.Count >= ent.Comp.Capacity)
+                    break;
+                if (HasComp<VgGrownComponent>(item))
+                    _container.Insert(item, contents);
+            }
+            return;
+        }
+
+        if (contents.Count < ent.Comp.Capacity)
+            args.Handled = _container.Insert(args.Item, contents);
     }
 
     /// <summary>vg13 attackby() with a plant bag: its produce, until the machine holds 20.</summary>

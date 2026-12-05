@@ -203,9 +203,22 @@
     state: service
   - type: MachineBoard
     prototype: Biogenerator
-    stackRequirements:
-      Manipulator: 2
     tagRequirements:
+      VgManipulator:  # VG: vg13 component_parts
+        amount: 2
+        defaultPrototype: VgManipulator
+      VgMatterBin:  # VG: vg13 component_parts
+        amount: 2
+        defaultPrototype: VgMatterBin
+      VgMicroLaser:  # VG: vg13 component_parts
+        amount: 3
+        defaultPrototype: VgMicroLaser
+      VgScanningModule:  # VG: vg13 component_parts
+        amount: 2
+        defaultPrototype: VgScanningModule
+      VgConsoleScreen:  # VG: vg13 component_parts
+        amount: 2
+        defaultPrototype: VgConsoleScreen
       GlassBeaker:
         amount: 1
         defaultPrototype: Beaker
@@ -536,10 +549,21 @@
     - type: MachineBoard
       prototype: ChemMaster
       stackRequirements:
-        Manipulator: 1
         Glass: 1
         Cable: 1
       tagRequirements:
+        VgManipulator:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgManipulator
+        VgScanningModule:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgScanningModule
+        VgMicroLaser:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgMicroLaser
+        VgConsoleScreen:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgConsoleScreen
         GlassBeaker:
           amount: 2
           defaultPrototype: Beaker
@@ -555,10 +579,21 @@
     - type: MachineBoard
       prototype: ChemDispenserEmpty
       stackRequirements:
-        Manipulator: 1
         Glass: 1
         Plastic: 3
       tagRequirements:
+        VgScanningModule:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgScanningModule
+        VgManipulator:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgManipulator
+        VgMicroLaser:  # VG: vg13 component_parts
+          amount: 3
+          defaultPrototype: VgMicroLaser
+        VgConsoleScreen:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgConsoleScreen
         GlassBeaker:
           amount: 2
           defaultPrototype: Beaker
@@ -597,6 +632,18 @@
         Glass: 5
         Cable: 2
       tagRequirements:
+        VgMatterBin:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgMatterBin
+        VgScanningModule:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgScanningModule
+        VgCapacitor:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgCapacitor
+        VgConsoleScreen:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgConsoleScreen
         GlassBeaker:
           amount: 2
           defaultPrototype: Beaker
@@ -612,10 +659,25 @@
     - type: MachineBoard
       prototype: SeedExtractor
       stackRequirements:
-        Manipulator: 3
         # replacing the console screen
         Glass: 1
         Cable: 2
+      tagRequirements:
+        VgManipulator:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgManipulator
+        VgMatterBin:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgMatterBin
+        VgMicroLaser:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgMicroLaser
+        VgScanningModule:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgScanningModule
+        VgConsoleScreen:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgConsoleScreen
 
 - type: entity
   id: SMESMachineCircuitboard
@@ -912,9 +974,16 @@
   components:
     - type: MachineBoard
       prototype: KitchenReagentGrinder
-      stackRequirements:
-        Manipulator: 4
       tagRequirements:
+        VgMatterBin:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgMatterBin
+        VgMicroLaser:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgMicroLaser
+        VgScanningModule:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgScanningModule
         GlassBeaker:
           amount: 1
           defaultPrototype: Beaker
@@ -1025,9 +1094,18 @@
     - type: MachineBoard
       prototype: KitchenMicrowave
       stackRequirements:
-        Manipulator: 1
         Glass: 2
         Cable: 2
+      tagRequirements:
+        VgMicroLaser:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgMicroLaser
+        VgScanningModule:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgScanningModule
+        VgConsoleScreen:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgConsoleScreen
     - type: Tag
       tags:
       - MicrowaveMachineBoard
@@ -1347,8 +1425,19 @@
     prototype: SmartFridge
     stackRequirements:
       Glass: 5
-      Manipulator: 2
     tagRequirements:
+      VgManipulator:  # VG: vg13 component_parts
+        amount: 2
+        defaultPrototype: VgManipulator
+      VgMatterBin:  # VG: vg13 component_parts
+        amount: 4
+        defaultPrototype: VgMatterBin
+      VgScanningModule:  # VG: vg13 component_parts
+        amount: 1
+        defaultPrototype: VgScanningModule
+      VgConsoleScreen:  # VG: vg13 component_parts
+        amount: 2
+        defaultPrototype: VgConsoleScreen
         GlassBeaker:
           amount: 2
           defaultPrototype: Beaker

@@ -85,8 +85,7 @@
     offset: 0, 0.5
     drawdepth: OverMobs
 
-# vg13 /obj/item/weapon/circuitboard/cryo: two scanning modules, three manipulators and a console screen. SS14 has no
-# scanning modules or screens: manipulators and glass stand in.
+# vg13 /obj/item/weapon/circuitboard/cryo: two scanning modules, three manipulators and a console screen.
 - type: entity
   parent: BaseMachineCircuitboard
   id: VgCryoCellMachineCircuitboard
@@ -98,5 +97,14 @@
   - type: MachineBoard
     prototype: VgCryoCell
     stackRequirements:
-      Manipulator: 5
       Glass: 1
+    tagRequirements:
+      VgScanningModule:
+        amount: 2
+        defaultPrototype: VgScanningModule
+      VgManipulator:
+        amount: 3
+        defaultPrototype: VgManipulator
+      VgConsoleScreen:
+        amount: 1
+        defaultPrototype: VgConsoleScreen

@@ -36,8 +36,13 @@
     state: service
   - type: MachineBoard
     prototype: VgFoodProcessor
-    stackRequirements:
-      Manipulator: 2
+    tagRequirements:
+      VgScanningModule:
+        amount: 1
+        defaultPrototype: VgScanningModule
+      VgManipulator:
+        amount: 2
+        defaultPrototype: VgManipulator
 
 - type: latheRecipe
   parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]

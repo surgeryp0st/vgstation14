@@ -221,8 +221,20 @@
   - type: MachineBoard
     prototype: VgMinifridge
     stackRequirements:
-      Manipulator: 1
       Glass: 2
+    tagRequirements:
+      VgManipulator:
+        amount: 1
+        defaultPrototype: VgManipulator
+      VgMatterBin:
+        amount: 2
+        defaultPrototype: VgMatterBin
+      VgScanningModule:
+        amount: 1
+        defaultPrototype: VgScanningModule
+      VgConsoleScreen:
+        amount: 1
+        defaultPrototype: VgConsoleScreen
 
 - type: latheRecipe
   parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]

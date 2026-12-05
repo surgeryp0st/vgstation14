@@ -110,9 +110,12 @@ public sealed class VgSleeperTest
             var ids = entMan.System<VgSleeperSystem>().Available(comp).Select(c => c.Id).ToList();
             Assert.Multiple(() =>
             {
-                Assert.That(ids, Has.Count.EqualTo(14));
-                Assert.That(ids, Does.Contain("peridaxon"));
-                Assert.That(VgSleeperSystem.SleepTime(comp.Tier), Is.EqualTo(TimeSpan.FromSeconds(0.1)));
+                // vg13's advanced sleeper: a phasic scanning module and two pico-manipulators, T 9.
+                Assert.That(comp.Tier, Is.EqualTo(9));
+                Assert.That(ids, Has.Count.EqualTo(11));
+                Assert.That(ids, Does.Contain("peptobismol"));
+                Assert.That(ids, Does.Not.Contain("peridaxon"));
+                Assert.That(VgSleeperSystem.SleepTime(comp.Tier), Is.EqualTo(TimeSpan.FromSeconds(2)));
             });
         });
 

@@ -36,6 +36,7 @@ public sealed class VgGeneMachineSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<VgGeneMachineComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<VgGeneMachineComponent, InteractUsingEvent>(OnInteractUsing);
+        SubscribeLocalEvent<VgGeneMachineComponent, Content.Shared._VG.Movement.VgConveyorActEvent>(OnConveyorAct);
         SubscribeLocalEvent<VgGeneMachineComponent, BoundUIOpenedEvent>((uid, comp, _) => UpdateUi((uid, comp)));
         SubscribeLocalEvent<VgGeneMachineComponent, VgGeneMachineEjectPacketMessage>(OnEjectPacket);
         SubscribeLocalEvent<VgGeneMachineComponent, VgGeneMachineEjectDiskMessage>(OnEjectDisk);
@@ -127,6 +128,28 @@ public sealed class VgGeneMachineSystem : EntitySystem
 
             if (_container.Insert(used, _container.GetContainer(ent, ent.Comp.DiskContainer)))
                 Self(user, "vg-gene-machine-load", ("item", used), ("machine", ent.Owner));
+            UpdateUi(ent);
+        }
+    }
+
+    /// <summary>vg13 conveyor_act(): a mutable seed packet or a suitable disk on the belt loads into an empty slot.</summary>
+    private void OnConveyorAct(Entity<VgGeneMachineComponent> ent, ref Content.Shared._VG.Movement.VgConveyorActEvent args)
+    {
+        if (TryComp<VgSeedPacketComponent>(args.Item, out var packet))
+        {
+            if (Seed(ent) != null || _grown.GetSeed(packet) is { Immutable: > 0 })
+                return;
+            args.Handled = _container.Insert(args.Item, _container.GetContainer(ent, ent.Comp.SeedContainer));
+            UpdateUi(ent);
+            return;
+        }
+
+        if (TryComp<VgFloraDiskComponent>(args.Item, out var disk))
+        {
+            var needsGenes = ent.Comp.Kind == VgGeneMachineKind.Editor;
+            if (Disk(ent) != null || (disk.Genes.Count > 0) != needsGenes)
+                return;
+            args.Handled = _container.Insert(args.Item, _container.GetContainer(ent, ent.Comp.DiskContainer));
             UpdateUi(ent);
         }
     }

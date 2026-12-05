@@ -85,6 +85,7 @@ public sealed class VgProcessorSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<VgProcessorComponent, ComponentInit>((uid, comp, _) => _container.EnsureContainer<Container>(uid, comp.Container));
         SubscribeLocalEvent<VgProcessorComponent, InteractUsingEvent>(OnInteractUsing);
+        SubscribeLocalEvent<VgProcessorComponent, Content.Shared._VG.Movement.VgConveyorActEvent>(OnConveyorAct);
         SubscribeLocalEvent<VgProcessorComponent, InteractHandEvent>(OnInteractHand);
         SubscribeLocalEvent<VgProcessorComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<VgProcessorComponent, GetDumpableVerbEvent>((uid, _, args) => args.Verb = Loc.GetString("vg-processor-dump-verb", ("machine", uid)));
@@ -170,6 +171,38 @@ public sealed class VgProcessorSystem : EntitySystem
         _vgPopup.Visible(user, Loc.GetString("vg-processor-put-others", ("user", user), ("item", target), ("machine", ent.Owner)),
             Loc.GetString("vg-processor-put-self", ("item", target), ("machine", ent.Owner)), null);
         return _container.Insert(target, contents);
+    }
+
+    /// <summary>
+    ///     vg13 conveyor_act(): a plant bag gives up what it can process; anything else it can process goes in, but a
+    ///     human only lying down.
+    /// </summary>
+    private void OnConveyorAct(Entity<VgProcessorComponent> ent, ref Content.Shared._VG.Movement.VgConveyorActEvent args)
+    {
+        var contents = Contents(ent);
+        if (ent.Comp.Processing || contents.Count >= ent.Comp.ContentLimit)
+            return;
+
+        if (TryComp<Content.Shared.Storage.StorageComponent>(args.Item, out var bag))
+        {
+            foreach (var item in bag.Container.ContainedEntities.ToList())
+            {
+                if (contents.Count >= ent.Comp.ContentLimit)
+                    break;
+                if (CanProcess(item))
+                    _container.Insert(item, contents);
+            }
+            return;
+        }
+
+        if (HasComp<Content.Shared.Mobs.Components.MobStateComponent>(args.Item) &&
+            !EntityManager.System<Content.Shared.Standing.StandingStateSystem>().IsDown(args.Item))
+        {
+            return;
+        }
+        if (!CanProcess(args.Item))
+            return;
+        args.Handled = _container.Insert(args.Item, contents);
     }
 
     /// <summary>vg13 fill(): what in the plant bag it can process, until it's full.</summary>

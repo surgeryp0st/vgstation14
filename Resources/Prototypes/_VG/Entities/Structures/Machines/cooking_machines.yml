@@ -343,8 +343,16 @@
     state: service
   - type: MachineBoard
     prototype: VgConfectionator
-    stackRequirements:
-      Manipulator: 1
+    tagRequirements:
+      VgMicroLaser:
+        amount: 1
+        defaultPrototype: VgMicroLaser
+      VgScanningModule:
+        amount: 1
+        defaultPrototype: VgScanningModule
+      VgMatterBin:
+        amount: 1
+        defaultPrototype: VgMatterBin
 
 - type: latheRecipe
   parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
@@ -398,8 +406,16 @@
     state: service
   - type: MachineBoard
     prototype: VgOven
-    stackRequirements:
-      Manipulator: 1
+    tagRequirements:
+      VgCapacitor:
+        amount: 2
+        defaultPrototype: VgCapacitor
+      VgMicroLaser:
+        amount: 3
+        defaultPrototype: VgMicroLaser
+      VgConsoleScreen:
+        amount: 1
+        defaultPrototype: VgConsoleScreen
 
 - type: latheRecipe
   parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]

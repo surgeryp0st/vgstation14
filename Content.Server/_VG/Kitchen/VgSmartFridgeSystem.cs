@@ -48,6 +48,7 @@ public sealed class VgSmartFridgeSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<VgSmartFridgeComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<VgSmartFridgeComponent, InteractUsingEvent>(OnInteractUsing);
+        SubscribeLocalEvent<VgSmartFridgeComponent, Content.Shared._VG.Movement.VgConveyorActEvent>(OnConveyorAct);
         SubscribeLocalEvent<VgSmartFridgeComponent, ActivatableUIOpenAttemptEvent>(OnOpenAttempt);
         SubscribeLocalEvent<VgSmartFridgeComponent, VgSmartFridgeVendMessage>(OnVend);
         SubscribeLocalEvent<VgSmartFridgeComponent, VgSmartFridgeShelfMessage>(OnShelf);
@@ -194,6 +195,44 @@ public sealed class VgSmartFridgeSystem : EntitySystem
             Content.Shared.Popups.PopupType.Small);
         UpdatePiles(ent);
         return true;
+    }
+
+    /// <summary>
+    ///     vg13 conveyor_act(): powered and not full, it takes what it accepts off the belt, or what it accepts out of
+    ///     a bag on it. No access check: belts aren't people.
+    /// </summary>
+    private void OnConveyorAct(Entity<VgSmartFridgeComponent> ent, ref Content.Shared._VG.Movement.VgConveyorActEvent args)
+    {
+        var container = _container.EnsureContainer<Container>(ent, ent.Comp.Container);
+        if (!Working(ent) || container.ContainedEntities.Count >= ent.Comp.MaxItems)
+            return;
+
+        bool Fits(EntityUid item) => ent.Comp.MaxContained is not { } max || ent.Comp.Total + Size(item) <= max;
+
+        if (Accepts(ent, args.Item))
+        {
+            if (!Fits(args.Item) || !_container.Insert(args.Item, container))
+                return;
+            ent.Comp.Total += Size(args.Item);
+            UpdatePiles(ent);
+            args.Handled = true;
+            return;
+        }
+
+        if (!TryComp<StorageComponent>(args.Item, out var bag))
+            return;
+        var loaded = false;
+        foreach (var item in bag.Container.ContainedEntities.ToList())
+        {
+            if (container.ContainedEntities.Count >= ent.Comp.MaxItems)
+                break;
+            if (!Accepts(ent, item) || !Fits(item) || !_container.Insert(item, container))
+                continue;
+            ent.Comp.Total += Size(item);
+            loaded = true;
+        }
+        if (loaded)
+            UpdatePiles(ent);
     }
 
     /// <summary>vg13 dump_bag(): everything it accepts out of a bag.</summary>

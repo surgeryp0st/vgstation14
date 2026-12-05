@@ -63,14 +63,16 @@ public sealed class VgSmartFridgeTest : InteractionTest
     }
 
     [Test]
-    public async Task MinifridgeHoldsElevenWClass()
+    public async Task MinifridgeHoldsElevenWClassPerMatterBin()
     {
         var fridge = await Fridge("VgMinifridge");
-        await Server.WaitPost(() => fridge.Comp.Total = 10);
+        // vg13: 11 times its two basic matter bins' ratings.
+        Assert.That(fridge.Comp.MaxContained, Is.EqualTo(22));
+        await Server.WaitPost(() => fridge.Comp.Total = 21);
         // A beaker is w_class 2: too large to fit.
         await InteractUsing("Beaker");
         Assert.That(Contents(fridge), Is.Empty);
-        Assert.That(fridge.Comp.Total, Is.EqualTo(10));
+        Assert.That(fridge.Comp.Total, Is.EqualTo(21));
     }
 
     [Test]

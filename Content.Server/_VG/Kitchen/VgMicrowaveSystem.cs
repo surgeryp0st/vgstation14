@@ -36,6 +36,7 @@ namespace Content.Server._VG.Kitchen;
 /// </summary>
 public sealed class VgMicrowaveSystem : EntitySystem
 {
+    [Dependency] private Content.Server.Stack.StackSystem _stack = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -71,6 +72,7 @@ public sealed class VgMicrowaveSystem : EntitySystem
         SubscribeLocalEvent<VgMicrowaveComponent, MapInitEvent>((uid, comp, _) => UpdateIcon((uid, comp)));
         SubscribeLocalEvent<VgMicrowaveComponent, PowerChangedEvent>((uid, comp, _) => UpdateIcon((uid, comp)));
         SubscribeLocalEvent<VgMicrowaveComponent, InteractUsingEvent>(OnInteractUsing);
+        SubscribeLocalEvent<VgMicrowaveComponent, Content.Shared._VG.Movement.VgConveyorActEvent>(OnConveyorAct);
         SubscribeLocalEvent<VgMicrowaveComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<VgMicrowaveComponent, GetVerbsEvent<AlternativeVerb>>(OnAltVerbs);
         SubscribeLocalEvent<VgMicrowaveComponent, GetVerbsEvent<Verb>>(OnVerbs);
@@ -194,6 +196,53 @@ public sealed class VgMicrowaveSystem : EntitySystem
         AutoCook(ent, user);
     }
 
+    /// <summary>
+    ///     vg13 conveyor_act(): a plant bag on the belt is emptied in (food only), anything it accepts goes in (one of a
+    ///     stack), auto-cooking as it fills.
+    /// </summary>
+    private void OnConveyorAct(Entity<VgMicrowaveComponent> ent, ref Content.Shared._VG.Movement.VgConveyorActEvent args)
+    {
+        var comp = ent.Comp;
+        var contents = Contents(ent, comp);
+        if (comp.Broken > 0 || comp.Dirty >= 100 || comp.Operating || contents.Count >= comp.Limit)
+            return;
+
+        if (TryComp<StorageComponent>(args.Item, out var bag))
+        {
+            foreach (var food in bag.Container.ContainedEntities.ToList())
+            {
+                if (!HasComp<VgFoodComponent>(food) && !HasComp<VgGrownComponent>(food))
+                    continue;
+                _container.Insert(food, contents);
+                if (comp.AutoMake && comp.ScanningPower >= 2 && SelectRecipe(ent) != null)
+                {
+                    Cook(ent, null);
+                    break;
+                }
+                if (contents.Count >= comp.Limit)
+                    break;
+            }
+            return;
+        }
+
+        if (!Acceptable(args.Item))
+            return;
+        var item = args.Item;
+        if (TryComp<Content.Shared.Stacks.StackComponent>(item, out var stack) && stack.Count > 1)
+        {
+            if (_stack.Split((item, stack), 1, Transform(ent).Coordinates) is not { } one)
+                return;
+            _container.Insert(one, contents);
+            AutoCook(ent, null);
+            return;
+        }
+
+        if (!_container.Insert(item, contents))
+            return;
+        args.Handled = true;
+        AutoCook(ent, null);
+    }
+
     private bool Acceptable(EntityUid item)
     {
         if (HasComp<VgFoodComponent>(item) || HasComp<VgGrownComponent>(item) || HasComp<Content.Shared.Nutrition.Components.EdibleComponent>(item))
@@ -268,7 +317,7 @@ public sealed class VgMicrowaveSystem : EntitySystem
     }
 
     /// <summary>vg13 CAN_AUTOMAKE_SOMETHING.</summary>
-    private void AutoCook(Entity<VgMicrowaveComponent> ent, EntityUid user)
+    private void AutoCook(Entity<VgMicrowaveComponent> ent, EntityUid? user)
     {
         if (ent.Comp.AutoMake && ent.Comp.ScanningPower >= 2 && SelectRecipe(ent) != null)
             Cook(ent, user);

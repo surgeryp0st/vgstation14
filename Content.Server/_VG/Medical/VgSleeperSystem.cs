@@ -97,6 +97,8 @@ public sealed class VgSleeperSystem : SharedVgSleeperSystem
         base.Initialize();
 
         SubscribeLocalEvent<VgSleeperComponent, VgSleeperInjectMessage>(OnInject);
+
+        SubscribeLocalEvent<VgSleeperComponent, Content.Shared._VG.Movement.VgConveyorActEvent>(OnConveyorAct);
         SubscribeLocalEvent<VgSleeperComponent, VgSleeperInfoMessage>(OnInfo);
         SubscribeLocalEvent<VgSleeperComponent, VgSleeperWakeUpMessage>(OnWakeUpMessage);
         SubscribeLocalEvent<VgSleeperComponent, VgSleeperEjectMessage>(OnEjectMessage);
@@ -177,6 +179,14 @@ public sealed class VgSleeperSystem : SharedVgSleeperSystem
             ("user", Who(user)), ("target", Who(victim)), ("sleeper", Name(ent)))), null, null);
         _grab.Release(grab.Comp.Grabber);
         PutMob(ent, victim, user);
+    }
+
+    /// <summary>vg13 conveyor_act(): a living mob lying on the belt is put in.</summary>
+    private void OnConveyorAct(Entity<VgSleeperComponent> ent, ref Content.Shared._VG.Movement.VgConveyorActEvent args)
+    {
+        if (!HasComp<Content.Shared.Mobs.Components.MobStateComponent>(args.Item) || !EntityManager.System<Content.Shared.Standing.StandingStateSystem>().IsDown(args.Item))
+            return;
+        args.Handled = PutMob(ent, args.Item, null);
     }
 
     /// <summary>

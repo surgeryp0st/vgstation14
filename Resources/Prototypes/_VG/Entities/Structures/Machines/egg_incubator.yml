@@ -37,8 +37,7 @@
   - type: Machine
     board: VgEggIncubatorMachineCircuitboard
 
-# vg13's board asks for a matter bin and two capacitors, which SS14's machine parts don't have: a manipulator, glass
-# and cable stand in for them.
+# vg13's board: a matter bin and two capacitors.
 - type: entity
   parent: BaseMachineCircuitboard
   id: VgEggIncubatorMachineCircuitboard
@@ -50,9 +49,15 @@
   - type: MachineBoard
     prototype: VgEggIncubator
     stackRequirements:
-      Manipulator: 1
       Glass: 1
       Cable: 1
+    tagRequirements:
+      VgCapacitor:
+        amount: 2
+        defaultPrototype: VgCapacitor
+      VgMatterBin:
+        amount: 1
+        defaultPrototype: VgMatterBin
 
 - type: latheRecipe
   parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
@@ -89,9 +94,15 @@
   - type: MachineBoard
     prototype: VgBoxCloner
     stackRequirements:
-      Manipulator: 1
       Glass: 1
       Cable: 1
+    tagRequirements:
+      VgCapacitor:
+        amount: 2
+        defaultPrototype: VgCapacitor
+      VgMatterBin:
+        amount: 1
+        defaultPrototype: VgMatterBin
 
 # vg13 /obj/item/weapon/storage/box/boxen.
 - type: entity

@@ -32,6 +32,10 @@ public sealed partial class VgTileMovementSystem
     private TimeSpan _nextConveyor;
     private readonly HashSet<EntityUid> _conveyed = new();
     private readonly HashSet<EntityUid> _onBelt = new();
+    private readonly HashSet<EntityUid> _beltTarget = new();
+
+    /// <summary>vg13 conveyor will_move: at most 25 things a belt a tick.</summary>
+    public const int ConveyorMaxMoved = 25;
 
     /// <summary>
     ///     Whether a conveyor moves this the vg13 way (a tile at a time): anything loose lying on a grid. SS14's
@@ -232,10 +236,16 @@ public sealed partial class VgTileMovementSystem
             // Its own set: stepping uses _candidates.
             _onBelt.Clear();
             _lookup.GetLocalEntitiesIntersecting(gridUid, tile, _onBelt, gridComp: grid);
+            // vg13 conveyor_act(): what the belt points into (machines) may take things in instead.
+            _beltTarget.Clear();
+            _lookup.GetLocalEntitiesIntersecting(gridUid, tile + dir.ToIntVec(), _beltTarget, gridComp: grid);
+            var moved = 0;
             foreach (var other in _onBelt)
             {
                 if (other == conveyorUid || _conveyed.Contains(other))
                     continue;
+                if (moved >= ConveyorMaxMoved)
+                    break;
 
                 var otherXform = Transform(other);
                 if (!ConveysOnTiles(other, otherXform) || _gravity.IsWeightless(other) ||
@@ -245,9 +255,37 @@ public sealed partial class VgTileMovementSystem
                 }
 
                 _conveyed.Add(other);
+                moved++;
+                if (ConveyorAct(other, conveyorUid))
+                    continue;
                 EnsureComp<VgGlideComponent>(other);
                 Step(other, dir, ConveyorDelay);
             }
         }
     }
+
+    /// <summary>vg13 conveyor_act(): offers <paramref name="item"/> to each anchored thing the belt points into.</summary>
+    private bool ConveyorAct(EntityUid item, EntityUid conveyor)
+    {
+        foreach (var target in _beltTarget)
+        {
+            if (target == item || !Transform(target).Anchored)
+                continue;
+            var ev = new VgConveyorActEvent(item, conveyor);
+            RaiseLocalEvent(target, ref ev);
+            if (ev.Handled)
+                return true;
+        }
+        return false;
+    }
+}
+
+/// <summary>
+///     vg13 conveyor_act(): raised on a machine a running conveyor points into, offering it what's on the belt. Set
+///     <see cref="Handled"/> if it took it (the belt then doesn't step it).
+/// </summary>
+[ByRefEvent]
+public record struct VgConveyorActEvent(EntityUid Item, EntityUid Conveyor)
+{
+    public bool Handled;
 }

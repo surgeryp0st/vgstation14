@@ -92,6 +92,19 @@
   components:
   - type: MachineBoard
     prototype: VgBrewerEmpty
+    tagRequirements:
+      VgScanningModule:
+        amount: 2
+        defaultPrototype: VgScanningModule
+      VgManipulator:
+        amount: 2
+        defaultPrototype: VgManipulator
+      VgMicroLaser:
+        amount: 3
+        defaultPrototype: VgMicroLaser
+      VgConsoleScreen:
+        amount: 1
+        defaultPrototype: VgConsoleScreen
 
 - type: entity
   parent: SodaDispenserMachineCircuitboard
@@ -101,3 +114,16 @@
   components:
   - type: MachineBoard
     prototype: VgCondimentDispenser
+    tagRequirements:
+      VgScanningModule:
+        amount: 2
+        defaultPrototype: VgScanningModule
+      VgManipulator:
+        amount: 2
+        defaultPrototype: VgManipulator
+      VgMicroLaser:
+        amount: 3
+        defaultPrototype: VgMicroLaser
+      VgConsoleScreen:
+        amount: 1
+        defaultPrototype: VgConsoleScreen
