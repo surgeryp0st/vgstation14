@@ -268,7 +268,8 @@
 
 - type: entity
   parent: [ReagentPacketSmall, ItemHeftyBase]
-  id: ReagentContainerSalt
+  id: SS14ReagentContainerSalt # VG: dormant; ReagentContainerSalt is vg13's VgCondimentSaltshaker
+  categories: [ HideSpawnMenu ] # VG
   name: salt container
   description: A big container of salt. Experts debate whether it contains any iodine.
   components:
@@ -295,7 +296,8 @@
 
 - type: entity
   parent: [ReagentPacketSmall, ItemHeftyBase]
-  id: ReagentContainerPepper
+  id: SS14ReagentContainerPepper # VG: dormant; ReagentContainerPepper is vg13's VgCondimentPeppermill
+  categories: [ HideSpawnMenu ] # VG
   name: pepper container
   description: A big container of pepper. The king of spices, now in value size!
   components:
@@ -473,7 +475,8 @@
 
 - type: entity
   parent: [FoodDoughBase, BaseSlicingRefinableFood]
-  id: FoodDough
+  id: SS14FoodDough # VG: dormant; FoodDough is vg13's VgFoodDough
+  categories: [ HideSpawnMenu ] # VG
   name: dough
   description: A piece of dough.
   components:
@@ -489,7 +492,8 @@
 
 - type: entity
   parent: FoodDoughSliceBase
-  id: FoodDoughSlice
+  id: SS14FoodDoughSlice # VG: dormant; FoodDoughSlice is vg13's VgFoodDoughslice
+  categories: [ HideSpawnMenu ] # VG
   name: dough slice
   description: A slice of dough. Can be cooked into a bun.
   components:
@@ -689,8 +693,9 @@
     state: dough-pie
 
 - type: entity
-  parent: [FoodDough, BaseSlicingRefinableFood]
-  id: FoodDoughFlat
+  parent: [SS14FoodDough, BaseSlicingRefinableFood]
+  id: SS14FoodDoughFlat # VG: dormant; FoodDoughFlat is vg13's VgFoodSliceableFlatdough
+  categories: [ HideSpawnMenu ] # VG
   name: flat dough
   description: A flattened dough.
   components:
@@ -727,7 +732,7 @@
       amount: 4
 
 - type: entity
-  parent: FoodDough
+  parent: SS14FoodDough
   id: FoodDoughPizzaBaked
   name: pizza bread
   description: Add ingredients to make a pizza.
@@ -756,7 +761,8 @@
 
 - type: entity
   parent: [SolutionSmall, FoodBakingMixableBase, BaseSlicingRefinableFood]
-  id: FoodButter
+  id: SS14FoodButter # VG: dormant; FoodButter is vg13's VgFoodButter
+  categories: [ HideSpawnMenu ] # VG
   name: stick of butter
   description: A stick of delicious, golden, fatty goodness.
   components:
@@ -800,7 +806,8 @@
 
 - type: entity
   parent: [SolutionVeryTiny, FoodBakingMixableBase]
-  id: FoodButterSlice
+  id: SS14FoodButterSlice # VG: dormant; FoodButterSlice is vg13's VgFoodButter
+  categories: [ HideSpawnMenu ] # VG
   name: butter slice
   description: A pat of delicious, golden, fatty goodness.
   components:
@@ -821,7 +828,7 @@
 
 - type: entity
   name: stick of cannabis butter
-  parent: FoodButter
+  parent: SS14FoodButter
   id: FoodCannabisButter
   description: Add this to your favorite baked goods for an irie time.
   components:
@@ -841,7 +848,8 @@
 - type: entity
   name: cheese wheel
   parent: [SolutionNormal, FoodBakingBase, BaseSlicingRefinableFood]
-  id: FoodCheese
+  id: SS14FoodCheese # VG: dormant; FoodCheese is vg13's VgFoodSliceableCheesewheel
+  categories: [ HideSpawnMenu ] # VG
   description: A big wheel of delicious Cheddar.
   components:
   - type: Item
@@ -863,7 +871,8 @@
 
 - type: entity
   parent: [SolutionTiny, FoodBakingBase]
-  id: FoodCheeseSlice
+  id: SS14FoodCheeseSlice # VG: dormant; FoodCheeseSlice is vg13's VgFoodCheesewedge
+  categories: [ HideSpawnMenu ] # VG
   name: cheese wedge
   description: A wedge of delicious Cheddar. The cheese wheel it was cut from can't have gone far.
   components:
@@ -951,7 +960,8 @@
 
 - type: entity
   parent: [SolutionNormal, FoodBakingBase, BaseSlicingRefinableFood]
-  id: FoodTofu
+  id: SS14FoodTofu # VG: dormant; FoodTofu is vg13's VgFoodTofu
+  categories: [ HideSpawnMenu ] # VG
   name: tofu
   description: Solid white block with a subtle flavor.
   components:
@@ -976,7 +986,8 @@
 
 - type: entity
   parent: [SolutionTiny, FoodBakingBase]
-  id: FoodTofuSlice
+  id: SS14FoodTofuSlice # VG: dormant; FoodTofuSlice is vg13's VgFoodTofu
+  categories: [ HideSpawnMenu ] # VG
   name: tofu slice
   description: A slice of tofu. Ingredient of various vegetarian dishes.
   components:
@@ -1102,3 +1113,59 @@
         Quantity: 5
       - ReagentId: Fiber
         Quantity: 10
+
+# VG: vg13's ingredients stand in for SS14's (Tools/_VG/kitchen/alias_ss14_food.py).
+- type: entity
+  parent: VgCondimentSaltshaker
+  id: ReagentContainerSalt
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCondimentPeppermill
+  id: ReagentContainerPepper
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodDough
+  id: FoodDough
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodDoughslice
+  id: FoodDoughSlice
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodSliceableFlatdough
+  id: FoodDoughFlat
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodButter
+  id: FoodButter
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodButter
+  id: FoodButterSlice
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodSliceableCheesewheel
+  id: FoodCheese
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodCheesewedge
+  id: FoodCheeseSlice
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodTofu
+  id: FoodTofu
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodTofu
+  id: FoodTofuSlice
+  categories: [ HideSpawnMenu ]

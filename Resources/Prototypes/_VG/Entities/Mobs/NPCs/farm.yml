@@ -58,6 +58,8 @@
   name: chicken
   description: Hopefully the eggs are good this season.
   components:
+  - type: VgWander
+    turnsPerMove: 3
   - type: Sprite
     layers:
     - state: chicken_brown
@@ -74,6 +76,8 @@
   name: chick
   description: Adorable! They make such a racket though.
   components:
+  - type: VgWander
+    turnsPerMove: 2
   - type: Sprite
     layers:
     - map: [ "enum.DamageStateVisualLayers.Base" ]
@@ -100,6 +104,8 @@
   name: box
   description: A distant descendent of the common domesticated Earth pig, corrupted by generations of splicing and genetic decay.
   components:
+  - type: VgWander
+    turnsPerMove: 6
   - type: Sprite
     sprite: _VG/mob/animal.rsi
     drawdepth: Mobs

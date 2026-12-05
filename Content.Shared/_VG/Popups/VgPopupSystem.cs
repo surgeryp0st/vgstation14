@@ -24,14 +24,20 @@ public sealed partial class VgPopupSystem : EntitySystem
     ///     everyone else in view. Either can be null.
     /// </summary>
     /// <param name="predictingUser">The player whose client is running this prediction, if any.</param>
-    public void Visible(EntityUid uid, string? others, string? self, EntityUid? predictingUser, PopupType type = PopupType.MediumCaution)
+    /// <param name="type">The popup's look; by default it follows the line's goonchat class (red for warnings).</param>
+    public void Visible(EntityUid uid, string? others, string? self, EntityUid? predictingUser, PopupType? type = null)
     {
+        // Callers may pass vg13's HTML locale strings as they are: chat draws them as markup, styled by class.
+        others = others == null ? null : VgHtml.EnsureMarkup(others);
+        self = self == null ? null : VgHtml.EnsureMarkup(self);
+        var popupType = type ?? VgHtml.PopupTypeOf(self ?? others ?? "", PopupType.MediumCaution);
+
         var othersMarkup = others;
         var selfMarkup = self;
 
-        // Popups draw plain text; the chat markup in vg13 messages (colour, bold) would show up literally.
-        others = others == null ? null : FormattedMessage.RemoveMarkupPermissive(others);
-        self = self == null ? null : FormattedMessage.RemoveMarkupPermissive(self);
+        // Popups draw plain text; the HTML and chat markup in vg13 messages (colour, bold) would show up literally.
+        others = others == null ? null : VgHtml.Plain(others);
+        self = self == null ? null : VgHtml.Plain(self);
 
         if (_net.IsClient)
         {
@@ -39,7 +45,7 @@ public sealed partial class VgPopupSystem : EntitySystem
             if (!_timing.IsFirstTimePredicted)
                 return;
 
-            _popup.PopupClient(predictingUser == uid ? self : others, uid, predictingUser, type);
+            _popup.PopupClient(predictingUser == uid ? self : others, uid, predictingUser, popupType);
             if (predictingUser is { } predicting && (predictingUser == uid ? selfMarkup : othersMarkup) is { } line)
                 _chatLines.ToOne(predicting, line, ChatChannel.Visual, uid);
             return;
@@ -47,7 +53,7 @@ public sealed partial class VgPopupSystem : EntitySystem
 
         if (self != null && predictingUser != uid)
         {
-            _popup.PopupEntity(self, uid, uid, type);
+            _popup.PopupEntity(self, uid, uid, popupType);
             _chatLines.ToOne(uid, selfMarkup!, ChatChannel.Visual, uid);
         }
 
@@ -60,13 +66,13 @@ public sealed partial class VgPopupSystem : EntitySystem
         if (predictingUser is { } user)
             filter.RemoveWhereAttachedEntity(e => e == user);
 
-        _popup.PopupEntity(others, uid, filter, true, type);
+        _popup.PopupEntity(others, uid, filter, true, popupType);
     }
 
     /// <summary>
     ///     vg13 to_chat(): a message only <paramref name="uid"/> sees.
     /// </summary>
-    public void Self(EntityUid uid, string message, EntityUid? predictingUser, PopupType type = PopupType.MediumCaution)
+    public void Self(EntityUid uid, string message, EntityUid? predictingUser, PopupType? type = null)
     {
         Visible(uid, null, message, predictingUser, type);
     }

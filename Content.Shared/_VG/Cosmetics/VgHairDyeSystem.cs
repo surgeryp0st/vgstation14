@@ -40,7 +40,7 @@ public sealed class VgHairDyeSystem : EntitySystem
     {
         if (!_net.IsServer)
             return;
-        ent.Comp.Color = new Color(_random.Next(256), _random.Next(256), _random.Next(256));
+        ent.Comp.Color = new Color((byte) _random.Next(256), (byte) _random.Next(256), (byte) _random.Next(256));
         Dirty(ent);
     }
 

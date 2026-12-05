@@ -39,14 +39,14 @@ public sealed class VgMushroomTest
             var absorb = entMan.System<Content.Server._VG.Species.VgNoMouthSystem>();
             absorb.Absorb(mushroom, lying: false);
 
-            // standing, it takes a tenth of a bite
+            // standing, it takes a tenth of a bite (vg13 bread bites 2 units)
             Assert.That(solutions.TryGetSolution(food, foodComp.Solution, out _, out var after));
-            Assert.That((start - after!.Volume).Float(), Is.EqualTo(0.5f).Within(0.01f));
+            Assert.That((start - after!.Volume).Float(), Is.EqualTo(0.2f).Within(0.01f));
 
             // lying down, it takes the whole bite
             absorb.Absorb(mushroom, lying: true);
             Assert.That(solutions.TryGetSolution(food, foodComp.Solution, out _, out var lying));
-            Assert.That((start - lying!.Volume).Float(), Is.EqualTo(5.5f).Within(0.01f));
+            Assert.That((start - lying!.Volume).Float(), Is.EqualTo(2.2f).Within(0.01f));
         });
 
         await pair.CleanReturnAsync();

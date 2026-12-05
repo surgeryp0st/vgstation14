@@ -4,6 +4,8 @@
   name: goat
   description: Her spine consists of long sharp segments, no wonder she is so grumpy.
   components:
+  - type: VgWander # VG: vg13 turns_per_move
+    turnsPerMove: 5
   - type: Sprite
     sprite: Mobs/Animals/Farm/goat.rsi
     drawdepth: Mobs

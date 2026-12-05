@@ -88,6 +88,8 @@
   id: MobCrab
   description: A folk legend goes around that his claw snaps spacemen out of existence over distasteful remarks. Be polite and tolerant for your own safety.
   components:
+  - type: VgWander # VG: vg13 turns_per_move
+    turnsPerMove: 5
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -651,6 +653,8 @@
   id: MobPenguin
   description: Their lives are constant pain due to their inner-body knees.
   components:
+  - type: VgWander # VG: vg13 turns_per_move
+    turnsPerMove: 5
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -1112,6 +1116,8 @@
   parent: [MobCorgiBase, BaseSlicingRefinableButchering]
   id: MobCorgi
   components:
+  - type: VgWander # VG: vg13 turns_per_move
+    turnsPerMove: 10
   - type: DamageStateVisuals
     states:
       Alive:
@@ -1226,6 +1232,8 @@
   id: MobCat
   description: Feline pet, very funny.
   components:
+  - type: VgWander # VG: vg13 turns_per_move
+    turnsPerMove: 5
   - type: Sprite
     drawdepth: Mobs
     sprite: Mobs/Pets/cat.rsi

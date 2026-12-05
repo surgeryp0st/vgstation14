@@ -393,6 +393,7 @@ public sealed partial class VgHydroTraySystem
     /// <summary>vg13 get_random_colour(simple, lower, upper).</summary>
     private Color RandomColour(int lower, int upper)
     {
-        return new Color(_random.Next(lower, upper + 1), _random.Next(lower, upper + 1), _random.Next(lower, upper + 1));
+        // vg13 rgb() takes 0-255; Color's float constructor takes 0-1 (ints bind to it and glow blinding white).
+        return new Color((byte) _random.Next(lower, upper + 1), (byte) _random.Next(lower, upper + 1), (byte) _random.Next(lower, upper + 1));
     }
 }

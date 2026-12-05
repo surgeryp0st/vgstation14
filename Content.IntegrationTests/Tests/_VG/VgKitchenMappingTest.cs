@@ -2,11 +2,14 @@ using System.Linq;
 using Content.Server._VG.Kitchen;
 using Content.Server._VG.Storage;
 using Content.Shared._VG.Botany.Hydroponics;
+using Content.Shared._VG.Chat;
+using Content.Shared.Popups;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Paper;
 using Content.Shared.Storage.Components;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -99,5 +102,43 @@ public sealed class VgKitchenMappingTest
         });
 
         await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task Ss14IngredientsAreVg13s()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var proto = server.ProtoMan;
+
+        await server.WaitAssertion(() =>
+        {
+            foreach (var (ss14, vg) in new[]
+                     {
+                         ("FoodCheese", "VgFoodSliceableCheesewheel"), ("FoodCheeseSlice", "VgFoodCheesewedge"),
+                         ("FoodMeat", "VgFoodMeat"), ("FoodBreadPlainSlice", "VgFoodBreadslice"),
+                         ("FoodDough", "VgFoodDough"), ("FoodBreadBun", "VgFoodBun"),
+                     })
+            {
+                var entity = proto.Index<EntityPrototype>(ss14);
+                Assert.That(entity.Parents, Does.Contain(vg), ss14);
+                Assert.That(entity.Components.ContainsKey("SliceableFood"), Is.False, $"{ss14} slices only as vg13's");
+            }
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public void HtmlLinesBecomeMarkupAndPopupColours()
+    {
+        const string warning = "<span class='warning'>You hear a loud squelchy grinding sound.</span>";
+        Assert.That(VgHtml.Plain(warning), Is.EqualTo("You hear a loud squelchy grinding sound."));
+        Assert.That(VgHtml.EnsureMarkup(warning), Does.Contain("[vgspan=").And.Not.Contain("<span"));
+        Assert.That(VgHtml.EnsureMarkup("[bold]already[/bold] markup"), Is.EqualTo("[bold]already[/bold] markup"));
+        Assert.That(VgHtml.PopupTypeOf(warning, PopupType.Small), Is.EqualTo(PopupType.MediumCaution));
+        Assert.That(VgHtml.PopupTypeOf(VgHtml.EnsureMarkup(warning), PopupType.Small), Is.EqualTo(PopupType.MediumCaution));
+        Assert.That(VgHtml.PopupTypeOf("<span class='notice'>Done.</span>", PopupType.Small), Is.EqualTo(PopupType.Medium));
+        Assert.That(VgHtml.PopupTypeOf("Plain.", PopupType.Small), Is.EqualTo(PopupType.Small));
     }
 }

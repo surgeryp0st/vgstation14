@@ -3,7 +3,8 @@
 
 - type: entity
   parent: [FoodBreadSliceBase, BaseSlicingRefinableFood]
-  id: FoodBreadBun
+  id: SS14FoodBreadBun # VG: dormant; FoodBreadBun is vg13's VgFoodBun
+  categories: [ HideSpawnMenu ] # VG
   name: bun
   description: A hamburger bun. Round and convenient to hold.
   components:
@@ -1228,3 +1229,9 @@
     - FinishedMeal
     - Meat
 
+
+# VG: vg13's ingredients stand in for SS14's (Tools/_VG/kitchen/alias_ss14_food.py).
+- type: entity
+  parent: VgFoodBun
+  id: FoodBreadBun
+  categories: [ HideSpawnMenu ]

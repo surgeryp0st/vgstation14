@@ -9,7 +9,6 @@ vg-biogenerator-filled = <span class='notice'>You fill the biogenerator to its c
 vg-biogenerator-emptied = <span class='notice'>You empty the plant bag into the biogenerator.</span>
 vg-biogenerator-put = <span class='notice'>You put {$item} in {$machine}</span>
 
-vg-biogenerator-ui-header = Biogenerator:
 vg-biogenerator-ui-processing = <font color=red>Biogenerator is processing! Please wait...</font>
 vg-biogenerator-ui-points = Biomass: {$points} points.
 vg-biogenerator-ui-no-points = You do not have biomass to create products.<br>Please, put growns into reactor and activate it.
@@ -22,6 +21,9 @@ vg-biogenerator-ui-detach = Detach Container
 vg-biogenerator-ui-eject = Eject Produce
 vg-biogenerator-ui-units = {$name} {$units} units
 vg-biogenerator-ui-amount-units = {$units} units
+vg-biogenerator-ui-cost = {$cost} biomass
+vg-biogenerator-ui-search = Search
+vg-biogenerator-ui-all = All
 
 vg-biogen-category-food = Food
 vg-biogen-category-nutrients = Nutrients
