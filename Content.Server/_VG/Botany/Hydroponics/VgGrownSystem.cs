@@ -159,8 +159,12 @@ public sealed class VgGrownSystem : EntitySystem
         if (GetSeed(ent.Comp) is not { } seed)
             return;
 
-        _meta.SetEntityName(ent, Loc.GetString("vg-seed-packet-name", ("seed", seed.SeedName), ("noun", seed.SeedNoun)));
-        _meta.SetEntityDescription(ent, Loc.GetString("vg-seed-packet-desc", ("plant", seed.DisplayName)));
+        if (!ent.Comp.KeepName)
+        {
+            _meta.SetEntityName(ent, Loc.GetString("vg-seed-packet-name", ("seed", seed.SeedName), ("noun", seed.SeedNoun)));
+            _meta.SetEntityDescription(ent, Loc.GetString("vg-seed-packet-desc", ("plant", seed.DisplayName)));
+        }
+
         var rsi = seed.PlantRsi.ToString();
         if (ent.Comp.Rsi != rsi)
         {

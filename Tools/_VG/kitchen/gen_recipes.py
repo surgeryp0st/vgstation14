@@ -36,6 +36,9 @@ EXTRA_ITEMS = {
     '/obj/item/clothing/mask/fakemoustache': 'ClothingMaskItalianMoustache',
     '/obj/item/stack/ore/glass': 'SpaceQuartz',  # any amount, as vg13's istype() takes the whole stack
     '/obj/item/claypot': 'VgClayPot',
+    '/obj/item/weapon/reagent_containers/food/condiment/caramel': 'VgCondimentCaramel',
+    '/obj/item/weapon/reagent_containers/food/condiment/gravy': 'VgCondimentGravy',
+    '/obj/item/weapon/reagent_containers/food/condiment/gravy/gravybig': 'VgCondimentGravybig',
 }
 
 OUT = os.path.join(ROOT, 'Resources', 'Prototypes', '_VG', 'Kitchen', 'recipes.yml')

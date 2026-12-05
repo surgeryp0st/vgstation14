@@ -1,0 +1,613 @@
+# vg13 food reagents the port's food and recipes still lacked (vgstation13 code/modules/reagents/reagents:
+# reagents_dan.dm, reagents_food.dm, reagents_bio.dm, reagents_misc.dm, reagents_toxin.dm, reagents_xenoarch.dm,
+# reagents_medical.dm), with vg13's nutriment_factor, custom_metabolism and on_mob_life(). vg13's Nuka Cola is SS14's
+# NuclearCola (soft_drinks.yml).
+# Not ported: blobanine turning eyes green, fish bleach turning the skin blue, nanites and autist nanites infecting
+# with the cyborg and MoMMI diseases (vg13 diseases aren't ported), petritricin's petrification, killer and carp
+# pheromones alerting killer tomatoes and calming carp (and their stench), tomato soup's antipathogenic strength,
+# Discount Dan's random density, toxic waste turning sleeper plugins into gunk, paincake mix's red flour decal,
+# grey goo feeding reticulite.
+
+# ---------------------------------------------------------------- Discount Dan (reagents_dan.dm)
+
+- type: reagent
+  id: discount
+  name: reagent-name-vg-discount
+  group: Foods
+  desc: reagent-desc-vg-discount
+  physicalDesc: reagent-physical-desc-sickly
+  flavor: cheap
+  color: "#6F884F"
+
+- type: vgReagent
+  id: discount
+  nutrimentFactor: 0.8 # 4 * REAGENTS_METABOLISM
+  effects:
+  - !type:VgGroup
+    minVolume: 1
+    maxVolume: 20
+    chance: 5
+    effects:
+    - !type:VgMessage
+      message: vg-discount-not-good
+      warning: true
+    - !type:VgRemoveReagents
+      reagents: [ discount ]
+      amount: 0.08 # 0.1 * FOOD_METABOLISM, in REMs
+  - !type:VgMessage
+    minVolume: 21
+    maxVolume: 35
+    chance: 10
+    message: vg-discount-really-not-good
+    warning: true
+  - !type:VgGroup
+    minVolume: 21
+    maxVolume: 35
+    chance: 5
+    effects:
+    - !type:VgAdjustDamage
+      type: Toxin
+      amount: 0.1
+      flat: true
+    - !type:VgMessage
+      message: vg-discount-groans-self
+      others: vg-discount-groans
+    - !type:VgRemoveReagents
+      reagents: [ discount ]
+      amount: 0.24 # 0.3 * FOOD_METABOLISM
+  - !type:VgMessage
+    minVolume: 36
+    chance: 10
+    message: vg-discount-grumbles
+    warning: true
+  - !type:VgGroup
+    minVolume: 36
+    chance: 5
+    effects:
+    - !type:VgMessage
+      message: vg-discount-wrong
+      warning: true
+    - !type:VgDamageOrgan
+      organ: liver
+      amount: 0.1
+    - !type:VgAdjustDamage
+      type: Toxin
+      amount: 0.13
+      flat: true
+    - !type:VgRemoveReagents
+      reagents: [ discount ]
+      amount: 0.4 # 0.5 * FOOD_METABOLISM
+
+- type: reagent
+  id: irradiatedbeans
+  name: reagent-name-vg-irradiatedbeans
+  group: Foods
+  desc: reagent-desc-vg-irradiatedbeans
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: metallic
+  color: "#6F884F"
+
+- type: vgReagent
+  id: irradiatedbeans
+  nutrimentFactor: 0.2
+  effects:
+  - !type:VgAdjustRadiation
+    chance: 5
+    amount: 4 # apply_radiation(2), flat
+
+- type: reagent
+  id: toxicwaste
+  name: reagent-name-vg-toxicwaste
+  group: Toxins
+  desc: reagent-desc-vg-toxicwaste
+  physicalDesc: reagent-physical-desc-sickly
+  flavor: horrible
+  color: "#6F884F"
+
+- type: vgReagent
+  id: toxicwaste
+  effects:
+  - !type:VgAdjustDamage
+    chance: 20
+    type: Toxin
+    amount: 1
+    flat: true
+
+- type: reagent
+  id: refriedbeans
+  name: reagent-name-vg-refriedbeans
+  group: Foods
+  desc: reagent-desc-vg-refriedbeans
+  physicalDesc: reagent-physical-desc-pulpy
+  flavor: savory
+  color: "#6F884F"
+
+- type: vgReagent
+  id: refriedbeans
+  nutrimentFactor: 0.2
+
+- type: reagent
+  id: mutatedbeans
+  name: reagent-name-vg-mutatedbeans
+  group: Foods
+  desc: reagent-desc-vg-mutatedbeans
+  physicalDesc: reagent-physical-desc-sickly
+  flavor: strange
+  color: "#6F884F"
+
+- type: vgReagent
+  id: mutatedbeans
+  nutrimentFactor: 0.2
+  effects:
+  - !type:VgAdjustDamage
+    chance: 10
+    type: Toxin
+    amount: 1
+    flat: true
+
+- type: reagent
+  id: beff
+  name: reagent-name-vg-beff
+  group: Foods
+  desc: reagent-desc-vg-beff
+  physicalDesc: reagent-physical-desc-pulpy
+  flavor: meaty
+  color: "#6F884F"
+
+- type: vgReagent
+  id: beff
+  nutrimentFactor: 0.4
+
+- type: reagent
+  id: horsemeat
+  name: reagent-name-vg-horsemeat
+  group: Foods
+  desc: reagent-desc-vg-horsemeat
+  physicalDesc: reagent-physical-desc-pulpy
+  flavor: meaty
+  color: "#6F884F"
+
+- type: vgReagent
+  id: horsemeat
+  nutrimentFactor: 0.6
+
+- type: reagent
+  id: moonrocks
+  name: reagent-name-vg-moonrocks
+  group: Toxins
+  desc: reagent-desc-vg-moonrocks
+  physicalDesc: reagent-physical-desc-abrasive
+  flavor: chalky
+  color: "#6F884F"
+
+- type: vgReagent
+  id: moonrocks
+  effects:
+  - !type:VgAdjustDamage
+    chance: 15
+    type: Brute
+    amount: 2
+    flat: true
+
+- type: reagent
+  id: offcolorcheese
+  name: reagent-name-vg-offcolorcheese
+  group: Foods
+  desc: reagent-desc-vg-offcolorcheese
+  physicalDesc: reagent-physical-desc-thick
+  flavor: cheesy
+  color: "#6F884F"
+
+- type: vgReagent
+  id: offcolorcheese
+  nutrimentFactor: 0.2
+
+- type: reagent
+  id: bonemarrow
+  name: reagent-name-vg-bonemarrow
+  group: Foods
+  desc: reagent-desc-vg-bonemarrow
+  physicalDesc: reagent-physical-desc-thick
+  flavor: meaty
+  color: "#6F884F"
+
+- type: vgReagent
+  id: bonemarrow
+  nutrimentFactor: 0.2
+
+- type: reagent
+  id: greenramen
+  name: reagent-name-vg-greenramen
+  group: Foods
+  desc: reagent-desc-vg-greenramen
+  physicalDesc: reagent-physical-desc-sickly
+  flavor: cheap
+  color: "#6F884F"
+
+- type: vgReagent
+  id: greenramen
+  nutrimentFactor: 0.4
+  effects:
+  - !type:VgAdjustDamage
+    chance: 5
+    type: Toxin
+    amount: 1
+    flat: true
+  - !type:VgAdjustRadiation
+    chance: 5
+    amount: 2 # apply_radiation(1), flat
+
+- type: reagent
+  id: glowingramen
+  name: reagent-name-vg-glowingramen
+  group: Foods
+  desc: reagent-desc-vg-glowingramen
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: cheap
+  color: "#6F884F"
+
+- type: vgReagent
+  id: glowingramen
+  nutrimentFactor: 0.4
+  effects:
+  - !type:VgAdjustRadiation
+    chance: 10
+    amount: 2
+
+- type: reagent
+  id: deepfriedramen
+  name: reagent-name-vg-deepfriedramen
+  group: Foods
+  desc: reagent-desc-vg-deepfriedramen
+  physicalDesc: reagent-physical-desc-oily
+  flavor: oily
+  color: "#6F884F"
+
+- type: vgReagent
+  id: deepfriedramen
+  nutrimentFactor: 0.4
+
+# ---------------------------------------------------------------- reagents_food.dm
+
+# vg13 /datum/reagent/sugar/cornsyrup: sugar on a budget.
+- type: reagent
+  parent: Sugar
+  id: cornsyrup
+  name: reagent-name-vg-cornsyrup
+  desc: reagent-desc-vg-cornsyrup
+  physicalDesc: reagent-physical-desc-syrupy
+  flavor: sweet
+
+- type: vgReagent
+  parent: Sugar
+  id: cornsyrup
+
+# vg13 /datum/reagent/flour/nova_flour: flour that warms the body 3 * TEMPERATURE_DAMAGE_COEFFICIENT a tick.
+- type: reagent
+  parent: Flour
+  id: novaflour
+  name: reagent-name-vg-novaflour
+  desc: reagent-desc-vg-novaflour
+  color: "#B22222"
+  flavor: spicy
+
+- type: vgReagent
+  parent: Flour
+  id: novaflour
+  effects:
+  - !type:VgMoveBodyTemperature
+    target: 10000
+    rate: 4.5
+    warmOnly: true
+
+- type: reagent
+  id: bustanut
+  name: reagent-name-vg-bustanut
+  group: Foods
+  desc: reagent-desc-vg-bustanut
+  physicalDesc: reagent-physical-desc-crystalline
+  flavor: nutty
+  color: "#FFF000"
+
+- type: vgReagent
+  id: bustanut
+  metabolism: 0.01
+  effects:
+  - !type:VgFirstOf
+    chance: 1
+    effects:
+    - !type:VgMessage
+      chance: 90
+      messages: [ vg-bustanut-hardcore, vg-bustanut-coderbased, vg-bustanut-kickscammers ]
+    - !type:VgSay
+      lines: [ vg-bustanut-say-hardcores, vg-bustanut-say-feature, vg-bustanut-say-gorrillionaires ]
+
+- type: reagent
+  id: softcores
+  name: reagent-name-vg-softcores
+  group: Foods
+  desc: reagent-desc-vg-softcores
+  physicalDesc: reagent-physical-desc-crystalline
+  flavor: nutty
+  color: "#FF5100"
+
+- type: vgReagent
+  id: softcores
+  metabolism: 0.1
+
+- type: reagent
+  id: mediumcores
+  name: reagent-name-vg-mediumcores
+  group: Foods
+  desc: reagent-desc-vg-mediumcores
+  physicalDesc: reagent-physical-desc-salty
+  flavor: salty
+  color: "#FFA500"
+
+- type: vgReagent
+  id: mediumcores
+  metabolism: 0.1
+
+# vg13 cheesy gloop: never leaves the body; past 5 units it poisons you and hurts the heart.
+- type: reagent
+  id: cheesygloop
+  name: reagent-name-vg-cheesygloop
+  group: Foods
+  desc: reagent-desc-vg-cheesygloop
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: cheesy
+  color: "#FFFF00"
+
+- type: vgReagent
+  id: cheesygloop
+  metabolism: 0
+  overdoseAmount: 5
+  overdoseEffects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 1
+    flat: true
+  - !type:VgDamageOrgan
+    organ: heart
+    amount: 1
+
+- type: reagent
+  id: fishbleach
+  name: reagent-name-vg-fishbleach
+  group: Foods
+  desc: reagent-desc-vg-fishbleach
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: fishy
+  color: "#12A7C9"
+
+- type: reagent
+  id: rogan
+  name: reagent-name-vg-rogan
+  group: Foods
+  desc: reagent-desc-vg-rogan
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: strange
+  color: "#0000FF"
+
+- type: vgReagent
+  id: rogan
+  metabolism: 0.01
+  effects:
+  - !type:VgFirstOf
+    chance: 1
+    effects:
+    - !type:VgMessage
+      chance: 42
+      messages: [ vg-rogan-1, vg-rogan-2, vg-rogan-3, vg-rogan-4, vg-rogan-5, vg-rogan-6, vg-rogan-7, vg-rogan-8, vg-rogan-9, vg-rogan-10, vg-rogan-11, vg-rogan-12, vg-rogan-13, vg-rogan-14, vg-rogan-15, vg-rogan-16, vg-rogan-17, vg-rogan-18, vg-rogan-19, vg-rogan-20, vg-rogan-21, vg-rogan-22, vg-rogan-23 ]
+    - !type:VgSay
+      lines: [ vg-rogan-say ]
+
+- type: reagent
+  id: paincake
+  name: reagent-name-vg-paincake
+  group: Foods
+  desc: reagent-desc-vg-paincake
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: sweet
+  color: "#B22222"
+
+- type: vgReagent
+  id: paincake
+  nutrimentFactor: 3 # 15 * REAGENTS_METABOLISM
+
+# ---------------------------------------------------------------- reagents_bio.dm, reagents_misc.dm, others
+
+- type: reagent
+  id: calciumcarbonate
+  name: reagent-name-vg-calciumcarbonate
+  group: Elements
+  desc: reagent-desc-vg-calciumcarbonate
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: chalky
+  color: "#FFFFFF"
+
+- type: reagent
+  id: roachshell
+  name: reagent-name-vg-roachshell
+  group: Biological
+  desc: reagent-desc-vg-roachshell
+  physicalDesc: reagent-physical-desc-coarse
+  flavor: horrible
+  color: "#8B4513"
+
+- type: reagent
+  id: blobanine
+  name: reagent-name-vg-blobanine
+  group: Biological
+  desc: reagent-desc-vg-blobanine
+  physicalDesc: reagent-physical-desc-oily
+  flavor: slimy
+  color: "#81EB00"
+
+- type: reagent
+  id: blobessence
+  name: reagent-name-vg-blobessence
+  group: Biological
+  desc: reagent-desc-vg-blobessence
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: slimy
+  color: "#FFD6A0"
+
+- type: reagent
+  id: carppheromones
+  name: reagent-name-vg-carppheromones
+  group: Biological
+  desc: reagent-desc-vg-carppheromones
+  physicalDesc: reagent-physical-desc-putrid
+  flavor: fishy
+  color: "#6AAA96"
+
+- type: vgReagent
+  id: carppheromones
+  metabolism: 0.05
+  effects:
+  - !type:VgMessage
+    maxTick: 0
+    messages: [ vg-carppheromones-start-1, vg-carppheromones-start-2 ]
+
+- type: reagent
+  id: killerpheromones
+  name: reagent-name-vg-killerpheromones
+  group: Biological
+  desc: reagent-desc-vg-killerpheromones
+  physicalDesc: reagent-physical-desc-putrid
+  flavor: tomato
+  color: "#993300"
+
+- type: vgReagent
+  id: killerpheromones
+  metabolism: 2
+  effects:
+  - !type:VgMessage
+    maxTick: 0
+    warning: true
+    messages: [ vg-killerpheromones-start-1, vg-killerpheromones-start-2, vg-killerpheromones-start-3 ]
+
+# vg13 grue bile: a little toxin and eye damage a tick, and more pain.
+- type: reagent
+  id: gruebile
+  name: reagent-name-vg-gruebile
+  group: Biological
+  desc: reagent-desc-vg-gruebile
+  physicalDesc: reagent-physical-desc-putrid
+  flavor: horrible
+  color: "#3C3C3C"
+
+- type: vgReagent
+  id: gruebile
+  metabolism: 0.01
+  painResistance: -25
+  effects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 0.1
+    flat: true
+  - !type:VgDamageOrgan
+    organ: eyes
+    amount: 0.5
+
+# vg13 grey goo: purges drugs and mindbreakers and scrubs the brain; greys take it best, others are poisoned a little.
+- type: reagent
+  id: greygoo
+  name: reagent-name-vg-greygoo
+  group: Biological
+  desc: reagent-desc-vg-greygoo
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: strange
+  color: "#B5B5B5"
+
+- type: vgReagent
+  id: greygoo
+  metabolism: 0.1
+  painResistance: 50
+  effects:
+  - !type:VgRemoveReagents
+    reagents: [ Mercury, SpaceDrugs ]
+    amount: 5
+  - !type:VgRemoveReagents
+    reagents: [ MindbreakerToxin, spiritbreaker ]
+    amount: 3
+  - !type:VgAdjustBrainLoss
+    onlySpecies: [ Grey ]
+    amount: -20 # flat 10
+  - !type:VgMessage
+    onlySpecies: [ Grey ]
+    chance: 5
+    messages: [ vg-greygoo-equilibrium, vg-greygoo-focused, vg-greygoo-lucid ]
+  - !type:VgAdjustBrainLoss
+    exceptSpecies: [ Grey ]
+    amount: -10 # flat 5
+  - !type:VgAdjustDamage
+    exceptSpecies: [ Grey ]
+    type: Toxin
+    amount: 1
+    flat: true
+  - !type:VgStatusEffect
+    kind: Hallucination
+    ticks: -100000
+    add: true
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -100000
+    add: true
+  - !type:VgStatusEffect
+    kind: Confused
+    ticks: -100000
+    add: true
+
+- type: reagent
+  id: petritricin
+  name: reagent-name-vg-petritricin
+  group: Toxins
+  desc: reagent-desc-vg-petritricin
+  physicalDesc: reagent-physical-desc-murky
+  flavor: bitter
+  color: "#002000"
+
+- type: reagent
+  id: chemicalwaste
+  name: reagent-name-vg-chemicalwaste
+  group: Toxins
+  desc: reagent-desc-vg-chemicalwaste
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: horrible
+  color: "#ADFF2F"
+
+- type: reagent
+  id: nanites
+  name: reagent-name-vg-nanites
+  group: Toxins
+  desc: reagent-desc-vg-nanites
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#535E66"
+
+- type: reagent
+  parent: nanites
+  id: autistnanites
+  name: reagent-name-vg-autistnanites
+  desc: reagent-desc-vg-autistnanites
+
+# vg13 tomato soup: food that warms you back up to body temperature.
+- type: reagent
+  id: tomatosoup
+  name: reagent-name-vg-tomatosoup
+  group: Foods
+  desc: reagent-desc-vg-tomatosoup
+  physicalDesc: reagent-physical-desc-saucey
+  flavor: tomato
+  color: "#731008"
+
+- type: vgReagent
+  id: tomatosoup
+  nutrimentFactor: 1 # 5 * REAGENTS_METABOLISM
+  effects:
+  - !type:VgMoveBodyTemperature
+    target: 310.055
+    rate: 7.5
+    warmOnly: true

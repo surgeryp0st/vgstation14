@@ -50,4 +50,12 @@ public sealed partial class VgSeedPacketComponent : Component
     /// <summary>The plant RSI drawn (its "seed" state), for packets of lines that aren't prototypes.</summary>
     [DataField, AutoNetworkedField]
     public string? Rsi;
+
+    /// <summary>The state drawn from <see cref="Rsi"/>: vg13 avocadoseed/whole draws its plant's "pit".</summary>
+    [DataField, AutoNetworkedField]
+    public string State = "seed";
+
+    /// <summary>vg13 avocadoseed/whole: keeps its own name ("avocado seed") rather than "packet of ... seeds".</summary>
+    [DataField]
+    public bool KeepName;
 }

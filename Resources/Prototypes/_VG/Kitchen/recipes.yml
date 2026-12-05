@@ -48,7 +48,7 @@
   reagents:
   - reagents: [ CocoaPowder ]
     amount: 10
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 10
   - reagents: [ Flour ]
     amount: 15
@@ -97,7 +97,7 @@
   - VgFoodEgg
   - VgProduceGoldapple
   reagents:
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   - reagents: [ Milk ]
     amount: 5
@@ -143,7 +143,7 @@
   reagents:
   - reagents: [ cinnamon ]
     amount: 5
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   - reagents: [ Cream ]
     amount: 5
@@ -267,6 +267,19 @@
   time: 10
 
 - type: vgRecipe
+  id: VgRecipeBlingpizza
+  result: VgFoodSliceablePizzaBlingpizza
+  items:
+  - VgProduceCarrotDiamond
+  - VgProduceGoldapple
+  - VgProduceSilverpear
+  - VgProduceAmbrosiavulgarisDeus
+  reagents:
+  - reagents: [ novaflour ]
+    amount: 10
+  time: 10
+
+- type: vgRecipe
   id: VgRecipeBlobburger
   result: VgFoodBlobburger
   items:
@@ -274,6 +287,24 @@
   reagents:
   - reagents: [ Flour ]
     amount: 5
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipeBlobegg
+  result: VgFoodBlobegg
+  items:
+  - VgFoodEgg
+  - VgFoodCheesewedge
+  - VgProduceAmbrosiavulgaris
+  reagents:
+  - reagents: [ blobanine ]
+    amount: 5
+  - reagents: [ Cream ]
+    amount: 5
+  - reagents: [ Blackpepper ]
+    amount: 1
+  - reagents: [ TableSalt ]
+    amount: 1
   time: 10
 
 - type: vgRecipe
@@ -291,7 +322,7 @@
   items:
   - VgFoodMeatBlob
   reagents:
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   - reagents: [ Cream ]
     amount: 5
@@ -482,7 +513,7 @@
   reagents:
   - reagents: [ Soysauce ]
     amount: 10
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   time: 10
 
@@ -515,7 +546,7 @@
   reagents:
   - reagents: [ Water ]
     amount: 5
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   time: 10
 
@@ -535,7 +566,7 @@
   items:
   - VgProduceWoodapple
   reagents:
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   - reagents: [ Water ]
     amount: 5
@@ -547,7 +578,7 @@
   items:
   - VgFoodEgg
   reagents:
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   - reagents: [ Water ]
     amount: 5
@@ -557,10 +588,18 @@
   id: VgRecipeCandyheart
   result: VgFoodMultispawnerCandyheart
   reagents:
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   - reagents: [ Cornoil ]
     amount: 5
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipeCaramel
+  result: VgCondimentCaramel
+  reagents:
+  - reagents: [ Sugar, cornsyrup ]
+    amount: 50
   time: 10
 
 - type: vgRecipe
@@ -893,7 +932,7 @@
   - VgFoodEgg
   - VgFoodSliceableFruitcake
   reagents:
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 10
   time: 10
 
@@ -905,7 +944,7 @@
   reagents:
   - reagents: [ Milk ]
     amount: 5
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 10
   - reagents: [ Flour ]
     amount: 10
@@ -921,7 +960,7 @@
   reagents:
   - reagents: [ Milk ]
     amount: 5
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 10
   - reagents: [ Flour ]
     amount: 5
@@ -985,7 +1024,7 @@
   reagents:
   - reagents: [ Milk ]
     amount: 5
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   - reagents: [ Flour ]
     amount: 5
@@ -1077,7 +1116,7 @@
   reagents:
   - reagents: [ Flour ]
     amount: 5
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 2
   time: 10
 
@@ -1127,7 +1166,7 @@
   reagents:
   - reagents: [ TableSalt ]
     amount: 1
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 1
   time: 10
 
@@ -1609,7 +1648,7 @@
   reagents:
   - reagents: [ Milk ]
     amount: 15
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   time: 10
 
@@ -1621,7 +1660,7 @@
   reagents:
   - reagents: [ Flour ]
     amount: 5
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   - reagents: [ Water ]
     amount: 5
@@ -1643,6 +1682,30 @@
   result: VgFoodGrapejelly
   items:
   - VgProduceGrapes
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipeGravybig
+  result: VgCondimentGravybig
+  items:
+  - VgProduceMushroomChickenshroom
+  - VgProduceMushroomChickenshroom
+  - VgProduceMushroomChickenshroom
+  - VgProduceMushroomChickenshroom
+  - VgProduceMushroomChickenshroom
+  reagents:
+  - reagents: [ Water ]
+    amount: 50
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipeGravyboat
+  result: VgCondimentGravy
+  items:
+  - VgProduceMushroomChickenshroom
+  reagents:
+  - reagents: [ Water ]
+    amount: 10
   time: 10
 
 - type: vgRecipe
@@ -1685,7 +1748,7 @@
   reagents:
   - reagents: [ Flour ]
     amount: 15
-  - reagents: [ Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
+  - reagents: [ chemicalwaste, toxicwaste, Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
     amount: 5
   time: 10
 
@@ -1721,7 +1784,7 @@
   reagents:
   - reagents: [ Flour ]
     amount: 15
-  - reagents: [ Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
+  - reagents: [ chemicalwaste, toxicwaste, Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
     amount: 5
   time: 10
 
@@ -1733,7 +1796,7 @@
   - VgFoodMeatCricket
   - VgFoodMeatCricket
   reagents:
-  - reagents: [ Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
+  - reagents: [ chemicalwaste, toxicwaste, Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
     amount: 5
   time: 10
 
@@ -1745,7 +1808,7 @@
   - VgFoodMeatRoach
   - VgFoodMeatRoach
   reagents:
-  - reagents: [ Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
+  - reagents: [ chemicalwaste, toxicwaste, Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
     amount: 5
   time: 10
 
@@ -1757,7 +1820,7 @@
   reagents:
   - reagents: [ Flour ]
     amount: 5
-  - reagents: [ Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
+  - reagents: [ chemicalwaste, toxicwaste, Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
     amount: 5
   time: 10
 
@@ -1769,7 +1832,7 @@
   reagents:
   - reagents: [ Flour ]
     amount: 5
-  - reagents: [ Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
+  - reagents: [ chemicalwaste, toxicwaste, Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
     amount: 5
   time: 10
 
@@ -1782,7 +1845,7 @@
   reagents:
   - reagents: [ Water ]
     amount: 10
-  - reagents: [ Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
+  - reagents: [ chemicalwaste, toxicwaste, Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
     amount: 5
   time: 10
 
@@ -1797,7 +1860,7 @@
   reagents:
   - reagents: [ Water ]
     amount: 10
-  - reagents: [ Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
+  - reagents: [ chemicalwaste, toxicwaste, Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
     amount: 5
   time: 10
 
@@ -1810,7 +1873,7 @@
   reagents:
   - reagents: [ Water ]
     amount: 10
-  - reagents: [ Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
+  - reagents: [ chemicalwaste, toxicwaste, Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
     amount: 5
   time: 10
 
@@ -1822,7 +1885,7 @@
   - VgProduceGhostpepper
   - VgProduceGhostpepper
   reagents:
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   - reagents: [ Vinegar ]
     amount: 5
@@ -1867,7 +1930,7 @@
   reagents:
   - reagents: [ Flour ]
     amount: 5
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   - reagents: [ sprinkles ]
     amount: 5
@@ -1981,7 +2044,7 @@
   reagents:
   - reagents: [ cherryjelly ]
     amount: 5
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 10
   time: 10
 
@@ -2436,7 +2499,7 @@
   reagents:
   - reagents: [ Flour ]
     amount: 15
-  - reagents: [ Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
+  - reagents: [ chemicalwaste, toxicwaste, Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
     amount: 5
   time: 10
 
@@ -2664,7 +2727,7 @@
   - VgFoodEgg
   - VgFoodEgg
   reagents:
-  - reagents: [ Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
+  - reagents: [ chemicalwaste, toxicwaste, Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
     amount: 10
   - reagents: [ Flour ]
     amount: 15
@@ -2866,10 +2929,28 @@
   time: 10
 
 - type: vgRecipe
+  id: VgRecipeNovaBread
+  result: VgFoodSliceableBreadNova
+  reagents:
+  - reagents: [ novaflour ]
+    amount: 15
+  time: 10
+
+- type: vgRecipe
   id: VgRecipeNovaBun
   result: VgFoodBunNova
   items:
   - VgFoodNovaDough
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipeNovaburger
+  result: VgFoodNovaburger
+  items:
+  - VgFoodMeatAnimal
+  reagents:
+  - reagents: [ novaflour ]
+    amount: 5
   time: 10
 
 - type: vgRecipe
@@ -2955,7 +3036,7 @@
     amount: 5
   - reagents: [ Ketchup ]
     amount: 5
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   time: 10
 
@@ -2973,6 +3054,14 @@
     amount: 5
   - reagents: [ Flour ]
     amount: 15
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipePaincake
+  result: VgFoodPancakePain
+  reagents:
+  - reagents: [ paincake ]
+    amount: 5
   time: 10
 
 - type: vgRecipe
@@ -3202,7 +3291,7 @@
   reagents:
   - reagents: [ polypgelatin ]
     amount: 5
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   - reagents: [ Cream ]
     amount: 5
@@ -3340,7 +3429,7 @@
   reagents:
   - reagents: [ Milk ]
     amount: 5
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   - reagents: [ Flour ]
     amount: 5
@@ -3671,7 +3760,7 @@
   id: VgRecipeSaltcube
   result: VgFoodMultispawnerSugarcube
   reagents:
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 10
   time: 10
   cookableWith: [ Mixing ]
@@ -4112,7 +4201,7 @@
   reagents:
   - reagents: [ Flour ]
     amount: 5
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   time: 10
 
@@ -4202,7 +4291,7 @@
   - VgFoodEgg
   - VgFoodEgg
   reagents:
-  - reagents: [ Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
+  - reagents: [ chemicalwaste, toxicwaste, Vomit, Toxin, solanine, Radium, UnstableMutagen, untable_mutagen, spiders ]
     amount: 10
   - reagents: [ Flour ]
     amount: 15
@@ -4317,7 +4406,7 @@
   reagents:
   - reagents: [ Soysauce ]
     amount: 10
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 10
   time: 10
 
@@ -4330,7 +4419,7 @@
   reagents:
   - reagents: [ Flour ]
     amount: 5
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   time: 10
 
@@ -4405,6 +4494,16 @@
   time: 10
 
 - type: vgRecipe
+  id: VgRecipeSyntinovaburger
+  result: VgFoodNovaburgerSynth
+  items:
+  - VgFoodMeatSyntiflesh
+  reagents:
+  - reagents: [ novaflour ]
+    amount: 5
+  time: 10
+
+- type: vgRecipe
   id: VgRecipeSyntipizza
   result: VgFoodSliceablePizzaMeatpizzaSynth
   items:
@@ -4436,7 +4535,7 @@
   reagents:
   - reagents: [ cinnamon ]
     amount: 5
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 5
   - reagents: [ Water ]
     amount: 5
@@ -4512,7 +4611,7 @@
   items:
   - VgProduceMint
   reagents:
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 1
   time: 10
 
@@ -4520,7 +4619,7 @@
   id: VgRecipeToxicmintalt
   result: VgFoodMint
   reagents:
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 1
   - reagents: [ minttoxin ]
     amount: 1
@@ -4762,7 +4861,7 @@
   items:
   - VgProduceWoodapple
   reagents:
-  - reagents: [ Sugar ]
+  - reagents: [ Sugar, cornsyrup ]
     amount: 20
   time: 10
 

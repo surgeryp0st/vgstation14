@@ -27,6 +27,6 @@ public sealed class VgSeedPacketVisualsSystem : EntitySystem
         var path = new ResPath(rsi);
         if (path.TryRelativeTo(new ResPath("/Textures"), out var rel))
             path = rel.Value;
-        _sprite.LayerSetRsi((uid, sprite), 0, path, "seed");
+        _sprite.LayerSetRsi((uid, sprite), 0, path, comp.State);
     }
 }

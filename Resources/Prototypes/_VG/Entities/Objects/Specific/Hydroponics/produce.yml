@@ -189,6 +189,28 @@
     state: produce
   - type: VgFood
     fillingColor: "#EAE791"
+  - type: VgAvocado
+
+- type: entity
+  parent: VgProduceAvocado
+  id: VgProduceAvocadoCut
+  name: avocado half
+  description: This half still has the seed embedded in it.
+  components:
+  - type: VgAvocado
+    cut: true
+  - type: Sprite
+    state: cut
+
+- type: entity
+  parent: VgProduceAvocadoCut
+  id: VgProduceAvocadoCutPitted
+  description: "An unusually fatty fruit, it can be used in both savory and sweet dishes."
+  components:
+  - type: VgAvocado
+    pit: false
+  - type: Sprite
+    state: pitted
 
 - type: entity
   parent: VgProduceBase

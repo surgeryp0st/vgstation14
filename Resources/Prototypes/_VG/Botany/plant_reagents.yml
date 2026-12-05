@@ -39,6 +39,11 @@
   watering: 1
 
 - type: vgPlantReagent
+  id: chemicalwaste
+  toxins: 2
+  health: -2
+
+- type: vgPlantReagent
   id: Chlorine
   weeds: -2
   toxins: 8
@@ -246,6 +251,12 @@
   weeds: 20
 
 - type: vgPlantReagent
+  id: cornsyrup
+  nutrition: 1
+  pests: 20
+  weeds: 20
+
+- type: vgPlantReagent
   id: Toxin
   toxins: 2
 
@@ -311,6 +322,7 @@
     Slime: 75
     mescaline: 100
     methylin: 100
+    carppheromones: 40
     Nothing: 50
     MindbreakerToxin: 100
     minttoxin: 60

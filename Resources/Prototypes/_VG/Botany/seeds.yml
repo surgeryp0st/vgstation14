@@ -2564,6 +2564,9 @@
   - reagent: Nutriment
     amount: 1
     divisor: 10
+  - reagent: killerpheromones
+    amount: 5
+    divisor: 4
 
 - type: vgSeed
   id: VgSeedKoibean

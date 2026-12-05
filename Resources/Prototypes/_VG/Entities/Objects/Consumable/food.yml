@@ -606,6 +606,9 @@
   - type: Solution
     solution:
       maxVol: 1
+      reagents:
+      - ReagentId: fishbleach
+        Quantity: 1
   - type: Edible
     transferAmount: 2
   - type: VgFood
@@ -679,6 +682,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 8
+      - ReagentId: blobanine
+        Quantity: 5
   - type: Edible
     transferAmount: 1
   - type: VgFood
@@ -699,6 +704,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 20
+      - ReagentId: blobanine
+        Quantity: 5
   - type: Edible
     transferAmount: 3
     trash:
@@ -721,6 +728,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 8
+      - ReagentId: blobanine
+        Quantity: 5
   - type: Edible
     transferAmount: 1
   - type: VgFood
@@ -741,6 +750,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 8
+      - ReagentId: blobanine
+        Quantity: 5
   - type: Edible
     transferAmount: 1
     trash:
@@ -763,6 +774,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 15
+      - ReagentId: blobanine
+        Quantity: 5
   - type: Edible
     transferAmount: 3
     trash:
@@ -1251,6 +1264,8 @@
         Quantity: 4
       - ReagentId: hell_ramen
         Quantity: 3
+      - ReagentId: novaflour
+        Quantity: 3
   - type: Edible
     transferAmount: 2
   - type: VgCustomizableStarter
@@ -1271,6 +1286,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 4
+      - ReagentId: nanites
+        Quantity: 2
   - type: Edible
     transferAmount: 2
   - type: VgCustomizableStarter
@@ -1310,6 +1327,8 @@
       maxVol: 100
       reagents:
       - ReagentId: Nutriment
+        Quantity: 6
+      - ReagentId: bustanut
         Quantity: 6
       - ReagentId: TableSalt
         Quantity: 6
@@ -1900,6 +1919,8 @@
         Quantity: 2
       - ReagentId: Water
         Quantity: 2
+      - ReagentId: discount
+        Quantity: 2
   - type: Edible
     transferAmount: 1
 
@@ -2369,6 +2390,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 7
+      - ReagentId: novaflour
+        Quantity: 4
       - ReagentId: hell_ramen
         Quantity: 2
   - type: Edible
@@ -2391,6 +2414,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 7
+      - ReagentId: NuclearCola
+        Quantity: 5
   - type: Edible
     transferAmount: 2
   - type: VgFood
@@ -3172,6 +3197,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 6
+      - ReagentId: carppheromones
+        Quantity: 3
       - ReagentId: CapsaicinOil
         Quantity: 3
   - type: Edible
@@ -4122,6 +4149,8 @@
       reagents:
       - ReagentId: hell_ramen
         Quantity: 0.6
+      - ReagentId: novaflour
+        Quantity: 0.2
   - type: Edible
     transferAmount: 2
     trash:
@@ -4217,6 +4246,8 @@
     solution:
       maxVol: 100
       reagents:
+      - ReagentId: discount
+        Quantity: 10
       - ReagentId: TableSalt
         Quantity: 5
       - ReagentId: Nutriment
@@ -4243,6 +4274,14 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 3
+      - ReagentId: discount
+        Quantity: 4
+      - ReagentId: bonemarrow
+        Quantity: 4
+      - ReagentId: toxicwaste
+        Quantity: 8
+      - ReagentId: bustanut
+        Quantity: 2
   - type: Edible
     transferAmount: 2
     trash:
@@ -4386,6 +4425,16 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 4
+      - ReagentId: discount
+        Quantity: 4
+      - ReagentId: beff
+        Quantity: 4
+      - ReagentId: horsemeat
+        Quantity: 4
+      - ReagentId: offcolorcheese
+        Quantity: 4
+      - ReagentId: chemicalwaste
+        Quantity: 2
   - type: Edible
     transferAmount: 2
   - type: VgFood
@@ -4406,6 +4455,18 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 3
+      - ReagentId: discount
+        Quantity: 6
+      - ReagentId: irradiatedbeans
+        Quantity: 4
+      - ReagentId: refriedbeans
+        Quantity: 4
+      - ReagentId: mutatedbeans
+        Quantity: 4
+      - ReagentId: beff
+        Quantity: 4
+      - ReagentId: chemicalwaste
+        Quantity: 2
   - type: Edible
     transferAmount: 2
   - type: VgFood
@@ -4426,8 +4487,18 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 3
+      - ReagentId: discount
+        Quantity: 4
+      - ReagentId: moonrocks
+        Quantity: 4
+      - ReagentId: toxicwaste
+        Quantity: 8
       - ReagentId: Uranium
         Quantity: 8
+      - ReagentId: cornsyrup
+        Quantity: 2
+      - ReagentId: chemicalwaste
+        Quantity: 2
   - type: Edible
     transferAmount: 2
     trash:
@@ -4842,6 +4913,8 @@
     solution:
       maxVol: 100
       reagents:
+      - ReagentId: softcores
+        Quantity: 3
       - ReagentId: Nutriment
         Quantity: 5
   - type: Edible
@@ -4949,6 +5022,8 @@
       reagents:
       - ReagentId: Egg
         Quantity: 4
+      - ReagentId: calciumcarbonate
+        Quantity: 1
   - type: Edible
     transferAmount: 3
   - type: VgEgg
@@ -4972,6 +5047,8 @@
       reagents:
       - ReagentId: Egg
         Quantity: 4
+      - ReagentId: calciumcarbonate
+        Quantity: 1
   - type: Edible
     transferAmount: 3
 
@@ -4993,6 +5070,8 @@
       reagents:
       - ReagentId: Egg
         Quantity: 4
+      - ReagentId: calciumcarbonate
+        Quantity: 1
   - type: Edible
     transferAmount: 3
   - type: VgEgg
@@ -5018,6 +5097,8 @@
       reagents:
       - ReagentId: Egg
         Quantity: 4
+      - ReagentId: calciumcarbonate
+        Quantity: 1
   - type: Edible
     transferAmount: 3
 
@@ -5038,6 +5119,8 @@
       reagents:
       - ReagentId: Egg
         Quantity: 4
+      - ReagentId: calciumcarbonate
+        Quantity: 1
   - type: Edible
     transferAmount: 3
 
@@ -5058,6 +5141,8 @@
       reagents:
       - ReagentId: Egg
         Quantity: 4
+      - ReagentId: calciumcarbonate
+        Quantity: 1
   - type: Edible
     transferAmount: 3
 
@@ -5079,6 +5164,8 @@
       reagents:
       - ReagentId: Egg
         Quantity: 4
+      - ReagentId: calciumcarbonate
+        Quantity: 1
   - type: Edible
     transferAmount: 3
   - type: VgEgg
@@ -5105,6 +5192,8 @@
       reagents:
       - ReagentId: Egg
         Quantity: 4
+      - ReagentId: calciumcarbonate
+        Quantity: 1
   - type: Edible
     transferAmount: 3
   - type: VgEgg
@@ -5131,6 +5220,8 @@
       reagents:
       - ReagentId: Egg
         Quantity: 4
+      - ReagentId: calciumcarbonate
+        Quantity: 1
   - type: Edible
     transferAmount: 3
   - type: VgEgg
@@ -5156,6 +5247,8 @@
       reagents:
       - ReagentId: Egg
         Quantity: 4
+      - ReagentId: calciumcarbonate
+        Quantity: 1
   - type: Edible
     transferAmount: 3
 
@@ -5176,6 +5269,8 @@
       reagents:
       - ReagentId: Egg
         Quantity: 4
+      - ReagentId: calciumcarbonate
+        Quantity: 1
   - type: Edible
     transferAmount: 3
 
@@ -5197,6 +5292,8 @@
       reagents:
       - ReagentId: Egg
         Quantity: 4
+      - ReagentId: calciumcarbonate
+        Quantity: 1
   - type: Edible
     transferAmount: 3
   - type: VgEgg
@@ -5223,6 +5320,8 @@
       reagents:
       - ReagentId: Egg
         Quantity: 4
+      - ReagentId: calciumcarbonate
+        Quantity: 1
   - type: Edible
     transferAmount: 3
   - type: VgEgg
@@ -5249,6 +5348,8 @@
       reagents:
       - ReagentId: Egg
         Quantity: 4
+      - ReagentId: calciumcarbonate
+        Quantity: 1
   - type: Edible
     transferAmount: 3
   - type: VgEgg
@@ -5269,6 +5370,8 @@
       reagents:
       - ReagentId: Egg
         Quantity: 4
+      - ReagentId: calciumcarbonate
+        Quantity: 1
       - ReagentId: Nutriment
         Quantity: 4
       - ReagentId: Slime
@@ -5308,6 +5411,8 @@
       reagents:
       - ReagentId: Egg
         Quantity: 4
+      - ReagentId: calciumcarbonate
+        Quantity: 1
   - type: Edible
     transferAmount: 3
 
@@ -5329,6 +5434,8 @@
       reagents:
       - ReagentId: Egg
         Quantity: 4
+      - ReagentId: calciumcarbonate
+        Quantity: 1
   - type: Edible
     transferAmount: 3
   - type: VgEgg
@@ -5587,6 +5694,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 6
+      - ReagentId: carppheromones
+        Quantity: 3
   - type: Edible
     transferAmount: 3
   - type: VgFood
@@ -5609,6 +5718,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 6
+      - ReagentId: carppheromones
+        Quantity: 3
   - type: Edible
     transferAmount: 3
   - type: VgFood
@@ -5629,6 +5740,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 4
+      - ReagentId: carppheromones
+        Quantity: 3
   - type: Edible
     transferAmount: 3
   - type: VgFood
@@ -6187,6 +6300,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 5
+      - ReagentId: roachshell
+        Quantity: 1
   - type: Edible
     transferAmount: 1
   - type: VgFood
@@ -6484,6 +6599,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 8
+      - ReagentId: roachshell
+        Quantity: 5
       - ReagentId: Saline
         Quantity: 0.5
   - type: Edible
@@ -6506,6 +6623,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 8
+      - ReagentId: roachshell
+        Quantity: 5
       - ReagentId: Water
         Quantity: 5
   - type: Edible
@@ -6531,6 +6650,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 10
+      - ReagentId: roachshell
+        Quantity: 8
       - ReagentId: Water
         Quantity: 5
   - type: Edible
@@ -7405,6 +7526,8 @@
     solution:
       maxVol: 100
       reagents:
+      - ReagentId: mediumcores
+        Quantity: 6
       - ReagentId: TableSalt
         Quantity: 6
       - ReagentId: Nutriment
@@ -7568,6 +7691,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 3
+      - ReagentId: gruebile
+        Quantity: 5
   - type: Edible
     transferAmount: 3
   - type: VgFood
@@ -7672,6 +7797,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 8
+      - ReagentId: blobanine
+        Quantity: 5
   - type: Edible
     transferAmount: 3
   - type: VgFood
@@ -7692,6 +7819,10 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 18
+      - ReagentId: blobanine
+        Quantity: 5
+      - ReagentId: blobessence
+        Quantity: 1
   - type: Edible
     transferAmount: 3
   - type: VgFood
@@ -7712,6 +7843,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 3
+      - ReagentId: greygoo
+        Quantity: 1
       - ReagentId: peridaxon
         Quantity: 1
   - type: Edible
@@ -8272,6 +8405,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 6
+      - ReagentId: petritricin
+        Quantity: 3
   - type: Edible
     transferAmount: 3
   - type: VgFood
@@ -8352,6 +8487,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 8.5
+      - ReagentId: roachshell
+        Quantity: 16
   - type: Edible
     transferAmount: 5
   - type: VgFood
@@ -8372,6 +8509,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 8.5
+      - ReagentId: roachshell
+        Quantity: 16
   - type: Edible
     transferAmount: 5
   - type: VgFood
@@ -8524,6 +8663,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 6
+      - ReagentId: killerpheromones
+        Quantity: 3
   - type: Edible
     transferAmount: 6
 
@@ -9020,6 +9161,9 @@
   - type: Solution
     solution:
       maxVol: 100
+      reagents:
+      - ReagentId: autistnanites
+        Quantity: 2
   - type: Edible
     transferAmount: 2
 
@@ -9841,6 +9985,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 20
+      - ReagentId: roachshell
+        Quantity: 10
   - type: Edible
     transferAmount: 1
 
@@ -10411,6 +10557,9 @@
   - type: Solution
     solution:
       maxVol: 100
+      reagents:
+      - ReagentId: novaflour
+        Quantity: 1
   - type: Edible
     transferAmount: 2
   - type: VgFood
@@ -10431,6 +10580,8 @@
       reagents:
       - ReagentId: hell_ramen
         Quantity: 3
+      - ReagentId: novaflour
+        Quantity: 5
   - type: Edible
     transferAmount: 2
   - type: VgFood
@@ -10451,6 +10602,8 @@
       reagents:
       - ReagentId: hell_ramen
         Quantity: 3
+      - ReagentId: novaflour
+        Quantity: 5
   - type: Edible
     transferAmount: 2
   - type: VgFood
@@ -10490,6 +10643,9 @@
   - type: Solution
     solution:
       maxVol: 100
+      reagents:
+      - ReagentId: rogan
+        Quantity: 6
   - type: Edible
     transferAmount: 2
     trash:
@@ -10664,6 +10820,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 10
+      - ReagentId: paincake
+        Quantity: 5
   - type: Edible
     transferAmount: 2
   - type: VgFood
@@ -11006,8 +11164,12 @@
         Quantity: 6
       - ReagentId: JuiceBanana
         Quantity: 5
+      - ReagentId: discount
+        Quantity: 2
       - ReagentId: Toxin
         Quantity: 2
+      - ReagentId: cornsyrup
+        Quantity: 4
   - type: Edible
     transferAmount: 3
     trash:
@@ -11081,6 +11243,8 @@
       - ReagentId: Nutriment
         Quantity: 9
       - ReagentId: JuiceBanana
+        Quantity: 5
+      - ReagentId: roachshell
         Quantity: 5
   - type: Edible
     transferAmount: 3
@@ -11782,6 +11946,9 @@
   - type: Solution
     solution:
       maxVol: 100
+      reagents:
+      - ReagentId: cheesygloop
+        Quantity: 5
   - type: Edible
     transferAmount: 4
   - type: VgFood
@@ -11799,6 +11966,9 @@
   - type: Solution
     solution:
       maxVol: 100
+      reagents:
+      - ReagentId: cheesygloop
+        Quantity: 3
   - type: Edible
     transferAmount: 3
   - type: VgFood
@@ -12128,6 +12298,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 5
+      - ReagentId: roachshell
+        Quantity: 5
   - type: Edible
     transferAmount: 5
   - type: VgFood
@@ -12171,6 +12343,9 @@
   - type: Solution
     solution:
       maxVol: 100
+      reagents:
+      - ReagentId: nanites
+        Quantity: 2
   - type: Edible
     transferAmount: 2
 
@@ -12188,6 +12363,9 @@
   - type: Solution
     solution:
       maxVol: 100
+      reagents:
+      - ReagentId: nanites
+        Quantity: 100
   - type: Edible
     transferAmount: 0.1
 
@@ -12386,6 +12564,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 6
+      - ReagentId: carppheromones
+        Quantity: 5
   - type: Edible
     transferAmount: 3
   - type: VgFood
@@ -12550,6 +12730,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 12
+      - ReagentId: roachshell
+        Quantity: 10
   - type: Edible
     transferAmount: 2
   - type: VgFood
@@ -12572,6 +12754,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 6
+      - ReagentId: roachshell
+        Quantity: 5
   - type: Edible
     transferAmount: 2
   - type: VgFood
@@ -12611,6 +12795,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 40
+      - ReagentId: roachshell
+        Quantity: 15
   - type: Edible
     transferAmount: 10
   - type: VgFood
@@ -12775,6 +12961,8 @@
         Quantity: 6
       - ReagentId: hell_ramen
         Quantity: 3
+      - ReagentId: novaflour
+        Quantity: 1
   - type: Edible
     transferAmount: 3
   - type: VgSliceable
@@ -13108,6 +13296,10 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 30
+      - ReagentId: roachshell
+        Quantity: 5
+      - ReagentId: chemicalwaste
+        Quantity: 5
   - type: Edible
     transferAmount: 2
   - type: VgSliceable
@@ -13131,6 +13323,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 25
+      - ReagentId: roachshell
+        Quantity: 10
   - type: Edible
     transferAmount: 2
   - type: VgSliceable
@@ -14475,6 +14669,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 10
+      - ReagentId: discount
+        Quantity: 2
   - type: Edible
     transferAmount: 2
   - type: VgFood
@@ -15079,6 +15275,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 5
+      - ReagentId: tomatosoup
+        Quantity: 10
   - type: Edible
     transferAmount: 3
     trash:
@@ -15693,6 +15891,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 3
+      - ReagentId: moonrocks
+        Quantity: 2
   - type: Edible
     transferAmount: 3
   - type: VgFood
@@ -15713,6 +15913,8 @@
       reagents:
       - ReagentId: Nutriment
         Quantity: 3
+      - ReagentId: moonrocks
+        Quantity: 2
   - type: Edible
     transferAmount: 3
   - type: VgFood

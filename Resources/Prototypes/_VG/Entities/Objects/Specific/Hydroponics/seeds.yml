@@ -75,10 +75,16 @@
 - type: entity
   parent: VgSeedPacket
   id: VgSeedsAvocadoseedWhole
-  name: packet of avocado seeds
+  name: avocado seed
+  description: The pit of an avocado.
   components:
   - type: VgSeedPacket
     seed: VgSeedAvocado
+    state: pit
+    keepName: true
+  - type: Sprite
+    sprite: _VG/obj/hydroponics/avocado.rsi
+    state: pit
 
 - type: entity
   parent: VgSeedPacket
