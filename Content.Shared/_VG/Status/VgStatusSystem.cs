@@ -549,9 +549,12 @@ public sealed partial class VgStatusSystem : EntitySystem
         if (ent.Comp.Dizziness > 0)
             ent.Comp.Dizziness = MathF.Max(0, ent.Comp.Dizziness - (_standing.IsDown(ent.Owner) ? RestedDizzyReduce : DizzyReduce));
 
-        // vg13 handle_regular_status_updates(): slurring wears off a tick at a time.
+        // vg13 handle_regular_status_updates(): slurring wears off a tick at a time (four with the sober gene).
         if (ent.Comp.Slurring > 0)
-            ent.Comp.Slurring = MathF.Max(0, ent.Comp.Slurring - 1);
+        {
+            var sober = Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, ent, Content.Shared._VG.Genetics.VgMutations.Sober) ? 4 : 1;
+            ent.Comp.Slurring = MathF.Max(0, ent.Comp.Slurring - sober);
+        }
 
         var random = VgPredictedRandom.Create(_timing.CurTick, GetNetEntity(ent).Id, SaltLife);
 

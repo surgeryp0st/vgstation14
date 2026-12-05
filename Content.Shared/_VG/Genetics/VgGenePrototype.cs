@@ -77,6 +77,16 @@ public sealed partial class VgGenePrototype : IPrototype
     [DataField]
     public List<string> BlockedBy = new();
 
+    /// <summary>
+    ///     vg13 heat and cold resistance: a gene that keeps this one off when forced, and otherwise lowers its odds to
+    ///     <see cref="RivalActivationProb"/>.
+    /// </summary>
+    [DataField]
+    public string? RivalMutation;
+
+    [DataField]
+    public float RivalActivationProb = 5;
+
     /// <summary>Components added while active (removed when it deactivates).</summary>
     [DataField]
     public ComponentRegistry Components = new();

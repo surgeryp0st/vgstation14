@@ -154,3 +154,64 @@ vg-gene-elvis-act-4 = taps their foot.
 vg-gene-elvis-act-5 = dances to an imaginary song.
 vg-gene-elvis-act-6 = jiggles their legs.
 vg-gene-elvis-act-7 = snaps their fingers.
+
+## vg13 power genes (genes/powers.dm, goon_powers.dm, vg_powers.dm)
+
+vg-gene-no-breath = No Breathing
+vg-gene-no-breath-on = You feel no need to breathe.
+vg-gene-no-breath-off = The need to breathe returns.
+
+vg-gene-regenerate = Regenerate
+vg-gene-regenerate-on = You feel better.
+vg-gene-regenerate-off = You stop feeling better.
+
+vg-gene-increase-run = Super Speed
+vg-gene-increase-run-on = Your leg muscles pulsate.
+vg-gene-increase-run-off = Your leg muscles no longer pulsate.
+
+vg-gene-heat-resist = Heat Resistance
+vg-gene-heat-resist-on = Your skin is icy to the touch.
+vg-gene-heat-resist-off = Your skin stops feeling icy.
+
+vg-gene-cold-resist = Cold Resistance
+vg-gene-cold-resist-on = Your body is filled with warmth.
+vg-gene-cold-resist-off = Your body is no longer filled with warmth.
+
+vg-gene-no-prints = No Prints
+vg-gene-no-prints-on = Your fingers feel numb.
+vg-gene-no-prints-off = Your fingers stop feeling numb.
+
+vg-gene-no-shock = Shock Immunity
+vg-gene-no-shock-on = Your skin feels electric.
+vg-gene-no-shock-off = Your skin no longer feels electric.
+
+vg-gene-midget = Midget
+vg-gene-midget-on = You feel small.
+vg-gene-midget-off = You stop feeling small.
+
+vg-gene-x-ray = X-Ray Vision
+vg-gene-x-ray-on = The walls suddenly disappear.
+vg-gene-x-ray-off = The walls suddenly appear.
+
+vg-gene-sober = Sober
+vg-gene-sober-on = You feel unusually sober.
+vg-gene-sober-off = You feel like you could use a stiff drink.
+
+vg-gene-psy-resist = Psy-Resist
+vg-gene-psy-resist-desc = Boosts efficiency in sectors of the brain commonly associated with meta-mental energies.
+vg-gene-psy-resist-on = Your mind feels closed.
+
+vg-gene-chameleon = Chameleon
+vg-gene-chameleon-desc = The subject becomes able to subtly alter light patterns to become invisible, as long as they remain still.
+vg-gene-chameleon-on = You feel one with your surroundings.
+vg-gene-chameleon-off = You feel oddly exposed.
+
+vg-gene-strong = Strong
+vg-gene-strong-desc = Enhances the subject's ability to build and retain heavy muscles.
+vg-gene-strong-on = You feel buff!
+vg-gene-strong-off = You feel wimpy and weak.
+
+vg-gene-noir = Noir
+vg-gene-noir-desc = In recent years there's been a real push towards 'Detective Noir' movies, but since the last black and white camera was lost many centuries ago, scientists had to develop a way to turn any movie noir.
+vg-gene-noir-on = The vibrant colors of the station hit your eyes for the last time before fading into a more appropriate tone. Something's off about this place, but you can't quite put your finger on it. You're compelled to check out the bar, maybe get to the bottom of what's going on in this godforsaken place.
+vg-gene-noir-off = You now feel soft-boiled.

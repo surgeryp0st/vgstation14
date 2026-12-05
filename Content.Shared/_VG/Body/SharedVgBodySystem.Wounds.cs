@@ -341,13 +341,17 @@ public abstract partial class SharedVgBodySystem
             }
 
             // Slow natural healing. Wounds this big don't close by themselves.
+            // vg13 M_REGEN: wounds up to 50 close, twice as fast.
+            var regen = Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, ent, Content.Shared._VG.Genetics.VgMutations.Regenerate);
             var heal = 0f;
-            if (wound.Damage < 15)
+            if (wound.Damage < 15 || regen && wound.Damage <= 50)
                 heal += 0.2f;
             if (IsTreated(wound) && wound.Damage < 50)
                 heal += 0.3f;
 
             heal *= _organRegenerationMultiplier;
+            if (regen)
+                heal *= 2;
             heal /= limb.Wounds.Count + 1;
             heal = MathF.Round(heal, 1);
             HealWound(wound, heal);

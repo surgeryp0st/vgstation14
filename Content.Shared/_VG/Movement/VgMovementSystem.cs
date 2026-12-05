@@ -208,6 +208,10 @@ public sealed partial class VgMovementSystem : EntitySystem
         if (TryComp<VgNutritionComponent>(ent, out var nutrition) && nutrition.Fat)
             multiplier *= 1.5f;
 
+        // vg13 M_RUN, the super speed gene.
+        if (Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, ent, Content.Shared._VG.Genetics.VgMutations.Run))
+            multiplier *= 0.8f;
+
         foreach (var slot in WornSlots)
         {
             if (!_inventory.TryGetSlotEntity(ent, slot, out var item) || _clothing.Get(item.Value) is not { } clothing)

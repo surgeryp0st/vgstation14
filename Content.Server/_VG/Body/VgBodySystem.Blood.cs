@@ -53,13 +53,25 @@ public sealed partial class VgBodySystem
         if (zeta && !grey)
             return -0.2f;
 
-        var amount = 0.1f;
-        if (chemicals.ContainsPrototype("Nutriment"))
-            amount += 0.6f;
-        if (chemicals.ContainsPrototype("Iron"))
-            amount += 1.2f;
-        if (zeta)
-            amount += 1.2f;
+        // vg13 M_REGEN: a big chunky boost, and twice what nutriment, iron and zeta dust give, using them up.
+        var regen = Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, uid, Content.Shared._VG.Genetics.VgMutations.Regenerate);
+        var mult = regen ? 2f : 1f;
+        var amount = regen ? 0.5f : 0.1f;
+        foreach (var (reagent, boost, present) in new[]
+                 {
+                     ("Nutriment", 0.6f, chemicals.ContainsPrototype("Nutriment")),
+                     ("Iron", 1.2f, chemicals.ContainsPrototype("Iron")),
+                     ("zetadust", 1.2f, zeta),
+                 })
+        {
+            if (!present)
+                continue;
+
+            amount += boost * mult;
+            if (regen && bloodstream.BloodSolution is { } solution)
+                _vgSolutions.RemoveReagent(solution, reagent, FixedPoint2.New(0.5f));
+        }
+
         return amount;
     }
 

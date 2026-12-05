@@ -593,33 +593,37 @@ public sealed partial class VgEthanol : VgReagentEffect
         var status = args.System<VgStatusSystem>();
         var commonTick = VgChemistry.EthanolTicks(args.EntityManager, args.Target, args.Contents);
 
+        // vg13 sober_str: the sober gene (M_SOBER) makes it harder to get drunk.
+        var sober = Content.Shared._VG.Genetics.VgMutations.Has(args.EntityManager, args.Target, Content.Shared._VG.Genetics.VgMutations.Sober) ? 2 : 1;
+        var tick = args.Tick / sober;
+
         // vg13 AdjustDizzy(standard_dizzy_reduce + dizzy_adj): it outpaces the tick's own reduction by dizzy_adj.
         status.AddDizziness(args.Target, VgStatusSystem.DizzyReduce + Dizzy);
 
-        if (commonTick >= SlurStart && args.Tick < PassOut)
+        if (commonTick >= SlurStart && tick < PassOut)
         {
             if (!status.IsSlurring(args.Target))
                 status.Slur(args.Target, 1);
-            status.AddSlurring(args.Target, Slur);
+            status.AddSlurring(args.Target, Slur / sober);
         }
 
         if (commonTick >= ConfusedStart && System.Random.Shared.NextDouble() < 0.33)
         {
             if (status.GetConfused(args.Target) <= 0)
                 status.Confuse(args.Target, 1);
-            status.AddConfused(args.Target, Confused);
+            status.AddConfused(args.Target, Confused / sober);
         }
 
         if (commonTick >= BlurStart)
-            status.Blur(args.Target, 10);
+            status.Blur(args.Target, 10f / sober);
 
         if (commonTick < PassOut)
             return;
 
-        status.Paralyse(args.Target, 20);
+        status.Paralyse(args.Target, 20f / sober);
         var drowsiness = args.EntityManager.GetComponentOrNull<VgStatusComponent>(args.Target)?.Drowsiness ?? 0;
-        if (drowsiness < 30)
-            status.AdjustDrowsiness(args.Target, 30 - drowsiness);
+        if (drowsiness < 30 / sober)
+            status.AdjustDrowsiness(args.Target, 30 / sober - drowsiness);
 
         var body = args.System<SharedVgBodySystem>();
         var tox = 0.5f;

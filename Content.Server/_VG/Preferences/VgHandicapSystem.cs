@@ -214,6 +214,10 @@ public sealed partial class VgHandicapSystem : EntitySystem
         if (!HasComp<VgBreathingComponent>(uid) || !TryComp<BloodstreamComponent>(uid, out var bloodstream))
             return;
 
+        // vg13: not without the need to breathe (M_NO_BREATH).
+        if (Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, uid, Content.Shared._VG.Genetics.VgMutations.NoBreath))
+            return;
+
         if (_solutions.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var blood) &&
             blood.GetTotalPrototypeQuantity(Albuterol) > FixedPoint2.Zero)
         {

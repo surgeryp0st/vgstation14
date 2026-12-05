@@ -1,4 +1,13 @@
 using System.Linq;
+using System.Numerics;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Prototypes;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Electrocution;
+using Content.Shared.Forensics;
+using Content.Shared.Movement.Systems;
+using Content.Shared.Sprite;
 using System.Text;
 using Content.Server.Chat.Systems;
 using Content.Shared._VG.Genetics;
@@ -24,6 +33,10 @@ namespace Content.Server._VG.Genetics;
 public sealed partial class VgGeneticsSystem
 {
     [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private MovementSpeedModifierSystem _speed = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
+    [Dependency] private SharedScaleVisualsSystem _scale = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -45,12 +58,58 @@ public sealed partial class VgGeneticsSystem
 
     private static readonly string[] Swears = { "SHIT", "PISS", "FUCK", "CUNT", "COCKSUCKER", "MOTHERFUCKER", "TITS" };
     private const int VgFatOverEat = 600;
+    private const float ShrinkScale = 0.7f;
 
     private void InitializeEffects()
     {
         SubscribeLocalEvent<VgDnaComponent, VgLifeTickEvent>(OnLifeTick);
         SubscribeLocalEvent<VgDnaComponent, AccentGetEvent>(OnAccent);
         SubscribeLocalEvent<VgDnaComponent, ReactionEntityEvent>(OnReaction);
+        SubscribeLocalEvent<VgDnaComponent, ElectrocutionAttemptEvent>(OnElectrocutionAttempt);
+        SubscribeLocalEvent<VgDnaComponent, TryAccessFingerprintEvent>(OnAccessFingerprint);
+        SubscribeLocalEvent<VgDnaComponent, VgGenesChangedEvent>(OnGenesChanged);
+    }
+
+    /// <summary>vg13 M_NO_SHOCK: shockproof.</summary>
+    private void OnElectrocutionAttempt(Entity<VgDnaComponent> ent, ref ElectrocutionAttemptEvent args)
+    {
+        if (ent.Comp.Mutations.Contains(VgMutations.NoShock))
+            args.Cancel();
+    }
+
+    /// <summary>vg13 M_FINGERPRINTS: leaves no prints.</summary>
+    private void OnAccessFingerprint(Entity<VgDnaComponent> ent, ref TryAccessFingerprintEvent args)
+    {
+        if (ent.Comp.Mutations.Contains(VgMutations.NoPrints))
+        {
+            args.Blocker = ent;
+            args.Cancel();
+        }
+    }
+
+    private void OnGenesChanged(Entity<VgDnaComponent> ent, ref VgGenesChangedEvent args)
+    {
+        // M_RUN changes the move delay.
+        _speed.RefreshMovementSpeedModifiers(ent.Owner);
+
+        // vg13 M_DWARF: shrunken, SHRINK_SCALE_FACTOR 0.7 tall.
+        var dwarf = ent.Comp.Mutations.Contains(VgMutations.Dwarf);
+        if (dwarf)
+            _scale.SetSpriteScale(ent, new Vector2(1, ShrinkScale));
+        else if (TryComp<ScaleVisualsComponent>(ent, out var scale) && scale.Scale == new Vector2(1, ShrinkScale))
+            RemComp<ScaleVisualsComponent>(ent);
+
+        // vg13 M_XRAY: SEE_TURFS | SEE_MOBS | SEE_OBJS and see_in_dark 8: no walls in the way, no darkness.
+        if (TryComp<EyeComponent>(ent, out var eye))
+        {
+            var xray = ent.Comp.Mutations.Contains(VgMutations.XRay);
+            if (xray != ent.Comp.XRaySight)
+            {
+                ent.Comp.XRaySight = xray;
+                _eye.SetDrawFov(ent, !xray, eye);
+                _eye.SetDrawLight((ent, eye), !xray);
+            }
+        }
     }
 
     /// <summary>vg13 /datum/reagent/mutagen and its subtypes.</summary>
@@ -121,6 +180,12 @@ public sealed partial class VgGeneticsSystem
                 ? Loc.GetString("vg-gene-elvis-dance", ("user", ent.Owner), ("moves", Loc.GetString($"vg-gene-elvis-moves-{_random.Next(1, 11)}")))
                 : Loc.GetString($"vg-gene-elvis-act-{_random.Next(1, 8)}", ("user", ent.Owner));
             _chat.TrySendInGameICMessage(ent, key, InGameICChatType.Emote, ChatTransmitRange.Normal, ignoreActionBlocker: true);
+        }
+
+        // vg13 handle_mutations_and_radiation(): heat resistance heals burns.
+        if (ent.Comp.Mutations.Contains(VgMutations.ResistHeat) && _damageable.GetAllDamage(ent.Owner).DamageDict.TryGetValue("Burn", out var burn) && burn > 0)
+        {
+            _damageable.TryChangeDamage(ent.Owner, new DamageSpecifier(_prototypes.Index<DamageTypePrototype>("Burn"), -1), true, interruptsDoAfters: false);
         }
 
         // vg13 handle_disabilities(): hallucinations come in bursts.

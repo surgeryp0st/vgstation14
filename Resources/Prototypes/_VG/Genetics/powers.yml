@@ -1,0 +1,160 @@
+# vg13 power genes (basic genes): code/modules/dna/genes/powers.dm, goon_powers.dm, vg_powers.dm.
+
+- type: vgGene
+  id: VgGeneNoBreath
+  name: vg-gene-no-breath
+  block: NOBREATH
+  kind: Basic
+  good: true
+  activationMessages: [ vg-gene-no-breath-on ]
+  deactivationMessages: [ vg-gene-no-breath-off ]
+  mutation: no_breath
+
+- type: vgGene
+  id: VgGeneRegenerate
+  name: vg-gene-regenerate
+  block: REGENERATE
+  kind: Basic
+  good: true
+  activationMessages: [ vg-gene-regenerate-on ]
+  deactivationMessages: [ vg-gene-regenerate-off ]
+  mutation: regen
+
+- type: vgGene
+  id: VgGeneIncreaseRun
+  name: vg-gene-increase-run
+  block: INCREASERUN
+  kind: Basic
+  good: true
+  activationMessages: [ vg-gene-increase-run-on ]
+  deactivationMessages: [ vg-gene-increase-run-off ]
+  mutation: run
+
+- type: vgGene
+  id: VgGeneHeatResist
+  name: vg-gene-heat-resist
+  block: COLD
+  kind: Basic
+  good: true
+  activationMessages: [ vg-gene-heat-resist-on ]
+  deactivationMessages: [ vg-gene-heat-resist-off ]
+  mutation: resist_heat
+  activationProb: 15
+  rivalMutation: resist_cold
+
+- type: vgGene
+  id: VgGeneColdResist
+  name: vg-gene-cold-resist
+  block: FIRE
+  kind: Basic
+  good: true
+  activationMessages: [ vg-gene-cold-resist-on ]
+  deactivationMessages: [ vg-gene-cold-resist-off ]
+  mutation: resist_cold
+  activationProb: 30
+  rivalMutation: resist_heat
+  components:
+    - type: PressureProtection
+      lowPressureModifier: 1000
+
+- type: vgGene
+  id: VgGeneNoPrints
+  name: vg-gene-no-prints
+  block: NOPRINTS
+  kind: Basic
+  good: true
+  activationMessages: [ vg-gene-no-prints-on ]
+  deactivationMessages: [ vg-gene-no-prints-off ]
+  mutation: fingerprints
+
+- type: vgGene
+  id: VgGeneNoShock
+  name: vg-gene-no-shock
+  block: SHOCKIMMUNITY
+  kind: Basic
+  good: true
+  activationMessages: [ vg-gene-no-shock-on ]
+  deactivationMessages: [ vg-gene-no-shock-off ]
+  mutation: no_shock
+
+- type: vgGene
+  id: VgGeneMidget
+  name: vg-gene-midget
+  block: SMALLSIZE
+  kind: Basic
+  good: true
+  activationMessages: [ vg-gene-midget-on ]
+  deactivationMessages: [ vg-gene-midget-off ]
+  mutation: dwarf
+
+- type: vgGene
+  id: VgGeneXRay
+  name: vg-gene-x-ray
+  block: XRAY
+  kind: Basic
+  good: true
+  activationMessages: [ vg-gene-x-ray-on ]
+  deactivationMessages: [ vg-gene-x-ray-off ]
+  mutation: xray
+
+- type: vgGene
+  id: VgGeneSober
+  name: vg-gene-sober
+  block: SOBER
+  kind: Basic
+  good: true
+  activationMessages: [ vg-gene-sober-on ]
+  deactivationMessages: [ vg-gene-sober-off ]
+  mutation: sober
+
+- type: vgGene
+  id: VgGenePsyResist
+  name: vg-gene-psy-resist
+  block: PSYRESIST
+  kind: Basic
+  good: true
+  desc: vg-gene-psy-resist-desc
+  activationMessages: [ vg-gene-psy-resist-on ]
+  mutation: psy_resist
+
+- type: vgGene
+  id: VgGeneChameleon
+  name: vg-gene-chameleon
+  block: CHAMELEON
+  kind: Basic
+  good: true
+  desc: vg-gene-chameleon-desc
+  activationMessages: [ vg-gene-chameleon-on ]
+  deactivationMessages: [ vg-gene-chameleon-off ]
+  components:
+    - type: Stealth
+      minVisibility: 0
+      lastVisibility: 1
+    - type: StealthOnMove
+      passiveVisibilityRate: -0.05
+      movementVisibilityRate: 0.2
+
+- type: vgGene
+  id: VgGeneStrong
+  name: vg-gene-strong
+  block: STRONG
+  kind: Basic
+  good: true
+  desc: vg-gene-strong-desc
+  activationMessages: [ vg-gene-strong-on ]
+  deactivationMessages: [ vg-gene-strong-off ]
+  mutation: strong
+
+- type: vgGene
+  id: VgGeneNoir
+  name: vg-gene-noir
+  block: NOIR
+  kind: Basic
+  good: true
+  desc: vg-gene-noir-desc
+  activationMessages: [ vg-gene-noir-on ]
+  deactivationMessages: [ vg-gene-noir-off ]
+  mutation: noir
+  activationProb: 100
+  components:
+    - type: BlackAndWhiteOverlay

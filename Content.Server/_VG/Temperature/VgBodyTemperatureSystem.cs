@@ -431,6 +431,10 @@ public sealed partial class VgBodyTemperatureSystem : EntitySystem
     /// </summary>
     public float ColdProtection(EntityUid uid)
     {
+        // vg13 M_RESIST_COLD: fully protected from the cold.
+        if (Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, uid, Content.Shared._VG.Genetics.VgMutations.ResistCold))
+            return 1;
+
         var protection = 0f;
         var covered = VgBodyParts.None;
         foreach (var (_, coverage, conductivity) in Worn(uid))
@@ -448,6 +452,10 @@ public sealed partial class VgBodyTemperatureSystem : EntitySystem
     /// </summary>
     public float HeatProtection(EntityUid uid, float temperature)
     {
+        // vg13 M_RESIST_HEAT.
+        if (Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, uid, Content.Shared._VG.Genetics.VgMutations.ResistHeat))
+            return 1;
+
         var covered = VgBodyParts.None;
         foreach (var (item, coverage, _) in Worn(uid))
         {

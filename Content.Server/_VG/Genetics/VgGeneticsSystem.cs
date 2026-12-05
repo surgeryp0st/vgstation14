@@ -416,7 +416,16 @@ public sealed partial class VgGeneticsSystem : EntitySystem
                 return false;
         }
 
-        return gene.Kind == VgGeneKind.Disability || forced || _random.Prob(gene.ActivationProb / 100f);
+        var prob = gene.ActivationProb;
+        if (gene.RivalMutation is { } rival && ent.Comp.Mutations.Contains(rival))
+        {
+            if (forced)
+                return false;
+
+            prob = gene.RivalActivationProb;
+        }
+
+        return gene.Kind == VgGeneKind.Disability || forced || _random.Prob(prob / 100f);
     }
 
     private void Activate(Entity<VgDnaComponent> ent, VgGenePrototype gene)

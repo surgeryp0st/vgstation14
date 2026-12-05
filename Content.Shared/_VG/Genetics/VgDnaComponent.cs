@@ -48,6 +48,10 @@ public sealed partial class VgDnaComponent : Component
     [ViewVariables]
     public TimeSpan? LastAppearanceMutation;
 
+    /// <summary>Whether the x-ray gene has turned the eye's walls and darkness off.</summary>
+    [DataField]
+    public bool XRaySight;
+
     /// <summary>Whether the blocks have been set up yet (vg13 ready_dna()).</summary>
     [DataField]
     public bool Ready;

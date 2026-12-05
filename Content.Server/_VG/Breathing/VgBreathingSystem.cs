@@ -85,6 +85,10 @@ public sealed partial class VgBreathingSystem : EntitySystem
         if (args.InStasis || HasComp<Content.Shared._VG.Medical.VgInsideCryoCellComponent>(ent))
             return;
 
+        // vg13 needs_to_breathe(): nor with the no breathing gene (M_NO_BREATH).
+        if (Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, ent, Content.Shared._VG.Genetics.VgMutations.NoBreath))
+            return;
+
         // vg13 needs_to_breathe(): nor with lexorin in the blood.
         if (TryComp<Content.Shared.Body.Components.BloodstreamComponent>(ent, out var bloodstream)
             && _solutions.ResolveSolution(ent.Owner, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals))

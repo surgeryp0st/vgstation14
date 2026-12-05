@@ -150,4 +150,58 @@ public sealed class VgGeneticsTest
 
         await pair.CleanReturnAsync();
     }
+
+    [Test]
+    public async Task PowersDoWhatVg13Says()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var genetics = entMan.System<VgGeneticsSystem>();
+            var proto = server.ProtoMan;
+            var mob = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var ent = (mob, entMan.GetComponent<VgDnaComponent>(mob));
+            var movement = entMan.System<Content.Shared._VG.Movement.VgMovementSystem>();
+            var body = (mob, entMan.GetComponent<Content.Shared._VG.Body.VgBodyComponent>(mob));
+            var before = movement.TallyMultiplier(body);
+
+            void Force(string gene, bool on = true)
+            {
+                genetics.SetSEState(ent, genetics.GetBlock(proto.Index<VgGenePrototype>(gene)), on);
+                genetics.DomutCheck(ent, forced: true);
+            }
+
+            foreach (var gene in new[] { "VgGeneIncreaseRun", "VgGeneNoShock", "VgGeneNoPrints", "VgGeneMidget", "VgGeneColdResist",
+                         "VgGeneXRay", "VgGeneNoir", "VgGeneChameleon", "VgGeneHeatResist" })
+            {
+                Force(gene);
+            }
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(movement.TallyMultiplier(body), Is.EqualTo(before * 0.8f).Within(0.001f), "super speed");
+                var shock = new Content.Shared.Electrocution.ElectrocutionAttemptEvent(mob, null, 1, Content.Shared.Inventory.SlotFlags.All);
+                entMan.EventBus.RaiseLocalEvent(mob, shock);
+                Assert.That(shock.Cancelled, "shock immunity");
+                Assert.That(entMan.System<Content.Shared.Forensics.Systems.ForensicsSystem>().CanAccessFingerprint(mob, out _), Is.False, "no prints");
+                Assert.That(entMan.GetComponent<Content.Shared.Sprite.ScaleVisualsComponent>(mob).Scale.Y, Is.EqualTo(0.7f).Within(0.001f), "midget");
+                Assert.That(entMan.HasComponent<Content.Server.Atmos.Components.PressureProtectionComponent>(mob), "cold resistance shrugs off vacuum");
+                Assert.That(entMan.GetComponent<EyeComponent>(mob).DrawFov, Is.False, "x-ray");
+                Assert.That(entMan.HasComponent<Content.Shared.Overlays.BlackAndWhiteOverlayComponent>(mob), "noir");
+                Assert.That(entMan.HasComponent<Content.Shared.Stealth.Components.StealthComponent>(mob), "chameleon");
+                Assert.That(genetics.HasGene(mob, "VgGeneHeatResist"), Is.False, "forced heat resistance won't join cold resistance");
+            });
+
+            Force("VgGeneMidget", false);
+            Force("VgGeneXRay", false);
+            Assert.That(entMan.HasComponent<Content.Shared.Sprite.ScaleVisualsComponent>(mob), Is.False);
+            Assert.That(entMan.GetComponent<EyeComponent>(mob).DrawFov);
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }
