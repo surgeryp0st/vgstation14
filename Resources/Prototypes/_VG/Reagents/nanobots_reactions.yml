@@ -1,0 +1,126 @@
+# vg13 recipes (Chemistry-Recipes.dm) for nanobots.yml. vg13's ALLNANITES (nanites or autism nanites) is two recipes.
+
+- type: reaction
+  id: VgNanobots
+  reactants:
+    nanites:
+      amount: 1
+    Uranium:
+      amount: 10
+    Gold:
+      amount: 10
+    Nutriment:
+      amount: 10
+    Silicon:
+      amount: 10
+  products:
+    nanobots: 2
+
+- type: reaction
+  id: VgNanobotsAutist
+  reactants:
+    autistnanites:
+      amount: 1
+    Uranium:
+      amount: 10
+    Gold:
+      amount: 10
+    Nutriment:
+      amount: 10
+    Silicon:
+      amount: 10
+  products:
+    nanobots: 2
+
+- type: reaction
+  id: VgNanobots2
+  reactants:
+    mednanobots:
+      amount: 2.5
+    cryoxadone:
+      amount: 2
+  products:
+    nanobots: 1
+
+- type: reaction
+  id: VgZeptobots
+  reactants:
+    nanobots:
+      amount: 1
+    zetadust:
+      amount: 5
+  products:
+    zeptobots: 2.5
+
+- type: reaction
+  id: VgMednanobots
+  reactants:
+    nanobots:
+      amount: 1
+    DoctorsDelight:
+      amount: 5
+  products:
+    mednanobots: 2.5
+
+- type: reaction
+  id: VgGreyzeptobots
+  reactants:
+    zeptobots:
+      amount: 1
+    greygoo:
+      amount: 1
+  products:
+    greyzeptobots: 2
+
+- type: reaction
+  id: VgCargonanobots
+  reactants:
+    nanobots:
+      amount: 1
+    Plasma:
+      amount: 50
+  products:
+    cargonanobots: 2.5
+
+- type: reaction
+  id: VgEngnanobots
+  reactants:
+    nanobots:
+      amount: 1
+    ferrouranium:
+      amount: 10
+  products:
+    engnanobots: 2.5
+
+# vg13 releases 47 degrees of heat as it slakes; SS14 reactions don't heat their solution.
+- type: reaction
+  id: VgCalciumhydroxide
+  reactants:
+    Water:
+      amount: 1
+    calciumoxide:
+      amount: 1
+  products:
+    calciumhydroxide: 1
+
+- type: reaction
+  id: VgSodiumSilicate
+  reactants:
+    Sodium:
+      amount: 2
+    silica:
+      amount: 3
+    Oxygen:
+      amount: 1
+  products:
+    sodiumsilicate: 5
+
+- type: reaction
+  id: VgDoctorDelightFromSyrup
+  reactants:
+    dsyrup:
+      amount: 1
+    tricordrazine:
+      amount: 1
+  products:
+    DoctorsDelight: 2

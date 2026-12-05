@@ -1,0 +1,171 @@
+# vg13 nanobots and some misc chemicals (reagents_medical.dm, reagents_misc.dm). Recipes are in nanobots_reactions.yml.
+# Not ported: combat nanobots (the hulk mutation), energetic nanobots charging cells and restocking items, the cyber
+# horror that bursts out of an overdose of medical nanobots (the body is gibbed), nanobots curing viruses.
+
+- type: reagent
+  id: nanobots
+  name: reagent-name-vg-nanobots
+  group: Medicine
+  desc: reagent-desc-vg-nanobots
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#3E3959"
+
+- type: reagent
+  id: zeptobots
+  name: reagent-name-vg-zeptobots
+  group: Medicine
+  desc: reagent-desc-vg-zeptobots
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#3E3959"
+
+- type: reagent
+  id: mednanobots
+  name: reagent-name-vg-mednanobots
+  group: Medicine
+  desc: reagent-desc-vg-mednanobots
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#593948"
+
+- type: vgReagent
+  id: mednanobots
+  # /datum/reagent/mednanobots: one unit every two hundred ticks, but each fix uses some up.
+  metabolism: 0.005
+  effects:
+  - !type:VgMedNanobots
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -15
+    add: true
+  - !type:VgStatusEffect
+    kind: Confused
+    ticks: -5
+    add: true
+
+- type: reagent
+  id: greyzeptobots
+  name: reagent-name-vg-greyzeptobots
+  group: Medicine
+  desc: reagent-desc-vg-greyzeptobots
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#593948"
+
+- type: vgReagent
+  id: greyzeptobots
+  # /datum/reagent/mednanobots/grey: only greys are safe from turning machine.
+  metabolism: 0.005
+  effects:
+  - !type:VgMedNanobots
+    safeSpecies: [ Grey ]
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -15
+    add: true
+  - !type:VgStatusEffect
+    kind: Confused
+    ticks: -5
+    add: true
+  - !type:VgRemoveReagents
+    reagents: [ Mercury, Impedrezene, SpaceDrugs ]
+    amount: 5
+  - !type:VgRemoveReagents
+    reagents: [ MindbreakerToxin ]
+    amount: 3
+  - !type:VgAdjustBrainLoss
+    amount: -20 # adjustBrainLoss(-10): REM halves it
+  - !type:VgGreyZeptobotsCalm
+
+- type: reagent
+  id: cargonanobots
+  name: reagent-name-vg-cargonanobots
+  group: Medicine
+  desc: reagent-desc-vg-cargonanobots
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#A05F3F"
+
+- type: vgReagent
+  id: cargonanobots
+  # /datum/reagent/cargonanobots. Splashed on crates, it doesn't damage them.
+  metabolism: 0.1
+  effects:
+  - !type:VgMessage
+    chance: 10
+    messages:
+    - vg-cargonanobots-1
+    - vg-cargonanobots-2
+    - vg-cargonanobots-3
+  - !type:VgSay
+    chance: 5
+    lines:
+    - vg-cargonanobots-say-1
+    - vg-cargonanobots-say-2
+    - vg-cargonanobots-say-3
+    - vg-cargonanobots-say-4
+
+- type: reagent
+  id: engnanobots
+  name: reagent-name-vg-engnanobots
+  group: Medicine
+  desc: reagent-desc-vg-engnanobots
+  physicalDesc: reagent-physical-desc-electric
+  flavor: metallic
+  color: "#80805F"
+
+- type: vgReagent
+  id: engnanobots
+  # /datum/reagent/engnanobots: only its radiation treatment; its overdose (electrocution from a cable underfoot) isn't
+  # ported.
+  metabolism: 0.1
+  effects:
+  - !type:VgAdjustRadiation
+    amount: -5
+
+- type: reagent
+  id: calciumoxide
+  name: reagent-name-vg-calciumoxide
+  desc: reagent-desc-vg-calciumoxide
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: chalky
+  color: "#FFFFFF"
+
+- type: vgReagent
+  id: calciumoxide
+  # /datum/reagent/calciumoxide: burns the lungs of anything that breathes.
+  effects:
+  - !type:VgAdjustDamage
+    type: Burn
+    amount: 0.5
+    exceptSpecies: [ Skellington, Diona, Slime, Mushroom ]
+  - !type:VgMessage
+    chance: 10
+    message: vg-calciumoxide-cough-self
+    others: vg-calciumoxide-cough
+    exceptSpecies: [ Skellington, Diona, Slime, Mushroom ]
+
+- type: reagent
+  id: calciumhydroxide
+  name: reagent-name-vg-calciumhydroxide
+  desc: reagent-desc-vg-calciumhydroxide
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: chalky
+  color: "#FFFFFF"
+
+- type: reagent
+  id: sodiumsilicate
+  name: reagent-name-vg-sodiumsilicate
+  desc: reagent-desc-vg-sodiumsilicate
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: chalky
+  color: "#E5E5E5"
+
+- type: reagent
+  id: dsyrup
+  name: reagent-name-vg-dsyrup
+  desc: reagent-desc-vg-dsyrup
+  physicalDesc: reagent-physical-desc-syrupy
+  flavor: syrupy
+  color: "#571212"
