@@ -271,6 +271,13 @@ public sealed class VgDefibrillatorSystem : SharedVgDefibrillatorSystem
             return;
         }
 
+        // vg13 M_HUSK and M_NOCLONE: a husk is both.
+        if (body.Husk)
+        {
+            Fail(target, ent, "vg-defib-fail-husk");
+            return;
+        }
+
         if (!body.Organs.ContainsKey(VgOrgans.Brain))
         {
             Fail(target, ent, "vg-defib-fail-brain");
@@ -278,7 +285,8 @@ public sealed class VgDefibrillatorSystem : SharedVgDefibrillatorSystem
         }
 
         // vg13 suiciding; SS14 marks bodies that can't come back.
-        if (HasComp<UnrevivableComponent>(target))
+        if (HasComp<UnrevivableComponent>(target) ||
+            _minds.TryGetMind(target, out var suicideMind, out _) && HasComp<Content.Shared._VG.Cloning.VgSuicidedComponent>(suicideMind))
         {
             Fail(target, ent, "vg-defib-fail-suicide");
             return;

@@ -29,3 +29,4 @@ vg-defib-recharger-not-defib = <span class='warning'>The { $item } isn't a defib
 vg-defib-recharger-no-power = <span class='notice'>The { $recharger } isn't connected to a power source.</span>
 vg-defib-recharger-occupied = <span class='warning'>There's a { $item } already charging inside!</span>
 vg-defib-recharger-paddles = <span class='warning'>The { $item } won't fit. Try putting the paddles back on!</span>
+vg-defib-fail-husk = <span class='warning'>The { $defib } buzzes: Defibrillation failed. Irremediable genetic damage detected.</span>

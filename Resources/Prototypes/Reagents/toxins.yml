@@ -146,6 +146,8 @@
         damage:
           types:
             Caustic: 0.5
+      - !type:VgAcidFace # VG: vg13 acid melting an unprotected face
+        polytrinic: true
       - !type:Emote
         emote: Scream
         probability: 0.3
@@ -256,6 +258,7 @@
         damage:
           types:
             Caustic: 0.1
+      - !type:VgAcidFace # VG: vg13 acid melting an unprotected face
       - !type:Emote
         emote: Scream
         probability: 0.1

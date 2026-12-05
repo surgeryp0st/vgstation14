@@ -101,3 +101,5 @@ reagent-name-vg-saltwater = salt water
 reagent-desc-vg-saltwater = It's water mixed with salt. It's probably not healthy to drink.
 reagent-name-vg-stoxin2 = soporific rejuvenant
 reagent-desc-vg-stoxin2 = Puts people to sleep, and heals them.
+vg-rezadone-face-others = <span class='notice'>{CAPITALIZE(THE($target))}'s face shifts and knits itself back into shape!</span>
+vg-rezadone-face-self = <span class='notice'>You feel your face shifting and repairing itself!</span>

@@ -314,7 +314,7 @@
   - !type:VgHealOrgan
     brute: 2
 
-# The face repair at tick 16+ waits for disfigurement. Its recipe (carpotoxin, cryptobiolin, copper) waits for those.
+# Its recipe (carpotoxin, cryptobiolin, copper) waits for those reagents.
 - type: reagent
   id: rezadone
   name: reagent-name-vg-rezadone
@@ -345,6 +345,9 @@
   - !type:VgHealOrgan
     brute: 2
     burn: 1
+    minTick: 16
+    maxTick: 35
+  - !type:VgRepairFace
     minTick: 16
     maxTick: 35
 

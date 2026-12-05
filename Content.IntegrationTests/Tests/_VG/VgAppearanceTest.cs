@@ -1,5 +1,7 @@
 using Content.Server._VG.Genetics;
 using Content.Shared._VG.Body;
+using Content.Shared._VG.Chemistry;
+using Content.Shared.EntityEffects;
 using Content.Shared._VG.Genetics;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
@@ -92,5 +94,38 @@ public sealed class VgAppearanceTest
         foreach (var profile in profiles.Values)
             return profile.SkinColor;
         return default;
+    }
+    [Test]
+    public async Task AcidMeltsFacesAndRezadoneMendsThem()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var body = entMan.GetComponent<VgBodyComponent>(human);
+            var effects = entMan.System<SharedEntityEffectsSystem>();
+
+            // Polytrinic acid on a bare face melts it.
+            effects.ApplyEffect(human, new VgAcidFace { Polytrinic = true }, 10);
+            Assert.That(body.Limbs[VgLimbs.Head].Disfigured, "polyacid melts the face");
+            Assert.That(body.Limbs[VgLimbs.Head].BruteDamage, Is.EqualTo(15).Within(0.01), "volume x 4, up to 15");
+
+            // A mask keeps it off.
+            var masked = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var mask = entMan.SpawnEntity("ClothingMaskGas", map.GridCoords);
+            Assert.That(entMan.System<Content.Shared.Inventory.InventorySystem>().TryEquip(masked, mask, "mask", silent: true, force: true));
+            effects.ApplyEffect(masked, new VgAcidFace { Polytrinic = true }, 10);
+            Assert.That(entMan.GetComponent<VgBodyComponent>(masked).Limbs[VgLimbs.Head].Disfigured, Is.False, "the mask protects it");
+
+            // vg13 rezadone, ticks 16 to 35: the face knits back.
+            new VgRepairFace().Apply(new VgReagentArgs(entMan, human, "rezadone", 10, 20, (_, _) => { }, System.Array.Empty<string>()));
+            Assert.That(body.Limbs[VgLimbs.Head].Disfigured, Is.False);
+        });
+
+        await pair.CleanReturnAsync();
     }
 }

@@ -90,6 +90,13 @@ public sealed class VgDefibrillatorTest
                 Assert.That(Dmg(damageable, victim, "Burn"), Is.GreaterThanOrEqualTo(30));
                 Assert.That(comp.Charges, Is.EqualTo(6));
             });
+
+            // vg13 M_HUSK and M_NOCLONE: a husk can't be brought back.
+            comp.Emagged = false;
+            var husk = Corpse(oxygen);
+            entMan.GetComponent<VgBodyComponent>(husk).Husk = true;
+            defibs.Defibrillate((defib, comp), doctor, husk);
+            Assert.That(mobState.IsDead(husk), "irremediable genetic damage");
         });
 
         await pair.CleanReturnAsync();
