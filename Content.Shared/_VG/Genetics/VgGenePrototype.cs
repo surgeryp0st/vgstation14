@@ -77,6 +77,10 @@ public sealed partial class VgGenePrototype : IPrototype
     [DataField]
     public List<string> BlockedBy = new();
 
+    /// <summary>Disabilities that keep this gene from activating (vg13 farsight: not for the blind or nearsighted).</summary>
+    [DataField]
+    public VgDisability BlockedByDisability;
+
     /// <summary>
     ///     vg13 heat and cold resistance: a gene that keeps this one off when forced, and otherwise lowers its odds to
     ///     <see cref="RivalActivationProb"/>.
@@ -90,6 +94,10 @@ public sealed partial class VgGenePrototype : IPrototype
     /// <summary>Components added while active (removed when it deactivates).</summary>
     [DataField]
     public ComponentRegistry Components = new();
+
+    /// <summary>vg13 grant_spell: actions given while the gene is active.</summary>
+    [DataField]
+    public List<EntProtoId> Actions = new();
 
     /// <summary>Status effects held for as long as the gene is active.</summary>
     [DataField]

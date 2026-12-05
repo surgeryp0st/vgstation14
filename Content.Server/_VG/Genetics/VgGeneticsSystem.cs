@@ -14,6 +14,7 @@ using Content.Shared.Preferences;
 using Content.Shared.StatusEffectNew;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Serialization.Manager;
 
 namespace Content.Server._VG.Genetics;
 
@@ -24,9 +25,11 @@ namespace Content.Server._VG.Genetics;
 /// </summary>
 public sealed partial class VgGeneticsSystem : EntitySystem
 {
+    [Dependency] private ISerializationManager _serialization = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private VgPopupSystem _popup = default!;
+    [Dependency] private Content.Shared.Actions.SharedActionsSystem _actions = default!;
     [Dependency] private VgHandicapSystem _handicaps = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
@@ -416,6 +419,12 @@ public sealed partial class VgGeneticsSystem : EntitySystem
                 return false;
         }
 
+        if (gene.BlockedByDisability != VgDisability.None && TryComp<VgHandicapsComponent>(ent, out var handicaps) &&
+            (handicaps.Disabilities & gene.BlockedByDisability) != 0)
+        {
+            return false;
+        }
+
         var prob = gene.ActivationProb;
         if (gene.RivalMutation is { } rival && ent.Comp.Mutations.Contains(rival))
         {
@@ -441,7 +450,28 @@ public sealed partial class VgGeneticsSystem : EntitySystem
             _statusEffects.TrySetStatusEffectDuration(ent, effect);
         }
 
-        EntityManager.AddComponents(ent, gene.Components, removeExisting: false);
+        var added = new List<string>();
+        foreach (var (name, entry) in gene.Components)
+        {
+            if (HasComp(ent, entry.Component.GetType()))
+                continue;
+
+            added.Add(name);
+            var comp = (Component) _serialization.CreateCopy(entry.Component, notNullableOverride: true);
+            AddComp(ent, comp);
+        }
+        ent.Comp.GrantedComponents[gene.ID] = added;
+
+        foreach (var action in gene.Actions)
+        {
+            if (ent.Comp.GrantedActions.ContainsKey(action))
+                continue;
+
+            EntityUid? actionEnt = null;
+            if (_actions.AddAction(ent, ref actionEnt, action) && actionEnt != null)
+                ent.Comp.GrantedActions[action] = actionEnt.Value;
+        }
+
         OnActivated(ent, gene);
 
         if (gene.ActivationMessages.Count > 0)
@@ -464,7 +494,20 @@ public sealed partial class VgGeneticsSystem : EntitySystem
             _statusEffects.TryRemoveStatusEffect(ent, effect);
         }
 
-        EntityManager.RemoveComponents(ent, gene.Components);
+        if (ent.Comp.GrantedComponents.Remove(gene.ID, out var granted))
+        {
+            foreach (var name in granted)
+            {
+                RemComp(ent, gene.Components[name].Component.GetType());
+            }
+        }
+
+        foreach (var action in gene.Actions)
+        {
+            if (ent.Comp.GrantedActions.Remove(action, out var actionEnt))
+                _actions.RemoveAction(ent.Owner, actionEnt);
+        }
+
         OnDeactivated(ent, gene);
 
         if (gene.DeactivationMessages.Count > 0)

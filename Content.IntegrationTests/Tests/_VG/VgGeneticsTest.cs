@@ -204,4 +204,78 @@ public sealed class VgGeneticsTest
 
         await pair.CleanReturnAsync();
     }
+
+    [Test]
+    public async Task GeneticSpellsWork()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var genetics = entMan.System<VgGeneticsSystem>();
+            var proto = server.ProtoMan;
+            var mob = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var victim = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var grey = entMan.SpawnEntity("MobGrey", map.GridCoords);
+            var dna = entMan.GetComponent<VgDnaComponent>(mob);
+            var ent = (mob, dna);
+
+            void Force(Entity<VgDnaComponent> who, string gene, bool on = true)
+            {
+                genetics.SetSEState(who, genetics.GetBlock(proto.Index<VgGenePrototype>(gene)), on);
+                genetics.DomutCheck(who, forced: true);
+            }
+
+            var spells = new[] { "VgGeneImmolate", "VgGeneCryokinesis", "VgGeneMatterEater", "VgGeneJumpy", "VgGeneEmpath", "VgGeneFarsight" };
+            foreach (var gene in spells)
+            {
+                Force(ent, gene);
+            }
+            Force(ent, "VgGeneTelepathy");
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(dna.GrantedActions, Has.Count.EqualTo(spells.Length), "each spell gene grants its action");
+                Assert.That(entMan.HasComponent<Content.Shared._VG.Telepathy.VgTelepathyComponent>(mob), "telepathy");
+                Assert.That(entMan.System<SharedUserInterfaceSystem>().HasUi(mob, Content.Shared._VG.Telepathy.VgTelepathyUiKey.Key), "with its window");
+            });
+
+            // the spells themselves
+            var immolate = new VgImmolateActionEvent { Performer = mob };
+            entMan.EventBus.RaiseLocalEvent(mob, immolate);
+            Assert.That(entMan.GetComponent<Content.Shared.Atmos.Components.FlammableComponent>(mob).OnFire, "immolate");
+
+            var food = entMan.SpawnEntity("FoodBanana", map.GridCoords);
+            entMan.EventBus.RaiseLocalEvent(mob, new VgEatActionEvent { Performer = mob, Target = food });
+            Assert.That(entMan.Deleted(food) || entMan.IsQueuedForDeletion(food), "matter eater eats a banana");
+
+            entMan.EventBus.RaiseLocalEvent(mob, new VgCryokinesisActionEvent { Performer = mob, Target = victim });
+            entMan.EventBus.RaiseLocalEvent(mob, new VgEmpathActionEvent { Performer = mob, Target = victim });
+            entMan.EventBus.RaiseLocalEvent(mob, new VgFarsightActionEvent { Performer = mob });
+            Assert.That(dna.Farsight, "farsight on");
+
+            // losing the genes takes the spells back; a Grey losing the gene keeps its own telepathy
+            foreach (var gene in spells)
+            {
+                Force(ent, gene, false);
+            }
+            Force(ent, "VgGeneTelepathy", false);
+            var greyDna = (grey, entMan.GetComponent<VgDnaComponent>(grey));
+            Force(greyDna, "VgGeneTelepathy");
+            Force(greyDna, "VgGeneTelepathy", false);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(dna.GrantedActions, Is.Empty);
+                Assert.That(dna.Farsight, Is.False, "farsight ends with the gene");
+                Assert.That(entMan.HasComponent<Content.Shared._VG.Telepathy.VgTelepathyComponent>(mob), Is.False);
+                Assert.That(entMan.HasComponent<Content.Shared._VG.Telepathy.VgTelepathyComponent>(grey), "a Grey keeps its own");
+            });
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

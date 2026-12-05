@@ -215,3 +215,80 @@ vg-gene-noir = Noir
 vg-gene-noir-desc = In recent years there's been a real push towards 'Detective Noir' movies, but since the last black and white camera was lost many centuries ago, scientists had to develop a way to turn any movie noir.
 vg-gene-noir-on = The vibrant colors of the station hit your eyes for the last time before fading into a more appropriate tone. Something's off about this place, but you can't quite put your finger on it. You're compelled to check out the bar, maybe get to the bottom of what's going on in this godforsaken place.
 vg-gene-noir-off = You now feel soft-boiled.
+
+## vg13 genetic spells (grant_spell genes)
+
+vg-gene-immolate = Incendiary Mitochondria
+vg-gene-immolate-desc = The subject becomes able to convert excess cellular energy into thermal energy.
+vg-gene-immolate-on = You suddenly feel rather hot.
+vg-gene-immolate-off = You no longer feel uncomfortably hot.
+
+vg-gene-cryokinesis = Cryokinesis
+vg-gene-cryokinesis-desc = Allows the subject to lower the body temperature of others.
+vg-gene-cryokinesis-on = You notice a strange cold tingle in your fingertips.
+vg-gene-cryokinesis-off = Your fingers feel warmer.
+
+vg-gene-matter-eater = Matter Eater
+vg-gene-matter-eater-desc = Allows the subject to eat just about anything without harm.
+vg-gene-matter-eater-on = You feel hungry.
+vg-gene-matter-eater-off = You don't feel quite so hungry anymore.
+
+vg-gene-jumpy = Jumpy
+vg-gene-jumpy-desc = Allows the subject to leap great distances.
+vg-gene-jumpy-on = Your leg muscles feel taut and strong.
+vg-gene-jumpy-off = Your leg muscles shrink back to normal.
+
+vg-gene-empath = Empathic Thought
+vg-gene-empath-desc = The subject becomes able to read the minds of others for certain information.
+vg-gene-empath-on = You suddenly notice more about others than you did before.
+vg-gene-empath-off = You no longer feel able to sense intentions.
+
+vg-gene-farsight = Farsight
+vg-gene-farsight-desc = Increases the subjects ability to see things from afar.
+vg-gene-farsight-on = Your eyes focus.
+vg-gene-farsight-off = Your eyes return to normal.
+
+vg-gene-telepathy = Telepathy
+vg-gene-telepathy-on = You feel your voice can penetrate other minds.
+vg-gene-telepathy-off = Your mind can no longer project your voice onto others.
+
+vg-gene-power-immolate = [bold]{$target}[/bold] suddenly bursts into flames!
+vg-gene-power-cryo = A cloud of fine ice crystals engulfs {$target}!
+vg-gene-power-cryo-resisted = A cloud of fine ice crystals engulfs {$target}, but disappears almost instantly!
+vg-gene-power-eat = {CAPITALIZE($user)} eats {THE($target)}.
+vg-gene-power-eat-no-limb = You can't eat this part of them!
+vg-gene-power-eat-head = You try to put {$target}'s {$limb} in your mouth, but their ears tickle your throat!
+vg-gene-power-eat-chest = You try to put {$target}'s {$limb} in your mouth, but it's too big to fit!
+vg-gene-power-eat-groin = You try to put {$target}'s {$limb} in your mouth, but it feels far too inappropriate!
+vg-gene-power-eat-limb-start = {CAPITALIZE($user)} begins stuffing {$target}'s {$limb} into {POSS-ADJ($user)} gaping maw!
+vg-gene-power-eat-limb-interrupted = You were interrupted before you could eat {$target}'s {$limb}!
+vg-gene-power-eat-limb-others = {CAPITALIZE($user)} eats {$target}'s {$limb}.
+vg-gene-power-eat-limb-self = You eat {$target}'s {$limb}.
+vg-gene-power-leap = [bold]{$user}[/bold] takes a huge leap!
+vg-gene-power-leap-cant = You can't jump right now!
+vg-gene-power-leap-crash = [bold]{$user}[/bold] crashes due to their heavy weight!
+vg-gene-power-leap-container = You leap and slam your head against the inside of {THE($container)}! Ouch!
+vg-gene-power-leap-container-others = [bold]{CAPITALIZE(THE($container))}[/bold] emits a loud thump and rattles a bit.
+vg-gene-power-empath-resisted = You can't see into {$target}'s mind at all!
+vg-gene-power-empath-dead = {$target} is dead and cannot have their mind read.
+vg-gene-power-empath-dying = {$target} is dying, and their thoughts are too scrambled to read.
+vg-gene-power-empath-header = Mind Reading of {$target}:
+vg-gene-power-empath-condition-good = [bold]Condition[/bold]: {$target} feels good.
+vg-gene-power-empath-condition-mild = [bold]Condition[/bold]: {$target} is suffering mild pain.
+vg-gene-power-empath-condition-significant = [bold]Condition[/bold]: {$target} is suffering significant pain.
+vg-gene-power-empath-condition-severe = [bold]Condition[/bold]: {$target} is suffering severe pain.
+vg-gene-power-empath-condition-excruciating = [bold]Condition[/bold]: {$target} is suffering excruciating pain.
+vg-gene-power-empath-mood-benevolent = [bold]Mood[/bold]: You sense benevolent thoughts from {$target}.
+vg-gene-power-empath-mood-cautious = [bold]Mood[/bold]: You sense cautious thoughts from {$target}.
+vg-gene-power-empath-mood-hostile = [bold]Mood[/bold]: You sense hostile thoughts from {$target}.
+vg-gene-power-empath-mood-cruel = [bold]Mood[/bold]: You sense cruel thoughts from {$target}.
+vg-gene-power-empath-mood-strange = [bold]Mood[/bold]: You sense strange thoughts from {$target}.
+vg-gene-power-empath-thoughts = [bold]Thoughts[/bold]: {$target} is currently {$thoughts}.
+vg-gene-power-empath-thinking = thinking about {$thing}
+vg-gene-power-empath-fire = preoccupied with the fire
+vg-gene-power-empath-mortality = haunted by their own mortality
+vg-gene-power-empath-punching = thinking about punching {$other}
+vg-gene-power-empath-sensed = You sense {$user} reading your mind.
+vg-gene-power-empath-intrusion = You sense someone intruding upon your thoughts...
+vg-gene-power-farsight-on = You focus your eyes to see farther.
+vg-gene-power-farsight-off = You no longer focus your eyes.

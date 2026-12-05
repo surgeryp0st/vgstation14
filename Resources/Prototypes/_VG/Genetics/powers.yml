@@ -158,3 +158,85 @@
   activationProb: 100
   components:
     - type: BlackAndWhiteOverlay
+
+# vg13 genetic spells (grant_spell genes)
+
+- type: vgGene
+  id: VgGeneImmolate
+  name: vg-gene-immolate
+  block: IMMOLATE
+  kind: Basic
+  good: true
+  desc: vg-gene-immolate-desc
+  activationMessages: [ vg-gene-immolate-on ]
+  deactivationMessages: [ vg-gene-immolate-off ]
+  flags: Unnatural
+  actions: [ VgActionImmolate ]
+
+- type: vgGene
+  id: VgGeneCryokinesis
+  name: vg-gene-cryokinesis
+  block: CRYO
+  kind: Basic
+  good: true
+  desc: vg-gene-cryokinesis-desc
+  activationMessages: [ vg-gene-cryokinesis-on ]
+  deactivationMessages: [ vg-gene-cryokinesis-off ]
+  actions: [ VgActionCryokinesis ]
+
+- type: vgGene
+  id: VgGeneMatterEater
+  name: vg-gene-matter-eater
+  block: EAT
+  kind: Basic
+  good: true
+  desc: vg-gene-matter-eater-desc
+  activationMessages: [ vg-gene-matter-eater-on ]
+  deactivationMessages: [ vg-gene-matter-eater-off ]
+  actions: [ VgActionEat ]
+
+- type: vgGene
+  id: VgGeneJumpy
+  name: vg-gene-jumpy
+  block: JUMP
+  kind: Basic
+  good: true
+  desc: vg-gene-jumpy-desc
+  activationMessages: [ vg-gene-jumpy-on ]
+  deactivationMessages: [ vg-gene-jumpy-off ]
+  actions: [ VgActionLeap ]
+
+- type: vgGene
+  id: VgGeneEmpath
+  name: vg-gene-empath
+  block: EMPATH
+  kind: Basic
+  good: true
+  desc: vg-gene-empath-desc
+  activationMessages: [ vg-gene-empath-on ]
+  deactivationMessages: [ vg-gene-empath-off ]
+  actions: [ VgActionEmpath ]
+
+- type: vgGene
+  id: VgGeneFarsight
+  name: vg-gene-farsight
+  block: FARSIGHT
+  kind: Basic
+  good: true
+  desc: vg-gene-farsight-desc
+  activationMessages: [ vg-gene-farsight-on ]
+  deactivationMessages: [ vg-gene-farsight-off ]
+  actions: [ VgActionFarsight ]
+  blockedByDisability: Blind, NeedsGlasses
+
+- type: vgGene
+  id: VgGeneTelepathy
+  name: vg-gene-telepathy
+  block: TELEPATHY
+  kind: Basic
+  good: true
+  activationMessages: [ vg-gene-telepathy-on ]
+  deactivationMessages: [ vg-gene-telepathy-off ]
+  mutation: telepathy
+  components:
+    - type: VgTelepathy

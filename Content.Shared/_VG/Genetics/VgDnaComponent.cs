@@ -48,6 +48,21 @@ public sealed partial class VgDnaComponent : Component
     [ViewVariables]
     public TimeSpan? LastAppearanceMutation;
 
+    /// <summary>The actions active genes granted, to take away when they turn off.</summary>
+    [DataField]
+    public Dictionary<EntProtoId, EntityUid> GrantedActions = new();
+
+    /// <summary>
+    ///     Components each active gene added, so losing the gene takes away only those and not one the mob had
+    ///     anyway (a Grey's own telepathy).
+    /// </summary>
+    [ViewVariables]
+    public Dictionary<string, List<string>> GrantedComponents = new();
+
+    /// <summary>vg13 farsight's active: the view two tiles wider.</summary>
+    [DataField]
+    public bool Farsight;
+
     /// <summary>Whether the x-ray gene has turned the eye's walls and darkness off.</summary>
     [DataField]
     public bool XRaySight;

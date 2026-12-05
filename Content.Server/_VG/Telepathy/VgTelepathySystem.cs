@@ -41,6 +41,7 @@ public sealed partial class VgTelepathySystem : EntitySystem
     public override void Initialize()
     {
         SubscribeLocalEvent<VgTelepathyComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<VgTelepathyComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<VgTelepathyComponent, ListenEvent>(OnListen);
         SubscribeLocalEvent<VgTelepathyComponent, BoundUIOpenedEvent>(OnOpened);
         SubscribeLocalEvent<VgTelepathyComponent, VgTelepathySendMessage>(OnSend);
@@ -54,6 +55,16 @@ public sealed partial class VgTelepathySystem : EntitySystem
 
         // Hearing speech needs a listener.
         EnsureComp<ActiveListenerComponent>(ent);
+
+        // The vg13 telepathy gene gives it to mobs whose prototype has no window for it.
+        if (!_ui.HasUi(ent.Owner, VgTelepathyUiKey.Key))
+            _ui.SetUi(ent.Owner, VgTelepathyUiKey.Key, new InterfaceData("VgTelepathyBoundUserInterface"));
+    }
+
+    private void OnShutdown(Entity<VgTelepathyComponent> ent, ref ComponentShutdown args)
+    {
+        _actions.RemoveAction(ent.Owner, ent.Comp.ActionEntity);
+        _ui.CloseUi(ent.Owner, VgTelepathyUiKey.Key);
     }
 
     private void OnListen(Entity<VgTelepathyComponent> ent, ref ListenEvent args)

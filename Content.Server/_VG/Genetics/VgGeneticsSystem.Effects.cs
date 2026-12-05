@@ -49,6 +49,7 @@ public sealed partial class VgGeneticsSystem
     public static readonly ProtoId<VgGenePrototype> Dizzy = "VgGeneDizzy";
     public static readonly ProtoId<VgGenePrototype> Elvis = "VgGeneElvis";
     public static readonly ProtoId<VgGenePrototype> Fat = "VgGeneFat";
+    public static readonly ProtoId<VgGenePrototype> Farsight = "VgGeneFarsight";
     public static readonly ProtoId<VgGenePrototype> Lisp = "VgGeneLisp";
     public static readonly ProtoId<VgGenePrototype> Loud = "VgGeneLoud";
     public static readonly ProtoId<VgGenePrototype> Smile = "VgGeneSmile";
@@ -154,6 +155,13 @@ public sealed partial class VgGeneticsSystem
 
     private void OnDeactivated(EntityUid uid, VgGenePrototype gene)
     {
+        // vg13 farsight deactivate(): the view back to normal.
+        if (gene.ID == Farsight && TryComp<VgDnaComponent>(uid, out var dna) && dna.Farsight)
+        {
+            dna.Farsight = false;
+            EntityManager.System<VgGenePowersSystem>().SetFarsight(uid, false);
+        }
+
         if (gene.ID == Fat && TryComp<VgNutritionComponent>(uid, out var nutrition))
         {
             nutrition.OverEatDuration = Math.Max(0, nutrition.OverEatDuration - VgFatOverEat);
