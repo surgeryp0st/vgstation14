@@ -26,6 +26,7 @@ public sealed class VgUtensilSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private Content.Shared._VG.Combat.VgCombatSystem _combat = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private IngestionSystem _ingestion = default!;
     [Dependency] private OpenableSystem _openable = default!;
@@ -63,9 +64,17 @@ public sealed class VgUtensilSystem : EntitySystem
     /// <summary>vg13 attack() with something loaded: feeding comes before anything else the mob would do with it.</summary>
     private void OnBeforeInteract(Entity<VgUtensilComponent> ent, ref BeforeRangedInteractEvent args)
     {
-        if (args.Handled || !args.CanReach || args.Target is not { } target || ent.Comp.Loaded == null ||
-            !HasComp<MobStateComponent>(target))
+        if (args.Handled || !args.CanReach || args.Target is not { } target || !HasComp<MobStateComponent>(target))
+            return;
+
+        if (ent.Comp.Loaded == null)
         {
+            // vg13 fork attack(): aimed at the eyes or head, or at yourself, it goes for an eye.
+            if (!ent.Comp.Eyestab || target != args.User && !_combat.AimsAtEyes(args.User))
+                return;
+            args.Handled = true;
+            if (_net.IsServer)
+                RaiseLocalEvent(ent, new VgEyestabEvent(args.User, target));
             return;
         }
 
@@ -223,4 +232,14 @@ public sealed class VgUtensilSystem : EntitySystem
         ent.Comp.LoadedProto = null;
         Dirty(ent);
     }
+}
+
+/// <summary>
+///     vg13 /obj/item/proc/eyestab(): raised (server-side) on the item <see cref="User"/> stabs at <see cref="Target"/>'s
+///     eyes with; see VgEyestabSystem.
+/// </summary>
+public sealed class VgEyestabEvent(EntityUid user, EntityUid target) : EntityEventArgs
+{
+    public readonly EntityUid User = user;
+    public readonly EntityUid Target = target;
 }

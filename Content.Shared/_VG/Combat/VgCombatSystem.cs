@@ -358,6 +358,13 @@ public sealed partial class VgCombatSystem : EntitySystem
     ///     has on mobs (SS14 lights people with hot items, sprays them with extinguishers, mops them...). Guns keep their
     ///     own rules (point blank, or pistol whipping when empty).
     /// </summary>
+    /// <summary>vg13 <c>zone_sel.selecting == "eyes" || LIMB_HEAD</c>.</summary>
+    public bool AimsAtEyes(EntityUid user)
+    {
+        return TryComp<VgIntentComponent>(user, out var comp) &&
+            comp.Zone is Content.Shared._VG.Body.VgLimbs.Eyes or Content.Shared._VG.Body.VgLimbs.Head;
+    }
+
     public bool HitsFirst(EntityUid user, EntityUid used, EntityUid target)
     {
         if (GetIntent(user) != VgIntent.Harm || target == user || !HasComp<MobStateComponent>(target) ||
@@ -366,9 +373,12 @@ public sealed partial class VgCombatSystem : EntitySystem
             return false;
         }
 
-        // vg13 utensil attack(): a loaded spoon or fork feeds them instead.
-        if (TryComp<Content.Shared._VG.Kitchen.VgUtensilComponent>(used, out var utensil) && utensil.Loaded != null)
+        // vg13 utensil attack(): a loaded spoon or fork feeds them instead, and an empty fork at the eyes stabs one.
+        if (TryComp<Content.Shared._VG.Kitchen.VgUtensilComponent>(used, out var utensil) &&
+            (utensil.Loaded != null || utensil.Eyestab && AimsAtEyes(user)))
+        {
             return false;
+        }
 
         return _melee.GetDamage(used, user, weapon).GetTotal() > 0;
     }

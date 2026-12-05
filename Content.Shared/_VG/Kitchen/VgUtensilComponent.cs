@@ -40,6 +40,13 @@ public sealed partial class VgUtensilComponent : Component
     /// <summary>vg13 do_mob(): how long feeding someone else takes.</summary>
     [DataField]
     public TimeSpan FeedTime = TimeSpan.FromSeconds(3);
+
+    /// <summary>
+    ///     vg13 fork and spork attack(): with nothing on it, aimed at the eyes or head (or yourself), it stabs an eye
+    ///     (eyestab()) on any intent.
+    /// </summary>
+    [DataField]
+    public bool Eyestab;
 }
 
 [Serializable, NetSerializable]

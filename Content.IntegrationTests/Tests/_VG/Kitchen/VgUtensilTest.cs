@@ -94,4 +94,43 @@ public sealed class VgUtensilTest : InteractionTest
         await InteractUsing("VgCanOpener");
         Assert.That(openable.IsClosed(can), Is.False);
     }
+
+    [Test]
+    public async Task EmptyForkAtTheEyesStabs()
+    {
+        await SpawnTarget("MobHuman");
+        var victim = STarget!.Value;
+        await PlaceInHands("VgFork");
+        await Server.WaitPost(() => SEntMan.System<Content.Shared._VG.Combat.VgCombatSystem>().SetZone(SPlayer, "eyes"));
+        await RunTicks(5);
+        await Interact();
+        await RunTicks(5);
+
+        var body = SEntMan.System<Content.Shared._VG.Body.SharedVgBodySystem>();
+        Assert.That(body.TryGetOrgan(victim, "eyes", out var eyes));
+        Assert.That(eyes!.Damage, Is.InRange(3f, 4f), "3-4 to the eyes");
+        var damage = SEntMan.System<Content.Shared.Damage.Systems.DamageableSystem>().GetTotalDamage(victim);
+        Assert.That(damage.Float(), Is.GreaterThanOrEqualTo(7f), "and 7 brute to the head");
+    }
+
+    [Test]
+    public async Task GlassesStopIt()
+    {
+        await SpawnTarget("MobHuman");
+        var victim = STarget!.Value;
+        await Server.WaitPost(() =>
+        {
+            var glasses = SEntMan.SpawnEntity("ClothingEyesGlassesMeson", SEntMan.GetComponent<TransformComponent>(victim).Coordinates);
+            SEntMan.System<Content.Shared.Inventory.InventorySystem>().TryEquip(victim, glasses, "eyes", force: true);
+            SEntMan.System<Content.Shared._VG.Combat.VgCombatSystem>().SetZone(SPlayer, "eyes");
+        });
+        await PlaceInHands("VgFork");
+        await RunTicks(5);
+        await Interact();
+        await RunTicks(5);
+        var body = SEntMan.System<Content.Shared._VG.Body.SharedVgBodySystem>();
+        Assert.That(body.TryGetOrgan(victim, "eyes", out var eyes));
+        Assert.That(eyes!.Damage, Is.Zero);
+    }
 }
+

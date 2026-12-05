@@ -73,6 +73,7 @@
   components:
   - type: VgUtensil # vg13 load_food()/feed_to()
     mouthful: vg-utensil-sporkful
+    eyestab: true # vg13 eyestab()
   - type: Solution
     id: utensil
     solution:
@@ -125,6 +126,7 @@
   components:
   - type: VgUtensil # vg13 load_food()/feed_to()
     mouthful: vg-utensil-forkful
+    eyestab: true # vg13 eyestab()
   - type: Solution
     id: utensil
     solution:

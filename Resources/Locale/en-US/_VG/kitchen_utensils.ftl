@@ -26,3 +26,15 @@ vg-tray-bash = {CAPITALIZE(THE($user))} bashes {THE($tray)} with {THE($pin)}!
 vg-tray-too-heavy = {CAPITALIZE(THE($item))} is too heavy!
 vg-tray-too-much = The tray is carrying too much!
 vg-tray-bad-idea = This doesn't seem like a good idea.
+
+# vg13 eyestab()
+vg-eyestab-covered = You're going to need to remove {THE($item)} first.
+vg-eyestab-no-eyes = You cannot locate any eyes on {THE($target)}!
+vg-eyestab-others = {CAPITALIZE(THE($user))} stabs {THE($target)} in the eye with {THE($item)}.
+vg-eyestab-self = You stab {THE($target)} in the eye with {THE($item)}!
+vg-eyestab-victim = {CAPITALIZE(THE($user))} stabs you in the eye with {THE($item)}!
+vg-eyestab-yourself-others = {CAPITALIZE(THE($user))} stabs {REFLEXIVE($user)} with {THE($item)}!
+vg-eyestab-yourself = You stab yourself in the eyes with {THE($item)}!
+vg-eyestab-bleed = Your eyes start to bleed profusely!
+vg-eyestab-clutch = You drop what you're holding and clutch at your eyes!
+vg-eyestab-blind = You go blind!
