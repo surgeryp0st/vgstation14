@@ -334,7 +334,8 @@
     graph: WoodenRollingPin
     node: rollingpin
 
-# vg13 /obj/item/weapon/tray: food on it can be sliced, as on a table.
+# vg13 /obj/item/weapon/tray: carries up to 10 weight of items (tiny 1, small 3, normal 5), which spill if it's dropped
+# off a table, thrown or swung at someone; food on it can be sliced, as on a table.
 - type: entity
   parent: BaseItem
   id: VgServingTray
@@ -344,6 +345,7 @@
   - type: Sprite
     sprite: _VG/obj/food.rsi
     state: tray
+    drawdepth: LargeObjects # under what's on it
   - type: Item
     sprite: _VG/obj/food.rsi
     size: Normal

@@ -63,10 +63,25 @@ public sealed partial class VgSharpComponent : Component
 }
 
 /// <summary>
-///     vg13 /obj/item/weapon/tray: a serving tray. Food on one can be sliced off a table.
+///     vg13 /obj/item/weapon/tray: a serving tray. Food on one can be sliced off a table. Items put on it ride on it
+///     (parented to it where they were put down, as vg13's vis_contents), up to <see cref="MaxCarry"/> (tiny items
+///     weigh 1, small 3, normal 5); dropping it anywhere but a table, throwing it, hitting someone with it or breaking it
+///     sends them flying.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
-public sealed partial class VgServingTrayComponent : Component;
+public sealed partial class VgServingTrayComponent : Component
+{
+    [DataField]
+    public int MaxCarry = 10;
+
+    /// <summary>When a drop is checked for a table under it (vg13 dropped() looks after a spawn()).</summary>
+    [ViewVariables]
+    public TimeSpan? CheckDrop;
+
+    /// <summary>vg13 cooldown: the rolling-pin shield bash, once every 2.5 s.</summary>
+    [ViewVariables]
+    public TimeSpan NextBash;
+}
 
 /// <summary>
 ///     vg13 snacks/multispawner: comes out of the microwave as pieces of <see cref="Child"/>, its reagents shared out

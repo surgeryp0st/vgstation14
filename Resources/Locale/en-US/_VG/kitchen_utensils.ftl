@@ -20,3 +20,9 @@ vg-utensil-feed-self = You feed {THE($target)} a delicious {$mouthful} of {$food
 vg-flush-reagents-verb = Remove ingredients
 vg-flush-reagents-busy = {CAPITALIZE(THE($machine))} is currently busy!
 vg-flush-reagents-done = You clean {THE($machine)} of any ingredients.
+
+# vg13 /obj/item/weapon/tray
+vg-tray-bash = {CAPITALIZE(THE($user))} bashes {THE($tray)} with {THE($pin)}!
+vg-tray-too-heavy = {CAPITALIZE(THE($item))} is too heavy!
+vg-tray-too-much = The tray is carrying too much!
+vg-tray-bad-idea = This doesn't seem like a good idea.
