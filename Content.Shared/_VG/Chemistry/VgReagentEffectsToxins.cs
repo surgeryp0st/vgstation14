@@ -95,7 +95,7 @@ public sealed partial class VgAdvanceRadTick : VgReagentEffect
             return;
 
         args.System<VgRadiationSystem>().SetDose((args.Target, rad), rad.Radiation,
-            rad.RadTick + (int) MathF.Round(Amount * VgChemistry.Rem));
+            Math.Max(0, rad.RadTick + (int) MathF.Round(Amount * VgChemistry.Rem)));
     }
 }
 

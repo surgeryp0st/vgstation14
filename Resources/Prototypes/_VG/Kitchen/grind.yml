@@ -5,8 +5,7 @@
 # Not ported, the reagent or item doesn't exist yet: wood and logs (sawdust; pulp when juiced), paper,
 # newspapers and books (pulp), diamond (diamond dust), phazon, reticulite, lead, nettles (formic acid),
 # death nettles (phenol), charcoal and bone sheets, scrap, cherries (cherry jelly), plastellium, ectoplasm, egg shells,
-# rock slivers, ice crystals, novaflowers, the butt, green grapes, jungle and poison berries, potatoes, plump helmets,
-# pomegranates and pomegrenades.
+# rock slivers, ice crystals, novaflowers, the butt, jungle berries (no jungle berry plant yet) and pomegrenades.
 
 # --- Grind: sheets, per sheet.
 - type: vgGrind
@@ -148,3 +147,24 @@
 - type: vgGrind
   id: Candle
   grind: { wax: 1.25 }
+
+# --- Juice: vg13 juices ported with drinks_vg.yml.
+- type: vgGrind
+  id: VgProduceGreengrapes
+  juice: ggrapejuice
+
+- type: vgGrind
+  id: VgProduceMushroomPlumphelmet
+  juice: plumphjuice
+
+- type: vgGrind
+  id: VgProducePoisonberries
+  juice: JuiceBerryPoison
+
+- type: vgGrind
+  id: VgProducePotato
+  juice: JuicePotato
+
+- type: vgGrind
+  id: VgProducePomegranate
+  juice: pomegranatejuice

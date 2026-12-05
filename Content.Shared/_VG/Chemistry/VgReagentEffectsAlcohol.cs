@@ -1,3 +1,5 @@
+using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
 using Content.Shared._VG.Popups;
 using Content.Shared._VG.Status;
 using Content.Shared.Gibbing;
@@ -175,5 +177,33 @@ public sealed partial class VgSingularityCollapse : VgReagentEffect
         var minded = args.System<SharedMindSystem>().TryGetMind(args.Target, out _, out _);
         args.EntityManager.SpawnEntity(minded ? Singularity : Toy, coords);
         args.System<GibbingSystem>().Gib(args.Target);
+    }
+}
+
+/// <summary>
+///     vg13 real jungle juice: <c>toxloss = min(toxloss + up, target)</c> below the target, else
+///     <c>max(toxloss - down, target)</c>. Toxin damage is drawn toward the target. Amounts are flat.
+/// </summary>
+public sealed partial class VgToxinTowards : VgReagentEffect
+{
+    [DataField(required: true)]
+    public float Target;
+
+    [DataField]
+    public float Up;
+
+    [DataField]
+    public float Down;
+
+    public override void Apply(VgReagentArgs args)
+    {
+        var damageable = args.System<DamageableSystem>();
+        var tox = damageable.GetAllDamage(args.Target).DamageDict.GetValueOrDefault("Toxin").Float();
+        var next = tox < Target ? MathF.Min(tox + Up, Target) : MathF.Max(tox - Down, Target);
+        if (MathF.Abs(next - tox) < 0.001f)
+            return;
+        var spec = new DamageSpecifier();
+        spec.DamageDict["Toxin"] = next - tox;
+        damageable.TryChangeDamage(args.Target, spec, true, false);
     }
 }
