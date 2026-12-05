@@ -151,6 +151,9 @@ public sealed partial class VgGeneticsSystem
             nutrition.OverEatDuration = VgFatOverEat;
             Dirty(uid, nutrition);
         }
+
+        if (gene.ID == Monkey)
+            EnsureComp<VgMonkeyingComponent>(uid).ToMonkey = true;
     }
 
     private void OnDeactivated(EntityUid uid, VgGenePrototype gene)
@@ -167,6 +170,9 @@ public sealed partial class VgGeneticsSystem
             nutrition.OverEatDuration = Math.Max(0, nutrition.OverEatDuration - VgFatOverEat);
             Dirty(uid, nutrition);
         }
+
+        if (gene.ID == Monkey)
+            EnsureComp<VgMonkeyingComponent>(uid).ToMonkey = false;
     }
 
     private void OnLifeTick(Entity<VgDnaComponent> ent, ref VgLifeTickEvent args)

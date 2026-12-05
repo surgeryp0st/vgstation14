@@ -264,3 +264,11 @@
   deactivationMessages: [ vg-gene-horns-off ]
   flags: Unnatural
   mutation: horns
+
+# vg13 /datum/dna/gene/monkey: on, a human becomes their species' monkey; off, a monkey grows into its greater form.
+- type: vgGene
+  id: VgGeneMonkey
+  name: vg-gene-monkey
+  block: MONKEY
+  kind: Disability
+  flags: Unnatural

@@ -32,6 +32,12 @@ public sealed partial class VgDnaComponent : Component
     [DataField, AutoNetworkedField]
     public string Species = "Human";
 
+    /// <summary>
+    ///     vg13 monkey greaterform: the species a monkey (or kobold) with DNA becomes when its monkey block turns off.
+    /// </summary>
+    [DataField]
+    public string? GreaterForm;
+
     /// <summary>vg13 dormant_genes: blocks turned on but not yet active (they wake with a shiver).</summary>
     [DataField]
     public HashSet<int> DormantGenes = new();

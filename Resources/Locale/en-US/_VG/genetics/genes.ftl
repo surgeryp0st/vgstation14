@@ -344,3 +344,5 @@ vg-gene-charge = CHARGE
 vg-gene-charge-desc = Peform a short sprint, knocking down walls and people alike.
 vg-gene-charge-on = You feel a surge of energy in your body.
 vg-gene-charge-off = You suddenly don't feel so pumped.
+
+vg-gene-monkey = Monkey

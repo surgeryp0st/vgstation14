@@ -27,7 +27,7 @@ public sealed class VgGeneticsTest
         await server.WaitAssertion(() =>
         {
             var genetics = entMan.System<VgGeneticsSystem>();
-            var blocks = genetics.Genes.Select(genetics.GetBlock).ToList();
+            var blocks = genetics.Genes.Where(g => g.ID != "VgGeneMonkey").Select(genetics.GetBlock).ToList();
             Assert.That(blocks, Has.All.InRange(1, VgDna.SeLength - 1), "every gene got a block");
             Assert.That(blocks.Distinct().Count(), Is.EqualTo(blocks.Count), "no two genes share one");
             Assert.That(genetics.GetBlock("MONKEY"), Is.EqualTo(VgDna.MonkeyBlock));
@@ -434,6 +434,60 @@ public sealed class VgGeneticsTest
             var allSkel = entMan.EntityQuery<MetaDataComponent>().Count(m => m.EntityPrototype?.ID == "MobSkeletonPerson");
             Assert.That(skeletons, Has.Count.EqualTo(1), $"melted into a skeleton; skeletons {allSkel}, user deleted {entMan.Deleted(user)}, polymorphed {entMan.HasComponent<Content.Server.Polymorph.Components.PolymorphedEntityComponent>(user)}");
             Assert.That(skeletons[0].UniqueEnzymes, Is.EqualTo(ue));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task MonkeyGeneTurnsHumansIntoMonkeysAndBack()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var genetics = entMan.System<VgGeneticsSystem>();
+        var proto = server.ProtoMan;
+        EntityUid human = default;
+        string ue = "";
+
+        void SetMonkey(EntityUid who, bool on)
+        {
+            var d = entMan.GetComponent<VgDnaComponent>(who);
+            genetics.SetSEState((who, d), genetics.GetBlock(proto.Index<VgGenePrototype>("VgGeneMonkey")), on);
+            genetics.DomutCheck((who, d), forced: true);
+        }
+
+        await server.WaitAssertion(() =>
+        {
+            var monkey = entMan.SpawnEntity("MobMonkey", map.GridCoords);
+            Assert.That(genetics.HasGene(monkey, "VgGeneMonkey"), "monkeys are monkeys by their genes");
+
+            human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            ue = entMan.GetComponent<VgDnaComponent>(human).UniqueEnzymes;
+            SetMonkey(human, true);
+        });
+
+        await server.WaitRunTicks(3);
+        EntityUid ape = default;
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.Deleted(human) || entMan.IsQueuedForDeletion(human), "the human is gone");
+            ape = entMan.EntityQuery<VgDnaComponent>().Select(d => d.Owner)
+                .Single(u => entMan.GetComponent<VgDnaComponent>(u).UniqueEnzymes == ue && !entMan.IsQueuedForDeletion(u));
+            Assert.That(entMan.GetComponent<MetaDataComponent>(ape).EntityPrototype?.ID, Is.EqualTo("MobMonkey"));
+            SetMonkey(ape, false);
+        });
+
+        await server.WaitRunTicks(3);
+        await server.WaitAssertion(() =>
+        {
+            var back = entMan.EntityQuery<VgDnaComponent>().Select(d => d.Owner)
+                .Where(u => entMan.GetComponent<VgDnaComponent>(u).UniqueEnzymes == ue && !entMan.IsQueuedForDeletion(u) && !entMan.Deleted(u))
+                .ToList();
+            Assert.That(back, Has.Count.EqualTo(1));
+            Assert.That(entMan.HasComponent<Content.Shared.Humanoid.HumanoidProfileComponent>(back[0]), "a person again");
+            Assert.That(genetics.HasGene(back[0], "VgGeneMonkey"), Is.False);
         });
 
         await pair.CleanReturnAsync();

@@ -1,4 +1,3 @@
-using Content.Server.Polymorph.Systems;
 using Content.Shared._VG.Genetics;
 using Content.Shared._VG.Species;
 using Content.Shared.Body;
@@ -8,7 +7,6 @@ using Content.Shared.Database;
 using Content.Shared.Gibbing;
 using Content.Shared.Humanoid;
 using Content.Shared.Mobs.Components;
-using Content.Shared.Polymorph;
 using Content.Shared.Popups;
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
@@ -26,7 +24,6 @@ public sealed partial class VgGenePowersSystem
 {
     [Dependency] private GibbingSystem _gibbing = default!;
     [Dependency] private MetaDataSystem _meta = default!;
-    [Dependency] private PolymorphSystem _polymorph = default!;
     [Dependency] private TagSystem _tags = default!;
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
@@ -79,33 +76,13 @@ public sealed partial class VgGenePowersSystem
         _popup.Visible(ent, Loc.GetString("vg-gene-power-melt", ("user", ent.Owner)), null, null, PopupType.LargeCaution);
         _adminLog.Add(LogType.Action, LogImpact.High, $"{ToPrettyString(ent):user} melted their flesh off");
 
-        // vg13 set_species("Skellington", transfer_damage = TRUE) and drop_all().
-        var config = new PolymorphConfiguration
-        {
-            Entity = Skeleton,
-            Forced = true,
-            TransferDamage = true,
-            TransferName = true,
-            Inventory = PolymorphInventoryChange.Drop,
-            RevertOnCrit = false,
-            RevertOnDeath = false,
-            RevertOnDelete = false,
-            AllowRepeatedMorphs = true,
-            PolymorphPopup = null,
-        };
-
-        if (_polymorph.PolymorphEntity(ent, config) is not { } skeleton || !TryComp<VgDnaComponent>(skeleton, out var newDna))
+        // vg13 set_species("Skellington", transfer_damage = TRUE) and drop_all(): the same person, the same DNA.
+        var name = Name(ent);
+        if (_genetics.TransformMob(ent, Skeleton) is not { } skeleton || !TryComp<VgDnaComponent>(skeleton, out var newDna))
             return;
 
-        // The same person: the same DNA.
-        newDna.UI = new(ent.Comp.UI);
-        newDna.SE = new(ent.Comp.SE);
-        newDna.UniqueEnzymes = ent.Comp.UniqueEnzymes;
-        newDna.RealName = ent.Comp.RealName;
-        newDna.BloodType = ent.Comp.BloodType;
-        newDna.Ready = true;
-        Dirty(skeleton, newDna);
-        _genetics.DomutCheck((skeleton, newDna), forced: true);
+        _meta.SetEntityName(skeleton, name);
+        _genetics.CopyDna(ent.Comp, (skeleton, newDna));
     }
 
     #endregion

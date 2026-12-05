@@ -216,7 +216,16 @@ public sealed partial class VgGeneticsSystem : EntitySystem
         ResetUI(dna, profile);
 
         if (TryComp<HumanoidProfileComponent>(ent, out var humanoid))
+        {
             dna.Species = humanoid.Species;
+        }
+        else if (!dna.Ready)
+        {
+            // vg13 monkey New(): a monkey's monkey block is on, and it knows what it would grow up to be.
+            dna.Species = dna.GreaterForm ?? "Human";
+            if (_blocks.TryGetValue("MONKEY", out var monkey))
+                dna.SE[monkey - 1] = _random.Next(0xDAC, VgDna.MaxValue + 1);
+        }
 
         if (!dna.Ready)
         {
@@ -229,6 +238,9 @@ public sealed partial class VgGeneticsSystem : EntitySystem
         SetRealName(ent, Name(ent));
         dna.Ready = true;
         Dirty(ent);
+
+        if (!HasComp<HumanoidProfileComponent>(ent))
+            ActivateMonkeyQuietly(ent);
     }
 
     /// <summary>vg13: unique_enzymes = md5(real_name). SS14's forensic DNA shows the same string.</summary>
@@ -477,7 +489,7 @@ public sealed partial class VgGeneticsSystem : EntitySystem
 
         OnActivated(ent, gene);
 
-        if (gene.ActivationMessages.Count > 0)
+        if (gene.ActivationMessages.Count > 0 && !_silent)
         {
             var message = Loc.GetString(_random.Pick(gene.ActivationMessages));
             Tell(ent, message, gene.Kind == VgGeneKind.Disability ? "warning" : "notice");
@@ -513,7 +525,7 @@ public sealed partial class VgGeneticsSystem : EntitySystem
 
         OnDeactivated(ent, gene);
 
-        if (gene.DeactivationMessages.Count > 0)
+        if (gene.DeactivationMessages.Count > 0 && !_silent)
         {
             var message = Loc.GetString(_random.Pick(gene.DeactivationMessages));
             Tell(ent, message, gene.Kind == VgGeneKind.Disability ? "warning" : "notice");

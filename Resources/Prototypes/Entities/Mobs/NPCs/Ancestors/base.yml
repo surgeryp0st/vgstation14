@@ -5,6 +5,8 @@
   name: genetic ancestor
   description: The genetic bipedal ancestor of... Uh... Something. Yeah, there's definitely something on the station that descended from whatever this is.
   components:
+  # VG: vg13 monkeys have DNA, their monkey block on (dna2 monkey gene).
+  - type: VgDna
   - type: Sprite
     drawdepth: Mobs
     layers:
