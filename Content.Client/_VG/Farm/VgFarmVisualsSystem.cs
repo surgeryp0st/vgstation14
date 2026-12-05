@@ -30,7 +30,7 @@ public sealed class VgEggIncubatorVisualsSystem : VisualizerSystem<VgEggIncubato
         if (args.Sprite == null)
             return;
         AppearanceSystem.TryGetData<bool>(uid, VgEggIncubatorVisuals.Active, out var active, args.Component);
-        SpriteSystem.LayerSetRsiState((uid, args.Sprite), 0, active ? "incubator_old_on" : "incubator_old");
+        SpriteSystem.LayerSetRsiState((uid, args.Sprite), 0, active ? component.ActiveState : component.IdleState);
     }
 }
 
@@ -44,3 +44,18 @@ public sealed class VgEggVisualsSystem : VisualizerSystem<VgEggComponent>
         SpriteSystem.LayerSetRsiState((uid, args.Sprite), 0, $"egg-{color}");
     }
 }
+
+/// <summary>vg13 box update_icon(): box_[size], box_[size]_dead.</summary>
+public sealed class VgBoxVisualsSystem : VisualizerSystem<VgBoxComponent>
+{
+    protected override void OnAppearanceChange(EntityUid uid, VgBoxComponent component, ref AppearanceChangeEvent args)
+    {
+        if (args.Sprite == null)
+            return;
+        if (!AppearanceSystem.TryGetData<int>(uid, VgBoxVisuals.Size, out var size, args.Component))
+            size = component.Size;
+        AppearanceSystem.TryGetData<bool>(uid, VgBoxVisuals.Dead, out var dead, args.Component);
+        SpriteSystem.LayerSetRsiState((uid, args.Sprite), 0, dead ? $"box_{size}_dead" : $"box_{size}");
+    }
+}
+

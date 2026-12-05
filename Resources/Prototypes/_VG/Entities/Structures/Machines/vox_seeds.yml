@@ -1,0 +1,54 @@
+# vg13 /obj/machinery/vending/voxseeds (vending.dm): the Vox Seed 'n' Feed. vg13's premium item (the boxen ranching kit,
+# bought with a coin) is ordinary stock here, as SS14 vendors take no coins.
+- type: entity
+  parent: VendingMachine
+  id: VgVendingMachineVoxSeeds
+  name: Vox Seed 'n' Feed
+  description: "A vending machine containing exotic seeds. A label reads: \"When not having time to get human seeds!\""
+  components:
+  - type: VendingMachine
+    pack: VgVoxSeedsInventory
+  - type: DatasetVocalizer
+    dataset: VgVoxSeedsAds
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Sprite
+    sprite: _VG/obj/vending/voxseed.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#326e3f"
+
+- type: vendingMachineInventory
+  id: VgVoxSeedsInventory
+  categories:
+  - name: vg-vending-category-seeds
+    icon: { entity: VgSeedsBreadfruit }
+    startingInventory:
+      VgSeedsBreadfruit: 3
+      VgSeedsWoodapple: 3
+      VgSeedsChickenshroom: 3
+      VgSeedsGarlic: 3
+      VgSeedsAloe: 3
+      VgSeedsPitcher: 3
+      VgSeedsVaporsac: 3
+      VgSeedsMushroommanspore: 3
+      VgBoxBoxen: 1
+    contrabandInventory:
+      VgSeedsEggyseed: 2
+      VgSeedsNofruitseed: 2
+      VgSeedsGlowshroom: 2
+
+- type: localizedDataset
+  id: VgVoxSeedsAds
+  values:
+    prefix: vg-advertisement-voxseeds-
+    count: 7

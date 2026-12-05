@@ -34,3 +34,7 @@ vg-chicken-regrowing = {CAPITALIZE(THE($chicken))} starts to regrow some feather
 vg-chicken-regrown = {CAPITALIZE(THE($chicken))} regrows their feathers.
 vg-egg-refuses-colour = {CAPITALIZE(THE($egg))} refuses to take on this colour!
 vg-egg-colour = You colour {THE($egg)} {$colour}.
+
+vg-box-size-small = It's a {$box} baby.
+vg-box-size-normal = It's a respectable size.
+vg-box-size-big = It's huge - a prize winning porker!

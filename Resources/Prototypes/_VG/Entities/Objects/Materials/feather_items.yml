@@ -109,21 +109,6 @@
   - type: Sprite
     state: dreamcatcher
 
-- type: vgClothing
-  id: VgClothingOuterFeatherCoat
-  # /obj/item/clothing/suit/feathercoat
-  coverage: [ FullTorso, Arms ]
-
-- type: vgClothing
-  id: VgClothingOuterFeatherVest
-  # /obj/item/clothing/suit/feathervest
-  coverage: [ FullTorso, Arms ]
-
-- type: vgClothing
-  id: VgClothingHeadFeatherHeaddress
-  # /obj/item/clothing/head/headdress
-  coverage: [ Head, UpperTorso ]
-
 - type: entity
   parent: VgClothingOuterFeatherCoat
   id: VgClothingOuterFeatherCoatBrown
@@ -552,3 +537,48 @@
   - type: Construction
     graph: VgFeatherDreamcatcherBlack
     node: done
+
+- type: vgClothing
+  id: VgClothingOuterFeatherCoatBrown
+  # /obj/item/clothing/suit/feathercoat
+  coverage: [ FullTorso, Arms ]
+
+- type: vgClothing
+  id: VgClothingOuterFeatherCoatWhite
+  # /obj/item/clothing/suit/feathercoat
+  coverage: [ FullTorso, Arms ]
+
+- type: vgClothing
+  id: VgClothingOuterFeatherCoatBlack
+  # /obj/item/clothing/suit/feathercoat
+  coverage: [ FullTorso, Arms ]
+
+- type: vgClothing
+  id: VgClothingOuterFeatherVestBrown
+  # /obj/item/clothing/suit/feathervest
+  coverage: [ FullTorso, Arms ]
+
+- type: vgClothing
+  id: VgClothingOuterFeatherVestWhite
+  # /obj/item/clothing/suit/feathervest
+  coverage: [ FullTorso, Arms ]
+
+- type: vgClothing
+  id: VgClothingOuterFeatherVestBlack
+  # /obj/item/clothing/suit/feathervest
+  coverage: [ FullTorso, Arms ]
+
+- type: vgClothing
+  id: VgClothingHeadFeatherHeaddressBrown
+  # /obj/item/clothing/head/headdress
+  coverage: [ Head, UpperTorso ]
+
+- type: vgClothing
+  id: VgClothingHeadFeatherHeaddressWhite
+  # /obj/item/clothing/head/headdress
+  coverage: [ Head, UpperTorso ]
+
+- type: vgClothing
+  id: VgClothingHeadFeatherHeaddressBlack
+  # /obj/item/clothing/head/headdress
+  coverage: [ Head, UpperTorso ]

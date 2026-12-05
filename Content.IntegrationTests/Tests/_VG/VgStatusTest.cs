@@ -117,9 +117,11 @@ public sealed class VgStatusTest
             var human = entMan.SpawnEntity("MobHuman", map.GridCoords);
             var comp = entMan.GetComponent<VgStatusComponent>(human);
 
-            // 70 brute is 84 pain, over the 80 threshold.
-            var damage = new DamageSpecifier(server.ProtoMan.Index<DamageTypePrototype>("Blunt"), 70);
-            entMan.System<DamageableSystem>().TryChangeDamage(human, damage, true);
+            // 72 brute is 86 pain, over the 80 threshold. Dealt to the chest 9 at a time: a big untargeted hit lands on a
+            // random limb that can come off with the damage, and 10 or more can reach an organ (vg13 take_damage()).
+            var damage = new DamageSpecifier(server.ProtoMan.Index<DamageTypePrototype>("Blunt"), 9).WithVgZone("chest");
+            for (var i = 0; i < 8; i++)
+                entMan.System<DamageableSystem>().TryChangeDamage(human, damage, true);
 
             for (var i = 1; i <= 5; i++)
             {

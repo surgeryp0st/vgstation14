@@ -21,12 +21,31 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
+using Content.Shared._VG.Body;
+using Content.Shared._VG.Clothing;
+using Content.Shared._VG.Combat;
+using Content.Shared._VG.Popups;
+using Content.Shared._VG.Status;
+using Content.Shared.Clumsy.Components;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Prototypes;
+using Content.Shared.Damage.Systems;
+using Content.Shared.StatusEffectNew;
+
 namespace Content.Server._VG.Kitchen;
 
 /// <summary>vg13 kitchen.dm /obj/item/weapon/tray: carrying things on a tray, and the mess when it goes wrong.</summary>
 public sealed class VgServingTraySystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private VgClothingSystem _clothing = default!;
+    [Dependency] private VgCombatSystem _combat = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private VgPopupSystem _vgPopup = default!;
+    [Dependency] private VgStatusSystem _vgStatus = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
@@ -167,9 +186,106 @@ public sealed class VgServingTraySystem : EntitySystem
             if (!HasComp<MobStateComponent>(hit))
                 continue;
             SendFlying(ent);
+            // vg13's tray attack() is its own thing: SS14's hit is replaced by it.
+            args.Handled = true;
+            Slam(ent, args.User, hit);
             return;
         }
     }
+
+    /// <summary>
+    ///     vg13 tray attack(): clumsy users slam themselves half the time; otherwise 5 brute (15%: 3 and knocked down),
+    ///     or aimed at the eyes, 8 (30%: 4 and stunned; else 30% knocked down), 5 and rarely stunned through a mask or
+    ///     glasses.
+    /// </summary>
+    public void Slam(EntityUid tray, EntityUid user, EntityUid target)
+    {
+        _audio.PlayPvs(SlamSound, target);
+        if (_statusEffects.HasEffectComp<ClumsyGrabStatusEffectComponent>(user) && _random.Prob(0.5f))
+        {
+            _vgPopup.Self(user, Loc.GetString("vg-tray-slam-yourself", ("tray", tray)), null);
+            _vgStatus.Knockdown(user, 1);
+            _vgStatus.Stun(user, 1);
+            Brute(user, 2, user);
+            return;
+        }
+
+        _combat.AttackAnimation(user, target, tray);
+        // vg13 checks zone_sel.selecting == ("eyes" || LIMB_HEAD), which is just "eyes".
+        var eyes = TryComp<VgIntentComponent>(user, out var intent) && intent.Zone == VgLimbs.Eyes;
+        if (!eyes)
+        {
+            _vgPopup.Visible(user, Loc.GetString("vg-tray-slam", ("user", user), ("target", target)), null, null);
+            if (_random.Prob(0.15f))
+            {
+                _vgStatus.Knockdown(target, 3);
+                _vgStatus.Stun(target, 3);
+                Brute(target, 3, user);
+            }
+            else
+            {
+                Brute(target, 5, user);
+            }
+            return;
+        }
+
+        if (EyesCovered(target))
+        {
+            _vgPopup.Self(target, Loc.GetString("vg-tray-slam-mask"), null);
+            _vgPopup.Visible(user, Loc.GetString("vg-tray-slam", ("user", user), ("target", target)), null, null);
+            if (_random.Prob(0.1f))
+            {
+                _vgStatus.Stun(target, _random.Next(1, 4));
+                Brute(target, 3, user);
+            }
+            else
+            {
+                Brute(target, 5, user);
+            }
+            return;
+        }
+
+        _vgPopup.Self(target, Loc.GetString("vg-tray-slam-face-victim"), null);
+        _vgPopup.Visible(user, Loc.GetString("vg-tray-slam-face", ("user", user), ("target", target)), null, null);
+        if (_random.Prob(0.3f))
+        {
+            _vgStatus.Stun(target, _random.Next(2, 5));
+            Brute(target, 4, user);
+            return;
+        }
+
+        Brute(target, 8, user);
+        if (_random.Prob(0.3f))
+        {
+            _vgStatus.Knockdown(target, 2);
+            _vgStatus.Stun(target, 2);
+        }
+    }
+
+    /// <summary>vg13 take_organ_damage(): brute on a random limb.</summary>
+    private void Brute(EntityUid target, float amount, EntityUid origin)
+    {
+        _damageable.TryChangeDamage(target, new DamageSpecifier(_proto.Index(BruteType), amount), origin: origin);
+    }
+
+    /// <summary>vg13 check_body_part_coverage(EYES).</summary>
+    private bool EyesCovered(EntityUid target)
+    {
+        if (_inventory.TryGetSlotEntity(target, "eyes", out _))
+            return true;
+        foreach (var slot in new[] { "head", "mask" })
+        {
+            if (_inventory.TryGetSlotEntity(target, slot, out var item) &&
+                _clothing.Get(item.Value) is { } vg && (vg.CoverageFlags & VgBodyParts.Eyes) != 0)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static readonly SoundSpecifier SlamSound = new SoundCollectionSpecifier("TrayHit");
+    private static readonly ProtoId<DamageTypePrototype> BruteType = "Brute";
 
     /// <summary>vg13 Destroy(), when it breaks.</summary>
     private void OnDestruction(EntityUid uid, VgServingTrayComponent comp, DestructionEventArgs args)

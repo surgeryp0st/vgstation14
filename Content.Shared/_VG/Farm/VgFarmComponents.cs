@@ -139,6 +139,30 @@ public sealed partial class VgEggIncubatorComponent : Component
 
     [DataField]
     public SoundSpecifier DingSound = new SoundPathSpecifier("/Audio/_VG/Machines/ding.ogg");
+
+    /// <summary>
+    ///     vg13 box_cloner: what it takes in place of eggs (input_path), and the mob each one grows into
+    ///     (handle_growth()). Null for the egg incubator, whose eggs hatch themselves.
+    /// </summary>
+    [DataField]
+    public EntProtoId? Input;
+
+    [DataField]
+    public EntProtoId? Spawn;
+
+    [DataField]
+    public string IdleState = "incubator_old";
+
+    [DataField]
+    public string ActiveState = "incubator_old_on";
+}
+
+/// <summary>vg13 meat/box amount_cloned: how far along a box cloner is with this.</summary>
+[RegisterComponent]
+public sealed partial class VgCloningProgressComponent : Component
+{
+    [DataField]
+    public int Amount;
 }
 
 [Serializable, NetSerializable]
@@ -167,3 +191,36 @@ public enum VgEggVisuals : byte
 {
     Color,
 }
+
+/// <summary>
+///     vg13 /mob/living/simple_animal/hostile/retaliate/box: a pig descendant that fattens from a baby (size 2) to a
+///     prize-winning porker (size 4), rand(0, 2) fat every Life() tick and a size every 200; butchered, it gives a box
+///     meat per size.
+/// </summary>
+[RegisterComponent, NetworkedComponent]
+public sealed partial class VgBoxComponent : Component
+{
+    [DataField]
+    public int Size = 2;
+
+    [DataField]
+    public int MaxSize = 4;
+
+    [DataField]
+    public int Fat;
+
+    /// <summary>vg13 BOX_GROWTH_BAR.</summary>
+    [DataField]
+    public int GrowthBar = 200;
+
+    [DataField]
+    public EntProtoId Meat = "VgFoodMeatBox";
+}
+
+[Serializable, NetSerializable]
+public enum VgBoxVisuals : byte
+{
+    Size,
+    Dead,
+}
+

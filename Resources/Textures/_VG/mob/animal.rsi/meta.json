@@ -92,6 +92,27 @@
     },
     {
       "name": "chicken_plucked_dead"
+    },
+    {
+      "name": "box_3",
+      "directions": 4
+    },
+    {
+      "name": "box_3_dead"
+    },
+    {
+      "name": "box_2",
+      "directions": 4
+    },
+    {
+      "name": "box_4",
+      "directions": 4
+    },
+    {
+      "name": "box_2_dead"
+    },
+    {
+      "name": "box_4_dead"
     }
   ]
 }

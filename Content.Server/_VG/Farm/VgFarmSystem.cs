@@ -60,6 +60,11 @@ public sealed class VgFarmSystem : EntitySystem
         SubscribeLocalEvent<VgEggComponent, LandEvent>(OnEggLand);
 
         SubscribeLocalEvent<VgEggIncubatorComponent, InteractUsingEvent>(OnIncubatorInteractUsing);
+        SubscribeLocalEvent<VgBoxComponent, MapInitEvent>((uid, comp, _) => SetBoxSize((uid, comp), comp.Size));
+        SubscribeLocalEvent<VgBoxComponent, Content.Shared.Mobs.MobStateChangedEvent>((uid, _, args) =>
+            _appearance.SetData(uid, VgBoxVisuals.Dead, args.NewMobState == Content.Shared.Mobs.MobState.Dead));
+        SubscribeLocalEvent<VgBoxComponent, ExaminedEvent>(OnBoxExamined);
+        SubscribeLocalEvent<VgBoxComponent, Content.Shared.Tools.Systems.BeforeToolRefinedEvent>(OnBoxRefined);
         SubscribeLocalEvent<VgEggIncubatorComponent, ExaminedEvent>(OnIncubatorExamined);
         SubscribeLocalEvent<VgEggIncubatorComponent, GetVerbsEvent<AlternativeVerb>>(OnIncubatorVerbs);
     }
@@ -344,7 +349,7 @@ public sealed class VgFarmSystem : EntitySystem
 
     private void OnIncubatorInteractUsing(Entity<VgEggIncubatorComponent> ent, ref InteractUsingEvent args)
     {
-        if (args.Handled || !HasComp<VgEggComponent>(args.Used))
+        if (args.Handled || !Accepts(ent, args.Used))
             return;
         args.Handled = true;
 
@@ -363,9 +368,27 @@ public sealed class VgFarmSystem : EntitySystem
 
         if (!_container.Insert(args.Used, slots))
             return;
+        if (ent.Comp.Spawn != null)
+            EnsureComp<VgCloningProgressComponent>(args.Used);
         _vgPopup.Visible(args.User,
             Loc.GetString("vg-incubator-add-others", ("user", args.User), ("egg", args.Used), ("incubator", ent.Owner)),
             Loc.GetString("vg-incubator-add-self", ("egg", args.Used), ("incubator", ent.Owner)), null);
+    }
+
+    /// <summary>vg13 input_path: eggs, or the box cloner's box meat.</summary>
+    private bool Accepts(Entity<VgEggIncubatorComponent> ent, EntityUid used)
+    {
+        if (ent.Comp.Input is not { } input)
+            return HasComp<VgEggComponent>(used);
+        // istype(): the prototype or anything inheriting it (pork is box meat too).
+        if (MetaData(used).EntityPrototype is not { } proto)
+            return false;
+        foreach (var parent in _proto.EnumerateParents(proto, includeSelf: true))
+        {
+            if (parent.ID == input)
+                return true;
+        }
+        return false;
     }
 
     /// <summary>vg13 interact(): each slot's progress (the window's lines).</summary>
@@ -380,7 +403,8 @@ public sealed class VgFarmSystem : EntitySystem
 
         for (var i = 0; i < eggs.Count; i++)
         {
-            var grown = TryComp<VgEggComponent>(eggs[i], out var egg) ? egg.AmountGrown : 0;
+            var grown = TryComp<VgEggComponent>(eggs[i], out var egg) ? egg.AmountGrown
+                : CompOrNull<VgCloningProgressComponent>(eggs[i])?.Amount ?? 0;
             args.PushMarkup(Loc.GetString("vg-incubator-slot", ("slot", i + 1), ("grown", grown)));
         }
     }
@@ -423,6 +447,20 @@ public sealed class VgFarmSystem : EntitySystem
         var hatched = false;
         foreach (var uid in eggs.ToArray())
         {
+            // vg13 box_cloner handle_growth(): the meat grows into a box, and is gone.
+            if (ent.Comp.Spawn is { } spawn)
+            {
+                var progress = EnsureComp<VgCloningProgressComponent>(uid);
+                progress.Amount += _random.Next(2, 4) + ent.Comp.SpeedBonus;
+                if (progress.Amount < 100)
+                    continue;
+                Eject(ent, uid);
+                Spawn(spawn, Transform(ent).Coordinates);
+                QueueDel(uid);
+                hatched = true;
+                continue;
+            }
+
             if (!TryComp<VgEggComponent>(uid, out var egg))
                 continue;
             egg.AmountGrown += _random.Next(2, 4) + ent.Comp.SpeedBonus;
@@ -463,5 +501,53 @@ public sealed class VgFarmSystem : EntitySystem
         var incubatorQuery = EntityQueryEnumerator<VgEggIncubatorComponent>();
         while (incubatorQuery.MoveNext(out var uid, out var comp))
             IncubatorProcess((uid, comp));
+
+        var boxQuery = EntityQueryEnumerator<VgBoxComponent>();
+        while (boxQuery.MoveNext(out var uid, out var comp))
+            BoxLife((uid, comp));
     }
+
+    #region Boxen
+
+    /// <summary>vg13 box Life(): fattening, and growing a size.</summary>
+    private void BoxLife(Entity<VgBoxComponent> ent)
+    {
+        if (_mobState.IsDead(ent) || ent.Comp.Size >= ent.Comp.MaxSize)
+            return;
+        ent.Comp.Fat += _random.Next(0, 3);
+        if (ent.Comp.Fat <= ent.Comp.GrowthBar)
+            return;
+        SetBoxSize(ent, ent.Comp.Size + 1);
+    }
+
+    /// <summary>vg13 updatefat().</summary>
+    public void SetBoxSize(Entity<VgBoxComponent> ent, int size)
+    {
+        ent.Comp.Size = Math.Min(size, ent.Comp.MaxSize);
+        ent.Comp.Fat = 0;
+        _appearance.SetData(ent, VgBoxVisuals.Size, ent.Comp.Size);
+    }
+
+    private void OnBoxExamined(Entity<VgBoxComponent> ent, ref ExaminedEvent args)
+    {
+        var key = ent.Comp.Size switch
+        {
+            <= 2 => "vg-box-size-small",
+            3 => "vg-box-size-normal",
+            _ => "vg-box-size-big",
+        };
+        args.PushMarkup(Loc.GetString(key, ("box", ent.Owner)));
+    }
+
+    /// <summary>vg13 meat_amount = size: butchering gives one box meat a size (SS14's refining spawns the first).</summary>
+    private void OnBoxRefined(Entity<VgBoxComponent> ent, ref Content.Shared.Tools.Systems.BeforeToolRefinedEvent args)
+    {
+        if (args.Cancelled)
+            return;
+        var coords = Transform(ent).Coordinates;
+        for (var i = 1; i < ent.Comp.Size; i++)
+            Spawn(ent.Comp.Meat, coords);
+    }
+
+    #endregion
 }

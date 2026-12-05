@@ -70,3 +70,29 @@ public sealed class VgServingTrayTest : InteractionTest
         Assert.That(Trays.Carried(tray), Does.Contain(food));
     }
 }
+
+/// <summary>vg13 tray attack(), by a vg13 mob.</summary>
+public sealed class VgServingTraySlamTest : InteractionTest
+{
+    protected override string PlayerPrototype => "MobHuman";
+
+    [Test]
+    public async Task SlamsForFiveBrute()
+    {
+        // Barotrauma is brute too, so give the map air.
+        await AddAtmosphere();
+        await SpawnTarget("MobHuman");
+        var victim = STarget!.Value;
+        await PlaceInHands("VgServingTray");
+        // vg13 melee can miss, so swing until it lands.
+        var damage = 0f;
+        for (var i = 0; i < 10 && damage == 0; i++)
+        {
+            await Interact();
+            await RunTicks(Pair.SecondsToTicks(1));
+            var all = SEntMan.System<Content.Shared.Damage.Systems.DamageableSystem>().GetAllDamage(victim).DamageDict;
+            damage = all.TryGetValue("Brute", out var brute) ? brute.Float() : 0f;
+        }
+        Assert.That(damage, Is.EqualTo(5f).Or.EqualTo(3f));
+    }
+}

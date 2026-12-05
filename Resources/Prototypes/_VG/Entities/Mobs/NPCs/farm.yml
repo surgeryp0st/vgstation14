@@ -91,3 +91,69 @@
       0: Alive
       1: Dead
   - type: VgChick
+
+# vg13 /mob/living/simple_animal/hostile/retaliate/box: 60 health, kicks back for 10-12 when attacked, and fattens from
+# a baby to a prize-winning porker (VgBox). Cloned from box meat in the box cloner.
+- type: entity
+  parent: [ SimpleMobBase, BaseSlicingRefinableButchering, BaseMobDestructible ]
+  id: VgMobBox
+  name: box
+  description: A distant descendent of the common domesticated Earth pig, corrupted by generations of splicing and genetic decay.
+  components:
+  - type: Sprite
+    sprite: _VG/mob/animal.rsi
+    drawdepth: Mobs
+    layers:
+    - state: box_2
+  - type: Appearance
+  - type: VgBox
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.35
+        density: 100
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      60: Dead
+  - type: MeleeWeapon
+    angle: 0
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Weapons/punch1.ogg
+    damage:
+      types:
+        Blunt: 11
+  - type: NpcFactionMember
+    factions:
+    - Passive
+  - type: NPCRetaliation
+    attackMemoryLength: 10
+  - type: HTN
+    rootTask:
+      task: RuminantHostileCompound
+  - type: InteractionPopup
+    successChance: 1
+    interactSuccessString: petting-success-generic
+    interactFailureString: petting-failure-generic
+    interactSuccessSpawn: EffectHearts
+    interactSuccessSound:
+      path: /Audio/_VG/Voice/pigsnort.ogg
+  - type: ToolRefinable
+    refineResult:
+    - id: VgFoodMeatBox
+      amount: 1
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 150
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - VimPilot
