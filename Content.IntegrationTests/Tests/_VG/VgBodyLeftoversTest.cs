@@ -110,6 +110,18 @@ public sealed class VgBodyLeftoversTest
             var tile = entMan.System<SharedMapSystem>().GetTileRef(map.Grid, map.Grid.Comp, map.GridCoords);
             new VgCleanTileReaction().TileReact(tile, server.ProtoMan.Index<ReagentPrototype>("SpaceCleaner"), 5, entMan, null);
             Assert.That(entMan.IsQueuedForDeletion(plate), "space cleaner cleans the mess off a tile");
+
+            // vg13 soap: one mess at a time.
+            var gibs2 = entMan.SpawnEntity("VgGibs", map.GridCoords);
+            var core2 = entMan.SpawnEntity("VgGibsCore", map.GridCoords);
+            Use(entMan, janitor, "Soap", gibs2);
+            Assert.That(entMan.IsQueuedForDeletion(gibs2), "scrubbed out");
+            Assert.That(entMan.IsQueuedForDeletion(core2), Is.False, "only the one");
+
+            // vg13 cleanbot: it cleans the tile it reaches.
+            var bot = entMan.SpawnEntity("MobCleanBot", map.GridCoords);
+            entMan.System<SharedInteractionSystem>().InteractHand(bot, core2);
+            Assert.That(entMan.IsQueuedForDeletion(core2), "the cleanbot cleans it");
         });
 
         await pair.CleanReturnAsync();

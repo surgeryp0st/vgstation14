@@ -88,3 +88,7 @@ vg-cloning-scan-husk-present = Error: Unable to locate valid genetic data. Howev
 vg-cloning-scan-husk-absent = Error: Unable to locate valid genetic data. Additionally, {$state}.
 vg-cloning-scan-husk-not-responding = subject's brain is not responding to scanning stimuli
 vg-cloning-scan-husk-failed = mental interface failed to initialize
+
+# vg13 clonepod RefreshParts(): all four parts at tier 4.
+vg-cloning-pod-advanced-name = Advanced Cloning Pod
+vg-cloning-pod-advanced-desc = An electronically-lockable pod for growing organic tissue. This one is extremely advanced, and can output perfectly fine clones that do not need treatment of any kind.

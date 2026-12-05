@@ -1,6 +1,8 @@
 using System.Linq;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Server._VG.Machines;
+using Content.Shared._VG.Cloning;
+using Content.Shared._VG.Genetics;
 using Content.Shared._VG.Kitchen;
 using Content.Shared._VG.Machines;
 using Content.Shared.Conveyor;
@@ -116,5 +118,29 @@ public sealed class VgMachinePartsTest : InteractionTest
         var containers = SEntMan.System<SharedContainerSystem>();
         Assert.That(containers.TryGetContainingContainer(food, out var container) && container.Owner == microwave,
             "the belt put the drumstick in the microwave");
+    }
+    [Test]
+    public async Task CloningPodAndDnaModifierParts()
+    {
+        await SpawnTarget("VgCloningPod");
+        var pod = STarget!.Value;
+        var comp = SEntMan.GetComponent<VgCloningPodComponent>(pod);
+        Assert.That(comp.TimeCoeff, Is.EqualTo(1f));
+        Assert.That(comp.ResourceEfficiency, Is.EqualTo(1f));
+        Assert.That(comp.Upgraded, Is.False);
+
+        await Rped("VgScanningModuleBluespace", "VgScanningModuleBluespace", "VgManipulatorFemto", "VgManipulatorFemto");
+        await Interact();
+        Assert.That(comp.TimeCoeff, Is.EqualTo(4f), "half the scanning modules' ratings");
+        Assert.That(comp.ResourceEfficiency, Is.EqualTo(4f), "half the manipulators' ratings");
+        Assert.That(comp.Upgraded, "all four at tier 4");
+        Assert.That(SEntMan.GetComponent<MetaDataComponent>(pod).EntityName, Is.EqualTo("Advanced Cloning Pod"));
+
+        await SpawnTarget("VgDnaScanner");
+        var scanner = SEntMan.GetComponent<VgDnaScannerComponent>(STarget!.Value);
+        Assert.That(scanner.InjectorCooldown, Is.EqualTo(TimeSpan.FromSeconds(15)));
+        await Rped("VgScanningModuleBluespace", "VgManipulatorFemto", "VgMicroLaserGiga");
+        await Interact();
+        Assert.That(scanner.InjectorCooldown.TotalSeconds, Is.EqualTo(1.5).Within(0.001), "1.5 s off a tier above basic");
     }
 }

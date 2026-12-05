@@ -1,7 +1,9 @@
 using Content.Server._VG.Chemistry.Machines;
 using Content.Shared._VG.Botany.Hydroponics;
 using Content.Shared._VG.Botany.SeedStorage;
+using Content.Shared._VG.Cloning;
 using Content.Shared._VG.Farm;
+using Content.Shared._VG.Genetics;
 using Content.Shared._VG.Kitchen;
 using Content.Shared._VG.Kitchen.SmartFridge;
 using Content.Shared._VG.Machines;
@@ -18,6 +20,7 @@ public sealed class VgMachineUpgradesSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private VgMachinePartsSystem _parts = default!;
+    [Dependency] private MetaDataSystem _meta = default!;
 
     public override void Initialize()
     {
@@ -41,6 +44,8 @@ public sealed class VgMachineUpgradesSystem : EntitySystem
         SubscribeLocalEvent<VgChemDispenserComponent, VgRefreshPartsEvent>(OnChemDispenser);
         SubscribeLocalEvent<VgChemMasterComponent, VgRefreshPartsEvent>(OnChemMaster);
         SubscribeLocalEvent<VgChemTemperComponent, VgRefreshPartsEvent>(OnChemTemper);
+        SubscribeLocalEvent<VgCloningPodComponent, VgRefreshPartsEvent>(OnCloningPod);
+        SubscribeLocalEvent<VgDnaScannerComponent, VgRefreshPartsEvent>(OnDnaScanner);
     }
 
     /// <summary>vg13 initial(): the component as the machine's prototype has it.</summary>
@@ -209,5 +214,38 @@ public sealed class VgMachineUpgradesSystem : EntitySystem
         var t = Sum(ent, kind);
         if (t > 0)
             ent.Comp.Energy = initial * t;
+    }
+    /// <summary>
+    ///     cloning.dm: time_coeff and resource_efficiency are half the scanning modules' and manipulators' ratings, and
+    ///     with all four at tier 4 (16) it's the Advanced Cloning Pod.
+    /// </summary>
+    private void OnCloningPod(Entity<VgCloningPodComponent> ent, ref VgRefreshPartsEvent args)
+    {
+        var scanning = Sum(ent, VgPartKind.ScanningModule);
+        var manipulators = Sum(ent, VgPartKind.Manipulator);
+        ent.Comp.TimeCoeff = scanning / 2f;
+        ent.Comp.ResourceEfficiency = manipulators / 2f;
+        ent.Comp.Upgraded = scanning + manipulators >= 16;
+
+        if (MetaData(ent).EntityPrototype is { } proto)
+        {
+            _meta.SetEntityName(ent, ent.Comp.Upgraded ? Loc.GetString("vg-cloning-pod-advanced-name") : proto.Name);
+            _meta.SetEntityDescription(ent, ent.Comp.Upgraded ? Loc.GetString("vg-cloning-pod-advanced-desc") : proto.Description);
+        }
+    }
+
+    /// <summary>dna_modifier.dm: 1.5 s off the injector cooldown for every tier above basic, console screens aside.</summary>
+    private void OnDnaScanner(Entity<VgDnaScannerComponent> ent, ref VgRefreshPartsEvent args)
+    {
+        var efficiency = 0;
+        foreach (var part in _parts.Parts(ent))
+        {
+            if (part.Comp.Kind != VgPartKind.ConsoleScreen)
+                efficiency += part.Comp.Rating - 1;
+        }
+
+        var initial = Initial(ent, ent.Comp).InjectorCooldown;
+        ent.Comp.InjectorCooldown = initial - TimeSpan.FromSeconds(1.5 * efficiency);
+        Dirty(ent);
     }
 }
