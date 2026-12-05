@@ -326,6 +326,14 @@ public sealed class VgTileMovementPredictionTest : MovementTest
     public async Task TappedTurnWhileWalking(DirectionFlag walk, DirectionFlag turn)
     {
         await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.SpaceWind, false));
+        // The corridor runs east-west with space either side: floor a block to walk north on too, or the mob walks
+        // off into space, drifts and can't turn.
+        var origin = SEntMan.GetCoordinates(PlayerCoords);
+        for (var x = -1; x <= 4; x++)
+        for (var y = -1; y <= 8; y++)
+            await SetTile(Plating, SEntMan.GetNetCoordinates(origin.Offset(new System.Numerics.Vector2(x, y))), MapData.Grid);
+        await AddAtmosphere();
+        await RunTicks(10);
         var prediction = CEntMan.System<Content.Client._VG.Movement.VgStepPredictionSystem>();
         var glide = CEntMan.System<Content.Client._VG.Movement.VgGlideSystem>();
         await Client.WaitPost(() => Client.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.StepPrediction, true));
