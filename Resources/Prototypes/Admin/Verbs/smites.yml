@@ -753,6 +753,9 @@
   whitelist:
     components:
     - Body
+  blacklist: # VG: vg13 bodies have no stomach (vg13 has no stomach organ), so there's nothing to remove
+    components:
+    - VgBody
   effects:
   - !type:RemoveOrgans
     whitelist:

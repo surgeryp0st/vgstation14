@@ -1,6 +1,11 @@
 using Content.Shared._VG.Body;
 using Content.Shared._VG.Chat;
 using Content.Shared.Interaction;
+using Content.Shared._VG.Medical;
+using Robust.Server.Player;
+using Robust.Shared.Random;
+using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._VG.Body;
@@ -12,6 +17,11 @@ public sealed partial class VgBodySystem
 
     /// <summary>vg13 head attackby(): a circular saw, the butcher's cleaver or a hatchet (SS14's saw counts as one).</summary>
     private static readonly string[] HeadSaws = { "VgCircularSaw", "VgButchersCleaver", "HydroponicsToolHatchet", "Saw" };
+
+    [Dependency] private SharedAudioSystem _headAudio = default!;
+    [Dependency] private IPlayerManager _headPlayers = default!;
+
+    private static readonly SoundSpecifier HeadShockSound = new SoundPathSpecifier("/Audio/_VG/weapons/electriczap.ogg");
 
     private void InitializeHead()
     {
@@ -26,6 +36,13 @@ public sealed partial class VgBodySystem
     {
         if (args.Handled || ent.Comp.Limb != "head")
             return;
+
+        if (HasComp<VgHealthAnalyzerComponent>(args.Used))
+        {
+            args.Handled = true;
+            ShockHead(ent, args.User, args.Used);
+            return;
+        }
 
         var cuts = IsAny(args.Used, HeadCutters) && !IsAny(args.Used, "VgButchersCleaver");
         var saws = IsAny(args.Used, HeadSaws);
@@ -84,6 +101,34 @@ public sealed partial class VgBodySystem
         }
 
         Dirty(ent);
+    }
+
+    /// <summary>
+    ///     vg13 head attackby() with a health analyzer: a small shock shows whether anyone is still in there.
+    /// </summary>
+    private void ShockHead(Entity<VgLimbItemComponent> ent, EntityUid user, EntityUid analyzer)
+    {
+        var head = VgHtml.Escape(Name(ent));
+        HeadChat(user, Loc.GetString("vg-head-shock", ("tool", VgHtml.Escape(Name(analyzer))), ("head", head)));
+        _headAudio.PlayPvs(HeadShockSound, ent);
+
+        if (!ent.Comp.Organs.Exists(o => o.Id == VgOrgans.Brain))
+        {
+            HeadChat(user, Loc.GetString("vg-head-shock-no-brain", ("head", head)));
+            return;
+        }
+
+        string response;
+        if (!_mind.TryGetMind(ent, out _, out var mind))
+            response = "vg-head-shock-unresponsive";
+        else if (mind.CurrentEntity == ent.Owner && _headPlayers.TryGetSessionById(mind.UserId, out _))
+            response = "vg-head-shock-twitch";
+        else if (EntityManager.System<Content.Server._VG.Cloning.VgCloningConsoleSystem>().GhostReenterAlert(mind))
+            response = "vg-head-shock-blank";
+        else
+            response = "vg-head-shock-unresponsive";
+
+        HeadChat(user, Loc.GetString(response, ("head", head), ("part", Random.Pick(new[] { "The eyes", "The jaw", "The ears" }))));
     }
 
     private bool IsAny(EntityUid uid, params string[] ids)

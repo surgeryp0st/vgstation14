@@ -503,6 +503,15 @@ public sealed class VgCloningConsoleSystem : EntitySystem
             return;
         }
 
+        // vg13 mind.suiciding: they may not be revived, and are told why.
+        if (HasComp<VgSuicidedComponent>(mindId))
+        {
+            comp.ScanTemp = Loc.GetString("vg-cloning-scan-mental-failure");
+            if (mind.CurrentEntity is { } current)
+                _chatLines.ToOne(current, VgHtml.ToMarkup(Loc.GetString("vg-cloning-suicided")), ChatChannel.Visual);
+            return;
+        }
+
         // vg13 M_NOCLONE (a husk): no clone, though the brain may still be used.
         if (body?.Husk == true)
         {
@@ -542,12 +551,13 @@ public sealed class VgCloningConsoleSystem : EntitySystem
             Mind = mindId,
             UserId = userId,
             TimesCloned = dna.TimesCloned,
+            Clown = EntityManager.System<Content.Shared.StatusEffectNew.StatusEffectsSystem>().TryGetStatusEffect(uid, VgCloningPodSystem.ClumsyStatus, out _),
         });
         comp.ScanTemp = Loc.GetString("vg-cloning-scan-success");
     }
 
     /// <summary>vg13 ghost_reenter_alert(): a ghost that could go back is asked to.</summary>
-    private bool GhostReenterAlert(MindComponent mind)
+    public bool GhostReenterAlert(MindComponent mind)
     {
         if (mind.VisitingEntity is not { } ghost || !TryComp<GhostComponent>(ghost, out var ghostComp) ||
             !ghostComp.CanReturnToBody || !_player.TryGetSessionById(mind.UserId, out var session))

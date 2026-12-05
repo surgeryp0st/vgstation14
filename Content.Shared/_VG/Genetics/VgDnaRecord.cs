@@ -54,6 +54,10 @@ public sealed partial class VgDnaRecord
     [DataField]
     public int TimesCloned;
 
+    /// <summary>vg13 R.clown: they were clumsy (M_CLUMSY), and their clone is too.</summary>
+    [DataField]
+    public bool Clown;
+
     public bool Empty => Types == VgDnaBuffer.None;
 
     /// <summary>vg13 GetData()'s type: the blocks an injector made from this record writes.</summary>
@@ -73,6 +77,7 @@ public sealed partial class VgDnaRecord
             Mind = Mind,
             UserId = UserId,
             TimesCloned = TimesCloned,
+            Clown = Clown,
         };
     }
 }

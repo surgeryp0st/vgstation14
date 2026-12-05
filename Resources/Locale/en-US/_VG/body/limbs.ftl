@@ -67,3 +67,8 @@ vg-disfigure-burn-self = <span class='danger'>Your face melts away into an unrec
 vg-disfigure-frostbite-others = <span class='warning'>{CAPITALIZE(THE($target))}'s frozen face blisters and cracks.</span>
 vg-disfigure-frostbite-self = <span class='danger'>Your face blisters and numbs away!</span>
 vg-limb-head-disfigured-name = disfigured head
+vg-head-shock = <span class='notice'>You use the {$tool} to induce a small electric shock into the {$head}.</span>
+vg-head-shock-no-brain = <span class='warning'>The {$head} has no brain!</span>
+vg-head-shock-twitch = <span class='notice'>{$part} of the {$head} twitch ever so slightly.</span>
+vg-head-shock-blank = <span class='notice'>The {$head} stares blankly forward. The pupils dilate but otherwise it does not react to stimuli.</span>
+vg-head-shock-unresponsive = <span class='danger'>The {$head} seems unresponsive to shock stimuli.</span>

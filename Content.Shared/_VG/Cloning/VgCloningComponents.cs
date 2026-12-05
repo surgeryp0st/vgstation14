@@ -1,3 +1,4 @@
+using Robust.Shared.Maths;
 using Content.Shared._VG.Genetics;
 using Robust.Shared.Audio;
 using Robust.Shared.Serialization;
@@ -59,12 +60,20 @@ public sealed partial class VgCloningPodComponent : Component
     [ViewVariables]
     public TimeSpan NextProcess;
 
+    /// <summary>vg13 output_dir: set with a multitool, clones and gibs come out on that side (onto a conveyor, say).</summary>
+    [DataField]
+    public Direction? OutputDir;
+
     [DataField]
     public SoundSpecifier BiomassSound = new SoundPathSpecifier("/Audio/_VG/Machines/juicerfast.ogg");
 
     [DataField]
     public SoundSpecifier SuckSound = new SoundPathSpecifier("/Audio/_VG/Machines/juicer.ogg");
 }
+
+/// <summary>vg13 mind.suiciding: on a mind whose body killed itself. Its body can't be scanned for cloning.</summary>
+[RegisterComponent]
+public sealed partial class VgSuicidedComponent : Component;
 
 /// <summary>Marks a clone growing in a pod: vg13 nobreath, so it doesn't suffocate in there.</summary>
 [RegisterComponent]

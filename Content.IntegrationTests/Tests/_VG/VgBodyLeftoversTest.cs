@@ -55,6 +55,10 @@ public sealed class VgBodyLeftoversTest
             Assert.That(entMan.GetComponent<MindComponent>(mind).OwnedEntity, Is.EqualTo(head), "the head takes the mind");
             Assert.That(headComp.Organs.Any(o => o.Id == VgOrgans.Brain));
 
+            // vg13: a health analyzer shocks it to see if anyone's in there; nothing else happens.
+            Assert.That(Use(entMan, surgeon, "HandheldHealthAnalyzer", head.Value), "the analyzer shocks it");
+            Assert.That(headComp.BrainOpStage, Is.EqualTo(0));
+
             // A saw first does nothing: it has to be cut open.
             Use(entMan, surgeon, "VgCircularSaw", head.Value);
             Assert.That(headComp.BrainOpStage, Is.EqualTo(0));

@@ -92,3 +92,5 @@ vg-cloning-scan-husk-failed = mental interface failed to initialize
 # vg13 clonepod RefreshParts(): all four parts at tier 4.
 vg-cloning-pod-advanced-name = Advanced Cloning Pod
 vg-cloning-pod-advanced-desc = An electronically-lockable pod for growing organic tissue. This one is extremely advanced, and can output perfectly fine clones that do not need treatment of any kind.
+vg-cloning-suicided = <span class='warning'>Someone is trying to clone your corpse, but you may not be revived as you committed suicide.</span>
+vg-clonepod-output-dir = Output direction set to {$dir}.

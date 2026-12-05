@@ -27,6 +27,11 @@ using Content.Shared.Ghost.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Interaction;
+using Content.Shared.Interaction.Events;
+using Content.Shared.Construction;
+using Content.Shared.Tools.Systems;
+using Content.Shared.Maps;
+using Content.Shared.Physics;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
@@ -38,6 +43,7 @@ using Content.Shared.Verbs;
 using Robust.Server.Player;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -74,6 +80,9 @@ public sealed class VgCloningPodSystem : EntitySystem
     [Dependency] private VgPopupSystem _vgPopup = default!;
     [Dependency] private VgSleeperSystem _sleeper = default!;
     [Dependency] private VgStatusSystem _status = default!;
+    [Dependency] private SharedToolSystem _tools = default!;
+    [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private SharedTransformSystem _xforms = default!;
 
     private static readonly ProtoId<TagPrototype> MeatTag = "Meat";
 
@@ -92,6 +101,8 @@ public sealed class VgCloningPodSystem : EntitySystem
         SubscribeLocalEvent<VgCloningPodComponent, ContainerRelayMovementEntityEvent>(OnRelayMovement);
         SubscribeLocalEvent<VgCloningPodComponent, GotEmaggedEvent>(OnEmagged);
         SubscribeLocalEvent<VgCloningPodComponent, EmpPulseEvent>(OnEmp);
+        SubscribeLocalEvent<VgCloningPodComponent, MachineDeconstructedEvent>(OnDeconstructed);
+        SubscribeLocalEvent<VgBodyComponent, SuicideGhostEvent>(OnSuicide);
     }
 
     private void OnStartup(Entity<VgCloningPodComponent> ent, ref ComponentStartup args)
@@ -281,7 +292,12 @@ public sealed class VgCloningPodSystem : EntitySystem
             _genetics.UpdateAppearance((clone, dna));
         }
 
+        // vg13 growclone(): if(R.clown) H.mutations.Add(M_CLUMSY).
+        if (record.Clown)
+            EntityManager.System<Content.Shared.StatusEffectNew.StatusEffectsSystem>().TrySetStatusEffectDuration(clone, ClumsyStatus);
+
         _minds.TransferTo(mindId, clone, ghostCheckOverride: true, mind: mind);
+        RemComp<VgSuicidedComponent>(mindId); // vg13 H.mind.suiciding = FALSE
         AddClone(ent, clone);
         return clone;
     }
@@ -316,7 +332,7 @@ public sealed class VgCloningPodSystem : EntitySystem
         if (comp.Locked)
             return false;
 
-        var coords = Transform(ent).Coordinates;
+        var coords = OutputCoords(ent);
         if (comp.Mess)
         {
             comp.Mess = false;
@@ -335,6 +351,7 @@ public sealed class VgCloningPodSystem : EntitySystem
         foreach (var occupant in occupants)
         {
             _containers.Remove(occupant, Slot(ent), force: true);
+            _xforms.SetCoordinates(occupant, coords);
             RemComp<VgInsideClonePodComponent>(occupant);
             EarlyEjectionDamage(ent, occupant);
 
@@ -475,6 +492,14 @@ public sealed class VgCloningPodSystem : EntitySystem
             return;
         }
 
+        // vg13 multitool_menu(): "Set Output Direction".
+        if (_tools.HasQuality(args.Used, "Pulsing"))
+        {
+            args.Handled = true;
+            CycleOutput(ent, args.User);
+            return;
+        }
+
         if (!_tags.HasTag(args.Used, MeatTag))
             return;
 
@@ -600,6 +625,49 @@ public sealed class VgCloningPodSystem : EntitySystem
     }
 
     #endregion
+
+    /// <summary>The clown's clumsiness (vg13 M_CLUMSY).</summary>
+    public static readonly EntProtoId ClumsyStatus = "StatusEffectClumsyClown";
+
+    private static readonly Direction?[] OutputDirs = { null, Direction.North, Direction.East, Direction.South, Direction.West };
+
+    /// <summary>vg13 set_output_dir: none, then each side in turn.</summary>
+    public void CycleOutput(Entity<VgCloningPodComponent> ent, EntityUid user)
+    {
+        var i = Array.IndexOf(OutputDirs, ent.Comp.OutputDir);
+        ent.Comp.OutputDir = OutputDirs[(i + 1) % OutputDirs.Length];
+        Chat(user, Loc.GetString("vg-clonepod-output-dir",
+            ("dir", ent.Comp.OutputDir is { } dir ? dir.ToString().ToLowerInvariant() : "none")));
+    }
+
+    /// <summary>vg13 output_turf(): the tile on the output side, unless it's blocked; otherwise the pod's own.</summary>
+    public EntityCoordinates OutputCoords(Entity<VgCloningPodComponent> ent)
+    {
+        var coords = Transform(ent).Coordinates;
+        if (ent.Comp.OutputDir is not { } dir)
+            return coords;
+
+        var target = coords.Offset(dir.ToVec());
+        if (!_turf.TryGetTileRef(target, out var tile) || _turf.IsTileBlocked(tile.Value, CollisionGroup.Impassable))
+            return coords;
+        return target;
+    }
+
+    /// <summary>vg13 crowbarDestroy(): the biomass left in it comes out as syntiflesh, a piece for every 50.</summary>
+    private void OnDeconstructed(Entity<VgCloningPodComponent> ent, ref MachineDeconstructedEvent args)
+    {
+        var coords = Transform(ent).Coordinates;
+        for (var biomass = ent.Comp.Biomass; biomass > 0; biomass -= VgCloningPodComponent.BiomassChunk)
+            Spawn("VgFoodMeatSyntiflesh", coords);
+        ent.Comp.Biomass = 0;
+    }
+
+    /// <summary>vg13 mind.suiciding: the mind of someone who killed themself.</summary>
+    private void OnSuicide(Entity<VgBodyComponent> ent, ref SuicideGhostEvent args)
+    {
+        if (_minds.TryGetMind(ent, out var mindId, out _))
+            EnsureComp<VgSuicidedComponent>(mindId);
+    }
 
     private void Chat(EntityUid user, string html)
     {

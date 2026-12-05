@@ -2,6 +2,7 @@ using System.Linq;
 using Content.Server._VG.Cloning;
 using Content.Shared._VG.Cloning;
 using Content.Shared._VG.Genetics;
+using Content.Shared.Construction;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
@@ -51,6 +52,8 @@ public sealed class VgCloningTest
             var minds = entMan.System<SharedMindSystem>();
             mindId = minds.CreateMind(player.UserId);
             minds.TransferTo(mindId, subject);
+            entMan.System<Content.Shared.StatusEffectNew.StatusEffectsSystem>()
+                .TrySetStatusEffectDuration(subject, VgCloningPodSystem.ClumsyStatus);
 
             var containers = entMan.System<SharedContainerSystem>();
             containers.Insert(subject, containers.GetContainer(scanner, VgDnaScannerComponent.ContainerId));
@@ -122,6 +125,8 @@ public sealed class VgCloningTest
             Assert.That(dna.RealName, Is.EqualTo(old.RealName));
             Assert.That(entMan.GetComponent<MetaDataComponent>(clone).EntityName, Is.EqualTo(old.RealName));
             Assert.That(dna.TimesCloned, Is.EqualTo(1));
+            Assert.That(entMan.System<Content.Shared.StatusEffectNew.StatusEffectsSystem>()
+                .TryGetStatusEffect(clone, VgCloningPodSystem.ClumsyStatus, out _), "a clown's clone is clumsy");
 
             var podComp = entMan.GetComponent<VgCloningPodComponent>(pod);
             Assert.That(podComp.Locked && podComp.Working);
@@ -147,6 +152,61 @@ public sealed class VgCloningTest
             Assert.That(podComp.Locked || podComp.Working, Is.False);
             Assert.That(podComp.Biomass, Is.EqualTo(0), "a clone takes 150 biomass");
             Assert.That(ent.Comp.Temp, Is.EqualTo("Clone Process Complete."), "the pod tells the console");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+    [Test]
+    public async Task PodOutputDeconstructAndSuicide()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true, Connected = true });
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var player = server.ResolveDependency<IPlayerManager>().Sessions.Single();
+
+        await server.WaitAssertion(() =>
+        {
+            var mapSystem = entMan.System<SharedMapSystem>();
+            for (var x = 0; x <= 2; x++)
+                mapSystem.SetTile(map.Grid, map.Grid.Comp, new Vector2i(x, 0), map.Tile.Tile);
+
+            var pods = entMan.System<VgCloningPodSystem>();
+            var pod = entMan.SpawnEntity("VgCloningPodFull", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+            var comp = entMan.GetComponent<VgCloningPodComponent>(pod);
+            var tech = entMan.SpawnEntity("MobHuman", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+
+            // A multitool sets the output side: none, north, east...
+            pods.CycleOutput((pod, comp), tech);
+            pods.CycleOutput((pod, comp), tech);
+            Assert.That(comp.OutputDir, Is.EqualTo(Direction.East));
+
+            // A malfunction's gibs come out on that side.
+            comp.Mess = true;
+            Assert.That(pods.GoOut((pod, comp)));
+            var lookup = entMan.System<EntityLookupSystem>();
+            var east = lookup.GetEntitiesInRange(new EntityCoordinates(map.Grid, 1.5f, 0.5f), 0.3f)
+                .Count(e => entMan.GetComponent<MetaDataComponent>(e).EntityPrototype?.ID == "VgGibsCore");
+            Assert.That(east, Is.EqualTo(1), "out the east side");
+
+            // Taken apart, its biomass comes out as syntiflesh: 150 is three pieces.
+            entMan.EventBus.RaiseLocalEvent(pod, new MachineDeconstructedEvent());
+            var meat = lookup.GetEntitiesInRange(new EntityCoordinates(map.Grid, 0.5f, 0.5f), 0.3f)
+                .Count(e => entMan.GetComponent<MetaDataComponent>(e).EntityPrototype?.ID == "VgFoodMeatSyntiflesh");
+            Assert.That(meat, Is.EqualTo(3));
+            Assert.That(comp.Biomass, Is.Zero);
+
+            // Someone who killed themself can't be scanned.
+            var console = entMan.SpawnEntity("VgCloningConsole", new EntityCoordinates(map.Grid, 2.5f, 0.5f));
+            var subject = entMan.SpawnEntity("MobHuman", new EntityCoordinates(map.Grid, 2.5f, 0.5f));
+            var minds = entMan.System<SharedMindSystem>();
+            var mind = minds.CreateMind(player.UserId);
+            minds.TransferTo(mind, subject);
+            entMan.AddComponent<VgSuicidedComponent>(mind);
+            var consoleEnt = (console, entMan.GetComponent<VgCloningConsoleComponent>(console));
+            entMan.System<VgCloningConsoleSystem>().ScanMob(consoleEnt, subject);
+            Assert.That(consoleEnt.Item2.ScanTemp, Is.EqualTo("Error: Mental interface failure."));
+            Assert.That(consoleEnt.Item2.Records, Is.Empty);
         });
 
         await pair.CleanReturnAsync();
