@@ -167,6 +167,7 @@
   - BaseSpeciesMobNoCrawl
   - BaseMobDestructible
   - BaseHungerThirstSlowdown
+  - BaseVgMobOrganic # VG: the vg13 mob (Resources/Prototypes/_VG/Entities/Mobs/vg_mob.yml)
   id: BaseSpeciesMobOrganicNoCrawl
   save: false
   components:
@@ -182,31 +183,6 @@
         Blunt: 0.50
         Heat: 0.1
   # VG: no PassiveDamage regen; vg13 bodies heal through their wounds instead.
-  # VG: vg13 limbs, wounds and Life() tick.
-  - type: VgBody
-    prototype: Human
-  # VG: vg13 DNA blocks and genes.
-  - type: VgDna
-  - type: VgLife
-  # VG: vg13 intents and zone selector replace combat mode.
-  - type: VgIntent
-  # VG: vg13 halloss and traumatic shock; stamina damage becomes halloss.
-  - type: VgStatus
-  # VG: vg13 movement speeds and slowdowns.
-  - type: VgMovement
-  # VG: vg13 breathing (human lungs by default) instead of SS14's respirator.
-  - type: VgBreathing
-  # VG: vg13 species numbers; species override the id.
-  - type: VgSpecies
-    species: Human
-  # VG: vg13 reagent metabolism on the Life() tick.
-  - type: VgMetabolism
-  # VG: vg13's radiation dose replaces SS14's instant radiation damage.
-  - type: VgRadiation
-  # VG: vg13 nutrition replaces SS14's hunger and thirst.
-  - type: VgNutrition
-  # VG: vg13 body temperature, hypothermia and temperature damage.
-  - type: VgBodyTemperature
   - type: Bloodstream
     damageBleedModifiers: VgNoDamageBleed # VG: bleeding comes from vg wounds
   - type: Fingerprint

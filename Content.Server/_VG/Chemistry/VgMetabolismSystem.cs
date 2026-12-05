@@ -86,7 +86,10 @@ public sealed partial class VgMetabolismSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<VgMetabolismComponent, VgLifeTickEvent>(OnLifeTick);
+        // vg13 Life(): handle_chemicals_in_body() (and the liver's toxins) before handle_organs() (the kidneys healing
+        // toxin damage), whatever order the mob's components are in.
+        SubscribeLocalEvent<VgMetabolismComponent, VgLifeTickEvent>(OnLifeTick,
+            before: new[] { typeof(Content.Shared._VG.Body.SharedVgBodySystem) });
         SubscribeLocalEvent<TemperatureComponent, VgGetBodyTemperatureEvent>(OnGetTemperature);
         SubscribeLocalEvent<TemperatureComponent, VgMoveBodyTemperatureEvent>(OnMoveTemperature);
         SubscribeLocalEvent<VgMetabolismComponent, VgEmoteEvent>(OnEmote);
