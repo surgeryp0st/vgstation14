@@ -72,6 +72,7 @@ public sealed class VgCampfireSystem : EntitySystem
     [Dependency] private StackSystem _stack = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
     [Dependency] private SharedTemperatureSystem _temperature = default!;
+    [Dependency] private Content.Server._VG.Chemistry.Machines.VgChemTemperSystem _temper = default!;
     [Dependency] private SharedToolSystem _tool = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TurfSystem _turf = default!;
@@ -676,6 +677,18 @@ public sealed class VgCampfireSystem : EntitySystem
         // vg13 playsound(src, pick(comfyfire), (charge / 250) * 5, 1, -1): up to 20% volume.
         var volume = SharedAudioSystem.GainToVolume(MathF.Max(0.01f, comp.Fuel / PlankFuel * 5 / 100));
         _audio.PlayPvs(comp.FireSound, ent, AudioParams.Default.WithVolume(volume).WithVariation(0.05f).WithMaxDistance(5));
+
+        // vg13: a cauldron on a fire that can cook is heated like a pan on it.
+        if (!TryComp<VgCooktopComponent>(ent, out var cooktop))
+            return;
+        var canCook = new VgCooktopCanCookEvent();
+        RaiseLocalEvent(ent, ref canCook);
+        if (canCook.Cancelled)
+            return;
+        foreach (var near in _lookup.GetEntitiesInRange<VgCauldronComponent>(Transform(ent).Coordinates, 0.4f))
+        {
+            _temper.Heat(near.Owner, cooktop.Energy, cooktop.Temperature);
+        }
     }
 
     /// <summary>

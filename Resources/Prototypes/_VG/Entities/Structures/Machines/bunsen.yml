@@ -67,7 +67,7 @@
     radius: 1
     energy: 1
   - type: VgCooktop # vg13 is_cooktop: the fuel's temperature, the default 500 J a tick (its cook_energy() reads a stat the fuel list lacks)
-    offset: 0,0.35
+    offset: 2,12 # vg13 render_cookvessel(2, 12)
   - type: VgBunsenBurner
   - type: Construction
     graph: VgBunsenBurner
