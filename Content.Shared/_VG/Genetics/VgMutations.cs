@@ -16,6 +16,9 @@ public static class VgMutations
     public const string PsyResist = "psy_resist";
     public const string Strong = "strong";
     public const string Tk = "tk";
+    public const string Horns = "horns";
+    public const string ToxicFarts = "toxic_farts";
+    public const string Lactose = "lactose";
     public const string Noir = "noir";
     public const string Hulk = "hulk";
     public const string Morph = "morph";

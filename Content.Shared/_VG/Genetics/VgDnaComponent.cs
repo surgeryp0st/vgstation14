@@ -8,7 +8,7 @@ namespace Content.Shared._VG.Genetics;
 ///     of 0 to 4095 shown as three hex digits, the unique enzymes (a hash of the owner's real name) and blood type.
 ///     Genes are on or off by the value of their SE block, which block holds which gene being picked each round.
 /// </summary>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class VgDnaComponent : Component
 {
     /// <summary>vg13 UI: hair, beard and eye colours, skin tone, gender, beard and hair style.</summary>

@@ -1,0 +1,36 @@
+# vg13 /datum/emote/living/carbon/human/fart (human/emote.dm). VgFartSystem does the rest.
+- type: emote
+  id: VgFart
+  name: vg-emote-name-fart
+  category: Vocal
+  whitelist:
+    components:
+    - VgBody
+  # vg13 picks one of four, the fourth with one of four adverbs.
+  chatMessages:
+  - vg-emote-fart-1
+  - vg-emote-fart-1
+  - vg-emote-fart-1
+  - vg-emote-fart-1
+  - vg-emote-fart-2
+  - vg-emote-fart-2
+  - vg-emote-fart-2
+  - vg-emote-fart-2
+  - vg-emote-fart-3
+  - vg-emote-fart-3
+  - vg-emote-fart-3
+  - vg-emote-fart-3
+  - vg-emote-fart-lightly
+  - vg-emote-fart-tenderly
+  - vg-emote-fart-softly
+  - vg-emote-fart-with-care
+  chatTriggers:
+  - fart
+  - farts
+
+# vg13: a clown's fart is a bike horn or an air horn.
+- type: soundCollection
+  id: VgClownFart
+  files:
+  - /Audio/Items/bikehorn.ogg
+  - /Audio/Items/airhorn.ogg
