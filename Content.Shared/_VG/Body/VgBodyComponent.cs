@@ -67,6 +67,19 @@ public sealed partial class VgBodyComponent : Component
     public int EyesStage;
 
     /// <summary>
+    ///     vg13 op_stage.face: how far face surgery has got (0 none, 1 cut open, 2 vocal cords mended, 3 skin pulled
+    ///     back in place).
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public int FaceStage;
+
+    /// <summary>
+    ///     vg13 M_HUSK: burnt (or drained) to a husk: no hair, a husk's colour, "Unknown", no cloning.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool Husk;
+
+    /// <summary>
     ///     vg13 pulse: how fast the heart beats, worked out by the server every 5 Life() ticks (handle_pulse()).
     /// </summary>
     [DataField, AutoNetworkedField]

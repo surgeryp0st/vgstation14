@@ -503,6 +503,18 @@ public sealed class VgCloningConsoleSystem : EntitySystem
             return;
         }
 
+        // vg13 M_NOCLONE (a husk): no clone, though the brain may still be used.
+        if (body?.Husk == true)
+        {
+            if (mind.CurrentEntity == uid && _player.TryGetSessionById(userId, out _))
+                comp.ScanTemp = Loc.GetString("vg-cloning-scan-husk-present");
+            else
+                comp.ScanTemp = Loc.GetString("vg-cloning-scan-husk-absent", ("state", GhostReenterAlert(mind)
+                    ? Loc.GetString("vg-cloning-scan-husk-not-responding")
+                    : Loc.GetString("vg-cloning-scan-husk-failed")));
+            return;
+        }
+
         // vg13 !subject.client: nobody is in the body, they ghosted or logged out.
         if (mind.CurrentEntity != uid || !_player.TryGetSessionById(userId, out _))
         {

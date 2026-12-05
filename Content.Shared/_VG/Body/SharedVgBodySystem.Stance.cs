@@ -75,6 +75,14 @@ public abstract partial class SharedVgBodySystem
                     _humanoid.SetLayerOcclusion((ent, humanoid), sub, !visible, SlotFlags.PREVENTEQUIP);
             }
         }
+
+        // vg13 update_hair(): no hair or beard on a disfigured face or a husk.
+        if (ent.Comp.Limbs.TryGetValue(VgLimbs.Head, out var head) && head.IsExisting)
+        {
+            var bald = head.Disfigured || ent.Comp.Husk;
+            _humanoid.SetLayerOcclusion((ent, humanoid), HumanoidVisualLayers.Hair, bald, SlotFlags.PREVENTEQUIP);
+            _humanoid.SetLayerOcclusion((ent, humanoid), HumanoidVisualLayers.FacialHair, bald, SlotFlags.PREVENTEQUIP);
+        }
     }
 
     /// <summary>

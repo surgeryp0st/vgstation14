@@ -102,6 +102,7 @@ public sealed class VgHulkSystem : EntitySystem
         hulking.Until = _timing.CurTime + duration;
         ent.Comp.Mutations.Add(VgMutations.Hulk);
         Dirty(ent);
+        _genetics.UpdateAppearance(ent);
     }
 
     /// <summary>vg13 hulk OnMobLife(): out of time, or too hurt to keep it up.</summary>
@@ -129,7 +130,10 @@ public sealed class VgHulkSystem : EntitySystem
     {
         RemComp<VgHulkingComponent>(uid);
         if (TryComp<VgDnaComponent>(uid, out var dna) && dna.Mutations.Remove(VgMutations.Hulk))
+        {
             Dirty(uid, dna);
+            _genetics.UpdateAppearance((uid, dna));
+        }
     }
 
     private void OnSmash(Entity<VgDnaComponent> ent, ref VgHulkSmashEvent args)

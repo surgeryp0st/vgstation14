@@ -58,3 +58,12 @@ vg-head-sever-brain-others = <span class='warning'>{$user} severs {$owner}'s bra
 vg-head-sever-brain-self = <span class='notice'>You sever {$owner}'s brain connections delicately with the {$tool}!</span>
 vg-head-sever-spine-others = <span class='warning'>{$user} severs {$owner}'s spine connections delicately with the {$tool}.</span>
 vg-head-sever-spine-self = <span class='notice'>You sever {$owner}'s spine connections delicately with the {$tool}!</span>
+
+## vg13 head disfigure().
+vg-disfigure-brute-others = <span class='warning'>You hear a sickening cracking sound coming from {THE($target)}'s face.</span>
+vg-disfigure-brute-self = <span class='danger'>Your face becomes an unrecognizable, mangled mess!</span>
+vg-disfigure-burn-others = <span class='warning'>{CAPITALIZE(THE($target))}'s face melts away, turning into a mangled mess!</span>
+vg-disfigure-burn-self = <span class='danger'>Your face melts away into an unrecognizable, mangled mess!</span>
+vg-disfigure-frostbite-others = <span class='warning'>{CAPITALIZE(THE($target))}'s frozen face blisters and cracks.</span>
+vg-disfigure-frostbite-self = <span class='danger'>Your face blisters and numbs away!</span>
+vg-limb-head-disfigured-name = disfigured head

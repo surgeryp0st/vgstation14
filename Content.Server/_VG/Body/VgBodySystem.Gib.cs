@@ -19,6 +19,8 @@ public sealed partial class VgBodySystem
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private Content.Shared.IdentityManagement.IdentitySystem _identity = default!;
+    [Dependency] private Content.Server._VG.Genetics.VgGeneticsSystem _genetics = default!;
 
     /// <summary>
     ///     The <see cref="RandomSpriteComponent"/> layer of a gib that takes the blood colour; the flesh layer keeps its own.
@@ -63,7 +65,9 @@ public sealed partial class VgBodySystem
         if ((limb.BodyPart & VgBodyParts.Head) == 0)
             return;
 
-        _metaData.SetEntityName(item, Loc.GetString("vg-limb-head-name", ("owner", ent.Owner)));
+        _metaData.SetEntityName(item, limb.Disfigured || ent.Comp.Husk
+            ? Loc.GetString("vg-limb-head-disfigured-name")
+            : Loc.GetString("vg-limb-head-name", ("owner", ent.Owner)));
         if (TryComp<VgLimbItemComponent>(item, out var head))
         {
             head.OwnerName = Name(ent);
@@ -77,6 +81,14 @@ public sealed partial class VgBodySystem
     /// <summary>
     ///     vg13 head attach end_step(): the head's mind goes back into the body.
     /// </summary>
+    /// <summary>Names follow the face (IdentitySystem) and the look follows the DNA, now husked or not.</summary>
+    protected override void FaceChanged(EntityUid uid)
+    {
+        _identity.QueueIdentityUpdate(uid);
+        if (TryComp<Content.Shared._VG.Genetics.VgDnaComponent>(uid, out var dna))
+            _genetics.UpdateAppearance((uid, dna));
+    }
+
     protected override void LimbAttached(Entity<VgBodyComponent> ent, VgLimb limb, Entity<VgLimbItemComponent> item)
     {
         if ((limb.BodyPart & VgBodyParts.Head) != 0)

@@ -90,6 +90,7 @@ public abstract partial class SharedVgBodySystem : EntitySystem
 
         InitializeExamine();
         InitializeStance();
+        InitializeFace();
         InitializeImplants();
 
         Subs.CVar(_cfg, VgCCVars.BonesCanBreak, value => _bonesCanBreak = value, true);
@@ -173,6 +174,7 @@ public abstract partial class SharedVgBodySystem : EntitySystem
 
         BeginPrediction(ent, args.Origin, 2);
         SyncLimbs(ent, args.Damageable, args.DamageDelta);
+        CheckFace(ent);
 
         if (args.DamageIncreased && args.DamageDelta is { VgZone: { } zone } delta && args.Origin is { } origin)
             OnZoneHit(ent, zone, delta, origin);
@@ -214,9 +216,19 @@ public abstract partial class SharedVgBodySystem : EntitySystem
 
         ent.Comp.BrainLoss = 0;
         ent.Comp.NumberWounds = 0;
+
+        // vg13 rejuvenate(): the face comes back, and a husk is a person again.
+        var looked = IsFaceHidden(ent.Comp);
+        if (ent.Comp.Limbs.TryGetValue(VgLimbs.Head, out var head))
+            head.Disfigured = false;
+        ent.Comp.Husk = false;
+        ent.Comp.FaceStage = 0;
+
         Dirty(ent);
         WriteBackTotals(ent);
         UpdateLimbs(ent, restore: true);
+        if (looked)
+            FaceChanged(ent);
     }
 
     /// <summary>

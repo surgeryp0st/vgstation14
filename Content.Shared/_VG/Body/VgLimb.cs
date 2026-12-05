@@ -131,6 +131,12 @@ public sealed partial class VgLimb
     [DataField]
     public string BrokenDescription = string.Empty;
 
+    /// <summary>
+    ///     vg13 /datum/organ/external/head disfigured: the face is an unrecognisable mess (no hair drawn, "Unknown").
+    /// </summary>
+    [DataField]
+    public bool Disfigured;
+
     public float Health => BruteDamage + BurnDamage;
 
     public bool IsRobotic => (Status & VgLimbStatus.Robot) != 0;
@@ -181,5 +187,6 @@ public sealed partial class VgLimb
         Stage = other.Stage;
         Cavity = other.Cavity;
         BrokenDescription = other.BrokenDescription;
+        Disfigured = other.Disfigured;
     }
 }

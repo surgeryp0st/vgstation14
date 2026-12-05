@@ -752,4 +752,39 @@ public sealed class VgSurgeryTest
 
         await pair.CleanReturnAsync();
     }
+
+    [Test]
+    public async Task FaceReconstruction()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var body = entMan.System<SharedVgBodySystem>();
+        Theatre t = default!;
+
+        await server.WaitPost(() =>
+        {
+            t = Setup(entMan, map.GridCoords);
+            body.Disfigure(t.Body, VgDisfigureType.Brute);
+            Assert.That(t.Body.Comp.Limbs[VgLimbs.Head].Disfigured);
+            entMan.System<VgCombatSystem>().SetZone(t.Surgeon, VgLimbs.Mouth);
+        });
+
+        async Task Step(string tool, float seconds, int stage)
+        {
+            await server.WaitPost(() => Assert.That(Use(entMan, t, tool), $"{tool} starts a step"));
+            await pair.RunSeconds(seconds + 0.5f);
+            await server.WaitAssertion(() => Assert.That(t.Body.Comp.FaceStage, Is.EqualTo(stage), tool));
+        }
+
+        // vg13 face.dm: cut, mend the vocal cords, pull the skin back, cauterize.
+        await Step("VgScalpel", 9, 1);
+        await Step("VgHemostat", 7, 2);
+        await Step("VgRetractor", 8, 3);
+        await Step("VgCautery", 7, 0);
+        await server.WaitAssertion(() => Assert.That(t.Body.Comp.Limbs[VgLimbs.Head].Disfigured, Is.False, "the face is repaired"));
+
+        await pair.CleanReturnAsync();
+    }
 }

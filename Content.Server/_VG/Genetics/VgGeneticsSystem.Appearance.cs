@@ -15,6 +15,12 @@ public sealed partial class VgGeneticsSystem
 {
     [Dependency] private SharedVisualBodySystem _visualBody = default!;
 
+    /// <summary>vg13 update_body(): husk_color_mod, rgb(96,88,80).</summary>
+    public static readonly Color HuskTone = Color.FromHex("#605850");
+
+    /// <summary>vg13 update_body(): hulk_color_mod, rgb(48,224,40).</summary>
+    public static readonly Color HulkTone = Color.FromHex("#30E028");
+
     private static readonly HashSet<HumanoidVisualLayers> HairLayers = new() { HumanoidVisualLayers.Hair, HumanoidVisualLayers.FacialHair };
 
     /// <summary>vg13 UpdateAppearance(): the mob takes on the look its UI blocks describe.</summary>
@@ -31,12 +37,21 @@ public sealed partial class VgGeneticsSystem
         var eyes = GetColour(ui, VgDna.UiEyesR);
         var strategy = SkinStrategy(ent);
 
+        // vg13 update_body(): a husk's or a hulk's colour instead of the skin tone.
+        Color? tone = null;
+        if (TryComp<Content.Shared._VG.Body.VgBodyComponent>(ent, out var body) && body.Husk)
+            tone = HuskTone;
+        else if (ent.Comp.Mutations.Contains(VgMutations.Hulk))
+            tone = HulkTone;
+
         var newProfiles = new Dictionary<Robust.Shared.Prototypes.ProtoId<OrganCategoryPrototype>, OrganProfileData>();
         foreach (var (category, profile) in profiles)
         {
             var skin = profile.SkinColor;
             if (strategy is { InputType: SkinColorationStrategyInput.Unary })
                 skin = strategy.FromUnary(VgDna.ToRange(ui[VgDna.UiSkinTone - 1], 220) / 2.2f);
+            if (tone is { } t)
+                skin = t;
 
             newProfiles[category] = profile with
             {

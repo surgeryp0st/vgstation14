@@ -84,3 +84,7 @@ vg-cloning-scan-mental-failure = Error: Mental interface failure.
 vg-cloning-scan-not-responding = Error: Subject's brain is not responding to scanning stimuli, subject may be brain dead. Please try again in five seconds.
 vg-cloning-scan-already = Subject already in database.
 vg-cloning-scan-success = Subject successfully scanned.
+vg-cloning-scan-husk-present = Error: Unable to locate valid genetic data. However, mental interface initialized successfully.
+vg-cloning-scan-husk-absent = Error: Unable to locate valid genetic data. Additionally, {$state}.
+vg-cloning-scan-husk-not-responding = subject's brain is not responding to scanning stimuli
+vg-cloning-scan-husk-failed = mental interface failed to initialize

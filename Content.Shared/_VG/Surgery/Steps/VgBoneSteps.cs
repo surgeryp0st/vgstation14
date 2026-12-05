@@ -144,9 +144,9 @@ public sealed partial class VgMendSkullStep : VgBoneStep
 
     public override void Fail(VgSurgeryArgs args)
     {
-        // vg13 also disfigures the face, which waits for the appearance port.
         Visible(args, "vg-surgery-mend-skull-fail");
         Body(args).AddWound(args.Target, args.Affected, VgWoundType.Bruise, 10);
+        Body(args).Disfigure(args.Target, VgDisfigureType.Brute);
     }
 }
 
