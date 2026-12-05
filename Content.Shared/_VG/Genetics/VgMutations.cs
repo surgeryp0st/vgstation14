@@ -18,6 +18,8 @@ public static class VgMutations
     public const string Tk = "tk";
     public const string Noir = "noir";
     public const string Hulk = "hulk";
+    public const string Morph = "morph";
+    public const string RemoteView = "remote_view";
 
     /// <summary>vg13 <c>(M in mutations)</c>.</summary>
     public static bool Has(IEntityManager entMan, EntityUid uid, string mutation)

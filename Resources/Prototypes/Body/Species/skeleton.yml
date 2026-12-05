@@ -80,6 +80,7 @@
     species: Skellington
   - type: VgBody
     prototype: Human
+  - type: VgDna
   - type: VgLife
   - type: VgIntent
   - type: VgStatus

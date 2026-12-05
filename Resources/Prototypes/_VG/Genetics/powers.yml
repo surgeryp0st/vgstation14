@@ -252,3 +252,73 @@
   activationMessages: [ vg-gene-hulk-on ]
   deactivationMessages: [ vg-gene-hulk-off ]
   actions: [ VgActionHulk ]
+
+- type: vgGene
+  id: VgGeneMelt
+  name: vg-gene-melt
+  desc: vg-gene-melt-desc
+  block: MELT
+  kind: Basic
+  good: true
+  flags: Unnatural
+  activationMessages: [ vg-gene-melt-on ]
+  deactivationMessages: [ vg-gene-melt-off ]
+  actions: [ VgActionMelt ]
+
+- type: vgGene
+  id: VgGenePolymorph
+  name: vg-gene-polymorph
+  desc: vg-gene-polymorph-desc
+  block: POLYMORPH
+  kind: Basic
+  good: true
+  activationMessages: [ vg-gene-polymorph-on ]
+  deactivationMessages: [ vg-gene-polymorph-off ]
+  actions: [ VgActionPolymorph ]
+
+- type: vgGene
+  id: VgGeneMorph
+  name: vg-gene-morph
+  block: MORPH
+  kind: Basic
+  good: true
+  mutation: morph
+  activationMessages: [ vg-gene-morph-on ]
+  deactivationMessages: [ vg-gene-morph-off ]
+  actions: [ VgActionMorph ]
+
+- type: vgGene
+  id: VgGeneRemoteView
+  name: vg-gene-remote-view
+  block: REMOTEVIEW
+  kind: Basic
+  good: true
+  mutation: remote_view
+  activationMessages: [ vg-gene-remote-view-on ]
+  deactivationMessages: [ vg-gene-remote-view-off ]
+  actions: [ VgActionRemoteView ]
+  components:
+    - type: VgRemoteView
+
+- type: vgGene
+  id: VgGeneTelekinesis
+  name: vg-gene-telekinesis
+  block: TELE
+  kind: Basic
+  good: true
+  mutation: tk
+  activationProb: 15
+  activationMessages: [ vg-gene-telekinesis-on ]
+  deactivationMessages: [ vg-gene-telekinesis-off ]
+
+- type: vgGene
+  id: VgGeneCharge
+  name: vg-gene-charge
+  desc: vg-gene-charge-desc
+  block: CHARGE
+  kind: Basic
+  good: true
+  flags: Unnatural
+  activationMessages: [ vg-gene-charge-on ]
+  deactivationMessages: [ vg-gene-charge-off ]
+  actions: [ VgActionCharge ]

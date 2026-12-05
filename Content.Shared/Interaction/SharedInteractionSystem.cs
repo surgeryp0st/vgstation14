@@ -469,6 +469,9 @@ namespace Content.Shared.Interaction
                 // VG: vg13 /turf/attack_hand(): clicking a floor steps what you pull towards it.
                 else if (inRangeUnobstructed && target == null)
                     EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().MovePulled(user, coordinates);
+                // VG: vg13 RangedAttack() with M_TK: telekinesis on what's out of reach.
+                else if (!inRangeUnobstructed && target != null)
+                    EntityManager.System<Content.Shared._VG.Genetics.VgTelekinesisSystem>().TryTelekinesis(user, target.Value);
 
                 return;
             }

@@ -284,8 +284,11 @@ public sealed partial class VgGeneticsSystem : EntitySystem
             SetColour(ui, VgDna.UiEyesR, appearance.EyeColor);
 
             // vg13 s_tone runs from 35 (palest) down to -185; the block holds 35 - s_tone of 220.
-            var skin = Color.ToHsv(appearance.SkinColor);
-            ui[VgDna.UiSkinTone - 1] = VgDna.FromRange((1 - skin.Z) * 220, 220);
+            ui[VgDna.UiSkinTone - 1] = _prototypes.TryIndex(profile.Species, out var species) &&
+                                       _prototypes.TryIndex(species.SkinColoration, out var coloration) &&
+                                       coloration.Strategy.InputType == SkinColorationStrategyInput.Unary
+                ? VgDna.FromRange(coloration.Strategy.ToUnary(appearance.SkinColor) * 2.2f, 220)
+                : VgDna.FromRange((1 - Color.ToHsv(appearance.SkinColor).Z) * 220, 220);
 
             ui[VgDna.UiGender - 1] = profile.Sex == Sex.Female
                 ? _random.Next(VgDna.Default.OnLower, VgDna.MaxValue + 1)

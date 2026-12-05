@@ -35,7 +35,7 @@ namespace Content.Server._VG.Genetics;
 ///     vg13's genetic spells (goon_powers.dm, goon_disabilities.dm, vg_powers.dm) as SS14 actions, granted by their
 ///     genes while active. Server only, like the rest of vg13's combat.
 /// </summary>
-public sealed class VgGenePowersSystem : EntitySystem
+public sealed partial class VgGenePowersSystem : EntitySystem
 {
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -97,6 +97,7 @@ public sealed class VgGenePowersSystem : EntitySystem
         SubscribeLocalEvent<VgDnaComponent, VgLeapActionEvent>(OnLeap);
         SubscribeLocalEvent<VgDnaComponent, VgEmpathActionEvent>(OnEmpath);
         SubscribeLocalEvent<VgDnaComponent, VgFarsightActionEvent>(OnFarsight);
+        InitializeShapes();
     }
 
     #region Immolate
@@ -316,6 +317,8 @@ public sealed class VgGenePowersSystem : EntitySystem
             leap.NextStep = now + LeapStep;
             _tiles.Step(uid, leap.Direction, LeapStep);
         }
+
+        UpdateCharges(now);
     }
 
     /// <summary>vg13: the fat crash down two times in three.</summary>

@@ -343,4 +343,99 @@ public sealed class VgGeneticsTest
 
         await pair.CleanReturnAsync();
     }
+
+    [Test]
+    public async Task ShapeAndMindPowers()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        EntityUid user = default, other = default, table = default, charger = default, item = default;
+        string ue = "";
+
+        await server.WaitAssertion(() =>
+        {
+            var genetics = entMan.System<VgGeneticsSystem>();
+            var powers = entMan.System<Content.Server._VG.Genetics.VgGenePowersSystem>();
+            var proto = server.ProtoMan;
+            user = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            other = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            entMan.System<MetaDataSystem>().SetEntityName(other, "Other Person");
+            var dna = entMan.GetComponent<VgDnaComponent>(user);
+            var otherDna = entMan.GetComponent<VgDnaComponent>(other);
+            var mind = entMan.System<Content.Shared.Mind.SharedMindSystem>();
+            mind.TransferTo(mind.CreateMind(null), other);
+
+            void Force(EntityUid who, string gene)
+            {
+                var d = entMan.GetComponent<VgDnaComponent>(who);
+                genetics.SetSEState((who, d), genetics.GetBlock(proto.Index<VgGenePrototype>(gene)), true);
+                genetics.DomutCheck((who, d), forced: true);
+            }
+
+            foreach (var gene in new[] { "VgGenePolymorph", "VgGeneMorph", "VgGeneRemoteView", "VgGeneTelekinesis", "VgGeneMelt", "VgGeneCharge" })
+                Force(user, gene);
+            Assert.That(dna.GrantedActions, Has.Count.EqualTo(5), "every spell but telekinesis is an action");
+
+            // DNA and looks follow each other
+            genetics.UpdateAppearance((other, otherDna));
+            var before = otherDna.UI.ToList();
+            genetics.UpdateDnaFromAppearance((other, otherDna));
+            Assert.That(otherDna.UI[VgDna.UiEyesR - 1], Is.EqualTo(before[VgDna.UiEyesR - 1]).Within(20), "eyes round-trip");
+
+            // polymorph: their look and name
+            powers.Polymorph((user, dna), (other, otherDna));
+            Assert.That(dna.UI, Is.EqualTo(otherDna.UI));
+            Assert.That(entMan.GetComponent<MetaDataComponent>(user).EntityName, Is.EqualTo("Other Person"));
+
+            // morph opens the appearance window
+            entMan.EventBus.RaiseLocalEvent(user, new VgMorphActionEvent { Performer = user });
+
+            // remote view: hear them, then see through their eyes
+            entMan.EventBus.RaiseLocalEvent(user, new Content.Shared.Speech.ListenEvent("hi", other));
+            entMan.EventBus.RaiseLocalEvent(user, new VgRemoteViewSelectMessage("Other Person"));
+            Assert.That(entMan.GetComponent<EyeComponent>(user).Target, Is.EqualTo(other), "remote view");
+            entMan.EventBus.RaiseLocalEvent(user, new VgRemoteViewSelectMessage(null));
+            Assert.That(entMan.GetComponent<EyeComponent>(user).Target, Is.Null, "own eyes again");
+
+            // telekinesis: something five tiles off ends up held by The Force
+            item = entMan.SpawnEntity("FoodBanana", map.GridCoords.Offset(new System.Numerics.Vector2(5, 0)));
+            Assert.That(entMan.System<VgTelekinesisSystem>().TryTelekinesis(user, item));
+            var held = entMan.System<Content.Shared.Hands.EntitySystems.SharedHandsSystem>().GetActiveItem(user);
+            Assert.That(held, Is.Not.Null);
+            Assert.That(entMan.GetComponent<VgTkGrabComponent>(held!.Value).Focus, Is.EqualTo(item));
+
+            // charge: through a table, along a strip of floor
+            var mapSys = entMan.System<SharedMapSystem>();
+            for (var x = -1; x <= 6; x++)
+                mapSys.SetTile(map.Grid, map.Grid.Comp, new Robust.Shared.Maths.Vector2i(x, 3), map.Tile.Tile);
+            charger = entMan.SpawnEntity("MobHuman", map.GridCoords.Offset(new System.Numerics.Vector2(0, 3)));
+            Force(charger, "VgGeneCharge");
+            table = entMan.SpawnEntity("Table", map.GridCoords.Offset(new System.Numerics.Vector2(1, 3)));
+            entMan.EventBus.RaiseLocalEvent(charger, new VgChargeActionEvent
+            {
+                Performer = charger,
+                Target = map.GridCoords.Offset(new System.Numerics.Vector2(4, 3)),
+            });
+            Assert.That(entMan.HasComponent<Content.Server._VG.Genetics.VgChargingComponent>(charger));
+
+            // melt: a skeleton with the same DNA
+            ue = dna.UniqueEnzymes;
+            entMan.EventBus.RaiseLocalEvent(user, new VgMeltActionEvent { Performer = user });
+        });
+
+        await server.WaitRunTicks(60);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.Deleted(table) || entMan.IsQueuedForDeletion(table), $"the charge smashed the table; charger at {entMan.GetComponent<TransformComponent>(charger).LocalPosition}, charging {entMan.HasComponent<Content.Server._VG.Genetics.VgChargingComponent>(charger)}");
+            var skeletons = entMan.EntityQuery<VgDnaComponent>()
+                .Where(d => entMan.GetComponent<MetaDataComponent>(d.Owner).EntityPrototype?.ID == "MobSkeletonPerson").ToList();
+            var allSkel = entMan.EntityQuery<MetaDataComponent>().Count(m => m.EntityPrototype?.ID == "MobSkeletonPerson");
+            Assert.That(skeletons, Has.Count.EqualTo(1), $"melted into a skeleton; skeletons {allSkel}, user deleted {entMan.Deleted(user)}, polymorphed {entMan.HasComponent<Content.Server.Polymorph.Components.PolymorphedEntityComponent>(user)}");
+            Assert.That(skeletons[0].UniqueEnzymes, Is.EqualTo(ue));
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

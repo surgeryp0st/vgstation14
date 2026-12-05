@@ -197,7 +197,7 @@ public sealed class VgHulkSystem : EntitySystem
     private int Hardness(EntityUid wall) => Hardness(MetaData(wall).EntityPrototype?.ID);
 
     /// <summary>Breaks it the way enough damage would, leaving what it leaves.</summary>
-    private void Destroy(EntityUid target, EntityUid user)
+    public void Destroy(EntityUid target, EntityUid user)
     {
         _damageable.TryChangeDamage(target, new DamageSpecifier(_prototypes.Index(Structural), 10000), ignoreResistances: true,
             origin: user);

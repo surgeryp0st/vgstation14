@@ -125,3 +125,83 @@
     - state: gen_hulk
   - type: InstantAction
     event: !type:VgHulkActionEvent
+
+- type: entity
+  parent: VgBaseGeneticAction
+  id: VgActionMelt
+  name: Dissolve
+  description: Transform yourself into a liquified state.
+  components:
+  - type: Action
+    useDelay: 20
+    checkConsciousness: false
+  - type: Sprite
+    layers:
+    - state: gen_dissolve
+  - type: InstantAction
+    event: !type:VgMeltActionEvent
+
+- type: entity
+  parent: VgBaseGeneticAction
+  id: VgActionPolymorph
+  name: Polymorph
+  description: Mimic the appearance of others!
+  components:
+  - type: Action
+    useDelay: 180
+  - type: Sprite
+    layers:
+    - state: wiz_hulk
+  - type: TargetAction
+    range: 1.5
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - VgDna
+    event: !type:VgPolymorphActionEvent
+
+- type: entity
+  parent: VgBaseGeneticAction
+  id: VgActionMorph
+  name: Morph
+  description: Change your appearance.
+  components:
+  - type: Action
+    useDelay: 1
+  - type: Sprite
+    layers:
+    - state: wiz_hulk
+  - type: InstantAction
+    event: !type:VgMorphActionEvent
+
+- type: entity
+  parent: VgBaseGeneticAction
+  id: VgActionRemoteView
+  name: Remote View
+  description: Lets you see through the eyes of others.
+  components:
+  - type: Action
+    useDelay: 5
+  - type: Sprite
+    layers:
+    - state: gen_rmind
+  - type: InstantAction
+    event: !type:VgRemoteViewActionEvent
+
+- type: entity
+  parent: VgBaseGeneticAction
+  id: VgActionCharge
+  name: Charge
+  description: Charge forward, knocking down walls and people alike.
+  components:
+  - type: Action
+    useDelay: 15
+  - type: Sprite
+    layers:
+    - state: gen_leap
+  - type: TargetAction
+    range: 15
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:VgChargeActionEvent

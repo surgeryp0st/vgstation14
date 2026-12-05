@@ -47,6 +47,7 @@ public sealed partial class VgTelepathySystem : EntitySystem
         SubscribeLocalEvent<VgTelepathyComponent, VgTelepathySendMessage>(OnSend);
         SubscribeLocalEvent<VgTelepathyComponent, VgTelepathySetTargetsMessage>(OnSetTargets);
         SubscribeLocalEvent<MobStateComponent, ExaminedEvent>(OnExamined);
+        InitializeRemoteView();
     }
 
     private void OnMapInit(Entity<VgTelepathyComponent> ent, ref MapInitEvent args)
@@ -77,6 +78,8 @@ public sealed partial class VgTelepathySystem : EntitySystem
     {
         if (TryComp<VgTelepathyComponent>(args.Examiner, out var telepathy))
             Heard((args.Examiner, telepathy), ent);
+        if (TryComp<VgRemoteViewComponent>(args.Examiner, out var remote))
+            Heard(args.Examiner, remote.HeardBefore, ent);
     }
 
     /// <summary>
@@ -84,11 +87,16 @@ public sealed partial class VgTelepathySystem : EntitySystem
     /// </summary>
     private void Heard(Entity<VgTelepathyComponent> ent, EntityUid other)
     {
-        if (other == ent.Owner || !HasComp<HumanoidProfileComponent>(other)
+        Heard(ent, ent.Comp.HeardBefore, other);
+    }
+
+    private void Heard(EntityUid uid, Dictionary<string, EntityUid> heard, EntityUid other)
+    {
+        if (other == uid || !HasComp<HumanoidProfileComponent>(other)
             || !TryComp<MindContainerComponent>(other, out var mind) || !mind.HasMind)
             return;
 
-        ent.Comp.HeardBefore.TryAdd(Name(other), other);
+        heard.TryAdd(Name(other), other);
     }
 
     private List<string> Names(Entity<VgTelepathyComponent> ent)

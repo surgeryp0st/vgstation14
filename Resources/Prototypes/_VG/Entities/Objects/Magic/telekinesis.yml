@@ -1,0 +1,14 @@
+# vg13 /obj/item/tk_grab: "The Force", held in hand while telekinesis holds something.
+- type: entity
+  parent: BaseItem
+  id: VgTkGrab
+  name: The Force
+  description: Magic!
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _VG/obj/magic.rsi
+    state: "2"
+  - type: Item
+    size: Ginormous
+  - type: VgTkGrab
