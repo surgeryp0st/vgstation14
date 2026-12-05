@@ -12,6 +12,12 @@
     },
     {
       "name": "implant"
+    },
+    {
+      "name": "disk_kit"
+    },
+    {
+      "name": "box_injector"
     }
   ]
 }

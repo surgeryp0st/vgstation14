@@ -139,6 +139,12 @@
     },
     {
       "name": "therm_byond_low"
+    },
+    {
+      "name": "dnainjector"
+    },
+    {
+      "name": "dnainjector0"
     }
   ]
 }

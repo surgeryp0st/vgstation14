@@ -1,0 +1,1056 @@
+# vg13 /obj/item/weapon/dnainjector (dna_injector.dm): VgDnaInjectorSystem. Five seconds to inject a DNA record, or one
+# block of it; the DNA modifier console makes them from its buffers.
+- type: entity
+  parent: BaseItem
+  id: VgDnaInjector
+  name: DNA-Injector
+  description: This injects the person with DNA.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    state: dnainjector
+  - type: Item
+    size: Tiny
+  - type: VgDnaInjector
+
+# vg13 /obj/item/weapon/dnainjector/nofail: premade injectors that set one gene's block (looked up for the round) on
+# (0xFFF) or off (0x001), whatever the gene's activation odds.
+- type: entity
+  abstract: true
+  parent: VgDnaInjector
+  id: VgDnaInjectorNoFail
+  components:
+  - type: VgDnaInjector
+    noFail: true
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorHulkmut
+  name: DNA-Injector (Hulk)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneHulk
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntihulk
+  name: DNA-Injector (Anti-Hulk)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneHulk
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorXraymut
+  name: DNA-Injector (Xray)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneXRay
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntixray
+  name: DNA-Injector (Anti-Xray)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneXRay
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorFiremut
+  name: DNA-Injector (Fire)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneColdResist
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntifire
+  name: DNA-Injector (Anti-Fire)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneColdResist
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorTelemut
+  name: DNA-Injector (Tele.)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneTelekinesis
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntitele
+  name: DNA-Injector (Anti-Tele.)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneTelekinesis
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorNobreath
+  name: DNA-Injector (No Breath)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneNoBreath
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntinobreath
+  name: DNA-Injector (Anti-No Breath)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneNoBreath
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorRemoteview
+  name: DNA-Injector (Remote View)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneRemoteView
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntiremoteview
+  name: DNA-Injector (Anti-Remote View)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneRemoteView
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorRegenerate
+  name: DNA-Injector (Regeneration)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneRegenerate
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntiregenerate
+  name: DNA-Injector (Anti-Regeneration)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneRegenerate
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorRunfast
+  name: DNA-Injector (Increase Run)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneIncreaseRun
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntirunfast
+  name: DNA-Injector (Anti-Increase Run)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneIncreaseRun
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorMorph
+  name: DNA-Injector (Morph)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneMorph
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntimorph
+  name: DNA-Injector (Anti-Morph)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneMorph
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorCold
+  name: DNA-Injector (Cold)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneHeatResist
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAnticold
+  name: DNA-Injector (Anti-Cold)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneHeatResist
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorNoprints
+  name: DNA-Injector (No Prints)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneNoPrints
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntinoprints
+  name: DNA-Injector (Anti-No Prints)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneNoPrints
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorInsulation
+  name: DNA-Injector (Shock Immunity)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneNoShock
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntiinsulation
+  name: DNA-Injector (Anti-Shock Immunity)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneNoShock
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorMidgit
+  name: DNA-Injector (Small Size)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneMidget
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntimidgit
+  name: DNA-Injector (Anti-Small Size)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneMidget
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorSober
+  name: DNA-Injector (Sober)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneSober
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntisober
+  name: DNA-Injector (Anti-Sober)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneSober
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorPsychicResist
+  name: DNA-Injector (Psychic Resist)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGenePsyResist
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntipsychicResist
+  name: DNA-Injector (Anti-Psychic Resist)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGenePsyResist
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorChameleon
+  name: DNA-Injector (Chameleon)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneChameleon
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntichameleon
+  name: DNA-Injector (Anti-Chameleon)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneChameleon
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorCryo
+  name: DNA-Injector (Cryokinesis)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneCryokinesis
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAnticryo
+  name: DNA-Injector (Anti-Cryokinesis)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneCryokinesis
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorMattereater
+  name: DNA-Injector (Matter Eater)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneMatterEater
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntimattereater
+  name: DNA-Injector (Anti-Matter Eater)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneMatterEater
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorJumpy
+  name: DNA-Injector (Jumpy)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneJumpy
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntijumpy
+  name: DNA-Injector (Anti-Jumpy)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneJumpy
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorPolymorph
+  name: DNA-Injector (Polymorph)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGenePolymorph
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntipolymorph
+  name: DNA-Injector (Anti-Polymorph)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGenePolymorph
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorEmpath
+  name: DNA-Injector (Empathic Thought)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneEmpath
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntiempath
+  name: DNA-Injector (Anti-Empathic Thought)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneEmpath
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntiglasses
+  name: DNA-Injector (Anti-Glasses)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneNearsighted
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorGlassesmut
+  name: DNA-Injector (Glasses)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneNearsighted
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorEpimut
+  name: DNA-Injector (Epi.)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneEpilepsy
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorEat
+  name: DNA-Injector (Eat)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneMatterEater
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntiepi
+  name: DNA-Injector (Anti-Epi.)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneEpilepsy
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAnticough
+  name: DNA-Injector (Anti-Cough)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneCough
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorCoughmut
+  name: DNA-Injector (Cough)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneCough
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorClumsymut
+  name: DNA-Injector (Clumsy)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneClumsy
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAnticlumsy
+  name: DNA-Injector (Anti-Clumsy)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneClumsy
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntitour
+  name: DNA-Injector (Anti-Tour.)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneTourettes
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorTourmut
+  name: DNA-Injector (Tour.)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneTourettes
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorStuttmut
+  name: DNA-Injector (Stutt.)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneNervousness
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntistutt
+  name: DNA-Injector (Anti-Stutt.)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneNervousness
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorVeganmut
+  name: DNA-Injector (Vegan)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneVeganism
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAsthmamut
+  name: DNA-Injector (Asthma)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneAsthma
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntiblind
+  name: DNA-Injector (Anti-Blind)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneBlindness
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorBlindmut
+  name: DNA-Injector (Blind)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneBlindness
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorDeafmut
+  name: DNA-Injector (Deaf)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneDeaf
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntideaf
+  name: DNA-Injector (Anti-Deaf)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneDeaf
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorHallucination
+  name: DNA-Injector (Halluctination)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneHallucinate
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntihallucination
+  name: DNA-Injector (Anti-Hallucination)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneHallucinate
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorH2m
+  name: DNA-Injector (Human > Monkey)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneMonkey
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorM2h
+  name: DNA-Injector (Monkey > Human)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneMonkey
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorMute
+  name: DNA-Injector (Mute)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneMute
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntimute
+  name: DNA-Injector (Anti-Mute)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneMute
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorRadioactive
+  name: DNA-Injector (Radioactive)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneRadioactive
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntiradioactive
+  name: DNA-Injector (Anti-Radioactive)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneRadioactive
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorFat
+  name: DNA-Injector (Fat)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneFat
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntifat
+  name: DNA-Injector (Anti-Fat)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneFat
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorChav
+  name: DNA-Injector (Chav)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneChav
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntichav
+  name: DNA-Injector (Anti-Chav)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneChav
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorSweedish
+  name: DNA-Injector (Sweedish)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneSwedish
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntisweedish
+  name: DNA-Injector (Anti-Sweedish)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneSwedish
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorUnintelligable
+  name: DNA-Injector (Unintelligable)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneUnintelligible
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntiunintelligable
+  name: DNA-Injector (Anti-Unintelligable)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneUnintelligible
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorStrong
+  name: DNA-Injector (Strong)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneStrong
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntistrong
+  name: DNA-Injector (Anti-Strong)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneStrong
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorHorns
+  name: DNA-Injector (Horns)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneHorns
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntihorns
+  name: DNA-Injector (Anti-Horns)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneHorns
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorImmolate
+  name: DNA-Injector (Immolate)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneImmolate
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntiimmolate
+  name: DNA-Injector (Anti-Immolate)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneImmolate
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorMelt
+  name: DNA-Injector (Dissolve)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneMelt
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntimelt
+  name: DNA-Injector (Dissolve)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneMelt
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorSmile
+  name: DNA-Injector (Smile)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneSmile
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntismile
+  name: DNA-Injector (Anti-Smile)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneSmile
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorElvis
+  name: DNA-Injector (Elvis)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneElvis
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntielvis
+  name: DNA-Injector (Anti-Elvis)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneElvis
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorLoud
+  name: DNA-Injector (Loud)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneLoud
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntiloud
+  name: DNA-Injector (Anti-Loud)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneLoud
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorWhisper
+  name: DNA-Injector (Quiet)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneWhisper
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntiwhisper
+  name: DNA-Injector (Anti-Quiet)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneWhisper
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorDizzy
+  name: DNA-Injector (Dizzy)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneDizzy
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntidizzy
+  name: DNA-Injector (Anti-Dizzy)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneDizzy
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorSans
+  name: DNA-Injector (Wacky)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneSans
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntisans
+  name: DNA-Injector (Anti-Wacky)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneSans
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorFarsightmut
+  name: DNA-Injector (Farsight)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneFarsight
+    value: 4095
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorAntifarsight
+  name: DNA-Injector (Anti-Farsight)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneFarsight
+    value: 1
+
+- type: entity
+  parent: VgDnaInjectorNoFail
+  id: VgDnaInjectorTelepathy
+  name: DNA-Injector (Telepathy)
+  components:
+  - type: VgDnaInjector
+    noFail: true
+    gene: VgGeneTelepathy
+    value: 4095
+
+# vg13 /obj/item/weapon/storage/box/injectors: three human-to-monkey and three monkey-to-human injectors.
+- type: entity
+  parent: BoxCardboard
+  id: VgBoxDnaInjectors
+  name: DNA injectors
+  description: This box contains injectors, it seems.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/storage/smallboxes.rsi
+    layers:
+    - state: box_injector
+  - type: StorageFill
+    contents:
+    - id: VgDnaInjectorH2m
+      amount: 3
+    - id: VgDnaInjectorM2h
+      amount: 3
+
+# vg13 /obj/item/weapon/dnascrambler: a new name and a scrambled identity (VgDnaInjectorSystem).
+- type: entity
+  parent: BaseItem
+  id: VgDnaScrambler
+  name: dna scrambler
+  description: An illegal genetic serum designed to randomize the user's identity.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/syringe.rsi
+    state: b10
+  - type: Item
+    size: Tiny
+  - type: VgDnaScrambler
