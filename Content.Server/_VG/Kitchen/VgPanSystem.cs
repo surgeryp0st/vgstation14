@@ -517,6 +517,8 @@ public sealed class VgPanSystem : EntitySystem
         pan.Comp.Recipe = Select(pan)?.ID;
         if (TryComp<VgCookingMachineComponent>(cooktop, out var machine))
             _cookingMachine.SetCooktopActive((cooktop, machine), true);
+        var ev = new VgCooktopVesselEvent(true);
+        RaiseLocalEvent(cooktop, ref ev);
     }
 
     /// <summary>vg13 cook_stop(): the progress is kept unless something is added or taken out.</summary>
@@ -530,6 +532,8 @@ public sealed class VgPanSystem : EntitySystem
             top.Vessel = null;
         if (TryComp<VgCookingMachineComponent>(cooktop, out var machine))
             _cookingMachine.SetCooktopActive((cooktop, machine), false);
+        var ev = new VgCooktopVesselEvent(false);
+        RaiseLocalEvent(cooktop, ref ev);
     }
 
     // ---------------------------------------------------------------- cooking
@@ -546,7 +550,14 @@ public sealed class VgPanSystem : EntitySystem
         ent.Comp.Recipe = Select(ent)?.ID;
     }
 
-    private bool CanCook(EntityUid cooktop, VgCooktopComponent comp) => !comp.NeedsPower || _power.IsPowered(cooktop);
+    private bool CanCook(EntityUid cooktop, VgCooktopComponent comp)
+    {
+        if (comp.NeedsPower && !_power.IsPowered(cooktop))
+            return false;
+        var ev = new VgCooktopCanCookEvent();
+        RaiseLocalEvent(cooktop, ref ev);
+        return !ev.Cancelled;
+    }
 
     public override void Update(float frameTime)
     {

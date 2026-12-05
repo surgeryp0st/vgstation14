@@ -395,6 +395,10 @@ atoms:
   /obj/item/device/toner: {proto: VgTonerCartridge}
   /obj/machinery/portable_atmospherics/hydroponics: {proto: HydroponicsTrayEmpty}
   /obj/machinery/space_heater: {proto: SpaceHeater}
+  /obj/machinery/space_heater/campfire: {proto: VgCampfire}
+  /obj/machinery/space_heater/campfire/stove: {proto: VgStove}
+  /obj/machinery/space_heater/campfire/stove/fireplace: {proto: VgFireplace}
+  /obj/machinery/cooking/grill/spit: {proto: VgSpit}
   /obj/machinery/recharger: {proto: WeaponCapacitorRecharger}
   /obj/machinery/recharge_station: {proto: BorgCharger}
   /obj/machinery/cell_charger: {proto: PowerCellRecharger}

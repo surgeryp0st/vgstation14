@@ -30,6 +30,7 @@ vg-cook-press-cereal = Cereal
 vg-cook-press-set = You set the {$machine} to {$mode}.
 vg-cook-cereal-name = {$name} cereal
 vg-cook-grilled-name = grilled {$name}
+vg-cook-rotisserie-name = rotisserie {$name}
 vg-cook-sugar-name = sugar {$name}
 vg-cook-sugar-desc = It's {INDEFINITE($name)} {$name} made out of sugar!
 

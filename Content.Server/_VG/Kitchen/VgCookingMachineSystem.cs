@@ -35,6 +35,7 @@ public sealed class VgCookingMachineSystem : EntitySystem
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgCampfireSystem _campfire = default!;
     [Dependency] private VgCustomizableSystem _custom = default!;
     [Dependency] private VgGrinderSystem _grinder = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
@@ -185,6 +186,10 @@ public sealed class VgCookingMachineSystem : EntitySystem
 
         if (reason != null)
             return reason;
+
+        // vg13 spit validateIngredient(): it needs a lit campfire under it.
+        if (comp.Spit && _campfire.SpitCampfireCheck(ent) is { } noFire)
+            return noFire;
 
         // vg13 foodNesting.
         var name = Name(item);
@@ -416,6 +421,9 @@ public sealed class VgCookingMachineSystem : EntitySystem
         }
         Warm(food, solution, ReadyTemperature);
 
+        // vg13 spit makeFood(): "rotisserie [name]", which the grill then leaves alone.
+        if (ent.Comp.Spit)
+            _meta.SetEntityName(food, Loc.GetString("vg-cook-rotisserie-name", ("name", Name(food))));
         var name = Name(food);
         if (!name.Contains("rotisserie"))
             _meta.SetEntityName(food, Loc.GetString("vg-cook-grilled-name", ("name", name)));

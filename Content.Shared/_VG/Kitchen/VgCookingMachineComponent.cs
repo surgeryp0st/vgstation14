@@ -47,6 +47,12 @@ public sealed partial class VgCookingMachineComponent : Component
     public bool GrownOnly;
 
     /// <summary>
+    ///     vg13 spit: cooks only over a lit campfire, and its food comes out "rotisserie" rather than "grilled".
+    /// </summary>
+    [DataField]
+    public bool Spit;
+
+    /// <summary>
     ///     vg13 foodNesting checks: an ingredient named with one of these is refused with <see cref="NestedMessage"/>
     ///     (the choices' names are checked too for <see cref="VgCookMode.Make"/> machines that set it).
     /// </summary>
