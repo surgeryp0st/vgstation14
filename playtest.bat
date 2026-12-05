@@ -20,10 +20,9 @@ set DOTNET_CLI_TELEMETRY_OPTOUT=1
 where dotnet >nul 2>&1 || goto nodotnet
 dotnet --list-sdks | findstr /b "10." >nul || goto nodotnet
 
-if not exist "RobustToolbox\Robust.Shared\Robust.Shared.csproj" (
-    echo Fetching the engine submodule...
-    git submodule update --init --recursive || goto fail
-)
+rem The engine and its libraries are git submodules; a stale one (an old Lidgren, say) breaks the build.
+echo Updating the engine submodules...
+git submodule update --init --recursive || goto fail
 
 rem A running game locks bin\.
 taskkill /f /im Content.Server.exe >nul 2>&1
