@@ -21,7 +21,7 @@ public sealed class VgAppearanceTest
     [Test]
     public async Task DisfiguredFacesAndHusks()
     {
-        await using var pair = await PoolManager.GetServerClient();
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
         var server = pair.Server;
         var map = await pair.CreateTestMap();
         var entMan = server.EntMan;
@@ -58,12 +58,55 @@ public sealed class VgAppearanceTest
             entMan.System<DamageableSystem>().TryChangeDamage(human, new DamageSpecifier(burn, 250), true);
             var body = entMan.GetComponent<VgBodyComponent>(human);
             Assert.That(body.Husk);
+        });
+        await pair.RunTicksSync(5);
 
+        // vg13 update_body(): the husk overlay, under the clothes.
+        await pair.Client.WaitAssertion(() =>
+        {
+            var clientEnt = pair.Client.EntMan;
+            var uid = pair.ToClientUid(human);
+            var sprites = clientEnt.System<Robust.Client.GameObjects.SpriteSystem>();
+            var sprite = clientEnt.GetComponent<Robust.Client.GameObjects.SpriteComponent>(uid);
+            Assert.That(sprites.LayerMapTryGet((uid, sprite), "vg_husk", out var husk, false));
+            Assert.That(sprite[husk].Visible);
+            Assert.That(sprites.LayerMapTryGet((uid, sprite), "jumpsuit", out var jumpsuit, false));
+            Assert.That(husk, Is.LessThan(jumpsuit));
+        });
+
+        await server.WaitAssertion(() =>
+        {
+            var body = entMan.GetComponent<VgBodyComponent>(human);
             entMan.System<RejuvenateSystem>().PerformRejuvenate(human);
             Assert.That(body.Husk || body.Limbs[VgLimbs.Head].Disfigured, Is.False, "rejuvenating heals the face");
         });
         await pair.RunTicksSync(5);
         await server.WaitAssertion(() => Assert.That(Identity.Name(human, entMan), Is.EqualTo(realName)));
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task ColdBurnsAreFrostbite()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var body = entMan.GetComponent<VgBodyComponent>(human);
+            var burn = server.ProtoMan.Index<DamageTypePrototype>("Burn");
+
+            // vg13 handle_environment(): below the cold limit the burn is WPN_LOW_BODY_TEMP, and the face it takes is
+            // frostbitten. It's cleared once the damage is in.
+            body.TakingColdDamage = true;
+            entMan.System<DamageableSystem>().TryChangeDamage(human, new DamageSpecifier(burn, 45).WithVgZone(VgLimbs.Head), true);
+            body.TakingColdDamage = false;
+            Assert.That(body.Limbs[VgLimbs.Head].Disfigured, "the frozen face blisters and cracks");
+        });
 
         await pair.CleanReturnAsync();
     }

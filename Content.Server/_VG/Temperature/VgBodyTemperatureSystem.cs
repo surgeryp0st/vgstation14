@@ -222,7 +222,13 @@ public sealed partial class VgBodyTemperatureSystem : EntitySystem
             if (damage > 0)
             {
                 var burn = new DamageSpecifier(_proto.Index(Burn), damage).WithVgZone(_body.RandomZone(uid, null));
+                // vg13 temp_weapon: below the cold limit the burn is WPN_LOW_BODY_TEMP (a frostbitten face).
+                var body = CompOrNull<VgBodyComponent>(uid);
+                if (body != null)
+                    body.TakingColdDamage = temperature < ColdDamageLimit;
                 _damageable.TryChangeDamage(uid, burn, true, interruptsDoAfters: false);
+                if (body != null)
+                    body.TakingColdDamage = false;
             }
         }
 

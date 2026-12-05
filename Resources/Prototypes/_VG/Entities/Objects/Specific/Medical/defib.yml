@@ -1,6 +1,5 @@
 # vg13 /obj/item/weapon/melee/defibrillator (defib.dm). SS14's Defibrillator, DefibrillatorEmpty and
-# DefibrillatorOneHandedUnpowered are aliases of it (see Medical/defib.yml). Not ported: the improvised (pie tin)
-# defibrillator and the trader's advanced one.
+# DefibrillatorOneHandedUnpowered are aliases of it (see Medical/defib.yml).
 - type: entity
   parent: BaseItem
   id: VgDefibrillator
@@ -26,3 +25,64 @@
   - type: GuideHelp
     guides:
     - MedicalDoctor
+
+# vg13 /improvised: two pie tins wired to a power cell. No charges; each use drains the cell, shocks whoever holds it
+# and burns the patient.
+- type: entity
+  parent: BaseItem
+  id: VgDefibrillatorImprovised
+  name: improvised defibrillator
+  description: Used to restore fibrillating patients. Or kill them.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/defib.rsi
+    layers:
+    - state: defib_impro
+      map: [ "enum.VgDefibLayers.Base" ]
+    - state: defib_emag
+      map: [ "enum.VgDefibLayers.Emag" ]
+      visible: false
+  - type: Appearance
+  - type: Item
+    sprite: _VG/mob/in-hand/surgery_tools.rsi
+    heldPrefix: defib_impro
+    size: Normal
+  - type: VgDefibrillator
+    tool: vg-defib-tool-pie-tins
+    successOverride: vg-defib-impro-success
+    failOverride: vg-defib-impro-fail
+    cellCost: 1800 # vg13 charge_cost 2500
+    delay: 9
+  - type: PowerCellSlot
+    cellSlotId: cell_slot
+  - type: ContainerContainer
+    containers:
+      cell_slot: !type:ContainerSlot
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        whitelist:
+          tags:
+          - PowerCell
+
+# vg13 /advanced (Yantar trader crate): works through clothes, in two seconds, and gets a charge back every 20.
+- type: entity
+  parent: VgDefibrillator
+  id: VgDefibrillatorAdvanced
+  name: advanced emergency defibrillator
+  description: An experimental improvement over the regular defibrillator, this variant uses a form of 'bluespace lightning' that skips the patient's clothes, allowing defibrillation while wearing clothes. In addition, it also makes use of a miniaturized Tesla Energy Relay to slowly drain an area's power to replenish its charges, and it works faster than conventional defibrillators.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/defib.rsi
+    layers:
+    - state: advanced_defibpaddlein_full
+      map: [ "enum.VgDefibLayers.Base" ]
+    - state: defib_emag
+      map: [ "enum.VgDefibLayers.Emag" ]
+      visible: false
+  - type: VgDefibrillator
+    statePrefix: advanced_defib
+    ignoresClothes: true
+    delay: 2
+    rechargeInterval: 20

@@ -34,6 +34,39 @@ public sealed partial class VgDefibrillatorComponent : Component
     [DataField]
     public TimeSpan Delay = TimeSpan.FromSeconds(3);
 
+    /// <summary>vg13 defib_tool: what goes on the chest ("paddles", "pie tins").</summary>
+    [DataField]
+    public LocId Tool = "vg-defib-tool-paddles";
+
+    /// <summary>vg13 icon_state prefix: "defib", or "advanced_defib".</summary>
+    [DataField]
+    public string StatePrefix = "defib";
+
+    /// <summary>vg13 ignores_clothes: the advanced defibrillator works through clothes.</summary>
+    [DataField]
+    public bool IgnoresClothes;
+
+    /// <summary>vg13 defib_message_success_override and defib_message_fail_override (the improvised one).</summary>
+    [DataField]
+    public LocId? SuccessOverride;
+
+    [DataField]
+    public LocId? FailOverride;
+
+    /// <summary>
+    ///     vg13 /improvised: two pie tins wired to a power cell. No charges or paddles; each use takes this much from
+    ///     the cell (vg13 charge_cost 2500, at 0.72 J a unit), shocks the user and burns the patient.
+    /// </summary>
+    [DataField]
+    public float? CellCost;
+
+    /// <summary>vg13 /advanced: a charge back every 20 s (ticks_required 10, at 2 s a tick).</summary>
+    [DataField]
+    public TimeSpan? RechargeInterval;
+
+    [ViewVariables]
+    public TimeSpan NextRecharge;
+
     [DataField]
     public SoundSpecifier ShockSound = new SoundPathSpecifier("/Audio/_VG/Items/defib.ogg",
         AudioParams.Default.WithVolume(-6f).WithVariation(0.125f));

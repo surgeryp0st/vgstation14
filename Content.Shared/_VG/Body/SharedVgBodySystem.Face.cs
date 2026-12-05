@@ -50,7 +50,8 @@ public abstract partial class SharedVgBodySystem
         if (ent.Comp.Limbs.TryGetValue(VgLimbs.Head, out var head) && head.IsExisting && !head.Disfigured &&
             head.BurnDamage > DisfigureBurn)
         {
-            Disfigure(ent, VgDisfigureType.Burn);
+            // vg13: "frostbite" when the burn is the cold's.
+            Disfigure(ent, ent.Comp.TakingColdDamage ? VgDisfigureType.Frostbite : VgDisfigureType.Burn);
         }
 
         if (!ent.Comp.Husk && GetOrganicDamage(ent.Comp).Burn > HuskBurn)

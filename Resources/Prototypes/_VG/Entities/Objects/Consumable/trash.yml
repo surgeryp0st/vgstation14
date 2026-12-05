@@ -211,6 +211,27 @@
   - type: Sprite
     sprite: _VG/obj/trash.rsi
     state: pietin
+  # vg13 pietin attackby(): five lengths of cable make the first half of an improvised defibrillator.
+  - type: VgCombine
+    entries:
+    - tag: CableCoil
+      amount: 5
+      result: VgWiredPietinAssembly
+      message: vg-pietin-wire
+
+- type: entity
+  parent: VgTrashPietin
+  id: VgWiredPietinAssembly
+  name: wired pie tin assembly
+  components:
+  - type: Sprite
+    sprite: _VG/obj/trash.rsi
+    state: pietin_assembly
+  - type: VgCombine
+    entries:
+    - used: VgTrashPietin
+      result: VgDefibrillatorImprovised
+      message: vg-pietin-second
 
 - type: entity
   parent: VgTrashBase

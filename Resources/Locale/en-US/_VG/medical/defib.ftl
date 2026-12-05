@@ -30,3 +30,19 @@ vg-defib-recharger-no-power = <span class='notice'>The { $recharger } isn't conn
 vg-defib-recharger-occupied = <span class='warning'>There's a { $item } already charging inside!</span>
 vg-defib-recharger-paddles = <span class='warning'>The { $item } won't fit. Try putting the paddles back on!</span>
 vg-defib-fail-husk = <span class='warning'>The { $defib } buzzes: Defibrillation failed. Irremediable genetic damage detected.</span>
+
+# vg13 defib_tool.
+vg-defib-tool-paddles = paddles
+vg-defib-tool-pie-tins = pie tins
+
+# vg13 /improvised: two pie tins and a power cell.
+vg-defib-impro-success = <span class='notice'>You can feel a steady heartbeat.</span>
+vg-defib-impro-fail = <span class='notice'>Nothing seems to happen.</span>
+vg-defib-no-cell = <span class='warning'>There's no cell in the { $defib }.</span>
+vg-defib-fizzles = <span class='warning'>The { $defib } fizzles weakly.</span>
+vg-defib-touch-wire = <span class='warning'>You touch an exposed piece of wire!</span>
+vg-defib-remove-cell = <span class='notice'>You remove the cell.</span>
+
+# vg13 trash.dm: the pie tin assembly.
+vg-pietin-wire = <span class='notice'>You remove the insulation and wrap the cables around the pie tin.</span>
+vg-pietin-second = <span class='notice'>You add a second pie tin to the assembly.</span>

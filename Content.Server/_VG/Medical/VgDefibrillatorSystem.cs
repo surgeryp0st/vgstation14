@@ -20,6 +20,9 @@ using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Power.EntitySystems;
+using Content.Shared.PowerCell;
+using Content.Shared.Electrocution;
+using Content.Shared.Containers.ItemSlots;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.Traits.Assorted;
 using Robust.Server.GameObjects;
@@ -61,9 +64,11 @@ public sealed class VgDefibrillatorSystem : SharedVgDefibrillatorSystem
     [Dependency] private VgPopupSystem _vgPopup = default!;
     [Dependency] private VgSleeperSystem _sleeper = default!;
     [Dependency] private VgStatusSystem _status = default!;
+    [Dependency] private PowerCellSystem _cells = default!;
+    [Dependency] private SharedBatterySystem _battery = default!;
+    [Dependency] private ItemSlotsSystem _itemSlots = default!;
 
     private const float MinHealth = -100;
-    private const string Tool = "paddles";
     private const string Sparks = "EffectSparks";
 
     public override void Initialize()
@@ -71,6 +76,8 @@ public sealed class VgDefibrillatorSystem : SharedVgDefibrillatorSystem
         base.Initialize();
 
         SubscribeLocalEvent<VgDefibrillatorComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<VgDefibrillatorComponent, EntInsertedIntoContainerMessage>(OnCellChanged);
+        SubscribeLocalEvent<VgDefibrillatorComponent, EntRemovedFromContainerMessage>(OnCellChanged);
         SubscribeLocalEvent<VgDefibRechargerComponent, EntInsertedIntoContainerMessage>(OnRechargerChanged);
         SubscribeLocalEvent<VgDefibRechargerComponent, EntRemovedFromContainerMessage>(OnRechargerChanged);
     }
@@ -80,6 +87,12 @@ public sealed class VgDefibrillatorSystem : SharedVgDefibrillatorSystem
         UpdateIcon(ent);
     }
 
+    private void OnCellChanged<T>(Entity<VgDefibrillatorComponent> ent, ref T args)
+    {
+        if (ent.Comp.CellCost != null)
+            UpdateIcon(ent);
+    }
+
     #region Defibrillator
 
     /// <summary>
@@ -87,7 +100,15 @@ public sealed class VgDefibrillatorSystem : SharedVgDefibrillatorSystem
     /// </summary>
     public void UpdateIcon(Entity<VgDefibrillatorComponent> ent)
     {
-        var state = "defib" + (ent.Comp.Ready ? "paddleout" : "paddlein");
+        if (ent.Comp.CellCost != null)
+        {
+            // vg13 improvised update_icon(): wired up or not.
+            _appearance.SetData(ent, VgDefibVisuals.State, _cells.HasBattery(ent.Owner) ? "defib_impro_ready" : "defib_impro");
+            _appearance.SetData(ent, VgDefibVisuals.Emagged, false);
+            return;
+        }
+
+        var state = ent.Comp.StatePrefix + (ent.Comp.Ready ? "paddleout" : "paddlein");
         var fraction = ent.Comp.MaxCharges > 0 ? (float) ent.Comp.Charges / ent.Comp.MaxCharges : 0;
         state += fraction switch
         {
@@ -107,6 +128,12 @@ public sealed class VgDefibrillatorSystem : SharedVgDefibrillatorSystem
     /// </summary>
     protected override void AttackSelf(Entity<VgDefibrillatorComponent> ent, EntityUid user)
     {
+        if (ent.Comp.CellCost != null)
+        {
+            RemoveCell(ent, user);
+            return;
+        }
+
         if (ent.Comp.Charges <= 0 && !ent.Comp.Ready)
         {
             Chat(user, Loc.GetString("vg-defib-out-of-charges", ("defib", Name(ent))));
@@ -115,7 +142,7 @@ public sealed class VgDefibrillatorSystem : SharedVgDefibrillatorSystem
 
         if (Clumsy(user) && _random.Prob(0.5f) && ent.Comp.Charges > 0)
         {
-            Chat(user, Loc.GetString("vg-defib-short", ("tool", Tool)));
+            Chat(user, Loc.GetString("vg-defib-short", ("tool", ToolOf(ent))));
             Spark(ent);
             _audio.PlayPvs(ent.Comp.ShockSound, ent);
             _status.Knockdown(user, 5);
@@ -128,7 +155,7 @@ public sealed class VgDefibrillatorSystem : SharedVgDefibrillatorSystem
         }
 
         ent.Comp.Ready = !ent.Comp.Ready;
-        Chat(user, Loc.GetString(ent.Comp.Ready ? "vg-defib-on" : "vg-defib-off", ("defib", Name(ent)), ("tool", Tool)));
+        Chat(user, Loc.GetString(ent.Comp.Ready ? "vg-defib-on" : "vg-defib-off", ("defib", Name(ent)), ("tool", ToolOf(ent))));
         _audio.PlayPvs(ent.Comp.ToggleSound, ent);
         UpdateIcon(ent);
     }
@@ -145,9 +172,15 @@ public sealed class VgDefibrillatorSystem : SharedVgDefibrillatorSystem
     /// </summary>
     protected override void Attack(Entity<VgDefibrillatorComponent> ent, EntityUid user, EntityUid target)
     {
+        if (ent.Comp.CellCost is { } cost)
+        {
+            ImprovisedAttack(ent, user, target, cost);
+            return;
+        }
+
         if (!HasComp<VgBodyComponent>(target))
         {
-            Chat(user, Loc.GetString("vg-defib-cant", ("target", Who(target)), ("tool", Tool)));
+            Chat(user, Loc.GetString("vg-defib-cant", ("target", Who(target)), ("tool", ToolOf(ent))));
         }
         else if (ent.Comp.Charges <= 0)
         {
@@ -155,7 +188,7 @@ public sealed class VgDefibrillatorSystem : SharedVgDefibrillatorSystem
         }
         else if (!ent.Comp.Ready)
         {
-            Chat(user, Loc.GetString("vg-defib-take-out", ("tool", Tool)));
+            Chat(user, Loc.GetString("vg-defib-take-out", ("tool", ToolOf(ent))));
         }
         else if (!_mobState.IsDead(target))
         {
@@ -216,8 +249,8 @@ public sealed class VgDefibrillatorSystem : SharedVgDefibrillatorSystem
     private void AttemptDefib(Entity<VgDefibrillatorComponent> ent, EntityUid user, EntityUid target)
     {
         _vgPopup.Visible(user,
-            VgHtml.ToMarkup(Loc.GetString("vg-defib-setting-up", ("user", Who(user)), ("tool", Tool), ("target", Who(target)))),
-            VgHtml.ToMarkup(Loc.GetString("vg-defib-setting-up-self", ("tool", Tool), ("target", Who(target)))),
+            VgHtml.ToMarkup(Loc.GetString("vg-defib-setting-up", ("user", Who(user)), ("tool", ToolOf(ent)), ("target", Who(target)))),
+            VgHtml.ToMarkup(Loc.GetString("vg-defib-setting-up-self", ("tool", ToolOf(ent)), ("target", Who(target)))),
             null);
 
         // The ghost is told someone's about to try, if the body could take them back.
@@ -249,14 +282,33 @@ public sealed class VgDefibrillatorSystem : SharedVgDefibrillatorSystem
     /// </summary>
     protected override void FinishDefib(Entity<VgDefibrillatorComponent> ent, EntityUid user, EntityUid target)
     {
+        if (ent.Comp.CellCost is { } cost)
+        {
+            // vg13 improvised attack(): if attemptDefib() went through, the cell pays and the user and patient get shocked.
+            if (!_cells.TryGetBatteryFromSlot(ent.Owner, out var cell) || !_battery.TryUseCharge(cell.Value.AsNullable(), cost))
+                return;
+
+            DefibShock(ent, user, target);
+            ShockUser(ent, user);
+            Burn(target, 5, _body.RandomZone(target, null));
+            UpdateIcon(ent);
+            return;
+        }
+
         if (ent.Comp.Charges <= 0)
             return;
 
+        ent.Comp.Charges--;
+        DefibShock(ent, user, target);
+    }
+
+    /// <summary>vg13 attemptDefib() after the do_after: the shock, then whatever stops the revival, then the revival.</summary>
+    private void DefibShock(Entity<VgDefibrillatorComponent> ent, EntityUid user, EntityUid target)
+    {
         Spark(ent);
         _audio.PlayPvs(ent.Comp.ShockSound, ent);
-        ent.Comp.Charges--;
         UpdateIcon(ent);
-        Chat(user, Loc.GetString("vg-defib-shock", ("target", Who(target)), ("tool", Tool)));
+        Chat(user, Loc.GetString("vg-defib-shock", ("target", Who(target)), ("tool", ToolOf(ent))));
 
         if (!TryComp<VgBodyComponent>(target, out var body) || !body.Organs.ContainsKey(VgOrgans.Heart))
         {
@@ -292,7 +344,7 @@ public sealed class VgDefibrillatorSystem : SharedVgDefibrillatorSystem
             return;
         }
 
-        if (Clothed(target))
+        if (!ent.Comp.IgnoresClothes && Clothed(target))
         {
             Fail(target, ent, "vg-defib-fail-clothes");
             Burn(target, _random.Next(1, 6), VgLimbs.Chest);
@@ -314,7 +366,7 @@ public sealed class VgDefibrillatorSystem : SharedVgDefibrillatorSystem
         if (_sleeper.Health(target) > MinHealth)
         {
             Revive(target);
-            _vgPopup.Visible(target, VgHtml.ToMarkup(Loc.GetString("vg-defib-success", ("defib", Name(ent)))), null, null);
+            _vgPopup.Visible(target, VgHtml.ToMarkup(Loc.GetString(ent.Comp.SuccessOverride ?? "vg-defib-success", ("defib", Name(ent)))), null, null);
             _status.Blur(target, 10);
             _status.Paralyse(target, 10);
             Chat(target, Loc.GetString("vg-defib-spark"));
@@ -403,6 +455,80 @@ public sealed class VgDefibrillatorSystem : SharedVgDefibrillatorSystem
         return body.Limbs.TryGetValue(VgLimbs.Head, out var head) && head.IsExisting;
     }
 
+    private string ToolOf(Entity<VgDefibrillatorComponent> ent)
+    {
+        return Loc.GetString(ent.Comp.Tool);
+    }
+
+    /// <summary>vg13 improvised attack(): a cell with enough in it, then the same nine-second set-up.</summary>
+    private void ImprovisedAttack(Entity<VgDefibrillatorComponent> ent, EntityUid user, EntityUid target, float cost)
+    {
+        if (!HasComp<VgBodyComponent>(target))
+        {
+            Chat(user, Loc.GetString("vg-defib-cant", ("target", Who(target)), ("tool", ToolOf(ent))));
+            return;
+        }
+
+        if (!_cells.TryGetBatteryFromSlot(ent.Owner, out var cell))
+        {
+            Chat(user, Loc.GetString("vg-defib-no-cell", ("defib", Name(ent))));
+            return;
+        }
+
+        if (_battery.GetCharge(cell.Value.AsNullable()) < cost)
+        {
+            Chat(user, Loc.GetString("vg-defib-fizzles", ("defib", Name(ent))));
+            return;
+        }
+
+        // vg13 defibrillating: one at a time, which the do-after's duplicate check already does.
+        Spark(ent);
+        AttemptDefib(ent, user, target);
+    }
+
+    /// <summary>
+    ///     vg13 electrocute_mob(user, power_supply): the cube root of the cell's charge (in vg13 units) times 1 to
+    ///     1.25; insulated gloves stop it.
+    /// </summary>
+    private void ShockUser(Entity<VgDefibrillatorComponent> ent, EntityUid user)
+    {
+        if (!_cells.TryGetBatteryFromSlot(ent.Owner, out var cell))
+            return;
+
+        if (_inventory.TryGetSlotEntity(user, "gloves", out var gloves) &&
+            CompOrNull<InsulatedComponent>(gloves)?.Coefficient == 0)
+        {
+            return;
+        }
+
+        var charge = _battery.GetCharge(cell.Value.AsNullable()) / 0.72f;
+        if (charge <= 0)
+            return;
+
+        Electrocute(ent, user, MathF.Round(MathF.Cbrt(charge) * _random.NextFloat(1f, 1.25f)));
+    }
+
+    /// <summary>
+    ///     vg13 improvised attack_self()/remove_cell(): pulling the wires off the cell, with a one in two chance of
+    ///     touching one.
+    /// </summary>
+    private void RemoveCell(Entity<VgDefibrillatorComponent> ent, EntityUid user)
+    {
+        if (!_itemSlots.TryGetSlot(ent.Owner, "cell_slot", out var slot) || slot.Item == null)
+            return;
+
+        if (_random.Prob(0.5f))
+        {
+            Chat(user, Loc.GetString("vg-defib-touch-wire"));
+            ShockUser(ent, user);
+            return;
+        }
+
+        _itemSlots.TryEjectToHands(ent, slot, user);
+        Chat(user, Loc.GetString("vg-defib-remove-cell"));
+        UpdateIcon(ent);
+    }
+
     private float Oxygen(EntityUid uid)
     {
         return _damageable.GetAllDamage(uid).DamageDict.GetValueOrDefault("Oxygen").Float();
@@ -410,6 +536,8 @@ public sealed class VgDefibrillatorSystem : SharedVgDefibrillatorSystem
 
     private void Fail(EntityUid target, EntityUid defib, string key)
     {
+        if (CompOrNull<VgDefibrillatorComponent>(defib)?.FailOverride is { } fail)
+            key = fail;
         _vgPopup.Visible(target, VgHtml.ToMarkup(Loc.GetString(key, ("defib", Name(defib)))), null, null);
     }
 
@@ -439,6 +567,24 @@ public sealed class VgDefibrillatorSystem : SharedVgDefibrillatorSystem
         base.Update(frameTime);
 
         var now = _timing.CurTime;
+
+        // vg13 advanced process(): a charge back every 20 seconds.
+        var defibs = EntityQueryEnumerator<VgDefibrillatorComponent>();
+        while (defibs.MoveNext(out var defibUid, out var defib))
+        {
+            if (defib.RechargeInterval is not { } interval || defib.Charges >= defib.MaxCharges)
+                continue;
+
+            if (defib.NextRecharge == TimeSpan.Zero)
+                defib.NextRecharge = now + interval;
+            if (now < defib.NextRecharge)
+                continue;
+
+            defib.NextRecharge = now + interval;
+            defib.Charges++;
+            UpdateIcon((defibUid, defib));
+        }
+
         var query = EntityQueryEnumerator<VgDefibRechargerComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {

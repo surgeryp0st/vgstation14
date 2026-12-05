@@ -80,6 +80,13 @@ public sealed partial class VgBodyComponent : Component
     public bool Husk;
 
     /// <summary>
+    ///     vg13 used_weapon WPN_LOW_BODY_TEMP: set while the cold's burn is applied, so a face it burns away is
+    ///     frostbite. Server-side and momentary.
+    /// </summary>
+    [ViewVariables]
+    public bool TakingColdDamage;
+
+    /// <summary>
     ///     vg13 pulse: how fast the heart beats, worked out by the server every 5 Life() ticks (handle_pulse()).
     /// </summary>
     [DataField, AutoNetworkedField]

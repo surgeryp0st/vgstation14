@@ -139,6 +139,13 @@ public abstract partial class SharedVgBodySystem : EntitySystem
         {
             ent.Comp.Organs[id] = new VgOrgan(ent.Comp.Organs[id]);
         }
+
+        BodyStateHandled(ent);
+    }
+
+    /// <summary>The client redraws what the body's state shows (the husk overlay).</summary>
+    protected virtual void BodyStateHandled(Entity<VgBodyComponent> ent)
+    {
     }
 
     private void OnOrganItemHandleState(Entity<VgOrganItemComponent> ent, ref AfterAutoHandleStateEvent args)
