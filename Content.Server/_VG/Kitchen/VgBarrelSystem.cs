@@ -16,6 +16,8 @@ using Content.Shared.Fluids;
 using Content.Shared.Interaction;
 using Content.Shared.Movement.Events;
 using Content.Shared.Temperature;
+using Content.Shared.Throwing;
+using System.Numerics;
 using Content.Shared.Tools.Systems;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
@@ -52,6 +54,7 @@ public sealed class VgBarrelSystem : EntitySystem
     [Dependency] private SharedPuddleSystem _puddle = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private StackSystem _stack = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
     [Dependency] private SharedToolSystem _tool = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
@@ -98,7 +101,36 @@ public sealed class VgBarrelSystem : EntitySystem
         SubscribeLocalEvent<VgBarrelComponent, EntityTerminatingEvent>(OnTerminating);
         SubscribeLocalEvent<VgBarrelComponent, VgCooktopCanCookEvent>(OnCanCook);
         SubscribeLocalEvent<VgBarrelComponent, IsHotEvent>((_, comp, args) => args.IsHot |= comp.Burning);
+        SubscribeLocalEvent<VgBarrelComponent, VgKickObjectEvent>(OnKicked);
     }
+
+    /// <summary>
+    ///     vg13 barrel kick_act(): the structure kick (a clang, and it's knocked a tile away if it isn't bolted down),
+    ///     then what's in it spills on the floor and whoever's inside tumbles out.
+    /// </summary>
+    private void OnKicked(Entity<VgBarrelComponent> ent, ref VgKickObjectEvent args)
+    {
+        args.Handled = true;
+        var user = args.User;
+        _audio.PlayPvs(KickSound, ent);
+        _vgPopup.Visible(user, Loc.GetString("vg-barrel-kick", ("user", user), ("barrel", ent.Owner)),
+            Loc.GetString("vg-barrel-kick-self", ("barrel", ent.Owner)), null);
+
+        if (TryComp<VgCauldronComponent>(ent, out var cauldron))
+            Dump((ent, cauldron));
+        if (_container.TryGetContainer(ent, ent.Comp.Container, out var container))
+            _container.EmptyContainer(container, true, _transform.GetMoverCoordinates(ent));
+
+        // vg13 /obj/structure/kick_act(): Move(get_step(loc, get_dir(H, src))).
+        if (!Transform(ent).Anchored)
+        {
+            var away = _transform.GetWorldPosition(ent) - _transform.GetWorldPosition(user);
+            if (away.LengthSquared() > 0.01f)
+                _throwing.TryThrow(ent, Vector2.Normalize(away), 4f, playSound: false, doSpin: false);
+        }
+    }
+
+    private static readonly SoundSpecifier KickSound = new SoundPathSpecifier("/Audio/_VG/Effects/grillehit.ogg");
 
     // ---------------------------------------------------------------- cauldrons
 

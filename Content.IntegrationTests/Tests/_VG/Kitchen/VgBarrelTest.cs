@@ -174,4 +174,24 @@ public sealed class VgBarrelTest : InteractionTest
         Solutions.TryGetSolution(cauldron, "cauldron", out _, out var solution);
         Assert.That(solution!.Temperature, Is.GreaterThan(start));
     }
+
+    [Test]
+    public async Task KickingSpillsIt()
+    {
+        var barrel = await Barrel("VgWoodenBarrel", air: false);
+        await Fill(barrel, "Water", 50);
+        var start = SEntMan.GetComponent<TransformComponent>(barrel).WorldPosition;
+        await Server.WaitPost(() =>
+        {
+            var combat = SEntMan.System<VgCombatSystem>();
+            combat.SetIntent(SPlayer, VgIntent.Harm);
+            combat.ToggleAttackType(SPlayer, VgAttackType.Kick);
+        });
+        await RunTicks(5);
+        await Interact();
+        await RunTicks(Pair.SecondsToTicks(1));
+        Assert.That(Amount(barrel, "Water"), Is.Zero, "the barrel spills");
+        Assert.That(SEntMan.GetComponent<TransformComponent>(barrel).WorldPosition, Is.Not.EqualTo(start), "knocked away");
+    }
 }
+

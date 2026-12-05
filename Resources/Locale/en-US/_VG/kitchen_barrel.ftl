@@ -17,3 +17,5 @@ vg-barrel-entered = You enter {THE($barrel)}.
 vg-barrel-exit-start = {CAPITALIZE(THE($user))} begins to climb free of {THE($barrel)}!
 vg-barrel-exit-burning = You set yourself on fire exiting the barrel!
 vg-barrel-exited = You climb free of the barrel.
+vg-barrel-kick = {CAPITALIZE(THE($user))} kicks {THE($barrel)}!
+vg-barrel-kick-self = You kick {THE($barrel)}.

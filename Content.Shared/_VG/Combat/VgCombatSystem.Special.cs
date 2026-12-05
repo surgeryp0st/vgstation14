@@ -276,4 +276,31 @@ public sealed partial class VgCombatSystem
 
         _physics.SetLinearVelocity(user, Vector2.Normalize(away));
     }
+
+    /// <summary>
+    ///     vg13 /atom/kick_act() on something that isn't a mob: a toggled kick on harm intent. Whatever answers
+    ///     <see cref="VgKickObjectEvent"/> (a barrel) handles it; anything else gets the normal click, as in vg13.
+    /// </summary>
+    private bool TryKickObject(EntityUid user, EntityUid target, VgIntentComponent comp)
+    {
+        if (comp.Intent != VgIntent.Harm || comp.AttackType != VgAttackType.Kick || HasComp<PacifiedComponent>(user) ||
+            !CanKick(user, target))
+        {
+            return false;
+        }
+
+        var ev = new VgKickObjectEvent(user);
+        RaiseLocalEvent(target, ref ev);
+        if (!ev.Handled)
+            return false;
+
+        DelayNextAttack(user, KickDelay);
+        AttackAnimation(user, target, user);
+        return true;
+    }
 }
+
+/// <summary>vg13 kick_act(): <see cref="User"/> kicked this. Set <see cref="Handled"/> if it did something.</summary>
+[ByRefEvent]
+public record struct VgKickObjectEvent(EntityUid User, bool Handled = false);
+

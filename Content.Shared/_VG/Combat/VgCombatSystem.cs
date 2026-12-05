@@ -277,8 +277,12 @@ public sealed partial class VgCombatSystem : EntitySystem
     /// </summary>
     public bool TryUnarmed(EntityUid user, EntityUid target)
     {
-        if (!TryComp<VgIntentComponent>(user, out var comp) || target == user || !HasComp<MobStateComponent>(target))
+        if (!TryComp<VgIntentComponent>(user, out var comp) || target == user)
             return false;
+
+        // vg13 kick_act() on things: the server's alone (the client has nothing of it to predict).
+        if (!HasComp<MobStateComponent>(target))
+            return !_net.IsClient && TryKickObject(user, target, comp);
 
         // Combat is the server's (nothing of it is predicted): the attacking client only says whether the click is
         // ours, so SS14's hand interaction doesn't run in its place.
