@@ -2437,6 +2437,30 @@
     },
     {
       "name": "zhulongcaofan"
+    },
+    {
+      "name": "chipbasket-empty"
+    },
+    {
+      "name": "chipbasket-half"
+    },
+    {
+      "name": "chipbasket-full"
+    },
+    {
+      "name": "guacamole"
+    },
+    {
+      "name": "queso"
+    },
+    {
+      "name": "salsa"
+    },
+    {
+      "name": "hummus"
+    },
+    {
+      "name": "empty_dip"
     }
   ]
 }

@@ -890,6 +890,19 @@
   time: 10
 
 - type: vgRecipe
+  id: VgRecipeChilaquiles
+  result: VgFoodChilaquiles
+  items:
+  - VgFoodTortillachip
+  - VgFoodTortillachip
+  - VgFoodTortillachip
+  - VgFoodTortillachip
+  - VgFoodCheesewedge
+  - VgProduceKoibeans
+  - VgDippingSauceSalsa
+  time: 10
+
+- type: vgRecipe
   id: VgRecipeChiliconcarne
   result: VgFoodChiliconcarne
   items:
@@ -1773,6 +1786,20 @@
   time: 10
 
 - type: vgRecipe
+  id: VgRecipeGuacamole
+  result: VgDippingSauceGuacamole
+  items:
+  - VgProduceAvocadoCutPitted
+  - VgProduceIcepepper
+  reagents:
+  - reagents: [ JuiceLime ]
+    amount: 10
+  - reagents: [ TableSalt ]
+    amount: 5
+  time: 10
+  cookableWith: [ Mixing ]
+
+- type: vgRecipe
   id: VgRecipeGumbo
   result: VgFoodCatfishgumbo
   items:
@@ -2068,6 +2095,19 @@
   time: 10
 
 - type: vgRecipe
+  id: VgRecipeHummus
+  result: VgDippingSauceHummus
+  items:
+  - VgProduceSoybeans
+  reagents:
+  - reagents: [ JuiceLemon ]
+    amount: 10
+  - reagents: [ honey ]
+    amount: 5
+  time: 10
+  cookableWith: [ Mixing ]
+
+- type: vgRecipe
   id: VgRecipeIcecreamsandwich
   result: VgFoodIcecreamsandwich
   items:
@@ -2253,6 +2293,31 @@
   - VgFoodRawLobsterTail
   - VgFoodButter
   - VgProduceLemon
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipeLunachilaquiles
+  result: VgFoodChilaquiles
+  items:
+  - VgFoodTortillachip
+  - VgFoodTortillachip
+  - VgFoodTortillachip
+  - VgFoodTortillachip
+  - VgFoodZamMooncheese
+  - VgProduceKoibeans
+  - VgDippingSauceSalsa
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipeLunaqueso
+  result: VgDippingSauceQueso
+  items:
+  - VgFoodZamMooncheese
+  - VgFoodZamMooncheese
+  - VgProduceChili
+  reagents:
+  - reagents: [ Blackpepper ]
+    amount: 5
   time: 10
 
 - type: vgRecipe
@@ -3492,6 +3557,18 @@
   time: 10
 
 - type: vgRecipe
+  id: VgRecipeQueso
+  result: VgDippingSauceQueso
+  items:
+  - VgFoodCheesewedge
+  - VgFoodCheesewedge
+  - VgProduceChili
+  reagents:
+  - reagents: [ Blackpepper ]
+    amount: 5
+  time: 10
+
+- type: vgRecipe
   id: VgRecipeQuiche
   result: VgFoodQuiche
   items:
@@ -3812,6 +3889,18 @@
   - reagents: [ Blackpepper ]
     amount: 1
   time: 10
+
+- type: vgRecipe
+  id: VgRecipeSalsa
+  result: VgDippingSauceSalsa
+  items:
+  - VgProduceTomato
+  - VgProduceGarlic
+  reagents:
+  - reagents: [ JuiceLime ]
+    amount: 10
+  time: 10
+  cookableWith: [ Mixing ]
 
 - type: vgRecipe
   id: VgRecipeSaltcube
@@ -4669,6 +4758,11 @@
   reagents:
   - reagents: [ Water ]
     amount: 10
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipeTortillachips
+  result: VgChipBasket
   time: 10
 
 - type: vgRecipe

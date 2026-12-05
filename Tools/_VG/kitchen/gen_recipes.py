@@ -37,6 +37,11 @@ EXTRA_ITEMS = {
     '/obj/item/stack/ore/glass': 'SpaceQuartz',  # any amount, as vg13's istype() takes the whole stack
     '/obj/item/claypot': 'VgClayPot',
     '/obj/item/weapon/reagent_containers/food/condiment/caramel': 'VgCondimentCaramel',
+    '/obj/item/weapon/reagent_containers/food/dipping_sauce/queso': 'VgDippingSauceQueso',
+    '/obj/item/weapon/reagent_containers/food/dipping_sauce/guacamole': 'VgDippingSauceGuacamole',
+    '/obj/item/weapon/reagent_containers/food/dipping_sauce/salsa': 'VgDippingSauceSalsa',
+    '/obj/item/weapon/reagent_containers/food/dipping_sauce/hummus': 'VgDippingSauceHummus',
+    '/obj/item/weapon/chipbasket': 'VgChipBasket',
     '/obj/item/weapon/reagent_containers/food/condiment/gravy': 'VgCondimentGravy',
     '/obj/item/weapon/reagent_containers/food/condiment/gravy/gravybig': 'VgCondimentGravybig',
 }
