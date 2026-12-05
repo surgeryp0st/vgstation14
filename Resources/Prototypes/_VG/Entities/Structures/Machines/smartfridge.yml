@@ -1,0 +1,230 @@
+# vg13 /obj/machinery/smartfridge (kitchen/smartfridge.dm): refrigerated stores keeping what they accept in piles by
+# name on four shelves (VgSmartFridgeSystem). SS14's SmartFridge and SmartFridgeMedical are aliases of the chemistry
+# and medbay ones.
+- type: entity
+  id: VgSmartFridge
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  name: Foodstuff & Seeds Storage
+  description: A refrigerated storage unit for storing food and seeds.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/smartfridge.rsi
+    snapCardinals: true
+    layers:
+    - state: smartfridge-off
+    - state: smartfridge
+      map: [ "powered" ]
+      visible: false
+    - state: smartfridge-broken
+      map: [ "broken" ]
+      visible: false
+  - type: Icon
+    sprite: _VG/obj/smartfridge.rsi
+    state: smartfridge
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        powered:
+          True: { visible: true }
+          False: { visible: false }
+      enum.VgSmartFridgeVisuals.Broken:
+        broken:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Occluder
+  - type: Airtight
+  - type: PointLight
+    radius: 2
+    energy: 1
+    color: "#7BF9FF"
+  - type: ApcPowerReceiver
+    powerLoad: 100
+  - type: Machine
+    board: SmartFridgeCircuitboard
+  - type: ContainerContainer
+    containers:
+      smart_fridge_inventory: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - smart_fridge_inventory
+  - type: ActivatableUI
+    key: enum.VgSmartFridgeUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.VgSmartFridgeUiKey.Key:
+        type: VgSmartFridgeBoundUserInterface
+  - type: AntiRottingContainer
+  - type: VgSmartFridge
+    container: smart_fridge_inventory
+    accept:
+      components:
+      - VgGrown
+      - VgSeedPacket
+      - FitsInDispenser
+    acceptParents:
+    - VgFoodMeat
+    - VgFoodHoneycomb
+    - VgFoodEgg
+    - VgCondimentBase
+
+# vg13 /secure/medbay.
+- type: entity
+  id: VgSmartFridgeMedbay
+  parent: VgSmartFridge
+  name: Secure Medicine Storage
+  description: A refrigerated storage unit for storing medicine and chemicals. Only medical staff are permitted to access it.
+  components:
+  - type: Sprite
+    layers:
+    - state: medfridge-off
+    - state: medfridge
+      map: [ "powered" ]
+      visible: false
+    - state: medfridge-broken
+      map: [ "broken" ]
+      visible: false
+    - state: medfridge-deny
+      map: [ "deny" ]
+      visible: false
+  - type: Icon
+    state: medfridge
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        powered:
+          True: { visible: true }
+          False: { visible: false }
+      enum.VgSmartFridgeVisuals.Broken:
+        broken:
+          True: { visible: true }
+          False: { visible: false }
+      enum.VgSmartFridgeVisuals.Deny:
+        deny:
+          True: { visible: true }
+          False: { visible: false }
+  - type: AccessReader
+    access: [ [ "Chemistry" ], [ "Medical" ] ]
+  - type: VgSmartFridge
+    container: smart_fridge_inventory
+    accept:
+      components:
+      - FitsInDispenser
+      - Pill
+      tags:
+      - PillCanister
+    acceptParents: []
+
+# vg13 /chemistry: any reagent container or pill bottle.
+- type: entity
+  id: VgSmartFridgeChemistry
+  parent: VgSmartFridge
+  name: Smart Chemical Storage
+  description: A refrigerated storage unit for medicine and chemical storage.
+  components:
+  - type: VgSmartFridge
+    container: smart_fridge_inventory
+    accept:
+      components:
+      - Solution
+      tags:
+      - PillCanister
+    acceptParents: []
+
+# vg13 /condiments: the kitchen's, stocked with three of each.
+- type: entity
+  id: VgSmartFridgeCondiments
+  parent: VgSmartFridge
+  suffix: Condiments
+  components:
+  - type: VgSmartFridge
+    container: smart_fridge_inventory
+    accept:
+      components:
+      - VgGrown
+      - VgSeedPacket
+      - FitsInDispenser
+    acceptParents:
+    - VgFoodMeat
+    - VgFoodHoneycomb
+    - VgFoodEgg
+    - VgCondimentBase
+    startingItems:
+      VgCondimentHoney: 3
+      VgCondimentHotsauce: 3
+      VgCondimentColdsauce: 3
+      VgCondimentKetchup: 3
+      VgCondimentGravybig: 3
+      VgCondimentCinnamon: 3
+      VgCondimentSoysauce: 3
+      VgCondimentVinegar: 3
+      DrinkIceGlass: 3
+
+# vg13 /mini: just about anything, but only 11 w_class of it; sits on a table.
+- type: entity
+  id: VgMinifridge
+  parent: VgSmartFridge
+  name: Minifridge
+  description: A refrigerated storage unit for just about anything, with limited space.
+  components:
+  - type: Sprite
+    layers:
+    - state: minifridge-off
+    - state: minifridge
+      map: [ "powered" ]
+      visible: false
+    - state: minifridge-broken
+      map: [ "broken" ]
+      visible: false
+  - type: Icon
+    state: minifridge
+  - type: Occluder
+    enabled: false
+  - type: Airtight
+    airBlocked: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.3"
+        density: 100
+        mask:
+        - TabletopMachineMask
+        layer:
+        - TabletopMachineLayer
+  - type: Machine
+    board: VgMinifridgeCircuitboard
+  - type: VgSmartFridge
+    container: smart_fridge_inventory
+    maxContained: 11
+    accept:
+      components:
+      - Solution
+      - VgGrown
+      - VgSeedPacket
+      tags:
+      - PillCanister
+    acceptParents: []
+
+- type: entity
+  id: VgMinifridgeCircuitboard
+  parent: BaseMachineCircuitboard
+  name: minifridge machine board
+  description: A machine printed circuit board for a minifridge.
+  components:
+  - type: Sprite
+    state: service
+  - type: MachineBoard
+    prototype: VgMinifridge
+    stackRequirements:
+      Manipulator: 1
+      Glass: 2
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: VgMinifridgeCircuitboard
+  result: VgMinifridgeCircuitboard

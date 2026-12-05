@@ -399,6 +399,14 @@ atoms:
   /obj/machinery/space_heater/campfire/stove: {proto: VgStove}
   /obj/machinery/space_heater/campfire/stove/fireplace: {proto: VgFireplace}
   /obj/machinery/cooking/grill/spit: {proto: VgSpit}
+  /obj/machinery/bunsen_burner: {proto: VgBunsenBurner}
+  /obj/machinery/bunsen_burner/mapped: {proto: VgBunsenBurnerMapped}
+  /obj/machinery/bunsen_burner/mapping: {proto: VgBunsenBurnerFilled}
+  /obj/machinery/smartfridge: {proto: VgSmartFridge}
+  /obj/machinery/smartfridge/chemistry: {proto: VgSmartFridgeChemistry}
+  /obj/machinery/smartfridge/secure/medbay: {proto: VgSmartFridgeMedbay}
+  /obj/machinery/smartfridge/condiments: {proto: VgSmartFridgeCondiments}
+  /obj/machinery/smartfridge/mini: {proto: VgMinifridge}
   /obj/machinery/recharger: {proto: WeaponCapacitorRecharger}
   /obj/machinery/recharge_station: {proto: BorgCharger}
   /obj/machinery/cell_charger: {proto: PowerCellRecharger}

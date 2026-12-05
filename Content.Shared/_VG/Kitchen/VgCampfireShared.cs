@@ -51,3 +51,21 @@ public sealed partial class VgFadeOutComponent : Robust.Shared.GameObjects.Compo
 /// <summary>Marks a vg13 campfire, stove or fireplace for the client's campfire visualizer.</summary>
 [Robust.Shared.GameObjects.RegisterComponent]
 public sealed partial class VgCampfireVisualsComponent : Robust.Shared.GameObjects.Component;
+
+/// <summary>vg13 bunsen_burner update_icon(): bunsen0 off, bunsen1 lit, bunsen-1 with the fuel port open.</summary>
+[Serializable, NetSerializable]
+public enum VgBunsenVisuals : byte
+{
+    State,
+}
+
+[Serializable, NetSerializable]
+public enum VgBunsenState : sbyte
+{
+    Open = -1,
+    Off = 0,
+    On = 1,
+}
+
+[Serializable, NetSerializable]
+public sealed partial class VgBunsenDismantleDoAfterEvent : SimpleDoAfterEvent;

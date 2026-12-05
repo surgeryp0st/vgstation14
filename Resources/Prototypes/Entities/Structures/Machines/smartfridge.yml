@@ -1,6 +1,20 @@
+# VG: SmartFridge and SmartFridgeMedical are vg13's chemistry and medbay smartfridges
+# (Resources/Prototypes/_VG/Entities/Structures/Machines/smartfridge.yml); SS14's are kept, dormant, as SS14SmartFridge
+# and SS14SmartFridgeMedical.
+- type: entity
+  id: SmartFridge
+  parent: VgSmartFridgeChemistry
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  id: SmartFridgeMedical
+  parent: VgSmartFridgeMedbay
+  categories: [ HideSpawnMenu ]
+
 - type: entity
   parent: [BaseStructureDynamic, ConstructibleMachine, BaseMachinePowered, BaseConstructibleMachineDestructible]
-  id: SmartFridge
+  id: SS14SmartFridge # VG: was SmartFridge
+  categories: [ HideSpawnMenu ] # VG
   name: SmartFridge
   description: A refrigerated storage unit for keeping items cold and fresh.
   components:
@@ -130,8 +144,8 @@
   - type: AmbientMusicMarkerMedical
 
 - type: entity
-  parent: SmartFridge
-  id: SmartFridgeMedical
+  parent: SS14SmartFridge # VG: was SmartFridge
+  id: SS14SmartFridgeMedical # VG: was SmartFridgeMedical
   suffix: Medical
   components:
   - type: SmartFridge

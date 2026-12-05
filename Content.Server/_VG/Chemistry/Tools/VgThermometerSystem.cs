@@ -61,8 +61,9 @@ public sealed partial class VgThermometerSystem : EntitySystem
         if (args.Handled || !args.CanReach || args.Target is not { } target)
             return;
 
-        // The container on a heater or cooler.
-        if (HasComp<VgChemTemperComponent>(target) && TryComp<ItemPlacerComponent>(target, out var placer))
+        // The container on a heater, cooler or Bunsen burner.
+        if ((HasComp<VgChemTemperComponent>(target) || HasComp<Content.Server._VG.Kitchen.VgBunsenBurnerComponent>(target)) &&
+            TryComp<ItemPlacerComponent>(target, out var placer))
         {
             foreach (var held in placer.PlacedEntities)
             {

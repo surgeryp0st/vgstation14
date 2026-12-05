@@ -1,0 +1,147 @@
+# vg13 /obj/machinery/bunsen_burner (xenoarchaeology/tools/bunsen_burner.dm): VgBunsenBurnerSystem.
+
+- type: entity
+  id: VgBunsenBurner
+  name: bunsen burner
+  description: A fuel-consuming device designed for bringing chemical mixtures to boil.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/bunsen.rsi
+    drawdepth: SmallObjects
+    noRot: true
+    layers:
+    - state: bunsen0
+      map: [ "enum.VgBunsenVisuals.State" ]
+  - type: Icon
+    sprite: _VG/obj/bunsen.rsi
+    state: bunsen0
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgBunsenVisuals.State:
+        enum.VgBunsenVisuals.State:
+          Off: { state: bunsen0 }
+          On: { state: bunsen1 }
+          Open: { state: bunsen-1 }
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      itemcollide:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.14,-0.05,0.15,0.25"
+        layer:
+        - HighImpassable
+        hard: false
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.14,-0.05,0.15,0.25"
+        mask:
+        - TabletopMachineMask
+        layer:
+        - TabletopMachineLayer
+  - type: ItemPlacer
+    maxEntities: 1
+    whitelist:
+      components:
+      - FitsInDispenser
+  - type: PlaceableSurface
+    placeCentered: true
+  - type: Solution
+    id: fuel
+    solution:
+      maxVol: 250
+  - type: ExaminableSolution
+    solution: fuel
+  - type: PointLight
+    enabled: false
+    color: "#FAA019"
+    radius: 1
+    energy: 1
+  - type: VgCooktop # vg13 is_cooktop: the fuel's temperature, the default 500 J a tick (its cook_energy() reads a stat the fuel list lacks)
+    offset: 0,0.35
+  - type: VgBunsenBurner
+  - type: Construction
+    graph: VgBunsenBurner
+    node: burner
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 /bunsen_burner/mapped: the science break room's, keeping a mug of coffee hot.
+- type: entity
+  parent: MarkerBase
+  id: VgBunsenBurnerMapped
+  name: Bunsen burner with coffee spawner
+  components:
+  - type: EntityTableSpawner
+    offset: 0
+    table: !type:AllSelector
+      children:
+      - id: VgBunsenBurner
+      - id: DrinkHotCoffee
+  - type: Sprite
+    layers:
+    - sprite: Markers/cross.rsi
+      state: green
+    - sprite: _VG/obj/bunsen.rsi
+      state: bunsen0
+
+# vg13 /bunsen_burner/mapping: full of glycerol.
+- type: entity
+  parent: VgBunsenBurner
+  id: VgBunsenBurnerFilled
+  suffix: glycerol
+  components:
+  - type: Solution
+    id: fuel
+    solution:
+      maxVol: 250
+      reagents:
+      - ReagentId: glycerol
+        Quantity: 250
+
+# vg13 metal_recipes: bunsen burner, 4 sheets, 5 s.
+- type: constructionGraph
+  id: VgBunsenBurner
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: burner
+      steps:
+      - material: Steel
+        amount: 4
+        doAfter: 5
+  - node: burner
+    entity: VgBunsenBurner
+
+- type: construction
+  id: VgBunsenBurner
+  graph: VgBunsenBurner
+  startNode: start
+  targetNode: burner
+  category: construction-category-machines
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked

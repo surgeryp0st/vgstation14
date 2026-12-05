@@ -357,14 +357,11 @@
 1	/obj/item/trash/tray
 1	/obj/machinery/atmospherics/miner/oxygen
 1	/obj/item/weapon/cartridge/detective
-1	/obj/machinery/bunsen_burner
 1	/obj/machinery/floodlight
 1	/obj/item/weapon/cartridge/clown
 1	/obj/item/clothing/accessory/waterflower
 1	/obj/item/device/soundsynth
-1	/obj/machinery/smartfridge/chemistry
 1	/obj/item/toy/cards
-1	/obj/machinery/smartfridge/bloodbank/filled
 1	/obj/structure/piano
 1	/obj/machinery/bioprinter
 1	/obj/machinery/claw_machine
@@ -396,7 +393,6 @@
 1	/obj/machinery/computer/diseasesplicer
 1	/obj/item/weapon/book/manual/hydroponics_beekeeping
 1	/obj/item/weapon/book/manual/hydroponics_pod_people
-1	/obj/machinery/smartfridge
 1	/obj/item/weapon/storage/fancy/vials
 1	/obj/item/weapon/storage/lockbox/vials
 1	/obj/machinery/disease2/diseaseanalyser
@@ -454,13 +450,11 @@
 1	/obj/machinery/computer/library/checkout/remote_gallery
 1	/obj/item/weapon/reagent_containers/food/drinks/bottle/holywater
 1	/obj/item/weapon/nullrod
-1	/obj/machinery/bunsen_burner/mapped
 1	/obj/item/toy/gasha/minibutt
 1	/obj/machinery/media/jukebox/holyjuke
 1	/obj/machinery/r_n_d/destructive_analyzer
 1	/obj/machinery/computer/rdconsole/core
 1	/obj/item/weapon/storage/lockbox/diskettebox/open/research
-1	/obj/machinery/smartfridge/extract
 1	/obj/item/toy/gasha/borertoy
 1	/obj/machinery/computer/robotics
 1	/obj/machinery/computer/mecha
