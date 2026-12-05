@@ -655,3 +655,15 @@
 /obj/item/weapon/tank/oxygen: OxygenTankFilled
 /obj/item/weapon/tank/oxygen/red: OxygenTankFilled
 /obj/item/weapon/tank/plasma: PlasmaTankFilled
+
+# vg13 kitchen leftovers (2026-12-04)
+/obj/item/stack/sheet/wax: VgSheetWax1
+/obj/item/stack/sheet/wax/times_two: VgSheetWax2
+/obj/item/stack/sheet/wax/times_three: VgSheetWax3
+/obj/item/stack/sheet/wax/times_four: VgSheetWax4
+/obj/item/stack/sheet/wax/times_ten: VgSheetWax10
+/obj/item/stack/sheet/wax/bigstack: VgSheetWax20
+/obj/item/seeds: VgSeedsPoppyseed
+/obj/item/weapon/reagent_containers/food/drinks/dry_ramen: DrinkRamen
+/obj/item/weapon/storage/fancy/food_box/chicken_bucket: VgFoodBoxChickenBucket
+/obj/item/weapon/storage/fancy/food_box/vox_chicken_bucket: VgFoodBoxVoxChickenBucket

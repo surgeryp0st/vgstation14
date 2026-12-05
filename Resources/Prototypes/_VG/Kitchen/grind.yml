@@ -3,7 +3,7 @@
 # U_PER_SHEET is 20.
 #
 # Not ported, the reagent or item doesn't exist yet: wood and logs (sawdust; pulp when juiced), paper,
-# newspapers and books (pulp), diamond (diamond dust), phazon, reticulite, lead, wax and candles, nettles (formic acid),
+# newspapers and books (pulp), diamond (diamond dust), phazon, reticulite, lead, nettles (formic acid),
 # death nettles (phenol), charcoal and bone sheets, scrap, cherries (cherry jelly), plastellium, ectoplasm, egg shells,
 # rock slivers, ice crystals, novaflowers, the butt, green grapes, jungle and poison berries, potatoes, plump helmets,
 # pomegranates and pomegrenades.
@@ -137,3 +137,14 @@
 - type: vgGrind
   id: FoodWatermelonSlice
   juice: JuiceWatermelon
+
+# vg13: wax cakes (WAX = 5 a sheet) and candles (1.25; burnt down, 1).
+- type: vgGrind
+  id: VgSheetWax
+  grind: { wax: 5 }
+  mortar: { wax: 5 }
+  perSheet: true
+
+- type: vgGrind
+  id: Candle
+  grind: { wax: 1.25 }

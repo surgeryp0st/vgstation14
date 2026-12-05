@@ -402,19 +402,6 @@
     - !type:VgSay
       lines: [ vg-rogan-say ]
 
-- type: reagent
-  id: paincake
-  name: reagent-name-vg-paincake
-  group: Foods
-  desc: reagent-desc-vg-paincake
-  physicalDesc: reagent-physical-desc-powdery
-  flavor: sweet
-  color: "#B22222"
-
-- type: vgReagent
-  id: paincake
-  nutrimentFactor: 3 # 15 * REAGENTS_METABOLISM
-
 # ---------------------------------------------------------------- reagents_bio.dm, reagents_misc.dm, others
 
 - type: reagent
@@ -611,3 +598,128 @@
     target: 310.055
     rate: 7.5
     warmOnly: true
+
+# ---------------------------------------------------------------- leftovers
+
+# vg13 /datum/reagent/pancake_mix: cooked into pancakes in a frying pan.
+- type: reagent
+  id: pancake
+  name: reagent-name-vg-pancake
+  group: Foods
+  desc: reagent-desc-vg-pancake
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: sweet
+  color: "#E6C968"
+
+- type: vgReagent
+  id: pancake
+  nutrimentFactor: 3 # 15 * REAGENTS_METABOLISM
+
+# vg13 /datum/reagent/paincake_mix: warms the body 5 * TEMPERATURE_DAMAGE_COEFFICIENT a tick and hurts (20%: pain, 3 burn).
+- type: reagent
+  id: paincake
+  name: reagent-name-vg-paincake
+  group: Foods
+  desc: reagent-desc-vg-paincake
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: spicy
+  color: "#B22222"
+
+- type: vgReagent
+  id: paincake
+  nutrimentFactor: 3 # 15 * REAGENTS_METABOLISM
+  effects:
+  - !type:VgMoveBodyTemperature
+    target: 10000
+    rate: 7.5
+    warmOnly: true
+  - !type:VgGroup
+    chance: 20
+    effects:
+    - !type:VgPain
+      message: vg-paincake-stomach
+    - !type:VgAdjustDamage
+      type: Burn
+      amount: 3
+      flat: true
+
+# vg13 /datum/chemical_reaction/pancake_mix and paincake_mix (SUGARS: sugar or corn syrup).
+- type: reaction
+  id: VgPancakeMix
+  reactants:
+    Flour: { amount: 10 }
+    Milk: { amount: 30 }
+    Butter: { amount: 2 }
+    Egg: { amount: 8 }
+    TableSalt: { amount: 1 }
+    Sugar: { amount: 5 }
+  products:
+    pancake: 56
+
+- type: reaction
+  id: VgPancakeMixCornSyrup
+  reactants:
+    Flour: { amount: 10 }
+    Milk: { amount: 30 }
+    Butter: { amount: 2 }
+    Egg: { amount: 8 }
+    TableSalt: { amount: 1 }
+    cornsyrup: { amount: 5 }
+  products:
+    pancake: 56
+
+- type: reaction
+  id: VgPaincakeMix
+  reactants:
+    novaflour: { amount: 10 }
+    Milk: { amount: 30 }
+    Butter: { amount: 2 }
+    Egg: { amount: 8 }
+    TableSalt: { amount: 1 }
+    Sugar: { amount: 5 }
+  products:
+    paincake: 56
+
+- type: reaction
+  id: VgPaincakeMixCornSyrup
+  reactants:
+    novaflour: { amount: 10 }
+    Milk: { amount: 30 }
+    Butter: { amount: 2 }
+    Egg: { amount: 8 }
+    TableSalt: { amount: 1 }
+    cornsyrup: { amount: 5 }
+  products:
+    paincake: 56
+
+# vg13 /datum/reagent/virus_food: water, milk and oxygen for viruses (1 * REAGENTS_METABOLISM nutriment).
+- type: reagent
+  id: virusfood
+  name: reagent-name-vg-virusfood
+  group: Foods
+  desc: reagent-desc-vg-virusfood
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#899613"
+
+- type: vgReagent
+  id: virusfood
+  nutrimentFactor: 0.2
+
+- type: reaction
+  id: VgVirusFood
+  reactants:
+    Water: { amount: 5 }
+    Milk: { amount: 5 }
+  products:
+    virusfood: 15
+
+# vg13 /datum/reagent/vaporsalt: a mineral from alien plants. Not ported: drying a wet floor into a puff of smoke.
+- type: reagent
+  id: vaporsalt
+  name: reagent-name-vg-vaporsalt
+  group: Toxins
+  desc: reagent-desc-vg-vaporsalt
+  physicalDesc: reagent-physical-desc-crystalline
+  flavor: salty
+  color: "#BDE5F2"

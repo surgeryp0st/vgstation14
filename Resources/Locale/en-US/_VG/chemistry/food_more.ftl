@@ -119,3 +119,11 @@ vg-killerpheromones-start-3 = You feel like carnivorous beings are nearby! Do yo
 vg-greygoo-equilibrium = You feel a pleasant equilibrium settle across your mind.
 vg-greygoo-focused = You feel much more focused.
 vg-greygoo-lucid = Your mind is clear and lucid.
+
+reagent-name-vg-pancake = pancake mix
+reagent-desc-vg-pancake = A mix of flour, milk, butter, and egg yolk. ready to be cooked into delicious pancakes.
+vg-paincake-stomach = Your stomach hurts a lot.
+reagent-name-vg-virusfood = virus food
+reagent-desc-vg-virusfood = A mixture of water, milk, and oxygen. Virus cells can use this mixture to reproduce.
+reagent-name-vg-vaporsalt = vapor salts
+reagent-desc-vg-vaporsalt = A strange mineral found in alien plantlife that has been observed to vaporize some liquids.

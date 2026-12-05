@@ -34,6 +34,7 @@ public sealed class VgProcessorSystem : EntitySystem
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private Content.Server.Stack.StackSystem _stack = default!;
     [Dependency] private VgGrabSystem _grab = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
 
@@ -49,6 +50,8 @@ public sealed class VgProcessorSystem : EntitySystem
         Monkey,
         Chicken,
         Human,
+        /// <summary>vg13 /beeswax: a honeycomb becomes WAX_PER_HONEYCOMB wax cakes.</summary>
+        Wax,
     }
 
     /// <summary>vg13 typesof(/datum/food_processor_process), in order: the first whose input it's a kind of.</summary>
@@ -62,12 +65,16 @@ public sealed class VgProcessorSystem : EntitySystem
         ("VgProduceCarrotDiamond", Kind.Food, "VgFoodDiamondfriesProcessed"),
         ("VgProduceCarrot", Kind.Food, "VgFoodCarrotfriesProcessed"),
         ("VgProduceSoybeans", Kind.Food, "VgFoodSoydopeProcessed"),
+        ("VgFoodHoneycomb", Kind.Wax, "VgSheetWax1"),
         ("MobMonkey", Kind.Monkey, null),
         ("MobChicken", Kind.Chicken, "VgFoodChickenNuggets"),
         ("MobHuman", Kind.Human, "VgFoodChickenNuggets"),
     };
 
     private const string Food = "food";
+
+    /// <summary>vg13 WAX_PER_HONEYCOMB.</summary>
+    private const int WaxPerHoneycomb = 4;
     private const string ChickenSuit = "ClothingOuterSuitChicken";
     private const string ChickenHead = "ClothingHeadHatChickenhead";
 
@@ -287,6 +294,10 @@ public sealed class VgProcessorSystem : EntitySystem
                 QueueDel(what);
                 break;
             }
+            case Kind.Wax:
+                _stack.SpawnMultipleAtPosition(new Robust.Shared.Prototypes.EntProtoId(process.Output!), WaxPerHoneycomb, coords);
+                QueueDel(what);
+                break;
             case Kind.Poison:
                 if (TryComp<VgPoisonSacsComponent>(what, out var sacs))
                 {

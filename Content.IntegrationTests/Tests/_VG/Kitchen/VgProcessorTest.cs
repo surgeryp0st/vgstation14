@@ -51,4 +51,26 @@ public sealed class VgProcessorTest : InteractionTest
         SEntMan.System<SharedSolutionContainerSystem>().TryGetSolution(carp, "food", out _, out var sol);
         Assert.That(sol!.GetTotalPrototypeQuantity("CarpoToxin").Float(), Is.Zero);
     }
+
+    [Test]
+    public async Task HoneycombBecomesWax()
+    {
+        await SpawnTarget("VgFoodProcessor");
+        await SpawnEntity("APCBasic", SEntMan.GetCoordinates(TargetCoords));
+        await RunTicks(1);
+        var uid = SEntMan.GetEntity(Target!.Value);
+        var comp = SEntMan.GetComponent<VgProcessorComponent>(uid);
+        var sys = SEntMan.System<VgProcessorSystem>();
+        await Server.WaitPost(() =>
+        {
+            Assert.That(sys.AddTo((uid, comp), SEntMan.SpawnEntity("VgFoodHoneycomb", SEntMan.GetCoordinates(TargetCoords)), SPlayer));
+            sys.TurnOn((uid, comp), SPlayer);
+        });
+        await RunTicks(Pair.SecondsToTicks(13));
+
+        Assert.That(Count("VgFoodHoneycomb"), Is.Zero);
+        var wax = SEntMan.EntityQuery<Content.Shared.Stacks.StackComponent>()
+            .Where(s => s.StackTypeId == "VgWax").Sum(s => s.Count);
+        Assert.That(wax, Is.EqualTo(4));
+    }
 }

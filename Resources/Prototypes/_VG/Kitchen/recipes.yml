@@ -859,6 +859,15 @@
   cookableWith: [ Mixing ]
 
 - type: vgRecipe
+  id: VgRecipeChickenDrumsticks
+  result: VgFoodBoxChickenBucket
+  items:
+  - MaterialCardboard
+  - VgFoodMeatRawchicken
+  - VgFoodMeatRawchicken
+  time: 10
+
+- type: vgRecipe
   id: VgRecipeChickenNuggets
   result: VgFoodChickenNuggets
   items:
@@ -3178,6 +3187,14 @@
   time: 10
 
 - type: vgRecipe
+  id: VgRecipePancake
+  result: VgFoodPancake
+  reagents:
+  - reagents: [ pancake ]
+    amount: 5
+  time: 10
+
+- type: vgRecipe
   id: VgRecipePannacotta
   result: VgFoodPannacotta
   items:
@@ -3429,6 +3446,17 @@
   time: 10
 
 - type: vgRecipe
+  id: VgRecipePoppypretzel
+  result: VgFoodPoppypretzel
+  items:
+  - VgSeedsPoppyseed
+  - VgFoodEgg
+  reagents:
+  - reagents: [ Flour ]
+    amount: 5
+  time: 10
+
+- type: vgRecipe
   id: VgRecipePorktenderloin
   result: VgFoodPorktenderloin
   items:
@@ -3576,6 +3604,16 @@
   - VgProduceGarlic
   - VgFoodEgg
   - VgFoodCheesewedge
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipeRamen
+  result: DrinkRamen
+  items:
+  - MaterialCardboard
+  reagents:
+  - reagents: [ Flour ]
+    amount: 5
   time: 10
 
 - type: vgRecipe
@@ -4828,6 +4866,17 @@
   cookableWith: [ Mixing ]
 
 - type: vgRecipe
+  id: VgRecipeVanishingstew
+  result: VgFoodVanishingstew
+  items:
+  - VgProduceMushroomChickenshroom
+  - VgProduceMushroomChickenshroom
+  reagents:
+  - reagents: [ vaporsalt ]
+    amount: 5
+  time: 10
+
+- type: vgRecipe
   id: VgRecipeVegetablepizza
   result: VgFoodSliceablePizzaVegetablepizza
   items:
@@ -4890,6 +4939,26 @@
   items:
   - VgProducePotato
   time: 10
+
+- type: vgRecipe
+  id: VgRecipeVoxChickenDrumstick
+  result: VgFoodBoxVoxChickenBucket
+  items:
+  - MaterialCardboard
+  - VgFoodMeatRawchickenRawVoxChicken
+  - VgFoodMeatRawchickenRawVoxChicken
+  time: 10
+  priority: 1
+
+- type: vgRecipe
+  id: VgRecipeVoxChickenDrumstickPox
+  result: VgFoodBoxVoxChickenBucket
+  items:
+  - MaterialCardboard
+  - VgFoodMeatRawchickenVox
+  - VgFoodMeatRawchickenVox
+  time: 10
+  priority: 1
 
 - type: vgRecipe
   id: VgRecipeVoxChickenTenders
@@ -4969,6 +5038,54 @@
   - VgFoodEgg
   reagents:
   - reagents: [ Flour ]
+    amount: 10
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipeWaxcake
+  result: VgSheetWax1
+  reagents:
+  - reagents: [ wax ]
+    amount: 5
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipeWaxcakeTimesFour
+  result: VgSheetWax4
+  reagents:
+  - reagents: [ wax ]
+    amount: 20
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipeWaxcakeTimesTen
+  result: VgSheetWax10
+  reagents:
+  - reagents: [ wax ]
+    amount: 50
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipeWaxcakeTimesThree
+  result: VgSheetWax3
+  reagents:
+  - reagents: [ wax ]
+    amount: 15
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipeWaxcakeTimesTwenty
+  result: VgSheetWax20
+  reagents:
+  - reagents: [ wax ]
+    amount: 100
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipeWaxcakeTimesTwo
+  result: VgSheetWax2
+  reagents:
+  - reagents: [ wax ]
     amount: 10
   time: 10
 
@@ -5115,6 +5232,19 @@
   - reagents: [ Radium ]
     amount: 5
   time: 10
+
+- type: vgRecipe
+  id: VgRecipeYogurt
+  result: VgFoodYogurt
+  items:
+  - VgProduceGreengrapes
+  reagents:
+  - reagents: [ Cream ]
+    amount: 10
+  - reagents: [ virusfood ]
+    amount: 5
+  time: 10
+  cookableWith: [ Mixing ]
 
 - type: vgRecipe
   id: VgRecipeZhulongcaofan

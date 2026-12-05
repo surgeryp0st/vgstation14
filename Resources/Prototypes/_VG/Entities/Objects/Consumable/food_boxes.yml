@@ -1,0 +1,49 @@
+# vg13 /obj/item/weapon/storage/fancy/food_box (fancy.dm): six slots for snacks.
+
+# vg13 /food_box/chicken_bucket: microwaved from cardboard and two raw chickens, six drumsticks inside. Not ported:
+# becoming an empty bucket (VgTrashChickenBucket) when the last drumstick comes out.
+- type: entity
+  parent: BoxCardboard
+  id: VgFoodBoxChickenBucket
+  name: chicken bucket
+  description: Now we're doing it!
+  components:
+  - type: Sprite
+    sprite: _VG/obj/food_box.rsi
+    state: kfc_drumsticks
+  - type: Icon
+    sprite: _VG/obj/food_box.rsi
+    state: kfc_drumsticks
+  - type: Storage
+    grid:
+    - 0,0,5,0
+    whitelist:
+      components:
+      - Edible
+  - type: Item
+    sprite: _VG/obj/food_box.rsi
+    size: Normal
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: VgFoodChickenDrumstick
+          amount: 6
+
+# vg13 /food_box/vox_chicken_bucket.
+- type: entity
+  parent: VgFoodBoxChickenBucket
+  id: VgFoodBoxVoxChickenBucket
+  name: vox chicken bucket
+  description: I'll have two number 9s, a number 9 large, a number 6 with extra dip, a number 7, two number 45s, one with cheese, and a large soda.
+  components:
+  - type: Sprite
+    state: vox_drumstick_bucket
+  - type: Icon
+    state: vox_drumstick_bucket
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: VgFoodVoxChickenDrumstick
+          amount: 6

@@ -99,6 +99,20 @@ public sealed class VgVineTest : InteractionTest
     }
 
     [Test]
+    public async Task PlantBagPicksAndCollects()
+    {
+        await Floor();
+        var vine = await SpawnVine(Seed("VgSeedGlowshroom"));
+        vine.Comp.Harvest = true;
+        var bag = SEntMan.GetEntity(await PlaceInHands("PlantBag"));
+        await Interact();
+        Assert.That(vine.Comp.Harvest, Is.False);
+        var stored = SEntMan.GetComponent<Content.Shared.Storage.StorageComponent>(bag).Container.ContainedEntities;
+        Assert.That(stored, Is.Not.Empty, "the fruit lands at the picker's feet and goes in the bag");
+        Assert.That(stored.All(e => SEntMan.HasComponent<VgGrownComponent>(e)));
+    }
+
+    [Test]
     public async Task SpaceVineEventPlantsAFullStrengthPatch()
     {
         await Server.WaitPost(() =>

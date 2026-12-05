@@ -57,6 +57,7 @@ public sealed class VgVineSystem : EntitySystem
     [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private SharedBuckleSystem _buckle = default!;
     [Dependency] private SharedToolSystem _tool = default!;
+    [Dependency] private Content.Shared.Storage.EntitySystems.SharedStorageSystem _storage = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TurfSystem _turf = default!;
     [Dependency] private VgArmorSystem _armor = default!;
@@ -434,13 +435,14 @@ public sealed class VgVineSystem : EntitySystem
         QueueDel(ent);
     }
 
-    private void GenerateProduct(Entity<VgVineComponent> ent, VgSeedData seed, float yieldMod)
+    /// <summary>vg13 generate_product(): at the picker's feet (harvest() with them next to it), else on the vine.</summary>
+    private void GenerateProduct(Entity<VgVineComponent> ent, VgSeedData seed, float yieldMod, EntityUid? picker = null)
     {
         _tray.RegisterLine(seed);
         var count = (int) MathF.Round(seed.Yield * yieldMod);
         if (seed.Products.Count == 0)
             return;
-        var coords = Transform(ent).Coordinates;
+        var coords = picker is { } p ? Transform(p).Coordinates : Transform(ent).Coordinates;
         for (var i = 0; i < count; i++)
             _grown.SpawnProduct(_random.Pick(seed.Products), coords, seed);
     }
@@ -487,6 +489,22 @@ public sealed class VgVineSystem : EntitySystem
     {
         if (args.Handled || ent.Comp.Seed is not { } seed)
             return;
+
+        // vg13: a plant bag picks the vine as a hand would, then scoops up the produce on the user's tile.
+        if (TryComp<Content.Shared.Storage.StorageComponent>(args.Used, out var bag) &&
+            bag.Whitelist?.Components?.Contains("VgGrown") == true)
+        {
+            args.Handled = true;
+            Pick(ent, seed, args.User);
+            foreach (var produce in _lookup.GetEntitiesInRange<VgGrownComponent>(Transform(args.User).Coordinates, 0.5f).ToList())
+            {
+                if (!_storage.Insert(args.Used, produce, out _, user: args.User, playSound: false))
+                    break;
+            }
+
+            return;
+        }
+
         if (!_tool.HasQuality(args.Used, "Cutting") && !_tool.HasQuality(args.Used, "Slicing"))
             return;
         args.Handled = true;
@@ -517,16 +535,21 @@ public sealed class VgVineSystem : EntitySystem
             return;
         args.Handled = true;
 
+        Pick(ent, seed, args.User);
+    }
+
+    private void Pick(Entity<VgVineComponent> ent, VgSeedData seed, EntityUid user)
+    {
         if (Victim(ent) is { } victim)
         {
-            ManualUnbuckle(ent, victim, args.User);
+            ManualUnbuckle(ent, victim, user);
             return;
         }
 
         if (!ent.Comp.Harvest)
             return;
-        Self(args.User, "vg-vine-harvest", ("plant", seed.DisplayName));
-        GenerateProduct(ent, seed, 1f);
+        Self(user, "vg-vine-harvest", ("plant", seed.DisplayName));
+        GenerateProduct(ent, seed, 1f, user);
         AfterHarvest(ent);
     }
 
