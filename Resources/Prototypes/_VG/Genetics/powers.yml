@@ -322,3 +322,15 @@
   activationMessages: [ vg-gene-charge-on ]
   deactivationMessages: [ vg-gene-charge-off ]
   actions: [ VgActionCharge ]
+
+# vg13 /datum/dna/gene/basic/superfart (goon_powers.dm): see VgFartSystem.
+- type: vgGene
+  id: VgGeneSuperFart
+  name: vg-gene-super-fart
+  block: SUPERFART
+  kind: Basic
+  good: true
+  desc: vg-gene-super-fart-desc
+  activationMessages: [ vg-gene-super-fart-on ]
+  deactivationMessages: [ vg-gene-super-fart-off ]
+  mutation: super_fart

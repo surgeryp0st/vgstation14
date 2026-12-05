@@ -346,3 +346,8 @@ vg-gene-charge-on = You feel a surge of energy in your body.
 vg-gene-charge-off = You suddenly don't feel so pumped.
 
 vg-gene-monkey = Monkey
+
+vg-gene-super-fart = High-Pressure Intestines
+vg-gene-super-fart-desc = Vastly increases the gas capacity of the subject's digestive tract.
+vg-gene-super-fart-on = You feel bloated and gassy.
+vg-gene-super-fart-off = You no longer feel gassy. What a relief!

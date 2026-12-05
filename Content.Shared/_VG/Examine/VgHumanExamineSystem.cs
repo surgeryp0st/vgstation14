@@ -154,6 +154,13 @@ public sealed partial class VgHumanExamineSystem : EntitySystem
                 Push(ref args, "vg-examine-radiation", target);
             }
 
+            // vg13 M_DWARF.
+            if (TryComp<Content.Shared._VG.Genetics.VgDnaComponent>(ent, out var dna) &&
+                dna.Mutations.Contains(Content.Shared._VG.Genetics.VgMutations.Dwarf))
+            {
+                Push(ref args, "vg-examine-dwarf", target);
+            }
+
             if (_mobState.IsIncapacitated(ent) || _status.IsAsleep(ent))
             {
                 Push(ref args, "vg-examine-unconscious", target);

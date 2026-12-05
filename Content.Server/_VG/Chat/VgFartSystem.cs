@@ -12,6 +12,12 @@ using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Mind;
 using Content.Shared.Roles.Jobs;
+using System.Numerics;
+using Content.Server.Camera;
+using Content.Shared._VG.Status;
+using Content.Shared.DoAfter;
+using Content.Shared.Gravity;
+using Content.Shared.Throwing;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Random;
@@ -40,19 +46,30 @@ public sealed class VgFartSystem : EntitySystem
     [Dependency] private SharedMindSystem _minds = default!;
     [Dependency] private VgClothingSystem _clothing = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
+    [Dependency] private CameraRecoilSystem _camera = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedGravitySystem _gravity = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private VgStatusSystem _status = default!;
 
     public const string Emote = "VgFart";
     public static readonly TimeSpan Cooldown = TimeSpan.FromSeconds(20);
     private const float AoeRange = 2;
 
+    /// <summary>vg13: M_SUPER_FART adds 3 to the gas's reach and blasts everyone in it away.</summary>
+    private const float SuperRange = 3;
+
     private static readonly SoundSpecifier FartSound = new SoundPathSpecifier("/Audio/_VG/Misc/fart.ogg");
     private static readonly SoundSpecifier ToxicSound = new SoundPathSpecifier("/Audio/_VG/Effects/superfart.ogg");
+    private static readonly SoundSpecifier StrainSound = new SoundPathSpecifier("/Audio/Effects/smoke.ogg");
     private static readonly SoundSpecifier ClownSound = new SoundCollectionSpecifier("VgClownFart");
 
     public override void Initialize()
     {
         SubscribeLocalEvent<VgBodyComponent, BeforeEmoteEvent>(OnBeforeEmote);
         SubscribeLocalEvent<VgBodyComponent, EmoteEvent>(OnEmote);
+        SubscribeLocalEvent<VgBodyComponent, VgSuperFartDoAfterEvent>(OnSuperFart);
     }
 
     private TimeSpan CooldownOf(EntityUid uid)
@@ -93,18 +110,88 @@ public sealed class VgFartSystem : EntitySystem
         }
 
         var dna = CompOrNull<VgDnaComponent>(ent);
+        var super = dna != null && dna.Mutations.Contains(VgMutations.SuperFart);
+        var range = AoeRange + (super ? SuperRange : 0);
+        var farted = false;
         if (dna != null && dna.Mutations.Contains(VgMutations.ToxicFarts))
         {
             _audio.PlayPvs(ToxicSound, ent, AudioParams.Default.WithVolume(-3));
-            ToxicFart(ent, coords);
+            ToxicFart(ent, coords, range);
+            farted = true;
+        }
+
+        if (super)
+        {
+            // vg13: hunch down for three seconds, then let go.
+            _audio.PlayPvs(StrainSound, ent);
+            _vgPopup.Visible(ent, VgHtml.ToMarkup(Loc.GetString("vg-emote-fart-hunch", ("user", VgHtml.Escape(Name(ent))))), null, null);
+            _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, ent, TimeSpan.FromSeconds(3), new VgSuperFartDoAfterEvent(), ent)
+            {
+                BreakOnMove = true,
+                BreakOnDamage = true,
+            });
             return;
         }
+
+        if (farted)
+            return;
 
         var clown = _minds.TryGetMind(ent, out var mind, out _) && _jobs.MindTryGetJobId(mind, out var job) && job == "Clown";
         _audio.PlayPvs(clown ? ClownSound : FartSound, ent, AudioParams.Default.WithVolume(-3).WithVariation(0.125f));
     }
 
-    private void ToxicFart(EntityUid uid, Robust.Shared.Map.EntityCoordinates coords)
+    /// <summary>vg13 M_SUPER_FART after the do_after: everyone within five tiles knocked down, stunned and pushed away.</summary>
+    private void OnSuperFart(Entity<VgBodyComponent> ent, ref VgSuperFartDoAfterEvent args)
+    {
+        if (args.Handled)
+            return;
+        args.Handled = true;
+
+        if (args.Cancelled)
+        {
+            _vgPopup.Self(ent, VgHtml.ToMarkup(Loc.GetString("vg-emote-fart-interrupted")), null);
+            return;
+        }
+
+        SuperFart(ent);
+    }
+
+    public void SuperFart(EntityUid uid)
+    {
+        var size = _random.Pick(new[] { "tremendous", "gigantic", "colossal" });
+        _vgPopup.Visible(uid, VgHtml.ToMarkup(Loc.GetString("vg-emote-fart-super", ("user", VgHtml.Escape(Name(uid))), ("size", size))), null, null);
+        _audio.PlayPvs(ToxicSound, uid);
+
+        var origin = _transform.GetMapCoordinates(uid);
+        var range = AoeRange + SuperRange;
+        foreach (var other in _lookup.GetEntitiesInRange<VgStatusComponent>(origin, range + 0.5f))
+        {
+            if (!_interaction.InRangeUnobstructed(uid, other.Owner, range + 0.5f))
+                continue;
+
+            _camera.KickCamera(other, _random.NextVector2(0.5f));
+            if (other.Owner == uid)
+                continue;
+
+            _vgPopup.Self(other, VgHtml.ToMarkup(Loc.GetString("vg-emote-fart-flying")), null);
+            _status.Knockdown(other, 5);
+            _status.Stun(other, 5);
+
+            // vg13 step_away() three times.
+            var away = _transform.GetMapCoordinates(other).Position - origin.Position;
+            away = away.LengthSquared() < 0.01f ? _random.NextVector2(1f) : Vector2.Normalize(away);
+            _throwing.TryThrow(other, away * 3, 10f, uid, recoil: false);
+        }
+
+        if (_gravity.IsWeightless(uid))
+        {
+            _vgPopup.Self(uid, VgHtml.ToMarkup(Loc.GetString("vg-emote-fart-space")), null);
+            var facing = Transform(uid).LocalRotation.ToWorldVec();
+            _throwing.TryThrow(uid, facing * 5, 5f, recoil: false);
+        }
+    }
+
+    private void ToxicFart(EntityUid uid, Robust.Shared.Map.EntityCoordinates coords, float range)
     {
         if (!_inventory.TryGetSlotEntity(uid, "outerClothing", out var suit) || !CoversLowerTorso(suit.Value))
             return;
@@ -116,9 +203,9 @@ public sealed class VgFartSystem : EntitySystem
             return;
         }
 
-        foreach (var other in _lookup.GetEntitiesInRange<BloodstreamComponent>(coords, AoeRange + 0.5f))
+        foreach (var other in _lookup.GetEntitiesInRange<BloodstreamComponent>(coords, range + 0.5f))
         {
-            if (_internals.AreInternalsWorking(other) || !_interaction.InRangeUnobstructed(uid, other.Owner, AoeRange + 0.5f))
+            if (_internals.AreInternalsWorking(other) || !_interaction.InRangeUnobstructed(uid, other.Owner, range + 0.5f))
                 continue;
             Drug(other, _random.Next(1, 51));
         }

@@ -5,6 +5,12 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Inventory;
 using Robust.Client.GameObjects;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Map;
+using Robust.Shared.Maths;
+using Content.Shared._VG.Movement;
+using Content.Shared._VG.Status;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Examine;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -73,6 +79,51 @@ public sealed class VgGeneLeftoversTest
             var solutions = entMan.System<SharedSolutionContainerSystem>();
             Assert.That(solutions.TryGetSolution(farter, "bloodstream", out _, out var chemicals));
             Assert.That(chemicals!.GetTotalPrototypeQuantity("SpaceDrugs").Float(), Is.InRange(10f, 50f));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task StrongSuperFartAndMidget()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var hands = entMan.System<SharedHandsSystem>();
+            var mapSystem = entMan.System<SharedMapSystem>();
+            for (var x = 0; x <= 4; x++)
+                mapSystem.SetTile(map.Grid, map.Grid.Comp, new Vector2i(x, 0), map.Tile.Tile);
+
+            // vg13 MUSTTWOHAND: M_STRONG takes it in one hand.
+            var weakling = entMan.SpawnEntity("MobHuman", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+            var beacon = entMan.SpawnEntity("PlushieRatvar", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+            hands.TryPickupAnyHand(weakling, entMan.SpawnEntity("Crowbar", map.GridCoords));
+            Assert.That(hands.TryPickupAnyHand(weakling, beacon), Is.False, "needs both hands");
+            var strong = entMan.SpawnEntity("MobHuman", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+            entMan.GetComponent<VgDnaComponent>(strong).Mutations.Add(VgMutations.Strong);
+            hands.TryPickupAnyHand(strong, entMan.SpawnEntity("Crowbar", map.GridCoords));
+            Assert.That(hands.TryPickupAnyHand(strong, beacon), "one hand will do");
+
+            // vg13 M_SUPER_FART: everyone around knocked down and stunned.
+            var farter = entMan.SpawnEntity("MobHuman", new EntityCoordinates(map.Grid, 2.5f, 0.5f));
+            var bystander = entMan.SpawnEntity("MobHuman", new EntityCoordinates(map.Grid, 3.5f, 0.5f));
+            entMan.System<VgFartSystem>().SuperFart(farter);
+            Assert.That(entMan.HasComponent<Content.Shared.Stunnable.StunnedComponent>(bystander), "sent flying");
+            Assert.That(entMan.HasComponent<Content.Shared.Stunnable.StunnedComponent>(farter), Is.False);
+
+            // vg13 M_DWARF: PASSTABLE.
+            var midget = entMan.SpawnEntity("MobHuman", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+            entMan.SpawnEntity("Table", new EntityCoordinates(map.Grid, 1.5f, 0.5f));
+            var movement = entMan.System<VgTileMovementSystem>();
+            Assert.That(movement.Blocker(midget, map.Grid, new Vector2i(0, 0), new Vector2i(1, 0)), Is.Not.Null, "tables hold people back");
+            var dna = entMan.GetComponent<VgDnaComponent>(midget);
+            dna.Mutations.Add(VgMutations.Dwarf);
+            Assert.That(movement.Blocker(midget, map.Grid, new Vector2i(0, 0), new Vector2i(1, 0)), Is.Null, "but not a midget");
         });
 
         await pair.CleanReturnAsync();

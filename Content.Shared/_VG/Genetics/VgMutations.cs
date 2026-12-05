@@ -18,6 +18,7 @@ public static class VgMutations
     public const string Tk = "tk";
     public const string Horns = "horns";
     public const string ToxicFarts = "toxic_farts";
+    public const string SuperFart = "super_fart";
     public const string Lactose = "lactose";
     public const string Noir = "noir";
     public const string Hulk = "hulk";

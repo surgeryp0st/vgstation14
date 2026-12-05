@@ -26,6 +26,8 @@ vg-examine-oxygen = <span class='info'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE
 vg-examine-toxin = <span class='warning'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-BASIC($target, "look", "looks")} sickly.</span>
 vg-examine-radiation = <span class='blob'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} reddish blotches on {POSS-ADJ($target)} skin.</span>
 
+vg-examine-dwarf = {CAPITALIZE(SUBJECT($target))} {CONJUGATE-BE($target)} a short, sturdy creature fond of drink and industry.
+
 vg-examine-unconscious = <span class='warning'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-BE($target)}n't responding to anything around {OBJECT($target)} and {CONJUGATE-BASIC($target, "seem", "seems")} to be asleep.</span>
 vg-examine-not-breathing = <span class='warning'>{CAPITALIZE(SUBJECT($target))} {CONJUGATE-BASIC($target, "do", "does")} not appear to be breathing.</span>
 
