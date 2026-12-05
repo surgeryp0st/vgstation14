@@ -33,6 +33,18 @@
         - MobMask
         layer:
         - MobLayer
+  # vg13 scoop_up() into /obj/item/weapon/holder/diona: a help-intent click with an empty hand picks it up; it can be
+  # worn on the head, and wriggles out when it moves.
+  - type: Item
+    size: Normal
+    sprite: _VG/mob/nymph_holder.rsi
+  - type: Clothing
+    quickEquip: false
+    sprite: _VG/mob/nymph_holder.rsi
+    slots:
+    - HEAD
+  - type: CanEscapeInventory
+    baseResistTime: 0.5
   - type: Inventory
     speciesId: cat
     templateId: pet
