@@ -93,8 +93,6 @@ vg-plant-mutate-species = <span class='alert'>The</span> <span class='italics,al
 
 ## vg13 plant analyzer (Content.Server/_VG/Botany/Hydroponics/VgPlantAnalyzerSystem.cs)
 vg-plant-analyzer-window = Plant analyzer
-vg-plant-analyzer-print = print report
-vg-plant-analyzer-clear = clear
 vg-plant-analyzer-print-verb = Print Plant Report
 vg-plant-analyzer-nothing = {CAPITALIZE(THE($analyzer))} can tell you nothing about {THE($target)}.
 vg-plant-analyzer-scan = {CAPITALIZE(THE($user))} runs the scanner over {THE($target)}.
@@ -172,6 +170,75 @@ vg-plant-analyzer-very-juicy = Its fruit is excessively soft and juicy.
 vg-plant-analyzer-biolum = It is bio-luminescent.
 vg-plant-analyzer-biolum-white = It is bio-luminescent and glows pure white.
 vg-plant-analyzer-biolum-colour = It is <font color='{$colour}'>bio-luminescent</font>.
+
+## The analyzer's window (Content.Client/_VG/Botany/Hydroponics/VgPlantAnalyzerWindow.xaml)
+vg-plant-analyzer-ui-print = Print report
+vg-plant-analyzer-ui-clear = Clear
+vg-plant-analyzer-ui-variety = variety #{$uid}
+vg-plant-analyzer-ui-genes = Genes
+vg-plant-analyzer-ui-traits = Traits
+vg-plant-analyzer-ui-tray = Tray
+vg-plant-analyzer-ui-needs = Needs and tolerances
+vg-plant-analyzer-ui-consumes = Consumes per cycle
+vg-plant-analyzer-ui-exudes = Exudes per cycle
+vg-plant-analyzer-ui-gas-absorb = Absorbs them, gaining potency; its produce turns them into reagents.
+vg-plant-analyzer-ui-produces = Grows (at this potency)
+vg-plant-analyzer-ui-contains = This sample contains
+vg-plant-analyzer-ui-in-tray = Poured in the tray
+vg-plant-analyzer-ui-none = None
+vg-plant-analyzer-ui-health = Health
+vg-plant-analyzer-ui-growth = Growth
+vg-plant-analyzer-ui-dead = Dead
+vg-plant-analyzer-ui-ready = Ready to harvest
+vg-plant-analyzer-ui-age = Age {$age} of {$maturation} to mature
+vg-plant-analyzer-ui-water = Water
+vg-plant-analyzer-ui-blood = Blood
+vg-plant-analyzer-ui-toxins = Toxins
+vg-plant-analyzer-ui-water-toxins = Water and toxins
+vg-plant-analyzer-ui-fluid = Fluids
+vg-plant-analyzer-ui-nutrients = Nutrients
+vg-plant-analyzer-ui-pests = Pests
+vg-plant-analyzer-ui-weeds = Weeds
+vg-plant-analyzer-ui-tolerates = tolerates {$amount}
+vg-plant-analyzer-ui-warn-light = Improper light level
+vg-plant-analyzer-ui-warn-heat = Improper temperature
+vg-plant-analyzer-ui-warn-pressure = Improper environment pressure
+vg-plant-analyzer-ui-warn-gas = Improper gas environment
+vg-plant-analyzer-ui-temperature = Temperature
+vg-plant-analyzer-ui-pressure = Pressure
+vg-plant-analyzer-ui-light = Light
+vg-plant-analyzer-ui-ideal = {$ideal} {$unit} ± {$tolerance}
+vg-plant-analyzer-ui-range = {$low} to {$high} {$unit}
+vg-plant-analyzer-ui-per-cycle = {$amount} u per cycle
+vg-plant-analyzer-ui-not-needed = Not needed
+vg-plant-analyzer-ui-affinity = Toxin affinity
+vg-plant-analyzer-ui-affinity-low = {$affinity}: drinks water, hurt by toxins
+vg-plant-analyzer-ui-affinity-mid = {$affinity}: drinks both
+vg-plant-analyzer-ui-affinity-high = {$affinity}: drinks toxins, hurt by water
+vg-plant-analyzer-ui-pest-tolerance = Pest tolerance
+vg-plant-analyzer-ui-weed-tolerance = Weed tolerance
+vg-plant-analyzer-ui-sensitivity-low = {$tolerance}: sensitive
+vg-plant-analyzer-ui-sensitivity-mid = {$tolerance}: average
+vg-plant-analyzer-ui-sensitivity-high = {$tolerance}: resistant
+vg-plant-analyzer-tag-perennial = Perennial
+vg-plant-analyzer-tag-auto-harvest = Self-harvesting
+vg-plant-analyzer-tag-mutable = Highly mutable
+vg-plant-analyzer-tag-immutable = Immutable
+vg-plant-analyzer-tag-subspecies = Subspecies
+vg-plant-analyzer-tag-varieties = Several fruits
+vg-plant-analyzer-tag-creeper = Creeper
+vg-plant-analyzer-tag-vine = Spreading vine
+vg-plant-analyzer-tag-hematophage = Hematophage
+vg-plant-analyzer-tag-omnivorous = Omnivorous
+vg-plant-analyzer-tag-carnivorous = Carnivorous
+vg-plant-analyzer-tag-alters-temp = Alters heat
+vg-plant-analyzer-tag-ligneous = Ligneous
+vg-plant-analyzer-tag-thorny = Thorny
+vg-plant-analyzer-tag-stinging = Stinging
+vg-plant-analyzer-tag-teleporting = Bluespace
+vg-plant-analyzer-tag-juicy = Juicy
+vg-plant-analyzer-tag-very-juicy = Very juicy
+vg-plant-analyzer-tag-glows = Bioluminescent
 
 ## Soil, plastic trays and clay pots (soil.dm, hydro_tools.dm, flora.dm)
 vg-tray-soil-clear = You clear up {THE($tray)}!

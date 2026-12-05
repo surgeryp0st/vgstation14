@@ -57,6 +57,10 @@
       "directions": 4
     },
     {
+      "name": "sink_alt",
+      "directions": 4
+    },
+    {
       "name": "mirror"
     },
     {

@@ -64,3 +64,5 @@ max_ip_connections = 413
 [vg]
 # Join as Captain (all-access ID) while developing.
 dev_join_job = "Captain"
+# Join as a bald, default-look human rather than a random species.
+dev_join_species = "Human"

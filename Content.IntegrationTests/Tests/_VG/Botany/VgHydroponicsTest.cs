@@ -193,5 +193,10 @@ public sealed class VgHydroponicsTest : InteractionTest
         Assert.That(analyzer.FormTitle, Does.StartWith("apple (#"));
         Assert.That(analyzer.LastData, Does.Contain("Plant data for apple"));
         Assert.That(analyzer.LastData, Does.Contain("Endurance"));
+        // The window's scan: the packet's genes, what it will grow, no tray.
+        Assert.That(analyzer.LastScan, Is.Not.Null);
+        Assert.That(analyzer.LastScan!.Seed.SeedName, Is.EqualTo("apple"));
+        Assert.That(analyzer.LastScan.ShowProduces);
+        Assert.That(analyzer.LastScan.Tray, Is.Null);
     }
 }

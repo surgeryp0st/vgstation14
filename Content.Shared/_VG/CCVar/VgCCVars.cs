@@ -179,4 +179,11 @@ public sealed class VgCCVars
     /// </summary>
     public static readonly CVarDef<string> DevJoinJob =
         CVarDef.Create("vg.dev_join_job", "", CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Development: with the lobby off, everyone joins as this species with its default look (a bald human for
+    ///     "Human"), whatever their profile or ic.random_characters says. Empty for the normal character.
+    /// </summary>
+    public static readonly CVarDef<string> DevJoinSpecies =
+        CVarDef.Create("vg.dev_join_species", "", CVar.SERVERONLY);
 }

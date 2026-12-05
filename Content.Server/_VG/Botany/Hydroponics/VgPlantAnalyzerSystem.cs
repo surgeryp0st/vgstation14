@@ -46,6 +46,7 @@ public sealed class VgPlantAnalyzerSystem : EntitySystem
             subs.Event<VgPlantAnalyzerClearMessage>((uid, comp, args) =>
             {
                 comp.LastData = null;
+                comp.LastScan = null;
                 _ui.CloseUi(uid, VgPlantAnalyzerUiKey.Key);
             });
         });
@@ -92,6 +93,14 @@ public sealed class VgPlantAnalyzerSystem : EntitySystem
             _vgPopup.Visible(user, Loc.GetString("vg-plant-analyzer-scan", ("user", user), ("target", target)), null, null, PopupType.Small);
 
         ent.Comp.LastData = Report(seed, reagents, tray, ent.Comp.FormTitle);
+        ent.Comp.LastScan = new VgPlantScan
+        {
+            Title = ent.Comp.FormTitle,
+            Seed = seed.Clone(),
+            Contents = reagents?.Contents.ToList(),
+            ShowProduces = reagents == null || tray,
+            Tray = tray && TryComp<VgHydroTrayComponent>(target, out var scanned) ? TrayScan(scanned) : null,
+        };
         Show(ent, user);
     }
 
@@ -124,7 +133,7 @@ public sealed class VgPlantAnalyzerSystem : EntitySystem
     private void Show(Entity<VgPlantAnalyzerComponent> ent, EntityUid user)
     {
         _ui.OpenUi(ent.Owner, VgPlantAnalyzerUiKey.Key, user);
-        _ui.SetUiState(ent.Owner, VgPlantAnalyzerUiKey.Key, new VgPlantAnalyzerState(ent.Comp.LastData ?? string.Empty));
+        _ui.SetUiState(ent.Owner, VgPlantAnalyzerUiKey.Key, new VgPlantAnalyzerState(ent.Comp.LastScan));
     }
 
     /// <summary>vg13 print_report(): a paper of the last scan, every 4 seconds at most.</summary>
@@ -149,6 +158,24 @@ public sealed class VgPlantAnalyzerSystem : EntitySystem
         _hands.TryPickupAnyHand(user, paper);
         _vgPopup.Visible(ent, Loc.GetString("vg-plant-analyzer-printed", ("analyzer", ent.Owner)), null, null, PopupType.Small);
     }
+
+    private static VgTrayScan TrayScan(VgHydroTrayComponent tray) => new()
+    {
+        Water = tray.WaterLevel,
+        Nutrient = tray.NutrientLevel,
+        Toxin = tray.ToxinLevel,
+        Pest = tray.PestLevel,
+        Weed = tray.WeedLevel,
+        Health = tray.PlantHealth,
+        Age = tray.Age,
+        Dead = tray.Dead,
+        Harvest = tray.Harvest,
+        ImproperLight = tray.ImproperLight,
+        ImproperKpa = tray.ImproperKpa,
+        ImproperHeat = tray.ImproperHeat,
+        MissingGas = tray.MissingGas,
+        Hematophage = tray.Seed?.Hematophage ?? false,
+    };
 
     private static string Num(float f) => MathF.Round(f, 2).ToString(CultureInfo.InvariantCulture);
 

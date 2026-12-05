@@ -77,10 +77,23 @@ public sealed class VgBiogeneratorSystem : EntitySystem
         UpdateUi(ent);
     }
 
-    /// <summary>vg13 attackby(): produce goes in one at a time, up to 20. Beakers go in through the item slot.</summary>
+    /// <summary>
+    ///     vg13 attackby(): produce goes in one at a time, up to 20, and a plant bag gives up its produce. Beakers go
+    ///     in through the item slot.
+    /// </summary>
     private void OnInteractUsing(Entity<VgBiogeneratorComponent> ent, ref InteractUsingEvent args)
     {
-        if (args.Handled || !HasComp<VgGrownComponent>(args.Used))
+        if (args.Handled)
+            return;
+        if (IsPlantBag(args.Used) && TryComp<Content.Shared.Storage.StorageComponent>(args.Used, out var bag))
+        {
+            args.Handled = true;
+            if (FillFromBag(ent, args.User, System.Linq.Enumerable.ToList(bag.Container.ContainedEntities)))
+                _audio.PlayPvs(bag.StorageInsertSound, ent);
+            return;
+        }
+
+        if (!HasComp<VgGrownComponent>(args.Used))
             return;
         args.Handled = true;
         if (Processing(ent.Comp))
@@ -132,39 +145,56 @@ public sealed class VgBiogeneratorSystem : EntitySystem
             args.Handled = _container.Insert(args.Item, contents);
     }
 
-    /// <summary>vg13 attackby() with a plant bag: its produce, until the machine holds 20.</summary>
+    /// <summary>SS14's dump verb does what clicking with the bag does.</summary>
     private void OnDump(Entity<VgBiogeneratorComponent> ent, ref DumpEvent args)
     {
         if (args.Handled)
             return;
         args.Handled = true;
+        args.PlaySound = FillFromBag(ent, args.User, args.DumpQueue);
+    }
+
+    private bool IsPlantBag(EntityUid uid)
+    {
+        if (Prototype(uid) is not { } proto)
+            return false;
+        return proto.ID == PlantBag || _proto.EnumerateAllParents<EntityPrototype>(proto.ID)
+            .Any(p => p.id == PlantBag);
+    }
+
+    private const string PlantBag = "PlantBag";
+
+    /// <summary>vg13 attackby() with a plant bag: its produce, until the machine holds 20. True if any went in.</summary>
+    private bool FillFromBag(Entity<VgBiogeneratorComponent> ent, EntityUid user, IEnumerable<EntityUid> items)
+    {
         if (Processing(ent.Comp))
         {
-            _vgPopup.Self(args.User, Loc.GetString("vg-biogenerator-processing"), null);
-            return;
+            _vgPopup.Self(user, Loc.GetString("vg-biogenerator-processing"), null);
+            return false;
         }
 
         var contents = Contents(ent);
         if (contents.Count >= ent.Comp.Capacity)
         {
-            _vgPopup.Self(args.User, Loc.GetString("vg-biogenerator-already-full"), null);
-            return;
+            _vgPopup.Self(user, Loc.GetString("vg-biogenerator-already-full"), null);
+            return false;
         }
 
-        foreach (var item in args.DumpQueue)
+        var any = false;
+        foreach (var item in items)
         {
             if (!HasComp<VgGrownComponent>(item))
                 continue;
-            _container.Insert(item, contents);
-            args.PlaySound = true;
+            any |= _container.Insert(item, contents);
             if (contents.Count >= ent.Comp.Capacity)
             {
-                _vgPopup.Self(args.User, Loc.GetString("vg-biogenerator-filled"), null);
-                return;
+                _vgPopup.Self(user, Loc.GetString("vg-biogenerator-filled"), null);
+                return any;
             }
         }
 
-        _vgPopup.Self(args.User, Loc.GetString("vg-biogenerator-emptied"), null);
+        _vgPopup.Self(user, Loc.GetString("vg-biogenerator-emptied"), null);
+        return any;
     }
 
     private void OnAltVerbs(Entity<VgBiogeneratorComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)

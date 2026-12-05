@@ -215,6 +215,15 @@ namespace Content.Server.GameTicking
                 // had no available job priorities (ie Captain on Dev) set, then the player will spawn as a ghost
             }
 
+            // VG: development can join everyone as one species with its default look (vg.dev_join_species).
+            if (!LobbyEnabled && Cfg.GetCVar(Content.Shared._VG.CCVar.VgCCVars.DevJoinSpecies) is { Length: > 0 } devSpecies &&
+                ProtoMan.HasIndex<SpeciesPrototype>(devSpecies))
+            {
+                character = HumanoidCharacterProfile.DefaultWithSpecies(devSpecies)
+                    .WithName(HumanoidCharacterProfile.RandomWithSpecies(devSpecies).Name)
+                    .WithJobPriorities(character.JobPriorities);
+            }
+
             // We raise this event to allow other systems to handle spawning this player themselves. (e.g. late-join wizard, etc)
             var bev = new PlayerBeforeSpawnEvent(player, character, jobId, lateJoin, station);
             RaiseLocalEvent(bev);

@@ -313,6 +313,7 @@ atoms:
   /obj/structure/girder: {proto: VgGirder}
   /obj/structure/girder/reinforced: {proto: VgGirderReinforced}
   /obj/structure/wc/sink: {proto: VgSink, rot: dir}
+  /obj/structure/wc/sink/kitchen: {proto: VgSinkKitchen, rot: dir}
   # vg13 animals and station pets on SS14's mobs, through SS14's spawners where one spawns exactly that mob (slimes, the decoy AI, the mimic and the vox monkey stay out).
   /mob/living/carbon/monkey: {proto: SpawnMobMonkey}
   /mob/living/carbon/monkey/punpun: {proto: SpawnMobMonkeyPunpun}

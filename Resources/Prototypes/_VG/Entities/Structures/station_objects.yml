@@ -129,6 +129,7 @@
   components:
   - type: Sprite
     sprite: _VG/obj/watercloset.rsi
+    drawdepth: WallMountedItems # drawn onto the wall by its pixel offset, so over it
     noRot: true
     layers:
     - state: sink
@@ -137,6 +138,18 @@
     state: sink
   - type: SolutionContainerVisuals
     maxFillLevels: 0 # vg13 draws it the same whatever it holds
+
+# vg13 /obj/structure/wc/sink/kitchen: the kitchen's, hung on the wall.
+- type: entity
+  parent: VgSink
+  id: VgSinkKitchen
+  name: kitchen sink
+  components:
+  - type: Sprite
+    layers:
+    - state: sink_alt
+  - type: Icon
+    state: sink_alt
 
 # vg13 /obj/structure/mirror: on the floor turf, drawn onto the wall by its pixel offset (see wallmounts.yml).
 - type: entity

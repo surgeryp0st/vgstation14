@@ -37,6 +37,26 @@ public sealed class VgBiogeneratorTest : InteractionTest
     }
 
     [Test]
+    public async Task PlantBagClickEmptiesIntoIt()
+    {
+        var bio = await SpawnBiogenerator();
+        var bag = SEntMan.GetEntity(await PlaceInHands("PlantBag"));
+        await Server.WaitPost(() =>
+        {
+            var storage = SEntMan.System<Content.Shared.Storage.EntitySystems.SharedStorageSystem>();
+            for (var i = 0; i < 3; i++)
+            {
+                var apple = SEntMan.SpawnEntity("VgProduceApple", SEntMan.GetComponent<TransformComponent>(SPlayer).Coordinates);
+                Assert.That(storage.Insert(bag, apple, out _, playSound: false));
+            }
+        });
+
+        await Interact();
+        Assert.That(SEntMan.System<SharedContainerSystem>().GetContainer(bio, bio.Comp.Container).ContainedEntities, Has.Count.EqualTo(3),
+            "vg13 attackby(): a plant bag empties its produce into the biogenerator");
+    }
+
+    [Test]
     public async Task ProduceBecomesBiomassAndProducts()
     {
         var bio = await SpawnBiogenerator();
