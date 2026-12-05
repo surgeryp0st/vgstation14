@@ -1874,6 +1874,10 @@
   constrained: true
   products:
   - VgProduceFlax
+  chems:
+  - reagent: flax_oil
+    amount: 6
+    divisor: 5
 
 - type: vgSeed
   id: VgSeedGarlic
@@ -3879,6 +3883,9 @@
   - reagent: Nutriment
     amount: 1
     divisor: 20
+  - reagent: pomegranatejuice
+    amount: 1
+    divisor: 20
 
 - type: vgSeed
   id: VgSeedPomegrenade
@@ -4713,6 +4720,9 @@
   - reagent: Nutriment
     amount: 1
     divisor: 12
+  - reagent: squash
+    amount: 1
+    divisor: 6
 
 - type: vgSeed
   id: VgSeedSugarcane
@@ -5123,6 +5133,9 @@
   - reagent: Nutriment
     amount: 1
     divisor: 10
+  - reagent: sportdrink
+    amount: 0
+    divisor: 2
   - reagent: thymol
     amount: 0
     divisor: 5

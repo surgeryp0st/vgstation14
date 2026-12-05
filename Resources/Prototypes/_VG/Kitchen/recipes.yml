@@ -106,6 +106,54 @@
   time: 10
 
 - type: vgRecipe
+  id: VgRecipeAvocadoburger
+  result: VgFoodAvocadoburger
+  items:
+  - VgProduceAvocadoCutPitted
+  - VgFoodMeat
+  reagents:
+  - reagents: [ Flour ]
+    amount: 5
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipeAvocadomilkshake
+  result: VgFoodAvocadomilkshake
+  items:
+  - VgFoodIcecream
+  - VgProduceAvocadoCutPitted
+  - VgProduceAvocadoCutPitted
+  reagents:
+  - reagents: [ Milk ]
+    amount: 10
+  time: 10
+  cookableWith: [ Mixing ]
+
+- type: vgRecipe
+  id: VgRecipeAvocadosoup
+  result: VgFoodAvocadosoup
+  items:
+  - VgProduceAvocadoCutPitted
+  - VgProduceAvocadoCutPitted
+  - VgProduceAvocadoCutPitted
+  - VgProduceAvocadoCutPitted
+  - VgProduceGarlic
+  reagents:
+  - reagents: [ JuiceLime ]
+    amount: 5
+  - reagents: [ Cream ]
+    amount: 5
+  time: 10
+
+- type: vgRecipe
+  id: VgRecipeAvocadotoast
+  result: VgFoodAvocadotoast
+  items:
+  - VgProduceAvocadoCutPitted
+  - VgFoodBreadslice
+  time: 10
+
+- type: vgRecipe
   id: VgRecipeBacon
   result: VgFoodBacon
   items:
@@ -3745,6 +3793,15 @@
   cookableWith: [ Mixing ]
 
 - type: vgRecipe
+  id: VgRecipeSalmonavocado
+  result: VgFoodSalmonavocado
+  items:
+  - VgFoodSalmonmeat
+  - VgProduceMushroomChanterelle
+  - VgProduceAvocadoCutPitted
+  time: 10
+
+- type: vgRecipe
   id: VgRecipeSalmonsteak
   result: VgFoodSalmonsteak
   items:
@@ -4372,6 +4429,15 @@
   items:
   - VgFoodSushiSushiTobiko
   - VgFoodEgg
+  time: 10
+  cookableWith: [ Mixing ]
+
+- type: vgRecipe
+  id: VgRecipeSushiAvocado
+  result: VgFoodMultispawnerSushiAvocado
+  items:
+  - VgFoodBoiledrice
+  - VgProduceAvocadoCutPitted
   time: 10
   cookableWith: [ Mixing ]
 

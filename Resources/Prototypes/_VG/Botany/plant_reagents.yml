@@ -119,6 +119,11 @@
   watering: 1
 
 - type: vgPlantReagent
+  id: stout
+  nutrition: 2
+  watering: 2
+
+- type: vgPlantReagent
   id: EZNutrient
   nutrition: 10
 
@@ -133,6 +138,10 @@
   pests: 10
   weeds: 10
   kind: RobustHarvest
+
+- type: vgPlantReagent
+  id: flax_oil
+  nutrition: 1
 
 - type: vgPlantReagent
   id: Fluorine
