@@ -29,6 +29,7 @@
     reagents: [ SpaceMountainWind, SodaWater, LemonLime, DrGibb, Cola, Ice, TonicWater ]
     temperatures:
       Ice: 273.15
+    upgradeReagents: [ Plasma ] # VG: vg13 upgrade_chems, with every part at tier 4
   - type: ActivatableUI
     key: enum.VgChemDispenserUiKey.Key
   - type: UserInterface

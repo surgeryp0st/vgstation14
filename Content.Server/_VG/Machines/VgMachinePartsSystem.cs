@@ -29,7 +29,7 @@ public sealed class VgMachinePartsSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<MachineComponent, EntInsertedIntoContainerMessage>(OnPartsChanged);
         SubscribeLocalEvent<MachineComponent, EntRemovedFromContainerMessage>(OnPartsChanged);
-        SubscribeLocalEvent<VgPartReplacerComponent, AfterInteractEvent>(OnReplacerInteract);
+        SubscribeLocalEvent<VgPartReplacerComponent, BeforeRangedInteractEvent>(OnReplacerInteract); // before the machine's own storage or UI takes the click
     }
 
     private void OnPartsChanged(EntityUid uid, MachineComponent comp, ContainerModifiedMessage args)
@@ -75,7 +75,7 @@ public sealed class VgMachinePartsSystem : EntitySystem
         return Parts(uid).Count(p => p.Comp.Kind == kind);
     }
 
-    private void OnReplacerInteract(Entity<VgPartReplacerComponent> ent, ref AfterInteractEvent args)
+    private void OnReplacerInteract(Entity<VgPartReplacerComponent> ent, ref BeforeRangedInteractEvent args)
     {
         if (args.Handled || !args.CanReach || args.Target is not { } target || !TryComp<MachineComponent>(target, out var machine))
             return;

@@ -39,6 +39,8 @@ BOARDS = {
     "VgChemHeaterMachineCircuitboard": {L: 1, C: 1},
     "VgChemCoolerMachineCircuitboard": {S: 1, C: 1},
     "ChemDispenserMachineCircuitboard": CHEM_DISPENSER,
+    "BoozeDispenserMachineCircuitboard": CHEM_DISPENSER,
+    "SodaDispenserMachineCircuitboard": CHEM_DISPENSER,
     "ChemMasterMachineCircuitboard": CHEM_MASTER,
 }
 

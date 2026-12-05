@@ -42,6 +42,7 @@
   - type: VgChemDispenser
     reagents: [ Hydrogen, Lithium, Carbon, Nitrogen, Oxygen, Fluorine, Sodium, Aluminium, Silicon, Phosphorus, Sulfur,
       Chlorine, Potassium, Iron, Copper, Mercury, Radium, Water, Ethanol, Sugar, SulfuricAcid, tungsten ]
+    upgradeReagents: [ Plasma ] # VG: vg13 upgrade_chems, with every part at tier 4
   - type: ActivatableUI
     key: enum.VgChemDispenserUiKey.Key
   - type: UserInterface

@@ -1264,9 +1264,21 @@
       stackRequirements:
         Plastic: 5
       tagRequirements:
-          GlassBeaker:
-            amount: 1
-            defaultPrototype: Beaker
+        VgScanningModule:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgScanningModule
+        VgManipulator:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgManipulator
+        VgMicroLaser:  # VG: vg13 component_parts
+          amount: 3
+          defaultPrototype: VgMicroLaser
+        VgConsoleScreen:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgConsoleScreen
+        GlassBeaker:
+          amount: 1
+          defaultPrototype: Beaker
 
 - type: entity
   id: CargoTelepadMachineCircuitboard
@@ -1309,9 +1321,21 @@
       stackRequirements:
         Plastic: 5
       tagRequirements:
-          GlassBeaker:
-            amount: 1
-            defaultPrototype: Beaker
+        VgScanningModule:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgScanningModule
+        VgManipulator:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgManipulator
+        VgMicroLaser:  # VG: vg13 component_parts
+          amount: 3
+          defaultPrototype: VgMicroLaser
+        VgConsoleScreen:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgConsoleScreen
+        GlassBeaker:
+          amount: 1
+          defaultPrototype: Beaker
 
 - type: entity
   id: TelecomServerCircuitboard

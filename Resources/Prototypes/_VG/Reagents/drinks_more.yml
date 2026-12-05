@@ -30,7 +30,7 @@
 
 - type: vgReagent
   id: karmotrine
-  # /datum/reagent/ethanol/karmotrine. vg13's upgraded booze dispenser makes it; no part upgrades here, so it has no source yet.
+  # /datum/reagent/ethanol/karmotrine. The booze dispenser makes it with every part at tier 4.
   metabolism: 0.4
   effects:
   - !type:VgEthanol

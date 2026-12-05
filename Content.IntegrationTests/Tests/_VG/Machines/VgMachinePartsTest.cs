@@ -71,6 +71,23 @@ public sealed class VgMachinePartsTest : InteractionTest
     }
 
     [Test]
+    public async Task TopTierBoozeDispenserMakesKarmotrine()
+    {
+        await SpawnTarget("BoozeDispenser");
+        var dispenser = STarget!.Value;
+        var comp = SEntMan.GetComponent<Content.Server._VG.Chemistry.Machines.VgChemDispenserComponent>(dispenser);
+        Assert.That(comp.Reagents.Any(r => r.Id == "karmotrine"), Is.False);
+        var rate = comp.RechargeRate;
+
+        await Rped("VgScanningModuleBluespace", "VgScanningModuleBluespace", "VgManipulatorFemto", "VgManipulatorFemto",
+            "VgMicroLaserGiga", "VgMicroLaserGiga", "VgMicroLaserGiga");
+        await Interact();
+        Assert.That(Parts.Sum(dispenser, VgPartKind.MicroLaser), Is.EqualTo(12), "lasers swapped");
+        Assert.That(comp.Reagents.Any(r => r.Id == "karmotrine"), "every part at tier 4");
+        Assert.That(comp.RechargeRate, Is.EqualTo(rate + 4.5f).Within(0.001f), "half a point per laser tier above basic");
+    }
+
+    [Test]
     public async Task BeltFeedsTheMicrowave()
     {
         // Belts don't move what floats.

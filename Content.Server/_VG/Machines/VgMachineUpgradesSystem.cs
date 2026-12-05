@@ -165,10 +165,29 @@ public sealed class VgMachineUpgradesSystem : EntitySystem
         Dirty(ent);
     }
 
-    /// <summary>chem_dispenser.dm: 12.5 more max energy per manipulator tier above basic.</summary>
+    /// <summary>
+    ///     chem_dispenser.dm: 12.5 more max energy per manipulator tier above basic, half a point more recharge per
+    ///     laser tier above basic, and with every part at tier 4 its upgrade reagents.
+    /// </summary>
     private void OnChemDispenser(Entity<VgChemDispenserComponent> ent, ref VgRefreshPartsEvent args)
     {
-        ent.Comp.MaxEnergy = Initial(ent, ent.Comp).MaxEnergy + Above(ent, VgPartKind.Manipulator) * 50f / 4f;
+        var initial = Initial(ent, ent.Comp);
+        ent.Comp.MaxEnergy = initial.MaxEnergy + Above(ent, VgPartKind.Manipulator) * 50f / 4f;
+        ent.Comp.RechargeRate = initial.RechargeRate + Above(ent, VgPartKind.MicroLaser) / 2f;
+
+        var ratings = Sum(ent, VgPartKind.Manipulator) + Sum(ent, VgPartKind.MicroLaser) + Sum(ent, VgPartKind.ScanningModule);
+        var reagents = new List<ProtoId<Content.Shared.Chemistry.Reagent.ReagentPrototype>>(initial.Reagents);
+        if (ratings >= 28)
+        {
+            foreach (var reagent in ent.Comp.UpgradeReagents)
+            {
+                if (!reagents.Contains(reagent))
+                    reagents.Add(reagent);
+            }
+        }
+        // vg13 New() sortList()s dispensable_reagents; update_chem_list() appends the upgrades after.
+        reagents.Sort((a, b) => string.CompareOrdinal(a.Id, b.Id));
+        ent.Comp.Reagents = reagents;
     }
 
     /// <summary>chem_master.dm: lasers make bigger bottles (more for the CondiMaster), manipulators more and bigger pills.</summary>

@@ -42,7 +42,10 @@ def read(vg_dir, prefix='/obj/item/weapon/reagent_containers/food'):
             if not f.endswith('.dm'):
                 continue
             path_f = os.path.join(root, f)
-            lines = open(path_f, encoding='utf-8', errors='replace').read().splitlines()
+            text = open(path_f, encoding='utf-8', errors='replace').read()
+            # Block comments at column 0 would end a proc body early; blank them, keeping the line count.
+            text = re.sub(r'/\*.*?\*/', lambda c: '\n' * c.group(0).count('\n'), text, flags=re.S)
+            lines = text.splitlines()
             i = 0
             while i < len(lines):
                 m = HEADER_RE.match(lines[i])

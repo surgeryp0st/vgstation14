@@ -19,6 +19,13 @@ public sealed partial class VgChemDispenserComponent : Component
     public List<ProtoId<ReagentPrototype>> Reagents = new();
 
     /// <summary>
+    ///     vg13 upgrade_chems: added to <see cref="Reagents"/> while every scanning module, manipulator and micro-laser
+    ///     is tier 4 (their ratings add up to 28).
+    /// </summary>
+    [DataField]
+    public List<ProtoId<ReagentPrototype>> UpgradeReagents = new();
+
+    /// <summary>
     ///     vg13 energy: each point makes 10 units.
     /// </summary>
     [DataField]

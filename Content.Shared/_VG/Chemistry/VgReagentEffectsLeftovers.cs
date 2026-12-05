@@ -158,3 +158,38 @@ public sealed partial class VgThankDoctor : VgReagentEffect
 
 [ByRefEvent]
 public record struct VgThankDoctorEvent(string Reagent);
+
+/// <summary>
+///     vg13 <c>if(H.mind &amp;&amp; H.mind.special_role)</c> (syndicream): the effects only apply to antagonists.
+/// </summary>
+public sealed partial class VgIfAntagonist : VgReagentEffect
+{
+    [DataField]
+    public List<VgReagentEffect> Effects = new();
+
+    public override void Apply(VgReagentArgs args)
+    {
+        if (!args.System<Content.Shared.Mind.SharedMindSystem>().TryGetMind(args.Target, out var mind, out _) ||
+            !args.System<Content.Shared.Roles.SharedRoleSystem>().MindIsAntagonist(mind))
+            return;
+
+        foreach (var effect in Effects)
+        {
+            effect.Apply(args);
+        }
+    }
+}
+
+/// <summary>
+///     vg13 <c>M.nutrition += x</c> from a reagent, on top of its nutriment factor. Amount is flat.
+/// </summary>
+public sealed partial class VgAddNutrition : VgReagentEffect
+{
+    [DataField(required: true)]
+    public float Amount;
+
+    public override void Apply(VgReagentArgs args)
+    {
+        args.System<Content.Shared._VG.Nutrition.VgNutritionSystem>().AddNutrition(args.Target, Amount);
+    }
+}

@@ -34,6 +34,7 @@
       TonicWater ]
     temperatures:
       Ice: 273.15
+    upgradeReagents: [ karmotrine ] # VG: vg13 upgrade_chems, with every part at tier 4
   - type: ActivatableUI
     key: enum.VgChemDispenserUiKey.Key
   - type: UserInterface
