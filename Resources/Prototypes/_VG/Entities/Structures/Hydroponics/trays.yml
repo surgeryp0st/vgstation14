@@ -116,14 +116,12 @@
     sound:
       path: /Audio/Ambience/Objects/flowing_water_open.ogg
 
+# What SS14's board builds and Box maps. vg13 has no empty tray: every one, built or mapped, starts at 100 water and
+# nutrient (hydro_tray.dm), so this is the same tray.
 - type: entity
   parent: VgHydroponicsTray
   id: VgHydroponicsTrayEmpty
   suffix: Empty
-  components:
-  - type: VgHydroTray
-    waterLevel: 0
-    nutrientLevel: 0
 
 # vg13 /obj/machinery/portable_atmospherics/hydroponics/soil (soil.dm): a pile of dirt to grow in, with no sensors, lid,
 # light or power. A shovel clears an empty one up, giving back two sand (space quartz, the port's vg13 sand).

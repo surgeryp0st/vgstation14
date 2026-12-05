@@ -259,7 +259,6 @@ public sealed class VgFarmSystem : EntitySystem
         QueueDel(ent);
     }
 
-    /// <summary>vg13 egg attackby(): a container of nothing but 5+ units of flour makes dough.</summary>
     /// <summary>vg13 egg attackby() with a crayon: these colours take, the rest don't.</summary>
     private static readonly Dictionary<string, string> EggColors = new()
     {
@@ -267,6 +266,7 @@ public sealed class VgFarmSystem : EntitySystem
         { "CrayonPurple", "purple" }, { "CrayonRainbow", "rainbow" }, { "CrayonRed", "red" }, { "CrayonYellow", "yellow" },
     };
 
+    /// <summary>vg13 egg attackby(): a crayon colours it; a container of nothing but 5+ units of flour makes dough.</summary>
     private void OnEggInteractUsing(Entity<VgEggComponent> ent, ref InteractUsingEvent args)
     {
         if (args.Handled)

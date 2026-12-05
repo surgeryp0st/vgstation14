@@ -1,0 +1,23 @@
+# vg13 /obj/item/weapon/book/manual/chef_recipes (manuals.dm). vg13's opens its wiki page; this one lists every ported
+# vg13 recipe (VgCookbookSystem), written when it spawns. On Box's kitchen table.
+- type: entity
+  parent: BookBase
+  id: VgBookChefRecipes
+  name: Chef Recipes
+  description: A book about cooking. Every recipe the microwave knows, by the dish.
+  components:
+  - type: VgCookbook
+  - type: Sprite
+    sprite: Objects/Misc/books.rsi
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#c9c9c9"
+      map: [ "cover" ]
+    - state: decor_wingette
+      color: "#a33b3b"
+      map: [ "decor" ]
+    - state: icon_text
+      map: [ "icon" ]
+    - state: overlay_null
+      map: [ "overlay" ]

@@ -27,9 +27,6 @@
 3	/obj/item/device/depth_scanner	depth analysis scanner
 3	/obj/item/device/core_sampler	core sampler
 3	/obj/item/device/measuring_tape	measuring tape
-3	/obj/item/clothing/accessory/holster/handgun/waist	waistband holster
-3	/obj/item/weapon/reagent_containers/glass/bottle/inaprovaline	inaprovaline bottle
-3	/obj/item/weapon/reagent_containers/glass/bottle/antitoxin	anti-toxin bottle
 3	/obj/item/clothing/under/rank/nursesuit	nurse's suit
 3	/obj/item/clothing/head/nursehat	nurse's hat
 3	/obj/item/clothing/under/rank/nurse	nurse's dress
@@ -90,7 +87,6 @@
 1	/obj/item/weapon/cartridge/ce	\improper Power-On DELUXE
 1	/obj/item/device/device_analyser/advanced	advanced device analyzer
 1	/obj/item/weapon/card/debit/preferred/department/engineering	\improper department debit card
-1	/obj/item/weapon/reagent_containers/food/snacks/monkeycube/gourmonger	gourmonger cube
 1	/obj/item/weapon/storage/lockbox/exile	lockbox (exile implants)
 1	/obj/item/weapon/cartridge/hop	\improper Generic cartridge
 1	/obj/item/weapon/card/debit/preferred/department/civilian	\improper department debit card
@@ -102,7 +98,6 @@
 1	/obj/item/weapon/storage/lockbox/loyalty	lockbox (loyalty implants)
 1	/obj/item/weapon/storage/lockbox/lawgiver/with_magazine	lockbox (lawgiver)
 1	/obj/item/weapon/card/debit/preferred/department/security	\improper department debit card
-1	/obj/item/weapon/reagent_containers/syringe/giant/chloral	lethal injection syringe
 1	/obj/item/clothing/suit/space/paramedic	Paramedic EVA suit
 1	/obj/item/clothing/head/helmet/space/paramedic	Paramedic EVA helmet
 1	/obj/item/clothing/accessory/storage/webbing/paramed	paramedic webbing

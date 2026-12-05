@@ -435,6 +435,15 @@ atoms:
   /obj/machinery/seed_extractor: {proto: SeedExtractor}
   /obj/machinery/biogenerator: {proto: Biogenerator}
   /obj/machinery/cooking/deepfryer: {proto: VgDeepFryer}
+  /obj/machinery/cooking/grill: {proto: VgGrill}
+  /obj/machinery/cooking/still: {proto: VgStill}
+  /obj/machinery/cooking/foodpress: {proto: VgFoodPress}
+  /obj/machinery/processor: {proto: VgFoodProcessor}
+  /obj/machinery/gibber: {proto: VgGibber}
+  /obj/machinery/botany/extractor: {proto: VgBotanyExtractor}
+  /obj/machinery/botany/editor: {proto: VgBotanyEditor}
+  /obj/item/weapon/storage/lockbox/diskettebox/open/botanydisk: {proto: VgBoxFloraDisk}
+  /obj/item/weapon/book/manual/chef_recipes: {proto: VgBookChefRecipes}
   /obj/machinery/computer/supplycomp: {proto: ComputerCargoOrders, rot: dir}
   /obj/machinery/r_n_d/fabricator/mechanic_fab/autolathe: {proto: Autolathe}
   /obj/machinery/media/jukebox/bar: {proto: Jukebox}

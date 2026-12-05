@@ -1,0 +1,36 @@
+# vg13 bottles (glass/bottle.dm) the NutriMax sells that SS14 has no bottle for: 30 units each, as vg13's.
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: VgBottleInsecticide
+  name: Insecticide Bottle
+  description: A bottle of highly toxic Insecticide. There's a small, almost unreadable label warning against consumption.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: insecticide
+        Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: VgBottleAmmonia
+  name: ammonia bottle
+  description: A small bottle.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ammonia
+        Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: VgBottleDiethylamine
+  name: diethylamine bottle
+  description: A small bottle.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Diethylamine
+        Quantity: 30

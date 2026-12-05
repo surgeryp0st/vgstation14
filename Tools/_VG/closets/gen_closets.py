@@ -111,7 +111,7 @@ def main():
         rsi = RSI[icon]
         lines = [f'- type: entity', f'  parent: {parent}', f'  id: {pid}',
                  f'  name: {yaml_str(clean_text(v["name"]))}', f'  description: {yaml_str(clean_text(v["desc"]))}',
-                 '  components:',
+                 '  components:', '  - type: VgTakeContents',
                  '  - type: Icon', f'    sprite: {rsi}', f'    state: {lock_state or closed}',
                  '  - type: Sprite', f'    sprite: {rsi}', '    noRot: true', '    layers:',
                  f'    - state: {closed}', '      map: ["enum.StorageVisualLayers.Base"]',

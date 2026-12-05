@@ -191,10 +191,10 @@
 /obj/item/weapon/reagent_containers/food/drinks/beer: DrinkBeerCan
 /obj/item/weapon/reagent_containers/food/drinks/milk: DrinkMilkCarton
 /obj/item/weapon/reagent_containers/food/drinks/soymilk: DrinkSoyMilkCarton
-/obj/item/weapon/reagent_containers/food/drinks/flour: ReagentContainerFlour
-/obj/item/weapon/reagent_containers/food/condiment/sugar: ReagentContainerSugar
-/obj/item/weapon/reagent_containers/food/snacks/meat/animal/monkey: FoodMeat
-/obj/item/weapon/reagent_containers/food/snacks/monkeycube/gourmonger: null
+/obj/item/weapon/reagent_containers/food/drinks/flour: VgCondimentFlour
+/obj/item/weapon/reagent_containers/food/condiment/sugar: VgCondimentSugar
+/obj/item/weapon/reagent_containers/food/snacks/meat/animal/monkey: VgFoodMeatAnimalMonkey
+/obj/item/weapon/reagent_containers/food/snacks/monkeycube/gourmonger: VgFoodMonkeycubeGourmonger
 /obj/item/weapon/reagent_containers/food/drinks/coloring: null
 
 # Paperwork, cards, PDA cartridges
@@ -426,7 +426,7 @@
 /obj/item/weapon/storage/fancy/crayons: CrayonBox
 /obj/item/weapon/storage/fancy/matchbox: Matchbox
 /obj/item/weapon/reagent_containers/food/drinks/drinkingglass: DrinkGlass
-/obj/item/weapon/reagent_containers/food/condiment/peppermill: ReagentContainerPepper
+/obj/item/weapon/reagent_containers/food/condiment/peppermill: VgCondimentPeppermill
 /obj/item/weapon/am_containment: AmeJar
 /obj/item/stack/sheet/mineral/plasma: SheetPlasma
 /obj/item/stack/sheet/mineral/gold: IngotGold
@@ -450,8 +450,8 @@
 /obj/item/weapon/storage/bible: Bible
 /obj/item/weapon/shard: ShardGlass
 /obj/item/weapon/reagent_containers/glass/rag: RagItem
-/obj/item/weapon/reagent_containers/food/snacks/sliceable/pizza/margherita: FoodPizzaMargherita
-/obj/item/weapon/reagent_containers/food/snacks/bananabreadslice: FoodBreadBananaSlice
+/obj/item/weapon/reagent_containers/food/snacks/sliceable/pizza/margherita: VgFoodSliceablePizzaMargherita
+/obj/item/weapon/reagent_containers/food/snacks/bananabreadslice: VgFoodBananabreadslice
 /obj/item/weapon/reagent_containers/food/drinks/gromitmug: DrinkMug
 /obj/item/stack/rcd_ammo: RCDAmmo
 /obj/item/device/radio/headset/headset_medsci: ClothingHeadsetMedicalScience

@@ -8,6 +8,7 @@
   name: "closet"
   description: "It's a basic storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: closed
@@ -38,6 +39,7 @@
   name: "strange closet"
   description: "It looks alien!"
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: acloset
@@ -68,6 +70,7 @@
   name: "athletic wardrobe"
   description: "It's a storage unit for athletic wear."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: mixed
@@ -103,6 +106,7 @@
   name: "EOD closet"
   description: "It's a storage unit for explosion-protective suits."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: bombsuit
@@ -141,6 +145,7 @@
   name: "boxing gloves"
   description: "It's a storage unit for gloves for use in the boxing ring."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: closed
@@ -179,6 +184,7 @@
   name: "cabinet"
   description: "Old will forever be in fashion."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: cabinet_closed
@@ -209,6 +215,7 @@
   name: "coffin"
   description: "It's a burial receptacle for the dearly departed."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: coffin
@@ -239,6 +246,7 @@
   name: "crate"
   description: "A rectangular steel crate."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: crate
@@ -270,6 +278,7 @@
   name: "Large bin"
   description: "A large bin."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: largebin
@@ -301,6 +310,7 @@
   name: "engineering crate"
   description: "An engineering crate."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: engicrate
@@ -332,6 +342,7 @@
   name: "Freezer"
   description: "A freezer."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: freezer
@@ -363,6 +374,7 @@
   name: "surgery freezer"
   description: "A freezer specifically designed to store organic material."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: surgeryfreezer
@@ -394,6 +406,7 @@
   name: "Hydroponics crate"
   description: "All you need to destroy those pesky weeds and pests."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: hydrocrate
@@ -425,6 +438,7 @@
   name: "Internals crate"
   description: "A internals crate."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: o2crate
@@ -456,6 +470,7 @@
   name: "Medical crate"
   description: "A medical crate."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: medicalcrate
@@ -487,6 +502,7 @@
   name: "supermatter shard crate"
   description: "A hefty, reinforced metal crate with an electronic locking system."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: largemetalr
@@ -523,6 +539,7 @@
   name: "abandoned crate"
   description: "What could be inside?"
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: securecrater
@@ -559,6 +576,7 @@
   name: "abandoned crate"
   description: "What could be inside?"
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: securecrater
@@ -595,6 +613,7 @@
   name: "abandoned crate"
   description: "What could be inside?"
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: securecrater
@@ -631,6 +650,7 @@
   name: "abandoned crate"
   description: "What could be inside?"
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: securecrater
@@ -667,6 +687,7 @@
   name: "abandoned crate"
   description: "What could be inside?"
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: securecrater
@@ -703,6 +724,7 @@
   name: "Experimental Weapons Crate"
   description: "A secure weapons crate."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: securecrater
@@ -739,6 +761,7 @@
   name: "Experimental Weapons Crate"
   description: "A secure weapons crate."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: securecrater
@@ -775,6 +798,7 @@
   name: "Experimental Weapons Crate"
   description: "A secure weapons crate."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: securecrater
@@ -811,6 +835,7 @@
   name: "Experimental Weapons Crate"
   description: "A secure weapons crate."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: securecrater
@@ -847,6 +872,7 @@
   name: "Trash Cart"
   description: "A heavy, metal trashcart with wheels."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/storage/storage.rsi
     state: trashcart
@@ -878,6 +904,7 @@
   name: "emergency closet"
   description: "It's a storage unit for emergency breathmasks and O2/N2 tanks."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: emergency
@@ -944,6 +971,7 @@
   name: "vox emergency closet"
   description: "It's full of life-saving equipment.  Assuming, that is, that you breathe nitrogen."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: emergencyvox
@@ -1010,6 +1038,7 @@
   name: "fire-safety closet"
   description: "It's a storage unit for fire-fighting supplies."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: firecloset
@@ -1049,6 +1078,7 @@
   name: "fire-safety closet"
   description: "It's a storage unit for fire-fighting supplies."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: firecloset
@@ -1089,6 +1119,7 @@
   name: "formal closet"
   description: "It's a storage unit for formal clothing."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: black
@@ -1134,6 +1165,7 @@
   name: "fire-safety closet"
   description: "It's a storage unit for fire-fighting supplies."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: hydrant
@@ -1173,6 +1205,7 @@
   name: "custodial closet"
   description: "It's a storage unit for janitorial clothes and gear."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: mixed
@@ -1220,6 +1253,7 @@
   name: "level-3 biohazard suit closet"
   description: "It's a storage unit for level-3 biohazard gear."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: bio_general
@@ -1257,6 +1291,7 @@
   name: "level-3 biohazard suit closet"
   description: "It's a storage unit for level-3 biohazard gear."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: bio_janitor
@@ -1294,6 +1329,7 @@
   name: "level-3 biohazard suit closet"
   description: "It's a storage unit for level-3 biohazard gear."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: bio_scientist
@@ -1331,6 +1367,7 @@
   name: "level-3 biohazard suit closet"
   description: "It's a storage unit for level-3 biohazard gear."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: bio_security
@@ -1368,6 +1405,7 @@
   name: "level-3 biohazard suit closet"
   description: "It's a storage unit for level-3 biohazard gear."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: bio_virology
@@ -1405,6 +1443,7 @@
   name: "blue laser tag equipment"
   description: "It's a storage unit for laser tag equipment."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: blue
@@ -1435,6 +1474,7 @@
   name: "red laser tag equipment"
   description: "It's a storage unit for laser tag equipment."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: red
@@ -1465,6 +1505,7 @@
   name: "legal closet"
   description: "It's a storage unit for courtroom apparel and items."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: blue
@@ -1506,6 +1547,7 @@
   name: "closet"
   description: "It's a storage unit for operational gear."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: syndicate
@@ -1546,6 +1588,7 @@
   name: "mask closet"
   description: "IT'S A STORAGE UNIT FOR FIGHTER MASKS OLE!"
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: closed
@@ -1576,6 +1619,7 @@
   name: "first-aid closet"
   description: "It's wall-mounted storage unit for first aid supplies."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: medical_wall
@@ -1606,6 +1650,7 @@
   name: "Paramedic Wardrobe"
   description: "It's a storage unit for paramedic equipment."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: blue
@@ -1660,6 +1705,7 @@
   name: "radiation suit closet"
   description: "It's a storage unit for rad-protective suits."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: radsuitcloset
@@ -1699,6 +1745,7 @@
   name: "Chief Medical Officer's Locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: cmosecure1
@@ -1773,6 +1820,7 @@
   name: "Research Director's Locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: rdsecure1
@@ -1823,6 +1871,7 @@
   name: "booze storage"
   description: "A bit classier than just chucking bottles onto the bar."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: cabinetdetective_locked
@@ -1864,6 +1913,7 @@
   name: "Brig Locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: secure1
@@ -1905,6 +1955,7 @@
   name: "Captain's Locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: capsecure1
@@ -1961,6 +2012,7 @@
   name: "Cargo Technician's Locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: securecargo1
@@ -2005,6 +2057,7 @@
   name: "Chemical Closet"
   description: "Store dangerous chemicals in here."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: medical1
@@ -2046,6 +2099,7 @@
   name: "Courtroom Locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: secure1
@@ -2092,6 +2146,7 @@
   name: "Detective's Cabinet"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: cabinetdetective_locked
@@ -2144,6 +2199,7 @@
   name: "Atmospheric Technician's locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: secureatmos1
@@ -2201,6 +2257,7 @@
   name: "Chief Engineer's locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: securece1
@@ -2250,6 +2307,7 @@
         - id: Flash
         - id: HandheldGPSBasic
         - id: ClothingBeltChiefEngineerFilled
+        - id: VgFoodMonkeycubeGourmonger
         - id: ClothingEyesGlassesMeson
 
 - type: entity
@@ -2258,6 +2316,7 @@
   name: "electrical supplies locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: secureengelec1
@@ -2305,6 +2364,7 @@
   name: "engineering locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: secureeng1
@@ -2340,6 +2400,7 @@
   name: "Mechanic's locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: securemechni1
@@ -2392,6 +2453,7 @@
   name: "Engineer's locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: secureeng1
@@ -2446,6 +2508,7 @@
   name: "welding supplies locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: secureengweld1
@@ -2489,6 +2552,7 @@
   name: "Excavation Tools"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: securexen1
@@ -2533,6 +2597,7 @@
   name: "exile implants closet"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: secure1
@@ -2568,6 +2633,7 @@
   name: "Refrigerator"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: fridge1
@@ -2606,7 +2672,7 @@
           amount: 5
         - id: FoodContainerEgg
           amount: 2
-        - id: FoodMealMint
+        - id: VgFoodMint
 
 - type: entity
   parent: LockerBase
@@ -2614,6 +2680,7 @@
   name: "Kitchen Cabinet"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: secure1
@@ -2646,9 +2713,9 @@
     containers:
       entity_storage: !type:AllSelector
         children:
-        - id: ReagentContainerFlour
+        - id: VgCondimentFlour
           amount: 3
-        - id: ReagentContainerSugar
+        - id: VgCondimentSugar
 
 - type: entity
   parent: LockerBase
@@ -2656,6 +2723,7 @@
   name: "Meat Fridge"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: fridge1
@@ -2688,7 +2756,7 @@
     containers:
       entity_storage: !type:AllSelector
         children:
-        - id: FoodMeat
+        - id: VgFoodMeatAnimalMonkey
           amount: 4
 
 - type: entity
@@ -2697,6 +2765,7 @@
   name: "Freezer"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: fridge1
@@ -2732,6 +2801,7 @@
   name: "Head of Personnel's Locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: hopsecure1
@@ -2780,6 +2850,7 @@
   name: "Head of Personnel's Attire"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: hopsecure1
@@ -2829,6 +2900,7 @@
   name: "Head of Security's Locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: hossecure1
@@ -2878,6 +2950,7 @@
         - id: ClothingHeadsetAltSecurity
         - id: RiotShield
         - id: BoxFlashbang
+        - id: ClothingBeltHolster
         - id: PinpointerNuclear
         - id: BoxSurvivalSecurity
 
@@ -2887,6 +2960,7 @@
   name: "Botanist's locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: hydrosecure1
@@ -2947,6 +3021,7 @@
   name: "Lethal Injections"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: secure1
@@ -2975,6 +3050,12 @@
   - type: LockVisuals
     stateLocked: secure1
     stateUnlocked: secure
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: VgGiantSyringeChloral
+          amount: 2
 
 - type: entity
   parent: LockerBase
@@ -2982,6 +3063,7 @@
   name: "Medicine Closet"
   description: "Filled with medical junk."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: medical1
@@ -3019,6 +3101,10 @@
           amount: 2
         - id: Beaker
           amount: 2
+        - id: VgBottleInaprovaline
+          amount: 2
+        - id: VgBottleAntiToxin
+          amount: 2
 
 - type: entity
   parent: LockerBase
@@ -3026,6 +3112,7 @@
   name: "Anesthetic"
   description: "Used to knock people out."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: medical1
@@ -3069,6 +3156,7 @@
   name: "Medical Doctor's Locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: securemed1
@@ -3156,6 +3244,7 @@
   name: "miner's equipment"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: miningsec1
@@ -3211,6 +3300,7 @@
   name: "Paramedic Gear"
   description: "A locker with gear designed for use by paramedics, including an EVA suit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: medical1
@@ -3253,6 +3343,7 @@
   name: "personal closet"
   description: "It's a secure locker for personnel. The first card swiped gains control."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: secure1
@@ -3298,6 +3389,7 @@
   name: "patient's closet"
   description: "It's a secure locker for personnel. The first card swiped gains control."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: secure1
@@ -3339,6 +3431,7 @@
   name: "Quartermaster's Locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: secureqm1
@@ -3387,6 +3480,7 @@
   name: "Scientist's Locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: secureres1
@@ -3436,6 +3530,7 @@
   name: "Security Officer's Locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: sec1
@@ -3483,6 +3578,7 @@
   name: "Armory vault locker"
   description: "For when you absolutely need to keep something safe."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: vault1
@@ -3518,6 +3614,7 @@
   name: "Warden's Locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: wardensecure1
@@ -3569,6 +3666,7 @@
   name: "Xenoarchaeologist Locker"
   description: "It's a high-security card-locked storage unit."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: secureres1
@@ -3613,6 +3711,7 @@
   name: "armory closet"
   description: "It's a storage unit for nuclear-operative gear."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: syndicate
@@ -3651,6 +3750,7 @@
   name: "armory closet"
   description: "It's a storage unit for operative gear."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: syndicate
@@ -3686,6 +3786,7 @@
         - id: PinpointerNuclear
         - id: EnergyShield
         - id: ClothingShoesBootsMagSyndie
+        - id: ClothingBeltHolster
         - id: ClothingBeltBandolier
 
 - type: entity
@@ -3694,6 +3795,7 @@
   name: "armory closet"
   description: "It's an emergency storage closet for repairs."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: syndicate
@@ -3724,6 +3826,7 @@
   name: "tool closet"
   description: "It's a storage unit for tools."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: toolcloset
@@ -3788,6 +3891,7 @@
   name: "vox armory closet"
   description: "Polly wants a gun."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: syndicate
@@ -3825,6 +3929,7 @@
   name: "black wardrobe"
   description: "It's a storage unit for standard-issue Nanotrasen attire."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: black
@@ -3865,6 +3970,7 @@
   name: "chemistry wardrobe"
   description: "It's a storage unit for standard-issue Nanotrasen attire."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: white
@@ -3909,6 +4015,7 @@
   name: "engineering wardrobe"
   description: "It's a storage unit for standard-issue Nanotrasen attire."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: yellow
@@ -3953,6 +4060,7 @@
   name: "genetics wardrobe"
   description: "It's a storage unit for standard-issue Nanotrasen attire."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: white
@@ -3994,6 +4102,7 @@
   name: "green wardrobe"
   description: "It's a storage unit for standard-issue Nanotrasen attire."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: green
@@ -4032,6 +4141,7 @@
   name: "grey wardrobe"
   description: "It's a storage unit for standard-issue Nanotrasen attire."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: grey
@@ -4072,6 +4182,7 @@
   name: "mixed wardrobe"
   description: "It's a storage unit for standard-issue Nanotrasen attire."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: mixed
@@ -4117,6 +4228,7 @@
   name: "prison wardrobe"
   description: "It's a storage unit for Nanotrasen-regulated prisoner attire."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: orange
@@ -4157,6 +4269,7 @@
   name: "pajama wardrobe"
   description: "It's a storage unit for standard-issue Nanotrasen attire."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: white
@@ -4195,6 +4308,7 @@
   name: "security wardrobe"
   description: "It's a storage unit for standard-issue Nanotrasen attire."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: red
@@ -4245,6 +4359,7 @@
   name: "robotics wardrobe"
   description: "It's a storage unit for standard-issue Nanotrasen attire."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: black
@@ -4293,6 +4408,7 @@
   name: "virology wardrobe"
   description: "It's a storage unit for standard-issue Nanotrasen attire."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: viro
@@ -4340,6 +4456,7 @@
   name: "xenos wardrobe"
   description: "It's a storage unit for standard-issue Nanotrasen attire."
   components:
+  - type: VgTakeContents
   - type: Icon
     sprite: _VG/obj/closet.rsi
     state: green
