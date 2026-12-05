@@ -1,6 +1,6 @@
 # vg13 /obj/item/stack/sheet/feather (stacks/feathers.dm): plucked from a chicken (grab intent, empty hand), coloured
 # by its plumage and stacking only with feathers of the same colour (a stack type each). vg13's black chicken feathers
-# are grey. Not ported: the feather recipes (coat, vest, headdress, pillow, duster, quill, wreath) and vox plucking.
+# are grey. What's made from them: feather_items.yml. Not ported: vox plucking.
 
 - type: entity
   abstract: true
