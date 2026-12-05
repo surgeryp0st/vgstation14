@@ -1,3 +1,4 @@
+using Content.Shared._VG.Genetics;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Content.Shared._VG.Body;
@@ -29,6 +30,7 @@ public sealed partial class VgSpawnPreferencesSystem : EntitySystem
     [Dependency] private SharedStorageSystem _storage = default!;
     [Dependency] private SharedVgBodySystem _body = default!;
     [Dependency] private VgHandicapSystem _handicaps = default!;
+    [Dependency] private Content.Server._VG.Genetics.VgGeneticsSystem _genetics = default!;
     [Dependency] private VgMedicalRecordSystem _medicalRecords = default!;
 
     private static readonly EntProtoId Inhaler = "VgInhaler";
@@ -48,7 +50,14 @@ public sealed partial class VgSpawnPreferencesSystem : EntitySystem
 
     private void OnSpawnComplete(PlayerSpawnCompleteEvent ev)
     {
+        // vg13 ready_dna() from the character's looks and name.
+        if (TryComp<VgDnaComponent>(ev.Mob, out var dna))
+            _genetics.ReadyDna((ev.Mob, dna), ev.Profile);
+
         Apply(ev.Mob, ev.Profile.Vg);
+
+        if (dna != null)
+            _genetics.DormantGenes((ev.Mob, dna));
         ApplyUnderwear(ev.Mob, ev.Profile);
         ApplyMedicalNotes(ev.Mob, ev.Profile.Vg.MedicalRecord);
     }
@@ -93,6 +102,10 @@ public sealed partial class VgSpawnPreferencesSystem : EntitySystem
 
         _body.ApplyPreferences((mob, body), settings);
         _handicaps.Apply(mob, settings.Disabilities);
+
+        // vg13 new_player.dm: the other handicaps are their genes' blocks turned on and a forced mutation check.
+        if (TryComp<VgDnaComponent>(mob, out var dna))
+            _genetics.ApplyHandicaps((mob, dna), settings.Disabilities);
 
         if ((settings.Disabilities & VgDisability.Asthma) != 0)
             Give(mob, Inhaler);

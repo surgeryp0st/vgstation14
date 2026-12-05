@@ -1,0 +1,5 @@
+# vg13 M_CLUMSY from the clumsiness gene.
+- type: entity
+  parent: [ StatusEffectClumsyAll, MobStatusEffectBase ]
+  id: StatusEffectVgClumsy
+  categories: [ HideSpawnMenu ]

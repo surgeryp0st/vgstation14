@@ -75,17 +75,74 @@ public sealed partial class VgHandicapSystem : EntitySystem
         SubscribeLocalEvent<VgHandicapsComponent, VgAsthmaMucusEvent>(OnMucus);
     }
 
+    /// <summary>
+    ///     Character setup's handicaps that aren't genes: obesity (vg13 gives M_FAT directly) and the glasses
+    ///     nearsighted characters start with. The rest come from their DNA blocks (VgGeneticsSystem).
+    /// </summary>
     public void Apply(EntityUid mob, VgDisability disabilities)
+    {
+        if ((disabilities & VgDisability.Obese) != 0)
+            Add(mob, VgDisability.Obese);
+
+        // vg13 pre_equip_disabilities(): glasses if the job gave nothing else for the eyes.
+        if ((disabilities & VgDisability.NeedsGlasses) != 0 && !_inventory.TryGetSlotEntity(mob, "eyes", out _))
+        {
+            var glasses = Spawn(Glasses, Transform(mob).Coordinates);
+            if (!_inventory.TryEquip(mob, glasses, "eyes", silent: true, force: true))
+                QueueDel(glasses);
+        }
+    }
+
+    /// <summary>vg13 disabilities |= / sdisabilities |=, with what each one does at once.</summary>
+    public void Add(EntityUid mob, VgDisability disabilities)
     {
         if (disabilities == VgDisability.None)
             return;
 
         var comp = EnsureComp<VgHandicapsComponent>(mob);
-        comp.Disabilities = disabilities;
+        var added = disabilities & ~comp.Disabilities;
+        comp.Disabilities |= disabilities;
 
+        if ((added & (VgDisability.Blind | VgDisability.NeedsGlasses)) != 0)
+            UpdateEyes(mob, comp);
+
+        if ((added & VgDisability.Mute) != 0)
+            _statusEffects.TrySetStatusEffectDuration(mob, Muted);
+
+        // vg13: M_FAT and overeatduration = 600.
+        if ((added & VgDisability.Obese) != 0 && TryComp<VgNutritionComponent>(mob, out var nutrition))
+        {
+            nutrition.Fat = true;
+            nutrition.OverEatDuration = Math.Max(nutrition.OverEatDuration, 600);
+            Dirty(mob, nutrition);
+            _speed.RefreshMovementSpeedModifiers(mob);
+        }
+    }
+
+    /// <summary>vg13 disabilities &amp;= ~: a gene turned off.</summary>
+    public void Remove(EntityUid mob, VgDisability disabilities)
+    {
+        if (!TryComp<VgHandicapsComponent>(mob, out var comp))
+            return;
+
+        var removed = disabilities & comp.Disabilities;
+        comp.Disabilities &= ~disabilities;
+
+        if ((removed & (VgDisability.Blind | VgDisability.NeedsGlasses)) != 0)
+            UpdateEyes(mob, comp);
+
+        if ((removed & VgDisability.Mute) != 0)
+            _statusEffects.TryRemoveStatusEffect(mob, Muted);
+    }
+
+    /// <summary>Blind is blind; nearsighted sees a blur without glasses.</summary>
+    private void UpdateEyes(EntityUid mob, VgHandicapsComponent comp)
+    {
         if (comp.Has(VgDisability.Blind))
         {
-            EnsureComp<PermanentBlindnessComponent>(mob);
+            var blind = EnsureComp<PermanentBlindnessComponent>(mob);
+            blind.Blindness = 0;
+            Dirty(mob, blind);
         }
         else if (comp.Has(VgDisability.NeedsGlasses))
         {
@@ -93,28 +150,9 @@ public sealed partial class VgHandicapSystem : EntitySystem
             blindness.Blindness = 4;
             Dirty(mob, blindness);
         }
-
-        // vg13 pre_equip_disabilities(): glasses if the job gave nothing else for the eyes.
-        if (comp.Has(VgDisability.NeedsGlasses) && !_inventory.TryGetSlotEntity(mob, "eyes", out _))
+        else
         {
-            var glasses = Spawn(Glasses, Transform(mob).Coordinates);
-            if (!_inventory.TryEquip(mob, glasses, "eyes", silent: true, force: true))
-                QueueDel(glasses);
-        }
-
-        if (comp.Has(VgDisability.Mute))
-            _statusEffects.TrySetStatusEffectDuration(mob, Muted);
-
-        if (comp.Has(VgDisability.Lisp))
-            EnsureComp<FrontalLispComponent>(mob);
-
-        // vg13: M_FAT and overeatduration = 600.
-        if (comp.Has(VgDisability.Obese) && TryComp<VgNutritionComponent>(mob, out var nutrition))
-        {
-            nutrition.Fat = true;
-            nutrition.OverEatDuration = 600;
-            Dirty(mob, nutrition);
-            _speed.RefreshMovementSpeedModifiers(mob);
+            RemComp<PermanentBlindnessComponent>(mob);
         }
     }
 

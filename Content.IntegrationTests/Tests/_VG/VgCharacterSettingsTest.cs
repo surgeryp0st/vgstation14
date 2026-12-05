@@ -177,7 +177,8 @@ public sealed class VgCharacterSettingsTest : GameTest
             {
                 Assert.That(inventory.TryGetSlotEntity(mob, "eyes", out _), "no glasses");
                 Assert.That(entities.GetComponent<PermanentBlindnessComponent>(mob).Blindness, Is.EqualTo(4));
-                Assert.That(entities.HasComponent<FrontalLispComponent>(mob));
+                Assert.That(entities.System<Content.Server._VG.Genetics.VgGeneticsSystem>().HasGene(mob, "VgGeneLisp"), "the lisp gene is on");
+                Assert.That(entities.System<Content.Server._VG.Genetics.VgGeneticsSystem>().HasGene(mob, "VgGeneEpilepsy"));
                 Assert.That(entities.GetComponent<VgNutritionComponent>(mob).Fat);
                 Assert.That(handicaps.IsDeaf(mob));
             });
