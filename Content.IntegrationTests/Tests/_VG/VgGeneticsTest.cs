@@ -278,4 +278,69 @@ public sealed class VgGeneticsTest
 
         await pair.CleanReturnAsync();
     }
+
+    [Test]
+    public async Task HulkSmashes()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var genetics = entMan.System<VgGeneticsSystem>();
+            var hulks = entMan.System<Content.Server._VG.Genetics.VgHulkSystem>();
+            var proto = server.ProtoMan;
+            var mob = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var dna = entMan.GetComponent<VgDnaComponent>(mob);
+            var ent = (mob, dna);
+
+            genetics.SetSEState(ent, genetics.GetBlock(proto.Index<VgGenePrototype>("VgGeneHulk")), true);
+            genetics.DomutCheck(ent, forced: true);
+            Assert.That(dna.GrantedActions, Has.Count.EqualTo(1), "Hulk Out");
+
+            var hulkOut = new VgHulkActionEvent { Performer = mob };
+            entMan.EventBus.RaiseLocalEvent(mob, hulkOut);
+            Assert.That(dna.Mutations, Does.Contain(VgMutations.Hulk));
+
+            // shouting, stun immunity, quick cuff breaking
+            var speech = new AccentGetEvent(mob, "hulk is fine.");
+            entMan.EventBus.RaiseLocalEvent(mob, ref speech);
+            Assert.That(speech.Message, Is.EqualTo("HULK IS FINE!!!"));
+            entMan.System<Content.Shared._VG.Status.VgStatusSystem>().Knockdown(mob, 5);
+            Assert.That(entMan.HasComponent<Content.Shared.Stunnable.KnockedDownComponent>(mob), Is.False, "hulks don't fall down");
+            var uncuff = new Content.Shared.Cuffs.Components.ModifyUncuffDurationEvent(mob, mob, 60);
+            entMan.EventBus.RaiseLocalEvent(mob, ref uncuff);
+            Assert.That(uncuff.Duration, Is.EqualTo(5f));
+
+            // a wooden wall (no hardness) and a table go to pieces
+            var wall = entMan.SpawnEntity("WallWood", map.GridCoords.Offset(new System.Numerics.Vector2(1, 0)));
+            var table = entMan.SpawnEntity("Table", map.GridCoords.Offset(new System.Numerics.Vector2(0, 1)));
+            foreach (var target in new[] { wall, table })
+            {
+                var smash = new VgHulkSmashEvent(target);
+                entMan.EventBus.RaiseLocalEvent(mob, ref smash);
+                Assert.That(smash.Handled);
+            }
+            Assert.That(Content.Server._VG.Genetics.VgHulkSystem.Hardness("WallReinforced"), Is.EqualTo(90));
+
+            // time's up: weak and on the floor
+            entMan.GetComponent<Content.Server._VG.Genetics.VgHulkingComponent>(mob).Until = TimeSpan.Zero;
+            var tick = new Content.Shared._VG.Life.VgLifeTickEvent(1);
+            entMan.EventBus.RaiseLocalEvent(mob, ref tick);
+            Assert.That(dna.Mutations, Does.Not.Contain(VgMutations.Hulk));
+            Assert.That(entMan.HasComponent<Content.Shared.Stunnable.KnockedDownComponent>(mob), "collapses");
+        });
+
+        await server.WaitRunTicks(5);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.EntityQuery<Content.Shared.Tag.TagComponent>().Count(t =>
+                entMan.GetComponent<MetaDataComponent>(t.Owner).EntityPrototype?.ID is "WallWood" or "Table"), Is.Zero,
+                "smashed");
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

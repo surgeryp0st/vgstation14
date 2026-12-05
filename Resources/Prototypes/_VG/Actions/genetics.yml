@@ -111,3 +111,17 @@
     - state: wiz_sleepold
   - type: InstantAction
     event: !type:VgFarsightActionEvent
+
+- type: entity
+  parent: VgBaseGeneticAction
+  id: VgActionHulk
+  name: Hulk Out
+  description: Get mad! For 30 seconds, anyway.
+  components:
+  - type: Action
+    useDelay: 60
+  - type: Sprite
+    layers:
+    - state: gen_hulk
+  - type: InstantAction
+    event: !type:VgHulkActionEvent

@@ -17,6 +17,7 @@ public static class VgMutations
     public const string Strong = "strong";
     public const string Tk = "tk";
     public const string Noir = "noir";
+    public const string Hulk = "hulk";
 
     /// <summary>vg13 <c>(M in mutations)</c>.</summary>
     public static bool Has(IEntityManager entMan, EntityUid uid, string mutation)

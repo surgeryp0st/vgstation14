@@ -292,3 +292,19 @@ vg-gene-power-empath-sensed = You sense {$user} reading your mind.
 vg-gene-power-empath-intrusion = You sense someone intruding upon your thoughts...
 vg-gene-power-farsight-on = You focus your eyes to see farther.
 vg-gene-power-farsight-off = You no longer focus your eyes.
+
+## vg13 hulk (vg_powers.dm)
+
+vg-gene-hulk = Hulk
+vg-gene-hulk-desc = Allows the subject to become the motherfucking Hulk.
+vg-gene-hulk-on = Your muscles hurt.
+vg-gene-hulk-off = Your muscles quit tensing.
+vg-hulk-already = You are already hulking out!
+vg-hulk-cant = You can't hulk out right now!
+vg-hulk-weak = You suddenly feel very weak.
+vg-hulk-collapse = collapses!
+vg-hulk-trigger-guard = Your meaty finger is much too large for the trigger guard!
+vg-hulk-smash-wall = {CAPITALIZE(THE($user))} smashes through {THE($target)}.
+vg-hulk-punch-wall = {CAPITALIZE(THE($user))} punches {THE($target)}.
+vg-hulk-smash-window = {CAPITALIZE(THE($user))} smashes {THE($target)}!
+vg-hulk-smash-table = {CAPITALIZE(THE($user))} smashes {THE($target)} apart!

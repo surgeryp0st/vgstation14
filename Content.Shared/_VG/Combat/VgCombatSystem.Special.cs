@@ -1,3 +1,4 @@
+using Content.Shared._VG.Genetics;
 using System.Numerics;
 using Content.Shared._VG.Armor;
 using Content.Shared._VG.Body;
@@ -197,6 +198,13 @@ public sealed partial class VgCombatSystem
         }
 
         AttackAnimation(user, target, user);
+
+        // vg13 kick_act(): a hulk kicks 3 harder and is 3 likelier to knock down.
+        if (VgMutations.Has(EntityManager, user, VgMutations.Hulk))
+        {
+            damage += 3;
+            knockout += 3;
+        }
 
         // vg13 bonus_kick_damage: jackboots and the like.
         if (_inventory.TryGetSlotEntity(user, "shoes", out var shoes) && _clothing.Get(shoes.Value) is { } shoeStats)

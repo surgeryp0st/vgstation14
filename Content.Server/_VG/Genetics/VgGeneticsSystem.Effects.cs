@@ -226,8 +226,15 @@ public sealed partial class VgGeneticsSystem
     /// <summary>vg13 OnSay(): the speech filters, then the genes that rewrite the whole line.</summary>
     private void OnAccent(Entity<VgDnaComponent> ent, ref AccentGetEvent args)
     {
+        if (string.IsNullOrEmpty(args.Message))
+            return;
+
+        // vg13 human treat_speech(): a hulk with 25 health or more shouts.
+        if (ent.Comp.Mutations.Contains(VgMutations.Hulk) && 100 - _damageable.GetTotalDamage(ent.Owner).Float() >= 25)
+            args.Message = args.Message.Replace('.', '!').ToUpperInvariant() + "!!";
+
         var genes = ent.Comp.ActiveGenes;
-        if (genes.Count == 0 || string.IsNullOrEmpty(args.Message))
+        if (genes.Count == 0)
             return;
 
         var message = args.Message;

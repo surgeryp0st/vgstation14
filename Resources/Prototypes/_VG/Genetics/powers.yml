@@ -240,3 +240,15 @@
   mutation: telepathy
   components:
     - type: VgTelepathy
+
+- type: vgGene
+  id: VgGeneHulk
+  name: vg-gene-hulk
+  desc: vg-gene-hulk-desc
+  block: HULK
+  kind: Basic
+  good: true
+  flags: Unnatural
+  activationMessages: [ vg-gene-hulk-on ]
+  deactivationMessages: [ vg-gene-hulk-off ]
+  actions: [ VgActionHulk ]

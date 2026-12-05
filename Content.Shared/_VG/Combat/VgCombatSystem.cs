@@ -1,3 +1,4 @@
+using Content.Shared._VG.Genetics;
 using Robust.Shared.Utility;
 using Content.Shared._VG.Armor;
 using Content.Shared._VG.Body;
@@ -280,9 +281,23 @@ public sealed partial class VgCombatSystem : EntitySystem
         if (!TryComp<VgIntentComponent>(user, out var comp) || target == user)
             return false;
 
-        // vg13 kick_act() on things: the server's alone (the client has nothing of it to predict).
+        // vg13 kick_act() on things: the server's alone (the client has nothing of it to predict). A hulk's empty hand
+        // smashes walls, windows and tables first (vg13 attack_hand() on them).
         if (!HasComp<MobStateComponent>(target))
-            return !_net.IsClient && TryKickObject(user, target, comp);
+        {
+            if (_net.IsClient)
+                return false;
+
+            if (VgMutations.Has(EntityManager, user, VgMutations.Hulk))
+            {
+                var smash = new VgHulkSmashEvent(target);
+                RaiseLocalEvent(user, ref smash);
+                if (smash.Handled)
+                    return true;
+            }
+
+            return TryKickObject(user, target, comp);
+        }
 
         // Combat is the server's (nothing of it is predicted): the attacking client only says whether the click is
         // ours, so SS14's hand interaction doesn't run in its place.
@@ -464,6 +479,10 @@ public sealed partial class VgCombatSystem : EntitySystem
 
         damage = damage.WithVgAttack(VgArmorType.Melee, zone);
 
+        // vg13 attacked_by(): a hulk hits twice as hard with anything.
+        if (VgMutations.Has(EntityManager, user, VgMutations.Hulk))
+            damage *= 2;
+
         if (body.Limbs.TryGetValue(zone, out var limb))
         {
             Visible(user, target, Loc.GetString("vg-attack-hit-item",
@@ -496,7 +515,12 @@ public sealed partial class VgCombatSystem : EntitySystem
 
         AttackAnimation(user, target, user);
 
-        // vg13: the species' punch damage and claws are added to a hit, not to a miss.
+        // vg13: the species' punch damage and claws are added to a hit, not to a miss; a hulk adds 5 and knocks out
+        // more often (get_unarmed_damage(), get_knockout_chance()).
+        var hulk = VgMutations.Has(EntityManager, user, VgMutations.Hulk);
+        if (hulk)
+            amount += 5;
+
         var sharpness = species?.PunchSharpness ?? 0;
         if (species != null)
         {
@@ -516,7 +540,7 @@ public sealed partial class VgCombatSystem : EntitySystem
         var verb = Loc.GetString(species?.AttackVerb ?? "vg-attack-verb-punches");
         Visible(user, target, Loc.GetString("vg-attack-punch", ("user", userIdentity), ("target", targetIdentity), ("verb", verb)));
 
-        if (random.Prob(KnockoutChance))
+        if (random.Prob(KnockoutChance + (hulk ? 12 : 0)))
         {
             Visible(user, target, Loc.GetString("vg-attack-knockdown", ("user", userIdentity), ("target", targetIdentity)));
             _status.Knockdown(target, PunchKnockdown);

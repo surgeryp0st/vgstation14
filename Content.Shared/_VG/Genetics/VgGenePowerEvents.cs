@@ -22,6 +22,16 @@ public sealed partial class VgEmpathActionEvent : EntityTargetActionEvent;
 /// <summary>vg13 /spell/targeted/farsight: see two tiles farther, toggled.</summary>
 public sealed partial class VgFarsightActionEvent : InstantActionEvent;
 
+/// <summary>vg13 /spell/targeted/genetic/hulk: thirty seconds of hulk.</summary>
+public sealed partial class VgHulkActionEvent : InstantActionEvent;
+
+/// <summary>
+///     Raised on a hulk who clicked <see cref="Target"/> with an empty hand, on the server: vg13's attack_hand() smashing
+///     walls, windows and tables. Set <see cref="Handled"/> if something was smashed.
+/// </summary>
+[ByRefEvent]
+public record struct VgHulkSmashEvent(EntityUid Target, bool Handled = false);
+
 /// <summary>Eating someone's limb with the matter eater gene, 30 seconds of it.</summary>
 [Serializable, NetSerializable]
 public sealed partial class VgEatLimbDoAfterEvent : DoAfterEvent

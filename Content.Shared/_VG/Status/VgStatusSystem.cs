@@ -1,3 +1,4 @@
+using Content.Shared._VG.Genetics;
 using Content.Shared._VG.Body;
 using Content.Shared._VG.Damage;
 using Content.Shared._VG.Life;
@@ -112,6 +113,10 @@ public sealed partial class VgStatusSystem : EntitySystem
     /// </summary>
     public void Stun(EntityUid uid, float ticks)
     {
+        // vg13 human Stun(): nothing for a hulk.
+        if (VgMutations.Has(EntityManager, uid, VgMutations.Hulk))
+            return;
+
         var time = ticks * LifeTick;
         if (!Longer(uid, StunKey, time))
             return;
@@ -132,6 +137,10 @@ public sealed partial class VgStatusSystem : EntitySystem
     /// </summary>
     public void Knockdown(EntityUid uid, float ticks)
     {
+        // vg13 human Knockdown(): nothing for a hulk.
+        if (VgMutations.Has(EntityManager, uid, VgMutations.Hulk))
+            return;
+
         var time = ticks * LifeTick;
         if (TryComp<KnockedDownComponent>(uid, out var knocked) && knocked.NextUpdate - _timing.CurTime >= time)
             return;
@@ -145,6 +154,10 @@ public sealed partial class VgStatusSystem : EntitySystem
     /// </summary>
     public void Paralyse(EntityUid uid, float ticks)
     {
+        // vg13 human Paralyse(): nothing for a hulk.
+        if (VgMutations.Has(EntityManager, uid, VgMutations.Hulk))
+            return;
+
         Knockdown(uid, ticks);
         Stun(uid, ticks);
 
