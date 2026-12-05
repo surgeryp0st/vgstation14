@@ -64,6 +64,11 @@ public sealed partial class VgBodySystem
             return;
 
         _metaData.SetEntityName(item, Loc.GetString("vg-limb-head-name", ("owner", ent.Owner)));
+        if (TryComp<VgLimbItemComponent>(item, out var head))
+        {
+            head.OwnerName = Name(ent);
+            Dirty(item, head);
+        }
 
         // As SS14's brains: a head can't do anything, so moving ghosts you.
         MoveMind(ent, item);

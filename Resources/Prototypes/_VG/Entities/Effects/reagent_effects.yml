@@ -23,6 +23,7 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: VgCleanable
   - type: Transform
     anchored: true
   - type: Sprite

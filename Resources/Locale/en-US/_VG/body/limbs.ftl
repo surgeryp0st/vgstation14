@@ -47,3 +47,14 @@ vg-emote-scream-agony = screams in agony!
 # vg13 bullet shrapnel (shard.dm, human_damage.dm)
 vg-shrapnel-name = {$shot} shrapnel
 vg-shrapnel-desc = {$desc} It looks like it was fired from {$gun}.
+
+## vg13 severed head attackby(): taking the brain out.
+vg-head-no-brain = <span class='warning'>That head has no brain to remove!</span>
+vg-head-cut-others = <span class='warning'>{$user} cuts {$owner}'s head open with the {$tool}.</span>
+vg-head-cut-self = <span class='notice'>You cut {$owner}'s open with the {$tool}!</span>
+vg-head-saw-others = <span class='warning'>{$user} saws {$owner}'s head open with the {$tool}.</span>
+vg-head-saw-self = <span class='notice'>You saw {$owner}'s head open with the {$tool}.</span>
+vg-head-sever-brain-others = <span class='warning'>{$user} severs {$owner}'s brain connections delicately with the {$tool}.</span>
+vg-head-sever-brain-self = <span class='notice'>You sever {$owner}'s brain connections delicately with the {$tool}!</span>
+vg-head-sever-spine-others = <span class='warning'>{$user} severs {$owner}'s spine connections delicately with the {$tool}.</span>
+vg-head-sever-spine-self = <span class='notice'>You sever {$owner}'s spine connections delicately with the {$tool}!</span>

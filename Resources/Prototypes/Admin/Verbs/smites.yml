@@ -700,6 +700,8 @@
     categories:
     - HandLeft
     - HandRight
+  - !type:VgDropLimbs # VG: vg13 bodies' hands are vg13 limbs
+    limbs: [ l_hand, r_hand ]
   - !type:PopupMessage
     messages: [ admin-smite-remove-hands-self ]
     type: Local
@@ -725,6 +727,9 @@
     categories:
     - HandLeft
     - HandRight
+    maxCount: 1
+  - !type:VgDropLimbs # VG: vg13 bodies' hands are vg13 limbs
+    limbs: [ l_hand, r_hand ]
     maxCount: 1
   - !type:PopupMessage
     messages: [ admin-smite-remove-hands-self ]
@@ -777,6 +782,9 @@
       components:
       - Lung
     delete: true
+  - !type:VgRemoveOrgans # VG: vg13 organs
+    organs: [ lungs ]
+    delete: true
   - !type:PopupMessage
     messages: [ admin-smite-lung-removal-self ]
     type: Local
@@ -805,6 +813,8 @@
     - Stomach
     - Liver
     - Kidneys
+  - !type:VgRemoveOrgans # VG: vg13 organs
+    organs: [ heart, lungs, liver, kidneys ]
   - !type:PopupMessage
     messages: [ admin-smite-vomit-organs-self ]
     type: Local

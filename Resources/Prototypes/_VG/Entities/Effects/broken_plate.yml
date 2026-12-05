@@ -4,6 +4,7 @@
   name: broken plate
   description: Pieces from a broken plate.
   components:
+  - type: VgCleanable
   - type: Sprite
     sprite: _VG/obj/trash.rsi
     state: brokenplate

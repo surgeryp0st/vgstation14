@@ -15,6 +15,7 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: VgCleanable
   - type: Sprite
     sprite: _VG/effects/blood.rsi
     drawdepth: FloorObjects

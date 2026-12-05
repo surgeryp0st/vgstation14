@@ -31,6 +31,7 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: VgCleanable
   - type: Sprite
     sprite: _VG/effects/egg.rsi
     drawdepth: FloorObjects

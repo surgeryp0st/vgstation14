@@ -38,6 +38,7 @@ public sealed partial class VgBodySystem : SharedVgBodySystem
     public override void Initialize()
     {
         base.Initialize();
+        InitializeHead();
 
         SubscribeLocalEvent<VgBodyComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<VgBodyComponent, ComponentShutdown>((uid, _, _) => _lastScreamSound.Remove(uid));
