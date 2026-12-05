@@ -976,42 +976,10 @@
     color: "#3c5eb5"
 
 - type: entity
-  parent: BaseComputerAiAccess
+  # VG: replaced by vg13's cloning console (VgCloningConsole); this id stays so maps and the board keep working.
+  parent: VgCloningConsole
   id: ComputerCloningConsole
-  name: cloning console computer
-  description: The centerpiece of the cloning system, medicine's greatest accomplishment. It has lots of ports and wires.
-  components:
-  - type: CloningConsole
-  - type: DeviceList
-  - type: DeviceNetwork
-    deviceNetId: Wired
-  - type: ComputerVisuals
-    stateScreen: dna
-  - type: Computer
-    board: CloningConsoleComputerCircuitboard
-  - type: PointLight
-    radius: 1.5
-    energy: 4.0
-    color: "#1f8c28"
-  - type: DeviceLinkSource
-    range: 4
-    ports:
-      - MedicalScannerSender
-      - CloningPodSender
-  - type: ActivatableUI
-    key: enum.CloningConsoleUiKey.Key
-  - type: UserInterface
-    interfaces:
-        enum.CloningConsoleUiKey.Key:
-          type: CloningConsoleBoundUserInterface
-        enum.WiresUiKey.Key:
-          type: WiresBoundUserInterface
-  - type: Speech
-    speechVerb: Robotic
-    speechSounds: Pai
-  - type: GuideHelp
-    guides:
-    - Cloning
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: BaseComputerAiAccess

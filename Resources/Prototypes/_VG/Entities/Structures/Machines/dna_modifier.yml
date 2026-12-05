@@ -112,7 +112,7 @@
         layer:
         - MachineLayer
   - type: ApcPowerReceiver
-    powerLoad: 400
+    powerLoad: 200
   - type: ExtensionCableReceiver
   - type: LitOnPowered
   - type: PointLight

@@ -73,6 +73,10 @@ public sealed partial class VgDnaComponent : Component
     [DataField]
     public bool XRaySight;
 
+    /// <summary>vg13 times_cloned.</summary>
+    [DataField]
+    public int TimesCloned;
+
     /// <summary>Whether the blocks have been set up yet (vg13 ready_dna()).</summary>
     [DataField]
     public bool Ready;

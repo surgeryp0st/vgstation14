@@ -1,3 +1,4 @@
+using Robust.Shared.Network;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._VG.Genetics;
@@ -40,6 +41,19 @@ public sealed partial class VgDnaRecord
     [DataField]
     public string Species = "Human";
 
+    // vg13 record's cloning data (ckey, mind, times_cloned): server-side only, never sent to clients.
+
+    /// <summary>vg13 R.mind: the mind to put in the clone.</summary>
+    [NonSerialized]
+    public EntityUid? Mind;
+
+    /// <summary>vg13 R.ckey: the player the record belongs to.</summary>
+    [NonSerialized]
+    public NetUserId? UserId;
+
+    [DataField]
+    public int TimesCloned;
+
     public bool Empty => Types == VgDnaBuffer.None;
 
     /// <summary>vg13 GetData()'s type: the blocks an injector made from this record writes.</summary>
@@ -56,6 +70,9 @@ public sealed partial class VgDnaRecord
             UniqueEnzymes = UniqueEnzymes,
             RealName = RealName,
             Species = Species,
+            Mind = Mind,
+            UserId = UserId,
+            TimesCloned = TimesCloned,
         };
     }
 }

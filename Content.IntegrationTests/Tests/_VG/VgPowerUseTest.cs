@@ -14,7 +14,6 @@ public sealed class VgPowerUseTest
     [TestCase("Protolathe", 20)]
     [TestCase("ChemMaster", 20)]
     [TestCase("KitchenMicrowave", 5)]
-    [TestCase("MedicalScanner", 125)]
     public async Task MachinesDrawVgIdlePower(string proto, int watts)
     {
         await using var pair = await PoolManager.GetServerClient();

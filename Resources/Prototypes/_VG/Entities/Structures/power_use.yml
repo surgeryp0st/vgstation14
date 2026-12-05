@@ -48,10 +48,6 @@
   idle: 5 # reagentgrinder
 
 - type: vgPowerUse
-  id: MedicalScanner
-  idle: 125 # bodyscanner
-
-- type: vgPowerUse
   id: VgBiogenerator
   idle: 40 # biogenerator
 

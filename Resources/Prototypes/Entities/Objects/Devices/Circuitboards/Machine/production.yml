@@ -491,34 +491,16 @@
       Cable: 5
 
 - type: entity
+  # VG: replaced by vg13's clone pod board (VgCloningPodMachineCircuitboard); this id stays for the lathe and fills.
   id: CloningPodMachineCircuitboard
-  parent: BaseMachineCircuitboard
-  name: cloning pod machine board
-  description: A machine printed circuit board for a cloning pod.
-  components:
-    - type: Sprite
-      state: medical
-    - type: MachineBoard
-      prototype: CloningPod
-      stackRequirements:
-        Manipulator: 4
-        Glass: 1
-        Cable: 1
+  parent: VgCloningPodMachineCircuitboard
+  categories: [ HideSpawnMenu ]
 
 - type: entity
+  # VG: replaced by vg13's cloning scanner board (VgDnaScannerMachineCircuitboard); this id stays for the lathe and fills.
   id: MedicalScannerMachineCircuitboard
-  parent: BaseMachineCircuitboard
-  name: medical scanner machine board
-  description: A machine printed circuit board for a medical scanner.
-  components:
-    - type: Sprite
-      state: medical
-    - type: MachineBoard
-      prototype: MedicalScanner
-      stackRequirements:
-        Manipulator: 1
-        Glass: 5
-        Cable: 1
+  parent: VgDnaScannerMachineCircuitboard
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   id: CrewMonitoringServerMachineCircuitboard
