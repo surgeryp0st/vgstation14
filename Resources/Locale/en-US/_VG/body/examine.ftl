@@ -60,3 +60,4 @@ vg-examine-limb-implants = [color=lightblue]{ $count ->
     [one] {CAPITALIZE($items)} is visible inside it.
    *[other] {CAPITALIZE($items)} are visible inside it.
 }[/color]
+vg-examine-embedded = [color=red][bold]{CAPITALIZE(THE($target))} {CONJUGATE-HAVE($target)} {INDEFINITE($item)} {$item} sticking out of {POSS-ADJ($target)} flesh![/bold][/color]

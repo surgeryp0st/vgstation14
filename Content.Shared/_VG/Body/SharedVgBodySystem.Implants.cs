@@ -165,6 +165,73 @@ public abstract partial class SharedVgBodySystem
     }
 
     /// <summary>
+    ///     vg13 get_visible_implants(1): what's stuck in the limbs and big enough to see and pull out by hand. Not
+    ///     implants, not shrapnel, nothing tiny.
+    /// </summary>
+    public List<(EntityUid Item, VgLimb Limb)> VisibleEmbedded(Entity<VgBodyComponent> ent)
+    {
+        var found = new List<(EntityUid, VgLimb)>();
+        foreach (var limb in ent.Comp.Limbs.Values)
+        {
+            if (!_cavityContainers.TryGetContainer(ent, EmbeddedContainerPrefix + limb.Id, out var embedded))
+                continue;
+
+            foreach (var item in embedded.ContainedEntities)
+            {
+                if (HasComp<SubdermalImplantComponent>(item) || MetaData(item).EntityPrototype?.ID == Shrapnel.Id)
+                    continue;
+
+                if (CompOrNull<Content.Shared.Item.ItemComponent>(item)?.Size.Id == "Tiny")
+                    continue;
+
+                found.Add((item, limb));
+            }
+        }
+
+        return found;
+    }
+
+    /// <summary>
+    ///     The end of vg13 yank_out_object(): it lands on the floor, the pain adds 10 to the shock, and one time in ten
+    ///     a vein tears. Server-side.
+    /// </summary>
+    public bool YankOut(Entity<VgBodyComponent> ent, EntityUid user, EntityUid item)
+    {
+        if (!Net.IsServer)
+            return false;
+
+        var found = VisibleEmbedded(ent).Find(e => e.Item == item);
+        if (found.Item == default)
+            return false;
+
+        var limbName = Loc.GetString(found.Limb.Name);
+        var itemName = Name(item);
+        if (user == ent.Owner)
+        {
+            VisibleMessage(ent, Loc.GetString("vg-yank-self-others", ("user", user), ("item", itemName), ("limb", limbName)),
+                Loc.GetString("vg-yank-self-self", ("item", itemName), ("limb", limbName)));
+        }
+        else
+        {
+            VisibleMessage(ent, Loc.GetString("vg-yank-others", ("user", user), ("target", ent.Owner), ("item", itemName), ("limb", limbName)),
+                Loc.GetString("vg-yank-target", ("user", user), ("item", itemName), ("limb", limbName)));
+        }
+
+        RemComp<VgInLimbComponent>(item);
+        _cavityContainers.TryRemoveFromContainer(item, force: true);
+        _status.AdjustShockStage(ent, 10);
+
+        if (CreatePredictedRandom(ent, 11).NextDouble() < 0.1)
+        {
+            OpenVein(ent, found.Limb, 15);
+            CustomPain(ent, Loc.GetString("vg-yank-vein", ("limb", limbName), ("item", itemName)));
+            Dirty(ent);
+        }
+
+        return true;
+    }
+
+    /// <summary>
     ///     vg13 droplimb(): <c>for(var/implant in implants) qdel(implant)</c>.
     /// </summary>
     private void DestroyImplants(Entity<VgBodyComponent> ent, VgLimb limb)

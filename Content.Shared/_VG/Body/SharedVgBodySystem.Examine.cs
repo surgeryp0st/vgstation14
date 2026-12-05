@@ -139,6 +139,12 @@ public abstract partial class SharedVgBodySystem
                 args.PushMarkup(Loc.GetString("vg-examine-blood-shoes", ("target", target)));
             if (bloodGloves)
                 args.PushMarkup(Loc.GetString("vg-examine-blood-gloves", ("target", target)));
+
+            // vg13: for(var/implant in get_visible_implants(1)).
+            foreach (var (item, _) in VisibleEmbedded(ent))
+            {
+                args.PushMarkup(Loc.GetString("vg-examine-embedded", ("target", target), ("item", item)));
+            }
         }
     }
 

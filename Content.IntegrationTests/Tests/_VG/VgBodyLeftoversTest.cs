@@ -2,12 +2,14 @@ using System.Linq;
 using Content.Server._VG.Cleaning;
 using Content.Shared._VG.Body;
 using Content.Shared._VG.Cleaning;
+using Content.Shared._VG.Status;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.EntityEffects;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Mind;
+using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -137,6 +139,48 @@ public sealed class VgBodyLeftoversTest
             effects.ApplyEffect(human, new VgRemoveOrgans { Organs = { VgOrgans.Liver, VgOrgans.Kidneys } });
             Assert.That(body.Organs.ContainsKey(VgOrgans.Liver) || body.Organs.ContainsKey(VgOrgans.Kidneys), Is.False,
                 "vomit organs");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+    [Test]
+    public async Task YankOutEmbeddedObjects()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        EntityUid human = default, helper = default, knife = default, shrapnel = default;
+        await server.WaitAssertion(() =>
+        {
+            human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            helper = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var body = entMan.System<Content.Server._VG.Body.VgBodySystem>();
+            var comp = entMan.GetComponent<VgBodyComponent>(human);
+
+            knife = entMan.SpawnEntity("VgKitchenKnife", map.GridCoords);
+            shrapnel = entMan.SpawnEntity("VgShrapnel", map.GridCoords);
+            body.Embed((human, comp), comp.Limbs[VgLimbs.Chest], knife);
+            body.Embed((human, comp), comp.Limbs[VgLimbs.LeftArm], shrapnel);
+
+            var visible = body.VisibleEmbedded((human, comp));
+            Assert.That(visible.Select(v => v.Item), Is.EquivalentTo(new[] { knife }), "shrapnel takes surgery");
+            Assert.That(body.StartYank((human, comp), helper, shrapnel), Is.False);
+            Assert.That(body.StartYank((human, comp), helper, knife));
+        });
+
+        await server.WaitRunTicks((int) (server.Timing.TickRate * 9));
+
+        await server.WaitAssertion(() =>
+        {
+            var body = entMan.System<Content.Server._VG.Body.VgBodySystem>();
+            var comp = entMan.GetComponent<VgBodyComponent>(human);
+            Assert.That(body.VisibleEmbedded((human, comp)), Is.Empty);
+            Assert.That(entMan.System<SharedContainerSystem>().IsEntityInContainer(knife), Is.False, "on the floor");
+            Assert.That(body.ImplantsIn(human, comp.Limbs[VgLimbs.LeftArm]), Is.EquivalentTo(new[] { shrapnel }));
+            Assert.That(entMan.GetComponent<VgStatusComponent>(human).ShockStage, Is.GreaterThan(0),
+                "pain_shock_stage += 10 (less what Life() has worn off since)");
         });
 
         await pair.CleanReturnAsync();
