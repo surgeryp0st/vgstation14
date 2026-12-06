@@ -28,6 +28,10 @@ public sealed partial class VgGrownComponent : Component
     /// <summary>Set once the chemicals are in, so a harvest that fills it itself isn't filled twice.</summary>
     [ViewVariables]
     public bool Filled;
+
+    /// <summary>vg13 blunttype: what paper rolls this into.</summary>
+    [DataField]
+    public EntProtoId Blunt = "VgBlunt";
 }
 
 /// <summary>

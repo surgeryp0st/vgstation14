@@ -137,6 +137,10 @@ namespace Content.Server.Nutrition.EntitySystems
                     }
                 }
 
+                // VG: vg13 smokables burn for their smoketime and feed the smoker in VgSmokingSystem.
+                if (HasComp<Content.Shared._VG.Nutrition.VgSmokeTimeComponent>(uid))
+                    continue;
+
                 var inhaledSolution = _solutionContainerSystem.SplitSolution(soln.Value, smokable.InhaleAmount * _timer);
 
                 if (solution.Volume == FixedPoint2.Zero)

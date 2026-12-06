@@ -102,6 +102,8 @@ reagent-name-vg-tannic-acid = tannic acid
 reagent-desc-vg-tannic-acid = A natural burn remedy. Like kelotane, it makes plants mutate their hardiness.
 vg-grinder-cannot-refine = Cannot refine into a reagent.
 vg-grinder-too-full = {CAPITALIZE(THE($machine))} is too full for {THE($item)}.
+vg-grinder-bag-brim = You fill {THE($machine)} to the brim.
+vg-grinder-bag-empty = You empty {THE($bag)} into {THE($machine)}.
 
 vg-vending-category-seeds = Seeds
 vg-vending-category-flower-seeds = Flower seeds

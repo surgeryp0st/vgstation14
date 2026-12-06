@@ -1,0 +1,60 @@
+# vg13 cigs_lighters.dm ambrosia blunts: rolled from any grown produce with paper (VgBluntSystem), they hold what the
+# produce held and burn for vg13's smoketime (VgSmokeTime). SS14's Smokable lights and puts them out.
+- type: entity
+  parent: BaseCigar
+  id: VgBlunt
+  name: blunt
+  description: A special homemade cigar. Light it up and pass it around.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/blunt.rsi
+    state: unlit-icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/blunt.rsi
+    slots: [ mask ]
+    equippedPrefix: unlit
+  - type: Item
+    size: Tiny
+  - type: Solution
+    solution:
+      maxVol: 100 # vg13 chem_volume: "It's a fat blunt, a really fat blunt"
+      reagents: []
+  - type: VgSmokeTime
+    time: 420
+    burnOnEnd: true
+    butt: VgBluntButt
+  - type: VgBlunt
+    nameFromFilling: true
+
+- type: entity
+  parent: VgBlunt
+  id: VgBluntDeus
+  name: godblunt
+  description: A fat ambrosia deus cigar. Smoke weed every day.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/godblunt.rsi
+    state: unlit-icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/godblunt.rsi
+    slots: [ mask ]
+    equippedPrefix: unlit
+  - type: VgBlunt
+    nameFromFilling: false
+    rollMessage: vg-blunt-roll-deus
+
+- type: entity
+  parent: BaseItem
+  id: VgBluntButt
+  name: blunt butt
+  description: A manky old blunt butt.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/blunt.rsi
+    state: burnt-icon
+  - type: Item
+    size: Tiny
+  - type: Tag
+    tags:
+    - Trash
+  - type: SpaceGarbage

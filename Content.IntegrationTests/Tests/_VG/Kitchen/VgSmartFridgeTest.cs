@@ -27,6 +27,41 @@ public sealed class VgSmartFridgeTest : InteractionTest
     private IReadOnlyList<EntityUid> Contents(Entity<VgSmartFridgeComponent> fridge) =>
         SEntMan.System<SharedContainerSystem>().GetContainer(fridge, fridge.Comp.Container).ContainedEntities;
 
+    /// <summary>A playtest bug: the window shut as soon as it opened. Box's SmartFridge (the chemistry one) and botany's.</summary>
+    /// <summary>
+    ///     A playtest bug: the window shut as soon as it opened. Box maps its fridges into counter gaps, on the tile of a
+    ///     glass firelock, and a shut firelock failed SS14's UI range check (the click itself ignores what's on the
+    ///     target's tile). A NanoUI window only checks the distance there and keeps vg13's view rules.
+    /// </summary>
+    [TestCase("SmartFridge", null)]
+    [TestCase("VgSmartFridge", null)]
+    [TestCase("SmartFridge", "FirelockGlass")]
+    [TestCase("VgSmartFridge", "Windoor")]
+    public async Task WindowStaysOpen(string id, string? sharing)
+    {
+        var fridge = await Fridge(id);
+        if (sharing != null)
+        {
+            await Server.WaitPost(() =>
+            {
+                var xform = SEntMan.GetComponent<TransformComponent>(fridge);
+                var door = SEntMan.SpawnEntity(sharing, xform.Coordinates);
+                SEntMan.System<Content.Shared.Doors.Systems.SharedDoorSystem>().TryClose(door);
+            });
+            await RunTicks(5);
+        }
+        await Interact();
+        await RunTicks(60);
+        Assert.That(IsUiOpen(Content.Shared._VG.NanoUI.VgNanoUiKey.Key), "the window is still open");
+        await Client.WaitAssertion(() =>
+        {
+            var ui = CEntMan.System<Robust.Client.GameObjects.UserInterfaceSystem>();
+            Assert.That(ui.TryGetOpenUi<Content.Client._VG.NanoUI.VgNanoBoundUserInterface>(ToClient(STarget!.Value),
+                Content.Shared._VG.NanoUI.VgNanoUiKey.Key, out var bui), "the client has it open");
+            Assert.That(bui!.Window?.IsOpen, Is.True, "with its window up");
+        });
+    }
+
     [Test]
     public async Task TakesWhatItAcceptsInPilesAndVends()
     {

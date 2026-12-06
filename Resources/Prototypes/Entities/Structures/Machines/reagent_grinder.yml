@@ -76,6 +76,10 @@
       inputContainer: !type:Container
       machine_board: !type:Container
       machine_parts: !type:Container
+  - type: ContainerFill # VG: vg13's grinder New() puts a large beaker in every grinder
+    containers:
+      beakerSlot:
+      - LargeBeaker
 
 - type: entity
   id: KitchenReagentGrinderBeaker

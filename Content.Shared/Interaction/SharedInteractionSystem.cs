@@ -1503,6 +1503,10 @@ namespace Content.Shared.Interaction
             if (ev.Result == BoundUserInterfaceRangeResult.Fail)
                 return;
 
+            // VG: a NanoUI window keeps vg13's view rules; only the distance is checked here.
+            if (VgUiRangeCheck(ref ev))
+                return;
+
             ev.Result = UiRangeCheck(ev.Actor!, ev.Target, ev.Data.InteractionRange)
                     ? BoundUserInterfaceRangeResult.Pass
                     : BoundUserInterfaceRangeResult.Fail;

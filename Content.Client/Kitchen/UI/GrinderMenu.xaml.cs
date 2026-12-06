@@ -83,6 +83,9 @@ public sealed partial class GrinderMenu : FancyWindow
         var hasInput = grinderComp.InputContainer.ContainedEntities.Any();
         var canGrind = hasInput && grinderComp.InputContainer.ContainedEntities.All(x => _grinder.CanGrind(x));
         var canJuice = hasInput && grinderComp.InputContainer.ContainedEntities.All(x => _grinder.CanJuice(x));
+        // VG: vg13's grinder runs on whatever it took in (it only takes what vg13 can refine), Extractable or not.
+        if (_entityManager.HasComponent<Content.Shared._VG.Kitchen.VgGrinderComponent>(_owner))
+            canGrind = canJuice = hasInput;
 
         BeakerContentBox.EjectButton.Disabled = active || !beaker.HasValue;
         ChamberContentBox.EjectButton.Disabled = active || !hasInput;

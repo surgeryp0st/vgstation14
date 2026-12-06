@@ -132,6 +132,7 @@
   components:
   - type: VgGrown
     seed: VgSeedAmbrosiadeus
+    blunt: VgBluntDeus
   - type: Sprite
     sprite: _VG/obj/hydroponics/ambrosiadeus.rsi
     state: produce

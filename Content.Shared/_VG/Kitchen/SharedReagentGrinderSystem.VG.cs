@@ -26,6 +26,16 @@ public abstract partial class SharedReagentGrinderSystem
         if (args.Handled || HasComp<FitsInDispenserComponent>(args.Used))
             return true;
 
+        // vg13: a plant bag (any bag that empties out) is tipped into the grinder, not refined itself. The server moves it.
+        if (TryComp<Content.Shared.Storage.StorageComponent>(args.Used, out var bag)
+            && HasComp<Content.Shared.Storage.Components.DumpableComponent>(args.Used))
+        {
+            args.Handled = true;
+            if (IoCManager.Resolve<INetManager>().IsServer)
+                VgGrinder.FillFromBag(ent, (args.Used, bag), args.User);
+            return true;
+        }
+
         if (VgGrinder.TryInsert(ent, args.Used, args.User))
             args.Handled = true;
 

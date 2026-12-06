@@ -21,6 +21,90 @@ namespace Content.IntegrationTests.Tests._VG.Botany;
 /// </summary>
 public sealed class VgBotanyPlaytestFixesTest : InteractionTest
 {
+    /// <summary>vg13's grinder refines any food, ambrosia included, and starts with a beaker in it.</summary>
+    [Test]
+    public async Task GrinderTakesAmbrosia()
+    {
+        await SpawnTarget("KitchenReagentGrinder");
+        var grinder = SEntMan.GetComponent<Content.Shared.Kitchen.Components.ReagentGrinderComponent>(STarget!.Value);
+        var slots = SEntMan.System<Content.Shared.Containers.ItemSlots.ItemSlotsSystem>();
+        Assert.That(slots.GetItemOrNull(STarget.Value, Content.Shared.Kitchen.Components.ReagentGrinderComponent.BeakerSlotId), Is.Not.Null,
+            "it starts with a beaker");
+
+        await InteractUsing("VgProduceAmbrosiavulgarisDeus");
+        Assert.That(grinder.InputContainer.ContainedEntities, Has.Count.EqualTo(1), "ambrosia deus goes in");
+    }
+
+    /// <summary>The playtest's case: ambrosia deus grown and harvested from a tray, then used on the grinder.</summary>
+    [Test]
+    public async Task GrinderTakesHarvestedAmbrosia()
+    {
+        await SpawnTarget("HydroponicsTray");
+        var trayUid = STarget!.Value;
+        var tray = SEntMan.GetComponent<VgHydroTrayComponent>(trayUid);
+        await InteractUsing("AmbrosiaDeusSeeds");
+        Assert.That(tray.Seed, Is.Not.Null);
+        for (var i = 0; i < 80 && tray.Harvest == 0; i++)
+        {
+            await Server.WaitPost(() =>
+            {
+                tray.WaterLevel = 100;
+                tray.NutrientLevel = 100;
+                tray.WeedLevel = 0;
+                tray.PestLevel = 0;
+                tray.ForceUpdate = true;
+            });
+            await RunTicks(1);
+        }
+        Assert.That(tray.Harvest, Is.GreaterThan(0), "it grew");
+        await Interact();
+        await RunTicks(5);
+
+        var ambrosia = SEntMan.EntityQuery<VgGrownComponent>().Select(c => c.Owner)
+            .First(u => SEntMan.GetComponent<MetaDataComponent>(u).EntityPrototype?.ID == "VgProduceAmbrosiavulgarisDeus"
+                        && !SEntMan.System<SharedContainerSystem>().IsEntityInContainer(u));
+        await SpawnTarget("KitchenReagentGrinder");
+        var grinder = SEntMan.GetComponent<Content.Shared.Kitchen.Components.ReagentGrinderComponent>(STarget!.Value);
+        await Server.WaitPost(() => SEntMan.System<Content.Server.Hands.Systems.HandsSystem>().TryPickupAnyHand(SPlayer, ambrosia));
+        await RunTicks(5);
+        await Client.WaitAssertion(() =>
+        {
+            var cAmbrosia = ToClient(ambrosia);
+            Assert.That(CEntMan.HasComponent<Content.Shared.Nutrition.Components.EdibleComponent>(cAmbrosia), "the client knows it's food");
+            Assert.That(CEntMan.System<Content.Shared._VG.Kitchen.VgGrinderSystem>().CanRefine(cAmbrosia),
+                "the client's predicted check agrees with the server's");
+        });
+        await Interact();
+        Assert.That(grinder.InputContainer.ContainedEntities, Does.Contain(ambrosia), "the harvested ambrosia goes in");
+    }
+
+    /// <summary>vg13 reagentgrinder attackby(): a plant bag used on the grinder tips its produce in, at once.</summary>
+    [Test]
+    public async Task PlantBagEmptiesIntoGrinder()
+    {
+        await SpawnTarget("KitchenReagentGrinder");
+        var grinder = SEntMan.GetComponent<Content.Shared.Kitchen.Components.ReagentGrinderComponent>(STarget!.Value);
+        EntityUid bag = default;
+        await Server.WaitPost(() =>
+        {
+            bag = SEntMan.SpawnEntity("PlantBag", SEntMan.GetCoordinates(PlayerCoords));
+            var storage = SEntMan.System<Content.Shared.Storage.EntitySystems.SharedStorageSystem>();
+            for (var i = 0; i < 3; i++)
+            {
+                var ambrosia = SEntMan.SpawnEntity("VgProduceAmbrosiavulgarisDeus", SEntMan.GetCoordinates(PlayerCoords));
+                storage.Insert(bag, ambrosia, out _);
+            }
+            SEntMan.System<Content.Server.Hands.Systems.HandsSystem>().TryPickupAnyHand(SPlayer, bag);
+        });
+        await RunTicks(5);
+        Assert.That(SEntMan.GetComponent<StorageComponent>(bag).Container.ContainedEntities, Has.Count.EqualTo(3));
+
+        await Interact(awaitDoAfters: false);
+        await RunTicks(5);
+        Assert.That(grinder.InputContainer.ContainedEntities, Has.Count.EqualTo(3), "the bag's ambrosia went in");
+        Assert.That(SEntMan.GetComponent<StorageComponent>(bag).Container.ContainedEntities, Is.Empty);
+    }
+
     /// <summary>vg13 storage preattack(): a plant bag used on produce takes everything on that tile, at once.</summary>
     [Test]
     public async Task PlantBagGathersTheTile()

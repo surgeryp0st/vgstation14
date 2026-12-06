@@ -35,8 +35,9 @@ public sealed class VgGrinderTest
             var grinder = new Entity<ReagentGrinderComponent>(uid, entMan.GetComponent<ReagentGrinderComponent>(uid));
             Assert.That(entMan.HasComponent<VgGrinderComponent>(uid));
 
-            var beaker = entMan.SpawnEntity("LargeBeaker", map.GridCoords);
-            Assert.That(slots.TryInsert(uid, ReagentGrinderComponent.BeakerSlotId, beaker, null));
+            // vg13 New(): every grinder starts with a large beaker.
+            var beaker = slots.GetItemOrNull(uid, ReagentGrinderComponent.BeakerSlotId)!.Value;
+            Assert.That(entMan.GetComponent<MetaDataComponent>(beaker).EntityPrototype?.ID, Is.EqualTo("LargeBeaker"));
             Assert.That(solutions.TryGetFitsInDispenser(beaker, out var beakerSoln, out var beakerSolution));
 
             // Only what vg13 can refine goes in.
@@ -81,8 +82,9 @@ public sealed class VgGrinderTest
 
             var uid = entMan.SpawnEntity("KitchenReagentGrinder", map.GridCoords);
             var grinder = new Entity<ReagentGrinderComponent>(uid, entMan.GetComponent<ReagentGrinderComponent>(uid));
-            var beaker = entMan.SpawnEntity("LargeBeaker", map.GridCoords);
-            Assert.That(slots.TryInsert(uid, ReagentGrinderComponent.BeakerSlotId, beaker, null));
+            // vg13 New(): every grinder starts with a large beaker.
+            var beaker = slots.GetItemOrNull(uid, ReagentGrinderComponent.BeakerSlotId)!.Value;
+            Assert.That(entMan.GetComponent<MetaDataComponent>(beaker).EntityPrototype?.ID, Is.EqualTo("LargeBeaker"));
             Assert.That(solutions.TryGetFitsInDispenser(beaker, out var beakerSoln, out var beakerSolution));
 
             // Juice: 5 for produce without a plant (no potency), the first thing that can't be juiced stops it.
@@ -117,8 +119,7 @@ public sealed class VgGrinderButtonTest : Interaction.InteractionTest
     {
         await SpawnTarget("KitchenReagentGrinder");
         await SpawnEntity("APCBasic", SEntMan.GetCoordinates(TargetCoords));
-        await InteractUsing("LargeBeaker");
-        await InteractUsing("SheetSteel1");
+        await InteractUsing("SheetSteel1"); // into the large beaker it starts with
 
         var grinder = SEntMan.GetComponent<ReagentGrinderComponent>(SEntMan.GetEntity(Target!.Value));
         Assert.That(grinder.InputContainer.ContainedEntities, Has.Count.EqualTo(1));

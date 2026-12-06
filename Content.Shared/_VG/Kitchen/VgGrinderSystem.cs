@@ -163,6 +163,34 @@ public sealed class VgGrinderSystem : EntitySystem
         return _container.Insert(item, grinder.Comp.InputContainer);
     }
 
+    /// <summary>
+    ///     vg13 reagentgrinder attackby() with a plant or chemistry bag: everything that fits goes in at once, in the
+    ///     bag's order, until the next item would overfill it. Server-side (it moves things).
+    /// </summary>
+    public void FillFromBag(Entity<ReagentGrinderComponent> grinder, Entity<Content.Shared.Storage.StorageComponent> bag, EntityUid user)
+    {
+        if (!TryComp<VgGrinderComponent>(grinder, out var vg))
+            return;
+
+        var transferred = 0;
+        foreach (var item in bag.Comp.Container.ContainedEntities.ToList())
+        {
+            if (Load(grinder) + WClass(item) > vg.MaxCombinedWClass)
+            {
+                _popup.PopupEntity(transferred > 0
+                    ? Loc.GetString("vg-grinder-bag-brim", ("machine", grinder.Owner))
+                    : Loc.GetString("vg-grinder-too-full", ("machine", grinder.Owner), ("item", item)), grinder, user);
+                break;
+            }
+            if (!_container.Insert(item, grinder.Comp.InputContainer))
+                continue;
+            transferred++;
+        }
+
+        if (bag.Comp.Container.ContainedEntities.Count == 0)
+            _popup.PopupEntity(Loc.GetString("vg-grinder-bag-empty", ("bag", bag.Owner), ("machine", grinder.Owner)), grinder, user);
+    }
+
     private static bool Full(Solution beaker)
     {
         return beaker.AvailableVolume <= 0;
