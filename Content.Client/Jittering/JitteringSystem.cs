@@ -31,7 +31,7 @@ namespace Content.Client.Jittering
 
             var animationPlayer = EnsureComp<AnimationPlayerComponent>(uid);
 
-            jittering.StartOffset = sprite.Offset;
+            jittering.StartOffset = EntityManager.System<Content.Client._VG.Movement.VgGlideSystem>().BaseSpriteOffset(uid, sprite); // VG: without the vg13 step slide, or it's restored as a lasting shift
             _animationPlayer.Play((uid, animationPlayer), GetAnimation(jittering, sprite), _jitterAnimationKey);
         }
 

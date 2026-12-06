@@ -114,7 +114,7 @@ Any tag can take `width="120"` (pixels, or `40%`), `tooltip="..."` and `visible=
 |---|---|
 | `<section title="...">` | A heading (vg13 `h3`) and what follows it |
 | `<row label="..." labelwidth="150">` | vg13's item: a label column and content. `wide` drops the label column |
-| `<hbox gap="4">`, `<vbox gap="2">` | Side by side / stacked. `align="center"` or `"end"` |
+| `<hbox gap="4">`, `<vbox gap="2">` | Side by side / stacked. `align="center"` or `"end"`; on hbox, `valign="center"` lines children up on their middles |
 | `<flow>` | Side by side, wrapping onto new lines |
 | `<columns count="2">` | A grid filled row by row |
 | `<panel>` | vg13's `statusDisplay`: a framed box |
@@ -147,7 +147,7 @@ Every input is greyed out while the window isn't interactive. A clicked button s
 |---|---|
 | `<bar value="{{p}}" min="0" max="100" color="good"/>` | vg13's displayBar. `color` is `good`, `average`, `bad` or a colour; text inside the tag is drawn over the bar |
 | `<icon name="eject"/>` | One of vg13's 16px NanoUI icons |
-| `<sprite entity="{{item}}" scale="2"/>` or `<sprite proto="Wrench"/>` | A live entity sprite |
+| `<sprite entity="{{item}}" scale="2"/>` or `<sprite proto="Wrench"/>` | A live entity sprite in a fixed square box (`size`, default 32, times `scale`) |
 
 ### Client-side state
 

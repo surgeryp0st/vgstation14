@@ -410,6 +410,10 @@ public sealed class VgNanoRenderer(VgNanoView view)
             _ => BoxContainer.AlignMode.Begin,
         };
         SetChildren(box, ItemBuilders(node.Children, style));
+        // valign="center": children of different heights (a sprite, text, a button) line up on their middles.
+        var middle = node.AttrText("valign") == "center";
+        foreach (var child in box.Children)
+            child.VerticalAlignment = middle ? Control.VAlignment.Center : Control.VAlignment.Stretch;
         return box;
     }
 
@@ -735,12 +739,17 @@ public sealed class VgNanoRenderer(VgNanoView view)
         {
             var sprite = Reuse(old, "sprite:entity", () => new SpriteView { OverrideDirection = Direction.South });
             sprite.Scale = new Vector2(scale, scale);
+            var entitySize = (float) node.AttrNumber("size", 32) * scale;
+            sprite.SetSize = new Vector2(entitySize, entitySize);
             sprite.SetEntity(entity.Entity);
             return sprite;
         }
 
         var proto = Reuse(old, "sprite:proto", () => new EntityPrototypeView());
         proto.Scale = new Vector2(scale, scale);
+        // A fixed box (32 px, vg13's icon size, at scale 1), so rows line up and an empty sprite still takes its room.
+        var size = (float) node.AttrNumber("size", 32) * scale;
+        proto.SetSize = new Vector2(size, size);
         var id = node.AttrText("proto");
         proto.SetPrototype(IoCManager.Resolve<IPrototypeManager>().HasIndex<EntityPrototype>(id) ? new EntProtoId(id) : (EntProtoId?) null);
         return proto;

@@ -7,6 +7,7 @@ using Content.Server.VendingMachines;
 using Content.Server.VendingMachines.Components;
 using Content.Shared.Electrocution;
 using Content.Server.Vocalization.Components;
+using Content.Shared.Random.Helpers;
 using Content.Server.Vocalization.Systems;
 using Content.Shared._VG.Chat;
 using Content.Shared._VG.Economy;
@@ -57,6 +58,14 @@ public sealed partial class VgVendingSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private Robust.Shared.Timing.IGameTiming _timing = default!;
     [Dependency] private Content.Server.Electrocution.ElectrocutionSystem _electrocution = default!;
+    [Dependency] private Content.Server.Chat.Systems.ChatSystem _speech = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private Content.Shared.Examine.ExamineSystemShared _examine = default!;
+    [Dependency] private Content.Server.Power.EntitySystems.PowerReceiverSystem _power = default!;
+
+    /// <summary>vg13 BASE_SLOGAN_CHANCE: 40%, less 5% for each tile to the nearest customer.</summary>
+    private const float BaseSloganChance = 0.40f;
 
     public const string CoinContainer = "vg_coin";
 
@@ -90,6 +99,8 @@ public sealed partial class VgVendingSystem : EntitySystem
             vg.NextShot = now + TimeSpan.FromSeconds(2);
             if (HasComp<VendingMachineShootComponent>(uid) && _vending.VgCanVend((uid, vend, null)) && _random.Prob(0.02f))
                 _vending.EjectRandom((uid, vend, null), true);
+
+            TrySlogan((uid, vg), now);
         }
     }
 
@@ -115,15 +126,48 @@ public sealed partial class VgVendingSystem : EntitySystem
     }
 
     /// <summary>vg13's speaker switch.</summary>
+    // vg13's machines pitch on their own schedule (TrySlogan), not SS14's random one.
     private void OnTryVocalize(Entity<VgVendingComponent> ent, ref TryVocalizeEvent args)
     {
-        if (ent.Comp.Silenced)
-            args.Cancelled = true;
+        args.Cancelled = true;
+    }
+
+    /// <summary>
+    ///     vg13 process(): once slogan_delay has passed, pitch to the nearest human player in view, a 40% chance less
+    ///     5% a tile, said out loud so it's in chat.
+    /// </summary>
+    private void TrySlogan(Entity<VgVendingComponent> ent, TimeSpan now)
+    {
+        if (ent.Comp.Silenced || now < ent.Comp.LastSlogan + ent.Comp.SloganDelay
+            || !TryComp<DatasetVocalizerComponent>(ent, out var vocalizer)
+            || !_proto.TryIndex(vocalizer.Dataset, out var dataset) || dataset.Values.Count == 0
+            || !_power.IsPowered(ent))
+            return;
+
+        var pos = _transform.GetWorldPosition(ent);
+        var targetDist = int.MaxValue;
+        foreach (var human in _lookup.GetEntitiesInRange<Robust.Shared.Player.ActorComponent>(Transform(ent).Coordinates, 7.5f))
+        {
+            if (!HasComp<Content.Shared.Humanoid.HumanoidProfileComponent>(human)
+                || !_examine.InRangeUnOccluded(ent.Owner, human.Owner, 7.5f, e => e == ent.Owner))
+                continue;
+            var delta = _transform.GetWorldPosition(human) - pos;
+            var dist = (int) MathF.Round(MathF.Max(MathF.Abs(delta.X), MathF.Abs(delta.Y)));
+            targetDist = Math.Min(targetDist, dist);
+        }
+        if (targetDist == int.MaxValue || !_random.Prob(Math.Max(0f, BaseSloganChance - targetDist * 0.05f)))
+            return;
+
+        _speech.TrySendInGameICMessage(ent, _random.Pick(dataset),
+            Content.Shared.Chat.InGameICChatType.Speak, Content.Shared.Chat.ChatTransmitRange.Normal);
+        ent.Comp.LastSlogan = now;
     }
 
     private void OnMapInit(Entity<VgVendingComponent> ent, ref MapInitEvent args)
     {
         _container.EnsureContainer<ContainerSlot>(ent, CoinContainer);
+        // vg13 New(): the first pitch comes at a random point within slogan_delay.
+        ent.Comp.LastSlogan = _timing.CurTime + _random.Next(ent.Comp.SloganDelay);
         foreach (var (id, amount) in ent.Comp.Premium)
         {
             if (_proto.HasIndex<EntityPrototype>(id))

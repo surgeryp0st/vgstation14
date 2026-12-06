@@ -19,7 +19,7 @@ public sealed partial class SineWaveAnimationSystem : EntitySystem
     {
         var sprite = Comp<SpriteComponent>(ent);
 
-        ent.Comp.StartOffset = sprite.Offset;
+        ent.Comp.StartOffset = EntityManager.System<Content.Client._VG.Movement.VgGlideSystem>().BaseSpriteOffset(ent, sprite); // VG: without the vg13 step slide
         ent.Comp.StartRotation = sprite.Rotation;
 
         var animationPlayer = EnsureComp<AnimationPlayerComponent>(ent);

@@ -63,6 +63,14 @@ public sealed partial class VgVendingComponent : Component
     [ViewVariables]
     public TimeSpan NextShot;
 
+    /// <summary>vg13 slogan_delay: at most one slogan this often.</summary>
+    [DataField]
+    public TimeSpan SloganDelay = TimeSpan.FromMinutes(2);
+
+    /// <summary>vg13 last_slogan.</summary>
+    [ViewVariables]
+    public TimeSpan LastSlogan;
+
     /// <summary>vg13's shut_up: the speaker switch inside the panel.</summary>
     [DataField]
     public bool Silenced;

@@ -1,20 +1,14 @@
 <!-- vg13's vending machine window (code/game/machinery/vending.dm attack_hand and GetProductLine).
      Data: VgVendingSystem.VendData. -->
 <define name="product" params="p">
-  <hbox gap="4">
+  <hbox gap="4" valign="center">
     <sprite proto="{{p.proto}}"/>
-    <color value="#4f7529"><b>{{p.name}}</b>: <b>{{p.amount}}</b></color>
-    {{if p.price > 0}}<b>(${{p.price}})</b>{{/if}}
+    <flow><color value="#4f7529"><b>{{p.name}}</b>: <b>{{p.amount}}</b></color>{{if p.price > 0}} <b>(${{p.price}})</b>{{/if}}{{if p.amount <= 0}} <bad>SOLD OUT</bad>{{/if}}</flow>
     {{if p.amount > 0}}
       <button act="vend" arg-id="{{p.id}}" arg-source="{{p.source}}" enabled="{{!paying}}">Vend</button>
-    {{else}}
-      <bad>SOLD OUT</bad>
     {{/if}}
   </hbox>
 </define>
-
-<h2>{{name}}</h2>
-<divider/>
 
 {{if paying}}
   <b>You have selected {{selectedName}}.</b><br/>
@@ -49,9 +43,6 @@
 {{/if}}
 
 {{if ad}}<highlight><i>{{ad}}</i></highlight><divider/>{{/if}}
-
-<b>Select an item:</b>
-<space size="4"/>
 
 {{if hasPremium}}
   <row label="Coin slot:" labelwidth="80">

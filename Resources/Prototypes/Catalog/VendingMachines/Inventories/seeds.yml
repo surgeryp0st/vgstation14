@@ -2,50 +2,22 @@
 - type: vendingMachineInventory
   id: MegaSeedServitorInventory
   categories:
-  - name: vg-vending-category-seeds
+  - name: vending-machine-category-fruit-seeds
     icon: { entity: VgSeedsAppleseed }
     startingInventory:
       VgSeedsBananaseed: 3
       VgSeedsBerryseed: 3
-      VgSeedsCarrotseed: 3
-      VgSeedsChantermycelium: 3
-      VgSeedsChiliseed: 3
-      VgSeedsCornseed: 3
-      VgSeedsEggplantseed: 3
-      VgSeedsPotatoseed: 3
-      VgSeedsDionanode: 3
-      VgSeedsSoyaseed: 3
-      VgSeedsSunflowerseed: 3
-      VgSeedsRoseseed: 3
-      VgSeedsTomatoseed: 3
-      VgSeedsTowermycelium: 3
-      VgSeedsWheatseed: 3
       VgSeedsAppleseed: 3
-      VgSeedsPoppyseed: 3
-      VgSeedsAmbrosiavulgarisseed: 3
-      VgSeedsWhitebeetseed: 3
-      VgSeedsSugarcaneseed: 3
       VgSeedsWatermelonseed: 3
       VgSeedsLimeseed: 3
       VgSeedsLemonseed: 3
       VgSeedsOrangeseed: 3
-      VgSeedsGrassseed: 3
-      VgSeedsCloverseed: 3
-      VgSeedsCocoapodseed: 3
-      VgSeedsCabbageseed: 3
       VgSeedsGrapeseed: 3
-      VgSeedsPumpkinseed: 3
       VgSeedsCherryseed: 3
-      VgSeedsPlastiseed: 3
-      VgSeedsRiceseed: 3
-      VgSeedsCinnamomum: 3
       VgSeedsAvocadoseed: 3
       VgSeedsPearseed: 3
-      VgSeedsPeanutseed: 3
-      VgSeedsMustardplantseed: 3
-      VgSeedsFlaxseed: 3
-      VgSeedsMintseed: 3
       VgSeedsPomegranateseed: 3
+      VgSeedsCocoapodseed: 3
     contrabandInventory:
       VgSeedsAmanitamycelium: 2
       VgSeedsGlowshroom: 2
@@ -55,3 +27,46 @@
       VgSeedsReishimycelium: 2
       VgSeedsHarebell: 3
       VgSeedsDandelionseed: 3
+  - name: vending-machine-category-vegetable-seeds
+    icon: { entity: VgSeedsCarrotseed }
+    startingInventory:
+      VgSeedsCarrotseed: 3
+      VgSeedsChiliseed: 3
+      VgSeedsEggplantseed: 3
+      VgSeedsPotatoseed: 3
+      VgSeedsTomatoseed: 3
+      VgSeedsWhitebeetseed: 3
+      VgSeedsCabbageseed: 3
+      VgSeedsPumpkinseed: 3
+      VgSeedsSoyaseed: 3
+      VgSeedsPeanutseed: 3
+  - name: vending-machine-category-grain-seeds
+    icon: { entity: VgSeedsWheatseed }
+    startingInventory:
+      VgSeedsWheatseed: 3
+      VgSeedsRiceseed: 3
+      VgSeedsCornseed: 3
+      VgSeedsSugarcaneseed: 3
+  - name: vg-vending-category-flower-seeds
+    icon: { entity: VgSeedsSunflowerseed }
+    startingInventory:
+      VgSeedsSunflowerseed: 3
+      VgSeedsRoseseed: 3
+      VgSeedsPoppyseed: 3
+  - name: vg-vending-category-mushrooms
+    icon: { entity: VgSeedsChantermycelium }
+    startingInventory:
+      VgSeedsChantermycelium: 3
+      VgSeedsTowermycelium: 3
+  - name: vending-machine-category-other-seeds
+    icon: { entity: VgSeedsDionanode }
+    startingInventory:
+      VgSeedsDionanode: 3
+      VgSeedsAmbrosiavulgarisseed: 3
+      VgSeedsGrassseed: 3
+      VgSeedsCloverseed: 3
+      VgSeedsPlastiseed: 3
+      VgSeedsCinnamomum: 3
+      VgSeedsMustardplantseed: 3
+      VgSeedsFlaxseed: 3
+      VgSeedsMintseed: 3

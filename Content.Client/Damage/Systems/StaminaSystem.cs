@@ -70,7 +70,7 @@ public sealed partial class StaminaSystem : SharedStaminaSystem
         if (_mobState.IsDead(entity))
             return;
 
-        entity.Comp.StartOffset = sprite.Offset;
+        entity.Comp.StartOffset = EntityManager.System<Content.Client._VG.Movement.VgGlideSystem>().BaseSpriteOffset(entity, sprite); // VG: without the vg13 step slide
 
         PlayAnimation((entity, entity.Comp, sprite));
     }
@@ -81,7 +81,7 @@ public sealed partial class StaminaSystem : SharedStaminaSystem
             return;
 
         _animation.Stop(entity.Owner, StaminaAnimationKey);
-        entity.Comp1.StartOffset = entity.Comp2.Offset;
+        entity.Comp1.StartOffset = EntityManager.System<Content.Client._VG.Movement.VgGlideSystem>().BaseSpriteOffset(entity, entity.Comp2); // VG: without the vg13 step slide
     }
 
     private void OnAnimationCompleted(Entity<StaminaComponent> entity, ref AnimationCompletedEvent args)

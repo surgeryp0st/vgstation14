@@ -125,3 +125,5 @@ vg-grinder-cannot-refine = Cannot refine into a reagent.
 vg-grinder-too-full = {CAPITALIZE(THE($machine))} is too full for {THE($item)}.
 
 vg-vending-category-seeds = Seeds
+vg-vending-category-flower-seeds = Flower seeds
+vg-vending-category-mushrooms = Mushrooms
