@@ -1,0 +1,341 @@
+# vg13 virology (code/modules/virus2): VgVirologySystem.
+
+# vg13 /obj/item/weapon/virusdish: sterile outside; a 10u growth medium under the lid.
+- type: entity
+  parent: BaseItem
+  id: VgVirusDish
+  name: growth dish
+  description: A petri dish fit to contain viral, bacteriologic, parasitic, or any other kind of pathogenic culture.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/virology.rsi
+    state: virusdish
+  - type: Item
+    size: Small
+    sprite: _VG/obj/virology.rsi
+  - type: Appearance
+  - type: VgVirologyVisuals
+    kind: Dish
+  - type: VgVirusDish
+  - type: Openable
+    closeable: true
+    sound: null
+  - type: Solution
+    id: dish
+    solution:
+      maxVol: 10
+  - type: RefillableSolution
+    solution: dish
+  - type: DrainableSolution
+    solution: dish
+  - type: ExaminableSolution
+    solution: dish
+  - type: SolutionTransfer
+    maxTransferAmount: 10
+    transferAmount: 10
+
+- type: vgSterility
+  id: VgVirusDish
+  sterility: 100
+
+# vg13 /obj/item/weapon/virusdish/random: a random strain, grown 5-50%.
+- type: entity
+  parent: VgVirusDish
+  id: VgVirusDishRandom
+  suffix: Random
+  components:
+  - type: VgVirusDish
+    randomDisease: true
+
+# vg13 /obj/effect/decal/cleanable/virusdish.
+- type: entity
+  id: VgBrokenDish
+  name: broken dish
+  description: A shattered growth dish. Hopefully it was empty.
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _VG/obj/virology.rsi
+    state: brokendish
+    drawdepth: FloorObjects
+  - type: Appearance
+  - type: VgVirologyVisuals
+    kind: Dish
+  - type: VgBrokenDish
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+
+# vg13 /obj/item/device/antibody_scanner.
+- type: entity
+  parent: BaseItem
+  id: VgImmunityScanner
+  name: immunity scanner
+  description: A hand-held body scanner able to evaluate the immune system of the subject.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/immunity_scanner.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+    sprite: _VG/obj/immunity_scanner.rsi
+  - type: Clothing
+    slots: [ Belt ]
+    quickEquip: false
+  - type: VgImmunityScanner
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 200
+
+- type: latheRecipe
+  id: VgImmunityScanner
+  result: VgImmunityScanner
+  categories:
+  - Tools
+  completetime: 2
+  materials:
+    Steel: 200
+
+# vg13 /datum/reagent/vaccine: 20 more antibodies against its antigens per unit.
+- type: reagent
+  id: vaccine
+  name: reagent-name-vg-vaccine
+  group: Medicine
+  desc: reagent-desc-vg-vaccine
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: medicine
+  color: "#A6A6A6"
+
+# vg13 /obj/machinery/disease2/incubator.
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
+  id: VgDiseaseIncubator
+  name: pathogenic incubator
+  description: Uses radiation to accelerate the incubation of pathogen.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/virology.rsi
+    snapCardinals: true
+    state: incubator
+  - type: Appearance
+  - type: VgVirologyVisuals
+    kind: Incubator
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ContainerContainer
+    containers:
+      vg_incubator_dishes: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vg_incubator_dishes
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: PointLight
+    radius: 2
+    energy: 1
+    color: "#6496FA"
+  - type: VgIncubator
+  - type: ActivatableUI
+    key: enum.VgIncubatorUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.VgIncubatorUiKey.Key:
+        type: VgIncubatorBoundUserInterface
+  - type: Machine
+    board: VgDiseaseIncubatorMachineCircuitboard
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgDiseaseIncubatorMachineCircuitboard
+  name: pathogenic incubator machine board
+  description: A circuit board used to run a machine that incubates pathogens.
+  components:
+  - type: Sprite
+    state: medical
+  - type: MachineBoard
+    prototype: VgDiseaseIncubator
+    stackRequirements:
+      Glass: 1
+      Cable: 1
+    tagRequirements:
+      VgMatterBin:
+        amount: 1
+        defaultPrototype: VgMatterBin
+      VgMicroLaser:
+        amount: 2
+        defaultPrototype: VgMicroLaser
+      VgScanningModule:
+        amount: 2
+        defaultPrototype: VgScanningModule
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
+  id: VgDiseaseIncubatorMachineCircuitboard
+  result: VgDiseaseIncubatorMachineCircuitboard
+
+# vg13 /obj/machinery/disease2/centrifuge.
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
+  id: VgIsolationCentrifuge
+  name: isolation centrifuge
+  description: Used to isolate pathogen and antibodies in blood. Make sure to keep the vials balanced when spinning for optimal efficiency.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/virology.rsi
+    snapCardinals: true
+    state: centrifuge
+  - type: Appearance
+  - type: VgVirologyVisuals
+    kind: Centrifuge
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ContainerContainer
+    containers:
+      vg_centrifuge_vials: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vg_centrifuge_vials
+  - type: ApcPowerReceiver
+    powerLoad: 300
+  - type: PointLight
+    radius: 2
+    energy: 1
+    color: "#8DC6E9"
+  - type: VgIsolationCentrifuge
+  - type: ActivatableUI
+    key: enum.VgCentrifugeUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.VgCentrifugeUiKey.Key:
+        type: VgCentrifugeBoundUserInterface
+  - type: Machine
+    board: VgIsolationCentrifugeMachineCircuitboard
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgIsolationCentrifugeMachineCircuitboard
+  name: isolation centrifuge machine board
+  description: A circuit board used to run a centrifuge that isolates pathogens and antibodies.
+  components:
+  - type: Sprite
+    state: medical
+  - type: MachineBoard
+    prototype: VgIsolationCentrifuge
+    stackRequirements:
+      Glass: 1
+      Cable: 1
+    tagRequirements:
+      VgManipulator:
+        amount: 2
+        defaultPrototype: VgManipulator
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
+  id: VgIsolationCentrifugeMachineCircuitboard
+  result: VgIsolationCentrifugeMachineCircuitboard
+
+# vg13 /obj/machinery/disease2/diseaseanalyser.
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
+  id: VgDiseaseAnalyser
+  name: disease analyzer
+  description: For analysing pathogenic dishes of sufficient growth.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/virology.rsi
+    snapCardinals: true
+    state: analyser
+  - type: Appearance
+  - type: VgVirologyVisuals
+    kind: Analyser
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ContainerContainer
+    containers:
+      vg_analyser_dish: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vg_analyser_dish
+  - type: ApcPowerReceiver
+    powerLoad: 100
+  - type: PointLight
+    radius: 2
+    energy: 1
+    color: "#6496FA"
+  - type: VgDiseaseAnalyser
+  - type: Machine
+    board: VgDiseaseAnalyserMachineCircuitboard
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgDiseaseAnalyserMachineCircuitboard
+  name: disease analyzer machine board
+  description: A circuit board used to run a machine that analyses pathogens.
+  components:
+  - type: Sprite
+    state: medical
+  - type: MachineBoard
+    prototype: VgDiseaseAnalyser
+    stackRequirements:
+      Glass: 1
+      Cable: 1
+    tagRequirements:
+      VgManipulator:
+        amount: 1
+        defaultPrototype: VgManipulator
+      VgMicroLaser:
+        amount: 1
+        defaultPrototype: VgMicroLaser
+      VgScanningModule:
+        amount: 3
+        defaultPrototype: VgScanningModule
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
+  id: VgDiseaseAnalyserMachineCircuitboard
+  result: VgDiseaseAnalyserMachineCircuitboard

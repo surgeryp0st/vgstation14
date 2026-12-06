@@ -23,7 +23,7 @@ public sealed partial class DnaData : ReagentData
             return false;
         }
 
-        return ((DnaData) other).DNA == DNA;
+        return other is DnaData dna && dna.DNA == DNA; // VG: blood may carry other data too (vg13 pathogens)
     }
 
     public override int GetHashCode()

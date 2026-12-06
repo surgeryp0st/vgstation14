@@ -21,6 +21,699 @@
           0.075
         ]
       ]
+    },
+    {
+      "name": "analyser"
+    },
+    {
+      "name": "analyser_turnon",
+      "delays": [
+        [
+          0.075,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "analyser_turnoff",
+      "delays": [
+        [
+          0.075,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "analyser_processing",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "analyser0"
+    },
+    {
+      "name": "analyserb"
+    },
+    {
+      "name": "analyser_light",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "analyser-paper",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.5,
+          2.0
+        ]
+      ]
+    },
+    {
+      "name": "analyser_old"
+    },
+    {
+      "name": "analyser_old_processing",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "incubator"
+    },
+    {
+      "name": "incubator0"
+    },
+    {
+      "name": "incubatorb"
+    },
+    {
+      "name": "incubator_glass"
+    },
+    {
+      "name": "incubator_light",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "incubator_growth1"
+    },
+    {
+      "name": "incubator_growth2"
+    },
+    {
+      "name": "incubator_growth3"
+    },
+    {
+      "name": "incubator_growth4"
+    },
+    {
+      "name": "incubator_growth5"
+    },
+    {
+      "name": "incubator_growth6"
+    },
+    {
+      "name": "incubator_growth7"
+    },
+    {
+      "name": "incubator_grown"
+    },
+    {
+      "name": "incubator_reagents"
+    },
+    {
+      "name": "incubator_major"
+    },
+    {
+      "name": "incubator_minor"
+    },
+    {
+      "name": "incubator_grown_update",
+      "delays": [
+        [
+          0.1,
+          0.05
+        ]
+      ]
+    },
+    {
+      "name": "incubator_reagents_update",
+      "delays": [
+        [
+          0.1,
+          0.05
+        ]
+      ]
+    },
+    {
+      "name": "incubator_major_update",
+      "delays": [
+        [
+          0.1,
+          0.05
+        ]
+      ]
+    },
+    {
+      "name": "incubator_minor_update",
+      "delays": [
+        [
+          0.1,
+          0.05
+        ]
+      ]
+    },
+    {
+      "name": "centrifuge"
+    },
+    {
+      "name": "centrifuge_moving",
+      "delays": [
+        [
+          0.075,
+          0.075
+        ]
+      ]
+    },
+    {
+      "name": "centrifuge0"
+    },
+    {
+      "name": "centrifugeb"
+    },
+    {
+      "name": "centrifuge_print",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "centrifuge_print_color",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "centrifuge_light",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "centrifuge_special"
+    },
+    {
+      "name": "centrifuge_special_update",
+      "delays": [
+        [
+          0.1,
+          0.05
+        ]
+      ]
+    },
+    {
+      "name": "centrifuge_glow"
+    },
+    {
+      "name": "centrifuge_vial1"
+    },
+    {
+      "name": "centrifuge_vial2"
+    },
+    {
+      "name": "centrifuge_vial3"
+    },
+    {
+      "name": "centrifuge_vial4"
+    },
+    {
+      "name": "centrifuge_vial1_moving",
+      "delays": [
+        [
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ]
+      ]
+    },
+    {
+      "name": "centrifuge_vial2_moving",
+      "delays": [
+        [
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ]
+      ]
+    },
+    {
+      "name": "centrifuge_vial3_moving",
+      "delays": [
+        [
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ]
+      ]
+    },
+    {
+      "name": "centrifuge_vial4_moving",
+      "delays": [
+        [
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ]
+      ]
+    },
+    {
+      "name": "centrifuge_vial1_filling"
+    },
+    {
+      "name": "centrifuge_vial2_filling"
+    },
+    {
+      "name": "centrifuge_vial3_filling"
+    },
+    {
+      "name": "centrifuge_vial4_filling"
+    },
+    {
+      "name": "centrifuge_vial1_filling_moving",
+      "delays": [
+        [
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ]
+      ]
+    },
+    {
+      "name": "centrifuge_vial2_filling_moving",
+      "delays": [
+        [
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ]
+      ]
+    },
+    {
+      "name": "centrifuge_vial3_filling_moving",
+      "delays": [
+        [
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ]
+      ]
+    },
+    {
+      "name": "centrifuge_vial4_filling_moving",
+      "delays": [
+        [
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ]
+      ]
+    },
+    {
+      "name": "splicer",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "splicer0"
+    },
+    {
+      "name": "splicerb"
+    },
+    {
+      "name": "splicer_glass",
+      "delays": [
+        [
+          1.0,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ]
+      ]
+    },
+    {
+      "name": "splicer_buffer"
+    },
+    {
+      "name": "splicer_disk",
+      "delays": [
+        [
+          0.035,
+          0.05,
+          0.075,
+          0.075,
+          0.15,
+          0.15,
+          0.15,
+          0.15,
+          0.15,
+          0.075,
+          0.075,
+          0.05,
+          0.035
+        ]
+      ]
+    },
+    {
+      "name": "splicer_print",
+      "delays": [
+        [
+          0.035,
+          0.075,
+          0.1,
+          0.5,
+          0.025,
+          0.035,
+          0.035,
+          0.1,
+          0.2,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "splicer_unknown"
+    },
+    {
+      "name": "splicer_scan",
+      "delays": [
+        [
+          0.5,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ]
+      ]
+    },
+    {
+      "name": "virusdish"
+    },
+    {
+      "name": "virusdish1"
+    },
+    {
+      "name": "brokendish"
+    },
+    {
+      "name": "virusdish-outline"
+    },
+    {
+      "name": "virusdish-reflection"
+    },
+    {
+      "name": "virusdish-bottom"
+    },
+    {
+      "name": "virusdish-open"
+    },
+    {
+      "name": "virusdish-closed"
+    },
+    {
+      "name": "virusdish-label"
+    },
+    {
+      "name": "virusdish-outdated"
+    },
+    {
+      "name": "pattern-1"
+    },
+    {
+      "name": "pattern-2"
+    },
+    {
+      "name": "pattern-3"
+    },
+    {
+      "name": "pattern-4"
+    },
+    {
+      "name": "pattern-5"
+    },
+    {
+      "name": "pattern-6"
+    },
+    {
+      "name": "brokendish-outline"
+    },
+    {
+      "name": "brokendish-color"
+    },
+    {
+      "name": "brokendish-persistent"
+    },
+    {
+      "name": "pattern-1b"
+    },
+    {
+      "name": "pattern-2b"
+    },
+    {
+      "name": "pattern-3b"
+    },
+    {
+      "name": "pattern-4b"
+    },
+    {
+      "name": "pattern-5b"
+    },
+    {
+      "name": "pattern-6b"
+    },
+    {
+      "name": "smalldish-outline"
+    },
+    {
+      "name": "smalldish-color"
+    },
+    {
+      "name": "smalldish-empty"
+    },
+    {
+      "name": "smalldish2-outline"
+    },
+    {
+      "name": "smalldish2-color"
+    },
+    {
+      "name": "smalldish2-empty"
+    },
+    {
+      "name": "cage"
+    },
+    {
+      "name": "cage_map"
+    },
+    {
+      "name": "isolator_in"
+    },
+    {
+      "name": "isolator"
+    },
+    {
+      "name": "isolator_processing",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "isolator_off"
+    },
+    {
+      "name": "incubator_old_fed",
+      "delays": [
+        [
+          0.4,
+          0.6,
+          0.4,
+          0.6,
+          0.4,
+          0.6,
+          0.4
+        ]
+      ]
+    },
+    {
+      "name": "incubator_old_mut",
+      "delays": [
+        [
+          0.4,
+          0.6,
+          0.4,
+          0.6,
+          0.4,
+          0.6,
+          0.4
+        ]
+      ]
+    },
+    {
+      "name": "centrifuge_old"
+    },
+    {
+      "name": "centrifuge_old_moving",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "centrifuge_old0"
+    },
+    {
+      "name": "centrifuge_oldb"
+    },
+    {
+      "name": "virus_old",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "virus_old0"
+    },
+    {
+      "name": "virus_oldb"
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
     }
   ]
 }

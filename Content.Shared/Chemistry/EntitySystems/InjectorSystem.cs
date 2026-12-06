@@ -624,6 +624,9 @@ public sealed partial class InjectorSystem : EntitySystem
         if (_solutionContainer.ResolveSolution(target.Owner, target.Comp.BloodSolutionName, ref target.Comp.BloodSolution))
         {
             var bloodTemp = _solutionContainer.SplitSolution(target.Comp.BloodSolution.Value, transferAmount);
+            // VG: vg13 take_blood() puts the donor's pathogens and immunity into the sample.
+            var vgDrawn = new Content.Shared._VG.Disease.VgBloodDrawnEvent(bloodTemp);
+            RaiseLocalEvent(target, ref vgDrawn);
             _solutionContainer.TryAddSolution(injectorSolution, bloodTemp);
         }
 

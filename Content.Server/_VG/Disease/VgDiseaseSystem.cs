@@ -69,6 +69,7 @@ public sealed partial class VgDiseaseSystem : EntitySystem
 
         InitializeSpread();
         InitializeWear();
+        InitializeBlood();
     }
 
     private void OnMapInit(Entity<VgDiseaseCarrierComponent> ent, ref MapInitEvent args)

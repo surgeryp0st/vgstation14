@@ -51,6 +51,7 @@
   - OffsetCaneWood
   - JetInjector
   - VehicleWheelchairFolded
+  - VgImmunityScanner # VG: vg13 virology
 
 - type: latheRecipePack
   id: RollerBedsStatic
@@ -88,6 +89,9 @@
   - CondenserMachineCircuitBoard
   - HotplateMachineCircuitboard
   - VgChemCoolerMachineCircuitboard # VG: vg13's cooler
+  - VgDiseaseIncubatorMachineCircuitboard # VG: vg13 virology
+  - VgIsolationCentrifugeMachineCircuitboard # VG: vg13 virology
+  - VgDiseaseAnalyserMachineCircuitboard # VG: vg13 virology
 
 ## Dynamic
 
