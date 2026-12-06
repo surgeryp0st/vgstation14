@@ -1,3 +1,4 @@
+using Robust.Shared.Prototypes;
 using System.Collections;
 using System.Reflection;
 using Content.Shared._VG.NanoUI;
@@ -52,6 +53,9 @@ public static class VgNanoConvert
                     : VgNanoValue.Null;
             case NetEntity net:
                 return VgNanoValue.Of(net);
+            // Prototype ids are their id text (for <sprite proto>), not a map of the struct's fields.
+            case EntProtoId proto:
+                return VgNanoValue.Of(proto.Id);
             case IDictionary dict:
             {
                 var fields = new Dictionary<string, VgNanoValue>();
@@ -75,6 +79,8 @@ public static class VgNanoConvert
         }
 
         var type = value.GetType();
+        if (type.IsGenericType && (type.GetGenericTypeDefinition() == typeof(ProtoId<>) || type.GetGenericTypeDefinition() == typeof(EntProtoId<>)))
+            return VgNanoValue.Of(value.ToString() ?? string.Empty);
         if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>))
             return From(Convert.ChangeType(value, Nullable.GetUnderlyingType(type)!), entMan, depth);
 

@@ -1,4 +1,3 @@
-using Content.Server._VG.NanoUI;
 using System.Linq;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Server._VG.Botany.Hydroponics;
@@ -194,21 +193,5 @@ public sealed class VgHydroponicsTest : InteractionTest
         Assert.That(analyzer.FormTitle, Does.StartWith("apple (#"));
         Assert.That(analyzer.LastData, Does.Contain("Plant data for apple"));
         Assert.That(analyzer.LastData, Does.Contain("Endurance"));
-        // The window's scan: the packet's genes, what it will grow, no tray.
-        Assert.That(analyzer.LastScan, Is.Not.Null);
-        Assert.That(analyzer.LastScan!.Seed.SeedName, Is.EqualTo("apple"));
-        Assert.That(analyzer.LastScan.ShowProduces);
-        Assert.That(analyzer.LastScan.Tray, Is.Null);
-        var uid = SEntMan.EntityQuery<VgPlantAnalyzerComponent>().Select(c => c.Owner).Single();
-        await Server.WaitAssertion(() =>
-            Assert.DoesNotThrow(() => SEntMan.System<VgNanoUiSystem>().GetData(uid, SPlayer), "the window has data"));
-
-        // Scanning a growing tray fills in the tray's bars too.
-        await SpawnTray();
-        await InteractUsing(AppleSeeds);
-        await InteractUsing("PlantAnalyzer");
-        var trayScan = SEntMan.EntityQuery<VgPlantAnalyzerComponent>().Single(c => c.LastScan?.Tray != null);
-        await Server.WaitAssertion(() =>
-            Assert.DoesNotThrow(() => SEntMan.System<VgNanoUiSystem>().GetData(trayScan.Owner, SPlayer), "the tray window has data"));
     }
 }

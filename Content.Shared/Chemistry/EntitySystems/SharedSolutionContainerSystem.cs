@@ -891,6 +891,10 @@ public abstract partial class SharedSolutionContainerSystem : EntitySystem
             !TryGetSolution(entity.Owner, entity.Comp.Solution, out _, out var solution))
             return;
 
+        // VG: vg13 names every reagent and its amount; no "recognizable" reagents.
+        if (VgExamineSolution(entity, solution, args))
+            return;
+
         using (args.PushGroup(nameof(ExaminableSolutionComponent)))
         {
 

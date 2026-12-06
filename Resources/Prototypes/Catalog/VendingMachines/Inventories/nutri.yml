@@ -4,15 +4,15 @@
   id: NutriMaxInventory
   categories:
   - name: vending-machine-category-chemicals
-    icon: { entity: ChemistryBottleRobustHarvest }
+    icon: { entity: VgBottleRobustHarvest }
     startingInventory:
       VgFoodBeezeez: 20
-      ChemistryBottleEZNutrient: 30
-      ChemistryBottleLeft4Zed: 20
-      ChemistryBottleRobustHarvest: 10
+      VgBottleEZNutrient: 30
+      VgBottleLeft4Zed: 20
+      VgBottleRobustHarvest: 10
       VgBottleInsecticide: 10
     contrabandInventory:
-      ChemistryBottleToxin: 10
+      VgBottleToxin: 10
       VgBottleAmmonia: 10
       VgBottleDiethylamine: 5
   - name: vending-machine-category-equipment

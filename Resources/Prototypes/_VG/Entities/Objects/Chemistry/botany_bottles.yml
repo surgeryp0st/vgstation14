@@ -34,3 +34,52 @@
       reagents:
       - ReagentId: Diethylamine
         Quantity: 30
+
+# vg13's NutriMax fertilizers and its contraband toxin bottle, by vg13's names (SS14's are a "bottle" with a label).
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: VgBottleEZNutrient
+  name: E-Z-Nutrient Bottle
+  description: A bottle of standard grade fertilizer for regular uses. The label reads 'Grow your plants E-Z P-Z with E-Z-Nutrient. Easy!'.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EZNutrient
+        Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: VgBottleLeft4Zed
+  name: Left 4 Zed Bottle
+  description: A bottle of fertilizer specialized for plant mutation. A microtransactions coupon is attached, named after the eponymous game.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Left4Zed
+        Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: VgBottleRobustHarvest
+  name: Robust Harvest Bottle
+  description: A bottle of fertilizer to increase plant yields and potency. You feel stronger and bolder just from looking at the liquid inside.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: RobustHarvest
+        Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: VgBottleToxin
+  name: toxin bottle
+  description: A small bottle of toxins. Do not drink, it is poisonous.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Toxin
+        Quantity: 30

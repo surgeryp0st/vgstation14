@@ -68,3 +68,8 @@ reagent-desc-vg-nitroglycerin = Nitroglycerin is a heavy, colorless, oily, explo
 vg-reagent-nitroglycerin-headache = You feel a throbbing pain in your head
 vg-reagent-explosion-small = The solution violently explodes.
 vg-reagent-explosion-knockdown = The explosion knocks you down.
+
+## vg13 /datum/reagents get_examine() (Content.Shared/_VG/Chemistry/SharedSolutionContainerSystem.VG.cs)
+vg-solution-examine-contains = It contains:
+vg-solution-examine-reagent = [color=#0000CC]{$amount} units of {$name}[/color]
+vg-solution-examine-nothing = It contains [color=#0000CC]nothing[/color].

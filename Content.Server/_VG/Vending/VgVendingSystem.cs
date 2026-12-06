@@ -5,6 +5,7 @@ using Content.Server._VG.NanoUI;
 using Content.Server.Hands.Systems;
 using Content.Server.VendingMachines;
 using Content.Server.VendingMachines.Components;
+using Content.Shared.Labels.Components;
 using Content.Shared.Electrocution;
 using Content.Server.Vocalization.Components;
 using Content.Shared.Random.Helpers;
@@ -266,7 +267,15 @@ public sealed partial class VgVendingSystem : EntitySystem
     private VendProduct Product(Entity<VgVendingComponent> ent, VendingMachineInventoryEntry entry, VgVendSource source) =>
         new(entry.ID, source.ToString(), ProtoName(entry.ID), entry.ID, (int) entry.Amount, PriceOf(ent, entry.ID));
 
-    private string ProtoName(string id) => _proto.TryIndex<EntityPrototype>(id, out var proto) ? proto.Name : id;
+    /// <summary>The item's name as it shows in the world: SS14's labelled bottles and jugs read "bottle (Toxin)".</summary>
+    private string ProtoName(string id)
+    {
+        if (!_proto.TryIndex<EntityPrototype>(id, out var proto))
+            return id;
+        if (proto.TryGetComponent<LabelComponent>(out var label, EntityManager.ComponentFactory) && label.LocalizedLabel is { } loc)
+            return Loc.GetString("comp-label-format", ("baseName", proto.Name), ("label", Loc.GetString(loc)));
+        return proto.Name;
+    }
 
     public int PriceOf(Entity<VgVendingComponent> ent, string id) =>
         ent.Comp.Prices.TryGetValue(id, out var price) ? price : ent.Comp.DefaultPrice;

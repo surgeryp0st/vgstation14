@@ -1,4 +1,3 @@
-using Content.Shared.Chemistry.Reagent;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
 
@@ -19,10 +18,6 @@ public sealed partial class VgPlantAnalyzerComponent : Component
     [ViewVariables]
     public string? LastData;
 
-    /// <summary>The last scan, as the window (VgPlantAnalyzerSystem.OnNanoData) draws it.</summary>
-    [ViewVariables]
-    public VgPlantScan? LastScan;
-
     [ViewVariables]
     public TimeSpan LastPrint;
 
@@ -30,29 +25,19 @@ public sealed partial class VgPlantAnalyzerComponent : Component
     public TimeSpan PrintDelay = TimeSpan.FromSeconds(4);
 }
 
-/// <summary>What a scan saw: the plant's genes, the sample's or tray's reagents, and the tray itself.</summary>
+/// <summary>vg13 browse(): the analyzer's report popup for one player. A scan's popup has the print and clear links.</summary>
 [Serializable, NetSerializable]
-public sealed class VgPlantScan
+public sealed class VgPlantAnalyzerPageEvent(NetEntity analyzer, string html, bool links) : EntityEventArgs
 {
-    /// <summary>vg13 form_title: "apple (#12)".</summary>
-    public string Title = string.Empty;
-
-    public VgSeedData Seed = new();
-
-    /// <summary>The produce or tray's reagents; null for a seed packet.</summary>
-    public List<ReagentQuantity>? Contents;
-
-    /// <summary>vg13 lists what the plant will produce for packets and trays, not for produce.</summary>
-    public bool ShowProduces;
-
-    public VgTrayScan? Tray;
+    public readonly NetEntity Analyzer = analyzer;
+    public readonly string Html = html;
+    public readonly bool Links = links;
 }
 
-/// <summary>The scanned tray's state (vg13's analyzer doesn't report it; its examine text does).</summary>
+/// <summary>vg13 Topic(): the popup's print report (Clear false) or clear link.</summary>
 [Serializable, NetSerializable]
-public sealed class VgTrayScan
+public sealed class VgPlantAnalyzerLinkEvent(NetEntity analyzer, bool clear) : EntityEventArgs
 {
-    public float Water, Nutrient, Toxin, Pest, Weed, Health, Age;
-    public bool Dead, ImproperLight, ImproperKpa, ImproperHeat, Hematophage;
-    public int Harvest, MissingGas;
+    public readonly NetEntity Analyzer = analyzer;
+    public readonly bool Clear = clear;
 }

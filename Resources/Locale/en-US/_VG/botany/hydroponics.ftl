@@ -93,6 +93,8 @@ vg-plant-mutate-species = <span class='alert'>The</span> <span class='italics,al
 
 ## vg13 plant analyzer (Content.Server/_VG/Botany/Hydroponics/VgPlantAnalyzerSystem.cs)
 vg-plant-analyzer-window = Plant analyzer
+vg-plant-analyzer-link-print = print report
+vg-plant-analyzer-link-clear = clear
 vg-plant-analyzer-print-verb = Print Plant Report
 vg-plant-analyzer-nothing = {CAPITALIZE(THE($analyzer))} can tell you nothing about {THE($target)}.
 vg-plant-analyzer-scan = {CAPITALIZE(THE($user))} runs the scanner over {THE($target)}.
@@ -171,29 +173,6 @@ vg-plant-analyzer-biolum = It is bio-luminescent.
 vg-plant-analyzer-biolum-white = It is bio-luminescent and glows pure white.
 vg-plant-analyzer-biolum-colour = It is <font color='{$colour}'>bio-luminescent</font>.
 
-## The analyzer's window (Content.Client/_VG/Botany/Hydroponics/VgPlantAnalyzerWindow.xaml)
-vg-plant-analyzer-ui-print = Print report
-vg-plant-analyzer-ui-clear = Clear
-vg-plant-analyzer-ui-variety = variety #{$uid}
-vg-plant-analyzer-ui-traits = Other Data
-vg-plant-analyzer-ui-tray = Tray
-vg-plant-analyzer-ui-needs = Needs and tolerances
-vg-plant-analyzer-ui-health = Health
-vg-plant-analyzer-ui-growth = Growth
-vg-plant-analyzer-ui-dead = Dead
-vg-plant-analyzer-ui-ready = Ready to harvest
-vg-plant-analyzer-ui-age = Age {$age} of {$maturation} to mature
-vg-plant-analyzer-ui-water = Water
-vg-plant-analyzer-ui-blood = Blood
-vg-plant-analyzer-ui-toxins = Toxins
-vg-plant-analyzer-ui-nutrients = Nutrients
-vg-plant-analyzer-ui-pests = Pests
-vg-plant-analyzer-ui-weeds = Weeds
-vg-plant-analyzer-ui-tolerates = tolerates {$amount}
-vg-plant-analyzer-ui-warn-light = Improper light level
-vg-plant-analyzer-ui-warn-heat = Improper temperature
-vg-plant-analyzer-ui-warn-pressure = Improper environment pressure
-vg-plant-analyzer-ui-warn-gas = Improper gas environment
 
 ## Soil, plastic trays and clay pots (soil.dm, hydro_tools.dm, flora.dm)
 vg-tray-soil-clear = You clear up {THE($tray)}!
@@ -212,3 +191,21 @@ vg-claypot-transplant-hint = <span class='warning'>You have to transplant the pl
 vg-claypot-nothing = <span class='warning'>There is no plant to remove in {THE($pot)}.</span>
 vg-claypot-smashed = <span class='warning'>{CAPITALIZE(THE($pot))} has been smashed.</span>
 vg-stack-sandstone = sandstone brick
+
+## vg13 clovers (grown.dm update_leaves(); Content.Server/_VG/Botany/Hydroponics/VgCloverSystem.cs)
+vg-clover-name-0 = zero-leaf clover
+vg-clover-desc-0 = Bad luck and extreme misfortune will infest your pathetic soul for all eternity.
+vg-clover-name-1 = one-leaf clover
+vg-clover-desc-1 = This cursed clover is said to bring nothing but misery to the one who bears it.
+vg-clover-name-2 = two-leaf clover
+vg-clover-desc-2 = This clover only has two leaves. How unfortunate!
+vg-clover-name-3 = clover
+vg-clover-desc-3 = A cheerful little herb with three leaves.
+vg-clover-name-4 = four-leaf clover
+vg-clover-desc-4 = This clover has four leaves. Lucky you!
+vg-clover-name-5 = five-leaf clover
+vg-clover-desc-5 = A marvel of probabilistics, this exquisitely rare clover is said to bring fantastic luck.
+vg-clover-name-6 = six-leaf clover
+vg-clover-desc-6 = A closely-guarded secret of the leprechauns.
+vg-clover-name-7 = seven-leaf clover
+vg-clover-desc-7 = The fates themselves are said to shower their adoration on the one who bears this legendary lucky charm.

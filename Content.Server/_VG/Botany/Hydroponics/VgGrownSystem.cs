@@ -120,6 +120,9 @@ public sealed class VgGrownSystem : EntitySystem
         else if (seed.Mysterious)
             _meta.SetEntityName(uid, Name(uid) + "?");
 
+        var spawned = new VgProductSpawnedEvent(seed);
+        RaiseLocalEvent(uid, ref spawned);
+
         if (seed.Biolum)
         {
             var light = _lights.EnsureLight(uid);

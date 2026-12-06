@@ -539,6 +539,10 @@ public abstract partial class SharedStorageSystem : EntitySystem
         if (args.Handled || !args.CanReach || !UseDelay.TryResetDelay(uid, checkDelayed: true, id: QuickInsertUseDelayID))
             return;
 
+        // VG: vg13 bags take everything on the clicked tile at once, with no do-after.
+        if (storageComp.AreaInsert && VgGather((uid, storageComp), args))
+            return;
+
         // Pick up all entities in a radius around the clicked location.
         // The last half of the if is because carpets exist and this is terrible
         if (storageComp.AreaInsert && (args.Target == null || !HasComp<ItemComponent>(args.Target.Value)))
