@@ -8,6 +8,7 @@ using Content.Shared._VG.Popups;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Chat;
+using Content.Shared.Doors;
 using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
 using Content.Shared.Electrocution;
@@ -53,6 +54,15 @@ public sealed class VgAirlockSystem : SharedVgAirlockSystem
         base.Initialize();
         SubscribeLocalEvent<VgAirlockComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<VgAirlockComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<VgAirlockComponent, DoorStateChangedEvent>(OnDoorState);
+    }
+
+    /// <summary>vg13 open(): a door that opened with power sets off the assembly on its On Open wire.</summary>
+    private void OnDoorState(EntityUid uid, VgAirlockComponent comp, DoorStateChangedEvent args)
+    {
+        if (args.State != DoorState.Opening || !_receiver.IsPowered(uid))
+            return;
+        _wires.VgSignalWire(uid, wire => wire.Action is VgAirlockWireAction { Kind: VgAirlockWire.OnOpen });
     }
 
     private void OnInit(Entity<VgAirlockComponent> ent, ref ComponentInit args)

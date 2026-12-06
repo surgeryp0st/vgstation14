@@ -22,6 +22,54 @@
     {
       "name": "ointment-inhand-right",
       "directions": 4
+    },
+    {
+      "name": "vg-igniter-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "vg-infrared-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "vg-prox-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "vg-signaler-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "vg-timer-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "vg-voice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "vg-igniter-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "vg-infrared-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "vg-prox-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "vg-signaler-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "vg-timer-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "vg-voice-inhand-right",
+      "directions": 4
     }
   ]
 }

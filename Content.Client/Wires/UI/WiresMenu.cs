@@ -29,6 +29,7 @@ namespace Content.Client.Wires.UI
         public TextureButton CloseButton { get; set; }
 
         public event Action<int, WiresAction>? OnAction;
+        public event Action<int>? OnVgAssembly; // VG: vg13's attach/detach assembly
 
         public WiresMenu()
         {
@@ -247,7 +248,7 @@ namespace Content.Client.Wires.UI
                 {
                     VerticalAlignment = VAlignment.Bottom
                 };
-                _wiresHBox.AddChild(control);
+                _wiresHBox.AddChild(VgWithAssemblyButton(control, wire)); // VG: the attach button above the wire
 
                 control.WireClicked += () =>
                 {

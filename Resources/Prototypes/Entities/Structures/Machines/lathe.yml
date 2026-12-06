@@ -127,6 +127,7 @@
     - ToolsStatic
     - PartsStatic
     - VgStockPartsStatic # VG: vg13 stock parts
+    - VgAssembliesStatic # VG: vg13 assemblies
     - AtmosStatic
     - CablesStatic
     - PaperworkStatic

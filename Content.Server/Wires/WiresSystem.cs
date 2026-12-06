@@ -56,6 +56,7 @@ public sealed partial class WiresSystem : SharedWiresSystem
         SubscribeLocalEvent<WiresComponent, WireDoAfterEvent>(OnDoAfter);
         SubscribeLocalEvent<WiresComponent, RejuvenateEvent>(OnRejuvenate);
         SubscribeLocalEvent<WiresPanelSecurityComponent, WiresPanelSecurityEvent>(SetWiresPanelSecurity);
+        VgInitialize(); // VG: assemblies on wires
     }
 
     private void SetOrCreateWireLayout(EntityUid uid, WiresComponent? wires = null)
@@ -547,7 +548,7 @@ public sealed partial class WiresSystem : SharedWiresSystem
         foreach (var entry in wires.WiresList)
         {
             clientList.Add(new ClientWire(entry.Id, entry.IsCut, entry.Color,
-                entry.Letter));
+                entry.Letter) { VgAssembly = VgAssemblyProto(uid, entry.Id) }); // VG: the assembly on it
 
             var statusData = entry.Action?.GetStatusLightData(entry);
             if (statusData != null && entry.Action?.StatusKey != null)

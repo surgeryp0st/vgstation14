@@ -18,6 +18,7 @@ namespace Content.Client.Wires.UI
             base.Open();
             _menu = this.CreateWindow<WiresMenu>();
             _menu.OnAction += PerformAction;
+            _menu.OnVgAssembly += id => SendMessage(new Content.Shared._VG.Wires.VgWireAssemblyMessage(id)); // VG
         }
 
         protected override void UpdateState(BoundUserInterfaceState state)

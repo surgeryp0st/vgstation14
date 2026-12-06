@@ -1,0 +1,71 @@
+# vg13's assemblies on the autolathe (code/game/machinery/autolathe.dm), costing their starting_materials.
+
+- type: latheRecipePack
+  id: VgAssembliesStatic
+  recipes:
+  - VgAssemblyIgniter
+  - VgSignaler
+  - VgInfraredEmitter
+  - VgAssemblyTimer
+  - VgVoiceAnalyzer
+  - VgProxSensor
+
+- type: latheRecipe
+  id: VgAssemblyIgniter
+  result: VgAssemblyIgniter
+  categories:
+  - Tools
+  completetime: 1
+  materials:
+    Steel: 500
+    Glass: 50
+
+- type: latheRecipe
+  id: VgSignaler
+  result: VgSignaler
+  categories:
+  - Tools
+  completetime: 1
+  materials:
+    Steel: 1000
+    Glass: 200
+
+- type: latheRecipe
+  id: VgInfraredEmitter
+  result: VgInfraredEmitter
+  categories:
+  - Tools
+  completetime: 1
+  materials:
+    Steel: 1000
+    Glass: 500
+
+- type: latheRecipe
+  id: VgAssemblyTimer
+  result: VgAssemblyTimer
+  categories:
+  - Tools
+  completetime: 1
+  materials:
+    Steel: 500
+    Glass: 50
+
+- type: latheRecipe
+  id: VgVoiceAnalyzer
+  result: VgVoiceAnalyzer
+  categories:
+  - Tools
+  completetime: 1
+  materials:
+    Steel: 500
+    Glass: 50
+
+- type: latheRecipe
+  id: VgProxSensor
+  result: VgProxSensor
+  categories:
+  - Tools
+  completetime: 1
+  materials:
+    Steel: 800
+    Glass: 200

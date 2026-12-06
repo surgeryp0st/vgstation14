@@ -202,6 +202,9 @@ namespace Content.Shared.Wires
         /// </summary>
         public WireLetter Letter;
 
+        /// <summary>VG: the prototype of the vg13 assembly attached to this wire, if any.</summary>
+        public string? VgAssembly; // VG
+
         public ClientWire(int id, bool isCut, WireColor color, WireLetter letter)
         {
             Id = id;
