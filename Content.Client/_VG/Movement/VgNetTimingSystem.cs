@@ -12,8 +12,9 @@ namespace Content.Client._VG.Movement;
 ///     soon as it arrives, as BYOND does: 85 ms.
 /// </summary>
 /// <remarks>
-///     Measured: the server applies movement input on the tick it arrives (the client's run-ahead matches the trip),
-///     so the engine's input scheduling needs no change. SS14's own physics-moved things (projectiles, thrown items,
+///     The server holds each input until the tick the client stamped on it; the client stamps the tick it expects the
+///     input to arrive on (its run-ahead matches the trip), so with no bias the server applies input on the tick it
+///     arrives and the engine's input scheduling needs no change. SS14's own physics-moved things (projectiles, thrown items,
 ///     shuttles) are drawn at the tick rate without easing.
 /// </remarks>
 public sealed class VgNetTimingSystem : EntitySystem
@@ -23,15 +24,17 @@ public sealed class VgNetTimingSystem : EntitySystem
     /// <summary>
     ///     Bump to move every client over to changed values once more.
     /// </summary>
-    private const int Version = 2;
+    private const int Version = 3;
 
     // No easing between states (engine default on), no jitter buffer (default 2; a late state only delays a vg13 slide
-    // a little), no Windows lag bias (default 16 ms, a whole extra tick even on a local server). The engine's one tick of
-    // run-ahead stays: without it about half of all input reached the server a tick late, so predicted clicks (a punch,
-    // its tick-seeded roll) ran on another tick than the server's and showed a different outcome than the server's.
+    // a little), no run-ahead: neither the Windows lag bias (default 16 ms, a whole extra tick even on a local server)
+    // nor the engine's tick bias (default 1). The tick bias was kept while punches were predicted (a tick-seeded roll
+    // had to land on the server's tick); combat is server-only now (2026-12-01), so an input that reaches the server a
+    // tick late just runs on the next tick, and the server never holds one back. Version 3 (2026-12-06, the user): no
+    // run-ahead at all, and applied once more over configs an older client wrote SS14's values back into.
     private const bool Interp = false;
     private const int BufferSize = 0;
-    private const int TickBias = 1;
+    private const int TickBias = 0;
     private const float LagBias = 0f;
 
     public override void Initialize()
