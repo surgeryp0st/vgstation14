@@ -95,7 +95,8 @@ public sealed class VgVirologyTest
         var map = await pair.CreateTestMap();
         var entMan = server.EntMan;
 
-        EntityUid user = default, dish = default, centrifuge = default, analyser = default, isolateVial = default, vaccineVial = default;
+        EntityUid user = default, dish = default, centrifuge = default, analyser = default, isolateVial = default, vaccineVial = default,
+            splicer = default, printedDish = default;
         string key = null!;
         await server.WaitAssertion(() =>
         {
@@ -104,6 +105,8 @@ public sealed class VgVirologyTest
             power.SetNeedsPower(centrifuge, false);
             analyser = entMan.SpawnEntity("VgDiseaseAnalyser", map.GridCoords);
             power.SetNeedsPower(analyser, false);
+            splicer = entMan.SpawnEntity("VgDiseaseSplicer", map.GridCoords);
+            power.SetNeedsPower(splicer, false);
         });
         await server.WaitRunTicks(5);
 
@@ -183,6 +186,7 @@ public sealed class VgVirologyTest
             }
 
             Assert.That(printed, Has.Count.EqualTo(1), "the centrifuge printed a dish of the isolated strain");
+            printedDish = printed[0];
 
             var vaccine = solutions.EnumerateSolutions(vaccineVial).First().Solution.Comp.Solution;
             var made = vaccine.Contents.SingleOrDefault(r => r.Reagent.Prototype == VgDiseaseSystem.Vaccine);
@@ -196,6 +200,58 @@ public sealed class VgVirologyTest
                 Assert.That(dishComp.Info, Does.StartWith("GNAv3"));
                 Assert.That(diseases.VirusDb.ContainsKey(dishComp.Disease!.Key), "and filed the strain");
                 Assert.That(entMan.GetComponent<VgDiseaseAnalyserComponent>(analyser).Dish, Is.Null, "then ejected it");
+            });
+        });
+
+        // The splicer: extract the analysed dish's stage 1 gene (losing the dish), burn it to a disk, and splice it
+        // into the printed dish, which becomes a new strain.
+        string geneId = null!;
+        string printedKey = null!;
+        await server.WaitAssertion(() =>
+        {
+            var comp = entMan.GetComponent<VgDiseaseSplicerComponent>(splicer);
+            entMan.EventBus.RaiseLocalEvent(splicer, new InteractUsingEvent(user, dish, splicer, map.GridCoords));
+            Assert.That(comp.Dish, Is.EqualTo(dish));
+            geneId = entMan.GetComponent<VgVirusDishComponent>(dish).Disease!.Effects.Single(e => e.Stage == 1).Id;
+            entMan.EventBus.RaiseLocalEvent(splicer, new VgSplicerMessage(VgSplicerAction.Extract, 1) { Actor = user });
+            Assert.Multiple(() =>
+            {
+                Assert.That(comp.Memory?.Id, Is.EqualTo(geneId));
+                Assert.That(comp.Dish, Is.Null, "extracting destroys the dish");
+            });
+        });
+        await server.WaitRunTicks(pair.SecondsToTicks(11));
+        await server.WaitAssertion(() =>
+        {
+            var comp = entMan.GetComponent<VgDiseaseSplicerComponent>(splicer);
+            entMan.EventBus.RaiseLocalEvent(splicer, new VgSplicerMessage(VgSplicerAction.Burn) { Actor = user });
+            entMan.EventBus.RaiseLocalEvent(splicer, new InteractUsingEvent(user, printedDish, splicer, map.GridCoords));
+            Assert.That(comp.Dish, Is.EqualTo(printedDish));
+        });
+        await server.WaitRunTicks(pair.SecondsToTicks(11));
+        await server.WaitAssertion(() =>
+        {
+            var disks = new List<VgGnaDiskComponent>();
+            var query = entMan.EntityQueryEnumerator<VgGnaDiskComponent>();
+            while (query.MoveNext(out _, out var disk))
+                disks.Add(disk);
+            Assert.That(disks.Select(d => d.Effect?.Id), Is.EqualTo(new[] { geneId }), "a GNA disk of the gene");
+
+            var printed = entMan.GetComponent<VgVirusDishComponent>(printedDish);
+            printedKey = printed.Disease!.Key;
+            entMan.EventBus.RaiseLocalEvent(splicer, new VgSplicerMessage(VgSplicerAction.Splice) { Actor = user });
+            Assert.That(printed.Disease.Effects.Single(e => e.Stage == 1).Id, Is.EqualTo(geneId), "spliced in");
+        });
+        await server.WaitRunTicks(pair.SecondsToTicks(11));
+        await server.WaitAssertion(() =>
+        {
+            entMan.EventBus.RaiseLocalEvent(splicer, new VgSplicerMessage(VgSplicerAction.EjectDish) { Actor = user });
+            var printed = entMan.GetComponent<VgVirusDishComponent>(printedDish);
+            Assert.Multiple(() =>
+            {
+                Assert.That(entMan.GetComponent<VgDiseaseSplicerComponent>(splicer).Dish, Is.Null);
+                Assert.That(printed.Disease!.Key, Is.Not.EqualTo(printedKey), "a spliced strain is a new one");
+                Assert.That(entMan.System<VgDiseaseSystem>().VirusDb.ContainsKey(printed.Disease.Key), "filed in the database");
             });
         });
 

@@ -115,6 +115,7 @@ public enum VgVirologyKind : byte
     Incubator,
     Centrifuge,
     Analyser,
+    Splicer,
 }
 
 /// <summary>
@@ -328,3 +329,50 @@ public sealed class VgBrowserPageEvent(string title, string html, int width, int
 /// </summary>
 [Serializable, NetSerializable]
 public sealed partial class VgAnalyseDishDoAfterEvent : Content.Shared.DoAfter.SimpleDoAfterEvent;
+
+[Serializable, NetSerializable]
+public enum VgSplicerUiKey : byte
+{
+    Key,
+}
+
+/// <summary>
+///     vg13 nano/templates/disease_splicer.tmpl's data.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class VgSplicerState(bool splicing, bool scanning, bool burning, string? dishName, string? memory,
+    string? dishError, List<VgSplicerEffect> effects) : BoundUserInterfaceState
+{
+    public readonly bool Splicing = splicing;
+    public readonly bool Scanning = scanning;
+    public readonly bool Burning = burning;
+    public readonly string? DishName = dishName;
+    public readonly string? Memory = memory;
+
+    /// <summary>
+    ///     A locale key, or null when the dish's symptoms can be worked on.
+    /// </summary>
+    public readonly string? DishError = dishError;
+
+    public readonly List<VgSplicerEffect> Effects = effects;
+}
+
+[Serializable, NetSerializable]
+public readonly record struct VgSplicerEffect(int Stage, string Name);
+
+[Serializable, NetSerializable]
+public sealed class VgSplicerMessage(VgSplicerAction action, int stage = 0) : BoundUserInterfaceMessage
+{
+    public readonly VgSplicerAction Action = action;
+    public readonly int Stage = stage;
+}
+
+[Serializable, NetSerializable]
+public enum VgSplicerAction : byte
+{
+    EraseBuffer,
+    EjectDish,
+    Extract,
+    Splice,
+    Burn,
+}

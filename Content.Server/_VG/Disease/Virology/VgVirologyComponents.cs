@@ -200,3 +200,56 @@ public sealed partial class VgImmunityScannerComponent : Component;
 /// </summary>
 [RegisterComponent]
 public sealed partial class VgBrokenDishComponent : Component;
+
+/// <summary>
+///     vg13 /obj/machinery/computer/diseasesplicer: extracts a symptom's gene from an analysed dish into its buffer,
+///     splices the buffer into a dish, or burns it to a GNA disk.
+/// </summary>
+[RegisterComponent, Access(typeof(VgVirologySystem))]
+public sealed partial class VgDiseaseSplicerComponent : Component
+{
+    /// <summary>
+    ///     vg13 DISEASE_SPLICER_*_TICKS: 5 process ticks.
+    /// </summary>
+    public const int Ticks = 5;
+
+    [ViewVariables]
+    public VgDiseaseEffect? Memory;
+
+    /// <summary>
+    ///     Whether the buffered gene came from an analysed dish, so it's known by name.
+    /// </summary>
+    [ViewVariables]
+    public bool Analysed;
+
+    [ViewVariables]
+    public EntityUid? Dish;
+
+    [ViewVariables]
+    public int Burning;
+
+    [ViewVariables]
+    public int Splicing;
+
+    [ViewVariables]
+    public int Scanning;
+
+    /// <summary>
+    ///     A gene went into the current dish: on ejection it becomes a new strain.
+    /// </summary>
+    [ViewVariables]
+    public bool Spliced;
+
+    [ViewVariables]
+    public TimeSpan NextProcess;
+}
+
+/// <summary>
+///     vg13 /obj/item/weapon/disk/disease: a GNA disk holding one symptom's gene.
+/// </summary>
+[RegisterComponent, Access(typeof(VgVirologySystem))]
+public sealed partial class VgGnaDiskComponent : Component
+{
+    [ViewVariables]
+    public VgDiseaseEffect? Effect;
+}

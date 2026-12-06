@@ -339,3 +339,89 @@
   parent: [ BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
   id: VgDiseaseAnalyserMachineCircuitboard
   result: VgDiseaseAnalyserMachineCircuitboard
+
+# vg13 /obj/machinery/computer/diseasesplicer.
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
+  id: VgDiseaseSplicer
+  name: disease splicer
+  description: Extracts the genes of a pathogen's symptoms, and splices them into others.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/virology.rsi
+    snapCardinals: true
+    state: splicer
+  - type: Appearance
+  - type: VgVirologyVisuals
+    kind: Splicer
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ContainerContainer
+    containers:
+      vg_splicer_dish: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vg_splicer_dish
+  - type: ApcPowerReceiver
+    powerLoad: 100
+  - type: PointLight
+    radius: 2
+    energy: 1
+    color: "#00FF00"
+  - type: VgDiseaseSplicer
+  - type: ActivatableUI
+    key: enum.VgSplicerUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.VgSplicerUiKey.Key:
+        type: VgSplicerBoundUserInterface
+  - type: Machine
+    board: VgDiseaseSplicerMachineCircuitboard
+
+# vg13's splicer is a computer; its board is a console screen's worth.
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgDiseaseSplicerMachineCircuitboard
+  name: disease splicer machine board
+  description: A circuit board used to run a disease splicer.
+  components:
+  - type: Sprite
+    state: medical
+  - type: MachineBoard
+    prototype: VgDiseaseSplicer
+    stackRequirements:
+      Glass: 2
+      Cable: 1
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
+  id: VgDiseaseSplicerMachineCircuitboard
+  result: VgDiseaseSplicerMachineCircuitboard
+
+# vg13 /obj/item/weapon/disk/disease.
+- type: entity
+  parent: BaseItem
+  id: VgGnaDisk
+  name: blank GNA disk
+  description: A disk for storing the structure of a pathogen's Glycol Nucleic Acid pertaining to a specific symptom.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/datadisks.rsi
+    state: disk_virus
+  - type: Item
+    size: Tiny
+  - type: VgGnaDisk

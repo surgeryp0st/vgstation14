@@ -49,6 +49,9 @@ public sealed class VgVirologyVisualsSystem : VisualizerSystem<VgVirologyVisuals
             case VgVirologyKind.Analyser:
                 DrawAnalyser(uid, ent, args.Component);
                 break;
+            case VgVirologyKind.Splicer:
+                DrawSplicer(uid, ent, args.Component);
+                break;
         }
     }
 
@@ -176,6 +179,30 @@ public sealed class VgVirologyVisualsSystem : VisualizerSystem<VgVirologyVisuals
             Layer(ent, $"vial{n}", slot != null ? $"centrifuge_vial{n}{suffix}" : null);
             Layer(ent, $"vial{n}-fill", slot is { Fill: > 0 } s ? $"centrifuge_vial{n}_filling{suffix}" : null, slot?.Color);
         }
+    }
+
+    /// <summary>
+    ///     vg13 diseasesplicer update_icon(): the dish, its green scan pattern (or a question mark), the glass while
+    ///     working and the buffer light.
+    /// </summary>
+    private void DrawSplicer(EntityUid uid, Entity<SpriteComponent> ent, AppearanceComponent appearance)
+    {
+        AppearanceSystem.TryGetData<string>(uid, VgVirologyVisuals.State, out var state, appearance);
+        if (state != null)
+            SpriteSystem.LayerSetRsiState((ent.Owner, ent.Comp), 0, state);
+        AppearanceSystem.TryGetData<int>(uid, VgVirologyVisuals.Special, out var special, appearance);
+        AppearanceSystem.TryGetData<VgSlotVisuals>(uid, VgVirologyVisuals.Slots, out var slots, appearance);
+        var dish = slots is { Slots.Count: > 0 } ? slots.Slots[0] : null;
+        var dishOffset = new Vector2(-1 / 32f, -13 / 32f);
+        var powered = state != "splicer0";
+        Layer(ent, "dish-outline", dish != null ? "smalldish2-outline" : null, Color.White.WithAlpha(0.5f), dishOffset);
+        Layer(ent, "dish-content", dish is { } d ? d.Virus ? "smalldish2-color" : "smalldish2-empty" : null,
+            (dish is { Virus: true } ? dish.Value.Color : Color.White).WithAlpha(0.5f), dishOffset);
+        Layer(ent, "scan", powered && dish is { Virus: true } v ? v.Grown ? $"pattern-{v.Gauge}b" : "splicer_unknown" : null,
+            dish is { Grown: true } ? Color.FromHex("#00FF00") : Color.White, dish is { Grown: true } ? new Vector2(-2 / 32f, 4 / 32f) : null,
+            true);
+        Layer(ent, "glass", (special & 2) != 0 ? "splicer_glass" : null, unshaded: true);
+        Layer(ent, "buffer", (special & 1) != 0 ? "splicer_buffer" : null, unshaded: true);
     }
 
     private void DrawAnalyser(EntityUid uid, Entity<SpriteComponent> ent, AppearanceComponent appearance)

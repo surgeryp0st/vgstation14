@@ -92,6 +92,7 @@
   - VgDiseaseIncubatorMachineCircuitboard # VG: vg13 virology
   - VgIsolationCentrifugeMachineCircuitboard # VG: vg13 virology
   - VgDiseaseAnalyserMachineCircuitboard # VG: vg13 virology
+  - VgDiseaseSplicerMachineCircuitboard # VG: vg13 virology
 
 ## Dynamic
 

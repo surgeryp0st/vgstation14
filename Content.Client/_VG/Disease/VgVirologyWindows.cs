@@ -294,3 +294,75 @@ public sealed class VgCentrifugeBoundUserInterface(EntityUid owner, Enum uiKey) 
             _window?.Update(cast);
     }
 }
+
+/// <summary>
+///     vg13 nano/templates/disease_splicer.tmpl, 690x330: the buffer, the dish, and its symptoms to extract.
+/// </summary>
+public sealed class VgSplicerWindow : VgNanoPageWindow
+{
+    public VgSplicerWindow() : base(Loc.GetString("vg-virology-splicer-title"), new Vector2(690, 330))
+    {
+    }
+
+    public void Update(VgSplicerState state)
+    {
+        Page.RemoveAllChildren();
+
+        // nano's .mask while it works.
+        var busy = state.Splicing ? "splicing" : state.Scanning ? "scanning" : state.Burning ? "burning" : null;
+        if (busy != null)
+        {
+            Page.AddChild(new Control { MinHeight = 100 });
+            Page.AddChild(Text($"[font size=18][bold]{Loc.GetString($"vg-virology-splicer-{busy}")}[/bold][/font]", Heading));
+            Page.AddChild(Text($"[bold]{Loc.GetString($"vg-virology-splicer-{busy}-wait")}[/bold]", Heading));
+            return;
+        }
+
+        Page.AddChild(H3(Loc.GetString("vg-virology-splicer-buffer")));
+        Page.AddChild(Item(Loc.GetString("vg-virology-splicer-contents"),
+            Text(state.Memory == null ? "[bold]EMPTY[/bold]" : Escape(state.Memory)), new Control()));
+        Page.AddChild(Row(
+            Link(Loc.GetString("vg-virology-splicer-erase"), () => Message(new VgSplicerMessage(VgSplicerAction.EraseBuffer)), false, state.Memory == null),
+            Link(Loc.GetString("vg-virology-splicer-burn"), () => Message(new VgSplicerMessage(VgSplicerAction.Burn)), false, state.Memory == null),
+            Link(Loc.GetString("vg-virology-splicer-splice"), () => Message(new VgSplicerMessage(VgSplicerAction.Splice)), false,
+                state.Memory == null || state.DishName == null)));
+
+        Page.AddChild(H3(Loc.GetString("vg-virology-splicer-dish-heading")));
+        Page.AddChild(Item(Loc.GetString("vg-virology-splicer-dish"),
+            Link(state.DishName ?? "-----", () => Message(new VgSplicerMessage(VgSplicerAction.EjectDish)), false, false), new Control()));
+
+        if (state.DishError != null)
+        {
+            Page.AddChild(Item(Loc.GetString("vg-virology-splicer-error"), Text(Span(Loc.GetString(state.DishError), "bad")), new Control()));
+            return;
+        }
+
+        Page.AddChild(Text(Loc.GetString("vg-virology-splicer-choose")));
+        foreach (var effect in state.Effects)
+        {
+            var stage = effect.Stage;
+            Page.AddChild(Item(Loc.GetString("vg-virology-splicer-stage", ("stage", stage)),
+                Link(Loc.GetString("vg-virology-splicer-extract", ("name", effect.Name)),
+                    () => Message(new VgSplicerMessage(VgSplicerAction.Extract, stage)), false, false), new Control()));
+        }
+    }
+}
+
+public sealed class VgSplicerBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
+{
+    private VgSplicerWindow? _window;
+
+    protected override void Open()
+    {
+        base.Open();
+        _window = this.CreateWindow<VgSplicerWindow>();
+        _window.Send += SendMessage;
+    }
+
+    protected override void UpdateState(BoundUserInterfaceState state)
+    {
+        base.UpdateState(state);
+        if (state is VgSplicerState cast)
+            _window?.Update(cast);
+    }
+}

@@ -97,3 +97,37 @@ vg-virology-analyser-prints = {CAPITALIZE(THE($machine))} prints a sheet of pape
 
 vg-virology-scanner-sterility = <span class='{$class}'>Scanning {THE($item)}...sterility level = {$sterility}%</span>
 vg-virology-scanner-dish-open = <span class='danger'>However, since its lid has been openned, unprotected contact with the dish can result in infection.</span>
+
+vg-virology-splicer-title = disease splicer
+vg-virology-splicer-has-dish = <span class='warning'>A virus containment dish is already inside {THE($machine)}.</span>
+vg-virology-splicer-swipe-others = <span class='notice'>{CAPITALIZE(THE($user))} swipes {THE($disk)} against {THE($machine)}.</span>
+vg-virology-splicer-swipe-self = <span class='notice'>You swipe {THE($disk)} against {THE($machine)}, copying the data into the machine's buffer.</span>
+vg-virology-splicer-updated = Updated pathogen database with new spliced entry.
+vg-virology-splicer-memory = {$name} (Stage {$stage})
+vg-virology-splicer-unknown-strand = Unknown DNA strand
+vg-virology-splicer-splicing = Splicing
+vg-virology-splicer-splicing-wait = Please wait until the splicing is complete.
+vg-virology-splicer-scanning = Scanning
+vg-virology-splicer-scanning-wait = Please wait until the scan is complete.
+vg-virology-splicer-burning = Burning
+vg-virology-splicer-burning-wait = Please wait until the data is written to disk.
+vg-virology-splicer-buffer = Buffer
+vg-virology-splicer-contents = Contents:
+vg-virology-splicer-erase = Erase
+vg-virology-splicer-burn = Save to data storage disk
+vg-virology-splicer-splice = Splice into containment dish
+vg-virology-splicer-dish-heading = Containment dish
+vg-virology-splicer-dish = Dish:
+vg-virology-splicer-error = Error:
+vg-virology-splicer-error-no-dish = No dish inserted.
+vg-virology-splicer-error-no-virus = No virus found in the containment dish.
+vg-virology-splicer-error-not-analysed = The containment dish has no analysis data. It has to be analysed before the pathogen's genes can be manipulated.
+vg-virology-splicer-error-growth = Dish growth insufficient for gene manipulation. Incubate the dish with some virus food until reaching at least 50% growth.
+vg-virology-splicer-choose = Choose a symptom to isolate its gene data. This will destroy the dish, so be sure to have a backup.
+vg-virology-splicer-stage = Stage {$stage}:
+vg-virology-splicer-extract = Extract {$name}
+
+vg-virology-disk-named = {$name} GNA disk (Stage: {$stage})
+vg-virology-disk-unknown = unknown GNA disk (Stage: {$stage})
+vg-virology-disk-strength = [color=#0000cc]Strength: {$value}[/color]
+vg-virology-disk-occurrence = [color=#0000cc]Occurrence: {$value}[/color]

@@ -109,6 +109,7 @@ public sealed partial class VgVirologySystem : EntitySystem
 
         InitializeMachines();
         InitializeAnalyser();
+        InitializeSplicer();
     }
 
     public override void Update(float frameTime)
@@ -129,6 +130,7 @@ public sealed partial class VgVirologySystem : EntitySystem
         }
 
         UpdateMachines(now);
+        UpdateSplicers(now);
     }
 
     #region Dish
