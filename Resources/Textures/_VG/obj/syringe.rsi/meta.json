@@ -8,7 +8,43 @@
   },
   "states": [
     {
+      "name": "0"
+    },
+    {
+      "name": "50"
+    },
+    {
+      "name": "i0"
+    },
+    {
+      "name": "i50"
+    },
+    {
+      "name": "d0"
+    },
+    {
+      "name": "d50"
+    },
+    {
       "name": "b10"
+    },
+    {
+      "name": "15"
+    },
+    {
+      "name": "5"
+    },
+    {
+      "name": "10"
+    },
+    {
+      "name": "draw"
+    },
+    {
+      "name": "inject"
+    },
+    {
+      "name": "broken"
     }
   ]
 }

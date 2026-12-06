@@ -725,6 +725,7 @@ public sealed partial class InjectorSystem : EntitySystem
             return;
 
         Dirty(injector);
+        EntityManager.System<Content.Shared._VG.Chemistry.VgSyringeSystem>().SetMode(injector, newMode); // VG: vg13 syringe draw/inject overlay
 
         if (!popup)
             return;

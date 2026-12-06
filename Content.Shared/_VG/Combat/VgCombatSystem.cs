@@ -392,6 +392,10 @@ public sealed partial class VgCombatSystem : EntitySystem
             return false;
         }
 
+        // vg13 syringe attack() does nothing; its afterattack() stabs (VgSyringeSystem).
+        if (HasComp<Content.Shared._VG.Chemistry.VgSyringeComponent>(used))
+            return false;
+
         // vg13 utensil attack(): a loaded spoon or fork feeds them instead, and an empty fork at the eyes stabs one.
         if (TryComp<Content.Shared._VG.Kitchen.VgUtensilComponent>(used, out var utensil) &&
             (utensil.Loaded != null || utensil.Eyestab && AimsAtEyes(user)))

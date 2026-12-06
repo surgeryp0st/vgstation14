@@ -431,16 +431,21 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: Objects/Specific/Chemistry/syringe.rsi
+    sprite: _VG/obj/syringe.rsi # VG: vg13's syringe, filled in its reagents' colour (VgSyringeVisualsSystem)
     layers:
-      - state: syringe1
-        map: ["enum.SolutionContainerLayers.Fill"]
+      - state: "0"
+        map: [ "base" ]
+      - sprite: _VG/obj/reagentfillings.rsi
+        state: syringe5
+        map: [ "fill" ]
         visible: false
-      - state: syringe_base0
-        map: ["enum.SolutionContainerLayers.Base"]
+      - state: draw
+        map: [ "mode" ]
+        visible: false
   - type: Icon
-    sprite: Objects/Specific/Chemistry/syringe.rsi
-    state: "syringe_base0"
+    sprite: _VG/obj/syringe.rsi # VG
+    state: "0"
+  - type: VgSyringe # VG: vg13 harm-intent stab and broken needle
   - type: Item
     size: Tiny
     sprite: Objects/Specific/Chemistry/syringe.rsi
@@ -449,9 +454,10 @@
     allowedModes:
     - SyringeDrawMode
     - SyringeInjectMode
-  - type: ExaminableSolution
-    solution: injector
-    exactVolume: true
+  # VG: vg13 syringes don't say what's in them; the fill shows its colour.
+  # - type: ExaminableSolution
+  #   solution: injector
+  #   exactVolume: true
   - type: Spillable
     solution: injector
   - type: TrashOnSolutionEmpty
@@ -550,6 +556,7 @@
   description: Injecting with advanced bluespace technology.
   components:
   - type: Sprite
+    sprite: Objects/Specific/Chemistry/syringe.rsi # VG: BaseSyringe has vg13's
     layers:
     - state: syringe1
       map: ["enum.SolutionContainerLayers.Fill"]
@@ -579,6 +586,7 @@
   description: A syringe used to contain chemicals or solutions without reactions.
   components:
   - type: Sprite
+    sprite: Objects/Specific/Chemistry/syringe.rsi # VG: BaseSyringe has vg13's
     layers:
     - state: syringe1
       map: ["enum.SolutionContainerLayers.Fill"]
