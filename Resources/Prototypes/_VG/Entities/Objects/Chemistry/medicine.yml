@@ -111,3 +111,122 @@
       reagents:
       - ReagentId: ChloralHydrate
         Quantity: 50
+
+# vg13 /obj/item/weapon/reagent_containers/glass/bottle/stoxin.
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: VgBottleStoxin
+  name: sleep-toxin bottle
+  description: A small bottle of sleep toxins. Just the fumes make you sleepy.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: stoxin
+        Quantity: 30
+
+# vg13 /obj/item/weapon/reagent_containers/glass/bottle/charcoal.
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: VgBottleCharcoal
+  name: activated charcoal bottle
+  description: A small bottle of activated charcoal. Used for treatment of overdoses.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: charcoal
+        Quantity: 30
+
+# vg13 /obj/item/weapon/reagent_containers/pill/antitox: pill14, the plain green round one.
+- type: entity
+  parent: VgPill
+  id: VgPillAntitox
+  name: Anti-toxins pill
+  description: Neutralizes many common toxins.
+  components:
+  - type: Pill
+    pillType: 13
+  - type: Sprite
+    state: pill14
+  - type: Solution
+    solution:
+      maxVol: 25
+      reagents:
+      - ReagentId: anti_toxin
+        Quantity: 25
+
+# vg13 /obj/item/weapon/reagent_containers/pill/tox: pill5, the bright red oblong with a stripe.
+- type: entity
+  parent: VgPill
+  id: VgPillTox
+  name: Toxins pill
+  description: Highly toxic.
+  components:
+  - type: Pill
+    pillType: 4
+  - type: Sprite
+    state: pill5
+  - type: Solution
+    solution:
+      maxVol: 50
+      reagents:
+      - ReagentId: Toxin
+        Quantity: 50
+
+# vg13 /obj/item/weapon/reagent_containers/pill/stox: pill11, the light blue round one.
+- type: entity
+  parent: VgPill
+  id: VgPillStox
+  name: Sleeping pill
+  description: Commonly used to treat insomnia.
+  components:
+  - type: Pill
+    pillType: 10
+  - type: Sprite
+    state: pill11
+  - type: Solution
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: stoxin
+        Quantity: 30
+
+# vg13 /obj/item/weapon/reagent_containers/syringe/antitoxin: 15 units, ready to inject.
+- type: entity
+  parent: PrefilledSyringe
+  id: VgSyringeAntiToxin
+  name: syringe (anti-toxin)
+  description: Contains anti-toxins.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: anti_toxin
+        Quantity: 15
+
+# vg13 /obj/item/weapon/reagent_containers/syringe/antiviral.
+- type: entity
+  parent: PrefilledSyringe
+  id: VgSyringeSpaceacillin
+  name: syringe (spaceacillin)
+  description: Contains a generic antipathogenic - used to reinforce the immune system and eliminate diseases.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: spaceacillin
+        Quantity: 15
+
+# vg13 /obj/item/weapon/reagent_containers/glass/bottle/sacid (the Engi-Vend's).
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: VgBottleSulphuricAcid
+  name: Sulphuric Acid Bottle
+  description: A small bottle. Contains a small amount of Sulphuric Acid.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SulfuricAcid
+        Quantity: 30

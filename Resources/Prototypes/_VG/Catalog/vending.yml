@@ -168,6 +168,8 @@
       VgFoodPieDiscount: 6
       VgFoodCheapRaisins: 6
       VgTrashPacketDiscount: 12
+    contrabandInventory:
+      VgPillAntitox: 10
 
 - type: vgVending
   id: VendingMachineDiscount
@@ -180,6 +182,7 @@
     VgFoodDangles: 6
     VgFoodPieDiscount: 6
     VgFoodCheapRaisins: 3
+    VgPillAntitox: 10
     VgTrashPacketDiscount: 25
   premium:
     VgTrashPacketDiscount: 2
@@ -225,3 +228,378 @@
   - vg-vend-dinnerware-ad-3
   - vg-vend-dinnerware-ad-4
   - vg-vend-dinnerware-ad-5
+
+# vg13 /obj/machinery/vending/cigarette (Cigarette machine), on VendingMachineCigs.
+- type: vendingMachineInventory
+  id: VgCigaretteMachineInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgCigPackGoldenCarp }
+    startingInventory:
+      VgCigPackGoldenCarp: 10
+      VgCigPackStarlights: 10
+      VgCigPackNtStandard: 10
+      VgCigPackLuckyStrike: 10
+      VgCigPack: 10
+      VgCigPackSpaceports: 10
+      Matchbox: 10
+      CheapLighter: 4
+    contrabandInventory:
+      FlippoLighter: 4
+      VgCigPackShoalSticks: 10
+      VgCigPackRedSuits: 10
+
+- type: vgVending
+  id: VendingMachineCigs
+  prices:
+    VgCigPackGoldenCarp: 50
+    VgCigPackStarlights: 40
+    VgCigPackNtStandard: 30
+    VgCigPackLuckyStrike: 20
+    VgCigPack: 10
+    VgCigPackSpaceports: 10
+    Matchbox: 15
+    CheapLighter: 10
+  premium:
+    CigarGold: 2
+    VgCigPackLuckyStrikeDeluxe: 5
+  ads:
+  - vg-vend-cigarette-ad-1
+  - vg-vend-cigarette-ad-2
+  - vg-vend-cigarette-ad-3
+  - vg-vend-cigarette-ad-4
+  - vg-vend-cigarette-ad-5
+  - vg-vend-cigarette-ad-6
+  - vg-vend-cigarette-ad-7
+  - vg-vend-cigarette-ad-8
+  slogans: VgVendCigaretteSlogans
+
+- type: localizedDataset
+  id: VgVendCigaretteSlogans
+  values:
+    prefix: vg-vend-cigarette-slogan-
+    count: 4
+
+# vg13 /obj/machinery/vending/wallmed1 (NanoMed), on VendingMachineWallMedical.
+- type: vendingMachineInventory
+  id: VgNanoMedWallInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgBruisePack }
+    startingInventory:
+      VgBruisePack: 2
+      Ointment1: 2
+      SyringeInaprovaline: 4
+      VgHealthAnalyzer: 1
+      VgImmunityScanner: 1
+      VgSplint: 1
+    contrabandInventory:
+      VgSyringeAntiToxin: 4
+      VgSyringeSpaceacillin: 4
+      VgPillTox: 1
+
+- type: vgVending
+  id: VendingMachineWallMedical
+  ads:
+  - vg-vend-wallmed1-ad-1
+  - vg-vend-wallmed1-ad-2
+  - vg-vend-wallmed1-ad-3
+  - vg-vend-wallmed1-ad-4
+  - vg-vend-wallmed1-ad-5
+  - vg-vend-wallmed1-ad-6
+
+# vg13 /obj/machinery/vending/wallmed2 (NanoMed), on VgVendingMachineWallMedical2.
+- type: vendingMachineInventory
+  id: VgNanoMedWall2Inventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: SyringeInaprovaline }
+    startingInventory:
+      SyringeInaprovaline: 5
+      VgSyringeAntiToxin: 3
+      VgBruisePack: 3
+      Ointment1: 3
+      VgHealthAnalyzer: 3
+      VgImmunityScanner: 3
+    contrabandInventory:
+      VgPillTox: 3
+
+- type: vgVending
+  id: VgVendingMachineWallMedical2
+
+# vg13 /obj/machinery/vending/medical (NanoMed Plus), on VendingMachineMedical.
+- type: vendingMachineInventory
+  id: VgNanoMedPlusInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgBottleAntiToxin }
+    startingInventory:
+      VgBottleAntiToxin: 4
+      VgBottleInaprovaline: 4
+      VgBottleStoxin: 4
+      VgBottleToxin: 4
+      VgBottleCharcoal: 4
+      VgSyringeSpaceacillin: 4
+      Syringe: 12
+      PillCanister: 3
+      ChemistryEmptyVial: 8
+      VgHealthAnalyzer: 5
+      VgImmunityScanner: 5
+      Beaker: 4
+      Dropper: 2
+      VgSplint: 4
+      VgThermometer: 3
+    contrabandInventory:
+      VgPillTox: 3
+      VgPillStox: 4
+      VgPillAntitox: 6
+
+- type: vgVending
+  id: VendingMachineMedical
+  ads:
+  - vg-vend-medical-ad-1
+  - vg-vend-medical-ad-2
+  - vg-vend-medical-ad-3
+  - vg-vend-medical-ad-4
+  - vg-vend-medical-ad-5
+  - vg-vend-medical-ad-6
+  - vg-vend-medical-ad-7
+
+# vg13 /obj/machinery/vending/boozeomat (Booze-O-Mat), on VendingMachineBooze.
+- type: vendingMachineInventory
+  id: VgBoozeOMatInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: DrinkGinBottleFull }
+    startingInventory:
+      DrinkGinBottleFull: 5
+      DrinkWhiskeyBottleFull: 5
+      DrinkTequilaBottleFull: 5
+      DrinkVodkaBottleFull: 5
+      DrinkVermouthBottleFull: 5
+      DrinkRumBottleFull: 5
+      DrinkWineBottleFull: 5
+      DrinkCognacBottleFull: 5
+      DrinkCoffeeLiqueurBottleFull: 5
+      DrinkSakeBottleFull: 5
+      DrinkBlueCuracaoBottleFull: 5
+      DrinkBeerCan: 6
+      DrinkAleBottleFull: 6
+      DrinkJuiceOrangeCarton: 4
+      DrinkJuiceTomatoCarton: 4
+      DrinkJuiceLimeCarton: 4
+      DrinkCreamCarton: 4
+      DrinkMilkCarton: 4
+      DrinkSoyMilkCarton: 4
+      DrinkTonicWaterCan: 8
+      DrinkColaCan: 8
+      DrinkSodaWaterCan: 15
+      DrinkGlass: 30
+      DrinkMug: 30
+      VgDrinkIce: 9
+    contrabandInventory:
+      VgDrinkTea: 10
+      VgDrinkCoffee: 10
+
+- type: vgVending
+  id: VendingMachineBooze
+  premium:
+    DrinkChampagneBottleFull: 1
+  ads:
+  - vg-vend-boozeomat-ad-1
+  - vg-vend-boozeomat-ad-2
+  - vg-vend-boozeomat-ad-3
+  - vg-vend-boozeomat-ad-4
+  - vg-vend-boozeomat-ad-5
+  - vg-vend-boozeomat-ad-6
+  - vg-vend-boozeomat-ad-7
+  - vg-vend-boozeomat-ad-8
+  - vg-vend-boozeomat-ad-9
+  - vg-vend-boozeomat-ad-10
+  - vg-vend-boozeomat-ad-11
+  - vg-vend-boozeomat-ad-12
+  - vg-vend-boozeomat-ad-13
+  - vg-vend-boozeomat-ad-14
+  - vg-vend-boozeomat-ad-15
+  - vg-vend-boozeomat-ad-16
+  slogans: VgVendBoozeomatSlogans
+
+- type: localizedDataset
+  id: VgVendBoozeomatSlogans
+  values:
+    prefix: vg-vend-boozeomat-slogan-
+    count: 4
+
+# vg13 /obj/machinery/vending/hydronutrients (NutriMax), on VendingMachineNutri.
+- type: vendingMachineInventory
+  id: VgNutriMaxInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgFoodBeezeez }
+    startingInventory:
+      VgFoodBeezeez: 20
+      VgBottleEZNutrient: 30
+      VgBottleLeft4Zed: 20
+      VgBottleRobustHarvest: 10
+      VgBottleInsecticide: 10
+      Syringe: 5
+      Dropper: 2
+      PlantBag: 5
+    contrabandInventory:
+      VgBottleToxin: 10
+      VgBottleAmmonia: 10
+      VgBottleDiethylamine: 5
+
+- type: vgVending
+  id: VendingMachineNutri
+  ads:
+  - vg-vend-hydronutrients-ad-1
+  - vg-vend-hydronutrients-ad-2
+  - vg-vend-hydronutrients-ad-3
+  - vg-vend-hydronutrients-ad-4
+  - vg-vend-hydronutrients-ad-5
+  slogans: VgVendHydronutrientsSlogans
+
+- type: localizedDataset
+  id: VgVendHydronutrientsSlogans
+  values:
+    prefix: vg-vend-hydronutrients-slogan-
+    count: 3
+
+# vg13 /obj/machinery/vending/tool (YouTool), on VendingMachineYouTool.
+- type: vendingMachineInventory
+  id: VgYouToolInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: CableApcStack }
+    startingInventory:
+      CableApcStack: 10
+      Crowbar: 5
+      Welder: 3
+      Wirecutter: 5
+      Wrench: 5
+      GasAnalyzer: 5
+      TRayScanner: 5
+      Screwdriver: 5
+    contrabandInventory:
+      WelderIndustrial: 2
+      ClothingHandsGlovesColorYellowBudget: 2
+
+- type: vgVending
+  id: VendingMachineYouTool
+  premium:
+    ClothingHandsGlovesColorYellow: 1
+
+# vg13 /obj/machinery/vending/assist (StockPro), on VendingMachineVendomat.
+- type: vendingMachineInventory
+  id: VgStockProInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgProxSensor }
+    startingInventory:
+      VgProxSensor: 5
+      VgAssemblyIgniter: 3
+      VgSignaler: 4
+      VgInfraredEmitter: 6
+      Wirecutter: 1
+      VgManipulator: 5
+      VgMicroLaser: 3
+      VgMatterBin: 5
+      VgScanningModule: 3
+      VgCapacitor: 2
+      VgConsoleScreen: 4
+    contrabandInventory:
+      FlashlightLantern: 5
+      VgAssemblyTimer: 2
+
+- type: vgVending
+  id: VendingMachineVendomat
+  ads:
+  - vg-vend-assist-ad-1
+  - vg-vend-assist-ad-2
+  - vg-vend-assist-ad-3
+  - vg-vend-assist-ad-4
+
+# vg13 /obj/machinery/vending/robotics (Robotech Deluxe), on VendingMachineRobotics.
+- type: vendingMachineInventory
+  id: VgRobotechDeluxeInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: ClothingOuterCoatLab }
+    startingInventory:
+      ClothingOuterCoatLab: 4
+      ClothingUniformJumpsuitRoboticist: 4
+      CableApcStack: 4
+      Flash: 4
+      PowerCellHigh: 12
+      VgProxSensor: 3
+      VgSignaler: 3
+      VgHealthAnalyzer: 3
+      VgScalpel: 2
+      VgCircularSaw: 2
+      NitrousOxideTankFilled: 2
+      ClothingMaskBreathMedical: 5
+      Screwdriver: 5
+      Crowbar: 5
+
+- type: vgVending
+  id: VendingMachineRobotics
+
+# vg13 /obj/machinery/vending/security (SecTech), on VendingMachineSec.
+- type: vendingMachineInventory
+  id: VgSecTechInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: Handcuffs }
+    startingInventory:
+      Handcuffs: 8
+      GrenadeFlashBang: 4
+      TearGasGrenade: 4
+      Flash: 5
+      VgFoodDonutNormal: 12
+      Bola: 8
+      VgTapeRollPolice: 5
+    contrabandInventory:
+      ClothingEyesGlassesSecurity: 2
+      FoodBoxDonut: 2
+
+- type: vgVending
+  id: VendingMachineSec
+  ads:
+  - vg-vend-security-ad-1
+  - vg-vend-security-ad-2
+  - vg-vend-security-ad-3
+  - vg-vend-security-ad-4
+  - vg-vend-security-ad-5
+  - vg-vend-security-ad-6
+  - vg-vend-security-ad-7
+  - vg-vend-security-ad-8
+
+# vg13 /obj/machinery/vending/engivend (Engi-Vend), on VendingMachineEngivend.
+- type: vendingMachineInventory
+  id: VgEngiVendInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: ClothingEyesGlassesMeson }
+    startingInventory:
+      ClothingEyesGlassesMeson: 2
+      Multitool: 4
+      DoorElectronics: 10
+      APCElectronics: 10
+      AirAlarmElectronics: 10
+      FireAlarmElectronics: 10
+      IntercomElectronics: 10
+      PowerCellHigh: 10
+      VgCapacitor: 10
+      VgBottleSulphuricAcid: 3
+      VgTapeRollEngineering: 5
+      VgTapeRollAtmos: 5
+    contrabandInventory:
+      PowerCellPotato: 3
+      MetalFoamGrenade: 1
+
+- type: vgVending
+  id: VendingMachineEngivend
+  premium:
+    ClothingBeltUtilityFilled: 3
+    MetalFoamGrenade: 3

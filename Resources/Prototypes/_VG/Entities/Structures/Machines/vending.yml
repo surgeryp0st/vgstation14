@@ -1,0 +1,11 @@
+# vg13 vending machines with no SS14 machine of their own. Their stock, prices, ads and slogans are generated into
+# Resources/Prototypes/_VG/Catalog/vending.yml by Tools/_VG/vending/gen_vending.py.
+
+# vg13 /obj/machinery/vending/wallmed2: the NanoMed with more of the basics and no splints.
+- type: entity
+  parent: VendingMachineWallMedical
+  id: VgVendingMachineWallMedical2
+  suffix: vg13 wallmed2
+  components:
+  - type: VendingMachine
+    pack: VgNanoMedWall2Inventory

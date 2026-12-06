@@ -421,7 +421,7 @@ atoms:
   /obj/machinery/vending/cola: {proto: VendingMachineCola}
   /obj/machinery/vending/cigarette: {proto: VendingMachineCigs}
   /obj/machinery/vending/wallmed1: {proto: VendingMachineWallMedical}
-  /obj/machinery/vending/wallmed2: {proto: VendingMachineWallMedical}
+  /obj/machinery/vending/wallmed2: {proto: VgVendingMachineWallMedical2}
   /obj/machinery/vending/boozeomat: {proto: VendingMachineBooze}
   /obj/machinery/vending/assist: {proto: VendingMachineVendomat}
   /obj/machinery/vending/tool: {proto: VendingMachineYouTool}

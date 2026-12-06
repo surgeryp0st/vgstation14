@@ -44,6 +44,7 @@
   - type: VendingMachineRestock
     canRestock:
     - BoozeOMatInventory
+    - VgBoozeOMatInventory # VG: the machine's vg13 stock
   - type: Sprite
     layers:
     - state: base
@@ -158,6 +159,7 @@
   - type: VendingMachineRestock
     canRestock:
     - DinnerwareInventory
+    - VgDinnerwareInventory # VG: the machine's vg13 stock
   - type: Sprite
     layers:
     - state: base
@@ -174,6 +176,7 @@
   - type: VendingMachineRestock
     canRestock:
     - DiscountDansInventory
+    - VgDiscountDansInventory # VG: the machine's vg13 stock
   - type: Sprite
     layers:
     - state: base
@@ -206,7 +209,9 @@
   - type: VendingMachineRestock
     canRestock:
     - EngiVendInventory
+    - VgEngiVendInventory # VG: the machine's vg13 stock
     - YouToolInventory
+    - VgYouToolInventory # VG: the machine's vg13 stock
   - type: Sprite
     layers:
     - state: base
@@ -239,6 +244,7 @@
   - type: VendingMachineRestock
     canRestock:
     - GetmoreChocolateCorpInventory
+    - VgGetmoreChocolateCorpInventory # VG: the machine's vg13 stock
   - type: Sprite
     layers:
     - state: base
@@ -255,6 +261,7 @@
   - type: VendingMachineRestock
     canRestock:
     - HotDrinksMachineInventory
+    - VgHotDrinksInventory # VG: the machine's vg13 stock
   - type: Sprite
     layers:
     - state: base
@@ -271,7 +278,10 @@
   - type: VendingMachineRestock
     canRestock:
     - NanoMedInventory
+    - VgNanoMedWallInventory # VG: the machine's vg13 stock
+    - VgNanoMedWall2Inventory # VG: the machine's vg13 stock
     - NanoMedPlusInventory
+    - VgNanoMedPlusInventory # VG: the machine's vg13 stock
     - NanoMedCivilianInventory
     - NanoMedCivilianWallInventory
   - type: Sprite
@@ -290,6 +300,7 @@
   - type: VendingMachineRestock
     canRestock:
     - NutriMaxInventory
+    - VgNutriMaxInventory # VG: the machine's vg13 stock
   - type: Sprite
     layers:
     - state: base
@@ -322,6 +333,7 @@
   - type: VendingMachineRestock
     canRestock:
     - RobustSoftdrinksInventory
+    - VgRobustSoftdrinksInventory # VG: the machine's vg13 stock
     - BodaInventory
     - PwrGameInventory
     - ShamblersJuiceInventory
@@ -346,6 +358,7 @@
   - type: VendingMachineRestock
     canRestock:
     - SecTechInventory
+    - VgSecTechInventory # VG: the machine's vg13 stock
   - type: Sprite
     layers:
     - state: base
@@ -394,6 +407,7 @@
   - type: VendingMachineRestock
     canRestock:
     - CigaretteMachineInventory
+    - VgCigaretteMachineInventory # VG: the machine's vg13 stock
   - type: Sprite
     layers:
     - state: base
@@ -427,6 +441,7 @@
   - type: VendingMachineRestock
     canRestock:
     - VendomatInventory
+    - VgStockProInventory # VG: the machine's vg13 stock
   - type: Sprite
     layers:
     - state: base
@@ -443,6 +458,7 @@
   - type: VendingMachineRestock
     canRestock:
     - RoboticsInventory
+    - VgRobotechDeluxeInventory # VG: the machine's vg13 stock
   - type: Sprite
     layers:
     - state: base

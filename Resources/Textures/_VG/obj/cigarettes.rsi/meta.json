@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/cigarettes.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "cigpacket"
+    },
+    {
+      "name": "cigpacket1"
+    },
+    {
+      "name": "cigpacket2"
+    },
+    {
+      "name": "cigpacket3"
+    },
+    {
+      "name": "cigpacket4"
+    },
+    {
+      "name": "cigpacket5"
+    },
+    {
+      "name": "cigpacket6"
+    },
+    {
+      "name": "cigpacket0"
+    },
+    {
+      "name": "GCpacket"
+    },
+    {
+      "name": "GCpacket1"
+    },
+    {
+      "name": "GCpacket2"
+    },
+    {
+      "name": "GCpacket3"
+    },
+    {
+      "name": "GCpacket4"
+    },
+    {
+      "name": "GCpacket5"
+    },
+    {
+      "name": "GCpacket6"
+    },
+    {
+      "name": "GCpacket0"
+    },
+    {
+      "name": "SSpacket"
+    },
+    {
+      "name": "SSpacket1"
+    },
+    {
+      "name": "SSpacket2"
+    },
+    {
+      "name": "SSpacket3"
+    },
+    {
+      "name": "SSpacket4"
+    },
+    {
+      "name": "SSpacket5"
+    },
+    {
+      "name": "SSpacket6"
+    },
+    {
+      "name": "SSpacket0"
+    },
+    {
+      "name": "SPpacket"
+    },
+    {
+      "name": "SPpacket1"
+    },
+    {
+      "name": "SPpacket2"
+    },
+    {
+      "name": "SPpacket3"
+    },
+    {
+      "name": "SPpacket4"
+    },
+    {
+      "name": "SPpacket5"
+    },
+    {
+      "name": "SPpacket6"
+    },
+    {
+      "name": "SPpacket0"
+    },
+    {
+      "name": "SLpacket"
+    },
+    {
+      "name": "SLpacket1"
+    },
+    {
+      "name": "SLpacket2"
+    },
+    {
+      "name": "SLpacket3"
+    },
+    {
+      "name": "SLpacket4"
+    },
+    {
+      "name": "SLpacket5"
+    },
+    {
+      "name": "SLpacket6"
+    },
+    {
+      "name": "SLpacket0"
+    },
+    {
+      "name": "LSpacket"
+    },
+    {
+      "name": "LSpacket1"
+    },
+    {
+      "name": "LSpacket2"
+    },
+    {
+      "name": "LSpacket3"
+    },
+    {
+      "name": "LSpacket4"
+    },
+    {
+      "name": "LSpacket5"
+    },
+    {
+      "name": "LSpacket6"
+    },
+    {
+      "name": "LSpacket0"
+    },
+    {
+      "name": "DLSpacket"
+    },
+    {
+      "name": "DLSpacket1"
+    },
+    {
+      "name": "DLSpacket2"
+    },
+    {
+      "name": "DLSpacket3"
+    },
+    {
+      "name": "DLSpacket4"
+    },
+    {
+      "name": "DLSpacket5"
+    },
+    {
+      "name": "DLSpacket6"
+    },
+    {
+      "name": "DLSpacket0"
+    },
+    {
+      "name": "NTpacket"
+    },
+    {
+      "name": "NTpacket1"
+    },
+    {
+      "name": "NTpacket2"
+    },
+    {
+      "name": "NTpacket3"
+    },
+    {
+      "name": "NTpacket4"
+    },
+    {
+      "name": "NTpacket5"
+    },
+    {
+      "name": "NTpacket6"
+    },
+    {
+      "name": "NTpacket0"
+    },
+    {
+      "name": "RSpacket"
+    },
+    {
+      "name": "RSpacket1"
+    },
+    {
+      "name": "RSpacket2"
+    },
+    {
+      "name": "RSpacket3"
+    },
+    {
+      "name": "RSpacket4"
+    },
+    {
+      "name": "RSpacket5"
+    },
+    {
+      "name": "RSpacket6"
+    },
+    {
+      "name": "RSpacket0"
+    }
+  ]
+}

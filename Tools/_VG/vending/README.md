@@ -5,5 +5,9 @@
 2. `python3 Tools/_VG/vending/match.py <out>/vg_vending.json <out>/match.json`: first pass of vg13 item to SS14
    entity, by normalized name (`hit`, `multi` for several candidates, `miss`). Run from the repo root.
 
-Next: a hand-checked mapping file, the vg13 items SS14 lacks ported as entities, then the generator for the
-machines (sprites from icons/obj/vending.dmi, stock, prices, premium, ads and slogans) and the map migration.
+3. `python3 Tools/_VG/vending/gen_vending.py [../vgstation13]`: writes the stock, prices, premium items, ads and
+   slogans of the machines in its `MACHINES` table, and the cups and cans they need. Stock is matched through its
+   `HAND` table, then `Tools/_VG/items/items.yml`, then the port's naming (`VgFood...`, `VgDrink...`); what has no
+   port entity is listed at the end and left out. A machine joins by an entry in `MACHINES` and its `pack:` pointing
+   at the generated inventory (`# VG` in vending_machines.yml, or a new entity in
+   `Resources/Prototypes/_VG/Entities/Structures/Machines/vending.yml`).

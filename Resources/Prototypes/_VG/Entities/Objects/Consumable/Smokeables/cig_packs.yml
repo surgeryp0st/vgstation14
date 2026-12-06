@@ -1,0 +1,221 @@
+# vg13 /obj/item/weapon/storage/fancy/cigarettes (fancy.dm): packets of six, drawn by how many are left as vg13's
+# update_icon(). They hold SS14's cigarette for now: vg13's branded cigarettes (Golden Carp, Starlight, Lucky Strike,
+# bidis...) wait on the cigarette port.
+- type: entity
+  abstract: true
+  parent: BaseStorageItem
+  id: VgCigPackBase
+  components:
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.SharedBagOpenVisuals.BagState:
+        closeLayer:
+          Open: { visible: false }
+          Closed: { visible: true }
+  - type: Tag
+    tags:
+    - CigPack
+    - Trash
+  - type: SpaceGarbage
+  - type: Item
+    size: Tiny
+    shape:
+    - 0,0,0,1
+  - type: Storage
+    grid:
+    - 0,0,2,1
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: Cigarette
+        amount: 6
+
+# vg13 /obj/item/weapon/storage/fancy/cigarettes
+- type: entity
+  parent: VgCigPackBase
+  id: VgCigPack
+  name: "cigarette packet"
+  description: "The most popular brand of Space Cigarettes, sponsors of the Space Olympics."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cigarettes.rsi
+    layers:
+    - state: cigpacket6
+      map: ["count"]
+    - state: cigpacket
+      map: ["closeLayer"]
+  - type: ItemCounter
+    count:
+      tags: [Cigarette]
+    baseLayer: count
+    amount: 6
+    layerStates: [cigpacket0, cigpacket1, cigpacket2, cigpacket3, cigpacket4, cigpacket5, cigpacket6]
+
+# vg13 /obj/item/weapon/storage/fancy/cigarettes/goldencarp
+- type: entity
+  parent: VgCigPackBase
+  id: VgCigPackGoldenCarp
+  name: "'Golden Carp' packet"
+  description: "Fine imported cigarettes, claiming to be made with real gold dust. A favorite of triad bosses with expensive tastes."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cigarettes.rsi
+    layers:
+    - state: GCpacket6
+      map: ["count"]
+    - state: GCpacket
+      map: ["closeLayer"]
+  - type: ItemCounter
+    count:
+      tags: [Cigarette]
+    baseLayer: count
+    amount: 6
+    layerStates: [GCpacket0, GCpacket1, GCpacket2, GCpacket3, GCpacket4, GCpacket5, GCpacket6]
+
+# vg13 /obj/item/weapon/storage/fancy/cigarettes/shoalsticks
+- type: entity
+  parent: VgCigPackBase
+  id: VgCigPackShoalSticks
+  name: "'Shoal Sticks' packet"
+  description: "A flimsy paper packet covered in unintelligible script, containing six acrid roll-ups."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cigarettes.rsi
+    layers:
+    - state: SSpacket6
+      map: ["count"]
+    - state: SSpacket
+      map: ["closeLayer"]
+  - type: ItemCounter
+    count:
+      tags: [Cigarette]
+    baseLayer: count
+    amount: 6
+    layerStates: [SSpacket0, SSpacket1, SSpacket2, SSpacket3, SSpacket4, SSpacket5, SSpacket6]
+
+# vg13 /obj/item/weapon/storage/fancy/cigarettes/spaceports
+- type: entity
+  parent: VgCigPackBase
+  id: VgCigPackSpaceports
+  name: "Spaceports packet"
+  description: "A pack of suspiciously cheap smokes, perfect for the connoisseur on a tight budget."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cigarettes.rsi
+    layers:
+    - state: SPpacket6
+      map: ["count"]
+    - state: SPpacket
+      map: ["closeLayer"]
+  - type: ItemCounter
+    count:
+      tags: [Cigarette]
+    baseLayer: count
+    amount: 6
+    layerStates: [SPpacket0, SPpacket1, SPpacket2, SPpacket3, SPpacket4, SPpacket5, SPpacket6]
+
+# vg13 /obj/item/weapon/storage/fancy/cigarettes/starlights
+- type: entity
+  parent: VgCigPackBase
+  id: VgCigPackStarlights
+  name: "Starlights packet"
+  description: "A glossy black packet of luxury cigarettes, emblazoned with the three stars of Starlight Cigarettes. The tagline reads, \"As cool as space itself.\""
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cigarettes.rsi
+    layers:
+    - state: SLpacket6
+      map: ["count"]
+    - state: SLpacket
+      map: ["closeLayer"]
+  - type: ItemCounter
+    count:
+      tags: [Cigarette]
+    baseLayer: count
+    amount: 6
+    layerStates: [SLpacket0, SLpacket1, SLpacket2, SLpacket3, SLpacket4, SLpacket5, SLpacket6]
+
+# vg13 /obj/item/weapon/storage/fancy/cigarettes/luckystrike
+- type: entity
+  parent: VgCigPackBase
+  id: VgCigPackLuckyStrike
+  name: "Lucky Strike packet"
+  description: "A white foil pack of plain, unfiltered cigs. 'L.S./M.F.T.' is emblazoned across the side of the package."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cigarettes.rsi
+    layers:
+    - state: LSpacket6
+      map: ["count"]
+    - state: LSpacket
+      map: ["closeLayer"]
+  - type: ItemCounter
+    count:
+      tags: [Cigarette]
+    baseLayer: count
+    amount: 6
+    layerStates: [LSpacket0, LSpacket1, LSpacket2, LSpacket3, LSpacket4, LSpacket5, LSpacket6]
+
+# vg13 /obj/item/weapon/storage/fancy/cigarettes/luckystrikedeluxe
+- type: entity
+  parent: VgCigPackBase
+  id: VgCigPackLuckyStrikeDeluxe
+  name: "Lucky Strike Deluxe packet"
+  description: "A rich green-colored foil pack, containing the best unfiltered smokes this side of Andromeda. L.S./M.F.T."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cigarettes.rsi
+    layers:
+    - state: DLSpacket6
+      map: ["count"]
+    - state: DLSpacket
+      map: ["closeLayer"]
+  - type: ItemCounter
+    count:
+      tags: [Cigarette]
+    baseLayer: count
+    amount: 6
+    layerStates: [DLSpacket0, DLSpacket1, DLSpacket2, DLSpacket3, DLSpacket4, DLSpacket5, DLSpacket6]
+
+# vg13 /obj/item/weapon/storage/fancy/cigarettes/ntstandard
+- type: entity
+  parent: VgCigPackBase
+  id: VgCigPackNtStandard
+  name: "NT Standard packet"
+  description: "A stark, navy packet, lacking any markings besides a bold Nanotrasen Logo. You don't even have to be told to light these up."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cigarettes.rsi
+    layers:
+    - state: NTpacket6
+      map: ["count"]
+    - state: NTpacket
+      map: ["closeLayer"]
+  - type: ItemCounter
+    count:
+      tags: [Cigarette]
+    baseLayer: count
+    amount: 6
+    layerStates: [NTpacket0, NTpacket1, NTpacket2, NTpacket3, NTpacket4, NTpacket5, NTpacket6]
+
+# vg13 /obj/item/weapon/storage/fancy/cigarettes/redsuits
+- type: entity
+  parent: VgCigPackBase
+  id: VgCigPackRedSuits
+  name: "Red Suits packet"
+  description: "Bold. Blood-red. The perfect cigarette for the ambitious individualist. It smells faintly metallic."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cigarettes.rsi
+    layers:
+    - state: RSpacket6
+      map: ["count"]
+    - state: RSpacket
+      map: ["closeLayer"]
+  - type: ItemCounter
+    count:
+      tags: [Cigarette]
+    baseLayer: count
+    amount: 6
+    layerStates: [RSpacket0, RSpacket1, RSpacket2, RSpacket3, RSpacket4, RSpacket5, RSpacket6]

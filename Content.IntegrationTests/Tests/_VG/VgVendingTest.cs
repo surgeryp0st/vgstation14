@@ -38,6 +38,38 @@ public sealed class VgVendingTest
 
             var dinnerware = entMan.SpawnEntity("VendingMachineDinnerware", map.GridCoords);
             Assert.That(entMan.GetComponent<VendingMachineComponent>(dinnerware).Inventory.ContainsKey("VgTrashBowl"));
+
+            // The second batch: every listed machine starts full of vg13's stock, and what it lists exists.
+            var expected = new (string Machine, string Item, uint Amount)[]
+            {
+                ("VendingMachineCigs", "VgCigPackGoldenCarp", 10),
+                ("VendingMachineWallMedical", "SyringeInaprovaline", 4),
+                ("VgVendingMachineWallMedical2", "VgSyringeAntiToxin", 3),
+                ("VendingMachineMedical", "VgBottleCharcoal", 4),
+                ("VendingMachineBooze", "DrinkGinBottleFull", 5),
+                ("VendingMachineNutri", "VgBottleEZNutrient", 30),
+                ("VendingMachineYouTool", "Crowbar", 5),
+                ("VendingMachineVendomat", "VgInfraredEmitter", 6),
+                ("VendingMachineRobotics", "PowerCellHigh", 12),
+                ("VendingMachineSec", "VgTapeRollPolice", 5),
+                ("VendingMachineEngivend", "VgBottleSulphuricAcid", 3),
+            };
+            foreach (var (machine, item, amount) in expected)
+            {
+                var uid = entMan.SpawnEntity(machine, map.GridCoords);
+                var inv = entMan.GetComponent<VendingMachineComponent>(uid).Inventory;
+                Assert.That(inv.TryGetValue(item, out var entry) && entry.Amount == amount, $"{machine}: {amount} {item}");
+            }
+
+            var cigs = entMan.SpawnEntity("VendingMachineCigs", map.GridCoords);
+            var cigVend = entMan.GetComponent<VgVendingComponent>(cigs);
+            Assert.That(cigVend.Prices["VgCigPackGoldenCarp"], Is.EqualTo(50));
+            Assert.That(cigVend.PremiumStock["VgCigPackLuckyStrikeDeluxe"], Is.EqualTo(5u));
+            Assert.That(entMan.GetComponent<VendingMachineComponent>(cigs).ContrabandInventory.ContainsKey("VgCigPackRedSuits"));
+
+            // vg13's packets hold six.
+            var pack = entMan.SpawnEntity("VgCigPackStarlights", map.GridCoords);
+            Assert.That(entMan.System<SharedContainerSystem>().GetContainer(pack, "storagebase").ContainedEntities, Has.Count.EqualTo(6));
         });
 
         await pair.CleanReturnAsync();

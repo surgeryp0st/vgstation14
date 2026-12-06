@@ -271,10 +271,11 @@
   parent: VendingMachine
   id: VendingMachineBooze
   name: Booze-O-Mat
-  description: A technological marvel, supposedly able to mix just the mixture you'd like to drink the moment you ask for one.
+  description: A vending machine containing multiple drinks for bartending. # VG
   components:
   - type: VendingMachine
-    pack: BoozeOMatInventory
+    pack: VgBoozeOMatInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
+    initialStockQuality: 1 # VG: vg13 machines start full
   - type: VendingMachineVisuals
     denyState: deny-unshaded
     loopDenyAnimation: false
@@ -396,11 +397,12 @@
 - type: entity
   parent: VendingMachine
   id: VendingMachineCigs
-  name: ShadyCigs Deluxe
-  description: If you want to get cancer, might as well do it in style.
+  name: Cigarette machine # VG: vg13 name
+  description: A vending machine containing smoking supplies. # VG
   components:
   - type: VendingMachine
-    pack: CigaretteMachineInventory
+    pack: VgCigaretteMachineInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
+    initialStockQuality: 1 # VG: vg13 machines start full
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -882,7 +884,8 @@
   description: Spare tool vending. What? Did you expect some witty description?
   components:
   - type: VendingMachine
-    pack: EngiVendInventory
+    pack: VgEngiVendInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
+    initialStockQuality: 1 # VG: vg13 machines start full
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -947,7 +950,8 @@
   name: NanoMed Plus
   components:
   - type: VendingMachine
-    pack: NanoMedPlusInventory
+    pack: VgNanoMedPlusInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
+    initialStockQuality: 1 # VG: vg13 machines start full
   - type: VendingMachineVisuals
     offState: off
   - type: Sprite
@@ -972,7 +976,8 @@
   description: A vending machine containing nutritional substances for plants and botanical tools.
   components:
   - type: VendingMachine
-    pack: NutriMaxInventory
+    pack: VgNutriMaxInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
+    initialStockQuality: 1 # VG: vg13 machines start full
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -1006,7 +1011,8 @@
   description: A vending machine containing Security equipment. A label reads SECURITY PERSONNEL ONLY.
   components:
   - type: VendingMachine
-    pack: SecTechInventory
+    pack: VgSecTechInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
+    initialStockQuality: 1 # VG: vg13 machines start full
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -1286,11 +1292,12 @@
 - type: entity
   parent: VendingMachine
   id: VendingMachineVendomat
-  name: Vendomat
-  description: Only the finest robust equipment in space!
+  name: StockPro # VG: vg13 name
+  description: A vending machine containing generic stock parts and assemblies. # VG
   components:
   - type: VendingMachine
-    pack: VendomatInventory
+    pack: VgStockProInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
+    initialStockQuality: 1 # VG: vg13 machines start full
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -1317,10 +1324,11 @@
   parent: VendingMachine
   id: VendingMachineRobotics
   name: Robotech Deluxe
-  description: All the tools you need to create your own robot army.
+  description: "A vending machine containing roboticizing supplies. A label reads: \"All the tools you need to create your own robot army.\"" # VG
   components:
   - type: VendingMachine
-    pack: RoboticsInventory
+    pack: VgRobotechDeluxeInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
+    initialStockQuality: 1 # VG: vg13 machines start full
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -1355,7 +1363,8 @@
   description: "A vending machine containing standard tools. A label reads: Tools for tools."
   components:
   - type: VendingMachine
-    pack: YouToolInventory
+    pack: VgYouToolInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
+    initialStockQuality: 1 # VG: vg13 machines start full
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -2222,7 +2231,8 @@
   name: NanoMed
   components:
   - type: VendingMachine
-    pack: NanoMedInventory
+    pack: VgNanoMedWallInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
+    initialStockQuality: 1 # VG: vg13 machines start full
   - type: VendingMachineVisuals
     offState: off
   - type: Sprite

@@ -31,6 +31,8 @@ VG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, '..', 'vgstation13
 FOOD = '/obj/item/weapon/reagent_containers/food'
 SNACKS = FOOD + '/snacks'
 DRINKS = FOOD + '/drinks'
+CONTAINERS = '/obj/item/weapon/reagent_containers'
+FANCY = '/obj/item/weapon/storage/fancy'
 
 # vg13 machine -> (SS14 machine it stands in for, generated inventory id).
 MACHINES = {
@@ -39,6 +41,17 @@ MACHINES = {
     'cola': ('VendingMachineCola', 'VgRobustSoftdrinksInventory'),
     'discount': ('VendingMachineDiscount', 'VgDiscountDansInventory'),
     'dinnerware': ('VendingMachineDinnerware', 'VgDinnerwareInventory'),
+    'cigarette': ('VendingMachineCigs', 'VgCigaretteMachineInventory'),
+    'wallmed1': ('VendingMachineWallMedical', 'VgNanoMedWallInventory'),
+    'wallmed2': ('VgVendingMachineWallMedical2', 'VgNanoMedWall2Inventory'),
+    'medical': ('VendingMachineMedical', 'VgNanoMedPlusInventory'),
+    'boozeomat': ('VendingMachineBooze', 'VgBoozeOMatInventory'),
+    'hydronutrients': ('VendingMachineNutri', 'VgNutriMaxInventory'),
+    'tool': ('VendingMachineYouTool', 'VgYouToolInventory'),
+    'assist': ('VendingMachineVendomat', 'VgStockProInventory'),
+    'robotics': ('VendingMachineRobotics', 'VgRobotechDeluxeInventory'),
+    'security': ('VendingMachineSec', 'VgSecTechInventory'),
+    'engivend': ('VendingMachineEngivend', 'VgEngiVendInventory'),
 }
 
 # Stock items the name match got wrong or couldn't decide.
@@ -56,6 +69,96 @@ HAND = {
     '/obj/item/weapon/kitchen/utensil/spork': 'VgSpork',
     FOOD + '/condiment/discount': 'VgTrashPacketDiscount',
     FOOD + '/condiment/small/discount': 'VgTrashPacketDiscount',
+    # Cigarette machine (packets: Smokeables/cig_packs.yml).
+    FANCY + '/cigarettes': 'VgCigPack',
+    FANCY + '/cigarettes/goldencarp': 'VgCigPackGoldenCarp',
+    FANCY + '/cigarettes/starlights': 'VgCigPackStarlights',
+    FANCY + '/cigarettes/ntstandard': 'VgCigPackNtStandard',
+    FANCY + '/cigarettes/luckystrike': 'VgCigPackLuckyStrike',
+    FANCY + '/cigarettes/spaceports': 'VgCigPackSpaceports',
+    FANCY + '/cigarettes/shoalsticks': 'VgCigPackShoalSticks',
+    FANCY + '/cigarettes/redsuits': 'VgCigPackRedSuits',
+    FANCY + '/cigarettes/luckystrikedeluxe': 'VgCigPackLuckyStrikeDeluxe',
+    '/obj/item/weapon/lighter/zippo': 'FlippoLighter',
+    '/obj/item/clothing/mask/cigarette/cigar/havana': 'CigarGold',
+    # NanoMeds (Chemistry/medicine.yml).
+    CONTAINERS + '/syringe/inaprovaline': 'SyringeInaprovaline',
+    CONTAINERS + '/syringe/antitoxin': 'VgSyringeAntiToxin',
+    CONTAINERS + '/syringe/antiviral': 'VgSyringeSpaceacillin',
+    CONTAINERS + '/pill/tox': 'VgPillTox',
+    CONTAINERS + '/pill/stox': 'VgPillStox',
+    CONTAINERS + '/pill/antitox': 'VgPillAntitox',
+    CONTAINERS + '/glass/bottle/stoxin': 'VgBottleStoxin',
+    CONTAINERS + '/glass/bottle/toxin': 'VgBottleToxin',
+    CONTAINERS + '/glass/bottle/charcoal': 'VgBottleCharcoal',
+    CONTAINERS + '/glass/beaker/vial': 'ChemistryEmptyVial',
+    '/obj/item/weapon/storage/pill_bottle': 'PillCanister',
+    '/obj/item/device/antibody_scanner': 'VgImmunityScanner',
+    '/obj/item/stack/medical/splint': 'VgSplint',
+    '/obj/item/weapon/thermometer': 'VgThermometer',
+    # Booze-O-Mat: the bottles SS14 has under the same labels.
+    DRINKS + '/bottle/gin': 'DrinkGinBottleFull',
+    DRINKS + '/bottle/whiskey': 'DrinkWhiskeyBottleFull',
+    DRINKS + '/bottle/tequila': 'DrinkTequilaBottleFull',
+    DRINKS + '/bottle/vodka': 'DrinkVodkaBottleFull',
+    DRINKS + '/bottle/vermouth': 'DrinkVermouthBottleFull',
+    DRINKS + '/bottle/rum': 'DrinkRumBottleFull',
+    DRINKS + '/bottle/wine': 'DrinkWineBottleFull',
+    DRINKS + '/bottle/cognac': 'DrinkCognacBottleFull',
+    DRINKS + '/bottle/kahlua': 'DrinkCoffeeLiqueurBottleFull',
+    DRINKS + '/bottle/sake': 'DrinkSakeBottleFull',
+    DRINKS + '/bottle/bluecuracao': 'DrinkBlueCuracaoBottleFull',
+    DRINKS + '/bottle/champagne': 'DrinkChampagneBottleFull',
+    DRINKS + '/ale': 'DrinkAleBottleFull',
+    DRINKS + '/bottle/orangejuice': 'DrinkJuiceOrangeCarton',
+    DRINKS + '/bottle/tomatojuice': 'DrinkJuiceTomatoCarton',
+    DRINKS + '/bottle/limejuice': 'DrinkJuiceLimeCarton',
+    DRINKS + '/bottle/cream': 'DrinkCreamCarton',
+    DRINKS + '/soda_cans/tonic': 'DrinkTonicWaterCan',
+    DRINKS + '/soda_cans/sodawater': 'DrinkSodaWaterCan',
+    # NutriMax (Chemistry/botany_bottles.yml).
+    CONTAINERS + '/glass/bottle/eznutrient': 'VgBottleEZNutrient',
+    CONTAINERS + '/glass/bottle/left4zed': 'VgBottleLeft4Zed',
+    CONTAINERS + '/glass/bottle/robustharvest': 'VgBottleRobustHarvest',
+    CONTAINERS + '/glass/bottle/insecticide': 'VgBottleInsecticide',
+    CONTAINERS + '/glass/bottle/ammonia': 'VgBottleAmmonia',
+    CONTAINERS + '/glass/bottle/diethylamine': 'VgBottleDiethylamine',
+    # YouTool, StockPro, Robotech Deluxe.
+    '/obj/item/tool/weldingtool/hugetank': 'WelderIndustrial',
+    '/obj/item/device/assembly/prox_sensor': 'VgProxSensor',
+    '/obj/item/device/assembly/igniter': 'VgAssemblyIgniter',
+    '/obj/item/device/assembly/signaler': 'VgSignaler',
+    '/obj/item/device/assembly/infra': 'VgInfraredEmitter',
+    '/obj/item/device/assembly/timer': 'VgAssemblyTimer',
+    '/obj/item/weapon/stock_parts/manipulator': 'VgManipulator',
+    '/obj/item/weapon/stock_parts/micro_laser': 'VgMicroLaser',
+    '/obj/item/weapon/stock_parts/matter_bin': 'VgMatterBin',
+    '/obj/item/weapon/stock_parts/scanning_module': 'VgScanningModule',
+    '/obj/item/weapon/stock_parts/capacitor': 'VgCapacitor',
+    '/obj/item/weapon/stock_parts/console_screen': 'VgConsoleScreen',
+    # SecTech.
+    '/obj/item/weapon/grenade/flashbang': 'GrenadeFlashBang',
+    '/obj/item/weapon/grenade/chem_grenade/teargas': 'TearGasGrenade',
+    '/obj/item/weapon/legcuffs/bolas': 'Bola',
+    '/obj/item/taperoll/police': 'VgTapeRollPolice',
+    '/obj/item/clothing/glasses/sunglasses/security': 'ClothingEyesGlassesSecurity',
+    # Engi-Vend.
+    '/obj/item/weapon/circuitboard/air_alarm': 'AirAlarmElectronics',
+    '/obj/item/weapon/circuitboard/fire_alarm': 'FireAlarmElectronics',
+    '/obj/item/weapon/intercom_electronics': 'IntercomElectronics',
+    '/obj/item/taperoll/engineering': 'VgTapeRollEngineering',
+    '/obj/item/taperoll/atmos': 'VgTapeRollAtmos',
+    '/obj/item/weapon/cell/potato': 'PowerCellPotato',
+    '/obj/item/weapon/grenade/chem_grenade/metalfoam': 'MetalFoamGrenade',
+    CONTAINERS + '/glass/bottle/sacid': 'VgBottleSulphuricAcid',
+}
+
+# Stock that isn't ported yet and must not be matched by name or generated as a plain drink: bottles whose reagents
+# the port lacks, and the O- blood bag (SS14's blood pack is a healing item).
+LEFT_OUT = {
+    CONTAINERS + '/blood/OMinus',
+    DRINKS + '/bottle/triplesec', DRINKS + '/bottle/bitters', DRINKS + '/bottle/schnapps',
+    DRINKS + '/bottle/fireballwhisky', DRINKS + '/bottle/pwine',
 }
 
 CAN = DRINKS + '/soda_cans'
@@ -104,6 +207,9 @@ def main():
     def resolve(path):
         if path in HAND:
             return HAND[path]
+        if path in LEFT_OUT:
+            missing.append(path)
+            return None
         if items.get(path):
             return items[path]
         for prefix, base in ((SNACKS, 'VgFood'), ('/obj/item/trash', 'VgTrash')):
