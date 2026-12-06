@@ -1,0 +1,536 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/nano/images/uiIcons16.png",
+  "size": {
+    "x": 16,
+    "y": 16
+  },
+  "states": [
+    {
+      "name": "carat-1-n"
+    },
+    {
+      "name": "carat-1-ne"
+    },
+    {
+      "name": "carat-1-e"
+    },
+    {
+      "name": "carat-1-se"
+    },
+    {
+      "name": "carat-1-s"
+    },
+    {
+      "name": "carat-1-sw"
+    },
+    {
+      "name": "carat-1-w"
+    },
+    {
+      "name": "carat-1-nw"
+    },
+    {
+      "name": "carat-2-n-s"
+    },
+    {
+      "name": "carat-2-e-w"
+    },
+    {
+      "name": "triangle-1-n"
+    },
+    {
+      "name": "triangle-1-ne"
+    },
+    {
+      "name": "triangle-1-e"
+    },
+    {
+      "name": "triangle-1-se"
+    },
+    {
+      "name": "triangle-1-s"
+    },
+    {
+      "name": "triangle-1-sw"
+    },
+    {
+      "name": "triangle-1-w"
+    },
+    {
+      "name": "triangle-1-nw"
+    },
+    {
+      "name": "triangle-2-n-s"
+    },
+    {
+      "name": "triangle-2-e-w"
+    },
+    {
+      "name": "arrow-1-n"
+    },
+    {
+      "name": "arrow-1-ne"
+    },
+    {
+      "name": "arrow-1-e"
+    },
+    {
+      "name": "arrow-1-se"
+    },
+    {
+      "name": "arrow-1-s"
+    },
+    {
+      "name": "arrow-1-sw"
+    },
+    {
+      "name": "arrow-1-w"
+    },
+    {
+      "name": "arrow-1-nw"
+    },
+    {
+      "name": "arrow-2-n-s"
+    },
+    {
+      "name": "arrow-2-ne-sw"
+    },
+    {
+      "name": "arrow-2-e-w"
+    },
+    {
+      "name": "arrow-2-se-nw"
+    },
+    {
+      "name": "arrowstop-1-n"
+    },
+    {
+      "name": "arrowstop-1-e"
+    },
+    {
+      "name": "arrowstop-1-s"
+    },
+    {
+      "name": "arrowstop-1-w"
+    },
+    {
+      "name": "arrowthick-1-n"
+    },
+    {
+      "name": "arrowthick-1-ne"
+    },
+    {
+      "name": "arrowthick-1-e"
+    },
+    {
+      "name": "arrowthick-1-se"
+    },
+    {
+      "name": "arrowthick-1-s"
+    },
+    {
+      "name": "arrowthick-1-sw"
+    },
+    {
+      "name": "arrowthick-1-w"
+    },
+    {
+      "name": "arrowthick-1-nw"
+    },
+    {
+      "name": "arrowthick-2-n-s"
+    },
+    {
+      "name": "arrowthick-2-ne-sw"
+    },
+    {
+      "name": "arrowthick-2-e-w"
+    },
+    {
+      "name": "arrowthick-2-se-nw"
+    },
+    {
+      "name": "arrowthickstop-1-n"
+    },
+    {
+      "name": "arrowthickstop-1-e"
+    },
+    {
+      "name": "arrowthickstop-1-s"
+    },
+    {
+      "name": "arrowthickstop-1-w"
+    },
+    {
+      "name": "arrowreturnthick-1-w"
+    },
+    {
+      "name": "arrowreturnthick-1-n"
+    },
+    {
+      "name": "arrowreturnthick-1-e"
+    },
+    {
+      "name": "arrowreturnthick-1-s"
+    },
+    {
+      "name": "arrowreturn-1-w"
+    },
+    {
+      "name": "arrowreturn-1-n"
+    },
+    {
+      "name": "arrowreturn-1-e"
+    },
+    {
+      "name": "arrowreturn-1-s"
+    },
+    {
+      "name": "arrowrefresh-1-w"
+    },
+    {
+      "name": "arrowrefresh-1-n"
+    },
+    {
+      "name": "arrowrefresh-1-e"
+    },
+    {
+      "name": "arrowrefresh-1-s"
+    },
+    {
+      "name": "arrow-4"
+    },
+    {
+      "name": "arrow-4-diag"
+    },
+    {
+      "name": "extlink"
+    },
+    {
+      "name": "newwin"
+    },
+    {
+      "name": "refresh"
+    },
+    {
+      "name": "shuffle"
+    },
+    {
+      "name": "transfer-e-w"
+    },
+    {
+      "name": "transferthick-e-w"
+    },
+    {
+      "name": "radiation"
+    },
+    {
+      "name": "folder-collapsed"
+    },
+    {
+      "name": "folder-open"
+    },
+    {
+      "name": "document"
+    },
+    {
+      "name": "document-b"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "mail-closed"
+    },
+    {
+      "name": "mail-open"
+    },
+    {
+      "name": "suitcase"
+    },
+    {
+      "name": "comment"
+    },
+    {
+      "name": "person"
+    },
+    {
+      "name": "print"
+    },
+    {
+      "name": "trash"
+    },
+    {
+      "name": "locked"
+    },
+    {
+      "name": "unlocked"
+    },
+    {
+      "name": "bookmark"
+    },
+    {
+      "name": "tag"
+    },
+    {
+      "name": "home"
+    },
+    {
+      "name": "flag"
+    },
+    {
+      "name": "calendar"
+    },
+    {
+      "name": "cart"
+    },
+    {
+      "name": "pencil"
+    },
+    {
+      "name": "clock"
+    },
+    {
+      "name": "disk"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "zoomin"
+    },
+    {
+      "name": "zoomout"
+    },
+    {
+      "name": "search"
+    },
+    {
+      "name": "wrench"
+    },
+    {
+      "name": "gear"
+    },
+    {
+      "name": "heart"
+    },
+    {
+      "name": "star"
+    },
+    {
+      "name": "link"
+    },
+    {
+      "name": "cancel"
+    },
+    {
+      "name": "plus"
+    },
+    {
+      "name": "plusthick"
+    },
+    {
+      "name": "minus"
+    },
+    {
+      "name": "minusthick"
+    },
+    {
+      "name": "close"
+    },
+    {
+      "name": "closethick"
+    },
+    {
+      "name": "key"
+    },
+    {
+      "name": "lightbulb"
+    },
+    {
+      "name": "scissors"
+    },
+    {
+      "name": "clipboard"
+    },
+    {
+      "name": "copy"
+    },
+    {
+      "name": "contact"
+    },
+    {
+      "name": "image"
+    },
+    {
+      "name": "video"
+    },
+    {
+      "name": "script"
+    },
+    {
+      "name": "alert"
+    },
+    {
+      "name": "info"
+    },
+    {
+      "name": "notice"
+    },
+    {
+      "name": "help"
+    },
+    {
+      "name": "check"
+    },
+    {
+      "name": "bullet"
+    },
+    {
+      "name": "radio-on"
+    },
+    {
+      "name": "radio-off"
+    },
+    {
+      "name": "pin-w"
+    },
+    {
+      "name": "pin-s"
+    },
+    {
+      "name": "play"
+    },
+    {
+      "name": "pause"
+    },
+    {
+      "name": "seek-next"
+    },
+    {
+      "name": "seek-prev"
+    },
+    {
+      "name": "seek-end"
+    },
+    {
+      "name": "seek-start"
+    },
+    {
+      "name": "seek-first"
+    },
+    {
+      "name": "stop"
+    },
+    {
+      "name": "eject"
+    },
+    {
+      "name": "volume-off"
+    },
+    {
+      "name": "volume-on"
+    },
+    {
+      "name": "power"
+    },
+    {
+      "name": "signal-diag"
+    },
+    {
+      "name": "signal"
+    },
+    {
+      "name": "battery-0"
+    },
+    {
+      "name": "battery-1"
+    },
+    {
+      "name": "battery-2"
+    },
+    {
+      "name": "battery-3"
+    },
+    {
+      "name": "circle-plus"
+    },
+    {
+      "name": "circle-minus"
+    },
+    {
+      "name": "circle-close"
+    },
+    {
+      "name": "circle-triangle-e"
+    },
+    {
+      "name": "circle-triangle-s"
+    },
+    {
+      "name": "circle-triangle-w"
+    },
+    {
+      "name": "circle-triangle-n"
+    },
+    {
+      "name": "circle-arrow-e"
+    },
+    {
+      "name": "circle-arrow-s"
+    },
+    {
+      "name": "circle-arrow-w"
+    },
+    {
+      "name": "circle-arrow-n"
+    },
+    {
+      "name": "circle-zoomin"
+    },
+    {
+      "name": "circle-zoomout"
+    },
+    {
+      "name": "circle-check"
+    },
+    {
+      "name": "circlesmall-plus"
+    },
+    {
+      "name": "circlesmall-minus"
+    },
+    {
+      "name": "circlesmall-close"
+    },
+    {
+      "name": "squaresmall-plus"
+    },
+    {
+      "name": "squaresmall-minus"
+    },
+    {
+      "name": "squaresmall-close"
+    },
+    {
+      "name": "grip-dotted-vertical"
+    },
+    {
+      "name": "grip-dotted-horizontal"
+    },
+    {
+      "name": "grip-solid-vertical"
+    },
+    {
+      "name": "grip-solid-horizontal"
+    },
+    {
+      "name": "gripsmall-diagonal-se"
+    },
+    {
+      "name": "grip-diagonal-se"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/nano/images/uiIcons24.png",
+  "size": {
+    "x": 24,
+    "y": 24
+  },
+  "states": [
+    {
+      "name": "good"
+    },
+    {
+      "name": "average"
+    },
+    {
+      "name": "bad"
+    }
+  ]
+}

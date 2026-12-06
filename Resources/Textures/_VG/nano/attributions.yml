@@ -1,0 +1,12 @@
+- files: ["background.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/nano/images/uiBackground.png"
+  source: "https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/nano/images/uiBackground.png"
+- files: ["title_fluff.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/nano/images/uiTitleFluff.png"
+  source: "https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/nano/images/uiTitleFluff.png"
+- files: ["notice.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/nano/images/uiNoticeBackground.jpg"
+  source: "https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/nano/images/uiNoticeBackground.jpg"

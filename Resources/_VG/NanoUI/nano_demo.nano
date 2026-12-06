@@ -1,0 +1,55 @@
+<!-- A tour of the NanoUI tags: vgnano_preview nano_demo, or spawn VgNanoDemo. See docs/_VG/nanoui.md.
+     On the demo console an action with a value sets the field it's named after. -->
+<define name="gasline" params="gas amount">
+  <row label="{{gas}}"><bar value="{{amount}}" max="100" color="{{amount > 50 ? 'good' : 'average'}}">{{amount | round:1}} mol</bar></row>
+</define>
+
+<tabs local="tab">
+  <tab id="status" title="Status" icon="info">
+    <section title="Tank Status">
+      <row label="Tank Label:">{{name}}</row>
+      <row label="Relabel:"><input act="name" placeholder="New label" enabled="{{canLabel}}"/></row>
+      <row label="Tank Pressure:">{{tankPressure | round:2}} kPa</row>
+      <row label="Port Status:">
+        {{if portConnected}}<good>Connected to external port</good>{{else}}<average>Disconnected from external port</average>{{/if}}
+      </row>
+    </section>
+
+    <section title="Release Valve Status">
+      <row label="Release Pressure:">
+        <number act="releasePressure" value="{{releasePressure}}" min="{{minReleasePressure}}" max="{{maxReleasePressure}}" step="1" unit="kPa"/>
+      </row>
+      <row label="Release Valve:"><toggle act="valveOpen" on="{{valveOpen}}" ontext="Open" offtext="Close" onicon="unlocked" officon="locked"/></row>
+      <row label="Target:">{{holdingTank ? 'Holding tank' : 'Atmos'}}</row>
+    </section>
+  </tab>
+
+  <tab id="gases" title="Gases" icon="calculator">
+    <section title="Contents">
+      {{for g in gases | sortby:'name'}}
+        <gasline gas="{{g.name}}" amount="{{g.amount}}"/>
+      {{empty}}
+        <notice>The tank is empty.</notice>
+      {{/for}}
+    </section>
+  </tab>
+
+  <tab id="records" title="Records" icon="search">
+    <row label="Search:"><input local="search" placeholder="Name or job"/></row>
+    <panel>
+      {{for r in crew | search:'name':local.search}}
+        <row label="{{r.name}}" labelwidth="160">{{r.job}} <color value="{{r.status == 'Arrest' ? 'bad' : 'good'}}">{{r.status}}</color></row>
+      {{empty}}
+        <i>No records match.</i>
+      {{/for}}
+    </panel>
+  </tab>
+</tabs>
+
+<divider/>
+{{if lastAction}}<row label="Last action:"><highlight>{{lastAction}} {{lastArgs.value ?? ''}}</highlight></row>{{/if}}
+<hbox>
+  <button act="eject" icon="eject" enabled="{{holdingTank}}">Eject tank</button>
+  <button act="purge" color="bad" confirm="yes">Purge</button>
+  <checkbox act="auto" checked="{{auto}}">Auto-refill</checkbox>
+</hbox>

@@ -1,0 +1,27 @@
+name: Canister (Oxygen)
+canLabel: true
+tankPressure: 4559.53125
+portConnected: false
+releasePressure: 101
+minReleasePressure: 10
+maxReleasePressure: 1013
+valveOpen: false
+holdingTank: true
+auto: true
+gases:
+- name: Oxygen
+  amount: 87.3
+- name: Nitrogen
+  amount: 12.25
+- name: Carbon dioxide
+  amount: 0.4
+crew:
+- name: Urist McTest
+  job: Assistant
+  status: None
+- name: Jane Doe
+  job: Captain
+  status: Arrest
+- name: Bob Smith
+  job: Botanist
+  status: None

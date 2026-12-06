@@ -144,6 +144,17 @@ Decided 2026-11-30: chat works like vg13's goonchat.
 
 Space looks like vg13's: SS14's `Default` parallax is replaced (`# VG:` in `Resources/Prototypes/Parallaxes/default.yml`) by vg13's three star layers (`space_parallax4`, `3`, `2`; `code/_onclick/hud/parallax.dm`), baked into tileable textures by `Tools/_VG/space/gen_parallax.py` with vg13's star densities and moving 0, 1 and 2 px per tile walked as vg13's do at the default speed. Twinkling stars keep their first frame. The parallax follows the eye offset (a `// VG` line in `ParallaxOverlay`), so it glides with tile movement instead of jumping a tile at a time.
 
+## User interface
+
+Decided 2026-12-05 (the user): machine windows use a vg NanoUI, not SS14's XAML windows, TGUI or a web browser. It keeps NanoUI's model (a template file plus a data list from the server, clicks back to the machine like `Topic()`), but templates are written in a small set of tags (`<section>`, `<row>`, `<button>`, `<number>`, `<bar>`, ...) instead of HTML and CSS, drawn with engine controls in vg13's Nano look. On top of vg13's NanoUI: only changed values are sent and windows update in place (scroll, focus and typing survive), client-side state for tabs, search and filters, typed data records and parsed action arguments on the server, reusable templates and tags, live entity sprites, and hot reload in development. No arbitrary CSS or JavaScript. vg13's 73 `.tmpl` files are ported through a converter (`Tools/_VG/nano/convert_tmpl.py`) and finished by hand. Whether a machine both games have moves to its NanoUI is decided per machine. Reference: `docs/_VG/nanoui.md`.
+
+| Area | Status |
+|---|---|
+| Template language, server plumbing | Done, with unit and integration tests |
+| Renderer, theme, preview, hot reload | Done; checked in the real client (2026-12-05) |
+| Converter (`Tools/_VG/nano/convert_tmpl.py`) | Done: all 72 vg13 templates convert and parse, 51 with nothing left to do |
+| Machines | None yet |
+
 ## Local testing and screen layout
 
 - Debug builds no longer fake network lag: upstream added 75 ms each way (150 ms ping on localhost), 0.5% loss and 0.5% duplicates in `Content.Shared/Entry/EntryPoint.cs` under `#if DEBUG`, which is where local test servers' rubber-banding came from. Now behind `VG_FAKE_LAG`; `net.fakelagmin` and `net.fakeloss` still turn it on from the console.
