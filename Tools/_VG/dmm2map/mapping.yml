@@ -526,6 +526,13 @@ atoms:
   /obj/machinery/portable_atmospherics/canister: {proto: StorageCanister}
   /obj/machinery/portable_atmospherics/canister/sleeping_agent: {proto: NitrousOxideCanister}
   /obj/machinery/vending/discount: {proto: VendingMachineDiscount}
+  /obj/machinery/vending/groans: {proto: VgVendingMachineGroans}
+  /obj/machinery/vending/nuka: {proto: VgVendingMachineNuka}
+  /obj/machinery/vending/zamsnax: {proto: VgVendingMachineZamSnax}
+  /obj/machinery/vending/offlicence: {proto: VgVendingMachineOffLicence}
+  /obj/machinery/vending/sovietsoda: {proto: VendingMachineSovietSoda}
+  /obj/machinery/vending/robotics: {proto: VendingMachineRobotics}
+  /obj/machinery/vending/voxseeds: {proto: VgVendingMachineVoxSeeds}
   /obj/machinery/r_n_d/fabricator/circuit_imprinter: {proto: CircuitImprinter}
   /obj/machinery/r_n_d/fabricator/protolathe: {proto: Protolathe}
   /obj/machinery/faxmachine: {proto: FaxMachineBase}

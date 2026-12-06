@@ -46,13 +46,18 @@ public sealed class VgVendingTest
                 ("VendingMachineWallMedical", "SyringeInaprovaline", 4),
                 ("VgVendingMachineWallMedical2", "VgSyringeAntiToxin", 3),
                 ("VendingMachineMedical", "VgBottleCharcoal", 4),
-                ("VendingMachineBooze", "DrinkGinBottleFull", 5),
+                ("VendingMachineBooze", "VgDrinkBottleTriplesec", 5),
                 ("VendingMachineNutri", "VgBottleEZNutrient", 30),
                 ("VendingMachineYouTool", "Crowbar", 5),
                 ("VendingMachineVendomat", "VgInfraredEmitter", 6),
                 ("VendingMachineRobotics", "PowerCellHigh", 12),
                 ("VendingMachineSec", "VgTapeRollPolice", 5),
                 ("VendingMachineEngivend", "VgBottleSulphuricAcid", 3),
+                ("VendingMachineSovietSoda", "VgDrinkPlasticWater", 10),
+                ("VgVendingMachineGroans", "VgDrinkGroans", 10),
+                ("VgVendingMachineNuka", "VgDrinkSodaCansNuka", 15),
+                ("VgVendingMachineZamSnax", "VgFoodZamitos", 8),
+                ("VgVendingMachineOffLicence", "VgDrinkSodaCansBlebweiser", 6),
             };
             foreach (var (machine, item, amount) in expected)
             {
@@ -66,6 +71,16 @@ public sealed class VgVendingTest
             Assert.That(cigVend.Prices["VgCigPackGoldenCarp"], Is.EqualTo(50));
             Assert.That(cigVend.PremiumStock["VgCigPackLuckyStrikeDeluxe"], Is.EqualTo(5u));
             Assert.That(entMan.GetComponent<VendingMachineComponent>(cigs).ContrabandInventory.ContainsKey("VgCigPackRedSuits"));
+
+            // vg13's Groans Soda rolls one of five flavours: its own name, and its extras on top of the discount.
+            var flavorSys = entMan.System<Content.Server._VG.Nutrition.VgRandomFlavorSystem>();
+            var groans = entMan.SpawnEntity("VgDrinkGroans", map.GridCoords);
+            Assert.That(entMan.GetComponent<MetaDataComponent>(groans).EntityName, Does.StartWith("Groans Soda: "));
+            flavorSys.SetFlavor((groans, entMan.GetComponent<Content.Shared._VG.Nutrition.VgRandomFlavorComponent>(groans)), 2);
+            Assert.That(entMan.GetComponent<MetaDataComponent>(groans).EntityName, Is.EqualTo("Groans Soda: Zero Calories"));
+            entMan.System<Content.Shared.Chemistry.EntitySystems.SharedSolutionContainerSystem>().TryGetSolution(groans, "drink", out _, out var soda);
+            Assert.That(soda!.GetTotalPrototypeQuantity("discount"), Is.GreaterThanOrEqualTo(Content.Shared.FixedPoint.FixedPoint2.New(10)));
+            Assert.That(soda.GetTotalPrototypeQuantity("Nutriment"), Is.EqualTo(Content.Shared.FixedPoint.FixedPoint2.New(20)));
 
             // vg13's packets hold six.
             var pack = entMan.SpawnEntity("VgCigPackStarlights", map.GridCoords);

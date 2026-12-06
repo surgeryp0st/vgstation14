@@ -370,30 +370,34 @@
   id: VgBoozeOMatInventory
   categories:
   - name: vg-vend-category-products
-    icon: { entity: DrinkGinBottleFull }
+    icon: { entity: VgDrinkBottleGin }
     startingInventory:
-      DrinkGinBottleFull: 5
-      DrinkWhiskeyBottleFull: 5
-      DrinkTequilaBottleFull: 5
-      DrinkVodkaBottleFull: 5
-      DrinkVermouthBottleFull: 5
-      DrinkRumBottleFull: 5
-      DrinkWineBottleFull: 5
-      DrinkCognacBottleFull: 5
-      DrinkCoffeeLiqueurBottleFull: 5
-      DrinkSakeBottleFull: 5
-      DrinkBlueCuracaoBottleFull: 5
-      DrinkBeerCan: 6
-      DrinkAleBottleFull: 6
-      DrinkJuiceOrangeCarton: 4
-      DrinkJuiceTomatoCarton: 4
-      DrinkJuiceLimeCarton: 4
-      DrinkCreamCarton: 4
+      VgDrinkBottleGin: 5
+      VgDrinkBottleWhiskey: 5
+      VgDrinkBottleTequila: 5
+      VgDrinkBottleVodka: 5
+      VgDrinkBottleVermouth: 5
+      VgDrinkBottleRum: 5
+      VgDrinkBottleWine: 5
+      VgDrinkBottleCognac: 5
+      VgDrinkBottleKahlua: 5
+      VgDrinkBottleSake: 5
+      VgDrinkBottleTriplesec: 5
+      VgDrinkBottleBluecuracao: 5
+      VgDrinkBottleBitters: 5
+      VgDrinkBottleSchnapps: 5
+      VgDrinkBottleFireballwhisky: 5
+      VgDrinkBeer: 6
+      VgDrinkAle: 6
+      VgDrinkBottleOrangejuice: 4
+      VgDrinkBottleTomatojuice: 4
+      VgDrinkBottleLimejuice: 4
+      VgDrinkBottleCream: 4
       DrinkMilkCarton: 4
       DrinkSoyMilkCarton: 4
-      DrinkTonicWaterCan: 8
+      VgDrinkSodaCansTonic: 8
       DrinkColaCan: 8
-      DrinkSodaWaterCan: 15
+      VgDrinkSodaCansSodawater: 15
       DrinkGlass: 30
       DrinkMug: 30
       VgDrinkIce: 9
@@ -404,7 +408,8 @@
 - type: vgVending
   id: VendingMachineBooze
   premium:
-    DrinkChampagneBottleFull: 1
+    VgDrinkBottlePwine: 1
+    VgDrinkBottleChampagne: 1
   ads:
   - vg-vend-boozeomat-ad-1
   - vg-vend-boozeomat-ad-2
@@ -603,3 +608,191 @@
   premium:
     ClothingBeltUtilityFilled: 3
     MetalFoamGrenade: 3
+
+# vg13 /obj/machinery/vending/sovietsoda (BODA), on VendingMachineSovietSoda.
+- type: vendingMachineInventory
+  id: VgBodaInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgDrinkPlasticWater }
+    startingInventory:
+      VgDrinkPlasticWater: 10
+      VgDrinkPlasticWaterSmall: 20
+      VgDrinkPlasticSodawater: 8
+    contrabandInventory:
+      VgDrinkPlasticCola: 20
+
+- type: vgVending
+  id: VendingMachineSovietSoda
+  prices:
+    VgDrinkPlasticWater: 8
+    VgDrinkPlasticWaterSmall: 5
+    VgDrinkPlasticSodawater: 12
+  ads:
+  - vg-vend-sovietsoda-ad-1
+  - vg-vend-sovietsoda-ad-2
+  - vg-vend-sovietsoda-ad-3
+  - vg-vend-sovietsoda-ad-4
+  - vg-vend-sovietsoda-ad-5
+  slogans: VgVendSovietsodaSlogans
+
+- type: localizedDataset
+  id: VgVendSovietsodaSlogans
+  values:
+    prefix: vg-vend-sovietsoda-slogan-
+    count: 3
+
+# vg13 /obj/machinery/vending/groans (Groans Soda), on VgVendingMachineGroans.
+- type: vendingMachineInventory
+  id: VgGroansSodaInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgDrinkGroans }
+    startingInventory:
+      VgDrinkGroans: 10
+      VgDrinkFilk: 10
+      VgDrinkSodaCansGrifeo: 10
+      VgDrinkSodaCansMannsdrink: 10
+      VgDrinkSodaCansSportdrink: 10
+    contrabandInventory:
+      VgDrinkGroansbanned: 10
+
+- type: vgVending
+  id: VgVendingMachineGroans
+  prices:
+    VgDrinkGroans: 8
+    VgDrinkFilk: 8
+    VgDrinkSodaCansGrifeo: 16
+    VgDrinkSodaCansMannsdrink: 8
+    VgDrinkSodaCansSportdrink: 12
+    VgDrinkGroansbanned: 50
+  premium:
+    VgDrinkSodaCansRoentgenEnergy: 2
+  ads:
+  - vg-vend-groans-ad-1
+  slogans: VgVendGroansSlogans
+
+- type: localizedDataset
+  id: VgVendGroansSlogans
+  values:
+    prefix: vg-vend-groans-slogan-
+    count: 4
+
+# vg13 /obj/machinery/vending/nuka (Nuka Cola Machine), on VgVendingMachineNuka.
+- type: vendingMachineInventory
+  id: VgNukaColaInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgDrinkSodaCansNuka }
+    startingInventory:
+      VgDrinkSodaCansNuka: 15
+    contrabandInventory:
+      VgDrinkSodaCansQuantum: 5
+
+- type: vgVending
+  id: VgVendingMachineNuka
+  prices:
+    VgDrinkSodaCansNuka: 20
+    VgDrinkSodaCansQuantum: 50
+  ads:
+  - vg-vend-nuka-ad-1
+  slogans: VgVendNukaSlogans
+
+- type: localizedDataset
+  id: VgVendNukaSlogans
+  values:
+    prefix: vg-vend-nuka-slogan-
+    count: 3
+
+# vg13 /obj/machinery/vending/zamsnax (Zam Snax), on VgVendingMachineZamSnax.
+- type: vendingMachineInventory
+  id: VgZamSnaxInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgDrinkSodaCansZamSulphuricsplash }
+    startingInventory:
+      VgDrinkSodaCansZamSulphuricsplash: 8
+      VgDrinkSodaCansZamFormicfizz: 8
+      VgDrinkSodaCansZamTrustytea: 6
+      VgDrinkSodaCansZamTannicthunder: 4
+      VgFoodZamitos: 8
+      VgFoodZamMooncheeseWrapped: 6
+      VgFoodZambiscuit: 6
+      VgFoodZamSpidersliderWrapped: 4
+      VgFoodZamNotraisins: 4
+    contrabandInventory:
+      VgCondimentPacketZamspicytoxin: 6
+      VgFoodZambiscuitRadical: 4
+      VgDrinkZamNitrofreeze: 4
+      VgDrinkSodaCansZamHumanhydrator: 6
+
+- type: vgVending
+  id: VgVendingMachineZamSnax
+  prices:
+    VgDrinkSodaCansZamSulphuricsplash: 16
+    VgDrinkSodaCansZamFormicfizz: 16
+    VgDrinkSodaCansZamTrustytea: 16
+    VgDrinkSodaCansZamTannicthunder: 20
+    VgFoodZamitos: 16
+    VgFoodZamMooncheeseWrapped: 20
+    VgFoodZambiscuit: 20
+    VgFoodZamSpidersliderWrapped: 30
+    VgFoodZamNotraisins: 35
+    VgDrinkZamNitrofreeze: 20
+    VgCondimentPacketZamspicytoxin: 10
+    VgFoodZambiscuitRadical: 20
+    VgDrinkSodaCansZamHumanhydrator: 40
+  premium:
+    VgFoodZamitosStokjerky: 4
+    VgDrinkSodaCansZamPolytrinicpalooza: 2
+    VgFoodZambiscuitButter: 2
+  ads:
+  - vg-vend-zamsnax-ad-1
+  slogans: VgVendZamsnaxSlogans
+
+- type: localizedDataset
+  id: VgVendZamsnaxSlogans
+  values:
+    prefix: vg-vend-zamsnax-slogan-
+    count: 9
+
+# vg13 /obj/machinery/vending/offlicence (Offworld Off-Licence), on VgVendingMachineOffLicence.
+- type: vendingMachineInventory
+  id: VgOffLicenceInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgDrinkSodaCansBlebweiser }
+    startingInventory:
+      VgDrinkSodaCansBlebweiser: 6
+      VgDrinkSodaCansBluespaceribbon: 6
+      VgDrinkSodaCansCodeone: 6
+      VgDrinkSodaCansGibness: 6
+      VgDrinkSodaCansOrchardtides: 6
+      VgDrinkSodaCansSleimiken: 6
+      VgDrinkSodaCansStrongebow: 6
+      VgDrinkSodaCansBear: 6
+    contrabandInventory:
+      VgDrinkSodaCansGreyshitvodka: 2
+
+- type: vgVending
+  id: VgVendingMachineOffLicence
+  prices:
+    VgDrinkSodaCansBlebweiser: 12
+    VgDrinkSodaCansBluespaceribbon: 12
+    VgDrinkSodaCansCodeone: 12
+    VgDrinkSodaCansGibness: 12
+    VgDrinkSodaCansOrchardtides: 12
+    VgDrinkSodaCansSleimiken: 12
+    VgDrinkSodaCansStrongebow: 12
+    VgDrinkSodaCansBear: 15
+  ads:
+  - vg-vend-offlicence-ad-1
+  - vg-vend-offlicence-ad-2
+  - vg-vend-offlicence-ad-3
+  slogans: VgVendOfflicenceSlogans
+
+- type: localizedDataset
+  id: VgVendOfflicenceSlogans
+  values:
+    prefix: vg-vend-offlicence-slogan-
+    count: 3

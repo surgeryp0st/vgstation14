@@ -8,7 +8,67 @@
   },
   "states": [
     {
+      "name": "beer"
+    },
+    {
+      "name": "alebottle"
+    },
+    {
+      "name": "rumbottle"
+    },
+    {
+      "name": "whiskeybottle"
+    },
+    {
+      "name": "vodkabottle"
+    },
+    {
+      "name": "ginbottle"
+    },
+    {
+      "name": "cognacbottle"
+    },
+    {
+      "name": "sakebottle"
+    },
+    {
+      "name": "bittersbottle"
+    },
+    {
+      "name": "schnappsbottle"
+    },
+    {
+      "name": "triplesecbottle"
+    },
+    {
+      "name": "fireballwhiskybottle"
+    },
+    {
+      "name": "bluecuracaobottle"
+    },
+    {
+      "name": "champagnebottle"
+    },
+    {
+      "name": "orangejuice"
+    },
+    {
+      "name": "limejuice"
+    },
+    {
+      "name": "cream"
+    },
+    {
+      "name": "tomatojuice"
+    },
+    {
       "name": "glass_empty"
+    },
+    {
+      "name": "sodawater"
+    },
+    {
+      "name": "tonic"
     },
     {
       "name": "thirteen_loko"
@@ -38,7 +98,34 @@
       "name": "ramen"
     },
     {
+      "name": "vermouthbottle"
+    },
+    {
+      "name": "kahluabottle"
+    },
+    {
+      "name": "tequilabottle"
+    },
+    {
+      "name": "winebottle"
+    },
+    {
+      "name": "pwinebottle"
+    },
+    {
       "name": "vacuumflask"
+    },
+    {
+      "name": "waterbottle_small"
+    },
+    {
+      "name": "waterbottle"
+    },
+    {
+      "name": "sodawaterbottle"
+    },
+    {
+      "name": "colaplasticbottle"
     },
     {
       "name": "winecustom"
@@ -71,7 +158,51 @@
       "name": "alecustom_filling"
     },
     {
+      "name": "groans_cold"
+    },
+    {
+      "name": "groans_hot"
+    },
+    {
+      "name": "groans_nutriment"
+    },
+    {
+      "name": "groans_energy"
+    },
+    {
+      "name": "groans_doubledew"
+    },
+    {
       "name": "groans"
+    },
+    {
+      "name": "groansevil"
+    },
+    {
+      "name": "griefo"
+    },
+    {
+      "name": "filk"
+    },
+    {
+      "name": "mannsdrink"
+    },
+    {
+      "name": "nuka"
+    },
+    {
+      "name": "quantum",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "brawndo"
     },
     {
       "name": "degreasercustom"
@@ -80,7 +211,58 @@
       "name": "degreasercustom_filling"
     },
     {
+      "name": "strongebow"
+    },
+    {
+      "name": "blebweiser"
+    },
+    {
+      "name": "bluespaceribbon"
+    },
+    {
+      "name": "codeone"
+    },
+    {
+      "name": "gibness"
+    },
+    {
+      "name": "greyshitvodka"
+    },
+    {
+      "name": "roentgenenergy"
+    },
+    {
+      "name": "orchardtides"
+    },
+    {
+      "name": "sleimiken"
+    },
+    {
+      "name": "bearbeer"
+    },
+    {
       "name": "cannedcoffee"
+    },
+    {
+      "name": "Zam_SulphuricSplash"
+    },
+    {
+      "name": "Zam_FormicFizz"
+    },
+    {
+      "name": "Zam_TrustyTea"
+    },
+    {
+      "name": "Zam_TannicThunder"
+    },
+    {
+      "name": "Zam_HumanHydrator"
+    },
+    {
+      "name": "Zam_PolytrinicPalooza"
+    },
+    {
+      "name": "Zam_NitroFreeze"
     }
   ]
 }

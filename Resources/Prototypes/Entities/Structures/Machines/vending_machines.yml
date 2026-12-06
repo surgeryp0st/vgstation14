@@ -1230,8 +1230,8 @@
   suffix: VODA
   components:
   - type: VendingMachine
-    pack: BodaInventory
-    initialStockQuality: 0.33
+    pack: VgBodaInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
+    initialStockQuality: 1 # VG: vg13 machines start full, was 0.33
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded

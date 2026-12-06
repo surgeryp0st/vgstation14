@@ -335,6 +335,7 @@
     - RobustSoftdrinksInventory
     - VgRobustSoftdrinksInventory # VG: the machine's vg13 stock
     - BodaInventory
+    - VgBodaInventory # VG: the machine's vg13 stock
     - PwrGameInventory
     - ShamblersJuiceInventory
     - StarkistInventory
