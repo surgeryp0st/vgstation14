@@ -1,0 +1,47 @@
+## vg13 plant-specific reagents (reagents_plant.dm)
+
+reagent-name-vg-kathalai = kathalai
+reagent-desc-vg-kathalai = Kathalai is an exceptional natural burn remedy, it performs twice as well as tannic acid.
+reagent-name-vg-mescaline = mescaline
+reagent-desc-vg-mescaline = Known to cause mild hallucinations, mescaline is often used recreationally.
+reagent-name-vg-cytisine = cytisine
+reagent-desc-vg-cytisine = Cytisine is an alkaloid which mimics the effects of nicotine.
+reagent-name-vg-zeaxanthin = zeaxanthin
+reagent-desc-vg-zeaxanthin = Zeaxanthin is a natural pigment which purportedly supports eye health.
+reagent-name-vg-valerenic-acid = valerenic acid
+reagent-desc-vg-valerenic-acid = An herbal sedative used to treat insomnia.
+reagent-name-vg-formic-acid = formic acid
+reagent-desc-vg-formic-acid = A weak natural acid which causes a burning sensation upon contact.
+reagent-name-vg-phenol = phenol
+reagent-desc-vg-phenol = Phenol is a corrosive acid which can cause chemical burns.
+reagent-name-vg-curare = curare
+reagent-desc-vg-curare = An alkaloid plant extract which causes weakness of the skeletal muscles.
+reagent-name-vg-solanine = solanine
+reagent-desc-vg-solanine = A glycoalkaloid poison.
+reagent-name-vg-physostigmine = physostigmine
+reagent-desc-vg-physostigmine = Physostigmine causes confusion and dizzyness.
+reagent-name-vg-hyoscyamine = hyoscyamine
+reagent-desc-vg-hyoscyamine = Hyoscyamine is a tropane alkaloid which can disrupt the central nervous system.
+reagent-name-vg-coriamyrtin = coriamyrtin
+reagent-desc-vg-coriamyrtin = Coriamyrtin is a toxin which causes respiratory problems.
+reagent-name-vg-thymol = thymol
+reagent-desc-vg-thymol = Thymol is used in the treatment of respiratory problems.
+reagent-name-vg-phytocarisol = phytocarisol
+reagent-desc-vg-phytocarisol = A plant based alternative to carisol, a medicine made from rhino horn dust.
+reagent-name-vg-defalexorin = defalexorin
+reagent-desc-vg-defalexorin = Defalexorin is used for getting a mild high in low amounts.
+reagent-name-vg-phytosine = phytosine
+reagent-desc-vg-phytosine = Neurological medication made from mutated herbs.
+reagent-name-vg-dandelion-dye = dandelion petals dye
+reagent-desc-vg-dandelion-dye = Dandelion petals mixed into fine pigments, ready for use in arts & crafts.
+reagent-name-vg-hemoscyanine = hemoscyanine
+reagent-desc-vg-hemoscyanine = Hemoscyanine is a toxin which can destroy blood cells.
+reagent-name-vg-anthracene = anthracene
+reagent-desc-vg-anthracene = Anthracene is a fluorophore which emits a weak green glow.
+reagent-name-vg-untable-mutagen = untable mutagen
+reagent-desc-vg-untable-mutagen = Untable Mutagen is a substance that is highly corrosive to tables.
+reagent-name-vg-colorful-reagent = colorful reagent
+reagent-desc-vg-colorful-reagent = Thoroughly sample the rainbow.
+
+vg-untable-melts = The {$table} melts.
+vg-molten-item-desc = Looks like this was {INDEFINITE($item)} {$item} some time ago.

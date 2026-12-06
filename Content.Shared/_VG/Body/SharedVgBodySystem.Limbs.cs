@@ -19,17 +19,24 @@ public abstract partial class SharedVgBodySystem
         // A mob's own client predicts its Life() tick.
         BeginPrediction(ent, ent, 4);
 
-        foreach (var limb in ent.Comp.Limbs.Values)
+        // vg13 handle_organs() and handle_blood() are skipped in_stasis.
+        if (!args.InStasis)
         {
-            if (limb.Wounds.Count == 0 && limb.Health <= 0 && limb.Status == VgLimbStatus.None)
-                continue;
+            foreach (var limb in ent.Comp.Limbs.Values)
+            {
+                if (limb.Wounds.Count == 0 && limb.Health <= 0 && limb.Status == VgLimbStatus.None)
+                    continue;
 
-            ProcessLimb(ent, limb);
+                ProcessLimb(ent, limb);
+            }
+
+            HandleBleeding(ent);
+            HandleBlood(ent);
         }
 
-        HandleBleeding(ent);
-        HandleBlood(ent);
-        ProcessOrgans(ent, args.LifeTick);
+        HandlePulse(ent, args.LifeTick);
+        if (!args.InStasis)
+            ProcessOrgans(ent, args.LifeTick);
         UpdateStance(ent);
 
         Dirty(ent);
@@ -92,8 +99,15 @@ public abstract partial class SharedVgBodySystem
 
         limb.Status |= VgLimbStatus.Broken;
         limb.PermaInjury = limb.BruteDamage;
+        var random = Content.Shared._VG.Random.VgPredictedRandom.Create(Timing.CurTick, GetNetEntity(ent).Id, (int) limb.BodyPart);
+        limb.BrokenDescription = BrokenDescriptions[random.Next(BrokenDescriptions.Length)];
         Dirty(ent);
     }
+
+    /// <summary>
+    ///     vg13 fracture(): <c>broken_description = pick("broken", "fracture", "hairline fracture")</c>.
+    /// </summary>
+    private static readonly string[] BrokenDescriptions = { "broken", "fracture", "hairline fracture" };
 
     /// <summary>
     ///     vg13 process_grasp(): you can't keep holding things with a broken arm or hand.
@@ -150,6 +164,8 @@ public abstract partial class SharedVgBodySystem
                 DropLimb(ent, child, true, spawnLimb: false, message: false);
         }
 
+        DestroyImplants(ent, limb);
+
         limb.Status &= ~(VgLimbStatus.Broken | VgLimbStatus.Bleeding | VgLimbStatus.Splinted |
                          VgLimbStatus.Dead | VgLimbStatus.Malfunctioning);
         limb.BruteDamage = 0;
@@ -162,6 +178,8 @@ public abstract partial class SharedVgBodySystem
 
         if (limb.Grasp is { } location && TryGetHand(ent, location, out var hand))
             _hands.TryDrop(ent.Owner, hand, checkActionBlocker: false);
+
+        DropSlots(ent, limb);
 
         if ((limb.BodyPart & VgBodyParts.Legs) != 0)
         {
@@ -187,6 +205,54 @@ public abstract partial class SharedVgBodySystem
             Kill(ent);
 
         return item;
+    }
+
+    /// <summary>
+    ///     vg13 droplimb() slots_to_drop: what's worn on the limb comes off with it (a head takes the glasses, mask, hat
+    ///     and headset; a hand the gloves and handcuffs; a foot the shoes), unless another limb still holds the slot
+    ///     (has_organ_for_slot(): one hand keeps gloves on, one foot shoes; cuffs need both hands). Server only.
+    /// </summary>
+    private void DropSlots(Entity<VgBodyComponent> ent, VgLimb limb)
+    {
+        if (!Net.IsServer)
+            return;
+
+        var head = (limb.BodyPart & VgBodyParts.Head) != 0;
+        var hand = (limb.BodyPart & VgBodyParts.Hands) != 0;
+        var foot = (limb.BodyPart & VgBodyParts.Feet) != 0;
+
+        if (head)
+        {
+            foreach (var slot in new[] { "eyes", "mask", "head", "ears" })
+                _inventory.TryUnequip(ent, slot, silent: true, force: true);
+        }
+
+        if (hand)
+        {
+            if (!HasLimb(ent.Comp, VgBodyParts.HandLeft) && !HasLimb(ent.Comp, VgBodyParts.HandRight))
+                _inventory.TryUnequip(ent, "gloves", silent: true, force: true);
+
+            // Handcuffs need both hands: they fall off.
+            if (TryComp<Content.Shared.Cuffs.Components.CuffableComponent>(ent, out var cuffable))
+            {
+                foreach (var cuffs in cuffable.Container.ContainedEntities.ToList())
+                    _cuffable.Uncuff((ent, cuffable), null, cuffs);
+            }
+        }
+
+        if (foot && !HasLimb(ent.Comp, VgBodyParts.FootLeft) && !HasLimb(ent.Comp, VgBodyParts.FootRight))
+            _inventory.TryUnequip(ent, "shoes", silent: true, force: true);
+    }
+
+    private static bool HasLimb(VgBodyComponent body, VgBodyParts part)
+    {
+        foreach (var limb in body.Limbs.Values)
+        {
+            if ((limb.BodyPart & part) != 0 && limb.IsExisting)
+                return true;
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -299,6 +365,16 @@ public abstract partial class SharedVgBodySystem
     }
 
     /// <summary>
+    ///     vg13 calcbloodloss()'s reagents and cryo: hyperzine thins the blood, inaprovaline and bicaridine thicken it,
+    ///     clotting agent and biofoam stop bleeding, feverfew overrides them, and below 170 K nothing bleeds. The
+    ///     bloodstream is the server's.
+    /// </summary>
+    protected virtual float BloodLossReagents(EntityUid uid, float factor)
+    {
+        return factor;
+    }
+
+    /// <summary>
     ///     vg13 calcbloodloss(): how fast you're losing blood right now, 1 being normal.
     /// </summary>
     private float CalcBloodLoss(EntityUid uid)
@@ -309,7 +385,7 @@ public abstract partial class SharedVgBodySystem
         if (_standing.IsDown(uid))
             factor -= 0.3f;
 
-        return MathF.Max(0, factor);
+        return MathF.Max(0, BloodLossReagents(uid, factor));
     }
 
 

@@ -72,6 +72,7 @@ namespace Content.Shared.Interaction
         [Dependency] private SharedPlayerRateLimitManager _rateLimit = default!;
         [Dependency] private TagSystem _tagSystem = default!;
         [Dependency] private Content.Shared._VG.Combat.VgCombatSystem _vgCombat = default!; // VG
+        [Dependency] private Content.Shared._VG.Interaction.VgAdjacencySystem _vgAdjacency = default!; // VG
         [Dependency] private UseDelaySystem _useDelay = default!;
 
         [Dependency] private EntityQuery<IgnoreUIRangeComponent> _ignoreUiRangeQuery = default!;
@@ -421,6 +422,11 @@ namespace Content.Shared.Interaction
             if (!altInteract && _vgCombat.AttackDelayed(user))
                 return;
 
+            // VG: vg13 attempt_crawling(), first thing in ClickOn(): lying down, a click on the floor next to you crawls.
+            if (!altInteract && target == null &&
+                EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().TryCrawl(user, coordinates))
+                return;
+
             // VG: someone held up in gun mode clicking on something (not the floor) may set the gun off.
             if (!altInteract && target != null)
                 EntityManager.System<Content.Shared._VG.Combat.VgAimSystem>().TargetActed(user, Content.Shared._VG.Combat.VgHeldUpAction.Clicked);
@@ -463,6 +469,9 @@ namespace Content.Shared.Interaction
                 // VG: vg13 /turf/attack_hand(): clicking a floor steps what you pull towards it.
                 else if (inRangeUnobstructed && target == null)
                     EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().MovePulled(user, coordinates);
+                // VG: vg13 RangedAttack() with M_TK: telekinesis on what's out of reach.
+                else if (!inRangeUnobstructed && target != null)
+                    EntityManager.System<Content.Shared._VG.Genetics.VgTelekinesisSystem>().TryTelekinesis(user, target.Value);
 
                 return;
             }
@@ -475,6 +484,13 @@ namespace Content.Shared.Interaction
 
             if (inRangeUnobstructed && target != null)
             {
+                // VG: on harm intent, a weapon hits the mob first (vg13 attack()), whatever else it could do to them.
+                if (_vgCombat.HitsFirst(user, used.Value, target.Value))
+                {
+                    _vgCombat.ItemFallback(user, used.Value, target.Value);
+                    return;
+                }
+
                 // VG: in vg13, an item nothing reacts to hits what you clicked.
                 if (!InteractUsing(
                     user,
@@ -778,6 +794,15 @@ namespace Content.Shared.Interaction
             bool popup = false,
             bool overlapCheck = true)
         {
+            // VG: an interaction's reach is vg13's Adjacent(), turf to turf, instead of SS14's 1.5 tiles between bodies.
+            if (MathHelper.CloseTo(range, InteractionRange) && ShouldCheckAccess(origin) &&
+                _vgAdjacency.TryAdjacent(origin, other, otherCoordinates, out var vgAdjacent))
+            {
+                if (!vgAdjacent && popup && _gameTiming.IsFirstTimePredicted)
+                    _popupSystem.PopupEntity(Loc.GetString("interaction-system-user-interaction-cannot-reach"), origin, origin);
+                return vgAdjacent;
+            }
+
             Ignored combinedPredicate = e => e == origin.Owner || (predicate?.Invoke(e) ?? false);
             var inRange = true;
             MapCoordinates originPos = default;
@@ -1000,6 +1025,15 @@ namespace Content.Shared.Interaction
             Ignored? predicate = null,
             bool popup = false)
         {
+            // VG: a turf is reached when it's Adjacent() (vg13).
+            if (MathHelper.CloseTo(range, InteractionRange) && ShouldCheckAccess(origin) &&
+                _vgAdjacency.TryAdjacent(origin, other, out var vgAdjacent))
+            {
+                if (!vgAdjacent && popup && _gameTiming.IsFirstTimePredicted)
+                    _popupSystem.PopupEntity(Loc.GetString("interaction-system-user-interaction-cannot-reach"), origin, origin);
+                return vgAdjacent;
+            }
+
             Ignored combinedPredicate = e => e == origin || (predicate?.Invoke(e) ?? false);
             var originPosition = _transform.GetMapCoordinates(origin);
             var inRange = InRangeUnobstructed(originPosition, other, range, collisionMask, combinedPredicate, ShouldCheckAccess(origin));

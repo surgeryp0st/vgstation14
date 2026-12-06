@@ -1,0 +1,68 @@
+# vg13 /obj/machinery/microwave (microwave.dm). SS14's KitchenMicrowave is an alias of it.
+- type: entity
+  id: VgMicrowave
+  parent: [ BaseMachinePowered, SmallConstructibleMachine, BaseSmallConstructibleMachineDestructible ]
+  name: microwave
+  description: It's magic.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/kitchen.rsi
+    drawdepth: SmallObjects
+    snapCardinals: true
+    layers:
+    - state: mw
+  - type: Icon
+    sprite: _VG/obj/kitchen.rsi
+    state: mw
+  - type: VgMicrowave
+  - type: Solution
+    id: microwave
+    solution:
+      maxVol: 100
+  - type: RefillableSolution
+    solution: microwave
+  - type: ContainerContainer
+    containers:
+      vg_microwave: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vg_microwave
+  - type: ActivatableUI
+    key: enum.VgMicrowaveUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.VgMicrowaveUiKey.Key:
+        type: VgMicrowaveBoundUserInterface
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.16,0.3,0.16"
+        density: 190
+        mask:
+        - TabletopMachineMask
+        layer:
+        - TabletopMachineLayer
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: Damageable
+    damageModifierSet: GlassMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+      - !type:EmptyContainersBehaviour
+        containers:
+        - vg_microwave
+  - type: Machine
+    board: MicrowaveMachineCircuitboard

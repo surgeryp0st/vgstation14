@@ -1,0 +1,170 @@
+# vg13 policetape.dm: tape rolls and the tape they lay (VgTapeSystem). Access: police tape security; engineering and
+# atmospherics tape engineering (vg13 engine_minor/engine_major) or atmospherics; biohazard tape medical.
+# Not ported: the syndicate rolls and tapes, cyborg tape-lifting modules, using a roll as restraints, burning.
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: VgTapeRollBase
+  components:
+  - type: Sprite
+    sprite: _VG/policetape.rsi
+  - type: Item
+    size: Tiny
+
+- type: entity
+  abstract: true
+  id: VgTapeBase
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _VG/policetape.rsi
+    drawdepth: Overdoors
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        hard: true
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+# vg13 /obj/item/taperoll/police
+- type: entity
+  parent: VgTapeRollBase
+  id: VgTapeRollPolice
+  name: police tape
+  description: A roll of police tape used to block off crime scenes from the public.
+  components:
+  - type: Sprite
+    state: police_start
+  - type: Icon
+    sprite: _VG/policetape.rsi
+    state: police_start
+  - type: VgTapeRoll
+    tape: VgTapePolice
+    iconBase: police
+
+# vg13 /obj/item/tape/police
+- type: entity
+  parent: VgTapeBase
+  id: VgTapePolice
+  name: police tape
+  description: A length of police tape.  Do not cross.
+  components:
+  - type: Sprite
+    state: police_h
+  - type: Icon
+    sprite: _VG/policetape.rsi
+    state: police_h
+  - type: AccessReader
+    access: [["Security"]]
+  - type: VgTape
+    iconBase: police
+
+# vg13 /obj/item/taperoll/engineering
+- type: entity
+  parent: VgTapeRollBase
+  id: VgTapeRollEngineering
+  name: engineering tape
+  description: A roll of engineering tape used to block off working areas from the public.
+  components:
+  - type: Sprite
+    state: engineering_start
+  - type: Icon
+    sprite: _VG/policetape.rsi
+    state: engineering_start
+  - type: VgTapeRoll
+    tape: VgTapeEngineering
+    iconBase: engineering
+
+# vg13 /obj/item/tape/engineering
+- type: entity
+  parent: VgTapeBase
+  id: VgTapeEngineering
+  name: engineering tape
+  description: A length of engineering tape. Better not cross it.
+  components:
+  - type: Sprite
+    state: engineering_h
+  - type: Icon
+    sprite: _VG/policetape.rsi
+    state: engineering_h
+  - type: AccessReader
+    access: [["Engineering"], ["Atmospherics"]]
+  - type: VgTape
+    iconBase: engineering
+
+# vg13 /obj/item/taperoll/atmos
+- type: entity
+  parent: VgTapeRollBase
+  id: VgTapeRollAtmos
+  name: atmospherics tape
+  description: A roll of atmospherics tape used to block off working areas from the public.
+  components:
+  - type: Sprite
+    state: atmos_start
+  - type: Icon
+    sprite: _VG/policetape.rsi
+    state: atmos_start
+  - type: VgTapeRoll
+    tape: VgTapeAtmos
+    iconBase: atmos
+
+# vg13 /obj/item/tape/atmos
+- type: entity
+  parent: VgTapeBase
+  id: VgTapeAtmos
+  name: atmospherics tape
+  description: A length of atmospherics tape. Better not cross it.
+  components:
+  - type: Sprite
+    state: atmos_h
+  - type: Icon
+    sprite: _VG/policetape.rsi
+    state: atmos_h
+  - type: AccessReader
+    access: [["Engineering"], ["Atmospherics"]]
+  - type: VgTape
+    iconBase: atmos
+
+# vg13 /obj/item/taperoll/viro
+- type: entity
+  parent: VgTapeRollBase
+  id: VgTapeRollViro
+  name: biohazard tape
+  description: A roll of biohazard tape used to block off contaminated areas from the public.
+  components:
+  - type: Sprite
+    state: viro_start
+  - type: Icon
+    sprite: _VG/policetape.rsi
+    state: viro_start
+  - type: VgTapeRoll
+    tape: VgTapeViro
+    iconBase: viro
+
+# vg13 /obj/item/tape/viro
+- type: entity
+  parent: VgTapeBase
+  id: VgTapeViro
+  name: biohazard tape
+  description: A length of biohazard tape. Better not cross it.
+  components:
+  - type: Sprite
+    state: viro_h
+  - type: Icon
+    sprite: _VG/policetape.rsi
+    state: viro_h
+  - type: AccessReader
+    access: [["Medical"]]
+  - type: VgTape
+    iconBase: viro

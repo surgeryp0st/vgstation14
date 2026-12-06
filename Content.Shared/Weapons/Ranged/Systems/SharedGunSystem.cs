@@ -157,8 +157,9 @@ public abstract partial class SharedGunSystem : EntitySystem
         if (gun.Owner != GetEntity(msg.Gun))
             return;
 
-        gun.Comp.ShootCoordinates = GetCoordinates(msg.Coordinates);
+        gun.Comp.ShootCoordinates = VgAimTile(user.Value, GetCoordinates(msg.Coordinates), GetEntity(msg.Target)); // VG: vg13 aims at the clicked tile
         gun.Comp.Target = GetEntity(msg.Target);
+        VgFaceShot(user.Value, gun.Comp.ShootCoordinates.Value); // VG: vg13 face_atom on the click
         AttemptShoot(user.Value, gun);
         if (msg.Continuous)
             gun.Comp.ShotCounter = 0;

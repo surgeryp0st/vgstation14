@@ -1,0 +1,841 @@
+# vg13 drinks and cocktails SS14 doesn't have (reagents_ethanol.dm, reagents_drink.dm), with vg13's drunkenness and
+# on_mob_life. Recipes are in drink_reactions_more.yml. Generated once; edit by hand.
+
+- type: reagent
+  id: bwine
+  name: reagent-name-vg-bwine
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-bwine
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: berry
+  color: "#C760A2"
+
+- type: vgReagent
+  id: bwine
+  # /datum/reagent/ethanol/bwine
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    dizzy: 2
+    confusedStart: 145
+
+- type: reagent
+  id: karmotrine
+  name: reagent-name-vg-karmotrine
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-karmotrine
+  physicalDesc: reagent-physical-desc-thick
+  flavor: magical
+  color: "#66ffff"
+
+- type: vgReagent
+  id: karmotrine
+  # /datum/reagent/ethanol/karmotrine. The booze dispenser makes it with every part at tier 4.
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    blurStart: 40
+
+- type: reagent
+  id: ragstoriches
+  name: reagent-name-vg-ragstoriches
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-ragstoriches
+  physicalDesc: reagent-physical-desc-shiny
+  flavor: cheap
+  color: "#664300"
+
+- type: vgReagent
+  id: ragstoriches
+  # /datum/reagent/ethanol/rags_to_riches
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+  - !type:VgDispenseCash
+    chance: 30
+    sound:
+      collection: VgPolaroid
+
+- type: reagent
+  id: bad_touch
+  name: reagent-name-vg-bad_touch
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-bad_touch
+  physicalDesc: reagent-physical-desc-electric
+  flavor: shocking
+  color: "#664300"
+
+- type: vgReagent
+  id: bad_touch
+  # /datum/reagent/ethanol/bad_touch
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+  - !type:VgStatusEffect
+    kind: Hallucination
+    ticks: 10
+    atLeast: true
+  - !type:VgAdjustHalloss
+    amount: 5
+
+- type: reagent
+  id: electric_sheep
+  name: reagent-name-vg-electric_sheep
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-electric_sheep
+  physicalDesc: reagent-physical-desc-electric
+  flavor: electrons
+  color: "#664300"
+
+- type: vgReagent
+  id: electric_sheep
+  # /datum/reagent/ethanol/electric_sheep. Its effect on robots waits for silicon drinking.
+  metabolism: 1
+  effects:
+  - !type:VgEthanol
+  - !type:VgSpawnNear  # spark(M, 5, FALSE)
+    entity: EffectSparks
+    sound:
+      collection: sparks
+
+- type: reagent
+  id: suicide
+  name: reagent-name-vg-suicide
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-suicide
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: terrible
+  color: "#664300"
+
+- type: vgReagent
+  id: suicide
+  # /datum/reagent/ethanol/suicide
+  metabolism: 2
+  effects:
+  - !type:VgEthanol
+  - !type:VgVomit  # H.vomit(0, 1)
+    instant: true
+
+- type: reagent
+  id: metabuddy
+  name: reagent-name-vg-metabuddy
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-metabuddy
+  physicalDesc: reagent-physical-desc-enigmatic
+  flavor: strange
+  color: "#664300"
+
+- type: vgReagent
+  id: metabuddy
+  # /datum/reagent/ethanol/metabuddy. The metaclub HUD icons wait for a HUD to put them on.
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: reagent
+  id: waifu
+  name: reagent-name-vg-waifu
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-waifu
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: sweet
+  color: "#D0206F"
+
+- type: vgReagent
+  id: waifu
+  # /datum/reagent/ethanol/waifu. The sex change and magical girl outfit wait for the outfit.
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: reagent
+  id: husbando
+  name: reagent-name-vg-husbando
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-husbando
+  physicalDesc: reagent-physical-desc-robust
+  flavor: bitter
+  color: "#2043D0"
+
+- type: vgReagent
+  id: husbando
+  # /datum/reagent/ethanol/husbando. The sex change and outfit wait for the outfit.
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: reagent
+  id: tomboy
+  name: reagent-name-vg-tomboy
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-tomboy
+  physicalDesc: reagent-physical-desc-vibrant
+  flavor: fruity
+  color: "#20D03B"
+
+- type: vgReagent
+  id: tomboy
+  # /datum/reagent/ethanol/tomboy. The sex change and outfit wait for the outfit.
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: reagent
+  id: beepsky_classic
+  name: reagent-name-vg-beepsky_classic
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-beepsky_classic
+  physicalDesc: reagent-physical-desc-electric
+  flavor: beepsky
+  color: "#664300"
+
+- type: vgReagent
+  id: beepsky_classic
+  # /datum/reagent/ethanol/beepskyclassic
+  metabolism: 2
+  effects:
+  - !type:VgEthanol
+  - !type:VgBeepskyClassic
+
+- type: reagent
+  id: spiders
+  name: reagent-name-vg-spiders
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-spiders
+  physicalDesc: reagent-physical-desc-heterogeneous
+  flavor: cobwebs
+  color: "#666666"
+
+- type: vgReagent
+  id: spiders
+  # /datum/reagent/ethanol/spiders. vg13's spiderlings are SS14's space spiders until spiderlings are ported.
+  metabolism: 0.01
+  effects:
+  - !type:VgEthanol
+  - !type:VgAdjustDamage  # take_organ_damage(REM, 0)
+    type: Brute
+    amount: 1
+  - !type:VgSpawnNear
+    entity: MobSpiderSpace
+    cost: 4
+    scream: true
+    message: vg-spiders-emerge
+
+- type: reagent
+  id: weed_eater
+  name: reagent-name-vg-weed_eater
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-weed_eater
+  physicalDesc: reagent-physical-desc-fibrous
+  flavor: leafy
+  color: "#009933"
+
+- type: vgReagent
+  id: weed_eater
+  # /datum/reagent/ethanol/weedeater. Its eat-weeds spell waits for spells.
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: reagent
+  id: gravitationalsingulo
+  name: reagent-name-vg-gravitationalsingulo
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-gravitationalsingulo
+  physicalDesc: reagent-physical-desc-starry
+  flavor: singulo
+  color: "#2E6671"
+
+- type: vgReagent
+  id: gravitationalsingulo
+  # /datum/reagent/ethanol/drink/gravsingulo. Its pull on things nearby waits for it.
+  metabolism: 1
+  effects:
+  - !type:VgEthanol
+    dizzy: 15
+    slur: 15
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+  - !type:VgMessage
+    messages: [ vg-gravsingulo-dense-1, vg-gravsingulo-dense-2, vg-gravsingulo-dense-3 ]
+    chance: 5
+    maxTick: 33
+  - !type:VgMessage
+    messages: [ vg-gravsingulo-centre-1, vg-gravsingulo-centre-2, vg-gravsingulo-centre-3 ]
+    chance: 5
+    minTick: 34
+    maxTick: 66
+  - !type:VgMessage
+    message: vg-gravsingulo-field-self
+    others: vg-gravsingulo-field-others
+    warning: true
+    minTick: 67
+    maxTick: 67
+  - !type:VgMessage
+    messages: [ vg-gravsingulo-pulled-1, vg-gravsingulo-pulled-2, vg-gravsingulo-pulled-3 ]
+    warning: true
+    chance: 5
+    minTick: 68
+    maxTick: 99
+  - !type:VgAdjustDamage
+    type: Brute
+    amount: 1
+    flat: true
+    minTick: 67
+    maxTick: 99
+  - !type:VgSingularityCollapse
+    minTick: 100
+
+- type: reagent
+  id: cider
+  name: reagent-name-vg-cider
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-cider
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: apple
+  color: "#ffee88"
+
+- type: vgReagent
+  id: cider
+  # /datum/reagent/ethanol/drink/cider
+  metabolism: 0.4
+  nutrimentFactor: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: pinklady
+  name: reagent-name-vg-pinklady
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-pinklady
+  physicalDesc: reagent-physical-desc-vibrant
+  flavor: pink
+  color: "#ff6a8f"
+
+- type: vgReagent
+  id: pinklady
+  # /datum/reagent/ethanol/drink/pinklady
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: snakebite
+  name: reagent-name-vg-snakebite
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-snakebite
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: beer
+  color: "#802000"
+
+- type: vgReagent
+  id: snakebite
+  # /datum/reagent/ethanol/drink/snakebite
+  metabolism: 0.4
+  nutrimentFactor: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: mudslide
+  name: reagent-name-vg-mudslide
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-mudslide
+  physicalDesc: reagent-physical-desc-creamy
+  flavor: chocolate
+  color: "#b6ac94"
+
+- type: vgReagent
+  id: mudslide
+  # /datum/reagent/ethanol/drink/mudslide
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: boysenberry_blizzard
+  name: reagent-name-vg-boysenberry_blizzard
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-boysenberry_blizzard
+  physicalDesc: reagent-physical-desc-frosty
+  flavor: berry
+  color: "#aa4cbd"
+
+- type: vgReagent
+  id: boysenberry_blizzard
+  # /datum/reagent/ethanol/drink/boysenberry_blizzard
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: midnightkiss
+  name: reagent-name-vg-midnightkiss
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-midnightkiss
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: champagne
+  color: "#82f0ff"
+
+- type: vgReagent
+  id: midnightkiss
+  # /datum/reagent/ethanol/drink/midnightkiss
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: corpsereviver
+  name: reagent-name-vg-corpsereviver
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-corpsereviver
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: sour
+  color: "#FFFFFF"
+
+- type: vgReagent
+  id: corpsereviver
+  # /datum/reagent/ethanol/drink/corpsereviver
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: champagnecocktail
+  name: reagent-name-vg-champagnecocktail
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-champagnecocktail
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: champagne
+  color: "#fcdf95"
+
+- type: vgReagent
+  id: champagnecocktail
+  # /datum/reagent/ethanol/drink/champagnecocktail
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: kamikaze
+  name: reagent-name-vg-kamikaze
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-kamikaze
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: sour
+  color: "#FFFFFF"
+
+- type: vgReagent
+  id: kamikaze
+  # /datum/reagent/ethanol/drink/kamikaze
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: whiskeytonic
+  name: reagent-name-vg-whiskeytonic
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-whiskeytonic
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: tonicwater
+  color: "#fff9cf"
+
+- type: vgReagent
+  id: whiskeytonic
+  # /datum/reagent/ethanol/drink/whiskeytonic
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: dragonsblood
+  name: reagent-name-vg-dragonsblood
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-dragonsblood
+  physicalDesc: reagent-physical-desc-burning
+  flavor: spicy
+  color: "#b01522"
+
+- type: vgReagent
+  id: dragonsblood
+  # /datum/reagent/ethanol/drink/dragonsblood
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: fireballcider
+  name: reagent-name-vg-fireballcider
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-fireballcider
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: spicy
+  color: "#f29224"
+
+- type: vgReagent
+  id: fireballcider
+  # /datum/reagent/ethanol/drink/firecider
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: manhattanfireball
+  name: reagent-name-vg-manhattanfireball
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-manhattanfireball
+  physicalDesc: reagent-physical-desc-burning
+  flavor: spicy
+  color: "#f29224"
+
+- type: vgReagent
+  id: manhattanfireball
+  # /datum/reagent/ethanol/drink/manhattanfireball
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: firerita
+  name: reagent-name-vg-firerita
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-firerita
+  physicalDesc: reagent-physical-desc-burning
+  flavor: spicy
+  color: "#f0133c"
+
+- type: vgReagent
+  id: firerita
+  # /datum/reagent/ethanol/drink/firerita
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: sangria
+  name: reagent-name-vg-sangria
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-sangria
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: fruity
+  color: "#53181A"
+
+- type: vgReagent
+  id: sangria
+  # /datum/reagent/ethanol/drink/sangria
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    dizzy: 2
+    confusedStart: 145
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: changelingstab
+  name: reagent-name-vg-changelingstab
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-changelingstab
+  physicalDesc: reagent-physical-desc-acidic
+  flavor: acid
+  color: "#664300"
+
+- type: vgReagent
+  id: changelingstab
+  # /datum/reagent/ethanol/drink/changelingsting/stab
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: 5
+    add: true
+  - !type:VgStatusEffect  # if(tick <= 1) SetKnockdown(max(knockdown, 2))
+    kind: Knockdown
+    ticks: 2
+    maxTick: 1
+
+- type: reagent
+  id: pintpointer
+  name: reagent-name-vg-pintpointer
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-pintpointer
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: atomicbomb
+  color: "#664300"
+
+- type: vgReagent
+  id: pintpointer
+  # /datum/reagent/ethanol/drink/pintpointer. Its pinpointer glass waits for drink glass sprites.
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: mintymule
+  name: reagent-name-vg-mintymule
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-mintymule
+  physicalDesc: reagent-physical-desc-refreshing
+  flavor: minty
+  color: "#46b903"
+
+- type: vgReagent
+  id: mintymule
+  # /datum/reagent/ethanol/drink/minty/mintymule
+  metabolism: 0.4
+  adjTemp: -4
+  maxTempAdj: 5
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+  - !type:VgAddReagent  # /datum/reagent/ethanol/drink/minty: M.reagents.add_reagent(MINTESSENCE, 0.1)
+    reagent: mintessence
+    amount: 0.1
+
+- type: reagent
+  id: etank
+  name: reagent-name-vg-etank
+  parent: BaseDrink
+  desc: reagent-desc-vg-etank
+  physicalDesc: reagent-physical-desc-energizing
+  flavor: coffee
+  color: "#1A0705"
+
+- type: vgReagent
+  id: etank
+  # /datum/reagent/drink/coffee/etank
+  metabolism: 0.1
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  maxTempAdj: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+  - !type:VgRemoveReagents  # holder.remove_reagent("frostoil", 10 * REAGENTS_METABOLISM)
+    reagents: [ FrostOil ]
+    amount: 4
+
+- type: reagent
+  id: frostbite
+  name: reagent-name-vg-frostbite
+  parent: BaseDrink
+  desc: reagent-desc-vg-frostbite
+  physicalDesc: reagent-physical-desc-frosty
+  flavor: minty
+  color: "#4ec4c4"
+
+- type: vgReagent
+  id: frostbite
+  # /datum/reagent/drink/cold/frostbite
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -3
+  maxTempAdj: 6
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
+    add: true
+  - !type:VgAddReagent  # M.reagents.add_reagent(MINTESSENCE, 0.1)
+    reagent: mintessence
+    amount: 0.1
+
+- type: reagent
+  id: hot_coco_subhuman
+  name: reagent-name-vg-hot_coco_subhuman
+  parent: BaseDrink
+  desc: reagent-desc-vg-hot_coco_subhuman
+  physicalDesc: reagent-physical-desc-creamy
+  flavor: chocolate
+  color: "#664300"
+
+- type: vgReagent
+  id: hot_coco_subhuman
+  # /datum/reagent/drink/hot_coco/subhuman. Made with water: vg13's (and SS14's old) cocoa.
+  metabolism: 0.4
+  nutrimentFactor: 1.2
+  adjTemp: 5
+  effects:
+  - !type:VgMoveBodyTemperature  # bodytemperature + 5 * TEMPERATURE_DAMAGE_COEFFICIENT, up to BODYTEMP_DEFAULT
+    target: 310.055
+    rate: 7.5
+    warmOnly: true
+  - !type:VgMessage
+    message: vg-hot-coco-subhuman
+    chance: 1
+
+- type: reagent
+  id: gravitationalsingularitea
+  name: reagent-name-vg-gravitationalsingularitea
+  parent: BaseDrink
+  desc: reagent-desc-vg-gravitationalsingularitea
+  physicalDesc: reagent-physical-desc-starry
+  flavor: tea
+  color: "#664300"
+
+- type: vgReagent
+  id: gravitationalsingularitea
+  # /datum/reagent/drink/tea/gravsingularitea. Its pull on things nearby waits for it.
+  metabolism: 1
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
+    add: true
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 20
+  - !type:VgMessage
+    messages: [ vg-gravsingulo-dense-1, vg-gravsingulo-dense-2, vg-gravsingulo-dense-3 ]
+    chance: 5
+    maxTick: 33
+  - !type:VgMessage
+    messages: [ vg-gravsingulo-centre-1, vg-gravsingulo-centre-2, vg-gravsingulo-centre-3 ]
+    chance: 5
+    minTick: 34
+    maxTick: 66
+  - !type:VgMessage
+    message: vg-gravsingulo-field-self
+    others: vg-gravsingulo-field-others
+    warning: true
+    minTick: 67
+    maxTick: 67
+  - !type:VgMessage
+    messages: [ vg-gravsingulo-pulled-1, vg-gravsingulo-pulled-2, vg-gravsingulo-pulled-3 ]
+    warning: true
+    chance: 5
+    minTick: 68
+    maxTick: 99
+  - !type:VgAdjustDamage
+    type: Brute
+    amount: 1
+    flat: true
+    minTick: 67
+    maxTick: 99
+  - !type:VgSingularityCollapse
+    minTick: 100

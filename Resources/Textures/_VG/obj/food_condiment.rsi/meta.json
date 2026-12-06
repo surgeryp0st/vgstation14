@@ -1,0 +1,478 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/food_condiment.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "bicaridine"
+    },
+    {
+      "name": "caramel"
+    },
+    {
+      "name": "caramel-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "caramel-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "chefsauce"
+    },
+    {
+      "name": "chillwax"
+    },
+    {
+      "name": "chillwax-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "chillwax-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cinnamon"
+    },
+    {
+      "name": "cinnamon-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "cinnamon-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cocaine_1"
+    },
+    {
+      "name": "cocaine_2",
+      "delays": [
+        [
+          10.0,
+          0.25
+        ]
+      ]
+    },
+    {
+      "name": "cocaine_3",
+      "delays": [
+        [
+          10.0,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "coco"
+    },
+    {
+      "name": "coco-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "coco-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "coldsauce"
+    },
+    {
+      "name": "coldsauce-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "coldsauce-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cornoil"
+    },
+    {
+      "name": "cornoil-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "cornoil-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cream"
+    },
+    {
+      "name": "cream-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "cream-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "creatine"
+    },
+    {
+      "name": "dexalins"
+    },
+    {
+      "name": "discount_sauce"
+    },
+    {
+      "name": "emptycondiment"
+    },
+    {
+      "name": "emptycondiment-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "emptycondiment-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "enzyme"
+    },
+    {
+      "name": "enzyme-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "enzyme-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "flour"
+    },
+    {
+      "name": "flour-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "flour-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "gravy"
+    },
+    {
+      "name": "holysalts"
+    },
+    {
+      "name": "holysalts-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "holysalts-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "honey"
+    },
+    {
+      "name": "honey-color"
+    },
+    {
+      "name": "honey-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "honey-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "honey-light"
+    },
+    {
+      "name": "hotsauce"
+    },
+    {
+      "name": "hotsauce-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "hotsauce-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "hyperzine"
+    },
+    {
+      "name": "kelotane"
+    },
+    {
+      "name": "ketchup"
+    },
+    {
+      "name": "ketchup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "ketchup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "ketchupold"
+    },
+    {
+      "name": "liquidbutter"
+    },
+    {
+      "name": "maple_syrup"
+    },
+    {
+      "name": "maple_syrup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "maple_syrup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "mayo"
+    },
+    {
+      "name": "mayo-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "mayo-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "meth"
+    },
+    {
+      "name": "milk"
+    },
+    {
+      "name": "milk-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "milk-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "mixedcondiments"
+    },
+    {
+      "name": "mixedcondiments-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "mixedcondiments-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "mustard"
+    },
+    {
+      "name": "mustard-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "mustard-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "mutagen"
+    },
+    {
+      "name": "opium"
+    },
+    {
+      "name": "packet_"
+    },
+    {
+      "name": "packet_discount"
+    },
+    {
+      "name": "packet_hotsauce"
+    },
+    {
+      "name": "packet_ketchup"
+    },
+    {
+      "name": "packet_mayo"
+    },
+    {
+      "name": "packet_misc"
+    },
+    {
+      "name": "packet_overlay"
+    },
+    {
+      "name": "packet_soysauce"
+    },
+    {
+      "name": "packet_vinegar"
+    },
+    {
+      "name": "packet_zammild"
+    },
+    {
+      "name": "packet_zamspices"
+    },
+    {
+      "name": "packet_zamspicytoxin"
+    },
+    {
+      "name": "peppermillsmall"
+    },
+    {
+      "name": "peppermillsmall-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "peppermillsmall-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "polypgelatin"
+    },
+    {
+      "name": "radium_glow",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "relish"
+    },
+    {
+      "name": "rice"
+    },
+    {
+      "name": "rice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "rice-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "royaljelly"
+    },
+    {
+      "name": "royaljelly-color"
+    },
+    {
+      "name": "saltshakersmall"
+    },
+    {
+      "name": "saltshakersmall-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "saltshakersmall-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "soymilk"
+    },
+    {
+      "name": "soymilk-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "soymilk-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "soysauce"
+    },
+    {
+      "name": "soysauce-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "soysauce-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "sugar"
+    },
+    {
+      "name": "sugar-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "sugar-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "tannicacid"
+    },
+    {
+      "name": "thymol"
+    },
+    {
+      "name": "uranium_blueglow",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "vinegar_container"
+    },
+    {
+      "name": "vinegar_container-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "vinegar_container-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "whippedcream-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "whippedcream-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "zammild"
+    },
+    {
+      "name": "zamspices"
+    },
+    {
+      "name": "zamspicytoxin",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    }
+  ]
+}

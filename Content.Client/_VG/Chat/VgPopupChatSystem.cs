@@ -37,6 +37,9 @@ public sealed partial class VgPopupChatSystem : EntitySystem
     private readonly List<(string Text, TimeSpan Time)> _recentChat = new();
     private bool _subscribed;
 
+    /// <summary>Set while this system adds its own copy, so the copy doesn't count as a chat line that came in.</summary>
+    private bool _copying;
+
     /// <summary>
     ///     A popup the client is about to show. Returns false if popups are turned off and it shouldn't be drawn.
     /// </summary>
@@ -67,13 +70,26 @@ public sealed partial class VgPopupChatSystem : EntitySystem
                 continue;
 
             _pending.RemoveAt(i--);
-            if (_recentChat.Exists(c => c.Text == text))
+            // Each line that came through chat stands for one popup, so clicking twice still shows twice (and stacks).
+            var match = _recentChat.FindIndex(c => c.Text == text);
+            if (match >= 0)
+            {
+                _recentChat.RemoveAt(match);
                 continue;
+            }
 
             var markup = VgChatFormat.Wrap(IsWarning(type) ? "vg-chat-popup-warning" : "vg-chat-popup",
                 ("message", FormattedMessage.EscapeText(text)));
             var message = new ChatMessage(ChatChannel.Visual, text, markup, NetEntity.Invalid, null);
-            _ui.GetUIController<ChatUIController>().ProcessChatMessage(message, speechBubble: false);
+            _copying = true;
+            try
+            {
+                _ui.GetUIController<ChatUIController>().ProcessChatMessage(message, speechBubble: false);
+            }
+            finally
+            {
+                _copying = false;
+            }
         }
     }
 
@@ -83,7 +99,11 @@ public sealed partial class VgPopupChatSystem : EntitySystem
             return;
 
         _subscribed = true;
-        _ui.GetUIController<ChatUIController>().MessageAdded += msg => _recentChat.Add((msg.Message, _timing.RealTime));
+        _ui.GetUIController<ChatUIController>().MessageAdded += msg =>
+        {
+            if (!_copying)
+                _recentChat.Add((msg.Message, _timing.RealTime));
+        };
     }
 
     /// <summary>

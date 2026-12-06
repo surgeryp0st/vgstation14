@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/structures.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "table"
+    },
+    {
+      "name": "table_1tileendtable",
+      "directions": 4
+    },
+    {
+      "name": "table_1tilethick",
+      "directions": 8
+    },
+    {
+      "name": "table_dir",
+      "directions": 8
+    },
+    {
+      "name": "table_dir2",
+      "directions": 4
+    },
+    {
+      "name": "table_dir3",
+      "directions": 8
+    },
+    {
+      "name": "table_middle"
+    },
+    {
+      "name": "reinftable"
+    },
+    {
+      "name": "reinftable_1tileendtable",
+      "directions": 4
+    },
+    {
+      "name": "reinftable_1tilethick",
+      "directions": 8
+    },
+    {
+      "name": "reinftable_dir",
+      "directions": 8
+    },
+    {
+      "name": "reinftable_dir2",
+      "directions": 4
+    },
+    {
+      "name": "reinftable_dir3",
+      "directions": 8
+    },
+    {
+      "name": "reinftable_middle"
+    },
+    {
+      "name": "woodtable"
+    },
+    {
+      "name": "woodtable_1tileendtable",
+      "directions": 4
+    },
+    {
+      "name": "woodtable_1tilethick",
+      "directions": 8
+    },
+    {
+      "name": "woodtable_dir",
+      "directions": 8
+    },
+    {
+      "name": "woodtable_dir2",
+      "directions": 4
+    },
+    {
+      "name": "woodtable_dir3",
+      "directions": 8
+    },
+    {
+      "name": "woodtable_middle"
+    },
+    {
+      "name": "pokertable"
+    },
+    {
+      "name": "pokertable_1tileendtable",
+      "directions": 4
+    },
+    {
+      "name": "pokertable_1tilethick",
+      "directions": 8
+    },
+    {
+      "name": "pokertable_dir",
+      "directions": 8
+    },
+    {
+      "name": "pokertable_dir2",
+      "directions": 4
+    },
+    {
+      "name": "pokertable_dir3",
+      "directions": 8
+    },
+    {
+      "name": "pokertable_middle"
+    },
+    {
+      "name": "glass_table_dir",
+      "directions": 8
+    },
+    {
+      "name": "glass_table"
+    },
+    {
+      "name": "glass_table_1tilethick",
+      "directions": 8
+    },
+    {
+      "name": "glass_table_1tileendtable",
+      "directions": 4
+    },
+    {
+      "name": "glass_table_middle"
+    },
+    {
+      "name": "glass_table_dir2",
+      "directions": 4
+    },
+    {
+      "name": "glass_table_dir3",
+      "directions": 8
+    },
+    {
+      "name": "plasma_table_dir2",
+      "directions": 4
+    },
+    {
+      "name": "plasma_table_middle"
+    },
+    {
+      "name": "plasma_table_1tileendtable",
+      "directions": 4
+    },
+    {
+      "name": "plasma_table_dir3",
+      "directions": 8
+    },
+    {
+      "name": "plasma_table_dir",
+      "directions": 8
+    },
+    {
+      "name": "plasma_table"
+    },
+    {
+      "name": "plasma_table_1tilethick",
+      "directions": 8
+    },
+    {
+      "name": "plastictable"
+    },
+    {
+      "name": "plastictable_1tileendtable",
+      "directions": 4
+    },
+    {
+      "name": "plastictable_1tilethick",
+      "directions": 8
+    },
+    {
+      "name": "plastictable_dir",
+      "directions": 8
+    },
+    {
+      "name": "plastictable_dir2",
+      "directions": 4
+    },
+    {
+      "name": "plastictable_dir3",
+      "directions": 8
+    },
+    {
+      "name": "plastictable_middle"
+    }
+  ]
+}

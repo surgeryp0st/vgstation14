@@ -1,0 +1,41 @@
+# vg13 /obj/item/floral_somatoray (floral_somatoray.dm): VgFloralSomatoraySystem.
+- type: entity
+  parent: BaseItem
+  id: VgFloralSomatoray
+  name: floral somatoray
+  description: A tool that discharges controlled radiation which induces mutation in plant cells.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/hydroponics/hydro_tools.rsi
+    layers:
+    - state: floral_somatoray
+    - state: floral_somatoray-modecolor
+      map: [ "enum.VgFloralSomatorayLayers.Color" ]
+    - state: floral_somatoray-modeglint
+      map: [ "enum.VgFloralSomatorayLayers.Glint" ]
+      shader: unshaded
+    - state: floral_somatoray-emagged
+      map: [ "enum.VgFloralSomatorayLayers.Emagged" ]
+      visible: false
+  - type: Item
+    size: Normal
+    sprite: _VG/obj/hydroponics/hydro_tools.rsi
+    heldPrefix: floramut
+  - type: VgFloralSomatoray
+
+# vg13 protolathe design: 2000 iron, 500 glass, 500 uranium (vg13 sheets are 3750 units, SS14's 100).
+- type: latheRecipe
+  id: VgFloralSomatoray
+  result: VgFloralSomatoray
+  categories:
+  - Tools
+  completetime: 5
+  materials:
+    Steel: 55
+    Glass: 15
+    Uranium: 15
+
+- type: latheRecipePack
+  id: VgBotanyEquipment
+  recipes:
+  - VgFloralSomatoray

@@ -1,0 +1,1383 @@
+# vgstation13 /datum/reagent/drink (reagents_drink.dm): the drink base's metabolism (FOOD_METABOLISM), nutriment,
+# adj_temp and adj_dizzy/drowsy/sleepy, plus each drink's own on_mob_life. SS14 ids where both games have the drink;
+# vg13's own (lowercase ids) where only vg13 does and it has a recipe. Generated once; edit by hand.
+
+- type: vgReagent
+  id: Coffee
+  # /datum/reagent/drink/coffee
+  metabolism: 0.1
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  maxTempAdj: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+  - !type:VgRemoveReagents  # holder.remove_reagent("frostoil", 10 * REAGENTS_METABOLISM)
+    reagents: [ FrostOil ]
+    amount: 4
+
+- type: vgReagent
+  id: IcedCoffee
+  # /datum/reagent/drink/coffee/icecoffee
+  metabolism: 0.1
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 1.5
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+
+- type: vgReagent
+  id: CafeLatte
+  # /datum/reagent/drink/coffee/cafe_latte
+  metabolism: 0.1
+  nutrimentFactor: 0.1
+  adjTemp: 5
+  maxTempAdj: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+  - !type:VgRemoveReagents  # holder.remove_reagent("frostoil", 10 * REAGENTS_METABOLISM)
+    reagents: [ FrostOil ]
+    amount: 4
+  - !type:VgStatusEffect  # M.sleeping = 0
+    kind: Sleep
+    ticks: -10000
+    add: true
+  - !type:VgHealOrgan
+    brute: 2
+    chance: 20
+
+- type: vgReagent
+  id: SoyLatte
+  # /datum/reagent/drink/coffee/soy_latte
+  metabolism: 0.1
+  nutrimentFactor: 0.1
+  adjTemp: 5
+  maxTempAdj: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+  - !type:VgRemoveReagents  # holder.remove_reagent("frostoil", 10 * REAGENTS_METABOLISM)
+    reagents: [ FrostOil ]
+    amount: 4
+  - !type:VgStatusEffect  # M.sleeping = 0
+    kind: Sleep
+    ticks: -10000
+    add: true
+  - !type:VgHealOrgan
+    brute: 2
+    chance: 20
+
+- type: reagent
+  id: espresso
+  name: reagent-name-vg-espresso
+  parent: BaseDrink
+  desc: reagent-desc-vg-espresso
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: coffee
+  color: "#803C00"
+
+- type: vgReagent
+  id: espresso
+  # /datum/reagent/drink/coffee/espresso
+  metabolism: 0.1
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  maxTempAdj: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+  - !type:VgRemoveReagents  # holder.remove_reagent("frostoil", 10 * REAGENTS_METABOLISM)
+    reagents: [ FrostOil ]
+    amount: 4
+
+- type: reagent
+  id: cappuccino
+  name: reagent-name-vg-cappuccino
+  parent: BaseDrink
+  desc: reagent-desc-vg-cappuccino
+  physicalDesc: reagent-physical-desc-creamy
+  flavor: coffee
+  color: "#E6DDC3"
+
+- type: vgReagent
+  id: cappuccino
+  # /datum/reagent/drink/coffee/cappuccino
+  metabolism: 0.1
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  maxTempAdj: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+  - !type:VgRemoveReagents  # holder.remove_reagent("frostoil", 10 * REAGENTS_METABOLISM)
+    reagents: [ FrostOil ]
+    amount: 4
+  - !type:VgHealOrgan
+    brute: 2
+    chance: 20
+
+- type: reagent
+  id: doppio
+  name: reagent-name-vg-doppio
+  parent: BaseDrink
+  desc: reagent-desc-vg-doppio
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: coffee
+  color: "#6E0024"
+
+- type: vgReagent
+  id: doppio
+  # /datum/reagent/drink/coffee/doppio
+  metabolism: 0.1
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  maxTempAdj: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+  - !type:VgRemoveReagents  # holder.remove_reagent("frostoil", 10 * REAGENTS_METABOLISM)
+    reagents: [ FrostOil ]
+    amount: 4
+
+- type: reagent
+  id: seccoffee
+  name: reagent-name-vg-seccoffee
+  parent: BaseDrink
+  desc: reagent-desc-vg-seccoffee
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: coffee
+  color: "#390600"
+
+- type: vgReagent
+  id: seccoffee
+  # /datum/reagent/drink/coffee/seccoffee. Security officers' heal waits for job checks.
+  metabolism: 0.1
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  maxTempAdj: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+  - !type:VgRemoveReagents  # holder.remove_reagent("frostoil", 10 * REAGENTS_METABOLISM)
+    reagents: [ FrostOil ]
+    amount: 4
+
+- type: reagent
+  id: engicoffee
+  name: reagent-name-vg-engicoffee
+  parent: BaseDrink
+  desc: reagent-desc-vg-engicoffee
+  physicalDesc: reagent-physical-desc-acidic
+  flavor: coffee
+  color: "#390600"
+
+- type: vgReagent
+  id: engicoffee
+  # /datum/reagent/drink/coffee/engicoffee
+  metabolism: 0.1
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  maxTempAdj: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+  - !type:VgRemoveReagents  # holder.remove_reagent("frostoil", 10 * REAGENTS_METABOLISM)
+    reagents: [ FrostOil ]
+    amount: 4
+  - !type:VgStatusEffect  # M.hallucination = 0
+    kind: Hallucination
+    ticks: -100000
+  - !type:VgAddReagent
+    reagent: Hyronalin
+    amount: 0.05
+
+- type: reagent
+  id: medcoffee
+  name: reagent-name-vg-medcoffee
+  parent: BaseDrink
+  desc: reagent-desc-vg-medcoffee
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: coffee
+  color: "#390600"
+
+- type: vgReagent
+  id: medcoffee
+  # /datum/reagent/drink/coffee/medcoffee
+  metabolism: 0.1
+  nutrimentFactor: 0.3
+  adjTemp: 20
+  maxTempAdj: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+  - !type:VgRemoveReagents  # holder.remove_reagent("frostoil", 10 * REAGENTS_METABOLISM)
+    reagents: [ FrostOil ]
+    amount: 4
+  - !type:VgAdjustDamage
+    type: Oxygen
+    amount: -1
+    flat: true
+    chance: 25
+  - !type:VgHealOrgan
+    brute: 2
+    chance: 30
+  - !type:VgHealOrgan
+    burn: 2
+    chance: 25
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 25
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -15
+    add: true
+  - !type:VgStatusEffect
+    kind: Confused
+    ticks: -5
+    add: true
+  - !type:VgAddReagent
+    reagent: Iron
+    amount: 0.1
+
+- type: reagent
+  id: detcoffee
+  name: reagent-name-vg-detcoffee
+  parent: BaseDrink
+  desc: reagent-desc-vg-detcoffee
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: coffee
+  color: "#18150B"
+
+- type: vgReagent
+  id: detcoffee
+  # /datum/reagent/drink/coffee/detcoffee. Its noir vision waits for genetics.
+  metabolism: 0.1
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  maxTempAdj: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -2
+    add: true
+  - !type:VgRemoveReagents  # holder.remove_reagent("frostoil", 10 * REAGENTS_METABOLISM)
+    reagents: [ FrostOil ]
+    amount: 4
+
+- type: vgReagent
+  id: Tea
+  # /datum/reagent/drink/tea
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
+    add: true
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 20
+
+- type: vgReagent
+  id: GreenTea
+  # /datum/reagent/drink/tea/greentea
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
+    add: true
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 20
+
+- type: vgReagent
+  id: IcedTea
+  # /datum/reagent/drink/tea/icetea
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 1.5
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
+    add: true
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 20
+
+- type: vgReagent
+  id: ArnoldPalmer
+  # /datum/reagent/drink/tea/arnoldpalmer
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 1.5
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
+    add: true
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 20
+
+- type: reagent
+  id: singularitea
+  name: reagent-name-vg-singularitea
+  parent: BaseDrink
+  desc: reagent-desc-vg-singularitea
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: tea
+  color: "#5A0422"
+
+- type: vgReagent
+  id: singularitea
+  # /datum/reagent/drink/tea/singularitea
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
+    add: true
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 20
+
+- type: reagent
+  id: acidtea
+  name: reagent-name-vg-acidtea
+  parent: BaseDrink
+  desc: reagent-desc-vg-acidtea
+  physicalDesc: reagent-physical-desc-acidic
+  flavor: acid
+  color: "#8DE45E"
+
+- type: vgReagent
+  id: acidtea
+  # /datum/reagent/drink/tea/acidtea
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
+    add: true
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 20
+
+- type: reagent
+  id: yinyang
+  name: reagent-name-vg-yinyang
+  parent: BaseDrink
+  desc: reagent-desc-vg-yinyang
+  physicalDesc: reagent-physical-desc-soothing
+  flavor: tea
+  color: "#7D7F83"
+
+- type: vgReagent
+  id: yinyang
+  # /datum/reagent/drink/tea/yinyang
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
+    add: true
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 20
+
+- type: reagent
+  id: plasmatea
+  name: reagent-name-vg-plasmatea
+  parent: BaseDrink
+  desc: reagent-desc-vg-plasmatea
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: tea
+  color: "#FF22D9"
+
+- type: vgReagent
+  id: plasmatea
+  # /datum/reagent/drink/tea/plasmatea
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
+    add: true
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 20
+
+- type: reagent
+  id: greytea
+  name: reagent-name-vg-greytea
+  parent: BaseDrink
+  desc: reagent-desc-vg-greytea
+  physicalDesc: reagent-physical-desc-oily
+  flavor: oily
+  color: "#8F836B"
+
+- type: vgReagent
+  id: greytea
+  # /datum/reagent/drink/tea/greytea
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
+    add: true
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 20
+
+- type: reagent
+  id: chifir
+  name: reagent-name-vg-chifir
+  parent: BaseDrink
+  desc: reagent-desc-vg-chifir
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: tea
+  color: "#72452C"
+
+- type: vgReagent
+  id: chifir
+  # /datum/reagent/drink/tea/chifir
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
+    add: true
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 20
+  - !type:VgVomit
+    chance: 5
+  - !type:VgPurgeOthers
+    amount: 3
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -2
+
+- type: reagent
+  id: gyro
+  name: reagent-name-vg-gyro
+  parent: BaseDrink
+  desc: reagent-desc-vg-gyro
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: tea
+  color: "#1B1E24"
+
+- type: vgReagent
+  id: gyro
+  # /datum/reagent/drink/tea/gyro. Its spin emote is left out.
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
+    add: true
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 20
+  - !type:VgHealLimbs
+    limbs: [ l_leg, r_leg, l_foot, r_foot ]
+    min: 1
+    max: 3
+
+- type: vgReagent
+  id: TonicWater
+  # /datum/reagent/drink/cold/tonic
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 1.5
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -2
+    add: true
+
+- type: vgReagent
+  id: SodaWater
+  # /datum/reagent/drink/cold/sodawater
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 1.5
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+
+- type: vgReagent
+  id: Ice
+  # /datum/reagent/drink/cold/ice
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -5
+  maxTempAdj: 4
+
+- type: vgReagent
+  id: Cola
+  # /datum/reagent/drink/cold/space_cola
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 1.5
+  effects:
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+
+- type: vgReagent
+  id: NuclearCola
+  # /datum/reagent/drink/cold/nuka_cola
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 1.5
+  effects:
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 20
+  - !type:VgStatusEffect
+    kind: Druggy
+    ticks: 30
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: 5
+    add: true
+  - !type:VgStatusEffect  # M.drowsyness = 0
+    kind: Drowsiness
+    ticks: -10000
+    add: true
+
+- type: vgReagent
+  id: SpaceMountainWind
+  # /datum/reagent/drink/cold/spacemountainwind
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 1.5
+  effects:
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -7
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -1
+    add: true
+
+- type: vgReagent
+  id: DrGibb
+  # /datum/reagent/drink/cold/dr_gibb
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 1.5
+  effects:
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -6
+    add: true
+
+- type: vgReagent
+  id: SpaceUp
+  # /datum/reagent/drink/cold/space_up
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 1.5
+
+- type: vgReagent
+  id: LemonLime
+  # /datum/reagent/drink/cold/lemon_lime
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 1.5
+
+- type: vgReagent
+  id: Lemonade
+  # /datum/reagent/drink/cold/lemonade
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 1.5
+
+- type: vgReagent
+  id: Rewriter
+  # /datum/reagent/drink/cold/rewriter
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 1.5
+  effects:
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+
+- type: reagent
+  id: kiraspecial
+  name: reagent-name-vg-kiraspecial
+  parent: BaseDrink
+  desc: reagent-desc-vg-kiraspecial
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: fruity
+  color: "#CCCC99"
+
+- type: vgReagent
+  id: kiraspecial
+  # /datum/reagent/drink/cold/kiraspecial
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 1.5
+
+- type: reagent
+  id: brownstar
+  name: reagent-name-vg-brownstar
+  parent: BaseDrink
+  desc: reagent-desc-vg-brownstar
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: sweet
+  color: "#9F3400"
+
+- type: vgReagent
+  id: brownstar
+  # /datum/reagent/drink/cold/brownstar
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 1.5
+
+- type: reagent
+  id: diysoda
+  name: reagent-name-vg-diysoda
+  parent: BaseDrink
+  desc: reagent-desc-vg-diysoda
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: soda
+  color: "#7566FF"
+
+- type: vgReagent
+  id: diysoda
+  # /datum/reagent/drink/cold/diy_soda
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 1.5
+  effects:
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -6
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+
+- type: reagent
+  id: milkshake
+  name: reagent-name-vg-milkshake
+  parent: BaseDrink
+  desc: reagent-desc-vg-milkshake
+  physicalDesc: reagent-physical-desc-frosty
+  flavor: icecream
+  color: "#AEE5E4"
+
+- type: vgReagent
+  id: milkshake
+  # /datum/reagent/drink/cold/milkshake. Slimes' extra chill is left out.
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 3
+  effects:
+  - !type:VgMoveBodyTemperature
+    target: 0
+    rate: 0.15
+    minTick: 1
+    maxTick: 15
+  - !type:VgRemoveReagents
+    reagents: [ CapsaicinOil ]
+    amount: 10
+    minTick: 1
+    maxTick: 15
+  - !type:VgMoveBodyTemperature
+    target: 0
+    rate: 0.3
+    minTick: 16
+    maxTick: 25
+  - !type:VgMoveBodyTemperature
+    target: 0
+    rate: 0.45
+    minTick: 26
+  - !type:VgEmote
+    lines: [ vg-emote-shiver ]
+    chance: 1
+    minTick: 26
+
+- type: vgReagent
+  id: Milk
+  # /datum/reagent/drink/milk
+  metabolism: 0.4
+  nutrimentFactor: 0.5
+  effects:
+  - !type:VgHealOrgan
+    brute: 2
+    chance: 20
+  - !type:VgRemoveReagents
+    reagents: [ CapsaicinOil ]
+    amount: 4
+  - !type:VgHealOrgan
+    brute: 2
+    chance: 50
+
+- type: vgReagent
+  id: MilkSoy
+  # /datum/reagent/drink/milk/soymilk
+  metabolism: 0.4
+  nutrimentFactor: 0.5
+  effects:
+  - !type:VgHealOrgan
+    brute: 2
+    chance: 20
+  - !type:VgRemoveReagents
+    reagents: [ CapsaicinOil ]
+    amount: 4
+  - !type:VgHealOrgan
+    brute: 2
+    chance: 50
+
+- type: vgReagent
+  id: Cream
+  # /datum/reagent/drink/milk/cream
+  metabolism: 0.4
+  nutrimentFactor: 0.5
+  effects:
+  - !type:VgHealOrgan
+    brute: 2
+    chance: 20
+  - !type:VgRemoveReagents
+    reagents: [ CapsaicinOil ]
+    amount: 4
+  - !type:VgHealOrgan
+    brute: 2
+    chance: 50
+
+- type: vgReagent
+  id: HotCocoa
+  # /datum/reagent/drink/hot_coco
+  metabolism: 0.4
+  nutrimentFactor: 1.2
+  adjTemp: 5
+  effects:
+  - !type:VgMoveBodyTemperature  # bodytemperature + 5 * TEMPERATURE_DAMAGE_COEFFICIENT, up to BODYTEMP_DEFAULT
+    target: 310.055
+    rate: 7.5
+    warmOnly: true
+
+- type: reagent
+  id: creamyhotcoco
+  name: reagent-name-vg-creamyhotcoco
+  parent: BaseDrink
+  desc: reagent-desc-vg-creamyhotcoco
+  physicalDesc: reagent-physical-desc-creamy
+  flavor: chocolate
+  color: "#403010"
+
+- type: vgReagent
+  id: creamyhotcoco
+  # /datum/reagent/drink/creamy_hot_coco
+  metabolism: 0.4
+  nutrimentFactor: 0.4
+  adjTemp: 5
+
+- type: reagent
+  id: gatormix
+  name: reagent-name-vg-gatormix
+  parent: BaseDrink
+  desc: reagent-desc-vg-gatormix
+  physicalDesc: reagent-physical-desc-sickly
+  flavor: sweet
+  color: "#A41D77"
+
+- type: vgReagent
+  id: gatormix
+  # /datum/reagent/drink/gatormix
+  metabolism: 0.4
+  nutrimentFactor: 0.8
+  adjTemp: 10
+  overdoseAmount: 50
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+    chance: 20
+  overdoseEffects:
+  - !type:VgDamageOrgan
+    organ: kidneys
+    amount: 1
+    chance: 5
+
+- type: vgReagent
+  id: CoffeeLiqueur
+  # /datum/reagent/drink/kahlua. vg13's kahlua is a drink, not an alcohol.
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+
+- type: vgReagent
+  id: DoctorsDelight
+  # /datum/reagent/drink/doctor_delight
+  metabolism: 0.4
+  nutrimentFactor: 0.6
+  effects:
+  - !type:VgAdjustDamage
+    type: Oxygen
+    amount: -2
+    flat: true
+  - !type:VgHealOrgan
+    brute: 4
+    burn: 4
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -2
+    flat: true
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -15
+    add: true
+  - !type:VgStatusEffect
+    kind: Confused
+    ticks: -5
+    add: true
+
+- type: vgReagent
+  id: Silencer
+  # /datum/reagent/drink/silencer
+  metabolism: 0.4
+  nutrimentFactor: 0.2
+  effects:
+  - !type:VgStatusEffect
+    kind: Mute
+    ticks: 15
+
+- type: vgReagent
+  id: BananaHonk
+  # /datum/reagent/drink/bananahonk
+  metabolism: 0.4
+  nutrimentFactor: 0.2
+
+- type: vgReagent
+  id: Nothing
+  # /datum/reagent/drink/nothing. Its healing for mimes and cure for clumsiness wait for those.
+  metabolism: 0.4
+
+- type: vgReagent
+  id: JuiceOrange
+  # /datum/reagent/drink/orangejuice
+  metabolism: 0.4
+  nutrimentFactor: 0.5
+  effects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    chance: 20
+
+- type: vgReagent
+  id: JuiceTomato
+  # /datum/reagent/drink/tomatojuice
+  metabolism: 0.4
+  nutrimentFactor: 0.5
+  effects:
+  - !type:VgHealOrgan
+    burn: 2
+    chance: 20
+
+- type: vgReagent
+  id: JuiceLime
+  # /datum/reagent/drink/limejuice
+  metabolism: 0.4
+  nutrimentFactor: 0.5
+  effects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 20
+
+- type: vgReagent
+  id: JuiceCarrot
+  # /datum/reagent/drink/carrotjuice. Curing short sight waits for it.
+  metabolism: 0.4
+  nutrimentFactor: 0.5
+  effects:
+  - !type:VgStatusEffect
+    kind: Blur
+    ticks: -1
+    add: true
+
+- type: vgReagent
+  id: JuiceBerryPoison
+  # /datum/reagent/drink/poisonberryjuice
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  effects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 1
+    flat: true
+
+- type: vgReagent
+  id: JuiceApple
+  # /datum/reagent/drink/applejuice
+  metabolism: 0.4
+  nutrimentFactor: 0.5
+
+- type: vgReagent
+  id: JuiceBanana
+  # /datum/reagent/drink/banana
+  metabolism: 0.4
+  nutrimentFactor: 0.5
+
+- type: vgReagent
+  id: JuiceBerry
+  # /datum/reagent/drink/berryjuice
+  metabolism: 0.4
+  nutrimentFactor: 0.5
+
+- type: vgReagent
+  id: JuiceGrape
+  # /datum/reagent/drink/grapejuice
+  metabolism: 0.4
+  nutrimentFactor: 0.5
+
+- type: vgReagent
+  id: JuiceLemon
+  # /datum/reagent/drink/lemonjuice
+  metabolism: 0.4
+  nutrimentFactor: 0.5
+
+- type: vgReagent
+  id: JuiceWatermelon
+  # /datum/reagent/drink/watermelonjuice
+  metabolism: 0.4
+  nutrimentFactor: 0.5
+
+- type: vgReagent
+  id: JuicePotato
+  # /datum/reagent/drink/potato_juice
+  metabolism: 0.4
+  nutrimentFactor: 1
+
+- type: vgReagent
+  id: Grenadine
+  # /datum/reagent/drink/grenadine
+  metabolism: 0.4
+  nutrimentFactor: 0.5
+
+# vg13 tonio and passione (coffees with honey).
+- type: reagent
+  id: tonio
+  name: reagent-name-vg-tonio
+  parent: BaseDrink
+  desc: reagent-desc-vg-tonio
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: coffee
+  color: "#990F29"
+
+- type: vgReagent
+  id: tonio
+  # /datum/reagent/drink/coffee/tonio
+  metabolism: 0.1
+  nutrimentFactor: 0.6
+  adjTemp: 20
+  maxTempAdj: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+  - !type:VgRemoveReagents  # holder.remove_reagent("frostoil", 10 * REAGENTS_METABOLISM)
+    reagents: [ FrostOil ]
+    amount: 4
+  - !type:VgVomit
+    chance: 5
+  - !type:VgPurgeOthers  # tonio_doesnt_remove
+    amount: 3
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -2
+  - !type:VgHealOrgan
+    chance: 20
+    brute: 2 # 1, flat
+
+- type: reagent
+  id: passione
+  name: reagent-name-vg-passione
+  parent: BaseDrink
+  desc: reagent-desc-vg-passione
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: coffee
+  color: "#B28A17"
+
+- type: vgReagent
+  id: passione
+  # /datum/reagent/drink/coffee/passione
+  metabolism: 0.1
+  nutrimentFactor: 0.9
+  adjTemp: 20
+  maxTempAdj: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -3
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 5
+  - !type:VgRemoveReagents  # holder.remove_reagent("frostoil", 10 * REAGENTS_METABOLISM)
+    reagents: [ FrostOil ]
+    amount: 4
+  - !type:VgStatusEffect  # H.sleeping = 0
+    kind: Sleep
+    ticks: -10000
+    add: true
+  - !type:VgHealOrgan
+    chance: 60
+    brute: 2 # 1, flat
+  - !type:VgHealOrgan
+    chance: 50
+    burn: 2
+  - !type:VgAdjustDamage
+    chance: 50
+    type: Toxin
+    amount: -1
+    flat: true

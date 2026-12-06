@@ -49,3 +49,96 @@
   - !type:VgStatusEffect
     kind: Jitter
     ticks: 10
+
+# vg13 psilocybin: tripping harder the longer it's in.
+- type: reagent
+  id: psilocybin
+  name: reagent-name-vg-psilocybin
+  group: Narcotics
+  desc: reagent-desc-vg-psilocybin
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#E700E7"
+
+- type: vgReagent
+  id: psilocybin
+  effects:
+  - !type:VgStatusEffect
+    kind: Druggy
+    ticks: 30
+  - !type:VgStatusEffect
+    minTick: 1
+    kind: Stutter
+    ticks: 1
+  - !type:VgGroup
+    minTick: 1
+    maxTick: 5
+    effects:
+    - !type:VgStatusEffect
+      kind: Dizzy
+      ticks: 5
+    - !type:VgEmote
+      chance: 10
+      lines: [vg-emote-twitch, vg-emote-giggle]
+  - !type:VgGroup
+    minTick: 6
+    maxTick: 10
+    effects:
+    - !type:VgStatusEffect
+      kind: Jitter
+      ticks: 10
+    - !type:VgStatusEffect
+      kind: Dizzy
+      ticks: 10
+    - !type:VgStatusEffect
+      kind: Druggy
+      ticks: 35
+    - !type:VgEmote
+      chance: 20
+      lines: [vg-emote-twitch, vg-emote-giggle]
+  - !type:VgGroup
+    minTick: 11
+    effects:
+    - !type:VgStatusEffect
+      kind: Jitter
+      ticks: 20
+    - !type:VgStatusEffect
+      kind: Dizzy
+      ticks: 20
+    - !type:VgStatusEffect
+      kind: Druggy
+      ticks: 40
+    - !type:VgEmote
+      chance: 30
+      lines: [vg-emote-twitch, vg-emote-giggle]
+
+- type: reagent
+  id: serotrotium
+  name: reagent-name-vg-serotrotium
+  group: Narcotics
+  desc: reagent-desc-vg-serotrotium
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#202040"
+
+- type: vgReagent
+  id: serotrotium
+  metabolism: 0.25
+  overdoseAmount: 30
+  effects:
+  - !type:VgEmote
+    chance: 7
+    lines: [vg-emote-twitch, vg-emote-drool, vg-emote-moan, vg-emote-gasp]
+  - !type:VgStatusEffect
+    kind: Druggy
+    ticks: 50
+
+# vg13 tobacco: solely for flavor. Nicotine is SS14's reagent and, as in vg13, does nothing in the body.
+- type: reagent
+  id: tobacco
+  name: reagent-name-vg-tobacco
+  group: Narcotics
+  desc: reagent-desc-vg-tobacco
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: bitter
+  color: "#4c1e00"

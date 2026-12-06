@@ -1,0 +1,370 @@
+# vg13 recipes (Chemistry-Recipes.dm) for drinks_vg.yml.
+
+- type: reaction
+  id: VgWwine
+  reactants:
+    ggrapejuice:
+      amount: 10
+    Enzyme:
+      amount: 5
+      catalyst: true
+  products:
+    wwine: 10
+
+- type: reaction
+  id: VgPlumphwine
+  reactants:
+    plumphjuice:
+      amount: 10
+    Enzyme:
+      amount: 5
+      catalyst: true
+  products:
+    phwine: 10
+
+- type: reaction
+  id: VgSmokyroom
+  reactants:
+    Manhattan:
+      amount: 1
+    Ice:
+      amount: 1
+    karmotrine:
+      amount: 2
+  products:
+    smokyroom: 4
+
+- type: reaction
+  id: VgScientistsserendipity
+  reactants:
+    moonrocks:
+      amount: 1
+    karmotrine:
+      amount: 1
+  products:
+    scientists_serendipity: 2
+
+- type: reaction
+  id: VgScientistsSecret
+  reactants:
+    scientists_serendipity:
+      amount: 1
+    zetadust:
+      amount: 1
+  products:
+    scientists_secret: 1
+
+- type: reaction
+  id: VgMagicadeluxe
+  reactants:
+    magica:
+      amount: 1
+    karmotrine:
+      amount: 1
+  products:
+    magicadeluxe: 1
+
+- type: reaction
+  id: VgBilk
+  reactants:
+    Milk:
+      amount: 1
+    Beer:
+      amount: 1
+  products:
+    bilk: 2
+
+- type: reaction
+  id: VgSakemartini
+  reactants:
+    Sake:
+      amount: 1
+    Gin:
+      amount: 1
+  products:
+    sakemartini: 2
+
+- type: reaction
+  id: VgSacrificialmary
+  reactants:
+    Vodka:
+      amount: 1
+    Blood:
+      amount: 2
+    JuiceLime:
+      amount: 1
+  products:
+    sacrificial_mary: 4
+
+- type: reaction
+  id: VgBluelagoon
+  reactants:
+    LemonLime:
+      amount: 3
+    Vodka:
+      amount: 1
+    BlueCuracao:
+      amount: 1
+  products:
+    bluelagoon: 5
+
+- type: reaction
+  id: VgSexonthebeach
+  reactants:
+    fakejunglejuice:
+      amount: 2
+    schnapps:
+      amount: 1
+  products:
+    sexonthebeach: 3
+
+- type: reaction
+  id: VgAmericano
+  reactants:
+    SodaWater:
+      amount: 1
+    Wine:
+      amount: 1
+    bitters:
+      amount: 1
+  products:
+    americano: 3
+
+- type: reaction
+  id: VgBetweenthesheets
+  reactants:
+    sidecar:
+      amount: 1
+    Rum:
+      amount: 1
+  products:
+    betweenthesheets: 2
+
+- type: reaction
+  id: VgSidecar
+  reactants:
+    Cognac:
+      amount: 1
+    triplesec:
+      amount: 1
+    JuiceLemon:
+      amount: 1
+  products:
+    sidecar: 3
+
+- type: reaction
+  id: VgC4cocktail
+  reactants:
+    CoffeeLiqueur:
+      amount: 2
+    cinnamonwhisky:
+      amount: 1
+  products:
+    c4cocktail: 3
+
+- type: reaction
+  id: VgDragonsspit
+  reactants:
+    cinnamonwhisky:
+      amount: 2
+    CapsaicinOil:
+      amount: 1
+  products:
+    dragonsspit: 3
+
+- type: reaction
+  id: VgCinnamontoastcocktail
+  reactants:
+    Rum:
+      amount: 1
+    cinnamonwhisky:
+      amount: 1
+    Cream:
+      amount: 1
+  products:
+    cinnamontoastcocktail: 3
+
+- type: reaction
+  id: VgFireballcola
+  reactants:
+    cinnamonwhisky:
+      amount: 2
+    Cola:
+      amount: 1
+  products:
+    fireballcola: 3
+
+- type: reaction
+  id: VgMagica
+  reactants:
+    cinnamonwhisky:
+      amount: 1
+    bitters:
+      amount: 1
+  products:
+    magica: 2
+
+- type: reaction
+  id: VgEvoluator
+  reactants:
+    blobanine:
+      amount: 1
+    Oxygen:
+      amount: 2
+    JuiceApple:
+      amount: 1
+    Vermouth:
+      amount: 1
+  products:
+    evoluator: 5
+
+- type: reaction
+  id: VgBlobBeer
+  minTemp: 333.15
+  reactants:
+    blobanine:
+      amount: 1
+    Sugar:
+      amount: 1
+  products:
+    blobbeer: 10
+
+- type: reaction
+  id: VgLiberator
+  reactants:
+    blobanine:
+      amount: 1
+    JuiceOrange:
+      amount: 1
+    triplesec:
+      amount: 1
+  products:
+    liberator: 6
+
+- type: reaction
+  id: VgSpore
+  reactants:
+    blobanine:
+      amount: 1
+    karmotrine:
+      amount: 1
+    Oxygen:
+      amount: 1
+  products:
+    spore: 3
+
+- type: reaction
+  id: VgDansWhiskey
+  reactants:
+    Bleach:
+      amount: 1
+    discount:
+      amount: 1
+  products:
+    dans_whiskey: 2
+
+- type: reaction
+  id: VgFestiveEggnog
+  reactants:
+    Eggnog:
+      amount: 1
+    Rum:
+      amount: 1
+    cinnamon:
+      amount: 0.1
+  products:
+    festive_eggnog: 2
+
+- type: reaction
+  id: VgLemondrop
+  reactants:
+    JuiceLemon:
+      amount: 1
+    triplesec:
+      amount: 1
+    Vodka:
+      amount: 1
+  products:
+    lemondrop: 3
+
+- type: reaction
+  id: VgJunglejuiceFake
+  reactants:
+    JuiceBerry:
+      amount: 1
+    ScrewdriverCocktail:
+      amount: 1
+  products:
+    fakejunglejuice: 2
+
+- type: reaction
+  id: VgJunglejuice
+  reactants:
+    berryjuicejungle:
+      amount: 1
+    ScrewdriverCocktail:
+      amount: 1
+  products:
+    junglejuice: 2
+
+- type: reaction
+  id: VgJunglejuiceFrompoison
+  reactants:
+    JuiceBerryPoison:
+      amount: 1
+    ScrewdriverCocktail:
+      amount: 1
+  products:
+    junglejuice: 2
+
+- type: reaction
+  id: VgOldcuban
+  reactants:
+    Rum:
+      amount: 3
+    mintessence:
+      amount: 1
+    Champagne:
+      amount: 2
+    JuiceLime:
+      amount: 1
+    bitters:
+      amount: 1
+  products:
+    oldcuban: 8
+
+- type: reaction
+  id: VgPomegranatesyrup
+  reactants:
+    pomegranatejuice:
+      amount: 1
+    Sugar:
+      amount: 1
+  products:
+    pomegranatesyrup: 2
+
+- type: reaction
+  id: VgChoccymilk
+  reactants:
+    Milk:
+      amount: 5
+    CocoaPowder:
+      amount: 1
+    chocolatemilk:
+      amount: 5
+      catalyst: true
+  products:
+    chocolatemilk: 5
+
+- type: reaction
+  id: VgBlisterol
+  reactants:
+    Aluminium:
+      amount: 1
+    Copper:
+      amount: 1
+    WeldingFuel:
+      amount: 2
+  products:
+    blisterol: 3
+

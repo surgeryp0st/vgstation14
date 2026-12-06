@@ -5,6 +5,8 @@
   name: monkey
   description: New church of neo-darwinists actually believe that EVERY animal evolved from a monkey. Tastes like pork, and killing them is both fun and relaxing.
   components:
+  - type: VgWander # VG: vg13 monkeys step on prob(33) each Life() tick
+    chance: 0.33
   - type: NameIdentifier
     group: Monkey
   - type: Speech

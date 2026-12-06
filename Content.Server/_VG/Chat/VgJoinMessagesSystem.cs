@@ -44,7 +44,7 @@ public sealed partial class VgJoinMessagesSystem : EntitySystem
     public void Greet(ICommonSession session, string jobName)
     {
         var line = VgChatFormat.Wrap("vg-job-greet", ("job", FormattedMessage.EscapeText(jobName)));
-        ToOne(session, FormattedMessage.RemoveMarkupPermissive(line), line);
+        ToOne(session, Content.Shared._VG.Chat.VgHtml.Plain(line), line);
     }
 
     /// <summary>

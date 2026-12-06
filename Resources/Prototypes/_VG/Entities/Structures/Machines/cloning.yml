@@ -1,0 +1,186 @@
+# vg13 /obj/machinery/cloning/clonepod (cloning.dm): VgCloningPodSystem. Grows clones from the cloning console's records.
+- type: entity
+  id: VgCloningPod
+  parent: [ BaseMachinePowered, BaseConstructibleMachineDestructible ]
+  name: cloning pod
+  description: An electronically-lockable pod for growing organic tissue.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cloning.rsi
+    noRot: true
+    layers:
+    - state: pod_0
+      map: [ "enum.VgCloningPodVisuals.State" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgCloningPodVisuals.State:
+        enum.VgCloningPodVisuals.State:
+          Idle: { state: pod_0 }
+          Cloning: { state: pod_1 }
+          Emagged: { state: pod_e }
+          Mess: { state: pod_g }
+  - type: VgCloningPod
+  - type: ContainerContainer
+    containers:
+      vg-clone-pod: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: Machine
+    board: VgCloningPodMachineCircuitboard
+  - type: Construction
+    graph: Machine
+    node: machine
+    containers:
+    - machine_parts
+    - machine_board
+  - type: AccessReader
+    access: [ [ "Medical" ] ] # vg13 access_genetics, for premature unlocking.
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: PointLight
+    radius: 3
+    energy: 2
+    color: "#22FFFF" # vg13 LIGHT_COLOR_CYAN
+  - type: LitOnPowered
+  - type: Physics
+    bodyType: Static
+
+# vg13 /obj/machinery/cloning/clonepod/full: as mapped, with biomass for one clone.
+- type: entity
+  id: VgCloningPodFull
+  parent: VgCloningPod
+  suffix: Full
+  components:
+  - type: VgCloningPod
+    biomass: 150
+
+# vg13 /obj/item/weapon/circuitboard/clonepod.
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgCloningPodMachineCircuitboard
+  name: Circuit board (Clone Pod)
+  description: A circuit board used to run a medical cloning pod.
+  components:
+  - type: Sprite
+    state: medical
+  - type: MachineBoard
+    prototype: VgCloningPod
+    tagRequirements:
+      VgScanningModule:
+        amount: 2
+        defaultPrototype: VgScanningModule
+      VgManipulator:
+        amount: 2
+        defaultPrototype: VgManipulator
+      VgConsoleScreen:
+        amount: 1
+        defaultPrototype: VgConsoleScreen
+
+# vg13 /obj/machinery/computer/cloning: VgCloningConsoleSystem.
+- type: entity
+  parent: BaseStructure
+  id: VgCloningConsole
+  name: cloning console
+  description: A computer that takes DNA from a DNA scanner and uses it to clone an organism with a cloning pod.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/computer.rsi
+    noRot: true
+    layers:
+    - state: cloning
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: cloning-scan
+      map: ["enum.VgCloningConsoleVisuals.Scanning"]
+      visible: false
+    - state: cloning-pod
+      map: ["enum.VgCloningConsoleVisuals.Pod"]
+      visible: false
+  - type: Icon
+    sprite: _VG/obj/computer.rsi
+    state: cloning
+  - type: Appearance
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: ExtensionCableReceiver
+  - type: LitOnPowered
+  - type: PointLight
+    radius: 3
+    energy: 1
+    color: "#6496FA" # vg13 LIGHT_COLOR_BLUE
+  - type: ActivatableUIRequiresPower
+  - type: Construction
+    graph: Computer
+    node: computer
+    containers:
+    - board
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { state: cloning }
+          False: { state: cloning0 }
+      enum.VgCloningConsoleVisuals.Scanning:
+        enum.VgCloningConsoleVisuals.Scanning:
+          True: { visible: true }
+          False: { visible: false }
+      enum.VgCloningConsoleVisuals.Pod:
+        enum.VgCloningConsoleVisuals.Pod:
+          True: { visible: true }
+          False: { visible: false }
+  - type: VgCloningConsole
+  - type: AccessReader
+    access: [ [ "Command" ] ] # vg13 access_heads: only record deletion.
+  - type: ContainerContainer
+    containers:
+      vg-cloning-console-disk: !type:ContainerSlot
+      board: !type:Container
+  - type: ActivatableUI
+    key: enum.VgCloningConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.VgCloningConsoleUiKey.Key:
+        type: VgCloningConsoleBoundUserInterface
+  - type: Computer
+    board: VgCloningConsoleComputerCircuitboard
+
+# vg13 /obj/item/weapon/circuitboard/cloning.
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: VgCloningConsoleComputerCircuitboard
+  name: Circuit board (Cloning Console)
+  description: A circuit board for running a computer used for saving and applying cloning records.
+  components:
+  - type: Sprite
+    state: cpu_medical
+  - type: ComputerBoard
+    prototype: VgCloningConsole

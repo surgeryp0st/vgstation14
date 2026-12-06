@@ -18,6 +18,9 @@ public sealed partial class VgChatLineSystem : SharedVgChatLineSystem
         if (TerminatingOrDeleted(source))
             return;
 
+        // vg13's HTML locale strings may come as they are.
+        markup = Content.Shared._VG.Chat.VgHtml.EnsureMarkup(markup);
+
         var filter = Filter.Empty()
             .AddInRange(_transform.GetMapCoordinates(source), ViewRange, entMan: EntityManager)
             .RemoveWhere(session => session.AttachedEntity is not { } viewer
@@ -28,7 +31,7 @@ public sealed partial class VgChatLineSystem : SharedVgChatLineSystem
         if (filter.Count == 0)
             return;
 
-        _chat.ChatMessageToManyFiltered(filter, channel, FormattedMessage.RemoveMarkupPermissive(markup), markup, source,
+        _chat.ChatMessageToManyFiltered(filter, channel, Content.Shared._VG.Chat.VgHtml.Plain(markup), markup, source,
             false, true, null);
     }
 
@@ -37,7 +40,9 @@ public sealed partial class VgChatLineSystem : SharedVgChatLineSystem
         if (!TryComp<ActorComponent>(recipient, out var actor))
             return;
 
-        _chat.ChatMessageToOne(channel, FormattedMessage.RemoveMarkupPermissive(markup), markup, source ?? recipient,
+        markup = Content.Shared._VG.Chat.VgHtml.EnsureMarkup(markup);
+
+        _chat.ChatMessageToOne(channel, Content.Shared._VG.Chat.VgHtml.Plain(markup), markup, source ?? recipient,
             false, actor.PlayerSession.Channel);
     }
 }

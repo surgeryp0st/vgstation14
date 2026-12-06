@@ -1,0 +1,13 @@
+# Space that vg13 objects stand on (a shuttle's diagonal corner walls and engine nozzles are objects on /turf/space).
+# RT anchors only to a tile, so these get a clear one: drawn as nothing, and space to atmos, like lattice.
+- type: tile
+  id: VgSpaceUnder
+  name: tiles-space
+  sprite: /Textures/_VG/Tiles/space_under.png
+  baseTurf: Space
+  isSubfloor: true
+  isSpace: true
+  sturdy: false
+  friction: 0
+  thermalConductivity: 0.4
+  heatCapacity: 700000

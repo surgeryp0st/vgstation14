@@ -83,6 +83,7 @@ public sealed partial class OutfitSystem : EntitySystem
 
             if (TryComp<StorageComponent>(slotEnt, out var storage))
             {
+                using var vgSpawning = EntityManager.System<Content.Shared._VG.Storage.VgStorageSystem>().SpawningContents(); // VG: spawned contents skip vg13's limits
                 foreach (var entProto in storageContainers)
                 {
                     var spawnedEntity = SpawnAtPosition(entProto, coords);

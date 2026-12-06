@@ -60,6 +60,9 @@ public abstract partial class BaseBubble : Control
             return;
         }
 
+        // VG: nothing of a speaker on a tile out of sight shows (BYOND's view).
+        Visible = EntityManager.System<Content.Client._VG.View.VgViewSystem>().Seen(SenderEntity);
+
         var baseOffset = 0f;
 
         if (EntityManager.TryGetComponent<SpeechComponent>(SenderEntity, out var speech))

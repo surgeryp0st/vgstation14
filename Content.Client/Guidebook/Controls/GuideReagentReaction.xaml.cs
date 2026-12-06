@@ -40,7 +40,7 @@ public sealed partial class GuideReagentReaction : BoxContainer, ISearchableCont
         foreach (var (reagent, reactantProto) in prototype.Reactants)
         {
             if (reactantProto.Catalyst)
-                products.Add(reagent, reactantProto.Amount);
+                products[reagent] = products.GetValueOrDefault(reagent) + reactantProto.Amount; // VG: a catalyst can also be a product (vg13 bicarodyne)
         }
         SetReagents(products, ref productContainer, protoMan, false);
 

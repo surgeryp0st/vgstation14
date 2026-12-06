@@ -1,0 +1,58 @@
+# vg13 /mob/living/carbon/monkey/diona verbs (VgSeedMobSystem).
+- type: entity
+  parent: BaseAction
+  id: ActionVgNymphFertilize
+  name: Fertilize plant
+  description: Turn your food into nutrients for plants.
+  components:
+  - type: Action
+  - type: Sprite
+    sprite: _VG/mob/monkey.rsi
+    state: nymph1
+  - type: InstantAction
+    event: !type:VgNymphFertilizeActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionVgNymphEatWeeds
+  name: Eat weeds
+  description: Clean the weeds out of soil or a hydroponics tray.
+  components:
+  - type: Action
+  - type: Sprite
+    sprite: _VG/mob/monkey.rsi
+    state: nymph1
+  - type: InstantAction
+    event: !type:VgNymphEatWeedsActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionVgNymphEvolve
+  name: Evolve
+  description: Grow to a more complex form.
+  components:
+  - type: Action
+  - type: Sprite
+    sprite: _VG/mob/monkey.rsi
+    state: nymph1_sleep
+  - type: InstantAction
+    event: !type:VgNymphEvolveActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionVgNymphStealBlood
+  name: Take blood sample
+  description: Take a blood sample from a suitable donor to help understand those around you and evolve.
+  components:
+  - type: Action
+  - type: Sprite
+    sprite: _VG/mob/monkey.rsi
+    state: nymph1
+  - type: TargetAction
+    range: 1.5
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - VgSpecies
+    event: !type:VgNymphStealBloodActionEvent

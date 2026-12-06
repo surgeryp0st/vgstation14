@@ -1,0 +1,268 @@
+# vg13 chairs, beds and racks (code/game/objects/structures/stool_bed_chair_nest/, tables_racks.dm). SS14 behaviour,
+# vg13 icons: each chair's four directions come from stools-chairs-beds.dmi, picked by the chair's facing. vg13 draws an
+# armrest or seatbelt (buckle_overlay) over whoever is buckled in, only while they are: VgBuckleOverlay.
+
+- type: entity
+  parent: Chair
+  id: VgChair
+  components:
+  - type: Sprite
+    sprite: _VG/obj/stools-chairs-beds.rsi
+    state: chair
+  - type: Strap
+    buckleOffset: "0,0"
+
+- type: entity
+  parent: ComfyChair
+  id: VgComfyChair
+  components:
+  - type: Sprite
+    sprite: _VG/obj/stools-chairs-beds.rsi
+    layers:
+    - state: comfychair
+      map: [ "seat" ]
+    - state: comfychair_legs
+  - type: Strap
+    buckleOffset: "0,0"
+  - type: VgBuckleOverlay
+    states: [ comfychair_armrest ]
+
+- type: entity
+  parent: VgComfyChair
+  id: VgComfyChairBeige
+  suffix: Beige
+  components:
+  - type: Sprite
+    layers:
+    - state: comfychair
+      map: [ "seat" ]
+      color: "#cac3ad"
+    - state: comfychair_legs
+
+- type: entity
+  parent: VgComfyChair
+  id: VgComfyChairLime
+  suffix: Lime
+  components:
+  - type: Sprite
+    layers:
+    - state: comfychair
+      map: [ "seat" ]
+      color: "#aecf79"
+    - state: comfychair_legs
+
+- type: entity
+  parent: VgComfyChair
+  id: VgComfyChairBrown
+  suffix: Brown
+  components:
+  - type: Sprite
+    layers:
+    - state: comfychair
+      map: [ "seat" ]
+      color: "#ae774c"
+    - state: comfychair_legs
+
+- type: entity
+  parent: VgComfyChair
+  id: VgComfyChairTeal
+  suffix: Teal
+  components:
+  - type: Sprite
+    layers:
+    - state: comfychair
+      map: [ "seat" ]
+      color: "#63e4e4"
+    - state: comfychair_legs
+
+- type: entity
+  parent: VgComfyChair
+  id: VgComfyChairBlack
+  suffix: Black
+  components:
+  - type: Sprite
+    layers:
+    - state: comfychair
+      map: [ "seat" ]
+      color: "#81807c"
+    - state: comfychair_legs
+
+- type: entity
+  parent: VgComfyChair
+  id: VgComfyChairRed
+  suffix: Red
+  components:
+  - type: Sprite
+    layers:
+    - state: comfychair
+      map: [ "seat" ]
+      color: "#e75555"
+    - state: comfychair_legs
+
+- type: entity
+  parent: ChairOfficeLight
+  id: VgChairOfficeLight
+  components:
+  - type: Sprite
+    sprite: _VG/obj/stools-chairs-beds.rsi
+    state: officechair_white
+  - type: Strap
+    buckleOffset: "0,0"
+  - type: VgBuckleOverlay
+    states: [ officechair_white-overlay ]
+
+- type: entity
+  parent: ChairOfficeDark
+  id: VgChairOfficeDark
+  components:
+  - type: Sprite
+    sprite: _VG/obj/stools-chairs-beds.rsi
+    state: officechair_dark
+  - type: Strap
+    buckleOffset: "0,0"
+  - type: VgBuckleOverlay
+    states: [ officechair_dark-overlay ]
+
+# vg13 wooden chairs are anchored like every /obj/structure/bed.
+- type: entity
+  parent: ChairWood
+  id: VgChairWood
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Sprite
+    sprite: _VG/obj/stools-chairs-beds.rsi
+    state: wooden_chair
+  - type: Strap
+    buckleOffset: "0,0"
+
+- type: entity
+  parent: VgChairWood
+  id: VgChairWoodWings
+  suffix: Wings
+  components:
+  - type: Sprite
+    state: wooden_chair_wings
+
+# vg13 pew: a wooden bench in pieces (left end, middle, right end) that can't be turned once anchored.
+- type: entity
+  parent: VgChairWood
+  id: VgPewMid
+  name: pew
+  description: Uncomfortable.
+  suffix: Middle
+  components:
+  - type: Sprite
+    state: bench_mid
+  - type: Rotatable
+    rotateWhileAnchored: false
+
+- type: entity
+  parent: VgPewMid
+  id: VgPewLeft
+  suffix: Left
+  components:
+  - type: Sprite
+    state: bench_left
+
+- type: entity
+  parent: VgPewMid
+  id: VgPewRight
+  suffix: Right
+  components:
+  - type: Sprite
+    state: bench_right
+
+# vg13 /obj/structure/bed/chair/shuttle: a reinforced seat with a seatbelt drawn over whoever sits in it.
+- type: entity
+  parent: ChairPilotSeat
+  id: VgShuttleSeat
+  name: seat
+  description: A reinforced chair that's firmly secured to the ground.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/stools-chairs-beds.rsi
+    state: shuttleseat_neutral
+  - type: Strap
+    buckleOffset: "0,0"
+  - type: VgBuckleOverlay
+    states: [ shuttleseat_neutral_buckle ]
+
+- type: entity
+  parent: VgShuttleSeat
+  id: VgShuttleSeatRed
+  suffix: Red
+  components:
+  - type: Sprite
+    state: shuttleseat_red
+  - type: VgBuckleOverlay
+    states: [ shuttleseat_red_buckle ]
+
+- type: entity
+  parent: VgShuttleSeat
+  id: VgShuttleSeatBlue
+  suffix: Blue
+  components:
+  - type: Sprite
+    state: shuttleseat_blue
+  - type: VgBuckleOverlay
+    states: [ shuttleseat_blue_buckle ]
+
+- type: entity
+  parent: VgShuttleSeat
+  id: VgShuttleSeatYellow
+  suffix: Yellow
+  components:
+  - type: Sprite
+    state: shuttleseat_yellow
+  - type: VgBuckleOverlay
+    states: [ shuttleseat_yellow_buckle ]
+
+- type: entity
+  parent: VgShuttleSeat
+  id: VgShuttleSeatWhite
+  suffix: White
+  components:
+  - type: Sprite
+    state: shuttleseat_white
+  - type: VgBuckleOverlay
+    states: [ shuttleseat_white_buckle ]
+
+- type: entity
+  parent: Bed
+  id: VgBed
+  components:
+  - type: Sprite
+    sprite: _VG/obj/stools-chairs-beds.rsi
+    state: bed
+  - type: Strap
+    buckleOffset: "0,0"
+
+- type: entity
+  parent: Rack
+  id: VgRack
+  description: Different from the Middle Ages version.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/objects.rsi
+    state: rack
+
+# vg13 catwalk: joins the catwalks beside it, vg13's relativewall() junction icon.
+- type: entity
+  parent: Catwalk
+  id: VgCatwalk
+  description: Cats really don't like these things.
+  components:
+  - type: Sprite
+    sprite: _VG/turf/catwalks.rsi
+  - type: Icon
+    sprite: _VG/turf/catwalks.rsi
+    state: catwalk0
+  - type: IconSmooth
+    key: vgCatwalk
+    states:
+    - !type:VgJunctionSpriteSmoothing
+      base: catwalk
+      mask: [ vgCatwalk ]

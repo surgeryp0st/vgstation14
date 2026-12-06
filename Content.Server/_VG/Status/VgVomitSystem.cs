@@ -71,6 +71,8 @@ public sealed partial class VgVomitSystem : EntitySystem
                     {
                         _status.Stun(uid, 5);
                         _vomit.Vomit(uid, -10, -10);
+                        var vomited = new Content.Shared._VG.Disease.VgVomitedEvent();
+                        RaiseLocalEvent(uid, ref vomited);
 
                         _nutrition.AddNutrition(uid, -40);
                         var heal = new DamageSpecifier();

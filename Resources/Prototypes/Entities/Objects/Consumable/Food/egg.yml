@@ -89,7 +89,7 @@
 
 - type: entity
   parent: FoodEggBase
-  id: FoodEgg
+  id: SS14FoodEgg # VG: dormant; FoodEgg is vg13's egg
   name: egg
   components:
   - type: Sprite
@@ -129,3 +129,9 @@
     - Egg
     - FinishedMeal
     - Meat
+
+# VG: vg13's egg (VgFarmSystem) stands in for SS14's.
+- type: entity
+  parent: VgFoodEgg
+  id: FoodEgg
+  categories: [ HideSpawnMenu ]

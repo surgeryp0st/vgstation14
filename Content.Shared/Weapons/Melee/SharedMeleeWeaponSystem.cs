@@ -448,6 +448,11 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             swings++;
         }
 
+        // VG: a vg13 attack is one swing a click, held back only by vg13's attack delay (VgCombatSystem). The weapon's
+        // own cooldown (started on pickup or switching on, and longer than vg13's delay for slow weapons) left none.
+        if (VgCombat.UsesIntents(user))
+            swings = 1;
+
         DirtyField(weaponUid, weapon, nameof(MeleeWeaponComponent.NextAttack));
 
         // Do this AFTER attack so it doesn't spam every tick

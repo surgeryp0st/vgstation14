@@ -1,0 +1,77 @@
+# vg13 /obj/item/weapon/beartrap (misc_weapons.dm): see VgBearTrapSystem. 60 health; smashed into 2-3 metal sheets and
+# 1-2 rods. Not ported: IEDs under the pressure plate, being forced open when broken while holding someone, the
+# suicide, complex animals being caught.
+- type: entity
+  parent: BaseItem
+  id: VgBearTrap
+  name: bear trap
+  description: A trap used to catch bears and other legged creatures.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    layers:
+    - state: beartrap0
+      map: ["armed"]
+  - type: Icon
+    sprite: _VG/obj/items.rsi
+    state: beartrap0
+  - type: Item
+    size: Large
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgBearTrapVisuals.Armed:
+        armed:
+          True: { state: beartrap1 }
+          False: { state: beartrap0 }
+  # Like SS14's mousetrap: a fixture mobs' feet touch, and no sleeping while someone stands on it.
+  - type: CollisionWake
+    enabled: false
+  - type: Fixtures
+    fixtures:
+      slips:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+        layer:
+        - LowImpassable
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        density: 30
+        mask:
+        - ItemMask
+  - type: StepTrigger
+    requiredTriggeredSpeed: 0
+    stepOn: true
+    intersectRatio: 0.2
+    active: false
+  - type: VgBearTrap
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 3
+          PartRodMetal1:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 /obj/item/weapon/beartrap/armed
+- type: entity
+  parent: VgBearTrap
+  id: VgBearTrapArmed
+  suffix: armed
+  components:
+  - type: VgBearTrap
+    armed: true

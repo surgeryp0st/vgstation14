@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -109,6 +110,65 @@ public static class VgHtml
         }
 
         return sb.ToString();
+    }
+
+    /// <summary>
+    ///     A message that may still be vg13 HTML (a locale string such as <c>&lt;span class='warning'&gt;...</c>)
+    ///     as SS14 markup; text that's already markup (it has <c>[</c> tags and no HTML tags) is left alone.
+    /// </summary>
+    public static string EnsureMarkup(string text)
+    {
+        return IsHtml(text) ? ToMarkup(text) : text;
+    }
+
+    private static bool IsHtml(string text)
+    {
+        return Token.IsMatch(text) && !text.Contains("[vgspan") && !text.Contains("[color") && !text.Contains("[bold");
+    }
+
+    /// <summary>
+    ///     The popup colour for a vg13 line, from its goonchat classes: warnings and danger in red, as goonchat draws
+    ///     them; notices and other coloured lines in the normal colour; plain lines <paramref name="plain"/>.
+    /// </summary>
+    public static Content.Shared.Popups.PopupType PopupTypeOf(string text, Content.Shared.Popups.PopupType plain)
+    {
+        var classes = new List<string>();
+        foreach (Match m in Token.Matches(text))
+        {
+            if (m.Groups[1].Value == "/")
+                continue;
+            foreach (Match a in Attribute.Matches(m.Groups[3].Value))
+            {
+                if (a.Groups[1].Value.Equals("class", StringComparison.OrdinalIgnoreCase))
+                    classes.AddRange((a.Groups[2].Success ? a.Groups[2].Value : a.Groups[3].Success ? a.Groups[3].Value : a.Groups[4].Value).Split(' ', StringSplitOptions.RemoveEmptyEntries));
+            }
+        }
+
+        // Already-converted lines carry the classes in their vgspan tags.
+        foreach (Match m in VgSpanTag.Matches(text))
+        {
+            classes.AddRange(m.Groups[1].Value.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+        }
+
+        if (classes.Any(c => c is "userdanger" or "biggerdanger"))
+            return Content.Shared.Popups.PopupType.LargeCaution;
+        if (classes.Any(c => c is "warning" or "danger" or "alert" or "red" or "rose" or "bad"))
+            return Content.Shared.Popups.PopupType.MediumCaution;
+        if (classes.Count > 0)
+            return Content.Shared.Popups.PopupType.Medium;
+        return plain;
+    }
+
+    private static readonly Regex VgSpanTag = new(@"\[vgspan=""([^""]*)""\]", RegexOptions.Compiled);
+
+    /// <summary>
+    ///     A game line's plain text, for popups and chat history: vg13's HTML tags and SS14's markup tags dropped,
+    ///     entities decoded, &lt;br&gt; as a line break. Lines mixing both kinds are fine.
+    /// </summary>
+    public static string Plain(string text)
+    {
+        var stripped = Token.Replace(text, m => m.Groups[2].Value.Equals("br", StringComparison.OrdinalIgnoreCase) ? "\n" : "");
+        return Decode(FormattedMessage.RemoveMarkupPermissive(stripped));
     }
 
     /// <summary>

@@ -1,0 +1,16 @@
+vg-ui-options-hud-theme-midnight = vg13 Midnight
+vg-hud-toggle-inventory = Show or hide your inventory
+vg-hud-swap-hands = Swap hands
+vg-hud-walking = Walking (click to run)
+vg-hud-running = Running (click to walk)
+vg-hud-drop = Drop
+vg-hud-throw = Throw
+vg-hud-pull = Stop pulling
+vg-hud-storage-close = Close
+vg-hud-resist = Resist
+vg-hud-storage-xtra = You may still fit a {$size} item inside. Click here to store items.
+vg-hud-storage-size-1 = tiny
+vg-hud-storage-size-2 = small
+vg-hud-storage-size-3 = normal-sized
+vg-hud-storage-size-4 = bulky
+vg-hud-storage-size-5 = huge

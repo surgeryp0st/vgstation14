@@ -1,3 +1,4 @@
+using Content.Shared._VG.Genetics;
 using Robust.Shared.Utility;
 using Content.Shared._VG.Armor;
 using Content.Shared._VG.Body;
@@ -259,11 +260,12 @@ public sealed partial class VgCombatSystem : EntitySystem
     }
 
     /// <summary>
-    ///     vg13 ClickOn(): clicking a mob next to you, with an item or without, starts the attack delay.
+    ///     vg13 ClickOn(): clicking a mob next to you, yourself included, with an item or without, starts the attack
+    ///     delay.
     /// </summary>
     public void ClickedMob(EntityUid user, EntityUid target)
     {
-        if (target == user || !HasComp<MobStateComponent>(target) || !TryComp<VgIntentComponent>(user, out var comp))
+        if (!HasComp<MobStateComponent>(target) || !TryComp<VgIntentComponent>(user, out var comp))
             return;
 
         comp.NextAttack = _timing.CurTime + comp.AttackDelay;
@@ -276,25 +278,45 @@ public sealed partial class VgCombatSystem : EntitySystem
     /// </summary>
     public bool TryUnarmed(EntityUid user, EntityUid target)
     {
-        if (!TryComp<VgIntentComponent>(user, out var comp) || target == user || !HasComp<MobStateComponent>(target))
+        if (!TryComp<VgIntentComponent>(user, out var comp) || target == user)
             return false;
 
+        // vg13 kick_act() on things: the server's alone (the client has nothing of it to predict). A hulk's empty hand
+        // smashes walls, windows and tables first (vg13 attack_hand() on them).
+        if (!HasComp<MobStateComponent>(target))
+        {
+            if (_net.IsClient)
+                return false;
+
+            if (VgMutations.Has(EntityManager, user, VgMutations.Hulk))
+            {
+                var smash = new VgHulkSmashEvent(target);
+                RaiseLocalEvent(user, ref smash);
+                if (smash.Handled)
+                    return true;
+            }
+
+            return TryKickObject(user, target, comp);
+        }
+
         // Combat is the server's (nothing of it is predicted): the attacking client only says whether the click is
-        // ours, so SS14's hand interaction doesn't run in its place, and swings at once.
+        // ours, so SS14's hand interaction doesn't run in its place.
         if (_net.IsClient)
         {
             switch (comp.Intent)
             {
                 case VgIntent.Harm:
                 case VgIntent.Disarm:
-                    _melee.VgSwingFeedback(user, target);
-                    return true;
                 case VgIntent.Grab:
                     return true;
                 default:
                     return _standing.IsDown(target) && !_mobState.IsIncapacitated(target) && HasComp<VgStatusComponent>(target);
             }
         }
+
+        // vg13 share_contact_diseases(): whatever the intent, a hand touches the zone aimed at.
+        var contact = new Content.Shared._VG.Disease.VgContactEvent(target, Content.Shared._VG.Body.VgBodyParts.Hands, VgLimbs.PartOf(comp.Zone));
+        RaiseLocalEvent(user, ref contact);
 
         // vg13 handleSpecialAttack(): a toggled kick or bite on harm intent.
         if (TrySpecialAttack(user, target, comp))
@@ -306,7 +328,10 @@ public sealed partial class VgCombatSystem : EntitySystem
                 Disarm(user, target, comp);
                 return true;
             case VgIntent.Grab:
-                _grab.TryGrab(user, target);
+                var hand = new Content.Shared._VG.Farm.VgGrabIntentHandEvent(user);
+                RaiseLocalEvent(target, ref hand);
+                if (!hand.Handled)
+                    _grab.TryGrab(user, target);
                 return true;
             case VgIntent.Harm:
                 if (_melee.TryGetWeapon(user, out var weaponUid, out var weapon))
@@ -323,6 +348,58 @@ public sealed partial class VgCombatSystem : EntitySystem
                     ("user", Identity.Entity(user, EntityManager)), ("target", Identity.Entity(target, EntityManager))));
                 return true;
         }
+    }
+
+    /// <summary>
+    ///     vg13 do_attack_animation(): everyone who can see it is told to draw the attack. Server only.
+    /// </summary>
+    public void AttackAnimation(EntityUid attacker, EntityUid target, EntityUid tool)
+    {
+        if (!_net.IsServer || attacker == target)
+            return;
+
+        // vg13 get_dir(src, target), from where the server has them (the client may be mid-glide).
+        var xforms = EntityManager.System<SharedTransformSystem>();
+        var offset = xforms.GetWorldPosition(target) - xforms.GetWorldPosition(attacker);
+        var direction = new System.Numerics.Vector2(Step(offset.X), Step(offset.Y));
+
+        RaiseNetworkEvent(new VgAttackAnimationEvent(GetNetEntity(attacker), GetNetEntity(target), GetNetEntity(tool), direction),
+            Robust.Shared.Player.Filter.Pvs(target, entityManager: EntityManager));
+    }
+
+    private static float Step(float axis)
+    {
+        return axis > 0.01f ? 1 : axis < -0.01f ? -1 : 0;
+    }
+
+    /// <summary>
+    ///     vg13 attack(): on harm intent, an item that does damage hits the mob it's clicked on, before any other use it
+    ///     has on mobs (SS14 lights people with hot items, sprays them with extinguishers, mops them...). Guns keep their
+    ///     own rules (point blank, or pistol whipping when empty).
+    /// </summary>
+    /// <summary>vg13 <c>zone_sel.selecting == "eyes" || LIMB_HEAD</c>.</summary>
+    public bool AimsAtEyes(EntityUid user)
+    {
+        return TryComp<VgIntentComponent>(user, out var comp) &&
+            comp.Zone is Content.Shared._VG.Body.VgLimbs.Eyes or Content.Shared._VG.Body.VgLimbs.Head;
+    }
+
+    public bool HitsFirst(EntityUid user, EntityUid used, EntityUid target)
+    {
+        if (GetIntent(user) != VgIntent.Harm || target == user || !HasComp<MobStateComponent>(target) ||
+            HasComp<GunComponent>(used) || !TryComp<MeleeWeaponComponent>(used, out var weapon))
+        {
+            return false;
+        }
+
+        // vg13 utensil attack(): a loaded spoon or fork feeds them instead, and an empty fork at the eyes stabs one.
+        if (TryComp<Content.Shared._VG.Kitchen.VgUtensilComponent>(used, out var utensil) &&
+            (utensil.Loaded != null || utensil.Eyestab && AimsAtEyes(user)))
+        {
+            return false;
+        }
+
+        return _melee.GetDamage(used, user, weapon).GetTotal() > 0;
     }
 
     /// <summary>
@@ -346,14 +423,15 @@ public sealed partial class VgCombatSystem : EntitySystem
         if (!_melee.TryGetWeapon(user, out var weaponUid, out var weapon) || weaponUid != used)
             return;
 
-        // Combat is the server's: the attacking client only swings.
+        // Combat is the server's.
         if (_net.IsClient)
-        {
-            _melee.VgSwingFeedback(user, target);
             return;
-        }
 
-        _melee.AttemptLightAttack(user, weaponUid, weapon, target);
+        // vg13 obj/item on_attack(): the attack animation, hit or miss, and delayNextAttack(attack_delay), also when
+        // the thing hit is an object (a window, a machine).
+        if (_melee.AttemptLightAttack(user, weaponUid, weapon, target))
+            AttackAnimation(user, target, used);
+        DelayNextAttack(user, comp.AttackDelay);
     }
 
     /// <summary>
@@ -405,6 +483,10 @@ public sealed partial class VgCombatSystem : EntitySystem
 
         damage = damage.WithVgAttack(VgArmorType.Melee, zone);
 
+        // vg13 attacked_by(): a hulk hits twice as hard with anything.
+        if (VgMutations.Has(EntityManager, user, VgMutations.Hulk))
+            damage *= 2;
+
         if (body.Limbs.TryGetValue(zone, out var limb))
         {
             Visible(user, target, Loc.GetString("vg-attack-hit-item",
@@ -435,7 +517,14 @@ public sealed partial class VgCombatSystem : EntitySystem
             return false;
         }
 
-        // vg13: the species' punch damage and claws are added to a hit, not to a miss.
+        AttackAnimation(user, target, user);
+
+        // vg13: the species' punch damage and claws are added to a hit, not to a miss; a hulk adds 5 and knocks out
+        // more often (get_unarmed_damage(), get_knockout_chance()).
+        var hulk = VgMutations.Has(EntityManager, user, VgMutations.Hulk);
+        if (hulk)
+            amount += 5;
+
         var sharpness = species?.PunchSharpness ?? 0;
         if (species != null)
         {
@@ -455,7 +544,7 @@ public sealed partial class VgCombatSystem : EntitySystem
         var verb = Loc.GetString(species?.AttackVerb ?? "vg-attack-verb-punches");
         Visible(user, target, Loc.GetString("vg-attack-punch", ("user", userIdentity), ("target", targetIdentity), ("verb", verb)));
 
-        if (random.Prob(KnockoutChance))
+        if (random.Prob(KnockoutChance + (hulk ? 12 : 0)))
         {
             Visible(user, target, Loc.GetString("vg-attack-knockdown", ("user", userIdentity), ("target", targetIdentity)));
             _status.Knockdown(target, PunchKnockdown);
@@ -492,6 +581,8 @@ public sealed partial class VgCombatSystem : EntitySystem
             _audio.PlayPvs(MissSound, target);
             return;
         }
+
+        AttackAnimation(user, target, user);
 
         _audio.PlayPvs(ThudSound, target);
 

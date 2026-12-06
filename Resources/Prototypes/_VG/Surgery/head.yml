@@ -1,0 +1,78 @@
+# vg13 eye surgery (code/modules/surgery/eye.dm), brain repair (brainrepair.dm) and suturing (suturing.dm).
+
+- type: vgSurgeryStep
+  id: CutEyes
+  step: !type:VgCutEyesStep
+    priority: 2
+    duration: 9
+    bloodLevel: 0
+    tools:
+      VgScalpel: 100
+      ScalpelLaser: 100
+      KitchenKnife: 75
+      ShardBase: 50
+      ScalpelShiv: 50
+
+- type: vgSurgeryStep
+  id: LiftEyes
+  step: !type:VgLiftEyesStep
+    priority: 2
+    duration: 3
+    bloodLevel: 0
+    digging: true
+    tools:
+      VgRetractor: 100
+      Fork: 50
+
+- type: vgSurgeryStep
+  id: MendEyes
+  step: !type:VgMendEyesStep
+    priority: 2
+    duration: 8
+    bloodLevel: 0
+    digging: true
+    tools:
+      VgHemostat: 100
+      CableStack: 75
+      Mousetrap: 10
+
+- type: vgSurgeryStep
+  id: CauterizeEyes
+  step: !type:VgCauterizeEyesStep
+    priority: 2
+    duration: 7
+    bloodLevel: 0
+    tools:
+      VgCautery: 100
+      ScalpelLaser: 100
+      Cigarette: 75
+      Lighter: 50
+      Welder: 25
+
+- type: vgSurgeryStep
+  id: BoneChips
+  step: !type:VgBoneChipsStep
+    priority: 3
+    duration: 8
+    tools:
+      VgHemostat: 100
+      Fork: 20
+    qualities:
+      Cutting: 75
+
+- type: vgSurgeryStep
+  id: Hematoma
+  step: !type:VgHematomaStep
+    priority: 3
+    duration: 9
+    tools:
+      VgFixOVein: 100
+      CableStack: 75
+
+- type: vgSurgeryStep
+  id: SutureWounds
+  step: !type:VgSutureWoundsStep
+    duration: 2
+    tools:
+      VgSurgicalLine: 100
+      VgSynthGraft: 100

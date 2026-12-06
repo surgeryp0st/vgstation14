@@ -4,6 +4,8 @@ using Content.Shared._VG.Random;
 using Content.Shared._VG.Status;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Buckle;
+using Content.Shared.Cuffs;
+using Content.Shared.Cuffs.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.DoAfter;
@@ -44,6 +46,7 @@ public sealed partial class VgGrabSystem : EntitySystem
     [Dependency] private PullingSystem _pulling = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedBuckleSystem _buckle = default!;
+    [Dependency] private SharedCuffableSystem _cuffable = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
@@ -70,6 +73,7 @@ public sealed partial class VgGrabSystem : EntitySystem
     private static readonly TimeSpan GrabDelay = TimeSpan.FromSeconds(1);
 
     private const int SaltEscape = 20;
+    private const int SaltResist = 21;
 
     public override void Initialize()
     {
@@ -77,6 +81,7 @@ public sealed partial class VgGrabSystem : EntitySystem
 
         SubscribeLocalEvent<VgGrabberComponent, VgLifeTickEvent>(OnGrabberLifeTick);
         SubscribeLocalEvent<VgGrabberComponent, PullStoppedMessage>(OnPullStopped);
+        SubscribeLocalEvent<VgGrabberComponent, DownedEvent>(OnGrabberDowned);
         SubscribeLocalEvent<VgGrabberComponent, BeforeThrowEvent>(OnBeforeThrow);
         SubscribeLocalEvent<VgGrabberComponent, VgGrabStrangleDoAfterEvent>(OnStrangleDoAfter);
         SubscribeLocalEvent<VgGrabbedComponent, UpdateCanMoveEvent>(OnGrabbedUpdateCanMove);
@@ -153,6 +158,19 @@ public sealed partial class VgGrabSystem : EntitySystem
     public VgGrabState? GetState(EntityUid user, EntityUid victim)
     {
         return TryComp<VgGrabberComponent>(user, out var comp) && comp.Victim == victim ? comp.State : null;
+    }
+
+    /// <summary>
+    ///     Who <paramref name="user"/> has a grab on, if anyone, and how tight.
+    /// </summary>
+    public EntityUid? GetVictim(EntityUid user, out VgGrabState state)
+    {
+        state = default;
+        if (!TryComp<VgGrabberComponent>(user, out var comp))
+            return null;
+
+        state = comp.State;
+        return comp.Victim;
     }
 
     /// <summary>
@@ -259,8 +277,11 @@ public sealed partial class VgGrabSystem : EntitySystem
     {
         var victim = ent.Comp.Victim;
 
-        // vg13 confirm(): the grab breaks once they're apart.
-        if (Deleted(victim) || !_interaction.InRangeUnobstructed(ent.Owner, victim))
+        // vg13 confirm(): the grab breaks once they're apart, or when the grabber is downed or cuffed.
+        if (Deleted(victim) ||
+            _standing.IsDown(ent.Owner) ||
+            TryComp<CuffableComponent>(ent, out var cuffable) && _cuffable.IsCuffed((ent.Owner, cuffable)) ||
+            !_interaction.InRangeUnobstructed(ent.Owner, victim))
         {
             Release((ent.Owner, ent.Comp));
             return;
@@ -282,6 +303,13 @@ public sealed partial class VgGrabSystem : EntitySystem
             if (_status.AddLoseBreath(victim, 1, 3) >= 3)
                 _status.Mute(victim, 2);
         }
+    }
+
+    private void OnGrabberDowned(Entity<VgGrabberComponent> ent, ref DownedEvent args)
+    {
+        // Letting go is the server's, like the rest of a grab.
+        if (_net.IsServer && !_timing.ApplyingState)
+            Release((ent.Owner, ent.Comp));
     }
 
     /// <summary>
@@ -333,6 +361,39 @@ public sealed partial class VgGrabSystem : EntitySystem
             ("target", Identity.Entity(ent, EntityManager)),
             ("user", Identity.Entity(ent.Comp.Grabber, EntityManager))));
         Release(ent.Comp.Grabber);
+    }
+
+    /// <summary>
+    ///     vg13 resist() on grabs: a passive grab ends, an aggressive one breaks one time in four, a headlock one in
+    ///     twenty. Whether there was a grab to resist. Server only.
+    /// </summary>
+    public bool Resist(EntityUid victim)
+    {
+        if (!TryComp<VgGrabbedComponent>(victim, out var grabbed) || grabbed.LifeStage > ComponentLifeStage.Running)
+            return false;
+
+        var grabber = grabbed.Grabber;
+        var state = GetState(grabber, victim);
+        if (state == null)
+            return false;
+
+        if (state == VgGrabState.Passive)
+        {
+            Release(grabber);
+            return true;
+        }
+
+        var random = VgPredictedRandom.Create(_timing.CurTick, GetNetEntity(victim).Id, SaltResist);
+        if (state is VgGrabState.Aggressive or VgGrabState.Neck && random.Prob(state == VgGrabState.Aggressive ? 25 : 5))
+        {
+            var key = state == VgGrabState.Aggressive ? "vg-grab-break-free" : "vg-grab-break-headlock";
+            Visible(victim, victim, Loc.GetString(key,
+                ("target", Identity.Entity(victim, EntityManager)),
+                ("user", Identity.Entity(grabber, EntityManager))));
+            Release(grabber);
+        }
+
+        return true;
     }
 
     /// <summary>

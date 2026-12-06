@@ -268,8 +268,8 @@
 
 - type: reaction
   id: CafeLatte
-  reactants:
-    Coffee:
+  reactants: # VG: vg13 makes lattes from espresso
+    espresso:
       amount: 1
     Milk:
       amount: 1
@@ -404,15 +404,15 @@
   id: Eggnog
   requiredMixerCategories:
   - Shake
-  reactants:
+  reactants: # VG: vg13's recipe (milk 2, cream 1, egg yolk 0.4 makes 3)
     Egg:
-      amount: 1
+      amount: 0.4
     Milk:
-      amount: 4
-    Rum:
-      amount: 5
+      amount: 2
+    Cream:
+      amount: 1
   products:
-    Eggnog: 10
+    Eggnog: 3
 
 - type: reaction
   id: ElectricShark
@@ -446,18 +446,7 @@
   products:
     ErikaSurprise: 6
 
-- type: reaction
-  id: EthanolBreakdown
-  source: true
-  requiredMixerCategories:
-  - Electrolysis
-  reactants:
-    Ethanol:
-      amount: 9
-  products:
-    Hydrogen: 6
-    Carbon: 2
-    Oxygen: 1
+# VG: EthanolBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
 - type: reaction
   id: FourteenLoko
@@ -540,7 +529,7 @@
   reactants:
     GargleBlaster:
       amount: 1
-    THC:
+    psilocybin: # VG: vg13's recipe (psilocybin, not THC)
       amount: 1
   products:
     HippiesDelight: 2
@@ -559,14 +548,14 @@
 
 - type: reaction
   id: HotCocoa
-  minTemp: 350
+  minTemp: 333.15 # VG: vg13's recipe (milk 5, coco 1 at 60 C makes 5); water and coco make vg13's subhuman cocoa
   reactants:
-    Water:
-      amount: 1
+    Milk:
+      amount: 5
     CocoaPowder:
       amount: 1
   products:
-    HotCocoa: 2
+    HotCocoa: 5
 
 - type: reaction
   id: IceCream
@@ -602,13 +591,13 @@
 
 - type: reaction
   id: IcedCoffee
-  reactants:
+  reactants: # VG: vg13's recipe (ice 1, coffee 3 makes 4)
     Coffee:
-      amount: 2
+      amount: 3
     Ice:
       amount: 1
   products:
-    IcedCoffee: 3
+    IcedCoffee: 4
 
 - type: reaction
   id: IcedGreenTea
@@ -622,13 +611,13 @@
 
 - type: reaction
   id: IcedTea
-  reactants:
+  reactants: # VG: vg13's recipe (ice 1, tea 3 makes 4)
     Ice:
       amount: 1
     Tea:
-      amount: 2
+      amount: 3
   products:
-    IcedTea: 3
+    IcedTea: 4
 
 - type: reaction
   id: IrishBool
@@ -732,8 +721,7 @@
 
 - type: reaction
   id: Lemonade
-  requiredMixerCategories:
-  - Stir
+  # VG: no stirring needed, as in vg13.
   reactants:
     JuiceLemon:
       amount: 1
@@ -885,27 +873,15 @@
 
 - type: reaction
   id: NuclearCola
-  reactants:
+  reactants: # VG: vg13's recipe (uranium 1, cola 6 makes 6)
     Cola:
-      amount: 5
+      amount: 6
     Uranium:
       amount: 1
   products:
-    NuclearCola: 5
+    NuclearCola: 6
 
-- type: reaction
-  id: NuclearColaBreakdown
-  source: true
-  requiredMixerCategories:
-  - Centrifuge
-  reactants:
-    NuclearCola:
-      amount: 10 # assuming we loose all o2 released as gas in the centrifugal process
-  products:
-    Ipecac: 2
-    Water: 2
-    Sugar: 2
-    Uranium: 1
+# VG: NuclearColaBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
 - type: reaction
   id: Patron
@@ -1106,8 +1082,8 @@
 
 - type: reaction
   id: SoyLatte
-  reactants:
-    Coffee:
+  reactants: # VG: vg13 makes lattes from espresso
+    espresso:
       amount: 1
     MilkSoy:
       amount: 1
@@ -1349,17 +1325,7 @@
   products:
     Vodka: 2
 
-- type: reaction
-  id: WaterBreakdown
-  source: true
-  requiredMixerCategories:
-  - Electrolysis
-  reactants:
-    Water:
-      amount: 3
-  products:
-    Hydrogen: 2
-    Oxygen: 1
+# VG: WaterBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
 - type: reaction
   id: WhiteGilgamesh
@@ -1389,17 +1355,17 @@
   id: Caipirinha
   requiredMixerCategories:
   - Shake
-  reactants:
+  reactants: # VG: vg13's recipe (rum 4, lime juice 1, mint essence 2, sugar 1 makes 6)
     Rum:
-      amount: 1
+      amount: 4
     JuiceLime:
       amount: 1
+    mintessence:
+      amount: 2
     Sugar:
       amount: 1
-    Ice:
-      amount: 1
   products:
-    Caipirinha: 4
+    Caipirinha: 6
 
 - type: reaction
   id: Daiquiri
@@ -1475,13 +1441,13 @@
 
 - type: reaction
   id: Mimosa
-  reactants:
+  reactants: # VG: vg13's recipe (champagne 1, orange juice 1 makes 2)
     JuiceOrange:
-      amount: 2
+      amount: 1
     Champagne:
       amount: 1
   products:
-    Mimosa: 3
+    Mimosa: 2
 
 - type: reaction
   id: MoscowMule
@@ -1549,30 +1515,16 @@
   products:
     BacchusBlessing: 4
 
-- type: reaction
-  id: TeaPowderBreakdown
-  source: true
-  requiredMixerCategories:
-  - Electrolysis
-  reactants:
-    TeaPowder:
-      amount: 5
-  products:
-    Carbon: 2
-    Fluorine: 2
-    Hydrogen: 0.5
-    Oxygen: 0.5
+# VG: TeaPowderBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
 - type: reaction
   id: ChangelingSting
-  reactants:
-    AcidSpit:
+  reactants: # VG: vg13's recipe (screwdriver, lime and lemon juice, 1 each, make 5)
+    ScrewdriverCocktail:
       amount: 1
-    Whiskey:
+    JuiceLime:
       amount: 1
-    SodaWater:
-      amount: 1
-    Ice:
+    JuiceLemon:
       amount: 1
   products:
-    ChangelingSting: 2
+    ChangelingSting: 5

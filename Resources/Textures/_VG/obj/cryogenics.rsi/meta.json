@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/cryogenics.dmi",
+  "size": {
+    "x": 32,
+    "y": 64
+  },
+  "states": [
+    {
+      "name": "lid0"
+    },
+    {
+      "name": "lid1",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "pod0"
+    },
+    {
+      "name": "pod0_open"
+    },
+    {
+      "name": "pod1"
+    },
+    {
+      "name": "moverlay_full",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "moverlay_health"
+    },
+    {
+      "name": "moverlay_crit",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "moverlay_dead"
+    },
+    {
+      "name": "nomix",
+      "delays": [
+        [
+          1.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "name": "moverlay_mask"
+    },
+    {
+      "name": "moverlay_health_3"
+    },
+    {
+      "name": "moverlay_health_4"
+    },
+    {
+      "name": "moverlay_health_5"
+    },
+    {
+      "name": "moverlay_health_6"
+    },
+    {
+      "name": "moverlay_health_7"
+    },
+    {
+      "name": "moverlay_health_8"
+    },
+    {
+      "name": "moverlay_health_9"
+    },
+    {
+      "name": "moverlay_health_10"
+    },
+    {
+      "name": "moverlay_health_11"
+    },
+    {
+      "name": "moverlay_health_12"
+    },
+    {
+      "name": "moverlay_health_13"
+    },
+    {
+      "name": "moverlay_health_14"
+    },
+    {
+      "name": "moverlay_health_15"
+    },
+    {
+      "name": "moverlay_health_16"
+    },
+    {
+      "name": "moverlay_health_17"
+    },
+    {
+      "name": "moverlay_crit_3",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "moverlay_crit_4",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "moverlay_crit_5",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "moverlay_crit_6",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "moverlay_crit_7",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "moverlay_crit_8",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "moverlay_crit_9",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "moverlay_crit_10",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "moverlay_crit_11",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "moverlay_crit_12",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "moverlay_crit_13",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "moverlay_crit_14",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "moverlay_crit_15",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "moverlay_crit_16",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "moverlay_crit_17",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    }
+  ]
+}

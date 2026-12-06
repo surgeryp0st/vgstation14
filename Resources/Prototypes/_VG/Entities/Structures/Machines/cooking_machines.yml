@@ -1,0 +1,423 @@
+# vg13 /obj/machinery/cooking (cooking_machines.dm) other than the deep fryer: see VgCookingMachineSystem.
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: VgCookingMachineBase
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Appearance
+  - type: InteractionOutline
+  - type: Anchorable
+  - type: ApcPowerReceiver
+    powerLoad: 20
+  - type: ExtensionCableReceiver
+  - type: ContainerContainer
+    containers:
+      vg_cook_ingredient: !type:ContainerSlot
+  - type: UserInterface
+    interfaces:
+      enum.VgCookingMachineUiKey.Key:
+        type: VgCookingMachineBoundUserInterface
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: VgCookingMachineBase
+  id: VgEzBakeOven
+  name: Waffle Inc. Ez-bake FUN oven
+  description: Cookies are ready, dear.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cooking_machines.rsi
+    noRot: true
+    layers:
+    - state: oven_off
+      map: ["enum.VgCookingMachineVisuals.State"]
+  - type: Icon
+    sprite: _VG/obj/cooking_machines.rsi
+    state: oven_off
+  - type: GenericVisualizer
+    visuals:
+      enum.VgCookingMachineVisuals.State:
+        enum.VgCookingMachineVisuals.State:
+          oven_off: { state: oven_off }
+          oven_on: { state: oven_on }
+  - type: VgCookingMachine
+    choices:
+    - VgFoodCustomizableCookBread
+    - VgFoodCustomizableCookCake
+    - VgFoodCustomizableCookDonkpocket
+    - VgFoodCustomizableCookJelly
+    - VgFoodCustomizableCookKebab
+    - VgFoodCustomizableCookPie
+    - VgFoodCustomizableCookSalad
+    - VgFoodCustomizableCookWaffles
+
+- type: entity
+  parent: VgCookingMachineBase
+  id: VgCandyMachine
+  name: candy machine
+  description: Makes you the candyman.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cooking_machines.rsi
+    noRot: true
+    layers:
+    - state: mixer_off
+      map: ["enum.VgCookingMachineVisuals.State"]
+  - type: Icon
+    sprite: _VG/obj/cooking_machines.rsi
+    state: mixer_off
+  - type: GenericVisualizer
+    visuals:
+      enum.VgCookingMachineVisuals.State:
+        enum.VgCookingMachineVisuals.State:
+          mixer_off: { state: mixer_off }
+          mixer_on: { state: mixer_on }
+  - type: VgCookingMachine
+    offState: mixer_off
+    onState: mixer_on
+    cookSound: /Audio/_VG/Machines/juicer.ogg
+    nestedChoicesMessage: vg-cook-already-candy
+    choices:
+    - VgFoodCustomizableCandyBar
+    - VgFoodCustomizableCandyCandycane
+    - VgFoodCustomizableCandyCash
+    - VgFoodCustomizableCandyCoin
+    - VgFoodCustomizableCandyCookie
+    - VgFoodCustomizableCandyCotton
+    - VgFoodCustomizableCandyDonut
+    - VgFoodCustomizableCandyGum
+    - VgFoodCustomizableCandyGummybear
+    - VgFoodCustomizableCandyGummyworm
+    - VgFoodCustomizableCandyJawbreaker
+    - VgFoodCustomizableCandyJellybean
+    - VgFoodCustomizableCandySucker
+
+- type: entity
+  parent: VgCookingMachineBase
+  id: VgStill
+  name: still
+  description: Alright, so, t'make some moonshine, fust yo' gotta combine some of this hyar egg wif th' deep fried sausage.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cooking_machines.rsi
+    noRot: true
+    layers:
+    - state: still_off
+      map: ["enum.VgCookingMachineVisuals.State"]
+  - type: Icon
+    sprite: _VG/obj/cooking_machines.rsi
+    state: still_off
+  - type: GenericVisualizer
+    visuals:
+      enum.VgCookingMachineVisuals.State:
+        enum.VgCookingMachineVisuals.State:
+          still_off: { state: still_off }
+          still_on: { state: still_on }
+  - type: VgCookingMachine
+    offState: still_off
+    onState: still_on
+    cookSound: /Audio/_VG/Machines/juicer.ogg
+    grownOnly: true
+    cookTemperature: 0
+    choices:
+    - VgDrinkBottleCustomizableWine
+    - VgDrinkBottleCustomizableWhiskey
+    - VgDrinkBottleCustomizableVermouth
+    - VgDrinkBottleCustomizableVodka
+    - VgDrinkBottleCustomizableAle
+    - VgDrinkBottleCustomizableDegreaser
+
+- type: entity
+  parent: VgCookingMachineBase
+  id: VgCerealMaker
+  name: cereal maker
+  description: Sorry, Dann-O's are not available. But everything else is.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cooking_machines.rsi
+    noRot: true
+    layers:
+    - state: cereal_off
+      map: ["enum.VgCookingMachineVisuals.State"]
+  - type: Icon
+    sprite: _VG/obj/cooking_machines.rsi
+    state: cereal_off
+  - type: GenericVisualizer
+    visuals:
+      enum.VgCookingMachineVisuals.State:
+        enum.VgCookingMachineVisuals.State:
+          cereal_off: { state: cereal_off }
+          cereal_on: { state: cereal_on }
+  - type: VgCookingMachine
+    mode: Cereal
+    offState: cereal_off
+    onState: cereal_on
+    nested:
+    - word: cereal
+      message: vg-cook-already-cereal
+
+- type: entity
+  parent: [ VgCookingMachineBase, ConstructibleMachine ]
+  id: VgGrill
+  name: grill
+  description: Backyard grilling, IN SPACE.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cooking_machines.rsi
+    noRot: true
+    layers:
+    - state: grill_off
+      map: ["enum.VgCookingMachineVisuals.State"]
+  - type: Icon
+    sprite: _VG/obj/cooking_machines.rsi
+    state: grill_off
+  - type: GenericVisualizer
+    visuals:
+      enum.VgCookingMachineVisuals.State:
+        enum.VgCookingMachineVisuals.State:
+          grill_off: { state: grill_off }
+          grill_on: { state: grill_on }
+  - type: VgCooktop # vg13 is_cooktop: a frying pan cooks on it (500 W, 90%, a 0.5 s tick)
+    energy: 225
+    needsPower: true
+  - type: VgCookingMachine
+    mode: Grill
+    offState: grill_off
+    onState: grill_on
+    cookTime: 21
+    recursive: true
+    solution: cook
+    nested:
+    - word: fried
+      message: vg-cook-already-fried
+    - word: rotisserie
+      message: vg-cook-already-rotisserie
+    - word: grilled
+      message: vg-cook-already-grilled
+  - type: Solution
+    id: cook
+    solution:
+      maxVol: 50
+  - type: RefillableSolution
+    solution: cook
+  - type: ExaminableSolution
+    solution: cook
+  - type: Machine
+    board: ElectricGrillMachineCircuitboard # SS14's grill board builds vg13's grill
+  - type: ContainerContainer
+    containers:
+      vg_cook_ingredient: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+
+- type: entity
+  parent: [ VgCookingMachineBase, ConstructibleMachine ]
+  id: VgConfectionator
+  name: confectionator
+  description: Creates sugar copies of stuff.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cooking_machines.rsi
+    noRot: true
+    layers:
+    - state: confectionator_off
+      map: ["enum.VgCookingMachineVisuals.State"]
+  - type: Icon
+    sprite: _VG/obj/cooking_machines.rsi
+    state: confectionator_off
+  - type: GenericVisualizer
+    visuals:
+      enum.VgCookingMachineVisuals.State:
+        enum.VgCookingMachineVisuals.State:
+          confectionator_off: { state: confectionator_off }
+          confectionator_on: { state: confectionator_on }
+          confectionator_empty: { state: confectionator_empty }
+  - type: VgCookingMachine
+    mode: Sugar
+    offState: confectionator_off
+    onState: confectionator_on
+    emptyState: confectionator_empty
+    cookTime: 10
+    recursive: true
+    solution: cook
+    minReagent: 50
+    notEnoughMessage: vg-cook-no-sugar
+    startSound: /Audio/_VG/Machines/juicer.ogg
+    cookSound: null
+    nested:
+    - word: sugar
+      message: vg-cook-already-sugar
+  - type: Solution
+    id: cook
+    solution:
+      maxVol: 400
+      reagents:
+      - ReagentId: Sugar
+        Quantity: 300
+  - type: RefillableSolution
+    solution: cook
+  - type: ExaminableSolution
+    solution: cook
+  - type: Machine
+    board: VgConfectionatorMachineCircuitboard
+  - type: ContainerContainer
+    containers:
+      vg_cook_ingredient: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+
+- type: entity
+  parent: VgCookingMachineBase
+  id: VgFoodPress
+  name: food press
+  description: Press your nutriment into various fun shapes!
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cooking_machines.rsi
+    noRot: true
+    layers:
+    - state: oven_off
+      map: ["enum.VgCookingMachineVisuals.State"]
+  - type: Icon
+    sprite: _VG/obj/cooking_machines.rsi
+    state: oven_off
+  - type: GenericVisualizer
+    visuals:
+      enum.VgCookingMachineVisuals.State:
+        enum.VgCookingMachineVisuals.State:
+          oven_off: { state: oven_off }
+          oven_on: { state: oven_on }
+  - type: VgCookingMachine
+    cookSound: /Audio/_VG/Machines/juicer.ogg
+    nestedChoicesMessage: vg-cook-already-pressed
+    pressModes:
+    - name: vg-cook-press-candy
+      choices:
+      - VgFoodCustomizableCandyBar
+      - VgFoodCustomizableCandyCandycane
+      - VgFoodCustomizableCandyCash
+      - VgFoodCustomizableCandyCoin
+      - VgFoodCustomizableCandyCookie
+      - VgFoodCustomizableCandyCotton
+      - VgFoodCustomizableCandyDonut
+      - VgFoodCustomizableCandyGum
+      - VgFoodCustomizableCandyGummybear
+      - VgFoodCustomizableCandyGummyworm
+      - VgFoodCustomizableCandyJawbreaker
+      - VgFoodCustomizableCandyJellybean
+      - VgFoodCustomizableCandySucker
+    - name: vg-cook-press-baked
+      choices:
+      - VgFoodCustomizableCookBread
+      - VgFoodCustomizableCookCake
+      - VgFoodCustomizableCookDonkpocket
+      - VgFoodCustomizableCookJelly
+      - VgFoodCustomizableCookKebab
+      - VgFoodCustomizableCookPie
+      - VgFoodCustomizableCookSalad
+      - VgFoodCustomizableCookWaffles
+    - name: vg-cook-press-cereal
+      mode: Cereal
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgConfectionatorMachineCircuitboard
+  name: confectionator machine board
+  description: A machine printed circuit board for a confectionator.
+  components:
+  - type: Sprite
+    state: service
+  - type: MachineBoard
+    prototype: VgConfectionator
+    tagRequirements:
+      VgMicroLaser:
+        amount: 1
+        defaultPrototype: VgMicroLaser
+      VgScanningModule:
+        amount: 1
+        defaultPrototype: VgScanningModule
+      VgMatterBin:
+        amount: 1
+        defaultPrototype: VgMatterBin
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: VgConfectionatorMachineCircuitboard
+  result: VgConfectionatorMachineCircuitboard
+
+# vg13 /obj/machinery/oven: see VgOvenSystem. A reagent container goes in and is heated while it is on.
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  id: VgOven
+  name: oven
+  description: For the chef that has everything.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cooking_machines.rsi
+    snapCardinals: true
+    layers:
+    - state: oven_off
+      map: ["enum.VgOvenVisuals.On"]
+  - type: Icon
+    sprite: _VG/obj/cooking_machines.rsi
+    state: oven_off
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgOvenVisuals.On:
+        enum.VgOvenVisuals.On:
+          True: { state: oven_on }
+          False: { state: oven_off }
+  - type: VgOven
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: ContainerContainer
+    containers:
+      vg_oven: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vg_oven
+  - type: Machine
+    board: VgOvenMachineCircuitboard
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgOvenMachineCircuitboard
+  name: oven machine board
+  description: A machine printed circuit board for an oven.
+  components:
+  - type: Sprite
+    state: service
+  - type: MachineBoard
+    prototype: VgOven
+    tagRequirements:
+      VgCapacitor:
+        amount: 2
+        defaultPrototype: VgCapacitor
+      VgMicroLaser:
+        amount: 3
+        defaultPrototype: VgMicroLaser
+      VgConsoleScreen:
+        amount: 1
+        defaultPrototype: VgConsoleScreen
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: VgOvenMachineCircuitboard
+  result: VgOvenMachineCircuitboard

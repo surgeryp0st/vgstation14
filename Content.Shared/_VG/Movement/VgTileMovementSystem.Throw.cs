@@ -138,13 +138,24 @@ public sealed partial class VgTileMovementSystem
 
             var velocity = body.LinearVelocity;
             _physics.SetLinearVelocity(uid, Vector2.Zero, body: body);
+            StartObjectDrift(uid, xform, velocity, now);
+        }
+    }
+
+    /// <summary>
+    ///     Sets something loose drifting a tile every half second the way it was going (world space), as vg13's
+    ///     process_inertia() does for anything that moved onto a tile without gravity.
+    /// </summary>
+    private void StartObjectDrift(EntityUid uid, TransformComponent xform, Vector2 direction, TimeSpan now)
+    {
+        {
             EnsureComp<VgGlideComponent>(uid);
 
             var frame = ThrowFrame(uid, null);
             var start = _transform.GetWorldPosition(xform);
             var startTile = FrameTile(frame, start);
             // Somewhere far off the way it was going.
-            var targetTile = FrameTile(frame, start + Vector2.Normalize(velocity) * 1000);
+            var targetTile = FrameTile(frame, start + Vector2.Normalize(direction) * 1000);
 
             var comp = EnsureComp<VgThrownComponent>(uid);
             comp.Drift = true;
@@ -163,6 +174,26 @@ public sealed partial class VgTileMovementSystem
             comp.XMajor = comp.DistX > comp.DistY;
             comp.Error = comp.XMajor ? comp.DistX / 2f : comp.DistY / 2f;
         }
+    }
+
+    /// <summary>
+    ///     vg13 Move()'s set_inertia(last_move) and turf Entered()'s inertial_drift(): a loose object stepped (pushed,
+    ///     slid, let go of) onto a tile without gravity drifts on the way it went, unless whoever pulls it holds it.
+    /// </summary>
+    private void ObjectStepped(EntityUid uid, Direction dir)
+    {
+        if (_net.IsClient || !_tileThrows || HasComp<VgThrownComponent>(uid) || HasComp<ThrownItemComponent>(uid))
+            return;
+
+        var xform = Transform(uid);
+        if (xform.Anchored || !ZeroGravityAt(uid) ||
+            TryComp<Content.Shared.Movement.Pulling.Components.PullableComponent>(uid, out var pullable) && pullable.BeingPulled)
+        {
+            return;
+        }
+
+        var frame = ThrowFrame(uid, null);
+        StartObjectDrift(uid, xform, frame.Rotation.RotateVec(dir.ToVec()), _timing.CurTime);
     }
 
     private TimeSpan _nextObjectDrift;

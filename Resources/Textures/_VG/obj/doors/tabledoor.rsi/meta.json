@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/doors/tabledoor.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "wooddoor_closed",
+      "directions": 4
+    },
+    {
+      "name": "wooddoor_open",
+      "directions": 4
+    },
+    {
+      "name": "metaldoor_closed",
+      "directions": 4
+    },
+    {
+      "name": "metaldoor_open",
+      "directions": 4
+    },
+    {
+      "name": "rmetaldoor_closed",
+      "directions": 4
+    },
+    {
+      "name": "rmetaldoor_open",
+      "directions": 4
+    },
+    {
+      "name": "glassdoor_closed",
+      "directions": 4
+    },
+    {
+      "name": "glassdoor_open",
+      "directions": 4
+    },
+    {
+      "name": "pglassdoor_closed",
+      "directions": 4
+    },
+    {
+      "name": "pglassdoor_open",
+      "directions": 4
+    },
+    {
+      "name": "plasticdoor_closed",
+      "directions": 4
+    },
+    {
+      "name": "plasticdoor_open",
+      "directions": 4
+    },
+    {
+      "name": "brassdoor_closed",
+      "directions": 4
+    },
+    {
+      "name": "brassdoor_open",
+      "directions": 4
+    }
+  ]
+}

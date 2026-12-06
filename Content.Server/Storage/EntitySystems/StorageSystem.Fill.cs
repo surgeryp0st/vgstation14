@@ -66,6 +66,7 @@ public sealed partial class StorageSystem
             .OrderByDescending(x => ItemSystem.GetItemShape(x.Comp).GetArea());
 
         ClearCantFillReasons();
+        using var vgSpawning = EntityManager.System<Content.Shared._VG.Storage.VgStorageSystem>().SpawningContents(); // VG: spawned contents skip vg13's limits
         foreach (var ent in sortedItems)
         {
             if (Insert(uid, ent, out _, out var reason, storageComp: storage, playSound: false))

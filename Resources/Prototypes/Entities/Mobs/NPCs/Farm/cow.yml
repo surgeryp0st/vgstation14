@@ -4,6 +4,8 @@
   name: cow
   description: Moo.
   components:
+  - type: VgWander # VG: vg13 turns_per_move
+    turnsPerMove: 5
   - type: Sprite
     sprite: Mobs/Animals/Farm/cow.rsi
     drawdepth: Mobs

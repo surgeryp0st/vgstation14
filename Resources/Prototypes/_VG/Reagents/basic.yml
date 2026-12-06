@@ -47,6 +47,7 @@
 - type: vgReagent
   id: Radium
   effects:
+  - !type:VgImmuneOverload
   - !type:VgAdjustRadiation
     amount: 2
 

@@ -16,6 +16,7 @@ namespace Content.Server.Atmos.Piping.Unary.Components
         /// By default, all air vents start enabled, whether linked to an alarm or not.
         /// </summary>
         [ViewVariables(VVAccess.ReadWrite)]
+        [DataField] // VG: vg13 maps its dual-port vents off
         public bool Enabled { get; set; } = true;
 
         [ViewVariables]

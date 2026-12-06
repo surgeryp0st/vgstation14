@@ -59,17 +59,5 @@
   products:
     Holywater: 1
 
-- type: reaction
-  id: Hivarol
-  requiredMixerCategories:
-  - Electrolysis
-  minTemp: 370
-  reactants:
-    LivingTissue:
-      amount: 1
-    Histamine:
-      amount: 1
-    Impedrezene:
-      amount: 1
-  products:
-    Hivarol: 1
+# VG: Hivarol removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
+

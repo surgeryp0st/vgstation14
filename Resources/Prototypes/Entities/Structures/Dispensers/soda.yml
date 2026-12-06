@@ -24,38 +24,27 @@
     guides:
     - Bartender
     - Drinks
+  # VG: vg13's soda dispenser makes its drinks from energy (VgChemDispenserSystem).
+  - type: VgChemDispenser
+    reagents: [ SpaceMountainWind, SodaWater, LemonLime, DrGibb, Cola, Ice, TonicWater ]
+    temperatures:
+      Ice: 273.15
+    upgradeReagents: [ Plasma ] # VG: vg13 upgrade_chems, with every part at tier 4
+  - type: ActivatableUI
+    key: enum.VgChemDispenserUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.VgChemDispenserUiKey.Key:
+        type: VgChemDispenserBoundUserInterface
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
 
 - type: entity
   parent: SodaDispenserEmpty
   id: SodaDispenser
   suffix: Filled
   components:
-  - type: EntityTableContainerFill
-    containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: DrinkCoconutWaterJug
-        - id: DrinkCoffeeJug
-        - id: DrinkColaBottleFull
-        - id: DrinkCreamCartonXL
-        - id: DrinkDrGibbJug
-        - id: DrinkEnergyDrinkJug
-        - id: DrinkGreenTeaJug
-        - id: DrinkGrenadineBottleFull
-        - id: DrinkIceJug
-        - id: DrinkJuiceLemonJug
-        - id: DrinkJuiceLimeCartonXL
-        - id: DrinkJuiceOrangeCartonXL
-        - id: DrinkJuicePineappleJug
-        - id: DrinkJuiceTomatoJug
-        - id: DrinkLemonLimeJug
-        - id: DrinkMilkJug
-        - id: DrinkRootBeerJug
-        - id: DrinkSodaWaterBottleFull
-        - id: DrinkSolDryJug
-        - id: DrinkSpaceMountainWindBottleFull
-        - id: DrinkSpaceUpBottleFull
-        - id: DrinkSugarJug
-        - id: DrinkTeaJug
-        - id: DrinkTonicWaterBottleFull
-        - id: DrinkWaterMelonJuiceJug
+  # VG: vg13's mapped dispenser: 100 energy, full. No bottles: it makes its drinks.
+  - type: VgChemDispenser
+    energy: 100
+    maxEnergy: 100

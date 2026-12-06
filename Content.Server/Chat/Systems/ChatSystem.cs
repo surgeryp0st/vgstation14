@@ -31,6 +31,8 @@ namespace Content.Server.Chat.Systems;
 public sealed partial class ChatSystem : SharedChatSystem
 {
     [Dependency] private Content.Server._VG.Telepathy.VgTelepathySystem _vgTelepathy = default!; // VG
+    [Dependency] private Content.Server._VG.Preferences.VgHandicapSystem _vgHandicaps = default!; // VG
+    [Dependency] private Content.Server._VG.Genetics.VgGeneticsSystem _vgGenetics = default!; // VG
     [Dependency] private IReplayRecordingManager _replay = default!;
     [Dependency] private IConfigurationManager _configurationManager = default!;
     [Dependency] private IChatManager _chatManager = default!;
@@ -226,6 +228,13 @@ public sealed partial class ChatSystem : SharedChatSystem
                 // VG: a mouthless species (mushroom people) speaks by telepathy
                 if (_vgTelepathy.TryRedirectSpeech(source, message))
                     break;
+
+                // VG: the quiet gene (vg13 M_WHISPER) whispers everything
+                if (_vgGenetics.ForcesWhisper(source))
+                {
+                    SendEntityWhisper(source, message, range, null, nameOverride, hideLog, ignoreActionBlocker);
+                    break;
+                }
 
                 SendEntitySpeak(source, message, range, nameOverride, hideLog, ignoreActionBlocker);
                 break;

@@ -48,6 +48,13 @@ public sealed partial class VgOrgan
     [DataField]
     public EntProtoId? RemovedPrototype;
 
+    /// <summary>
+    ///     vg13 /datum/organ/internal/kidney/filter, the robotic "toxin filters": heal toxin damage twice as often
+    ///     whatever its amount, and filter toxins out of the blood every Life() tick.
+    /// </summary>
+    [DataField]
+    public bool Filter;
+
     [DataField]
     public float Damage;
 
@@ -77,6 +84,7 @@ public sealed partial class VgOrgan
         Vital = other.Vital;
         Robotic = other.Robotic;
         RemovedPrototype = other.RemovedPrototype;
+        Filter = other.Filter;
         Damage = other.Damage;
         GermLevel = other.GermLevel;
         CutAway = other.CutAway;

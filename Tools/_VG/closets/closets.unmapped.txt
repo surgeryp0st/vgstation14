@@ -1,0 +1,126 @@
+# vg13 items in closets on the map with no SS14 counterpart in items.yml (count = closets on the map)
+7	/obj/item/weapon/paper/demotion_key	Human Resources: Demotion Fax Key
+6	/obj/item/clothing/glasses/scanner/material	optical material scanner
+6	/obj/item/device/pager	station alerts pager
+6	/obj/item/weapon/bee_net	bug net
+6	/obj/item/clothing/under/pj/red	red pj's
+6	/obj/item/clothing/under/pj/blue	blue pj's
+6	/obj/item/clothing/head/pajamahat/blue	pajama hat
+6	/obj/item/clothing/head/pajamahat/red	pajama hat
+5	/obj/item/weapon/rcl	rapid cable layer (RCL)
+5	/obj/item/weapon/storage/belt/archaeology	excavation gear-belt
+5	/obj/item/weapon/storage/box/excavation	excavation pick set
+4	/obj/item/mulebot_laser	mulebot laser pointing device
+4	/obj/item/taperoll/engineering	engineering tape
+4	/obj/item/clothing/monkeyclothes/doctor	monkey-sized doctor clothes
+3	/obj/item/taperoll/viro	biohazard tape
+3	/obj/item/clothing/under/cia	casual IAA outfit
+3	/obj/item/clothing/suit/storage/lawyer/bluejacket	Blue Suit Jacket
+3	/obj/item/clothing/suit/storage/lawyer/purpjacket	Purple Suit Jacket
+3	/obj/item/clothing/accessory/rad_patch	\improper dosimeter
+3	/obj/item/weapon/melee/telebaton	telescopic baton
+3	/obj/item/taperoll/atmos	atmospherics tape
+3	/obj/item/pipe_planner	pipe planner
+3	/obj/item/ammo_storage/box/flare	ammo box (flare shells)
+3	/obj/item/device/rcd/rpd	\improper Rapid-Piping-Device (RPD)
+3	/obj/item/firefoam_popper	Firefoam Popper
+3	/obj/item/device/depth_scanner	depth analysis scanner
+3	/obj/item/device/core_sampler	core sampler
+3	/obj/item/device/measuring_tape	measuring tape
+3	/obj/item/clothing/under/rank/nursesuit	nurse's suit
+3	/obj/item/clothing/head/nursehat	nurse's hat
+3	/obj/item/clothing/under/rank/nurse	nurse's dress
+3	/obj/item/mounted/poster/cargo	rolled-up poster
+2	/obj/item/clothing/under/shorts/black	athletic shorts
+2	/obj/item/weapon/cartridge/cmo	\improper Med-U DELUXE
+2	/obj/item/weapon/card/debit/preferred/department/medical	\improper department debit card
+2	/obj/item/weapon/switchtool/surgery	surgeon's switchtool
+2	/obj/item/weapon/cartridge/rd	\improper Signal Ace DELUXE
+2	/obj/item/weapon/switchtool/holo	holo switchtool
+2	/obj/item/weapon/card/debit/preferred/department/science	\improper department debit card
+2	/obj/item/device/artifact_finder	\improper Anomalous Energies Locator
+2	/obj/item/clothing/suit/captunic	captain's parade tunic
+2	/obj/item/clothing/suit/storage/capjacket	captain's uniform jacket
+2	/obj/item/weapon/cartridge/captain	\improper Value-PAK Cartridge
+2	/obj/item/weapon/card/debit/preferred/department/elite/command	\improper department debit card
+2	/obj/item/weapon/storage/fancy/vials	vial storage box
+2	/obj/item/weapon/book/manual/chemistry_manual	Chemistry 101
+2	/obj/item/weapon/reagent_containers/glass/jar/erlenmeyer	comically large erlenmeyer flask
+2	/obj/item/weapon/storage/bag/gadgets/part_replacer/basic_PED	part exchange device
+2	/obj/item/device/device_analyser	device analyzer
+2	/obj/item/device/assembly_frame	assembly frame
+2	/obj/item/clothing/glasses/welding	welding goggles
+2	/obj/item/weapon/storage/box/teargas	box of teargas grenades (WARNING)
+2	/obj/item/device/pda/syndicate/door	Military PDA
+2	/obj/item/weapon/storage/bag/ammo_pouch	ammunition pouch
+2	/obj/item/clothing/accessory/holster/knife/boot/preloaded/tactical	knife holster
+2	/obj/item/clothing/under/vox/vox_casual	alien clothing
+2	/obj/item/clothing/head/peaked	peaked cap
+2	/obj/item/clothing/head/garrison	garrison cap
+1	/obj/item/clothing/under/shorts/grey	athletic shorts
+1	/obj/item/clothing/under/shorts/blue	athletic shorts
+1	/obj/item/clothing/under/shorts/green	athletic shorts
+1	/obj/item/clothing/under/swimsuit/red	red swimsuit
+1	/obj/item/clothing/under/swimsuit/black	black swimsuit
+1	/obj/item/clothing/under/swimsuit/blue	blue swimsuit
+1	/obj/item/clothing/under/swimsuit/green	green swimsuit
+1	/obj/item/clothing/under/swimsuit/purple	purple swimsuit
+1	/obj/item/clothing/under/sl_suit	amish suit
+1	/obj/item/clothing/under/dress/dress_saloon	saloon girl dress
+1	/obj/item/clothing/shoes/purplepumps	purple pumps
+1	/obj/item/clothing/monkeyclothes	monkey-sized waiter suit
+1	/obj/item/weapon/reagent_containers/food/drinks/coloring	\improper vial of food coloring
+1	/obj/item/weapon/cartridge/janitor	\improper Generic cartridge
+1	/obj/item/weapon/gun/energy/tag/blue	laser tag gun
+1	/obj/item/clothing/suit/tag/bluetag	blue laser tag armour
+1	/obj/item/weapon/gun/energy/tag/red	laser tag gun
+1	/obj/item/clothing/suit/tag/redtag	red laser tag armour
+1	/obj/item/clothing/head/helmet/space/nasavoid	NASA Void Helmet
+1	/obj/item/clothing/suit/space/nasavoid	NASA Voidsuit
+1	/obj/item/clothing/mask/luchador	Luchador Mask
+1	/obj/item/clothing/mask/luchador/rudos	Rudos Mask
+1	/obj/item/clothing/mask/luchador/tecnicos	Tecnicos Mask
+1	/obj/item/clothing/suit/storage/forensics/blue	blue jacket
+1	/obj/item/clothing/suit/storage/forensics/red	red jacket
+1	/obj/item/weapon/storage/box/nt_disguise_kit	box
+1	/obj/item/blueprints/primary	station blueprints
+1	/obj/item/weapon/cartridge/ce	\improper Power-On DELUXE
+1	/obj/item/device/device_analyser/advanced	advanced device analyzer
+1	/obj/item/weapon/card/debit/preferred/department/engineering	\improper department debit card
+1	/obj/item/weapon/storage/lockbox/exile	lockbox (exile implants)
+1	/obj/item/weapon/cartridge/hop	\improper Generic cartridge
+1	/obj/item/weapon/card/debit/preferred/department/civilian	\improper department debit card
+1	/obj/item/clothing/glasses/hud/wage	wage HUD
+1	/obj/item/clothing/under/dress/dress_hr	human resources director uniform
+1	/obj/item/weapon/storage/box/smartbox/clothing_box/surveyorset	hos surveyor outfit box
+1	/obj/item/clothing/head/HoS/dermal	Dermal Armour Patch
+1	/obj/item/weapon/cartridge/hos	\improper R.O.B.U.S.T. DELUXE
+1	/obj/item/weapon/storage/lockbox/loyalty	lockbox (loyalty implants)
+1	/obj/item/weapon/storage/lockbox/lawgiver/with_magazine	lockbox (lawgiver)
+1	/obj/item/weapon/card/debit/preferred/department/security	\improper department debit card
+1	/obj/item/clothing/suit/space/paramedic	Paramedic EVA suit
+1	/obj/item/clothing/head/helmet/space/paramedic	Paramedic EVA helmet
+1	/obj/item/clothing/accessory/storage/webbing/paramed	paramedic webbing
+1	/obj/item/weapon/card/debit/preferred/department/cargo	\improper department debit card
+1	/obj/item/weapon/gun/projectile/glock/fancy	\improper NT Glock Custom
+1	/obj/item/weapon/storage/box/bolas	bolas box
+1	/obj/item/weapon/batteringram	battering ram
+1	/obj/item/ammo_storage/magazine/a12mm/ops	C-20r magazine (12mm SPECIAL)
+1	/obj/item/weapon/storage/box/emps	emp grenades
+1	/obj/item/device/pda/syndicate	Military PDA
+1	/obj/item/device/radio/uplink/nukeops	station bounced radio
+1	/obj/abstract/map/spawner/space/vox/trader/spacesuit	None
+1	/obj/item/clothing/under/dress/plaid_blue	blue plaid skirt
+1	/obj/item/clothing/under/dress/plaid_red	red plaid skirt
+1	/obj/item/clothing/under/dress/plaid_purple	blue purple skirt
+1	/obj/item/clothing/under/casualwear	spring casualwear
+1	/obj/item/clothing/under/tourist	tourist uniform
+1	/obj/item/weapon/book/manual/virology_encyclopedia	Symptom Encyclopedia
+1	/obj/item/weapon/book/manual/virology_guide	A Crash Course in Virology
+1	/obj/item/device/antibody_scanner	immunity scanner
+1	/obj/item/clothing/suit/unathi/mantle	hide mantle
+1	/obj/item/clothing/suit/unathi/robe	roughspun robes
+1	/obj/item/clothing/under/leather_rags	leather rags
+
+# closets whose atoms_to_spawn() has logic the generator can't read (left empty)
+/obj/structure/closet/secure_closet/vault/armory

@@ -88,6 +88,8 @@
   id: MobCrab
   description: A folk legend goes around that his claw snaps spacemen out of existence over distasteful remarks. Be polite and tolerant for your own safety.
   components:
+  - type: VgWander # VG: vg13 turns_per_move
+    turnsPerMove: 5
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -651,6 +653,8 @@
   id: MobPenguin
   description: Their lives are constant pain due to their inner-body knees.
   components:
+  - type: VgWander # VG: vg13 turns_per_move
+    turnsPerMove: 5
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -1112,6 +1116,8 @@
   parent: [MobCorgiBase, BaseSlicingRefinableButchering]
   id: MobCorgi
   components:
+  - type: VgWander # VG: vg13 turns_per_move
+    turnsPerMove: 10
   - type: DamageStateVisuals
     states:
       Alive:
@@ -1226,6 +1232,8 @@
   id: MobCat
   description: Feline pet, very funny.
   components:
+  - type: VgWander # VG: vg13 turns_per_move
+    turnsPerMove: 5
   - type: Sprite
     drawdepth: Mobs
     sprite: Mobs/Pets/cat.rsi
@@ -1573,7 +1581,7 @@
 - type: entity
   name: diona nymph
   parent: [BaseMobAnimal, SimpleMobBase, StripableInventoryBase, BaseSlicingRefinableButchering, BaseMobDestructible]
-  id: MobDionaNymph
+  id: SS14MobDionaNymph # VG: dormant; MobDionaNymph is vg13's nymph
   description: It's like a cat, only.... branch-ier.
   components:
   - type: Sprite
@@ -1651,7 +1659,12 @@
     reformPrototype: MobDionaReformed
 
 - type: entity
-  parent: MobDionaNymph
+  parent: VgMobDionaNymph # VG: vg13's nymph (VgSeedMobSystem) stands in for SS14's
+  id: MobDionaNymph
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: SS14MobDionaNymph # VG
   id: MobDionaNymphAccent # No talky. For non-brain & wild nymphs
   suffix: Accent
   components:

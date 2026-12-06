@@ -1,0 +1,32 @@
+
+# vg13 /datum/supply_packs/ranching: an egg incubator board and its parts (SS14's stand-ins: a manipulator, glass and
+# cable for vg13's two capacitors and matter bin), three eggs, a large knife and a cowboy hat. vg13 costs 15 points;
+# a placeholder price, as with the beekeeping crate.
+- type: entity
+  parent: CrateHydroponics
+  id: VgCrateRanching
+  name: ranching crate
+  description: For the cowboys. Comes with everything you need to raise and process chickens and their eggs.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: VgEggIncubatorMachineCircuitboard
+        - id: MicroManipulatorStockPart
+        - id: SheetGlass1
+        - id: CableApcStack1
+        - id: VgFoodEgg
+          amount: 3
+        - id: KitchenKnife
+        - id: ClothingHeadHatCowboyBrown
+
+- type: cargoProduct
+  id: VgRanching
+  icon:
+    sprite: _VG/obj/food.rsi
+    state: egg
+  product: VgCrateRanching
+  cost: 750
+  category: cargoproduct-category-name-hydroponics
+  group: market

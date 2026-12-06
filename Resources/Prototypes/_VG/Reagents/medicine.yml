@@ -17,10 +17,10 @@
   overdoseAmount: 60
   effects:
   - !type:VgRemoveReagents
-    reagents: [Toxin, PlantBGone, stoxin, cyanide, Amatoxin, potassium_hydroxide]  # not ported yet: insecticide, solanine
+    reagents: [Toxin, PlantBGone, insecticide, solanine, stoxin, valerenic_acid, cyanide, Amatoxin, potassium_hydroxide]
     amount: 2
   - !type:VgRemoveReagents
-    reagents: [Plasma, SulfuricAcid, suxameth, CarpoToxin]
+    reagents: [Plasma, SulfuricAcid, formic_acid, suxameth, CarpoToxin]
     amount: 1
   - !type:VgRemoveReagents
     reagents: [ChloralHydrate]
@@ -30,7 +30,9 @@
     amount: 2
   - !type:VgLucidity
     amount: 5
-  # Zombie powder (removed 0.5) comes back when it is ported.
+  - !type:VgRemoveReagents
+    reagents: [zombiepowder]
+    amount: 1  # 0.5, flat
   - !type:VgAdjustDamage
     type: Toxin
     amount: -2
@@ -312,7 +314,7 @@
   - !type:VgHealOrgan
     brute: 2
 
-# The face repair at tick 16+ waits for disfigurement. Its recipe (carpotoxin, cryptobiolin, copper) waits for those.
+# Its recipe (carpotoxin, cryptobiolin, copper) waits for those reagents.
 - type: reagent
   id: rezadone
   name: reagent-name-vg-rezadone
@@ -343,6 +345,9 @@
   - !type:VgHealOrgan
     brute: 2
     burn: 1
+    minTick: 16
+    maxTick: 35
+  - !type:VgRepairFace
     minTick: 16
     maxTick: 35
 
@@ -607,3 +612,404 @@
   id: Ethylredoxrazine
   effects:
   - !type:VgSoberUp {}
+
+# vg13 biofoam: stops bleeding while it's in the blood (calcbloodloss()), injected by the C.L.O.T.
+- type: reagent
+  id: biofoam
+  name: reagent-name-vg-biofoam
+  group: Medicine
+  desc: reagent-desc-vg-biofoam
+  physicalDesc: reagent-physical-desc-foamy
+  flavor: medicine
+  color: "#D9C0E7"
+
+- type: vgReagent
+  id: biofoam
+  metabolism: 0.1
+
+# vg13 preslomite: an industrial stabiliser that eases breathing and, close to crit, treats toxins and burns.
+- type: reagent
+  id: preslomite
+  name: reagent-name-vg-preslomite
+  group: Medicine
+  desc: reagent-desc-vg-preslomite
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#FFFFFF"
+
+- type: vgReagent
+  id: preslomite
+  metabolism: 0.05
+  effects:
+  - !type:VgEaseLoseBreath {}
+  - !type:VgIfHealthBelow
+    health: 10  # config health_threshold_crit (0) + 10
+    effects:
+    - !type:VgAdjustDamage
+      type: Toxin
+      amount: -2
+    - !type:VgHealOrgan
+      burn: 2
+
+# vg13 morathial: heals every wound a little each tick; a burning overdose after 100 ticks (20 units).
+- type: reagent
+  id: morathial
+  name: reagent-name-vg-morathial
+  group: Medicine
+  desc: reagent-desc-vg-morathial
+  physicalDesc: reagent-physical-desc-crystalline
+  flavor: medicine
+  color: "#285a35"
+
+- type: vgReagent
+  id: morathial
+  overdoseTick: 101
+  effects:
+  - !type:VgHealWounds
+    amount: 0.2
+    internal: 0.3
+  overdoseEffects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 2
+    flat: true
+  - !type:VgAdjustDamage
+    type: Clone
+    amount: 2
+    flat: true
+  - !type:VgPain
+    chance: 20
+    message: vg-reagent-morathial-overdose
+    scream: true
+
+# vg13 stabilizine: clamps bleeding wounds, eases breathing, treats suffocation and brings body temperature back.
+- type: reagent
+  id: stabilizine
+  name: reagent-name-vg-stabilizine
+  group: Medicine
+  desc: reagent-desc-vg-stabilizine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#833484"
+
+- type: vgReagent
+  id: stabilizine
+  metabolism: 0.1
+  effects:
+  - !type:VgClampBleeding {}
+  - !type:VgEaseLoseBreath {}
+  - !type:VgAdjustDamage
+    type: Oxygen
+    amount: -2
+  - !type:VgMoveBodyTemperature {}  # 40 * TEMPERATURE_DAMAGE_COEFFICIENT
+
+# vg13 clotting agent: stops bleeding while it's in the blood (calcbloodloss() and organ update_damages()).
+- type: reagent
+  id: clotting_agent
+  name: reagent-name-vg-clotting-agent
+  group: Medicine
+  desc: reagent-desc-vg-clotting-agent
+  physicalDesc: reagent-physical-desc-thick
+  flavor: medicine
+  color: "#a00000"
+
+- type: vgReagent
+  id: clotting_agent
+  metabolism: 0.1
+
+# vg13 peptobismol. Its recipe needs Discount Dan's, which isn't ported.
+- type: reagent
+  id: peptobismol
+  name: reagent-name-vg-peptobismol
+  group: Medicine
+  desc: reagent-desc-vg-peptobismol
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: peptobismol
+  effects:
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1  # 2 * REM
+    add: true
+  - !type:VgLucidity
+    amount: 5
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -2
+
+# vg13 cryptobiolin, on SS14's reagent of the same name.
+- type: vgReagent
+  id: Cryptobiolin
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: 1
+  - !type:VgStatusEffect
+    kind: Confused
+    ticks: 20
+
+# vg13 antipathogenics. Their immune-system part waits for virology.
+- type: reagent
+  id: placebo
+  name: reagent-name-vg-placebo
+  group: Medicine
+  desc: reagent-desc-vg-placebo
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#006600"
+
+- type: vgReagent
+  id: placebo
+  metabolism: 0.01
+  effects:
+  - !type:VgAntipathogenic
+    threshold: 0
+
+- type: reagent
+  id: spaceacillin
+  name: reagent-name-vg-spaceacillin
+  group: Medicine
+  desc: reagent-desc-vg-spaceacillin
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C81040"
+
+- type: vgReagent
+  id: spaceacillin
+  overdoseAmount: 15
+  overdoseEffects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 0.2
+    flat: true
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: 5
+  effects:
+  - !type:VgAntipathogenic
+    threshold: 50
+
+# Feverfew: an anticoagulant (calcbloodloss() bleeds at full rate whatever else is in) that leaves you open to pain.
+- type: reagent
+  id: feverfew
+  name: reagent-name-vg-feverfew
+  group: Medicine
+  desc: reagent-desc-vg-feverfew
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: medicine
+  color: "#b5651d"
+
+- type: vgReagent
+  id: feverfew
+  painResistance: -25
+  effects:
+  - !type:VgAntipathogenic
+    threshold: 80
+  - !type:VgAdjustDamage
+    type: Brute
+    amount: 5
+
+# vg13 allicin, on SS14's reagent of the same name: an anti-toxin from garlic.
+- type: vgReagent
+  id: Allicin
+  overdoseAmount: 30
+  effects:
+  - !type:VgAntipathogenic
+    threshold: 30
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1  # 2 * REM
+    add: true
+  - !type:VgRemoveReagents
+    reagents: [Toxin, PlantBGone, insecticide, solanine, stoxin, valerenic_acid, potassium_hydroxide, Amatoxin, MindbreakerToxin]
+    amount: 2
+  - !type:VgRemoveReagents
+    reagents: [Plasma, SulfuricAcid, formic_acid, cyanide, CarpoToxin]
+    amount: 1
+  - !type:VgRemoveReagents
+    reagents: [ChloralHydrate]
+    amount: 5
+  - !type:VgRemoveReagents
+    reagents: [zombiepowder]
+    amount: 0.5
+  - !type:VgLucidity
+    amount: 5
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -2
+  overdoseEffects:
+  - !type:VgEmote
+    chance: 30
+    emote: Cough
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: 5
+
+# vg13 citalopram and paroxetine: mind stabilisers, metabolised a hundredth of a unit a tick.
+- type: reagent
+  id: citalopram
+  name: reagent-name-vg-citalopram
+  group: Medicine
+  desc: reagent-desc-vg-citalopram
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: citalopram
+  metabolism: 0.01
+  effects:
+  - !type:VgMindStabilizer
+    stable: vg-reagent-citalopram-stable
+    fading: vg-reagent-citalopram-fading
+
+- type: reagent
+  id: paroxetine
+  name: reagent-name-vg-paroxetine
+  group: Medicine
+  desc: reagent-desc-vg-paroxetine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: paroxetine
+  metabolism: 0.01
+  effects:
+  - !type:VgMindStabilizer
+    stable: vg-reagent-paroxetine-stable
+    fading: vg-reagent-paroxetine-fading
+    broken: vg-reagent-paroxetine-broken
+    breakChance: 10
+
+# vg13 dietine: burns calories four times as fast; mildly toxic, more so past 5 units.
+- type: reagent
+  id: dietine
+  name: reagent-name-vg-dietine
+  group: Medicine
+  desc: reagent-desc-vg-dietine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#BBEDA4"
+
+- type: vgReagent
+  id: dietine
+  overdoseAmount: 5
+  effects:
+  - !type:VgAdjustDamage
+    chance: 5
+    type: Toxin
+    amount: 1
+    flat: true
+  - !type:VgBurnCalories {}
+  - !type:VgVomit
+    chance: 8
+  overdoseEffects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 1
+    flat: true
+  - !type:VgVomit {}
+
+# vg13 lithotorcrazine: halves the radiation the body takes while it's in (apply_radiation()).
+- type: reagent
+  id: lithotorcrazine
+  name: reagent-name-vg-lithotorcrazine
+  group: Medicine
+  desc: reagent-desc-vg-lithotorcrazine
+  physicalDesc: reagent-physical-desc-crystalline
+  flavor: medicine
+  color: "#C0C0C0"
+
+- type: vgReagent
+  id: lithotorcrazine
+
+# vg13 sterilizine: cleans what it's sprayed on.
+- type: reagent
+  id: sterilizine
+  name: reagent-name-vg-sterilizine
+  group: Medicine
+  desc: reagent-desc-vg-sterilizine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+  tileReactions:
+  - !type:CleanTileReaction {}
+  - !type:CleanDecalsReaction {}
+
+# vg13 inacusiate heals ear damage, which isn't in yet, so for now it only metabolises. Albuterol is in handicaps.yml.
+- type: reagent
+  id: inacusiate
+  name: reagent-name-vg-inacusiate
+  group: Medicine
+  desc: reagent-desc-vg-inacusiate
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#6600FF"
+
+- type: vgReagent
+  id: inacusiate
+  overdoseAmount: 30
+
+# vg13 glycerol, for trinitrine.
+- type: reagent
+  id: glycerol
+  name: reagent-name-vg-glycerol
+  group: Medicine
+  desc: reagent-desc-vg-glycerol
+  physicalDesc: reagent-physical-desc-syrupy
+  flavor: sweet
+  color: "#808080"
+
+# vg13 salt water, and saline (SS14's reagent of that name) made from it, which acts the same in the body.
+- type: reagent
+  id: saltwater
+  name: reagent-name-vg-saltwater
+  group: Medicine
+  desc: reagent-desc-vg-saltwater
+  physicalDesc: reagent-physical-desc-salty
+  flavor: salty
+  color: "#FFFFFF"
+
+- type: vgReagent
+  id: saltwater
+  effects:
+  - !type:VgGroup
+    chance: 20
+    effects:
+    - !type:VgVomit {}
+    - !type:VgAdjustDamage
+      type: Toxin
+      amount: 2
+
+- type: vgReagent
+  id: Saline
+  effects:
+  - !type:VgGroup
+    chance: 20
+    effects:
+    - !type:VgVomit {}
+    - !type:VgAdjustDamage
+      type: Toxin
+      amount: 2
+
+# vg13 soporific rejuvenant (stoxin2), the sleeper's sedative: drowsy anywhere, but it only puts you under and heals
+# you in a sleeper or below 170 K.
+- type: reagent
+  id: stoxin2
+  name: reagent-name-vg-stoxin2
+  group: Medicine
+  desc: reagent-desc-vg-stoxin2
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: stoxin2
+  metabolism: 0.2
+  overdoseAmount: 30
+  effects:
+  - !type:VgSoporificRejuvenant

@@ -72,18 +72,13 @@
   - AppearanceSkeletonPerson
   - BaseSpeciesMob
   - MobFlammable
+  - BaseVgMob # VG: the vg13 mob without breathing or metabolism; the skeleton isn't organic
   id: MobSkeletonPerson
   name: Urist McBones
   components:
-  # VG: vg13 Skellington. The skeleton isn't organic, so it gets the vg body pieces itself.
+  # VG: vg13 Skellington.
   - type: VgSpecies
     species: Skellington
-  - type: VgBody
-    prototype: Human
-  - type: VgLife
-  - type: VgIntent
-  - type: VgStatus
-  - type: VgMovement
   - type: Damageable
     damageModifierSet: Skeleton
   - type: Injurable

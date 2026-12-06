@@ -39,4 +39,16 @@ public sealed partial class VgLimbItemComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public string? Species;
+
+    /// <summary>
+    ///     vg13 brainmob's name: whose head this was, for the debraining messages.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public string? OwnerName;
+
+    /// <summary>
+    ///     vg13 brain_op_stage on a severed head: 0 whole, 1 cut open, 2 sawn open, 3 brain cut loose, 4 brain out.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public int BrainOpStage;
 }

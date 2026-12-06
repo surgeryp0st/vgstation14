@@ -1,0 +1,12 @@
+# vg13 /obj/machinery/door/firedoor/border_only: a firedoor on one edge of its tile. vg13's icon has the four
+# directions drawn (noRot: the dir picks one); SS14's edge firelock is an older one-direction copy of it.
+- type: entity
+  parent: FirelockEdge
+  id: VgFirelockEdge
+  components:
+  - type: Sprite
+    sprite: _VG/obj/doors/edge_DoorHazard.rsi
+    noRot: true
+  - type: Icon
+    sprite: _VG/obj/doors/edge_DoorHazard.rsi
+    state: closed

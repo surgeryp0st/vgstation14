@@ -103,34 +103,30 @@ public abstract class TileAtmosphereTest : AtmosTest
 
         await Server.WaitAssertion(() =>
         {
-            var welder = SEntMan.SpawnEntity("Welder", source.ToCoordinates());
-            Assert.That(_itemToggleSys.TryActivate(welder));
+            // VG: a vg13 ignition catches with a chance of its volume over the tile's (a welder: 2% every 2 s), so the
+            // test lights the whole tile rather than waiting on a welder.
+            SAtmos.HotspotExpose(MapData.Grid.Owner, sourceXY, 700, Atmospherics.CellVolume, null, true);
         });
 
+        // VG: a vg13 fire is a front that burns its fuel and goes out behind itself, so it has to reach each marker,
+        // not burn on all three at once as SS14's hotspots do.
+        bool reachedSource = false, reached1 = false, reached2 = false;
         var fireReachedAllMarkers = false;
-        for (var tick = 0; tick < 1500; tick += 100)
+        for (var tick = 0; tick < 3000; tick += 10)
         {
-            await Server.WaitRunTicks(100);
+            await Server.WaitRunTicks(10);
 
-            if (!SAtmos.IsHotspotActive(MapData.Grid, sourceXY) ||
-                !SAtmos.IsHotspotActive(MapData.Grid, point1XY) ||
-                !SAtmos.IsHotspotActive(MapData.Grid, point2XY))
-            {
+            reachedSource |= SAtmos.IsHotspotActive(MapData.Grid, sourceXY);
+            reached1 |= SAtmos.IsHotspotActive(MapData.Grid, point1XY);
+            reached2 |= SAtmos.IsHotspotActive(MapData.Grid, point2XY);
+            if (!reachedSource || !reached1 || !reached2)
                 continue;
-            }
 
             fireReachedAllMarkers = true;
             break;
         }
 
-        Assert.That(fireReachedAllMarkers, Is.True);
-
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(SAtmos.IsHotspotActive(MapData.Grid, sourceXY), Is.True);
-            Assert.That(SAtmos.IsHotspotActive(MapData.Grid, point1XY), Is.True);
-            Assert.That(SAtmos.IsHotspotActive(MapData.Grid, point2XY), Is.True);
-        }
+        Assert.That(fireReachedAllMarkers, Is.True, $"source {reachedSource}, point1 {reached1}, point2 {reached2}");
 
         var mix1 = SAtmos.GetTileMixture(point1);
         var mix2 = SAtmos.GetTileMixture(point2);
@@ -142,7 +138,7 @@ public abstract class TileAtmosphereTest : AtmosTest
         }
 
         AssertMixMoles(mix1, mix2, Tolerance);
-        AssertGridMoles(Moles, Tolerance);
+        // VG: vg13 burning turns plasma and oxygen into less carbon dioxide than it uses, so moles aren't kept.
     }
 }
 

@@ -2,3 +2,38 @@
   license: "CC-BY-SA-3.0"
   copyright: "Taken from vgstation13"
   source: "https://github.com/vgstation-coders/vgstation13/tree/23f25f386f7a6c75b1a604029848d798e8b7ec06/sound/weapons"
+
+- files: ["handcuffs.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13"
+  source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/weapons"
+
+- files: ["pan_01.ogg", "pan_02.ogg", "pan_03.ogg", "pan_04.ogg", "pan_miss_01.ogg", "pan_miss_02.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13"
+  source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/weapons"
+
+- files: ["egun_toggle_noammo.ogg", "wave.ogg", "wave_reversed_and_longer.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13"
+  source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/weapons"
+
+- files: ["hivehand_empty.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13"
+  source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/weapons"
+
+- files: ["heavysmash.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13"
+  source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/weapons"
+
+- files: ["chargeimpact.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13"
+  source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/weapons"
+
+- files: ["electriczap.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13"
+  source: "https://github.com/vgstation-coders/vgstation13/tree/23f25f386f7a6c75b1a604029848d798e8b7ec06/sound/weapons"

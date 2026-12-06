@@ -12,7 +12,7 @@ namespace Content.IntegrationTests.Tests.Actions;
 [TestOf(typeof(SharedActionsSystem))]
 public sealed class ActionPvsDetachTest : GameTest
 {
-    private static readonly EntProtoId TestMob = "MobHuman";
+    private static readonly EntProtoId TestMob = "MobCorgi"; // VG: vg humans have no actions (intents replace combat mode)
 
     [SidedDependency(Side.Server)] private readonly SharedActionsSystem _sActionsSys = null!;
     [SidedDependency(Side.Client)] private readonly SharedActionsSystem _cActionsSys = null!;

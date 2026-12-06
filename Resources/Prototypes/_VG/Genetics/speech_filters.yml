@@ -1,0 +1,93 @@
+# vg13 /datum/speech_filter (code/modules/dna/genes/speech.dm), rules in vg13's order.
+
+- type: vgSpeechFilter
+  id: Chav
+  rules:
+  - { pattern: dick, replace: [ prat ] }
+  - { pattern: comdom, replace: [ "knob'ead" ] }
+  - { pattern: looking at, replace: [ "gawpin' at" ] }
+  - { pattern: '\b(good|nice|wonderful|cool|epic|great)', replace: [ "bangin'" ] }
+  - { pattern: man, word: true, replace: [ mate ] }
+  - { pattern: friend, replace: [ mate, bruv, bledrin, fam ] }
+  - { pattern: what, replace: [ wot ] }
+  - { pattern: drink, replace: [ wet ] }
+  - { pattern: get, word: true, replace: [ giz ] }
+  - { pattern: no thanks, replace: [ wuddent fukken do one ] }
+  - { pattern: '\b(don''t know|dunno)', replace: [ "don't bleedin knaw" ] }
+  - { pattern: '\b(isn''t|ain''t)\sit', replace: [ innit ] }
+  - { pattern: '\b(very|absolutely|completely|utterly|totally)', replace: [ well, right, proper ] }
+  - { pattern: '\b(dumbass|idiot|moron)', replace: [ bell-end, prat, numpty ] }
+  - { pattern: "no", word: true, replace: [ naw ] }
+  - { pattern: robust, replace: [ chin ] }
+  - { pattern: hi, word: true, replace: [ how what how ] }
+  - { pattern: hello, replace: [ sup bruv ] }
+  - { pattern: '\b(murder|kill)', word: true, replace: [ bang ] }
+  - { pattern: windows, replace: [ windies ] }
+  - { pattern: window, replace: [ windy ] }
+  - { pattern: break, word: true, replace: [ do ] }
+  - { pattern: your, word: true, replace: [ yer ] }
+  - { pattern: '\b(sec|security|shitcurity)', word: true, replace: [ coppers ] }
+
+- type: vgSpeechFilter
+  id: Swedish
+  rules:
+  - { pattern: (ow|oh|ou|oa|au), caseSensitive: true, replace: [ er ] }
+  - { pattern: (OW|OH|OU|OA|AU), caseSensitive: true, replace: [ ER ] }
+  - { pattern: w, caseSensitive: true, replace: [ v ] }
+  - { pattern: W, caseSensitive: true, replace: [ V ] }
+
+- type: vgSpeechFilter
+  id: Smile
+  rules:
+  - { pattern: stupid, word: true, replace: [ smart ] }
+  - { pattern: unrobust, word: true, replace: [ robust ] }
+  - { pattern: dumb, replace: [ smart ] }
+  - { pattern: awful, word: true, replace: [ great ] }
+  - { pattern: '\b(horrible|terrifying)', replace: [ fun, pleasant, lovely, wonderful ] }
+  - { pattern: terrible, word: true, replace: [ terribly fun ] }
+  - { pattern: gross, word: true, replace: [ cool ] }
+  - { pattern: disgusting, word: true, replace: [ amazing ] }
+  - { pattern: loser, word: true, replace: [ winner ] }
+  - { pattern: useless, word: true, replace: [ useful ] }
+  - { pattern: oh god, word: true, replace: [ cheese and crackers ] }
+  - { pattern: jesus, word: true, replace: [ gee wiz ] }
+  - { pattern: weak, word: true, replace: [ strong ] }
+  - { pattern: '\b(fuck you|i hate you|kill yourself|go die)', word: true, replace: [ "you're mean" ] }
+  - { pattern: kill, word: true, replace: [ hug ] }
+  - { pattern: murder, replace: [ tease ] }
+  - { pattern: ugly, word: true, replace: [ beutiful ] }
+  - { pattern: douchbag, word: true, replace: [ nice guy ] }
+  - { pattern: nerd, word: true, replace: [ smart guy ] }
+  - { pattern: moron, word: true, replace: [ fun person ] }
+  - { pattern: '\b(SINGULOOSE|PLASMAFLOOD|PLASMAFLUBB)', word: true, replace: [ PERFECTLY NORMAL STATION ] }
+  - { pattern: 'IT''S \b(ROGUE|LOOSE)', word: true, replace: [ EVERYTHING IS FINE ] }
+  - { pattern: '\b(ROGUE|ROUGE|LOOSE)', word: true, replace: [ FINE ] }
+  - { pattern: idiot, word: true, replace: [ genius ] }
+  - { pattern: fat, replace: [ thin ] }
+  - { pattern: beer, word: true, replace: [ water with ice ] }
+  - { pattern: drink, word: true, replace: [ water ] }
+  - { pattern: '\b(shit|crap)', replace: [ poo ] }
+  - { pattern: ass, replace: [ butt ] }
+  - { pattern: damn, replace: [ darn, dang ] }
+  - { pattern: hell, replace: [ heck ] }
+  - { pattern: fuck, replace: [ gently caress ] }
+  - { pattern: '\b(penis|cunt|vagina|cock)', word: true, replace: [ privates ] }
+  - { pattern: dick, replace: [ jerk ] }
+  - { pattern: tits, replace: [ mammary glands ] }
+
+- type: vgSpeechFilter
+  id: Elvis
+  rules:
+  - { pattern: im not, word: true, replace: [ "I ain't" ] }
+  - { pattern: "i'm not", word: true, replace: [ I aint ] }
+  - { pattern: girl, replace: [ honey, baby, baby doll ] }
+  - { pattern: man, replace: [ son, buddy, brother, pal, friendo ] }
+  - { pattern: out of, word: true, replace: [ outta ] }
+  - { pattern: '\b(thank you|thanks)', word: true, replace: [ "thank you, thank you very much" ] }
+  - { pattern: what are you, word: true, replace: [ whatcha ] }
+  - { pattern: what do you, word: true, replace: [ whaddya ] }
+  - { pattern: "yes", replace: [ sure, yea, sure thing, "that's right" ] }
+  - { pattern: '\b(asshole|comdom|shitter|dipshit|greyshirt|security|shitcurity)', word: true, replace: [ square ] }
+  - { pattern: valids, word: true, replace: [ kicks ] }
+  - { pattern: '\b(v|p)ox', replace: [ bird ] }
+  - { pattern: '\b(insectoid|insect)', replace: [ bug ] }

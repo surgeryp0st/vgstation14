@@ -1,0 +1,311 @@
+# vg13 /datum/biogen_recipe (code/game/machinery/biogenerator.dm), in its order. Left out for want of an item here:
+# bee net, wallet, knife and ammo holsters, money bag, slim belt, gadget and slime bags, gift wrap, charcoal,
+# wickerwork hat, grass coat, reticulated vest, and insecticide (no such reagent).
+
+- type: vgBiogenRecipe
+  id: VgBiogenMilk
+  name: vg-biogen-milk
+  category: vg-biogen-category-food
+  order: 0
+  cost: 20
+  amountPerUnit: 10
+  otherAmounts: [ 5 ]
+  reagent: Milk
+
+- type: vgBiogenRecipe
+  id: VgBiogenCheese
+  name: vg-biogen-cheese
+  category: vg-biogen-category-food
+  order: 1
+  cost: 100
+  otherAmounts: [ 5 ]
+  result: VgFoodSliceableCheesewheel
+
+- type: vgBiogenRecipe
+  id: VgBiogenButter
+  name: vg-biogen-butter
+  category: vg-biogen-category-food
+  order: 2
+  cost: 150
+  otherAmounts: [ 5 ]
+  result: VgFoodButter
+
+- type: vgBiogenRecipe
+  id: VgBiogenMeat
+  name: vg-biogen-meat
+  category: vg-biogen-category-food
+  order: 3
+  cost: 50
+  otherAmounts: [ 5 ]
+  result: VgFoodMeatSyntiflesh
+
+- type: vgBiogenRecipe
+  id: VgBiogenMonkeycube
+  name: vg-biogen-monkeycube
+  category: vg-biogen-category-food
+  order: 4
+  cost: 250
+  otherAmounts: [ 5 ]
+  result: VgFoodMonkeycube
+
+- type: vgBiogenRecipe
+  id: VgBiogenEz
+  name: vg-biogen-ez
+  category: vg-biogen-category-nutrients
+  order: 5
+  cost: 10
+  amountPerUnit: 10
+  otherAmounts: [ 5 ]
+  reagent: EZNutrient
+
+- type: vgBiogenRecipe
+  id: VgBiogenL4z
+  name: vg-biogen-l4z
+  category: vg-biogen-category-nutrients
+  order: 6
+  cost: 20
+  amountPerUnit: 10
+  otherAmounts: [ 5 ]
+  reagent: Left4Zed
+
+- type: vgBiogenRecipe
+  id: VgBiogenRh
+  name: vg-biogen-rh
+  category: vg-biogen-category-nutrients
+  order: 7
+  cost: 25
+  amountPerUnit: 10
+  otherAmounts: [ 5 ]
+  reagent: RobustHarvest
+
+- type: vgBiogenRecipe
+  id: VgBiogenBeez
+  name: vg-biogen-beez
+  category: vg-biogen-category-nutrients
+  order: 8
+  cost: 40
+  otherAmounts: [ 5 ]
+  result: VgFoodBeezeez
+
+- type: vgBiogenRecipe
+  id: VgBiogenGloves
+  name: vg-biogen-gloves
+  category: vg-biogen-category-leather
+  order: 9
+  cost: 250
+  result: ClothingHandsGlovesLeather
+
+- type: vgBiogenRecipe
+  id: VgBiogenBelt
+  name: vg-biogen-belt
+  category: vg-biogen-category-leather
+  order: 10
+  cost: 300
+  result: ClothingBeltUtility
+
+- type: vgBiogenRecipe
+  id: VgBiogenBandolier
+  name: vg-biogen-bandolier
+  category: vg-biogen-category-leather
+  order: 11
+  cost: 300
+  result: ClothingBeltBandolier
+
+- type: vgBiogenRecipe
+  id: VgBiogenHandgunholster
+  name: vg-biogen-handgunholster
+  category: vg-biogen-category-leather
+  order: 12
+  cost: 350
+  result: ClothingBeltHolster
+
+- type: vgBiogenRecipe
+  id: VgBiogenFannypack
+  name: vg-biogen-fannypack
+  category: vg-biogen-category-leather
+  order: 13
+  cost: 100
+  result: ClothingBeltStorageWaistbag
+
+- type: vgBiogenRecipe
+  id: VgBiogenOre
+  name: vg-biogen-ore
+  category: vg-biogen-category-leather
+  order: 14
+  cost: 350
+  result: OreBag
+
+- type: vgBiogenRecipe
+  id: VgBiogenPlants
+  name: vg-biogen-plants
+  category: vg-biogen-category-leather
+  order: 15
+  cost: 350
+  result: PlantBag
+
+- type: vgBiogenRecipe
+  id: VgBiogenMaterials
+  name: vg-biogen-materials
+  category: vg-biogen-category-leather
+  order: 16
+  cost: 500
+  result: MaterialBag
+
+- type: vgBiogenRecipe
+  id: VgBiogenSecbelt
+  name: vg-biogen-secbelt
+  category: vg-biogen-category-leather
+  order: 17
+  cost: 400
+  result: ClothingBeltSecurity
+
+- type: vgBiogenRecipe
+  id: VgBiogenMinebelt
+  name: vg-biogen-minebelt
+  category: vg-biogen-category-leather
+  order: 18
+  cost: 350
+  result: ClothingBeltSalvageWebbing
+
+- type: vgBiogenRecipe
+  id: VgBiogenJanibelt
+  name: vg-biogen-janibelt
+  category: vg-biogen-category-leather
+  order: 19
+  cost: 350
+  result: ClothingBeltJanitor
+
+- type: vgBiogenRecipe
+  id: VgBiogenHydrobelt
+  name: vg-biogen-hydrobelt
+  category: vg-biogen-category-leather
+  order: 20
+  cost: 350
+  result: ClothingBeltPlant
+
+- type: vgBiogenRecipe
+  id: VgBiogenBriefcase
+  name: vg-biogen-briefcase
+  category: vg-biogen-category-leather
+  order: 21
+  cost: 400
+  result: BriefcaseBrown
+
+- type: vgBiogenRecipe
+  id: VgBiogenSatchel
+  name: vg-biogen-satchel
+  category: vg-biogen-category-leather
+  order: 22
+  cost: 400
+  result: ClothingBackpackSatchelLeather
+
+- type: vgBiogenRecipe
+  id: VgBiogenPapersheet
+  name: vg-biogen-papersheet
+  category: vg-biogen-category-paper
+  order: 23
+  cost: 15
+  otherAmounts: [ 5, 10 ]
+  result: Paper
+
+- type: vgBiogenRecipe
+  id: VgBiogenCardboard
+  name: vg-biogen-cardboard
+  category: vg-biogen-category-paper
+  order: 24
+  cost: 25
+  otherAmounts: [ 5, 10, 50 ]
+  result: MaterialCardboard1
+
+- type: vgBiogenRecipe
+  id: VgBiogenPackagewrap
+  name: vg-biogen-packagewrap
+  category: vg-biogen-category-paper
+  order: 25
+  cost: 30
+  result: ParcelWrap
+
+- type: vgBiogenRecipe
+  id: VgBiogenClipboard
+  name: vg-biogen-clipboard
+  category: vg-biogen-category-paper
+  order: 26
+  cost: 75
+  result: BoxFolderClipboardEmpty
+
+- type: vgBiogenRecipe
+  id: VgBiogenPaperbin
+  name: vg-biogen-paperbin
+  category: vg-biogen-category-paper
+  order: 27
+  cost: 475
+  result: PaperBin
+
+- type: vgBiogenRecipe
+  id: VgBiogenBucket
+  name: vg-biogen-bucket
+  category: vg-biogen-category-misc
+  order: 28
+  cost: 75
+  result: Bucket
+
+- type: vgBiogenRecipe
+  id: VgBiogenPlantbgone
+  name: vg-biogen-plantbgone
+  category: vg-biogen-category-misc
+  order: 29
+  cost: 35
+  amountPerUnit: 10
+  otherAmounts: [ 5 ]
+  reagent: PlantBGone
+
+- type: vgBiogenRecipe
+  id: VgBiogenCandle
+  name: vg-biogen-candle
+  category: vg-biogen-category-misc
+  order: 30
+  cost: 50
+  otherAmounts: [ 5 ]
+  result: CandleRed
+
+- type: vgBiogenRecipe
+  id: VgBiogenSoap
+  name: vg-biogen-soap
+  category: vg-biogen-category-misc
+  order: 31
+  cost: 250
+  result: SoapNT
+
+- type: vgBiogenRecipe
+  id: VgBiogenCrayons
+  name: vg-biogen-crayons
+  category: vg-biogen-category-misc
+  order: 32
+  cost: 400
+  result: CrayonBox
+
+- type: vgBiogenRecipe
+  id: VgBiogenRiceHat
+  name: vg-biogen-rice-hat
+  category: vg-biogen-category-misc
+  order: 33
+  cost: 300
+  result: ClothingHeadHatStrawHat
+
+- type: vgBiogenRecipe
+  id: VgBiogenCarpet
+  name: vg-biogen-carpet
+  category: vg-biogen-category-flooring
+  order: 34
+  cost: 10
+  otherAmounts: [ 5, 10, 20 ]
+  result: FloorCarpetItemRed
+
+- type: vgBiogenRecipe
+  id: VgBiogenArcadecarpet
+  name: vg-biogen-arcadecarpet
+  category: vg-biogen-category-flooring
+  order: 35
+  cost: 10
+  otherAmounts: [ 5, 10, 20 ]
+  result: FloorTileItemArcadeBlue

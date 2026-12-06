@@ -1,0 +1,8 @@
+# vg13 /obj/effect/pathogen_cloud: an invisible cloud of pathogens (VgDiseaseSystem.Spread).
+- type: entity
+  id: VgPathogenCloud
+  name: pathogenic cloud
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: VgPathogenCloud

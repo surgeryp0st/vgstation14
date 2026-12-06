@@ -211,6 +211,7 @@ namespace Content.Server.Database
 
             profile.CharacterName = humanoid.Name;
             profile.FlavorText = humanoid.FlavorText;
+            profile.VgData = Content.Server._VG.Preferences.VgCharacterSettingsJson.ToJson(humanoid.Vg); // VG
             profile.Species = humanoid.Species;
             profile.Age = humanoid.Age;
             profile.Sex = humanoid.Sex.ToString();

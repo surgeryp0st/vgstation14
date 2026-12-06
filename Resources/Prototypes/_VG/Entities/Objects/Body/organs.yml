@@ -139,3 +139,27 @@
         enum.VgOrganVisualLayers.Base:
           True: { color: "#808080" }
           False: { color: "#FFFFFF" }
+
+# vg13 /obj/item/organ/internal/kidneys/filter, the "Advanced Kidneys" design: robotic kidneys (they don't die outside
+# a body) that filter toxins out of the blood.
+- type: entity
+  parent: VgBaseOrgan
+  id: VgOrganKidneysFilter
+  name: toxin filters
+  description: These kidneys have advanced blood filtering systems to remove toxins from the body.
+  components:
+  - type: Sprite
+    layers:
+    - state: advanced-kidneys
+      map: [ "enum.VgOrganVisualLayers.Base" ]
+  - type: VgOrganItem
+    organ: kidneys
+    data:
+      id: kidneys
+      name: vg-organ-toxin-filters
+      parent: groin
+      minBruisedDamage: 15
+      minBrokenDamage: 30
+      robotic: 2
+      removedPrototype: VgOrganKidneysFilter
+      filter: true

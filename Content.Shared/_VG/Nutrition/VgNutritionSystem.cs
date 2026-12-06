@@ -43,6 +43,7 @@ public sealed partial class VgNutritionSystem : EntitySystem
         RemComp<Content.Shared.Nutrition.Components.SatiationSpeedModifierComponent>(ent);
         RemComp<Content.Shared.Nutrition.Components.ExaminableSatiationComponent>(ent);
         RemComp<Content.Shared.Nutrition.Components.SatiationCounterAlertComponent>(ent);
+        RemComp<Content.Shared.Nutrition.Components.SatiationGrantComponent>(ent); // would add types to the removed SatiationComponent
                 UpdateAlert(ent);
     }
 
@@ -68,7 +69,8 @@ public sealed partial class VgNutritionSystem : EntitySystem
     {
         var comp = ent.Comp;
 
-        if (!_mobState.IsDead(ent))
+        // vg13 burns calories in handle_chemicals_in_body(), which stasis skips.
+        if (!_mobState.IsDead(ent) && !args.InStasis)
         {
             // vg13: sleeping burns 25% less.
             var burn = comp.CalorieBurnRate * (HasComp<SleepingComponent>(ent) ? 0.75f : 1f);

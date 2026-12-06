@@ -40,7 +40,7 @@
   idle: 5 # hologram
 
 - type: vgPowerUse
-  id: KitchenMicrowave
+  id: VgMicrowave
   idle: 5 # microwave
 
 - type: vgPowerUse
@@ -48,5 +48,13 @@
   idle: 5 # reagentgrinder
 
 - type: vgPowerUse
-  id: MedicalScanner
-  idle: 125 # bodyscanner
+  id: VgBiogenerator
+  idle: 40 # biogenerator
+
+- type: vgPowerUse
+  id: VgFoodProcessor
+  idle: 20 # processor
+
+- type: vgPowerUse
+  id: VgGibber
+  idle: 20 # gibber

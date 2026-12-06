@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/iv_drip.dmi; the reagent states are brightened so a tint reproduces the additive colour",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "hooked_inject"
+    },
+    {
+      "name": "beakerlarge100"
+    },
+    {
+      "name": "unhooked_inject"
+    },
+    {
+      "name": "reagent100"
+    },
+    {
+      "name": "reagent80"
+    },
+    {
+      "name": "reagent75"
+    },
+    {
+      "name": "reagent50"
+    },
+    {
+      "name": "reagent25"
+    },
+    {
+      "name": "reagent10"
+    },
+    {
+      "name": "reagent0"
+    },
+    {
+      "name": "hooked_draw"
+    },
+    {
+      "name": "unhooked_draw"
+    }
+  ]
+}

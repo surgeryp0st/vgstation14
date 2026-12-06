@@ -155,7 +155,7 @@ public sealed partial class VgBodyTemperatureSystem : EntitySystem
         var comp = ent.Comp;
         var species = _species.Get(uid);
         var alive = !_mobState.IsDead(uid);
-        var inCryo = HasComp<InsideCryoPodComponent>(uid);
+        var inCryo = HasComp<InsideCryoPodComponent>(uid) || HasComp<Content.Shared._VG.Medical.VgInsideCryoCellComponent>(uid);
         var temperature = temperatureComp.Temperature;
         var stage = Stage(temperature, species, inCryo);
 
@@ -222,7 +222,13 @@ public sealed partial class VgBodyTemperatureSystem : EntitySystem
             if (damage > 0)
             {
                 var burn = new DamageSpecifier(_proto.Index(Burn), damage).WithVgZone(_body.RandomZone(uid, null));
+                // vg13 temp_weapon: below the cold limit the burn is WPN_LOW_BODY_TEMP (a frostbitten face).
+                var body = CompOrNull<VgBodyComponent>(uid);
+                if (body != null)
+                    body.TakingColdDamage = temperature < ColdDamageLimit;
                 _damageable.TryChangeDamage(uid, burn, true, interruptsDoAfters: false);
+                if (body != null)
+                    body.TakingColdDamage = false;
             }
         }
 
@@ -431,6 +437,10 @@ public sealed partial class VgBodyTemperatureSystem : EntitySystem
     /// </summary>
     public float ColdProtection(EntityUid uid)
     {
+        // vg13 M_RESIST_COLD: fully protected from the cold.
+        if (Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, uid, Content.Shared._VG.Genetics.VgMutations.ResistCold))
+            return 1;
+
         var protection = 0f;
         var covered = VgBodyParts.None;
         foreach (var (_, coverage, conductivity) in Worn(uid))
@@ -448,6 +458,10 @@ public sealed partial class VgBodyTemperatureSystem : EntitySystem
     /// </summary>
     public float HeatProtection(EntityUid uid, float temperature)
     {
+        // vg13 M_RESIST_HEAT.
+        if (Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, uid, Content.Shared._VG.Genetics.VgMutations.ResistHeat))
+            return 1;
+
         var covered = VgBodyParts.None;
         foreach (var (item, coverage, _) in Worn(uid))
         {

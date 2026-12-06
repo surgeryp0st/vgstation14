@@ -1,0 +1,62 @@
+# vgstation13 recipes (code/modules/reagents/Chemistry-Recipes.dm) for the utility chemicals in tools.yml. The ones
+# SS14 also has (ammonia, cleaner, bleach, lube, glue, sulfuric acid, thermite, foam) are SS14's reactions with vg13's
+# amounts.
+
+- type: reaction
+  id: VgSilica
+  reactants:
+    Silicon:
+      amount: 1
+    Oxygen:
+      amount: 2
+  products:
+    silica: 3
+
+- type: reaction
+  id: VgEthylcyanoacrylate
+  reactants:
+    Ethanol:
+      amount: 1
+    Nitrogen:
+      amount: 1
+    Carbon:
+      amount: 1
+  products:
+    ethylcyanoacrylate: 1
+
+- type: reaction
+  id: VgLuminol
+  reactants:
+    SpaceCleaner:
+      amount: 3
+    Carbon:
+      amount: 8
+  products:
+    luminol: 10
+
+- type: reaction
+  id: VgPolytrinicAcid
+  reactants:
+    SulfuricAcid:
+      amount: 1
+    Chlorine:
+      amount: 1
+    Potassium:
+      amount: 1
+  products:
+    PolytrinicAcid: 3
+
+# Blows up as it forms (reagents_explosion of half the nitroglycerin made) and leaves none.
+- type: reaction
+  id: VgNitroglycerin
+  impact: High
+  priority: 20
+  reactants:
+    glycerol:
+      amount: 1
+    PolytrinicAcid:
+      amount: 1
+    SulfuricAcid:
+      amount: 1
+  effects:
+  - !type:VgReagentExplosion {}

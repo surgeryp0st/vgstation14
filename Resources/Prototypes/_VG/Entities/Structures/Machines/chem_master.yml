@@ -1,0 +1,63 @@
+# vg13 chem_master.dm. The ChemMaster 3000 is SS14's ChemMaster made vg13's (chem_master.yml); the CondiMaster 3000 is
+# vg13's kitchen version: condiment bottles and packets, no pills or pill bottle.
+
+- type: entity
+  parent: ChemMaster
+  id: VgCondiMaster
+  name: CondiMaster 3000
+  description: An industrial grade condiment bottler.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/chemical.rsi
+    snapCardinals: true
+    layers:
+    - state: condimaster_nopower
+    - state: condimaster
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Icon
+    sprite: _VG/obj/chemical.rsi
+    state: condimaster
+  - type: ItemMapper
+    containerWhitelist: [beakerSlot]
+    mapLayers: {}
+  - type: VgChemMaster
+    condi: true
+    maxBottleSize: 50
+  - type: Machine
+    board: VgCondiMasterMachineCircuitboard
+  - type: ContainerContainer
+    containers:
+      beakerSlot: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: ItemSlots
+    slots:
+      beakerSlot:
+        whitelist:
+          components:
+          - FitsInDispenser
+  - type: GuideHelp
+    guides:
+    - Chef
+
+- type: entity
+  parent: ChemMasterMachineCircuitboard
+  id: VgCondiMasterMachineCircuitboard
+  name: CondiMaster 3000 machine board
+  description: A machine printed circuit board for a CondiMaster 3000.
+  components:
+  - type: MachineBoard
+    prototype: VgCondiMaster
+    tagRequirements:
+      VgManipulator:
+        amount: 1
+        defaultPrototype: VgManipulator
+      VgScanningModule:
+        amount: 2
+        defaultPrototype: VgScanningModule
+      VgMicroLaser:
+        amount: 2
+        defaultPrototype: VgMicroLaser
+      VgConsoleScreen:
+        amount: 2
+        defaultPrototype: VgConsoleScreen

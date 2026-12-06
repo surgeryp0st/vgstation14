@@ -48,7 +48,9 @@
     amount: 0.2
     flat: true
 
+# vg13 /datum/reagent/mutagen/metastable: a mutagen (SS14's unstable mutagen) whose plant mutations are controlled.
 - type: reagent
+  parent: UnstableMutagen
   id: metastable
   name: reagent-name-vg-metastable-mutagen
   group: Toxins
@@ -65,13 +67,15 @@
     amount: 1
     mutationTable: VgMetastableMutations
 
-# vg13 /datum/reagent/mutagen/metastable: 3 internal radiation a Life() tick. Not ported: rad_tick advancing (waits on
-# radiation sickness stages).
+# vg13 metastable on_mob_life(): mutagen's radiation and 3 more, and it brings radiation sickness on sooner.
 - type: vgReagent
   id: metastable
+  overdoseAmount: 30
   effects:
   - !type:VgAdjustRadiation
-    amount: 3
+    amount: 16 # mutagen's, and 3 flat
+  - !type:VgAdvanceRadTick
+    amount: 20
 
 - type: randomPlantMutationList
   id: VgMetastableMutations

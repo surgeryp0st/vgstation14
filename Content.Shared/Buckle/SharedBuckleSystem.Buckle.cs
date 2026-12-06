@@ -354,6 +354,10 @@ public abstract partial class SharedBuckleSystem
         if (!CanBuckle(buckle, user, strap, popup, out var strapComp, buckleComp))
             return false;
 
+        // VG: buckling is the server's for vg13 mobs (nothing spatial is predicted); the client only checks it can.
+        if (EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().ServerOnly(user ?? buckle))
+            return true;
+
         Buckle((buckle, buckleComp), (strap, strapComp), user);
         return true;
     }
@@ -426,6 +430,10 @@ public abstract partial class SharedBuckleSystem
 
         if (!CanUnbuckle(buckle, user, popup, out var strap))
             return false;
+
+        // VG: unbuckling is the server's for vg13 mobs (nothing spatial is predicted).
+        if (EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().ServerOnly(user ?? buckle.Owner))
+            return true;
 
         Unbuckle(buckle!, strap, user);
         return true;

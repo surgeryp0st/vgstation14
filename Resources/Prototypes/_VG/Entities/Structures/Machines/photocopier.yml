@@ -1,0 +1,71 @@
+# vg13 /obj/machinery/photocopier (photocopier.dm): see VgPhotocopierSystem. Copies papers; vg13's photos and
+# photocopied behinds need photos, which SS14 doesn't have.
+- type: entity
+  parent: BaseStructure
+  id: VgPhotocopier
+  name: photocopier
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/library.rsi
+    noRot: true
+    layers:
+    - state: bigscanner
+      map: ["enum.VgPhotocopierVisuals.Scanning"]
+  - type: Icon
+    sprite: _VG/obj/library.rsi
+    state: bigscanner
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgPhotocopierVisuals.Scanning:
+        enum.VgPhotocopierVisuals.Scanning:
+          True: { state: bigscanner1 }
+          False: { state: bigscanner }
+  - type: InteractionOutline
+  - type: Anchorable
+  - type: ApcPowerReceiver
+    powerLoad: 30
+  - type: ExtensionCableReceiver
+  - type: VgPhotocopier
+  - type: ContainerContainer
+    containers:
+      copier_paper: !type:ContainerSlot {}
+  - type: ActivatableUI
+    key: enum.VgPhotocopierUiKey.Key
+    requiresComplex: true
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.VgPhotocopierUiKey.Key:
+        type: VgPhotocopierBoundUserInterface
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:EmptyAllContainersBehaviour
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 /obj/item/device/toner: refills an empty photocopier.
+- type: entity
+  parent: BaseItem
+  id: VgTonerCartridge
+  name: toner cartridge
+  components:
+  - type: Sprite
+    sprite: _VG/obj/device.rsi
+    state: tonercartridge
+  - type: Item
+    size: Small
+  - type: VgToner

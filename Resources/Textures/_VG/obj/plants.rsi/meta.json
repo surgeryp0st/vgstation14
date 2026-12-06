@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/plants.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "plant-1"
+    },
+    {
+      "name": "plant-2"
+    },
+    {
+      "name": "plant-3"
+    },
+    {
+      "name": "plant-4"
+    },
+    {
+      "name": "plant-5"
+    },
+    {
+      "name": "plant-6"
+    },
+    {
+      "name": "plant-7"
+    },
+    {
+      "name": "plant-8"
+    },
+    {
+      "name": "plant-9"
+    },
+    {
+      "name": "plant-10"
+    },
+    {
+      "name": "plant-11"
+    },
+    {
+      "name": "plant-12"
+    },
+    {
+      "name": "plant-13"
+    },
+    {
+      "name": "plant-14"
+    },
+    {
+      "name": "plant-15"
+    },
+    {
+      "name": "plant-16"
+    },
+    {
+      "name": "plant-17"
+    },
+    {
+      "name": "plant-18"
+    },
+    {
+      "name": "plant-19"
+    },
+    {
+      "name": "plant-20"
+    },
+    {
+      "name": "plant-21"
+    },
+    {
+      "name": "plant-22"
+    },
+    {
+      "name": "plant-23"
+    },
+    {
+      "name": "plant-24"
+    },
+    {
+      "name": "plant-25"
+    },
+    {
+      "name": "plant-26"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:botany="clr-namespace:Content.Client.Botany.UI"
+                      Title="{Loc 'vg-plant-analyzer-window'}"
+                      SetSize="760 600"
+                      MinSize="560 400">
+    <BoxContainer Orientation="Vertical" Margin="5" VerticalExpand="True">
+        <BoxContainer Orientation="Horizontal" Margin="6 4 6 4" SeparationOverride="6" VerticalExpand="True">
+
+            <!-- The plant and its genes -->
+            <PanelContainer StyleClasses="PanelInsetDark">
+                <BoxContainer Orientation="Vertical" MinWidth="240" Margin="8" SeparationOverride="4">
+                    <Label Name="PlantName" StyleClasses="LabelKeyText" HorizontalAlignment="Center" />
+                    <Label Name="Variety" StyleClasses="LabelWeak" HorizontalAlignment="Center" />
+                    <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" SeparationOverride="8">
+                        <TextureRect Name="PlantSprite" TextureScale="2 2" SetSize="64 64" Stretch="KeepCentered" />
+                        <EntityPrototypeView Name="ProduceView" SetSize="64 64" Scale="2 2" />
+                    </BoxContainer>
+                    <Label Name="Status" HorizontalAlignment="Center" Visible="False" />
+                    <BoxContainer Orientation="Vertical" Margin="0 6 0 0">
+                        <Label Text="{Loc 'vg-plant-analyzer-general'}" StyleClasses="LabelKeyText" />
+                        <GridContainer Name="Genes" Columns="3" HSeparationOverride="8" HorizontalExpand="True" />
+                    </BoxContainer>
+                </BoxContainer>
+            </PanelContainer>
+
+            <!-- The tray as bars; everything else as vg13's report text -->
+            <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
+                <BoxContainer Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True">
+                    <PanelContainer Name="TrayPanel" StyleClasses="BackgroundPanelDark" HorizontalExpand="True">
+                        <BoxContainer Orientation="Vertical" Margin="0 8">
+                            <Label Text="{Loc 'vg-plant-analyzer-ui-tray'}" StyleClasses="LabelKeyText" Margin="0 0 0 2" />
+                            <GridContainer Columns="2" VSeparationOverride="6" HSeparationOverride="6" HorizontalExpand="True">
+                                <botany:BotanyMetricControl Name="Health" StyleClasses="MetricHealth" />
+                                <botany:BotanyMetricControl Name="Growth" StyleClasses="MetricGrowth" />
+                                <botany:BotanyMetricControl Name="Water" StyleClasses="MetricWater" />
+                                <botany:BotanyMetricControl Name="Nutrients" StyleClasses="MetricNutrients" />
+                                <botany:BotanyMetricControl Name="Toxins" StyleClasses="MetricToxins" />
+                                <botany:BotanyMetricControl Name="Pests" StyleClasses="MetricPests" />
+                                <botany:BotanyMetricControl Name="Weeds" StyleClasses="MetricWeeds" />
+                            </GridContainer>
+                            <BoxContainer Name="TrayWarnings" Orientation="Vertical" Margin="0 4 0 0" />
+                        </BoxContainer>
+                    </PanelContainer>
+
+                    <PanelContainer StyleClasses="BackgroundPanelDark" HorizontalExpand="True">
+                        <BoxContainer Orientation="Vertical" Margin="6 8">
+                            <Label Text="{Loc 'vg-plant-analyzer-reagent-data'}" StyleClasses="LabelKeyText" Margin="0 0 0 2" />
+                            <RichTextLabel Name="Chemicals" />
+                        </BoxContainer>
+                    </PanelContainer>
+
+                    <PanelContainer StyleClasses="BackgroundPanelDark" HorizontalExpand="True">
+                        <BoxContainer Orientation="Vertical" Margin="6 8">
+                            <Label Text="{Loc 'vg-plant-analyzer-ui-needs'}" StyleClasses="LabelKeyText" Margin="0 0 0 2" />
+                            <RichTextLabel Name="Needs" />
+                        </BoxContainer>
+                    </PanelContainer>
+
+                    <PanelContainer StyleClasses="BackgroundPanelDark" HorizontalExpand="True">
+                        <BoxContainer Orientation="Vertical" Margin="6 8">
+                            <Label Text="{Loc 'vg-plant-analyzer-ui-traits'}" StyleClasses="LabelKeyText" Margin="0 0 0 2" />
+                            <RichTextLabel Name="Traits" />
+                        </BoxContainer>
+                    </PanelContainer>
+                </BoxContainer>
+            </ScrollContainer>
+        </BoxContainer>
+
+        <BoxContainer Orientation="Horizontal" HorizontalAlignment="Right" SeparationOverride="6" Margin="6 0 6 4">
+            <Button Name="PrintButton" Text="{Loc 'vg-plant-analyzer-ui-print'}" />
+            <Button Name="ClearButton" Text="{Loc 'vg-plant-analyzer-ui-clear'}" StyleClasses="Caution" />
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

@@ -1,3 +1,4 @@
+using Content.Shared._VG.Genetics;
 using System.Numerics;
 using Content.Shared._VG.Armor;
 using Content.Shared._VG.Body;
@@ -10,6 +11,7 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Gravity;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
+using Content.Shared.Mobs.Components;
 using Content.Shared.StatusEffectNew;
 using Robust.Shared.Audio;
 using Robust.Shared.Containers;
@@ -196,6 +198,15 @@ public sealed partial class VgCombatSystem
             return;
         }
 
+        AttackAnimation(user, target, user);
+
+        // vg13 kick_act(): a hulk kicks 3 harder and is 3 likelier to knock down.
+        if (VgMutations.Has(EntityManager, user, VgMutations.Hulk))
+        {
+            damage += 3;
+            knockout += 3;
+        }
+
         // vg13 bonus_kick_damage: jackboots and the like.
         if (_inventory.TryGetSlotEntity(user, "shoes", out var shoes) && _clothing.Get(shoes.Value) is { } shoeStats)
             damage += (int) shoeStats.KickDamage;
@@ -237,6 +248,7 @@ public sealed partial class VgCombatSystem
         spec.VgArmorModifier = 0;
 
         _audio.PlayPvs(BiteSound, target);
+        AttackAnimation(user, target, user);
         Visible(user, target, Loc.GetString("vg-bite-hit", ("user", userIdentity), ("target", targetIdentity)));
         _damageable.TryChangeDamage(target, spec, origin: user);
     }
@@ -273,4 +285,53 @@ public sealed partial class VgCombatSystem
 
         _physics.SetLinearVelocity(user, Vector2.Normalize(away));
     }
+
+    /// <summary>
+    ///     vg13 /atom/kick_act() on something that isn't a mob: a toggled kick on harm intent. Whatever answers
+    ///     <see cref="VgKickObjectEvent"/> (a barrel) handles it; anything else gets the normal click, as in vg13.
+    /// </summary>
+    private bool TryKickObject(EntityUid user, EntityUid target, VgIntentComponent comp)
+    {
+        if (comp.Intent != VgIntent.Harm || comp.AttackType != VgAttackType.Kick || HasComp<PacifiedComponent>(user) ||
+            !CanKick(user, target))
+        {
+            return false;
+        }
+
+        var ev = new VgKickObjectEvent(user);
+        RaiseLocalEvent(target, ref ev);
+        if (!ev.Handled)
+            return false;
+
+        DelayNextAttack(user, KickDelay);
+        AttackAnimation(user, target, user);
+        return true;
+    }
+
+    /// <summary>
+    ///     vg13 <c>A.kick_act(user)</c> from code (Walker Syndrome): kicks a mob, or an object that answers
+    ///     <see cref="VgKickObjectEvent"/>, whatever the kicker's intent. Server only.
+    /// </summary>
+    public bool KickAct(EntityUid user, EntityUid target)
+    {
+        if (!TryComp<VgIntentComponent>(user, out var comp) || !CanKick(user, target))
+            return false;
+
+        if (HasComp<MobStateComponent>(target))
+        {
+            Kick(user, target, comp);
+            return true;
+        }
+
+        var ev = new VgKickObjectEvent(user);
+        RaiseLocalEvent(target, ref ev);
+        if (ev.Handled)
+            AttackAnimation(user, target, user);
+        return ev.Handled;
+    }
 }
+
+/// <summary>vg13 kick_act(): <see cref="User"/> kicked this. Set <see cref="Handled"/> if it did something.</summary>
+[ByRefEvent]
+public record struct VgKickObjectEvent(EntityUid User, bool Handled = false);
+

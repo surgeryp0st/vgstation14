@@ -48,7 +48,8 @@ public sealed class VgAtmosTest
                 Assert.That(cryo.Temperature, Is.LessThan(300));
             });
 
-            // With plasma around, cryotheum burns itself up and drops the temperature a lot.
+            // With plasma around, cryotheum burns itself up and chills the mixture: by vg13's specific heats, 0.4 mol at
+            // 240 kJ/mol x 0.433 into 20 mol of plasma (200 J/K each) and 2 of cryotheum (10 J/K each) is 10.3 K a pass.
             var plasma = new GasMixture(Atmospherics.CellVolume) { Temperature = 300 };
             plasma.AdjustMoles(Gas.Plasma, 20);
             plasma.AdjustMoles(Gas.Cryotheum, 2);
@@ -56,7 +57,7 @@ public sealed class VgAtmosTest
             Assert.Multiple(() =>
             {
                 Assert.That(plasma.GetMoles(Gas.Cryotheum), Is.LessThan(2));
-                Assert.That(plasma.Temperature, Is.LessThan(250));
+                Assert.That(plasma.Temperature, Is.EqualTo(289.7f).Within(0.5f));
             });
         });
 

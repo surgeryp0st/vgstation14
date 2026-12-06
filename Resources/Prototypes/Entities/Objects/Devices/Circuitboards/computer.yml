@@ -474,15 +474,10 @@
     prototype: ComputerShuttleSyndie
 
 - type: entity
-  parent: BaseComputerCircuitboard
+  # VG: replaced by vg13's cloning console board (VgCloningConsoleComputerCircuitboard); this id stays for the lathe and fills.
+  parent: VgCloningConsoleComputerCircuitboard
   id: CloningConsoleComputerCircuitboard
-  name: cloning console computer board
-  description: A computer printed circuit board for a cloning console.
-  components:
-    - type: Sprite
-      state: cpu_medical
-    - type: ComputerBoard
-      prototype: ComputerCloningConsole
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: BaseComputerCircuitboard

@@ -1,57 +1,57 @@
+# VG: vg13's MegaSeed Servitor stock (code/game/machinery/vending.dm, /obj/machinery/vending/hydroseeds).
 - type: vendingMachineInventory
   id: MegaSeedServitorInventory
   categories:
-  - name: vending-machine-category-fruit-seeds
-    icon: { entity: AppleSeeds }
+  - name: vg-vending-category-seeds
+    icon: { entity: VgSeedsAppleseed }
     startingInventory:
-      AppleSeeds: 5
-      BananaSeeds: 5
-      BerrySeeds: 5
-      CherrySeeds: 5
-      CocoaSeeds: 3
-      GrapeSeeds: 5
-      LemonSeeds: 5
-      LimeSeeds: 5
-      PineappleSeeds: 5
-      OrangeSeeds: 5
-      WatermelonSeeds: 5
-  - name: vending-machine-category-vegetable-seeds
-    icon: { entity: CarrotSeeds }
-    startingInventory:
-      CarrotSeeds: 5
-      CabbageSeeds: 5
-      ChiliSeeds: 5
-      CornSeeds: 5
-      EggplantSeeds: 5
-      GarlicSeeds: 3
-      OnionSeeds: 5
-      OnionRedSeeds: 5
-      PeaSeeds: 5
-      PotatoSeeds: 5
-      PumpkinSeeds: 5
-      SoybeanSeeds: 5
-      TomatoSeeds: 5
-  - name: vending-machine-category-grain-seeds
-    icon: { entity: WheatSeeds }
-    startingInventory:
-      OatSeeds: 5
-      RiceSeeds: 5
-      SugarcaneSeeds: 5
-      WheatSeeds: 5
-  - name: vending-machine-category-other-seeds
-    icon: { entity: PoppySeeds }
-    startingInventory:
-      AloeSeeds: 3
-      AmbrosiaVulgarisSeeds: 3
-      ChanterelleSeeds: 5
-      CottonSeeds: 5
-      GalaxythistleSeeds: 3
-      LingzhiSeeds: 3
-      PoppySeeds: 3
-      SunflowerSeeds: 5
-      TeaPlantSeeds: 5
-      TowercapSeeds: 5
+      VgSeedsBananaseed: 3
+      VgSeedsBerryseed: 3
+      VgSeedsCarrotseed: 3
+      VgSeedsChantermycelium: 3
+      VgSeedsChiliseed: 3
+      VgSeedsCornseed: 3
+      VgSeedsEggplantseed: 3
+      VgSeedsPotatoseed: 3
+      VgSeedsDionanode: 3
+      VgSeedsSoyaseed: 3
+      VgSeedsSunflowerseed: 3
+      VgSeedsRoseseed: 3
+      VgSeedsTomatoseed: 3
+      VgSeedsTowermycelium: 3
+      VgSeedsWheatseed: 3
+      VgSeedsAppleseed: 3
+      VgSeedsPoppyseed: 3
+      VgSeedsAmbrosiavulgarisseed: 3
+      VgSeedsWhitebeetseed: 3
+      VgSeedsSugarcaneseed: 3
+      VgSeedsWatermelonseed: 3
+      VgSeedsLimeseed: 3
+      VgSeedsLemonseed: 3
+      VgSeedsOrangeseed: 3
+      VgSeedsGrassseed: 3
+      VgSeedsCloverseed: 3
+      VgSeedsCocoapodseed: 3
+      VgSeedsCabbageseed: 3
+      VgSeedsGrapeseed: 3
+      VgSeedsPumpkinseed: 3
+      VgSeedsCherryseed: 3
+      VgSeedsPlastiseed: 3
+      VgSeedsRiceseed: 3
+      VgSeedsCinnamomum: 3
+      VgSeedsAvocadoseed: 3
+      VgSeedsPearseed: 3
+      VgSeedsPeanutseed: 3
+      VgSeedsMustardplantseed: 3
+      VgSeedsFlaxseed: 3
+      VgSeedsMintseed: 3
+      VgSeedsPomegranateseed: 3
     contrabandInventory:
-      TobaccoSeeds: 2
-      FoodSnackSemki: 2
-      FlyAmanitaSeeds: 1
+      VgSeedsAmanitamycelium: 2
+      VgSeedsGlowshroom: 2
+      VgSeedsLibertymycelium: 2
+      VgSeedsNettleseed: 2
+      VgSeedsPlumpmycelium: 2
+      VgSeedsReishimycelium: 2
+      VgSeedsHarebell: 3
+      VgSeedsDandelionseed: 3

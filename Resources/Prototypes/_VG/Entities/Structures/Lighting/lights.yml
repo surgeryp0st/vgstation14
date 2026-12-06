@@ -1,0 +1,208 @@
+# vg13 light fixtures (code/modules/power/lighting/lighting.dm). They stand on the floor next to the wall; their dir is
+# the wall they hang on and picks lighting.dmi's direction, which draws the tube on that edge. The fixture is tinted
+# the bulb's colour while lit, as vg13's update_icon() does.
+
+- type: entity
+  parent: PoweredlightEmpty
+  id: VgLightFixtureEmpty
+  name: light fixture
+  suffix: Empty
+  description: A lighting fixture.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _VG/obj/lighting.rsi
+    noRot: true
+    offset: 0, 0
+    state: ltube-empty
+    layers:
+    - map: ["enum.PoweredLightLayers.Base"]
+      state: ltube-empty
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.5,0.4,-0.35"
+        density: 190
+        mask:
+        - None
+        layer:
+        - TabletopMachineLayer
+  - type: PoweredLight
+    bulb: Tube
+  - type: PoweredLightVisuals
+    blinkingSound:
+      path: "/Audio/Machines/light_tube_on.ogg"
+    spriteStateMap:
+      empty: ltube-empty
+      off: ltube0
+      on: ltube1
+      broken: ltube-broken
+      burned: ltube-burned
+  - type: VgLightTint
+
+- type: entity
+  parent: VgLightFixtureEmpty
+  id: VgLightFixture
+  suffix: ""
+  components:
+  - type: Sprite
+    state: ltube1
+    layers:
+    - map: ["enum.PoweredLightLayers.Base"]
+      state: ltube1
+  - type: PointLight
+    enabled: true
+  - type: PoweredLight
+    hasLampOnSpawn: VgLightTube
+  - type: AmbientOnPowered
+  - type: AmbientSound
+    volume: -15
+    range: 2
+    sound:
+      path: /Audio/Ambience/Objects/light_hum.ogg
+
+- type: entity
+  parent: VgLightFixtureEmpty
+  id: VgLightFixtureSmallEmpty
+  name: small light fixture
+  suffix: Empty
+  components:
+  - type: Sprite
+    state: lbulb-empty
+    layers:
+    - map: ["enum.PoweredLightLayers.Base"]
+      state: lbulb-empty
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.1,-0.5,0.1,-0.25"
+        density: 190
+        mask:
+        - None
+        layer:
+        - TabletopMachineLayer
+  - type: PoweredLight
+    bulb: Bulb
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      empty: lbulb-empty
+      off: lbulb0
+      on: lbulb1
+      broken: lbulb-broken
+      burned: lbulb-burned
+
+- type: entity
+  parent: VgLightFixtureSmallEmpty
+  id: VgLightFixtureSmall
+  suffix: ""
+  components:
+  - type: Sprite
+    state: lbulb1
+    layers:
+    - map: ["enum.PoweredLightLayers.Base"]
+      state: lbulb1
+  - type: PointLight
+    enabled: true
+  - type: PoweredLight
+    hasLampOnSpawn: VgLightBulb
+  - type: AmbientOnPowered
+  - type: AmbientSound
+    volume: -15
+    range: 2
+    sound:
+      path: /Audio/Ambience/Objects/light_hum.ogg
+
+# vg13 /obj/item/weapon/light: brightness_range is the light's reach in tiles, brightness_color its colour.
+- type: entity
+  parent: BaseLightTube
+  id: VgLightTube
+  name: light tube
+  description: A replacement light tube.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/lighting.rsi
+    layers:
+    - map: [ enum.LightBulbVisualLayers.Base ]
+      state: tube
+  - type: LightBulb
+    bulb: Tube
+    color: "#FFF5E0" # LIGHT_COLOR_TUNGSTEN
+    lightRadius: 6
+    lightEnergy: 1.5
+    lightSoftness: 1
+    PowerUse: 20 # active_power_usage
+    normalSpriteState: tube
+    brokenSpriteState: tube-broken
+    burnedSpriteState: tube-burned
+    shortName: comp-light-bulb-fluorescent
+
+- type: entity
+  parent: VgLightTube
+  id: VgLightTubeHighEfficiency
+  name: high efficiency light tube
+  description: An efficient light used to reduce strain on the station's power grid.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ enum.LightBulbVisualLayers.Base ]
+      state: hetube
+  - type: LightBulb
+    color: "#F0FAFA" # LIGHT_COLOR_HALOGEN
+    lightRadius: 8
+    lightEnergy: 4
+    normalSpriteState: hetube
+    brokenSpriteState: hetube-broken
+    burnedSpriteState: hetube-burned
+
+- type: entity
+  parent: BaseLightbulb
+  id: VgLightBulb
+  name: light bulb
+  description: A replacement light bulb.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/lighting.rsi
+    layers:
+    - map: [ enum.LightBulbVisualLayers.Base ]
+      state: bulb
+  - type: LightBulb
+    bulb: Bulb
+    color: "#FFF5E0" # LIGHT_COLOR_TUNGSTEN
+    lightRadius: 3.5
+    lightEnergy: 2
+    lightSoftness: 1
+    PowerUse: 20
+    normalSpriteState: bulb
+    brokenSpriteState: bulb-broken
+    burnedSpriteState: bulb-burned
+    shortName: comp-light-bulb-incandescent
+  - type: Tag
+    tags:
+    - LightBulb
+    - Trash
+
+- type: entity
+  parent: VgLightFixture
+  id: VgLightFixtureHighEfficiency
+  suffix: High efficiency
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: VgLightTubeHighEfficiency
+  - type: Sprite
+    state: lhetube1
+    layers:
+    - map: ["enum.PoweredLightLayers.Base"]
+      state: lhetube1
+  # vg13 draws l[bulb base_state][on]; SS14's visuals map one set of states per fixture.
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      empty: ltube-empty
+      off: lhetube0
+      on: lhetube1
+      broken: lhetube-broken
+      burned: lhetube-burned

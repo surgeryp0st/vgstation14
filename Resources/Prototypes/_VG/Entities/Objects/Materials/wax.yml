@@ -1,0 +1,118 @@
+# vg13 /obj/item/stack/sheet/wax (sheet_types.dm): wax cakes of beeswax, from honeycomb in a food processor (4 a comb)
+# or from wax cooked in a microwave; ground back into 5 units of wax each; a cake makes a candle. Not ported: coloured
+# wax (from what the comb held, or dyed wax powder) and the candles taking its colour.
+
+- type: stack
+  id: VgWax
+  name: stack-vg-wax
+  icon: { sprite: /Textures/_VG/obj/wax.rsi, state: sheet-wax }
+  spawn: VgSheetWax1
+  maxCount: 50
+
+- type: entity
+  parent: MaterialBase
+  id: VgSheetWax
+  name: wax
+  description: Some wax cake, made out of beeswax.
+  suffix: Full
+  components:
+  - type: Sprite
+    sprite: _VG/obj/wax.rsi
+    layers:
+    - state: sheet-wax
+      color: "#FFB700"
+    - state: sheet-wax-glint
+      shader: unshaded
+  - type: Icon
+    sprite: _VG/obj/wax.rsi
+    state: sheet-wax
+  - type: Item
+    sprite: _VG/obj/wax.rsi
+    size: Normal
+  - type: Stack
+    stackType: VgWax
+    count: 50
+  - type: Tag
+    tags:
+    - RawMaterial
+    - ConstructionMaterial
+
+- type: entity
+  parent: VgSheetWax
+  id: VgSheetWax1
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: VgSheetWax
+  id: VgSheetWax2
+  suffix: 2
+  components:
+  - type: Stack
+    count: 2
+
+- type: entity
+  parent: VgSheetWax
+  id: VgSheetWax3
+  suffix: 3
+  components:
+  - type: Stack
+    count: 3
+
+- type: entity
+  parent: VgSheetWax
+  id: VgSheetWax4
+  suffix: 4
+  components:
+  - type: Stack
+    count: 4
+
+- type: entity
+  parent: VgSheetWax
+  id: VgSheetWax10
+  suffix: 10
+  components:
+  - type: Stack
+    count: 10
+
+- type: entity
+  parent: VgSheetWax
+  id: VgSheetWax20
+  suffix: 20
+  components:
+  - type: Stack
+    count: 20
+
+# vg13 wax_recipes: a candle from a cake.
+- type: constructionGraph
+  id: VgWaxCandle
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: candle
+      steps:
+      - material: VgWax
+        amount: 1
+  - node: candle
+    entity: VgCandleWax
+
+- type: construction
+  id: VgWaxCandle
+  graph: VgWaxCandle
+  startNode: start
+  targetNode: candle
+  category: construction-category-misc
+  objectType: Item
+
+# A candle made from wax: SS14's candle with the construction it came from.
+- type: entity
+  parent: Candle
+  id: VgCandleWax
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Construction
+    graph: VgWaxCandle
+    node: candle

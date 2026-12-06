@@ -1,0 +1,58 @@
+# vg13 /obj/effect/plantsegment (hydroponics/spreading): see VgVineSystem. A vine of a plant line, grown out of a tray
+# by the spread gene or by the space-vine event. A bare one grows glowshrooms, vg13's DEFAULT_SEED.
+- type: entity
+  id: VgVine
+  name: vines
+  description: Tangled vines.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/effects/spacevines.rsi
+    state: Light1
+    drawdepth: Overdoors
+  - type: Appearance
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  # Not dense: mobs walk through it and their feet touch it.
+  - type: CollisionWake
+    enabled: false
+  - type: Fixtures
+    fixtures:
+      vine:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        hard: false
+        layer:
+        - LowImpassable
+  - type: StepTrigger
+    requiredTriggeredSpeed: 0
+    intersectRatio: 0.2
+  - type: Occluder
+    enabled: false
+  # vg13 entangle_mob(): snared mobs are buckled to the vine.
+  - type: Strap
+    position: Stand
+    buckleOnInteractHand: false
+    buckleDoafterTime: 0
+  # Melee only lands on damageable things; the vine keeps its own health.
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: VgVine
+  - type: Tag
+    tags:
+    - Ruminant
+
+# A full-grown patch of a new line of space vines, as vg13's spacevine event plants.
+- type: entity
+  parent: VgVine
+  id: VgVineSpace
+  suffix: Space vines
+  components:
+  - type: VgVine
+    startMature: true

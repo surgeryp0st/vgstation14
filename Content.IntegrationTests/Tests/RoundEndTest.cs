@@ -131,7 +131,7 @@ namespace Content.IntegrationTests.Tests
 
             async Task WaitForEvent()
             {
-                const int maxTicks = 60;
+                var maxTicks = pair.SecondsToTicks(2); // VG: 60 ticks at 30 Hz, in seconds (the server runs at 60)
                 var currentCount = sys.RoundCount;
                 for (var i = 0; i < maxTicks; i++)
                 {

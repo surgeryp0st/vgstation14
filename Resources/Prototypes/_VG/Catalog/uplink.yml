@@ -1,0 +1,10 @@
+# vg13 /datum/uplink_item/stealthy_tools/dnascrambler: "DNA Scrambler", 4 telecrystals, under stealth items.
+- type: listing
+  id: UplinkVgDnaScrambler
+  name: uplink-vg-dna-scrambler-name
+  description: uplink-vg-dna-scrambler-desc
+  productEntity: VgDnaScrambler
+  cost:
+    Telecrystal: 4
+  categories:
+  - UplinkDeception

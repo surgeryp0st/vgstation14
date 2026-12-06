@@ -1,0 +1,98 @@
+# vg13 /obj/machinery/shieldwallgen (shieldgen.dm): see VgShieldWallGenSystem. Wrenched onto a cable it charges; switched
+# on, it raises a shield wall to another active generator up to eight tiles away. req_access is access_teleporter
+# (Captain, HoP, RD, CE), which SS14 doesn't have: Command stands in.
+- type: entity
+  parent: BaseStructureDynamic
+  id: VgShieldWallGen
+  name: shield generator
+  description: A shield generator.
+  components:
+  - type: InteractionOutline
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    sprite: _VG/obj/stationobjs.rsi
+    noRot: true
+    layers:
+    - state: Shield_Gen
+      map: [ "enum.VgShieldWallGenVisuals.Active" ]
+  - type: Icon
+    sprite: _VG/obj/stationobjs.rsi
+    state: Shield_Gen
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgShieldWallGenVisuals.Active:
+        enum.VgShieldWallGenVisuals.Active:
+          True: { state: Shield_Gen +a }
+          False: { state: Shield_Gen }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: AccessReader
+    access: [["Command"]]
+  - type: PowerConsumer
+    voltage: Medium
+    drawRate: 0
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      input:
+        !type:CableDeviceNode
+        nodeGroupID: MVPower
+  - type: VgShieldWallGen
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 /obj/machinery/shieldwall: blocks movers and (but for a 10% chance each) projectiles; air passes.
+- type: entity
+  id: VgShieldWall
+  name: Shield
+  description: An energy shield.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: Sprite
+    sprite: _VG/effects/effects.rsi
+    state: shieldwall
+    drawdepth: Mobs
+  - type: Icon
+    sprite: _VG/effects/effects.rsi
+    state: shieldwall
+  - type: PointLight
+    radius: 3
+    energy: 1
+    color: "#8ad4ff"
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        layer:
+        - GlassLayer
+  - type: VgShieldWall

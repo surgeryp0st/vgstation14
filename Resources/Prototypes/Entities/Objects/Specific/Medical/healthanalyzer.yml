@@ -1,30 +1,6 @@
 - type: entity
-  parent: BaseItem
+  # VG: replaced by vg13's health analyzer (VgHealthAnalyzer); this id stays so maps, fills, vendors, borgs and the lathe
+  # recipe keep working.
+  parent: VgHealthAnalyzer
   id: HandheldHealthAnalyzer
-  name: health analyzer
-  description: A hand-held body scanner capable of distinguishing vital signs of the subject.
-  components:
-  - type: Sprite
-    sprite: Objects/Specific/Medical/healthanalyzer.rsi
-    layers:
-    - state: icon
-    - state: analyzer
-      shader: unshaded
-  - type: Item
-    heldPrefix: analyzer
-    storedRotation: -90
-  - type: ActivatableUI
-    key: enum.HealthAnalyzerUiKey.Key
-  - type: UserInterface
-    interfaces:
-      enum.HealthAnalyzerUiKey.Key:
-        type: HealthAnalyzerBoundUserInterface
-  - type: HealthAnalyzer
-    scanningEndSound:
-      path: "/Audio/Items/Medical/healthscanner.ogg"
-  - type: Tag
-    tags:
-    - DiscreteHealthAnalyzer
-  - type: GuideHelp
-    guides:
-    - MedicalDoctor
+  categories: [ HideSpawnMenu ]

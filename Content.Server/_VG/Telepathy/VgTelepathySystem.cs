@@ -41,11 +41,13 @@ public sealed partial class VgTelepathySystem : EntitySystem
     public override void Initialize()
     {
         SubscribeLocalEvent<VgTelepathyComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<VgTelepathyComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<VgTelepathyComponent, ListenEvent>(OnListen);
         SubscribeLocalEvent<VgTelepathyComponent, BoundUIOpenedEvent>(OnOpened);
         SubscribeLocalEvent<VgTelepathyComponent, VgTelepathySendMessage>(OnSend);
         SubscribeLocalEvent<VgTelepathyComponent, VgTelepathySetTargetsMessage>(OnSetTargets);
         SubscribeLocalEvent<MobStateComponent, ExaminedEvent>(OnExamined);
+        InitializeRemoteView();
     }
 
     private void OnMapInit(Entity<VgTelepathyComponent> ent, ref MapInitEvent args)
@@ -54,6 +56,16 @@ public sealed partial class VgTelepathySystem : EntitySystem
 
         // Hearing speech needs a listener.
         EnsureComp<ActiveListenerComponent>(ent);
+
+        // The vg13 telepathy gene gives it to mobs whose prototype has no window for it.
+        if (!_ui.HasUi(ent.Owner, VgTelepathyUiKey.Key))
+            _ui.SetUi(ent.Owner, VgTelepathyUiKey.Key, new InterfaceData("VgTelepathyBoundUserInterface"));
+    }
+
+    private void OnShutdown(Entity<VgTelepathyComponent> ent, ref ComponentShutdown args)
+    {
+        _actions.RemoveAction(ent.Owner, ent.Comp.ActionEntity);
+        _ui.CloseUi(ent.Owner, VgTelepathyUiKey.Key);
     }
 
     private void OnListen(Entity<VgTelepathyComponent> ent, ref ListenEvent args)
@@ -66,6 +78,8 @@ public sealed partial class VgTelepathySystem : EntitySystem
     {
         if (TryComp<VgTelepathyComponent>(args.Examiner, out var telepathy))
             Heard((args.Examiner, telepathy), ent);
+        if (TryComp<VgRemoteViewComponent>(args.Examiner, out var remote))
+            Heard(args.Examiner, remote.HeardBefore, ent);
     }
 
     /// <summary>
@@ -73,11 +87,16 @@ public sealed partial class VgTelepathySystem : EntitySystem
     /// </summary>
     private void Heard(Entity<VgTelepathyComponent> ent, EntityUid other)
     {
-        if (other == ent.Owner || !HasComp<HumanoidProfileComponent>(other)
+        Heard(ent, ent.Comp.HeardBefore, other);
+    }
+
+    private void Heard(EntityUid uid, Dictionary<string, EntityUid> heard, EntityUid other)
+    {
+        if (other == uid || !HasComp<HumanoidProfileComponent>(other)
             || !TryComp<MindContainerComponent>(other, out var mind) || !mind.HasMind)
             return;
 
-        ent.Comp.HeardBefore.TryAdd(Name(other), other);
+        heard.TryAdd(Name(other), other);
     }
 
     private List<string> Names(Entity<VgTelepathyComponent> ent)

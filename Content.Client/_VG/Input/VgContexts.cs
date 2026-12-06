@@ -30,6 +30,7 @@ public static class VgContexts
         yield return VgKeyFunctions.VgIntentCycle;
         yield return VgKeyFunctions.VgKick;
         yield return VgKeyFunctions.VgBite;
+        yield return VgKeyFunctions.VgResist;
 
         foreach (var (function, _) in VgKeyFunctions.Zones)
         {

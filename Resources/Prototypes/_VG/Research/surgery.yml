@@ -1,0 +1,47 @@
+# vg13's advanced surgical tools are protolathe designs that need materials 5, engineering 4 and biotech 5 research.
+# Here they are one medical technology, printed at the medical techfab.
+
+- type: technology
+  id: VgAdvancedSurgery
+  name: research-technology-vg-advanced-surgery
+  icon:
+    sprite: _VG/obj/surgery.rsi
+    state: incisionmanager_off
+  discipline: CivilianServices
+  tier: 2
+  cost: 7500
+  recipeUnlocks:
+  - VgIncisionManager
+  - VgPicoGrasper
+  - VgPlasmaSaw
+  - VgBoneMender
+  - VgClot
+  - VgDiamondDrill
+  - VgMobileOperatingTableFolded
+
+# vg13's laser scalpels: materials 3, engineering 2, biotech 2 (basic); 4, 3, 4 (high-precision).
+- type: technology
+  id: VgLaserScalpels
+  name: research-technology-vg-laser-scalpels
+  icon:
+    sprite: _VG/obj/surgery.rsi
+    state: scalpel_laser1_off
+  discipline: CivilianServices
+  tier: 1
+  cost: 5000
+  recipeUnlocks:
+  - VgScalpelLaser
+  - VgScalpelLaserTier2
+
+# vg13's advanced kidneys need programming 2 and biotech 4.
+- type: technology
+  id: VgToxinFilters
+  name: research-technology-vg-toxin-filters
+  icon:
+    sprite: _VG/obj/surgery.rsi
+    state: advanced-kidneys
+  discipline: CivilianServices
+  tier: 2
+  cost: 5000
+  recipeUnlocks:
+  - VgOrganKidneysFilter

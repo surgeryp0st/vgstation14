@@ -10,6 +10,19 @@ namespace Content.Shared._VG.CCVar;
 public sealed class VgCCVars
 {
     /// <summary>
+    ///     vg13 NO_LOBBY_MUSIC, inverted: its shipped config.txt never plays music in the lobby.
+    /// </summary>
+    /// <summary>
+    ///     vg13 storage: what fits in bags, boxes and belts by vg13's item sizes, total size and slots, shown as vg13's
+    ///     row of boxes. Off: SS14's grid storage and windows. Takes effect for storages created after it changes.
+    /// </summary>
+    public static readonly CVarDef<bool> Storage =
+        CVarDef.Create("vg.storage", true, CVar.SERVER | CVar.REPLICATED);
+
+    public static readonly CVarDef<bool> LobbyMusic =
+        CVarDef.Create("vg.lobby_music", false, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
     ///     vg13 BONES_CAN_BREAK: limbs fracture after enough brute damage.
     /// </summary>
     public static readonly CVarDef<bool> BonesCanBreak =
@@ -32,6 +45,13 @@ public sealed class VgCCVars
     /// </summary>
     public static readonly CVarDef<float> OrganRegenerationMultiplier =
         CVarDef.Create("vg.organ_regeneration_multiplier", 2f, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    ///     vg13 ZAS airflow_lightest_pressure: percent of an atmosphere two connected areas must differ by before air
+    ///     blows anything (or makes SS14's space wind sound) between them.
+    /// </summary>
+    public static readonly CVarDef<float> AirflowLightestPressure =
+        CVarDef.Create("vg.airflow_lightest_pressure", 20f, CVar.SERVER);
 
     /// <summary>
     ///     vg13 ZAS CLOTH_CONTAMINATION: plasma in the air gets into the clothes of people not sealed against it.
@@ -89,6 +109,28 @@ public sealed class VgCCVars
         CVarDef.Create("vg.popups_to_chat", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
+    ///     vg13's "Attack animations" preference: "item" (vg13's default: a see-through copy of what hit slides onto
+    ///     the target), "person" (the attacker's sprite bumps towards the target) or "none".
+    /// </summary>
+    public static readonly CVarDef<string> AttackAnimation =
+        CVarDef.Create("vg.attack_animation", "item", CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Own-step prediction: the client draws its own mob's tile steps at once instead of a round trip later, and the
+    ///     server still decides (a step it didn't make glides back). Only plain steps onto clear tiles are predicted;
+    ///     bumps, pushes, swaps, pulls, space and vehicles wait for the server.
+    /// </summary>
+    public static readonly CVarDef<bool> StepPrediction =
+        CVarDef.Create("vg.step_prediction", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     vg13's "Stumble" preference (off by default): starting to walk after standing still half a second, the second
+    ///     step waits at least 3 deciseconds, so a tap moves exactly one tile on a laggy connection.
+    /// </summary>
+    public static readonly CVarDef<bool> Stumble =
+        CVarDef.Create("vg.stumble", false, CVar.ARCHIVE | CVar.CLIENT | CVar.REPLICATED);
+
+    /// <summary>
     ///     Whether SS14's floating popups show at all. Off by default: vg13 floats only speech (runechat), so popups
     ///     are only in chat (<see cref="PopupsToChat"/>).
     /// </summary>
@@ -120,4 +162,40 @@ public sealed class VgCCVars
     /// </summary>
     public static readonly CVarDef<float> WageInterval =
         CVarDef.Create("vg.economy.wage_interval", 900f, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Whether implants you can set off also get a button on the hotbar, besides their emote (vg13 has only the
+    ///     emote).
+    /// </summary>
+    public static readonly CVarDef<bool> ImplantButtons =
+        CVarDef.Create("vg.implant_buttons", true, CVar.SERVER | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     BYOND's view: from the tile you're on, each tile is seen or black, walls seen and nothing behind them,
+    ///     instead of SS14's soft field-of-view shadows. Off for now (the user, 2026-12-03): SS14's plays better with
+    ///     SS14's lighting.
+    /// </summary>
+    public static readonly CVarDef<bool> ByondView =
+        CVarDef.Create("vg.byond_view", false, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    ///     vg13 world.view (15x15): how many tiles out BYOND's view reaches (more while zoomed out, as vg13's scopes
+    ///     widen it). 0 for as far as the screen goes.
+    /// </summary>
+    public static readonly CVarDef<int> ViewRange =
+        CVarDef.Create("vg.view_range", 7, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    ///     Development: with the lobby off, everyone joining is given this job (if the station has it open), e.g.
+    ///     "Captain" for an all-access ID. Empty for the normal pick from the character's job priorities.
+    /// </summary>
+    public static readonly CVarDef<string> DevJoinJob =
+        CVarDef.Create("vg.dev_join_job", "", CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Development: with the lobby off, everyone joins as this species with its default look (a bald human for
+    ///     "Human"), whatever their profile or ic.random_characters says. Empty for the normal character.
+    /// </summary>
+    public static readonly CVarDef<string> DevJoinSpecies =
+        CVarDef.Create("vg.dev_join_species", "", CVar.SERVERONLY);
 }

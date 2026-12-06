@@ -97,6 +97,11 @@ namespace Content.Server.Entry
             Dependencies.BuildGraph();
             Dependencies.InjectDependencies(this);
 
+            // VG: 60 ticks a second (SS14's default is 30). Nothing spatial is predicted but your own steps' drawing,
+            // so each server tick is input lag: 83 ms from a key to the step on a local server at 30, 45 ms at 60.
+            // Presets and configs can still set net.tickrate.
+            _cfg.OverrideDefault(Robust.Shared.CVars.NetTickrate, 60);
+
             LoadConfigPresets(_cfg, _res, _log.GetSawmill("configpreset"));
 
             var aczProvider = new ContentMagicAczProvider(Dependencies);

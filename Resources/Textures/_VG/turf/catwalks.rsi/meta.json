@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/turf/catwalks.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "catwalk0"
+    },
+    {
+      "name": "catwalk1"
+    },
+    {
+      "name": "catwalk2"
+    },
+    {
+      "name": "catwalk3"
+    },
+    {
+      "name": "catwalk4"
+    },
+    {
+      "name": "catwalk5"
+    },
+    {
+      "name": "catwalk6"
+    },
+    {
+      "name": "catwalk7"
+    },
+    {
+      "name": "catwalk8"
+    },
+    {
+      "name": "catwalk9"
+    },
+    {
+      "name": "catwalk10"
+    },
+    {
+      "name": "catwalk11"
+    },
+    {
+      "name": "catwalk12"
+    },
+    {
+      "name": "catwalk13"
+    },
+    {
+      "name": "catwalk14"
+    },
+    {
+      "name": "catwalk15"
+    }
+  ]
+}

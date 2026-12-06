@@ -118,6 +118,25 @@ public sealed partial class VgLimb
     [DataField]
     public int Stage;
 
+    /// <summary>
+    ///     vg13 cavity: room has been made inside for an item (cavity implant surgery).
+    /// </summary>
+    [DataField]
+    public bool Cavity;
+
+    /// <summary>
+    ///     vg13 broken_description: what the break looks like on a scanner ("broken", "fracture" or "hairline
+    ///     fracture"), picked when the bone breaks.
+    /// </summary>
+    [DataField]
+    public string BrokenDescription = string.Empty;
+
+    /// <summary>
+    ///     vg13 /datum/organ/external/head disfigured: the face is an unrecognisable mess (no hair drawn, "Unknown").
+    /// </summary>
+    [DataField]
+    public bool Disfigured;
+
     public float Health => BruteDamage + BurnDamage;
 
     public bool IsRobotic => (Status & VgLimbStatus.Robot) != 0;
@@ -166,5 +185,8 @@ public sealed partial class VgLimb
         GermLevel = other.GermLevel;
         Open = other.Open;
         Stage = other.Stage;
+        Cavity = other.Cavity;
+        BrokenDescription = other.BrokenDescription;
+        Disfigured = other.Disfigured;
     }
 }

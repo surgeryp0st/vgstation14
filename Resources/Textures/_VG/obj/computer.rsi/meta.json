@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/computer.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "computer_generic",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "computer_generic0"
+    },
+    {
+      "name": "airtunnel01",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "tank"
+    },
+    {
+      "name": "tank0"
+    },
+    {
+      "name": "medcomp",
+      "delays": [
+        [
+          0.5,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.5,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.5,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "medcomp0"
+    },
+    {
+      "name": "shuttle"
+    },
+    {
+      "name": "shuttle0"
+    },
+    {
+      "name": "old",
+      "delays": [
+        [
+          0.5,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "old0"
+    },
+    {
+      "name": "security"
+    },
+    {
+      "name": "security0"
+    },
+    {
+      "name": "syndishuttle"
+    },
+    {
+      "name": "syndishuttle0"
+    },
+    {
+      "name": "comm_logs",
+      "delays": [
+        [
+          0.1,
+          0.2,
+          0.1,
+          0.2,
+          0.1,
+          0.2,
+          0.1,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "comm_logs0"
+    },
+    {
+      "name": "comm_serv",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.5,
+          0.1,
+          0.2,
+          0.1,
+          0.7,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "comm_serv0"
+    },
+    {
+      "name": "engineeringcameras",
+      "delays": [
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "engineeringcameras0"
+    },
+    {
+      "name": "pdaterm",
+      "delays": [
+        [
+          0.5,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.5,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "pdaterm0"
+    },
+    {
+      "name": "airtunnel010"
+    },
+    {
+      "name": "dna",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.8,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "dna0"
+    },
+    {
+      "name": "dnab"
+    },
+    {
+      "name": "cloning",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.5,
+          0.1,
+          0.1,
+          0.1,
+          0.5,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "cloning0"
+    },
+    {
+      "name": "cloningb"
+    },
+    {
+      "name": "cloning-scan",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "cloning-pod",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    }
+  ]
+}

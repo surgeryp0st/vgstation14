@@ -15,6 +15,7 @@ public abstract partial class SharedVgBodySystem
 
     // vg13 process_accuracy for livers, and the kidney's every-10-ticks filtering.
     private const int KidneyInterval = 10;
+    private const int FilterInterval = 5;
 
     public bool TryGetOrgan(Entity<VgBodyComponent?> ent, string id, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out VgOrgan? organ)
     {
@@ -94,9 +95,14 @@ public abstract partial class SharedVgBodySystem
             switch (organ.Id)
             {
                 case VgOrgans.Kidneys:
-                    // Healthy kidneys slowly filter out light toxin damage.
-                    if (lifeTick % KidneyInterval == 0 && toxin <= 15 && !organ.IsBroken)
+                    // Healthy kidneys slowly filter out light toxin damage. Toxin filters do it twice as often, however
+                    // much there is; their filtering of the blood runs server-side with metabolism (VgMetabolismSystem).
+                    if (organ.Filter
+                            ? lifeTick % FilterInterval == 0 && !organ.IsBroken
+                            : lifeTick % KidneyInterval == 0 && toxin <= 15 && !organ.IsBroken)
+                    {
                         _damageable.TryChangeDamage(ent.Owner, new DamageSpecifier(Prototypes.Index(ToxinDamage), -0.5f), true);
+                    }
                     break;
 
                 // The liver's handle_toxins() looks at the reagents in the blood, so it runs server-side with

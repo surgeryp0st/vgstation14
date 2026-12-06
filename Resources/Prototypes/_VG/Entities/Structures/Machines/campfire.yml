@@ -1,0 +1,363 @@
+# vg13 spaceheater.dm /obj/machinery/space_heater/campfire: see VgCampfireSystem. Wood (250 a plank, up to 1000) burns
+# once something hot lights it while there's oxygen; it heats the air like a space heater, warms hands, sets people who
+# walk into it alight, and cooks a frying pan put on it.
+- type: entity
+  id: VgCampfireBase
+  abstract: true
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/atmos.rsi
+    noRot: true
+    layers:
+    - state: campfire0
+      map: [ "base" ]
+  - type: Icon
+    sprite: _VG/obj/atmos.rsi
+    state: campfire0
+  - type: Appearance
+  - type: VgCampfireVisuals
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: CollisionWake
+    enabled: false
+  - type: Fixtures
+    fixtures:
+      fire:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        hard: false
+        layer:
+        - LowImpassable
+  - type: StepTrigger
+    requiredTriggeredSpeed: 0
+    intersectRatio: 0.2
+  - type: PointLight
+    enabled: false
+    color: "#FAA019"
+    radius: 2
+    energy: 1.5
+  - type: VgCooktop # vg13 is_cooktop: the default 500 J a tick at 316 C while lit
+    offset: 0,2
+  - type: VgCampfire
+
+- type: entity
+  parent: VgCampfireBase
+  id: VgCampfire
+  name: campfire
+  description: "Warning: May attract Space Bears."
+  components:
+  - type: Construction
+    graph: VgCampfire
+    node: campfire
+
+# vg13 /obj/machinery/space_heater/campfire/stove: dense, wrenchable, starts with no wood, not a cooktop, and doesn't
+# set anyone alight; it dies down when the wood runs out.
+- type: entity
+  parent: VgCampfireBase
+  id: VgStove
+  name: stove
+  description: It's a stove, like the ones used over 6 centuries ago. Why is it in the future?
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/atmos.rsi
+    noRot: true
+    layers:
+    - state: stove0
+      map: [ "base" ]
+  - type: Icon
+    sprite: _VG/obj/atmos.rsi
+    state: stove0
+  - type: Anchorable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 100
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: VgCooktop
+    offset: 0,2
+  - type: VgCampfire
+    fuel: 0
+    campfire: false
+    ignitesCrossers: false
+    baseState: stove
+    embers: VgStoveEmbers
+  - type: Construction
+    graph: VgStove
+    node: stove
+
+# vg13 /obj/machinery/space_heater/campfire/stove/fireplace: a 64x64 hearth drawn up and to the left of its tile; shoes
+# put in it hang as a stocking.
+- type: entity
+  parent: VgCampfireBase
+  id: VgFireplace
+  name: fireplace
+  description: The wood cracks and pops as the fire dances across its grainy surface. The sweet and smokey smell reminds you of smores and hot chocolate.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/fireplace.rsi
+    noRot: true
+    offset: 0,1
+    drawdepth: WallMountedItems
+    layers:
+    - state: fireplace
+      map: [ "base" ]
+    - state: fireplace_fire0
+      map: [ "fire" ]
+      shader: unshaded
+      visible: false
+    - state: fireplace_glow
+      map: [ "glow" ]
+      shader: unshaded
+      visible: false
+    - state: fireplace_stocking
+      map: [ "stocking" ]
+      visible: false
+  - type: Icon
+    sprite: _VG/obj/fireplace.rsi
+    state: fireplace
+  - type: PointLight
+    enabled: false
+    color: "#FAA019"
+    radius: 1.1
+    energy: 0.8
+  - type: VgCooktop
+    offset: 0,2
+  - type: VgCampfire
+    fuel: 0
+    campfire: false
+    ignitesCrossers: false
+    fireplace: true
+    baseState: fireplace
+    lightRange: 0
+    lightPower: 0.8
+    embers: null
+  - type: ContainerContainer
+    containers:
+      vg_stocking: !type:Container
+
+# vg13 /obj/effect/decal/cleanable/campfire: a campfire that burned out. Planks used on it build a campfire again.
+- type: entity
+  id: VgCampfireBurnt
+  name: burnt out campfire
+  description: This burnt-out campfire reminds you of someone.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/atmos.rsi
+    state: campfire_burnt
+    drawdepth: FloorObjects
+  - type: Clickable
+  - type: InteractionOutline
+  - type: VgCampfireBurnt
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Tag
+    tags:
+    - Trash
+
+# vg13 anim(campfire_embers / stove_embers): glowing embers fading out over 30 s.
+- type: entity
+  id: VgCampfireEmbers
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/atmos.rsi
+    drawdepth: Effects
+    layers:
+    - state: campfire_embers
+      shader: unshaded
+  - type: VgFadeOut
+    duration: 30
+  - type: TimedDespawn
+    lifetime: 30
+
+- type: entity
+  parent: VgCampfireEmbers
+  id: VgStoveEmbers
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - state: stove_embers
+      shader: unshaded
+
+# vg13 cooking_machines.dm /obj/machinery/cooking/grill/spit: a grill that needs no power, only a lit campfire under it;
+# its food comes out "rotisserie". A crowbar takes it apart into a plank.
+- type: entity
+  id: VgSpit
+  name: spit
+  description: The prime in clown cooking technology.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/cooking_machines.rsi
+    noRot: true
+    drawdepth: Overdoors
+    layers:
+    - state: spit
+      map: ["enum.VgCookingMachineVisuals.State"]
+  - type: Icon
+    sprite: _VG/obj/cooking_machines.rsi
+    state: spit
+  - type: Appearance
+  - type: Clickable
+  - type: InteractionOutline
+  - type: ContainerContainer
+    containers:
+      vg_cook_ingredient: !type:ContainerSlot
+  - type: UserInterface
+    interfaces:
+      enum.VgCookingMachineUiKey.Key:
+        type: VgCookingMachineBoundUserInterface
+  - type: VgCookingMachine
+    mode: Grill
+    spit: true
+    offState: spit
+    onState: spit
+    cookTime: 21
+    recursive: true
+    nested:
+    - word: fried
+      message: vg-cook-already-fried
+    - word: rotisserie
+      message: vg-cook-already-rotisserie
+    - word: grilled
+      message: vg-cook-already-grilled
+  - type: VgSpit
+  - type: Construction
+    graph: VgSpit
+    node: spit
+
+# vg13 lostcrate.dm /obj/item/cosmic_grill: a frying pan on it cooks while it floats in space.
+- type: entity
+  parent: BaseItem
+  id: VgCosmicGrill
+  name: cosmic grill
+  description: "A grilltop that uses stellar radiation to cook meals: just float it in space and the pan will heat up! This is the go-to for the miner that wants to cook some asteroid cuisine."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items_weird.rsi
+    layers:
+    - state: cosmicgrill0
+      map: [ "enum.VgCosmicGrillVisuals.Active" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgCosmicGrillVisuals.Active:
+        enum.VgCosmicGrillVisuals.Active:
+          True: { state: cosmicgrill1 }
+          False: { state: cosmicgrill0 }
+  - type: Item
+    size: Normal
+  - type: VgCooktop
+    offset: 0,6
+  - type: VgCosmicGrill
+
+# vg13 stack_recipes.dm: a campfire from 4 planks (3.5 s), a spit from 1 (1 s), a stove from 5 iron sheets (2.5 s;
+# SS14 has no iron sheets, so steel).
+- type: constructionGraph
+  id: VgCampfire
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: campfire
+      steps:
+      - material: WoodPlank
+        amount: 4
+        doAfter: 3.5
+  - node: campfire
+    entity: VgCampfire
+
+- type: construction
+  id: VgCampfire
+  graph: VgCampfire
+  startNode: start
+  targetNode: campfire
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: constructionGraph
+  id: VgSpit
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: spit
+      steps:
+      - material: WoodPlank
+        amount: 1
+        doAfter: 1
+  - node: spit
+    entity: VgSpit
+
+- type: construction
+  id: VgSpit
+  graph: VgSpit
+  startNode: start
+  targetNode: spit
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+
+- type: constructionGraph
+  id: VgStove
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: stove
+      steps:
+      - material: Steel
+        amount: 5
+        doAfter: 2.5
+  - node: stove
+    entity: VgStove
+
+- type: construction
+  id: VgStove
+  graph: VgStove
+  startNode: start
+  targetNode: stove
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: soundCollection
+  id: VgComfyFire
+  files:
+  - /Audio/_VG/Effects/comfyfire1.ogg
+  - /Audio/_VG/Effects/comfyfire2.ogg
+  - /Audio/_VG/Effects/comfyfire3.ogg

@@ -1,0 +1,12 @@
+vg-fryer-processing = It's currently processing {THE($food)}.
+vg-fryer-units = It seems to have {$units} units left.
+vg-fryer-busy = {CAPITALIZE(THE($fryer))} is currently busy.
+vg-fryer-no-power = The power's off, it's no good.
+vg-fryer-no-oil = {CAPITALIZE(THE($fryer))} doesn't have enough oil to fry in.
+vg-fryer-refuse = You can't put {THE($item)} in {THE($fryer)}. {$reason}
+vg-fryer-not-food = It's not edible food.
+vg-fryer-already-fried = It's already deep-fried.
+vg-fryer-already-grilled = It's already grilled.
+vg-fryer-add = You add {THE($food)} to {THE($fryer)}.
+vg-fryer-remove = You remove {THE($food)} from {THE($fryer)}.
+vg-fryer-fried-name = deep fried {$name}

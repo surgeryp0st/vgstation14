@@ -116,7 +116,7 @@ public sealed partial class CCVars
     ///     Prototype to use for map pool.
     /// </summary>
     public static readonly CVarDef<string>
-        GameMapPool = CVarDef.Create("game.map_pool", "DefaultMapPool", CVar.SERVERONLY);
+        GameMapPool = CVarDef.Create("game.map_pool", "VgMapPool", CVar.SERVERONLY); // VG: vg13's maps (Box)
 
     /// <summary>
     ///     The depth of the queue used to calculate which map is next in rotation.
@@ -426,7 +426,7 @@ public sealed partial class CCVars
     ///     If true, contraband severity can be viewed in the examine menu
     /// </summary>
     public static readonly CVarDef<bool> ContrabandExamine =
-        CVarDef.Create("game.contraband_examine", true, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("game.contraband_examine", false, CVar.SERVER | CVar.REPLICATED); // VG: off, vg13 has no contraband warnings (they're metagame info)
 
     /// <summary>
     ///     If true, contraband examination is only possible while wearing an item with `ShowContrabandDetailsComponent`. Requires `ContrabandExamine` to be true as well.

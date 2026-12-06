@@ -34,6 +34,10 @@
   - BiogeneratorMachineCircuitboard
   - UniformPrinterMachineCircuitboard
   - MicrowaveMachineCircuitboard
+  - VgFoodProcessorMachineCircuitboard # VG: vg13's food processor
+  - VgGibberMachineCircuitboard # VG: vg13's gibber
+  - VgOvenMachineCircuitboard # VG: vg13's oven
+  - VgConfectionatorMachineCircuitboard # VG: vg13's confectionator
   - ReagentGrinderMachineCircuitboard
   - ElectricGrillMachineCircuitboard
   - BoozeDispenserMachineCircuitboard
@@ -49,6 +53,7 @@
   - HydroponicsToolSpade
   - HydroponicsToolClippers
   - PlantAnalyzer
+  - VgFloraDisk # VG: vg13's flora data disk
 
 ## Dynamic
 
@@ -84,6 +89,9 @@
   - FatExtractorMachineCircuitboard
   - HydroponicsTrayMachineCircuitboard # roundstart gear being unlocked roundstart when
   - SeedExtractorMachineCircuitboard # ^
+  - VgBotanyExtractorMachineCircuitboard # VG: vg13's gene machines
+  - VgBotanyEditorMachineCircuitboard # VG
+  - VgEggIncubatorMachineCircuitboard # VG: vg13's egg incubator
   - MassMediaCircuitboard
   - ReagentGrinderIndustrialMachineCircuitboard
   - JukeboxCircuitBoard

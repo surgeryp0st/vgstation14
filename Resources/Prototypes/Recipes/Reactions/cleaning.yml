@@ -5,10 +5,10 @@
       amount: 2
     SpaceCleaner:
       amount: 2
-    SodiumHydroxide:
+    Oxygen: # VG: vg13's recipe
       amount: 1
   products:
-    Bleach: 5
+    Bleach: 2
 
 - type: reaction
   id: AmmoniaFromBlood
@@ -35,11 +35,11 @@
   id: SpaceLube
   impact: Medium
   reactants:
-    Water:
-      amount: 1
-    Fersilicite:
-      amount: 1
-    Oxygen:
+    Water: # VG: vg13's recipe
+      amount: 2
+    silica:
+      amount: 3
+    Silicon:
       amount: 1
   products:
-    SpaceLube: 5
+    SpaceLube: 8

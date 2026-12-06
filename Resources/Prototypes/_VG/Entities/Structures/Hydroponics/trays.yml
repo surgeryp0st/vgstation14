@@ -1,0 +1,243 @@
+# vg13 /obj/machinery/portable_atmospherics/hydroponics (hydro_tray.dm): VgHydroTraySystem runs it at vg13's numbers.
+# SS14's HydroponicsTray is an alias of this one (Entities/Structures/hydro_tray.yml), so maps and boards build it.
+# What every vg13 tray has: the levels, the plant and its overlays. Machine trays, soil and plastic trays add the rest.
+- type: entity
+  abstract: true
+  id: VgHydroponicsTrayBase
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Transform
+    anchored: true
+  - type: VgHydroTray
+  - type: Solution
+    id: tray
+    solution:
+      maxVol: 200
+  - type: RefillableSolution
+    solution: tray
+  - type: PointLight
+    enabled: false
+    radius: 1.5
+    energy: 1.2
+    color: "#FFF4D6"
+
+- type: entity
+  parent: [ VgHydroponicsTrayBase, SmallConstructibleMachine, BaseSmallConstructibleMachineDestructible ]
+  id: VgHydroponicsTray
+  name: hydroponics tray
+  description: You can grow plants in there. It's full of sensors that will inform you of the plant's well-being.
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.1"
+        density: 190
+        hard: true
+        mask:
+        - MachineMask
+        layer:
+        - BulletImpassable
+  - type: Anchorable
+  - type: Pullable
+  - type: Sprite
+    sprite: _VG/obj/hydroponics/hydro_tools.rsi
+    noRot: true
+    layers:
+    - state: hydrotray
+    - state: lightsoff
+      map: [ "enum.VgHydroTrayLayers.Lights" ]
+    - state: hydrotray_toxin
+      map: [ "enum.VgHydroTrayLayers.Toxin" ]
+      color: "#FFFFFF00"
+    - state: waterlevel_4
+      map: [ "enum.VgHydroTrayLayers.Water" ]
+    - state: over_lowhealth3
+      map: [ "enum.VgHydroTrayLayers.LowHealth" ]
+      visible: false
+    - sprite: _VG/obj/hydroponics/apple.rsi
+      state: stage-1
+      map: [ "enum.VgHydroTrayLayers.Roots" ]
+      visible: false
+    - sprite: _VG/obj/hydroponics/apple.rsi
+      state: stage-1
+      map: [ "enum.VgHydroTrayLayers.Plant" ]
+      visible: false
+    - state: lid_back
+      map: [ "enum.VgHydroTrayLayers.LidBack" ]
+      visible: false
+    - state: lid_front
+      map: [ "enum.VgHydroTrayLayers.LidFront" ]
+      visible: false
+    - state: over_lownutri3
+      map: [ "enum.VgHydroTrayLayers.LowNutrient" ]
+      visible: false
+      shader: unshaded
+    - state: over_alert3
+      map: [ "enum.VgHydroTrayLayers.Alert" ]
+      visible: false
+      shader: unshaded
+    - state: over_lowwater3
+      map: [ "enum.VgHydroTrayLayers.LowWater" ]
+      visible: false
+      shader: unshaded
+    - state: over_harvest3
+      map: [ "enum.VgHydroTrayLayers.Harvest" ]
+      visible: false
+      shader: unshaded
+  - type: ApcPowerReceiver
+    powerLoad: 10
+  - type: ExtensionCableReceiver
+  - type: ItemSlots
+    slots:
+      vg_tray_tank:
+        name: vg-tray-tank-slot
+        whitelist:
+          components:
+          - GasTank
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      vg_tray_tank: !type:ContainerSlot
+  - type: Machine
+    board: HydroponicsTrayMachineCircuitboard
+  - type: WiresPanel
+  - type: AmbientSound
+    volume: -9
+    range: 5
+    sound:
+      path: /Audio/Ambience/Objects/flowing_water_open.ogg
+
+# What SS14's board builds and Box maps. vg13 has no empty tray: every one, built or mapped, starts at 100 water and
+# nutrient (hydro_tray.dm), so this is the same tray.
+- type: entity
+  parent: VgHydroponicsTray
+  id: VgHydroponicsTrayEmpty
+  suffix: Empty
+
+# vg13 /obj/machinery/portable_atmospherics/hydroponics/soil (soil.dm): a pile of dirt to grow in, with no sensors, lid,
+# light or power. A shovel clears an empty one up, giving back two sand (space quartz, the port's vg13 sand).
+# SS14's HydroponicsSoil is an alias of it (Entities/Structures/soil.yml).
+- type: entity
+  parent: VgHydroponicsTrayBase
+  id: VgSoil
+  name: soil
+  description: Yup, that's dirt.
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.1"
+        density: 190
+        hard: false
+        mask:
+        - FullTileMask
+        layer:
+        - FullTileMask
+  - type: Sprite
+    sprite: _VG/obj/hydroponics/hydro_tools.rsi
+    noRot: true
+    drawdepth: FloorObjects
+    layers:
+    - state: soil
+    - state: soil_toxin
+      map: [ "enum.VgHydroTrayLayers.Toxin" ]
+      color: "#FFFFFF00"
+    - sprite: _VG/obj/hydroponics/apple.rsi
+      state: stage-1
+      map: [ "enum.VgHydroTrayLayers.Plant" ]
+      visible: false
+  - type: VgHydroTray
+    isSoil: true
+    drawWarnings: false
+    scrap: SpaceQuartz1
+    scrapAmount: 2
+  - type: Construction
+    graph: VgSoil
+    node: soil
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 /obj/machinery/portable_atmospherics/hydroponics/plastic (soil.dm): a portable plastic tray built from five
+# plastic sheets, starting dry. No sensors, lid, light or power; a wrench takes an empty one apart into three sheets.
+- type: entity
+  parent: VgHydroponicsTrayBase
+  id: VgHydroponicsTrayPlastic
+  name: hydroponics tray
+  description: You can grow plants in there.
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.1"
+        density: 100
+        hard: false
+        mask:
+        - FullTileMask
+        layer:
+        - FullTileMask
+  - type: Transform
+    anchored: false
+  - type: Anchorable
+  - type: Pullable
+  - type: Sprite
+    sprite: _VG/obj/hydroponics/hydro_tools.rsi
+    noRot: true
+    layers:
+    - state: hydrotray_plastic
+    - state: hydrotray_plastic_toxin
+      map: [ "enum.VgHydroTrayLayers.Toxin" ]
+      color: "#FFFFFF00"
+    - state: waterlevel_4
+      map: [ "enum.VgHydroTrayLayers.Water" ]
+    - sprite: _VG/obj/hydroponics/apple.rsi
+      state: stage-1
+      map: [ "enum.VgHydroTrayLayers.Roots" ]
+      visible: false
+    - sprite: _VG/obj/hydroponics/apple.rsi
+      state: stage-1
+      map: [ "enum.VgHydroTrayLayers.Plant" ]
+      visible: false
+  - type: VgHydroTray
+    isPlastic: true
+    drawWarnings: false
+    waterLevel: 0
+    scrap: SheetPlastic1
+    scrapAmount: 3
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetPlastic1:
+            min: 3
+            max: 3
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Construction
+    graph: VgHydroponicsTrayPlastic
+    node: tray

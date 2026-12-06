@@ -53,4 +53,27 @@ public sealed class VgReagentTranslationTest
 
         await pair.CleanReturnAsync();
     }
+
+    [Test]
+    public async Task GrownProduceHoldsVgMedicine()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var map = await pair.CreateTestMap();
+        var entMan = pair.Server.EntMan;
+
+        await pair.Server.WaitAssertion(() =>
+        {
+            // The poppy plant's chemicals name SS14's bicaridine.
+            var poppy = entMan.SpawnEntity("FoodPoppy", map.GridCoords);
+            var reagents = entMan.System<SharedSolutionContainerSystem>()
+                .EnumerateSolutions((poppy, null))
+                .SelectMany(s => s.Solution.Comp.Solution.Contents)
+                .Select(q => q.Reagent.Prototype.Id)
+                .ToList();
+            Assert.That(reagents, Does.Contain("bicaridine"));
+            Assert.That(reagents, Does.Not.Contain("Bicaridine"));
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

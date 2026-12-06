@@ -1,0 +1,120 @@
+# vg13 /obj/machinery/egg_incubator (eggincubator.dm): VgFarmSystem. Holds an egg (a matter bin's worth) and grows it
+# by rand(2,3) every 2 s while powered; it pings when one hatches.
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
+  id: VgEggIncubator
+  name: egg incubator
+  components:
+  - type: Sprite
+    sprite: _VG/obj/virology.rsi
+    snapCardinals: true
+    state: incubator_old
+  - type: Appearance
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ContainerContainer
+    containers:
+      vg_incubator: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vg_incubator
+  - type: ApcPowerReceiver
+    powerLoad: 500
+  - type: VgEggIncubator
+  - type: Machine
+    board: VgEggIncubatorMachineCircuitboard
+
+# vg13's board: a matter bin and two capacitors.
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgEggIncubatorMachineCircuitboard
+  name: egg incubator machine board
+  description: A circuit board used to run a machine that incubates eggs.
+  components:
+  - type: Sprite
+    state: service
+  - type: MachineBoard
+    prototype: VgEggIncubator
+    stackRequirements:
+      Glass: 1
+      Cable: 1
+    tagRequirements:
+      VgCapacitor:
+        amount: 2
+        defaultPrototype: VgCapacitor
+      VgMatterBin:
+        amount: 1
+        defaultPrototype: VgMatterBin
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: VgEggIncubatorMachineCircuitboard
+  result: VgEggIncubatorMachineCircuitboard
+
+# vg13 /obj/machinery/egg_incubator/box_cloner: the egg incubator for box meat, which grows into a box.
+- type: entity
+  parent: VgEggIncubator
+  id: VgBoxCloner
+  name: box flesh cloner
+  description: The spasmodically squirming, braying, and snorting half-corpses were heaped each upon the other, until at least I was rid of them. The station had become a landfill of snout and hoof, gristle and bone - a mountainous, twitching mass of misshapen flesh, fusing itself together in the darkness.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cloning.rsi
+    state: pod_0
+  - type: VgEggIncubator
+    input: VgFoodMeatBox
+    spawn: VgMobBox
+    idleState: pod_0
+    activeState: pod_g
+  - type: Machine
+    board: VgBoxClonerMachineCircuitboard
+
+# vg13 /obj/item/weapon/circuitboard/box_cloner (syndicate tech: only in the boxen ranching kit).
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgBoxClonerMachineCircuitboard
+  name: box cloner machine board
+  description: A circuit board used to run a machine that clones Boxen for meat and pet use.
+  components:
+  - type: Sprite
+    state: service
+  - type: MachineBoard
+    prototype: VgBoxCloner
+    stackRequirements:
+      Glass: 1
+      Cable: 1
+    tagRequirements:
+      VgCapacitor:
+        amount: 2
+        defaultPrototype: VgCapacitor
+      VgMatterBin:
+        amount: 1
+        defaultPrototype: VgMatterBin
+
+# vg13 /obj/item/weapon/storage/box/boxen.
+- type: entity
+  parent: BoxCardboard
+  id: VgBoxBoxen
+  name: boxen ranching kit
+  description: Everything you need to engage in your own horrific flesh cloning.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: VgBoxClonerMachineCircuitboard
+        - id: VgFoodMeatBox
+          amount: 2

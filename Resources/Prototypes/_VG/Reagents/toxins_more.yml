@@ -1,0 +1,376 @@
+# More of vg13's toxins and drugs (reagents_toxin.dm, reagents_drug.dm). Not ported: mint toxin's teeth (cold then
+# hot drinks crack them; no teeth) and gibbing the fat (no fat mutation), honk serum curing mimes (no mime
+# powers) and its fake explosions, Dan's tobacco (cancer), metastable mutagen's plant mutations, nanites,
+# xenomicrobes and the slime and mutation toxins (they turn you into other mobs).
+
+# vg13 mint essence and mint toxin: cool you down to 310 K, minty fresh. Mint toxin is the essence boiled down; it
+# lasts ten times as long and poisons dionae and mushroom people (4), insectoids (6) and tajarans (10).
+- type: reagent
+  id: mintessence
+  name: reagent-name-vg-mintessence
+  group: Foods
+  desc: reagent-desc-vg-mintessence
+  physicalDesc: reagent-physical-desc-refreshing
+  flavor: minty
+  color: "#CF3600"
+
+- type: vgReagent
+  id: mintessence
+  metabolism: 0.1
+  nutrimentFactor: 0.5 # 2.5 * REAGENTS_METABOLISM
+  effects:
+  - !type:VgMessage
+    chance: 5
+    messages: [ vg-mint-fresh, vg-mint-killer, vg-mint-share, vg-mint-water, vg-mint-refreshing ]
+  - !type:VgMoveBodyTemperature
+    target: 310
+    rate: 7.5
+    coolOnly: true
+
+- type: reagent
+  id: minttoxin
+  name: reagent-name-vg-minttoxin
+  group: Toxins
+  desc: reagent-desc-vg-minttoxin
+  physicalDesc: reagent-physical-desc-refreshing
+  flavor: minty
+  color: "#CF3600"
+
+- type: vgReagent
+  id: minttoxin
+  metabolism: 0.01
+  nutrimentFactor: 0.5
+  effects:
+  - !type:VgMessage
+    chance: 5
+    messages: [ vg-mint-fresh, vg-mint-killer, vg-mint-share, vg-mint-water, vg-mint-refreshing ]
+  - !type:VgMoveBodyTemperature
+    target: 310
+    rate: 7.5
+    coolOnly: true
+  - !type:VgAdjustDamage
+    onlySpecies: [ Diona, Mushroom ]
+    type: Toxin
+    amount: 4
+    flat: true
+  - !type:VgMessage
+    onlySpecies: [ Diona, Mushroom ]
+    chance: 1
+    warning: true
+    message: vg-mint-stems
+  - !type:VgAdjustDamage
+    onlySpecies: [ Insectoid ]
+    type: Toxin
+    amount: 6
+    flat: true
+  - !type:VgMessage
+    onlySpecies: [ Insectoid ]
+    chance: 1
+    warning: true
+    message: vg-mint-carapace
+  - !type:VgAdjustDamage
+    onlySpecies: [ Tajaran ]
+    type: Toxin
+    amount: 10
+    flat: true
+  - !type:VgMessage
+    onlySpecies: [ Tajaran ]
+    chance: 1
+    warning: true
+    message: vg-mint-liver
+
+# vg13 chef's special: does nothing at all until 165 ticks (5.5 minutes) in, then you die.
+- type: reagent
+  id: chefspecial
+  name: reagent-name-vg-chefspecial
+  group: Toxins
+  desc: reagent-desc-vg-chefspecial
+  physicalDesc: reagent-physical-desc-saucey
+  flavor: savory
+  color: "#D957F9"
+
+- type: vgReagent
+  id: chefspecial
+  metabolism: 0.01
+  overdoseTick: 165
+  overdoseEffects:
+  - !type:VgDie
+
+# vg13 "beer": chloral hydrate in a beer's clothing (a Mickey Finn).
+- type: reagent
+  parent: ChloralHydrate
+  id: beer2
+  name: reagent-name-vg-beer2
+  group: Toxins
+  desc: reagent-desc-vg-beer2
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: beer
+  color: "#664300"
+
+- type: vgReagent
+  parent: ChloralHydrate
+  id: beer2
+
+# vg13 bicarodyne: harmless-looking until it meets paracetamol (an explosion), and it turns bicaridine into more of
+# itself.
+- type: reagent
+  id: bicarodyne
+  name: reagent-name-vg-bicarodyne
+  group: Toxins
+  desc: reagent-desc-vg-bicarodyne
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: bicarodyne
+  metabolism: 0.01
+  overdoseAmount: 60
+
+# vg13 ham serum: lets off an EMP on whoever it touches or is swallowed by.
+- type: reagent
+  id: hamserum
+  name: reagent-name-vg-hamserum
+  group: Toxins
+  desc: reagent-desc-vg-hamserum
+  physicalDesc: reagent-physical-desc-electric
+  flavor: bitter
+  color: "#00FF21"
+  reactiveEffects:
+    Acidic:
+      methods: [ Touch, Ingestion, Injection ]
+      effects:
+      - !type:VgEmpTouch
+
+# vg13 honk serum: honking now and then; overdosed, you're clumsy for good.
+- type: reagent
+  id: honkserum
+  name: reagent-name-vg-honkserum
+  group: Toxins
+  desc: reagent-desc-vg-honkserum
+  physicalDesc: reagent-physical-desc-funny
+  flavor: funny
+  color: "#F2C900"
+
+- type: vgReagent
+  id: honkserum
+  metabolism: 0.05
+  overdoseAmount: 50
+  effects:
+  - !type:VgSay
+    chance: 5
+    lines: [ vg-honk-0, vg-honk-1, vg-honk-2, vg-honk-3, vg-honk-4, vg-honk-5, vg-honk-6 ]
+    sound: /Audio/Items/bikehorn.ogg
+  overdoseEffects:
+  - !type:VgMakeClumsy
+
+# vg13 hippie's delight: a drug in vg13 (on SS14's drink of that name, which keeps its alcohol off for vg mobs):
+# trippy, stuttering, dizzier and more jittery over time.
+- type: vgReagent
+  id: HippiesDelight
+  effects:
+  - !type:VgStatusEffect
+    kind: Druggy
+    ticks: 45
+  - !type:VgStatusEffect
+    minTick: 1
+    kind: Stutter
+    ticks: 1
+  - !type:VgStatusEffect
+    minTick: 1
+    maxTick: 5
+    kind: Dizzy
+    ticks: 10
+  - !type:VgEmote
+    minTick: 1
+    maxTick: 5
+    chance: 10
+    lines: [ vg-emote-twitch, vg-emote-giggle ]
+  - !type:VgStatusEffect
+    minTick: 6
+    maxTick: 10
+    kind: Jitter
+    ticks: 20
+  - !type:VgStatusEffect
+    minTick: 6
+    maxTick: 10
+    kind: Dizzy
+    ticks: 20
+  - !type:VgStatusEffect
+    minTick: 6
+    maxTick: 10
+    kind: Druggy
+    ticks: 50
+  - !type:VgEmote
+    minTick: 6
+    maxTick: 10
+    chance: 20
+    lines: [ vg-emote-twitch, vg-emote-giggle ]
+  - !type:VgStatusEffect
+    minTick: 11
+    kind: Jitter
+    ticks: 40
+  - !type:VgStatusEffect
+    minTick: 11
+    kind: Dizzy
+    ticks: 40
+  - !type:VgStatusEffect
+    minTick: 11
+    kind: Druggy
+    ticks: 60
+  - !type:VgEmote
+    minTick: 11
+    chance: 30
+    lines: [ vg-emote-twitch, vg-emote-giggle ]
+
+# vg13 liquid PCP: hyperzine that puts you on harm intent, makes you hallucinate and eats chill wax.
+- type: reagent
+  id: liquidpcp
+  name: reagent-name-vg-liquidpcp
+  group: Narcotics
+  desc: reagent-desc-vg-liquidpcp
+  physicalDesc: reagent-physical-desc-volatile
+  flavor: bitter
+  color: "#7a6d23"
+
+- type: vgReagent
+  parent: hyperzine
+  id: liquidpcp
+  effects:
+  - !type:VgRemoveReagents
+    reagents: [ chillwax ]
+    amount: 1
+  - !type:VgHarmIntent
+  - !type:VgStatusEffect
+    kind: Hallucination
+    ticks: 10
+
+# vg13 grugzone: ooga booga. Does nothing in the body.
+- type: reagent
+  id: grugzone
+  name: reagent-name-vg-grugzone
+  group: Narcotics
+  desc: reagent-desc-vg-grugzone
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: meaty
+  color: "#FF7400"
+
+- type: vgReagent
+  id: grugzone
+  metabolism: 0.1
+
+# vg13 metatable mutagen: metastable mutagen (_VG/Reagents/botany.yml) that also reshapes tables.
+- type: reagent
+  parent: metastable
+  id: metatable_mutagen
+  name: reagent-name-vg-metatable-mutagen
+  desc: reagent-desc-vg-metatable-mutagen
+  tileReactions:
+  - !type:VgReshapeTablesTileReaction { }
+
+- type: vgReagent
+  parent: metastable
+  id: metatable_mutagen
+
+# vg13 recipes (Chemistry-Recipes.dm).
+- type: reaction
+  id: VgMintToxin
+  minTemp: 373.15
+  reactants:
+    mintessence:
+      amount: 10
+  products:
+    minttoxin: 1
+
+- type: reaction
+  id: VgBicarodyneExplosion
+  reactants:
+    bicarodyne:
+      amount: 1
+    paracetamol:
+      amount: 1
+  effects:
+  - !type:VgReagentExplosion {}
+
+- type: reaction
+  id: VgMoreBicarodyne
+  reactants:
+    bicaridine:
+      amount: 1
+    bicarodyne:
+      amount: 1
+      catalyst: true
+  products:
+    bicarodyne: 1
+
+- type: reaction
+  id: VgMoreBicarodyneOpium
+  reactants:
+    opium:
+      amount: 1
+    bicarodyne:
+      amount: 1
+      catalyst: true
+  products:
+    bicarodyne: 1
+
+- type: reaction
+  id: VgHonkSerum
+  reactants:
+    JuiceBanana:
+      amount: 1
+    inacusiate:
+      amount: 1
+    alkysine:
+      amount: 1
+  products:
+    honkserum: 3
+
+- type: reaction
+  id: VgLiquidPcp
+  minTemp: 473.15
+  reactants:
+    hyperzine:
+      amount: 5
+    MindbreakerToxin:
+      amount: 5
+  products:
+    liquidpcp: 5
+
+- type: reaction
+  id: VgLiquidPcpCocaine
+  minTemp: 473.15
+  reactants:
+    cocaine:
+      amount: 5
+    MindbreakerToxin:
+      amount: 5
+  products:
+    liquidpcp: 5
+
+- type: reaction
+  id: VgMetastableMutagen
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    charcoal:
+      amount: 1
+    Enzyme:
+      amount: 5
+      catalyst: true
+  products:
+    metastable: 2
+
+- type: reaction
+  id: VgMetatableMutagen
+  priority: 1 # untable mutagen is a mutagen too
+  reactants:
+    untable_mutagen:
+      amount: 1
+    charcoal:
+      amount: 1
+    Enzyme:
+      amount: 5
+      catalyst: true
+  products:
+    metatable_mutagen: 2

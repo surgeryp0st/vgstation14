@@ -29,6 +29,12 @@ public sealed partial class VgProjectilePrototype : IPrototype
     [DataField]
     public VgArmorType Armor = VgArmorType.Bullet;
 
+    /// <summary>
+    ///     vg13 bullet embed: a brute hit leaves shrapnel in the limb (75%).
+    /// </summary>
+    [DataField]
+    public bool Embed;
+
     [DataField] public float Stun;
     [DataField] public float Weaken;
     [DataField] public float Paralyze;

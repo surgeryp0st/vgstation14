@@ -1,0 +1,49 @@
+# vg13 facial reconstruction (code/modules/surgery/face.dm), on the mouth: fixes a disfigured face.
+
+- type: vgSurgeryStep
+  id: CutFace
+  step: !type:VgCutFaceStep
+    priority: 2
+    duration: 9
+    tools:
+      VgScalpel: 100
+      ScalpelLaser: 100
+      KitchenKnife: 75
+      ShardBase: 50
+      ScalpelShiv: 50
+
+- type: vgSurgeryStep
+  id: MendVocal
+  step: !type:VgMendVocalStep
+    priority: 2
+    duration: 7
+    painful: false
+    tools:
+      VgHemostat: 100
+      CableStack: 75
+      Mousetrap: 10
+
+- type: vgSurgeryStep
+  id: FixFace
+  step: !type:VgFixFaceStep
+    priority: 2
+    duration: 8
+    painful: false
+    tools:
+      VgRetractor: 100
+      Fork: 75
+    qualities:
+      Prying: 55
+
+- type: vgSurgeryStep
+  id: CauterizeFace
+  step: !type:VgCauterizeFaceStep
+    priority: 2
+    duration: 7
+    painful: false
+    tools:
+      VgCautery: 100
+      ScalpelLaser: 100
+      Cigarette: 75
+      Lighter: 50
+      Welder: 25

@@ -9,8 +9,8 @@
 # The ticks per second the server runs at.
 # Lower values mean less load on the server, but also less responsiveness.
 # Higher values mean more load, but also more responsiveness.
-# 30 is what most servers on the hub use and going higher has minimal effect.
-tickrate = 30
+# VG: 60. Everything but your own steps waits for the server, so each tick is input lag (83 ms locally at 30, 45 ms at 60).
+tickrate = 60
 # The port the server will bind to. 1212 is the default port for Space Station 14.
 port = 1212
 # Attempt to automatically forward the port using UPnP. Change to true to enable.

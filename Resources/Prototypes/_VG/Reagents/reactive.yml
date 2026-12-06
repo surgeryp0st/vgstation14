@@ -1,0 +1,224 @@
+# vg13 reactive and misc chemicals (reagents_reactive.dm, reagents_bio.dm, reagents_food.dm), with vg13's recipes and
+# the reactions that grow mobs out of nutriment. Not ported: aminoblatella (roach shells), aminocorydon (its recipe needs
+# a bananium sheet in the container), the synthparrot (needs a cracker as the container) and synthskeletons, the fake
+# appendicitis before a mob tears its way out of someone who drank it (the mob just appears), ectoplasm's ghost sight
+# (no observer layer for the living yet).
+
+- type: reagent
+  id: aminomicin
+  name: reagent-name-vg-aminomicin
+  desc: reagent-desc-vg-aminomicin
+  physicalDesc: reagent-physical-desc-unidentifiable
+  flavor: strange
+  color: "#634848"
+
+- type: vgReagent
+  id: aminomicin
+  # /datum/reagent/aminomicin
+  metabolism: 0.01
+
+- type: reagent
+  id: aminomician
+  name: reagent-name-vg-aminomician
+  desc: reagent-desc-vg-aminomician
+  physicalDesc: reagent-physical-desc-unidentifiable
+  flavor: strange
+  color: "#634848"
+
+- type: vgReagent
+  id: aminomician
+  # /datum/reagent/aminomician
+  metabolism: 0.01
+
+- type: reagent
+  id: aminocyprinidol
+  name: reagent-name-vg-aminocyprinidol
+  desc: reagent-desc-vg-aminocyprinidol
+  physicalDesc: reagent-physical-desc-necrotic
+  flavor: fishy
+  color: "#cb42f4"
+
+- type: vgReagent
+  id: aminocyprinidol
+  # /datum/reagent/aminocyprinidol
+  metabolism: 0.01
+
+- type: reagent
+  id: ectoplasm
+  name: reagent-name-vg-ectoplasm
+  desc: reagent-desc-vg-ectoplasm
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: spooky
+  color: "#21d389"
+
+- type: vgReagent
+  id: ectoplasm
+  # /datum/reagent/ectoplasm. Its ghost sight isn't ported.
+  metabolism: 0.01
+
+- type: reagent
+  id: blackcolor
+  name: reagent-name-vg-blackcolor
+  desc: reagent-desc-vg-blackcolor
+  physicalDesc: reagent-physical-desc-inky
+  flavor: nothing
+  color: "#000000"
+
+- type: reagent
+  id: syndicream
+  name: reagent-name-vg-syndicream
+  group: Foods
+  desc: reagent-desc-vg-syndicream
+  physicalDesc: reagent-physical-desc-creamy
+  flavor: creamy
+  color: "#AB7878"
+
+- type: vgReagent
+  id: syndicream
+  # /datum/reagent/syndicream: twice the nutrition, and some healing, for antagonists.
+  metabolism: 0.4
+  nutrimentFactor: 0.4
+  effects:
+  - !type:VgIfAntagonist
+    effects:
+    - !type:VgHealOrgan
+      brute: 2
+      burn: 2
+    - !type:VgAddNutrition
+      amount: 0.2
+
+# --- Recipes.
+- type: reaction
+  id: VgMutagen
+  reactants:
+    Radium:
+      amount: 1
+    Phosphorus:
+      amount: 1
+    Chlorine:
+      amount: 1
+  products:
+    UnstableMutagen: 3
+
+- type: reaction
+  id: VgAminomicin
+  reactants:
+    clonexadone:
+      amount: 1
+    UnstableMutagen:
+      amount: 1
+    Enzyme:
+      amount: 1
+  products:
+    aminomicin: 1
+
+- type: reaction
+  id: VgAminomician
+  reactants:
+    aminomicin:
+      amount: 1
+    bonemarrow:
+      amount: 3
+  products:
+    aminomician: 1
+
+- type: reaction
+  id: VgAminocyprinidol
+  reactants:
+    aminomicin:
+      amount: 1
+    carppheromones:
+      amount: 5
+  products:
+    aminocyprinidol: 1
+
+- type: reaction
+  id: VgEctoplasm
+  reactants:
+    aminomician:
+      amount: 1
+    FrostOil:
+      amount: 1
+  products:
+    ectoplasm: 1
+
+- type: reaction
+  id: VgMonstermash
+  reactants:
+    ectoplasm:
+      amount: 1
+    caramel:
+      amount: 1
+    JuiceTomato:
+      amount: 1
+  products:
+    monstermash: 3
+
+- type: reaction
+  id: VgBlackFoodColoring
+  reactants:
+    colorful_reagent:
+      amount: 1
+    Carbon:
+      amount: 1
+  products:
+    blackcolor: 2
+
+# vg13 synthmob reactions: a mob for every unit made.
+- type: reaction
+  id: VgSynthmouse
+  reactants:
+    Nutriment:
+      amount: 3
+    aminomicin:
+      amount: 1
+  effects:
+  - !type:SpawnEntity
+    entity: MobMouse
+    predicted: false
+
+- type: reaction
+  id: VgSynthcorgi
+  reactants:
+    Nutriment:
+      amount: 3
+    aminomician:
+      amount: 1
+  effects:
+  - !type:SpawnEntity
+    entity: MobCorgiPuppy
+    predicted: false
+
+- type: reaction
+  id: VgSynthcarp
+  reactants:
+    Nutriment:
+      amount: 10
+    aminocyprinidol:
+      amount: 1
+  effects:
+  - !type:SpawnEntity
+    entity: MobCarp
+    predicted: false
+
+# Monster Mash (reagents_ethanol.dm), now that ectoplasm exists. Its effects on skeletons, Frankenstein's monsters and
+# vampires wait on those species.
+- type: reagent
+  id: monstermash
+  name: reagent-name-vg-monstermash
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-monstermash
+  physicalDesc: reagent-physical-desc-murky
+  flavor: spooky
+  color: "#b97309"
+
+- type: vgReagent
+  id: monstermash
+  # /datum/reagent/ethanol/drink/monstermash
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true

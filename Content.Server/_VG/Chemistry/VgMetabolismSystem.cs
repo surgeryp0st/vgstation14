@@ -1,5 +1,7 @@
 using System.Linq;
 using Content.Server.Body.Components;
+using Content.Server.Chat.Systems;
+using Content.Shared.Chat;
 using Content.Server.Temperature.Components;
 using Content.Server.Temperature.Systems;
 using Content.Shared._VG.Body;
@@ -8,6 +10,7 @@ using Content.Shared._VG.Species;
 using Content.Shared._VG.Chemistry;
 using Content.Shared._VG.Life;
 using Content.Shared._VG.Status;
+using Content.Shared._VG.Radiation;
 using Content.Shared._VG.Damage;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
@@ -41,6 +44,7 @@ public sealed partial class VgMetabolismSystem : EntitySystem
     [Dependency] private VgStatusSystem _status = default!;
     [Dependency] private SharedVgBodySystem _body = default!;
     [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private ChatSystem _chat = default!;
 
     private readonly List<string> _present = new();
 
@@ -53,28 +57,64 @@ public sealed partial class VgMetabolismSystem : EntitySystem
     private const string Water = "Water";
 
     /// <summary>
+    ///     vg13 BODYTEMP_DEFAULT.
+    /// </summary>
+    private const float BodyTempDefault = 310.055f;
+
+    /// <summary>
+    ///     vg13 TEMPERATURE_DAMAGE_COEFFICIENT.
+    /// </summary>
+    private const float TemperatureDamageCoefficient = 1.5f;
+
+    /// <summary>
     ///     vg13 ANTI_TOXINS.
     /// </summary>
     private static readonly string[] AntiToxins = { "anti_toxin", "Allicin" };
 
     /// <summary>
     ///     The toxins a bruised liver can't cope with (vg13 handle_toxins(): plasma, cyanide, amatoxin, chloral hydrate,
-    ///     carpotoxin, mindbreaker, SACIDS, PACIDS, TOXINS, LEXORINS). Zombie powder, formic acid, solanine and
-    ///     coriamyrtin aren't ported yet.
+    ///     carpotoxin, mindbreaker, zombie powder, SACIDS, PACIDS, TOXINS, LEXORINS).
     /// </summary>
     private static readonly string[] LiverToxinList =
     {
-        "Plasma", "cyanide", "Amatoxin", "ChloralHydrate", "CarpoToxin", "MindbreakerToxin",
-        "SulfuricAcid", "FluorosulfuricAcid", "Phenol", "Toxin", "lexorin",
+        "Plasma", "cyanide", "Amatoxin", "ChloralHydrate", "CarpoToxin", "MindbreakerToxin", "zombiepowder",
+        "SulfuricAcid", "FluorosulfuricAcid", "formic_acid", "PolytrinicAcid", "Phenol", "phenol", "Toxin", "solanine",
+        "lexorin", "coriamyrtin",
     };
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<VgMetabolismComponent, VgLifeTickEvent>(OnLifeTick);
+        // vg13 Life(): handle_chemicals_in_body() (and the liver's toxins) before handle_organs() (the kidneys healing
+        // toxin damage), whatever order the mob's components are in.
+        SubscribeLocalEvent<VgMetabolismComponent, VgLifeTickEvent>(OnLifeTick,
+            before: new[] { typeof(Content.Shared._VG.Body.SharedVgBodySystem) });
         SubscribeLocalEvent<TemperatureComponent, VgGetBodyTemperatureEvent>(OnGetTemperature);
         SubscribeLocalEvent<TemperatureComponent, VgMoveBodyTemperatureEvent>(OnMoveTemperature);
+        SubscribeLocalEvent<VgMetabolismComponent, VgEmoteEvent>(OnEmote);
+        SubscribeLocalEvent<VgMetabolismComponent, VgModifyRadiationEvent>(OnModifyRadiation);
+    }
+
+    private void OnEmote(Entity<VgMetabolismComponent> ent, ref VgEmoteEvent args)
+    {
+        if (args.Line != null)
+            _chat.VgEmoteLine(ent, args.Line);
+        else if (args.Emote != null)
+            _chat.TryEmoteWithChat(ent, args.Emote, ChatTransmitRange.HideChat, ignoreActionBlocker: true);
+    }
+
+    /// <summary>
+    ///     vg13 human apply_radiation(): lithotorcrazine in the body halves the radiation taken.
+    /// </summary>
+    private void OnModifyRadiation(Entity<VgMetabolismComponent> ent, ref VgModifyRadiationEvent args)
+    {
+        if (TryComp<BloodstreamComponent>(ent, out var bloodstream) &&
+            _solutions.ResolveSolution(ent.Owner, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals) &&
+            chemicals.ContainsPrototype("lithotorcrazine"))
+        {
+            args.Rads /= 2;
+        }
     }
 
     private bool SpeciesAllows(EntityUid mob, VgReagentEffect effect)
@@ -98,6 +138,9 @@ public sealed partial class VgMetabolismSystem : EntitySystem
     {
         var current = ent.Comp.Temperature;
         var target = args.Target;
+        if (args.WarmOnly && current >= target || args.CoolOnly && current <= target)
+            return;
+
         var next = current > target ? Math.Max(target, current - args.Rate) : Math.Min(target, current + args.Rate);
         _temperature.VgSetTemperature(ent.AsNullable(), next);
     }
@@ -110,8 +153,9 @@ public sealed partial class VgMetabolismSystem : EntitySystem
             return;
         }
 
-        // Dead mobs don't process anything, as the Life() tick stops for them in vg13.
-        if (_mobState.IsDead(ent))
+        // Dead mobs don't process anything, as the Life() tick stops for them in vg13; nor does stasis
+        // (handle_chemicals_in_body() is skipped in_stasis).
+        if (_mobState.IsDead(ent) || args.InStasis)
             return;
 
         var painResistance = 0f;
@@ -128,7 +172,9 @@ public sealed partial class VgMetabolismSystem : EntitySystem
             ent.Comp.Ticks[id] = tick;
 
             var metabolism = VgReagentPrototype.DefaultMetabolism;
-            if (_proto.TryIndex<VgReagentPrototype>(id, out var vg))
+            _proto.TryIndex<VgReagentPrototype>(id, out var vg);
+            AdjustTemperature(ent, id, vg);
+            if (vg != null)
             {
                 metabolism = vg.Metabolism;
                 painResistance += vg.PainResistance;
@@ -144,7 +190,7 @@ public sealed partial class VgMetabolismSystem : EntitySystem
 
                 foreach (var effect in vg.Effects)
                 {
-                    if (effect.InTickRange(vgTick) && SpeciesAllows(ent, effect) && (effect.Chance >= 100 || _random.Prob(effect.Chance / 100)))
+                    if (effect.InTickRange(vgTick) && effect.InVolumeRange(volume.Float()) && SpeciesAllows(ent, effect) && (effect.Chance >= 100 || _random.Prob(effect.Chance / 100)))
                         effect.Apply(args2);
                 }
 
@@ -171,9 +217,11 @@ public sealed partial class VgMetabolismSystem : EntitySystem
         if (args.LifeTick % LiverAccuracy == 0)
             LiverToxins(ent, chemicals);
 
+        KidneyFilter(ent, bloodstream.BloodSolution!.Value);
+
         _status.SetPainResistance(ent, painResistance);
 
-        // Reagents that left the body forget how long they were in it.
+        // Reagents that left the body forget how long they were in it, and how hot they went in.
         if (ent.Comp.Ticks.Count > _present.Count)
         {
             foreach (var id in ent.Comp.Ticks.Keys.ToArray())
@@ -182,6 +230,45 @@ public sealed partial class VgMetabolismSystem : EntitySystem
                     ent.Comp.Ticks.Remove(id);
             }
         }
+
+        foreach (var id in ent.Comp.ConsumedTemperature.Keys.ToArray())
+        {
+            if (!_present.Contains(id))
+                ent.Comp.ConsumedTemperature.Remove(id);
+        }
+    }
+
+    /// <summary>
+    ///     vg13 on_mob_life()'s adj_temp: warms or cools the body by adj_temp * TEMPERATURE_DAMAGE_COEFFICIENT, but no
+    ///     further than max_temp_adj from BODYTEMP_DEFAULT.
+    /// </summary>
+    private void AdjustTemperature(Entity<VgMetabolismComponent> ent, string id, VgReagentPrototype? vg)
+    {
+        var adj = vg?.AdjTemp ?? 0;
+        if (adj == 0)
+            adj = ent.Comp.ConsumedTemperature.GetValueOrDefault(id);
+        if (adj == 0 || !TryComp<TemperatureComponent>(ent, out var temperature))
+            return;
+
+        var max = vg?.MaxTempAdj ?? MathF.Abs(adj);
+        var current = temperature.Temperature;
+        float next;
+        if (adj > 0)
+        {
+            var limit = BodyTempDefault + max;
+            if (current >= limit)
+                return;
+            next = MathF.Min(limit, current + adj * TemperatureDamageCoefficient);
+        }
+        else
+        {
+            var limit = BodyTempDefault - max;
+            if (current <= limit)
+                return;
+            next = MathF.Max(limit, current + adj * TemperatureDamageCoefficient);
+        }
+
+        _temperature.VgSetTemperature((ent.Owner, temperature), next);
     }
 
     /// <summary>
@@ -253,5 +340,33 @@ public sealed partial class VgMetabolismSystem : EntitySystem
 
         if (tox > 0)
             _damageable.TryChangeDamage(ent.Owner, new DamageSpecifier(_proto.Index<DamageTypePrototype>(VgDamageTranslation.Toxin), tox), true);
+    }
+
+    /// <summary>
+    ///     vg13 /datum/organ/internal/kidney/filter process(): toxin filters take toxins out of the blood every Life()
+    ///     tick, at these multiples of REM (cheesy gloop isn't ported).
+    /// </summary>
+    private static readonly (string[] Reagents, float Amount)[] FilteredToxins =
+    {
+        (new[] { "Toxin", "PlantBGone", "insecticide", "solanine" }, 1),
+        (new[] { "stoxin", "stoxin2", "valerenic_acid" }, 2),
+        (new[] { "SulfuricAcid", "formic_acid" }, 0.5f),
+        (new[] { "Plasma", "suxameth", "CarpoToxin" }, 0.5f),
+        (new[] { "potassium_hydroxide", "cyanide", "Amatoxin", "MindbreakerToxin" }, 1),
+        (new[] { "ChloralHydrate" }, 2),
+    };
+
+    private void KidneyFilter(Entity<VgMetabolismComponent> ent, Entity<SolutionComponent> soln)
+    {
+        if (!_body.TryGetOrgan(ent.Owner, VgOrgans.Kidneys, out var kidneys) || !kidneys.Filter || kidneys.CutAway)
+            return;
+
+        foreach (var (reagents, amount) in FilteredToxins)
+        {
+            foreach (var reagent in reagents)
+            {
+                _solutions.RemoveReagent(soln, reagent, FixedPoint2.New(amount * VgChemistry.Rem));
+            }
+        }
     }
 }

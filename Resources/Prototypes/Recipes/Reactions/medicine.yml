@@ -261,18 +261,7 @@
 #  products:
 #    Tricordrazine: 2
 
-- type: reaction
-  id: ApotheosoticExtract
-  source: true
-  requiredMixerCategories:
-  - Electrolysis # Maybe swap this to centrifuge once there are some centrifuge QoL improvements
-  reactants:
-    ApotheosoticEnzymes:
-      amount: 4
-    Phalanximine:
-      amount: 1
-  products:
-    ApotheosoticExtract: 5
+# VG: ApotheosoticExtract removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
 - type: reaction
   id: Omnizine

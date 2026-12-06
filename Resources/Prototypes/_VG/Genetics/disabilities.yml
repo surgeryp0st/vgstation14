@@ -1,0 +1,274 @@
+# vg13 disability genes: code/modules/dna/genes/disabilities.dm, goon_disabilities.dm, vg_disabilities.dm.
+
+- type: vgGene
+  id: VgGeneHallucinate
+  name: vg-gene-hallucinate
+  block: HALLUCINATION
+  activationMessages: [ vg-gene-hallucinate-on ]
+  deactivationMessages: [ vg-gene-hallucinate-off ]
+  mutation: hallucinate
+
+- type: vgGene
+  id: VgGeneEpilepsy
+  name: vg-gene-epilepsy
+  block: HEADACHE
+  activationMessages: [ vg-gene-epilepsy-on ]
+  deactivationMessages: [ vg-gene-epilepsy-off ]
+  disability: Seizures
+
+- type: vgGene
+  id: VgGeneCough
+  name: vg-gene-cough
+  block: COUGH
+  activationMessages: [ vg-gene-cough-on ]
+  deactivationMessages: [ vg-gene-cough-off ]
+
+- type: vgGene
+  id: VgGeneClumsy
+  name: vg-gene-clumsy
+  block: CLUMSY
+  activationMessages: [ vg-gene-clumsy-on ]
+  deactivationMessages: [ vg-gene-clumsy-off ]
+  flags: Unnatural
+  mutation: clumsy
+  statusEffects: [ StatusEffectVgClumsy ]
+
+- type: vgGene
+  id: VgGeneTourettes
+  name: vg-gene-tourettes
+  block: TWITCH
+  activationMessages: [ vg-gene-tourettes-on ]
+  deactivationMessages: [ vg-gene-tourettes-off ]
+  flags: Unnatural
+
+- type: vgGene
+  id: VgGeneNervousness
+  name: vg-gene-nervousness
+  block: NERVOUS
+  activationMessages: [ vg-gene-nervousness-on ]
+  deactivationMessages: [ vg-gene-nervousness-off ]
+
+- type: vgGene
+  id: VgGeneBlindness
+  name: vg-gene-blindness
+  block: BLIND
+  activationMessages: [ vg-gene-blindness-on ]
+  deactivationMessages: [ vg-gene-blindness-off ]
+  flags: Unnatural
+  disability: Blind
+
+- type: vgGene
+  id: VgGeneDeaf
+  name: vg-gene-deaf
+  block: DEAF
+  activationMessages: [ vg-gene-deaf-on ]
+  deactivationMessages: [ vg-gene-deaf-off ]
+  flags: Unnatural
+  disability: Deaf
+
+- type: vgGene
+  id: VgGeneNearsighted
+  name: vg-gene-nearsighted
+  block: GLASSES
+  activationMessages: [ vg-gene-nearsighted-on ]
+  deactivationMessages: [ vg-gene-nearsighted-off ]
+  disability: NeedsGlasses
+
+- type: vgGene
+  id: VgGeneLisp
+  name: vg-gene-lisp
+  block: LISP
+  desc: vg-gene-lisp-desc
+  activationMessages: [ vg-gene-lisp-on ]
+  deactivationMessages: [ vg-gene-lisp-off ]
+  disability: Lisp
+
+- type: vgGene
+  id: VgGeneAnemia
+  name: vg-gene-anemia
+  block: ANEMIA
+  activationMessages: [ vg-gene-anemia-on ]
+  deactivationMessages: [ vg-gene-anemia-off ]
+  disability: Anemia
+
+- type: vgGene
+  id: VgGeneEhs
+  name: vg-gene-ehs
+  block: ELECTROSENSE
+  activationMessages: [ vg-gene-ehs-on ]
+  deactivationMessages: [ vg-gene-ehs-off ]
+  disability: ElectromagneticHypersensitivity
+
+- type: vgGene
+  id: VgGeneLoud
+  name: vg-gene-loud
+  block: LOUD
+  desc: vg-gene-loud-desc
+  activationMessages: [ vg-gene-loud-on ]
+  deactivationMessages: [ vg-gene-loud-off ]
+  mutation: loud
+
+- type: vgGene
+  id: VgGeneWhisper
+  name: vg-gene-whisper
+  block: WHISPER
+  desc: vg-gene-whisper-desc
+  activationMessages: [ vg-gene-whisper-on ]
+  deactivationMessages: [ vg-gene-whisper-off ]
+  mutation: whisper
+  blockedBy: [ loud ]
+
+- type: vgGene
+  id: VgGeneDizzy
+  name: vg-gene-dizzy
+  block: DIZZY
+  desc: vg-gene-dizzy-desc
+  activationMessages: [ vg-gene-dizzy-on ]
+  deactivationMessages: [ vg-gene-dizzy-off ]
+  flags: Unnatural
+  mutation: dizzy
+
+- type: vgGene
+  id: VgGeneSans
+  name: vg-gene-sans
+  block: SANS
+  desc: vg-gene-sans-desc
+  activationMessages: [ vg-gene-sans-on ]
+  deactivationMessages: [ vg-gene-sans-off ]
+  mutation: sans
+
+- type: vgGene
+  id: VgGeneVeganism
+  name: vg-gene-veganism
+  block: VEGAN
+  desc: vg-gene-veganism-desc
+  activationMessages: [ vg-gene-veganism-on ]
+  deactivationMessages: [ vg-gene-veganism-off ]
+  mutation: vegan
+  disability: Vegan
+
+- type: vgGene
+  id: VgGeneAsthma
+  name: vg-gene-asthma
+  block: ASTHMA
+  desc: vg-gene-asthma-desc
+  activationMessages: [ vg-gene-asthma-on ]
+  deactivationMessages: [ vg-gene-asthma-off ]
+  flags: Unnatural
+  mutation: asthma
+  disability: Asthma
+
+- type: vgGene
+  id: VgGeneLactose
+  name: vg-gene-lactose
+  block: LACTOSE
+  desc: vg-gene-lactose-desc
+  activationMessages: [ vg-gene-lactose-on ]
+  deactivationMessages: [ vg-gene-lactose-off ]
+  mutation: lactose
+  disability: LactoseIntolerant
+
+- type: vgGene
+  id: VgGeneMute
+  name: vg-gene-mute
+  block: MUTE
+  desc: vg-gene-mute-desc
+  activationMessages: [ vg-gene-mute-on ]
+  deactivationMessages: [ vg-gene-mute-off ]
+  disability: Mute
+
+- type: vgGene
+  id: VgGeneRadioactive
+  name: vg-gene-radioactive
+  block: RAD
+  desc: vg-gene-radioactive-desc
+  activationMessages: [ vg-gene-radioactive-on ]
+  deactivationMessages: [ vg-gene-radioactive-off ]
+  flags: Unnatural
+  components:
+    - type: RadiationSource
+      intensity: 1.5
+      slope: 1
+
+- type: vgGene
+  id: VgGeneFat
+  name: vg-gene-fat
+  block: FAT
+  desc: vg-gene-fat-desc
+  activationMessages: [ vg-gene-fat-on ]
+  deactivationMessages: [ vg-gene-fat-off ]
+  species: [ Human ]
+
+- type: vgGene
+  id: VgGeneSmile
+  name: vg-gene-smile
+  block: SMILE
+  desc: vg-gene-smile-desc
+  activationMessages: [ vg-gene-smile-on ]
+  deactivationMessages: [ vg-gene-smile-off ]
+  speechFilter: Smile
+
+- type: vgGene
+  id: VgGeneElvis
+  name: vg-gene-elvis
+  block: ELVIS
+  desc: vg-gene-elvis-desc
+  activationMessages: [ vg-gene-elvis-on ]
+  deactivationMessages: [ vg-gene-elvis-off ]
+  speechFilter: Elvis
+
+- type: vgGene
+  id: VgGeneChav
+  name: vg-gene-chav
+  block: CHAV
+  desc: vg-gene-chav-desc
+  activationMessages: [ vg-gene-chav-on ]
+  deactivationMessages: [ vg-gene-chav-off ]
+  mutation: chav
+  speechFilter: Chav
+
+- type: vgGene
+  id: VgGeneSwedish
+  name: vg-gene-swedish
+  block: SWEDE
+  desc: vg-gene-swedish-desc
+  activationMessages: [ vg-gene-swedish-on ]
+  deactivationMessages: [ vg-gene-swedish-off ]
+  mutation: swede
+  speechFilter: Swedish
+
+- type: vgGene
+  id: VgGeneUnintelligible
+  name: vg-gene-unintelligible
+  block: SCRAMBLE
+  desc: vg-gene-unintelligible-desc
+  activationMessages: [ vg-gene-unintelligible-on ]
+  deactivationMessages: [ vg-gene-unintelligible-off ]
+
+- type: vgGene
+  id: VgGeneToxicFarts
+  name: vg-gene-toxic-farts
+  block: TOXICFART
+  desc: vg-gene-toxic-farts-desc
+  activationMessages: [ vg-gene-toxic-farts-on ]
+  deactivationMessages: [ vg-gene-toxic-farts-off ]
+  flags: Unnatural
+  mutation: toxic_farts
+
+- type: vgGene
+  id: VgGeneHorns
+  name: vg-gene-horns
+  block: HORNS
+  desc: vg-gene-horns-desc
+  activationMessages: [ vg-gene-horns-on ]
+  deactivationMessages: [ vg-gene-horns-off ]
+  flags: Unnatural
+  mutation: horns
+
+# vg13 /datum/dna/gene/monkey: on, a human becomes their species' monkey; off, a monkey grows into its greater form.
+- type: vgGene
+  id: VgGeneMonkey
+  name: vg-gene-monkey
+  block: MONKEY
+  kind: Disability
+  flags: Unnatural

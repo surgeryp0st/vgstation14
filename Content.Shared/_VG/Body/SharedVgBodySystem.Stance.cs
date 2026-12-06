@@ -75,6 +75,14 @@ public abstract partial class SharedVgBodySystem
                     _humanoid.SetLayerOcclusion((ent, humanoid), sub, !visible, SlotFlags.PREVENTEQUIP);
             }
         }
+
+        // vg13 update_hair(): no hair or beard on a disfigured face or a husk.
+        if (ent.Comp.Limbs.TryGetValue(VgLimbs.Head, out var head) && head.IsExisting)
+        {
+            var bald = head.Disfigured || ent.Comp.Husk;
+            _humanoid.SetLayerOcclusion((ent, humanoid), HumanoidVisualLayers.Hair, bald, SlotFlags.PREVENTEQUIP);
+            _humanoid.SetLayerOcclusion((ent, humanoid), HumanoidVisualLayers.FacialHair, bald, SlotFlags.PREVENTEQUIP);
+        }
     }
 
     /// <summary>
@@ -233,6 +241,28 @@ public abstract partial class SharedVgBodySystem
     protected virtual Color BloodColor(EntityUid uid)
     {
         return Color.FromHex("#A10808");
+    }
+
+    /// <summary>
+    ///     vg13 surgery begin_step()'s blood: bloody_hands() and the tool's add_blood(), and with
+    ///     <paramref name="body"/> bloody_body(). Stains are server-side.
+    /// </summary>
+    public virtual void SurgeryBlood(EntityUid patient, EntityUid surgeon, EntityUid? tool, bool body)
+    {
+    }
+
+    /// <summary>
+    ///     vg13 <c>item.blood_DNA[target's]</c>: the patient's blood on an item. Server-side.
+    /// </summary>
+    public virtual void BloodyItem(EntityUid patient, EntityUid item)
+    {
+    }
+
+    /// <summary>
+    ///     vg13 reagents.add_reagent() on a mob: into its blood. Server-side.
+    /// </summary>
+    public virtual void InjectIntoBlood(EntityUid uid, string reagent, float amount)
+    {
     }
 
     protected virtual void SpawnedGib(EntityUid gib, Color blood)

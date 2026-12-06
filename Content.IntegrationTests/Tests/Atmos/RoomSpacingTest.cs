@@ -104,7 +104,7 @@ public sealed class RoomSpacingTest : AtmosTest
         Assert.That(sourceMix, Is.Not.Null);
         sourceMix.AdjustMoles(Gas.Frezon, Moles);
 
-        await Server.WaitRunTicks(10); // TODO test is dependant on running ticks here.
+        await Server.WaitRunTicks(Pair.SecondsToTicks(0.5f)); // TODO test is dependant on running ticks here. VG: in seconds (60 Hz)
 
         await Server.WaitPost(() =>
         {
@@ -121,7 +121,7 @@ public sealed class RoomSpacingTest : AtmosTest
         var tile = new Tile(_tileDefManager[_latticeDefinition].TileId);
         _sMapSystem.SetTile(MapData.Grid, floor.ToCoordinates(), tile);
 
-        await Server.WaitRunTicks(10);
+        await Server.WaitRunTicks(Pair.SecondsToTicks(0.5f)); // VG: in seconds (60 Hz)
 
         await Server.WaitPost(() =>
         {

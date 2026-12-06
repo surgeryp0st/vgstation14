@@ -1,5 +1,6 @@
 using Content.Shared._VG.Body;
 using Content.Shared._VG.Damage;
+using Content.Shared.Body.Components;
 using Content.Shared.Damage;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
@@ -53,6 +54,34 @@ public sealed partial class VgBodySystem
                 StainBody(ent, blood);
                 break;
         }
+    }
+
+    public override void SurgeryBlood(EntityUid patient, EntityUid surgeon, EntityUid? tool, bool body)
+    {
+        if (_species.Get(patient)?.NoBlood == true)
+            return;
+
+        var blood = BloodColor(patient);
+        StainHands(surgeon, blood);
+        if (tool != null)
+            Stain(tool.Value, blood);
+        if (body)
+            StainBody(surgeon, blood);
+    }
+
+    public override void BloodyItem(EntityUid patient, EntityUid item)
+    {
+        if (_species.Get(patient)?.NoBlood != true)
+            Stain(item, BloodColor(patient));
+    }
+
+    public override void InjectIntoBlood(EntityUid uid, string reagent, float amount)
+    {
+        if (amount <= 0 || !TryComp<BloodstreamComponent>(uid, out var bloodstream))
+            return;
+
+        _bloodstream.TryAddToBloodstream((uid, bloodstream),
+            new Content.Shared.Chemistry.Components.Solution(reagent, Content.Shared.FixedPoint.FixedPoint2.New(amount)));
     }
 
     /// <summary>

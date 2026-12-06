@@ -75,7 +75,8 @@
 
 - type: entity
   parent: [FoodMeatRawBase, BaseSlicingRefinableFood]
-  id: FoodMeat
+  id: SS14FoodMeat # VG: dormant; FoodMeat is vg13's VgFoodMeat
+  categories: [ HideSpawnMenu ] # VG
   name: raw meat
   description: A slab of raw meat.
   components:
@@ -102,7 +103,8 @@
 
 - type: entity
   parent: [FoodMeatRawBase, BaseSlicingRefinableFood]
-  id: FoodMeatHuman
+  id: SS14FoodMeatHuman # VG: dormant; FoodMeatHuman is vg13's VgFoodMeatHuman
+  categories: [ HideSpawnMenu ] # VG
   name: raw human meat
   description: Gross.
   components:
@@ -123,7 +125,8 @@
 - type: entity
   parent: FoodMeatBase
   # MeatFish?...
-  id: FoodMeatFish
+  id: SS14FoodMeatFish # VG: dormant; FoodMeatFish is vg13's VgFoodMeatCarpmeat
+  categories: [ HideSpawnMenu ] # VG
   name: raw carp fillet
   description: Your last words being "Wow, exotic!" are not worth it. The taste itself though? Maybe.
   components:
@@ -161,7 +164,8 @@
 - type: entity
   # bacon is cured so not raw = cant rot
   parent: [SolutionTiny, FoodMeatBase]
-  id: FoodMeatBacon
+  id: SS14FoodMeatBacon # VG: dormant; FoodMeatBacon is vg13's VgFoodBacon
+  categories: [ HideSpawnMenu ] # VG
   name: raw bacon
   description: A raw piece of bacon.
   components:
@@ -192,7 +196,8 @@
 
 - type: entity
   parent: [FoodMeatRawBase, BaseSlicingRefinableFood]
-  id: FoodMeatBear
+  id: SS14FoodMeatBear # VG: dormant; FoodMeatBear is vg13's VgFoodMeatBearmeat
+  categories: [ HideSpawnMenu ] # VG
   name: raw bear meat
   description: A very manly slab of raw bear meat.
   components:
@@ -218,7 +223,8 @@
 
 - type: entity
   parent: [FoodMeatRawBase, BaseSlicingRefinableFood]
-  id: FoodMeatPenguin
+  id: SS14FoodMeatPenguin # VG: dormant; FoodMeatPenguin is vg13's VgFoodMeatAnimal
+  categories: [ HideSpawnMenu ] # VG
   name: raw penguin meat
   description: A slab of raw penguin meat. Can be used as a substitute for fish in recipes.
   components:
@@ -242,7 +248,8 @@
 
 - type: entity
   parent: [FoodMeatRawBase, BaseSlicingRefinableFood]
-  id: FoodMeatChicken
+  id: SS14FoodMeatChicken # VG: dormant; FoodMeatChicken is vg13's VgFoodMeatRawchicken
+  categories: [ HideSpawnMenu ] # VG
   name: raw chicken meat
   description: A slab of raw chicken. Remember to wash your hands!
   components:
@@ -266,7 +273,8 @@
 
 - type: entity
   parent: [FoodMeatRawBase, BaseSlicingRefinableFood]
-  id: FoodMeatDuck
+  id: SS14FoodMeatDuck # VG: dormant; FoodMeatDuck is vg13's VgFoodMeatRawchicken
+  categories: [ HideSpawnMenu ] # VG
   name: raw duck meat
   description: A slab of raw duck. Remember to wash your hands!
   components:
@@ -292,7 +300,8 @@
   name: prime-cut corgi meat
   # can't rot since that would be very bad for syndies
   parent: [FoodMeatBase, BaseGrandTheftContraband]
-  id: FoodMeatCorgi
+  id: SS14FoodMeatCorgi # VG: dormant; FoodMeatCorgi is vg13's VgFoodMeatAnimalCorgi
+  categories: [ HideSpawnMenu ] # VG
   description: The tainted gift of an evil crime. The meat may be delicious, but at what cost?
   components:
   - type: Tag
@@ -323,7 +332,8 @@
 
 - type: entity
   parent: FoodMeatRawBase
-  id: FoodMeatCrab
+  id: SS14FoodMeatCrab # VG: dormant; FoodMeatCrab is vg13's VgFoodMeatCrabmeat
+  categories: [ HideSpawnMenu ] # VG
   name: raw crab meat
   description: A pile of raw crab meat.
   components:
@@ -341,7 +351,8 @@
 
 - type: entity
   parent: FoodMeatRawBase
-  id: FoodMeatGoliath
+  id: SS14FoodMeatGoliath # VG: dormant; FoodMeatGoliath is vg13's VgFoodMeatAnimal
+  categories: [ HideSpawnMenu ] # VG
   name: raw goliath meat
   description: A slab of goliath meat. It's not very edible now, but it cooks great in lava.
   components:
@@ -361,7 +372,8 @@
 
 - type: entity
   parent: [FoodMeatBase, BaseSlicingRefinableFood]
-  id: FoodMeatDragon
+  id: SS14FoodMeatDragon # VG: dormant; FoodMeatDragon is vg13's VgFoodMeatAnimal
+  categories: [ HideSpawnMenu ] # VG
   name: dragon flesh
   description: The dense meat of the space-era apex predator is oozing with its mythical ichor. Ironically, best eaten raw.
   components:
@@ -404,7 +416,8 @@
 
 - type: entity
   parent: [SolutionVeryTiny, FoodMeatRawBase, BaseSlicingRefinableFood]
-  id: FoodMeatRat
+  id: SS14FoodMeatRat # VG: dormant; FoodMeatRat is vg13's VgFoodMeatAnimal
+  categories: [ HideSpawnMenu ] # VG
   name: raw rat meat
   description: Prime meat from maintenance!
   components:
@@ -432,7 +445,8 @@
 
 - type: entity
   parent: [FoodMeatRawBase, BaseSlicingRefinableFood]
-  id: FoodMeatLizard
+  id: SS14FoodMeatLizard # VG: dormant; FoodMeatLizard is vg13's VgFoodMeatAnimalLizard
+  categories: [ HideSpawnMenu ] # VG
   name: raw lizard meat
   description: Delicious dino damage.
   components:
@@ -459,7 +473,8 @@
 - type: entity
   name: raw plant meat
   parent: FoodMeatBase
-  id: FoodMeatPlant
+  id: SS14FoodMeatPlant # VG: dormant; FoodMeatPlant is vg13's VgFoodMeatDiona
+  categories: [ HideSpawnMenu ] # VG
   description: All the joys of healthy eating with all the fun of cannibalism.
   components:
   - type: Sprite
@@ -498,7 +513,8 @@
 
 - type: entity
   parent: [FoodMeatRawBase, BaseSlicingRefinableFood]
-  id: FoodMeatSpider
+  id: SS14FoodMeatSpider # VG: dormant; FoodMeatSpider is vg13's VgFoodMeatSpidermeat
+  categories: [ HideSpawnMenu ] # VG
   name: raw spider meat
   description: A slab of spider meat. That's so Kafkaesque.
   components:
@@ -514,7 +530,8 @@
 
 - type: entity
   parent: FoodMeatBase
-  id: FoodMeatSpiderLeg
+  id: SS14FoodMeatSpiderLeg # VG: dormant; FoodMeatSpiderLeg is vg13's VgFoodMeatSpiderleg
+  categories: [ HideSpawnMenu ] # VG
   name: raw spider leg
   description: A still twitching leg of a giant spider... you don't really want to eat this, do you?
   components:
@@ -565,7 +582,8 @@
 
 - type: entity
   parent: [SolutionTiny, FoodMeatBase]
-  id: FoodMeatSnake
+  id: SS14FoodMeatSnake # VG: dormant; FoodMeatSnake is vg13's VgFoodMeatAnimal
+  categories: [ HideSpawnMenu ] # VG
   name: raw snake meat
   description: A long piece of snake meat, hopefully not poisonous.
   components:
@@ -595,7 +613,8 @@
 - type: entity
   # not raw since acid kills bacteria or something, same as xeno
   parent: [FoodMeatBase, BaseSlicingRefinableFood]
-  id: FoodMeatXeno
+  id: SS14FoodMeatXeno # VG: dormant; FoodMeatXeno is vg13's VgFoodMeatXenomeat
+  categories: [ HideSpawnMenu ] # VG
   name: raw xeno meat
   description: A slab of xeno meat, dripping with acid.
   components:
@@ -632,7 +651,8 @@
   name: raw rouny meat
   # not raw since rouny best
   parent: FoodMeatBase
-  id: FoodMeatRouny
+  id: SS14FoodMeatRouny # VG: dormant; FoodMeatRouny is vg13's VgFoodMeatXenomeat
+  categories: [ HideSpawnMenu ] # VG
   description: A slab of meat from an innocent red friend.
   components:
   - type: FlavorProfile
@@ -664,7 +684,8 @@
 
 - type: entity
   parent: [FoodMeatBase, BaseSlicingRefinableFood]
-  id: FoodMeatTomato
+  id: SS14FoodMeatTomato # VG: dormant; FoodMeatTomato is vg13's VgFoodMeatTomatomeat
+  categories: [ HideSpawnMenu ] # VG
   name: killer tomato meat
   description: A slice from a huge tomato.
   components:
@@ -720,7 +741,8 @@
 
 - type: entity
   parent: [FoodMeatBase, BaseSlicingRefinableFood]
-  id: FoodMeatClown
+  id: SS14FoodMeatClown # VG: dormant; FoodMeatClown is vg13's VgFoodMeatClownleg
+  categories: [ HideSpawnMenu ] # VG
   name: meat clown
   description: A delicious, round piece of meat clown. How horrifying.
   components:
@@ -742,7 +764,8 @@
 
 - type: entity
   parent: [SolutionTiny, FoodMeatBase]
-  id: FoodMeatMeatball
+  id: SS14FoodMeatMeatball # VG: dormant; FoodMeatMeatball is vg13's VgFoodFaggot
+  categories: [ HideSpawnMenu ] # VG
   name: meatball
   description: A raw ball of meat. Meat ball.
   components:
@@ -803,7 +826,8 @@
 
 - type: entity
   parent: FoodMeatBase
-  id: FoodMeatSlime
+  id: SS14FoodMeatSlime # VG: dormant; FoodMeatSlime is vg13's VgFoodMeatSlime
+  categories: [ HideSpawnMenu ] # VG
   name: slimeball
   description: A gelatinous shaping of slime jelly.
   components:
@@ -922,7 +946,8 @@
 
 - type: entity
   parent: [FoodMeatCookedBase, BaseSlicingRefinableFood]
-  id: FoodMeatCooked
+  id: SS14FoodMeatCooked # VG: dormant; FoodMeatCooked is vg13's VgFoodMeatsteak
+  categories: [ HideSpawnMenu ] # VG
   name: steak
   description: A cooked slab of meat. Smells primal.
   components:
@@ -1987,3 +2012,129 @@
       right:
       - state: generic-pink-inhand-right
         color: "#7A1763"
+
+# VG: vg13's ingredients stand in for SS14's (Tools/_VG/kitchen/alias_ss14_food.py).
+- type: entity
+  parent: VgFoodMeat
+  id: FoodMeat
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatHuman
+  id: FoodMeatHuman
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatCarpmeat
+  id: FoodMeatFish
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodBacon
+  id: FoodMeatBacon
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatBearmeat
+  id: FoodMeatBear
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatAnimal
+  id: FoodMeatPenguin
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatRawchicken
+  id: FoodMeatChicken
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatRawchicken
+  id: FoodMeatDuck
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatAnimalCorgi
+  id: FoodMeatCorgi
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatCrabmeat
+  id: FoodMeatCrab
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatAnimal
+  id: FoodMeatGoliath
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatAnimal
+  id: FoodMeatDragon
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatAnimal
+  id: FoodMeatRat
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatAnimalLizard
+  id: FoodMeatLizard
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatDiona
+  id: FoodMeatPlant
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatSpidermeat
+  id: FoodMeatSpider
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatSpiderleg
+  id: FoodMeatSpiderLeg
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatAnimal
+  id: FoodMeatSnake
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatXenomeat
+  id: FoodMeatXeno
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatXenomeat
+  id: FoodMeatRouny
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatTomatomeat
+  id: FoodMeatTomato
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatClownleg
+  id: FoodMeatClown
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodFaggot
+  id: FoodMeatMeatball
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatSlime
+  id: FoodMeatSlime
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatsteak
+  id: FoodMeatCooked
+  categories: [ HideSpawnMenu ]

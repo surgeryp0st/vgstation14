@@ -227,6 +227,16 @@ public sealed partial class GunSystem : SharedGunSystem
 
         var coordinates = TransformSystem.ToCoordinates(entity, mousePos);
 
+        // VG: the server shoots for vg13 mobs, and may already have turned the mob a different way than this client
+        // last saw (facing isn't predicted). Relative to the mob, that turn would swing the shot round with it, so the
+        // spot clicked goes fixed to the floor under it (its grid, or the map in space).
+        if (vgIntents)
+        {
+            coordinates = Maps.TryFindGridAt(mousePos, out var aimGrid, out _)
+                ? TransformSystem.ToCoordinates(aimGrid, mousePos)
+                : TransformSystem.ToCoordinates(_maps.GetMap(mousePos.MapId), mousePos);
+        }
+
         // VG: clicking something in reach interacts with it instead, unless it's point blank on harm intent.
         if (vgIntents && !_vgCombat.ShouldFireGun(entity, gun, coordinates, GetEntity(target)))
         {

@@ -127,6 +127,33 @@ public sealed partial class VgPlantTraitSystem : EntitySystem
 
     // ------------------------------------------------------------------ spawning produce
 
+    /// <summary>
+    ///     vg13 grown initialize() for produce of a vg13 hydroponics line: its thorns (5 + voracious * 3), stingers,
+    ///     juice and bluespace, from the line's genes rather than an SS14 plant's trait components.
+    /// </summary>
+    public void ApplyVgSeedTraits(EntityUid produce, bool thorny, int voracious, bool stinging, int juicy, bool teleporting, bool noReact, float potency)
+    {
+        if (thorny || stinging || juicy > 0 || teleporting)
+        {
+            var comp = EnsureComp<VgProduceTraitsComponent>(produce);
+            comp.Potency = potency;
+            comp.Thorny = thorny;
+            comp.ThornDamage = 5f + voracious * 3f;
+            comp.Stinging = stinging;
+            comp.Juicy = juicy switch { 1 => VgJuicyMode.Splatter, >= 2 => VgJuicyMode.Slippery, _ => null };
+            comp.Teleporting = teleporting;
+            Dirty(produce, comp);
+            if (juicy >= 2)
+                _entityEffects.TryApplyEffect(produce, new Slipify());
+        }
+
+        if (noReact && _solution.TryGetSolution(produce, ProduceSolution, out var soln, out _))
+        {
+            soln.Value.Comp.Solution.CanReact = false;
+            Dirty(soln.Value);
+        }
+    }
+
     private Entity<VgProduceTraitsComponent> EnsureProduceTraits(EntityUid plant, EntityUid produce)
     {
         var comp = EnsureComp<VgProduceTraitsComponent>(produce);

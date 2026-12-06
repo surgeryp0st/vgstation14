@@ -188,6 +188,87 @@ public sealed class VgBodyTest
         await pair.CleanReturnAsync();
     }
 
+    /// <summary>
+    ///     A severed limb is gone from the sprite too: the client hides its layers (and the hand's with an arm).
+    /// </summary>
+    [Test]
+    public async Task SeveredLimbLeavesTheSprite()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var server = pair.Server;
+        var client = pair.Client;
+        var map = await pair.CreateTestMap();
+        var sEntMan = server.EntMan;
+
+        EntityUid human = default;
+        await server.WaitPost(() => human = sEntMan.SpawnEntity("MobHuman", map.GridCoords));
+        await pair.RunTicksSync(5);
+
+        bool Visible(Content.Shared.Humanoid.HumanoidVisualLayers layer)
+        {
+            var cEntMan = client.EntMan;
+            var clientHuman = cEntMan.GetEntity(sEntMan.GetNetEntity(human));
+            var sprites = cEntMan.System<Robust.Client.GameObjects.SpriteSystem>();
+            Assert.That(sprites.LayerMapTryGet(clientHuman, layer, out var index, false), $"{layer} layer exists");
+            return cEntMan.GetComponent<Robust.Client.GameObjects.SpriteComponent>(clientHuman)[index].Visible;
+        }
+
+        await client.WaitAssertion(() =>
+        {
+            Assert.That(Visible(Content.Shared.Humanoid.HumanoidVisualLayers.LArm), "arm drawn before");
+            Assert.That(Visible(Content.Shared.Humanoid.HumanoidVisualLayers.LHand), "hand drawn before");
+        });
+
+        await server.WaitPost(() =>
+        {
+            var body = sEntMan.GetComponent<VgBodyComponent>(human);
+            sEntMan.System<SharedVgBodySystem>().DropLimb((human, body), body.Limbs[VgLimbs.LeftArm], force: true);
+        });
+        await pair.RunTicksSync(5);
+
+        await client.WaitAssertion(() =>
+        {
+            Assert.Multiple(() =>
+            {
+                Assert.That(Visible(Content.Shared.Humanoid.HumanoidVisualLayers.LArm), Is.False, "severed arm hidden");
+                Assert.That(Visible(Content.Shared.Humanoid.HumanoidVisualLayers.LHand), Is.False, "its hand with it");
+                Assert.That(Visible(Content.Shared.Humanoid.HumanoidVisualLayers.RArm), "the other arm still there");
+            });
+        });
+
+        // And the head, which kills, and takes the hat and glasses with it (vg13 slots_to_drop).
+        await server.WaitPost(() =>
+        {
+            var inventory = sEntMan.System<Content.Shared.Inventory.InventorySystem>();
+            Assert.That(inventory.TryEquip(human, sEntMan.SpawnEntity("ClothingHeadHatHardhatYellow", map.GridCoords), "head", silent: true, force: true));
+            Assert.That(inventory.TryEquip(human, sEntMan.SpawnEntity("ClothingEyesGlassesMeson", map.GridCoords), "eyes", silent: true, force: true));
+            var body = sEntMan.GetComponent<VgBodyComponent>(human);
+            sEntMan.System<SharedVgBodySystem>().DropLimb((human, body), body.Limbs[VgLimbs.Head], force: true);
+            Assert.That(inventory.TryGetSlotEntity(human, "head", out _), Is.False, "the hat came off with the head");
+            Assert.That(inventory.TryGetSlotEntity(human, "eyes", out _), Is.False, "and the glasses");
+        });
+        await pair.RunTicksSync(5);
+
+        await client.WaitAssertion(() =>
+        {
+            var cEntMan = client.EntMan;
+            var clientHuman = cEntMan.GetEntity(sEntMan.GetNetEntity(human));
+            var sprite = cEntMan.GetComponent<Robust.Client.GameObjects.SpriteComponent>(clientHuman);
+            var sprites = cEntMan.System<Robust.Client.GameObjects.SpriteSystem>();
+            var shown = new System.Collections.Generic.List<string>();
+            foreach (var layer in Content.Shared.Humanoid.HumanoidVisualLayersExtension.Sublayers(Content.Shared.Humanoid.HumanoidVisualLayers.Head))
+            {
+                if (sprites.LayerMapTryGet(clientHuman, layer, out var index, false) && sprite[index].Visible)
+                    shown.Add(layer.ToString());
+            }
+            // Markings (hair and the like) are their own layers, keyed by marking.
+            var server2 = sEntMan.GetComponent<Content.Shared.Humanoid.HideableHumanoidLayersComponent>(human).HiddenLayers;
+            Assert.That(shown, Is.Empty, "head layers still drawn: " + string.Join(", ", shown) + " | server hidden: " + string.Join(", ", server2.Keys));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
     [Test]
     public async Task ClientGetsLimbState()
     {
@@ -419,6 +500,40 @@ public sealed class VgBodyTest
                 Assert.That(mind.OwnedEntity, Is.EqualTo(head), "the mind went with the head");
                 Assert.That(entMan.GetComponent<MetaDataComponent>(head).EntityName, Does.EndWith("'s head"));
             });
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    ///     vg13 scream rules: one scream sound in 3 seconds however many hits land together (a shotgun's pellets), and
+    ///     none at all from the dead.
+    /// </summary>
+    [Test]
+    public async Task ScreamsDontStackAndTheDeadDontScream()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        int Sounds() => entMan.EntityQuery<Robust.Shared.Audio.Components.AudioComponent>().Count();
+
+        await server.WaitAssertion(() =>
+        {
+            var body = entMan.System<VgBodySystem>();
+            var human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+
+            var before = Sounds();
+            for (var i = 0; i < 6; i++)
+                body.AudibleScream(human);
+            Assert.That(Sounds() - before, Is.EqualTo(1), "six screams at once make one scream sound");
+
+            var corpse = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            entMan.System<Content.Shared.Mobs.Systems.MobStateSystem>().ChangeMobState(corpse, Content.Shared.Mobs.MobState.Dead);
+            before = Sounds();
+            body.AudibleScream(corpse);
+            Assert.That(Sounds(), Is.EqualTo(before), "the dead don't scream");
         });
 
         await pair.CleanReturnAsync();

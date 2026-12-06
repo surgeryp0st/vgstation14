@@ -26,7 +26,9 @@ namespace Content.Shared._VG.Slip;
 
 /// <summary>
 ///     vg13 slipping (carbon ApplySlip(), CheckSlip() and Slip()) for vg mobs, called from a // VG hook at the top of
-///     SS14's SlipperySystem.TrySlip. Predicted, as SS14's slipping is.
+///     SS14's SlipperySystem.TrySlip. Server-only, as everything that moves a vg13 mob is (docs/_VG/port-decisions.md):
+///     the slide after a slip is vg13's, tile steps (<see cref="VgSlideComponent"/>), and everyone, the one who slipped
+///     included, gets the message and sound from the server.
 /// </summary>
 public sealed partial class VgSlipSystem : EntitySystem
 {
@@ -43,14 +45,18 @@ public sealed partial class VgSlipSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private VgPopupSystem _popup = default!;
     [Dependency] private VgStatusSystem _status = default!;
+    [Dependency] private Content.Shared._VG.Movement.VgTileMovementSystem _tile = default!;
+    [Dependency] private Robust.Shared.Network.INetManager _net = default!;
 
     private const string Lube = "SpaceLube";
     private const int SaltSlip = 50;
 
     /// <summary>
-    ///     How fast a slide carries you, tiles a second (vg13 lube: four more tiles a decisecond apart).
+    ///     vg13 lube: four more steps after the first, a decisecond apart (spawn(i) for i = 1 to 4).
     /// </summary>
-    private const float SlideSpeed = 10;
+    private static readonly TimeSpan LubeStepInterval = TimeSpan.FromSeconds(0.1);
+
+    private const int LubeExtraSteps = 4;
 
     /// <summary>
     ///     Handles a slip for vg mobs. Returns false to leave everything else to SS14's slipping.
@@ -58,7 +64,17 @@ public sealed partial class VgSlipSystem : EntitySystem
     public bool TrySlip(EntityUid source, SlipperyComponent slippery, EntityUid victim)
     {
         if (!HasComp<VgStatusComponent>(victim))
-            return false;
+        {
+            // vg13 CheckSlip() is FALSE for simple animals and borgs: only carbons (people, monkeys, aliens) slip.
+            // SS14 mobs without hands stand in for simple animals; monkeys and xenos keep SS14's slipping.
+            return HasComp<Content.Shared.Mobs.Components.MobStateComponent>(victim) &&
+                   (!HasComp<Content.Shared.Hands.Components.HandsComponent>(victim) ||
+                    HasComp<Content.Shared.Silicons.Borgs.Components.BorgChassisComponent>(victim));
+        }
+
+        // The server slips vg13 mobs; their clients don't move them.
+        if (!_net.IsServer)
+            return true;
 
         var (kind, stun, knockdown, what) = Describe(source);
 
@@ -86,11 +102,19 @@ public sealed partial class VgSlipSystem : EntitySystem
         }
 
         var random = VgPredictedRandom.Create(_timing.CurTick, GetNetEntity(victim).Id, SaltSlip);
-        if (kind == VgSlipKind.Ice && (HasComp<ThrownItemComponent>(victim) || !random.Prob(15)))
+        if (kind == VgSlipKind.Ice && (HasComp<ThrownItemComponent>(victim) || HasComp<VgSlideComponent>(victim) || !random.Prob(15)))
             return true;
 
         Slip(victim, source, kind, stun, knockdown, what, slippery);
         return true;
+    }
+
+    /// <summary>
+    ///     What kind of slip a slippery thing makes (water, lube, ice or a thing you step on).
+    /// </summary>
+    public VgSlipKind KindOf(EntityUid source)
+    {
+        return Describe(source).Kind;
     }
 
     /// <summary>
@@ -143,7 +167,12 @@ public sealed partial class VgSlipSystem : EntitySystem
     /// </summary>
     private void Slip(EntityUid victim, EntityUid source, VgSlipKind kind, float stun, float knockdown, string what, SlipperyComponent slippery)
     {
-        var direction = Direction(victim);
+        // vg13 slide_dir = dir: the way the mob faces (its last step's).
+        var direction = Transform(victim).LocalRotation.GetCardinalDir();
+
+        // vg13 lube: step(src, slide_dir) comes before the slip.
+        if (kind == VgSlipKind.Lube)
+            _tile.Step(victim, direction, StepGlide(victim));
 
         // What SS14's slipping tells the slippery thing, for whatever listens.
         var slipped = new SlipEvent(victim);
@@ -158,79 +187,111 @@ public sealed partial class VgSlipSystem : EntitySystem
         _popup.Visible(victim,
             Loc.GetString("vg-slip-others", ("target", Identity.Entity(victim, EntityManager)), ("what", what)),
             Loc.GetString("vg-slip-self", ("what", what)),
-            victim);
-        _audio.PlayPredicted(slippery.SlipSound, victim, victim);
+            null);
+        _audio.PlayPvs(slippery.SlipSound, victim);
 
-        var tiles = kind switch
+        switch (kind)
         {
-            VgSlipKind.Water => 1,
-            // A step, then four more.
-            VgSlipKind.Lube => 5,
-            // Until you're off the ice.
-            VgSlipKind.Ice => IceAhead(victim, direction) + 1,
-            _ => 0,
-        };
-
-        if (kind == VgSlipKind.Lube)
-        {
-            var bruise = new DamageSpecifier();
-            bruise.DamageDict["Blunt"] = 2;
-            _damageable.TryChangeDamage(victim, bruise, origin: source);
-        }
-
-        if (tiles > 0 && direction != Vector2.Zero)
-        {
-            _throwing.TryThrow(victim, direction * tiles, SlideSpeed, pushbackRatio: 0, recoil: false,
-                animated: false, playSound: false, doSpin: false);
+            // vg13 water: step(src, slide_dir) after the slip.
+            case VgSlipKind.Water:
+                _tile.Step(victim, direction, StepGlide(victim));
+                break;
+            // vg13 lube: four more steps a decisecond apart, and a bruise (take_organ_damage(2)).
+            case VgSlipKind.Lube:
+                StartSlide(victim, direction, LubeExtraSteps, LubeStepInterval, LubeStepInterval, ice: false);
+                var bruise = new DamageSpecifier();
+                bruise.DamageDict["Blunt"] = 2;
+                _damageable.TryChangeDamage(victim, bruise, origin: source);
+                break;
+            // vg13 ice: once the step onto the ice is done (movement_delay()), slide on at movement_delay() * 4 a
+            // step, each 10% slower, until a step lands off the ice.
+            case VgSlipKind.Ice:
+                var delay = StepGlide(victim);
+                StartSlide(victim, direction, -1, delay, delay * 4, ice: true);
+                break;
         }
 
         _adminLog.Add(LogType.Slip, LogImpact.Low, $"{ToPrettyString(victim):mob} slipped on {ToPrettyString(source):entity} ({kind})");
     }
 
     /// <summary>
-    ///     The way the mob is going (or facing, if it's standing still), in world space.
+    ///     vg13 movement_delay(): how long one of the mob's steps takes.
     /// </summary>
-    private Vector2 Direction(EntityUid uid)
+    private TimeSpan StepGlide(EntityUid uid)
     {
-        if (TryComp<Robust.Shared.Physics.Components.PhysicsComponent>(uid, out var physics) && physics.LinearVelocity.LengthSquared() > 0.01f)
-            return physics.LinearVelocity.Normalized();
-
-        return _transform.GetWorldRotation(uid).ToWorldVec();
+        var running = TryComp<InputMoverComponent>(uid, out var mover) && mover.Sprinting;
+        return _tile.Delay(uid, running) ?? Content.Shared._VG.Movement.VgTileMovementSystem.TickLag;
     }
 
-    /// <summary>
-    ///     How many tiles of ice there are in a row ahead.
-    /// </summary>
-    private int IceAhead(EntityUid uid, Vector2 direction)
+    private void StartSlide(EntityUid uid, Direction dir, int steps, TimeSpan first, TimeSpan interval, bool ice)
+    {
+        var slide = EnsureComp<VgSlideComponent>(uid);
+        slide.Direction = dir;
+        slide.Remaining = steps;
+        slide.Interval = interval;
+        slide.NextStep = _timing.CurTime + first;
+        slide.Ice = ice;
+        slide.Expected = Tile(uid);
+    }
+
+    private Vector2i? Tile(EntityUid uid)
     {
         var xform = Transform(uid);
-        if (xform.GridUid is not { } grid || !TryComp<MapGridComponent>(grid, out var gridComp) || direction == Vector2.Zero)
-            return 0;
+        if (xform.GridUid is not { } grid || !TryComp<MapGridComponent>(grid, out var gridComp))
+            return null;
+        return _map.LocalToTile(grid, gridComp, xform.Coordinates);
+    }
 
-        var step = new Vector2i((int) MathF.Round(direction.X), (int) MathF.Round(direction.Y));
-        if (step == Vector2i.Zero)
-            return 0;
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        if (!_net.IsServer)
+            return;
 
-        var tile = _map.TileIndicesFor(grid, gridComp, xform.Coordinates);
-        var count = 0;
-        for (var i = 0; i < 64; i++)
+        var now = _timing.CurTime;
+        var query = EntityQueryEnumerator<VgSlideComponent>();
+        while (query.MoveNext(out var uid, out var slide))
         {
-            tile += step;
-            var ice = false;
-            foreach (var ent in _map.GetAnchoredEntities(grid, gridComp, tile))
+            if (now < slide.NextStep)
+                continue;
+
+            // Moved some other way (pulled, thrown) or strapped in (locked_to): the slide's over.
+            if (Tile(uid) != slide.Expected || _buckle.IsBuckled(uid))
             {
-                if (TryComp<VgSlipComponent>(ent, out var slip) && slip.Kind == VgSlipKind.Ice)
-                {
-                    ice = true;
-                    break;
-                }
+                RemCompDeferred<VgSlideComponent>(uid);
+                continue;
             }
 
-            if (!ice)
-                break;
-            count++;
+            var moved = _tile.Step(uid, slide.Direction, slide.Interval);
+            slide.Expected = Tile(uid);
+            slide.NextStep = now + slide.Interval;
+
+            if (slide.Ice)
+            {
+                // slide_speed *= 1.1, on until the tile slid onto has no ice.
+                slide.Interval *= 1.1;
+                if (!moved || !OnIce(uid))
+                    RemCompDeferred<VgSlideComponent>(uid);
+            }
+            else if (!moved || --slide.Remaining <= 0)
+            {
+                RemCompDeferred<VgSlideComponent>(uid);
+            }
+        }
+    }
+
+    private bool OnIce(EntityUid uid)
+    {
+        var xform = Transform(uid);
+        if (xform.GridUid is not { } grid || !TryComp<MapGridComponent>(grid, out var gridComp))
+            return false;
+
+        foreach (var ent in _map.GetAnchoredEntities(grid, gridComp, _map.LocalToTile(grid, gridComp, xform.Coordinates)))
+        {
+            if (TryComp<VgSlipComponent>(ent, out var slip) && slip.Kind == VgSlipKind.Ice)
+                return true;
         }
 
-        return count;
+        return false;
     }
 }

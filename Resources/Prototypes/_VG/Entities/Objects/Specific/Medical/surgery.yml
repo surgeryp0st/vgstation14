@@ -164,3 +164,217 @@
         Blunt: 8
   - type: VgSurgeryTool
     sound: /Audio/_VG/Items/bonesetter.ogg
+
+# vg13 advanced surgical tools (protolathe designs in code/modules/research/designs/surgery.dm). Each is a child of the
+# basic tool, so it does everything that tool does, faster.
+
+- type: entity
+  parent: VgRetractor
+  id: VgIncisionManager
+  name: surgical incision manager
+  description: A true extension of the surgeon's body, this marvel instantly cuts the organ, clamps any bleeding, and retracts the skin, allowing for the immediate commencement of therapeutic steps.
+  components:
+  - type: Sprite
+    state: incisionmanager_off
+  - type: Item
+    heldPrefix: incisionmanager
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 7.5
+  - type: VgSurgeryTool
+    speed: 0.5
+    sound: /Audio/_VG/Items/hemostat.ogg
+
+- type: entity
+  parent: VgHemostat
+  id: VgPicoGrasper
+  name: precision grasper
+  description: A thin rod with pico manipulators embedded in it allowing for fast and precise extraction.
+  components:
+  - type: Sprite
+    state: pico_grasper
+  - type: Item
+    heldPrefix: pico_grasper
+  - type: VgSurgeryTool
+    speed: 0.5
+    sound: /Audio/_VG/Items/hemostat.ogg
+
+- type: entity
+  parent: VgCircularSaw
+  id: VgPlasmaSaw
+  name: plasma saw
+  description: Perfect for cutting through ice.
+  components:
+  - type: Sprite
+    state: plasmasaw
+  - type: Item
+    heldPrefix: plasmasaw
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 18
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: VgSurgeryTool
+    speed: 0.5
+    sound: /Audio/_VG/Items/circularsaw.ogg
+    hot: true
+
+- type: entity
+  parent: VgSurgicalDrill
+  id: VgDiamondDrill
+  name: diamond surgical drill
+  description: Yours is the drill that will pierce the tiny heavens!
+  components:
+  - type: Sprite
+    state: diamond_drill
+  - type: VgSurgeryTool
+    speed: 0.1
+    sound: /Audio/_VG/Items/surgicaldrill.ogg
+
+- type: entity
+  parent: VgBoneSetter
+  id: VgBoneMender
+  name: bone mender
+  description: A favorite among skeletons. It even sounds like a skeleton too.
+  components:
+  - type: Sprite
+    state: bone-mender
+  - type: Item
+    heldPrefix: bonemender
+  - type: VgSurgeryTool
+    speed: 0.5
+    sound: /Audio/_VG/Items/bonesetter.ogg
+
+- type: entity
+  parent: VgFixOVein
+  id: VgClot
+  name: capillary laying operation tool
+  description: A canister like tool that has two containers on it that stores synthetic vein or biofoam. There's a small processing port on the side where gauze can be inserted to produce biofoam.
+  components:
+  - type: Sprite
+    layers:
+    - state: clot
+      map: ["enum.VgClotVisuals.Injecting"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgClotVisuals.Injecting:
+        enum.VgClotVisuals.Injecting:
+          True: { state: clot-F }
+          False: { state: clot }
+  - type: Item
+    heldPrefix: clot
+  - type: VgClot
+  - type: VgSurgeryTool
+    speed: 0.5
+    sound: /Audio/_VG/Items/fixovein.ogg
+
+# vg13 /obj/item/tool/suture (surgery_sutures.dm, from CM-ss13): stitching heavy wounds outside surgery.
+- type: entity
+  parent: VgBaseSurgeryTool
+  id: VgSurgicalLine
+  name: surgical line
+  description: A roll of military-grade surgical line, able to seamlessly sew up any wound. Also works as a robust fishing line for maritime deployments.
+  components:
+  - type: Sprite
+    state: line
+  - type: Item
+    size: Small
+  - type: VgSuture
+    healBrute: 10
+
+- type: entity
+  parent: VgBaseSurgeryTool
+  id: VgSynthGraft
+  name: Synth-Graft
+  description: An applicator for synthetic skin field grafts. The stuff reeks, itches like the dickens, hurts going on, and the colour is a perfectly averaged multiethnic tone that doesn't blend with anyone's complexion. But at least you don't have to stay in sickbay.
+  components:
+  - type: Sprite
+    state: graft
+  - type: Item
+    size: Small
+  - type: VgSuture
+    healBurn: 10
+
+# vg13 /obj/item/tool/scalpel/laser and /tier2: a laser scalpel with its cautery built in (VgLaserScalpel).
+- type: entity
+  parent: VgScalpel
+  id: VgScalpelLaser
+  name: basic laser scalpel
+  description: A scalpel augmented with a directed laser, allowing for bloodless incisions and built-in cautery. This one looks basic and could be improved.
+  components:
+  - type: Sprite
+    state: scalpel_laser1_off
+  - type: Item
+    heldPrefix: laserscalpel1
+    size: Small
+  - type: MeleeWeapon
+    damage:
+      types:
+        Heat: 10
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: VgSurgeryTool
+    speed: 0.6
+    sound: /Audio/_VG/Items/scalpel.ogg
+    hot: true
+  - type: VgLaserScalpel
+    cautery: VgCauteryLaser
+  - type: ContainerContainer
+    containers:
+      vg_laser_cautery: !type:ContainerSlot
+
+- type: entity
+  parent: VgScalpelLaser
+  id: VgScalpelLaserTier2
+  name: high-precision laser scalpel
+  description: A scalpel augmented with a directed laser, allowing for bloodless incisions and built-in cautery. This one looks to be the pinnacle of precision energy cutlery!
+  components:
+  - type: Sprite
+    state: scalpel_laser2_off
+  - type: Item
+    heldPrefix: laserscalpel2
+  - type: MeleeWeapon
+    damage:
+      types:
+        Heat: 15
+  - type: VgSurgeryTool
+    speed: 0.4
+    sound: /Audio/_VG/Items/scalpel.ogg
+    hot: true
+  - type: VgLaserScalpel
+    cautery: VgCauteryLaserTier2
+
+# vg13 /obj/item/tool/cautery/laser and /tier2: the cautery module off its scalpel.
+- type: entity
+  parent: VgCautery
+  id: VgCauteryLaser
+  name: basic laser cautery
+  description: A laser cautery module detached from a basic laser scalpel. You can attach it to a laser scalpel.
+  components:
+  - type: Sprite
+    state: lasercautery_T1
+  - type: Item
+    heldPrefix: laserscalpel1
+  - type: VgSurgeryTool
+    speed: 0.6
+    sound: /Audio/_VG/Items/cautery.ogg
+    hot: true
+  - type: VgLaserCautery
+
+- type: entity
+  parent: VgCauteryLaser
+  id: VgCauteryLaserTier2
+  name: high-precision laser cautery
+  description: A laser cautery module detached from a high-precision laser scalpel. You can attach it to a laser scalpel.
+  components:
+  - type: Sprite
+    state: lasercautery_T2
+  - type: Item
+    heldPrefix: laserscalpel2
+  - type: VgSurgeryTool
+    speed: 0.4
+    sound: /Audio/_VG/Items/cautery.ogg
+    hot: true

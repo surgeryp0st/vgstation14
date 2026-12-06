@@ -54,6 +54,8 @@ public sealed partial class DragDropSystem : SharedDragDropSystem
     // check logic each update)
     private const float TargetRecheckInterval = 0.25f;
 
+    [Dependency] private Content.Shared._VG.Combat.VgCombatSystem _vgCombat = default!; // VG
+
     // if a drag ends up being cancelled and it has been under this
     // amount of time since the mousedown, we will "replay" the original
     // mousedown event so it can be treated like a regular click
@@ -299,13 +301,17 @@ public sealed partial class DragDropSystem : SharedDragDropSystem
 
     private bool OnUseMouseUp(in PointerInputCmdHandler.PointerInputCmdArgs args)
     {
-        if (_state == DragState.MouseDown)
+        // VG: BYOND's rule for vg13 mobs: let go over the thing you pressed on and it's a click, however far the mouse
+        // wandered on the way or however long it was held; only letting go over something else is a drag and drop.
+        var vgClick = _playerManager.LocalEntity is { } vgUser && _vgCombat.UsesIntents(vgUser) &&
+                      (_state == DragState.MouseDown || _state == DragState.Dragging && args.EntityUid == _draggedEntity);
+        if (_state == DragState.MouseDown || vgClick)
         {
             // haven't started the drag yet, quick mouseup, definitely treat it as a normal click by
             // replaying the original cmd
             try
             {
-                if (_savedMouseDown.HasValue && _mouseDownTime < MaxMouseDownTimeForReplayingClick)
+                if (_savedMouseDown.HasValue && (vgClick || _mouseDownTime < MaxMouseDownTimeForReplayingClick))
                 {
                     var savedValue = _savedMouseDown.Value;
                     _isReplaying = true;

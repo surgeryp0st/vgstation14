@@ -55,3 +55,9 @@ vg-examine-blood-face = [color=red]{CAPITALIZE(THE($target))} {CONJUGATE-HAVE($t
 vg-examine-blood-clothing = [color=red][bold]{CAPITALIZE(THE($target))} {CONJUGATE-HAVE($target)} blood soaking through from under {POSS-ADJ($target)} clothing![/bold][/color]
 vg-examine-blood-shoes = [color=red][bold]{CAPITALIZE(THE($target))} {CONJUGATE-HAVE($target)} blood running from {POSS-ADJ($target)} shoes![/bold][/color]
 vg-examine-blood-gloves = [color=red][bold]{CAPITALIZE(THE($target))} {CONJUGATE-HAVE($target)} blood running from under {POSS-ADJ($target)} gloves![/bold][/color]
+vg-examine-limb-implant = {INDEFINITE($item)} {$item}
+vg-examine-limb-implants = [color=lightblue]{ $count ->
+    [one] {CAPITALIZE($items)} is visible inside it.
+   *[other] {CAPITALIZE($items)} are visible inside it.
+}[/color]
+vg-examine-embedded = [color=red][bold]{CAPITALIZE(THE($target))} {CONJUGATE-HAVE($target)} {INDEFINITE($item)} {$item} sticking out of {POSS-ADJ($target)} flesh![/bold][/color]

@@ -1,0 +1,232 @@
+# vg13 station fixtures on SS14's counterparts: SS14 behaviour, vg13 icons. Tanks and sinks drop SS14's fill layer
+# (vg13 draws them the same whatever they hold).
+
+# vg13 /obj/structure/reagent_dispensers/watertank and fueltank (objects.dmi).
+- type: entity
+  parent: WaterTankFull
+  id: VgWaterTank
+  components:
+  - type: Sprite
+    sprite: _VG/obj/objects.rsi
+    layers:
+    - state: watertank
+  - type: Icon
+    sprite: _VG/obj/objects.rsi
+    state: watertank
+  - type: SolutionContainerVisuals
+    maxFillLevels: 0 # vg13 draws it the same whatever it holds
+
+- type: entity
+  parent: WeldingFuelTankFull
+  id: VgFuelTank
+  components:
+  - type: Sprite
+    sprite: _VG/obj/objects.rsi
+    layers:
+    - state: weldtank
+  - type: Icon
+    sprite: _VG/obj/objects.rsi
+    state: weldtank
+  - type: SolutionContainerVisuals
+    maxFillLevels: 0 # vg13's tank shows no fill level
+
+# vg13 /obj/structure/reagent_dispensers/beerkeg (reagent_dispenser.dm): 1000 units of beer.
+- type: entity
+  parent: WaterTank
+  id: VgBeerKeg
+  name: beer keg
+  description: A massive keg with a bottle of beer painted on the front.
+  suffix: Full
+  components:
+  - type: Sprite
+    sprite: _VG/obj/objects.rsi
+    layers:
+    - state: beertank
+  - type: Icon
+    sprite: _VG/obj/objects.rsi
+    state: beertank
+  - type: SolutionContainerVisuals
+    maxFillLevels: 0 # vg13's keg shows no fill level
+  - type: Solution
+    solution:
+      maxVol: 1000
+      reagents:
+      - ReagentId: Beer
+        Quantity: 1000
+
+# vg13 /obj/structure/reagent_dispensers/peppertank (reagent_dispenser.dm): a wall tank of 1000 units of condensed
+# capsaicin that fills sprays 45 units at a time.
+- type: entity
+  parent: StorageTank
+  id: VgPepperTank
+  name: Pepper Spray Refiller
+  description: Refill pepper spray canisters.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/objects.rsi
+    drawdepth: WallMountedItems
+    layers:
+    - state: peppertank
+  - type: Icon
+    sprite: _VG/obj/objects.rsi
+    state: peppertank
+  - type: Fixtures # vg13: density 0
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.3"
+        hard: false
+        mask:
+        - MachineMask
+  - type: ReagentTank
+    transferAmount: 45
+  - type: Solution
+    solution:
+      maxVol: 1000
+      reagents:
+      - ReagentId: condensedcapsaicin
+        Quantity: 1000
+
+# vg13 /obj/structure/girder and girder/reinforced (structures.dmi).
+- type: entity
+  parent: Girder
+  id: VgGirder
+  components:
+  - type: Sprite
+    sprite: _VG/obj/structures.rsi
+    state: girder
+    noRot: true
+  - type: Icon
+    sprite: _VG/obj/structures.rsi
+    state: girder
+
+- type: entity
+  parent: ReinforcedGirder
+  id: VgGirderReinforced
+  components:
+  - type: Sprite
+    sprite: _VG/obj/structures.rsi
+    state: reinforced
+    noRot: true
+  - type: Icon
+    sprite: _VG/obj/structures.rsi
+    state: reinforced
+
+# vg13 /obj/structure/wc/sink (watercloset.dmi): stands against a wall, facing away from it by its dir.
+- type: entity
+  parent: Sink
+  id: VgSink
+  components:
+  - type: Sprite
+    sprite: _VG/obj/watercloset.rsi
+    drawdepth: WallMountedItems # drawn onto the wall by its pixel offset, so over it
+    noRot: true
+    layers:
+    - state: sink
+  - type: Icon
+    sprite: _VG/obj/watercloset.rsi
+    state: sink
+  - type: SolutionContainerVisuals
+    maxFillLevels: 0 # vg13 draws it the same whatever it holds
+
+# vg13 /obj/structure/wc/sink/kitchen: the kitchen's, hung on the wall.
+- type: entity
+  parent: VgSink
+  id: VgSinkKitchen
+  name: kitchen sink
+  components:
+  - type: Sprite
+    layers:
+    - state: sink_alt
+  - type: Icon
+    state: sink_alt
+
+# vg13 /obj/structure/mirror: on the floor turf, drawn onto the wall by its pixel offset (see wallmounts.yml).
+- type: entity
+  parent: Mirror
+  id: VgMirror
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/watercloset.rsi
+    state: mirror
+    noRot: true
+    offset: 0, 0
+  - type: Icon
+    sprite: _VG/obj/watercloset.rsi
+    state: mirror
+
+# vg13 /obj/structure/plasticflaps (stationobjs.dmi): the flaps' overlay hangs over whatever passes under them. The
+# mining ones are airtight in vg13.
+- type: entity
+  parent: PlasticFlapsClear
+  id: VgPlasticFlaps
+  components:
+  - type: Sprite
+    sprite: _VG/obj/stationobjs.rsi
+    noRot: true
+    layers:
+    - state: plasticflaps
+    - state: plasticflaps_over
+  - type: Icon
+    sprite: _VG/obj/stationobjs.rsi
+    state: plasticflaps
+
+- type: entity
+  parent: PlasticFlapsAirtightClear
+  id: VgPlasticFlapsAirtight
+  components:
+  - type: Sprite
+    sprite: _VG/obj/stationobjs.rsi
+    noRot: true
+    layers:
+    - state: plasticflaps
+    - state: plasticflaps_over
+  - type: Icon
+    sprite: _VG/obj/stationobjs.rsi
+    state: plasticflaps
+
+# vg13 /obj/structure/filingcabinet and chestdrawer (bureaucracy.dmi), with vg13's open icons.
+- type: entity
+  parent: FilingCabinet
+  id: VgFilingCabinet
+  components:
+  - type: Sprite
+    sprite: _VG/obj/bureaucracy.rsi
+    state: filingcabinet
+    layers:
+    - state: filingcabinet
+    - state: filingcabinet-open
+      map: ["openLayer"]
+  - type: Icon
+    sprite: _VG/obj/bureaucracy.rsi
+    state: filingcabinet
+
+- type: entity
+  parent: FilingCabinetDrawer
+  id: VgChestDrawer
+  components:
+  - type: Sprite
+    sprite: _VG/obj/bureaucracy.rsi
+    state: chestdrawer
+    layers:
+    - state: chestdrawer
+    - state: chestdrawer-open
+      map: ["openLayer"]
+  - type: Icon
+    sprite: _VG/obj/bureaucracy.rsi
+    state: chestdrawer

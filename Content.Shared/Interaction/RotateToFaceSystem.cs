@@ -79,6 +79,10 @@ namespace Content.Shared.Interaction
 
         public bool TryFaceAngle(EntityUid user, Angle diffAngle, TransformComponent? xform = null)
         {
+            // VG: facing is spatial, so the server turns vg mobs and the client draws it (port-decisions.md, prediction)
+            if (EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().ServerOnly(user))
+                return false;
+
             if (!_actionBlockerSystem.CanChangeDirection(user))
                 return false;
 

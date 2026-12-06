@@ -220,9 +220,10 @@ public sealed partial class AtmosphereSystem
         if (VgReplacesSpaceWind)
         {
             component.LastHighPressureMovementAirCycle = cycle;
+            var invalid = direction == AtmosDirection.Invalid;
             EntityManager.System<Content.Server._VG.Atmos.VgAirflowSystem>().Experience(uid, pressureDifference,
-                direction == AtmosDirection.Invalid ? Vector2i.Zero : direction.ToDirection().ToIntVec(),
-                (direction.ToAngle() + gridWorldRotation).ToWorldVec(), throwTarget, physics);
+                invalid ? Vector2i.Zero : direction.ToDirection().ToIntVec(),
+                invalid ? System.Numerics.Vector2.Zero : (direction.ToAngle() + gridWorldRotation).ToWorldVec(), throwTarget, physics);
             return;
         }
 

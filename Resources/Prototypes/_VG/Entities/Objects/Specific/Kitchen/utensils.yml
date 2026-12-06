@@ -1,0 +1,386 @@
+# vg13 kitchen utensils (code/game/objects/items/weapons/kitchen.dm): vg13 force and sharpness (VgSharp: how well
+# they slice food; below a kitchen knife's 1.2 a slice is lost). SS14's ids (Fork, Spoon, KitchenKnife, ...) are
+# aliases of these; they keep SS14's utensil, knife and tool components.
+- type: entity
+  abstract: true
+  parent: UtensilBase
+  id: VgUtensilBase
+  components:
+  - type: Sprite
+    sprite: _VG/obj/kitchen.rsi
+  - type: Item
+    sprite: _VG/obj/kitchen.rsi
+    size: Tiny
+  - type: MeleeWeapon
+    wideAnimationRotation: 180
+    damage:
+      types:
+        Blunt: 5
+
+- type: entity
+  parent: VgUtensilBase
+  id: VgSpoon
+  name: spoon
+  description: SPOON!
+  components:
+  - type: VgUtensil # vg13 load_food()/feed_to()
+    mouthful: vg-utensil-spoonful
+  - type: Solution
+    id: utensil
+    solution:
+      maxVol: 10
+  - type: Sprite
+    state: spoon
+  - type: Utensil
+    types:
+    - Spoon
+  - type: Tag
+    tags:
+    - Dinnerware
+    - Metal
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 4
+
+- type: entity
+  parent: VgSpoon
+  id: VgSpoonPlastic
+  name: plastic spoon
+  description: Super dull action!
+  components:
+  - type: Sprite
+    state: pspoon
+  - type: Utensil
+    types:
+    - Spoon
+    breakChance: 0.20
+  - type: Tag
+    tags:
+    - Dinnerware
+    - Plastic
+    - Trash
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 1
+
+- type: entity
+  parent: VgUtensilBase
+  id: VgSpork
+  name: spork
+  description: SPORK!
+  components:
+  - type: VgUtensil # vg13 load_food()/feed_to()
+    mouthful: vg-utensil-sporkful
+    eyestab: true # vg13 eyestab()
+  - type: Solution
+    id: utensil
+    solution:
+      maxVol: 10
+  - type: Sprite
+    state: spork
+  - type: Utensil
+    types:
+    - Fork
+    - Spoon
+  - type: Tag
+    tags:
+    - Dinnerware
+    - Metal
+  - type: VgSharp
+    sharpness: 0.3
+  - type: MeleeWeapon
+    damage:
+      types:
+        Piercing: 5
+
+- type: entity
+  parent: VgSpork
+  id: VgSporkPlastic
+  name: plastic spork
+  description: Plork!
+  components:
+  - type: Sprite
+    state: pspork
+  - type: Utensil
+    types:
+    - Fork
+    - Spoon
+    breakChance: 0.20
+  - type: Tag
+    tags:
+    - Dinnerware
+    - Plastic
+    - Trash
+  - type: MeleeWeapon
+    damage:
+      types:
+        Piercing: 1
+
+- type: entity
+  parent: VgUtensilBase
+  id: VgFork
+  name: fork
+  description: Pointy.
+  components:
+  - type: VgUtensil # vg13 load_food()/feed_to()
+    mouthful: vg-utensil-forkful
+    eyestab: true # vg13 eyestab()
+  - type: Solution
+    id: utensil
+    solution:
+      maxVol: 10
+  - type: Sprite
+    state: fork
+  - type: Utensil
+    types:
+    - Fork
+  - type: Tag
+    tags:
+    - Dinnerware
+    - Metal
+  - type: VgSharp
+    sharpness: 0.6
+  - type: MeleeWeapon
+    damage:
+      types:
+        Piercing: 5
+
+- type: entity
+  parent: VgFork
+  id: VgForkPlastic
+  name: plastic fork
+  description: Yay, no washing up to do.
+  components:
+  - type: Sprite
+    state: pfork
+  - type: Utensil
+    types:
+    - Fork
+    breakChance: 0.20
+  - type: Tag
+    tags:
+    - Dinnerware
+    - Plastic
+    - Trash
+  - type: MeleeWeapon
+    damage:
+      types:
+        Piercing: 1
+
+# Knives: SS14's BaseKnife (knife tag and utensil, the Slicing tool) with vg13's numbers.
+- type: entity
+  abstract: true
+  parent: BaseKnife
+  id: VgKnifeBase
+  components:
+  - type: Sprite
+    sprite: _VG/obj/kitchen.rsi
+  - type: Item
+    sprite: _VG/obj/kitchen.rsi
+
+- type: entity
+  parent: VgKnifeBase
+  id: VgKnifeSmall
+  name: small knife
+  description: A round tipped knife used to cut food.
+  components:
+  - type: Sprite
+    state: smallknife
+  - type: Item
+    size: Tiny
+  - type: VgSharp
+    sharpness: 1.2
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 5
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Slash: 10
+
+- type: entity
+  parent: VgKnifeSmall
+  id: VgKnifePlastic
+  name: plastic knife
+  description: The bluntest of blades.
+  components:
+  - type: Sprite
+    state: pknife
+  - type: Utensil
+    types:
+    - Knife
+    breakChance: 0.20
+  - type: Tag
+    tags:
+    - Knife
+    - Plastic
+    - Trash
+  - type: VgSharp
+    sharpness: 0.8
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 2
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 1
+
+- type: entity
+  parent: VgKnifeBase
+  id: VgKitchenKnife
+  name: kitchen knife
+  description: A general purpose Chef's Knife made by SpaceCook Incorporated. Guaranteed to stay sharp for years to come.
+  components:
+  - type: Sprite
+    state: knife
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags:
+    - Knife
+    - KitchenKnife
+  - type: VgSharp
+    sharpness: 1.5
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 10
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Slash: 6
+  - type: GuideHelp
+    guides:
+    - Chef
+    - FoodRecipes
+
+- type: entity
+  parent: VgKitchenKnife
+  id: VgButchersCleaver
+  name: butcher's cleaver
+  description: A huge thing used for chopping and chopping up meat. This includes clowns and clown-by-products.
+  components:
+  - type: Sprite
+    state: butch
+  - type: Item
+    size: Small
+  - type: Tag
+    tags:
+    - Knife
+    - Cleaver
+  - type: VgSharp
+    sharpness: 1.2
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 15
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Slash: 8
+
+- type: entity
+  parent: VgButchersCleaver
+  id: VgMeatCleaver
+  name: meat cleaver
+  description: A huge thing used for chopping and chopping up meat. This includes clowns and clown-by-products.
+  components:
+  - type: Sprite
+    state: mcleaver
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 25
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Slash: 15
+
+- type: entity
+  parent: BaseItem
+  id: VgRollingPin
+  name: rolling pin
+  description: Used to knock out the Bartender.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/kitchen.rsi
+    state: rolling_pin
+  - type: Item
+    sprite: _VG/obj/kitchen.rsi
+    size: Normal
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Blunt: 8
+    soundHit:
+      collection: MetalThud
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 10
+  - type: Tool
+    qualities:
+    - Rolling
+  - type: PhysicalComposition
+    materialComposition:
+      Wood: 100
+  - type: Tag
+    tags:
+    - RollingPin
+  - type: Construction
+    graph: WoodenRollingPin
+    node: rollingpin
+
+# vg13 /obj/item/weapon/tray: carries up to 10 weight of items (tiny 1, small 3, normal 5), which spill if it's dropped
+# off a table, thrown or swung at someone; food on it can be sliced, as on a table.
+- type: entity
+  parent: BaseItem
+  id: VgServingTray
+  name: tray
+  description: A metal tray to lay food on.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    state: tray
+    drawdepth: LargeObjects # under what's on it
+  - type: Item
+    sprite: _VG/obj/food.rsi
+    size: Normal
+  - type: VgServingTray
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 5
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 10
+
+# vg13 /obj/item/weapon/kitchen/canopener: pops open sealed cans (soda, canned heat, Dangles).
+- type: entity
+  parent: BaseItem
+  id: VgCanOpener
+  name: can opener
+  description: Open soda cans in style.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/kitchen.rsi
+    state: can_opener
+  - type: Item
+    sprite: _VG/obj/kitchen.rsi
+    size: Tiny
+  - type: VgCanOpener
+  - type: MeleeWeapon
+    wideAnimationRotation: 180
+    attackRate: 1
+    damage:
+      types:
+        Blunt: 7
+  - type: Tag
+    tags:
+    - Metal

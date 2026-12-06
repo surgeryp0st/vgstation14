@@ -1,0 +1,207 @@
+# vg13 genetic spells (goon_powers.dm, goon_disabilities.dm, vg_powers.dm), granted by their genes.
+
+- type: entity
+  abstract: true
+  parent: BaseAction
+  id: VgBaseGeneticAction
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+  - type: Sprite
+    sprite: _VG/mob/screen_spells.rsi
+
+- type: entity
+  parent: VgBaseGeneticAction
+  id: VgActionImmolate
+  name: Incendiary Mitochondria
+  description: The subject becomes able to convert excess cellular energy into thermal energy.
+  components:
+  - type: Action
+    useDelay: 60
+  - type: Sprite
+    layers:
+    - state: gen_immolate
+  - type: InstantAction
+    event: !type:VgImmolateActionEvent
+
+- type: entity
+  parent: VgBaseGeneticAction
+  id: VgActionCryokinesis
+  name: Cryokinesis
+  description: Drops the body temperature of another person.
+  components:
+  - type: Action
+    useDelay: 60
+  - type: Sprite
+    layers:
+    - state: gen_ice
+  - type: TargetAction
+    range: 7
+    checkCanAccess: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - VgBody
+    event: !type:VgCryokinesisActionEvent
+
+- type: entity
+  parent: VgBaseGeneticAction
+  id: VgActionEat
+  name: Eat
+  description: Eat just about anything!
+  components:
+  - type: Action
+    useDelay: 30
+    checkCanInteract: false
+  - type: Sprite
+    layers:
+    - state: gen_eat
+  - type: TargetAction
+    range: 1.5
+  - type: EntityTargetAction
+    canTargetSelf: false
+    event: !type:VgEatActionEvent
+
+- type: entity
+  parent: VgBaseGeneticAction
+  id: VgActionLeap
+  name: Jump
+  description: Leap great distances!
+  components:
+  - type: Action
+    useDelay: 6
+  - type: Sprite
+    layers:
+    - state: gen_leap
+  - type: InstantAction
+    event: !type:VgLeapActionEvent
+
+- type: entity
+  parent: VgBaseGeneticAction
+  id: VgActionEmpath
+  name: Read Mind
+  description: Read the minds of others for information.
+  components:
+  - type: Action
+    useDelay: 10
+  - type: Sprite
+    layers:
+    - state: gen_rmind
+  - type: TargetAction
+    range: 7
+    checkCanAccess: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - VgBody
+    event: !type:VgEmpathActionEvent
+
+- type: entity
+  parent: VgBaseGeneticAction
+  id: VgActionFarsight
+  name: Far Sight
+  description: Allows you to toggle farther vision at will.
+  components:
+  - type: Action
+    useDelay: 5
+  - type: Sprite
+    layers:
+    - state: wiz_sleepold
+  - type: InstantAction
+    event: !type:VgFarsightActionEvent
+
+- type: entity
+  parent: VgBaseGeneticAction
+  id: VgActionHulk
+  name: Hulk Out
+  description: Get mad! For 30 seconds, anyway.
+  components:
+  - type: Action
+    useDelay: 60
+  - type: Sprite
+    layers:
+    - state: gen_hulk
+  - type: InstantAction
+    event: !type:VgHulkActionEvent
+
+- type: entity
+  parent: VgBaseGeneticAction
+  id: VgActionMelt
+  name: Dissolve
+  description: Transform yourself into a liquified state.
+  components:
+  - type: Action
+    useDelay: 20
+    checkConsciousness: false
+  - type: Sprite
+    layers:
+    - state: gen_dissolve
+  - type: InstantAction
+    event: !type:VgMeltActionEvent
+
+- type: entity
+  parent: VgBaseGeneticAction
+  id: VgActionPolymorph
+  name: Polymorph
+  description: Mimic the appearance of others!
+  components:
+  - type: Action
+    useDelay: 180
+  - type: Sprite
+    layers:
+    - state: wiz_hulk
+  - type: TargetAction
+    range: 1.5
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - VgDna
+    event: !type:VgPolymorphActionEvent
+
+- type: entity
+  parent: VgBaseGeneticAction
+  id: VgActionMorph
+  name: Morph
+  description: Change your appearance.
+  components:
+  - type: Action
+    useDelay: 1
+  - type: Sprite
+    layers:
+    - state: wiz_hulk
+  - type: InstantAction
+    event: !type:VgMorphActionEvent
+
+- type: entity
+  parent: VgBaseGeneticAction
+  id: VgActionRemoteView
+  name: Remote View
+  description: Lets you see through the eyes of others.
+  components:
+  - type: Action
+    useDelay: 5
+  - type: Sprite
+    layers:
+    - state: gen_rmind
+  - type: InstantAction
+    event: !type:VgRemoteViewActionEvent
+
+- type: entity
+  parent: VgBaseGeneticAction
+  id: VgActionCharge
+  name: Charge
+  description: Charge forward, knocking down walls and people alike.
+  components:
+  - type: Action
+    useDelay: 15
+  - type: Sprite
+    layers:
+    - state: gen_leap
+  - type: TargetAction
+    range: 15
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:VgChargeActionEvent

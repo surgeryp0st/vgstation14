@@ -161,6 +161,7 @@ public sealed partial class IngestionSystem
         foreach (var trash in entity.Comp.Trash)
         {
             var spawnedTrash = PredictedSpawnNextToOrDrop(trash, entity);
+            _vgIngestion.TrashSpawned(entity, spawnedTrash); // VG: vg13 plates keep the colour of what was eaten
 
             if (pickup)
                 _hands.TryPickupAnyHand(user!.Value, spawnedTrash);

@@ -12,6 +12,7 @@
 
     # Pick a new spot and wait there.
     - preconditions:
+        - !type:VgNotWanderingPrecondition # VG: vg13's animals take single random steps instead (VgWanderSystem)
         - !type:BuckledPrecondition
           isBuckled: false
         - !type:PulledPrecondition

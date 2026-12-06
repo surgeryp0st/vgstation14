@@ -1,0 +1,193 @@
+# vg13 /obj/structure/bed/roller (rollerbed.dm): a bed on wheels. Use the folded one in hand to set it up, drag the bed
+# onto yourself to fold it; drag an IV drip on its tile onto it to lock the drip on, a hand on the empty bed takes the
+# drip off.
+- type: entity
+  id: VgRollerBed
+  name: roller bed
+  description: This is used to lie in, sleep in or strap on.
+  components:
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    sprite: _VG/obj/rollerbed.rsi
+    noRot: true
+    layers:
+    - state: down
+      map: [ "base" ]
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 20
+        mask:
+        - MobMask
+  - type: Pullable
+  - type: Damageable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+  # vg13's bed lock: lying, 6 px up.
+  - type: Strap
+    position: Down
+    rotation: -90
+    buckleOffset: "0,0.1875"
+    buckleOnInteractHand: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.StrapVisuals.State:
+        base:
+          True: { state: up }
+          False: { state: down }
+  - type: VgRollerBed
+    folded: VgRollerBedFolded
+
+# vg13 /obj/item/roller: a collapsed roller bed, too big for a backpack.
+- type: entity
+  parent: BaseItem
+  id: VgRollerBedFolded
+  name: roller bed
+  description: A collapsed roller bed that can be carried around.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/rollerbed.rsi
+    state: folded
+  - type: Item
+    size: Large
+    inhandVisuals:
+      left:
+      - state: folded-inhand-left
+        sprite: _VG/mob/in-hand/rollerbed.rsi
+      right:
+      - state: folded-inhand-right
+        sprite: _VG/mob/in-hand/rollerbed.rsi
+  - type: VgDeployOnUse
+    spawn: VgRollerBed
+
+# vg13 /obj/structure/bed/roller/surgery and /obj/item/roller/surgery: a roller bed you can operate on as surely as on
+# an operating table (VgSurgerySystem), instead of a roller bed's 75%.
+- type: entity
+  parent: VgRollerBed
+  id: VgMobileOperatingTable
+  name: mobile operating table
+  description: A new meaning to saving people in the hall. It's much more stable than a regular roller bed.
+  components:
+  - type: Sprite
+    layers:
+    - state: adv_down
+      map: [ "base" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.StrapVisuals.State:
+        base:
+          True: { state: adv_up }
+          False: { state: adv_down }
+  - type: VgRollerBed
+    folded: VgMobileOperatingTableFolded
+
+- type: entity
+  parent: VgRollerBedFolded
+  id: VgMobileOperatingTableFolded
+  name: mobile operating table
+  description: A collapsed mobile operating table that can be carried around.
+  components:
+  - type: Sprite
+    state: adv_folded
+  - type: VgDeployOnUse
+    spawn: VgMobileOperatingTable
+
+# vg13 /obj/structure/closet/body_bag/cryobag: closed on someone, it stops their Life() (no breathing, chemicals,
+# organs, blood, shock or pain) at 0.1 brain and 0.1 genetic damage a tick. Opened after use, it's ruined; it can't be
+# folded back up.
+- type: entity
+  id: VgStasisBag
+  name: stasis bag
+  description: A non-reusable plastic bag designed for the preservation of an occupant's brain by stasis.
+  components:
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    sprite: _VG/obj/cryobag.rsi
+    drawdepth: SmallObjects
+    layers:
+    - state: bodybag_closed
+      map: [ "enum.StorageVisualLayers.Base" ]
+  - type: Clickable
+  - type: InteractionOutline
+  - type: MovedByPressure
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.4,0.25,0.1"
+        density: 80
+        mask:
+        - ItemMask
+  - type: Pullable
+  - type: EntityStorage
+    capacity: 1
+    isCollidableWhenOpen: true
+    whitelist:
+      tags:
+      - VimPilot
+      - CanPilot
+    closeSound:
+      path: /Audio/Misc/zip.ogg
+    openSound:
+      path: /Audio/Misc/zip.ogg
+  - type: EntityStorageLayingDownOverride
+  - type: ContainerContainer
+    containers:
+      entity_storage: !type:Container
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateBaseClosed: bodybag_closed
+    stateBaseOpen: bodybag_open
+  - type: VgStasisBag
+
+# vg13 /obj/item/bodybag/cryobag: the folded, unused bag.
+- type: entity
+  parent: BaseItem
+  id: VgStasisBagFolded
+  name: stasis bag
+  description: A folded, non-reusable bag designed for the preservation of an occupant's brain by stasis.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cryobag.rsi
+    state: bodybag_folded
+  - type: Item
+    size: Small
+  - type: VgDeployOnUse
+    spawn: VgStasisBag
+
+- type: entity
+  parent: BaseItem
+  id: VgStasisBagUsed
+  name: used stasis bag
+  description: Pretty useless now.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cryobag.rsi
+    state: bodybag_used
+  - type: Item
+    size: Small

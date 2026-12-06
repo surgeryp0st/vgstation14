@@ -1,0 +1,33 @@
+# vg13 /mob/living/carbon/human: the vg mob. SS14's species bases inherit these with one `# VG` parent line each;
+# the systems stay separate (VgBodySystem, VgStatusSystem, ...), this is where a mob gets all of them at once.
+
+# The mob itself: vg13 limbs and organs, DNA, the Life() tick, intents, stuns and pain, movement, species numbers.
+- type: entity
+  abstract: true
+  id: BaseVgMob
+  save: false
+  components:
+  - type: VgBody
+    prototype: Human
+  - type: VgDna
+  - type: VgLife
+  - type: VgIntent
+  - type: VgStatus
+  - type: VgMovement
+  - type: VgSpecies
+    species: Human
+
+# A living, breathing, eating one: vg13 breathing, metabolism, radiation, nutrition and body temperature, which
+# replace SS14's respirator, metabolism, instant radiation damage, hunger and thirst, and thermal regulation.
+- type: entity
+  abstract: true
+  parent: BaseVgMob
+  id: BaseVgMobOrganic
+  save: false
+  components:
+  - type: VgBreathing
+  - type: VgMetabolism
+  - type: VgRadiation
+  - type: VgNutrition
+  - type: VgBodyTemperature
+  - type: VgDiseaseCarrier

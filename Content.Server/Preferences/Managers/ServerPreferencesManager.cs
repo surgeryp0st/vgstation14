@@ -197,7 +197,10 @@ namespace Content.Server.Preferences.Managers
                 antags.ToHashSet(),
                 traits.ToHashSet(),
                 loadouts
-            );
+            )
+            {
+                Vg = Content.Server._VG.Preferences.VgCharacterSettingsJson.FromJson(profile.VgData), // VG
+            };
         }
 
         private async void HandleSelectCharacterMessage(MsgSelectCharacter message)

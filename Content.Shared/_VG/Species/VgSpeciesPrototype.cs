@@ -44,6 +44,12 @@ public sealed partial class VgSpeciesPrototype : IPrototype
     public bool Claws;
 
     /// <summary>
+    ///     vg13 anatomy_flags IS_BULKY (golems): pushed past like a fat mob.
+    /// </summary>
+    [DataField]
+    public bool Bulky;
+
+    /// <summary>
     ///     vg13 move_speed_mod: added to the movement delay tally (higher is slower).
     /// </summary>
     [DataField]
@@ -107,6 +113,12 @@ public sealed partial class VgSpeciesPrototype : IPrototype
     /// </summary>
     [DataField]
     public bool NoMouth;
+
+    /// <summary>
+    ///     vg13 anatomy_flags HAS_LIPS: lipstick goes on lips rather than a lipless face.
+    /// </summary>
+    [DataField]
+    public bool Lips;
 
     /// <summary>
     ///     vg13 IS_PLANT. With no mouth, a plant person absorbs food it stands on.

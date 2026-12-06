@@ -1,0 +1,63 @@
+# vg13 /obj/machinery/recharger/defibcharger/wallcharger (defibcharger.dm): puts a charge back into the defibrillator
+# it holds every 2 seconds, and beeps once when it's full.
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseWallmount ]
+  id: VgDefibRecharger
+  name: defibrillator recharger
+  description: A special wall-mounted recharger used to recharge defibrillators.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/defib_recharger.rsi
+    drawdepth: WallMountedItems
+    layers:
+    - state: wrecharger0
+      map: [ "enum.VgDefibRechargerVisuals.State" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgDefibRechargerVisuals.State:
+        enum.VgDefibRechargerVisuals.State:
+          0: { state: wrecharger0 }
+          1: { state: wrecharger1 }
+          2: { state: wrecharger2 }
+  - type: VgDefibRecharger
+  - type: ApcPowerReceiver
+    powerLoad: 10
+  - type: ContainerContainer
+    containers:
+      vg-defib-recharger: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vg-defib-recharger
+  - type: Machine
+    board: VgDefibRechargerCircuitboard
+
+# vg13 /obj/item/weapon/circuitboard/defib_recharger: two matter bins, two manipulators, a micro laser and a console
+# screen. SS14 machines take manipulators and glass.
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgDefibRechargerCircuitboard
+  name: Circuit Board (Defib Recharger)
+  description: A circuit board used to run a defibrillator recharger.
+  components:
+  - type: Sprite
+    state: medical
+  - type: MachineBoard
+    prototype: VgDefibRecharger
+    stackRequirements:
+      Glass: 1
+    tagRequirements:
+      VgMatterBin:
+        amount: 2
+        defaultPrototype: VgMatterBin
+      VgManipulator:
+        amount: 2
+        defaultPrototype: VgManipulator
+      VgMicroLaser:
+        amount: 1
+        defaultPrototype: VgMicroLaser
+      VgConsoleScreen:
+        amount: 1
+        defaultPrototype: VgConsoleScreen

@@ -28,7 +28,7 @@ public sealed class DispenserTest : InteractionTest
 
         // Eject beaker via BUI.
         var ev = new ItemSlotButtonPressedEvent(SharedReagentDispenser.OutputSlotName);
-        await SendBui(ReagentDispenserUiKey.Key, ev);
+        await SendBui(Content.Shared._VG.Chemistry.Machines.VgChemDispenserUiKey.Key, ev); // VG: vg13's dispenser window
 
         // Beaker is back in the player's hands
         Assert.That(HandSys.GetActiveItem((SPlayer, Hands)), Is.Not.Null);
@@ -40,7 +40,7 @@ public sealed class DispenserTest : InteractionTest
 
         // Re-eject using the button directly instead of sending a BUI event. This test is really just a test of the
         // bui/window helper methods.
-        await ClickControl<ReagentDispenserWindow>(nameof(ReagentDispenserWindow.EjectButton));
+        await ClickControl<Content.Client._VG.Chemistry.VgChemDispenserWindow>(nameof(Content.Client._VG.Chemistry.VgChemDispenserWindow.EjectButton)); // VG: vg13's dispenser window
         await RunTicks(5);
         Assert.That(HandSys.GetActiveItem((SPlayer, Hands)), Is.Not.Null);
         AssertPrototype(Beaker, FromServer(HandSys.GetActiveItem((SPlayer, Hands))));

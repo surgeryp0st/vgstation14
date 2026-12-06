@@ -32,7 +32,7 @@ public sealed partial class CluwneComponent : Component
     {
         DamageDict = new()
         {
-            { "Cellular", 300.0 },
+            { "Clone", 300.0 }, // VG: vg13 damage types (Cellular is Clone)
         },
     };
 

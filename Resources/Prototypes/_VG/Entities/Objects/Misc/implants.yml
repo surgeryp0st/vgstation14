@@ -1,0 +1,455 @@
+# vg13 implants (code/game/objects/items/weapons/implants). SS14's mindshield, tracking, freedom, uplink and micro-bomb
+# implants are vg13's loyalty, tracking, freedom, uplink and nuclear explosive implants (see subdermal_implants.yml).
+
+- type: entity
+  parent: BaseSubdermalImplant
+  id: VgExplosiveImplant
+  name: explosive implant
+  description: A military grade micro bio-explosive. Highly dangerous.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - state: implant_evil
+      map: [ "base" ]
+  - type: SubdermalImplant
+    implantAction: ActionVgActivateImplant
+    whitelist:
+      components:
+      - MobState
+  - type: VgImplant
+    color: r
+    breakOnRemoval: 75
+    data: vg-implant-data-explosive
+  - type: VgEmoteTrigger
+    emote: deathgasp
+    silent: true
+  - type: VgExplosiveImplant
+
+- type: entity
+  parent: BaseSubdermalImplant
+  id: VgChemImplant
+  name: chem implant
+  description: Injects chemicals.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VgImplant
+    breakOnRemoval: 75
+    data: vg-implant-data-chem
+  - type: SubdermalImplant
+    implantAction: ActionVgActivateImplant
+  - type: VgEmoteTrigger
+    emote: deathgasp
+    silent: true
+  - type: VgChemImplant
+  - type: SolutionManager
+    solutions:
+    - VgSolutionChemImplant
+
+- type: entity
+  parent: Solution
+  id: VgSolutionChemImplant
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: chem
+    solution:
+      maxVol: 50
+
+- type: entity
+  parent: BaseSubdermalImplant
+  id: VgDeathAlarmImplant
+  name: death alarm implant
+  description: An alarm which monitors host vital signs and transmits a radio message upon death.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VgImplant
+    breakOnRemoval: 75
+    data: vg-implant-data-death-alarm
+  - type: VgDeathAlarm
+
+- type: entity
+  parent: BaseSubdermalImplant
+  id: VgPaxImplant
+  name: pax implant
+  description: A bean-shaped implant with a single embossed word - PAX - on it.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VgImplant
+    denatureOnRemoval: true
+    implantedMessage: vg-implant-pax-implanted
+    data: vg-implant-data-pax
+  - type: VgPaxImplant
+
+- type: entity
+  parent: BaseSubdermalImplant
+  id: VgHolyImplant
+  name: holy implant
+  description: Subjects its user to the chants of a thousand chaplains.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VgImplant
+    color: o
+    breakOnRemoval: 15
+    implantedMessage: vg-implant-holy-implanted
+    data: vg-implant-data-holy
+  - type: VgHolyImplant
+    chants:
+    - /Audio/_VG/Ambience/ambicha1.ogg
+    - /Audio/_VG/Ambience/ambicha2.ogg
+    - /Audio/_VG/Ambience/ambicha3.ogg
+    - /Audio/_VG/Ambience/ambicha4.ogg
+
+# vg13's adrenalin implant never sets its uses, so it never works; copied as it is.
+- type: entity
+  parent: BaseSubdermalImplant
+  id: VgAdrenalinImplant
+  name: adrenalin implant
+  description: Removes all stuns and knockdowns.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VgImplant
+    breakOnRemoval: 75
+    data: vg-implant-data-adrenalin
+  - type: SubdermalImplant
+    implantAction: ActionVgActivateImplant
+  - type: VgEmoteTrigger
+    emote: pale
+    uses: 0
+    howTo: vg-implant-adrenalin-howto
+    triggeredMessage: vg-implant-adrenalin-surge
+  - type: VgAdrenalinImplant
+
+- type: entity
+  parent: BaseSubdermalImplant
+  id: VgCompressedImplant
+  name: compressed matter implant
+  description: Based on compressed matter technology, can store a single item.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - state: implant_evil
+      map: [ "base" ]
+  - type: VgImplant
+    breakOnRemoval: 75
+    data: vg-implant-data-compressed
+  - type: SubdermalImplant
+    implantAction: ActionVgActivateImplant
+  - type: VgEmoteTrigger
+    emote: sigh
+    chooseEmote: true
+    tellImplanter: true
+    howTo: vg-implant-compressed-howto
+  - type: VgCompressedImplant
+  - type: ContainerContainer
+    containers:
+      vg-compressed: !type:ContainerSlot
+
+# Implanters
+
+- type: entity
+  parent: BaseImplantOnlyImplanter
+  id: VgImplanterExplosive
+  name: implanter (E)
+  description: A small device used to apply implants to people. This one has a microphone and some circuitry attached for some reason.
+  components:
+  - type: Implanter
+    implant: VgExplosiveImplant
+
+- type: entity
+  parent: BaseImplantOnlyImplanter
+  id: VgImplanterAdrenalin
+  name: implanter-adrenalin
+  description: A small device used to apply implants to people. This one has a microphone and some circuitry attached for some reason.
+  components:
+  - type: Implanter
+    implant: VgAdrenalinImplant
+
+- type: entity
+  parent: BaseImplantOnlyImplanter
+  id: VgImplanterPax
+  name: implanter-pax
+  description: Any humanoid injected with this implant will become unable to perform most physical acts of aggression.
+  components:
+  - type: Implanter
+    implant: VgPaxImplant
+
+- type: entity
+  parent: BaseImplantOnlyImplanter
+  id: VgImplanterHoly
+  name: implanter-holy
+  description: This microscripture implanter helps those affected by the Occult from manifesting unwanted abilities.
+  components:
+  - type: Implanter
+    implant: VgHolyImplant
+
+- type: entity
+  parent: BaseItem
+  id: VgImplanterCompressed
+  name: implanter (C)
+  description: A small device used to apply implants to people. This one has a microphone and some circuitry attached for some reason.
+  components:
+  - type: ItemSlots
+  - type: ContainerContainer
+    containers:
+      implanter_slot: !type:ContainerSlot { }
+  - type: Implanter
+    implant: VgCompressedImplant
+    whitelist:
+      components:
+      - MobState
+    currentMode: Inject
+    implantOnly: true
+    implanterSlot:
+      name: Implant
+      locked: False
+      priority: 0
+      whitelist:
+        tags:
+        - SubdermalImplant
+    allowDeimplantAll: false
+  - type: VgCompressedImplanter
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    layers:
+    - state: cimplanter1
+      map: [ "base" ]
+  - type: Item
+    sprite: Objects/Specific/Medical/implanter.rsi
+    heldPrefix: implanter
+    size: Small
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgImplantCaseVisuals.Color:
+        base:
+          "0": { state: cimplanter0 }
+          "1": { state: cimplanter1 }
+          "2": { state: cimplanter2 }
+
+# Glass cases
+
+- type: entity
+  parent: BaseItem
+  id: VgImplantCase
+  name: glass case
+  description: A case containing an implant.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    layers:
+    - state: implantcase-0
+      map: [ "base" ]
+  - type: Item
+    size: Tiny
+  - type: VgImplantCase
+  - type: ItemSlots
+    slots:
+      implant:
+        name: Implant
+        whitelist:
+          tags:
+          - SubdermalImplant
+  - type: ContainerContainer
+    containers:
+      implant: !type:ContainerSlot
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgImplantCaseVisuals.Color:
+        base:
+          "0": { state: implantcase-0 }
+          b: { state: implantcase-b }
+          r: { state: implantcase-r }
+          o: { state: implantcase-o }
+
+- type: entity
+  parent: VgImplantCase
+  id: VgImplantCaseTracking
+  name: glass case 'Tracking'
+  description: A case containing a tracking implant.
+  components:
+  - type: ItemSlots
+    slots:
+      implant:
+        name: Implant
+        startingItem: TrackingImplant
+        whitelist:
+          tags:
+          - SubdermalImplant
+
+- type: entity
+  parent: VgImplantCase
+  id: VgImplantCaseExplosive
+  name: glass case 'Explosive'
+  description: A case containing an explosive implant.
+  components:
+  - type: ItemSlots
+    slots:
+      implant:
+        name: Implant
+        startingItem: VgExplosiveImplant
+        whitelist:
+          tags:
+          - SubdermalImplant
+
+- type: entity
+  parent: VgImplantCase
+  id: VgImplantCaseChem
+  name: glass case 'Chem'
+  description: A case containing a chemical implant.
+  components:
+  - type: ItemSlots
+    slots:
+      implant:
+        name: Implant
+        startingItem: VgChemImplant
+        whitelist:
+          tags:
+          - SubdermalImplant
+
+- type: entity
+  parent: VgImplantCase
+  id: VgImplantCaseLoyalty
+  name: glass case- 'Loyalty'
+  description: A case containing a loyalty implant.
+  components:
+  - type: ItemSlots
+    slots:
+      implant:
+        name: Implant
+        startingItem: MindShieldImplant
+        whitelist:
+          tags:
+          - SubdermalImplant
+
+- type: entity
+  parent: VgImplantCase
+  id: VgImplantCaseDeathAlarm
+  name: glass case- 'Death Alarm'
+  description: A case containing a death alarm implant.
+  components:
+  - type: ItemSlots
+    slots:
+      implant:
+        name: Implant
+        startingItem: VgDeathAlarmImplant
+        whitelist:
+          tags:
+          - SubdermalImplant
+
+- type: entity
+  parent: VgImplantCase
+  id: VgImplantCasePax
+  name: glass case 'Pax'
+  description: A case containing a peace-inducing implant.
+  components:
+  - type: ItemSlots
+    slots:
+      implant:
+        name: Implant
+        startingItem: VgPaxImplant
+        whitelist:
+          tags:
+          - SubdermalImplant
+
+- type: entity
+  parent: VgImplantCase
+  id: VgImplantCaseHoly
+  name: glass case 'Holy'
+  description: A case containing a holy implant.
+  components:
+  - type: ItemSlots
+    slots:
+      implant:
+        name: Implant
+        startingItem: VgHolyImplant
+        whitelist:
+          tags:
+          - SubdermalImplant
+
+# Implant pad
+
+- type: entity
+  parent: BaseItem
+  id: VgImplantPad
+  name: implantpad
+  description: Used to modify implants.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    layers:
+    - state: implantpad-0
+      map: [ "base" ]
+  - type: Item
+    size: Small
+  - type: VgImplantPad
+  - type: ItemSlots
+    slots:
+      case:
+        name: Glass case
+        whitelist:
+          components:
+          - VgImplantCase
+  - type: ContainerContainer
+    containers:
+      case: !type:ContainerSlot
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgImplantCaseVisuals.Color:
+        base:
+          "0": { state: implantpad-0 }
+          "1": { state: implantpad-1 }
+
+# Kits (vg13 boxes.dm)
+
+- type: entity
+  parent: BoxCardboard
+  id: VgBoxTrackingImplants
+  name: tracking implant kit
+  description: Box full of scum-bag tracking utensils.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/storage/smallboxes.rsi
+    layers:
+    - state: implant
+  - type: StorageFill
+    contents:
+    - id: VgImplantCaseTracking
+      amount: 4
+    - id: Implanter
+    - id: VgImplantPad
+
+- type: entity
+  parent: BoxCardboard
+  id: VgBoxChemImplants
+  name: chemical implant kit
+  description: Box of stuff used to implant chemicals.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/storage/smallboxes.rsi
+    layers:
+    - state: implant
+  - type: StorageFill
+    contents:
+    - id: VgImplantCaseChem
+      amount: 5
+    - id: Implanter
+    - id: VgImplantPad
+
+- type: entity
+  parent: BoxCardboard
+  id: VgBoxDeathAlarmImplants
+  name: Death Alarm Kit
+  description: Box of stuff used to implant death alarms.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/storage/smallboxes.rsi
+    layers:
+    - state: implant
+  - type: StorageFill
+    contents:
+    - id: VgImplantCaseDeathAlarm
+      amount: 7

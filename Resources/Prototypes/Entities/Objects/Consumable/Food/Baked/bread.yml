@@ -80,7 +80,8 @@
 - type: entity
   name: banana bread
   parent: [FoodBreadBase, BaseSlicingRefinableFood]
-  id: FoodBreadBanana
+  id: SS14FoodBreadBanana # VG: dormant; FoodBreadBanana is vg13's VgFoodSliceableBananabread
+  categories: [ HideSpawnMenu ] # VG
   description: A heavenly and filling treat.
   components:
   - type: FlavorProfile
@@ -104,7 +105,8 @@
 - type: entity
   name: banana bread slice
   parent: FoodBreadSliceBase
-  id: FoodBreadBananaSlice
+  id: SS14FoodBreadBananaSlice # VG: dormant; FoodBreadBananaSlice is vg13's VgFoodBananabreadslice
+  categories: [ HideSpawnMenu ] # VG
   description: A slice of delicious banana bread.
   components:
   - type: FlavorProfile
@@ -218,7 +220,8 @@
 - type: entity
   name: cream cheese bread
   parent: [FoodBreadBase, BaseSlicingRefinableFood]
-  id: FoodBreadCreamcheese
+  id: SS14FoodBreadCreamcheese # VG: dormant; FoodBreadCreamcheese is vg13's VgFoodSliceableCreamcheesebread
+  categories: [ HideSpawnMenu ] # VG
   description: Yum yum yum!
   components:
   - type: FlavorProfile
@@ -245,7 +248,8 @@
 - type: entity
   name: cream cheese bread slice
   parent: FoodBreadSliceBase
-  id: FoodBreadCreamcheeseSlice
+  id: SS14FoodBreadCreamcheeseSlice # VG: dormant; FoodBreadCreamcheeseSlice is vg13's VgFoodCreamcheesebreadslice
+  categories: [ HideSpawnMenu ] # VG
   description: A slice of yum!
   components:
   - type: FlavorProfile
@@ -267,7 +271,8 @@
 - type: entity
   name: meat bread
   parent: [FoodBreadBase, BaseSlicingRefinableFood]
-  id: FoodBreadMeat
+  id: SS14FoodBreadMeat # VG: dormant; FoodBreadMeat is vg13's VgFoodSliceableMeatbread
+  categories: [ HideSpawnMenu ] # VG
   description: The culinary base of every self-respecting eloquen/tg/entleman.
   components:
   - type: FlavorProfile
@@ -301,7 +306,8 @@
 - type: entity
   name: meat bread slice
   parent: FoodBreadSliceBase
-  id: FoodBreadMeatSlice
+  id: SS14FoodBreadMeatSlice # VG: dormant; FoodBreadMeatSlice is vg13's VgFoodMeatbreadslice
+  categories: [ HideSpawnMenu ] # VG
   description: A slice of delicious meatbread.
   components:
   - type: FlavorProfile
@@ -380,7 +386,8 @@
 - type: entity
   name: bread
   parent: [FoodBreadBase, BaseSlicingRefinableFood]
-  id: FoodBreadPlain
+  id: SS14FoodBreadPlain # VG: dormant; FoodBreadPlain is vg13's VgFoodSliceableBread
+  categories: [ HideSpawnMenu ] # VG
   description: Some plain old earthen bread.
   components:
   - type: Sprite
@@ -394,7 +401,8 @@
 - type: entity
   name: bread slice
   parent: FoodBreadSliceBase
-  id: FoodBreadPlainSlice
+  id: SS14FoodBreadPlainSlice # VG: dormant; FoodBreadPlainSlice is vg13's VgFoodBreadslice
+  categories: [ HideSpawnMenu ] # VG
   description: A slice of home.
   components:
   - type: Sprite
@@ -521,7 +529,8 @@
 - type: entity
   name: tofu bread
   parent: [FoodBreadBase, BaseSlicingRefinableFood]
-  id: FoodBreadTofu
+  id: SS14FoodBreadTofu # VG: dormant; FoodBreadTofu is vg13's VgFoodSliceableTofubread
+  categories: [ HideSpawnMenu ] # VG
   description: Like meatbread but for vegetarians. Brag to your crewmates about how much better it is.
   components:
   - type: FlavorProfile
@@ -547,7 +556,8 @@
 - type: entity
   name: tofu bread slice
   parent: FoodBreadSliceBase
-  id: FoodBreadTofuSlice
+  id: SS14FoodBreadTofuSlice # VG: dormant; FoodBreadTofuSlice is vg13's VgFoodTofubreadslice
+  categories: [ HideSpawnMenu ] # VG
   description: A slice of delicious tofu bread.
   components:
   - type: FlavorProfile
@@ -815,7 +825,8 @@
 - type: entity
   name: garlic bread
   parent: [SolutionTiny, FoodBreadSliceBase]
-  id: FoodBreadGarlicSlice
+  id: SS14FoodBreadGarlicSlice # VG: dormant; FoodBreadGarlicSlice is vg13's VgFoodGarlicbread
+  categories: [ HideSpawnMenu ] # VG
   description: Alas, it is limited.
   components:
   - type: FlavorProfile
@@ -1076,3 +1087,59 @@
       reagents:
       - ReagentId: Fiber
         Quantity: 10
+
+# VG: vg13's ingredients stand in for SS14's (Tools/_VG/kitchen/alias_ss14_food.py).
+- type: entity
+  parent: VgFoodSliceableBananabread
+  id: FoodBreadBanana
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodBananabreadslice
+  id: FoodBreadBananaSlice
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodSliceableCreamcheesebread
+  id: FoodBreadCreamcheese
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodCreamcheesebreadslice
+  id: FoodBreadCreamcheeseSlice
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodSliceableMeatbread
+  id: FoodBreadMeat
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodMeatbreadslice
+  id: FoodBreadMeatSlice
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodSliceableBread
+  id: FoodBreadPlain
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodBreadslice
+  id: FoodBreadPlainSlice
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodSliceableTofubread
+  id: FoodBreadTofu
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodTofubreadslice
+  id: FoodBreadTofuSlice
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodGarlicbread
+  id: FoodBreadGarlicSlice
+  categories: [ HideSpawnMenu ]

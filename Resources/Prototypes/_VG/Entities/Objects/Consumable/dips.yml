@@ -1,0 +1,127 @@
+# vg13 /obj/item/weapon/reagent_containers/food/dipping_sauce (food.dm): 30 units of dipping sauce to dip snacks in,
+# 3 units a snack; not eaten itself. VgDippingSystem.
+
+- type: entity
+  abstract: true
+  parent: [SolutionFood, BaseItem]
+  id: VgDippingSauceBase
+  name: dipping sauce
+  components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    layers:
+    - state: queso
+      map: [ "enum.VgDippingSauceVisuals.Empty" ]
+  - type: Item
+    sprite: _VG/obj/food.rsi
+    size: Small
+  - type: Solution
+    solution:
+      maxVol: 50
+      reagents:
+      - ReagentId: dippingsauce
+        Quantity: 30
+  - type: ExaminableSolution
+    solution: food
+  - type: VgDippingSauce
+  - type: Appearance
+
+- type: entity
+  parent: VgDippingSauceBase
+  id: VgDippingSauceQueso
+  name: queso
+  description: A classic dipping sauce that you can't go wrong with.
+  components:
+  - type: VgDippingSauce
+    dipMessage: vg-dip-queso
+  - type: GenericVisualizer
+    visuals:
+      enum.VgDippingSauceVisuals.Empty:
+        enum.VgDippingSauceVisuals.Empty:
+          True: { state: empty_dip }
+          False: { state: queso }
+
+- type: entity
+  parent: VgDippingSauceBase
+  id: VgDippingSauceGuacamole
+  name: guacamole
+  description: "The Avocado Rebellion of 2562 briefly caused all NT guac to be made with a cheap, fire-retardant synthetic substitute. But thanks to a quick orbital bombardment, workers' rights have once again been squashed, much like the avocados in this dip. Tasty."
+  components:
+  - type: Sprite
+    layers:
+    - state: guacamole
+      map: [ "enum.VgDippingSauceVisuals.Empty" ]
+  - type: VgDippingSauce
+    dipMessage: vg-dip-guacamole
+  - type: GenericVisualizer
+    visuals:
+      enum.VgDippingSauceVisuals.Empty:
+        enum.VgDippingSauceVisuals.Empty:
+          True: { state: empty_dip }
+          False: { state: guacamole }
+
+- type: entity
+  parent: VgDippingSauceBase
+  id: VgDippingSauceSalsa
+  name: salsa
+  description: A spicy dipping sauce popular among cosmopolitan spaceports.
+  components:
+  - type: Sprite
+    layers:
+    - state: salsa
+      map: [ "enum.VgDippingSauceVisuals.Empty" ]
+  - type: VgDippingSauce
+    dipMessage: vg-dip-salsa
+  - type: GenericVisualizer
+    visuals:
+      enum.VgDippingSauceVisuals.Empty:
+        enum.VgDippingSauceVisuals.Empty:
+          True: { state: empty_dip }
+          False: { state: salsa }
+
+- type: entity
+  parent: VgDippingSauceBase
+  id: VgDippingSauceHummus
+  name: hummus
+  description: "The name 'hummus' literally means 'chickpeas', but this variant on the dip has gained popularity in New Mecca, on Helion Prime."
+  components:
+  - type: Sprite
+    layers:
+    - state: hummus
+      map: [ "enum.VgDippingSauceVisuals.Empty" ]
+  - type: VgDippingSauce
+    dipMessage: vg-dip-hummus
+  - type: GenericVisualizer
+    visuals:
+      enum.VgDippingSauceVisuals.Empty:
+        enum.VgDippingSauceVisuals.Empty:
+          True: { state: empty_dip }
+          False: { state: hummus }
+
+# vg13 /obj/item/weapon/chipbasket: ten tortilla chips.
+- type: entity
+  parent: BaseItem
+  id: VgChipBasket
+  name: basket of tortilla chips
+  description: A basket of tortilla chips to dip.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    layers:
+    - state: chipbasket-full
+      map: [ "enum.VgChipBasketVisuals.Fill" ]
+  - type: Item
+    sprite: _VG/obj/food.rsi
+    size: Normal
+  - type: VgChipBasket
+  - type: ContainerContainer
+    containers:
+      vg_chips: !type:Container
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgChipBasketVisuals.Fill:
+        enum.VgChipBasketVisuals.Fill:
+          Empty: { state: chipbasket-empty }
+          Half: { state: chipbasket-half }
+          Full: { state: chipbasket-full }

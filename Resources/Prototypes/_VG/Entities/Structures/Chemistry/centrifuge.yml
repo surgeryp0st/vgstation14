@@ -1,0 +1,28 @@
+# vg13 centrifuge.dm: the "suspicious toilet", an improvised centrifuge that splits a mix into its reagents.
+- type: entity
+  parent: BaseStructure
+  id: VgCentrifuge
+  name: suspicious toilet
+  description: This toilet is a cleverly disguised improvised centrifuge.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/watercloset.rsi
+    state: toilet11
+    drawdepth: Objects
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        mask:
+        - MachineMask
+  - type: VgCentrifuge
+  - type: ContainerContainer
+    containers:
+      vg_centrifuge_cans: !type:Container
+      vg_centrifuge_active: !type:ContainerSlot

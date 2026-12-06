@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/lighting.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "ltube1",
+      "directions": 4
+    },
+    {
+      "name": "ltube0",
+      "directions": 4
+    },
+    {
+      "name": "ltube-empty",
+      "directions": 4
+    },
+    {
+      "name": "ltube-burned",
+      "directions": 4
+    },
+    {
+      "name": "ltube-broken",
+      "directions": 4
+    },
+    {
+      "name": "lbulb1",
+      "directions": 4
+    },
+    {
+      "name": "lbulb0",
+      "directions": 4
+    },
+    {
+      "name": "lbulb-broken",
+      "directions": 4
+    },
+    {
+      "name": "lbulb-empty",
+      "directions": 4
+    },
+    {
+      "name": "lbulb-burned",
+      "directions": 4
+    },
+    {
+      "name": "tube"
+    },
+    {
+      "name": "tube-burned"
+    },
+    {
+      "name": "tube-broken"
+    },
+    {
+      "name": "bulb"
+    },
+    {
+      "name": "bulb-burned"
+    },
+    {
+      "name": "bulb-broken"
+    },
+    {
+      "name": "lhetube1",
+      "directions": 4
+    },
+    {
+      "name": "lhetube0",
+      "directions": 4
+    },
+    {
+      "name": "lhetube-burned",
+      "directions": 4
+    },
+    {
+      "name": "lhetube-empty",
+      "directions": 4
+    },
+    {
+      "name": "lhetube-broken",
+      "directions": 4
+    },
+    {
+      "name": "lhebulb1",
+      "directions": 4
+    },
+    {
+      "name": "lhebulb0",
+      "directions": 4
+    },
+    {
+      "name": "lhebulb-broken",
+      "directions": 4
+    },
+    {
+      "name": "lhebulb-empty",
+      "directions": 4
+    },
+    {
+      "name": "lhebulb-burned",
+      "directions": 4
+    },
+    {
+      "name": "hetube"
+    },
+    {
+      "name": "hetube-burned"
+    },
+    {
+      "name": "hetube-broken"
+    },
+    {
+      "name": "hebulb"
+    },
+    {
+      "name": "hebulb-burned"
+    },
+    {
+      "name": "hebulb-broken"
+    }
+  ]
+}

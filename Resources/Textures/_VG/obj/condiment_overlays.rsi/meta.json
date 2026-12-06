@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/condiment_overlays.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "caramel"
+    },
+    {
+      "name": "cinnamon"
+    },
+    {
+      "name": "coco"
+    },
+    {
+      "name": "coldsauce"
+    },
+    {
+      "name": "cream"
+    },
+    {
+      "name": "discount"
+    },
+    {
+      "name": "flour"
+    },
+    {
+      "name": "gravy"
+    },
+    {
+      "name": "holysalts"
+    },
+    {
+      "name": "honey"
+    },
+    {
+      "name": "hotsauce"
+    },
+    {
+      "name": "ketchup"
+    },
+    {
+      "name": "liquidbutter"
+    },
+    {
+      "name": "maple_syrup"
+    },
+    {
+      "name": "mayo"
+    },
+    {
+      "name": "mustard"
+    },
+    {
+      "name": "pepper"
+    },
+    {
+      "name": "relish"
+    },
+    {
+      "name": "royaljelly"
+    },
+    {
+      "name": "salt"
+    },
+    {
+      "name": "soysauce"
+    },
+    {
+      "name": "sugar"
+    },
+    {
+      "name": "vinegar"
+    },
+    {
+      "name": "zammild"
+    },
+    {
+      "name": "zamspices"
+    },
+    {
+      "name": "zamspicytoxin"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+vg-lifter-in-use = It's already in use - wait a bit.
+vg-lifter-brag = {CAPITALIZE(THE($user))} is {$brag}!
+vg-lifter-brag-0 = pushing it to the limit
+vg-lifter-brag-1 = going into overdrive
+vg-lifter-brag-2 = burning with determination
+vg-lifter-brag-3 = rising up to the challenge
+vg-lifter-brag-4 = getting strong now
+vg-lifter-brag-5 = getting ripped
+vg-lifter-finish-0 = You feel stronger!
+vg-lifter-finish-1 = You feel like you can take on the world!
+vg-lifter-finish-2 = You feel robust!
+vg-lifter-finish-3 = You feel indestructible!

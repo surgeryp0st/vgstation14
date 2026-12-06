@@ -260,6 +260,8 @@ public enum VgStatusKind
     Slur,
     Sleep,
     Hallucination,
+    Stutter,
+    Mute,
 }
 
 /// <summary>
@@ -317,6 +319,12 @@ public sealed partial class VgStatusEffect : VgReagentEffect
     [DataField]
     public bool Add;
 
+    /// <summary>
+    ///     For hallucination, which otherwise adds: <c>hallucination = max(hallucination, x)</c> (Bad Touch).
+    /// </summary>
+    [DataField]
+    public bool AtLeast;
+
     public override void Apply(VgReagentArgs args)
     {
         var status = args.System<VgStatusSystem>();
@@ -342,13 +350,19 @@ public sealed partial class VgStatusEffect : VgReagentEffect
                 status.Paralyse(args.Target, Ticks);
                 break;
             case VgStatusKind.Stun:
-                status.Stun(args.Target, Ticks);
+                if (Add)
+                    status.AddStun(args.Target, Ticks);
+                else
+                    status.Stun(args.Target, Ticks);
                 break;
             case VgStatusKind.Knockdown:
                 status.Knockdown(args.Target, Ticks);
                 break;
             case VgStatusKind.Dizzy:
-                status.Dizzy(args.Target, Ticks);
+                if (Add)
+                    status.AddDizziness(args.Target, Ticks);
+                else
+                    status.Dizzy(args.Target, Ticks);
                 break;
             case VgStatusKind.Confused:
                 if (Add)
@@ -357,7 +371,7 @@ public sealed partial class VgStatusEffect : VgReagentEffect
                     status.Confuse(args.Target, Ticks);
                 break;
             case VgStatusKind.Hallucination:
-                status.AddHallucination(args.Target, Ticks);
+                status.AddHallucination(args.Target, AtLeast ? MathF.Max(0, Ticks - status.GetHallucination(args.Target)) : Ticks);
                 break;
             case VgStatusKind.Sleep:
                 if (Add)
@@ -367,6 +381,12 @@ public sealed partial class VgStatusEffect : VgReagentEffect
                 break;
             case VgStatusKind.Slur:
                 status.Slur(args.Target, Ticks);
+                break;
+            case VgStatusKind.Stutter:
+                status.Stutter(args.Target, Ticks);
+                break;
+            case VgStatusKind.Mute:
+                status.Mute(args.Target, Ticks);
                 break;
         }
     }
@@ -392,9 +412,15 @@ public sealed partial class VgAdjustRadiation : VgReagentEffect
 /// </summary>
 public sealed partial class VgVomit : VgReagentEffect
 {
+    /// <summary>
+    ///     vg13 <c>vomit(0, 1)</c>: at once, without the retching first (Suicide).
+    /// </summary>
+    [DataField]
+    public bool Instant;
+
     public override void Apply(VgReagentArgs args)
     {
-        var ev = new VgVomitEvent();
+        var ev = new VgVomitEvent(Instant);
         args.EntityManager.EventBus.RaiseLocalEvent(args.Target, ref ev);
     }
 }
@@ -491,7 +517,7 @@ public sealed partial class VgActivatedCharcoal : VgReagentEffect
 ///     Answered server-side, where temperature lives.
 /// </summary>
 [ByRefEvent]
-public record struct VgMoveBodyTemperatureEvent(float Target, float Rate);
+public record struct VgMoveBodyTemperatureEvent(float Target, float Rate, bool WarmOnly = false, bool CoolOnly = false);
 
 /// <summary>
 ///     Leporazine's pull towards 310 K, in vg13 as <c>40 * TEMPERATURE_DAMAGE_COEFFICIENT</c> per Life() tick.
@@ -504,9 +530,21 @@ public sealed partial class VgMoveBodyTemperature : VgReagentEffect
     [DataField]
     public float Rate = 60;
 
+    /// <summary>
+    ///     Only warms up to <see cref="Target"/>, never cools (sbiten's <c>if(bodytemperature &lt; x)</c>).
+    /// </summary>
+    [DataField]
+    public bool WarmOnly;
+
+    /// <summary>
+    ///     Only cools down to <see cref="Target"/>, never warms (mint's <c>if(bodytemperature &gt; 310)</c>).
+    /// </summary>
+    [DataField]
+    public bool CoolOnly;
+
     public override void Apply(VgReagentArgs args)
     {
-        var ev = new VgMoveBodyTemperatureEvent(Target, Rate);
+        var ev = new VgMoveBodyTemperatureEvent(Target, Rate, WarmOnly, CoolOnly);
         args.EntityManager.EventBus.RaiseLocalEvent(args.Target, ref ev);
     }
 }
@@ -555,33 +593,37 @@ public sealed partial class VgEthanol : VgReagentEffect
         var status = args.System<VgStatusSystem>();
         var commonTick = VgChemistry.EthanolTicks(args.EntityManager, args.Target, args.Contents);
 
+        // vg13 sober_str: the sober gene (M_SOBER) makes it harder to get drunk.
+        var sober = Content.Shared._VG.Genetics.VgMutations.Has(args.EntityManager, args.Target, Content.Shared._VG.Genetics.VgMutations.Sober) ? 2 : 1;
+        var tick = args.Tick / sober;
+
         // vg13 AdjustDizzy(standard_dizzy_reduce + dizzy_adj): it outpaces the tick's own reduction by dizzy_adj.
         status.AddDizziness(args.Target, VgStatusSystem.DizzyReduce + Dizzy);
 
-        if (commonTick >= SlurStart && args.Tick < PassOut)
+        if (commonTick >= SlurStart && tick < PassOut)
         {
             if (!status.IsSlurring(args.Target))
                 status.Slur(args.Target, 1);
-            status.AddSlurring(args.Target, Slur);
+            status.AddSlurring(args.Target, Slur / sober);
         }
 
         if (commonTick >= ConfusedStart && System.Random.Shared.NextDouble() < 0.33)
         {
             if (status.GetConfused(args.Target) <= 0)
                 status.Confuse(args.Target, 1);
-            status.AddConfused(args.Target, Confused);
+            status.AddConfused(args.Target, Confused / sober);
         }
 
         if (commonTick >= BlurStart)
-            status.Blur(args.Target, 10);
+            status.Blur(args.Target, 10f / sober);
 
         if (commonTick < PassOut)
             return;
 
-        status.Paralyse(args.Target, 20);
+        status.Paralyse(args.Target, 20f / sober);
         var drowsiness = args.EntityManager.GetComponentOrNull<VgStatusComponent>(args.Target)?.Drowsiness ?? 0;
-        if (drowsiness < 30)
-            status.AdjustDrowsiness(args.Target, 30 - drowsiness);
+        if (drowsiness < 30 / sober)
+            status.AdjustDrowsiness(args.Target, 30 / sober - drowsiness);
 
         var body = args.System<SharedVgBodySystem>();
         var tox = 0.5f;

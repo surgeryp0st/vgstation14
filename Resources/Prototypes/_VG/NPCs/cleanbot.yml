@@ -1,0 +1,43 @@
+# vg13 cleanbot.dm: cleanbots go to the nearest mess (/obj/effect/decal/cleanable) and clean it.
+- type: htnCompound
+  id: VgCleanNearbyMessCompound
+  branches:
+    - tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:UtilityOperator
+            proto: VgNearbyMess
+
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            pathfindInPlanning: true
+            removeKeyOnFinish: false
+            targetKey: TargetCoordinates
+            pathfindKey: TargetPathfind
+            rangeKey: MeleeRange
+        - !type:HTNPrimitiveTask
+          preconditions:
+            - !type:TargetInRangePrecondition
+              targetKey: Target
+              rangeKey: InteractRange
+          operator: !type:InteractWithOperator
+            targetKey: Target
+          services:
+            - !type:UtilityService
+              id: VgMessService
+              proto: VgNearbyMess
+              key: Target
+
+- type: utilityQuery
+  id: VgNearbyMess
+  query:
+    - !type:ComponentQuery
+      components:
+        - type: VgCleanable
+  considerations:
+    - !type:TargetDistanceCon
+      curve: !type:PresetCurve
+        preset: TargetDistance
+    - !type:TargetAccessibleCon
+      curve: !type:BoolCurve
+    - !type:TargetInLOSOrCurrentCon
+      curve: !type:BoolCurve

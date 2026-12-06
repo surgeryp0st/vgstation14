@@ -1,0 +1,13 @@
+reagent-name-vg-flax-oil = flax oil
+reagent-desc-vg-flax-oil = An oil used in painting. Copies the coloration and opacity of reagents it is mixed with.
+reagent-name-vg-pomegranatejuice = pomegranate juice
+reagent-desc-vg-pomegranatejuice = Acidic yet also sweet.
+reagent-name-vg-sportdrink = sport drink
+reagent-desc-vg-sportdrink = You like sports, and you don't care who knows.
+reagent-name-vg-squash = squash
+reagent-desc-vg-squash = High quality squash, makes you thick and stout, but can have extreme recoil on non-dwarves.
+vg-squash-say-0 = ROCK AND STONE!
+vg-squash-say-1 = I am a dwarf and I'm digging a hole!
+vg-squash-bones-itch = Your bones itch!
+reagent-name-vg-stout = stout
+reagent-desc-vg-stout = Warm fermented alcohol. A good source of iron.

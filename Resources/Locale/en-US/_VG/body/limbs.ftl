@@ -40,3 +40,35 @@ vg-limb-drop-broken = {CAPITALIZE(THE($target))} cries out and drops what {SUBJE
 vg-limb-head-name = {$owner}'s head
 vg-organ-brain-name = {$owner}'s brain
 vg-organ-dead-name = dead {$name}
+
+# vg13 /datum/emote/living/carbon/sound/scream sound_message
+vg-emote-scream-agony = screams in agony!
+
+# vg13 bullet shrapnel (shard.dm, human_damage.dm)
+vg-shrapnel-name = {$shot} shrapnel
+vg-shrapnel-desc = {$desc} It looks like it was fired from {$gun}.
+
+## vg13 severed head attackby(): taking the brain out.
+vg-head-no-brain = <span class='warning'>That head has no brain to remove!</span>
+vg-head-cut-others = <span class='warning'>{$user} cuts {$owner}'s head open with the {$tool}.</span>
+vg-head-cut-self = <span class='notice'>You cut {$owner}'s open with the {$tool}!</span>
+vg-head-saw-others = <span class='warning'>{$user} saws {$owner}'s head open with the {$tool}.</span>
+vg-head-saw-self = <span class='notice'>You saw {$owner}'s head open with the {$tool}.</span>
+vg-head-sever-brain-others = <span class='warning'>{$user} severs {$owner}'s brain connections delicately with the {$tool}.</span>
+vg-head-sever-brain-self = <span class='notice'>You sever {$owner}'s brain connections delicately with the {$tool}!</span>
+vg-head-sever-spine-others = <span class='warning'>{$user} severs {$owner}'s spine connections delicately with the {$tool}.</span>
+vg-head-sever-spine-self = <span class='notice'>You sever {$owner}'s spine connections delicately with the {$tool}!</span>
+
+## vg13 head disfigure().
+vg-disfigure-brute-others = <span class='warning'>You hear a sickening cracking sound coming from {THE($target)}'s face.</span>
+vg-disfigure-brute-self = <span class='danger'>Your face becomes an unrecognizable, mangled mess!</span>
+vg-disfigure-burn-others = <span class='warning'>{CAPITALIZE(THE($target))}'s face melts away, turning into a mangled mess!</span>
+vg-disfigure-burn-self = <span class='danger'>Your face melts away into an unrecognizable, mangled mess!</span>
+vg-disfigure-frostbite-others = <span class='warning'>{CAPITALIZE(THE($target))}'s frozen face blisters and cracks.</span>
+vg-disfigure-frostbite-self = <span class='danger'>Your face blisters and numbs away!</span>
+vg-limb-head-disfigured-name = disfigured head
+vg-head-shock = <span class='notice'>You use the {$tool} to induce a small electric shock into the {$head}.</span>
+vg-head-shock-no-brain = <span class='warning'>The {$head} has no brain!</span>
+vg-head-shock-twitch = <span class='notice'>{$part} of the {$head} twitch ever so slightly.</span>
+vg-head-shock-blank = <span class='notice'>The {$head} stares blankly forward. The pupils dilate but otherwise it does not react to stimuli.</span>
+vg-head-shock-unresponsive = <span class='danger'>The {$head} seems unresponsive to shock stimuli.</span>

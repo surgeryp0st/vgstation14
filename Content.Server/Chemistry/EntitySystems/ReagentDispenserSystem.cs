@@ -57,6 +57,9 @@ namespace Content.Server.Chemistry.EntitySystems
 
         private void UpdateUiState(Entity<ReagentDispenserComponent> reagentDispenser)
         {
+            if (HasComp<Content.Server._VG.Chemistry.Machines.VgChemDispenserComponent>(reagentDispenser)) // VG: vg13 dispensers have their own window
+                return;
+
             var outputContainer = _itemSlotsSystem.GetItemOrNull(reagentDispenser.Owner, SharedReagentDispenser.OutputSlotName);
             var outputContainerInfo = BuildOutputContainerInfo(outputContainer);
 

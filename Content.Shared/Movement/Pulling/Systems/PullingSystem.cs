@@ -510,6 +510,10 @@ public sealed partial class PullingSystem : EntitySystem
         if (pullerComp.Pulling == pullableUid)
             return true;
 
+        // VG: pulls are the server's for vg13 mobs (nothing spatial is predicted).
+        if (EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().ServerOnly(pullerUid))
+            return false;
+
         if (!CanPull(pullerUid, pullableUid))
             return false;
 
@@ -602,6 +606,10 @@ public sealed partial class PullingSystem : EntitySystem
     public bool TryStopPull(EntityUid pullableUid, PullableComponent pullable, EntityUid? user = null)
     {
         var pullerUidNull = pullable.Puller;
+
+        // VG: pulls are the server's for vg13 mobs (nothing spatial is predicted).
+        if (EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().ServerOnly(user ?? pullerUidNull))
+            return false;
 
         if (pullerUidNull == null)
             return true;

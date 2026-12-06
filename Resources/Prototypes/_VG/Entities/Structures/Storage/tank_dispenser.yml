@@ -1,0 +1,92 @@
+# vg13 /obj/structure/dispenser (tank_dispenser.dm), the tank storage unit: see VgTankDispenserSystem.
+- type: entity
+  parent: BaseStructure
+  id: VgTankDispenser
+  name: tank storage unit
+  description: A simple yet bulky storage device for gas tanks. Has room for up to ten oxygen tanks, and ten plasma tanks.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/objects.rsi
+    noRot: true
+    layers:
+    - state: dispenser
+    - state: oxygen-4
+      map: ["enum.VgTankDispenserVisuals.Oxygen"]
+    - state: plasma-5
+      map: ["enum.VgTankDispenserVisuals.Plasma"]
+  - type: Icon
+    sprite: _VG/obj/objects.rsi
+    state: dispenser
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgTankDispenserVisuals.Oxygen:
+        enum.VgTankDispenserVisuals.Oxygen:
+          0: { visible: false }
+          1: { visible: true, state: oxygen-1 }
+          2: { visible: true, state: oxygen-2 }
+          3: { visible: true, state: oxygen-3 }
+          4: { visible: true, state: oxygen-4 }
+      enum.VgTankDispenserVisuals.Plasma:
+        enum.VgTankDispenserVisuals.Plasma:
+          0: { visible: false }
+          1: { visible: true, state: plasma-1 }
+          2: { visible: true, state: plasma-2 }
+          3: { visible: true, state: plasma-3 }
+          4: { visible: true, state: plasma-4 }
+          5: { visible: true, state: plasma-5 }
+  - type: InteractionOutline
+  - type: Anchorable
+  - type: ActivatableUI
+    key: enum.VgTankDispenserUiKey.Key
+    requiresComplex: true
+  - type: UserInterface
+    interfaces:
+      enum.VgTankDispenserUiKey.Key:
+        type: VgTankDispenserBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      vg_tank_dispenser_oxygen: !type:Container
+      vg_tank_dispenser_plasma: !type:Container
+  - type: VgTankDispenser
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 /obj/structure/dispenser/oxygen: no plasma tanks.
+- type: entity
+  parent: VgTankDispenser
+  id: VgTankDispenserOxygen
+  suffix: Oxygen
+  components:
+  - type: VgTankDispenser
+    startPlasma: 0
+
+- type: entity
+  parent: VgTankDispenser
+  id: VgTankDispenserPlasma
+  suffix: Plasma
+  components:
+  - type: VgTankDispenser
+    startOxygen: 0
+
+- type: entity
+  parent: VgTankDispenser
+  id: VgTankDispenserEmpty
+  suffix: Empty
+  components:
+  - type: VgTankDispenser
+    startOxygen: 0
+    startPlasma: 0

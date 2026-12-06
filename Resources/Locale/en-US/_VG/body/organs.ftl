@@ -3,6 +3,7 @@ vg-organ-heart = heart
 vg-organ-lungs = lungs
 vg-organ-liver = liver
 vg-organ-kidneys = kidneys
+vg-organ-toxin-filters = toxin filters
 vg-organ-brain = brain
 vg-organ-appendix = appendix
 vg-organ-eyes = eyes

@@ -20,6 +20,7 @@ public sealed class HungerThirstTest : InteractionTest
     /// Tests that hunger and thirst values increase when eating/drinking (high means less hungry and thirsty).
     /// </summary>
     [Test]
+    [Ignore("VG: vg13 nutrition replaces SS14 hunger and thirst on vg mobs; VgNutritionTest covers it.")] // VG
     public async Task HungerThirstIncreaseDecreaseTest()
     {
         // Ensure that the player can breathe and not suffocate

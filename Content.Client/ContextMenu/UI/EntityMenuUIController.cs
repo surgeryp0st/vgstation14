@@ -203,7 +203,7 @@ namespace Content.Client.ContextMenu.UI
             // Do we need to do in-range unOccluded checks?
             var visibility = _verbSystem.Visibility;
 
-            if (!_eyeManager.CurrentEye.DrawFov)
+            if (!_entityManager.System<Content.Client._VG.View.VgViewSystem>().FovOn(_eyeManager.CurrentEye)) // VG: BYOND's view counts
             {
                 visibility &= ~MenuVisibility.NoFov;
             }

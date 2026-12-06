@@ -1,0 +1,373 @@
+# vg13 condiment on_reagent_change() "special types" (condiment.dm): how a condiment bottle or packet looks with this
+# reagent as its main one. The id is the reagent id; discount, holysalts and methamphetamine wait for their reagents.
+
+- type: vgCondiment
+  id: Ketchup
+  name: vg-condiment-ketchup
+  description: vg-condiment-ketchup-desc
+  state: ketchup
+  held: ketchup
+  overlay: ketchup
+  packetName: vg-condiment-ketchup
+  packetDescription: vg-condiment-ketchup-desc
+
+- type: vgCondiment
+  id: Mustard
+  name: vg-condiment-mustard
+  description: vg-condiment-mustard-desc
+  state: mustard
+  held: mustard
+  overlay: mustard
+
+- type: vgCondiment
+  id: relish
+  name: vg-condiment-relish
+  description: vg-condiment-relish-desc
+  state: relish
+  overlay: relish
+
+- type: vgCondiment
+  id: CapsaicinOil
+  name: vg-condiment-hotsauce
+  description: vg-condiment-hotsauce-desc
+  state: hotsauce
+  held: hotsauce
+  overlay: hotsauce
+  packetName: vg-condiment-packet-hotsauce
+  packetDescription: vg-condiment-packet-hotsauce-desc
+
+- type: vgCondiment
+  id: Enzyme
+  name: vg-condiment-enzyme
+  description: vg-condiment-enzyme-desc
+  state: enzyme
+  held: enzyme
+
+- type: vgCondiment
+  id: Flour
+  name: vg-condiment-flour
+  description: vg-condiment-flour-desc
+  state: flour
+  held: flour
+  overlay: flour
+
+- type: vgCondiment
+  id: Milk
+  name: vg-condiment-milk
+  description: vg-condiment-milk-desc
+  state: milk
+  held: milk
+
+- type: vgCondiment
+  id: MilkSoy
+  name: vg-condiment-soymilk
+  description: vg-condiment-soymilk-desc
+  state: soymilk
+  held: soymilk
+
+- type: vgCondiment
+  id: Rice
+  name: vg-condiment-rice
+  description: vg-condiment-rice-desc
+  state: rice
+  held: rice
+
+- type: vgCondiment
+  id: Soysauce
+  name: vg-condiment-soysauce
+  description: vg-condiment-soysauce-desc
+  state: soysauce
+  held: soysauce
+  overlay: soysauce
+  packetName: vg-condiment-packet-soysauce
+  packetDescription: vg-condiment-packet-soysauce-desc
+
+- type: vgCondiment
+  id: FrostOil
+  name: vg-condiment-coldsauce
+  description: vg-condiment-coldsauce-desc
+  state: coldsauce
+  held: coldsauce
+  overlay: coldsauce
+
+- type: vgCondiment
+  id: TableSalt
+  name: vg-condiment-salt
+  description: vg-condiment-salt-desc
+  state: saltshakersmall
+  held: saltshakersmall
+  overlay: salt
+
+- type: vgCondiment
+  id: Blackpepper
+  name: vg-condiment-pepper
+  description: vg-condiment-pepper-desc
+  state: peppermillsmall
+  held: peppermillsmall
+  overlay: pepper
+
+- type: vgCondiment
+  id: holysalts
+  name: vg-condiment-holysalts
+  description: vg-condiment-holysalts-desc
+  state: holysalts
+  held: holysalts
+  overlay: holysalts
+
+- type: vgCondiment
+  id: Cornoil
+  name: vg-condiment-cornoil
+  description: vg-condiment-cornoil-desc
+  state: cornoil
+  held: cornoil
+
+- type: vgCondiment
+  id: Sugar
+  name: vg-condiment-sugar
+  description: vg-condiment-sugar-desc
+  state: sugar
+  held: sugar
+  overlay: sugar
+
+- type: vgCondiment
+  id: caramel
+  name: vg-condiment-caramel
+  description: vg-condiment-caramel-desc
+  state: caramel
+  held: caramel
+  overlay: caramel
+
+- type: vgCondiment
+  id: chefspecial
+  name: vg-condiment-chefspecial
+  description: vg-condiment-chefspecial-desc
+  state: chefsauce
+
+- type: vgCondiment
+  id: Vinegar
+  name: vg-condiment-vinegar
+  description: vg-condiment-vinegar-desc
+  state: vinegar_container
+  held: vinegar_container
+  overlay: vinegar
+  packetName: vg-condiment-packet-vinegar
+  packetDescription: vg-condiment-packet-vinegar-desc
+
+- type: vgCondiment
+  id: honey
+  name: vg-condiment-honey
+  description: vg-condiment-honey-desc
+  state: honey
+  held: honey
+  overlay: honey
+  colorState: honey-color
+  lightState: honey-light
+
+- type: vgCondiment
+  id: royaljelly
+  name: vg-condiment-royaljelly
+  description: vg-condiment-royaljelly-desc
+  state: royaljelly
+  held: honey
+  overlay: royaljelly
+  colorState: royaljelly-color
+
+- type: vgCondiment
+  id: chillwax
+  name: vg-condiment-chillwax
+  description: vg-condiment-chillwax-desc
+  state: chillwax
+  held: chillwax
+  overlay: honey
+  colorState: honey-color
+  lightState: honey-light
+
+- type: vgCondiment
+  id: cinnamon
+  name: vg-condiment-cinnamon
+  description: vg-condiment-cinnamon-desc
+  state: cinnamon
+  held: cinnamon
+  overlay: cinnamon
+
+- type: vgCondiment
+  id: gravy
+  name: vg-condiment-gravy
+  description: vg-condiment-gravy-desc
+  state: gravy
+  overlay: gravy
+
+- type: vgCondiment
+  id: CocoaPowder
+  name: vg-condiment-coco
+  description: vg-condiment-coco-desc
+  state: coco
+  held: coco
+  overlay: coco
+
+- type: vgCondiment
+  id: Mayo
+  name: vg-condiment-mayo
+  description: vg-condiment-mayo-desc
+  state: mayo
+  held: mayo
+  overlay: mayo
+  packetName: vg-condiment-packet-mayo
+  packetDescription: vg-condiment-packet-mayo-desc
+
+- type: vgCondiment
+  id: zamspices
+  name: vg-condiment-zamspices
+  description: vg-condiment-zamspices-desc
+  state: zamspices
+  overlay: zamspices
+  packetName: vg-condiment-packet-zamspices
+  packetDescription: vg-condiment-packet-zamspices-desc
+
+- type: vgCondiment
+  id: zammild
+  name: vg-condiment-zammild
+  description: vg-condiment-zammild-desc
+  state: zammild
+  overlay: zammild
+  packetName: vg-condiment-packet-zammild
+  packetDescription: vg-condiment-packet-zammild-desc
+
+- type: vgCondiment
+  id: zamspicytoxin
+  name: vg-condiment-zamspicytoxin
+  description: vg-condiment-zamspicytoxin-desc
+  state: zamspicytoxin
+  overlay: zamspicytoxin
+  packetName: vg-condiment-packet-zamspicytoxin
+  packetDescription: vg-condiment-packet-zamspicytoxin-desc
+
+- type: vgCondiment
+  id: polypgelatin
+  name: vg-condiment-polypgelatin
+  description: vg-condiment-polypgelatin-desc
+  state: polypgelatin
+
+- type: vgCondiment
+  id: Cream
+  name: vg-condiment-cream
+  description: vg-condiment-cream-desc
+  state: cream
+  held: whippedcream
+  overlay: cream
+
+- type: vgCondiment
+  id: Butter
+  name: vg-condiment-liquidbutter
+  description: vg-condiment-liquidbutter-desc
+  state: liquidbutter
+  overlay: liquidbutter
+
+- type: vgCondiment
+  id: maple_syrup
+  name: vg-condiment-maplesyrup
+  description: vg-condiment-maplesyrup-desc
+  state: maple_syrup
+  held: maple_syrup
+  overlay: maple_syrup
+
+- type: vgCondiment
+  id: discount
+  name: vg-condiment-discount
+  description: vg-condiment-discount-desc
+  state: discount_sauce
+  overlay: discount
+  packetName: vg-condiment-packet-discount
+  packetDescription: vg-condiment-packet-discount-desc
+
+- type: vgCondiment
+  id: UnstableMutagen
+  name: vg-condiment-mutagen
+  description: vg-condiment-mutagen-desc
+  state: mutagen
+
+- type: vgCondiment
+  id: untable_mutagen
+  name: vg-condiment-untable
+  description: vg-condiment-untable-desc
+  state: mutagen
+
+- type: vgCondiment
+  id: Radium
+  name: vg-condiment-radium
+  description: vg-condiment-radium-desc
+  state: radium_glow
+
+- type: vgCondiment
+  id: Uranium
+  name: vg-condiment-uranium
+  description: vg-condiment-uranium-desc
+  state: uranium_blueglow
+
+- type: vgCondiment
+  id: kelotane
+  name: vg-condiment-kelotane
+  description: vg-condiment-kelotane-desc
+  state: kelotane
+
+- type: vgCondiment
+  id: tannic_acid
+  name: vg-condiment-tannic
+  description: vg-condiment-tannic-desc
+  state: tannicacid
+
+- type: vgCondiment
+  id: bicaridine
+  name: vg-condiment-bicaridine
+  description: vg-condiment-bicaridine-desc
+  state: bicaridine
+
+- type: vgCondiment
+  id: opium
+  name: vg-condiment-opium
+  description: vg-condiment-opium-desc
+  state: opium
+
+- type: vgCondiment
+  id: cocaine
+  name: vg-condiment-cocaine
+  description: vg-condiment-cocaine-desc
+  state: cocaine
+  states: 3
+
+- type: vgCondiment
+  id: methamphetamine
+  name: vg-condiment-meth
+  description: vg-condiment-meth-desc
+  state: meth
+  descriptions: 9
+
+- type: vgCondiment
+  id: hyperzine
+  name: vg-condiment-hyperzine
+  description: vg-condiment-hyperzine-desc
+  state: hyperzine
+
+- type: vgCondiment
+  id: creatine
+  name: vg-condiment-creatine
+  description: vg-condiment-creatine-desc
+  state: creatine
+
+- type: vgCondiment
+  id: dexalin
+  name: vg-condiment-dexalin
+  description: vg-condiment-dexalin-desc
+  state: dexalins
+
+- type: vgCondiment
+  id: thymol
+  name: vg-condiment-thymol
+  description: vg-condiment-thymol-desc
+  state: thymol
+
+- type: vgCondiment
+  id: dexalinp
+  name: vg-condiment-dexalinp
+  description: vg-condiment-dexalinp-desc
+  state: dexalins

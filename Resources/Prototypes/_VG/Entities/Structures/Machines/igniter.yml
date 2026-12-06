@@ -1,0 +1,157 @@
+# vg13 /obj/machinery/igniter (igniter.dm): see VgIgniterSystem. A floor fixture, walked over (density 0).
+- type: entity
+  parent: BaseStructure
+  id: VgIgniter
+  name: igniter
+  description: It's useful for igniting plasma.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/stationobjs.rsi
+    noRot: true
+    drawdepth: FloorObjects
+    layers:
+    - state: igniter1
+      map: ["enum.VgIgniterVisuals.Lit"]
+  - type: Icon
+    sprite: _VG/obj/stationobjs.rsi
+    state: igniter1
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgIgniterVisuals.Lit:
+        enum.VgIgniterVisuals.Lit:
+          True: { state: igniter1 }
+          False: { state: igniter0 }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.3"
+        hard: false
+        mask:
+        - MachineMask
+  - type: ApcPowerReceiver
+    powerLoad: 2
+  - type: ExtensionCableReceiver
+  - type: VgIgniter
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 /obj/machinery/sparker, "Mounted igniter": sparks when its ignition switch is pressed.
+- type: entity
+  parent: BaseStructure
+  id: VgSparker
+  name: mounted igniter
+  description: A wall-mounted ignition device.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/stationobjs.rsi
+    noRot: true
+    layers:
+    - state: migniter
+      map: ["enum.VgSparkerVisuals.State"]
+  - type: Icon
+    sprite: _VG/obj/stationobjs.rsi
+    state: migniter
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgSparkerVisuals.State:
+        enum.VgSparkerVisuals.State:
+          migniter: { state: migniter }
+          migniter-p: { state: migniter-p }
+          migniter-d: { state: migniter-d }
+          migniter-spark: { state: migniter-spark }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+        mask:
+        - MachineMask
+  - type: ApcPowerReceiver
+    powerLoad: 2
+  - type: ExtensionCableReceiver
+  - type: VgSparker
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 /obj/machinery/ignition_switch (buttons.dm).
+- type: entity
+  parent: BaseStructure
+  id: VgIgnitionSwitch
+  name: ignition switch
+  description: A remote control switch for a mounted igniter.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/objects.rsi
+    noRot: true
+    layers:
+    - state: launcherbtt
+      map: ["enum.VgIgnitionSwitchVisuals.Active"]
+  - type: Icon
+    sprite: _VG/obj/objects.rsi
+    state: launcherbtt
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgIgnitionSwitchVisuals.Active:
+        enum.VgIgnitionSwitchVisuals.Active:
+          True: { state: launcheract }
+          False: { state: launcherbtt }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+        mask:
+        - MachineMask
+  - type: ApcPowerReceiver
+    powerLoad: 2
+  - type: ExtensionCableReceiver
+  - type: VgIgnitionSwitch

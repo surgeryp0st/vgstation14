@@ -132,7 +132,7 @@ public sealed class VgSlipTest
         });
 
         // VgIceSystem checks every 2 s.
-        await server.WaitRunTicks(90);
+        await pair.RunSeconds(3);
 
         EntityUid ice = default;
         await server.WaitAssertion(() =>

@@ -1,0 +1,110 @@
+# vg13 /obj/machinery/atmospherics/unary/cryo_cell (cryo.dm). Its 200 L of gas is mixed with the pipe on its south side.
+# Not ported: plasmamen's nobreath (nobody breathes in the cell anyway), roller beds, and dragging floaters out onto a
+# turf.
+- type: entity
+  id: VgCryoCell
+  parent: [ BaseMachinePowered, BaseConstructibleMachineDestructible ]
+  name: cryo cell
+  components:
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    sprite: _VG/obj/cryogenics.rsi
+    noRot: true
+    offset: 0, 0.5
+    layers:
+    - state: pod0
+      map: [ "enum.VgCryoCellLayers.Base" ]
+    - state: moverlay_full
+      map: [ "enum.VgCryoCellLayers.Monitor" ]
+      visible: false
+    - state: nomix
+      map: [ "enum.VgCryoCellLayers.NoMix" ]
+      visible: false
+  - type: Appearance
+  - type: VgCryoCell
+  - type: VgCryoCellAir
+  - type: ContainerContainer
+    containers:
+      vg-cryo-cell: !type:ContainerSlot
+        showEnts: true
+      vg-cryo-beaker: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vg-cryo-cell
+    - vg-cryo-beaker
+  - type: Machine
+    board: VgCryoCellMachineCircuitboard
+  - type: Construction
+    graph: Machine
+    node: machine
+    containers:
+    - machine_parts
+    - machine_board
+  - type: AtmosDevice
+  - type: NodeContainer
+    nodes:
+      port:
+        !type:PipeNode
+        nodeGroupID: Pipe
+        pipeDirection: South
+  # vg13 LIGHT_COLOR_HALOGEN, light_range_on 1, light_power_on 2.
+  - type: PointLight
+    enabled: false
+    color: "#F0FAFA"
+    radius: 1.5
+    energy: 2
+  # vg13 bubbles.ogg loop at volume 3.
+  - type: AmbientSound
+    enabled: false
+    volume: -30
+    range: 3
+    sound:
+      path: /Audio/_VG/Machines/bubbles.ogg
+  - type: UserInterface
+    interfaces:
+      enum.VgCryoCellUiKey.Key:
+        type: VgCryoCellBoundUserInterface
+  - type: Physics
+    bodyType: Static
+  - type: GuideHelp
+    guides:
+    - Cryogenics
+
+# The glass lid the client draws over the occupant (vg13's /obj/effect/cryo_overlay).
+- type: entity
+  id: VgCryoCellLid
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cryogenics.rsi
+    state: lid0
+    noRot: true
+    offset: 0, 0.5
+    drawdepth: OverMobs
+
+# vg13 /obj/item/weapon/circuitboard/cryo: two scanning modules, three manipulators and a console screen.
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgCryoCellMachineCircuitboard
+  name: Circuit Board (Cryo)
+  description: A circuit board used to run a cryo cell.
+  components:
+  - type: Sprite
+    state: medical
+  - type: MachineBoard
+    prototype: VgCryoCell
+    stackRequirements:
+      Glass: 1
+    tagRequirements:
+      VgScanningModule:
+        amount: 2
+        defaultPrototype: VgScanningModule
+      VgManipulator:
+        amount: 3
+        defaultPrototype: VgManipulator
+      VgConsoleScreen:
+        amount: 1
+        defaultPrototype: VgConsoleScreen

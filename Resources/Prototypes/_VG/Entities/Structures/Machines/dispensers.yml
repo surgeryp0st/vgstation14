@@ -1,0 +1,129 @@
+# vg13's dispensers SS14 doesn't have: the Space-Brewery and the condiment dispenser (chem_dispenser.dm).
+# Soda, booze and chem dispensers are SS14's, made vg13's in their own files.
+
+- type: entity
+  parent: ReagentDispenserBase
+  id: VgBrewerEmpty
+  name: Space-Brewery
+  suffix: Empty
+  description: It dispenses hot drinks.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/chemical.rsi
+    state: brewer
+    snapCardinals: true
+  - type: Machine
+    board: VgBrewerMachineCircuitboard
+  # vg13 brewer: everything comes out hot (COOKTEMP_READY, 100 C).
+  - type: VgChemDispenser
+    reagents: [ Tea, GreenTea, redtea, Coffee, Milk, Cream, Water, HotCocoa, MilkSoy ]
+    temperatures:
+      Tea: 373.15
+      GreenTea: 373.15
+      redtea: 373.15
+      Coffee: 373.15
+      Milk: 373.15
+      Cream: 373.15
+      Water: 373.15
+      HotCocoa: 373.15
+      MilkSoy: 373.15
+  - type: ActivatableUI
+    key: enum.VgChemDispenserUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.VgChemDispenserUiKey.Key:
+        type: VgChemDispenserBoundUserInterface
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: GuideHelp
+    guides:
+    - Bartender
+    - Drinks
+
+# vg13 brewer/mapping: 100 energy, full.
+- type: entity
+  parent: VgBrewerEmpty
+  id: VgBrewer
+  suffix: Filled
+  components:
+  - type: VgChemDispenser
+    energy: 100
+    maxEnergy: 100
+
+# vg13 condiment dispenser: 30 energy at most, starts empty (it has no mapping kind); fills snacks and condiment bottles.
+# Not ported: relish and sprinkles (no reagents yet).
+- type: entity
+  parent: ReagentDispenserBase
+  id: VgCondimentDispenser
+  name: condiment dispenser
+  description: It dispenses condiments.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/chemical.rsi
+    state: condi_dispenser
+    snapCardinals: true
+  - type: Machine
+    board: VgCondimentDispenserMachineCircuitboard
+  - type: ReagentDispenser
+    beakerSlot:
+      whitelistFailPopup: reagent-dispenser-component-cannot-put-entity-message
+      whitelist:
+        components:
+        - Edible
+        - DrawableSolution
+      priority: 9
+  - type: VgChemDispenser
+    maxEnergy: 30
+    reagents: [ TableSalt, Blackpepper, Ketchup, Mustard, CapsaicinOil, FrostOil, Butter, Soysauce ]
+  - type: ActivatableUI
+    key: enum.VgChemDispenserUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.VgChemDispenserUiKey.Key:
+        type: VgChemDispenserBoundUserInterface
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+
+- type: entity
+  parent: SodaDispenserMachineCircuitboard
+  id: VgBrewerMachineCircuitboard
+  name: Space-Brewery machine board
+  description: A machine printed circuit board for a Space-Brewery.
+  components:
+  - type: MachineBoard
+    prototype: VgBrewerEmpty
+    tagRequirements:
+      VgScanningModule:
+        amount: 2
+        defaultPrototype: VgScanningModule
+      VgManipulator:
+        amount: 2
+        defaultPrototype: VgManipulator
+      VgMicroLaser:
+        amount: 3
+        defaultPrototype: VgMicroLaser
+      VgConsoleScreen:
+        amount: 1
+        defaultPrototype: VgConsoleScreen
+
+- type: entity
+  parent: SodaDispenserMachineCircuitboard
+  id: VgCondimentDispenserMachineCircuitboard
+  name: condiment dispenser machine board
+  description: A machine printed circuit board for a condiment dispenser.
+  components:
+  - type: MachineBoard
+    prototype: VgCondimentDispenser
+    tagRequirements:
+      VgScanningModule:
+        amount: 2
+        defaultPrototype: VgScanningModule
+      VgManipulator:
+        amount: 2
+        defaultPrototype: VgManipulator
+      VgMicroLaser:
+        amount: 3
+        defaultPrototype: VgMicroLaser
+      VgConsoleScreen:
+        amount: 1
+        defaultPrototype: VgConsoleScreen

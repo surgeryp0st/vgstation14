@@ -24,8 +24,7 @@
         whitelist:
           components:
           - FitsInDispenser
-  - type: ChemMaster
-    pillDosageLimit: 20
+  - type: VgChemMaster # VG: vg13's ChemMaster 3000 rules and window
   - type: Physics
     bodyType: Static
   - type: Fixtures
@@ -48,12 +47,12 @@
         sound:
           collection: MetalGlassBreak
   - type: ActivatableUI
-    key: enum.ChemMasterUiKey.Key
+    key: enum.VgChemMasterUiKey.Key # VG
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
-      enum.ChemMasterUiKey.Key:
-        type: ChemMasterBoundUserInterface
+      enum.VgChemMasterUiKey.Key: # VG
+        type: VgChemMasterBoundUserInterface
   - type: ApcPowerReceiver
     powerLoad: 250
   - type: Appearance
@@ -76,23 +75,21 @@
   - type: ItemSlots
     slots:
       beakerSlot:
-        whitelist:
+        whitelist: # VG: vg13 takes bottles as containers, and only pill bottles in the dispenser slot
           components:
           - FitsInDispenser
-        blacklist:
-          tags:
-          - Bottle
       outputSlot:
         whitelistFailPopup: chem-master-component-cannot-put-entity-message
         whitelist:
           tags:
-          - Bottle
           - PillCanister
   - type: Solution # Chemmaster is special in how it interacts with reagents. For now.
     id: buffer
+    solution: # VG: vg13's 1000 unit buffer
+      maxVol: 1000
   - type: DumpableSolution
     solution: buffer
-    unlimited: true
+    unlimited: false # VG
   - type: GuideHelp
     guides:
     - Chemicals

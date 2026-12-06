@@ -1,0 +1,1217 @@
+# vg13 drinks and cocktails, third batch (reagents_ethanol.dm, reagents_drink.dm), with vg13's drunkenness and
+# on_mob_life. Recipes are in drink_reactions_vg.yml. Generated once; edit by hand.
+
+- type: reagent
+  id: specialwhiskey
+  name: reagent-name-vg-specialwhiskey
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-specialwhiskey
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: whiskey
+  color: "#664300"
+
+- type: vgReagent
+  id: specialwhiskey
+  # /datum/reagent/ethanol/specialwhiskey. No recipe in vg13: it comes in bottles.
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    slurStart: 30
+    passOut: 225
+
+- type: reagent
+  id: wwine
+  name: reagent-name-vg-wwine
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-wwine
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: grape
+  color: "#C6C693"
+
+- type: vgReagent
+  id: wwine
+  # /datum/reagent/ethanol/wwine
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    dizzy: 2
+    confusedStart: 145
+
+- type: reagent
+  id: phwine
+  name: reagent-name-vg-phwine
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-phwine
+  physicalDesc: reagent-physical-desc-thick
+  flavor: mushroom
+  color: "#800080"
+
+- type: vgReagent
+  id: phwine
+  # /datum/reagent/ethanol/plumphwine
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    slurStart: 60
+    confusedStart: 135
+
+- type: reagent
+  id: smokyroom
+  name: reagent-name-vg-smokyroom
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-smokyroom
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: smokey
+  color: "#664300"
+
+- type: vgReagent
+  id: smokyroom
+  # /datum/reagent/ethanol/smokyroom. Its noir mutation isn't ported (no genetics yet).
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+  - !type:VgSay
+    chance: 4
+    lines:
+    - vg-smokyroom-1
+    - vg-smokyroom-2
+    - vg-smokyroom-3
+    - vg-smokyroom-4
+    - vg-smokyroom-5
+    - vg-smokyroom-6
+    - vg-smokyroom-7
+    - vg-smokyroom-8
+    - vg-smokyroom-9
+    - vg-smokyroom-10
+    - vg-smokyroom-11
+    - vg-smokyroom-12
+    - vg-smokyroom-13
+    - vg-smokyroom-14
+    - vg-smokyroom-15
+    - vg-smokyroom-16
+    - vg-smokyroom-17
+    - vg-smokyroom-18
+    - vg-smokyroom-19
+
+- type: reagent
+  id: scientists_serendipity
+  name: reagent-name-vg-scientists_serendipity
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-scientists_serendipity
+  physicalDesc: reagent-physical-desc-enigmatic
+  flavor: magical
+  color: "#664300"
+
+- type: vgReagent
+  id: scientists_serendipity
+  # /datum/reagent/ethanol/scientists_serendipity. The research levels a glass of it gives when deconstructed aren't ported.
+  metabolism: 0.01
+  effects:
+  - !type:VgEthanol
+
+- type: reagent
+  id: scientists_secret
+  name: reagent-name-vg-scientists_secret
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-scientists_secret
+  physicalDesc: reagent-physical-desc-enigmatic
+  flavor: magical
+  color: "#664300"
+
+- type: vgReagent
+  id: scientists_secret
+  # /datum/reagent/ethanol/scientists_serendipity/secret. As Scientist's Serendipity.
+  metabolism: 0.01
+  effects:
+  - !type:VgEthanol
+
+- type: reagent
+  id: magicadeluxe
+  name: reagent-name-vg-magicadeluxe
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-magicadeluxe
+  physicalDesc: reagent-physical-desc-enigmatic
+  flavor: magical
+  color: "#009933"
+
+- type: vgReagent
+  id: magicadeluxe
+  # /datum/reagent/ethanol/magicadeluxe. The fake wizard spells it gives aren't ported (no spells yet).
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+
+- type: reagent
+  id: glasgow
+  name: reagent-name-vg-glasgow
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-glasgow
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: alcohol
+  color: "#662D1D"
+
+- type: vgReagent
+  id: glasgow
+  # /datum/reagent/ethanol/drink/glasgow. No recipe in vg13.
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    slurStart: 1
+    confusedStart: 1
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: thirteenloko
+  name: reagent-name-vg-thirteenloko
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-thirteenloko
+  physicalDesc: reagent-physical-desc-energizing
+  flavor: fourteenlokosoda
+  color: "#102000"
+
+- type: vgReagent
+  id: thirteenloko
+  # /datum/reagent/ethanol/drink/thirteenloko
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -7
+    add: true
+  - !type:VgStatusEffect
+    kind: Jitter
+    ticks: 1
+
+- type: reagent
+  id: bilk
+  name: reagent-name-vg-bilk
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-bilk
+  physicalDesc: reagent-physical-desc-milky
+  flavor: pilk
+  color: "#AA9988"
+
+- type: vgReagent
+  id: bilk
+  # /datum/reagent/ethanol/drink/bilk
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: sakemartini
+  name: reagent-name-vg-sakemartini
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-sakemartini
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: martini
+  color: "#664300"
+
+- type: vgReagent
+  id: sakemartini
+  # /datum/reagent/ethanol/drink/sakemartini
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: sacrificial_mary
+  name: reagent-name-vg-sacrificial_mary
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-sacrificial_mary
+  physicalDesc: reagent-physical-desc-dark-red
+  flavor: bloodymary
+  color: "#bd1c1e"
+
+- type: vgReagent
+  id: sacrificial_mary
+  # /datum/reagent/ethanol/drink/sacrificial_mary
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: bluelagoon
+  name: reagent-name-vg-bluelagoon
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-bluelagoon
+  physicalDesc: reagent-physical-desc-refreshing
+  flavor: bluecuracao
+  color: "#82f0ff"
+
+- type: vgReagent
+  id: bluelagoon
+  # /datum/reagent/ethanol/drink/bluelagoon
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: sexonthebeach
+  name: reagent-name-vg-sexonthebeach
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-sexonthebeach
+  physicalDesc: reagent-physical-desc-tropical
+  flavor: fruity
+  color: "#fca668"
+
+- type: vgReagent
+  id: sexonthebeach
+  # /datum/reagent/ethanol/drink/sexonthebeach
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: americano
+  name: reagent-name-vg-americano
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-americano
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: bitter
+  color: "#872d12"
+
+- type: vgReagent
+  id: americano
+  # /datum/reagent/ethanol/drink/americano
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: betweenthesheets
+  name: reagent-name-vg-betweenthesheets
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-betweenthesheets
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: fruity
+  color: "#f0d695"
+
+- type: vgReagent
+  id: betweenthesheets
+  # /datum/reagent/ethanol/drink/betweenthesheets
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: sidecar
+  name: reagent-name-vg-sidecar
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-sidecar
+  physicalDesc: reagent-physical-desc-citric
+  flavor: fruity
+  color: "#99593c"
+
+- type: vgReagent
+  id: sidecar
+  # /datum/reagent/ethanol/drink/sidecar
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: c4cocktail
+  name: reagent-name-vg-c4cocktail
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-c4cocktail
+  physicalDesc: reagent-physical-desc-burning
+  flavor: spicy
+  color: "#1f0802"
+
+- type: vgReagent
+  id: c4cocktail
+  # /datum/reagent/ethanol/drink/c4cocktail
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: dragonsspit
+  name: reagent-name-vg-dragonsspit
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-dragonsspit
+  physicalDesc: reagent-physical-desc-blazing
+  flavor: spicy
+  color: "#f29224"
+
+- type: vgReagent
+  id: dragonsspit
+  # /datum/reagent/ethanol/drink/dragonspit
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: cinnamontoastcocktail
+  name: reagent-name-vg-cinnamontoastcocktail
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-cinnamontoastcocktail
+  physicalDesc: reagent-physical-desc-creamy
+  flavor: sweet
+  color: "#f29224"
+
+- type: vgReagent
+  id: cinnamontoastcocktail
+  # /datum/reagent/ethanol/drink/cinnamontoastcocktail
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: fireballcola
+  name: reagent-name-vg-fireballcola
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-fireballcola
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: spicy
+  color: "#f20224"
+
+- type: vgReagent
+  id: fireballcola
+  # /datum/reagent/ethanol/drink/fireballcola
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: magica
+  name: reagent-name-vg-magica
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-magica
+  physicalDesc: reagent-physical-desc-burning
+  flavor: bitter
+  color: "#774F1B"
+
+- type: vgReagent
+  id: magica
+  # /datum/reagent/ethanol/drink/magica
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: evoluator
+  name: reagent-name-vg-evoluator
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-evoluator
+  physicalDesc: reagent-physical-desc-slimy
+  flavor: strange
+  color: "#81EB00"
+
+- type: vgReagent
+  id: evoluator
+  # /datum/reagent/ethanol/drink/evoluator
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: blobbeer
+  name: reagent-name-vg-blobbeer
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-blobbeer
+  physicalDesc: reagent-physical-desc-foamy
+  flavor: beer
+  color: "#81EB00"
+
+- type: vgReagent
+  id: blobbeer
+  # /datum/reagent/ethanol/drink/blob_beer
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: liberator
+  name: reagent-name-vg-liberator
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-liberator
+  physicalDesc: reagent-physical-desc-tart
+  flavor: fruity
+  color: "#A10808"
+
+- type: vgReagent
+  id: liberator
+  # /datum/reagent/ethanol/drink/liberator
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: spore
+  name: reagent-name-vg-spore
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-spore
+  physicalDesc: reagent-physical-desc-slimy
+  flavor: terrible
+  color: "#81EB00"
+
+- type: vgReagent
+  id: spore
+  # /datum/reagent/ethanol/drink/spore. The spore-conjuring spell it gives isn't ported (no spells yet).
+  metabolism: 0.1
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: dans_whiskey
+  name: reagent-name-vg-dans_whiskey
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-dans_whiskey
+  physicalDesc: reagent-physical-desc-murky
+  flavor: cheap
+  color: "#6F884F"
+
+- type: vgReagent
+  id: dans_whiskey
+  # /datum/reagent/ethanol/drink/danswhiskey
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+  - !type:VgGroup
+    minVolume: 1
+    maxVolume: 15
+    effects:
+    - !type:VgAdjustDamage
+      type: Toxin
+      amount: 0.1
+      flat: true
+  - !type:VgGroup
+    minVolume: 1
+    maxVolume: 15
+    chance: 5
+    effects:
+    - !type:VgMessage
+      message: vg-danswhiskey-1
+      warning: true
+    - !type:VgAdjustDamage
+      type: Toxin
+      amount: 0.5
+      flat: true
+  - !type:VgGroup
+    minVolume: 16
+    maxVolume: 25
+    effects:
+    - !type:VgAdjustDamage
+      type: Toxin
+      amount: 0.2
+      flat: true
+  - !type:VgGroup
+    minVolume: 16
+    maxVolume: 25
+    chance: 10
+    effects:
+    - !type:VgMessage
+      message: vg-danswhiskey-2
+      warning: true
+    - !type:VgAdjustDamage
+      type: Toxin
+      amount: 1
+      flat: true
+  - !type:VgGroup
+    minVolume: 16
+    maxVolume: 25
+    chance: 5
+    effects:
+    - !type:VgAdjustDamage
+      type: Toxin
+      amount: 2
+      flat: true
+    - !type:VgVomit
+  - !type:VgGroup
+    minVolume: 26
+    effects:
+    - !type:VgAdjustDamage
+      type: Toxin
+      amount: 0.3
+      flat: true
+  - !type:VgGroup
+    minVolume: 26
+    chance: 10
+    effects:
+    - !type:VgPain
+      message: vg-danswhiskey-3
+      strong: true
+    - !type:VgDamageOrgan
+      organ: liver
+      amount: 1
+    - !type:VgAdjustDamage
+      type: Toxin
+      amount: 2
+      flat: true
+  - !type:VgGroup
+    minVolume: 26
+    chance: 5
+    effects:
+    - !type:VgVomit
+    - !type:VgAdjustDamage
+      type: Toxin
+      amount: 3
+      flat: true
+
+- type: reagent
+  id: festive_eggnog
+  name: reagent-name-vg-festive_eggnog
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-festive_eggnog
+  physicalDesc: reagent-physical-desc-creamy
+  flavor: eggnog
+  color: "#F0DFD1"
+
+- type: vgReagent
+  id: festive_eggnog
+  # /datum/reagent/ethanol/drink/festive_eggnog
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: lemondrop
+  name: reagent-name-vg-lemondrop
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-lemondrop
+  physicalDesc: reagent-physical-desc-sour
+  flavor: sour
+  color: "#FFF353"
+
+- type: vgReagent
+  id: lemondrop
+  # /datum/reagent/ethanol/drink/lemondrop
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: grey_vodka
+  name: reagent-name-vg-grey_vodka
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-grey_vodka
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: vodka
+  color: "#DEF7F5"
+
+- type: vgReagent
+  id: grey_vodka
+  # /datum/reagent/ethanol/drink/greyvodka. Its recipe needs roach shells, which aren't ported (no roaches yet).
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+  - !type:VgAdjustRadiation
+    amount: -5
+  - !type:VgAdvanceRadTick
+    amount: -3
+
+- type: reagent
+  id: chumpari
+  name: reagent-name-vg-chumpari
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-chumpari
+  physicalDesc: reagent-physical-desc-dark-red
+  flavor: bitter
+  color: "#DD0000"
+
+- type: vgReagent
+  id: chumpari
+  # /datum/reagent/ethanol/drink/chumpari
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+  - !type:VgVomit
+    chance: 5
+
+- type: reagent
+  id: fakejunglejuice
+  name: reagent-name-vg-fakejunglejuice
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-fakejunglejuice
+  physicalDesc: reagent-physical-desc-tart
+  flavor: jungle
+  color: "#660099"
+
+- type: vgReagent
+  id: fakejunglejuice
+  # /datum/reagent/ethanol/drink/junglejuice
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+
+- type: reagent
+  id: junglejuice
+  name: reagent-name-vg-junglejuice
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-junglejuice
+  physicalDesc: reagent-physical-desc-tart
+  flavor: jungle
+  color: "#660099"
+
+- type: vgReagent
+  id: junglejuice
+  # /datum/reagent/ethanol/drink/junglejuice/real
+  metabolism: 0.4
+  nutrimentFactor: 0.25
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+  - !type:VgToxinTowards
+    target: 15
+    up: 2.5
+    down: 1.5
+
+- type: reagent
+  id: oldcuban
+  name: reagent-name-vg-oldcuban
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-oldcuban
+  physicalDesc: reagent-physical-desc-refreshing
+  flavor: mojito
+  color: "#a87221"
+
+- type: vgReagent
+  id: oldcuban
+  # /datum/reagent/ethanol/drink/minty/oldcuban
+  metabolism: 0.4
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+  - !type:VgAddReagent  # /datum/reagent/ethanol/drink/minty
+    reagent: mintessence
+    amount: 0.1
+
+- type: reagent
+  id: opokjuice
+  name: reagent-name-vg-opokjuice
+  parent: BaseDrink
+  desc: reagent-desc-vg-opokjuice
+  physicalDesc: reagent-physical-desc-pulpy
+  flavor: fruity
+  color: "#FF9191"
+
+- type: vgReagent
+  id: opokjuice
+  # /datum/reagent/drink/opokjuice. Comes in Opok juice cans; no recipe.
+  metabolism: 0.4
+  nutrimentFactor: 0.5
+  effects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    chance: 20
+
+- type: reagent
+  id: ggrapejuice
+  name: reagent-name-vg-ggrapejuice
+  parent: BaseDrink
+  desc: reagent-desc-vg-ggrapejuice
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: grape
+  color: "#B79E42"
+
+- type: vgReagent
+  id: ggrapejuice
+  # /datum/reagent/drink/ggrapejuice
+  metabolism: 0.4
+  nutrimentFactor: 0.5
+
+- type: reagent
+  id: berryjuicejungle
+  name: reagent-name-vg-berryjuicejungle
+  parent: BaseDrink
+  desc: reagent-desc-vg-berryjuicejungle
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: berry
+  color: "#660099"
+
+- type: vgReagent
+  id: berryjuicejungle
+  # /datum/reagent/drink/berryjuice/jungle
+  metabolism: 0.4
+  nutrimentFactor: 0.3
+  effects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 0.8
+    flat: true
+
+- type: reagent
+  id: pomegranatesyrup
+  name: reagent-name-vg-pomegranatesyrup
+  parent: BaseDrink
+  desc: reagent-desc-vg-pomegranatesyrup
+  physicalDesc: reagent-physical-desc-syrupy
+  flavor: sweet
+  color: "#370011"
+
+- type: vgReagent
+  id: pomegranatesyrup
+  # /datum/reagent/drink/pomegranatesyrup
+  metabolism: 0.4
+  nutrimentFactor: 0.5
+
+- type: reagent
+  id: plumphjuice
+  name: reagent-name-vg-plumphjuice
+  parent: BaseDrink
+  desc: reagent-desc-vg-plumphjuice
+  physicalDesc: reagent-physical-desc-thick
+  flavor: mushroom
+  color: "#A28691"
+
+- type: vgReagent
+  id: plumphjuice
+  # /datum/reagent/drink/plumphjuice
+  metabolism: 0.4
+  nutrimentFactor: 1
+
+- type: reagent
+  id: chocolatemilk
+  name: reagent-name-vg-chocolatemilk
+  parent: BaseDrink
+  desc: reagent-desc-vg-chocolatemilk
+  physicalDesc: reagent-physical-desc-milky
+  flavor: chocolate
+  color: "#BF965E"
+
+- type: vgReagent
+  id: chocolatemilk
+  # /datum/reagent/drink/milk/chocolate
+  metabolism: 0.4
+  nutrimentFactor: 1.2
+  effects:
+  - !type:VgHealOrgan  # /datum/reagent/drink/milk
+    brute: 2
+    chance: 20
+  - !type:VgRemoveReagents
+    reagents: [ CapsaicinOil, zamspicytoxin ]
+    amount: 4
+  - !type:VgHealOrgan
+    brute: 2
+    chance: 50
+
+- type: reagent
+  id: mommimilk
+  name: reagent-name-vg-mommimilk
+  parent: BaseDrink
+  desc: reagent-desc-vg-mommimilk
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: milk
+  color: "#eaeaea"
+
+- type: vgReagent
+  id: mommimilk
+  # /datum/reagent/drink/milk/mommimilk
+  metabolism: 0.4
+  nutrimentFactor: 0.5
+  effects:
+  - !type:VgHealOrgan  # /datum/reagent/drink/milk
+    brute: 2
+    chance: 20
+  - !type:VgRemoveReagents
+    reagents: [ CapsaicinOil, zamspicytoxin ]
+    amount: 4
+  - !type:VgHealOrgan
+    brute: 2
+    chance: 50
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 1
+    flat: true
+
+- type: reagent
+  id: geometer
+  name: reagent-name-vg-geometer
+  parent: BaseDrink
+  desc: reagent-desc-vg-geometer
+  physicalDesc: reagent-physical-desc-refreshing
+  flavor: soda
+  color: "#ffd700"
+
+- type: vgReagent
+  id: geometer
+  # /datum/reagent/drink/cold/geometer
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 1.5
+  effects:
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -2
+    add: true
+
+- type: reagent
+  id: cryocola
+  name: reagent-name-vg-cryocola
+  parent: BaseDrink
+  desc: reagent-desc-vg-cryocola
+  physicalDesc: reagent-physical-desc-frosty
+  flavor: cola
+  color: "#6e6450"
+
+- type: vgReagent
+  id: cryocola
+  # /datum/reagent/drink/cold/cryo_cola
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -2.5
+  maxTempAdj: 10
+
+- type: reagent
+  id: dantea
+  name: reagent-name-vg-dantea
+  parent: BaseDrink
+  desc: reagent-desc-vg-dantea
+  physicalDesc: reagent-physical-desc-bubbling
+  flavor: tea
+  color: "#3CFF00"
+
+- type: vgReagent
+  id: dantea
+  # /datum/reagent/drink/tea/dantea
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
+    add: true
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 20
+
+- type: reagent
+  id: mint
+  name: reagent-name-vg-mint
+  parent: BaseDrink
+  desc: reagent-desc-vg-mint
+  physicalDesc: reagent-physical-desc-refreshing
+  flavor: minty
+  color: "#99FF99"
+
+- type: vgReagent
+  id: mint
+  # /datum/reagent/drink/tea/mint
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
+    add: true
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 20
+
+- type: reagent
+  id: chamomile
+  name: reagent-name-vg-chamomile
+  parent: BaseDrink
+  desc: reagent-desc-vg-chamomile
+  physicalDesc: reagent-physical-desc-soothing
+  flavor: tea
+  color: "#BE9801"
+
+- type: vgReagent
+  id: chamomile
+  # /datum/reagent/drink/tea/chamomile
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
+    add: true
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 20
+
+- type: reagent
+  id: exchamomile
+  name: reagent-name-vg-exchamomile
+  parent: BaseDrink
+  desc: reagent-desc-vg-exchamomile
+  physicalDesc: reagent-physical-desc-soothing
+  flavor: tea
+  color: "#BE9801"
+
+- type: vgReagent
+  id: exchamomile
+  # /datum/reagent/drink/tea/exchamomile
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
+    add: true
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 20
+
+- type: reagent
+  id: fancydan
+  name: reagent-name-vg-fancydan
+  parent: BaseDrink
+  desc: reagent-desc-vg-fancydan
+  physicalDesc: reagent-physical-desc-bubbling
+  flavor: tea
+  color: "#FF9900"
+
+- type: vgReagent
+  id: fancydan
+  # /datum/reagent/drink/tea/fancydan
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: 20
+  effects:
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: -2
+    add: true
+  - !type:VgStatusEffect
+    kind: Drowsiness
+    ticks: -1
+    add: true
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -3
+    add: true
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: -1
+    flat: true
+    chance: 20
+
+- type: reagent
+  id: quantum
+  name: reagent-name-vg-quantum
+  parent: BaseDrink
+  desc: reagent-desc-vg-quantum
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: cola
+  color: "#100800"
+
+- type: vgReagent
+  id: quantum
+  # /datum/reagent/drink/cold/quantum
+  metabolism: 0.4
+  nutrimentFactor: 0.1
+  adjTemp: -1.5
+  maxTempAdj: 1.5
+  effects:
+  - !type:VgStatusEffect
+    kind: Sleep
+    ticks: -2
+    add: true
+  - !type:VgAdjustRadiation
+    amount: 4
+
+- type: reagent
+  id: blisterol
+  name: reagent-name-vg-blisterol
+  parent: BaseDrink
+  desc: reagent-desc-vg-blisterol
+  physicalDesc: reagent-physical-desc-burning
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: blisterol
+  # /datum/reagent/drink/blisterol
+  metabolism: 1
+  nutrimentFactor: 0.1
+  adjTemp: 40
+  maxTempAdj: 40
+  effects:
+  - !type:VgHealOrgan
+    brute: 4
+    burn: -1
+
+# vg13 potato juice (/datum/reagent/drink/potato_juice). SS14 dropped its potato juice but kept the locale strings; its
+# vgReagent is in soft_drinks.yml.
+- type: reagent
+  id: JuicePotato
+  name: reagent-name-juice-potato
+  parent: BaseJuice
+  desc: reagent-desc-juice-potato
+  physicalDesc: reagent-physical-desc-starchy
+  flavor: potatoes
+  color: "#302000"

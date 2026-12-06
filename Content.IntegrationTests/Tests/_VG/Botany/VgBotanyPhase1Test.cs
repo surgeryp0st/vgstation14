@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.IntegrationTests.Tests.Interaction;
+using Content.Shared._VG.Botany.Hydroponics;
 using Content.Shared._VG.Botany.SeedStorage;
 using Content.Shared._VG.Botany.Traits;
 using Content.Shared.Botany.Items.Components;
@@ -20,8 +21,9 @@ namespace Content.IntegrationTests.Tests._VG.Botany;
 public sealed class VgBotanyPhase1Test : InteractionTest
 {
     private const string Extractor = "SeedExtractor";
-    private const string TomatoSeeds = "TomatoSeeds";
-    private const string AloeSeeds = "AloeSeeds";
+    private const string AppleSeeds = "VgSeedsAppleseed";
+    private const string GlowshroomSeeds = "VgSeedsGlowshroom";
+    private const string Apple = "VgProduceApple";
     private const string Tomato = "FoodTomato";
     private const string TomatoPlant = "TomatoPlants";
     private const string AloePlant = "AloePlants";
@@ -54,46 +56,47 @@ public sealed class VgBotanyPhase1Test : InteractionTest
         var (_, storage) = await SpawnPoweredExtractor();
         Assert.That(storage.Piles, Is.Empty);
 
-        // Two identical tomato packets stack into one pile, aloe gets its own.
-        await InteractUsing(TomatoSeeds);
-        await InteractUsing(TomatoSeeds);
-        await InteractUsing(AloeSeeds);
+        // vg13 piles: one per line. Two apple packets stack, the glowshroom gets its own.
+        await InteractUsing(AppleSeeds);
+        await InteractUsing(AppleSeeds);
+        await InteractUsing(GlowshroomSeeds);
 
         Assert.That(storage.Piles, Has.Count.EqualTo(2));
-        var tomatoPile = storage.Piles.Single(p => p.Key.StartsWith(TomatoPlant));
-        Assert.That(tomatoPile.Count, Is.EqualTo(2));
+        var applePile = storage.Piles.Single(p => p.Key == "apple");
+        Assert.That(applePile.Count, Is.EqualTo(2));
+        Assert.That(applePile.Name, Is.EqualTo("apple tree"));
 
-        // Aloe is thorny, which shows in the notes column.
-        var aloePile = storage.Piles.Single(p => p.Key.StartsWith(AloePlant));
-        Assert.That(aloePile.Traits, Is.Not.Empty);
+        // Glowshrooms glow, which shows in the notes column.
+        var glowPile = storage.Piles.Single(p => p.Key == "glowshroom");
+        Assert.That(glowPile.Traits, Does.Contain("LUM"));
 
         await Activate();
         Assert.That(IsUiOpen(VgSeedStorageUiKey.Key));
 
-        // Dispense one tomato packet, then the rest of the pile.
-        await SendBui(VgSeedStorageUiKey.Key, new VgSeedStorageDispenseMessage(tomatoPile.Key, 1));
-        Assert.That(storage.Piles.Single(p => p.Key == tomatoPile.Key).Count, Is.EqualTo(1));
+        // Vend one apple packet, then the rest of the pile.
+        await SendBui(VgSeedStorageUiKey.Key, new VgSeedStorageDispenseMessage(applePile.Key, 1));
+        Assert.That(storage.Piles.Single(p => p.Key == applePile.Key).Count, Is.EqualTo(1));
 
-        await SendBui(VgSeedStorageUiKey.Key, new VgSeedStorageDispenseMessage(tomatoPile.Key, 0));
-        Assert.That(storage.Piles.Any(p => p.Key == tomatoPile.Key), Is.False);
+        await SendBui(VgSeedStorageUiKey.Key, new VgSeedStorageDispenseMessage(applePile.Key, 0));
+        Assert.That(storage.Piles.Any(p => p.Key == applePile.Key), Is.False);
         Assert.That(storage.Piles, Has.Count.EqualTo(1));
     }
 
     [Test]
-    public async Task ProduceIsExtractedIntoStorage()
+    public async Task ProduceIsSeedified()
     {
-        var (uid, storage) = await SpawnPoweredExtractor();
+        await SpawnPoweredExtractor();
+        var before = SEntMan.EntityQuery<VgSeedPacketComponent>().Count();
 
-        await InteractUsing(Tomato);
+        await InteractUsing(Apple);
         await RunTicks(1);
 
-        // The produce is gone and 1-3 tomato seed packets are stored instead of dropped on the floor.
-        var container = SEntMan.System<SharedContainerSystem>().GetContainer(uid, storage.Container);
-        Assert.That(container.ContainedEntities, Has.Count.InRange(1, 3));
-        Assert.That(container.ContainedEntities.All(e => SEntMan.HasComponent<SeedComponent>(e)));
-        Assert.That(storage.Piles, Has.Count.EqualTo(1));
-        var tomatoes = SEntMan.EntityQuery<MetaDataComponent>().Count(m => m.EntityPrototype?.ID == Tomato && !m.EntityDeleted);
-        Assert.That(tomatoes, Is.Zero, "The produce should be used up by extraction");
+        // vg13 seedify(): 1 to 4 packets of the apple line, dropped by the machine.
+        var packets = SEntMan.EntityQuery<VgSeedPacketComponent>().ToList();
+        Assert.That(packets.Count - before, Is.InRange(1, 4));
+        Assert.That(packets.All(p => p.Seed == "VgSeedApple"));
+        var apples = SEntMan.EntityQuery<MetaDataComponent>().Count(m => m.EntityPrototype?.ID == Apple && !m.EntityDeleted);
+        Assert.That(apples, Is.Zero, "The produce should be used up by extraction");
     }
 
     /// <summary>
@@ -184,7 +187,7 @@ public sealed class VgBotanyPhase1Test : InteractionTest
     public async Task PlantBagEmptiesIntoSeedExtractor()
     {
         var (uid, storage) = await SpawnPoweredExtractor();
-        var bag = await HoldPlantBag(Tomato, 3);
+        var bag = await HoldPlantBag(AppleSeeds, 3);
 
         // Left click with the bag: dumps after a short do-after.
         await Interact();
@@ -192,23 +195,27 @@ public sealed class VgBotanyPhase1Test : InteractionTest
 
         Assert.That(SEntMan.GetComponent<StorageComponent>(bag).Container.ContainedEntities, Is.Empty);
         var container = SEntMan.System<SharedContainerSystem>().GetContainer(uid, storage.Container);
-        Assert.That(container.ContainedEntities, Has.Count.InRange(3, 9), "Each tomato should become 1-3 stored seed packets");
+        Assert.That(container.ContainedEntities, Has.Count.EqualTo(3));
+        Assert.That(storage.Piles.Single().Count, Is.EqualTo(3));
     }
 
     [Test]
-    public async Task PlantBagEmptiesIntoGrinderUpTo15()
+    public async Task PlantBagEmptiesIntoGrinderToTheBrim()
     {
         await SpawnTarget("KitchenReagentGrinder");
         await SpawnEntity("APCBasic", SEntMan.GetCoordinates(TargetCoords));
         var grinder = SEntMan.GetComponent<ReagentGrinderComponent>(SEntMan.GetEntity(Target!.Value));
-        Assert.That(grinder.StorageMaxEntities, Is.EqualTo(15));
 
         var bag = await HoldPlantBag(Tomato, 20);
+        var wClass = 0;
+        await Server.WaitPost(() =>
+            wClass = SEntMan.System<Content.Shared._VG.Kitchen.VgGrinderSystem>().WClass(SEntMan.GetComponent<StorageComponent>(bag).Container.ContainedEntities[0]));
         await Interact();
         await RunTicks(5);
 
-        // Fills the grinder to capacity; the rest stays in the bag.
-        Assert.That(grinder.InputContainer.ContainedEntities, Has.Count.EqualTo(15));
-        Assert.That(SEntMan.GetComponent<StorageComponent>(bag).Container.ContainedEntities, Has.Count.EqualTo(5));
+        // vg13: a bag fills the grinder up to a combined w_class of 20; the rest stays in the bag.
+        var fits = 20 / wClass;
+        Assert.That(grinder.InputContainer.ContainedEntities, Has.Count.EqualTo(fits));
+        Assert.That(SEntMan.GetComponent<StorageComponent>(bag).Container.ContainedEntities, Has.Count.EqualTo(20 - fits));
     }
 }

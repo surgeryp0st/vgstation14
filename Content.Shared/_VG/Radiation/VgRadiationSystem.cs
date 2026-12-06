@@ -103,6 +103,14 @@ public sealed partial class VgRadiationSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp, false) || rads == 0)
             return;
 
+        if (rads > 0)
+        {
+            // vg13 apply_radiation(): lithotorcrazine in the body halves it.
+            var ev = new VgModifyRadiationEvent(rads);
+            RaiseLocalEvent(ent, ref ev);
+            rads = ev.Rads;
+        }
+
         if (rads > 0 && _species.Get(ent) is { } species)
             rads *= species.RadMod;
 
@@ -115,7 +123,8 @@ public sealed partial class VgRadiationSystem : EntitySystem
     /// </summary>
     private void OnLifeTick(Entity<VgRadiationComponent> ent, ref VgLifeTickEvent args)
     {
-        if (_mobState.IsDead(ent))
+        // vg13 handle_mutations_and_radiation() is skipped in_stasis.
+        if (_mobState.IsDead(ent) || args.InStasis)
             return;
 
         var comp = ent.Comp;
@@ -302,6 +311,18 @@ public sealed partial class VgRadiationSystem : EntitySystem
     ///     The eyes cloud over: damage and blur, then blindness once they break, or a bout of nearsightedness while
     ///     they're bruised.
     /// </summary>
+    /// <summary>
+    ///     vg13 <c>disabilities &amp;= ~NEARSIGHTED</c>, which eye surgery does.
+    /// </summary>
+    public void CureNearsighted(EntityUid uid)
+    {
+        if (!TryComp<VgRadiationComponent>(uid, out var radiation))
+            return;
+
+        radiation.NearsightedUntil = TimeSpan.Zero;
+        Dirty(uid, radiation);
+    }
+
     private void FadingEyes(Entity<VgBodyComponent> ent, System.Random random)
     {
         if (!_body.TryGetOrgan((ent, ent.Comp), VgOrgans.Eyes, out var eyes) || eyes.Robotic != 0)
@@ -378,3 +399,9 @@ public sealed partial class VgRadiationSystem : EntitySystem
 /// </summary>
 [ByRefEvent]
 public record struct VgAmbientRadiationEvent(float Rads);
+
+/// <summary>
+///     Raised on a mob about to take radiation, so what's in its body can change how much.
+/// </summary>
+[ByRefEvent]
+public record struct VgModifyRadiationEvent(float Rads);

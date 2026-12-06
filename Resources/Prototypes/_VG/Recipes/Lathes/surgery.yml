@@ -1,0 +1,98 @@
+# vg13 surgery designs (code/modules/research/designs/surgery.dm). Materials are vg13's, at 3750 cm3 to a sheet (100
+# SS14 units).
+
+- type: latheRecipePack
+  id: VgAdvancedSurgery
+  recipes:
+  - VgIncisionManager
+  - VgPicoGrasper
+  - VgPlasmaSaw
+  - VgBoneMender
+  - VgClot
+  - VgDiamondDrill
+  - VgScalpelLaser
+  - VgScalpelLaserTier2
+  - VgMobileOperatingTableFolded
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: VgIncisionManager
+  result: VgIncisionManager
+  materials:
+    Steel: 267
+    Glass: 133
+    Uranium: 7
+    Silver: 13
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: VgPicoGrasper
+  result: VgPicoGrasper
+  materials:
+    Steel: 267
+    Glass: 133
+    Plasma: 2
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: VgPlasmaSaw
+  result: VgPlasmaSaw
+  materials:
+    Steel: 267
+    Glass: 133
+    Plasma: 13
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: VgBoneMender
+  result: VgBoneMender
+  materials:
+    Steel: 267
+    Glass: 133
+    Gold: 13
+    Silver: 7
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: VgClot
+  result: VgClot
+  materials:
+    Steel: 267
+    Glass: 213
+    Silver: 27
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: VgDiamondDrill
+  result: VgDiamondDrill
+  materials:
+    Steel: 267
+    Glass: 133
+    Diamond: 21
+
+# vg13 laser scalpels: the scalpel and its cautery together.
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: VgScalpelLaser
+  result: VgScalpelLaser
+  materials:
+    Steel: 400
+    Glass: 200
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: VgScalpelLaserTier2
+  result: VgScalpelLaserTier2
+  materials:
+    Steel: 400
+    Glass: 200
+    Uranium: 13
+
+# vg13 surgery_rollerbed: biotech 5, engineering 4, programming 2.
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: VgMobileOperatingTableFolded
+  result: VgMobileOperatingTableFolded
+  materials:
+    Steel: 267
+    Glass: 133

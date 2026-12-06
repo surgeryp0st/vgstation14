@@ -4,6 +4,7 @@ using Robust.Client.GameObjects;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.RichText;
+using Robust.Shared.ContentPack;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -13,12 +14,13 @@ namespace Content.Client._VG.Chat;
 ///     <c>[vgicon="" entity="12"]</c> or <c>[vgicon="" proto="ClothingHeadsetGrey"]</c>: vg13's bicon(), a sprite drawn
 ///     inline at text size, as in "He is holding [icon] a crowbar". <c>entity</c> draws that entity as it is now (and
 ///     nothing if the client doesn't know it); <c>proto</c> draws the prototype's look, for things that can be out of
-///     view, like the radio a message came through.
+///     view, like the radio a message came through. The sprite is cropped to its visible pixels (<see cref="VgIconView"/>).
 /// </summary>
 public sealed partial class VgIconTag : IMarkupTagHandler
 {
     [Dependency] private IEntityManager _entity = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IResourceManager _resources = default!;
 
     public const int Size = 16;
 
@@ -33,7 +35,8 @@ public sealed partial class VgIconTag : IMarkupTagHandler
             if (!_prototype.HasIndex<EntityPrototype>(protoId))
                 return false;
 
-            var protoView = new EntityPrototypeView(protoId, _entity);
+            var protoView = new VgIconView(_entity, _resources);
+            protoView.SetPrototype(protoId);
             Style(protoView);
             control = protoView;
             return true;
@@ -46,7 +49,7 @@ public sealed partial class VgIconTag : IMarkupTagHandler
         if (!_entity.EntityExists(uid) || !_entity.HasComponent<SpriteComponent>(uid))
             return false;
 
-        var view = new SpriteView();
+        var view = new VgIconView(_entity, _resources);
         Style(view);
         view.SetEntity(uid);
         control = view;
@@ -55,9 +58,7 @@ public sealed partial class VgIconTag : IMarkupTagHandler
 
     private static void Style(SpriteView view)
     {
-        view.SetSize = new Vector2(Size, Size);
-        view.Stretch = SpriteView.StretchMode.Fit;
-        view.OverrideDirection = Direction.South;
+        // VgIconView sizes itself to the sprite it draws.
         view.MouseFilter = Control.MouseFilterMode.Ignore;
     }
 }

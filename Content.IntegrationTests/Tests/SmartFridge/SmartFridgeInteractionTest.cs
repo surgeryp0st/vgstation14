@@ -5,7 +5,7 @@ namespace Content.IntegrationTests.Tests.SmartFridge;
 
 public sealed class SmartFridgeInteractionTest : InteractionTest
 {
-    private const string SmartFridgeProtoId = "SmartFridge";
+    private const string SmartFridgeProtoId = "SS14SmartFridge"; // VG: SmartFridge is vg13's
     private const string SampleItemProtoId = "FoodAmbrosiaVulgaris";
     private const string SampleDumpableAndInsertableId = "PillCanisterSomething";
     private const int SampleDumpableCount = 5;

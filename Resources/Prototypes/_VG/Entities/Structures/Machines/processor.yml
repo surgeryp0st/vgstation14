@@ -1,0 +1,50 @@
+# vg13 /obj/machinery/processor (processor.dm).
+- type: entity
+  id: VgFoodProcessor
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  name: food processor
+  components:
+  - type: Sprite
+    sprite: _VG/obj/kitchen.rsi
+    snapCardinals: true
+    layers:
+    - state: processor
+  - type: Icon
+    sprite: _VG/obj/kitchen.rsi
+    state: processor
+  - type: VgProcessor
+  - type: ContainerContainer
+    containers:
+      vg_processor: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vg_processor
+  - type: ApcPowerReceiver
+    powerLoad: 20
+  - type: Machine
+    board: VgFoodProcessorMachineCircuitboard
+
+- type: entity
+  id: VgFoodProcessorMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: food processor machine board
+  description: A machine printed circuit board for a food processor.
+  components:
+  - type: Sprite
+    state: service
+  - type: MachineBoard
+    prototype: VgFoodProcessor
+    tagRequirements:
+      VgScanningModule:
+        amount: 1
+        defaultPrototype: VgScanningModule
+      VgManipulator:
+        amount: 2
+        defaultPrototype: VgManipulator
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: VgFoodProcessorMachineCircuitboard
+  result: VgFoodProcessorMachineCircuitboard

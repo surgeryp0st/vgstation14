@@ -320,7 +320,7 @@
     entityPrototype: OrganDionaNymphStomach
 
 - type: entity
-  parent: MobDionaNymph
+  parent: SS14MobDionaNymph # VG: SS14's diona splitting keeps SS14's nymph
   id: OrganDionaNymphBrain
   suffix: brain
   components:
@@ -337,7 +337,7 @@
         - id: OrganAnimalKidneys
 
 - type: entity
-  parent: MobDionaNymph
+  parent: SS14MobDionaNymph # VG: SS14's diona splitting keeps SS14's nymph
   id: OrganDionaNymphStomach
   suffix: stomach
   components:
@@ -353,7 +353,7 @@
         - id: OrganAnimalKidneys
 
 - type: entity
-  parent: MobDionaNymph
+  parent: SS14MobDionaNymph # VG: SS14's diona splitting keeps SS14's nymph
   id: OrganDionaNymphLungs
   suffix: lungs
   components:

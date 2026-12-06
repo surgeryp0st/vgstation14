@@ -26,6 +26,10 @@ public sealed partial class HandheldGrinderInteractionTest : InteractionTest
   components:
   - type: Extractable
     grindableSolutionName: null
+    juiceSolution: # VG: FoodBanana is vg13's now, which grinders juice by vgGrind prototype instead
+      reagents:
+      - ReagentId: JuiceBanana
+        Quantity: 10
 ";
 
     /// <summary>

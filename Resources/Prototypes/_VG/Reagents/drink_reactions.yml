@@ -1,0 +1,243 @@
+# vgstation13 drink recipes (Chemistry-Recipes.dm) for the drinks in soft_drinks.yml. Ingredients are SS14 ids where both
+# games have them: egg yolk is Egg, kahlua is CoffeeLiqueur, sulphuric acid SulfuricAcid, welding fuel WeldingFuel.
+
+- type: reaction
+  id: VgEspresso
+  reactants:
+    Coffee:
+      amount: 1
+    Water:
+      amount: 1
+  products:
+    espresso: 2
+
+- type: reaction
+  id: VgCappuccino
+  reactants:
+    espresso:
+      amount: 1
+    Cream:
+      amount: 1
+  products:
+    cappuccino: 2
+
+- type: reaction
+  id: VgDoppio
+  reactants:
+    Coffee:
+      amount: 5
+    redtea:
+      amount: 5
+    GreenTea:
+      amount: 5
+  products:
+    doppio: 10
+
+- type: reaction
+  id: VgSecCoffee
+  reactants:
+    Coffee:
+      amount: 5
+    sprinkles:
+      amount: 1
+    BeepskySmash:
+      amount: 5
+  products:
+    seccoffee: 10
+
+- type: reaction
+  id: VgEngiCoffee
+  reactants:
+    Coffee:
+      amount: 5
+    WeldingFuel:
+      amount: 1
+    SulfuricAcid:
+      amount: 5
+  products:
+    engicoffee: 10
+
+- type: reaction
+  id: VgMedCoffee
+  reactants:
+    Coffee:
+      amount: 5
+    DoctorsDelight:
+      amount: 5
+    Blood:
+      amount: 1
+  products:
+    medcoffee: 10
+
+- type: reaction
+  id: VgDetCoffee
+  reactants:
+    Coffee:
+      amount: 5
+    Whiskey:
+      amount: 5
+  products:
+    detcoffee: 5
+
+- type: reaction
+  id: VgChifir
+  reactants:
+    Tea:
+      amount: 5
+    redtea:
+      amount: 5
+    GreenTea:
+      amount: 5
+  products:
+    chifir: 15
+
+- type: reaction
+  id: VgAcidTea
+  reactants:
+    SulfuricAcid:
+      amount: 1
+    Tea:
+      amount: 1
+  products:
+    acidtea: 2
+
+- type: reaction
+  id: VgYinYang
+  reactants:
+    Tea:
+      amount: 5
+    Nothing:
+      amount: 5
+  products:
+    yinyang: 10
+
+- type: reaction
+  id: VgSingularitea
+  reactants:
+    Radium:
+      amount: 1
+    Tea:
+      amount: 5
+    redtea:
+      amount: 5
+  products:
+    singularitea: 10
+
+- type: reaction
+  id: VgGyro
+  reactants:
+    GreenTea:
+      amount: 5
+    Whiskey:
+      amount: 5
+    Iron:
+      amount: 1
+  products:
+    gyro: 10
+
+- type: reaction
+  id: VgPlasmaTea
+  reactants:
+    Tea:
+      amount: 5
+    Plasma:
+      amount: 5
+  products:
+    plasmatea: 10
+
+- type: reaction
+  id: VgGreyTea
+  reactants:
+    Water:
+      amount: 5
+    WeldingFuel:
+      amount: 5
+  products:
+    greytea: 10
+
+- type: reaction
+  id: VgKiraSpecial
+  reactants:
+    JuiceOrange:
+      amount: 1
+    JuiceLime:
+      amount: 1
+    SodaWater:
+      amount: 1
+  products:
+    kiraspecial: 2
+
+- type: reaction
+  id: VgBrownStar
+  reactants:
+    CoffeeLiqueur:
+      amount: 1
+    IrishCream:
+      amount: 4
+  products:
+    brownstar: 5
+
+- type: reaction
+  id: VgMilkshake
+  reactants:
+    Cream:
+      amount: 1
+    Ice:
+      amount: 2
+    Milk:
+      amount: 2
+  products:
+    milkshake: 5
+
+- type: reaction
+  id: VgDiySoda
+  reactants:
+    LemonLime:
+      amount: 1
+    SodaWater:
+      amount: 1
+    inacusiate:
+      amount: 1
+  products:
+    diysoda: 3
+
+- type: reaction
+  id: VgCreamyHotCoco
+  reactants:
+    HotCocoa:
+      amount: 1
+    Cream:
+      amount: 1
+  products:
+    creamyhotcoco: 2
+
+- type: reaction
+  id: VgGatormix
+  reactants:
+    Nutriment:
+      amount: 1
+    Coffee:
+      amount: 1
+    Cola:
+      amount: 1
+    Egg:
+      amount: 1
+    WeldingFuel:
+      amount: 1
+  products:
+    gatormix: 5
+
+- type: reaction
+  id: VgKahlua
+  # Ahead of SS14's Mead (sugar + enzyme), which would eat the catalyst.
+  priority: 1
+  reactants:
+    Coffee:
+      amount: 5
+    Sugar:
+      amount: 5
+    Enzyme:
+      amount: 5
+      catalyst: true
+  products:
+    CoffeeLiqueur: 5

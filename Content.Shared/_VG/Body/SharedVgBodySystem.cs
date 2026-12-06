@@ -49,6 +49,7 @@ public abstract partial class SharedVgBodySystem : EntitySystem
     [Dependency] private SharedHideableHumanoidLayersSystem _humanoid = default!;
     [Dependency] private Content.Shared._VG.Species.VgSpeciesSystem _species = default!;
     [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private Content.Shared.Cuffs.SharedCuffableSystem _cuffable = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
     [Dependency] private VgStatusSystem _status = default!;
     [Dependency] private StandingStateSystem _standing = default!;
@@ -89,6 +90,8 @@ public abstract partial class SharedVgBodySystem : EntitySystem
 
         InitializeExamine();
         InitializeStance();
+        InitializeFace();
+        InitializeImplants();
 
         Subs.CVar(_cfg, VgCCVars.BonesCanBreak, value => _bonesCanBreak = value, true);
         Subs.CVar(_cfg, VgCCVars.LimbsCanBreak, value => _limbsCanBreak = value, true);
@@ -136,6 +139,13 @@ public abstract partial class SharedVgBodySystem : EntitySystem
         {
             ent.Comp.Organs[id] = new VgOrgan(ent.Comp.Organs[id]);
         }
+
+        BodyStateHandled(ent);
+    }
+
+    /// <summary>The client redraws what the body's state shows (the husk overlay).</summary>
+    protected virtual void BodyStateHandled(Entity<VgBodyComponent> ent)
+    {
     }
 
     private void OnOrganItemHandleState(Entity<VgOrganItemComponent> ent, ref AfterAutoHandleStateEvent args)
@@ -171,6 +181,7 @@ public abstract partial class SharedVgBodySystem : EntitySystem
 
         BeginPrediction(ent, args.Origin, 2);
         SyncLimbs(ent, args.Damageable, args.DamageDelta);
+        CheckFace(ent);
 
         if (args.DamageIncreased && args.DamageDelta is { VgZone: { } zone } delta && args.Origin is { } origin)
             OnZoneHit(ent, zone, delta, origin);
@@ -185,6 +196,7 @@ public abstract partial class SharedVgBodySystem : EntitySystem
 
     private void OnRejuvenate(Entity<VgBodyComponent> ent, ref RejuvenateEvent args)
     {
+        DropEmbedded(ent);
         foreach (var limb in ent.Comp.Limbs.Values)
         {
             // vg13 rejuvenate(): robotic limbs stay robotic.
@@ -211,9 +223,19 @@ public abstract partial class SharedVgBodySystem : EntitySystem
 
         ent.Comp.BrainLoss = 0;
         ent.Comp.NumberWounds = 0;
+
+        // vg13 rejuvenate(): the face comes back, and a husk is a person again.
+        var looked = IsFaceHidden(ent.Comp);
+        if (ent.Comp.Limbs.TryGetValue(VgLimbs.Head, out var head))
+            head.Disfigured = false;
+        ent.Comp.Husk = false;
+        ent.Comp.FaceStage = 0;
+
         Dirty(ent);
         WriteBackTotals(ent);
         UpdateLimbs(ent, restore: true);
+        if (looked)
+            FaceChanged(ent);
     }
 
     /// <summary>
@@ -417,6 +439,51 @@ public abstract partial class SharedVgBodySystem : EntitySystem
     /// </summary>
     protected virtual void HandleBlood(Entity<VgBodyComponent> ent)
     {
+    }
+
+    /// <summary>
+    ///     vg13 handle_pulse(). Server-only: it reads the blood and the reagents in it.
+    /// </summary>
+    protected virtual void HandlePulse(Entity<VgBodyComponent> ent, int lifeTick)
+    {
+    }
+
+    /// <summary>
+    ///     vg13 get_pulse(): the pulse in beats per minute, as a hand (<paramref name="tool"/> false, less accurate) or a
+    ///     scanner reads it.
+    /// </summary>
+    public string GetPulse(VgBodyComponent body, bool tool, System.Random? random = null)
+    {
+        // sin() in DM takes degrees.
+        var wobble = MathF.Sin(body.PulseTick / 2f * MathF.PI / 180f);
+        float beats;
+        switch (body.Pulse)
+        {
+            case VgPulse.None:
+                return "0";
+            case VgPulse.TooSlow:
+                beats = 30 + wobble * 10;
+                break;
+            case VgPulse.Slow:
+                beats = 50 + wobble * 10;
+                break;
+            case VgPulse.Normal:
+                beats = 75 + wobble * 15;
+                break;
+            case VgPulse.Fast:
+                beats = 105 + wobble * 15;
+                break;
+            case VgPulse.TooFast:
+                beats = 140 + wobble * 20;
+                break;
+            default:
+                return tool ? ">250" : Loc.GetString("vg-pulse-thready-hand");
+        }
+
+        if (!tool)
+            beats += (random ?? new System.Random()).Next(-10, 11);
+        // DM round() rounds halves up.
+        return MathF.Floor(beats + 0.5f).ToString(System.Globalization.CultureInfo.InvariantCulture);
     }
 
     /// <summary>

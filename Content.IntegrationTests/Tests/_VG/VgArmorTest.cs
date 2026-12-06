@@ -80,7 +80,9 @@ public sealed class VgArmorTest
 
             Assert.Multiple(() =>
             {
-                Assert.That(body.Limbs[VgLimbs.Chest].BruteDamage, Is.EqualTo(10).Within(0.01));
+                // vg13 take_damage(): 5% of the time an organ inside takes half of it (the heart, the lungs).
+                var inside = body.Organs.Values.Where(o => o.Parent == VgLimbs.Chest).Sum(o => o.Damage);
+                Assert.That(body.Limbs[VgLimbs.Chest].BruteDamage + inside, Is.EqualTo(10).Within(0.01));
                 Assert.That(body.Limbs[VgLimbs.LeftLeg].BruteDamage, Is.EqualTo(20).Within(0.01));
                 Assert.That(body.Limbs[VgLimbs.RightArm].BruteDamage, Is.EqualTo(20).Within(0.01));
             });

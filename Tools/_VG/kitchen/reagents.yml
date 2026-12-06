@@ -1,0 +1,34 @@
+# vg13 reagent id -> the port's reagent id, where they differ (vg13 ids that match a port id case-insensitively, or
+# with underscores dropped, need no entry). Used by the kitchen and botany generators.
+banana: JuiceBanana
+berryjuice: JuiceBerry
+grapejuice: JuiceGrape
+limejuice: JuiceLime
+tomatojuice: JuiceTomato
+watermelonjuice: JuiceWatermelon
+sodiumchloride: TableSalt
+sacid: SulfuricAcid
+lube: SpaceLube
+mutagen: UnstableMutagen
+mindbreaker: MindbreakerToxin
+coco: CocoaPowder
+liquidbutter: Butter
+egg_yolk: Egg
+capsaicin: CapsaicinOil
+frostoil: FrostOil
+slimejelly: Slime
+dry_ramen: DryRamen
+hot_ramen: HotRamen
+cornoil: Cornoil
+soysauce: Soysauce
+ketchup: Ketchup
+milk: Milk
+cream: Cream
+untable: untable_mutagen
+metatable: metastable
+pacid: PolytrinicAcid
+soymilk: MilkSoy
+sacredwater: Holywater
+lemonjuice: JuiceLemon
+"medium cores": mediumcores
+nuka_cola: NuclearCola

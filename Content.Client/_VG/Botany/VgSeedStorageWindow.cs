@@ -162,7 +162,7 @@ public sealed class VgSeedStorageWindow : DefaultWindow
             row.AddChild(new Label
             {
                 Text = notes,
-                ToolTip = notes,
+                ToolTip = pile.Tooltip.Length > 0 ? pile.Tooltip : notes,
                 MinWidth = NotesWidth,
                 MaxWidth = NotesWidth,
                 ClipText = true,

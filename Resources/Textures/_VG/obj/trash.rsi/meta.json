@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/trash.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "4no_raisins"
+    },
+    {
+      "name": "brokenplate"
+    },
+    {
+      "name": "busta_nut"
+    },
+    {
+      "name": "candy"
+    },
+    {
+      "name": "cheesie_honkers"
+    },
+    {
+      "name": "chips"
+    },
+    {
+      "name": "cleanplate"
+    },
+    {
+      "name": "danbar"
+    },
+    {
+      "name": "dangles"
+    },
+    {
+      "name": "danitos"
+    },
+    {
+      "name": "discount_small"
+    },
+    {
+      "name": "donitos"
+    },
+    {
+      "name": "donitos_coolranch"
+    },
+    {
+      "name": "egg"
+    },
+    {
+      "name": "emptybowl"
+    },
+    {
+      "name": "hoppers"
+    },
+    {
+      "name": "hotsauce_small"
+    },
+    {
+      "name": "ketchup_small"
+    },
+    {
+      "name": "kfc_bucket"
+    },
+    {
+      "name": "mayo_small"
+    },
+    {
+      "name": "misc_small"
+    },
+    {
+      "name": "monkey_bowl"
+    },
+    {
+      "name": "old_empire_bar"
+    },
+    {
+      "name": "pietin"
+    },
+    {
+      "name": "plate"
+    },
+    {
+      "name": "plate-remains"
+    },
+    {
+      "name": "popcorn"
+    },
+    {
+      "name": "snack_bowl"
+    },
+    {
+      "name": "sosjerky"
+    },
+    {
+      "name": "soysauce_small"
+    },
+    {
+      "name": "syndi_cakes"
+    },
+    {
+      "name": "tray"
+    },
+    {
+      "name": "tray_plastic2_used"
+    },
+    {
+      "name": "tray_plastic_used"
+    },
+    {
+      "name": "used_cone"
+    },
+    {
+      "name": "used_punnet"
+    },
+    {
+      "name": "vinegar_small"
+    },
+    {
+      "name": "waffles"
+    },
+    {
+      "name": "zam_notraisins_rubbish"
+    },
+    {
+      "name": "zamitos_o"
+    },
+    {
+      "name": "zamitos_sj"
+    },
+    {
+      "name": "zammild_small"
+    },
+    {
+      "name": "zamspices_small"
+    },
+    {
+      "name": "zamspicytoxin_small"
+    },
+    {
+      "name": "pietin_assembly"
+    }
+  ]
+}

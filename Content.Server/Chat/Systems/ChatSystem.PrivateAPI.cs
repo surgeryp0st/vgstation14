@@ -49,8 +49,10 @@ public sealed partial class ChatSystem
 
         var messageName = ChatNameLinks ? $"[textlink=\"{FormattedMessage.EscapeStringParameter(name)}\" entity=\"{GetNetEntity(source)}\" entitynamecolor=\"true\"]" : FormattedMessage.EscapeText(name);
 
-        // VG: vg13's say line (no per-species fonts).
-        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap(speech.Bold ? "vg-chat-say-bold-wrap" : "vg-chat-say-wrap",
+        // VG: vg13's say line (no per-species fonts), with the speaker's message classes.
+        var vgClasses = new Content.Shared._VG.Chat.VgSpeechClassesEvent();
+        RaiseLocalEvent(source, ref vgClasses);
+        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.WrapSpeech(speech.Bold ? "vg-chat-say-bold-wrap" : "vg-chat-say-wrap", vgClasses.Classes,
             ("entityName", messageName),
             ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
             ("message", FormattedMessage.EscapeText(message)));
@@ -120,10 +122,12 @@ public sealed partial class ChatSystem
 
         // VG: vg13's whisper lines; speech into a radio is marked spoken_into_radio, which runechat shows with a radio icon.
         var vgWhisperKey = channel != null ? "vg-chat-whisper-radio-wrap" : "vg-chat-whisper-wrap";
-        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap(vgWhisperKey,
+        var vgClasses = new Content.Shared._VG.Chat.VgSpeechClassesEvent();
+        RaiseLocalEvent(source, ref vgClasses);
+        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.WrapSpeech(vgWhisperKey, vgClasses.Classes,
             ("entityName", name), ("message", FormattedMessage.EscapeText(message)));
 
-        var wrappedobfuscatedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap(vgWhisperKey,
+        var wrappedobfuscatedMessage = Content.Shared._VG.Chat.VgChatFormat.WrapSpeech(vgWhisperKey, vgClasses.Classes,
             ("entityName", nameIdentity), ("message", FormattedMessage.EscapeText(obfuscatedMessage)));
 
         var wrappedUnknownMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-whisper-unknown-wrap",
@@ -137,6 +141,8 @@ public sealed partial class ChatSystem
             if (session.AttachedEntity is not { Valid: true } playerEntity)
                 continue;
             listener = session.AttachedEntity.Value;
+            if (!_vgHandicaps.Hears(session)) // VG
+                continue;
 
             if (MessageRangeCheck(session, data, range) != MessageRangeCheckResult.Full)
                 continue; // Won't get logged to chat, and ghosts are too far away to see the pop-up, so we just won't send it to them.
@@ -192,6 +198,9 @@ public sealed partial class ChatSystem
         var ent = Identity.Entity(source, EntityManager);
         string name = FormattedMessage.EscapeText(nameOverride ?? Name(ent));
 
+        // VG: vg13 emote keys (*pale) show vg13's text; implants listen for any emote.
+        Content.Shared._VG.Implants.VgEmoteEvent? vgEmote = checkEmote ? VgEmoteKey(ref action) : null;
+
         // Emotes use Identity.Name, since it doesn't actually involve your voice at all.
         // VG: vg13's emote line.
         var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-emote-wrap",
@@ -199,8 +208,11 @@ public sealed partial class ChatSystem
             ("entity", ent),
             ("message", FormattedMessage.EscapeText(FormattedMessage.RemoveMarkupOrThrow(action))));
 
-        if (checkEmote &&
-            !TryEmoteChatInput(source, action))
+        var vgShow = !checkEmote || TryEmoteChatInput(source, action); // VG: implants hear emotes SS14 doesn't show too
+        if (vgEmote is { } vgEv) // VG
+            VgRaiseEmote(source, vgEv);
+
+        if (!vgShow) // VG
             return;
 
         SendInVoiceRange(ChatChannel.Emotes, action, wrappedMessage, source, range, author);

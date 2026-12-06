@@ -203,9 +203,22 @@
     state: service
   - type: MachineBoard
     prototype: Biogenerator
-    stackRequirements:
-      Manipulator: 2
     tagRequirements:
+      VgManipulator:  # VG: vg13 component_parts
+        amount: 2
+        defaultPrototype: VgManipulator
+      VgMatterBin:  # VG: vg13 component_parts
+        amount: 2
+        defaultPrototype: VgMatterBin
+      VgMicroLaser:  # VG: vg13 component_parts
+        amount: 3
+        defaultPrototype: VgMicroLaser
+      VgScanningModule:  # VG: vg13 component_parts
+        amount: 2
+        defaultPrototype: VgScanningModule
+      VgConsoleScreen:  # VG: vg13 component_parts
+        amount: 2
+        defaultPrototype: VgConsoleScreen
       GlassBeaker:
         amount: 1
         defaultPrototype: Beaker
@@ -478,34 +491,16 @@
       Cable: 5
 
 - type: entity
+  # VG: replaced by vg13's clone pod board (VgCloningPodMachineCircuitboard); this id stays for the lathe and fills.
   id: CloningPodMachineCircuitboard
-  parent: BaseMachineCircuitboard
-  name: cloning pod machine board
-  description: A machine printed circuit board for a cloning pod.
-  components:
-    - type: Sprite
-      state: medical
-    - type: MachineBoard
-      prototype: CloningPod
-      stackRequirements:
-        Manipulator: 4
-        Glass: 1
-        Cable: 1
+  parent: VgCloningPodMachineCircuitboard
+  categories: [ HideSpawnMenu ]
 
 - type: entity
+  # VG: replaced by vg13's cloning scanner board (VgDnaScannerMachineCircuitboard); this id stays for the lathe and fills.
   id: MedicalScannerMachineCircuitboard
-  parent: BaseMachineCircuitboard
-  name: medical scanner machine board
-  description: A machine printed circuit board for a medical scanner.
-  components:
-    - type: Sprite
-      state: medical
-    - type: MachineBoard
-      prototype: MedicalScanner
-      stackRequirements:
-        Manipulator: 1
-        Glass: 5
-        Cable: 1
+  parent: VgDnaScannerMachineCircuitboard
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   id: CrewMonitoringServerMachineCircuitboard
@@ -520,18 +515,10 @@
         Cable: 2
 
 - type: entity
+  # VG: replaced by vg13's cryo cell board (VgCryoCellMachineCircuitboard); this id stays for the lathe and fills.
   id: CryoPodMachineCircuitboard
-  parent: BaseMachineCircuitboard
-  name: cryo pod machine board
-  description: A machine printed circuit board for a cryo pod.
-  components:
-    - type: Sprite
-      state: medical
-    - type: MachineBoard
-      prototype: CryoPod
-      stackRequirements:
-        Glass: 5
-        Cable: 1
+  parent: VgCryoCellMachineCircuitboard
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   id: ChemMasterMachineCircuitboard
@@ -544,10 +531,21 @@
     - type: MachineBoard
       prototype: ChemMaster
       stackRequirements:
-        Manipulator: 1
         Glass: 1
         Cable: 1
       tagRequirements:
+        VgManipulator:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgManipulator
+        VgScanningModule:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgScanningModule
+        VgMicroLaser:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgMicroLaser
+        VgConsoleScreen:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgConsoleScreen
         GlassBeaker:
           amount: 2
           defaultPrototype: Beaker
@@ -563,10 +561,21 @@
     - type: MachineBoard
       prototype: ChemDispenserEmpty
       stackRequirements:
-        Manipulator: 1
         Glass: 1
         Plastic: 3
       tagRequirements:
+        VgScanningModule:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgScanningModule
+        VgManipulator:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgManipulator
+        VgMicroLaser:  # VG: vg13 component_parts
+          amount: 3
+          defaultPrototype: VgMicroLaser
+        VgConsoleScreen:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgConsoleScreen
         GlassBeaker:
           amount: 2
           defaultPrototype: Beaker
@@ -605,6 +614,18 @@
         Glass: 5
         Cable: 2
       tagRequirements:
+        VgMatterBin:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgMatterBin
+        VgScanningModule:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgScanningModule
+        VgCapacitor:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgCapacitor
+        VgConsoleScreen:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgConsoleScreen
         GlassBeaker:
           amount: 2
           defaultPrototype: Beaker
@@ -620,10 +641,25 @@
     - type: MachineBoard
       prototype: SeedExtractor
       stackRequirements:
-        Manipulator: 3
         # replacing the console screen
         Glass: 1
         Cable: 2
+      tagRequirements:
+        VgManipulator:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgManipulator
+        VgMatterBin:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgMatterBin
+        VgMicroLaser:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgMicroLaser
+        VgScanningModule:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgScanningModule
+        VgConsoleScreen:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgConsoleScreen
 
 - type: entity
   id: SMESMachineCircuitboard
@@ -920,26 +956,25 @@
   components:
     - type: MachineBoard
       prototype: KitchenReagentGrinder
-      stackRequirements:
-        Manipulator: 4
       tagRequirements:
+        VgMatterBin:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgMatterBin
+        VgMicroLaser:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgMicroLaser
+        VgScanningModule:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgScanningModule
         GlassBeaker:
           amount: 1
           defaultPrototype: Beaker
 
 - type: entity
+  # VG: the directed laser heater's board; this id stays for the lathe recipe.
   id: HotplateMachineCircuitboard
-  parent: BaseMachineCircuitboard
-  name: hotplate machine board
-  description: A machine printed circuit board for a hotplate.
-  components:
-  - type: Sprite
-    state: medical
-  - type: MachineBoard
-    prototype: ChemistryHotplate
-    stackRequirements:
-      Manipulator: 2
-      Glass: 1
+  parent: VgChemHeaterMachineCircuitboard
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: BaseMachineCircuitboard
@@ -970,33 +1005,17 @@
         Cable: 3
         Steel: 2
 
+# VG: no electrolysis unit machine to build; the board left on maps is vg13's electrolyzer.
 - type: entity
   id: ElectrolysisUnitMachineCircuitboard
-  parent: BaseMachineCircuitboard
-  name: electrolysis unit machine board
-  description: A machine printed circuit board for an electrolysis unit.
-  components:
-  - type: Sprite
-    state: medical
-  - type: MachineBoard
-    prototype: MachineElectrolysisUnit
-    stackRequirements:
-      Manipulator: 2
-      Cable: 1
+  parent: VgElectrolyzer
+  categories: [ HideSpawnMenu ]
 
+# VG: no centrifuge machine to build; the board left on maps is vg13's mortar.
 - type: entity
   id: CentrifugeMachineCircuitboard
-  parent: BaseMachineCircuitboard
-  name: centrifuge machine board
-  description: A machine printed circuit board for a centrifuge.
-  components:
-  - type: Sprite
-    state: medical
-  - type: MachineBoard
-    prototype: MachineCentrifuge
-    stackRequirements:
-      Manipulator: 1
-      Steel: 1
+  parent: VgMortar
+  categories: [ HideSpawnMenu ]
 
 - type: entity
   id: MaterialSiloMachineCircuitboard
@@ -1057,9 +1076,18 @@
     - type: MachineBoard
       prototype: KitchenMicrowave
       stackRequirements:
-        Manipulator: 1
         Glass: 2
         Cable: 2
+      tagRequirements:
+        VgMicroLaser:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgMicroLaser
+        VgScanningModule:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgScanningModule
+        VgConsoleScreen:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgConsoleScreen
     - type: Tag
       tags:
       - MicrowaveMachineBoard
@@ -1218,9 +1246,21 @@
       stackRequirements:
         Plastic: 5
       tagRequirements:
-          GlassBeaker:
-            amount: 1
-            defaultPrototype: Beaker
+        VgScanningModule:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgScanningModule
+        VgManipulator:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgManipulator
+        VgMicroLaser:  # VG: vg13 component_parts
+          amount: 3
+          defaultPrototype: VgMicroLaser
+        VgConsoleScreen:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgConsoleScreen
+        GlassBeaker:
+          amount: 1
+          defaultPrototype: Beaker
 
 - type: entity
   id: CargoTelepadMachineCircuitboard
@@ -1263,9 +1303,21 @@
       stackRequirements:
         Plastic: 5
       tagRequirements:
-          GlassBeaker:
-            amount: 1
-            defaultPrototype: Beaker
+        VgScanningModule:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgScanningModule
+        VgManipulator:  # VG: vg13 component_parts
+          amount: 2
+          defaultPrototype: VgManipulator
+        VgMicroLaser:  # VG: vg13 component_parts
+          amount: 3
+          defaultPrototype: VgMicroLaser
+        VgConsoleScreen:  # VG: vg13 component_parts
+          amount: 1
+          defaultPrototype: VgConsoleScreen
+        GlassBeaker:
+          amount: 1
+          defaultPrototype: Beaker
 
 - type: entity
   id: TelecomServerCircuitboard
@@ -1379,8 +1431,19 @@
     prototype: SmartFridge
     stackRequirements:
       Glass: 5
-      Manipulator: 2
     tagRequirements:
+      VgManipulator:  # VG: vg13 component_parts
+        amount: 2
+        defaultPrototype: VgManipulator
+      VgMatterBin:  # VG: vg13 component_parts
+        amount: 4
+        defaultPrototype: VgMatterBin
+      VgScanningModule:  # VG: vg13 component_parts
+        amount: 1
+        defaultPrototype: VgScanningModule
+      VgConsoleScreen:  # VG: vg13 component_parts
+        amount: 2
+        defaultPrototype: VgConsoleScreen
         GlassBeaker:
           amount: 2
           defaultPrototype: Beaker

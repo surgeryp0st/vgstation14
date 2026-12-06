@@ -4,6 +4,10 @@
     - tasks:
         - !type:HTNCompoundTask
           task: BufferNearbyPuddlesCompound
+    # VG: vg13 cleanbots clean gibs, broken glass and the other vg13 mess.
+    - tasks:
+        - !type:HTNCompoundTask
+          task: VgCleanNearbyMessCompound
     - tasks:
         - !type:HTNCompoundTask
           task: IdleCompound

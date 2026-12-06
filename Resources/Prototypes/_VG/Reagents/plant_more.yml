@@ -1,0 +1,118 @@
+# vg13 reagents its plants and recipes use that the port still lacked (vgstation13 reagents_paint.dm, reagents_drink.dm,
+# reagents_drug.dm, reagents_ethanol.dm).
+# Not ported: flax oil as a paint pigment, sportiness (sport drink, pomegranate juice), squash shrinking non-dwarves
+# into dwarves and breaking every bone when it wears off (dwarfism is genetics), the bottle of stout.
+
+- type: reagent
+  id: flax_oil
+  name: reagent-name-vg-flax-oil
+  group: Foods
+  desc: reagent-desc-vg-flax-oil
+  physicalDesc: reagent-physical-desc-oily
+  flavor: oily
+  color: "#E6C530"
+
+- type: vgReagent
+  id: flax_oil
+  # /datum/reagent/flaxoil
+  nutrimentFactor: 0.4 # 2 * REAGENTS_METABOLISM
+
+- type: reagent
+  id: pomegranatejuice
+  name: reagent-name-vg-pomegranatejuice
+  parent: BaseDrink
+  desc: reagent-desc-vg-pomegranatejuice
+  physicalDesc: reagent-physical-desc-refreshing
+  flavor: sour
+  color: "#A60134"
+
+- type: vgReagent
+  id: pomegranatejuice
+  # /datum/reagent/drink/pomegranatejuice
+  metabolism: 0.4
+  nutrimentFactor: 0.5 # 2.5 * REAGENTS_METABOLISM
+
+- type: reagent
+  id: sportdrink
+  name: reagent-name-vg-sportdrink
+  parent: BaseDrink
+  desc: reagent-desc-vg-sportdrink
+  physicalDesc: reagent-physical-desc-refreshing
+  flavor: sweet
+  color: "#CCFF66"
+
+- type: vgReagent
+  id: sportdrink
+  # /datum/reagent/drink/sportdrink
+  metabolism: 0.01
+  nutrimentFactor: 0.1 # the drink base's 0.5 * REAGENTS_METABOLISM
+
+- type: reagent
+  id: squash
+  name: reagent-name-vg-squash
+  group: Narcotics
+  desc: reagent-desc-vg-squash
+  physicalDesc: reagent-physical-desc-thick
+  flavor: bitter
+  color: "#F5CD62"
+
+- type: vgReagent
+  id: squash
+  # /datum/reagent/squash
+  metabolism: 0.05
+  effects:
+  - !type:VgSay
+    chance: 1
+    lines: [ vg-squash-say-0, vg-squash-say-1 ]
+  - !type:VgGroup
+    maxTick: 15
+    effects:
+    - !type:VgAdjustDamage  # rand(2, 6)
+      type: Brute
+      amount: 4
+      flat: true
+    - !type:VgStatusEffect
+      kind: Jitter
+      ticks: 5
+    - !type:VgMessage
+      chance: 15
+      message: vg-squash-bones-itch
+      warning: true
+
+- type: reagent
+  id: stout
+  name: reagent-name-vg-stout
+  parent: BaseAlcohol
+  desc: reagent-desc-vg-stout
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: beer
+  color: "#301000"
+
+- type: vgReagent
+  id: stout
+  # /datum/reagent/ethanol/drink/stout
+  metabolism: 0.4
+  nutrimentFactor: 0.8 # 4 * REAGENTS_METABOLISM
+  effects:
+  - !type:VgEthanol
+    passOut: 250
+  - !type:VgStatusEffect  # /datum/reagent/ethanol/drink: dizziness += 5
+    kind: Dizzy
+    ticks: 5
+    add: true
+  - !type:VgAddReagent  # M.reagents.add_reagent(IRON, REAGENTS_METABOLISM)
+    reagent: Iron
+    amount: 0.2
+
+# vg13 /datum/chemical_reaction/squash.
+- type: reaction
+  id: VgSquash
+  reactants:
+    ManlyDorf:
+      amount: 1
+    degeneratecalcium:
+      amount: 1
+    hyperzine:
+      amount: 1
+  products:
+    squash: 2

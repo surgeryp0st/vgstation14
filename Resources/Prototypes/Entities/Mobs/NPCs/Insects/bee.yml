@@ -1,6 +1,8 @@
+# VG: SS14's bees are dormant; MobBee and MobAngryBee are vg13's (VgMobBee, VgMobBeeAngry) below.
 - type: entity
   parent: [ SolutionFood, SolutionTiny, SimpleMobBase, FlyingMobBase, BaseSlicingRefinableButchering ]
-  id: MobBee
+  id: SS14MobBee # VG: was MobBee
+  categories: [ HideSpawnMenu ] # VG:
   name: bee
   description: Nice to have, but you can't build a civilization on a foundation of honey alone.
   components:
@@ -81,8 +83,8 @@
       task: SimpleHostileCompound
 
 - type: entity
-  parent: [ MobBee, MobCombat ]
-  id: MobAngryBee
+  parent: [ SS14MobBee, MobCombat ] # VG: was MobBee
+  id: SS14MobAngryBee # VG: was MobAngryBee
   name: bee
   suffix: Angry
   description: How nice a bee. Oh no, it looks angry and wants my pizza.
@@ -109,3 +111,14 @@
   - type: HTN
     rootTask:
       task: SimpleHostileCompound
+
+# VG: vg13's bees replace SS14's.
+- type: entity
+  parent: VgMobBee
+  id: MobBee
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgMobBeeAngry
+  id: MobAngryBee
+  categories: [ HideSpawnMenu ]

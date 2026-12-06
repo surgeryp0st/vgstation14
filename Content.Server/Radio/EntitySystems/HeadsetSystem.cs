@@ -10,6 +10,7 @@ namespace Content.Server.Radio.EntitySystems;
 
 public sealed partial class HeadsetSystem : SharedHeadsetSystem
 {
+    [Dependency] private Content.Server._VG.Preferences.VgHandicapSystem _vgHandicaps = default!; // VG
     [Dependency] private INetManager _netMan = default!;
     [Dependency] private RadioSystem _radio = default!;
 
@@ -102,6 +103,9 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
         // to have an ActiveRadioComponent
 
         var parent = Transform(uid).ParentUid;
+
+        if (_vgHandicaps.IsDeaf(parent)) // VG
+            return;
 
         if (parent.IsValid())
         {

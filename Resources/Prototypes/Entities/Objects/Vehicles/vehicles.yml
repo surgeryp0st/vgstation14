@@ -14,6 +14,7 @@
     canAttack: true
   - type: StrapVehicle
   - type: Strap
+  - type: VgVehicle # VG: vg13 movement_delay 1
   - type: MovementSpeedModifier
     weightlessModifier: 0
     acceleration: 2
@@ -61,6 +62,9 @@
   - type: MovementSpeedModifier
     baseWalkSpeed: 2
     baseSprintSpeed: 2
+  - type: VgVehicle # VG: vg13 wheelchair, movement_delay 6 by free hands
+    movementDelay: 6
+    wheelchair: true
   - type: GravityAffected
   - type: Strap
     buckleOffset: "0,-0.05"
@@ -109,7 +113,7 @@
       movement:
         state: vehicle
   - type: Vehicle
-  - type: VehicleHandBlocker
+  # VG: no VehicleHandBlocker; vg13 drivers keep their hands (and can hold the key)
   - type: GenericKeyedVehicle
     containerId: key_slot
     keyWhitelist:

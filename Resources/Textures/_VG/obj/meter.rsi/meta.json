@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/meter.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "meterX",
+      "delays": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "meter0"
+    },
+    {
+      "name": "meter1_1"
+    },
+    {
+      "name": "meter1_2"
+    },
+    {
+      "name": "meter1_3"
+    },
+    {
+      "name": "meter1_4"
+    },
+    {
+      "name": "meter1_5"
+    },
+    {
+      "name": "meter1_6"
+    },
+    {
+      "name": "meter2_1"
+    },
+    {
+      "name": "meter2_2"
+    },
+    {
+      "name": "meter2_3"
+    },
+    {
+      "name": "meter2_4"
+    },
+    {
+      "name": "meter2_5"
+    },
+    {
+      "name": "meter2_6"
+    },
+    {
+      "name": "meter3_1"
+    },
+    {
+      "name": "meter3_2"
+    },
+    {
+      "name": "meter3_3"
+    },
+    {
+      "name": "meter3_4"
+    },
+    {
+      "name": "meter3_5"
+    },
+    {
+      "name": "meter3_6"
+    },
+    {
+      "name": "meter4",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    }
+  ]
+}

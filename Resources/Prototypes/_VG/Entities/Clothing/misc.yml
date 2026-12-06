@@ -1,0 +1,79 @@
+# vg13 clothing with no SS14 counterpart. RSIs built by Tools/_VG/clothing/vg_clothing_rsi.py from vg13's item, worn
+# and in-hand sheets.
+
+# vg13 /obj/item/clothing/ears/earmuffs (clothing.dm). vg13's ear protection isn't ported yet: they're worn only.
+- type: entity
+  parent: Clothing
+  id: VgClothingEarsEarmuffs
+  name: earmuffs
+  description: Protects your hearing from both loud and quiet noises.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/earmuffs.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: Clothing
+    sprite: _VG/obj/clothing/earmuffs.rsi
+    slots: [ears]
+
+# vg13 /obj/item/clothing/glasses/welding (glasses.dm): see VgWeldingGogglesSystem. Down, they protect your eyes from
+# welders and flashes; used in hand they flip up (folded) and don't.
+- type: entity
+  parent: ClothingEyesBase
+  id: VgClothingEyesWeldingGoggles
+  name: welding goggles
+  description: Protects the eyes from welders, approved by the mad scientist association.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/welding_goggles.rsi
+    layers:
+    - state: icon
+      map: [ "unfoldedLayer" ]
+    - state: up-icon
+      map: [ "foldedLayer" ]
+      visible: false
+  - type: Clothing
+    sprite: _VG/obj/clothing/welding_goggles.rsi
+  - type: Appearance
+  - type: Foldable
+    canFoldInsideContainer: true
+  - type: FoldableClothing
+    foldedEquippedPrefix: up
+    foldedHeldPrefix: up
+  - type: EyeProtection
+  - type: VgWeldingGoggles
+  - type: PhysicalComposition # vg13 starting_materials: 1000 iron, 3000 glass
+    materialComposition:
+      Steel: 10
+      Glass: 30
+
+# vg13 /obj/item/clothing/mask/balaclava (miscellaneous.dm): covers the hair and mouth, and hides who you are.
+- type: entity
+  parent: ClothingMaskBase
+  id: VgClothingMaskBalaclava
+  name: balaclava
+  description: LOADSAMONEY!
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/balaclava.rsi
+  - type: Clothing
+    sprite: _VG/obj/clothing/balaclava.rsi
+  - type: IdentityBlocker
+  - type: IngestionBlocker
+  - type: HideLayerClothing
+    slots:
+    - Hair
+    - Snout
+
+# vg13 /obj/item/clothing/under/greaser (miscellaneous.dm).
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUniformGreaser
+  name: Greaser Outfit
+  description: The one that you want!
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/greaser.rsi
+  - type: Clothing
+    sprite: _VG/obj/clothing/greaser.rsi

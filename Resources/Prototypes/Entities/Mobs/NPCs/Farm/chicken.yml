@@ -1,6 +1,6 @@
 - type: entity
   parent: [ SimpleMobBase, BaseSlicingRefinableButchering, BaseMobDestructible, BaseExaminableHunger ]
-  id: MobChicken
+  id: SS14MobChicken # VG: dormant; MobChicken is vg13's chicken
   name: chicken
   description: Comes before an egg, and IS a dinosaur!
   components:
@@ -44,7 +44,7 @@
       tags:
       - Chicken
     offspring:
-    - id: FoodEggChickenFertilized
+    - id: SS14FoodEggChickenFertilized # VG
       maxAmount: 3
   - type: ReproductivePartner
   - type: Appearance
@@ -84,7 +84,7 @@
     automaticForPlayers: false
   - type: EntityProducer
     table:
-      id: FoodEgg
+      id: SS14FoodEgg # VG
   - type: ActionGrant
     actions:
     - ActionAnimalLayEgg
@@ -97,8 +97,8 @@
     - Passive
 
 - type: entity
-  parent: MobChicken
-  id: MobChicken1
+  parent: SS14MobChicken # VG
+  id: SS14MobChicken1 # VG: dormant
   components:
   - type: Sprite
     layers:
@@ -121,8 +121,8 @@
         Base: dead-1
 
 - type: entity
-  parent: MobChicken
-  id: MobChicken2
+  parent: SS14MobChicken # VG
+  id: SS14MobChicken2 # VG: dormant
   components:
   - type: Sprite
     layers:
@@ -145,16 +145,37 @@
         Base: dead-2
 
 - type: entity
-  parent: FoodEgg
-  id: FoodEggChickenFertilized
+  parent: SS14FoodEgg # VG
+  id: SS14FoodEggChickenFertilized # VG: dormant; FoodEggChickenFertilized is vg13's fertile egg
   suffix: Fertilized, Chicken
   components:
   - type: TimedSpawner
     prototypes:
-    - MobChicken
-    - MobChicken1
-    - MobChicken2
+    - SS14MobChicken # VG
+    - SS14MobChicken1 # VG
+    - SS14MobChicken2 # VG
     intervalSeconds: 20
     allowContainerPlacement: true
   - type: TimedDespawn # Delete the egg after the chick spawns.
     lifetime: 21
+
+# VG: vg13's chickens and eggs (VgFarmSystem) stand in for SS14's.
+- type: entity
+  parent: VgMobChicken
+  id: MobChicken
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgMobChicken
+  id: MobChicken1
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgMobChicken
+  id: MobChicken2
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoodEggFertile
+  id: FoodEggChickenFertilized
+  categories: [ HideSpawnMenu ]

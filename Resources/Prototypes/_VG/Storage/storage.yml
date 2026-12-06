@@ -1,0 +1,109 @@
+# vg13 storage numbers (code/game/objects/items/weapons/storage) for SS14's containers. Children take their nearest
+# listed parent's entry; storages with none take vg13's defaults (small items, 14 in all, no slot limit), which is what
+# vg13 boxes, belts and first-aid kits use. wClass is the container's own size (vg13 w_class, medium by default);
+# fitsMaxWClass the biggest it takes: 1 tiny, 2 small, 3 medium, 4 large, 5 huge.
+
+# backpack.dm: backpacks and satchels.
+- type: vgStorage
+  id: ClothingBackpack
+  wClass: 4
+  fitsMaxWClass: 3
+  maxCombinedWClass: 21
+
+- type: vgStorage
+  id: ClothingBackpackSatchel
+  wClass: 4
+  fitsMaxWClass: 3
+  maxCombinedWClass: 21
+
+- type: vgStorage
+  id: ClothingBackpackDuffel
+  wClass: 4
+  fitsMaxWClass: 3
+  maxCombinedWClass: 21
+
+# backpack/holding
+- type: vgStorage
+  id: ClothingBackpackHolding
+  wClass: 4
+  fitsMaxWClass: 4
+  maxCombinedWClass: 28
+
+- type: vgStorage
+  id: ClothingBackpackSatchelHolding
+  wClass: 4
+  fitsMaxWClass: 4
+  maxCombinedWClass: 28
+
+- type: vgStorage
+  id: ClothingBackpackDuffelHolding
+  wClass: 4
+  fitsMaxWClass: 4
+  maxCombinedWClass: 28
+
+# belt.dm
+- type: vgStorage
+  id: ClothingBeltUtility
+  wClass: 4
+  fitsMaxWClass: 2
+  maxCombinedWClass: 200
+  storageSlots: 14
+
+- type: vgStorage
+  id: ClothingBeltMedical
+  wClass: 4
+  fitsMaxWClass: 2
+  maxCombinedWClass: 21
+  storageSlots: 21
+
+- type: vgStorage
+  id: ClothingBeltSecurity
+  wClass: 4
+  fitsMaxWClass: 3
+  maxCombinedWClass: 21
+  storageSlots: 14
+
+# toolbox.dm
+- type: vgStorage
+  id: ToolboxBase
+  wClass: 4
+  fitsMaxWClass: 3
+  maxCombinedWClass: 28
+  storageSlots: 14
+
+# briefcase.dm
+- type: vgStorage
+  id: BriefcaseBase
+  wClass: 4
+  fitsMaxWClass: 3
+  maxCombinedWClass: 16
+
+# firstaid.dm pill_bottle
+- type: vgStorage
+  id: PillCanister
+  wClass: 2
+  storageSlots: 14
+
+# bags.dm: trash bag, ore satchel, plant bag.
+- type: vgStorage
+  id: TrashBag
+  wClass: 4
+  fitsMaxWClass: 2
+  maxCombinedWClass: 21
+  storageSlots: 21
+
+- type: vgStorage
+  id: OreBag
+  displayContentsWithNumber: true
+  wClass: 3
+  fitsMaxWClass: 3
+  maxCombinedWClass: 200
+  storageSlots: 50
+
+- type: vgStorage
+  id: PlantBag
+  displayContentsWithNumber: true
+  wClass: 1
+  fitsMaxWClass: 3
+  maxCombinedWClass: 200
+  storageSlots: 50

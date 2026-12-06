@@ -1,0 +1,144 @@
+# vg13 /obj/item/weapon/reagent_containers/food/drinks/bottle/customizable (customizables.dm): what the still makes,
+# 50 units of its drink with up to 3 grown things in it. See VgCustomizableSystem.
+- type: entity
+  abstract: true
+  parent: DrinkBottleGlassBaseFull
+  id: VgDrinkBottleCustomizable
+  components:
+  - type: Openable
+    opened: true
+    closeable: true
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: VgDrinkBottleCustomizable
+  id: VgDrinkBottleCustomizableWine
+  name: wine
+  description: Classy.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/drinks.rsi
+    state: winecustom
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Wine
+        Quantity: 50
+  - type: VgCustomizable
+    solution: drink
+    baseState: winecustom
+    ingMax: 3
+    fillingAlpha: 0.8
+
+- type: entity
+  parent: VgDrinkBottleCustomizable
+  id: VgDrinkBottleCustomizableWhiskey
+  name: whiskey
+  description: A bottle of quite-a-bit-proof whiskey.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/drinks.rsi
+    state: whiskeycustom
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Whiskey
+        Quantity: 50
+  - type: VgCustomizable
+    solution: drink
+    baseState: whiskeycustom
+    ingMax: 3
+    fillingAlpha: 0.8
+
+- type: entity
+  parent: VgDrinkBottleCustomizable
+  id: VgDrinkBottleCustomizableVermouth
+  name: vermouth
+  description: Shaken, not stirred.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/drinks.rsi
+    state: vermouthcustom
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Vermouth
+        Quantity: 50
+  - type: VgCustomizable
+    solution: drink
+    baseState: vermouthcustom
+    ingMax: 3
+    fillingAlpha: 0.8
+
+- type: entity
+  parent: VgDrinkBottleCustomizable
+  id: VgDrinkBottleCustomizableVodka
+  name: vodka
+  description: Get drunk, comrade.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/drinks.rsi
+    state: vodkacustom
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Vodka
+        Quantity: 50
+  - type: VgCustomizable
+    solution: drink
+    baseState: vodkacustom
+    ingMax: 3
+    fillingAlpha: 0.8
+
+- type: entity
+  parent: VgDrinkBottleCustomizable
+  id: VgDrinkBottleCustomizableAle
+  name: ale
+  description: Strike the asteroid!
+  components:
+  - type: Sprite
+    sprite: _VG/obj/drinks.rsi
+    state: alecustom
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Ale
+        Quantity: 50
+  - type: VgCustomizable
+    solution: drink
+    baseState: alecustom
+    ingMax: 3
+    fillingAlpha: 0.8
+
+- type: entity
+  parent: VgDrinkBottleCustomizable
+  id: VgDrinkBottleCustomizableDegreaser
+  name: engine degreaser
+  description: Engines, full speed!
+  components:
+  - type: Sprite
+    sprite: _VG/obj/drinks.rsi
+    state: degreasercustom
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Ethanol
+        Quantity: 50
+  - type: VgCustomizable
+    solution: drink
+    baseState: degreasercustom
+    ingMax: 3
+    fillingAlpha: 0.8

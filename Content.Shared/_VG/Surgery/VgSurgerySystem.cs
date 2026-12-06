@@ -50,7 +50,11 @@ public sealed partial class VgSurgerySystem : EntitySystem
     private static readonly SoundSpecifier GibSound = new SoundCollectionSpecifier("gib");
 
     private static readonly EntProtoId OperatingTable = "OperatingTable";
-    private static readonly EntProtoId RollerBed = "RollerBed";
+    // vg13 roller beds (SS14's RollerBed is an alias that inherits it).
+    private static readonly EntProtoId RollerBed = "VgRollerBed";
+
+    /// <summary>vg13 /obj/structure/bed/roller/surgery: a roller bed that's as good as an operating table.</summary>
+    private static readonly EntProtoId MobileOperatingTable = "VgMobileOperatingTable";
     private static readonly EntProtoId Table = "TableBase";
 
     /// <summary>
@@ -154,7 +158,7 @@ public sealed partial class VgSurgerySystem : EntitySystem
         var tooBad = false;
         foreach (var other in _lookup.GetEntitiesInRange(Transform(target).Coordinates, 0.3f, LookupFlags.Static | LookupFlags.Dynamic | LookupFlags.Sundries))
         {
-            if (Is(other, OperatingTable))
+            if (Is(other, OperatingTable) || Is(other, MobileOperatingTable))
                 return Operate.Yes;
 
             if (Is(other, RollerBed))
@@ -187,6 +191,10 @@ public sealed partial class VgSurgerySystem : EntitySystem
     /// </summary>
     private EntProtoId? ToolId(EntityUid tool)
     {
+        // vg13 laser scalpel: a cautery in cautery mode, a laser scalpel otherwise.
+        if (TryComp<VgLaserScalpelComponent>(tool, out var laser))
+            return laser.CauteryMode ? VgLaserScalpelComponent.CauterizeAs : VgLaserScalpelComponent.CutAs;
+
         if (MetaData(tool).EntityPrototype is not { } proto)
             return null;
 
@@ -203,12 +211,16 @@ public sealed partial class VgSurgerySystem : EntitySystem
     /// <summary>
     ///     vg13 tool_quality(): how likely this tool is to get the step right, in percent.
     /// </summary>
-    private float ToolQuality(VgSurgeryStep step, VgSurgeryArgs args)
+    public float ToolQuality(VgSurgeryStep step, VgSurgeryArgs args)
     {
         float quality = 0;
         if (ToolId(args.Tool) is { } id && step.Tools.TryGetValue(id, out var listed))
         {
             quality = listed;
+        }
+        else if (step.AnyItem && HasComp<Content.Shared.Item.ItemComponent>(args.Tool))
+        {
+            quality = 100;
         }
         else if (step.Qualities.Count > 0 && TryComp<Content.Shared.Tools.Components.ToolComponent>(args.Tool, out var tool))
         {
@@ -366,6 +378,10 @@ public sealed partial class VgSurgerySystem : EntitySystem
     /// </summary>
     private void BeginStep(VgSurgeryStep step, VgSurgeryArgs args)
     {
+        // vg13: robotic limbs and pegs don't bleed on the surgeon.
+        if (step.BloodLevel > 0 && args.Limb is { IsOrganic: true } && !args.Limb.IsPeg && _net.IsServer)
+            _body.SurgeryBlood(args.Target, args.User, args.Tool, step.BloodLevel > 1);
+
         if (step.BloodLevel > 1 && args.Limb is { IsOrganic: true })
             _audio.PlayPredicted(GibSound, args.Target, args.User, AudioParams.Default.WithVolume(-6));
 
@@ -481,8 +497,26 @@ public sealed partial class VgSurgerySystem : EntitySystem
     /// <summary>
     ///     vg13 is_sharp(): it cuts.
     /// </summary>
+    /// <summary>
+    ///     vg13 bloody_hands(target): the surgeon's hands (or gloves) only.
+    /// </summary>
+    public void BloodyHands(VgSurgeryArgs args)
+    {
+        if (_net.IsServer)
+            _body.SurgeryBlood(args.Target, args.User, null, false);
+    }
+
+    public void InjectIntoBlood(EntityUid uid, string reagent, float amount)
+    {
+        _body.InjectIntoBlood(uid, reagent, amount);
+    }
+
     public bool IsSharp(EntityUid tool)
     {
+        // vg13 laser scalpel: sharpness 1.5 with a hot edge, 0 in cautery mode; its damage is fire.
+        if (TryComp<VgLaserScalpelComponent>(tool, out var laser))
+            return !laser.CauteryMode;
+
         // SS14's slashing and piercing damage carry vg13 sharpness once translated.
         return CompOrNull<Content.Shared.Weapons.Melee.MeleeWeaponComponent>(tool)?.Damage.VgSharpness > 0;
     }

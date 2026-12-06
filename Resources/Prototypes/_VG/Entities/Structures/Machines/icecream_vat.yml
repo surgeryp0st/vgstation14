@@ -1,0 +1,59 @@
+# vg13 /obj/machinery/cooking/icemachine (icecreamvat.dm): see VgIcecreamVatSystem.
+- type: entity
+  parent: BaseStructure
+  id: VgIcecreamVat
+  name: Cream-Master Deluxe
+  description: Makes ice cream.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/cooking_machines.rsi
+    noRot: true
+    state: icecream_vat
+  - type: Icon
+    sprite: _VG/obj/cooking_machines.rsi
+    state: icecream_vat
+  - type: InteractionOutline
+  - type: Anchorable
+  - type: Solution
+    id: vat
+    solution:
+      maxVol: 500
+      canReact: false
+  - type: SolutionManager
+    solutions:
+    - VgSolutionIcecreamToAdd
+  - type: ContainerContainer
+    containers:
+      vg_icecream_beaker: !type:ContainerSlot
+  - type: VgIcecreamVat
+  - type: UserInterface
+    interfaces:
+      enum.VgIcecreamVatUiKey.Key:
+        type: VgIcecreamVatBoundUserInterface
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 to_add: what goes into the next ice cream.
+- type: entity
+  parent: Solution
+  id: VgSolutionIcecreamToAdd
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: to_add
+    solution:
+      maxVol: 30
+      canReact: false

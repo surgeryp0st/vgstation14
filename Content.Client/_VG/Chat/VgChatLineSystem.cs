@@ -23,7 +23,8 @@ public sealed partial class VgChatLineSystem : SharedVgChatLineSystem
         if (recipient != _player.LocalEntity || !_timing.IsFirstTimePredicted)
             return;
 
-        var message = new ChatMessage(channel, FormattedMessage.RemoveMarkupPermissive(markup), markup,
+        markup = Content.Shared._VG.Chat.VgHtml.EnsureMarkup(markup);
+        var message = new ChatMessage(channel, Content.Shared._VG.Chat.VgHtml.Plain(markup), markup,
             GetNetEntity(source ?? recipient), null);
         _ui.GetUIController<ChatUIController>().ProcessChatMessage(message, speechBubble: false);
     }

@@ -1,23 +1,11 @@
-# vg13 nutriment_factor for the food and drink reagents both games have (reagents_food.dm, reagents_drink.dm,
-# factor * REAGENTS_METABOLISM; alcohol is in ethanol.yml), attached to SS14's reagent ids. SS14 has Protein, Fat and
-# Vitamin where vg13 only has nutriment, so they feed like nutriment does. The juices, cocoa, soy milk, butter and egg are vg13's
-# apple juice, coco, soymilk, liquid butter and egg yolk under SS14's names; other renamed ones are still to be matched up.
-
-- type: vgReagent
-  id: BananaHonk
-  nutrimentFactor: 0.2
+# vg13 nutriment_factor for the food reagents both games have (reagents_food.dm, factor * REAGENTS_METABOLISM; drinks
+# are in soft_drinks.yml, alcohol in ethanol.yml), attached to SS14's reagent ids. SS14 has Protein, Fat and Vitamin
+# where vg13 only has nutriment, so they feed like nutriment does. Cocoa, butter and egg are vg13's coco, liquid butter
+# and egg yolk under SS14's names; other renamed ones are still to be matched up.
 
 - type: vgReagent
   id: Cornoil
   nutrimentFactor: 4.0
-
-- type: vgReagent
-  id: Cream
-  nutrimentFactor: 0.5
-
-- type: vgReagent
-  id: DoctorsDelight
-  nutrimentFactor: 0.6
 
 - type: vgReagent
   id: DryRamen
@@ -26,10 +14,6 @@
 - type: vgReagent
   id: Flour
   nutrimentFactor: 0.2
-
-- type: vgReagent
-  id: Grenadine
-  nutrimentFactor: 0.5
 
 - type: vgReagent
   id: HotRamen
@@ -44,10 +28,6 @@
   nutrimentFactor: 0.8
 
 - type: vgReagent
-  id: Milk
-  nutrimentFactor: 0.5
-
-- type: vgReagent
   id: Mustard
   nutrimentFactor: 0.6
 
@@ -57,10 +37,6 @@
 
 - type: vgReagent
   id: Rice
-  nutrimentFactor: 0.2
-
-- type: vgReagent
-  id: Silencer
   nutrimentFactor: 0.2
 
 - type: vgReagent
@@ -84,60 +60,8 @@
   nutrimentFactor: 3
 
 - type: vgReagent
-  id: JuiceApple
-  nutrimentFactor: 0.5
-
-- type: vgReagent
-  id: JuiceBanana
-  nutrimentFactor: 0.5
-
-- type: vgReagent
-  id: JuiceBerry
-  nutrimentFactor: 0.5
-
-- type: vgReagent
-  id: JuiceCarrot
-  nutrimentFactor: 0.5
-
-- type: vgReagent
-  id: JuiceGrape
-  nutrimentFactor: 0.5
-
-- type: vgReagent
-  id: JuiceLemon
-  nutrimentFactor: 0.5
-
-- type: vgReagent
-  id: JuiceLime
-  nutrimentFactor: 0.5
-
-- type: vgReagent
-  id: JuiceOrange
-  nutrimentFactor: 0.5
-
-- type: vgReagent
-  id: JuiceTomato
-  nutrimentFactor: 0.5
-
-- type: vgReagent
-  id: JuiceWatermelon
-  nutrimentFactor: 0.5
-
-- type: vgReagent
-  id: JuicePotato
-  nutrimentFactor: 1
-
-- type: vgReagent
   id: CocoaPowder
   nutrimentFactor: 1
-
-- type: vgReagent
-  id: HotCocoa
-  nutrimentFactor: 1.2
-
-- type: vgReagent
-  id: MilkSoy
-  nutrimentFactor: 0.5
 
 - type: vgReagent
   id: Butter
@@ -146,3 +70,140 @@
 - type: vgReagent
   id: Egg
   nutrimentFactor: 3
+
+# vg13 sprinkles: sugar and water with an enzyme.
+- type: reaction
+  id: VgSprinkles
+  # Ahead of SS14's Mead (sugar + enzyme), which would eat the catalyst.
+  priority: 1
+  reactants:
+    Sugar:
+      amount: 5
+    Water:
+      amount: 5
+    Enzyme:
+      amount: 1
+      catalyst: true
+  products:
+    sprinkles: 5
+
+# vg13 capsaicin and frost oil (reagents_food.dm), on SS14's CapsaicinOil and FrostOil: they heat or chill the body
+# harder the longer they're in, and each removes the other for the first ticks. TEMPERATURE_DAMAGE_COEFFICIENT (1.5) is
+# worked into the rates. Not ported: slime extras (no vg slimes' temperature rolls), capsaicin dripped in the eyes.
+- type: vgReagent
+  id: CapsaicinOil
+  metabolism: 0.4
+  effects:
+  - !type:VgMessage
+    chance: 5
+    message: vg-capsaicin-hot
+  - !type:VgRemoveReagents
+    minTick: 1
+    maxTick: 15
+    reagents: [ FrostOil ]
+    amount: 10 # 5 units
+  - !type:VgMoveBodyTemperature
+    minTick: 1
+    maxTick: 15
+    target: 10000
+    rate: 0.9
+  - !type:VgMoveBodyTemperature
+    minTick: 16
+    maxTick: 25
+    target: 10000
+    rate: 1.35
+  - !type:VgMoveBodyTemperature
+    minTick: 26
+    target: 10000
+    rate: 1.8
+
+- type: vgReagent
+  id: FrostOil
+  metabolism: 0.4
+  effects:
+  - !type:VgRemoveReagents
+    minTick: 1
+    maxTick: 15
+    reagents: [ CapsaicinOil ]
+    amount: 10 # 5 units
+  - !type:VgMoveBodyTemperature
+    minTick: 1
+    maxTick: 15
+    target: 293.15
+    rate: 0.45
+  - !type:VgMoveBodyTemperature
+    minTick: 16
+    maxTick: 25
+    target: 293.15
+    rate: 0.9
+  - !type:VgMoveBodyTemperature
+    minTick: 26
+    target: 293.15
+    rate: 1.35
+  - !type:VgEmote
+    minTick: 26
+    chance: 1
+    lines: [vg-emote-shiver]
+
+- type: reagent
+  id: condensedcapsaicin
+  name: reagent-name-vg-condensedcapsaicin
+  group: Toxins
+  desc: reagent-desc-vg-condensedcapsaicin
+  physicalDesc: reagent-physical-desc-oily
+  flavor: spicy
+  color: "#B31008"
+  reactiveEffects:
+    Acidic:
+      methods: [ Touch ]
+      effects:
+      - !type:VgPepperSpray
+
+- type: vgReagent
+  id: condensedcapsaicin
+  effects:
+  - !type:VgGroup
+    chance: 5
+    effects:
+    - !type:VgMessage
+      message: vg-capsaicin-fire
+    - !type:VgEmote
+      lines: [vg-emote-dry-heaves, vg-emote-coughs, vg-emote-splutters]
+  - !type:VgRemoveReagents
+    minTick: 1
+    maxTick: 15
+    reagents: [ FrostOil ]
+    amount: 10
+  - !type:VgMoveBodyTemperature
+    minTick: 1
+    maxTick: 15
+    target: 10000
+    rate: 1.35
+  - !type:VgMoveBodyTemperature
+    minTick: 16
+    maxTick: 30
+    target: 10000
+    rate: 1.65
+  - !type:VgVomit
+    minTick: 16
+    maxTick: 30
+    chance: 6
+  - !type:VgVomit
+    minTick: 31
+    maxTick: 45
+    chance: 9
+
+- type: reaction
+  id: VgCondensedCapsaicin
+  reactants:
+    CapsaicinOil:
+      amount: 1
+    Ethanol:
+      amount: 5
+  products:
+    condensedcapsaicin: 5
+
+# vg13 holy water: its only work in the body is against cult infections, which aren't ported.
+- type: vgReagent
+  id: Holywater
+  metabolism: 2

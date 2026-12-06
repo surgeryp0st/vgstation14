@@ -23,6 +23,10 @@ public sealed partial class MeleeWeaponSystem
         if (!Timing.IsFirstTimePredicted)
             return;
 
+        // VG: vg13 mobs get vg13's attack animation (VgAttackAnimationSystem) instead of the lunge and swing arc.
+        if (VgCombat.UsesIntents(user))
+            return;
+
         var lunge = GetLungeAnimation(localPos);
 
         // Stop any existing lunges on the user.

@@ -1,12 +1,37 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/23f25f386f7a6c75b1a604029848d798e8b7ec06/icons/obj/items.dmi",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/items.dmi",
   "size": {
     "x": 32,
     "y": 32
   },
   "states": [
+    {
+      "name": "implantcase-0"
+    },
+    {
+      "name": "implantcase-r"
+    },
+    {
+      "name": "implantcase-b"
+    },
+    {
+      "name": "implantcase-o"
+    },
+    {
+      "name": "implantpad-0"
+    },
+    {
+      "name": "implantpad-1",
+      "delays": [
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ]
+    },
     {
       "name": "ointment"
     },
@@ -17,6 +42,57 @@
       "name": "bandaid"
     },
     {
+      "name": "beartrap0"
+    },
+    {
+      "name": "beartrap1"
+    },
+    {
+      "name": "lipstick"
+    },
+    {
+      "name": "lipstick_red"
+    },
+    {
+      "name": "lipstick_purple"
+    },
+    {
+      "name": "lipstick_jade"
+    },
+    {
+      "name": "lipstick_blue"
+    },
+    {
+      "name": "lipstick_black"
+    },
+    {
+      "name": "eyeshadow_brush"
+    },
+    {
+      "name": "latexballoon_blow"
+    },
+    {
+      "name": "latexballoon"
+    },
+    {
+      "name": "cimplanter1"
+    },
+    {
+      "name": "cimplanter0"
+    },
+    {
+      "name": "cimplanter2",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
       "name": "burnkit"
     },
     {
@@ -24,6 +100,51 @@
     },
     {
       "name": "splint"
+    },
+    {
+      "name": "hair_dye"
+    },
+    {
+      "name": "face_paint"
+    },
+    {
+      "name": "dye_color_overlay"
+    },
+    {
+      "name": "therm_digi_1",
+      "delays": [
+        [
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "therm_mercury"
+    },
+    {
+      "name": "therm_mercury_broke"
+    },
+    {
+      "name": "therm_mercury_high"
+    },
+    {
+      "name": "therm_mercury_low"
+    },
+    {
+      "name": "therm_byond"
+    },
+    {
+      "name": "therm_byond_high"
+    },
+    {
+      "name": "therm_byond_low"
+    },
+    {
+      "name": "dnainjector"
+    },
+    {
+      "name": "dnainjector0"
     }
   ]
 }

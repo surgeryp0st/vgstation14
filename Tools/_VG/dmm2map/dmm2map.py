@@ -10,9 +10,11 @@ coverage. `--check` validates every prototype in mapping.yml against Resources/P
 import argparse
 import base64
 import collections
+import json
 import glob
 import math
 import os
+import re
 import struct
 import sys
 
@@ -26,17 +28,62 @@ CHUNK = 16
 
 # BYOND dir -> SS14 rotation (radians, counterclockwise from facing south).
 DIR_ROT = {1: math.pi, 2: 0.0, 4: math.pi / 2, 8: 3 * math.pi / 2}
+# With the diagonals, for vg13 icons drawn in 8 directions (`rot: dir8`).
+DIR8_ROT = {**DIR_ROT, 6: math.pi / 4, 5: 3 * math.pi / 4, 9: 5 * math.pi / 4, 10: 7 * math.pi / 4}
+
+# vg13 conveyor_directions(): a conveyor's forward and backward dirs by its dir; a diagonal one is a corner.
+CONVEYOR_DIRS = {1: (1, 2), 2: (2, 1), 4: (4, 8), 8: (8, 4), 5: (1, 4), 9: (8, 1), 6: (4, 2), 10: (2, 8)}
+
+
+def conveyor_forward(atom):
+    """The dir a vg13 conveyor moves things when running forward (in_reverse swaps its two dirs)."""
+    fwd, back = CONVEYOR_DIRS.get(dir_of(atom), (2, 1))
+    return back if var_flag(atom, "in_reverse") else fwd
+
+
+def switch_links(belts, convdir):
+    """DeviceLinkSource lines linking an SS14 two-way lever to the belts (their uid keys) of a vg13 conveyor switch.
+    The lever's right is forward and its left reverse; a one-way switch (convdir 1 or -1) runs one way either side."""
+    right = "Reverse" if convdir == -1 else "Forward"
+    left = "Forward" if convdir == 1 else "Reverse"
+    lines = ["    - type: DeviceLinkSource", "      linkedPorts:"]
+    for key in belts:
+        lines += [f"        {{uid:{key}}}:", "        - source: Middle", "          sink: Off",
+                  "        - source: Right", f"          sink: {right}", "        - source: Left", f"          sink: {left}"]
+    return lines
 
 
 class _Loader(yaml.SafeLoader):
     pass
 
 
-_Loader.add_multi_constructor("!", lambda loader, suffix, node: None)
+def _tagged(loader, suffix, node):
+    # Keep what a tagged node holds (e.g. `id: !type:CreateVariants {values: [...]}`), dropping the tag.
+    if isinstance(node, yaml.MappingNode):
+        return loader.construct_mapping(node, deep=True)
+    if isinstance(node, yaml.SequenceNode):
+        return loader.construct_sequence(node, deep=True)
+    return loader.construct_scalar(node)
+
+
+_Loader.add_multi_constructor("!", _tagged)
+
+
+def _parents(p):
+    par = p.get("parent")
+    return par if isinstance(par, list) else [par] if par else []
+
+
+def _norot(p):
+    for c in p.get("components") or []:
+        if isinstance(c, dict) and c.get("type") == "Transform" and "noRot" in c:
+            return bool(c["noRot"])
+    return None
 
 
 def load_prototypes():
-    entities, tiles = set(), set()
+    """Entity and tile ids, and the entities whose Transform is noRot (own or inherited), which must not be rotated."""
+    entities, tiles, protos = set(), set(), {}
     for f in glob.glob(os.path.join(ROOT, "Resources", "Prototypes", "**", "*.yml"), recursive=True):
         try:
             data = yaml.load(open(f, encoding="utf-8"), Loader=_Loader)
@@ -46,17 +93,55 @@ def load_prototypes():
             if not isinstance(p, dict):
                 continue
             if p.get("type") == "entity" and not p.get("abstract"):
-                entities.add(p["id"])
+                pid = p["id"]
+                # CreateVariants: one prototype per listed id.
+                entities.update(pid.get("values", []) if isinstance(pid, dict) else [pid])
+            if p.get("type") == "entity" and isinstance(p.get("id"), str):
+                protos[p["id"]] = p
             elif p.get("type") == "tile":
                 tiles.add(p["id"])
-    return entities, tiles
+
+    def norot(pid, seen=()):
+        p = protos.get(pid)
+        if p is None or pid in seen:
+            return False
+        own = _norot(p)
+        if own is not None:
+            return own
+        return any(norot(par, seen + (pid,)) for par in _parents(p))
+
+    no_rotation = {pid for pid in protos if norot(pid)}
+
+    def receiver(pid, seen=()):
+        # Takes power from LV cable: an APC power receiver (own or inherited) that isn't marked as needing none.
+        p = protos.get(pid)
+        if p is None or pid in seen:
+            return None
+        for c in p.get("components") or []:
+            if isinstance(c, dict) and c.get("type") in ("ApcPowerReceiver", "ExtensionCableReceiver"):
+                return c.get("needsPower", True) is not False
+        return next((r for r in (receiver(par, seen + (pid,)) for par in _parents(p)) if r is not None), None)
+
+    powered = {pid for pid in protos if receiver(pid)}
+    return entities, tiles, no_rotation, powered
 
 
 class Rules:
     def __init__(self, path):
         data = yaml.safe_load(open(path, encoding="utf-8"))
         self.tiles = data["tiles"]
-        self.atoms = data["atoms"]
+        # Generated rules under the hand-written ones: vg13 items (Tools/_VG/items/items.yml; null, no SS14
+        # counterpart, stays unmapped instead of falling back to a parent's entity), then closets and crates.
+        self.atoms = {}
+        here = os.path.dirname(os.path.abspath(__file__))
+        items = os.path.join(here, "..", "items", "items.yml")
+        if os.path.exists(items):
+            for path, proto in (yaml.safe_load(open(items, encoding="utf-8")) or {}).items():
+                self.atoms[path] = {"proto": proto} if proto else None
+        closets = os.path.join(here, "..", "closets", "rules.yml")
+        if os.path.exists(closets):
+            self.atoms.update(yaml.safe_load(open(closets, encoding="utf-8")) or {})
+        self.atoms.update(data["atoms"])
 
     @staticmethod
     def _find(table, path):
@@ -74,24 +159,31 @@ class Rules:
         return self._find(self.atoms, path)
 
     def check(self):
-        entities, tiles = load_prototypes()
+        entities, tiles, _, _ = load_prototypes()
         bad = []
         for table in (self.tiles, self.atoms):
             for k, v in table.items():
+                if v is None:
+                    continue
                 if "disposal" in v and v["disposal"] not in ("segment", "junction", "sort", "trunk"):
                     bad.append(f"{k}: unknown disposal kind {v['disposal']}")
                 if "pipe" in v and v["pipe"] not in ("simple", "manifold", "manifold4w", "unary"):
                     bad.append(f"{k}: unknown pipe kind {v['pipe']}")
-                if "proto" in v and v["proto"] not in entities:
-                    bad.append(f"{k}: unknown entity {v['proto']}")
+                for name, proto in (v.get("names") or {}).items():
+                    if proto not in entities:
+                        bad.append(f"{k} {name}: unknown entity {proto}")
+                for key in ("proto", "open"):
+                    if key in v and v[key] not in entities:
+                        bad.append(f"{k}: unknown entity {v[key]}")
                 if "tile" in v and v["tile"] not in tiles:
                     bad.append(f"{k}: unknown tile {v['tile']}")
         return bad
 
 
-def dir_of(atom):
+def dir_of(atom, rule=None):
+    """The atom's dir; a rule's `dir` is its type's default (vg13 mapping subtypes like urinal/east set dir by type)."""
     try:
-        return int(atom.vars.get("dir", "2"))
+        return int(atom.vars.get("dir", (rule or {}).get("dir", "2")))
     except ValueError:
         return 2
 
@@ -160,17 +252,88 @@ def device_state(rule, atom):
     """Extra components setting a pump's or valve's initial state from the vg13 vars (vg13 starts them off/closed)."""
     if "enabled" in rule:
         return ["    - type: " + rule["enabled"], f"      enabled: {str(var_flag(atom, 'on')).lower()}"]
+    if "id_tag" in rule:
+        # `id_tag: Component` copies vg13's id_tag onto that component's idTag (flashers and their buttons).
+        tag = atom.vars.get("id_tag", "").strip().strip('"') or rule.get("tag", "")
+        if not tag:
+            return None
+        lines = ["    - type: " + rule["id_tag"], f"      idTag: {json.dumps(tag)}"]
+        if rule.get("on_var") and var_flag_value(atom, "on") is not None:
+            # `on_var: true` also copies vg13's on var (igniters mapped off).
+            lines.append(f"      on: {str(var_flag_value(atom, 'on')).lower()}")
+        return lines
     if rule.get("valve"):
         is_open = atom.path.endswith("/open") or var_flag(atom, "openDuringInit") or var_flag(atom, "open")
         return ["    - type: GasValve", f"      open: {str(is_open).lower()}"]
     return None
 
 
-def atmosphere_lines(tiles, size=4):
-    """Standard air (one unique mix) on every tile that has a floor."""
+# vg13 access numbers (code/modules/jobs/access.dm) as SS14 access levels, for the ones Box's mapped things use.
+VG_ACCESS = {
+    "5": "Medical",
+    "20": "Captain",
+    "22": "Chapel",  # access_chapel_office
+    "25": "Bar",
+    "28": "Kitchen",
+    "35": "Hydroponics",
+    "37": "Service",  # access_library: SS14 has no library access; the librarian has Service.
+    "55": "Research",  # access_xenobiology
+}
+
+
+def access_reader(atom):
+    """vg13 req_access_txt (all of them) or req_one_access_txt (any of them) as an AccessReader, or None if open."""
+    def levels(name):
+        raw = atom.vars.get(name, "").strip().strip('"')
+        return [VG_ACCESS[a] for a in raw.split(";") if a.strip() in VG_ACCESS] if raw and raw != "0" else []
+    every, one = levels("req_access_txt"), levels("req_one_access_txt")
+    listed = re.fullmatch(r"list\((.*)\)", atom.vars.get("req_access", "").strip())
+    if listed and not every:
+        # A map that sets req_access itself (as a list of numbers) rather than req_access_txt.
+        every = [VG_ACCESS[a.strip()] for a in listed.group(1).split(",") if a.strip() in VG_ACCESS]
+    if every:
+        groups = [every]
+    elif one:
+        groups = [[a] for a in one]
+    else:
+        return None
+    return ["    - type: AccessReader", "      access: " + json.dumps(groups)]
+
+
+def var_flag_value(atom, name):
+    """A vg13 boolean var as mapped: True, False, or None when the map leaves it at the type's default."""
+    v = atom.vars.get(name)
+    if v is None:
+        return None
+    return v.strip() not in ("0", "null", "FALSE")
+
+
+def pixel_offset(atom, rule):
+    """vg13 pixel_x/pixel_y on anything that isn't an item (or is a wall object under an item path, `wall: true`): wall
+    objects stand on the floor and are drawn onto the wall."""
+    if atom.path.startswith("/obj/item") and not rule.get("wall"):
+        return []
+    if "pixel_dir" in rule:
+        # vg13 door timers set their own offset from their dir at initialize(), whatever the map says.
+        d, n = dir_of(atom, rule), rule["pixel_dir"]
+        px, py = {1: (0, n), 2: (0, -n), 4: (n, 0), 8: (-n, 0)}.get(d, (0, -n))
+        return ["    - type: VgPixelOffset", f"      pixels: {px},{py}"]
+    try:
+        # `pixel: [x, y]` is the type's own default (vg13 urinals hang on the wall by their type, not the map).
+        dx, dy = rule.get("pixel", (0, 0))
+        px, py = int(atom.vars.get("pixel_x", dx)), int(atom.vars.get("pixel_y", dy))
+    except ValueError:
+        return []
+    if not px and not py:
+        return []
+    return ["    - type: VgPixelOffset", f"      pixels: {px},{py}"]
+
+
+def atmosphere_lines(tiles, vacuum=(), size=4):
+    """Standard air (one unique mix) on every tile that has a floor, except vg13's airless ones (vacuum)."""
     flags = collections.defaultdict(int)
     for (x, y), t in tiles.items():
-        if t != 0:
+        if t != 0 and (x, y) not in vacuum:
             flags[(x // size, y // size)] |= 1 << (x % size + (y % size) * size)
     out = ["      data:", "        tiles:"]
     for (cx, cy), f in sorted(flags.items()):
@@ -182,7 +345,7 @@ def atmosphere_lines(tiles, size=4):
     return out
 
 
-def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False):
+def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False, vacuum=()):
     """Writes an SS14 map: tilemap {name: id}, tiles {(x, y): id}, placed {proto: [(x, y, rot)]}.
 
     inherent_gravity gives the grid gravity without a gravity generator."""
@@ -198,6 +361,9 @@ def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False)
     for (gx, gy), t in tiles.items():
         chunks[(gx // CHUNK, gy // CHUNK)][(gx % CHUNK, gy % CHUNK)] = t
     for (cx, cy), tl in sorted(chunks.items()):
+        # A chunk of nothing but space is left out (the engine warns about empty chunks while loading).
+        if not any(tl.values()):
+            continue
         raw = bytearray()
         # The engine reads a chunk row by row: y is the outer loop.
         for ly in range(CHUNK):
@@ -208,25 +374,36 @@ def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False)
     out += ["    - type: Broadphase", "    - type: Physics", "      bodyStatus: InAir", "      angularDamping: 0.05",
             "      linearDamping: 0.05", "      fixedRotation: False", "      bodyType: Dynamic", "    - type: Fixtures",
             "      fixtures: {}", "    - type: Gravity", "      enabled: true", *(["      inherent: true"] if inherent_gravity else []), "    - type: DecalGrid", "    - type: OccluderTree",
-            "    - type: Shuttle", "    - type: RadiationGridResistance", "    - type: GridAtmosphere", "      version: 2", *atmosphere_lines(tiles),
+            "    - type: Shuttle", "    - type: RadiationGridResistance", "    - type: GridAtmosphere", "      version: 2", *atmosphere_lines(tiles, vacuum),
             "    - type: GasTileOverlay", "    - type: SpreaderGrid", "    - type: GridPathfinding", "    - type: NavMap",
             *(["    - type: BecomesStation", f"      id: {station}"] if station else []),
             f"  - uid: {map_uid}", "    components:", "    - type: MetaData", "    - type: Transform", "    - type: Map",
-            "      mapPaused: True", "    - type: PhysicsMap", "    - type: GridTree", "    - type: MovedGrids",
+            "      mapPaused: True", "    - type: GridTree",
             "    - type: Broadphase", "    - type: OccluderTree", "    - type: LoadedMap"]
 
+    # The engine refuses to start a noRot entity with a rotation.
+    no_rotation = load_prototypes()[2]
+    # An entry may end with a key, which other entries' extra lines name as {uid:KEY} (device links).
+    keys, uid = {}, 3
+    for proto in sorted(placed):
+        for entry in placed[proto]:
+            if len(entry) > 4:
+                keys[entry[4]] = uid
+            uid += 1
     uid = 3
     for proto in sorted(placed):
         if not placed[proto]:
             continue
         out += [f"- proto: {proto}", "  entities:"]
         for gx, gy, rot, *extra in placed[proto]:
+            if proto in no_rotation:
+                rot = 0.0
             out += [f"  - uid: {uid}", "    components:", "    - type: Transform"]
             if rot:
                 out.append(f"      rot: {rot} rad")
             out += [f"      pos: {gx + 0.5},{gy + 0.5}", f"      parent: {grid_uid}"]
-            if extra:
-                out += extra[0]
+            if extra and extra[0]:
+                out += [re.sub(r"\{uid:([^}]+)\}", lambda m: str(keys[m.group(1)]), line) for line in extra[0]]
             uid += 1
 
     os.makedirs(os.path.dirname(os.path.abspath(dst)), exist_ok=True)
@@ -288,7 +465,7 @@ def wire_smes(smes_tiles, terminals, cables, cable_dirs, apc_tiles, placed):
     def apcs_in(comp):
         return len({(x, y) for x, y, _ in comp} & apc_tiles)
 
-    substations, hv, notes = set(), set(), []
+    substations, hv, notes, anchors = set(), set(), [], []
     paired = looped = 0
     for sx, sy in sorted(smes_tiles):
         term = next(((tx, ty, d) for tx, ty, d in terminals
@@ -319,16 +496,116 @@ def wire_smes(smes_tiles, terminals, cables, cable_dirs, apc_tiles, placed):
                  and not (terminal_is_station is False and c in {(x, y) for x, y, _ in gen})]
         if cands:
             substations.add(cands[0])
+            anchors.append(anchor)
     for sub in substations:
         placed["SubstationBasic"].append((sub[0], sub[1], 0.0))
     # A substation tile's own cable is on the station side.
     hv = {c for c in hv if (c[0], c[1]) not in substations}
     summary = (f"{paired} SMES with a terminal, {len(substations)} substations, {looped} bypassed (both sides one network), "
                f"{len(hv)} generator-side cables of {sum(len(v) for v in cable_dirs.values())}")
-    return hv, substations, summary
+    return hv, substations, anchors, summary
 
 
-def convert(src, dst, z, margin, rules):
+def unpowered_areas(vg13):
+    """vg13 areas with requires_power = 0 (own or inherited; code/game/area): shuttles, pods and the like run without
+    an APC."""
+    own = {}
+    for f in glob.glob(os.path.join(vg13, "code", "**", "*.dm"), recursive=True):
+        current = None
+        for line in open(f, encoding="utf-8", errors="replace"):
+            if line.startswith("/area"):
+                current = line.split("//")[0].strip().rstrip("{").strip()
+                continue
+            if current and line.strip() and not line[0].isspace():
+                current = None
+            m = re.match(r"\s+requires_power\s*=\s*(\w+)", line)
+            if current and m:
+                own[current] = m.group(1) not in ("0", "FALSE", "null")
+
+    def requires(path):
+        while path.startswith("/area"):
+            if path in own:
+                return own[path]
+            path = path.rsplit("/", 1)[0]
+        return True
+
+    return requires
+
+
+LV_REACH = 2  # tiles: SS14 cables power receivers within 3 (ExtensionCable ranges); a tile of margin.
+
+
+def route_lv(apc_tiles, areas, tiles, walls, placed, powered):
+    """SS14 LV ("apc extension") cable for each APC: a tree from the APC that comes within LV_REACH of every machine
+    and light in its area that takes power, growing each time by the cheapest path to the nearest one still out of
+    reach. It keeps to the area's floor where it can (walls cost 3, other areas 4) and never crosses space."""
+    import heapq
+    by_area = collections.defaultdict(list)
+    for t in sorted(apc_tiles):
+        if t in areas:
+            by_area[areas[t]].append(t)
+    consumers = collections.defaultdict(set)
+    for proto, entries in placed.items():
+        if proto not in powered:
+            continue
+        for e in entries:
+            t = (e[0], e[1])
+            if areas.get(t) in by_area and t not in apc_tiles:
+                consumers[areas[t]].add(t)
+    reach = [(dx, dy) for dx in range(-LV_REACH, LV_REACH + 1) for dy in range(-LV_REACH, LV_REACH + 1)
+             if dx * dx + dy * dy <= LV_REACH * LV_REACH]
+
+    lv, unreachable, cut_off = set(), 0, []
+    for area, apcs in by_area.items():
+        tree = set(apcs)
+        # cover: cable tile -> machines a cable there powers.
+        cover = collections.defaultdict(set)
+        for (tx, ty) in consumers[area]:
+            for dx, dy in reach:
+                cover[(tx + dx, ty + dy)].add((tx, ty))
+        left = set(consumers[area])
+        for t in tree:
+            left -= cover.get(t, set())
+        while left:
+            dist, prev, heap, goal = {}, {}, [], None
+            for t in tree:
+                dist[t] = 0
+                heap.append((0, t))
+            heapq.heapify(heap)
+            while heap:
+                d, t = heapq.heappop(heap)
+                if d > dist[t]:
+                    continue
+                if cover.get(t, set()) & left:
+                    goal = t
+                    break
+                x, y = t
+                for nb in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if tiles.get(nb, 0) == 0:
+                        continue
+                    step = 3 if nb in walls else 1 if areas.get(nb) == area else 4
+                    if d + step < dist.get(nb, 1 << 30):
+                        dist[nb] = d + step
+                        prev[nb] = t
+                        heapq.heappush(heap, (d + step, nb))
+            if goal is None:
+                unreachable += len(left)
+                cut_off.append(f"{area.rsplit('/', 1)[-1]} ({len(left)})")
+                break
+            t = goal
+            while t not in tree:
+                tree.add(t)
+                left -= cover.get(t, set())
+                t = prev[t]
+            left -= cover.get(goal, set())
+        lv |= tree
+    n = sum(len(c) for c in consumers.values())
+    print(f"LV: {len(lv)} cable tiles for {n} powered machines in {len(by_area)} APC areas, {unreachable} out of reach"
+          + (f": {', '.join(cut_off)}" if cut_off else ""))
+    return lv
+
+
+def convert(src, dst, z, margin, rules, rig_power=False, station=None):
     defs, cells = dmm.parse(src)
     level = {(x, y): k for (x, y, zz), k in cells.items() if zz == z}
     if not level:
@@ -350,6 +627,7 @@ def convert(src, dst, z, margin, rules):
     placed = collections.defaultdict(list)  # proto -> [(x, y, rot)]
     unmapped = collections.Counter()
     lattice = []
+    vacuum = set()  # vg13 airless turfs: floor without air
     areas = {}  # tile -> area path
     walls = set()
     apc_tiles = set()
@@ -357,8 +635,12 @@ def convert(src, dst, z, margin, rules):
     pipe_tiles = set()
     pipe_conflicts = 0
     smes_tiles = set()
+    docks = []  # (x, y, proto, rot)
     terminals = []  # (x, y, vg13 dir): the dir points at the machine the terminal feeds
     cable_dirs = collections.defaultdict(list)
+    belts = collections.defaultdict(list)  # vg13 conveyor id_tag -> uid keys of its belts
+    conveyor_keys = []
+    switches = []  # (x, y, id_tag, convdir, extra)
 
     def tile_id(name):
         if name not in tilemap:
@@ -369,6 +651,7 @@ def convert(src, dst, z, margin, rules):
         if not (x0 <= x <= x1 and y0 <= y <= y1):
             continue
         gx, gy = x - x0, y - y0
+        tile_area = next((a.path for a in defs[key] if a.path.startswith("/area")), "")
         for a in defs[key]:
             if a.path.startswith("/turf"):
                 rule = rules.tile(a.path)
@@ -376,6 +659,8 @@ def convert(src, dst, z, margin, rules):
                     unmapped[a.path] += 1
                     continue
                 tiles[(gx, gy)] = tile_id(rule["tile"])
+                if "airless" in a.path or a.path.endswith("/vacuum"):
+                    vacuum.add((gx, gy))
                 if "proto" in rule:
                     walls.add((gx, gy))
                     placed[rule["proto"]].append((gx, gy, 0.0))
@@ -386,12 +671,39 @@ def convert(src, dst, z, margin, rules):
                 if rule is None:
                     unmapped[a.path] += 1
                     continue
+                if "dock" in rule:
+                    # A docking port on an airlock: SS14's docking airlock replaces it, facing the port's dir.
+                    docks.append((gx, gy, rule["dock"], DIR_ROT.get(dir_of(a), 0.0)))
+                    continue
+                if "names" in rule:
+                    # Landmarks say what they are by name (a job's start, latejoin, the observer start).
+                    name = a.vars.get("name", "").strip('"')
+                    proto = rule["names"].get(name)
+                    if proto is None:
+                        unmapped[f"{a.path} {name}"] += 1
+                    else:
+                        placed[proto].append((gx, gy, 0.0))
+                    continue
                 if rule.get("drop"):
+                    continue
+                if "conveyor" in rule:
+                    tag = a.vars.get("id_tag", "").strip('"')
+                    if rule["conveyor"] == "switch":
+                        convdir = int(a.vars.get("convdir", "1" if "/oneway" in a.path else "0"))
+                        switches.append((gx, gy, tag, convdir, pixel_offset(a, rule)))
+                    else:
+                        key = f"conveyor{len(conveyor_keys)}"
+                        conveyor_keys.append(key)
+                        belts[tag].append(key)
+                        placed[rule["proto"]].append((gx, gy, DIR_ROT[conveyor_forward(a)], [], key))
                     continue
                 if "tile" in rule:
                     # Lattice and the like are tiles in SS14; they only apply over bare space.
                     lattice.append((gx, gy, rule["tile"]))
                     continue
+                if "under" in rule:
+                    # An object vg13 stands on bare space: a clear tile for it to anchor to (still space to atmos).
+                    lattice.append((gx, gy, rule["under"]))
                 if "disposal" in rule:
                     placed[disposal_proto(rule["disposal"], a)].append((gx, gy, DIR_ROT.get(dir_of(a), 0.0)))
                     continue
@@ -412,8 +724,8 @@ def convert(src, dst, z, margin, rules):
                     color = ["    - type: AtmosPipeColor", f"      color: '{rule['color']}'"] if "color" in rule else None
                     placed[proto].append((gx, gy, rot, color) if color else (gx, gy, rot))
                     continue
-                rot = DIR_ROT.get(dir_of(a), 0.0) if rule.get("rot") == "dir" else 0.0
-                if rule["proto"] == "APCBasic":
+                rot = DIR_ROT.get(dir_of(a, rule), 0.0) if rule.get("rot") == "dir" else                     DIR8_ROT.get(dir_of(a, rule), 0.0) if rule.get("rot") == "dir8" else 0.0
+                if rule.get("apc"):
                     apc_tiles.add((gx, gy))
                 if rule.get("smes"):
                     smes_tiles.add((gx, gy))
@@ -421,10 +733,91 @@ def convert(src, dst, z, margin, rules):
                 if rule.get("terminal"):
                     terminals.append((gx, gy, dir_of(a)))
                     continue
-                extra = device_state(rule, a)
-                placed[rule["proto"]].append((gx, gy, rot, extra) if extra else (gx, gy, rot))
+                proto = rule["proto"]
+                if "states" in rule:
+                    # A variant picked by the map's icon_state (or base_state): a windoor's hinge side.
+                    var = (a.vars.get("base_state") or a.vars.get("icon_state") or "").strip('"')
+                    proto = rule["states"].get(var, proto)
+                if "open" in rule and var_flag_value(a, "density") is False:
+                    # Mapped open (density = 0): the open variant.
+                    proto = rule["open"]
+                extra = (device_state(rule, a) or []) + pixel_offset(a, rule)
+                if rule.get("paint") and a.vars.get("icon_state"):
+                    # `paint: true`: a painting's picture is its icon_state.
+                    extra += ["    - type: VgPainting", "      paint: " + json.dumps(a.vars["icon_state"].strip().strip('"'))]
+                if rule.get("name") and a.vars.get("name"):
+                    # `name: true` keeps the name vg13's map gives it ("Confession Booth").
+                    extra += ["    - type: MetaData", "      name: " + json.dumps(a.vars["name"].strip().strip('"'))]
+                if a.path.startswith("/obj/machinery/door/airlock") and "id_tag" not in rule:
+                    # vg13 airlocks keep their id_tag (access controllers find them by it) and start bolted when
+                    # mapped locked.
+                    tag = a.vars.get("id_tag", "").strip().strip('"')
+                    if tag:
+                        extra += ["    - type: VgIdTag", f"      idTag: {json.dumps(tag)}"]
+                    if var_flag_value(a, "locked"):
+                        extra += ["    - type: DoorBolt", "      boltsDown: true"]
+                if "fields" in rule:
+                    # `fields: {Component: {yamlField: dmVar}}` copies vg13 vars the map sets (a requests console's
+                    # department). Text stays text; numbers stay numbers.
+                    for comp, fields in rule["fields"].items():
+                        lines = []
+                        for field, var in fields.items():
+                            # A `?` in front marks a vg13 boolean (1/0) for a bool field.
+                            flag = var.startswith("?")
+                            v = a.vars.get(var.lstrip("?"))
+                            if v is None:
+                                continue
+                            v = v.strip()
+                            if flag:
+                                lines.append(f"      {field}: " + ("false" if v in ("0", "null", "FALSE") else "true"))
+                                continue
+                            lines.append(f"      {field}: " + (json.dumps(v.strip('"')) if v.startswith('"') else v))
+                        if lines:
+                            extra += ["    - type: " + comp] + lines
+                if rule.get("gas_sensor"):
+                    # `gas_sensor: true`: vg13 air sensors report pressure and temperature, plus what the map adds.
+                    metrics = re.findall(r'"([^"]*)"', a.vars.get("metrics_monitored", ""))
+                    extra += ["    - type: VgGasSensor"] + (["      metrics: " + json.dumps(metrics)] if metrics else [])
+                if rule.get("air_control"):
+                    # `air_control: true`: a vg13 air control console's sensors (id_tag = name) and tank devices.
+                    lines = []
+                    sensors = re.findall(r'"([^"]*)"\s*=\s*"([^"]*)"', a.vars.get("sensors", ""))
+                    if sensors:
+                        lines.append("      sensors:")
+                        for tag, name in sensors:
+                            lines += [f"      - tag: {json.dumps(tag)}", f"        name: {json.dumps(name)}"]
+                    for field, var in (("inputTag", "input_tag"), ("outputTag", "output_tag")):
+                        v = a.vars.get(var, "").strip().strip('"')
+                        if v:
+                            lines.append(f"      {field}: {json.dumps(v)}")
+                    if lines:
+                        extra += ["    - type: VgAirControl"] + lines
+                if rule.get("vent_off"):
+                    # `vent_off: true`: vg13 vents start off unless the map turns them on (dual-port airlock vents).
+                    extra += ["    - type: GasVentPump", f"      enabled: {str(var_flag(a, 'on')).lower()}"]
+                if rule.get("access"):
+                    # `access: true` copies vg13's req_access_txt / req_one_access_txt.
+                    extra += access_reader(a) or []
+                if "area_tag" in rule:
+                    # `area_tag: Component` tags it with its vg13 area, for things vg13 links by area (morgue signs).
+                    extra += ["    - type: " + rule["area_tag"], f"      idTag: {json.dumps(tile_area)}"]
+                placed[proto].append((gx, gy, rot, extra) if extra else (gx, gy, rot))
 
-    hv, substations, grid_summary = wire_smes(smes_tiles, terminals, cables, cable_dirs, apc_tiles, placed)
+    for gx, gy, tag, convdir, extra in switches:
+        placed["TwoWayLever"].append((gx, gy, 0.0, extra + (switch_links(belts[tag], convdir) if belts[tag] else [])))
+    print(f"{len(conveyor_keys)} conveyor belts, {len(switches)} switches")
+    for dx, dy, proto, rot in docks:
+        for other in placed:
+            if "Airlock" in other:
+                placed[other] = [e for e in placed[other] if (e[0], e[1]) != (dx, dy)]
+        placed[proto].append((dx, dy, rot))
+    print(f"{len(docks)} docks")
+    hv, substations, anchors, grid_summary = wire_smes(smes_tiles, terminals, cables, cable_dirs, apc_tiles, placed)
+    if rig_power:
+        # Development: a debug generator on each SMES that feeds a substation, so the station has power without the
+        # engine. It sits on the HV cable the substation takes from.
+        placed["DebugGenerator"] = [(x, y, 0.0) for x, y in anchors]
+        print(f"rigged power: {len(anchors)} debug generators")
     hv_tiles = {(x, y) for x, y, _ in hv}
     # A tile whose cables are all on the generator side is HV only; one that also has a station cable keeps both.
     all_hv = {t for t in hv_tiles if all((t[0], t[1], i) in hv for i in range(len(cable_dirs[t])))}
@@ -437,18 +830,36 @@ def convert(src, dst, z, margin, rules):
     cables |= {t for t in apc_tiles if t in hv_tiles}
     placed["CableMV"] = [(gx, gy, 0.0) for gx, gy in sorted(cables)]
     print(grid_summary + f"; {sum(1 for t in apc_tiles if t in hv_tiles)} of {len(apc_tiles)} APCs sit on the generator side")
-    # vg13 powers an APC's whole area. SS14's machines only take power from LV cable, so every floor tile of an area
-    # with an APC gets LV, which makes the APC's network its area (the decision in docs/_VG/port-decisions.md).
+    # SS14's machines take power from LV cable near them (the decision in docs/_VG/port-decisions.md: SS14's cables,
+    # with real LV runs from each APC to the machines of its area).
     apc_areas = {areas[t] for t in apc_tiles if t in areas}
-    placed["CableApcExtension"] = [(gx, gy, 0.0) for (gx, gy), ap in sorted(areas.items())
-                                   if ap in apc_areas and tiles.get((gx, gy), 0) != 0 and (gx, gy) not in walls
-                                   and (gx, gy) not in smes_tiles]
+    powered = load_prototypes()[3]
+    lv = route_lv(apc_tiles, areas, tiles, walls, placed, powered)
+    placed["CableApcExtension"] = [(gx, gy, 0.0) for gx, gy in sorted(lv)]
+    # vg13 areas that need no power (shuttles, pods): their machines need none either.
+    requires = unpowered_areas(os.path.join(os.path.dirname(os.path.abspath(src)), ".."))
+    free = 0
+    for proto in list(placed):
+        if proto not in powered:
+            continue
+        entries = []
+        for e in placed[proto]:
+            if not requires(areas.get((e[0], e[1]), "/area")):
+                extra = list(e[3]) if len(e) > 3 and e[3] else []
+                e = (e[0], e[1], e[2], extra + ["    - type: ApcPowerReceiver", "      needsPower: false"]) + tuple(e[4:])
+                free += 1
+            entries.append(e)
+        placed[proto] = entries
+    print(f"{free} machines in vg13 areas that need no power")
 
     for gx, gy, name in lattice:
         if tiles.get((gx, gy), 0) == 0:
             tiles[(gx, gy)] = tile_id(name)
+            vacuum.add((gx, gy))
 
-    entities = write_map(dst, tilemap, tiles, placed)
+    # vg13 has gravity per area, not from a generator, so a station grid gets gravity of its own.
+    entities = write_map(dst, tilemap, tiles, placed, station=station, inherent_gravity=station is not None,
+                         vacuum=vacuum)
 
     # SS14 splits a grid into pieces that touch only at corners; report them, since cables and pipes do not cross.
     todo = {t for t, i in tiles.items() if i != 0}
@@ -483,6 +894,9 @@ def main():
     ap.add_argument("--margin", type=int, default=3)
     ap.add_argument("--mapping", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "mapping.yml"))
     ap.add_argument("--check", action="store_true", help="validate mapping.yml against the prototypes and exit")
+    ap.add_argument("--rig-power", action="store_true",
+                    help="development: a debug generator on each SMES, so the station is powered without the engine")
+    ap.add_argument("--station", help="make the grid this station (the gameMap's station id), with inherent gravity")
     args = ap.parse_args()
 
     rules = Rules(args.mapping)
@@ -495,7 +909,7 @@ def main():
         sys.exit("fix mapping.yml first")
     if not args.src or not args.dst:
         ap.error("src and dst are required")
-    convert(args.src, args.dst, args.z, args.margin, rules)
+    convert(args.src, args.dst, args.z, args.margin, rules, args.rig_power, args.station)
 
 
 if __name__ == "__main__":

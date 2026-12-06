@@ -94,6 +94,8 @@ public sealed class ChangelingSlimeTests : InteractionTest
         "Test that a changeling transforming between slimes wont lose a storage")]
     public async Task TransformPreserveStorage()
     {
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.Storage, false)); // VG: checks SS14's storage window
+        await RunTicks(2); // VG
         var lingIdentityComp = Comp<ChangelingIdentityComponent>(Player);
         Assume.That(_changelingIdentity.TryGetDataFromOriginal(SPlayer,
             STarget!.Value,
@@ -202,6 +204,13 @@ public sealed class ChangelingSlimeTests : InteractionTest
         // Does the apple still exist?
         Assert.That(_container.TryGetContainingContainer(appleEnt, out _), Is.False, "The apple is still in a container after the changeling transformed out of slime form.");
         Assert.That(_transform.InRange(SPlayer, appleEnt, 1), Is.True, "The apple is not within range after the changeling transformed out of slime form.");
+    }
+
+    // VG: back on after a test that turned vg13 storage off.
+    [TearDown]
+    public async Task VgStorageBackOn()
+    {
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.Storage, true));
     }
 
     private ItemGridPiece GetStorageControl(NetEntity target)

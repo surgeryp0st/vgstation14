@@ -16,9 +16,11 @@ namespace Content.Tests.Shared
     public sealed class DamageTest : ContentUnitTest
     {
         private static readonly ProtoId<DamageGroupPrototype> BruteDamageGroup = "Brute";
-        private static readonly ProtoId<DamageTypePrototype> RadiationDamageType = "Radiation";
-        private static readonly ProtoId<DamageTypePrototype> SlashDamageType = "Slash";
-        private static readonly ProtoId<DamageTypePrototype> PiercingDamageType = "Piercing";
+        // VG: names of this test's own. The port renames SS14's damage types to vg13's when prototypes load, and this
+        // test is about the arithmetic of SS14's resistance sets.
+        private static readonly ProtoId<DamageTypePrototype> RadiationDamageType = "TestRadiation";
+        private static readonly ProtoId<DamageTypePrototype> SlashDamageType = "TestSlash";
+        private static readonly ProtoId<DamageTypePrototype> PiercingDamageType = "TestPiercing";
 
         private IPrototypeManager _prototypeManager;
 
@@ -49,72 +51,72 @@ namespace Content.Tests.Shared
             // Check that it properly split up the groups into types
             FixedPoint2 damage;
             Assert.That(damageSpec.GetTotal(), Is.EqualTo(FixedPoint2.New(8)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Blunt", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestBlunt", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(2)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Piercing", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestPiercing", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(2)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Slash", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestSlash", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(1)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Radiation", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestRadiation", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(3)));
 
             // check that integer multiplication works
             damageSpec = damageSpec * 2;
             Assert.That(damageSpec.GetTotal(), Is.EqualTo(FixedPoint2.New(16)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Blunt", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestBlunt", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(4)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Piercing", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestPiercing", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(4)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Slash", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestSlash", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(2)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Radiation", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestRadiation", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(6)));
 
             // check that float multiplication works
             damageSpec = damageSpec * 2.2f;
-            Assert.That(damageSpec.DamageDict.TryGetValue("Blunt", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestBlunt", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(8.8)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Piercing", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestPiercing", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(8.8)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Slash", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestSlash", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(4.4)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Radiation", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestRadiation", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(13.2)));
             Assert.That(damageSpec.GetTotal(), Is.EqualTo(FixedPoint2.New(8.8 + 8.8 + 4.4 + 13.2)));
 
             // check that integer division works
             damageSpec = damageSpec / 2;
-            Assert.That(damageSpec.DamageDict.TryGetValue("Blunt", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestBlunt", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(4.4)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Piercing", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestPiercing", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(4.4)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Slash", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestSlash", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(2.2)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Radiation", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestRadiation", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(6.6)));
 
             // check that float division works
             damageSpec = damageSpec / 2.2f;
-            Assert.That(damageSpec.DamageDict.TryGetValue("Blunt", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestBlunt", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(2)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Piercing", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestPiercing", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(2)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Slash", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestSlash", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(1)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Radiation", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestRadiation", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(3)));
 
             // Lets also test the constructor with damage types and damage groups works properly.
             damageSpec = new(_prototypeManager.Index(BruteDamageGroup), 4);
-            Assert.That(damageSpec.DamageDict.TryGetValue("Blunt", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestBlunt", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(1.33)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Slash", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestSlash", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(1.33)));
-            Assert.That(damageSpec.DamageDict.TryGetValue("Piercing", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestPiercing", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(1.34))); // doesn't divide evenly, so the 0.01 goes to the last one
 
             damageSpec = new(_prototypeManager.Index(PiercingDamageType), 4);
-            Assert.That(damageSpec.DamageDict.TryGetValue("Piercing", out damage));
+            Assert.That(damageSpec.DamageDict.TryGetValue("TestPiercing", out damage));
             Assert.That(damage, Is.EqualTo(FixedPoint2.New(4)));
         }
 
@@ -134,17 +136,17 @@ namespace Content.Tests.Shared
 
             // Apply once
             damageSpec = DamageSpecifier.ApplyModifierSet(damageSpec, modifierSet);
-            Assert.That(damageSpec.DamageDict["Blunt"], Is.EqualTo(FixedPoint2.New(25)));
-            Assert.That(damageSpec.DamageDict["Piercing"], Is.EqualTo(FixedPoint2.New(-40))); // became healing
-            Assert.That(damageSpec.DamageDict["Slash"], Is.EqualTo(FixedPoint2.New(6)));
-            Assert.That(damageSpec.DamageDict["Radiation"], Is.EqualTo(FixedPoint2.New(44.25)));
+            Assert.That(damageSpec.DamageDict["TestBlunt"], Is.EqualTo(FixedPoint2.New(25)));
+            Assert.That(damageSpec.DamageDict["TestPiercing"], Is.EqualTo(FixedPoint2.New(-40))); // became healing
+            Assert.That(damageSpec.DamageDict["TestSlash"], Is.EqualTo(FixedPoint2.New(6)));
+            Assert.That(damageSpec.DamageDict["TestRadiation"], Is.EqualTo(FixedPoint2.New(44.25)));
 
             // And again, checking for some other behavior
             damageSpec = DamageSpecifier.ApplyModifierSet(damageSpec, modifierSet);
-            Assert.That(damageSpec.DamageDict["Blunt"], Is.EqualTo(FixedPoint2.New(30)));
-            Assert.That(damageSpec.DamageDict["Piercing"], Is.EqualTo(FixedPoint2.New(-40))); // resistances don't apply to healing
-            Assert.That(!damageSpec.DamageDict.ContainsKey("Slash"));  // Reduction reduced to 0, and removed from specifier
-            Assert.That(damageSpec.DamageDict["Radiation"], Is.EqualTo(FixedPoint2.New(65.62)));
+            Assert.That(damageSpec.DamageDict["TestBlunt"], Is.EqualTo(FixedPoint2.New(30)));
+            Assert.That(damageSpec.DamageDict["TestPiercing"], Is.EqualTo(FixedPoint2.New(-40))); // resistances don't apply to healing
+            Assert.That(!damageSpec.DamageDict.ContainsKey("TestSlash"));  // Reduction reduced to 0, and removed from specifier
+            Assert.That(damageSpec.DamageDict["TestRadiation"], Is.EqualTo(FixedPoint2.New(65.62)));
         }
 
         private const string ModifierTestSetId = "ModifierTestSet";
@@ -152,27 +154,27 @@ namespace Content.Tests.Shared
         // Default damage Yaml
         private readonly string _damagePrototypes = $@"
 - type: damageType
-  id: Blunt
+  id: TestBlunt
   name: damage-type-blunt
 
 - type: damageType
-  id: Slash
+  id: TestSlash
   name: damage-type-slash
 
 - type: damageType
-  id: Piercing
+  id: TestPiercing
   name: damage-type-piercing
 
 - type: damageType
-  id: Heat
+  id: TestHeat
   name: damage-type-heat
 
 - type: damageType
-  id: Shock
+  id: TestShock
   name: damage-type-shock
 
 - type: damageType
-  id: Cold
+  id: TestCold
   name: damage-type-cold
 
 # Poison damage. Generally caused by various reagents being metabolised.
@@ -181,7 +183,7 @@ namespace Content.Tests.Shared
   name: damage-type-poison
 
 - type: damageType
-  id: Radiation
+  id: TestRadiation
   name: damage-type-radiation
 
 # Damage due to being unable to breathe.
@@ -205,17 +207,17 @@ namespace Content.Tests.Shared
   id: Brute
   name: damage-group-brute
   damageTypes:
-    - Blunt
-    - Slash
-    - Piercing
+    - TestBlunt
+    - TestSlash
+    - TestPiercing
 
 - type: damageGroup
   id: Burn
   name: damage-group-burn
   damageTypes:
-    - Heat
-    - Shock
-    - Cold
+    - TestHeat
+    - TestShock
+    - TestCold
 
 # Airloss (sometimes called oxyloss)
 # Caused by asphyxiation or bloodloss.
@@ -235,7 +237,7 @@ namespace Content.Tests.Shared
   name: damage-group-toxin
   damageTypes:
     - Poison
-    - Radiation
+    - TestRadiation
 
 - type: damageGroup
   id: Genetic
@@ -246,44 +248,44 @@ namespace Content.Tests.Shared
 - type: damageModifierSet
   id: Metallic
   coefficients:
-    Blunt: 0.7
-    Slash: 0.5
-    Piercing: 0.7
-    Shock: 1.2
+    TestBlunt: 0.7
+    TestSlash: 0.5
+    TestPiercing: 0.7
+    TestShock: 1.2
   flatReductions:
-    Blunt: 5
+    TestBlunt: 5
 
 - type: damageModifierSet
   id: Inflatable
   coefficients:
-    Blunt: 0.5
-    Piercing: 2.0
-    Heat: 0.5
-    Shock: 0
+    TestBlunt: 0.5
+    TestPiercing: 2.0
+    TestHeat: 0.5
+    TestShock: 0
   flatReductions:
-    Blunt: 5
+    TestBlunt: 5
 
 - type: damageModifierSet
   id: Glass
   coefficients:
-    Blunt: 0.5
-    Slash: 0.5
-    Piercing: 0.5
-    Heat: 0
-    Shock: 0
+    TestBlunt: 0.5
+    TestSlash: 0.5
+    TestPiercing: 0.5
+    TestHeat: 0
+    TestShock: 0
   flatReductions:
-    Blunt: 5
+    TestBlunt: 5
 
 - type: damageModifierSet
   id: {ModifierTestSetId}
   coefficients:
-    Piercing: -2
-    Slash: 3
-    Radiation: 1.5
+    TestPiercing: -2
+    TestSlash: 3
+    TestRadiation: 1.5
   flatReductions:
-    Blunt: -5
-    Slash: 8
-    Radiation: 0.5
+    TestBlunt: -5
+    TestSlash: 8
+    TestRadiation: 0.5
 
 - type: damageContainer
   id: Biological
@@ -299,8 +301,8 @@ namespace Content.Tests.Shared
   supportedGroups:
     - Brute
   supportedTypes:
-    - Heat
-    - Shock
+    - TestHeat
+    - TestShock
 ";
     }
 }

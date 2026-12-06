@@ -31,9 +31,11 @@
     temperature: 293.15
     heatCapacity: 21000
 
+# VG: SS14's kudzu is dormant; Kudzu and WeakKudzu are vg13's kudzu below.
 - type: entity
   parent: [ BaseKudzu, SolutionFood ]
-  id: Kudzu
+  id: SS14Kudzu # VG: was Kudzu
+  categories: [ HideSpawnMenu ] # VG:
   name: kudzu
   description: A rapidly growing, dangerous plant. WHY ARE YOU STOPPING TO LOOK AT IT?!
   components:
@@ -108,8 +110,9 @@
     - Ruminant
 
 - type: entity
-  parent: Kudzu
-  id: WeakKudzu
+  parent: SS14Kudzu # VG: was Kudzu
+  id: SS14WeakKudzu # VG: was WeakKudzu
+  categories: [ HideSpawnMenu ] # VG:
   suffix: Weak
   components:
   - type: Kudzu
@@ -124,7 +127,7 @@
     - id: CrystalCyan
 
 - type: entity
-  parent: Kudzu
+  parent: SS14Kudzu # VG: was Kudzu
   id: KudzuFlowerFriendly
   name: floral carpet
   description: A colorful carpet of flowers sprawling in every direction. You're not sure whether to take it down or leave it up.
@@ -340,3 +343,18 @@
   components:
   - type: Kudzu
     spreadChance: 0 #appears during pulsation. It shouldnt spreading.
+
+# VG: vg13's vines replace kudzu: Kudzu is a patch of vg13's kudzu line, and WeakKudzu (a junk-crate item) a packet
+# of its seeds.
+- type: entity
+  parent: VgVine
+  id: Kudzu
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VgVine
+    line: VgSeedKudzu
+
+- type: entity
+  parent: VgSeedsKudzuseed
+  id: WeakKudzu
+  categories: [ HideSpawnMenu ]

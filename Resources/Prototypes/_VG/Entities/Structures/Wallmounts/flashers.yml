@@ -1,0 +1,188 @@
+# vg13 flashers (flasher.dm) and flasher buttons (buttons.dm): see VgFlasherSystem. The mounted flash and the button stand
+# on the floor turf and are drawn onto the wall by their pixel offset (see wallmounts.yml).
+- type: entity
+  parent: BaseStructure
+  id: VgFlasher
+  name: mounted flash
+  description: A wall-mounted flashbulb device.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/stationobjs.rsi
+    noRot: true
+    layers:
+    - state: mflash1
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: mflash_flash
+      map: ["enum.VgFlasherVisuals.Flashing"]
+      visible: false
+  - type: Icon
+    sprite: _VG/obj/stationobjs.rsi
+    state: mflash1
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { state: mflash1 }
+          False: { state: mflash1-p }
+      enum.VgFlasherVisuals.Flashing:
+        enum.VgFlasherVisuals.Flashing:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+        mask:
+        - MachineMask
+  - type: ApcPowerReceiver
+    powerLoad: 2
+  - type: ExtensionCableReceiver
+  - type: DeviceLinkSink
+    ports:
+    - Trigger
+  - type: VgFlasher
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 /obj/machinery/flasher/portable: dense, flashes those who run past while it's wrenched down.
+- type: entity
+  parent: BaseStructure
+  id: VgPortableFlasher
+  name: portable flasher
+  description: A portable flashing device. Wrench to activate and deactivate. Cannot detect slow movements.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: false
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: ApcPowerReceiver
+    powerLoad: 2
+  - type: ExtensionCableReceiver
+  - type: DeviceLinkSink
+    ports:
+    - Trigger
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Sprite
+    sprite: _VG/obj/stationobjs.rsi
+    noRot: true
+    layers:
+    - state: pflash1
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: pflash-s
+      map: ["enum.AnchorVisuals.Anchored"]
+      visible: false
+    - state: pflash_flash
+      map: ["enum.VgFlasherVisuals.Flashing"]
+      visible: false
+  - type: Icon
+    sprite: _VG/obj/stationobjs.rsi
+    state: pflash1
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { state: pflash1 }
+          False: { state: pflash1-p }
+      enum.AnchorVisuals.Anchored:
+        enum.AnchorVisuals.Anchored:
+          True: { visible: true }
+          False: { visible: false }
+      enum.VgFlasherVisuals.Flashing:
+        enum.VgFlasherVisuals.Flashing:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.35,-0.35,0.35,0.35"
+        density: 100
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Anchorable
+  - type: VgFlasher
+    strength: 8
+    proximity: true
+
+- type: entity
+  parent: BaseStructure
+  id: VgFlasherButton
+  name: flasher button
+  description: A remote control switch for a mounted flasher.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/objects.rsi
+    noRot: true
+    layers:
+    - state: launcherbtt
+      map: ["enum.VgFlasherButtonVisuals.Active"]
+  - type: Icon
+    sprite: _VG/obj/objects.rsi
+    state: launcherbtt
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgFlasherButtonVisuals.Active:
+        enum.VgFlasherButtonVisuals.Active:
+          True: { state: launcheract }
+          False: { state: launcherbtt }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+        mask:
+        - MachineMask
+  - type: ApcPowerReceiver
+    powerLoad: 2
+  - type: ExtensionCableReceiver
+  - type: VgFlasherButton

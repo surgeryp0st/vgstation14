@@ -1,0 +1,4 @@
+- files: ["space_under.png"]
+  license: "AGPL-3.0-or-later"
+  copyright: "Blank (fully transparent) tile made for vgstation14."
+  source: "https://github.com/surgeryp0st/vgstation14"

@@ -331,123 +331,21 @@
   products:
     Vinaigrette: 3
 
-- type: reaction
-  id: BananaBreakdown
-  source: true
-  requiredMixerCategories:
-  - Centrifuge
-  reactants:
-    JuiceBanana:
-      amount: 10
-  products:
-    Sugar: 5
-    Potassium: 5
+# VG: BananaBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
-- type: reaction
-  id: OilBreakdown
-  requiredMixerCategories:
-  - Centrifuge
-  reactants:
-    Oil:
-      amount: 10
-  products:
-    Fat: 6
-    Water: 3
-    Protein: 1 #water & protein represent aqueous proteins
+# VG: OilBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
-#- type: reaction
-#  id: SugarBreakdown
-#  source: true
-#  minTemp: 520
-#  reactants:
-#    Sugar:
-#      amount: 4
-#  products:
-#    Carbon: 1
-#    Oxygen: 1
-#    Hydrogen: 2
+# VG: AllicinBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
-- type: reaction
-  id: AllicinBreakdown
-  source: true
-  requiredMixerCategories:
-  - Centrifuge
-  reactants:
-    Allicin:
-      amount: 4
-  products:
-    Sulfur: 2
-    Carbon: 1
-    Water: 1
+# VG: NutrimentBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
-- type: reaction
-  id: NutrimentBreakdown
-  source: true
-  requiredMixerCategories:
-  - Centrifuge
-  reactants:
-    Nutriment:
-      amount: 5
-  products:
-    Water: 2
-    Carbon: 2
-    Sugar: 1
+# VG: FatBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
-- type: reaction
-  id: FatBreakdown
-  source: true
-  requiredMixerCategories:
-  - Electrolysis
-  reactants:
-    Fat:
-      amount: 15
-  products:
-    Carbon: 5
-    Hydrogen: 10
-    Oxygen: 1
+# VG: UncookedAnimalProteinBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
-# Proteins are hydrocarbons
-- type: reaction
-  id: UncookedAnimalProteinBreakdown
-  source: true
-  requiredMixerCategories:
-  - Electrolysis
-  reactants:
-    UncookedAnimalProteins:
-      amount: 10
-  products:
-    Carbon: 2
-    Hydrogen: 4
-    Phosphorus: 3
-    Oxygen: 1
+# VG: ProteinBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
-- type: reaction
-  id: ProteinBreakdown
-  source: true
-  requiredMixerCategories:
-  - Electrolysis
-  reactants:
-    Protein:
-      amount: 10
-  products:
-    Carbon: 2
-    Hydrogen: 4
-    Phosphorus: 3
-    Oxygen: 1
-
-# Vitamin = Healthy = Green = Nitrogenous
-- type: reaction
-  id: VitaminBreakdown
-  source: true
-  requiredMixerCategories:
-  - Centrifuge
-  reactants:
-    Vitamin:
-      amount: 4
-  products:
-    Carbon: 1
-    Water: 1
-    Nitrogen: 2
+# VG: VitaminBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
 - type: reaction
   id: ReduceMilk #makes Cream renewable

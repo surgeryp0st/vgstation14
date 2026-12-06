@@ -33,6 +33,23 @@ public sealed partial class VgGrinderDumpSystem : EntitySystem
             return;
 
         var inserted = 0;
+        if (TryComp<VgGrinderComponent>(ent, out var vg))
+        {
+            // vg13: a bag fills the grinder to the brim, with whatever vg13 can refine.
+            foreach (var item in args.DumpQueue)
+            {
+                if (EntityManager.System<VgGrinderSystem>().TryInsert(ent, item, args.User, fromBag: true))
+                    inserted++;
+            }
+
+            if (inserted > 0)
+                args.PlaySound = true;
+            if (inserted < args.DumpQueue.Count)
+                _popup.PopupEntity(Loc.GetString("vg-grinder-dump-full", ("machine", ent.Owner)), ent, args.User);
+
+            return;
+        }
+
         foreach (var item in args.DumpQueue)
         {
             if (ent.Comp.InputContainer.ContainedEntities.Count >= ent.Comp.StorageMaxEntities)

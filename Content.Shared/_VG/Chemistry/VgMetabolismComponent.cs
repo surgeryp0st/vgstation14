@@ -12,4 +12,12 @@ public sealed partial class VgMetabolismComponent : Component
     /// </summary>
     [ViewVariables]
     public Dictionary<string, int> Ticks = new();
+
+    /// <summary>
+    ///     vg13 adj_temp a reagent picked up from how hot or cold it was when eaten or drunk (vg13
+    ///     adjust_consumed_reagents_temp()), for reagents without one of their own; averaged by volume as more goes in.
+    ///     Forgotten once the reagent is gone.
+    /// </summary>
+    [ViewVariables]
+    public Dictionary<string, float> ConsumedTemperature = new();
 }

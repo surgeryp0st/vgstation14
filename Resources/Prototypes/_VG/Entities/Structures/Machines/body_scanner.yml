@@ -1,0 +1,94 @@
+# vg13 /obj/machinery/bodyscanner (adv_med.dm). SS14's medical scanner is the cloning scanner and stays separate.
+- type: entity
+  id: VgBodyScanner
+  parent: [ BaseMachinePowered, BaseConstructibleMachineDestructible ]
+  name: body scanner
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cryogenics3.rsi
+    layers:
+    - state: body_scanner_0
+      map: [ "enum.VgBodyScannerVisuals.Occupied" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgBodyScannerVisuals.Occupied:
+        enum.VgBodyScannerVisuals.Occupied:
+          True: { state: body_scanner_1 }
+          False: { state: body_scanner_0 }
+  - type: VgBodyScanner
+  - type: ActiveListener
+  - type: ContainerContainer
+    containers:
+      vg-body-scanner: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vg-body-scanner
+  - type: Machine
+    board: VgBodyScannerMachineCircuitboard
+  - type: Construction
+    graph: Machine
+    node: machine
+    containers:
+    - machine_parts
+    - machine_board
+  - type: ApcPowerReceiver
+    powerLoad: 125
+  - type: PowerState
+    idlePowerDraw: 125
+    workingPowerDraw: 250
+  - type: PointLight
+    enabled: false
+    color: "#64C864"
+    radius: 3
+    energy: 2
+  - type: UserInterface
+    interfaces:
+      enum.VgBodyScannerUiKey.Key:
+        type: VgBodyScannerBoundUserInterface
+  - type: Physics
+    bodyType: Static
+  - type: Climbable
+  - type: GuideHelp
+    guides:
+    - MedicalDoctor
+
+# vg13 /obj/machinery/bodyscanner/upgraded: phasic scanning modules list every chemical and print on "print".
+- type: entity
+  parent: VgBodyScanner
+  id: VgBodyScannerUpgraded
+  name: advanced body scanner
+  components:
+  - type: Machine
+    board: VgBodyScannerUpgradedMachineCircuitboard
+
+# vg13 /obj/item/weapon/circuitboard/fullbodyscanner: three scanning modules.
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgBodyScannerMachineCircuitboard
+  name: Circuit board (Full Body Scanner)
+  description: A circuit board used to run a medical bodyscanner.
+  components:
+  - type: Sprite
+    state: medical
+  - type: MachineBoard
+    prototype: VgBodyScanner
+    tagRequirements:
+      VgScanningModule:
+        amount: 3
+        defaultPrototype: VgScanningModule
+
+# vg13 /obj/machinery/bodyscanner/upgraded: built with three phasic scanning modules (scanning 3).
+- type: entity
+  parent: VgBodyScannerMachineCircuitboard
+  id: VgBodyScannerUpgradedMachineCircuitboard
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MachineBoard
+    prototype: VgBodyScanner
+    tagRequirements:
+      VgScanningModule:
+        amount: 3
+        defaultPrototype: VgScanningModulePhasic

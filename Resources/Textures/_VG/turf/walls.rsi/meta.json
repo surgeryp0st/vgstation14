@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/turf/walls.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "rwall0"
+    },
+    {
+      "name": "metal0"
+    },
+    {
+      "name": "metal1"
+    },
+    {
+      "name": "metal2"
+    },
+    {
+      "name": "metal3"
+    },
+    {
+      "name": "metal4"
+    },
+    {
+      "name": "metal5"
+    },
+    {
+      "name": "metal6"
+    },
+    {
+      "name": "metal7"
+    },
+    {
+      "name": "metal8"
+    },
+    {
+      "name": "metal9"
+    },
+    {
+      "name": "metal10"
+    },
+    {
+      "name": "metal11"
+    },
+    {
+      "name": "metal12"
+    },
+    {
+      "name": "metal13"
+    },
+    {
+      "name": "metal14"
+    },
+    {
+      "name": "metal15"
+    },
+    {
+      "name": "riveted"
+    },
+    {
+      "name": "rwall1"
+    },
+    {
+      "name": "rwall2"
+    },
+    {
+      "name": "rwall3"
+    },
+    {
+      "name": "rwall4"
+    },
+    {
+      "name": "rwall5"
+    },
+    {
+      "name": "rwall6"
+    },
+    {
+      "name": "rwall7"
+    },
+    {
+      "name": "rwall8"
+    },
+    {
+      "name": "rwall9"
+    },
+    {
+      "name": "rwall10"
+    },
+    {
+      "name": "rwall11"
+    },
+    {
+      "name": "rwall12"
+    },
+    {
+      "name": "rwall13"
+    },
+    {
+      "name": "rwall14"
+    },
+    {
+      "name": "rwall15"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+# vg13 /obj/machinery/portable_atmospherics/pump (pump.dm): see VgPortablePumpSystem. Wrenches onto connector ports;
+# takes a gas tank to pump into or out of. vg13 gives it no description.
+- type: entity
+  parent: [ BaseStructureDynamic, StructureWheeled ]
+  id: VgPortablePump
+  name: Portable Air Pump
+  components:
+  - type: InteractionOutline
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    sprite: _VG/obj/atmos.rsi
+    noRot: true
+    layers:
+    - state: psiphon_0
+      map: [ "enum.VgPortablePumpVisuals.On" ]
+    - state: siphon-open
+      map: [ "enum.VgPortablePumpVisuals.Tank" ]
+      visible: false
+    - state: siphon-connector
+      map: [ "enum.VgPortablePumpVisuals.Port" ]
+      visible: false
+  - type: Icon
+    sprite: _VG/obj/atmos.rsi
+    state: psiphon_0
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgPortablePumpVisuals.On:
+        enum.VgPortablePumpVisuals.On:
+          True: { state: psiphon_1 }
+          False: { state: psiphon_0 }
+      enum.VgPortablePumpVisuals.Tank:
+        enum.VgPortablePumpVisuals.Tank:
+          True: { visible: true }
+          False: { visible: false }
+      enum.VgPortablePumpVisuals.Port:
+        enum.VgPortablePumpVisuals.Port:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.3"
+        density: 190
+        mask:
+        - SmallMobMask
+        layer:
+        - MachineLayer
+  - type: ActivatableUI
+    key: enum.VgPortablePumpUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.VgPortablePumpUiKey.Key:
+        type: VgPortablePumpBoundUserInterface
+  - type: AtmosDevice
+    requireAnchored: false
+    joinSystem: true
+  - type: ContainerContainer
+    containers:
+      tank_slot: !type:ContainerSlot {}
+  - type: NodeContainer
+    nodes:
+      port:
+        !type:PortablePipeNode
+        nodeGroupID: Pipe
+        rotationsEnabled: false
+        volume: 1
+  - type: GasPortable
+  - type: VgPortablePump
+    tankSlot:
+      name: comp-gas-canister-slot-name-gas-tank
+      whitelist:
+        components:
+        - GasTank
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 140
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

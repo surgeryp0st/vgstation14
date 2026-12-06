@@ -1,6 +1,7 @@
 using Content.Server.Body.Components;
 using Content.Server.Temperature.Components;
 using Content.Shared._VG.Body;
+using Content.Shared._VG.Preferences;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
@@ -39,6 +40,42 @@ public sealed partial class VgBodySystem
     private static readonly string[] FaintWords = { "dizzy", "woosey", "faint" };
 
     /// <summary>
+    ///     vg13 handle_blood()'s regeneration, in vg13 units: 0.1 a tick, 0.6 more with nutriment in the body and 1.2
+    ///     more with iron (hematogen candy) or, for greys, zeta dust. Zeta dust drains 0.2 from anyone else instead.
+    /// </summary>
+    private float RegenerateBlood(EntityUid uid, BloodstreamComponent bloodstream)
+    {
+        if (!_vgSolutions.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals))
+            return 0.1f;
+
+        var grey = _species.Get(uid)?.ID == "Grey";
+        var zeta = chemicals.ContainsPrototype("zetadust");
+        if (zeta && !grey)
+            return -0.2f;
+
+        // vg13 M_REGEN: a big chunky boost, and twice what nutriment, iron and zeta dust give, using them up.
+        var regen = Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, uid, Content.Shared._VG.Genetics.VgMutations.Regenerate);
+        var mult = regen ? 2f : 1f;
+        var amount = regen ? 0.5f : 0.1f;
+        foreach (var (reagent, boost, present) in new[]
+                 {
+                     ("Nutriment", 0.6f, chemicals.ContainsPrototype("Nutriment")),
+                     ("Iron", 1.2f, chemicals.ContainsPrototype("Iron")),
+                     ("zetadust", 1.2f, zeta),
+                 })
+        {
+            if (!present)
+                continue;
+
+            amount += boost * mult;
+            if (regen && bloodstream.BloodSolution is { } solution)
+                _vgSolutions.RemoveReagent(solution, reagent, FixedPoint2.New(0.5f));
+        }
+
+        return amount;
+    }
+
+    /// <summary>
     ///     vg13 handle_blood(). The SS14 bloodstream's blood solution is the vessel; vg13 amounts are scaled onto it.
     /// </summary>
     protected override void HandleBlood(Entity<VgBodyComponent> ent)
@@ -54,12 +91,17 @@ public sealed partial class VgBodySystem
         var blood = _bloodstream.GetBloodLevel((ent, bloodstream)) * VgBloodVolumeMax;
 
         // Very slow regeneration.
-        // TODO VG: nutriment and iron speed it up, once vg13 chemistry is in.
-        if (blood > 0 && blood < VgBloodVolumeMax)
-            _bloodstream.TryModifyBloodLevel((ent, bloodstream), FixedPoint2.New(0.1f * scale));
+        // vg13 anaemics only make blood up to just above the safe level, and lose what's over it now and then.
+        var anemic = TryComp<VgHandicapsComponent>(ent, out var handicaps) && handicaps.Has(VgDisability.Anemia);
+        if (anemic && blood > BloodVolumeSafe + 10 && Random.Prob(0.04f))
+            _bloodstream.TryModifyBloodLevel((ent, bloodstream), FixedPoint2.New(-10 * scale));
 
-        // A damaged heart doesn't pump the blood properly, so it may as well not be there.
-        if (ent.Comp.Organs.Count > 0)
+        if (blood > 0 && blood < (anemic ? BloodVolumeSafe + 10 : VgBloodVolumeMax))
+            _bloodstream.TryModifyBloodLevel((ent, bloodstream), FixedPoint2.New(RegenerateBlood(ent, bloodstream) * scale));
+
+        // A damaged heart doesn't pump the blood properly, so it may as well not be there. Only for species with a
+        // heart (vg13 has_organ["heart"]): mushroom people have blood but no heart.
+        if (SpeciesHasOrgan(ent, VgOrgans.Heart))
         {
             if (!ent.Comp.Organs.TryGetValue(VgOrgans.Heart, out var heart))
                 blood = 0;

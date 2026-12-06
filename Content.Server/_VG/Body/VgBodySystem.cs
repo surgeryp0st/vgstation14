@@ -18,9 +18,17 @@ public sealed partial class VgBodySystem : SharedVgBodySystem
 {
     [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private Content.Shared.Chemistry.EntitySystems.SharedSolutionContainerSystem _vgSolutions = default!;
     [Dependency] private IRobustRandom Random = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
     [Dependency] private VgStatusSystem _status = default!;
+    [Dependency] private Content.Shared._VG.Species.VgSpeciesSystem _species = default!;
+    [Dependency] private EntityQuery<Content.Shared.Mobs.Components.MobStateComponent> _mobStateQuery = default!;
+
+    /// <summary>
+    ///     vg13 last_emote_sound, per mob.
+    /// </summary>
+    private readonly Dictionary<EntityUid, TimeSpan> _lastScreamSound = new();
 
     /// <summary>
     ///     vg13 BLOOD_VOLUME_MAX, used to scale vg13 blood amounts onto the SS14 bloodstream until blood is ported.
@@ -30,9 +38,13 @@ public sealed partial class VgBodySystem : SharedVgBodySystem
     public override void Initialize()
     {
         base.Initialize();
+        InitializeHead();
+        InitializeYank();
 
         SubscribeLocalEvent<VgBodyComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<VgBodyComponent, ComponentShutdown>((uid, _, _) => _lastScreamSound.Remove(uid));
         SubscribeLocalEvent<VgBodyComponent, Content.Shared._VG.Radiation.VgNosebleedEvent>(OnNosebleed);
+        SubscribeLocalEvent<VgBodyComponent, Content.Shared.Mobs.MobStateChangedEvent>(OnMobStateChanged);
     }
 
     /// <summary>
@@ -54,9 +66,78 @@ public sealed partial class VgBodySystem : SharedVgBodySystem
         Dirty(ent);
     }
 
+    /// <summary>
+    ///     vg13 seconds between scream sounds (last_emote_sound, "prevent scream spam").
+    /// </summary>
+    private static readonly TimeSpan ScreamSoundCooldown = TimeSpan.FromSeconds(3);
+
     protected override void Scream(EntityUid uid)
     {
-        _chat.TryEmoteWithChat(uid, "Scream", ignoreActionBlocker: true);
+        AudibleScream(uid);
+    }
+
+    /// <summary>
+    ///     vg13 audible_scream() (a forced "scream" emote, /datum/emote/living/carbon/sound/run_emote()): the dead make
+    ///     no sound at all, nor does anything that feels no pain. Otherwise the mob screams even unconscious, but the
+    ///     scream sound plays once in 3 seconds at most ("screams in agony!"); a scream in between is only the line
+    ///     "screams!". So a shotgun's pellets, landing together, make one scream.
+    /// </summary>
+    public void AudibleScream(EntityUid uid)
+    {
+        if (_mobStateQuery.TryComp(uid, out var mobState) && mobState.CurrentState == Content.Shared.Mobs.MobState.Dead)
+            return;
+        if (!FeelsPain(uid) || _species.Get(uid)?.NoPain == true)
+            return;
+
+        var now = Timing.CurTime;
+        if (_lastScreamSound.TryGetValue(uid, out var last) && now - last < ScreamSoundCooldown)
+        {
+            _chat.VgEmoteLine(uid, Loc.GetString("chat-emote-msg-scream"));
+            return;
+        }
+
+        _lastScreamSound[uid] = now;
+        // SS14's scream emote plays the species' scream; the line is vg13's sound_message.
+        if (_chat.TryEmoteWithoutChat(uid, "Scream", ignoreActionBlocker: true))
+            _chat.VgEmoteLine(uid, Loc.GetString("vg-emote-scream-agony"));
+        else
+            _chat.VgEmoteLine(uid, Loc.GetString("chat-emote-msg-scream"));
+    }
+
+    protected override float BloodLossReagents(EntityUid uid, float factor)
+    {
+        if (!TryComp<BloodstreamComponent>(uid, out var bloodstream) ||
+            !_vgSolutions.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals))
+        {
+            return factor;
+        }
+
+        if (chemicals.ContainsReagent("hyperzine", null))
+            factor += 0.3f;
+        if (chemicals.ContainsReagent("inaprovaline", null))
+            factor -= 0.3f;
+        if (chemicals.ContainsReagent("bicaridine", null))
+            factor -= 0.3f;
+        // Clotting agent and biofoam stop bleeding entirely; feverfew, a powerful anticoagulant, overrides them.
+        if (chemicals.ContainsReagent("clotting_agent", null) || chemicals.ContainsReagent("biofoam", null))
+            factor = 0;
+        if (chemicals.ContainsReagent("feverfew", null))
+            factor = 1;
+
+        if (TryComp<Content.Shared.Temperature.Components.TemperatureComponent>(uid, out var temperature) &&
+            temperature.Temperature < 170)
+        {
+            factor = 0;
+        }
+
+        return factor;
+    }
+
+    protected override bool HasClottingAgent(EntityUid uid)
+    {
+        return TryComp<BloodstreamComponent>(uid, out var bloodstream) &&
+               _vgSolutions.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals) &&
+               chemicals.ContainsReagent("clotting_agent", null);
     }
 
     protected override void RemoveBlood(EntityUid uid, float amount)

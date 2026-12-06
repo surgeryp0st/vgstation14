@@ -1,0 +1,165 @@
+# vg13 /obj/machinery/dna_scannernew (dna_modifier.dm): VgDnaScannerSystem. Holds someone with DNA for the DNA modifier
+# console next to it.
+- type: entity
+  id: VgDnaScanner
+  parent: [ BaseMachinePowered, BaseConstructibleMachineDestructible ]
+  name: DNA modifier
+  description: A machine that scans the DNA structures of an organism for use with adjacent machinery. Can modify an organism's DNA as well as perform other functions with the use of a console.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/Cryogenic2.rsi
+    noRot: true
+    layers:
+    - state: scanner_0
+      map: [ "enum.VgDnaScannerVisuals.Occupied" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgDnaScannerVisuals.Occupied:
+        enum.VgDnaScannerVisuals.Occupied:
+          True: { state: scanner_1 }
+          False: { state: scanner_0 }
+  - type: VgDnaScanner
+  - type: ContainerContainer
+    containers:
+      vg-dna-scanner: !type:ContainerSlot
+      vg-dna-scanner-beaker: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vg-dna-scanner
+    - vg-dna-scanner-beaker
+  - type: Machine
+    board: VgDnaScannerMachineCircuitboard
+  - type: Construction
+    graph: Machine
+    node: machine
+    containers:
+    - machine_parts
+    - machine_board
+  - type: ApcPowerReceiver
+    powerLoad: 50
+  - type: PowerState
+    idlePowerDraw: 50
+    workingPowerDraw: 300
+  - type: Physics
+    bodyType: Static
+  - type: Climbable
+
+# vg13 /obj/item/weapon/circuitboard/clonescanner.
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgDnaScannerMachineCircuitboard
+  name: Circuit board (Cloning Scanner)
+  description: A circuit board used to run a medical cloning scanner.
+  components:
+  - type: Sprite
+    state: medical
+  - type: MachineBoard
+    prototype: VgDnaScanner
+    tagRequirements:
+      VgScanningModule:
+        amount: 1
+        defaultPrototype: VgScanningModule
+      VgManipulator:
+        amount: 1
+        defaultPrototype: VgManipulator
+      VgMicroLaser:
+        amount: 1
+        defaultPrototype: VgMicroLaser
+      VgConsoleScreen:
+        amount: 1
+        defaultPrototype: VgConsoleScreen
+
+# vg13 /obj/machinery/computer/scan_consolenew: VgDnaConsoleSystem.
+- type: entity
+  parent: BaseStructure
+  id: VgDnaConsole
+  name: DNA Modifier Access Console
+  description: Uses a DNA modifier to manipulate DNA via radiation as well as perform other functions.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/computer.rsi
+    noRot: true
+    layers:
+    - state: dna
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Icon
+    sprite: _VG/obj/computer.rsi
+    state: dna
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { state: dna }
+          False: { state: dna0 }
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: ExtensionCableReceiver
+  - type: LitOnPowered
+  - type: PointLight
+    radius: 3
+    energy: 1
+    color: "#6496FA" # vg13 LIGHT_COLOR_BLUE
+  - type: VgDnaConsole
+  - type: ContainerContainer
+    containers:
+      vg-dna-console-disk: !type:ContainerSlot
+      board: !type:Container
+  - type: ActivatableUI
+    key: enum.VgDnaConsoleUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.VgDnaConsoleUiKey.Key:
+        type: VgDnaConsoleBoundUserInterface
+  - type: Computer
+    board: VgDnaConsoleComputerCircuitboard
+  - type: Construction
+    graph: Computer
+    node: computer
+    containers:
+    - board
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 /obj/item/weapon/circuitboard/scan_consolenew.
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: VgDnaConsoleComputerCircuitboard
+  name: Circuit board (DNA Machine)
+  description: A circuit board for running a computer used in Genetics.
+  components:
+  - type: Sprite
+    state: cpu_medical
+  - type: ComputerBoard
+    prototype: VgDnaConsole

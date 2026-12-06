@@ -59,6 +59,17 @@ public sealed partial class MiscTab : Control
         Control.AddOptionCheckBox(Content.Shared._VG.CCVar.VgCCVars.ShowPopups, VgShowPopupsCheckBox); // VG
         Control.AddOptionCheckBox(CCVars.HudHeldItemShow, ShowHeldItemCheckBox);
         Control.AddOptionCheckBox(CCVars.CombatModeIndicatorsPointShow, ShowCombatModeIndicatorsCheckBox);
+        // VG: how far the mouse may move on a click before it's a drag, in screen pixels; and vg13's attack animations.
+        Control.AddOption(new OptionSliderFloatCVar(Control, IoCManager.Resolve<Robust.Shared.Configuration.IConfigurationManager>(),
+            CCVars.DragDropDeadZone, VgDragDeadZoneSlider, 0, 64, 1, (_, px) => $"{px:0}px"));
+        Control.AddOptionDropDown(Content.Shared._VG.CCVar.VgCCVars.AttackAnimation, VgAttackAnimationDropDown, new List<OptionDropDownCVar<string>.ValueOption>
+        {
+            new("item", Loc.GetString("vg-ui-options-attack-animation-item")),
+            new("person", Loc.GetString("vg-ui-options-attack-animation-person")),
+            new("none", Loc.GetString("vg-ui-options-attack-animation-none")),
+        });
+        Control.AddOptionCheckBox(Content.Shared._VG.CCVar.VgCCVars.Stumble, VgStumbleCheckBox); // VG
+        Control.AddOptionCheckBox(Content.Shared._VG.CCVar.VgCCVars.StepPrediction, VgStepPredictionCheckBox); // VG
         Control.AddOptionCheckBox(CCVars.OpaqueStorageWindow, OpaqueStorageWindowCheckBox);
         Control.AddOptionCheckBox(CCVars.ChatEnableFancyBubbles, FancySpeechBubblesCheckBox);
         Control.AddOptionCheckBox(CCVars.ChatFancyNameBackground, FancyNameBackgroundsCheckBox);

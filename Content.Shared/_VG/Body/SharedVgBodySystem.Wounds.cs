@@ -41,6 +41,17 @@ public abstract partial class SharedVgBodySystem
     }
 
     /// <summary>
+    ///     vg13 fix_vein end_step(): every internal wound in the limb is gone.
+    /// </summary>
+    public void RemoveInternalWounds(Entity<VgBodyComponent> ent, VgLimb limb)
+    {
+        limb.Wounds.RemoveAll(IsInternal);
+        limb.InternallyBleeding = false;
+        UpdateDamages(ent, limb);
+        Dirty(ent);
+    }
+
+    /// <summary>
     ///     vg13 <c>wounds += new /datum/wound/internal_bleeding(damage)</c>: a bleeding vein, even beside another.
     /// </summary>
     public void OpenVein(Entity<VgBodyComponent> ent, VgLimb limb, float damage)
@@ -151,6 +162,38 @@ public abstract partial class SharedVgBodySystem
     }
 
     /// <summary>
+    ///     vg13 morathial: <c>W.heal_damage(amount, TRUE)</c> on every wound of every limb, internal bleeding by
+    ///     <paramref name="internalAmount"/>.
+    /// </summary>
+    public void HealEveryWound(Entity<VgBodyComponent> ent, float amount, float internalAmount)
+    {
+        foreach (var limb in ent.Comp.Limbs.Values)
+        {
+            if (limb.Wounds.Count == 0)
+                continue;
+
+            foreach (var wound in limb.Wounds)
+            {
+                HealWound(wound, IsInternal(wound) ? internalAmount : amount, true);
+            }
+
+            UpdateDamages(ent, limb);
+        }
+
+        Dirty(ent);
+        WriteBackTotals(ent);
+    }
+
+    /// <summary>
+    ///     vg13 <c>owner.reagents.has_reagent(CLOTTING_AGENT)</c>: bleeding wounds don't make the limb bleed. The
+    ///     bloodstream is the server's.
+    /// </summary>
+    protected virtual bool HasClottingAgent(EntityUid uid)
+    {
+        return false;
+    }
+
+    /// <summary>
     ///     vg13 /datum/wound/heal_damage(). Returns the healing left over for other wounds.
     /// </summary>
     private float HealWound(VgWound wound, float amount, bool healsInternal = false)
@@ -231,6 +274,7 @@ public abstract partial class SharedVgBodySystem
     {
         var hasBlood = ent.Comp.HasBlood;
         var clamped = false;
+        var clotting = HasClottingAgent(ent);
 
         limb.NumberWounds = 0;
         limb.BruteDamage = 0;
@@ -251,7 +295,8 @@ public abstract partial class SharedVgBodySystem
             if (limb.IsOrganic && hasBlood && IsBleeding(wound))
             {
                 wound.BleedTimer--;
-                limb.Status |= VgLimbStatus.Bleeding;
+                if (!clotting)
+                    limb.Status |= VgLimbStatus.Bleeding;
             }
 
             clamped |= wound.Clamped;
@@ -259,7 +304,7 @@ public abstract partial class SharedVgBodySystem
         }
 
         // Things tend to bleed if they're cut open.
-        if (limb.Open > 0 && !clamped && limb.IsOrganic && hasBlood)
+        if (limb.Open > 0 && !clamped && limb.IsOrganic && hasBlood && !clotting)
             limb.Status |= VgLimbStatus.Bleeding;
 
         ent.Comp.NumberWounds = 0;
@@ -296,13 +341,17 @@ public abstract partial class SharedVgBodySystem
             }
 
             // Slow natural healing. Wounds this big don't close by themselves.
+            // vg13 M_REGEN: wounds up to 50 close, twice as fast.
+            var regen = Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, ent, Content.Shared._VG.Genetics.VgMutations.Regenerate);
             var heal = 0f;
-            if (wound.Damage < 15)
+            if (wound.Damage < 15 || regen && wound.Damage <= 50)
                 heal += 0.2f;
             if (IsTreated(wound) && wound.Damage < 50)
                 heal += 0.3f;
 
             heal *= _organRegenerationMultiplier;
+            if (regen)
+                heal *= 2;
             heal /= limb.Wounds.Count + 1;
             heal = MathF.Round(heal, 1);
             HealWound(wound, heal);

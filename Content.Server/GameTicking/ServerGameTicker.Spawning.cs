@@ -135,7 +135,7 @@ namespace Content.Server.GameTicking
             bool lateJoin = true,
             bool silent = false)
         {
-            var character = GetPlayerProfile(player);
+            var character = GetPlayerProfile(player).VgRandomised(); // VG: vg13 "Always Random Name/Body"
 
             var jobBans = _banManager.GetJobBans(player.UserId);
             if (jobBans == null || jobId != null && jobBans.Contains(jobId)) //TODO: use IsRoleBanned directly?
@@ -215,6 +215,15 @@ namespace Content.Server.GameTicking
                 // had no available job priorities (ie Captain on Dev) set, then the player will spawn as a ghost
             }
 
+            // VG: development can join everyone as one species with its default look (vg.dev_join_species).
+            if (!LobbyEnabled && Cfg.GetCVar(Content.Shared._VG.CCVar.VgCCVars.DevJoinSpecies) is { Length: > 0 } devSpecies &&
+                ProtoMan.HasIndex<SpeciesPrototype>(devSpecies))
+            {
+                character = HumanoidCharacterProfile.DefaultWithSpecies(devSpecies)
+                    .WithName(HumanoidCharacterProfile.RandomWithSpecies(devSpecies).Name)
+                    .WithJobPriorities(character.JobPriorities);
+            }
+
             // We raise this event to allow other systems to handle spawning this player themselves. (e.g. late-join wizard, etc)
             var bev = new PlayerBeforeSpawnEvent(player, character, jobId, lateJoin, station);
             RaiseLocalEvent(bev);
@@ -235,6 +244,10 @@ namespace Content.Server.GameTicking
             if (jobBans != null)
                 restrictedRoles.UnionWith(jobBans);
 
+            // VG: development can join everyone as one job (vg.dev_join_job).
+            if (!LobbyEnabled && Cfg.GetCVar(Content.Shared._VG.CCVar.VgCCVars.DevJoinJob) is { Length: > 0 } devJob &&
+                _stationJobs.TryGetJobSlot(station, devJob, out var devSlots) && devSlots != 0)
+                jobId ??= devJob;
             // Pick best job best on prefs.
             jobId ??= _stationJobs.PickBestAvailableJobWithPriority(station,
                 character.JobPriorities,
@@ -399,6 +412,7 @@ namespace Content.Server.GameTicking
             if (DummyTicker)
                 return;
 
+            RaiseLocalEvent(new _VG.Lobby.VgObservingEvent(player)); // VG
             PlayerJoinGame(player);
             SpawnObserver(player);
         }

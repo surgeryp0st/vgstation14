@@ -179,16 +179,7 @@
   id: HotplateMachineCircuitboard
   result: HotplateMachineCircuitboard
 
-- type: latheRecipe
-  parent: [ BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
-  id: ElectrolysisUnitMachineCircuitboard
-  result: ElectrolysisUnitMachineCircuitboard
-
-- type: latheRecipe
-  parent: [ BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
-  id: CentrifugeMachineCircuitboard
-  result: CentrifugeMachineCircuitboard
-
+# VG: the electrolysis unit and centrifuge boards are gone (those machines are vg13's tools).
 - type: latheRecipe
   parent: [ BaseGoldCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
   id: ChemMasterMachineCircuitboard
