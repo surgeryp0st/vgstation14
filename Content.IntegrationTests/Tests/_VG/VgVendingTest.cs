@@ -59,7 +59,7 @@ public sealed class VgVendingTest
             vending.TrySelect((machine, vg), user, "DrinkColaCan", VgVendSource.Regular);
             Assert.That(vg.Selected, Is.Null);
         });
-        await pair.RunTicksSync(90);
+        await pair.RunTicksSync((int) (server.Timing.TickRate * 3)); // past the vend animation
 
         await server.WaitAssertion(() =>
         {
@@ -77,7 +77,7 @@ public sealed class VgVendingTest
             Assert.That(eco.Vendor.Money, Is.EqualTo(vendorBefore + 15));
             Assert.That(Count("VgSpaceCash"), Is.EqualTo(1), "five $1 chips of change, one stack");
         });
-        await pair.RunTicksSync(90);
+        await pair.RunTicksSync((int) (server.Timing.TickRate * 3)); // past the vend animation
 
         await server.WaitAssertion(() =>
         {
@@ -100,7 +100,7 @@ public sealed class VgVendingTest
 
             // Cancelling hands back the cash put in.
         });
-        await pair.RunTicksSync(90);
+        await pair.RunTicksSync((int) (server.Timing.TickRate * 3)); // past the vend animation
 
         await server.WaitAssertion(() =>
         {
@@ -125,7 +125,7 @@ public sealed class VgVendingTest
             vending.TrySelect((machine, vg), user, "DrinkSpaceMountainWindCan", VgVendSource.Premium);
             Assert.That(vg.PremiumStock["DrinkSpaceMountainWindCan"], Is.Zero);
         });
-        await pair.RunTicksSync(90);
+        await pair.RunTicksSync((int) (server.Timing.TickRate * 3)); // past the vend animation
 
         await server.WaitAssertion(() =>
         {

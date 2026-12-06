@@ -105,7 +105,7 @@ public sealed class VgNanoUiTest
 
         // Three tiles away the window goes red: no updates and no actions.
         await server.WaitPost(() => transform.SetCoordinates(human, map.GridCoords.Offset(new Vector2(-2, 0))));
-        await pair.RunTicksSync(80);
+        await pair.RunTicksSync((int) (server.Timing.TickRate * 2.7f)); // past the 2 s update interval
         await client.WaitAssertion(() =>
         {
             Assert.That(bui!.Window!.View.Status, Is.EqualTo(VgNanoStatus.Disabled));
@@ -120,7 +120,7 @@ public sealed class VgNanoUiTest
 
         // Past four tiles it closes.
         await server.WaitPost(() => transform.SetCoordinates(human, map.GridCoords.Offset(new Vector2(-5, 0))));
-        await pair.RunTicksSync(80);
+        await pair.RunTicksSync((int) (server.Timing.TickRate * 2.7f)); // past the 2 s update interval
         await server.WaitAssertion(() =>
         {
             Assert.That(sUi.IsUiOpen(console, VgNanoUiKey.Key, human), Is.False);

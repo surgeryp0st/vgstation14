@@ -1,6 +1,7 @@
 using Content.Server.Stack;
 using Content.Shared._VG.Economy;
 using Content.Shared._VG.Popups;
+using Content.Shared._VG.Storage;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Stacks;
@@ -23,6 +24,7 @@ public sealed partial class VgCashSystem : SharedVgCashSystem
     [Dependency] private VgPopupSystem _popup = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private MetaDataSystem _meta = default!;
+    [Dependency] private VgStorageSystem _vgStorage = default!;
 
     /// <summary>Above this, vg13 dispenses one chip worth the whole amount.</summary>
     public const int SingleChipAbove = 100000;
@@ -98,6 +100,8 @@ public sealed partial class VgCashSystem : SharedVgCashSystem
         if (_spesos.Count == 0)
             return;
 
+        // The chips stand in for spawned contents, so they skip vg13's bag limits as those do.
+        using var spawning = _vgStorage.SpawningContents();
         foreach (var uid in _spesos)
         {
             if (TerminatingOrDeleted(uid) || !TryComp<StackComponent>(uid, out var stack) || stack.StackTypeId != "Credit")
