@@ -165,9 +165,9 @@ Decided 2026-12-05 (the user): port **vg13's economy** before vending machines.
 |---|---|
 | Accounts | vg13's: personal accounts (number, PIN, security level, transaction log), the station account, department accounts (Command, Medical, Engineering, Science, Security, Cargo, Civilian: $500 each, $100 wage) and the vendor account. New crew get $100-250 in the bank and $100-250 in their ID's virtual wallet, and are told their account number and PIN. |
 | Wages | vg13's payroll every 15 minutes (on by default, as vg13's config): the station allowance covers every wage plus 10%, and the payroll modifier scales wages when the station account runs short. Per-job wages are vg13's. |
-| Cash | **vg13's space cash and coins replace SS14's spesos** ($1/$10/$100/$1000 bills that stack and split; coins for vending's premium items). Spesos in loot tables and fills become space cash. |
+| Cash | **vg13's space cash and coins replace SS14's spesos**: credit chips of $1/$10/$100/$1000, ten to a stack (vg13's limit), dispensed largest first (`VgCashSystem.DispenseCash`); coins flip and go in vending coin slots for premium items. SS14 spesos turn into chips a tick after they spawn, in the same bag, so loot tables, fills and cargo need no edits. Done 2026-12-05. |
 | Department money | vg13's department accounts are created now. **SS14's cargo budgets stay separate until cargo is ported**, then cargo moves onto the vg13 accounts. |
-| Order | Accounts, ID cards and wages; cash and coins; ATM (NanoUI); vending payment. Later: the accounts database console, EFTPOS and POS, debit cards, the PDA balance app. |
+| Order | Accounts, ID cards and wages (done 2026-12-05); cash and coins (done 2026-12-05); ATM (NanoUI); vending payment. Later: the accounts database console, EFTPOS and POS, debit cards, the PDA balance app. |
 
 ## Local testing and screen layout
 

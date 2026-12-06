@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/money.dmi. Stacked states composited from cashstack1-4 tinted with each chip's stack_color (code/game/objects/items/weapons/cash.dm).",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "cash1"
+    },
+    {
+      "name": "cash1_stack1"
+    },
+    {
+      "name": "cash1_stack2"
+    },
+    {
+      "name": "cash1_stack3"
+    },
+    {
+      "name": "cash1_stack4"
+    },
+    {
+      "name": "cash10"
+    },
+    {
+      "name": "cash10_stack1"
+    },
+    {
+      "name": "cash10_stack2"
+    },
+    {
+      "name": "cash10_stack3"
+    },
+    {
+      "name": "cash10_stack4"
+    },
+    {
+      "name": "cash100"
+    },
+    {
+      "name": "cash100_stack1"
+    },
+    {
+      "name": "cash100_stack2"
+    },
+    {
+      "name": "cash100_stack3"
+    },
+    {
+      "name": "cash100_stack4"
+    },
+    {
+      "name": "cash1000"
+    },
+    {
+      "name": "cash1000_stack1"
+    },
+    {
+      "name": "cash1000_stack2"
+    },
+    {
+      "name": "cash1000_stack3"
+    },
+    {
+      "name": "cash1000_stack4"
+    },
+    {
+      "name": "cashN"
+    }
+  ]
+}

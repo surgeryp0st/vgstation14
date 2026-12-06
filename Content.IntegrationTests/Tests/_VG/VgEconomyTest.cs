@@ -4,6 +4,8 @@ using Content.Server._VG.Economy;
 using Content.Shared._VG.Economy;
 using Content.Shared.Access.Systems;
 using Robust.Server.Player;
+using Content.Shared.Stacks;
+using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 
 namespace Content.IntegrationTests.Tests._VG;
@@ -121,6 +123,59 @@ public sealed class VgEconomyTest
             Assert.That(account.WageGain, Is.GreaterThan(0));
             Assert.That(eco.GetWallet(card).Money, Is.InRange(100, 250), "the ID's virtual wallet has starting money");
             Assert.That(eco.Station!.Money, Is.GreaterThan(0), "the first station allowance went out");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task SpesosBecomeCreditChips()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        EntityUid briefcase = default;
+
+        await server.WaitPost(() =>
+        {
+            entMan.SpawnEntity("SpaceCash2500", map.GridCoords);
+            briefcase = entMan.SpawnEntity("BriefcaseSyndieLobbyingBundleFilled", map.GridCoords);
+        });
+        await pair.RunTicksSync(5);
+
+        await server.WaitAssertion(() =>
+        {
+            var cash = entMan.System<VgCashSystem>();
+            var stacks = entMan.System<SharedStackSystem>();
+            var containers = entMan.System<SharedContainerSystem>();
+
+            Assert.That(entMan.Count<Content.Shared.Cargo.Components.CashComponent>(), Is.Zero, "no spesos are left");
+
+            int loose = 0, inCase = 0, chipStacks = 0;
+            var query = entMan.EntityQueryEnumerator<VgCashComponent>();
+            while (query.MoveNext(out var uid, out var chip))
+            {
+                Assert.That(stacks.GetCount(uid), Is.InRange(1, SharedVgCashSystem.MaxStack));
+                chipStacks++;
+                if (containers.TryGetContainingContainer((uid, null, null), out var c) && c.Owner == briefcase)
+                    inCase += cash.GetWorth((uid, chip));
+                else
+                    loose += cash.GetWorth((uid, chip));
+            }
+
+            // vg13's dispense_cash: $2,500 is two 1000 chips and five 100 chips.
+            Assert.That(loose, Is.EqualTo(2500));
+            Assert.That(inCase, Is.EqualTo(30000), "the briefcase's spesos turned into chips inside it");
+            Assert.That(chipStacks, Is.EqualTo(2 + 3), "a 1000 stack and a 100 stack, then three full 1000 stacks");
+
+            var fortune = cash.DispenseCash(250000, map.GridCoords);
+            Assert.That(fortune, Has.Count.EqualTo(1), "a fortune is one chip");
+            Assert.That(cash.GetWorth(fortune[0]), Is.EqualTo(250000));
+
+            var change = cash.DispenseCash(1234, map.GridCoords);
+            Assert.That(change.Sum(c => cash.GetWorth(c)), Is.EqualTo(1234));
+            Assert.That(change, Has.Count.EqualTo(4));
         });
 
         await pair.CleanReturnAsync();

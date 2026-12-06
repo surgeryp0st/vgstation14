@@ -1,0 +1,120 @@
+# vg13 coins (/obj/item/weapon/coin): flipped in hand or thrown,
+# and taken by vending machine coin slots for premium stock. Five coins to a sheet.
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: VgCoinBase
+  name: coin
+  description: Long phased out in favor of galactic credits.
+  components:
+  - type: VgCoin
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _VG/obj/coins.rsi
+    state: coin
+  - type: StaticPrice
+    price: 5
+
+- type: entity
+  parent: VgCoinBase
+  id: VgCoinIron
+  name: iron coin
+  description: Practically worthless, even for a coin.
+  components:
+  - type: Sprite
+    state: coin_iron
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 20
+
+- type: entity
+  parent: VgCoinBase
+  id: VgCoinSilver
+  name: silver coin
+  description: Not worth a lot, but it sure is shiny.
+  components:
+  - type: Sprite
+    state: coin_silver
+  - type: PhysicalComposition
+    materialComposition:
+      Silver: 20
+
+- type: entity
+  parent: VgCoinBase
+  id: VgCoinGold
+  name: gold coin
+  description: Worth its weight in gold!
+  components:
+  - type: Sprite
+    state: coin_gold
+  - type: PhysicalComposition
+    materialComposition:
+      Gold: 20
+
+- type: entity
+  parent: VgCoinBase
+  id: VgCoinPlasma
+  name: solid plasma coin
+  description: Not worth a lot, but safer to handle than raw plasma.
+  components:
+  - type: Sprite
+    state: coin_plasma
+  - type: PhysicalComposition
+    materialComposition:
+      Plasma: 20
+
+- type: entity
+  parent: VgCoinBase
+  id: VgCoinUranium
+  name: uranium coin
+  description: A heavy coin that is always warm to the touch.
+  components:
+  - type: Sprite
+    state: coin_uranium
+  - type: PhysicalComposition
+    materialComposition:
+      Uranium: 20
+
+- type: entity
+  parent: VgCoinBase
+  id: VgCoinDiamond
+  name: diamond coin
+  description: A girl's second-best friend!
+  components:
+  - type: Sprite
+    state: coin_diamond
+  - type: PhysicalComposition
+    materialComposition:
+      Diamond: 20
+
+- type: entity
+  parent: VgCoinBase
+  id: VgCoinBananium
+  name: bananium coin
+  description: A funny, rare coin minted from pure banana essence. Honk!
+  components:
+  - type: Sprite
+    state: coin_clown
+  - type: PhysicalComposition
+    materialComposition:
+      Bananium: 20
+
+- type: entity
+  parent: VgCoinBase
+  id: VgCoinPhazon
+  name: phazon coin
+  description: You're not sure how much this is worth, considering the constantly warping engravings.
+  components:
+  - type: Sprite
+    state: coin_phazon
+
+- type: entity
+  parent: VgCoinBase
+  id: VgCoinReticulite
+  name: reticulite coin
+  description: You hope places accept foreign currency with this.
+  components:
+  - type: Sprite
+    state: coin_reticulite

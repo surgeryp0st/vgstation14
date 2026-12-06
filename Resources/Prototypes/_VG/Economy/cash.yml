@@ -1,0 +1,152 @@
+# vg13 credit chips (code/game/objects/items/weapons/cash.dm): four denominations, ten chips to a stack.
+# SS14's spesos turn into these wherever they spawn (VgCashSystem).
+
+- type: stack
+  id: VgCash1
+  name: vg-stack-cash-1
+  icon: { sprite: /Textures/_VG/obj/money.rsi, state: cash1 }
+  spawn: VgSpaceCash
+  maxCount: 10
+
+- type: stack
+  id: VgCash10
+  name: vg-stack-cash-10
+  icon: { sprite: /Textures/_VG/obj/money.rsi, state: cash10 }
+  spawn: VgSpaceCash10
+  maxCount: 10
+
+- type: stack
+  id: VgCash100
+  name: vg-stack-cash-100
+  icon: { sprite: /Textures/_VG/obj/money.rsi, state: cash100 }
+  spawn: VgSpaceCash100
+  maxCount: 10
+
+- type: stack
+  id: VgCash1000
+  name: vg-stack-cash-1000
+  icon: { sprite: /Textures/_VG/obj/money.rsi, state: cash1000 }
+  spawn: VgSpaceCash1000
+  maxCount: 10
+
+- type: entity
+  parent: BaseItem
+  id: VgSpaceCash
+  name: 1 credit chip
+  description: Money money money.
+  components:
+  - type: VgCash
+    worth: 1
+  - type: Item
+    size: Tiny
+  - type: Stack
+    stackType: VgCash1
+    count: 1
+    baseLayer: base
+    layerStates: [cash1, cash1_stack1, cash1_stack2, cash1_stack3, cash1_stack4]
+    layerFunction: Threshold
+  - type: StackLayerThreshold
+    # vg13 draws stack overlay round(amount / 2.5).
+    thresholds: [2, 4, 7, 9]
+  - type: Sprite
+    sprite: _VG/obj/money.rsi
+    layers:
+    - state: cash1
+      map: ["base"]
+  - type: Appearance
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: VgSpaceCash
+  id: VgSpaceCash10
+  name: 10 credit chip
+  components:
+  - type: VgCash
+    worth: 10
+  - type: Stack
+    stackType: VgCash10
+    layerStates: [cash10, cash10_stack1, cash10_stack2, cash10_stack3, cash10_stack4]
+  - type: Sprite
+    layers:
+    - state: cash10
+      map: ["base"]
+
+- type: entity
+  parent: VgSpaceCash
+  id: VgSpaceCash100
+  name: 100 credit chip
+  components:
+  - type: VgCash
+    worth: 100
+  - type: Stack
+    stackType: VgCash100
+    layerStates: [cash100, cash100_stack1, cash100_stack2, cash100_stack3, cash100_stack4]
+  - type: Sprite
+    layers:
+    - state: cash100
+      map: ["base"]
+
+- type: entity
+  parent: VgSpaceCash
+  id: VgSpaceCash1000
+  name: 1000 credit chip
+  components:
+  - type: VgCash
+    worth: 1000
+  - type: Stack
+    stackType: VgCash1000
+    layerStates: [cash1000, cash1000_stack1, cash1000_stack2, cash1000_stack3, cash1000_stack4]
+  - type: Sprite
+    layers:
+    - state: cash1000
+      map: ["base"]
+
+# vg13's cN: one chip for a fortune over $100,000, its worth set when dispensed.
+- type: entity
+  parent: BaseItem
+  id: VgSpaceCashN
+  name: credit chip
+  description: Money money money.
+  components:
+  - type: VgCash
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _VG/obj/money.rsi
+    state: cashN
+  - type: StaticPrice
+    price: 0
+
+# Stacks of ten, for fills and mapping.
+- type: entity
+  parent: VgSpaceCash
+  id: VgSpaceCashStack
+  suffix: Full
+  components:
+  - type: Stack
+    count: 10
+
+- type: entity
+  parent: VgSpaceCash10
+  id: VgSpaceCash10Stack
+  suffix: Full
+  components:
+  - type: Stack
+    count: 10
+
+- type: entity
+  parent: VgSpaceCash100
+  id: VgSpaceCash100Stack
+  suffix: Full
+  components:
+  - type: Stack
+    count: 10
+
+- type: entity
+  parent: VgSpaceCash1000
+  id: VgSpaceCash1000Stack
+  suffix: Full
+  components:
+  - type: Stack
+    count: 10

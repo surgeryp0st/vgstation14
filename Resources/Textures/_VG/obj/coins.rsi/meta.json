@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/coins.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "coin"
+    },
+    {
+      "name": "coin_silver"
+    },
+    {
+      "name": "coin_gold"
+    },
+    {
+      "name": "coin_uranium"
+    },
+    {
+      "name": "coin_plasma"
+    },
+    {
+      "name": "coin_phazon"
+    },
+    {
+      "name": "coin_iron"
+    },
+    {
+      "name": "coin_diamond"
+    },
+    {
+      "name": "coin_adamantine"
+    },
+    {
+      "name": "coin_clown"
+    },
+    {
+      "name": "coin_mythril"
+    },
+    {
+      "name": "coin_pomf",
+      "delays": [
+        [
+          2.0,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "coin_pumf",
+      "delays": [
+        [
+          2.0,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "coin_string_overlay"
+    },
+    {
+      "name": "bottle_cap"
+    },
+    {
+      "name": "coin_reticulite"
+    }
+  ]
+}
