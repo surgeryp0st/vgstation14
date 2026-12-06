@@ -432,7 +432,7 @@ atoms:
   /obj/machinery/vending/medical: {proto: VendingMachineMedical}
   /obj/machinery/vending/engivend: {proto: VendingMachineEngivend}
   /obj/machinery/vending/autodrobe: {proto: VendingMachineTheater}
-  /obj/machinery/vending/suitdispenser: {proto: VendingMachineClothing}
+  /obj/machinery/vending/suitdispenser: {proto: VgVendingMachineSuitlord}
   /obj/machinery/vending/dinnerware: {proto: VendingMachineDinnerware}
   /obj/machinery/vending/games: {proto: VendingMachineGames}
   /obj/machinery/vending/chapel: {proto: VendingMachineChapel}
@@ -531,6 +531,14 @@ atoms:
   /obj/machinery/vending/zamsnax: {proto: VgVendingMachineZamSnax}
   /obj/machinery/vending/offlicence: {proto: VgVendingMachineOffLicence}
   /obj/machinery/vending/sovietsoda: {proto: VendingMachineSovietSoda}
+  /obj/machinery/vending/hatdispenser: {proto: VgVendingMachineHatlord}
+  /obj/machinery/vending/shoedispenser: {proto: VgVendingMachineShoelord}
+  /obj/machinery/vending/barber: {proto: VgVendingMachineBarber}
+  /obj/machinery/vending/snowgear: {proto: VgVendingMachineSnow}
+  /obj/machinery/vending/sovietvend: {proto: VgVendingMachineSoviet}
+  /obj/machinery/vending/syndicatesuits: {proto: VgVendingMachineSyndicateSuits}
+  /obj/machinery/vending/team_security: {proto: VgVendingMachineTeamSecurity}
+  /obj/machinery/vending/magivend: {proto: VendingMachineMagivend}
   /obj/machinery/vending/robotics: {proto: VendingMachineRobotics}
   /obj/machinery/vending/voxseeds: {proto: VgVendingMachineVoxSeeds}
   /obj/machinery/r_n_d/fabricator/circuit_imprinter: {proto: CircuitImprinter}

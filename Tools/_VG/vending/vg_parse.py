@@ -1,3 +1,4 @@
+import os
 """Reads vg13's vending machines (code/game/machinery/vending.dm) and the names of the items they stock.
 
 Writes vg_vending.json: machines (with list vars inherited from parent types) and item names by path.
@@ -132,6 +133,10 @@ for root, _, files in os.walk(os.path.join(VG, 'code')):
                     d[k] = v
 
 
+STOCK_DEFINES = dict(re.findall(r'^#define\s+(\w+)\s+(\d+)\s*$',
+                                open(os.path.join(VG, 'code/game/machinery/vending.dm'), encoding='utf-8', errors='replace').read(), re.M))
+
+
 def inherited(t, var):
     while t:
         if t in types and var in types[t]:
@@ -158,7 +163,9 @@ for t in sorted(types):
             # list vars set on a parent are inherited
             v = inherited(t, var)
         pairs = parse_list(v) if v else []
-        m[var] = {k: (int(re.sub(r'[^0-9-]', '', val) or 0) if val else 1) for k, val in pairs if k.startswith('/')}
+        # Amounts may be a #define of vending.dm (AUTO_DROBE_DEFAULT_STOCK).
+        m[var] = {k: (int(re.sub(r'[^0-9-]', '', STOCK_DEFINES.get(val.strip(), val)) or 0) if val else 1)
+                  for k, val in pairs if k.startswith('/')}
     for var in ['product_slogans', 'product_ads']:
         v = inherited(t, var)
         m[var] = [dm_string(k) for k, _ in parse_list(v)] if v else []

@@ -101,3 +101,203 @@
     radius: 1.5
     energy: 3.0
     color: "#b58a3c"
+
+# vg13 /obj/machinery/vending/hatdispenser
+- type: entity
+  parent: VendingMachine
+  id: VgVendingMachineHatlord
+  name: Hatlord 9000
+  description: A vending machine containing hats.
+  components:
+  - type: VendingMachine
+    pack: VgHatlordInventory
+    initialStockQuality: 1
+  - type: Sprite
+    sprite: _VG/obj/vending/hatdispenser.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#c8a45a"
+
+# vg13 /obj/machinery/vending/shoedispenser
+- type: entity
+  parent: VendingMachine
+  id: VgVendingMachineShoelord
+  name: Shoelord 9000
+  description: A vending machine containing footwear.
+  components:
+  - type: VendingMachine
+    pack: VgShoelordInventory
+    initialStockQuality: 1
+  - type: Sprite
+    sprite: _VG/obj/vending/shoedispenser.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#c8a45a"
+
+# vg13 /obj/machinery/vending/suitdispenser
+- type: entity
+  parent: VendingMachine
+  id: VgVendingMachineSuitlord
+  name: Suitlord 9000
+  description: A vending machine containing jumpsuits and dress garments.
+  components:
+  - type: VendingMachine
+    pack: VgSuitlordInventory
+    initialStockQuality: 1
+  - type: Sprite
+    sprite: _VG/obj/vending/suitdispenser.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#c8a45a"
+
+# vg13 /obj/machinery/vending/barber
+- type: entity
+  parent: VendingMachine
+  id: VgVendingMachineBarber
+  name: BarberVend
+  description: The ultimate vendor for any aspiring space stylist.
+  components:
+  - type: VendingMachine
+    pack: VgBarberVendInventory
+    initialStockQuality: 1
+  - type: Sprite
+    sprite: _VG/obj/vending/barber.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - texture: Structures/Machines/VendingMachines/maintenance_panel.png
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#d9d9d9"
+
+# vg13 /obj/machinery/vending/snowgear
+- type: entity
+  parent: VendingMachine
+  id: VgVendingMachineSnow
+  name: "Snow Man's Land"
+  description: A vending machine for the intrepid snow-settler or pioneer.
+  components:
+  - type: VendingMachine
+    pack: VgSnowMansLandInventory
+    initialStockQuality: 1
+  - type: Sprite
+    sprite: _VG/obj/vending/snowgear.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#9fd3e6"
+
+# vg13 /obj/machinery/vending/sovietvend
+- type: entity
+  parent: VendingMachine
+  id: VgVendingMachineSoviet
+  name: KomradeVendtink
+  description: "Rodina-mat' zovyot!"
+  components:
+  - type: VendingMachine
+    pack: VgKomradeVendtinkInventory
+    initialStockQuality: 1
+  - type: Sprite
+    sprite: _VG/obj/vending/sovietvend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#b53c3c"
+
+# vg13 /obj/machinery/vending/syndicatesuits
+- type: entity
+  parent: VendingMachine
+  id: VgVendingMachineSyndicateSuits
+  name: Syndicate Suits
+  description: "A vending machine containing everyone's favorite organization's clothing."
+  components:
+  - type: VendingMachine
+    pack: VgSyndicateSuitsInventory
+    initialStockQuality: 1
+  - type: Sprite
+    sprite: _VG/obj/vending/syndicatesuits.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - texture: Structures/Machines/VendingMachines/maintenance_panel.png
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#b53c3c"
+
+# vg13 /obj/machinery/vending/team_security
+- type: entity
+  parent: VendingMachine
+  id: VgVendingMachineTeamSecurity
+  name: Team Security Merch
+  description: A refurbished vending machine selling merch for Team Security.
+  components:
+  - type: VendingMachine
+    pack: VgTeamSecurityInventory
+    initialStockQuality: 1
+  - type: Sprite
+    sprite: _VG/obj/vending/team_security.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#b53c3c"

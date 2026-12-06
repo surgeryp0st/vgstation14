@@ -58,6 +58,18 @@ public sealed class VgVendingTest
                 ("VgVendingMachineNuka", "VgDrinkSodaCansNuka", 15),
                 ("VgVendingMachineZamSnax", "VgFoodZamitos", 8),
                 ("VgVendingMachineOffLicence", "VgDrinkSodaCansBlebweiser", 6),
+                // The clothing machines (vg13's clothing: Tools/_VG/clothing/gen_clothing.py).
+                ("VendingMachineTheater", "VgClothingBoxChickensuit", 5),
+                ("VendingMachineChapel", "VgClothingUnderRankChaplain", 2),
+                ("VendingMachineMagivend", "VgClothingBoxWizardRobes", 5),
+                ("VgVendingMachineHatlord", "ClothingHeadHatBowlerHat", 10),
+                ("VgVendingMachineShoelord", "ClothingShoesColorBlack", 10),
+                ("VgVendingMachineSuitlord", "ClothingUniformJumpsuitColorBlack", 10),
+                ("VgVendingMachineBarber", "VgClothingHeadBarber", 4),
+                ("VgVendingMachineSnow", "VgClothingShoesWinterboots", 10),
+                ("VgVendingMachineSoviet", "VgClothingUnderSoviet", 20),
+                ("VgVendingMachineSyndicateSuits", "VgClothingUnderSyndicateCombat", 2),
+                ("VgVendingMachineTeamSecurity", "VgFoodDonitos", 10),
             };
             foreach (var (machine, item, amount) in expected)
             {

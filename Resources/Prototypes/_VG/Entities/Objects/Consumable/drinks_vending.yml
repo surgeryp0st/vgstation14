@@ -203,6 +203,23 @@
       - ReagentId: Gin
         Quantity: 100
 
+# vg13 /obj/item/weapon/reagent_containers/food/drinks/bottle/holywater
+- type: entity
+  parent: VgDrinkVendingBottle
+  id: VgDrinkBottleHolywater
+  name: flask of Holy Water
+  description: "A flask of the chaplain's holy water."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/drinks.rsi
+    state: holyflask
+  - type: Solution
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Holywater
+        Quantity: 100
+
 # vg13 /obj/item/weapon/reagent_containers/food/drinks/bottle/kahlua
 - type: entity
   parent: VgDrinkVendingBottle

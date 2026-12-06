@@ -24,7 +24,9 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, os.path.join(HERE, '..', 'kitchen'))
 sys.path.insert(0, os.path.join(HERE, '..'))
 
+sys.path.insert(0, os.path.join(HERE, '..', 'clothing'))
 import vg_food  # noqa: E402
+from gen_clothing import Clothing  # noqa: E402
 from gen_food import camel, reagent_mapper, rsi_for, yaml_str  # noqa: E402
 
 VG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, '..', 'vgstation13')
@@ -57,6 +59,17 @@ MACHINES = {
     'nuka': ('VgVendingMachineNuka', 'VgNukaColaInventory'),
     'zamsnax': ('VgVendingMachineZamSnax', 'VgZamSnaxInventory'),
     'offlicence': ('VgVendingMachineOffLicence', 'VgOffLicenceInventory'),
+    'autodrobe': ('VendingMachineTheater', 'VgAutoDrobeInventory'),
+    'chapel': ('VendingMachineChapel', 'VgPietyVendInventory'),
+    'magivend': ('VendingMachineMagivend', 'VgMagiVendInventory'),
+    'hatdispenser': ('VgVendingMachineHatlord', 'VgHatlordInventory'),
+    'shoedispenser': ('VgVendingMachineShoelord', 'VgShoelordInventory'),
+    'suitdispenser': ('VgVendingMachineSuitlord', 'VgSuitlordInventory'),
+    'barber': ('VgVendingMachineBarber', 'VgBarberVendInventory'),
+    'snowgear': ('VgVendingMachineSnow', 'VgSnowMansLandInventory'),
+    'sovietvend': ('VgVendingMachineSoviet', 'VgKomradeVendtinkInventory'),
+    'syndicatesuits': ('VgVendingMachineSyndicateSuits', 'VgSyndicateSuitsInventory'),
+    'team_security': ('VgVendingMachineTeamSecurity', 'VgTeamSecurityInventory'),
 }
 
 # vg13 machines with no SS14 machine to stand on: a new entity with vg13's sprite.
@@ -66,6 +79,14 @@ NEW_MACHINES = {
     'nuka': ('nuka', '#b53c3c'),
     'zamsnax': ('ZamSnax', '#6abf4b'),
     'offlicence': ('offlicence', '#b58a3c'),
+    'hatdispenser': ('hats', '#c8a45a'),
+    'shoedispenser': ('shoes', '#c8a45a'),
+    'suitdispenser': ('suits', '#c8a45a'),
+    'barber': ('barber', '#d9d9d9'),
+    'snowgear': ('snow', '#9fd3e6'),
+    'sovietvend': ('soviet', '#b53c3c'),
+    'syndicatesuits': ('syndicatesuits', '#b53c3c'),
+    'team_security': ('teamsec', '#b53c3c'),
 }
 
 # Stock items the name match got wrong or couldn't decide.
@@ -291,6 +312,7 @@ def main():
     defines = vg_food.defines(VG)
     reagent = reagent_mapper()
 
+    clothing = Clothing(VG)
     drinks = {}  # vg13 path -> generated entity id
     missing = []
 
@@ -308,8 +330,19 @@ def main():
         if path.startswith(DRINKS + '/') and path in types:
             drinks.setdefault(path, 'VgDrink' + camel(path[len(DRINKS):]))
             return drinks[path]
+        # Clothing SS14 has no counterpart for: vg13's, with its sprites (Tools/_VG/clothing/gen_clothing.py).
+        worn = clothing.want(path) or clothing.want_box(path, quiet)
+        if worn:
+            return worn
         missing.append(path)
         return None
+
+    def quiet(path):
+        """resolve() for what's inside a clothing box: a miss is the box's to report, not unported stock."""
+        n = len(missing)
+        ent = resolve(path)
+        del missing[n:]
+        return ent
 
     protos, ftl = [HEADER], [HEADER]
     for vg_id, (machine, inventory) in MACHINES.items():
@@ -480,6 +513,7 @@ def main():
 
     open(OUT_PROTO, 'w', encoding='utf-8', newline='\n').write(''.join(protos))
     write_machines(machines)
+    clothing.write()
     open(OUT_DRINKS, 'w', encoding='utf-8', newline='\n').write(''.join(out))
     os.makedirs(os.path.dirname(OUT_FTL), exist_ok=True)
     ftl.insert(1, 'vg-vend-category-products = Products\n')

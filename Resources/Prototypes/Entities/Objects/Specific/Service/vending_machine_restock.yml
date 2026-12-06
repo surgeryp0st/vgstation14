@@ -143,6 +143,7 @@
   - type: VendingMachineRestock
     canRestock:
     - AutoDrobeInventory
+    - VgAutoDrobeInventory # VG: the machine's vg13 stock
   - type: Sprite
     layers:
     - state: base

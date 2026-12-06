@@ -165,15 +165,12 @@
 1	/obj/machinery/computer/rdconsole/mommi
 1	/obj/item/toy/gasha/shard
 1	/obj/machinery/sorting_machine/recycling
-1	/obj/machinery/vending/hatdispenser
-1	/obj/machinery/vending/shoedispenser
 1	/obj/item/weapon/table_parts/wood
 1	/obj/docking_port/destination/supply/station
 1	/obj/item/clothing/head/christmas/santahat/red
 1	/obj/item/clothing/gloves/knuckles
 1	/obj/item/weapon/pocket_mirror/comb
 1	/obj/item/clothing/suit/kaminacape
-1	/obj/machinery/vending/barber
 1	/obj/machinery/vending/makeup
 1	/obj/docking_port/destination/mining/station
 1	/obj/machinery/crate_weigher

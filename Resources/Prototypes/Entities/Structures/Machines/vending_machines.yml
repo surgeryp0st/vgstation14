@@ -829,7 +829,8 @@
   description: A magic vending machine.
   components:
   - type: VendingMachine
-    pack: MagiVendInventory
+    pack: VgMagiVendInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
+    initialStockQuality: 1 # VG: vg13 machines start full
   - type: DatasetVocalizer
     dataset: MagiVendAds
   - type: SpeakOnUIClosed
@@ -1262,7 +1263,8 @@
   description: A vending machine containing costumes.
   components:
   - type: VendingMachine
-    pack: AutoDrobeInventory
+    pack: VgAutoDrobeInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
+    initialStockQuality: 1 # VG: vg13 machines start full
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -1624,7 +1626,8 @@
   name: PietyVend
   components:
   - type: VendingMachine
-    pack: PietyVendInventory
+    pack: VgPietyVendInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
+    initialStockQuality: 1 # VG: vg13 machines start full
   - type: VendingMachineVisuals
     denyState: deny-unshaded
   - type: Sprite

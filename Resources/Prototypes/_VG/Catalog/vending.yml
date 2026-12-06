@@ -209,6 +209,7 @@
       VgKnifeSmall: 10
       VgKitchenKnife: 3
       DrinkGlass: 8
+      VgClothingSuitChefClassic: 2
       VgTrashBowl: 20
       VgTrashPlateCleanStack: 5
       VgCondimentPeppermill: 5
@@ -262,6 +263,7 @@
     CheapLighter: 10
   premium:
     CigarGold: 2
+    VgClothingMaskHolopipe: 1
     VgCigPackLuckyStrikeDeluxe: 5
   ads:
   - vg-vend-cigarette-ad-1
@@ -567,9 +569,18 @@
     contrabandInventory:
       ClothingEyesGlassesSecurity: 2
       FoodBoxDonut: 2
+      VgClothingHeadHelmetMetrocop: 2
+      VgClothingUnderRankMetrocop: 2
+      VgClothingSuitArmorVestMetrocop: 2
 
 - type: vgVending
   id: VendingMachineSec
+  premium:
+    VgClothingHeadHelmetSiren: 2
+    VgClothingHeadHelmetPolice: 2
+    VgClothingHeadHelmetTacticalAntichrist: 2
+    VgClothingUnderPolice: 2
+    VgClothingUnderCasualsec: 2
   ads:
   - vg-vend-security-ad-1
   - vg-vend-security-ad-2
@@ -588,6 +599,7 @@
     icon: { entity: ClothingEyesGlassesMeson }
     startingInventory:
       ClothingEyesGlassesMeson: 2
+      VgClothingGlassesScannerMaterial: 2
       Multitool: 4
       DoorElectronics: 10
       APCElectronics: 10
@@ -795,4 +807,568 @@
   id: VgVendOfflicenceSlogans
   values:
     prefix: vg-vend-offlicence-slogan-
+    count: 3
+
+# vg13 /obj/machinery/vending/autodrobe (AutoDrobe), on VendingMachineTheater.
+- type: vendingMachineInventory
+  id: VgAutoDrobeInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgClothingBoxChickensuit }
+    startingInventory:
+      VgClothingBoxChickensuit: 5
+      VgClothingBoxMonkeysuit: 5
+      VgClothingBoxXenosuit: 5
+      VgClothingBoxGladiatorsuit: 5
+      VgClothingBoxCaptaincasualoutfit: 5
+      VgClothingBoxSchoolgirloutfit: 5
+      VgClothingBoxSovietoutfit: 5
+      VgClothingBoxFakewizard: 5
+      VgClothingBoxWitch: 5
+      VgClothingBoxMarisa: 5
+      VgClothingBoxMega: 5
+      VgClothingBoxSexyclown: 5
+      VgClothingBoxSexymime: 5
+      VgClothingBoxClownpiece: 5
+      VgClothingBoxJester: 5
+      VgClothingBoxMaid: 5
+      VgClothingBoxLiberty: 5
+      VgClothingBoxAviator: 5
+      VgClothingBoxProto: 5
+      VgClothingSuitHastur: 5
+      VgClothingBoxOwl: 5
+      VgClothingBoxPirateoutfit: 5
+      VgClothingBoxLordadmiral: 5
+      VgClothingBoxPlaguedoctor: 5
+      VgClothingBoxRotten: 5
+      VgClothingBoxFrank: 5
+      VgClothingBoxMexican: 5
+      VgClothingBoxBananaSet: 5
+      VgClothingBoxFurtrapperSet: 5
+      VgClothingBoxSonicman: 5
+      VgClothingBoxSonicsuit: 5
+      VgClothingBoxTailssuit: 5
+      VgClothingBoxKnucklessuit: 5
+      VgClothingBoxAmysuit: 5
+      VgClothingBoxShadowsuit: 5
+      VgClothingBoxLepresuit: 5
+      VgClothingHeadBeret: 3
+      ClothingOuterVest: 3
+      VgClothingUnderSuitJacket: 3
+      ClothingHeadHatTophat: 3
+      VgClothingHeadCueball: 3
+      VgClothingUnderScratch: 3
+      VgClothingUnderKilt: 3
+      VgClothingGlassesMonocle: 3
+      ClothingHeadHatBowlerHat: 3
+      Cane: 3
+      VgClothingUnderSlSuit: 3
+      VgClothingMaskFakemoustache: 3
+      ClothingOuterApron: 6
+      VgClothingUnderWaiter: 3
+      VgClothingSuitImperiumMonk: 3
+      VgClothingMaskGasCyborg: 3
+      VgClothingSuitHolidaypriest: 3
+      VgClothingUnderSundress: 3
+      VgClothingHeadRabbitears: 3
+      VgClothingSuitDoshjacket: 3
+      VgClothingSuitKefkarobe: 3
+      VgClothingUnderRoll: 3
+      VgClothingHeadMitre: 3
+      VgClothingHeadCowboy: 3
+      VgClothingSuitKimonoSakura: 3
+      VgClothingHeadWidehatRed: 3
+      VgClothingSuitRedSuit: 3
+      VgClothingHeadNtFootballHelmet: 5
+      VgClothingSuitNtFootball: 5
+    contrabandInventory:
+      VgClothingBoxClownpsyche: 5
+      VgClothingSuitCardborg: 3
+      VgClothingHeadCardborg: 3
+      ClothingOuterRobesJudge: 3
+      ClothingHeadHatPwig: 3
+      VgClothingHeadSyndieFootballHelmet: 5
+      VgClothingSuitSyndieFootball: 5
+
+- type: vgVending
+  id: VendingMachineTheater
+  premium:
+    VgClothingBoxChickensuitwhite: 1
+    VgClothingSuitHgpirate: 3
+    VgClothingHeadHgpiratecap: 3
+    VgClothingHeadHelmetRoman: 3
+    VgClothingHeadHelmetRomanLegionaire: 3
+    VgClothingUnderRoman: 3
+    VgClothingShoesRoman: 3
+    VgClothingUnderStilsuit: 3
+    VgClothingHeadHelmetBreakhelmet: 3
+    VgClothingBoxJoe: 5
+    VgClothingUnderDarkholme: 3
+    VgClothingSuitWizrobeMagicianFake: 3
+    VgClothingHeadThatMagic: 3
+    VgClothingSuitKimono: 3
+    VgClothingGlovesWhite: 3
+    VgClothingBoxLola: 5
+    VgClothingUnderClownsuit: 3
+    VgClothingMaskGasOni: 3
+    VgClothingHeadHelmetSamurai: 3
+    VgClothingSuitArmorSamurai: 3
+    VgClothingGlovesFyellowInsulted: 3
+  slogans: VgVendAutodrobeSlogans
+
+- type: localizedDataset
+  id: VgVendAutodrobeSlogans
+  values:
+    prefix: vg-vend-autodrobe-slogan-
+    count: 4
+
+# vg13 /obj/machinery/vending/chapel (PietyVend), on VendingMachineChapel.
+- type: vendingMachineInventory
+  id: VgPietyVendInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgClothingUnderRankChaplain }
+    startingInventory:
+      VgClothingUnderRankChaplain: 2
+      ClothingShoesBootsLaceup: 2
+      VgClothingSuitNun: 2
+      VgClothingHeadNunHood: 2
+      VgClothingSuitChaplainHoodie: 2
+      VgClothingSuitHolidaypriest: 2
+      VgClothingHeadKippahKippahRandom: 5
+      VgClothingUnderWeddingBrideWhite: 2
+      VgClothingSuitCassock: 2
+      VgClothingHeadHasturhood: 2
+      VgClothingSuitHastur: 2
+      VgClothingSuitUnathiRobe: 2
+      VgClothingHeadWizardAmp: 2
+      VgClothingSuitWizrobePsypurple: 2
+      VgClothingSuitImperiumMonk: 2
+      VgClothingMaskChapmask: 2
+      VgClothingUnderSlSuit: 2
+      VgClothingHeadVamphunter: 2
+      VgClothingSuitVamphunter: 2
+      VgFoodEucharist: 7
+    contrabandInventory:
+      VgClothingSuitClockworkRobes: 2
+      VgClothingShoesClockworkBoots: 2
+      VgClothingSuitKimonoRonin: 2
+
+- type: vgVending
+  id: VendingMachineChapel
+  premium:
+    VgDrinkBottleHolywater: 1
+    VgClothingHeadHelmetKnightTemplar: 2
+    VgClothingSuitArmorKnightTemplar: 5
+    VgClothingHeadHelmetKnightInterrogator: 2
+    VgClothingSuitArmorKnightInterrogator: 2
+    VgClothingSuitArmorKnightInterrogatorRed: 2
+    VgClothingHeadInquisitor: 2
+    VgClothingSuitInquisitor: 2
+    VgClothingUnderInquisitor: 2
+    VgClothingShoesJackbootsInquisitor: 2
+  ads:
+  - vg-vend-chapel-ad-1
+  slogans: VgVendChapelSlogans
+
+- type: localizedDataset
+  id: VgVendChapelSlogans
+  values:
+    prefix: vg-vend-chapel-slogan-
+    count: 3
+
+# vg13 /obj/machinery/vending/magivend (MagiVend), on VendingMachineMagivend.
+- type: vendingMachineInventory
+  id: VgMagiVendInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgClothingBoxWizardRobes }
+    startingInventory:
+      VgClothingBoxWizardRobes: 5
+      VgClothingBoxRedWizrobes: 5
+      VgClothingBoxClownWizrobes: 5
+      VgClothingBoxMarisaWiz: 5
+      VgClothingBoxHallowiz: 5
+      VgClothingBoxMagician: 5
+      VgClothingSuitWizrobeNecro: 5
+      VgClothingBoxPharaoh: 5
+      VgClothingSuitStorageWintercoatDruid: 5
+      VgClothingHeadWizardMagus: 5
+      VgClothingSuitWizrobeMagusred: 5
+      VgClothingSuitWizrobeMagusblue: 5
+      VgClothingHeadWizardAmp: 5
+      VgClothingSuitWizrobePsypurple: 5
+      ClothingShoesSlippers: 5
+      VgClothingShoesSandalMarisaLeather: 5
+      VgClothingShoesSandalMarisa: 5
+      VgClothingGlassesMonocle: 5
+
+- type: vgVending
+  id: VendingMachineMagivend
+  ads:
+  - vg-vend-magivend-ad-1
+  - vg-vend-magivend-ad-2
+  - vg-vend-magivend-ad-3
+  - vg-vend-magivend-ad-4
+  - vg-vend-magivend-ad-5
+  - vg-vend-magivend-ad-6
+  - vg-vend-magivend-ad-7
+  - vg-vend-magivend-ad-8
+  - vg-vend-magivend-ad-9
+  - vg-vend-magivend-ad-10
+  - vg-vend-magivend-ad-11
+  slogans: VgVendMagivendSlogans
+
+- type: localizedDataset
+  id: VgVendMagivendSlogans
+  values:
+    prefix: vg-vend-magivend-slogan-
+    count: 2
+
+# vg13 /obj/machinery/vending/hatdispenser (Hatlord 9000), on VgVendingMachineHatlord.
+- type: vendingMachineInventory
+  id: VgHatlordInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: ClothingHeadHatBowlerHat }
+    startingInventory:
+      ClothingHeadHatBowlerHat: 10
+      VgClothingHeadBeaverhat: 10
+      VgClothingHeadBoaterhat: 10
+      VgClothingHeadFedora: 10
+      VgClothingHeadFez: 10
+      VgClothingHeadSoftBlack: 10
+      VgClothingHeadSoftBlue: 10
+      VgClothingHeadSoftGreen: 10
+      ClothingHeadHatGreysoft: 10
+      VgClothingHeadSoftOrange: 10
+      ClothingHeadHatPurplesoft: 10
+      VgClothingHeadSoftRed: 10
+      VgClothingHeadSoftMime: 10
+      VgClothingHeadSoftYellow: 10
+      VgClothingHeadBeanie: 10
+      VgClothingHeadBeanieBlack: 10
+      VgClothingHeadBeanieRed: 10
+      VgClothingHeadBeanieGreen: 10
+      VgClothingHeadBeanieDarkblue: 10
+      VgClothingHeadBeaniePurple: 10
+      VgClothingHeadBeanieYellow: 10
+      VgClothingHeadBeanieOrange: 10
+      VgClothingHeadBeanieCyan: 10
+      VgClothingHeadBeanieStriped: 10
+      VgClothingHeadBeanieStripedred: 10
+      VgClothingHeadBeanieStripedblue: 10
+      VgClothingHeadBeanieStripedgreen: 10
+    contrabandInventory:
+      VgClothingMaskBalaclava: 5
+      VgClothingHeadBearpelt: 5
+      VgClothingHeadBearpeltBrown: 5
+      VgClothingHeadEnergyDome: 5
+
+- type: vgVending
+  id: VgVendingMachineHatlord
+  premium:
+    VgClothingHeadSoftRainbow: 1
+    VgClothingHeadWidehatRed: 1
+    VgClothingHeadBeanieRasta: 1
+    VgClothingHeadBeanieWaldo: 1
+  ads:
+  - vg-vend-hatdispenser-ad-1
+  - vg-vend-hatdispenser-ad-2
+  slogans: VgVendHatdispenserSlogans
+
+- type: localizedDataset
+  id: VgVendHatdispenserSlogans
+  values:
+    prefix: vg-vend-hatdispenser-slogan-
+    count: 4
+
+# vg13 /obj/machinery/vending/shoedispenser (Shoelord 9000), on VgVendingMachineShoelord.
+- type: vendingMachineInventory
+  id: VgShoelordInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: ClothingShoesColorBlack }
+    startingInventory:
+      ClothingShoesColorBlack: 10
+      ClothingShoesColorBrown: 10
+      ClothingShoesColorBlue: 10
+      ClothingShoesColorGreen: 10
+      ClothingShoesColorYellow: 10
+      ClothingShoesColorPurple: 10
+      VgClothingShoesRed: 10
+      ClothingShoesColorWhite: 10
+      ClothingShoesBootsWork: 10
+    contrabandInventory:
+      ClothingShoesBootsJackFilled: 5
+      ClothingShoesColorOrange: 5
+      ClothingShoesBootsLaceup: 5
+
+- type: vgVending
+  id: VgVendingMachineShoelord
+  premium:
+    VgClothingShoesRainbow: 1
+  ads:
+  - vg-vend-shoedispenser-ad-1
+  - vg-vend-shoedispenser-ad-2
+  slogans: VgVendShoedispenserSlogans
+
+- type: localizedDataset
+  id: VgVendShoedispenserSlogans
+  values:
+    prefix: vg-vend-shoedispenser-slogan-
+    count: 5
+
+# vg13 /obj/machinery/vending/suitdispenser (Suitlord 9000), on VgVendingMachineSuitlord.
+- type: vendingMachineInventory
+  id: VgSuitlordInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: ClothingUniformJumpsuitColorBlack }
+    startingInventory:
+      ClothingUniformJumpsuitColorBlack: 10
+      ClothingUniformJumpsuitColorBlue: 10
+      ClothingUniformJumpsuitColorGreen: 10
+      ClothingUniformJumpsuitColorGrey: 10
+      ClothingUniformJumpsuitColorPink: 10
+      VgClothingUnderColorRed: 10
+      ClothingUniformJumpsuitColorWhite: 10
+      ClothingUniformJumpsuitColorYellow: 10
+      VgClothingUnderLightblue: 10
+      VgClothingUnderAqua: 10
+      VgClothingUnderPurple: 10
+      VgClothingUnderLightgreen: 10
+      VgClothingUnderLightbrown: 10
+      VgClothingUnderBrown: 10
+      VgClothingUnderYellowgreen: 10
+      VgClothingUnderDarkblue: 10
+      VgClothingUnderLightred: 10
+      VgClothingUnderDarkred: 10
+      VgClothingUnderBluepants: 10
+      VgClothingUnderBlackpants: 10
+      VgClothingUnderRedpants: 10
+      VgClothingUnderGreypants: 10
+      VgClothingUnderDressPlaidPurple: 10
+      VgClothingUnderDressPlaidRed: 10
+      VgClothingUnderDressPlaidBlue: 10
+      VgClothingUnderGreaser: 10
+      VgClothingSuitStorageGreaserjacket: 10
+      VgClothingSuitStorageGreaserjacketSpider: 10
+      VgClothingSuitStorageGreaserjacketSnakes: 10
+      VgClothingUnderSlSuit: 10
+      VgClothingSuitStorageWintercoatHoodie: 10
+      VgClothingSuitStorageWintercoatHoodieGrey: 10
+      VgClothingSuitStorageWintercoatHoodieBlack: 10
+      VgClothingSuitStorageWintercoatHoodieBrown: 10
+      VgClothingSuitStorageWintercoatHoodieRed: 10
+      VgClothingSuitStorageWintercoatHoodieDarkred: 10
+      VgClothingSuitStorageWintercoatHoodieOrange: 10
+      VgClothingSuitStorageWintercoatHoodieYellow: 10
+      VgClothingSuitStorageWintercoatHoodieGreen: 10
+      VgClothingSuitStorageWintercoatHoodieDarkgreen: 10
+      VgClothingSuitStorageWintercoatHoodieLime: 10
+      VgClothingSuitStorageWintercoatHoodieBlue: 10
+      VgClothingSuitStorageWintercoatHoodieDarkblue: 10
+      VgClothingSuitStorageWintercoatHoodiePurple: 10
+      VgClothingSuitStorageWintercoatHoodieDarkpurple: 10
+      VgClothingSuitStorageWintercoatHoodiePink: 10
+      VgClothingSuitStorageWintercoatHoodieCyan: 10
+      VgClothingSuitStorageWintercoatHoodieTeal: 10
+    contrabandInventory:
+      VgClothingUnderSyndicateTacticool: 5
+      ClothingUniformJumpsuitColorOrange: 5
+      VgClothingUnderPsyche: 5
+      VgClothingSuitStorageGreaserjacketCult: 5
+
+- type: vgVending
+  id: VgVendingMachineSuitlord
+  premium:
+    VgClothingUnderRainbow: 1
+    VgClothingSuitRedSuit: 1
+    VgClothingSuitStorageWintercoatFur: 1
+  ads:
+  - vg-vend-suitdispenser-ad-1
+  - vg-vend-suitdispenser-ad-2
+  slogans: VgVendSuitdispenserSlogans
+
+- type: localizedDataset
+  id: VgVendSuitdispenserSlogans
+  values:
+    prefix: vg-vend-suitdispenser-slogan-
+    count: 5
+
+# vg13 /obj/machinery/vending/barber (BarberVend), on VgVendingMachineBarber.
+- type: vendingMachineInventory
+  id: VgBarberVendInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: BarberScissors }
+    startingInventory:
+      BarberScissors: 4
+      VgClothingMaskFakemoustache: 4
+      VgClothingUnderRankBarber: 4
+      VgClothingHeadBarber: 4
+      ClothingShoesColorWhite: 4
+      VgClothingGlovesWhite: 4
+
+- type: vgVending
+  id: VgVendingMachineBarber
+  ads:
+  - vg-vend-barber-ad-1
+  slogans: VgVendBarberSlogans
+
+- type: localizedDataset
+  id: VgVendBarberSlogans
+  values:
+    prefix: vg-vend-barber-slogan-
+    count: 3
+
+# vg13 /obj/machinery/vending/snowgear (Snow Man's Land), on VgVendingMachineSnow.
+- type: vendingMachineInventory
+  id: VgSnowMansLandInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgClothingShoesWinterboots }
+    startingInventory:
+      VgClothingShoesWinterboots: 10
+      VgClothingSuitStorageWintercoat: 10
+      ClothingHeadHatUshanka: 10
+      VgClothingMaskScarfBlue: 6
+      VgClothingMaskScarfRed: 6
+      VgClothingMaskScarfGreen: 6
+      ClothingHandsGlovesColorBlack: 6
+      Lantern: 6
+      HydroponicsToolHatchet: 6
+      Shovel: 6
+      CheapLighter: 6
+      PowerCellHigh: 4
+    contrabandInventory:
+      VgClothingMaskBalaclavaSkimask: 2
+      VgClothingMaskNeorussian: 2
+
+- type: vgVending
+  id: VgVendingMachineSnow
+  premium:
+    VgClothingSuitStorageWintercoatFur: 1
+  ads:
+  - vg-vend-snowgear-ad-1
+  - vg-vend-snowgear-ad-2
+  - vg-vend-snowgear-ad-3
+  - vg-vend-snowgear-ad-4
+  slogans: VgVendSnowgearSlogans
+
+- type: localizedDataset
+  id: VgVendSnowgearSlogans
+  values:
+    prefix: vg-vend-snowgear-slogan-
+    count: 5
+
+# vg13 /obj/machinery/vending/sovietvend (KomradeVendtink), on VgVendingMachineSoviet.
+- type: vendingMachineInventory
+  id: VgKomradeVendtinkInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgClothingUnderSoviet }
+    startingInventory:
+      VgClothingUnderSoviet: 20
+      ClothingHeadHatUshanka: 20
+      ClothingShoesBootsJackFilled: 20
+      VgClothingHeadSquatterHat: 20
+      VgClothingUnderSquatterOutfit: 20
+      VgClothingUnderRussobluecamooutfit: 20
+      VgClothingHeadRussobluecamohat: 20
+    contrabandInventory:
+      VgClothingUnderSyndicateTacticool: 4
+      VgClothingMaskBalaclava: 4
+      VgClothingSuitRussofurcoat: 4
+      VgClothingHeadRussofurhat: 4
+
+- type: vgVending
+  id: VgVendingMachineSoviet
+  ads:
+  - vg-vend-sovietvend-ad-1
+  - vg-vend-sovietvend-ad-2
+  - vg-vend-sovietvend-ad-3
+  - vg-vend-sovietvend-ad-4
+  slogans: VgVendSovietvendSlogans
+
+- type: localizedDataset
+  id: VgVendSovietvendSlogans
+  values:
+    prefix: vg-vend-sovietvend-slogan-
+    count: 1
+
+# vg13 /obj/machinery/vending/syndicatesuits (Syndicate Suits), on VgVendingMachineSyndicateSuits.
+- type: vendingMachineInventory
+  id: VgSyndicateSuitsInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgClothingUnderSyndicateCombat }
+    startingInventory:
+      VgClothingUnderSyndicateCombat: 2
+      VgClothingUnderSyndicateExecutive: 2
+      VgClothingSuitStorageSyndicateexec: 2
+      ClothingMaskGasSyndicate: 2
+      ClothingShoesBootsLaceup: 2
+      VgClothingSuitSyndieFootball: 2
+      VgClothingHeadSyndieFootballHelmet: 2
+    contrabandInventory:
+      VgClothingHeadBeretCentcomOfficer: 2
+      VgClothingHeadBeretCentcomCaptain: 2
+      VgClothingUnderRankCentcomOfficer: 2
+      VgClothingUnderRankCentcomCommander: 2
+      VgClothingUnderRankCentcomCaptain: 2
+      VgClothingUnderRankCentcomRepresentative: 2
+      VgClothingShoesCentcom: 2
+
+- type: vgVending
+  id: VgVendingMachineSyndicateSuits
+  premium:
+    VgClothingGlovesCombat: 1
+    VgClothingShoesCombat: 1
+  ads:
+  - vg-vend-syndicatesuits-ad-1
+  - vg-vend-syndicatesuits-ad-2
+  - vg-vend-syndicatesuits-ad-3
+  - vg-vend-syndicatesuits-ad-4
+
+# vg13 /obj/machinery/vending/team_security (Team Security Merch), on VgVendingMachineTeamSecurity.
+- type: vendingMachineInventory
+  id: VgTeamSecurityInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgFoodDonitos }
+    startingInventory:
+      VgFoodDonitos: 10
+      ClothingHeadHatSecsoft: 10
+      VgClothingUnderTeamSecurity: 10
+      VgClothingUnderTeamSecurityDark: 10
+      VgClothingUnderSpesstv: 1
+      ClothingShoesBootsJackFilled: 10
+    contrabandInventory:
+      VgClothingUnderTeamGeometer: 10
+      VgFoodDonitosCoolranch: 10
+
+- type: vgVending
+  id: VgVendingMachineTeamSecurity
+  prices:
+    VgFoodDonitos: 10
+    VgFoodDonitosCoolranch: 10
+    ClothingHeadHatSecsoft: 25
+    VgClothingUnderTeamSecurity: 25
+    VgClothingUnderTeamSecurityDark: 25
+    ClothingShoesBootsJackFilled: 25
+  premium:
+    VgClothingUnderTeamNt: 1
+  ads:
+  - vg-vend-team-security-ad-1
+  - vg-vend-team-security-ad-2
+  - vg-vend-team-security-ad-3
+  - vg-vend-team-security-ad-4
+  slogans: VgVendTeamSecuritySlogans
+
+- type: localizedDataset
+  id: VgVendTeamSecuritySlogans
+  values:
+    prefix: vg-vend-team-security-slogan-
     count: 3

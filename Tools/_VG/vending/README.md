@@ -10,4 +10,6 @@
    `HAND` table, then `Tools/_VG/items/items.yml`, then the port's naming (`VgFood...`, `VgDrink...`); what has no
    port entity is listed at the end and left out. A machine joins by an entry in `MACHINES` and its `pack:` pointing
    at the generated inventory (`# VG` in vending_machines.yml, or a new entity in
-   `Resources/Prototypes/_VG/Entities/Structures/Machines/vending.yml`).
+   `Resources/Prototypes/_VG/Entities/Structures/Machines/vending.yml`), or by `NEW_MACHINES` for a new entity with
+   vg13's sprite. Clothing with no SS14 counterpart, and vg13's clothing boxes, come from
+   `Tools/_VG/clothing/gen_clothing.py` (see its README).
