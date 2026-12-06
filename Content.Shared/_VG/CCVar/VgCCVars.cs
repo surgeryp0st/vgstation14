@@ -109,4 +109,15 @@ public sealed class VgCCVars
     public static readonly CVarDef<int> NetTimingVersion =
         CVarDef.Create("vg.net_timing_version", 0, CVar.CLIENTONLY | CVar.ARCHIVE);
 
+    /// <summary>
+    ///     vg13 ENABLE_WAGES: payroll runs every <see cref="WageInterval"/>, paid from the station account.
+    /// </summary>
+    public static readonly CVarDef<bool> WagesEnabled =
+        CVarDef.Create("vg.economy.wages", true, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Seconds between paydays (vg13's WageLoop: 15 minutes).
+    /// </summary>
+    public static readonly CVarDef<float> WageInterval =
+        CVarDef.Create("vg.economy.wage_interval", 900f, CVar.SERVERONLY);
 }

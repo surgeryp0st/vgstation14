@@ -1,0 +1,230 @@
+# vg13's wages and departments (code/modules/jobs/job/*.dm wage_payout, Economy/Job_Departments.dm),
+# keyed by SS14 job id. SS14 jobs vg13 doesn't have take the closest vg13 job's pay (noted).
+# Jobs not listed get vg13's default: 50 in Civilian.
+
+# Command
+- type: vgJobPay
+  id: Captain
+  wage: 105
+  department: Command
+
+- type: vgJobPay
+  id: HeadOfPersonnel
+  wage: 80
+  department: Civilian
+
+# Civilian
+- type: vgJobPay
+  id: Passenger # vg13's Assistant
+  wage: 10
+
+- type: vgJobPay
+  id: Visitor # as an Assistant
+  wage: 10
+
+- type: vgJobPay
+  id: Bartender
+  wage: 20
+
+- type: vgJobPay
+  id: Chef
+  wage: 20
+
+- type: vgJobPay
+  id: Botanist
+  wage: 20
+
+- type: vgJobPay
+  id: Janitor
+  wage: 20
+
+- type: vgJobPay
+  id: Librarian
+  wage: 25
+
+- type: vgJobPay
+  id: Lawyer # vg13's Internal Affairs Agent
+  wage: 55
+
+- type: vgJobPay
+  id: Chaplain
+  wage: 35
+
+- type: vgJobPay
+  id: Clown
+  wage: 15
+
+- type: vgJobPay
+  id: Mime
+  wage: 15
+
+- type: vgJobPay
+  id: Musician # no vg13 job: service pay
+  wage: 20
+
+- type: vgJobPay
+  id: ServiceWorker # no vg13 job: service pay
+  wage: 20
+
+- type: vgJobPay
+  id: Reporter # no vg13 job: as the Librarian
+  wage: 25
+
+- type: vgJobPay
+  id: TramDriver # no vg13 job: service pay
+  wage: 20
+
+# Cargo
+- type: vgJobPay
+  id: Quartermaster
+  wage: 65
+  department: Cargo
+
+- type: vgJobPay
+  id: CargoTechnician
+  wage: 20
+  department: Cargo
+
+- type: vgJobPay
+  id: SalvageSpecialist # vg13's Shaft Miner
+  wage: 30
+  department: Cargo
+
+# Engineering
+- type: vgJobPay
+  id: ChiefEngineer
+  wage: 80
+  department: Engineering
+
+- type: vgJobPay
+  id: StationEngineer
+  wage: 65
+  department: Engineering
+
+- type: vgJobPay
+  id: AtmosphericTechnician
+  wage: 65
+  department: Engineering
+
+- type: vgJobPay
+  id: TechnicalAssistant # no vg13 job: assistant pay
+  wage: 10
+  department: Engineering
+
+# Medical
+- type: vgJobPay
+  id: ChiefMedicalOfficer
+  wage: 80
+  department: Medical
+
+- type: vgJobPay
+  id: MedicalDoctor
+  wage: 65
+  department: Medical
+
+- type: vgJobPay
+  id: Chemist
+  wage: 65
+  department: Medical
+
+- type: vgJobPay
+  id: Paramedic
+  wage: 55
+  department: Medical
+
+- type: vgJobPay
+  id: Psychologist # no vg13 job: as the Orderly
+  wage: 55
+  department: Medical
+
+- type: vgJobPay
+  id: MedicalIntern # no vg13 job: assistant pay
+  wage: 10
+  department: Medical
+
+# Science
+- type: vgJobPay
+  id: ResearchDirector
+  wage: 80
+  department: Science
+
+- type: vgJobPay
+  id: Scientist
+  wage: 55
+  department: Science
+
+- type: vgJobPay
+  id: ResearchAssistant # no vg13 job: assistant pay
+  wage: 10
+  department: Science
+
+# Security
+- type: vgJobPay
+  id: HeadOfSecurity
+  wage: 80
+  department: Security
+
+- type: vgJobPay
+  id: Warden
+  wage: 65
+  department: Security
+
+- type: vgJobPay
+  id: Detective
+  wage: 55
+  department: Security
+
+- type: vgJobPay
+  id: SecurityOfficer
+  wage: 55
+  department: Security
+
+- type: vgJobPay
+  id: SecurityCadet # no vg13 job: assistant pay
+  wage: 10
+  department: Security
+
+# No account: silicons (vg13 charges the station account for them) and off-station crews.
+- type: vgJobPay
+  id: StationAi
+  noStartingMoney: true
+
+- type: vgJobPay
+  id: Borg
+  noStartingMoney: true
+
+- type: vgJobPay
+  id: CentralCommandOfficial
+  noStartingMoney: true
+
+- type: vgJobPay
+  id: ERTLeader
+  noStartingMoney: true
+
+- type: vgJobPay
+  id: ERTSecurity
+  noStartingMoney: true
+
+- type: vgJobPay
+  id: ERTMedical
+  noStartingMoney: true
+
+- type: vgJobPay
+  id: ERTEngineer
+  noStartingMoney: true
+
+- type: vgJobPay
+  id: ERTJanitor
+  noStartingMoney: true
+
+- type: vgJobPay
+  id: ERTChaplain
+  noStartingMoney: true
+
+- type: vgJobPay
+  id: DeathSquad
+  noStartingMoney: true
+
+- type: vgJobPay
+  id: CBURN
+  noStartingMoney: true

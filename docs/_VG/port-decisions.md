@@ -155,6 +155,20 @@ Decided 2026-12-05 (the user): machine windows use a vg NanoUI, not SS14's XAML 
 | Converter (`Tools/_VG/nano/convert_tmpl.py`) | Done: all 72 vg13 templates convert and parse, 51 with nothing left to do |
 | Machines | None yet |
 
+Decided 2026-12-05 (the user): machine windows move to NanoUI, starting from vg13's UI rather than SS14's ("it has no soul"). Order: **vending machines first, then check in** before the next batch. Vending comes after **vg13's economy is ported** (accounts, ID payment, cash, coins), so vending works like vg13 from the start. SS14-only machines with no vg13 counterpart (salvage, radar, station map, news, holopad...) are **decided per machine later**.
+
+## Economy
+
+Decided 2026-12-05 (the user): port **vg13's economy** before vending machines.
+
+| Area | Decision |
+|---|---|
+| Accounts | vg13's: personal accounts (number, PIN, security level, transaction log), the station account, department accounts (Command, Medical, Engineering, Science, Security, Cargo, Civilian: $500 each, $100 wage) and the vendor account. New crew get $100-250 in the bank and $100-250 in their ID's virtual wallet, and are told their account number and PIN. |
+| Wages | vg13's payroll every 15 minutes (on by default, as vg13's config): the station allowance covers every wage plus 10%, and the payroll modifier scales wages when the station account runs short. Per-job wages are vg13's. |
+| Cash | **vg13's space cash and coins replace SS14's spesos** ($1/$10/$100/$1000 bills that stack and split; coins for vending's premium items). Spesos in loot tables and fills become space cash. |
+| Department money | vg13's department accounts are created now. **SS14's cargo budgets stay separate until cargo is ported**, then cargo moves onto the vg13 accounts. |
+| Order | Accounts, ID cards and wages; cash and coins; ATM (NanoUI); vending payment. Later: the accounts database console, EFTPOS and POS, debit cards, the PDA balance app. |
+
 ## Local testing and screen layout
 
 - Debug builds no longer fake network lag: upstream added 75 ms each way (150 ms ping on localhost), 0.5% loss and 0.5% duplicates in `Content.Shared/Entry/EntryPoint.cs` under `#if DEBUG`, which is where local test servers' rubber-banding came from. Now behind `VG_FAKE_LAG`; `net.fakelagmin` and `net.fakeloss` still turn it on from the console.
