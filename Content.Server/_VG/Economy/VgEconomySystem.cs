@@ -564,7 +564,7 @@ public sealed partial class VgEconomySystem : EntitySystem
         return $"{(int) time.TotalHours % 24:D2}:{time.Minutes:D2}";
     }
 
-    private string StationName()
+    public string StationName()
     {
         var query = EntityQueryEnumerator<Content.Shared.Station.Components.StationDataComponent>();
         return query.MoveNext(out var station, out _) ? Name(station) : "Space Station 13";

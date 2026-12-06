@@ -758,8 +758,13 @@ public sealed class VgNanoRenderer(VgNanoView view)
             };
             e.OnTextEntered += args =>
             {
-                if (e.Node != null && !e.Node.Has("local"))
+                // A local input with an act sends it on Enter with its arg-* attributes (a form's submit).
+                if (e.Node == null)
+                    return;
+                if (!e.Node.Has("local"))
                     view.SendAction(e.Node, new Dictionary<string, string> { ["value"] = args.Text });
+                else if (e.Node.Has("act"))
+                    view.SendAction(e.Node, null);
             };
             return e;
         });

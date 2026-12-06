@@ -276,6 +276,23 @@ public sealed class VgNanoTemplateTest
         if (string.IsNullOrEmpty(dir))
             Assert.Ignore("Set VG_NANO_CONVERTED to convert_tmpl.py's output folder.");
 
+        ParseAll(dir);
+    }
+
+    /// <summary>Every shipped template parses and draws with no data.</summary>
+    [Test]
+    public void ShippedTemplatesParse()
+    {
+        var dir = TestContext.CurrentContext.TestDirectory;
+        while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir, "Resources", "_VG", "NanoUI")))
+            dir = System.IO.Path.GetDirectoryName(dir);
+        if (dir == null)
+            Assert.Ignore("Resources/_VG/NanoUI not found above the test folder.");
+        ParseAll(System.IO.Path.Combine(dir, "Resources", "_VG", "NanoUI"));
+    }
+
+    private static void ParseAll(string dir)
+    {
         var failures = new List<string>();
         var files = System.IO.Directory.GetFiles(dir, "*.nano");
         Assert.That(files, Is.Not.Empty);
@@ -284,9 +301,23 @@ public sealed class VgNanoTemplateTest
             var name = System.IO.Path.GetFileName(file);
             try
             {
+                var template = NanoTemplate.Parse(System.IO.File.ReadAllText(file), name);
                 var ctx = new NanoContext();
-                NanoTemplate.Parse(System.IO.File.ReadAllText(file), name)
-                    .Evaluate(VgNanoValue.Map(new Dictionary<string, VgNanoValue>()), ctx);
+                template.Evaluate(VgNanoValue.Map(new Dictionary<string, VgNanoValue>()), ctx);
+                // With its sample data too, if it has some (samples/<name>.yml), on every screen.
+                var sample = System.IO.Path.Combine(dir, "samples", System.IO.Path.ChangeExtension(name, ".yml"));
+                if (System.IO.File.Exists(sample) && VgNanoYaml.Parse(System.IO.File.ReadAllText(sample)) is { Kind: VgNanoKind.Map } data)
+                {
+                    template.Evaluate(data, ctx);
+                    if (data.Fields!.ContainsKey("screen"))
+                    {
+                        for (var screen = 0; screen < 4; screen++)
+                        {
+                            var fields = new Dictionary<string, VgNanoValue>(data.Fields) { ["screen"] = VgNanoValue.Of(screen) };
+                            template.Evaluate(VgNanoValue.Map(fields), ctx);
+                        }
+                    }
+                }
                 failures.AddRange(ctx.Errors.Select(e => $"{name}: {e}"));
             }
             catch (NanoTemplateException e)

@@ -1,0 +1,99 @@
+<!-- vg13's ATM (code/game/machinery/ATM.dm), from its browse() page. Data: VgAtmSystem.AtmData. -->
+<define name="amount" params="act label field">
+  <hbox gap="4">
+    <input local="{{field}}" act="{{act}}" arg-value="{{local[field] ?? ''}}" placeholder="$" width="120"/>
+    <button act="{{act}}" arg-value="{{local[field] ?? ''}}">{{label}}</button>
+  </hbox>
+</define>
+
+<h1>Nanotrasen Automatic Teller Machine</h1>
+For all your monetary needs!<br/>
+<i>This terminal is</i> {{machineId}}. <i>Report this code when contacting Nanotrasen IT Support</i>
+<row label="Card:" labelwidth="60"><button act="card" icon="{{hasCard ? 'eject' : 'contact'}}">{{card}}</button></row>
+<divider/>
+
+{{if lockedDown}}
+  <notice><bad>Maximum number of pin attempts exceeded! Access to this ATM has been temporarily disabled.</bad></notice>
+
+{{else if loggedIn && disabled && screen != 1}}
+  <bad><b>ACCOUNT DISABLED</b></bad>
+  <divider/>
+  <vbox gap="2">
+    <button act="toggle" icon="unlocked">Toggle account status</button>
+    <button act="screen" arg-value="1" icon="key">Change account security level</button>
+    <button act="logout" icon="close">Logout</button>
+  </vbox>
+
+{{else if loggedIn && screen == 1}}
+  Select a new security level for this account:
+  <divider/>
+  <button act="security" arg-value="0" selected="{{security == 0}}" enabled="{{security != 0 && !disabled}}">Zero</button>
+  {{if disabled}}<bad><b>ACCOUNT DISABLED CAN NOT USE</b></bad><br/>{{/if}}
+  Either the account number or card is required to access this account. Vendor transactions will pay from your bank account if your virtual wallet has insufficient funds.
+  <divider/>
+  <button act="security" arg-value="1" selected="{{security == 1}}" enabled="{{security != 1}}">One</button>
+  An account number and pin must be manually entered to access this account and process transactions.
+  <divider/>
+  <button act="security" arg-value="2" selected="{{security == 2}}" enabled="{{security != 2}}">Two</button>
+  In addition to account number and pin, a card is required to access this account and process transactions.
+  <divider/>
+  <button act="screen" arg-value="0" icon="arrowreturn-1-w">Back</button>
+
+{{else if loggedIn && screen == 2}}
+  <row label="Bank Account balance:" labelwidth="170"><b>${{balance | number}}</b></row>
+  <button act="screen" arg-value="0" icon="arrowreturn-1-w">Back</button>
+  <space size="6"/>
+  <row label="Target account number:" labelwidth="170"><input local="target" placeholder="Account #" width="200"/></row>
+  <row label="Funds to transfer:" labelwidth="170"><input local="transferAmount" placeholder="$" width="200"/></row>
+  <row label="Transaction purpose:" labelwidth="170"><input local="purpose" placeholder="Funds transfer" width="200"/></row>
+  <row label=" " labelwidth="170">
+    <button act="transfer" arg-target="{{local.target ?? ''}}" arg-value="{{local.transferAmount ?? ''}}" arg-purpose="{{local.purpose ?? ''}}" icon="transferthick-e-w">Transfer funds</button>
+  </row>
+
+{{else if loggedIn && screen == 3}}
+  <b>Transaction logs</b>
+  <button act="screen" arg-value="0" icon="arrowreturn-1-w">Back</button>
+  <scroll height="440">
+    <columns count="6">
+      <b>Date</b><b>Time</b><b>Target</b><b>Purpose</b><b>Value</b><b>Source terminal ID</b>
+      {{for t in reverse(log)}}
+        {{t.date}}{{t.time}}{{t.target}}{{t.purpose}}
+        <color value="{{t.amount < 0 ? 'bad' : 'good'}}">${{t.amount}}</color>
+        {{t.terminal}}
+      {{/for}}
+    </columns>
+  </scroll>
+
+{{else if loggedIn}}
+  Welcome, <b>{{owner}}.</b>
+  <row label="Account balance:" labelwidth="160"><b>${{balance | number}}</b></row>
+  <row label=" " labelwidth="160"><amount act="withdraw" label="Withdraw funds" field="withdraw"/></row>
+  <divider/>
+  {{if cardIsId}}
+    <row label="Virtual Wallet balance:" labelwidth="160"><b>${{wallet | number}}</b></row>
+    <row label=" " labelwidth="160"><amount act="to_wallet" label="Withdraw to virtual wallet" field="toWallet"/></row>
+    <row label=" " labelwidth="160"><amount act="from_wallet" label="Deposit from virtual wallet" field="fromWallet"/></row>
+  {{else}}
+    <i>Insert an ID card to perform fund transfers to/from it.</i>
+  {{/if}}
+  <divider/>
+  <row label="Wallet wage payout:" labelwidth="160" tooltip="What part of each payday goes to the virtual wallet of an ID worn in a PDA.">
+    <number act="wage" value="{{wageRatio}}" min="0" max="100" step="1" unit="%"/>
+  </row>
+  <divider/>
+  <vbox gap="2">
+    <button act="screen" arg-value="1" icon="key">Change account security level</button>
+    <button act="screen" arg-value="2" icon="transferthick-e-w">Make transfer to another bank account</button>
+    <button act="screen" arg-value="3" icon="document">View transaction log</button>
+    <button act="statement" icon="print">Print balance statement</button>
+    <button act="toggle" icon="locked" confirm="Disable this account?">Toggle account status</button>
+    <button act="logout" icon="close">Logout</button>
+  </vbox>
+  <space size="6"/>
+  <i>Insert cash to deposit it.</i>
+
+{{else}}
+  <row label="Account:" labelwidth="70"><input local="account" placeholder="{{hasCard ? 'From the card' : 'Account number'}}" width="250"/></row>
+  <row label="PIN:" labelwidth="70"><input local="pin" act="login" arg-account="{{local.account ?? ''}}" arg-pin="{{local.pin ?? ''}}" placeholder="PIN" width="250"/></row>
+  <row label=" " labelwidth="70"><button act="login" arg-account="{{local.account ?? ''}}" arg-pin="{{local.pin ?? ''}}" icon="key">Submit</button></row>
+{{/if}}

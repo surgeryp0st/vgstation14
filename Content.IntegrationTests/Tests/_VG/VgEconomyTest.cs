@@ -1,7 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using Content.Server._VG.Economy;
+using Content.Server._VG.NanoUI;
 using Content.Shared._VG.Economy;
+using Content.Shared._VG.NanoUI;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Access.Systems;
 using Robust.Server.Player;
 using Content.Shared.Stacks;
@@ -176,6 +179,86 @@ public sealed class VgEconomyTest
             var change = cash.DispenseCash(1234, map.GridCoords);
             Assert.That(change.Sum(c => cash.GetWorth(c)), Is.EqualTo(1234));
             Assert.That(change, Has.Count.EqualTo(4));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task AtmFollowsVg13()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var eco = entMan.System<VgEconomySystem>();
+            var cash = entMan.System<VgCashSystem>();
+            var hands = entMan.System<SharedHandsSystem>();
+            var nano = entMan.System<VgNanoUiSystem>();
+            eco.EnsureSetup();
+
+            var user = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var atm = entMan.SpawnEntity("VgAtm", map.GridCoords);
+            var comp = entMan.GetComponent<VgAtmComponent>(atm);
+            var bank = eco.CreateAccount("Bob", 500, security: VgAccountSecurity.ManualLogin);
+            eco.Log(bank, "test", 0, "test");
+            var friend = eco.CreateAccount("Alice", 0);
+            eco.Log(friend, "test", 0, "test");
+
+            void Act(string action, params (string, string)[] args)
+            {
+                var ev = new VgNanoActionEvent(user, action, args.ToDictionary(a => a.Item1, a => a.Item2));
+                entMan.EventBus.RaiseLocalEvent(atm, ref ev);
+            }
+
+            Assert.That(comp.MachineId, Does.Contain("ATM #"));
+            Assert.DoesNotThrow(() => nano.GetData(atm, user), "the logged-out window has data");
+
+            Act("login", ("account", bank.Number.ToString()), ("pin", (bank.Pin + 1).ToString()));
+            Assert.That(comp.Account, Is.Zero, "a wrong PIN doesn't log in");
+            Act("login", ("account", bank.Number.ToString()), ("pin", bank.Pin.ToString()));
+            Assert.That(comp.Account, Is.EqualTo(bank.Number));
+            Assert.DoesNotThrow(() => nano.GetData(atm, user));
+
+            // No ID worn: vg13 hands over cash.
+            Act("withdraw", ("value", "123"));
+            Assert.That(bank.Money, Is.EqualTo(377));
+            var held = hands.EnumerateHeld(user).Where(entMan.HasComponent<VgCashComponent>).Sum(c => cash.GetWorth(c));
+            var floor = entMan.EntityQuery<VgCashComponent>().Sum(c => cash.GetWorth((c.Owner, c)));
+            Assert.That(floor, Is.EqualTo(123), "the chips came out");
+            Assert.That(held, Is.GreaterThan(0), "into the user's hands");
+
+            Act("withdraw", ("value", "-5"));
+            Act("withdraw", ("value", "9999"));
+            Assert.That(bank.Money, Is.EqualTo(377), "bad amounts and overdrafts do nothing");
+
+            Act("transfer", ("target", friend.Number.ToString()), ("value", "77"), ("purpose", "lunch"));
+            Assert.That(bank.Money, Is.EqualTo(300));
+            Assert.That(friend.Money, Is.EqualTo(77));
+            Assert.That(friend.Log.Last().Purpose, Is.EqualTo("lunch"));
+
+            Act("statement");
+            var paper = entMan.EntityQuery<Content.Shared.Paper.PaperComponent>().Single();
+            Assert.That(paper.Content, Does.Contain("Account holder:").And.Contain("Bob").And.Contain("$300"));
+
+            Act("screen", ("value", "3"));
+            Assert.DoesNotThrow(() => nano.GetData(atm, user), "the log screen has data");
+
+            Act("security", ("value", "5"));
+            Assert.That(bank.Security, Is.EqualTo(VgAccountSecurity.CardAndManualLogin), "clamped to two");
+
+            // Lockdown: more than three wrong PINs in a row on one account.
+            Act("logout");
+            Assert.That(comp.Account, Is.Zero);
+            bank.Security = VgAccountSecurity.ManualLogin;
+            for (var i = 0; i < 5; i++)
+                Act("login", ("account", bank.Number.ToString()), ("pin", (bank.Pin + 1).ToString()));
+            Act("login", ("account", bank.Number.ToString()), ("pin", bank.Pin.ToString()));
+            Assert.That(comp.Account, Is.Zero, "locked down: even the right PIN is refused");
+            Assert.That(bank.Log.Any(t => t.Purpose == "Unauthorised login attempt"));
         });
 
         await pair.CleanReturnAsync();

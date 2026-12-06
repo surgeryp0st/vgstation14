@@ -167,7 +167,8 @@ Decided 2026-12-05 (the user): port **vg13's economy** before vending machines.
 | Wages | vg13's payroll every 15 minutes (on by default, as vg13's config): the station allowance covers every wage plus 10%, and the payroll modifier scales wages when the station account runs short. Per-job wages are vg13's. |
 | Cash | **vg13's space cash and coins replace SS14's spesos**: credit chips of $1/$10/$100/$1000, ten to a stack (vg13's limit), dispensed largest first (`VgCashSystem.DispenseCash`); coins flip and go in vending coin slots for premium items. SS14 spesos turn into chips a tick after they spawn, in the same bag, so loot tables, fills and cargo need no edits. Done 2026-12-05. |
 | Department money | vg13's department accounts are created now. **SS14's cargo budgets stay separate until cargo is ported**, then cargo moves onto the vg13 accounts. |
-| Order | Accounts, ID cards and wages (done 2026-12-05); cash and coins (done 2026-12-05); ATM (NanoUI); vending payment. Later: the accounts database console, EFTPOS and POS, debit cards, the PDA balance app. |
+| ATM | vg13's ATM (`VgAtm`, wall-mounted) in a NanoUI window laid out like its browse() page: worn-ID login at security level zero, account number and PIN otherwise (card plus PIN for level two), lockdown after more than three wrong PINs, withdrawals (into a worn PDA's or ID's virtual wallet, a worn wallet, or cash in hand, as vg13), cash deposits, bank/virtual wallet moves with the ID in the slot, transfers, the transaction log, security level, wallet wage share, stamped balance statements. Not yet: debit cards, the accounts database machine (always connected), placing ATMs on maps. Done 2026-12-05. |
+| Order | Accounts, ID cards and wages (done 2026-12-05); cash and coins (done 2026-12-05); ATM (NanoUI, done 2026-12-05); vending payment. Later: the accounts database console, EFTPOS and POS, debit cards, the PDA balance app. |
 
 ## Local testing and screen layout
 

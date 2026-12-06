@@ -1,0 +1,65 @@
+# vg13's ATM (code/game/machinery/ATM.dm), with a NanoUI window (Resources/_VG/NanoUI/atm.nano).
+- type: entity
+  parent: BaseWallmountMachine
+  id: VgAtm
+  name: Nanotrasen Automatic Teller Machine
+  description: For all your monetary needs!
+  components:
+  - type: Sprite
+    sprite: _VG/obj/terminals.rsi
+    layers:
+    - state: atm
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { state: atm }
+          False: { state: atm_off }
+  - type: ApcPowerReceiver
+    powerLoad: 10
+  - type: VgAtm
+  - type: ItemSlots
+    slots:
+      atm_card:
+        name: vg-atm-card-slot
+        insertSound: /Audio/Machines/id_insert.ogg
+        ejectSound: /Audio/Machines/id_insert.ogg
+        whitelist:
+          components:
+          - IdCard
+  - type: ContainerContainer
+    containers:
+      atm_card: !type:ContainerSlot
+  - type: VgNanoUi
+    template: atm
+    title: Automatic Teller Machine
+    width: 550
+    height: 650
+  - type: ActivatableUI
+    key: enum.VgNanoUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:EmptyAllContainersBehaviour
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 2
