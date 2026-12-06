@@ -1,24 +1,34 @@
 - type: entity
   id: Cigar
   parent: BaseCigar
-  name: cigar
-  description: "A brown roll of tobacco and... well, you're not quite sure."
+  name: Premium Cigar # VG: vg13 name
+  description: A large roll of tobacco and... well, you're not quite sure. This thing's huge! # VG
   components:
   - type: Sprite
-    sprite: Objects/Consumable/Smokeables/Cigars/cigar.rsi
+    sprite: _VG/obj/clothing/cigs/cigar.rsi # VG: vg13 sprite, was Objects/Consumable/Smokeables/Cigars/cigar.rsi
     state: unlit-icon
   - type: Tag
     tags:
       - Cigar
       - Trash
   - type: Clothing
-    sprite: Objects/Consumable/Smokeables/Cigars/cigar.rsi
+    sprite: _VG/obj/clothing/cigs/cigar.rsi # VG: vg13 sprite, was Objects/Consumable/Smokeables/Cigars/cigar.rsi
     slots: [ mask ]
     equippedPrefix: unlit
   - type: Item
     size: Tiny
-    sprite: Objects/Consumable/Smokeables/Cigars/cigar.rsi
+    sprite: _VG/obj/clothing/cigs/cigar.rsi # VG: vg13 sprite, was Objects/Consumable/Smokeables/Cigars/cigar.rsi
     heldPrefix: unlit
+  # VG: vg13's cigarette: smoketime in 2 s ticks, its butt, and tobacco (Tools/_VG/smokables/gen_cigs.py)
+  - type: VgSmokeTime
+    time: 1500
+    butt: VgCigarButt
+  - type: Solution
+    solution:
+      maxVol: 25
+      reagents:
+      - ReagentId: tobacco
+        Quantity: 5
 
 - type: entity
   id: CigarSpent
@@ -38,18 +48,28 @@
 - type: entity
   id: CigarGold
   parent: Cigar
-  name: premium Havanian cigar
-  description: A cigar fit for only the best of the best.
+  name: Premium Havanian Cigar # VG: vg13 name
+  description: A cigar fit for only the best for the best. # VG
   components:
   - type: Sprite
-    sprite: Objects/Consumable/Smokeables/Cigars/cigar-gold.rsi
+    sprite: _VG/obj/clothing/cigs/cigar2.rsi # VG: vg13 sprite, was Objects/Consumable/Smokeables/Cigars/cigar-gold.rsi
     state: unlit-icon
   - type: Clothing
-    sprite: Objects/Consumable/Smokeables/Cigars/cigar-gold.rsi
+    sprite: _VG/obj/clothing/cigs/cigar2.rsi # VG: vg13 sprite, was Objects/Consumable/Smokeables/Cigars/cigar-gold.rsi
     slots: [ mask ]
     equippedPrefix: unlit
   - type: Item
     size: Tiny
+  # VG: vg13's cigarette: smoketime in 2 s ticks, its butt, and tobacco (Tools/_VG/smokables/gen_cigs.py)
+  - type: VgSmokeTime
+    time: 7200
+    butt: VgCigarButt
+  - type: Solution
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: tobacco
+        Quantity: 5
 
 - type: entity
   id: CigarGoldSpent

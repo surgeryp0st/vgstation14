@@ -32,6 +32,30 @@
       "name": "cigpacket0"
     },
     {
+      "name": "Dpacket"
+    },
+    {
+      "name": "Dpacket1"
+    },
+    {
+      "name": "Dpacket2"
+    },
+    {
+      "name": "Dpacket3"
+    },
+    {
+      "name": "Dpacket4"
+    },
+    {
+      "name": "Dpacket5"
+    },
+    {
+      "name": "Dpacket6"
+    },
+    {
+      "name": "Dpacket0"
+    },
+    {
       "name": "GCpacket"
     },
     {
@@ -222,6 +246,86 @@
     },
     {
       "name": "RSpacket0"
+    },
+    {
+      "name": "cigpacket-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "Dpacket-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "GCpacket-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "SSpacket-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "SPpacket-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "SLpacket-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "LSpacket-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "DLSpacket-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "NTpacket-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "RSpacket-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "cigpacket-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "Dpacket-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "GCpacket-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "SSpacket-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "SPpacket-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "SLpacket-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "LSpacket-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "DLSpacket-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "NTpacket-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "RSpacket-inhand-right",
+      "directions": 4
     }
   ]
 }

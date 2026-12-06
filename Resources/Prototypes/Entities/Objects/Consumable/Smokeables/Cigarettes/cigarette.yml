@@ -2,10 +2,10 @@
   id: Cigarette
   parent: BaseCigar
   name: cigarette
-  description: A roll of tobacco and nicotine.
+  description: A roll of tobacco and nicotine. Not the best thing to have on your face in the event of a plasma flood. # VG
   components:
   - type: Sprite
-    sprite: Objects/Consumable/Smokeables/Cigarettes/cigarette.rsi
+    sprite: _VG/obj/clothing/cigs/cig.rsi # VG: vg13 sprite, was Objects/Consumable/Smokeables/Cigarettes/cigarette.rsi
     state: unlit-icon
   - type: Tag
     tags:
@@ -13,16 +13,26 @@
       - Trash
   - type: SpaceGarbage
   - type: Clothing
-    sprite: Objects/Consumable/Smokeables/Cigarettes/cigarette.rsi
+    sprite: _VG/obj/clothing/cigs/cig.rsi # VG: vg13 sprite, was Objects/Consumable/Smokeables/Cigarettes/cigarette.rsi
     slots: [ mask ]
     equippedPrefix: unlit
   - type: Item
     size: Tiny
-    sprite: Objects/Consumable/Smokeables/Cigarettes/cigarette.rsi
+    sprite: _VG/obj/clothing/cigs/cig.rsi # VG: vg13 sprite, was Objects/Consumable/Smokeables/Cigarettes/cigarette.rsi
     heldPrefix: unlit
   - type: Construction
     graph: smokeableCigarette
     node: cigarette
+  # VG: vg13's cigarette: smoketime in 2 s ticks, its butt, and tobacco (Tools/_VG/smokables/gen_cigs.py)
+  - type: VgSmokeTime
+    time: 300
+    butt: VgCigButt
+  - type: Solution
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: tobacco
+        Quantity: 5
 
 - type: entity
   id: SoakedCigarette

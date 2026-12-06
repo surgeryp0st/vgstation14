@@ -20,6 +20,10 @@ public sealed partial class VgSmokeTimeComponent : Component
     /// <summary>vg13 type_butt, left on the floor when it burns out.</summary>
     [DataField]
     public EntProtoId? Butt;
+
+    /// <summary>vg13 requires_oxygen: it goes out where there's too little oxygen (bidis don't).</summary>
+    [DataField]
+    public bool RequiresOxygen = true;
 }
 
 /// <summary>vg13 /blunt/rolled: a blunt rolled from produce (VgBluntSystem).</summary>

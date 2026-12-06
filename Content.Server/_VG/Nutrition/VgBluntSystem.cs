@@ -1,4 +1,8 @@
 using Content.Server._VG.Botany.Hydroponics;
+using Content.Server.Atmos.EntitySystems;
+using Content.Server.Body.Components;
+using Content.Server.Body.Systems;
+using Content.Shared.Atmos;
 using Content.Shared.Body.Systems;
 using Content.Server.Nutrition.EntitySystems;
 using Content.Shared._VG.Botany.Hydroponics;
@@ -33,6 +37,7 @@ namespace Content.Server._VG.Nutrition;
 /// </summary>
 public sealed class VgBluntSystem : EntitySystem
 {
+    [Dependency] private AtmosphereSystem _atmos = default!;
     [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private InventorySystem _inventory = default!;
@@ -56,6 +61,11 @@ public sealed class VgBluntSystem : EntitySystem
 
     /// <summary>vg13 REAGENTS_METABOLISM: what burns away each tick when nobody is smoking it.</summary>
     private static readonly FixedPoint2 Metabolism = FixedPoint2.New(0.2f);
+
+    /// <summary>vg13: molar_density(GAS_OXYGEN) under 5 / CELL_VOLUME, which is 5 mol on a tile.</summary>
+    private const float MinOxygen = 5f;
+
+    private static readonly RespiratorComponent StandInRespirator = new();
 
     private TimeSpan _accumulated;
 
@@ -140,9 +150,11 @@ public sealed class VgBluntSystem : EntitySystem
         if (time.Time == 5 && holder != null && HasComp<HandsComponent>(holder))
             _popup.PopupEntity(Loc.GetString("vg-smoke-about-to-go-out", ("item", uid)), holder.Value, holder.Value);
 
-        if (time.Time <= 0)
+        // vg13: it goes out with under 5 mol of oxygen on its tile, unless the smoker's internals hold some.
+        var starved = time.RequiresOxygen && !HasOxygen(uid, holder);
+        if (time.Time <= 0 || starved)
         {
-            BurnOut(ent, holder);
+            BurnOut(ent, holder, starved && time.Time > 0);
             return;
         }
 
@@ -166,7 +178,20 @@ public sealed class VgBluntSystem : EntitySystem
     }
 
     /// <summary>vg13: a butt on the floor; a blunt singes the lips or fingers holding it as it goes out.</summary>
-    private void BurnOut(Entity<VgSmokeTimeComponent, SmokableComponent> ent, EntityUid? holder)
+    private bool HasOxygen(EntityUid uid, EntityUid? holder)
+    {
+        if (_atmos.GetContainingMixture(uid) is { } air && air.GetMoles(Gas.Oxygen) >= MinOxygen)
+            return true;
+
+        // "if there's oxygen in the tank, let my cig live freely"
+        if (holder == null)
+            return false;
+        var inhale = new InhaleLocationEvent(null, CompOrNull<RespiratorComponent>(holder) ?? StandInRespirator);
+        RaiseLocalEvent(holder.Value, ref inhale);
+        return inhale.Gas != null && inhale.Gas.GetMoles(Gas.Oxygen) > 0;
+    }
+
+    private void BurnOut(Entity<VgSmokeTimeComponent, SmokableComponent> ent, EntityUid? holder, bool starved = false)
     {
         var (uid, time, _) = ent;
         if (time.Butt is { } butt)
@@ -176,7 +201,7 @@ public sealed class VgBluntSystem : EntitySystem
         {
             var user = holder.Value;
             string? zone = null;
-            var message = "vg-smoke-goes-out";
+            var message = starved ? "vg-smoke-goes-out-weakly" : "vg-smoke-goes-out";
             if (time.BurnOnEnd)
             {
                 if (_inventory.TryGetSlotEntity(user, "mask", out var mask) && mask == uid)
