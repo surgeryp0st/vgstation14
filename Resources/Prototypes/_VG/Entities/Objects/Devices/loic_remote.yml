@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# vg13 /obj/item/device/loic_remote (game/objects/items/devices/ioncannon_remote.dm)
+- type: entity
+  parent: BaseItem
+  id: VgLoicRemote
+  name: strange remote
+  description: Press the big button to upset people.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/device.rsi
+    layers:
+    - state: batterer
+      map: [ "enum.VgLoicVisuals.Ready" ]
+  - type: Item
+    size: Tiny
+  - type: VgLoicRemote
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgLoicVisuals.Ready:
+        enum.VgLoicVisuals.Ready:
+          True: { state: batterer }
+          False: { state: battererburnt }

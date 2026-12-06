@@ -667,8 +667,8 @@
   - type: StationEvent
     weight: 8
     reoccurrenceDelay: 20
-    duration: 1
-  - type: IonStormRule
+    duration: 3900 # VG: vg13's storm (1000-3000 s) and alert (500-800 s later); VgIonStormRule ends itself first
+  - type: VgIonStormRule # VG: vg13's ion storm instead of IonStormRule
   - type: DynamicRuleCost
     cost: 25
 

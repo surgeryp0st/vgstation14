@@ -8,3 +8,14 @@
     Telecrystal: 4
   categories:
   - UplinkDeception
+
+# vg13 /datum/uplink_item/sabotage_tools/loic_remote: "Low Orbit Ion Cannon Remote", 8 telecrystals (6 for science), under sabotage tools.
+- type: listing
+  id: UplinkVgLoicRemote
+  name: uplink-vg-loic-remote-name
+  description: uplink-vg-loic-remote-desc
+  productEntity: VgLoicRemote
+  cost:
+    Telecrystal: 8
+  categories:
+  - UplinkDisruption
