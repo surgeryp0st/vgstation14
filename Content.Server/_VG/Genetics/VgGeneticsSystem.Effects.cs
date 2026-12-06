@@ -65,6 +65,7 @@ public sealed partial class VgGeneticsSystem
     {
         SubscribeLocalEvent<VgDnaComponent, VgLifeTickEvent>(OnLifeTick);
         SubscribeLocalEvent<VgDnaComponent, AccentGetEvent>(OnAccent);
+        SubscribeLocalEvent<VgDnaComponent, Content.Shared._VG.Chat.VgSpeechClassesEvent>(OnSpeechClasses);
         SubscribeLocalEvent<VgDnaComponent, ReactionEntityEvent>(OnReaction);
         SubscribeLocalEvent<VgDnaComponent, ElectrocutionAttemptEvent>(OnElectrocutionAttempt);
         SubscribeLocalEvent<VgDnaComponent, TryAccessFingerprintEvent>(OnAccessFingerprint);
@@ -230,6 +231,13 @@ public sealed partial class VgGeneticsSystem
     }
 
     /// <summary>vg13 OnSay(): the speech filters, then the genes that rewrite the whole line.</summary>
+    /// <summary>vg13 /datum/dna/gene/disability/sans OnSay(): the wacky gene speaks in Comic Sans.</summary>
+    private void OnSpeechClasses(Entity<VgDnaComponent> ent, ref Content.Shared._VG.Chat.VgSpeechClassesEvent args)
+    {
+        if (ent.Comp.Mutations.Contains(VgMutations.Sans))
+            args.Classes.Add("sans");
+    }
+
     private void OnAccent(Entity<VgDnaComponent> ent, ref AccentGetEvent args)
     {
         if (string.IsNullOrEmpty(args.Message))

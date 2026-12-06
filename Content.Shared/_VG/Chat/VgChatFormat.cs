@@ -14,6 +14,15 @@ public static class VgChatFormat
 
     public static string Wrap(string key, params (string Name, object Value)[] args)
     {
+        return WrapSpeech(key, null, args);
+    }
+
+    /// <summary>
+    ///     A speech line with vg13's message_classes (datum/speech, OnSay()) added to its <c>message</c> span, such as
+    ///     <c>sans</c> for the wacky gene. Classes are plain words: they go into the HTML before it's converted.
+    /// </summary>
+    public static string WrapSpeech(string key, IReadOnlyCollection<string>? messageClasses, params (string Name, object Value)[] args)
+    {
         var values = new List<string>();
         var locArgs = new (string, object)[args.Length];
         for (var i = 0; i < args.Length; i++)
@@ -29,7 +38,14 @@ public static class VgChatFormat
             }
         }
 
-        var markup = VgHtml.ToMarkup(Loc.GetString(key, locArgs));
+        var html = Loc.GetString(key, locArgs);
+        if (messageClasses is { Count: > 0 })
+        {
+            var classes = string.Join(' ', messageClasses);
+            html = html.Replace("class='message'", $"class='message {classes}'").Replace("class='message whisper'", $"class='message whisper {classes}'");
+        }
+
+        var markup = VgHtml.ToMarkup(html);
         for (var i = 0; i < values.Count; i++)
         {
             markup = markup.Replace($"{Open}{i}{Close}", values[i]);

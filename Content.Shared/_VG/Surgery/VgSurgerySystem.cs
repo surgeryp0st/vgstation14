@@ -50,7 +50,11 @@ public sealed partial class VgSurgerySystem : EntitySystem
     private static readonly SoundSpecifier GibSound = new SoundCollectionSpecifier("gib");
 
     private static readonly EntProtoId OperatingTable = "OperatingTable";
-    private static readonly EntProtoId RollerBed = "RollerBed";
+    // vg13 roller beds (SS14's RollerBed is an alias that inherits it).
+    private static readonly EntProtoId RollerBed = "VgRollerBed";
+
+    /// <summary>vg13 /obj/structure/bed/roller/surgery: a roller bed that's as good as an operating table.</summary>
+    private static readonly EntProtoId MobileOperatingTable = "VgMobileOperatingTable";
     private static readonly EntProtoId Table = "TableBase";
 
     /// <summary>
@@ -154,7 +158,7 @@ public sealed partial class VgSurgerySystem : EntitySystem
         var tooBad = false;
         foreach (var other in _lookup.GetEntitiesInRange(Transform(target).Coordinates, 0.3f, LookupFlags.Static | LookupFlags.Dynamic | LookupFlags.Sundries))
         {
-            if (Is(other, OperatingTable))
+            if (Is(other, OperatingTable) || Is(other, MobileOperatingTable))
                 return Operate.Yes;
 
             if (Is(other, RollerBed))
@@ -187,6 +191,10 @@ public sealed partial class VgSurgerySystem : EntitySystem
     /// </summary>
     private EntProtoId? ToolId(EntityUid tool)
     {
+        // vg13 laser scalpel: a cautery in cautery mode, a laser scalpel otherwise.
+        if (TryComp<VgLaserScalpelComponent>(tool, out var laser))
+            return laser.CauteryMode ? VgLaserScalpelComponent.CauterizeAs : VgLaserScalpelComponent.CutAs;
+
         if (MetaData(tool).EntityPrototype is not { } proto)
             return null;
 
@@ -505,6 +513,10 @@ public sealed partial class VgSurgerySystem : EntitySystem
 
     public bool IsSharp(EntityUid tool)
     {
+        // vg13 laser scalpel: sharpness 1.5 with a hot edge, 0 in cautery mode; its damage is fire.
+        if (TryComp<VgLaserScalpelComponent>(tool, out var laser))
+            return !laser.CauteryMode;
+
         // SS14's slashing and piercing damage carry vg13 sharpness once translated.
         return CompOrNull<Content.Shared.Weapons.Melee.MeleeWeaponComponent>(tool)?.Damage.VgSharpness > 0;
     }

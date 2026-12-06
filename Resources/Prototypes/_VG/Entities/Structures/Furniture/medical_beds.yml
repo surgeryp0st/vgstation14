@@ -81,6 +81,38 @@
   - type: VgDeployOnUse
     spawn: VgRollerBed
 
+# vg13 /obj/structure/bed/roller/surgery and /obj/item/roller/surgery: a roller bed you can operate on as surely as on
+# an operating table (VgSurgerySystem), instead of a roller bed's 75%.
+- type: entity
+  parent: VgRollerBed
+  id: VgMobileOperatingTable
+  name: mobile operating table
+  description: A new meaning to saving people in the hall. It's much more stable than a regular roller bed.
+  components:
+  - type: Sprite
+    layers:
+    - state: adv_down
+      map: [ "base" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.StrapVisuals.State:
+        base:
+          True: { state: adv_up }
+          False: { state: adv_down }
+  - type: VgRollerBed
+    folded: VgMobileOperatingTableFolded
+
+- type: entity
+  parent: VgRollerBedFolded
+  id: VgMobileOperatingTableFolded
+  name: mobile operating table
+  description: A collapsed mobile operating table that can be carried around.
+  components:
+  - type: Sprite
+    state: adv_folded
+  - type: VgDeployOnUse
+    spawn: VgMobileOperatingTable
+
 # vg13 /obj/structure/closet/body_bag/cryobag: closed on someone, it stops their Life() (no breathing, chemicals,
 # organs, blood, shock or pain) at 0.1 brain and 0.1 genetic damage a tick. Opened after use, it's ruined; it can't be
 # folded back up.

@@ -452,10 +452,17 @@ public sealed partial class VgGeneticsSystem : EntitySystem
         return gene.Kind == VgGeneKind.Disability || forced || _random.Prob(prob / 100f);
     }
 
+    private static readonly Robust.Shared.Audio.SoundSpecifier NoirMusic =
+        new Robust.Shared.Audio.SoundPathSpecifier("/Audio/_VG/Misc/noirdarkcoffee.ogg");
+
     private void Activate(Entity<VgDnaComponent> ent, VgGenePrototype gene)
     {
         if (gene.Mutation != null)
             ent.Comp.Mutations.Add(gene.Mutation);
+
+        // vg13 noir activate(): the player hears the noir theme.
+        if (gene.Mutation == VgMutations.Noir)
+            EntityManager.System<Robust.Shared.Audio.Systems.SharedAudioSystem>().PlayGlobal(NoirMusic, Robust.Shared.Player.Filter.Entities(ent), false);
 
         if (gene.Disability != VgDisability.None)
             _handicaps.Add(ent, gene.Disability);

@@ -128,4 +128,29 @@ public sealed class VgGeneLeftoversTest
 
         await pair.CleanReturnAsync();
     }
+
+    [Test]
+    public async Task WackySpeaksInComicSans()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            entMan.GetComponent<VgDnaComponent>(human).Mutations.Add(VgMutations.Sans);
+            var ev = new Content.Shared._VG.Chat.VgSpeechClassesEvent();
+            entMan.EventBus.RaiseLocalEvent(human, ref ev);
+            Assert.That(ev.Classes, Does.Contain("sans"));
+
+            var plain = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-say-wrap", ("entityName", "Bob"), ("verb", "says"), ("message", "hi"));
+            var wacky = Content.Shared._VG.Chat.VgChatFormat.WrapSpeech("vg-chat-say-wrap", ev.Classes, ("entityName", "Bob"), ("verb", "says"), ("message", "hi"));
+            Assert.That(wacky, Is.Not.EqualTo(plain));
+            Assert.That(wacky, Does.Contain("sans"));
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

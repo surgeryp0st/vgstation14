@@ -49,8 +49,10 @@ public sealed partial class ChatSystem
 
         var messageName = ChatNameLinks ? $"[textlink=\"{FormattedMessage.EscapeStringParameter(name)}\" entity=\"{GetNetEntity(source)}\" entitynamecolor=\"true\"]" : FormattedMessage.EscapeText(name);
 
-        // VG: vg13's say line (no per-species fonts).
-        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap(speech.Bold ? "vg-chat-say-bold-wrap" : "vg-chat-say-wrap",
+        // VG: vg13's say line (no per-species fonts), with the speaker's message classes.
+        var vgClasses = new Content.Shared._VG.Chat.VgSpeechClassesEvent();
+        RaiseLocalEvent(source, ref vgClasses);
+        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.WrapSpeech(speech.Bold ? "vg-chat-say-bold-wrap" : "vg-chat-say-wrap", vgClasses.Classes,
             ("entityName", messageName),
             ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
             ("message", FormattedMessage.EscapeText(message)));
@@ -120,10 +122,12 @@ public sealed partial class ChatSystem
 
         // VG: vg13's whisper lines; speech into a radio is marked spoken_into_radio, which runechat shows with a radio icon.
         var vgWhisperKey = channel != null ? "vg-chat-whisper-radio-wrap" : "vg-chat-whisper-wrap";
-        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap(vgWhisperKey,
+        var vgClasses = new Content.Shared._VG.Chat.VgSpeechClassesEvent();
+        RaiseLocalEvent(source, ref vgClasses);
+        var wrappedMessage = Content.Shared._VG.Chat.VgChatFormat.WrapSpeech(vgWhisperKey, vgClasses.Classes,
             ("entityName", name), ("message", FormattedMessage.EscapeText(message)));
 
-        var wrappedobfuscatedMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap(vgWhisperKey,
+        var wrappedobfuscatedMessage = Content.Shared._VG.Chat.VgChatFormat.WrapSpeech(vgWhisperKey, vgClasses.Classes,
             ("entityName", nameIdentity), ("message", FormattedMessage.EscapeText(obfuscatedMessage)));
 
         var wrappedUnknownMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-chat-whisper-unknown-wrap",

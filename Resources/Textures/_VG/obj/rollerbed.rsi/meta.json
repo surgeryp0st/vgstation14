@@ -15,6 +15,26 @@
     },
     {
       "name": "folded"
+    },
+    {
+      "name": "adv_down"
+    },
+    {
+      "name": "adv_up",
+      "delays": [
+        [
+          0.5,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "adv_folded"
     }
   ]
 }

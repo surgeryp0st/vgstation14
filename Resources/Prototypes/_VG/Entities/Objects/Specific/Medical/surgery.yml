@@ -297,3 +297,84 @@
     size: Small
   - type: VgSuture
     healBurn: 10
+
+# vg13 /obj/item/tool/scalpel/laser and /tier2: a laser scalpel with its cautery built in (VgLaserScalpel).
+- type: entity
+  parent: VgScalpel
+  id: VgScalpelLaser
+  name: basic laser scalpel
+  description: A scalpel augmented with a directed laser, allowing for bloodless incisions and built-in cautery. This one looks basic and could be improved.
+  components:
+  - type: Sprite
+    state: scalpel_laser1_off
+  - type: Item
+    heldPrefix: laserscalpel1
+    size: Small
+  - type: MeleeWeapon
+    damage:
+      types:
+        Heat: 10
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: VgSurgeryTool
+    speed: 0.6
+    sound: /Audio/_VG/Items/scalpel.ogg
+    hot: true
+  - type: VgLaserScalpel
+    cautery: VgCauteryLaser
+  - type: ContainerContainer
+    containers:
+      vg_laser_cautery: !type:ContainerSlot
+
+- type: entity
+  parent: VgScalpelLaser
+  id: VgScalpelLaserTier2
+  name: high-precision laser scalpel
+  description: A scalpel augmented with a directed laser, allowing for bloodless incisions and built-in cautery. This one looks to be the pinnacle of precision energy cutlery!
+  components:
+  - type: Sprite
+    state: scalpel_laser2_off
+  - type: Item
+    heldPrefix: laserscalpel2
+  - type: MeleeWeapon
+    damage:
+      types:
+        Heat: 15
+  - type: VgSurgeryTool
+    speed: 0.4
+    sound: /Audio/_VG/Items/scalpel.ogg
+    hot: true
+  - type: VgLaserScalpel
+    cautery: VgCauteryLaserTier2
+
+# vg13 /obj/item/tool/cautery/laser and /tier2: the cautery module off its scalpel.
+- type: entity
+  parent: VgCautery
+  id: VgCauteryLaser
+  name: basic laser cautery
+  description: A laser cautery module detached from a basic laser scalpel. You can attach it to a laser scalpel.
+  components:
+  - type: Sprite
+    state: lasercautery_T1
+  - type: Item
+    heldPrefix: laserscalpel1
+  - type: VgSurgeryTool
+    speed: 0.6
+    sound: /Audio/_VG/Items/cautery.ogg
+    hot: true
+  - type: VgLaserCautery
+
+- type: entity
+  parent: VgCauteryLaser
+  id: VgCauteryLaserTier2
+  name: high-precision laser cautery
+  description: A laser cautery module detached from a high-precision laser scalpel. You can attach it to a laser scalpel.
+  components:
+  - type: Sprite
+    state: lasercautery_T2
+  - type: Item
+    heldPrefix: laserscalpel2
+  - type: VgSurgeryTool
+    speed: 0.4
+    sound: /Audio/_VG/Items/cautery.ogg
+    hot: true

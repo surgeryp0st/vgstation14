@@ -10,6 +10,9 @@
   - VgBoneMender
   - VgClot
   - VgDiamondDrill
+  - VgScalpelLaser
+  - VgScalpelLaserTier2
+  - VgMobileOperatingTableFolded
 
 - type: latheRecipe
   parent: BaseToolRecipe
@@ -66,3 +69,30 @@
     Steel: 267
     Glass: 133
     Diamond: 21
+
+# vg13 laser scalpels: the scalpel and its cautery together.
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: VgScalpelLaser
+  result: VgScalpelLaser
+  materials:
+    Steel: 400
+    Glass: 200
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: VgScalpelLaserTier2
+  result: VgScalpelLaserTier2
+  materials:
+    Steel: 400
+    Glass: 200
+    Uranium: 13
+
+# vg13 surgery_rollerbed: biotech 5, engineering 4, programming 2.
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: VgMobileOperatingTableFolded
+  result: VgMobileOperatingTableFolded
+  materials:
+    Steel: 267
+    Glass: 133

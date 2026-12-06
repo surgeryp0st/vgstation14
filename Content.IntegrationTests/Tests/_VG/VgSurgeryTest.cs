@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Robust.Shared.Maths;
 #nullable enable
 using System.Linq;
 using Content.Shared._VG.Body;
@@ -784,6 +786,92 @@ public sealed class VgSurgeryTest
         await Step("VgRetractor", 8, 3);
         await Step("VgCautery", 7, 0);
         await server.WaitAssertion(() => Assert.That(t.Body.Comp.Limbs[VgLimbs.Head].Disfigured, Is.False, "the face is repaired"));
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task LaserScalpelAndItsCautery()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        Theatre t = default!;
+        EntityUid scalpel = default;
+
+        await server.WaitPost(() =>
+        {
+            t = Setup(entMan, map.GridCoords);
+            entMan.System<VgCombatSystem>().SetZone(t.Surgeon, VgLimbs.Chest);
+            scalpel = entMan.SpawnEntity("VgScalpelLaser", map.GridCoords);
+            Assert.That(UseItem(entMan, t, scalpel), "cutting mode: a laser scalpel cuts");
+        });
+        await pair.RunSeconds(4 * 0.6f + 0.5f);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(t.Body.Comp.Limbs[VgLimbs.Chest].Open, Is.EqualTo(1), "cut open, bloodless");
+
+            // vg13 attack_self(): the cautery tool closes it.
+            var lasers = entMan.System<Content.Server._VG.Surgery.VgLaserScalpelSystem>();
+            var comp = entMan.GetComponent<Content.Shared._VG.Surgery.VgLaserScalpelComponent>(scalpel);
+            lasers.Toggle((scalpel, comp), t.Surgeon);
+            Assert.That(comp.CauteryMode);
+            Assert.That(UseItem(entMan, t, scalpel), "cautery mode: a cautery");
+        });
+        await pair.RunSeconds(3 * 0.6f + 0.5f);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(t.Body.Comp.Limbs[VgLimbs.Chest].Open, Is.Zero, "cauterized");
+
+            // A screwdriver in cautery mode takes the module off; without it there's no cautery mode.
+            var comp = entMan.GetComponent<Content.Shared._VG.Surgery.VgLaserScalpelComponent>(scalpel);
+            var interaction = entMan.System<SharedInteractionSystem>();
+            var hands = entMan.System<SharedHandsSystem>();
+            var screwdriver = entMan.SpawnEntity("Screwdriver", map.GridCoords);
+            hands.TryPickupAnyHand(t.Surgeon, screwdriver);
+            Assert.That(interaction.InteractUsing(t.Surgeon, screwdriver, scalpel, map.GridCoords, checkCanInteract: false));
+            Assert.That(comp.Slot.ContainedEntity, Is.Null);
+            Assert.That(comp.CauteryMode, Is.False);
+            var lasers = entMan.System<Content.Server._VG.Surgery.VgLaserScalpelSystem>();
+            lasers.Toggle((scalpel, comp), t.Surgeon);
+            Assert.That(comp.CauteryMode, Is.False, "lacks a cautery attachment");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task MobileOperatingTable()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var theatres = new List<Theatre>();
+
+        await server.WaitPost(() =>
+        {
+            // vg13 can_operate(): a mobile operating table works every time, where a roller bed slips 1 in 4.
+            var mapSystem = entMan.System<SharedMapSystem>();
+            for (var x = 0; x < 8; x++)
+            {
+                mapSystem.SetTile(map.Grid, map.Grid.Comp, new Vector2i(x * 2, 0), map.Tile.Tile);
+                var t = Setup(entMan, new EntityCoordinates(map.Grid, x * 2 + 0.5f, 0.5f), "VgMobileOperatingTable");
+                entMan.System<VgCombatSystem>().SetZone(t.Surgeon, VgLimbs.Chest);
+                Assert.That(Use(entMan, t, "VgScalpel"));
+                theatres.Add(t);
+            }
+        });
+        await pair.RunSeconds(4.5f);
+
+        await server.WaitAssertion(() =>
+        {
+            foreach (var t in theatres)
+                Assert.That(t.Body.Comp.Limbs[VgLimbs.Chest].Open, Is.EqualTo(1), "never slips off it");
+        });
 
         await pair.CleanReturnAsync();
     }
