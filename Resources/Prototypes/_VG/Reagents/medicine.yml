@@ -764,6 +764,9 @@
 - type: vgReagent
   id: placebo
   metabolism: 0.01
+  effects:
+  - !type:VgAntipathogenic
+    threshold: 0
 
 - type: reagent
   id: spaceacillin
@@ -785,6 +788,9 @@
   - !type:VgStatusEffect
     kind: Dizzy
     ticks: 5
+  effects:
+  - !type:VgAntipathogenic
+    threshold: 50
 
 # Feverfew: an anticoagulant (calcbloodloss() bleeds at full rate whatever else is in) that leaves you open to pain.
 - type: reagent
@@ -800,6 +806,8 @@
   id: feverfew
   painResistance: -25
   effects:
+  - !type:VgAntipathogenic
+    threshold: 80
   - !type:VgAdjustDamage
     type: Brute
     amount: 5
@@ -809,6 +817,8 @@
   id: Allicin
   overdoseAmount: 30
   effects:
+  - !type:VgAntipathogenic
+    threshold: 30
   - !type:VgStatusEffect
     kind: Drowsiness
     ticks: -1  # 2 * REM

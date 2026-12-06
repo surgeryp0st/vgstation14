@@ -95,6 +95,28 @@ public sealed partial class VgGeneticsSystem
         return human;
     }
 
+    /// <summary>
+    ///     vg13 set_species(species, transfer_damage = TRUE): a new body of that species with this DNA, name and damage,
+    ///     dropping what it carried. Null if the species has no body or the mob is already one.
+    /// </summary>
+    public EntityUid? ChangeSpecies(Entity<VgDnaComponent> ent, string species)
+    {
+        if (ent.Comp.Species == species || !_prototypes.TryIndex<SpeciesPrototype>(species, out var speciesProto) ||
+            TransformMob(ent, speciesProto.Prototype) is not { } body)
+        {
+            return null;
+        }
+
+        var dna = Comp<VgDnaComponent>(body);
+        CopyDna(ent.Comp, (body, dna));
+        dna.Species = species;
+        dna.RealName = ent.Comp.RealName;
+        _meta.SetEntityName(body, Name(ent));
+        Dirty(body, dna);
+        UpdateAppearance((body, dna));
+        return body;
+    }
+
     /// <summary>The mob becomes a new one of <paramref name="proto"/>: same mind and damage, everything dropped, the old one gone.</summary>
     public EntityUid? TransformMob(EntityUid uid, EntProtoId proto)
     {

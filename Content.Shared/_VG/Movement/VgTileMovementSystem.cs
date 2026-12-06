@@ -765,6 +765,15 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (!TryComp<VgTileMoverComponent>(uid, out var tile) || tile.Pushing)
             return;
 
+        // vg13 carbon to_bump(): running into someone touches them, hands first (feet first if they're tiny); one side's
+        // clothing is enough to keep pathogens from passing.
+        if (_net.IsServer && HasComp<VgTileMoverComponent>(obstacle) && HasComp<Content.Shared.Mobs.Components.MobStateComponent>(obstacle))
+        {
+            var contact = new Content.Shared._VG.Disease.VgContactEvent(obstacle, Tiny(obstacle) ? Content.Shared._VG.Body.VgBodyParts.Feet : Content.Shared._VG.Body.VgBodyParts.Hands,
+                Content.Shared._VG.Body.VgBodyParts.FullTorso, Bump: true);
+            RaiseLocalEvent(uid, ref contact);
+        }
+
         // vg13 to_bump(): a SIZE_TINY mob (a mouse, a roach) doesn't push anything or open doors by walking into them.
         if (Tiny(uid))
             return;

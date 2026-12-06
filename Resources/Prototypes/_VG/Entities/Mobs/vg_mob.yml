@@ -30,3 +30,4 @@
   - type: VgRadiation
   - type: VgNutrition
   - type: VgBodyTemperature
+  - type: VgDiseaseCarrier

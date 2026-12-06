@@ -1,0 +1,143 @@
+# Items vg13 virus symptoms put on the infected. RSIs built by Tools/_VG/clothing/vg_clothing_rsi.py.
+
+# vg13 /obj/item/clothing/mask/horsehead (masks/miscellaneous.dm).
+- type: entity
+  parent: ClothingMaskBase
+  id: VgClothingMaskHorseHead
+  name: horse head mask
+  description: A mask made of soft vinyl and latex, representing the head of a horse.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/horsehead.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/horsehead.rsi
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/clothing/mask/horsehead/magic: Horse Throat's. Its wearer can only neigh; the symptom glues it on.
+- type: entity
+  parent: VgClothingMaskHorseHead
+  id: VgClothingMaskHorseHeadMagic
+  suffix: Magic
+  components:
+  - type: ReplacementAccent
+    accent: VgHorse
+    relayAccent: true
+
+# vg13 /obj/item/clothing/under/schoolgirl (under/miscellaneous.dm).
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUniformSchoolgirl
+  name: schoolgirl uniform
+  description: It's just like one of my Japanese animes!
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/schoolgirl.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/schoolgirl.rsi
+
+# vg13 /obj/item/clothing/shoes/kneesocks (shoes/miscellaneous.dm).
+- type: entity
+  parent: ClothingShoesBase
+  id: VgClothingShoesKneesocks
+  name: kneesocks
+  description: A pair of girly knee-high socks.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/kneesocks.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/kneesocks.rsi
+
+# vg13 /obj/item/clothing/shoes/clown_shoes/slippy: Self-lubricating Footstep Syndrome's. Each step may leave lube.
+- type: entity
+  parent: ClothingShoesClown
+  id: VgClothingShoesClownSlippy
+  suffix: Slippy
+  components:
+  - type: VgLubeShoes
+
+# vg13 /obj/item/toy/katana (toys.dm): force 5.
+- type: entity
+  parent: BaseItem
+  id: VgToyKatana
+  name: replica katana
+  description: Woefully underpowered in D20.
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Melee/katana.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: Objects/Weapons/Melee/katana.rsi
+    storedSprite:
+      state: storage
+      sprite: Objects/Weapons/Melee/katana_storage_64x.rsi
+    shape:
+    - 0,0,0,3
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 5
+  - type: Clothing
+    sprite: Objects/Weapons/Melee/katana.rsi
+    slots:
+    - Back
+    - Belt
+
+- type: accent
+  id: VgHorse
+  fullReplacements:
+  - vg-accent-horse-1
+  - vg-accent-horse-2
+  - vg-accent-horse-3
+  - vg-accent-horse-4
+  - vg-accent-horse-5
+
+# vg13 /obj/item/toy/snappop/virus (toys.dm): Biolobulin Effect's goo. It carries the host's pathogens, hits for 30
+# thrown, and pops.
+- type: entity
+  parent: SnapPop
+  id: VgUnstableGoo
+  name: unstable goo
+  description: Your palm is oozing this stuff!
+  components:
+  - type: Sprite
+    sprite: _VG/obj/virology.rsi
+    state: unstable_goo
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 30
+
+# vg13 /obj/effect/forcefield/wizard: Wizarditis' TARCOL MINTI ZHERI, for 30 seconds.
+- type: entity
+  parent: HolosignForcefield
+  id: VgWizardForcefield
+  name: magical forcefield
+  description: A wall of pure magic.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 30
+
+# vg13 /obj/item/weapon/staff: what Wizarditis puts in the hand.
+- type: entity
+  parent: BaseItem
+  id: VgWizardStaff
+  name: wizard's staff
+  description: Apparently a staff used by the wizard.
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Basic/staves.rsi
+    state: nothing
+  - type: Item
+    size: Large
+    sprite: Objects/Weapons/Guns/Basic/staves.rsi
+    heldPrefix: staff
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 3

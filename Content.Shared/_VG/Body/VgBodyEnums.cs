@@ -87,6 +87,29 @@ public static class VgLimbs
     public const string Mouth = "mouth";
 
     /// <summary>
+    ///     vg13 get_part_from_limb(): the body part flag of a zone (the chest and anything unknown being the torso).
+    /// </summary>
+    public static VgBodyParts PartOf(string? zone)
+    {
+        return zone switch
+        {
+            Head => VgBodyParts.Head,
+            LeftHand => VgBodyParts.HandLeft,
+            RightHand => VgBodyParts.HandRight,
+            LeftArm => VgBodyParts.ArmLeft,
+            RightArm => VgBodyParts.ArmRight,
+            Groin => VgBodyParts.LowerTorso,
+            LeftLeg => VgBodyParts.LegLeft,
+            RightLeg => VgBodyParts.LegRight,
+            LeftFoot => VgBodyParts.FootLeft,
+            RightFoot => VgBodyParts.FootRight,
+            Mouth => VgBodyParts.Mouth,
+            Eyes => VgBodyParts.Eyes,
+            _ => VgBodyParts.FullTorso,
+        };
+    }
+
+    /// <summary>
     ///     vg13 check_zone(): eyes and mouth are part of the head, no zone means the chest.
     /// </summary>
     public static string CheckZone(string? zone)

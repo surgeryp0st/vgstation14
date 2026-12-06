@@ -1,0 +1,121 @@
+# vg13 item sterility (see VgSterilityPrototype), on the SS14 counterparts of vg13's sterile items.
+
+# /obj/item/clothing/head/helmet/space and /suit/space.
+- type: vgSterility
+  id: ClothingHeadHardsuitBase
+  sterility: 100
+
+- type: vgSterility
+  id: ClothingHeadEVAHelmetBase
+  sterility: 100
+
+- type: vgSterility
+  id: ClothingOuterHardsuitBase
+  sterility: 100
+
+- type: vgSterility
+  id: ClothingOuterEVASuitBase
+  sterility: 100
+
+# Latex gloves (nitrile ones are SS14's medical gloves too).
+- type: vgSterility
+  id: ClothingHandsGlovesLatex
+  sterility: 100
+
+- type: vgSterility
+  id: ClothingHandsGlovesNitrile
+  sterility: 100
+
+# Surgical mask, plague doctor.
+- type: vgSterility
+  id: ClothingMaskSterile
+  sterility: 100
+
+- type: vgSterility
+  id: ClothingMaskPlague
+  sterility: 100
+
+- type: vgSterility
+  id: ClothingHeadHatPlaguedoctor
+  sterility: 100
+
+# White shoes, galoshes.
+- type: vgSterility
+  id: ClothingShoesColorWhite
+  sterility: 100
+
+- type: vgSterility
+  id: ClothingShoesGaloshes
+  sterility: 100
+
+# Bio hood and suit.
+- type: vgSterility
+  id: ClothingHeadHatHoodBioGeneral
+  sterility: 100
+
+- type: vgSterility
+  id: ClothingOuterBioGeneral
+  sterility: 100
+
+# Labcoats.
+- type: vgSterility
+  id: ClothingOuterCoatLab
+  sterility: 40
+
+- type: vgSterility
+  id: ClothingOuterCoatLabCmo
+  sterility: 50
+
+- type: vgSterility
+  id: ClothingOuterCoatLabViro
+  sterility: 50
+
+- type: vgSterility
+  id: ClothingOuterCoatRD
+  sterility: 50
+
+# Medical and science jumpsuits.
+- type: vgSterility
+  id: ClothingUniformJumpsuitMedicalDoctor
+  sterility: 20
+
+- type: vgSterility
+  id: ClothingUniformJumpsuitParamedic
+  sterility: 20
+
+- type: vgSterility
+  id: ClothingUniformJumpsuitScientist
+  sterility: 20
+
+- type: vgSterility
+  id: ClothingUniformJumpsuitChemistry
+  sterility: 20
+
+- type: vgSterility
+  id: ClothingUniformJumpsuitGenetics
+  sterility: 20
+
+- type: vgSterility
+  id: ClothingUniformJumpsuitVirology
+  sterility: 50
+
+- type: vgSterility
+  id: ClothingUniformJumpsuitCMO
+  sterility: 50
+
+- type: vgSterility
+  id: ClothingUniformJumpsuitResearchDirector
+  sterility: 50
+
+- type: vgSterility
+  id: ClothingHeadsetCMO
+  sterility: 100
+
+# Laser scalpels and cauteries.
+- type: vgSterility
+  id: VgScalpelLaser
+  sterility: 100
+
+- type: vgSterility
+  id: VgCauteryLaser
+  sterility: 100

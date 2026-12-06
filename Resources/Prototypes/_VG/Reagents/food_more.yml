@@ -594,6 +594,8 @@
   id: tomatosoup
   nutrimentFactor: 1 # 5 * REAGENTS_METABOLISM
   effects:
+  - !type:VgAntipathogenic
+    threshold: 35
   - !type:VgMoveBodyTemperature
     target: 310.055
     rate: 7.5

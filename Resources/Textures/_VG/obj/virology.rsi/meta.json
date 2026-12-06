@@ -12,6 +12,15 @@
     },
     {
       "name": "incubator_old_on"
+    },
+    {
+      "name": "unstable_goo",
+      "delays": [
+        [
+          0.075,
+          0.075
+        ]
+      ]
     }
   ]
 }

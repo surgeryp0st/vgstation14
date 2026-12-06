@@ -11,6 +11,7 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Gravity;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
+using Content.Shared.Mobs.Components;
 using Content.Shared.StatusEffectNew;
 using Robust.Shared.Audio;
 using Robust.Shared.Containers;
@@ -305,6 +306,28 @@ public sealed partial class VgCombatSystem
         DelayNextAttack(user, KickDelay);
         AttackAnimation(user, target, user);
         return true;
+    }
+
+    /// <summary>
+    ///     vg13 <c>A.kick_act(user)</c> from code (Walker Syndrome): kicks a mob, or an object that answers
+    ///     <see cref="VgKickObjectEvent"/>, whatever the kicker's intent. Server only.
+    /// </summary>
+    public bool KickAct(EntityUid user, EntityUid target)
+    {
+        if (!TryComp<VgIntentComponent>(user, out var comp) || !CanKick(user, target))
+            return false;
+
+        if (HasComp<MobStateComponent>(target))
+        {
+            Kick(user, target, comp);
+            return true;
+        }
+
+        var ev = new VgKickObjectEvent(user);
+        RaiseLocalEvent(target, ref ev);
+        if (ev.Handled)
+            AttackAnimation(user, target, user);
+        return ev.Handled;
     }
 }
 

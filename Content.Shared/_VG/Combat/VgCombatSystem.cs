@@ -314,6 +314,10 @@ public sealed partial class VgCombatSystem : EntitySystem
             }
         }
 
+        // vg13 share_contact_diseases(): whatever the intent, a hand touches the zone aimed at.
+        var contact = new Content.Shared._VG.Disease.VgContactEvent(target, Content.Shared._VG.Body.VgBodyParts.Hands, VgLimbs.PartOf(comp.Zone));
+        RaiseLocalEvent(user, ref contact);
+
         // vg13 handleSpecialAttack(): a toggled kick or bite on harm intent.
         if (TrySpecialAttack(user, target, comp))
             return true;
