@@ -61,7 +61,6 @@
 3	/obj/item/weapon/gun/energy/ionrifle
 3	/obj/machinery/turretid
 3	/obj/item/device/rcd/rpd
-3	/obj/machinery/vending/groans
 3	/obj/item/device/megaphone
 3	/obj/machinery/computer/operating
 3	/obj/machinery/computer/slot_machine
