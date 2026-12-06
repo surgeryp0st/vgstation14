@@ -27,6 +27,8 @@ public sealed class VgFireZoneTest
     {
         var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
+        // The fuel tank's explosion can break the floor under it, which vents the room into space.
+        server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.ExplosionCanCreateVacuum, false);
         var map = await pair.CreateTestMap();
         var grid = map.Grid.Owner;
         var plating = new Tile(server.ResolveDependency<ITileDefinitionManager>()["Plating"].TileId);
