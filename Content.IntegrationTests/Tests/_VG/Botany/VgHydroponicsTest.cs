@@ -70,6 +70,26 @@ public sealed class VgHydroponicsTest : InteractionTest
         Assert.That(SEntMan.GetComponent<VgSeedPacketComponent>(packet).Rsi, Does.EndWith("apple.rsi"));
     }
 
+    /// <summary>
+    ///     vg13 wheat (maturation 6) is a cycle (15 s) per age, aged 80% of cycles: it takes about two minutes to be
+    ///     ready, not seconds.
+    /// </summary>
+    [Test]
+    public async Task WheatTakesMinutesToGrow()
+    {
+        var tray = await SpawnTray();
+        await AddAtmosphere();
+        await InteractUsing("VgSeedsWheatseed");
+        Assert.That(tray.Comp.Seed, Is.Not.Null);
+        for (var s = 5; s <= 60; s += 5)
+        {
+            await RunSeconds(5);
+            TestContext.Out.WriteLine($"PROBE t={s}s age={tray.Comp.Age} harvest={tray.Comp.Harvest} stage={tray.Comp.GrowthLevel} health={tray.Comp.PlantHealth}");
+        }
+
+        Assert.That(tray.Comp.Harvest, Is.EqualTo(0), "not ready within a minute");
+    }
+
     [Test]
     public async Task PlantGrowHarvest()
     {

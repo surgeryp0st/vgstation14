@@ -65,6 +65,16 @@ public sealed class VgGrinderTest
             Assert.That(entMan.Deleted(tomato) || entMan.IsQueuedForDeletion(tomato), "emptied food goes");
             solutions.RemoveAllSolution(beakerSoln.Value);
 
+            // Grown wheat (vg13's own produce, not SS14's alias of it) grinds into flour: its nutriment x5.
+            var wheat = entMan.SpawnEntity("VgProduceWheat", map.GridCoords);
+            Assert.That(solutions.TryGetSolution(wheat, "food", out _, out var wheatFood));
+            var wheatNutriment = wheatFood!.GetTotalPrototypeQuantity("Nutriment");
+            Assert.That(vg.TryInsert(grinder, wheat, null));
+            vg.Grind(grinder, beakerSoln.Value);
+            Assert.That(beakerSolution.GetTotalPrototypeQuantity("Flour"), Is.EqualTo(FixedPoint2.New(MathF.Round(wheatNutriment.Float() * 5))));
+            Assert.That(beakerSolution.GetTotalPrototypeQuantity("Flour"), Is.GreaterThan(FixedPoint2.Zero));
+            solutions.RemoveAllSolution(beakerSoln.Value);
+
             // Cable gives 10 copper, once.
             var cable = entMan.SpawnEntity("CableApcStack", map.GridCoords);
             Assert.That(vg.TryInsert(grinder, cable, null));

@@ -57,6 +57,12 @@
   storageSlots: 21
 
 - type: vgStorage
+  id: ClothingBeltPlant # belt/botanist
+  wClass: 3
+  fitsMaxWClass: 3
+  storageSlots: 14
+
+- type: vgStorage
   id: ClothingBeltSecurity
   wClass: 4
   fitsMaxWClass: 3
@@ -87,6 +93,7 @@
 # bags.dm: trash bag, ore satchel, plant bag.
 - type: vgStorage
   id: TrashBag
+  quickEmpty: true
   wClass: 4
   fitsMaxWClass: 2
   maxCombinedWClass: 21
@@ -94,6 +101,7 @@
 
 - type: vgStorage
   id: OreBag
+  quickEmpty: true
   displayContentsWithNumber: true
   wClass: 3
   fitsMaxWClass: 3
@@ -102,6 +110,7 @@
 
 - type: vgStorage
   id: PlantBag
+  quickEmpty: true
   displayContentsWithNumber: true
   wClass: 1
   fitsMaxWClass: 3

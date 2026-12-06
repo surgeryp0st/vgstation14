@@ -37,4 +37,8 @@ public sealed partial class VgStoragePrototype : IPrototype
     /// <summary>vg13 storage_slots: how many things it holds; 0 for no limit but the sizes.</summary>
     [DataField]
     public int StorageSlots;
+
+    /// <summary>vg13 allow_quick_empty (bags): used in hand, it empties onto your tile.</summary>
+    [DataField]
+    public bool QuickEmpty;
 }

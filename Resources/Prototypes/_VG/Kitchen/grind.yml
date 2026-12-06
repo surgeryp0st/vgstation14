@@ -72,65 +72,65 @@
 
 # --- Produce: ground from its nutriment (times the factor), and juiced by potency; the mortar makes a fixed amount.
 - type: vgGrind
-  id: FoodSoybeans
+  id: VgProduceSoybeans
   mortar: { MilkSoy: 1 }
   nutriment: { MilkSoy: 10 }
 
 - type: vgGrind
-  id: FoodTomato
+  id: VgProduceTomato
   mortar: { Ketchup: 2 }
   nutriment: { Ketchup: 7 }
   juice: JuiceTomato
 
 - type: vgGrind
-  id: FoodCorn
+  id: VgProduceCorn
   mortar: { Cornoil: 3 }
   nutriment: { Cornoil: 1 }
 
 - type: vgGrind
-  id: WheatBushel
+  id: VgProduceWheat
   mortar: { Flour: 5 }
   nutriment: { Flour: 5 }
 
 - type: vgGrind
-  id: RiceBushel
+  id: VgProduceRicestalk
   mortar: { Rice: 5 }
   nutriment: { Rice: 5 }
 
 - type: vgGrind
-  id: FoodCarrot
+  id: VgProduceCarrot
   juice: JuiceCarrot
 
 - type: vgGrind
-  id: FoodGrape
+  id: VgProduceGrapes
   juice: JuiceGrape
 
 - type: vgGrind
-  id: FoodBerries
+  id: VgProduceBerries
   juice: JuiceBerry
 
 - type: vgGrind
-  id: FoodBanana
+  id: VgProduceBanana
   juice: JuiceBanana
 
 - type: vgGrind
-  id: FoodApple
+  id: VgProduceApple
   juice: JuiceApple
 
 - type: vgGrind
-  id: FoodLemon
+  id: VgProduceLemon
   juice: JuiceLemon
 
 - type: vgGrind
-  id: FoodOrange
+  id: VgProduceOrange
   juice: JuiceOrange
 
 - type: vgGrind
-  id: FoodLime
+  id: VgProduceLime
   juice: JuiceLime
 
 - type: vgGrind
-  id: FoodWatermelon
+  id: VgProduceWatermelon
   juice: JuiceWatermelon
 
 - type: vgGrind

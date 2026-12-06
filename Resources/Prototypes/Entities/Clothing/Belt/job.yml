@@ -313,8 +313,13 @@
       - Syringe
       - CigPack
       - Dropper
+      - Bucket # VG: vg13 belt/botanist also holds buckets, scythes, plant bags and bee nets
+      - BotanyTool # VG
       components:
       - PlantAnalyzer
+      - VgPlantAnalyzer # VG
+      - VgPlantBag # VG
+      - VgBeeNet # VG
       - BotanySampleTaker
       - BotanyHoe
       - Seed

@@ -112,7 +112,8 @@ public sealed partial class VgHydroTraySystem
         }
 
         // vg13 checks scalpels and wirecutters before blades, so a scalpel takes a sample even from a ready plant.
-        if (_tool.HasQuality(used, "Slicing") || _tool.HasQuality(used, "Cutting"))
+        // Plant clippers are vg13 wirecutters (SS14's have Shearing).
+        if (_tool.HasQuality(used, "Slicing") || _tool.HasQuality(used, "Cutting") || _tool.HasQuality(used, "Shearing"))
         {
             args.Handled = true;
             Sample(ent, user, used);

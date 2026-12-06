@@ -159,11 +159,17 @@
   description: A bag for botanists to easily move their huge harvests.
   components:
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/Equipment/plant_bag.rsi
-    state: icon
+    sprite: _VG/obj/hydroponics/hydro_tools.rsi # VG: vg13's, in its colours
+    layers:
+    - state: plantbag
+      map: [ "base" ]
+  - type: VgPlantBag # VG: Change Bag Colour
+  - type: Appearance # VG
   - type: Item
+    sprite: Objects/Specific/Hydroponics/Equipment/plant_bag.rsi # VG: SS14's in-hand sprites
     storedRotation: -90
   - type: Clothing
+    sprite: Objects/Specific/Hydroponics/Equipment/plant_bag.rsi # VG
     quickEquip: false
     slots:
     - belt

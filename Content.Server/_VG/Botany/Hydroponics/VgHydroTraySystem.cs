@@ -771,7 +771,7 @@ public sealed partial class VgHydroTraySystem : EntitySystem
         AddHealth(ent, seed.Endurance);
         tray.NextCycle = _timing.CurTime + tray.CycleDelay;
         CheckLight(ent);
-        UpdateAppearance(ent);
+        UpdateAppearance(ent, advance: true);
     }
 
     private void WeedInvasion(Entity<VgHydroTrayComponent> ent)
@@ -916,8 +916,9 @@ public sealed partial class VgHydroTraySystem : EntitySystem
                             tray.GrowthLevel++;
                     }
 
-                    if (advance)
-                        tray.LastProduce = tray.Age;
+                    // vg13 sets this in every update_icon(), planting's included: an unripe plant can't be ready
+                    // until it's mature.
+                    tray.LastProduce = tray.Age;
                 }
                 else if (advance && seed.GrowthStages > tray.GrowthLevel)
                     tray.GrowthLevel++;

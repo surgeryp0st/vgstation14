@@ -288,7 +288,7 @@ public abstract partial class SharedStorageSystem : EntitySystem
         {
             UpdateAppearance((uid, storageComp, null));
             if (!_tag.HasTag(args.Actor, storageComp.SilentStorageUserTag))
-                Audio.PlayPredicted(storageComp.StorageCloseSound, uid, args.Actor);
+                Audio.PlayPredicted(storageComp.StorageCloseSound, uid, EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().PredictingUser(args.Actor)); // VG: opened and shut on the server
         }
     }
 
@@ -431,7 +431,7 @@ public abstract partial class SharedStorageSystem : EntitySystem
 
         if (!silent && !_tag.HasTag(entity, storageComp.SilentStorageUserTag))
         {
-            Audio.PlayPredicted(storageComp.StorageOpenSound, uid, entity);
+            Audio.PlayPredicted(storageComp.StorageOpenSound, uid, EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().PredictingUser(entity)); // VG: opened and shut on the server
 
             if (useDelay != null)
                 UseDelay.TryResetDelay((uid, useDelay), id: OpenUiUseDelayID);

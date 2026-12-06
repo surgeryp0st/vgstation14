@@ -566,6 +566,15 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     }
 
     /// <summary>
+    ///     Who the server should leave out of a sound or popup as having predicted it: nobody, for a vg13 mob, whose
+    ///     client leaves what <see cref="ServerOnly"/> covers to the server.
+    /// </summary>
+    public EntityUid? PredictingUser(EntityUid? actor)
+    {
+        return actor is { } a && HasComp<VgTileMoverComponent>(a) ? null : actor;
+    }
+
+    /// <summary>
     ///     Whether this side moves things: only the server. Nothing spatial is predicted (docs/_VG/port-decisions.md): the
     ///     client draws what the server did, gliding, with everyone on one timeline.
     /// </summary>
