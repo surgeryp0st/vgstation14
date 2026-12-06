@@ -202,6 +202,9 @@ public sealed class EntityTest : GameTest
 
             // makes an announcement on mapInit.
             "AnnounceOnSpawn",
+
+            // VG: spesos turn themselves into vg13 credit chips.
+            "Cash",
         };
 
         Assert.That(Server.CfgMan.GetCVar(CVars.NetPVS), Is.False);

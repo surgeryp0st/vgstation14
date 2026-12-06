@@ -17,6 +17,9 @@ wire-name-color-navy = Navy
 wire-name-color-purple = Purple
 wire-name-color-pink = Pink
 wire-name-color-fuchsia = Fuchsia
+# VG: vg13's black and aqua wires
+wire-name-color-black = Black
+wire-name-color-aqua = Aqua
 
 # letter names
 wire-letter-name-alpha = Alpha

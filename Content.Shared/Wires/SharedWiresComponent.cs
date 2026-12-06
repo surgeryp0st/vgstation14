@@ -102,7 +102,9 @@ namespace Content.Shared.Wires
         Navy,
         Purple,
         Pink,
-        Fuchsia
+        Fuchsia,
+        Black, // VG: vg13's 13 airlock wires need vg13's black and aqua too
+        Aqua // VG
     }
 
     [Serializable, NetSerializable]
@@ -233,6 +235,8 @@ namespace Content.Shared.Wires
                 WireColor.Purple => Color.Purple,
                 WireColor.Pink => Color.Pink,
                 WireColor.Fuchsia => Color.Fuchsia,
+                WireColor.Black => Color.FromHex("#454545"), // VG: charcoal, so it still shows on the dark panel
+                WireColor.Aqua => Color.Aquamarine, // VG: HTML's aqua is cyan, so a shade apart
                 _ => throw new InvalidOperationException()
             };
         }

@@ -6,3 +6,80 @@
   - !type:VgVendingContrabandWireAction
   - !type:VgVendingShockWireAction
   - !type:VgVendingIdScanWireAction
+
+# vg13's airlock wires (code/datums/wires/airlock.dm) in SS14's wire window. VgAirlockSystem puts an airlock on the
+# "Vg" version of its SS14 layout, so each kind of airlock has its own colours for the round, as vg13's same_wires
+# per door type. The first six carry the lights, in the order of vg13's status lines.
+- type: wireLayout
+  id: VgAirlock
+  wires:
+  - !type:VgAirlockWireAction
+    kind: Bolts
+  - !type:VgAirlockWireAction
+    kind: Lights
+  - !type:VgAirlockWireAction
+    kind: MainPower
+  - !type:VgAirlockWireAction
+    kind: MainPower
+  - !type:VgAirlockWireAction
+    kind: AiControl
+  - !type:VgAirlockWireAction
+    kind: Safety
+  - !type:VgAirlockWireAction
+    kind: Speed
+  - !type:VgAirlockWireAction
+    kind: IdScan
+  - !type:VgAirlockWireAction
+    kind: BackupPower
+  - !type:VgAirlockWireAction
+    kind: BackupPower
+  - !type:VgAirlockWireAction
+    kind: Open
+  - !type:VgAirlockWireAction
+    kind: Electrify
+  - !type:VgAirlockWireAction
+    kind: OnOpen
+
+- type: wireLayout
+  parent: VgAirlock
+  id: VgAirlockSecurity
+
+- type: wireLayout
+  parent: VgAirlock
+  id: VgAirlockService
+
+- type: wireLayout
+  parent: VgAirlock
+  id: VgAirlockCargo
+
+- type: wireLayout
+  parent: VgAirlock
+  id: VgAirlockEngineering
+
+- type: wireLayout
+  parent: VgAirlock
+  id: VgAirlockMedical
+
+- type: wireLayout
+  parent: VgAirlock
+  id: VgAirlockScience
+
+- type: wireLayout
+  parent: VgAirlock
+  id: VgAirlockCommand
+
+- type: wireLayout
+  parent: VgAirlock
+  id: VgAirlockArmory
+
+- type: wireLayout
+  parent: VgAirlock
+  id: VgAirlockExternal
+
+- type: wireLayout
+  parent: VgAirlock
+  id: VgHighSec
+
+- type: wireLayout
+  parent: VgAirlock
+  id: VgDocking

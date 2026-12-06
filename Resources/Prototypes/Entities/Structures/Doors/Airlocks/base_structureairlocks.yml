@@ -120,6 +120,7 @@
   - type: Wires
     boardName: wires-board-name-airlock
     layoutId: Airlock
+  - type: VgAirlock # VG: vg13's airlock wires, power and timers
   - type: UserInterface
     interfaces:
       enum.AiUi.Key:

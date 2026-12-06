@@ -162,6 +162,11 @@ public sealed class VgSlotVisuals(List<VgSlotVisual?> slots) : IEquatable<VgSlot
 {
     public readonly List<VgSlotVisual?> Slots = slots;
 
+    // Serialization copies appearance data and needs an empty constructor.
+    public VgSlotVisuals() : this(new List<VgSlotVisual?>())
+    {
+    }
+
     public bool Equals(VgSlotVisuals? other)
     {
         return other != null && Slots.SequenceEqual(other.Slots);
