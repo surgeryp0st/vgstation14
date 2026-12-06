@@ -1,5 +1,10 @@
 using System.Linq;
 using Content.Server._VG.Medical;
+using Content.Server._VG.NanoUI;
+using Content.Server.Administration;
+using Content.Shared._VG.NanoUI;
+using Content.Shared.ActionBlocker;
+using Robust.Shared.Player;
 using Content.Shared._VG.Chat;
 using Content.Shared._VG.Genetics;
 using Content.Shared._VG.Radiation;
@@ -21,7 +26,8 @@ namespace Content.Server._VG.Genetics;
 /// <summary>
 ///     vg13 /obj/machinery/computer/scan_consolenew: the DNA modifier access console. Radiation pulses at the
 ///     occupant's identity and structural enzyme blocks, three transfer buffers, injectors, data disks and block
-///     labels. Everything happens on the server; the window just shows the state.
+///     labels. Everything happens on the server; the window is vg13's NanoUI template
+///     (Resources/_VG/NanoUI/dna_modifier.nano).
 /// </summary>
 public sealed class VgDnaConsoleSystem : EntitySystem
 {
@@ -36,7 +42,10 @@ public sealed class VgDnaConsoleSystem : EntitySystem
     [Dependency] private SharedPowerReceiverSystem _power = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private SharedVgChatLineSystem _chatLines = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgNanoUiSystem _nano = default!;
+    [Dependency] private QuickDialogSystem _dialog = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private VgDnaScannerSystem _scanner = default!;
     [Dependency] private VgGeneticsSystem _genetics = default!;
     [Dependency] private VgRadiationSystem _radiation = default!;
@@ -47,16 +56,14 @@ public sealed class VgDnaConsoleSystem : EntitySystem
     private const int MaxRadiationIntensity = 10;
     private const int BlockSize = 3;
 
-    private TimeSpan _nextUiUpdate;
-
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<VgDnaConsoleComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<VgDnaConsoleComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<VgDnaConsoleComponent, BoundUIOpenedEvent>(OnUiOpened);
-        SubscribeLocalEvent<VgDnaConsoleComponent, VgDnaConsoleMessage>(OnMessage);
+        SubscribeLocalEvent<VgDnaConsoleComponent, VgNanoDataEvent>(OnNanoData);
+        SubscribeLocalEvent<VgDnaConsoleComponent, VgNanoActionEvent>(OnNanoAction);
         SubscribeLocalEvent<VgDnaConsoleComponent, EntityTerminatingEvent>(OnTerminating);
         SubscribeLocalEvent<VgDataDiskComponent, MapInitEvent>(OnDiskMapInit);
     }
@@ -85,10 +92,6 @@ public sealed class VgDnaConsoleSystem : EntitySystem
         base.Update(frameTime);
 
         var now = _timing.CurTime;
-        var refresh = now >= _nextUiUpdate;
-        if (refresh)
-            _nextUiUpdate = now + TimeSpan.FromSeconds(1);
-
         var query = EntityQueryEnumerator<VgDnaConsoleComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
@@ -100,11 +103,7 @@ public sealed class VgDnaConsoleSystem : EntitySystem
                 if (Scanner((uid, comp)) is { } scanner)
                     _scanner.SetLocked(scanner, comp.LockState);
                 UpdateUi((uid, comp));
-                continue;
             }
-
-            if (refresh && _ui.IsUiOpen(uid, VgDnaConsoleUiKey.Key))
-                UpdateUi((uid, comp));
         }
     }
 
@@ -155,12 +154,6 @@ public sealed class VgDnaConsoleSystem : EntitySystem
         UpdateUi(ent);
     }
 
-    private void OnUiOpened(Entity<VgDnaConsoleComponent> ent, ref BoundUIOpenedEvent args)
-    {
-        EnsureLabels(ent.Comp.Labels);
-        UpdateUi(ent);
-    }
-
     /// <summary>vg13 contains_husk(): nobody, nothing with DNA, or a husk.</summary>
     private bool NoDna(EntityUid? occupant)
     {
@@ -170,11 +163,6 @@ public sealed class VgDnaConsoleSystem : EntitySystem
     #endregion
 
     #region Topic
-
-    private void OnMessage(Entity<VgDnaConsoleComponent> ent, ref VgDnaConsoleMessage args)
-    {
-        Handle(ent, args.Actor, args);
-    }
 
     /// <summary>vg13 Topic(): one link clicked by <paramref name="user"/>.</summary>
     public void Handle(Entity<VgDnaConsoleComponent> ent, EntityUid user, VgDnaConsoleMessage args)
@@ -665,66 +653,264 @@ public sealed class VgDnaConsoleSystem : EntitySystem
 
     #region UI
 
-    public void UpdateUi(Entity<VgDnaConsoleComponent> ent)
-    {
-        if (!_ui.HasUi(ent.Owner, VgDnaConsoleUiKey.Key))
-            return;
+    /// <summary>vg13 nanomanager.update_uis(src).</summary>
+    public void UpdateUi(Entity<VgDnaConsoleComponent> ent) => _nano.Update(ent);
 
-        var comp = ent.Comp;
-        var state = new VgDnaConsoleState
+    /// <summary>vg13 GetData(): a buffer or disk record as the template reads it.</summary>
+    private static Dictionary<string, object?> RecordData(VgDnaRecord? record)
+    {
+        if (record == null || record.Empty)
+            return new() { ["data"] = null, ["owner"] = null, ["label"] = null, ["type"] = null, ["ue"] = false };
+
+        return new()
         {
-            Menu = comp.Menu,
-            SelectedUIBlock = comp.SelectedUIBlock,
-            SelectedUISubblock = comp.SelectedUISubblock,
-            SelectedUITarget = comp.SelectedUITarget,
-            SelectedSEBlock = comp.SelectedSEBlock,
-            SelectedSESubblock = comp.SelectedSESubblock,
-            RadiationDuration = comp.RadiationDuration,
-            RadiationIntensity = comp.RadiationIntensity,
-            Buffers = comp.Buffers.Select(b => b.Clone()).ToList(),
-            Labels = comp.Labels.Select(l => l.Clone()).ToList(),
-            InjectorReady = _timing.CurTime >= comp.InjectorReadyAt,
-            Irradiating = comp.Pending != null ? (float) (comp.IrradiatingUntil - _timing.CurTime).TotalSeconds : 0,
+            ["data"] = true,
+            ["owner"] = record.RealName,
+            ["label"] = record.Name,
+            ["type"] = (record.Types & VgDnaBuffer.UI) != 0 ? "ui" : "se",
+            ["ue"] = (record.Types & VgDnaBuffer.UE) == VgDnaBuffer.UE,
+        };
+    }
+
+    /// <summary>vg13 displayDNABlocks()' input: each block's number, hex digits and (SE) label.</summary>
+    private static List<Dictionary<string, object?>> Blocks(List<int> values, List<VgBlockLabel>? labels)
+    {
+        var blocks = new List<Dictionary<string, object?>>(values.Count);
+        for (var i = 0; i < values.Count; i++)
+        {
+            var block = new Dictionary<string, object?>
+            {
+                ["block"] = i + 1,
+                ["digits"] = VgDna.Encode(values[i]).Select(c => c.ToString()).ToList(),
+            };
+            if (labels != null && i < labels.Count)
+            {
+                block["label"] = labels[i].Name;
+                block["color"] = labels[i].Color.ToHexNoAlpha();
+            }
+            blocks.Add(block);
+        }
+        return blocks;
+    }
+
+    /// <summary>vg13 ui_interact()'s data, with vg13's field names.</summary>
+    private void OnNanoData(Entity<VgDnaConsoleComponent> ent, ref VgNanoDataEvent args)
+    {
+        var comp = ent.Comp;
+        EnsureLabels(comp.Labels);
+        var disk = DiskComp(ent);
+        var scanner = Scanner(ent);
+
+        var data = new Dictionary<string, object?>
+        {
+            ["selectedMenuKey"] = comp.Menu,
+            ["locked"] = scanner?.Comp.Locked ?? false,
+            ["hasOccupant"] = false,
+            ["isInjectorReady"] = _timing.CurTime >= comp.InjectorReadyAt,
+            ["hasDisk"] = disk != null,
+            ["isDiskProtected"] = disk?.Comp.ReadOnly ?? false,
+            ["disk"] = RecordData(disk?.Comp.Record),
+            ["buffers"] = comp.Buffers.Select(RecordData).ToList(),
+            ["radiationIntensity"] = comp.RadiationIntensity,
+            ["radiationDuration"] = comp.RadiationDuration,
+            ["irradiating"] = comp.Pending != null
+                ? Math.Max(1, (int) Math.Ceiling((comp.IrradiatingUntil - _timing.CurTime).TotalSeconds))
+                : 0,
+            ["dnaBlockSize"] = BlockSize,
+            ["selectedUIBlock"] = comp.SelectedUIBlock,
+            ["selectedUISubBlock"] = comp.SelectedUISubblock,
+            ["selectedSEBlock"] = comp.SelectedSEBlock,
+            ["selectedSESubBlock"] = comp.SelectedSESubblock,
+            ["selectedUITarget"] = comp.SelectedUITarget,
+            ["selectedUITargetHex"] = comp.SelectedUITarget.ToString("X"),
+            ["isBeakerLoaded"] = false,
+            ["beakerLabel"] = null,
+            ["beakerVolume"] = 0f,
         };
 
-        if (DiskComp(ent) is { } disk)
+        var occupantData = new Dictionary<string, object?> { ["name"] = null };
+        if (scanner != null)
         {
-            state.HasDisk = true;
-            state.DiskReadOnly = disk.Comp.ReadOnly;
-            state.Disk = disk.Comp.Record?.Clone();
-        }
-
-        if (Scanner(ent) is { } scanner)
-        {
-            state.Locked = scanner.Comp.Locked;
-            if (_scanner.Beaker(scanner) is { } beaker)
+            if (_scanner.Beaker(scanner.Value) is { } beaker)
             {
-                state.BeakerLoaded = true;
-                state.BeakerLabel = Name(beaker);
+                data["isBeakerLoaded"] = true;
+                data["beakerLabel"] = Name(beaker);
                 if (_solutions.TryGetFitsInDispenser(beaker, out _, out var solution))
-                    state.BeakerVolume = solution.Volume.Float();
+                    data["beakerVolume"] = solution.Volume.Float();
             }
 
-            if (_scanner.Occupant(scanner) is { } occupant)
+            if (_scanner.Occupant(scanner.Value) is { } occupant)
             {
-                state.HasOccupant = true;
-                state.OccupantName = Name(occupant);
-                state.OccupantStat = _mobState.IsDead(occupant) ? 2
+                data["hasOccupant"] = true;
+                occupantData["name"] = Name(occupant);
+                occupantData["stat"] = _mobState.IsDead(occupant) ? 2
                     : _mobState.IsCritical(occupant) || _status.IsParalysed(occupant) || _status.IsAsleep(occupant) ? 1
                     : 0;
-                state.Health = _sleeper.Health(occupant);
-                state.Radiation = CompOrNull<VgRadiationComponent>(occupant)?.Radiation ?? 0;
+                occupantData["health"] = _sleeper.Health(occupant);
+                occupantData["maxHealth"] = 100;
+                occupantData["minHealth"] = -100; // vg13 config.health_threshold_dead
+                occupantData["radiationLevel"] = CompOrNull<VgRadiationComponent>(occupant)?.Radiation ?? 0;
                 if (TryComp<VgDnaComponent>(occupant, out var dna) && dna.UI.Count > 0 && dna.SE.Count > 0)
                 {
-                    state.Viable = true;
-                    state.UniqueEnzymes = dna.UniqueEnzymes;
-                    state.UI = new List<int>(dna.UI);
-                    state.SE = new List<int>(dna.SE);
+                    occupantData["isViableSubject"] = true;
+                    occupantData["uniqueEnzymes"] = dna.UniqueEnzymes;
+                    occupantData["uniqueIdentity"] = Blocks(dna.UI, null);
+                    occupantData["structuralEnzymes"] = Blocks(dna.SE, comp.Labels);
                 }
             }
         }
+        data["occupant"] = occupantData;
 
-        _ui.SetUiState(ent.Owner, VgDnaConsoleUiKey.Key, state);
+        args.Data = data;
+    }
+
+    /// <summary>vg13 Topic(): the template's links, turned into console actions.</summary>
+    private void OnNanoAction(Entity<VgDnaConsoleComponent> ent, ref VgNanoActionEvent args)
+    {
+        var user = args.Actor;
+        args.TryGetInt("value", out var value);
+        switch (args.Action)
+        {
+            case "selectMenuKey" when args.TryGetString("key", out var key):
+                Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.SelectMenu,
+                    key switch { "se" => 1, "buffer" => 2, "rejuvenators" => 3, _ => 0 }));
+                break;
+            case "toggleLock":
+                Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.ToggleLock));
+                break;
+            case "pulseRadiation":
+                Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.PulseRadiation));
+                break;
+            case "radiationDuration":
+                Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.RadiationDuration, value));
+                break;
+            case "radiationIntensity":
+                Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.RadiationIntensity, value));
+                break;
+            case "changeUITarget":
+                Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.ChangeUITarget, value));
+                break;
+            case "selectUIBlock" or "selectSEBlock"
+                when args.TryGetInt("block", out var block) && args.TryGetInt("subblock", out var sub):
+                Handle(ent, user, new VgDnaConsoleMessage(
+                    args.Action == "selectUIBlock" ? VgDnaConsoleAction.SelectUIBlock : VgDnaConsoleAction.SelectSEBlock,
+                    block, sub));
+                break;
+            case "pulseUIRadiation":
+                Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.PulseUIRadiation));
+                break;
+            case "pulseSERadiation":
+                Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.PulseSERadiation));
+                break;
+            case "injectRejuvenators" when args.TryGetInt("amount", out var amount):
+                Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.InjectRejuvenators, amount));
+                break;
+            case "ejectBeaker":
+                Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.EjectBeaker));
+                break;
+            case "changeBlockLabel" when args.TryGetInt("block", out var labelBlock):
+                PromptBlockLabel(ent, user, labelBlock);
+                break;
+            case "copyLabelsFromDisk":
+                Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.CopyLabelsFromDisk));
+                break;
+            case "copyLabelsToDisk":
+                Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.CopyLabelsToDisk));
+                break;
+            case "ejectOccupant":
+                Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.EjectOccupant));
+                break;
+            case "bufferOption" when args.TryGetString("option", out var option):
+                args.TryGetInt("id", out var id);
+                BufferTopic(ent, user, option, id, args.TryGetInt("block", out var blockInjector) && blockInjector == 1);
+                break;
+        }
+    }
+
+    /// <summary>vg13 bufferOption hrefs.</summary>
+    private void BufferTopic(Entity<VgDnaConsoleComponent> ent, EntityUid user, string option, int id, bool blockInjector)
+    {
+        VgDnaConsoleAction? action = option switch
+        {
+            "saveUI" => VgDnaConsoleAction.SaveUI,
+            "saveUIAndUE" => VgDnaConsoleAction.SaveUIAndUE,
+            "saveSE" => VgDnaConsoleAction.SaveSE,
+            "clear" => VgDnaConsoleAction.Clear,
+            "transfer" => VgDnaConsoleAction.Transfer,
+            "loadDisk" => VgDnaConsoleAction.LoadDisk,
+            "saveDisk" => VgDnaConsoleAction.SaveDisk,
+            "wipeDisk" => VgDnaConsoleAction.WipeDisk,
+            "ejectDisk" => VgDnaConsoleAction.EjectDisk,
+            _ => null,
+        };
+        if (action != null)
+        {
+            Handle(ent, user, new VgDnaConsoleMessage(action.Value, id));
+            return;
+        }
+
+        if (id is < 1 or > 3)
+            return;
+
+        switch (option)
+        {
+            case "changeLabel":
+                Prompt<string>(ent, user, Loc.GetString("vg-dna-console-new-label"), text =>
+                    Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.ChangeLabel, id, text: text.Trim())));
+                break;
+            case "createInjector" when !blockInjector:
+                Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.CreateInjector, id));
+                break;
+            case "createInjector":
+                // vg13: input("Select Block") from the buffer's blocks.
+                var count = ent.Comp.Buffers[id - 1].Blocks.Count;
+                if (count == 0)
+                    return;
+                Prompt<int>(ent, user, Loc.GetString("vg-dna-console-select-block-prompt", ("max", count)), block =>
+                {
+                    if (block >= 1 && block <= count)
+                        Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.CreateInjector, id, block));
+                });
+                break;
+        }
+    }
+
+    /// <summary>vg13 changeBlockLabel: input() a new label, then a colour (#rrggbb here).</summary>
+    private void PromptBlockLabel(Entity<VgDnaConsoleComponent> ent, EntityUid user, int block)
+    {
+        if (block is < 1 or > VgDna.SeLength || !TryComp<ActorComponent>(user, out var actor))
+            return;
+
+        _dialog.OpenDialog(actor.PlayerSession, Loc.GetString("vg-dna-console-edit-label-title"),
+            Loc.GetString("vg-dna-console-new-label"), Loc.GetString("vg-dna-console-label-color"),
+            (string text, string color) =>
+            {
+                if (!StillUsing(ent, user))
+                    return;
+                Color? parsed = Color.TryFromHex(color.Trim(), out var hex) ? hex.WithAlpha(1f) : null;
+                Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.ChangeBlockLabel, block,
+                    text: text.Trim(), color: parsed));
+            });
+    }
+
+    /// <summary>vg13 input(): a server-side prompt; the answer is dropped if they walked off meanwhile.</summary>
+    private void Prompt<T>(Entity<VgDnaConsoleComponent> ent, EntityUid user, string prompt, Action<T> then)
+    {
+        if (!TryComp<ActorComponent>(user, out var actor))
+            return;
+
+        _dialog.OpenDialog(actor.PlayerSession, Loc.GetString("vg-dna-console-edit-label-title"), prompt, (T value) =>
+        {
+            if (StillUsing(ent, user))
+                then(value);
+        });
+    }
+
+    /// <summary>vg13 after input(): Adjacent(usr) and not incapacitated, or the answer is dropped.</summary>
+    private bool StillUsing(Entity<VgDnaConsoleComponent> ent, EntityUid user)
+    {
+        return !TerminatingOrDeleted(ent) && _actionBlocker.CanInteract(user, ent) &&
+               _interaction.InRangeUnobstructed(user, ent.Owner);
     }
 
     #endregion

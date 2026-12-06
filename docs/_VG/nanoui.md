@@ -160,7 +160,7 @@ Every input is greyed out while the window isn't interactive. A clicked button s
 
 ### Planned
 
-`<camera>`, `<map>`, `<chart>` and `<control type="...">` (a hand-written C# control for anything the tags can't do, such as the DNA modifier) come when the first machine needs them.
+`<camera>`, `<map>`, `<chart>` and `<control type="...">` (a hand-written C# control for anything the tags can't do) come when the first machine needs them.
 
 ## Previewing
 
@@ -179,6 +179,6 @@ Every input is greyed out while the window isn't interactive. A clicked button s
 - `helper.displayBar` → `<bar>`, `dangerToSpan`/`statusToSpan` → `{{if}}` blocks, ternaries that print HTML → `{{if}}` blocks, and HTML built in strings (`string("<div class='{0}'>…", …)`, `'<b>' + x`) → tags.
 - Expressions: `data.` and `helper.` dropped, `precisionRound` → `round`, `Math.round` → `round`, `#index` → `index`, `{{for list :v:i}}` → `{{for v, i in list}}`, `{{else expr}}` → `{{else if expr}}`.
 - vg13 often opens a tag in one `{{if}}` branch and closes it after `{{/if}}`; the converter closes it at the end of the branch and notes it as a TODO, since the layout may need fixing by hand.
-- Left as TODO: forms (`<form>`, `<input>`, `<textarea>`, `helper.submitButton`), scripts, `helper.syndicateMode`, and vg13's custom helpers (`displayDNABlocks`, `generateScrubberGasOptions`), which become `<control>`s or tags when their machine is ported.
+- Left as TODO: forms (`<form>`, `<input>`, `<textarea>`, `helper.submitButton`), scripts, `helper.syndicateMode`, and vg13's custom helpers (`displayDNABlocks`, `generateScrubberGasOptions`), which become `<define>`s or tags when their machine is ported (`dna_modifier.nano` has `displayDNABlocks`).
 
 `--batch <templates dir> <out dir>` converts every template and prints what's left in each. On vg13's 72 templates (2026-12-05): 900 links converted, 51 with nothing left to do; the rest are forms (ID computer, law planner, accounting), scripts, the DNA modifier and scrubber helpers, and tags closed after a block. Every output parses and draws: the unit test `ConvertedTemplatesParse` checks a batch folder when `VG_NANO_CONVERTED` points at it.

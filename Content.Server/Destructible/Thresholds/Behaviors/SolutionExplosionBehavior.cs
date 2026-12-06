@@ -15,7 +15,7 @@ namespace Content.Server.Destructible.Thresholds.Behaviors
 
         public void Execute(EntityUid owner, DestructibleSystem system, EntityUid? cause = null)
         {
-            if (system.SolutionContainerSystem.TryGetSolution(owner, Solution, out _, out var explodingSolution)
+            if (system.SolutionContainerSystem.TryGetSolution(owner, Solution, out var explodingSoln, out var explodingSolution)
                 && system.EntityManager.TryGetComponent(owner, out ExplosiveComponent? explosiveComponent))
             {
                 // Don't explode if there's no solution
@@ -29,8 +29,9 @@ namespace Content.Server.Destructible.Thresholds.Behaviors
 
                 // Spill the solution out into the world
                 // Spill before exploding in anticipation of a future where the explosion can light the solution on fire.
-                var coordinates = system.EntityManager.GetComponent<TransformComponent>(owner).Coordinates;
-                system.PuddleSystem.TrySpillAt(coordinates, explodingSolution, out _);
+                // VG: vg13's fuel bomb (Chemistry-Recipes.dm) uses up what blew up in a closed container: nothing spills
+                // to burn on (vg13 fire lights puddles of fuel, so a spill left a burning room behind).
+                system.SolutionContainerSystem.RemoveAllSolution(explodingSoln!.Value);
 
                 // Explode
                 // Don't delete the object here - let other processes like physical damage from the

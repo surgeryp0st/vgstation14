@@ -187,7 +187,10 @@ atoms:
   /obj/machinery/door/window/brigdoor: {proto: VgWindoorSecure, id_tag: VgIdTag, rot: dir, states: {right: VgWindoorRight, left: VgWindoor, rightsecure: VgWindoorSecureRight}}
   # Blast doors and shutters mapped with density = 0 start open.
   /obj/machinery/door/poddoor: {proto: BlastDoor, open: BlastDoorOpen, id_tag: VgIdTag}
-  /obj/machinery/door/poddoor/shutters: {proto: ShuttersNormal, open: ShuttersNormalOpen}
+  /obj/machinery/door/poddoor/shutters: {proto: VgShutters, open: VgShuttersOpen, rot: dir}
+  # preopen types start open by their type's density, which the map doesn't repeat.
+  /obj/machinery/door/poddoor/preopen: {proto: BlastDoorOpen, open: BlastDoorOpen, id_tag: VgIdTag}
+  /obj/machinery/door/poddoor/shutters/preopen: {proto: VgShuttersOpen, open: VgShuttersOpen, rot: dir}
   /obj/machinery/door/poddoor/glass: {proto: ShuttersWindow, open: ShuttersWindowOpen}
 
   # vg13 light fixtures: the dir is the wall they hang on.
@@ -460,7 +463,7 @@ atoms:
   /obj/machinery/computer/security/telescreen/entertainment: {proto: VgEntertainmentMonitor}
   /obj/machinery/computer/security/wooden_tv: {proto: ComputerTelevision, rot: dir}
   /obj/machinery/computer/arcade: {proto: RandomArcade, rot: dir}
-  /obj/machinery/station_map: {proto: StationMap}
+  /obj/machinery/station_map: {proto: VgStationMap, pixel_dir: 32, dir: 1} # drawn onto the wall its dir faces (update_icon())
   # vg13 conveyors move things along their dir (a diagonal one is a corner: its first dir); switches run the belts with
   # their id_tag, linked as SS14 levers to belts. One-way switches run one way from either side.
   /obj/machinery/conveyor: {proto: ConveyorBelt, conveyor: belt}

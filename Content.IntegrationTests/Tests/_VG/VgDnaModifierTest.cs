@@ -1,4 +1,10 @@
+using System.Collections.Generic;
 using System.Linq;
+using Content.Client._VG.NanoUI;
+using Content.Server._VG.NanoUI;
+using Content.Shared._VG.NanoUI;
+using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.Controls;
 using Content.Server._VG.Genetics;
 using Content.Shared._VG.Genetics;
 using Content.Shared._VG.Radiation;
@@ -184,5 +190,84 @@ public sealed class VgDnaModifierTest
         });
 
         await pair.CleanReturnAsync();
+    }
+
+    /// <summary>The console window is vg13's dna_modifier.tmpl in NanoUI: every menu draws, with the blocks as links.</summary>
+    [Test]
+    public async Task ConsoleWindowDrawsEveryMenu()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var server = pair.Server;
+        var client = pair.Client;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        EntityUid console = default, user = default;
+        await server.WaitAssertion(() =>
+        {
+            var mapSystem = entMan.System<SharedMapSystem>();
+            for (var x = -1; x <= 2; x++)
+                mapSystem.SetTile(map.Grid, map.Grid.Comp, new Vector2i(x, 0), map.Tile.Tile);
+
+            var power = entMan.System<SharedPowerReceiverSystem>();
+            var containers = entMan.System<SharedContainerSystem>();
+            var scanner = entMan.SpawnEntity("VgDnaScanner", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+            console = entMan.SpawnEntity("VgDnaConsole", new EntityCoordinates(map.Grid, 1.5f, 0.5f));
+            power.SetNeedsPower(scanner, false);
+            power.SetNeedsPower(console, false);
+            user = entMan.SpawnEntity("MobHuman", new EntityCoordinates(map.Grid, 2.5f, 0.5f));
+            var subject = entMan.SpawnEntity("MobHuman", new EntityCoordinates(map.Grid, -0.5f, 0.5f));
+            containers.Insert(subject, containers.GetContainer(scanner, VgDnaScannerComponent.ContainerId));
+        });
+        await server.WaitRunTicks(5);
+
+        foreach (var (menu, heading, minButtons) in new[]
+                 {
+                     (0, "Modify Unique Identifier", VgDna.UiLength * 4),
+                     (1, "Modify Structural Enzymes", VgDna.SeLength * 4),
+                     (2, "Transfer Buffers", 3 * 9),
+                     (3, "Rejuvenators", 5),
+                 })
+        {
+            VgNanoValue data = default!;
+            await server.WaitAssertion(() =>
+            {
+                var consoles = entMan.System<VgDnaConsoleSystem>();
+                Entity<VgDnaConsoleComponent> ent = (console, entMan.GetComponent<VgDnaConsoleComponent>(console));
+                consoles.Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.SelectMenu, menu));
+                data = entMan.System<VgNanoUiSystem>().GetData(console, user);
+            });
+
+            VgNanoWindow window = default!;
+            await client.WaitPost(() =>
+            {
+                window = new VgNanoWindow();
+                window.OpenCentered();
+                window.ShowPreview("dna_modifier", data);
+            });
+            await client.WaitRunTicks(10);
+            await client.WaitAssertion(() =>
+            {
+                Assert.That(window.View.Errors, Is.Empty, string.Join(", ", window.View.Errors));
+                var texts = Descendants(window).OfType<Label>().Where(l => l.Visible).Select(l => l.Text ?? "").ToList();
+                var joined = System.Text.RegularExpressions.Regex.Replace(string.Join(" ", texts), @"\s+", " ");
+                Assert.That(joined, Does.Contain(heading));
+                Assert.That(joined, Does.Contain("=>"), "the occupant's status line");
+                Assert.That(Descendants(window).OfType<VgNanoButton>().Count(b => b.Visible), Is.GreaterThanOrEqualTo(minButtons));
+                window.Close();
+            });
+        }
+
+        await pair.CleanReturnAsync();
+    }
+
+    private static IEnumerable<Control> Descendants(Control control)
+    {
+        foreach (var child in control.Children)
+        {
+            yield return child;
+            foreach (var deeper in Descendants(child))
+                yield return deeper;
+        }
     }
 }

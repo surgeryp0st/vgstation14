@@ -418,8 +418,13 @@ public sealed partial class VgFireSystem : EntitySystem
         _tileEntities.Clear();
         _lookup.GetLocalEntitiesIntersecting(grid, tile, _tileEntities, 0f);
         var hasFloorFuel = false;
+        var gridComp = Comp<MapGridComponent>(grid);
         foreach (var uid in _tileEntities)
         {
+            // vg13: what's in the turf. The lookup also finds things touching its edge, which would burn on two tiles.
+            if (_map.TileIndicesFor(grid, gridComp, Transform(uid).Coordinates) != tile)
+                continue;
+
             if (TryComp<VgBurnableComponent>(uid, out var burnable) && Transform(uid).ParentUid == grid)
                 into.Add((uid, burnable));
 

@@ -153876,13 +153876,6 @@ entities:
       parent: 8364
       rot: -1.5707963267948966 rad
       pos: 7.5,-36.5
-- proto: VgSmartFridge
-  entities:
-  - uid: 3652
-    components:
-    - type: Transform
-      parent: 8364
-      pos: 41.5,-4.5
 - proto: SmartFridge
   entities:
   - uid: 2513
@@ -153890,6 +153883,11 @@ entities:
     - type: Transform
       parent: 8364
       pos: 20.5,-23.5
+  - uid: 3652
+    components:
+    - type: Transform
+      parent: 8364
+      pos: 41.5,-4.5
   - uid: 5474
     components:
     - type: Transform

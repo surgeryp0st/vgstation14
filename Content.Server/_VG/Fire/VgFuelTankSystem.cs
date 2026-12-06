@@ -21,6 +21,7 @@ public sealed partial class VgFuelTankSystem : EntitySystem
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private ExplosionSystem _explosion = default!;
     [Dependency] private VgPopupSystem _popup = default!;
+    [Dependency] private Content.Shared.Chemistry.EntitySystems.SharedSolutionContainerSystem _solutions = default!;
 
     public override void Initialize()
     {
@@ -45,6 +46,16 @@ public sealed partial class VgFuelTankSystem : EntitySystem
         _adminLog.Add(LogType.Explosion, LogImpact.High,
             $"{ToPrettyString(args.User):user} triggered a fuel tank explosion at {ToPrettyString(ent):target} with {ToPrettyString(args.Used):used}");
         _popup.Self(args.User, VgChatFormat.Wrap("vg-fuel-tank-stupid"), null, PopupType.LargeCaution);
-        _explosion.TriggerExplosive(ent, user: args.User);
+        // vg13 explode(): the fuel goes up with it (the fuel bomb's clear_reagents()), as big as what was in it; an
+        // empty tank still pops. With nothing left in it, the tank's own blast damage doesn't set off a second one.
+        var fill = 0.25f;
+        if (_solutions.TryGetSolution(ent.Owner, "tank", out var soln, out var solution))
+        {
+            fill = MathF.Max(fill, solution.FillFraction);
+            _solutions.RemoveAllSolution(soln.Value);
+        }
+
+        if (TryComp<Content.Shared.Explosion.Components.ExplosiveComponent>(ent, out var explosive))
+            _explosion.TriggerExplosive(ent, explosive, totalIntensity: explosive.TotalIntensity * fill, user: args.User);
     }
 }

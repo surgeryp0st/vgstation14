@@ -139,10 +139,11 @@ public sealed class VgCCVars
 
     /// <summary>
     ///     vg13 tile throws (a line tile by tile, landing on a tile, flying on in zero-g) and zero-g drift of loose
-    ///     objects. Off: SS14's physics throwing (2026-12-01, the user: revisit later).
+    ///     objects. Off: SS14's physics throwing. On by default since 2026-12-06 (the user: physics throws from airflow and
+    ///     explosions sent things through walls and across the map).
     /// </summary>
     public static readonly CVarDef<bool> TileThrows =
-        CVarDef.Create("vg.tile_throws", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("vg.tile_throws", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
     ///     Which version of vg's network timing (VgNetTimingSystem) this client has had applied, so a config saved with

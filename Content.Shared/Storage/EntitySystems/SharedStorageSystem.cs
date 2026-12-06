@@ -388,6 +388,10 @@ public abstract partial class SharedStorageSystem : EntitySystem
 
     public void OpenStorageUI(EntityUid uid, EntityUid actor, StorageComponent? storageComp = null, bool silent = true)
     {
+        // VG: the server opens vg mobs' bag windows (see OnActivate).
+        if (EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().ServerOnly(actor))
+            return;
+
         // Handle recursively opening nested storages.
         if (TryGetContainingStorage(uid, out var parentStorage) &&
             UI.IsUiOpen(parentStorage.Value.Owner, StorageComponent.StorageUiKey.Key, actor))
@@ -489,6 +493,14 @@ public abstract partial class SharedStorageSystem : EntitySystem
     {
         if (args.Handled || !args.Complex || !storageComp.OpenOnActivate || !CanInteract(args.User, (uid, storageComp)))
             return;
+
+        // VG: a vg mob's bag window opens and shuts on the server only. With no input run-ahead the toggle often
+        // reached the server a tick after the client predicted it, so the window opened and shut again (or the reverse).
+        if (EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().ServerOnly(args.User))
+        {
+            args.Handled = true;
+            return;
+        }
 
         // Toggle
         if (UI.IsUiOpen(uid, StorageComponent.StorageUiKey.Key, args.User))

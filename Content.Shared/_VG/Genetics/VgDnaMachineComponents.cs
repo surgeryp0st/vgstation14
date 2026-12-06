@@ -151,12 +151,6 @@ public sealed partial class VgDnaInjectorComponent : Component
     public TimeSpan Delay = TimeSpan.FromSeconds(5);
 }
 
-[Serializable, NetSerializable]
-public enum VgDnaConsoleUiKey : byte
-{
-    Key,
-}
-
 /// <summary>vg13 Topic() hrefs.</summary>
 [Serializable, NetSerializable]
 public enum VgDnaConsoleAction : byte
@@ -199,43 +193,6 @@ public sealed class VgDnaConsoleMessage(VgDnaConsoleAction action, int a = 0, in
     public readonly int B = b;
     public readonly string? Text = text;
     public readonly Color? Color = color;
-}
-
-/// <summary>vg13 ui_interact()'s data.</summary>
-[Serializable, NetSerializable]
-public sealed class VgDnaConsoleState : BoundUserInterfaceState
-{
-    public string Menu = "ui";
-    public bool HasOccupant;
-    public string OccupantName = string.Empty;
-
-    /// <summary>vg13 stat: 0 conscious, 1 unconscious, 2 dead.</summary>
-    public int OccupantStat;
-
-    public bool Viable;
-    public float Health, MaxHealth = 100, MinHealth = -100;
-    public float Radiation;
-    public string UniqueEnzymes = string.Empty;
-    public List<int> UI = new();
-    public List<int> SE = new();
-
-    public int SelectedUIBlock, SelectedUISubblock, SelectedUITarget;
-    public int SelectedSEBlock, SelectedSESubblock;
-    public int RadiationDuration, RadiationIntensity;
-
-    public List<VgDnaRecord> Buffers = new();
-    public List<VgBlockLabel> Labels = new();
-
-    public bool HasDisk, DiskReadOnly;
-    public VgDnaRecord? Disk;
-
-    public bool Locked;
-    public float Irradiating;
-    public bool InjectorReady;
-
-    public bool BeakerLoaded;
-    public string BeakerLabel = string.Empty;
-    public float BeakerVolume;
 }
 
 /// <summary>vg13 dnainjector attack(): the five-second injection.</summary>

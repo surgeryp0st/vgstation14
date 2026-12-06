@@ -218,6 +218,46 @@ public sealed class VgBotanyPlaytestFixesTest : InteractionTest
         });
     }
 
+    /// <summary>
+    ///     A playtest bug: seeds put in the extractor, and its window showed only the sort button (the renderer took the
+    ///     scroll area's scrollbars out, and it drew its content at 0x0).
+    /// </summary>
+    [Test]
+    public async Task SeedStorageListsItsSeeds()
+    {
+        await SpawnTarget("SeedExtractor");
+        var extractor = STarget!.Value;
+        await Server.WaitPost(() => SEntMan.System<Content.Shared.Power.EntitySystems.SharedPowerReceiverSystem>().SetNeedsPower(extractor, false));
+        await InteractUsing("VgSeedsAppleseed");
+        await InteractUsing("VgSeedsAppleseed");
+        await InteractUsing("AmbrosiaDeusSeeds");
+
+        VgNanoValue data = default!;
+        await Server.WaitAssertion(() =>
+        {
+            data = SEntMan.System<Content.Server._VG.NanoUI.VgNanoUiSystem>().GetData(extractor, SPlayer);
+            Assert.That(data.Fields!["piles"].Items, Has.Count.EqualTo(2), "two piles stored");
+        });
+
+        VgNanoWindow window = default!;
+        await Client.WaitPost(() =>
+        {
+            window = new VgNanoWindow();
+            window.OpenCentered();
+            window.ShowPreview("seed_storage", data);
+        });
+        await RunTicks(10);
+        await Client.WaitAssertion(() =>
+        {
+            Assert.That(window.View.Errors, Is.Empty, string.Join(", ", window.View.Errors));
+            var texts = Descendants(window).OfType<Label>().Where(l => l.Visible && l.Size.Y > 0).Select(l => l.Text ?? "").ToList();
+            texts.AddRange(Descendants(window).OfType<RichTextLabel>().Where(l => l.Visible && l.Size.Y > 0).Select(l => l.GetMessage() ?? ""));
+            Assert.That(texts, Has.Some.Contains("apple"), "the apple pile is drawn");
+            Assert.That(texts, Has.Some.Contains("Lifespan"), "with its columns");
+            window.Close();
+        });
+    }
+
     private static IEnumerable<Control> Descendants(Control control)
     {
         foreach (var child in control.Children)

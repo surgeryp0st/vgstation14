@@ -480,7 +480,18 @@ public sealed class VgNanoRenderer(VgNanoView view)
     {
         var scroll = Reuse(old, "scroll", () => new ScrollContainer { HScrollEnabled = false, HorizontalExpand = true });
         scroll.SetHeight = (float) node.AttrNumber("height", 200);
-        SetOnlyChild(scroll, o => Block(node.Children, style, o));
+
+        // The container's own scrollbars are children too: only the content is ours to replace. (Removing the
+        // scrollbars left it laying nothing out, so a scroll's content drew at 0x0: the seed extractor's list.)
+        var content = scroll.Children.FirstOrDefault(c => c is not ScrollBar);
+        var built = Block(node.Children, style, content);
+        if (built != content)
+        {
+            if (content != null)
+                scroll.RemoveChild(content);
+            built.Orphan();
+            scroll.AddChild(built);
+        }
         return scroll;
     }
 

@@ -58,6 +58,7 @@ public sealed class VgFarmSystem : EntitySystem
         SubscribeLocalEvent<VgEggComponent, AfterInteractEvent>(OnEggAfterInteract);
         SubscribeLocalEvent<VgEggComponent, InteractUsingEvent>(OnEggInteractUsing);
         SubscribeLocalEvent<VgEggComponent, LandEvent>(OnEggLand);
+        SubscribeLocalEvent<VgEggComponent, ThrowDoHitEvent>(OnEggHit);
 
         SubscribeLocalEvent<VgEggIncubatorComponent, InteractUsingEvent>(OnIncubatorInteractUsing);
 
@@ -303,6 +304,21 @@ public sealed class VgFarmSystem : EntitySystem
 
     /// <summary>vg13 egg throw_impact(): squashed where it lands.</summary>
     private void OnEggLand(Entity<VgEggComponent> ent, ref LandEvent args)
+    {
+        Squash(ent);
+    }
+
+    /// <summary>vg13 egg throw_impact(): a turf it hits squashes it, and walls are turfs there.</summary>
+    private void OnEggHit(Entity<VgEggComponent> ent, ref ThrowDoHitEvent args)
+    {
+        if (Transform(args.Target).Anchored && TryComp<Robust.Shared.Physics.Components.PhysicsComponent>(args.Target, out var wall) &&
+            (wall.CollisionLayer & (int) Content.Shared.Physics.CollisionGroup.WallLayer) != 0)
+        {
+            Squash(ent);
+        }
+    }
+
+    private void Squash(Entity<VgEggComponent> ent)
     {
         if (TerminatingOrDeleted(ent) || _container.IsEntityInContainer(ent))
             return;

@@ -1,0 +1,27 @@
+# vg13 /obj/machinery/door/poddoor/shutters (doors/shutters.dm, icons/obj/doors/rapid_pdoor.dmi): SS14's shutters with
+# vg13's icons, which have a direction (the side the rolled-up shutter sits on when open); the map's dir turns them.
+- type: entity
+  parent: ShuttersNormal
+  id: VgShutters
+  components:
+  - type: Sprite
+    sprite: _VG/obj/doors/shutters.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+    - state: welded
+      sprite: Structures/Doors/Shutters/shutters.rsi
+      map: ["enum.WeldableLayers.BaseWelded"]
+
+- type: entity
+  parent: ShuttersNormalOpen
+  id: VgShuttersOpen
+  components:
+  - type: Sprite
+    sprite: _VG/obj/doors/shutters.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+    - state: welded
+      sprite: Structures/Doors/Shutters/shutters.rsi
+      map: ["enum.WeldableLayers.BaseWelded"]

@@ -435,6 +435,81 @@ public sealed partial class VgTileMovementSystem
     }
 
     /// <summary>
+    ///     vg13 mobs are always on a turf. Anything SS14 physics pushed off a tile's centre on a grid (a shove with
+    ///     gravity, an impulse that wasn't a tile throw) is stopped and put back on the tile it's on once nothing is
+    ///     flying it.
+    /// </summary>
+    private void KeepOnTile(EntityUid uid, TransformComponent xform)
+    {
+        if (xform.GridUid is not { } gridUid || xform.Anchored || !TryComp<MapGridComponent>(gridUid, out var grid) ||
+            HasComp<Content.Shared.Throwing.ThrownItemComponent>(uid) || HasComp<VgThrownComponent>(uid) ||
+            TryComp<Content.Shared.Buckle.Components.BuckleComponent>(uid, out var buckle) && buckle.Buckled) // a strap's own offset
+        {
+            return;
+        }
+
+        // Only a real push (a tile a second or more): physics also nudges a mob out of what it stands in (a surgeon at
+        // an operating table), and snapping back against that every tick would break whatever it's doing.
+        if (!TryComp<PhysicsComponent>(uid, out var body) || body.LinearVelocity.LengthSquared() < 1f)
+            return;
+
+        var tileIndices = _map.LocalToTile(gridUid, grid, xform.Coordinates);
+        var centre = _map.TileCenterToVector((gridUid, grid), tileIndices);
+        var off = (xform.LocalPosition - centre).LengthSquared() > 0.0025f;
+        _physics.SetLinearVelocity(uid, Vector2.Zero, body: body);
+        if (off)
+            MoveTo(uid, (gridUid, grid), FreeTileNear(uid, (gridUid, grid), xform.LocalPosition, tileIndices), DriftDelay);
+    }
+
+    /// <summary>
+    ///     The tile to settle something pushed off its tile centre on: the one it's over, unless that's a wall or
+    ///     something else solid and anchored it was squeezed into (a physics throw against a wall leaves a mob's centre
+    ///     just over the wall's edge), then the nearest open one next to it.
+    /// </summary>
+    private Vector2i FreeTileNear(EntityUid uid, Entity<MapGridComponent> grid, Vector2 local, Vector2i tile)
+    {
+        if (!TryComp<PhysicsComponent>(uid, out var body) || !SolidAnchoredOn(grid, tile, body.CollisionMask))
+            return tile;
+
+        var best = tile;
+        var bestDistance = float.MaxValue;
+        foreach (var dir in new[] { Direction.North, Direction.South, Direction.East, Direction.West })
+        {
+            var next = tile.Offset(dir);
+            if (!_map.TryGetTileRef(grid, grid.Comp, next, out var tileRef) || tileRef.Tile.IsEmpty ||
+                SolidAnchoredOn(grid, next, body.CollisionMask))
+            {
+                continue;
+            }
+
+            var distance = (_map.TileCenterToVector(grid, next) - local).LengthSquared();
+            if (distance < bestDistance)
+            {
+                best = next;
+                bestDistance = distance;
+            }
+        }
+
+        return best;
+    }
+
+    private bool SolidAnchoredOn(Entity<MapGridComponent> grid, Vector2i tile, int mask)
+    {
+        var anchored = _map.GetAnchoredEntitiesEnumerator(grid, grid.Comp, tile);
+        while (anchored.MoveNext(out var other))
+        {
+            // Walls and the like that fill the tile, not a table or bed you can lie on.
+            if (TryComp<PhysicsComponent>(other, out var body) && body.CanCollide && body.Hard && (body.CollisionLayer & mask) != 0 &&
+                (body.CollisionLayer & (int) Content.Shared.Physics.CollisionGroup.Impassable) != 0)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
     ///     vg13 process_inertia(): drift steps. Server-side; the client sees them glide in.
     /// </summary>
     private void UpdateDrift()
@@ -447,7 +522,10 @@ public sealed partial class VgTileMovementSystem
         while (query.MoveNext(out var uid, out var tile, out var xform))
         {
             if (Handles(uid, xform))
+            {
                 SpaceVelocityToDrift(uid, tile, xform);
+                KeepOnTile(uid, xform);
+            }
 
             if (tile.DriftDir == Direction.Invalid || now < tile.NextDrift)
                 continue;

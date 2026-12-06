@@ -94,6 +94,114 @@ public sealed class VgMovementLeftoversTest
         await pair.CleanReturnAsync();
     }
 
+    /// <summary>
+    ///     A playtest bug: vg13's space tiles and lattice belong to the station's grid, which has gravity, so SS14's
+    ///     "no jetpacks on a grid with gravity" rule wouldn't switch one on there, and switched it off on stepping back.
+    /// </summary>
+    [Test]
+    public async Task JetpacksWorkOnAStationWithGravity()
+    {
+        var (pair, grid) = await Floor(gravity: true);
+        await using var _ = pair;
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var jetpacks = entMan.System<SharedJetpackSystem>();
+
+        EntityUid human = default, jetpack = default;
+        await server.WaitPost(() =>
+        {
+            human = entMan.SpawnEntity("MobHuman", At(grid, 1, 1));
+            jetpack = entMan.SpawnEntity("JetpackBlueFilled", At(grid, 1, 1));
+            Assert.That(entMan.System<InventorySystem>().TryEquip(human, jetpack, "back", force: true));
+        });
+        await server.WaitRunTicks(5);
+
+        await server.WaitAssertion(() =>
+        {
+            var toggle = new Content.Shared.Movement.Events.ToggleJetpackEvent { Performer = human };
+            entMan.EventBus.RaiseLocalEvent(jetpack, toggle);
+            Assert.That(entMan.HasComponent<Content.Shared.Movement.Components.ActiveJetpackComponent>(jetpack), "it switches on standing on the station");
+
+            // Off the grid into space and back on.
+            var xforms = entMan.System<SharedTransformSystem>();
+            var mapUid = entMan.GetComponent<TransformComponent>(grid).MapUid!.Value;
+            xforms.SetCoordinates(human, new EntityCoordinates(mapUid, new System.Numerics.Vector2(40, 40)));
+            xforms.SetCoordinates(human, At(grid, 2, 1));
+        });
+        await server.WaitRunTicks(5);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.HasComponent<Content.Shared.Movement.Components.ActiveJetpackComponent>(jetpack), "and stays on coming back aboard");
+            Assert.That(entMan.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(human).BodyStatus,
+                Is.EqualTo(Robust.Shared.Physics.Components.BodyStatus.OnGround), "without floating over the floor");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    ///     A playtest bug: space wind (an SS14 impulse) left a mob between tiles, off vg13's tile grid. vg13 mobs are
+    ///     always on a turf: once nothing flies it, it's put back on the tile it's over.
+    /// </summary>
+    [Test]
+    public async Task MobsPushedOffCentreGoBackOnATile()
+    {
+        var (pair, grid) = await Floor(gravity: true);
+        await using var _ = pair;
+        var server = pair.Server;
+        var entMan = server.EntMan;
+
+        EntityUid human = default;
+        await server.WaitPost(() =>
+        {
+            human = entMan.SpawnEntity("MobHuman", new EntityCoordinates(grid, 3.85f, 1.2f));
+            entMan.System<Robust.Shared.Physics.Systems.SharedPhysicsSystem>().SetLinearVelocity(human, new System.Numerics.Vector2(4, 0));
+        });
+        await server.WaitRunTicks(pair.SecondsToTicks(1));
+
+        await server.WaitAssertion(() =>
+        {
+            var local = entMan.GetComponent<TransformComponent>(human).LocalPosition;
+            Assert.That(local.X - MathF.Floor(local.X), Is.EqualTo(0.5f).Within(0.01f), $"on a tile centre: {local}");
+            Assert.That(local.Y - MathF.Floor(local.Y), Is.EqualTo(0.5f).Within(0.01f), $"on a tile centre: {local}");
+            Assert.That(entMan.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(human).LinearVelocity.Length(), Is.LessThan(0.1f), "and stopped");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    ///     A mob squeezed past a wall's edge (an SS14 physics throw into it) settles on the open tile beside the wall, not
+    ///     inside it, where physics would push it out the far side.
+    /// </summary>
+    [Test]
+    public async Task MobsSqueezedIntoAWallSettleBesideIt()
+    {
+        var (pair, grid) = await Floor(gravity: true);
+        await using var _ = pair;
+        var server = pair.Server;
+        var entMan = server.EntMan;
+
+        EntityUid human = default;
+        await server.WaitPost(() =>
+        {
+            entMan.SpawnEntity("WallReinforced", At(grid, 5, 1));
+            human = entMan.SpawnEntity("MobHuman", new EntityCoordinates(grid, 5.08f, 1.5f));
+            entMan.System<Robust.Shared.Physics.Systems.SharedPhysicsSystem>().SetLinearVelocity(human, new System.Numerics.Vector2(20, 0));
+        });
+        await server.WaitRunTicks(pair.SecondsToTicks(1));
+
+        await server.WaitAssertion(() =>
+        {
+            var local = entMan.GetComponent<TransformComponent>(human).LocalPosition;
+            Assert.That(local.X, Is.EqualTo(4.5f).Within(0.01f), $"beside the wall: {local}");
+            Assert.That(local.Y, Is.EqualTo(1.5f).Within(0.01f), $"beside the wall: {local}");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
     [Test]
     public async Task LooseThingsPushedIntoZeroGDrift()
     {

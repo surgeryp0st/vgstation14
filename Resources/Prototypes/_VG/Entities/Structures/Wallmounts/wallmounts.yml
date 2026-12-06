@@ -359,3 +359,29 @@
     - state: entertainment
       map: ["enum.PowerDeviceVisualLayers.Powered"]
       shader: unshaded
+
+# vg13 /obj/machinery/station_map (station_map.dm): stands on the floor and is drawn onto the wall its dir faces
+# (update_icon()'s 32 pixel offset). SS14's station map window for now; vg13's holomap later.
+- type: entity
+  parent: StationMap
+  id: VgStationMap
+  name: station holomap
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/stationobjs.rsi
+    noRot: true
+    offset: 0, 0
+    drawdepth: WallMountedItems
+    layers:
+    - state: station_map0
+    - state: station_map
+      shader: unshaded
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+  - type: Icon
+    sprite: _VG/obj/stationobjs.rsi
+    state: station_map

@@ -137,6 +137,25 @@
     },
     {
       "name": "plasticflaps_over"
+    },
+    {
+      "name": "station_map"
+    },
+    {
+      "name": "station_map_activate",
+      "delays": [
+        [
+          0.075,
+          0.075,
+          0.075
+        ]
+      ]
+    },
+    {
+      "name": "station_mapb"
+    },
+    {
+      "name": "station_map0"
     }
   ]
 }

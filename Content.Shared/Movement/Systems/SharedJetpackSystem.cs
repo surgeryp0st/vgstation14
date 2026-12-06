@@ -52,6 +52,10 @@ public abstract partial class SharedJetpackSystem : EntitySystem
                 !_jetpackQuery.TryGetComponent(user.Jetpack, out var jetpack))
                 continue;
 
+            // VG: vg13 jetpacks stay on with gravity; they only thrust without it.
+            if (HasComp<Content.Shared._VG.Movement.VgJetpackComponent>(user.Jetpack))
+                continue;
+
             _popup.PopupEntity(Loc.GetString("jetpack-to-grid"), uid, uid);
             SetEnabled((user.Jetpack, jetpack), false, uid);
         }
@@ -83,6 +87,10 @@ public abstract partial class SharedJetpackSystem : EntitySystem
             CanEnableOnGrid(args.Transform.GridUid))
             return;
 
+        // VG: vg13 jetpacks work on and off the station (its space tiles and lattice are on its grid).
+        if (HasComp<Content.Shared._VG.Movement.VgJetpackComponent>(ent.Comp.Jetpack))
+            return;
+
         SetEnabled((ent.Comp.Jetpack, jetpack), false, ent.Owner);
         _popup.PopupEntity(Loc.GetString("jetpack-to-grid"), ent.Owner, ent.Owner);
     }
@@ -92,7 +100,8 @@ public abstract partial class SharedJetpackSystem : EntitySystem
         EnsureComp<JetpackUserComponent>(user, out var userComp);
         ent.Comp.JetpackUser = user;
 
-        if (TryComp<PhysicsComponent>(user, out var physics))
+        // VG: a vg13 jetpack, now on with gravity too, doesn't lift you over the floor (slipping, step triggers).
+        if (TryComp<PhysicsComponent>(user, out var physics) && !HasComp<Content.Shared._VG.Movement.VgJetpackComponent>(ent))
             _physics.SetBodyStatus(user, physics, BodyStatus.InAir);
 
         userComp.Jetpack = ent.Owner;
@@ -123,7 +132,8 @@ public abstract partial class SharedJetpackSystem : EntitySystem
         if (args.Handled)
             return;
 
-        if (!CanEnableOnGrid(Transform(ent.Owner).GridUid))
+        if (!CanEnableOnGrid(Transform(ent.Owner).GridUid)
+            && !HasComp<Content.Shared._VG.Movement.VgJetpackComponent>(ent.Owner)) // VG: vg13 jetpacks switch on anywhere
         {
             _popup.PopupEntity(Loc.GetString("jetpack-no-station"), ent.Owner, args.Performer);
             return;

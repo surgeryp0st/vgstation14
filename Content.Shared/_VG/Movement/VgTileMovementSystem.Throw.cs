@@ -285,6 +285,11 @@ public sealed partial class VgTileMovementSystem
             hit = ThrowBlocker(ent, xform, fromWorld, target, comp.Thrower);
         }
 
+        // vg13 disposal Cross(): a thrown item coming into a disposal unit's tile lands in it or bounces off the rim,
+        // and stops either way. SS14's throw-insert containers (server-side) take it from the hit.
+        if (hit == null && ent.Comp2 != null)
+            hit = ThrowCatcher(ent, xform, target, comp.Thrower);
+
         if (hit != null)
         {
             if (ent.Comp2 != null)
@@ -327,6 +332,29 @@ public sealed partial class VgTileMovementSystem
         }
 
         return SpaceBlocker(uid, xform.MapID, from, to, thrower);
+    }
+
+    /// <summary>
+    ///     Something on the tile ahead that catches thrown items (a disposal unit), if it's an item flying into it.
+    /// </summary>
+    private EntityUid? ThrowCatcher(EntityUid uid, TransformComponent xform, Vector2 to, EntityUid? thrower)
+    {
+        if (!HasComp<Content.Shared.Item.ItemComponent>(uid) || xform.MapUid is not { } mapUid ||
+            !_map.TryFindGridAt(mapUid, to, out var gridUid, out var grid) ||
+            !EntityManager.ComponentFactory.TryGetRegistration("ThrowInsertContainer", out var catcher))
+        {
+            return null;
+        }
+
+        _candidates.Clear();
+        _lookup.GetLocalEntitiesIntersecting(gridUid, _map.WorldToTile(gridUid, grid, to), _candidates, gridComp: grid);
+        foreach (var other in _candidates)
+        {
+            if (other != uid && other != thrower && HasComp(other, catcher.Type))
+                return other;
+        }
+
+        return null;
     }
 
     /// <summary>
