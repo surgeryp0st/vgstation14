@@ -27,6 +27,14 @@ public sealed partial class VgVendingComponent : Component
     [DataField]
     public List<LocId> Ads = new();
 
+    /// <summary>vg13 product_slogans, in place of the SS14 vocalizer's dataset.</summary>
+    [DataField]
+    public Robust.Shared.Prototypes.ProtoId<Content.Shared.Dataset.LocalizedDatasetPrototype>? Slogans;
+
+    /// <summary>Set from a vgVending prototype: the machine says only vg13's slogans, none if it has none.</summary>
+    [ViewVariables]
+    public bool VgListed;
+
     /// <summary>Premium items left.</summary>
     [ViewVariables]
     public Dictionary<string, uint> PremiumStock = new();

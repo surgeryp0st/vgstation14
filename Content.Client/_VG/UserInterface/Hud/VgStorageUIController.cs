@@ -282,6 +282,8 @@ public sealed class VgStorageUIController : UIController, IOnStateExited<Gamepla
             {
                 OverrideDirection = Direction.South,
                 Stretch = SpriteView.StretchMode.Fill,
+                // Sized by the sprite as it is, not turned 45 degrees (SS14's default), so a 32 px icon fills the box.
+                WorldRotation = Angle.Zero,
                 MouseFilter = MouseFilterMode.Ignore,
             };
             view.SetEntity(item);

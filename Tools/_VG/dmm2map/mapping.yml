@@ -530,6 +530,7 @@ atoms:
   /obj/machinery/r_n_d/fabricator/protolathe: {proto: Protolathe}
   /obj/machinery/faxmachine: {proto: FaxMachineBase}
   /obj/machinery/chem_master: {proto: ChemMaster}
+  /obj/machinery/chem_master/condimaster: {proto: VgCondiMaster}
   /obj/structure/kitchenspike: {proto: KitchenSpike}
   /obj/machinery/deployable/barrier: {proto: DeployableBarrier}
   /obj/structure/window/barricade/full: {proto: Barricade}

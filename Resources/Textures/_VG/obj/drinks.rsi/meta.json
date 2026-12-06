@@ -8,7 +8,37 @@
   },
   "states": [
     {
-      "name": "groans"
+      "name": "glass_empty"
+    },
+    {
+      "name": "thirteen_loko"
+    },
+    {
+      "name": "space_mountain_wind"
+    },
+    {
+      "name": "dr_gibb"
+    },
+    {
+      "name": "starkist"
+    },
+    {
+      "name": "gunka_cola"
+    },
+    {
+      "name": "coffee"
+    },
+    {
+      "name": "icecup"
+    },
+    {
+      "name": "tomatosoup"
+    },
+    {
+      "name": "ramen"
+    },
+    {
+      "name": "vacuumflask"
     },
     {
       "name": "winecustom"
@@ -41,10 +71,16 @@
       "name": "alecustom_filling"
     },
     {
+      "name": "groans"
+    },
+    {
       "name": "degreasercustom"
     },
     {
       "name": "degreasercustom_filling"
+    },
+    {
+      "name": "cannedcoffee"
     }
   ]
 }

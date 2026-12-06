@@ -28,6 +28,12 @@ public abstract partial class SlotControl
         ProtoView.SetSize = box;
         HoverSpriteView.Scale = scale;
         HoverSpriteView.SetSize = box;
+
+        // BYOND draws an item's 32 px icon 1:1 on the 32 px tile. SS14's default fit shrinks it to about 71%, as it
+        // sizes for the sprite turned 45 degrees.
+        SpriteView.Stretch = Robust.Client.UserInterface.Controls.SpriteView.StretchMode.None;
+        ProtoView.Stretch = Robust.Client.UserInterface.Controls.SpriteView.StretchMode.None;
+        HoverSpriteView.Stretch = Robust.Client.UserInterface.Controls.SpriteView.StretchMode.None;
         StorageButton.Scale = new Vector2(0.75f * size / DefaultButtonSize, 0.75f * size / DefaultButtonSize);
     }
 }

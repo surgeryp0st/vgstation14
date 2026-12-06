@@ -15,6 +15,34 @@ namespace Content.IntegrationTests.Tests._VG;
 [TestFixture]
 public sealed class VgVendingTest
 {
+    /// <summary>vg13's machines' stock, prices and premium items (Tools/_VG/vending/gen_vending.py).</summary>
+    [Test]
+    public async Task MachinesHaveVg13Stock()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var snack = entMan.SpawnEntity("VendingMachineSnack", map.GridCoords);
+            var stock = entMan.GetComponent<VendingMachineComponent>(snack).Inventory;
+            Assert.That(stock.ContainsKey("VgFoodCandy") && stock["VgFoodCandy"].Amount == 6, "vg13 snacks, full");
+            Assert.That(stock.ContainsKey("FoodSnackChocolate"), Is.False, "not SS14's");
+            Assert.That(entMan.GetComponent<VgVendingComponent>(snack).Prices["VgFoodCandy"], Is.EqualTo(8));
+
+            var coffee = entMan.SpawnEntity("VendingMachineCoffee", map.GridCoords);
+            Assert.That(entMan.GetComponent<VendingMachineComponent>(coffee).Inventory.ContainsKey("VgDrinkEspresso"));
+            Assert.That(entMan.GetComponent<VgVendingComponent>(coffee).PremiumStock["VgDrinkThermos"], Is.EqualTo(3u));
+
+            var dinnerware = entMan.SpawnEntity("VendingMachineDinnerware", map.GridCoords);
+            Assert.That(entMan.GetComponent<VendingMachineComponent>(dinnerware).Inventory.ContainsKey("VgTrashBowl"));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
     [Test]
     public async Task VendingFollowsVg13()
     {
@@ -49,8 +77,9 @@ public sealed class VgVendingTest
             vg = entMan.GetComponent<VgVendingComponent>(machine);
             var stock = entMan.GetComponent<VendingMachineComponent>(machine).Inventory;
             stock["DrinkColaCan"].Amount = 5;
-            stock["DrinkGrapeCan"].Amount = 5;
-            vg.Prices["DrinkGrapeCan"] = 15;
+            stock["VgDrinkSodaCansStarkist"].Amount = 5;
+            vg.Prices["VgDrinkSodaCansStarkist"] = 15;
+            vg.Prices.Remove("DrinkColaCan");
 
             Assert.DoesNotThrow(() => entMan.System<VgNanoUiSystem>().GetData(machine, user), "the window has data");
 
@@ -66,8 +95,8 @@ public sealed class VgVendingTest
             Assert.That(Count("DrinkColaCan"), Is.EqualTo(1), "the free can came out");
 
             // Priced: the pay screen, then $20 in chips pays $15 and gives $5 change.
-            vending.TrySelect((machine, vg), user, "DrinkGrapeCan", VgVendSource.Regular);
-            Assert.That(vg.Selected, Is.EqualTo("DrinkGrapeCan"));
+            vending.TrySelect((machine, vg), user, "VgDrinkSodaCansStarkist", VgVendSource.Regular);
+            Assert.That(vg.Selected, Is.EqualTo("VgDrinkSodaCansStarkist"));
             Assert.DoesNotThrow(() => entMan.System<VgNanoUiSystem>().GetData(machine, user), "the pay screen has data");
             var chips = entMan.SpawnEntity("VgSpaceCash10", map.GridCoords);
             entMan.System<SharedStackSystem>().SetCount(chips, 2);
@@ -81,7 +110,7 @@ public sealed class VgVendingTest
 
         await server.WaitAssertion(() =>
         {
-            Assert.That(Count("DrinkGrapeCan"), Is.EqualTo(1));
+            Assert.That(Count("VgDrinkSodaCansStarkist"), Is.EqualTo(1));
 
             // Card: the wallet can't cover it, so vg13 asks whether to spend what's in it first.
             card = entMan.SpawnEntity("PassengerIDCard", map.GridCoords);
@@ -90,7 +119,7 @@ public sealed class VgVendingTest
             entMan.EnsureComponent<VgIdAccountComponent>(card).AccountNumber = bank.Number;
             eco.GetWallet(card).Money = 5;
 
-            vending.TrySelect((machine, vg), user, "DrinkGrapeCan", VgVendSource.Regular);
+            vending.TrySelect((machine, vg), user, "VgDrinkSodaCansStarkist", VgVendSource.Regular);
             vending.PayWithCard((machine, vg), user, card, null, null);
             Assert.That(vg.Prompt, Is.EqualTo(VgVendPrompt.WalletChoice));
             vending.PayWithCard((machine, vg), user, card, null, true);
@@ -104,9 +133,9 @@ public sealed class VgVendingTest
 
         await server.WaitAssertion(() =>
         {
-            Assert.That(Count("DrinkGrapeCan"), Is.EqualTo(2));
+            Assert.That(Count("VgDrinkSodaCansStarkist"), Is.EqualTo(2));
 
-            vending.TrySelect((machine, vg), user, "DrinkGrapeCan", VgVendSource.Regular);
+            vending.TrySelect((machine, vg), user, "VgDrinkSodaCansStarkist", VgVendSource.Regular);
             var chip = entMan.SpawnEntity("VgSpaceCash10", map.GridCoords);
             vending.PayWithCash((machine, vg), user, chip);
             Assert.That(vg.CreditsHeld, Is.EqualTo(10));

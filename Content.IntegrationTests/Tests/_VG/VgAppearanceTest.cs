@@ -155,7 +155,9 @@ public sealed class VgAppearanceTest
             // Polytrinic acid on a bare face melts it.
             effects.ApplyEffect(human, new VgAcidFace { Polytrinic = true }, 10);
             Assert.That(body.Limbs[VgLimbs.Head].Disfigured, "polyacid melts the face");
-            Assert.That(body.Limbs[VgLimbs.Head].BruteDamage, Is.EqualTo(15).Within(0.01), "volume x 4, up to 15");
+            // vg13 lets a hit of 10+ brute put half of itself into an organ inside the limb, 5% of the time.
+            var inHead = body.Organs.Values.Where(o => o.Parent == VgLimbs.Head).Sum(o => o.Damage);
+            Assert.That(body.Limbs[VgLimbs.Head].BruteDamage + inHead, Is.EqualTo(15).Within(0.01), "volume x 4, up to 15");
 
             // A mask keeps it off.
             var masked = entMan.SpawnEntity("MobHuman", map.GridCoords);

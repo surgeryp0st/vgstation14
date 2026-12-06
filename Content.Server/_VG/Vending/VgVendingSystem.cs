@@ -139,9 +139,10 @@ public sealed partial class VgVendingSystem : EntitySystem
     /// </summary>
     private void TrySlogan(Entity<VgVendingComponent> ent, TimeSpan now)
     {
+        var datasetId = ent.Comp.Slogans ?? (ent.Comp.VgListed ? null : CompOrNull<DatasetVocalizerComponent>(ent)?.Dataset);
         if (ent.Comp.Silenced || now < ent.Comp.LastSlogan + ent.Comp.SloganDelay
-            || !TryComp<DatasetVocalizerComponent>(ent, out var vocalizer)
-            || !_proto.TryIndex(vocalizer.Dataset, out var dataset) || dataset.Values.Count == 0
+            || datasetId == null
+            || !_proto.TryIndex(datasetId.Value, out var dataset) || dataset.Values.Count == 0
             || !_power.IsPowered(ent))
             return;
 
@@ -166,6 +167,16 @@ public sealed partial class VgVendingSystem : EntitySystem
 
     private void OnMapInit(Entity<VgVendingComponent> ent, ref MapInitEvent args)
     {
+        // vg13's prices, premium stock, ads and slogans for this machine, when they're listed.
+        if (MetaData(ent).EntityPrototype is { } proto && _proto.TryIndex<VgVendingPrototype>(proto.ID, out var vg))
+        {
+            ent.Comp.Prices = new(vg.Prices);
+            ent.Comp.Premium = new(vg.Premium);
+            ent.Comp.Ads = new(vg.Ads);
+            ent.Comp.Slogans = vg.Slogans;
+            ent.Comp.VgListed = true;
+        }
+
         _container.EnsureContainer<ContainerSlot>(ent, CoinContainer);
         // vg13 New(): the first pitch comes at a random point within slogan_delay.
         ent.Comp.LastSlogan = _timing.CurTime + _random.Next(ent.Comp.SloganDelay);

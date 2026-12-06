@@ -482,12 +482,12 @@
 - type: entity
   parent: VendingMachine
   id: VendingMachineCoffee
-  name: Solar's Best Hot Drinks
-  description: Served boiling so it stays hot all shift!
+  name: Hot Drinks machine # VG: vg13 name
+  description: A vending machine that dispenses hot drinks. # VG
   components:
   - type: VendingMachine
-    pack: HotDrinksMachineInventory
-    initialStockQuality: 0.33
+    pack: VgHotDrinksInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
+    initialStockQuality: 1 # VG: vg13 machines start full
   - type: VendingMachineEject
     ejectDelay: 5
     soundVend: /Audio/Machines/machine_vend_hot_drink.ogg
@@ -524,8 +524,8 @@
   description: A softdrink vendor provided by Robust Industries, LLC.
   components:
   - type: VendingMachine
-    pack: RobustSoftdrinksInventory
-    initialStockQuality: 0.33
+    pack: VgRobustSoftdrinksInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
+    initialStockQuality: 1 # VG: vg13 machines start full
   - type: VendingMachineEject
     ejectDelay: 1.9
   - type: VendingMachineVisuals
@@ -792,11 +792,11 @@
 - type: entity
   parent: VendingMachine
   id: VendingMachineDinnerware
-  name: Plasteel Chef's Dinnerware Vendor
-  description: A kitchen and restaurant equipment vendor.
+  name: Dinnerware # VG: vg13 name
+  description: A vending machine containing kitchen and restaurant equipment. # VG
   components:
   - type: VendingMachine
-    pack: DinnerwareInventory
+    pack: VgDinnerwareInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
   - type: DatasetVocalizer
@@ -854,8 +854,8 @@
   description: A vending machine containing discount snacks from the infamous 'Discount Dan' franchise.
   components:
   - type: VendingMachine
-    pack: DiscountDansInventory
-    initialStockQuality: 0.33
+    pack: VgDiscountDansInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
+    initialStockQuality: 1 # VG: vg13 machines start full
   - type: DatasetVocalizer
     dataset: DiscountDansAds
   - type: SpeakOnUIClosed
@@ -1086,8 +1086,8 @@
   description: A snack machine courtesy of the Getmore Chocolate Corporation, based out of Mars.
   components:
   - type: VendingMachine
-    pack: GetmoreChocolateCorpInventory
-    initialStockQuality: 0.33
+    pack: VgGetmoreChocolateCorpInventory # VG: vg13 stock, Resources/Prototypes/_VG/Catalog/vending.yml
+    initialStockQuality: 1 # VG: vg13 machines start full
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
