@@ -222,6 +222,9 @@ def main():
             comps += ['  - type: VgPlateIcon', f'    state: {yaml_str(plate_icon)}']
         if path == SNACKS + '/icecream' or path.startswith(SNACKS + '/icecream/'):
             comps += ['  - type: VgIcecream']
+        if path == SNACKS + '/chococoin':
+            # vending.dm accepted_coins: a coin slot takes a Choco-Coin, wrapped or not.
+            comps += ['  - type: VgCoinSlotToken']
         if path in EGGS:
             # vg13 egg boxes hold 12: tiny, and tagged for SS14's egg carton.
             comps += ['  - type: VgEgg', '  - type: Tag', '    tags:', '    - Egg', '    - Meat']

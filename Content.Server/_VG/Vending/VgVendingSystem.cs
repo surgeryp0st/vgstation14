@@ -538,7 +538,7 @@ public sealed partial class VgVendingSystem : EntitySystem
             return;
         }
 
-        if (HasComp<VgCoinComponent>(args.Used) && ent.Comp.Premium.Count > 0)
+        if (TakesCoin(args.Used) && ent.Comp.Premium.Count > 0)
         {
             args.Handled = true;
             if (GetCoin(ent) is { } coin)
@@ -562,6 +562,9 @@ public sealed partial class VgVendingSystem : EntitySystem
             _nano.Update(ent);
         }
     }
+
+    /// <summary>vg13 accepted_coins: coins, and Choco-Coins.</summary>
+    public bool TakesCoin(EntityUid item) => HasComp<VgCoinComponent>(item) || HasComp<VgCoinSlotTokenComponent>(item);
 
     private void RemoveCoin(Entity<VgVendingComponent> ent, EntityUid user)
     {

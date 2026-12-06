@@ -45,9 +45,10 @@
 {{if ad}}<highlight><i>{{ad}}</i></highlight><divider/>{{/if}}
 
 {{if hasPremium}}
-  <row label="Coin slot:" labelwidth="80">
-    {{coin ?? 'No coin inserted'}} <button act="remove_coin" icon="eject" enabled="{{coin != null}}">Remove</button>
-  </row>
+  <hbox gap="6" valign="center">
+    <flow><color value="#e9c183">Coin slot:</color> {{if coin}}<b>{{coin}}</b>{{else}}<i>empty</i>{{/if}}</flow>
+    {{if coin}}<button act="remove_coin" icon="eject">Remove</button>{{/if}}
+  </hbox>
   <space size="4"/>
 {{/if}}
 

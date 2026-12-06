@@ -92,7 +92,8 @@ public sealed class VgVendingTest
             Assert.That(entMan.GetComponent<MetaDataComponent>(groans).EntityName, Is.EqualTo("Groans Soda: Zero Calories"));
             entMan.System<Content.Shared.Chemistry.EntitySystems.SharedSolutionContainerSystem>().TryGetSolution(groans, "drink", out _, out var soda);
             Assert.That(soda!.GetTotalPrototypeQuantity("discount"), Is.GreaterThanOrEqualTo(Content.Shared.FixedPoint.FixedPoint2.New(10)));
-            Assert.That(soda.GetTotalPrototypeQuantity("Nutriment"), Is.EqualTo(Content.Shared.FixedPoint.FixedPoint2.New(20)));
+            // On top of what it rolled as it spawned (which may have been Zero Calories too).
+            Assert.That(soda.GetTotalPrototypeQuantity("Nutriment"), Is.GreaterThanOrEqualTo(Content.Shared.FixedPoint.FixedPoint2.New(20)));
 
             // vg13's packets hold six.
             var pack = entMan.SpawnEntity("VgCigPackStarlights", map.GridCoords);
@@ -208,6 +209,11 @@ public sealed class VgVendingTest
             vending.TrySelect((machine, vg), user, "DrinkSpaceMountainWindCan", VgVendSource.Premium);
             Assert.That(vg.PremiumStock["DrinkSpaceMountainWindCan"], Is.EqualTo(1), "no coin, no item");
             var coin = entMan.SpawnEntity("VgCoinIron", map.GridCoords);
+            // vg13 accepted_coins: the slot takes coins and Choco-Coins, wrapped or not, and nothing else.
+            Assert.That(vending.TakesCoin(coin));
+            Assert.That(vending.TakesCoin(entMan.SpawnEntity("VgFoodChococoin", map.GridCoords)));
+            Assert.That(vending.TakesCoin(entMan.SpawnEntity("VgFoodChococoinWrapped", map.GridCoords)));
+            Assert.That(vending.TakesCoin(entMan.SpawnEntity("VgFoodCandy", map.GridCoords)), Is.False);
             var containers = entMan.System<SharedContainerSystem>();
             Assert.That(containers.Insert(coin, containers.GetContainer(machine, VgVendingSystem.CoinContainer)));
             vending.TrySelect((machine, vg), user, "DrinkSpaceMountainWindCan", VgVendSource.Premium);
