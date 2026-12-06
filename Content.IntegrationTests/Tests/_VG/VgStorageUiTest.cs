@@ -37,6 +37,38 @@ public sealed class VgStorageUiTest : InteractionTest
             : null;
     }
 
+    /// <summary>
+    ///     E on a toolbox on the floor while another one you hold is open: the floor one opens in its place (vg13 shows
+    ///     one storage at a time). It used to close both.
+    /// </summary>
+    [Test]
+    public async Task OpeningASecondToolboxSwapsToIt()
+    {
+        var held = await PlaceInHands("ToolboxMechanical");
+        await SpawnTarget("ToolboxMechanical");
+        var floor = Target!.Value;
+        await Server.WaitPost(() =>
+        {
+            SEntMan.RemoveComponent<UseDelayComponent>(ToServer(held));
+            SEntMan.RemoveComponent<UseDelayComponent>(STarget!.Value);
+        });
+        await RunTicks(5);
+
+        await PressKey(ContentKeyFunctions.ActivateItemInWorld, cursorEntity: held);
+        await RunTicks(10);
+        Assert.That(Ui.OpenStorage?.Owner, Is.EqualTo(CEntMan.GetEntity(held)), "the held toolbox opened");
+
+        await PressKey(ContentKeyFunctions.ActivateItemInWorld, cursorEntity: floor);
+        await RunTicks(20);
+        await Server.WaitAssertion(() =>
+        {
+            var uis = Server.System<SharedUserInterfaceSystem>();
+            Assert.That(uis.IsUiOpen(ToServer(floor), StorageComponent.StorageUiKey.Key, SPlayer), "the floor toolbox is open on the server");
+            Assert.That(uis.IsUiOpen(ToServer(held), StorageComponent.StorageUiKey.Key, SPlayer), Is.False, "the held one closed");
+        });
+        Assert.That(Ui.OpenStorage?.Owner, Is.EqualTo(CEntMan.GetEntity(floor)), "and it's shown");
+    }
+
     [Test]
     public async Task TakeOutOfABagAfterABagInsideIt([Values] bool worn)
     {
