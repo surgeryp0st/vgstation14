@@ -28,12 +28,14 @@
     - vg_gene_seed
     - vg_gene_disk
   - type: ActivatableUI
-    key: enum.VgGeneMachineUiKey.Key
+    key: enum.VgNanoUiKey.Key
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
-      enum.VgGeneMachineUiKey.Key:
-        type: VgGeneMachineBoundUserInterface
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
   - type: ApcPowerReceiver
     powerLoad: 100
 
@@ -60,6 +62,11 @@
           False: { visible: false }
   - type: VgGeneMachine
     kind: Extractor
+  - type: VgNanoUi
+    template: botany_isolator
+    title: Lysis-isolation Centrifuge
+    width: 470
+    height: 450
   - type: Machine
     board: VgBotanyExtractorMachineCircuitboard
 
@@ -76,6 +83,11 @@
     state: traitgun
   - type: VgGeneMachine
     kind: Editor
+  - type: VgNanoUi
+    template: botany_editor
+    title: Bioballistic Delivery System
+    width: 470
+    height: 300
   - type: Machine
     board: VgBotanyEditorMachineCircuitboard
 

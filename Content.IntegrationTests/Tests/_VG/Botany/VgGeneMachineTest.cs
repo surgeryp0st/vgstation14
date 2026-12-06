@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using System.Linq;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Server._VG.Botany.Hydroponics;
+using Content.Server._VG.NanoUI;
 using Content.Shared._VG.Botany.Hydroponics;
+using Content.Shared._VG.NanoUI;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 
@@ -24,9 +26,15 @@ public sealed class VgGeneMachineTest : InteractionTest
     private IReadOnlyList<EntityUid> Contained(EntityUid machine, string container) =>
         SEntMan.System<SharedContainerSystem>().GetContainer(machine, container).ContainedEntities;
 
-    private async Task Send(EntityUid machine, BoundUserInterfaceMessage msg)
+    /// <summary>A click in the NanoUI window, as VgNanoUiSystem passes it on.</summary>
+    private async Task Send(EntityUid machine, string action, params (string Key, string Value)[] args)
     {
-        await Server.WaitPost(() => SEntMan.EventBus.RaiseLocalEvent(machine, (object) msg));
+        await Server.WaitPost(() =>
+        {
+            Assert.DoesNotThrow(() => SEntMan.System<VgNanoUiSystem>().GetData(machine, SPlayer), "the window has data");
+            var ev = new VgNanoActionEvent(SPlayer, action, args.ToDictionary(a => a.Key, a => a.Value));
+            SEntMan.EventBus.RaiseLocalEvent(machine, ref ev);
+        });
         await RunTicks(1);
     }
 
@@ -40,18 +48,18 @@ public sealed class VgGeneMachineTest : InteractionTest
         Assert.That(Contained(extractor, "vg_gene_seed"), Has.Count.EqualTo(1));
         var disk = Contained(extractor, "vg_gene_disk").Single();
 
-        await Send(extractor, new VgGeneMachineScanMessage());
+        await Send(extractor, "scan_genome");
         Assert.That(Contained(extractor, "vg_gene_seed"), Is.Empty);
         var comp = SEntMan.GetComponent<VgGeneMachineComponent>(extractor);
         Assert.That(comp.Genetics?.DisplayName, Is.EqualTo("apple tree"));
         Assert.That(comp.Active);
 
         // Busy: nothing else happens until the task is done.
-        await Send(extractor, new VgGeneMachineGetGeneMessage(VgPlantGene.Development));
+        await Send(extractor, "get_gene", ("gene", nameof(VgPlantGene.Development)));
         Assert.That(SEntMan.GetComponent<VgFloraDiskComponent>(disk).Genes, Is.Empty);
 
         await RunTicks(Pair.SecondsToTicks(6));
-        await Send(extractor, new VgGeneMachineGetGeneMessage(VgPlantGene.Development));
+        await Send(extractor, "get_gene", ("gene", nameof(VgPlantGene.Development)));
         await RunTicks(Pair.SecondsToTicks(6));
         Assert.That(Contained(extractor, "vg_gene_disk"), Is.Empty, "the disk comes out when the task ends");
         Assert.That(SEntMan.GetComponent<VgFloraDiskComponent>(disk).Genes.Single().Gene, Is.EqualTo(VgPlantGene.Development));
@@ -68,9 +76,9 @@ public sealed class VgGeneMachineTest : InteractionTest
             Assert.That(containers.Insert(disk, containers.GetContainer(editor, "vg_gene_disk")));
         });
 
-        await Send(editor, new VgGeneMachineToggleModeMessage());
+        await Send(editor, "toggle_mode");
         Assert.That(SEntMan.GetComponent<VgGeneMachineComponent>(editor).Mode, Is.EqualTo(VgGeneGunMode.Purge));
-        await Send(editor, new VgGeneMachineApplyMessage());
+        await Send(editor, "apply_gene");
         await RunTicks(Pair.SecondsToTicks(6));
 
         var packetComp = SEntMan.GetComponent<VgSeedPacketComponent>(packet);
@@ -85,7 +93,7 @@ public sealed class VgGeneMachineTest : InteractionTest
         Assert.That(line.IdealLight, Is.EqualTo(ProtoMan.Index<VgSeedPrototype>("VgSeedBanana").Seed.IdealLight), "other genes stay");
 
         // Ejected, the new line gets its variety number.
-        await Send(editor, new VgGeneMachineEjectPacketMessage());
+        await Send(editor, "eject_packet");
         Assert.That(Contained(editor, "vg_gene_seed"), Is.Empty);
         Assert.That(line.Uid, Is.Not.EqualTo(0));
     }

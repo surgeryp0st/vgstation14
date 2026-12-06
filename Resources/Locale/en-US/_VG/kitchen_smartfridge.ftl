@@ -16,14 +16,3 @@ vg-smartfridge-no-response = {CAPITALIZE(THE($fridge))} doesn't respond as it is
 vg-smartfridge-emagged = You disable the security protocols.
 vg-smartfridge-unemagged = You restore the security protocols.
 
-vg-smartfridge-ui-images = Images: {$mode ->
-    [on] On
-    [uncropped] Uncropped
-   *[off] Off
-}
-vg-smartfridge-ui-empty = No products loaded.
-vg-smartfridge-ui-select = Select an item: ({$fullness}% full)
-vg-smartfridge-ui-pile = {$name}: {$amount}
-vg-smartfridge-ui-vend = Vend
-vg-smartfridge-ui-all = All
-vg-smartfridge-ui-title = {$fridge}

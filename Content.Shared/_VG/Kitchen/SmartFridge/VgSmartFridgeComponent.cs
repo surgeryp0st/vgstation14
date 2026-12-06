@@ -79,26 +79,6 @@ public sealed partial class VgFridgePile
 }
 
 [Serializable, NetSerializable]
-public enum VgSmartFridgeUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
-public sealed class VgSmartFridgeVendMessage(string pile, int amount) : BoundUserInterfaceMessage
-{
-    public readonly string Pile = pile;
-    public readonly int Amount = amount;
-}
-
-[Serializable, NetSerializable]
-public sealed class VgSmartFridgeShelfMessage(string pile, bool up) : BoundUserInterfaceMessage
-{
-    public readonly string Pile = pile;
-    public readonly bool Up = up;
-}
-
-[Serializable, NetSerializable]
 public enum VgSmartFridgeVisuals : byte
 {
     Broken,

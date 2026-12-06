@@ -1,7 +1,9 @@
 using System.Linq;
+using Content.Server._VG.NanoUI;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Botany.Hydroponics;
 using Content.Shared._VG.Chat;
+using Content.Shared._VG.NanoUI;
 using Content.Shared._VG.Popups;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
@@ -26,7 +28,7 @@ public sealed class VgGeneMachineSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedTransformSystem _xform = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgNanoUiSystem _nano = default!;
     [Dependency] private VgGrownSystem _grown = default!;
     [Dependency] private VgHydroTraySystem _tray = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
@@ -37,15 +39,8 @@ public sealed class VgGeneMachineSystem : EntitySystem
         SubscribeLocalEvent<VgGeneMachineComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<VgGeneMachineComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<VgGeneMachineComponent, Content.Shared._VG.Movement.VgConveyorActEvent>(OnConveyorAct);
-        SubscribeLocalEvent<VgGeneMachineComponent, BoundUIOpenedEvent>((uid, comp, _) => UpdateUi((uid, comp)));
-        SubscribeLocalEvent<VgGeneMachineComponent, VgGeneMachineEjectPacketMessage>(OnEjectPacket);
-        SubscribeLocalEvent<VgGeneMachineComponent, VgGeneMachineEjectDiskMessage>(OnEjectDisk);
-        SubscribeLocalEvent<VgGeneMachineComponent, VgGeneMachineScanMessage>(OnScan);
-        SubscribeLocalEvent<VgGeneMachineComponent, VgGeneMachineGetGeneMessage>(OnGetGene);
-        SubscribeLocalEvent<VgGeneMachineComponent, VgGeneMachineClearBufferMessage>(OnClearBuffer);
-        SubscribeLocalEvent<VgGeneMachineComponent, VgGeneMachineApplyMessage>(OnApply);
-        SubscribeLocalEvent<VgGeneMachineComponent, VgGeneMachineToggleModeMessage>(OnToggleMode);
-        SubscribeLocalEvent<VgGeneMachineComponent, VgGeneMachineSpliceAmountMessage>(OnSpliceAmount);
+        SubscribeLocalEvent<VgGeneMachineComponent, VgNanoDataEvent>(OnNanoData);
+        SubscribeLocalEvent<VgGeneMachineComponent, VgNanoActionEvent>(OnNanoAction);
 
         SubscribeLocalEvent<VgFloraDiskComponent, ExaminedEvent>(OnDiskExamined);
         SubscribeLocalEvent<VgFloraDiskComponent, GetVerbsEvent<Verb>>(OnDiskVerbs);
@@ -165,7 +160,7 @@ public sealed class VgGeneMachineSystem : EntitySystem
         _xform.SetCoordinates(item, Transform(ent).Coordinates);
     }
 
-    private void OnEjectPacket(Entity<VgGeneMachineComponent> ent, ref VgGeneMachineEjectPacketMessage args)
+    private void OnEjectPacket(Entity<VgGeneMachineComponent> ent)
     {
         if (ent.Comp.Active || Seed(ent) is not { } seed)
             return;
@@ -183,7 +178,7 @@ public sealed class VgGeneMachineSystem : EntitySystem
         UpdateUi(ent);
     }
 
-    private void OnEjectDisk(Entity<VgGeneMachineComponent> ent, ref VgGeneMachineEjectDiskMessage args)
+    private void OnEjectDisk(Entity<VgGeneMachineComponent> ent)
     {
         if (ent.Comp.Active || Disk(ent) is not { } disk)
             return;
@@ -200,7 +195,7 @@ public sealed class VgGeneMachineSystem : EntitySystem
     }
 
     /// <summary>vg13 extractor scan_genome: the packet goes into the buffer and is destroyed.</summary>
-    private void OnScan(Entity<VgGeneMachineComponent> ent, ref VgGeneMachineScanMessage args)
+    private void OnScan(Entity<VgGeneMachineComponent> ent)
     {
         if (ent.Comp.Kind != VgGeneMachineKind.Extractor || !Ready(ent) || Seed(ent) is not { } seed)
             return;
@@ -214,24 +209,24 @@ public sealed class VgGeneMachineSystem : EntitySystem
     }
 
     /// <summary>vg13 extractor get_gene: copies a gene group from the buffer onto the disk, which comes out after.</summary>
-    private void OnGetGene(Entity<VgGeneMachineComponent> ent, ref VgGeneMachineGetGeneMessage args)
+    private void OnGetGene(Entity<VgGeneMachineComponent> ent, VgPlantGene geneId)
     {
         if (ent.Comp.Kind != VgGeneMachineKind.Extractor || !Ready(ent) || ent.Comp.Genetics is not { } genetics ||
             Disk(ent) is not { } diskUid || !TryComp<VgFloraDiskComponent>(diskUid, out var disk))
             return;
 
         Start(ent, ent.Comp.ActionTime);
-        disk.Genes.Add(VgPlantGenes.Get(genetics, args.Gene));
+        disk.Genes.Add(VgPlantGenes.Get(genetics, geneId));
         disk.GeneSource = SourceName(genetics);
 
-        var gene = Loc.GetString($"vg-gene-{args.Gene.ToString().ToLowerInvariant()}");
+        var gene = Loc.GetString($"vg-gene-{geneId.ToString().ToLowerInvariant()}");
         _meta.SetEntityName(diskUid, Loc.GetString("vg-flora-disk-name-gene", ("name", Name(diskUid)), ("gene", gene), ("uid", genetics.Uid)));
         _meta.SetEntityDescription(diskUid, Loc.GetString("vg-flora-disk-desc-gene", ("desc", Description(diskUid)), ("gene", gene), ("plant", genetics.DisplayName)));
         ent.Comp.EjectDisk = true;
         UpdateUi(ent);
     }
 
-    private void OnClearBuffer(Entity<VgGeneMachineComponent> ent, ref VgGeneMachineClearBufferMessage args)
+    private void OnClearBuffer(Entity<VgGeneMachineComponent> ent)
     {
         if (!Ready(ent))
             return;
@@ -240,7 +235,7 @@ public sealed class VgGeneMachineSystem : EntitySystem
     }
 
     /// <summary>vg13 editor apply_gene: fires the disk's genes into the packet's line, made its own modified line first.</summary>
-    private void OnApply(Entity<VgGeneMachineComponent> ent, ref VgGeneMachineApplyMessage args)
+    private void OnApply(Entity<VgGeneMachineComponent> ent)
     {
         if (ent.Comp.Kind != VgGeneMachineKind.Editor || !Ready(ent) ||
             Disk(ent) is not { } diskUid || !TryComp<VgFloraDiskComponent>(diskUid, out var disk) ||
@@ -278,7 +273,7 @@ public sealed class VgGeneMachineSystem : EntitySystem
         UpdateUi(ent);
     }
 
-    private void OnToggleMode(Entity<VgGeneMachineComponent> ent, ref VgGeneMachineToggleModeMessage args)
+    private void OnToggleMode(Entity<VgGeneMachineComponent> ent)
     {
         if (ent.Comp.Kind != VgGeneMachineKind.Editor || ent.Comp.Active)
             return;
@@ -286,11 +281,11 @@ public sealed class VgGeneMachineSystem : EntitySystem
         UpdateUi(ent);
     }
 
-    private void OnSpliceAmount(Entity<VgGeneMachineComponent> ent, ref VgGeneMachineSpliceAmountMessage args)
+    private void OnSpliceAmount(Entity<VgGeneMachineComponent> ent, int amount)
     {
         if (ent.Comp.Kind != VgGeneMachineKind.Editor || ent.Comp.Active)
             return;
-        ent.Comp.TimesToSplice = Math.Clamp(args.Amount, 1, 10);
+        ent.Comp.TimesToSplice = Math.Clamp(amount, 1, 10);
         UpdateUi(ent);
     }
 
@@ -343,32 +338,64 @@ public sealed class VgGeneMachineSystem : EntitySystem
     private string SourceName(VgSeedData seed) =>
         seed.Roundstart ? seed.DisplayName : Loc.GetString("vg-gene-machine-variety", ("plant", seed.DisplayName), ("uid", seed.Uid));
 
-    public void UpdateUi(Entity<VgGeneMachineComponent> ent)
+    public void UpdateUi(Entity<VgGeneMachineComponent> ent) => _nano.Update(ent);
+
+    /// <summary>vg13 ui_interact(): botany_isolator.tmpl's and botany_editor.tmpl's data.</summary>
+    private void OnNanoData(Entity<VgGeneMachineComponent> ent, ref VgNanoDataEvent args)
     {
         var comp = ent.Comp;
-        var state = new VgGeneMachineBuiState
+        var disk = Disk(ent) is { } d && TryComp<VgFloraDiskComponent>(d, out var dc) ? dc : null;
+        var extractor = comp.Kind == VgGeneMachineKind.Extractor;
+        args.Data = new
         {
-            Kind = comp.Kind,
-            Active = comp.Active,
+            Activity = comp.Active,
             Loaded = Seed(ent) is { } seed ? Name(seed) : null,
-            Mode = comp.Mode,
+            Disk = extractor ? disk != null : disk is { Genes.Count: > 0 },
+            HasGenetics = comp.Genetics != null,
+            SourceName = extractor
+                ? comp.Genetics is { } g ? SourceName(g) : null
+                : disk?.GeneSource,
+            Locus = extractor || disk == null
+                ? null
+                : string.Join(", ", disk.Genes.Select(x => Loc.GetString($"vg-gene-{x.Gene.ToString().ToLowerInvariant()}"))),
+            GeneTags = Enum.GetValues<VgPlantGene>()
+                .Select(x => new { Id = x.ToString(), Tag = Loc.GetString($"vg-gene-{x.ToString().ToLowerInvariant()}") })
+                .ToList(),
+            Splice = comp.Mode == VgGeneGunMode.Splice,
             TimesToSplice = comp.TimesToSplice,
         };
+    }
 
-        var disk = Disk(ent) is { } d && TryComp<VgFloraDiskComponent>(d, out var dc) ? dc : null;
-        if (comp.Kind == VgGeneMachineKind.Extractor)
+    /// <summary>vg13 Topic().</summary>
+    private void OnNanoAction(Entity<VgGeneMachineComponent> ent, ref VgNanoActionEvent args)
+    {
+        switch (args.Action)
         {
-            state.Disk = disk != null;
-            state.SourceName = comp.Genetics is { } g ? SourceName(g) : null;
+            case "eject_packet":
+                OnEjectPacket(ent);
+                break;
+            case "eject_disk":
+                OnEjectDisk(ent);
+                break;
+            case "scan_genome":
+                OnScan(ent);
+                break;
+            case "get_gene" when args.TryGetString("gene", out var gene) && Enum.TryParse<VgPlantGene>(gene, out var id):
+                OnGetGene(ent, id);
+                break;
+            case "clear_buffer":
+                OnClearBuffer(ent);
+                break;
+            case "apply_gene":
+                OnApply(ent);
+                break;
+            case "toggle_mode":
+                OnToggleMode(ent);
+                break;
+            case "splice_amount" when args.TryGetInt("value", out var amount):
+                OnSpliceAmount(ent, amount);
+                break;
         }
-        else if (disk is { Genes.Count: > 0 })
-        {
-            state.Disk = true;
-            state.SourceName = disk.GeneSource;
-            state.Locus = string.Join(", ", disk.Genes.Select(x => Loc.GetString($"vg-gene-{x.Gene.ToString().ToLowerInvariant()}")));
-        }
-
-        _ui.SetUiState(ent.Owner, VgGeneMachineUiKey.Key, state);
     }
 
     // ------------------------------------------------------------------ flora data disks

@@ -2,6 +2,7 @@ using System.Linq;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Shared._VG.Botany.Hydroponics;
 using Content.Shared._VG.Botany.SeedStorage;
+using Content.Shared._VG.NanoUI;
 using Content.Shared._VG.Botany.Traits;
 using Content.Shared.Botany.Items.Components;
 using Content.Shared.Botany.Systems;
@@ -71,13 +72,13 @@ public sealed class VgBotanyPhase1Test : InteractionTest
         Assert.That(glowPile.Traits, Does.Contain("LUM"));
 
         await Activate();
-        Assert.That(IsUiOpen(VgSeedStorageUiKey.Key));
+        Assert.That(IsUiOpen(VgNanoUiKey.Key));
 
         // Vend one apple packet, then the rest of the pile.
-        await SendBui(VgSeedStorageUiKey.Key, new VgSeedStorageDispenseMessage(applePile.Key, 1));
+        await SendBui(VgNanoUiKey.Key, new VgNanoActionMessage("amt", new() { ["key"] = applePile.Key, ["amount"] = "1" }));
         Assert.That(storage.Piles.Single(p => p.Key == applePile.Key).Count, Is.EqualTo(1));
 
-        await SendBui(VgSeedStorageUiKey.Key, new VgSeedStorageDispenseMessage(applePile.Key, 0));
+        await SendBui(VgNanoUiKey.Key, new VgNanoActionMessage("amt", new() { ["key"] = applePile.Key, ["amount"] = "0" }));
         Assert.That(storage.Piles.Any(p => p.Key == applePile.Key), Is.False);
         Assert.That(storage.Piles, Has.Count.EqualTo(1));
     }

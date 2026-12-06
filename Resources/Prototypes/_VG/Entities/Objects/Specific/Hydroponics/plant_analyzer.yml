@@ -13,8 +13,14 @@
   - type: VgPlantAnalyzer
   - type: UserInterface
     interfaces:
-      enum.VgPlantAnalyzerUiKey.Key:
-        type: VgPlantAnalyzerBoundUserInterface
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        requireInputValidation: false
+  - type: VgNanoUi
+    template: plant_analyzer
+    title: Plant analyzer
+    width: 640
+    height: 600
   - type: GuideHelp
     guides:
     - Botany

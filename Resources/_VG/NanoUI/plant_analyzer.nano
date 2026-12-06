@@ -1,0 +1,64 @@
+<!-- vg13's plant analyzer report (code/modules/hydroponics/hydro_tools.dm afterattack()), laid out as a window:
+     the plant and its genes, the scanned tray's levels, then vg13's report text.
+     Data: VgPlantAnalyzerSystem.OnNanoData. -->
+{{if !hasScan}}
+  <notice>No scan data.</notice>
+{{else}}
+  <hbox gap="8">
+    <vbox gap="2" width="230">
+      <panel>
+        <vbox gap="2" align="center">
+          <h3>{{name}}</h3>
+          <i>{{variety}}</i>
+          {{if produce}}<sprite proto="{{produce}}" scale="2"/>{{/if}}
+          {{if tray && tray.status}}
+            {{if tray.dead}}<bad>{{tray.status}}</bad>{{else}}<good>{{tray.status}}</good>{{/if}}
+          {{/if}}
+        </vbox>
+      </panel>
+      <section title="General Data">
+        {{for g in genes}}
+          <row label="{{g.name}}" labelwidth="90">
+            <hbox gap="6">
+              <b>{{g.value}}</b>
+              {{if g.delta}}
+                {{if g.good}}<good>({{g.delta}})</good>{{else}}<bad>({{g.delta}})</bad>{{/if}}
+              {{/if}}
+            </hbox>
+          </row>
+        {{/for}}
+      </section>
+      <hbox gap="4">
+        <button act="print" icon="print">Print report</button>
+        <button act="clear" icon="close">Clear</button>
+      </hbox>
+    </vbox>
+    <scroll height="530">
+      <vbox gap="2">
+        {{if tray}}
+          <section title="Tray">
+            {{for m in tray.metrics}}
+              <row label="{{m.label}}" labelwidth="80">
+                <bar value="{{m.value}}" min="0" max="{{m.max}}" color="{{m.color}}">{{m.text}}</bar>
+              </row>
+            {{/for}}
+            {{for w in tray.warnings}}
+              <bad>{{w}}</bad>
+            {{/for}}
+          </section>
+        {{/if}}
+        <section title="Reagent Data">
+          {{for c in chemicals}}<flow>{{c}}</flow>{{/for}}
+          {{if len(chemicals) == 0}}<i>None</i>{{/if}}
+        </section>
+        <section title="Needs and tolerances">
+          {{for n in needs}}<flow>{{n}}</flow>{{/for}}
+        </section>
+        <section title="Other Data">
+          {{for t in traits}}<flow>{{t}}</flow>{{/for}}
+          {{if len(traits) == 0}}<i>None</i>{{/if}}
+        </section>
+      </vbox>
+    </scroll>
+  </hbox>
+{{/if}}

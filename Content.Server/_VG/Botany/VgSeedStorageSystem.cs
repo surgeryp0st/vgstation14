@@ -1,8 +1,10 @@
 using System.Linq;
 using Content.Server._VG.Botany.Hydroponics;
+using Content.Server._VG.NanoUI;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Botany.Hydroponics;
 using Content.Shared._VG.Botany.SeedStorage;
+using Content.Shared._VG.NanoUI;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
@@ -23,6 +25,7 @@ public sealed partial class VgSeedStorageSystem : SharedVgSeedStorageSystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private VgGrownSystem _grown = default!;
+    [Dependency] private VgNanoUiSystem _nano = default!;
 
     public override void Initialize()
     {
@@ -36,8 +39,8 @@ public sealed partial class VgSeedStorageSystem : SharedVgSeedStorageSystem
         SubscribeLocalEvent<VgSeedStorageComponent, GetDumpableVerbEvent>(OnGetDumpableVerb);
         SubscribeLocalEvent<VgSeedStorageComponent, DumpEvent>(OnDump);
 
-        Subs.BuiEvents<VgSeedStorageComponent>(VgSeedStorageUiKey.Key,
-            sub => sub.Event<VgSeedStorageDispenseMessage>(OnDispense));
+        SubscribeLocalEvent<VgSeedStorageComponent, VgNanoDataEvent>(OnNanoData);
+        SubscribeLocalEvent<VgSeedStorageComponent, VgNanoActionEvent>(OnNanoAction);
     }
 
     private void OnInit(Entity<VgSeedStorageComponent> ent, ref ComponentInit args)
@@ -216,6 +219,7 @@ public sealed partial class VgSeedStorageSystem : SharedVgSeedStorageSystem
         }
 
         Dirty(ent);
+        _nano.Update(ent);
     }
 
     private VgSeedPile MakePile(VgSeedData seed)
@@ -277,15 +281,42 @@ public sealed partial class VgSeedStorageSystem : SharedVgSeedStorageSystem
         };
     }
 
-    // vg13 Topic() "amt": packets of the line drop out by the machine.
-    private void OnDispense(Entity<VgSeedStorageComponent> ent, ref VgSeedStorageDispenseMessage args)
+    /// <summary>vg13 interact(): the stored seeds table.</summary>
+    private void OnNanoData(Entity<VgSeedStorageComponent> ent, ref VgNanoDataEvent args)
     {
-        var key = args.Key;
+        args.Data = new
+        {
+            Piles = ent.Comp.Piles.Select(p => new
+            {
+                p.Key,
+                p.Name,
+                Lifespan = MathF.Round(p.Lifespan, 1),
+                Endurance = MathF.Round(p.Endurance, 1),
+                Maturation = MathF.Round(p.Maturation, 1),
+                Production = MathF.Round(p.Production, 1),
+                p.Yield,
+                Potency = MathF.Round(p.Potency, 1),
+                p.Count,
+                Notes = p.Traits.Count > 0 ? string.Join(" ", p.Traits) : "-",
+                p.Tooltip,
+            }).ToList(),
+        };
+    }
+
+    private void OnNanoAction(Entity<VgSeedStorageComponent> ent, ref VgNanoActionEvent args)
+    {
+        if (args.Action == "amt" && args.TryGetString("key", out var key) && args.TryGetInt("amount", out var amount))
+            OnDispense(ent, key, amount);
+    }
+
+    // vg13 Topic() "amt": packets of the line drop out by the machine. 0 dispenses the whole pile.
+    private void OnDispense(Entity<VgSeedStorageComponent> ent, string key, int requested)
+    {
         var pile = ent.Comp.Piles.FirstOrDefault(p => p.Key == key);
         if (pile == null || pile.Seeds.Count == 0 || !_power.IsPowered(ent.Owner))
             return;
 
-        var amount = args.Amount <= 0 ? pile.Seeds.Count : Math.Min(args.Amount, pile.Seeds.Count);
+        var amount = requested <= 0 ? pile.Seeds.Count : Math.Min(requested, pile.Seeds.Count);
         var dispensed = 0;
         foreach (var net in pile.Seeds.ToList())
         {

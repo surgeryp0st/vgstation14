@@ -19,7 +19,7 @@ public sealed partial class VgPlantAnalyzerComponent : Component
     [ViewVariables]
     public string? LastData;
 
-    /// <summary>The last scan, as the window draws it.</summary>
+    /// <summary>The last scan, as the window (VgPlantAnalyzerSystem.OnNanoData) draws it.</summary>
     [ViewVariables]
     public VgPlantScan? LastScan;
 
@@ -28,18 +28,6 @@ public sealed partial class VgPlantAnalyzerComponent : Component
 
     [DataField]
     public TimeSpan PrintDelay = TimeSpan.FromSeconds(4);
-}
-
-[Serializable, NetSerializable]
-public enum VgPlantAnalyzerUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
-public sealed class VgPlantAnalyzerState(VgPlantScan? scan) : BoundUserInterfaceState
-{
-    public readonly VgPlantScan? Scan = scan;
 }
 
 /// <summary>What a scan saw: the plant's genes, the sample's or tray's reagents, and the tray itself.</summary>
@@ -68,9 +56,3 @@ public sealed class VgTrayScan
     public bool Dead, ImproperLight, ImproperKpa, ImproperHeat, Hematophage;
     public int Harvest, MissingGas;
 }
-
-[Serializable, NetSerializable]
-public sealed class VgPlantAnalyzerPrintMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class VgPlantAnalyzerClearMessage : BoundUserInterfaceMessage;

@@ -66,19 +66,3 @@ public sealed partial class VgSeedPile
 
     [DataField] public List<NetEntity> Seeds = new();
 }
-
-[Serializable, NetSerializable]
-public enum VgSeedStorageUiKey : byte
-{
-    Key,
-}
-
-/// <summary>
-/// Dispense <see cref="Amount"/> seeds from the pile with <see cref="Key"/>. 0 dispenses the whole pile.
-/// </summary>
-[Serializable, NetSerializable]
-public sealed class VgSeedStorageDispenseMessage(string key, int amount) : BoundUserInterfaceMessage
-{
-    public readonly string Key = key;
-    public readonly int Amount = amount;
-}

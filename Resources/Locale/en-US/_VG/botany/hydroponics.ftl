@@ -178,7 +178,6 @@ vg-plant-analyzer-ui-variety = variety #{$uid}
 vg-plant-analyzer-ui-traits = Other Data
 vg-plant-analyzer-ui-tray = Tray
 vg-plant-analyzer-ui-needs = Needs and tolerances
-vg-plant-analyzer-ui-none = None
 vg-plant-analyzer-ui-health = Health
 vg-plant-analyzer-ui-growth = Growth
 vg-plant-analyzer-ui-dead = Dead

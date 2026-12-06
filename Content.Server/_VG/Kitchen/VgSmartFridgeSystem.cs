@@ -1,7 +1,9 @@
 using System.Linq;
 using Content.Server._VG.Chemistry.Machines;
+using Content.Server._VG.NanoUI;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Kitchen.SmartFridge;
+using Content.Shared._VG.NanoUI;
 using Content.Shared._VG.Popups;
 using Content.Shared.Access.Systems;
 using Content.Shared.Emag.Systems;
@@ -42,6 +44,7 @@ public sealed class VgSmartFridgeSystem : EntitySystem
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
+    [Dependency] private VgNanoUiSystem _nano = default!;
 
     public override void Initialize()
     {
@@ -50,8 +53,8 @@ public sealed class VgSmartFridgeSystem : EntitySystem
         SubscribeLocalEvent<VgSmartFridgeComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<VgSmartFridgeComponent, Content.Shared._VG.Movement.VgConveyorActEvent>(OnConveyorAct);
         SubscribeLocalEvent<VgSmartFridgeComponent, ActivatableUIOpenAttemptEvent>(OnOpenAttempt);
-        SubscribeLocalEvent<VgSmartFridgeComponent, VgSmartFridgeVendMessage>(OnVend);
-        SubscribeLocalEvent<VgSmartFridgeComponent, VgSmartFridgeShelfMessage>(OnShelf);
+        SubscribeLocalEvent<VgSmartFridgeComponent, VgNanoDataEvent>(OnNanoData);
+        SubscribeLocalEvent<VgSmartFridgeComponent, VgNanoActionEvent>(OnNanoAction);
         SubscribeLocalEvent<VgSmartFridgeComponent, GotEmaggedEvent>(OnEmagged);
         SubscribeLocalEvent<VgSmartFridgeComponent, EmpPulseEvent>(OnEmp);
         SubscribeLocalEvent<VgSmartFridgeComponent, PowerChangedEvent>((uid, comp, _) => UpdateVisuals((uid, comp)));
@@ -327,6 +330,7 @@ public sealed class VgSmartFridgeSystem : EntitySystem
             fullness = Math.Max(fullness, (int) MathF.Round(100f * ent.Comp.Total / max));
         ent.Comp.Fullness = fullness;
         Dirty(ent);
+        _nano.Update(ent);
     }
 
     private bool CanUse(Entity<VgSmartFridgeComponent> ent, EntityUid user)
@@ -352,10 +356,34 @@ public sealed class VgSmartFridgeSystem : EntitySystem
         return true;
     }
 
-    private void OnVend(Entity<VgSmartFridgeComponent> ent, ref VgSmartFridgeVendMessage args)
+    /// <summary>vg13 interact(): fullness, then the piles shelf by shelf.</summary>
+    private void OnNanoData(Entity<VgSmartFridgeComponent> ent, ref VgNanoDataEvent args)
     {
-        if (CanUse(ent, args.Actor))
-            Vend(ent, args.Pile, args.Amount);
+        args.Data = new
+        {
+            Fullness = ent.Comp.Fullness,
+            Shelves = Enumerable.Range(1, 4).Select(shelf => ent.Comp.Piles
+                .Where(p => p.Shelf == shelf)
+                .Select(p => new { p.Name, p.Amount, p.Icon, p.Shelf })
+                .ToList()).ToList(),
+            Empty = ent.Comp.Piles.Count == 0,
+        };
+    }
+
+    /// <summary>vg13 Topic(): "amount" vends, "shelf" moves a pile up or down.</summary>
+    private void OnNanoAction(Entity<VgSmartFridgeComponent> ent, ref VgNanoActionEvent args)
+    {
+        if (!CanUse(ent, args.Actor) || !args.TryGetString("pile", out var pile))
+            return;
+        switch (args.Action)
+        {
+            case "vend" when args.TryGetInt("amount", out var amount):
+                Vend(ent, pile, amount);
+                break;
+            case "shelf" when args.TryGetBool("up", out var up):
+                MoveShelf(ent, pile, up);
+                break;
+        }
     }
 
     /// <summary>vg13 Topic() "amount": that many of the pile drop in front of it.</summary>
@@ -386,16 +414,14 @@ public sealed class VgSmartFridgeSystem : EntitySystem
         ent.Comp.Total = Math.Max(0, ent.Comp.Total - Size(args.Entity));
     }
 
-    private void OnShelf(Entity<VgSmartFridgeComponent> ent, ref VgSmartFridgeShelfMessage args)
+    private void MoveShelf(Entity<VgSmartFridgeComponent> ent, string name, bool up)
     {
-        if (!CanUse(ent, args.Actor))
-            return;
-        var name = args.Pile;
         var pile = ent.Comp.Piles.FirstOrDefault(p => p.Name == name);
         if (pile == null)
             return;
-        pile.Shelf = Math.Clamp(pile.Shelf + (args.Up ? -1 : 1), 1, 4);
+        pile.Shelf = Math.Clamp(pile.Shelf + (up ? -1 : 1), 1, 4);
         Dirty(ent);
+        _nano.Update(ent);
     }
 
     // ---------------------------------------------------------------- damage and state
@@ -421,7 +447,7 @@ public sealed class VgSmartFridgeSystem : EntitySystem
     {
         ent.Comp.Broken = true;
         Dirty(ent);
-        _ui.CloseUi(ent.Owner, VgSmartFridgeUiKey.Key);
+        _ui.CloseUi(ent.Owner, VgNanoUiKey.Key);
         UpdateVisuals(ent);
     }
 

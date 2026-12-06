@@ -28,7 +28,7 @@ public enum VgGeneGunMode : byte
 ///     vg13 /obj/machinery/botany (seed_machines.dm): a machine taking one seed packet and one flora disk. The
 ///     centrifuge scans a packet (destroying it) into its buffer and copies a gene group from it onto a blank disk;
 ///     the bioballistic delivery system applies a disk's genes to a packet. Each task takes vg13's action_time.
-///     Server-side; the window works from <see cref="VgGeneMachineBuiState"/>.
+///     Server-side; the window is NanoUI's botany_isolator / botany_editor.
 /// </summary>
 [RegisterComponent]
 public sealed partial class VgGeneMachineComponent : Component
@@ -106,61 +106,4 @@ public sealed partial class VgFloraDiskComponent : Component
     /// <summary>vg13 genesource.</summary>
     [ViewVariables]
     public string GeneSource = "unknown";
-}
-
-[Serializable, NetSerializable]
-public enum VgGeneMachineUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
-public sealed class VgGeneMachineBuiState : BoundUserInterfaceState
-{
-    public VgGeneMachineKind Kind;
-    public bool Active;
-
-    /// <summary>The loaded packet's name, or null.</summary>
-    public string? Loaded;
-
-    public bool Disk;
-
-    /// <summary>Centrifuge: the buffer's line. Delivery system: the disk's gene source.</summary>
-    public string? SourceName;
-
-    /// <summary>Delivery system: the disk's gene groups, comma-separated.</summary>
-    public string? Locus;
-
-    public VgGeneGunMode Mode;
-    public int TimesToSplice;
-}
-
-[Serializable, NetSerializable]
-public sealed class VgGeneMachineEjectPacketMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class VgGeneMachineEjectDiskMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class VgGeneMachineScanMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class VgGeneMachineGetGeneMessage(VgPlantGene gene) : BoundUserInterfaceMessage
-{
-    public readonly VgPlantGene Gene = gene;
-}
-
-[Serializable, NetSerializable]
-public sealed class VgGeneMachineClearBufferMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class VgGeneMachineApplyMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class VgGeneMachineToggleModeMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class VgGeneMachineSpliceAmountMessage(int amount) : BoundUserInterfaceMessage
-{
-    public readonly int Amount = amount;
 }

@@ -28,7 +28,6 @@ vg-produce-splat = {CAPITALIZE(THE($produce))} has been squashed.
 vg-produce-teleport-splat = {CAPITALIZE(THE($produce))} splatters, causing a distortion in space-time!
 
 # Seed storage
-vg-seed-storage-empty = No seeds in storage!
 vg-seed-storage-unpowered = {CAPITALIZE(THE($machine))} has no power.
 vg-seed-storage-bag-emptied = You put the seeds into {THE($machine)}.
 vg-seed-storage-bag-no-seeds = There are no seeds in the bag.
@@ -74,31 +73,11 @@ vg-seed-note-htox = HTOX
 vg-seed-note-htox-desc = This plant can only survive in extremely toxic environments.
 vg-seed-note-tox = TOX
 vg-seed-note-tox-desc = This plant requires a balanced toxin and water environment.
-vg-seed-storage-sort-tooltip = Click to sort by this column. Click again to reverse.
-vg-seed-storage-column-name = Name
-vg-seed-storage-column-lifespan = Lifespan
-vg-seed-storage-column-endurance = Endurance
-vg-seed-storage-column-maturation = Maturation
-vg-seed-storage-column-production = Production
-vg-seed-storage-column-yield = Yield
-vg-seed-storage-column-potency = Potency
-vg-seed-storage-column-stock = Stock
-vg-seed-storage-column-notes = Notes
-vg-seed-storage-column-dispense = Dispense
-vg-seed-storage-dispense-all = All
 vg-seed-storage-dump-verb = Empty into {THE($machine)}
 
 # Reagent grinder (Content.Shared/_VG/Kitchen)
 vg-grinder-dump-verb = Empty into {THE($machine)}
 vg-grinder-dump-full = {CAPITALIZE(THE($machine))} is full.
-vg-seed-storage-column-name-short = Name
-vg-seed-storage-column-lifespan-short = Life
-vg-seed-storage-column-endurance-short = End.
-vg-seed-storage-column-maturation-short = Mat.
-vg-seed-storage-column-production-short = Prod.
-vg-seed-storage-column-yield-short = Yield
-vg-seed-storage-column-potency-short = Pot.
-vg-seed-storage-column-stock-short = Stock
 
 # /vg/ hydroponics chemicals (Resources/Prototypes/_VG/Reagents/botany.yml)
 reagent-name-vg-ammonium-nitrate = ammonium nitrate

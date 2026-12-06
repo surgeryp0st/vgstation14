@@ -1,7 +1,9 @@
 using System.Linq;
+using Content.Server._VG.NanoUI;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Stack;
 using Content.Shared._VG.Botany.Hydroponics;
+using Content.Shared._VG.NanoUI;
 using Content.Shared._VG.Popups;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Containers.ItemSlots;
@@ -34,7 +36,7 @@ public sealed class VgBiogeneratorSystem : EntitySystem
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private StackSystem _stack = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgNanoUiSystem _nano = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
 
     private const string Nutriment = "Nutriment";
@@ -57,12 +59,8 @@ public sealed class VgBiogeneratorSystem : EntitySystem
         SubscribeLocalEvent<VgBiogeneratorComponent, EntInsertedIntoContainerMessage>((uid, comp, _) => Changed((uid, comp)));
         SubscribeLocalEvent<VgBiogeneratorComponent, EntRemovedFromContainerMessage>((uid, comp, _) => Changed((uid, comp)));
 
-        Subs.BuiEvents<VgBiogeneratorComponent>(VgBiogeneratorUiKey.Key, subs =>
-        {
-            subs.Event<BoundUIOpenedEvent>((uid, comp, _) => UpdateUi((uid, comp)));
-            subs.Event<VgBiogeneratorActionMessage>(OnAction);
-            subs.Event<VgBiogeneratorCreateMessage>(OnCreate);
-        });
+        SubscribeLocalEvent<VgBiogeneratorComponent, VgNanoDataEvent>(OnNanoData);
+        SubscribeLocalEvent<VgBiogeneratorComponent, VgNanoActionEvent>(OnNanoAction);
     }
 
     private Container Contents(Entity<VgBiogeneratorComponent> ent) => _container.EnsureContainer<Container>(ent, ent.Comp.Container);
@@ -208,32 +206,81 @@ public sealed class VgBiogeneratorSystem : EntitySystem
         });
     }
 
-    private void OnAction(Entity<VgBiogeneratorComponent> ent, ref VgBiogeneratorActionMessage args)
+    /// <summary>vg13 Topic() "action" and "create".</summary>
+    private void OnNanoAction(Entity<VgBiogeneratorComponent> ent, ref VgNanoActionEvent args)
     {
         switch (args.Action)
         {
-            case VgBiogeneratorAction.Activate:
+            case "activate":
                 Activate(ent, args.Actor);
                 break;
-            case VgBiogeneratorAction.Detach:
+            case "detach":
                 if (Beaker(ent) is { } beaker)
                     _container.TryRemoveFromContainer(beaker);
                 break;
-            case VgBiogeneratorAction.Eject:
+            case "eject":
                 EjectProduce(ent);
                 break;
-            case VgBiogeneratorAction.Menu:
+            case "menu":
                 ent.Comp.Menu = VgBiogeneratorMenu.Menu;
                 break;
+            case "create" when args.TryGetString("recipe", out var recipe) && args.TryGetInt("amount", out var amount):
+                Create(ent, recipe, amount);
+                break;
+            default:
+                return;
         }
 
         Changed(ent);
     }
 
-    private void OnCreate(Entity<VgBiogeneratorComponent> ent, ref VgBiogeneratorCreateMessage args)
+    /// <summary>vg13 interact(): the status, biomass and recipe list by category (biogen_recipe Render()).</summary>
+    private void OnNanoData(Entity<VgBiogeneratorComponent> ent, ref VgNanoDataEvent args)
     {
-        Create(ent, args.Recipe, args.Amount);
-        Changed(ent);
+        var comp = ent.Comp;
+        var categories = new List<object>();
+        foreach (var group in _proto.EnumeratePrototypes<VgBiogenRecipePrototype>()
+                     .OrderBy(r => r.Order).ThenBy(r => r.ID)
+                     .GroupBy(r => r.Category.Id))
+        {
+            var recipes = new List<object>();
+            foreach (var recipe in group)
+            {
+                var name = Loc.GetString(recipe.Name);
+                if (recipe.AmountPerUnit > 1)
+                    name = Loc.GetString("vg-biogenerator-ui-units", ("name", name), ("units", recipe.AmountPerUnit));
+                string? color = null;
+                if (recipe.Result == null && recipe.Reagent is { } reagent && _proto.TryIndex(reagent, out var reagentProto))
+                    color = reagentProto.SubstanceColor.ToHex();
+                recipes.Add(new
+                {
+                    Id = recipe.ID,
+                    Name = name,
+                    Cost = recipe.Cost,
+                    Proto = recipe.Result?.Id,
+                    Color = color,
+                    Amounts = recipe.OtherAmounts.Select(n => new
+                    {
+                        N = n,
+                        Label = recipe.AmountPerUnit > 1
+                            ? Loc.GetString("vg-biogenerator-ui-amount-units", ("units", n * recipe.AmountPerUnit))
+                            : $"x{n}",
+                        Cost = recipe.Cost * n,
+                    }).ToList(),
+                });
+            }
+            categories.Add(new { Name = Loc.GetString(group.Key), Recipes = recipes });
+        }
+
+        args.Data = new
+        {
+            Processing = Processing(comp),
+            Points = MathF.Round(comp.Points, 2),
+            Menu = comp.Menu.ToString(),
+            HasBeaker = Beaker(ent) != null,
+            HasProduce = Contents(ent).Count > 0,
+            Categories = categories,
+        };
     }
 
     /// <summary>vg13 activate(): the produce becomes biomass, and the machine works for a while.</summary>
@@ -363,10 +410,5 @@ public sealed class VgBiogeneratorSystem : EntitySystem
         Dirty(ent);
     }
 
-    private void UpdateUi(Entity<VgBiogeneratorComponent> ent)
-    {
-        var comp = ent.Comp;
-        _ui.SetUiState(ent.Owner, VgBiogeneratorUiKey.Key, new VgBiogeneratorState(
-            Processing(comp), comp.Points, comp.Menu, Beaker(ent) != null, Contents(ent).Count > 0));
-    }
+    private void UpdateUi(Entity<VgBiogeneratorComponent> ent) => _nano.Update(ent);
 }

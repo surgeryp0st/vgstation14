@@ -62,45 +62,6 @@ public enum VgBiogeneratorMenu : byte
     Void,
 }
 
-[Serializable, NetSerializable]
-public enum VgBiogeneratorUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
-public sealed class VgBiogeneratorState(bool processing, float points, VgBiogeneratorMenu menu, bool hasBeaker, bool hasProduce)
-    : BoundUserInterfaceState
-{
-    public readonly bool Processing = processing;
-    public readonly float Points = points;
-    public readonly VgBiogeneratorMenu Menu = menu;
-    public readonly bool HasBeaker = hasBeaker;
-    public readonly bool HasProduce = hasProduce;
-}
-
-[Serializable, NetSerializable]
-public enum VgBiogeneratorAction : byte
-{
-    Activate,
-    Detach,
-    Eject,
-    Menu,
-}
-
-[Serializable, NetSerializable]
-public sealed class VgBiogeneratorActionMessage(VgBiogeneratorAction action) : BoundUserInterfaceMessage
-{
-    public readonly VgBiogeneratorAction Action = action;
-}
-
-[Serializable, NetSerializable]
-public sealed class VgBiogeneratorCreateMessage(string recipe, int amount) : BoundUserInterfaceMessage
-{
-    public readonly string Recipe = recipe;
-    public readonly int Amount = amount;
-}
-
 /// <summary>vg13 /datum/biogen_recipe: something the biogenerator makes, a reagent into its beaker or an item.</summary>
 [Prototype("vgBiogenRecipe")]
 public sealed partial class VgBiogenRecipePrototype : IPrototype
