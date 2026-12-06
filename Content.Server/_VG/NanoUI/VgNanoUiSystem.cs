@@ -241,12 +241,26 @@ public sealed partial class VgNanoUiSystem : EntitySystem
             return VgNanoStatus.Close;
 
         // allowed_user_stat 0: only the conscious can use it.
-        if (!_mobState.IsAlive(actor) || HasComp<SleepingComponent>(actor))
+        // Users that aren't mobs (no mob state) count as conscious.
+        if (TryComp<Content.Shared.Mobs.Components.MobStateComponent>(actor, out var mobState) && !_mobState.IsAlive(actor, mobState)
+            || HasComp<SleepingComponent>(actor))
             return VgNanoStatus.Disabled;
         if (_cuffable.IsCuffed(actor) || _standing.IsDown(actor))
             return VgNanoStatus.Update;
-        if (dist > 0 && !_examine.InRangeUnOccluded(actor, ent.Owner, ViewRange, e => e == ent.Owner))
-            return VgNanoStatus.Disabled;
+        // What's on the machine's own tile doesn't block the view of it: the wall a wall-mounted machine is on,
+        // an APC next to it.
+        if (dist > 0)
+        {
+            var onTile = new HashSet<EntityUid> { ent.Owner };
+            if (grid != null && TryComp<MapGridComponent>(grid, out var g))
+            {
+                var anchored = _map.GetAnchoredEntitiesEnumerator(grid.Value, g, tile);
+                while (anchored.MoveNext(out var a))
+                    onTile.Add(a.Value);
+            }
+            if (!_examine.InRangeUnOccluded(actor, ent.Owner, ViewRange, e => onTile.Contains(e)))
+                return VgNanoStatus.Disabled;
+        }
         if (dist <= 1)
             return VgNanoStatus.Interactive;
         if (dist <= 2)

@@ -54,7 +54,7 @@
   - type: Repairable
     doAfterDelay: 8
   - type: ActivatableUI
-    key: enum.VendingMachineUiKey.Key
+    key: enum.VgNanoUiKey.Key # VG: vg13's vending window (NanoUI), was enum.VendingMachineUiKey.Key
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
@@ -63,10 +63,20 @@
         requireInputValidation: false
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
+      enum.VgNanoUiKey.Key: # VG
+        type: VgNanoBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  # VG: vg13 prices, payment and coin slot (Content.Server/_VG/Vending/VgVendingSystem.cs)
+  - type: VgVending
+  - type: VgNanoUi
+    template: vending # the window title is the machine's name
+    width: 440
+    height: 520
   - type: WiresPanel
   - type: Wires
     boardName: wires-board-name-vendingmachine
-    layoutId: Vending
+    layoutId: VgVending # VG: vg13's four vending wires, was Vending
   - type: Anchorable
   - type: TypingIndicator
     proto: robot
@@ -155,7 +165,7 @@
   - type: Repairable
     doAfterDelay: 8
   - type: ActivatableUI
-    key: enum.VendingMachineUiKey.Key
+    key: enum.VgNanoUiKey.Key # VG: vg13's vending window (NanoUI), was enum.VendingMachineUiKey.Key
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
@@ -163,10 +173,20 @@
         type: VendingMachineBoundUserInterface
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
+      enum.VgNanoUiKey.Key: # VG
+        type: VgNanoBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  # VG: vg13 prices, payment and coin slot (Content.Server/_VG/Vending/VgVendingSystem.cs)
+  - type: VgVending
+  - type: VgNanoUi
+    template: vending # the window title is the machine's name
+    width: 440
+    height: 520
   - type: WiresPanel
   - type: Wires
     boardName: wires-board-name-vendingmachine
-    layoutId: Vending
+    layoutId: VgVending # VG: vg13's four vending wires, was Vending
   - type: PointLight
     enabled: false
     castShadows: false

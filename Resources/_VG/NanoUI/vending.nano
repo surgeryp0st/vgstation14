@@ -1,0 +1,88 @@
+<!-- vg13's vending machine window (code/game/machinery/vending.dm attack_hand and GetProductLine).
+     Data: VgVendingSystem.VendData. -->
+<define name="product" params="p">
+  <hbox gap="4">
+    <sprite proto="{{p.proto}}"/>
+    <color value="#4f7529"><b>{{p.name}}</b>: <b>{{p.amount}}</b></color>
+    {{if p.price > 0}}<b>(${{p.price}})</b>{{/if}}
+    {{if p.amount > 0}}
+      <button act="vend" arg-id="{{p.id}}" arg-source="{{p.source}}" enabled="{{!paying}}">Vend</button>
+    {{else}}
+      <bad>SOLD OUT</bad>
+    {{/if}}
+  </hbox>
+</define>
+
+<h2>{{name}}</h2>
+<divider/>
+
+{{if paying}}
+  <b>You have selected {{selectedName}}.</b><br/>
+  <b>Please ensure your ID is in your ID holder or hand.</b>
+  <space size="4"/>
+  <row label="Price:" labelwidth="110"><b>${{selectedPrice | number}}</b></row>
+  {{if creditsHeld > 0}}<row label="Inserted:" labelwidth="110">${{creditsHeld | number}}</row>{{/if}}
+  <i>Insert cash, swipe a card, or pay with your ID.</i>
+  <space size="4"/>
+  {{if prompt == 'Pin'}}
+    <notice>
+      Enter the PIN of the account tied to the card:
+      <hbox gap="4">
+        <input local="pin" act="pin" arg-value="{{local.pin ?? ''}}" placeholder="PIN" width="120"/>
+        <button act="pin" arg-value="{{local.pin ?? ''}}" icon="key">Enter</button>
+      </hbox>
+    </notice>
+  {{else if prompt == 'WalletChoice'}}
+    <notice>
+      Your virtual wallet holds ${{walletBalance | number}}, not enough for this. Spend what's in it first, and the rest from your bank account?
+      <hbox gap="4">
+        <button act="wallet" arg-value="1">Yes</button>
+        <button act="wallet" arg-value="0">No, all from the bank</button>
+      </hbox>
+    </notice>
+  {{/if}}
+  <hbox gap="4">
+    <button act="pay" icon="contact">Pay</button>
+    <button act="cancel" icon="close">Cancel</button>
+  </hbox>
+  <divider/>
+{{/if}}
+
+{{if ad}}<highlight><i>{{ad}}</i></highlight><divider/>{{/if}}
+
+<b>Select an item:</b>
+<space size="4"/>
+
+{{if hasPremium}}
+  <row label="Coin slot:" labelwidth="80">
+    {{coin ?? 'No coin inserted'}} <button act="remove_coin" icon="eject" enabled="{{coin != null}}">Remove</button>
+  </row>
+  <space size="4"/>
+{{/if}}
+
+{{for c in categories}}
+  {{if c.name}}<b>{{c.name}}</b>:{{/if}}
+  <vbox gap="1">
+    {{for p in c.products}}<product p="{{p}}"/>{{/for}}
+  </vbox>
+  <space size="6"/>
+{{empty}}
+  <bad>No products loaded!</bad>
+{{/for}}
+
+{{if contraband.length}}
+  <b>contraband</b>:
+  <vbox gap="1">{{for p in contraband}}<product p="{{p}}"/>{{/for}}</vbox>
+  <space size="6"/>
+{{/if}}
+
+{{if premium.length}}
+  <b>premium</b>:
+  <vbox gap="1">{{for p in premium}}<product p="{{p}}"/>{{/for}}</vbox>
+  <space size="6"/>
+{{/if}}
+
+{{if panelOpen && hasSpeaker}}
+  <divider/>
+  The speaker switch is {{silenced ? 'off' : 'on'}}. <button act="togglevoice">Toggle</button>
+{{/if}}

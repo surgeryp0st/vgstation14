@@ -1,0 +1,8 @@
+# vg13's vending wires (code/datums/wires/vending.dm) in SS14's wire window.
+- type: wireLayout
+  id: VgVending
+  wires:
+  - !type:VgVendingFiringWireAction
+  - !type:VgVendingContrabandWireAction
+  - !type:VgVendingShockWireAction
+  - !type:VgVendingIdScanWireAction

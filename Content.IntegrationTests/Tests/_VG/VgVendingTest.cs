@@ -1,0 +1,174 @@
+using System.Linq;
+using Content.Server._VG.Economy;
+using Content.Server._VG.NanoUI;
+using Content.Server._VG.Vending;
+using Content.Shared._VG.Economy;
+using Content.Shared._VG.Vending;
+using Content.Shared.Power.EntitySystems;
+using Content.Shared.Stacks;
+using Content.Shared.VendingMachines.Components;
+using Robust.Shared.Containers;
+using Robust.Shared.GameObjects;
+
+namespace Content.IntegrationTests.Tests._VG;
+
+[TestFixture]
+public sealed class VgVendingTest
+{
+    [Test]
+    public async Task VendingFollowsVg13()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        EntityUid user = default, machine = default, card = default;
+        VgMoneyAccount bank = default!;
+        VgEconomySystem eco = default!;
+        VgVendingSystem vending = default!;
+        VgVendingComponent vg = default!;
+
+        int Count(string proto) => entMan.AllEntities<MetaDataComponent>()
+            .Count(e => !entMan.IsQueuedForDeletion(e) && e.Comp.EntityPrototype?.ID == proto);
+
+        await server.WaitAssertion(() =>
+        {
+            eco = entMan.System<VgEconomySystem>();
+            vending = entMan.System<VgVendingSystem>();
+            eco.EnsureSetup();
+
+            user = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            machine = entMan.SpawnEntity("VendingMachineCola", map.GridCoords);
+            entMan.System<SharedPowerReceiverSystem>().SetNeedsPower(machine, false);
+        });
+        await pair.RunTicksSync(5); // the power system applies it on its tick
+
+        await server.WaitAssertion(() =>
+        {
+            vg = entMan.GetComponent<VgVendingComponent>(machine);
+            var stock = entMan.GetComponent<VendingMachineComponent>(machine).Inventory;
+            stock["DrinkColaCan"].Amount = 5;
+            stock["DrinkGrapeCan"].Amount = 5;
+            vg.Prices["DrinkGrapeCan"] = 15;
+
+            Assert.DoesNotThrow(() => entMan.System<VgNanoUiSystem>().GetData(machine, user), "the window has data");
+
+            Assert.That(entMan.System<Content.Server.VendingMachines.VendingMachineSystem>().VgCanVend((machine, null, null)), "the machine can vend");
+            // Free: vends at once.
+            vending.TrySelect((machine, vg), user, "DrinkColaCan", VgVendSource.Regular);
+            Assert.That(vg.Selected, Is.Null);
+        });
+        await pair.RunTicksSync(90);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Count("DrinkColaCan"), Is.EqualTo(1), "the free can came out");
+
+            // Priced: the pay screen, then $20 in chips pays $15 and gives $5 change.
+            vending.TrySelect((machine, vg), user, "DrinkGrapeCan", VgVendSource.Regular);
+            Assert.That(vg.Selected, Is.EqualTo("DrinkGrapeCan"));
+            Assert.DoesNotThrow(() => entMan.System<VgNanoUiSystem>().GetData(machine, user), "the pay screen has data");
+            var chips = entMan.SpawnEntity("VgSpaceCash10", map.GridCoords);
+            entMan.System<SharedStackSystem>().SetCount(chips, 2);
+            var vendorBefore = eco.Vendor!.Money;
+            vending.PayWithCash((machine, vg), user, chips);
+            Assert.That(vg.Selected, Is.Null, "paid");
+            Assert.That(eco.Vendor.Money, Is.EqualTo(vendorBefore + 15));
+            Assert.That(Count("VgSpaceCash"), Is.EqualTo(1), "five $1 chips of change, one stack");
+        });
+        await pair.RunTicksSync(90);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Count("DrinkGrapeCan"), Is.EqualTo(1));
+
+            // Card: the wallet can't cover it, so vg13 asks whether to spend what's in it first.
+            card = entMan.SpawnEntity("PassengerIDCard", map.GridCoords);
+            bank = eco.CreateAccount("Buyer", 100, security: VgAccountSecurity.AutoLogin);
+            eco.Log(bank, "test", 0, "test");
+            entMan.EnsureComponent<VgIdAccountComponent>(card).AccountNumber = bank.Number;
+            eco.GetWallet(card).Money = 5;
+
+            vending.TrySelect((machine, vg), user, "DrinkGrapeCan", VgVendSource.Regular);
+            vending.PayWithCard((machine, vg), user, card, null, null);
+            Assert.That(vg.Prompt, Is.EqualTo(VgVendPrompt.WalletChoice));
+            vending.PayWithCard((machine, vg), user, card, null, true);
+            Assert.That(vg.Selected, Is.Null);
+            Assert.That(eco.GetWallet(card).Money, Is.Zero);
+            Assert.That(bank.Money, Is.EqualTo(90));
+
+            // Cancelling hands back the cash put in.
+        });
+        await pair.RunTicksSync(90);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Count("DrinkGrapeCan"), Is.EqualTo(2));
+
+            vending.TrySelect((machine, vg), user, "DrinkGrapeCan", VgVendSource.Regular);
+            var chip = entMan.SpawnEntity("VgSpaceCash10", map.GridCoords);
+            vending.PayWithCash((machine, vg), user, chip);
+            Assert.That(vg.CreditsHeld, Is.EqualTo(10));
+            vending.Cancel((machine, vg));
+            Assert.That(vg.Selected, Is.Null);
+            Assert.That(vg.CreditsHeld, Is.Zero);
+            Assert.That(Count("VgSpaceCash10"), Is.EqualTo(1), "the $10 came back");
+
+            // Premium: needs a coin, and eats it.
+            vg.PremiumStock["DrinkSpaceMountainWindCan"] = 1;
+            vending.TrySelect((machine, vg), user, "DrinkSpaceMountainWindCan", VgVendSource.Premium);
+            Assert.That(vg.PremiumStock["DrinkSpaceMountainWindCan"], Is.EqualTo(1), "no coin, no item");
+            var coin = entMan.SpawnEntity("VgCoinIron", map.GridCoords);
+            var containers = entMan.System<SharedContainerSystem>();
+            Assert.That(containers.Insert(coin, containers.GetContainer(machine, VgVendingSystem.CoinContainer)));
+            vending.TrySelect((machine, vg), user, "DrinkSpaceMountainWindCan", VgVendSource.Premium);
+            Assert.That(vg.PremiumStock["DrinkSpaceMountainWindCan"], Is.Zero);
+        });
+        await pair.RunTicksSync(90);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Count("DrinkSpaceMountainWindCan"), Is.EqualTo(1));
+            Assert.That(Count("VgCoinIron"), Is.Zero, "the coin was swallowed");
+
+            // vg13's four wires, each doing what vg13's does.
+            var wires = entMan.GetComponent<Content.Server.Wires.WiresComponent>(machine);
+            Assert.That(wires.WiresList.Select(w => w.Action?.GetType().Name), Is.EquivalentTo(new[]
+            {
+                nameof(VgVendingFiringWireAction), nameof(VgVendingContrabandWireAction),
+                nameof(VgVendingShockWireAction), nameof(VgVendingIdScanWireAction),
+            }));
+            var vend = entMan.GetComponent<VendingMachineComponent>(machine);
+            var contraband = wires.WiresList.Single(w => w.Action is VgVendingContrabandWireAction);
+            contraband.Action!.Pulse(user, contraband);
+            Assert.That(vend.Contraband, "pulsing the contraband wire shows the hidden stock");
+            contraband.Action.Cut(user, contraband);
+            Assert.That(vend.Contraband, Is.False, "cutting it hides it");
+
+            var firing = wires.WiresList.Single(w => w.Action is VgVendingFiringWireAction);
+            firing.Action!.Cut(user, firing);
+            Assert.That(entMan.HasComponent<Content.Server.VendingMachines.Components.VendingMachineShootComponent>(machine));
+            firing.Action.Mend(user, firing);
+            Assert.That(entMan.HasComponent<Content.Server.VendingMachines.Components.VendingMachineShootComponent>(machine), Is.False);
+
+            var shock = wires.WiresList.Single(w => w.Action is VgVendingShockWireAction);
+            shock.Action!.Pulse(user, shock);
+            Assert.That(vending.IsElectrified(machine), "a pulse electrifies it");
+            Assert.That(vg.ElectrifiedUntil, Is.Not.Null, "for 30 seconds");
+        });
+        await pair.RunTicksSync(1);
+
+        await server.WaitAssertion(() =>
+        {
+            var shock = entMan.GetComponent<Content.Server.Wires.WiresComponent>(machine).WiresList.Single(w => w.Action is VgVendingShockWireAction);
+            shock.Action!.Cut(user, shock);
+            Assert.That(vending.IsElectrified(machine), "cut: live for good");
+            Assert.That(vg.ElectrifiedUntil, Is.Null);
+            shock.Action.Mend(user, shock);
+            Assert.That(vending.IsElectrified(machine), Is.False, "mended: safe");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+}
