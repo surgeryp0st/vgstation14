@@ -12,6 +12,7 @@ public sealed partial class IonStormSystem : EntitySystem
     [Dependency] private SiliconLawSystem _siliconLaw = default!;
     [Dependency] private IRobustRandom _robustRandom = default!;
     [Dependency] private IonLawSystem _ionLaw = default!;
+    [Dependency] private Content.Server._VG.Silicons.VgIonLawSystem _vgIonLaw = default!; // VG
 
     /// <summary>
     /// Randomly alters the laws of an individual silicon.
@@ -65,7 +66,7 @@ public sealed partial class IonStormSystem : EntitySystem
         }
 
         // generate a new law...
-        var newLaw = _ionLaw.GetIonLaw();
+        var newLaw = _vgIonLaw.Generate(); // VG: vg13's ion law text (was _ionLaw.GetIonLaw())
 
         if (string.IsNullOrEmpty(newLaw))
             return;
