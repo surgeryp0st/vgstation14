@@ -623,6 +623,39 @@ public sealed partial class VgFireSystem : EntitySystem
             if (!Deleted(uid))
                 ProcessFire(uid, fire);
         }
+
+        ShareFireZones(fires);
+    }
+
+    private readonly HashSet<Vector2i> _zone = new();
+    private readonly HashSet<(EntityUid Grid, Vector2i Tile)> _sharedTiles = new();
+
+    /// <summary>
+    ///     vg13 ZAS: a burning room is one zone with one mixture, so the fire's heat and gases are shared with the whole
+    ///     room each fire tick instead of staying on the burning tiles (<see cref="AtmosphereSystem.VgShareZone"/>).
+    /// </summary>
+    private void ShareFireZones(List<(EntityUid Uid, VgFireComponent Comp)> fires)
+    {
+        _sharedTiles.Clear();
+        foreach (var (uid, _) in fires)
+        {
+            if (TerminatingOrDeleted(uid))
+                continue;
+
+            var xform = Transform(uid);
+            if (xform.GridUid is not { } grid || !TryComp<MapGridComponent>(grid, out var gridComp))
+                continue;
+
+            var tile = _map.TileIndicesFor(grid, gridComp, xform.Coordinates);
+            if (_sharedTiles.Contains((grid, tile)))
+                continue;
+
+            _atmos.VgShareZone(grid, tile, _zone);
+            foreach (var zoneTile in _zone)
+            {
+                _sharedTiles.Add((grid, zoneTile));
+            }
+        }
     }
 
     /// <summary>
