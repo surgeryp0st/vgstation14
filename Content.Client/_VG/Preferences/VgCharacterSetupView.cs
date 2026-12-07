@@ -2,6 +2,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Client.Lobby;
 using Content.Client.Lobby.UI;
+using Content.Client._VG.NanoUI;
 using Content.Client.Lobby.UI.ProfileEditorControls;
 using Content.Client.Players.PlayTimeTracking;
 using Content.Shared._VG.Preferences;
@@ -13,6 +14,7 @@ using Content.Shared.Roles;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
+using Robust.Client.Graphics;
 using Robust.Shared.Input;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
@@ -27,8 +29,10 @@ public readonly record struct VgStyleChoice(
     List<string> Styles);
 
 /// <summary>
-///     The contents of vg13's "Character Setup" window: the slot links, the tabs, the character settings and special
-///     roles pages and the Undo / Save / Reset links, with vg13's pop-ups for jobs, handicaps, limbs, organs and records.
+///     The page of vg13's "Character Setup" window (preferences_ui.dm ShowChoices() and setup_character_options()),
+///     laid out as vg13's HTML is and drawn in its browser look: the slot links, the tabs, the character settings and
+///     special roles pages and the Undo / Save / Reset links, with vg13's pop-ups for jobs, handicaps, limbs, organs
+///     and records.
 /// </summary>
 public sealed partial class VgCharacterSetupView : BoxContainer
 {
@@ -41,30 +45,33 @@ public sealed partial class VgCharacterSetupView : BoxContainer
 
     public event Action<string>? SpeciesChosen;
     public event Action<Sex>? SexChosen;
-    public event Action<string>? NameChanged;
     public event Action<float?, Color>? SkinChanged;
     public event Action<Color>? EyeColorChanged;
     public event Action<HumanoidVisualLayers, string?>? StyleChosen;
     public event Action<HumanoidVisualLayers, Color>? StyleColorChanged;
     public event Action? OptionsRequested;
 
-    public readonly Button LoadSlotButton = Link("vg-prefs-load-slot");
-    public readonly Button SaveSlotButton = Link("vg-prefs-save-slot");
-    public readonly Button ReloadSlotButton = Link("vg-prefs-reload-slot");
-    public readonly Button UndoButton = Link("vg-prefs-undo");
-    public readonly Button SaveButton = Link("vg-prefs-save");
-    public readonly Button ResetButton = Link("vg-prefs-reset");
-    public readonly Button RandomName = Link("vg-prefs-random-name");
-    public readonly Button RandomBody = Link("vg-prefs-random-body");
+    /// <summary>The player asked for SS14's editor (markings, voice, pronouns, traits, loadouts, import).</summary>
+    public event Action? Ss14Requested;
 
-    private readonly Label _slot = new() { VerticalAlignment = VAlignment.Center };
-    private readonly BoxContainer _page = new() { Orientation = LayoutOrientation.Vertical, Margin = new Thickness(8), SeparationOverride = 2 };
-    private readonly LineEdit _name = new() { MinWidth = 240 };
+    public readonly VgNanoButton LoadSlotButton = Link("vg-prefs-load-slot");
+    public readonly VgNanoButton SaveSlotButton = Link("vg-prefs-save-slot");
+    public readonly VgNanoButton ReloadSlotButton = Link("vg-prefs-reload-slot");
+    public readonly VgNanoButton UndoButton = Link("vg-prefs-undo");
+    public readonly VgNanoButton SaveButton = Link("vg-prefs-save");
+    public readonly VgNanoButton ResetButton = Link("vg-prefs-reset");
+    public readonly VgNanoButton RandomName = Link("vg-prefs-random-name");
+    public readonly VgNanoButton RandomBody = Link("vg-prefs-random-body");
+
+    private readonly Label _slot = Plain(string.Empty);
+    private readonly BoxContainer _page = new() { Orientation = LayoutOrientation.Vertical };
     private readonly ProfilePreviewSpriteView _front = Preview(Direction.South);
     private readonly ProfilePreviewSpriteView _side = Preview(Direction.East);
+    private readonly VgNanoButton _characterTab;
+    private readonly VgNanoButton _specialRolesTab;
 
     private HumanoidProfileEditor? _editor;
-    private DefaultWindow? _popup;
+    private VgBrowserWindow? _popup;
     private Action? _fillPopup;
     private bool _specialRoles;
 
@@ -73,35 +80,42 @@ public sealed partial class VgCharacterSetupView : BoxContainer
         IoCManager.InjectDependencies(this);
         Orientation = LayoutOrientation.Vertical;
 
-        var slots = Centred();
-        slots.AddChild(_slot);
-        slots.AddChild(LoadSlotButton);
-        slots.AddChild(SaveSlotButton);
-        slots.AddChild(ReloadSlotButton);
-        AddChild(slots);
+        // Slot <b>name</b> - Load slot - Save slot - Reload slot
+        AddChild(Centred(_slot, Plain("-"), LoadSlotButton, Plain("-"), SaveSlotButton, Plain("-"), ReloadSlotButton));
+        AddChild(new VgNanoDivider());
 
         var tabs = Centred();
-        AddTab(tabs, "vg-prefs-tab-character", () => ShowPage(false));
+        tabs.SeparationOverride = 1;
+        _characterTab = AddTab(tabs, "vg-prefs-tab-character", () => ShowPage(false));
         // SS14 keeps these settings in its options menu.
         foreach (var tab in new[] { "vg-prefs-tab-graphics", "vg-prefs-tab-ui", "vg-prefs-tab-audio", "vg-prefs-tab-general" })
         {
+            tabs.AddChild(Plain("|"));
             AddTab(tabs, tab, () => OptionsRequested?.Invoke());
         }
 
-        AddTab(tabs, "vg-prefs-tab-special-roles", () => ShowPage(true));
+        tabs.AddChild(Plain("|"));
+        _specialRolesTab = AddTab(tabs, "vg-prefs-tab-special-roles", () => ShowPage(true));
         AddChild(tabs);
+        AddChild(new Control { MinSize = new Vector2(0, 12) });
 
-        var scroll = new ScrollContainer { VerticalExpand = true, HScrollEnabled = false };
-        scroll.AddChild(_page);
-        AddChild(scroll);
+        AddChild(_page);
 
-        var bottom = Centred();
-        bottom.AddChild(UndoButton);
-        bottom.AddChild(SaveButton);
-        bottom.AddChild(ResetButton);
-        AddChild(bottom);
+        AddChild(new Control { MinSize = new Vector2(0, 12) });
+        AddChild(new VgNanoDivider());
+        AddChild(Centred(UndoButton, Plain("|"), SaveButton, Plain("|"), ResetButton));
 
-        _name.OnTextChanged += args => NameChanged?.Invoke(args.Text);
+        var ss14 = Link("vg-prefs-ss14-options");
+        ss14.HorizontalAlignment = HAlignment.Center;
+        ss14.Margin = new Thickness(0, 10, 0, 0);
+        ss14.OnPressed += _ => Ss14Requested?.Invoke();
+        AddChild(ss14);
+    }
+
+    /// <summary>Closes the pop-ups this page opened.</summary>
+    public void ClosePopups()
+    {
+        _popup?.Close();
     }
 
     private void ShowPage(bool specialRoles)
@@ -114,12 +128,13 @@ public sealed partial class VgCharacterSetupView : BoxContainer
     public void Fill(HumanoidProfileEditor editor)
     {
         _editor = editor;
-        _name.Orphan();
         _front.Orphan();
         _side.Orphan();
         RandomName.Orphan();
         RandomBody.Orphan();
         _page.RemoveAllChildren();
+        _characterTab.Selected = !_specialRoles;
+        _specialRolesTab.Selected = _specialRoles;
 
         if (editor.Profile is not { } profile)
             return;
@@ -141,92 +156,268 @@ public sealed partial class VgCharacterSetupView : BoxContainer
     {
         var vg = profile.Vg;
 
-        Heading("vg-prefs-occupation-choices");
+        Heading("vg-prefs-occupation-choices", centred: true);
         var jobs = Link("vg-prefs-set-occupations");
         jobs.HorizontalAlignment = HAlignment.Center;
-        jobs.OnPressed += _ => OpenPopup("vg-prefs-occupation-title", new Vector2(420, 640), FillJobs);
+        jobs.OnPressed += _ => OpenPopup("vg-prefs-occupation-title", new Vector2(780, 470), FillJobs);
         _page.AddChild(jobs);
 
+        // <table width='100%'><tr><td width='75%'> ... </td><td> the two previews </td></tr></table>
         Heading("vg-prefs-identity");
         var identity = new BoxContainer { Orientation = LayoutOrientation.Horizontal };
-        var left = new BoxContainer { Orientation = LayoutOrientation.Vertical, HorizontalExpand = true, SeparationOverride = 2 };
-        var names = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 6 };
-        names.AddChild(RandomName);
-        names.AddChild(Toggle("vg-prefs-always-random-name", vg.AlwaysRandomName,
-            () => ChangeSettings(s => s.AlwaysRandomName = !s.AlwaysRandomName)));
-        left.AddChild(names);
-
-        _name.SetText(profile.Name);
-        left.AddChild(Row("vg-prefs-name", _name));
+        var left = new BoxContainer { Orientation = LayoutOrientation.Vertical, HorizontalExpand = true, SizeFlagsStretchRatio = 3 };
+        left.AddChild(Line(RandomName, Toggle("vg-prefs-always-random-name", vg.AlwaysRandomName,
+            () => ChangeSettings(s => s.AlwaysRandomName = !s.AlwaysRandomName))));
+        left.AddChild(Row("vg-prefs-name", Value(profile.Name,
+            () => OpenLine("vg-prefs-name-title", profile.Name, SetName))));
         left.AddChild(Row("vg-prefs-gender", Value(
             Loc.GetString(profile.Sex == Sex.Female ? "vg-prefs-female" : "vg-prefs-male"),
             () => SexChosen?.Invoke(profile.Sex == Sex.Female ? Sex.Male : Sex.Female))));
-
-        var age = new LineEdit { Text = profile.Age.ToString(), MinWidth = 60 };
-        age.OnTextEntered += args => SetAge(args.Text);
-        age.OnFocusExit += args => SetAge(args.Text);
-        left.AddChild(Row("vg-prefs-age", age));
+        left.AddChild(Row("vg-prefs-age", Value(profile.Age.ToString(),
+            () => OpenLine("vg-prefs-age-title", profile.Age.ToString(), SetAge))));
         identity.AddChild(left);
 
+        // <div class='statusDisplay' style="height: 64px; width: 128px">
         _front.LoadPreview(profile);
         _side.LoadPreview(profile);
-        identity.AddChild(_front);
-        identity.AddChild(_side);
+        var display = new PanelContainer
+        {
+            PanelOverride = new StyleBoxFlat
+            {
+                BackgroundColor = Color.Black,
+                BorderColor = VgNanoStyle.Link,
+                BorderThickness = new Thickness(1),
+            },
+            HorizontalAlignment = HAlignment.Center,
+            VerticalAlignment = VAlignment.Center,
+            Children =
+            {
+                new BoxContainer { Orientation = LayoutOrientation.Horizontal, Children = { _front, _side } },
+            },
+        };
+        identity.AddChild(new Control { HorizontalExpand = true, SizeFlagsStretchRatio = 1, Children = { display } });
         _page.AddChild(identity);
 
         Heading("vg-prefs-body");
-        var random = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 6 };
-        random.AddChild(RandomBody);
-        random.AddChild(Toggle("vg-prefs-always-random-body", vg.AlwaysRandomBody,
-            () => ChangeSettings(s => s.AlwaysRandomBody = !s.AlwaysRandomBody)));
-        _page.AddChild(random);
+        _page.AddChild(Line(RandomBody, Toggle("vg-prefs-always-random-body", vg.AlwaysRandomBody,
+            () => ChangeSettings(s => s.AlwaysRandomBody = !s.AlwaysRandomBody))));
 
+        // <table width='100%'><tr><td width='37%'> <td width='21%'> <td width='21%'> <td width='21%'>
+        var body = new BoxContainer { Orientation = LayoutOrientation.Horizontal, Margin = new Thickness(0, 12, 0, 0) };
+        var first = Column(37);
         var species = _prototypes.EnumeratePrototypes<SpeciesPrototype>()
             .Where(s => s.RoundStart)
             .OrderBy(s => Loc.GetString(s.Name))
             .ToList();
-        _page.AddChild(Row("vg-prefs-species", Value(
+        first.AddChild(Row("vg-prefs-species", Value(
             Loc.GetString(_prototypes.Index<SpeciesPrototype>(profile.Species).Name),
-            () => OpenList("vg-prefs-species",
+            () => OpenList("vg-prefs-species-title",
                 species.Select(s => (Loc.GetString(s.Name), (string?) s.ID)),
                 id => SpeciesChosen?.Invoke(id!)))));
 
-        _page.AddChild(Row("vg-prefs-skin-tone", Swatch(profile.Appearance.SkinColor, () =>
-        {
-            if (editor.VgSkinSlider is { } value)
-                OpenSlider("vg-prefs-skin-tone", value, v => SkinChanged?.Invoke(v, default));
-            else
-                OpenColor("vg-prefs-skin-tone", profile.Appearance.SkinColor, c => SkinChanged?.Invoke(null, c));
-        })));
+        var skin = new BoxContainer { Orientation = LayoutOrientation.Horizontal };
+        skin.AddChild(Swatch(profile.Appearance.SkinColor));
+        skin.AddChild(Value(
+            editor.VgSkinSlider is { } tone ? Loc.GetString("vg-prefs-skin-tone-value", ("tone", (int) tone)) : Loc.GetString("vg-prefs-change"),
+            () =>
+            {
+                if (editor.VgSkinSlider is { } value)
+                    OpenSlider("vg-prefs-skin-tone-title", value, v => SkinChanged?.Invoke(v, default));
+                else
+                    OpenColor("vg-prefs-skin-tone-title", profile.Appearance.SkinColor, c => SkinChanged?.Invoke(null, c));
+            }));
+        first.AddChild(Row("vg-prefs-skin-tone", skin));
+        body.AddChild(first);
 
-        AddStyle(editor, "vg-prefs-hair-style", HumanoidVisualLayers.Hair);
-        AddStyle(editor, "vg-prefs-facial-hair-style", HumanoidVisualLayers.FacialHair);
-        _page.AddChild(Row("vg-prefs-eye-color", Swatch(profile.Appearance.EyeColor,
+        body.AddChild(StyleColumn(editor, "vg-prefs-hair-style", HumanoidVisualLayers.Hair));
+        body.AddChild(StyleColumn(editor, "vg-prefs-facial-hair-style", HumanoidVisualLayers.FacialHair));
+
+        var eyes = Column(21);
+        eyes.AddChild(SubHeading("vg-prefs-eye-color"));
+        eyes.AddChild(Centred(Swatch(profile.Appearance.EyeColor), Value(Loc.GetString("vg-prefs-change"),
             () => OpenColor("vg-prefs-eye-color", profile.Appearance.EyeColor, c => EyeColorChanged?.Invoke(c)))));
+        body.AddChild(eyes);
+        _page.AddChild(body);
+        _page.AddChild(new Control { MinSize = new Vector2(0, 8) });
 
         _page.AddChild(Row("vg-prefs-handicaps", Value(Loc.GetString("vg-prefs-set"),
-            () => OpenPopup("vg-prefs-handicaps", new Vector2(350, 420), FillHandicaps))));
+            () => OpenPopup("vg-prefs-handicaps-title", new Vector2(350, 420), FillHandicaps))));
         _page.AddChild(Row("vg-prefs-limbs", Value(Loc.GetString("vg-prefs-set"),
-            () => OpenPopup("vg-prefs-limbs", new Vector2(520, 360), FillLimbs))));
+            () => OpenPopup("vg-prefs-limbs-title", new Vector2(560, 300), FillLimbs))));
         _page.AddChild(Row("vg-prefs-organs", Value(Loc.GetString("vg-prefs-set"),
-            () => OpenPopup("vg-prefs-organs", new Vector2(360, 240), FillOrgans))));
+            () => OpenPopup("vg-prefs-organs-title", new Vector2(400, 220), FillOrgans))));
 
         _page.AddChild(Row("vg-prefs-underwear", Value(Underwear(profile, vg.Underwear),
-            () => OpenList("vg-prefs-underwear",
+            () => OpenList("vg-prefs-underwear-title",
                 Enumerable.Range(0, VgCharacterSettings.UnderwearCount).Select(i => (Underwear(profile, i), (string?) i.ToString())),
                 id => ChangeSettings(s => s.Underwear = int.Parse(id!))))));
         _page.AddChild(Row("vg-prefs-backpack", Choice(vg.Backpack, "vg-prefs-backpack", v => ChangeSettings(s => s.Backpack = v))));
         _page.AddChild(Row("vg-prefs-relation", Choice(vg.Relation, "vg-prefs-relation", v => ChangeSettings(s => s.Relation = v))));
         _page.AddChild(Row("vg-prefs-flavor-text", Value(Loc.GetString("vg-prefs-set"),
-            () => OpenText("vg-prefs-flavor-text", profile.FlavorText, text => Change(p => p.WithFlavorText(text))))));
+            () => OpenText("vg-prefs-flavor-text-title", profile.FlavorText, text => Change(p => p.WithFlavorText(text))))));
         _page.AddChild(Row("vg-prefs-records", Value(Loc.GetString("vg-prefs-set"),
-            () => OpenPopup("vg-prefs-records", new Vector2(350, 320), FillRecords))));
+            () => OpenPopup("vg-prefs-records-title", new Vector2(350, 320), FillRecords))));
         _page.AddChild(Row("vg-prefs-bank-security", Choice(vg.BankSecurity, "vg-prefs-bank", v => ChangeSettings(s => s.BankSecurity = v))));
+        _page.AddChild(Row("vg-prefs-wage-ratio", Value(vg.WageRatio.ToString(),
+            () => OpenLine("vg-prefs-wage-ratio-title", vg.WageRatio.ToString(), SetWage))));
+    }
 
-        var wage = new LineEdit { Text = vg.WageRatio.ToString(), MinWidth = 60 };
-        wage.OnTextEntered += args => SetWage(args.Text);
-        wage.OnFocusExit += args => SetWage(args.Text);
-        _page.AddChild(Row("vg-prefs-wage-ratio", wage));
+    // <h3>Hair Style</h3> [the style] / [<] [>] / swatch [Change]
+    private BoxContainer StyleColumn(HumanoidProfileEditor editor, string label, HumanoidVisualLayers layer)
+    {
+        var column = Column(21);
+        column.AddChild(SubHeading(label));
+        if (editor.VgStyle(layer) is not { } choice)
+        {
+            column.AddChild(Centred(Plain(Loc.GetString("vg-prefs-none"))));
+            return column;
+        }
+
+        var none = Loc.GetString("vg-prefs-none");
+        var current = choice.Current is { } marking ? Loc.GetString($"marking-{marking.MarkingId}") : none;
+        var index = choice.Current is { } selected ? choice.Styles.IndexOf(selected.MarkingId) : -1;
+
+        column.AddChild(Centred(Value(current, () => OpenList(label + "-title",
+            choice.Styles.Select(id => (Loc.GetString($"marking-{id}"), (string?) id)).Prepend((none, null))!,
+            id => StyleChosen?.Invoke(layer, id)))));
+        column.AddChild(Centred(
+            Value("<", () => StyleChosen?.Invoke(layer, choice.Styles[(Math.Max(index, 0) + choice.Styles.Count - 1) % choice.Styles.Count])),
+            Value(">", () => StyleChosen?.Invoke(layer, choice.Styles[(index + 1) % choice.Styles.Count]))));
+        if (choice.Current is { MarkingColors.Count: > 0 } colored)
+        {
+            column.AddChild(Centred(Swatch(colored.MarkingColors[0]), Value(Loc.GetString("vg-prefs-change"),
+                () => OpenColor(label + "-title", colored.MarkingColors[0], c => StyleColorChanged?.Invoke(layer, c)))));
+        }
+
+        return column;
+    }
+
+    private void SetName(string name)
+    {
+        name = name.Trim();
+        if (name.Length == 0 || _editor is not { } editor || name.Length > editor.VgMaxNameLength)
+            return;
+
+        Change(p => p.WithName(name));
+    }
+
+    // vg13 SetJobsChoice(): a table of three columns, each job on its department's colour; left-click raises a
+    // preference, right-click lowers it.
+    private void FillJobs(BoxContainer body)
+    {
+        if (_editor?.Profile is not { } profile)
+            return;
+
+        body.AddChild(Centred(Plain(Loc.GetString("vg-prefs-occupation-help"), bold: true)));
+        var done = Value(Loc.GetString("vg-prefs-done"), () => _popup?.Close());
+        body.AddChild(Centred(done));
+
+        // Each job with the colour of its department, heads first as SS14 orders them.
+        var rows = new List<(JobPrototype Job, Color Color, bool Head)>();
+        var seen = new HashSet<string>();
+        var departments = _prototypes.EnumeratePrototypes<DepartmentPrototype>().Where(d => !d.EditorHidden).ToList();
+        departments.Sort(DepartmentUIComparer.Instance);
+        var command = departments.FirstOrDefault(d => d.ID == "Command");
+        JobUIComparer.TryCreate(_prototypes, null, out var comparer);
+        foreach (var department in departments.OrderBy(d => !d.Primary))
+        {
+            var jobs = department.Roles.Select(id => _prototypes.Index(id)).Where(j => j.SetPreference).ToList();
+            if (comparer != null)
+                jobs.Sort(comparer);
+            foreach (var job in jobs)
+            {
+                if (seen.Add(job.ID))
+                    rows.Add((job, department.Color, command != null && command.Roles.Contains(job.ID)));
+            }
+        }
+
+        // vg13's table starts with the Captain.
+        if (command != null)
+            rows = rows.OrderBy(r => r.Color != command.Color).ToList();
+
+        var table = new BoxContainer { Orientation = LayoutOrientation.Horizontal, Margin = new Thickness(0, 8, 0, 0) };
+        var limit = (rows.Count + 2) / 3;
+        for (var start = 0; start < rows.Count; start += Math.Max(limit, 1))
+        {
+            var column = new BoxContainer { Orientation = LayoutOrientation.Vertical, HorizontalExpand = true };
+            foreach (var (job, color, head) in rows.Skip(start).Take(limit))
+            {
+                var priority = profile.JobPriorities.GetValueOrDefault(job.ID, JobPriority.Never);
+                var allowed = _requirements.IsAllowed(job, profile, out _);
+
+                var rank = Plain(job.LocalizedName, bold: head, color: allowed ? Color.Black : Color.Red);
+                rank.HorizontalExpand = true;
+                rank.SizeFlagsStretchRatio = 3;
+                rank.Align = Label.AlignMode.Right;
+                rank.ClipText = true;
+
+                // <a class='white'><font color=...>
+                var button = Value(Loc.GetString($"vg-prefs-priority-{priority.ToString().ToLowerInvariant()}"),
+                    () => SetJob(job.ID, ((int) priority + 1) % 4));
+                button.Color = Color.White;
+                button.Label.FontOverride = VgNanoStyle.Font(bold: true);
+                button.Label.FontColorOverride = priority switch
+                {
+                    JobPriority.High => Color.FromHex("#6A5ACD"),
+                    JobPriority.Medium => Color.Green,
+                    JobPriority.Low => Color.Orange,
+                    _ => Color.Red,
+                };
+                button.Margin = new Thickness(6, 1, 2, 1);
+                button.Disabled = !allowed;
+                button.OnKeyBindDown += args =>
+                {
+                    if (args.Function != EngineKeyFunctions.UIRightClick || button.Disabled)
+                        return;
+
+                    SetJob(job.ID, ((int) priority + 3) % 4);
+                    args.Handle();
+                };
+
+                column.AddChild(new PanelContainer
+                {
+                    PanelOverride = new StyleBoxFlat { BackgroundColor = color },
+                    Children =
+                    {
+                        new BoxContainer
+                        {
+                            Orientation = LayoutOrientation.Horizontal,
+                            Children =
+                            {
+                                rank,
+                                new Control { HorizontalExpand = true, SizeFlagsStretchRatio = 2, Children = { button } },
+                            },
+                        },
+                    },
+                });
+                button.HorizontalAlignment = HAlignment.Left;
+            }
+
+            table.AddChild(column);
+        }
+
+        body.AddChild(table);
+        body.AddChild(new Control { MinSize = new Vector2(0, 12) });
+
+        var overflow = profile.PreferenceUnavailable == PreferenceUnavailableMode.SpawnAsOverflow;
+        body.AddChild(Centred(Value(Loc.GetString(overflow ? "vg-prefs-be-assistant" : "vg-prefs-return-to-lobby"),
+            () => Change(p => p.WithPreferenceUnavailable(overflow
+                ? PreferenceUnavailableMode.StayInLobby
+                : PreferenceUnavailableMode.SpawnAsOverflow)))));
+        body.AddChild(Centred(Value(Loc.GetString("vg-prefs-jobs-reset"), () => Change(p =>
+        {
+            foreach (var (job, _, _) in rows)
+            {
+                p = p.WithJobPriority(job.ID, JobPriority.Never);
+            }
+
+            return p;
+        }))));
+    }
+
+    private void SetJob(ProtoId<JobPrototype> job, int priority)
+    {
+        Change(p => p.WithJobPriority(job, (JobPriority) priority));
     }
 
     private void SetAge(string text)
@@ -252,30 +443,6 @@ public sealed partial class VgCharacterSetupView : BoxContainer
         return Loc.GetString($"vg-prefs-underwear-{sex}-{index}");
     }
 
-    private void AddStyle(HumanoidProfileEditor editor, string label, HumanoidVisualLayers layer)
-    {
-        if (editor.VgStyle(layer) is not { } choice)
-            return;
-
-        var none = Loc.GetString("vg-prefs-none");
-        var current = choice.Current is { } marking ? Loc.GetString($"marking-{marking.MarkingId}") : none;
-        var index = choice.Current is { } selected ? choice.Styles.IndexOf(selected.MarkingId) : -1;
-
-        var row = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 4 };
-        row.AddChild(Value(current, () => OpenList(label,
-            choice.Styles.Select(id => (Loc.GetString($"marking-{id}"), (string?) id)).Prepend((none, null))!,
-            id => StyleChosen?.Invoke(layer, id))));
-        row.AddChild(Value("<", () => StyleChosen?.Invoke(layer, choice.Styles[(Math.Max(index, 0) + choice.Styles.Count - 1) % choice.Styles.Count])));
-        row.AddChild(Value(">", () => StyleChosen?.Invoke(layer, choice.Styles[(index + 1) % choice.Styles.Count])));
-        if (choice.Current is { MarkingColors.Count: > 0 } colored)
-        {
-            row.AddChild(Swatch(colored.MarkingColors[0],
-                () => OpenColor(label, colored.MarkingColors[0], c => StyleColorChanged?.Invoke(layer, c))));
-        }
-
-        _page.AddChild(Row(label, row));
-    }
-
     private void FillSpecialRoles(HumanoidCharacterProfile profile)
     {
         Heading("vg-prefs-special-role-preferences");
@@ -290,53 +457,6 @@ public sealed partial class VgCharacterSetupView : BoxContainer
         }
     }
 
-    // vg13 SetJobsChoice(): left-click raises a preference, right-click lowers it.
-    private void FillJobs(BoxContainer body)
-    {
-        if (_editor?.Profile is not { } profile)
-            return;
-
-        body.AddChild(new Label { Text = Loc.GetString("vg-prefs-occupation-help") });
-        var jobs = _prototypes.EnumeratePrototypes<JobPrototype>().Where(j => j.SetPreference).OrderBy(j => j.LocalizedName).ToList();
-        if (JobUIComparer.TryCreate(_prototypes, null, out var comparer))
-            jobs.Sort(comparer);
-
-        foreach (var job in jobs)
-        {
-            var priority = profile.JobPriorities.GetValueOrDefault(job.ID, JobPriority.Never);
-            var button = Link($"vg-prefs-priority-{priority.ToString().ToLowerInvariant()}");
-            button.ModulateSelfOverride = priority switch
-            {
-                JobPriority.High => Color.FromHex("#6A5ACD"),
-                JobPriority.Medium => Color.Green,
-                JobPriority.Low => Color.Orange,
-                _ => Color.Red,
-            };
-            button.Disabled = !_requirements.IsAllowed(job, profile, out _);
-            button.OnPressed += _ => SetJob(job.ID, ((int) priority + 1) % 4);
-            button.OnKeyBindDown += args =>
-            {
-                if (args.Function != EngineKeyFunctions.UIRightClick || button.Disabled)
-                    return;
-
-                SetJob(job.ID, ((int) priority + 3) % 4);
-                args.Handle();
-            };
-            body.AddChild(Row(job.LocalizedName, button, localized: true));
-        }
-
-        var overflow = profile.PreferenceUnavailable == PreferenceUnavailableMode.SpawnAsOverflow;
-        body.AddChild(Value(Loc.GetString(overflow ? "vg-prefs-be-assistant" : "vg-prefs-return-to-lobby"),
-            () => Change(p => p.WithPreferenceUnavailable(overflow
-                ? PreferenceUnavailableMode.StayInLobby
-                : PreferenceUnavailableMode.SpawnAsOverflow))));
-    }
-
-    private void SetJob(ProtoId<JobPrototype> job, int priority)
-    {
-        Change(p => p.WithJobPriority(job, (JobPriority) priority));
-    }
-
     // vg13 SetDisabilities().
     private void FillHandicaps(BoxContainer body)
     {
@@ -347,7 +467,7 @@ public sealed partial class VgCharacterSetupView : BoxContainer
         {
             if (flag == VgDisability.Obese && profile.Species != "Human")
             {
-                body.AddChild(new Label { Text = Loc.GetString("vg-prefs-cannot-be-fat") });
+                body.AddChild(Plain(Loc.GetString("vg-prefs-cannot-be-fat")));
                 continue;
             }
 
@@ -417,7 +537,7 @@ public sealed partial class VgCharacterSetupView : BoxContainer
             var button = Link(title);
             button.OnPressed += _ => OpenText(title, text, value => ChangeSettings(s => set(s, value)));
             body.AddChild(button);
-            body.AddChild(new Label { Text = text.Length <= 40 ? text : text[..36] + "..." });
+            body.AddChild(Plain(text.Length <= 40 ? text : text[..36] + "..."));
         }
     }
 
@@ -426,11 +546,8 @@ public sealed partial class VgCharacterSetupView : BoxContainer
     {
         _popup?.Close();
 
-        var window = new DefaultWindow { Title = Loc.GetString(title), MinSize = size, SetSize = size };
-        var body = new BoxContainer { Orientation = LayoutOrientation.Vertical, SeparationOverride = 2 };
-        var scroll = new ScrollContainer();
-        scroll.AddChild(body);
-        window.Contents.AddChild(scroll);
+        var window = new VgBrowserWindow { Title = Loc.GetString(title), MinSize = size, SetSize = size };
+        var body = window.Contents;
 
         void Refill()
         {
@@ -452,133 +569,208 @@ public sealed partial class VgCharacterSetupView : BoxContainer
         window.OpenCentered();
     }
 
+    // BYOND's input() lists.
     private static void OpenList(string title, IEnumerable<(string Name, string? Id)> entries, Action<string?> chosen)
     {
-        var window = new DefaultWindow { Title = Loc.GetString(title), MinSize = new Vector2(280, 420), SetSize = new Vector2(280, 420) };
-        var list = new BoxContainer { Orientation = LayoutOrientation.Vertical };
+        var window = new VgBrowserWindow { Title = Loc.GetString(title), MinSize = new Vector2(280, 420), SetSize = new Vector2(280, 420) };
         foreach (var (name, id) in entries)
         {
-            var button = new Button { Text = name };
-            button.OnPressed += _ =>
+            var button = Value(name, () =>
             {
                 window.Close();
                 chosen(id);
-            };
-            list.AddChild(button);
+            });
+            button.HorizontalExpand = true;
+            window.Contents.AddChild(button);
         }
 
-        var scroll = new ScrollContainer();
-        scroll.AddChild(list);
-        window.Contents.AddChild(scroll);
         window.OpenCentered();
     }
 
     private static void OpenColor(string title, Color color, Action<Color> chosen)
     {
-        var selector = new ColorSelectorSliders { Color = color };
-        OpenConfirm(title, selector, () => chosen(selector.Color));
+        var selector = new ColorSelectorSliders { Color = color, MinSize = new Vector2(320, 0) };
+        OpenConfirm(title, selector, () => chosen(selector.Color), new Vector2(380, 300));
     }
 
     private static void OpenSlider(string title, float value, Action<float> chosen)
     {
         var slider = new Slider { MinValue = 0, MaxValue = 100, Value = value, MinWidth = 240 };
-        OpenConfirm(title, slider, () => chosen(slider.Value));
+        OpenConfirm(title, slider, () => chosen(slider.Value), new Vector2(320, 130));
+    }
+
+    private static void OpenLine(string title, string text, Action<string> chosen)
+    {
+        var edit = new LineEdit { Text = text, MinWidth = 260 };
+        var window = OpenConfirm(title, edit, () => chosen(edit.Text), new Vector2(320, 130));
+        edit.OnTextEntered += args =>
+        {
+            chosen(args.Text);
+            window.Close();
+        };
+        edit.GrabKeyboardFocus();
     }
 
     private static void OpenText(string title, string text, Action<string> chosen)
     {
         var edit = new TextEdit { MinSize = new Vector2(380, 220), VerticalExpand = true };
         edit.TextRope = new Rope.Leaf(text);
-        OpenConfirm(title, edit, () => chosen(Rope.Collapse(edit.TextRope)));
+        OpenConfirm(title, edit, () => chosen(Rope.Collapse(edit.TextRope)), new Vector2(440, 340));
     }
 
-    private static void OpenConfirm(string title, Control content, Action confirm)
+    private static VgBrowserWindow OpenConfirm(string title, Control content, Action confirm, Vector2 size)
     {
-        var window = new DefaultWindow { Title = Loc.GetString(title) };
-        var body = new BoxContainer { Orientation = LayoutOrientation.Vertical, SeparationOverride = 6 };
+        var window = new VgBrowserWindow { Title = Loc.GetString(title), MinSize = size, SetSize = size };
         var ok = Link("vg-prefs-done");
+        ok.HorizontalAlignment = HAlignment.Center;
+        ok.Margin = new Thickness(0, 8, 0, 0);
         ok.OnPressed += _ =>
         {
             confirm();
             window.Close();
         };
-        body.AddChild(content);
-        body.AddChild(ok);
-        window.Contents.AddChild(body);
+        window.Contents.AddChild(content);
+        window.Contents.AddChild(ok);
         window.OpenCentered();
+        return window;
     }
 
-    private Button Choice<T>(T current, string prefix, Action<T> chosen) where T : struct, Enum
+    private VgNanoButton Choice<T>(T current, string prefix, Action<T> chosen) where T : struct, Enum
     {
         string Name(T value) => Loc.GetString($"{prefix}-{value.ToString().ToLowerInvariant()}");
 
-        return Value(Name(current), () => OpenList(prefix,
+        return Value(Name(current), () => OpenList(prefix + "-title",
             Enum.GetValues<T>().Select(v => (Name(v), (string?) v.ToString())),
             id => chosen(Enum.Parse<T>(id!))));
     }
 
-    private void Heading(string text)
+    // <h2>
+    private void Heading(string text, bool centred = false)
     {
-        _page.AddChild(new Label { Text = Loc.GetString(text), StyleClasses = { "LabelHeading" }, Margin = new Thickness(0, 6, 0, 2) });
+        var label = Plain(Loc.GetString(text), bold: true, px: 16, color: VgNanoStyle.Heading);
+        label.Margin = new Thickness(0, 10, 0, 6);
+        if (centred)
+            label.HorizontalAlignment = HAlignment.Center;
+        _page.AddChild(label);
     }
 
+    // <h3>
+    private static Label SubHeading(string text)
+    {
+        var label = Plain(Loc.GetString(text), bold: true, px: 14, color: VgNanoStyle.Heading);
+        label.HorizontalAlignment = HAlignment.Center;
+        label.Margin = new Thickness(0, 0, 0, 6);
+        return label;
+    }
+
+    private static Label Plain(string text, bool bold = false, int px = 0, Color? color = null)
+    {
+        return new Label
+        {
+            Text = text,
+            FontOverride = VgNanoStyle.Font(px, bold),
+            FontColorOverride = color ?? VgNanoStyle.Text,
+            VAlign = Label.VAlignMode.Center,
+        };
+    }
+
+    // <b>label</b> <a>value</a><br>
     private static BoxContainer Row(string label, Control value, bool localized = false)
     {
-        var row = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 8 };
-        row.AddChild(new Label { Text = localized ? label : Loc.GetString(label), MinWidth = 180 });
-        row.AddChild(value);
-        return row;
+        var name = Plain(localized ? label : Loc.GetString(label), bold: true);
+        name.Margin = new Thickness(0, 0, 6, 2);
+        return new BoxContainer { Orientation = LayoutOrientation.Horizontal, Children = { name, value } };
     }
 
-    private static Button Link(string text)
+    private static BoxContainer Line(params Control[] controls)
     {
-        return new Button { Text = Loc.GetString(text) };
+        var line = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 4 };
+        foreach (var control in controls)
+        {
+            line.AddChild(control);
+        }
+
+        return line;
     }
 
-    private static Button Value(string text, Action pressed)
+    private static BoxContainer Column(int percent)
     {
-        var button = new Button { Text = text };
+        return new BoxContainer
+        {
+            Orientation = LayoutOrientation.Vertical,
+            HorizontalExpand = true,
+            SizeFlagsStretchRatio = percent,
+        };
+    }
+
+    private static VgNanoButton Link(string text)
+    {
+        var button = new VgNanoButton();
+        button.Label.Text = Loc.GetString(text);
+        return button;
+    }
+
+    private static VgNanoButton Value(string text, Action pressed)
+    {
+        var button = new VgNanoButton();
+        button.Label.Text = text;
         button.OnPressed += _ => pressed();
         return button;
     }
 
-    private static Button Toggle(string label, bool value, Action pressed)
+    private static VgNanoButton Toggle(string label, bool value, Action pressed)
     {
         return Value(Loc.GetString(label, ("value", Loc.GetString(value ? "vg-prefs-yes" : "vg-prefs-no"))), pressed);
     }
 
-    private static Button Swatch(Color color, Action pressed)
+    // <span style='border:1px solid #161616; background-color: #rrggbb;'>&nbsp;&nbsp;&nbsp;</span>
+    private static Control Swatch(Color color)
     {
-        var button = Value(Loc.GetString("vg-prefs-change"), pressed);
-        button.ModulateSelfOverride = color;
-        return button;
-    }
-
-    private static BoxContainer Centred()
-    {
-        return new BoxContainer
+        return new PanelContainer
         {
-            Orientation = LayoutOrientation.Horizontal,
-            HorizontalAlignment = HAlignment.Center,
-            SeparationOverride = 6,
-            Margin = new Thickness(2),
+            PanelOverride = new StyleBoxFlat
+            {
+                BackgroundColor = color.WithAlpha(1f),
+                BorderColor = VgNanoStyle.LinkBorder,
+                BorderThickness = new Thickness(1),
+            },
+            MinSize = new Vector2(18, 16),
+            VerticalAlignment = VAlignment.Center,
+            Margin = new Thickness(0, 0, 4, 2),
         };
     }
 
-    private static void AddTab(BoxContainer tabs, string name, Action pressed)
+    private static BoxContainer Centred(params Control[] controls)
+    {
+        var box = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Horizontal,
+            HorizontalAlignment = HAlignment.Center,
+            SeparationOverride = 4,
+        };
+        foreach (var control in controls)
+        {
+            box.AddChild(control);
+        }
+
+        return box;
+    }
+
+    private static VgNanoButton AddTab(BoxContainer tabs, string name, Action pressed)
     {
         var button = Link(name);
         button.OnPressed += _ => pressed();
         tabs.AddChild(button);
+        return button;
     }
 
     private static ProfilePreviewSpriteView Preview(Direction direction)
     {
         return new ProfilePreviewSpriteView
         {
-            Scale = new Vector2(3, 3),
+            Scale = new Vector2(2, 2),
             OverrideDirection = direction,
-            MinSize = new Vector2(100, 100),
+            SetSize = new Vector2(64, 64),
         };
     }
 }

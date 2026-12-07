@@ -14,7 +14,7 @@ public sealed partial class LobbyGui
     /// </summary>
     private void SetupVgLobby()
     {
-        VgView = new VgLobbyView(() => SwitchState(LobbyGuiState.CharacterSetup));
+        VgView = new VgLobbyView(() => UserInterfaceManager.GetUIController<LobbyUIController>().VgOpenCharacterSetup());
         DefaultState.AddChild(VgView);
         VgView.SetPositionFirst(); // under the vote popups
 

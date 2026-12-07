@@ -119,6 +119,10 @@ public sealed partial class MarkingManager
 
     private bool CanBeApplied(MarkingsGroupPrototype group, Sex sex, MarkingPrototype prototype, bool whitelisted)
     {
+        // VG: hair and facial hair are vg13's styles (Resources/Prototypes/_VG/Entities/Mobs/Customization/hair.yml).
+        if (prototype.BodyPart is HumanoidVisualLayers.Hair or HumanoidVisualLayers.FacialHair && !prototype.ID.StartsWith("Vg"))
+            return false;
+
         if (prototype.GroupWhitelist == null)
         {
             if (whitelisted)

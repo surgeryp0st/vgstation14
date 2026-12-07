@@ -130,6 +130,7 @@
   - type: VisualOrgan
     data:
       sprite: _VG/mob/human_races/human.rsi # VG: vg13 species sprites (Tools/_VG/species_rsi.py)
+      shader: VgSkinTone # VG: vg13 adds the skin tone to the sprite
   - type: VisualOrganMarkings
     markingData:
       group: Human

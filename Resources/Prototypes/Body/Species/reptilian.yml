@@ -4,10 +4,10 @@
   onlyGroupWhitelisted: true
   limits:
     enum.HumanoidVisualLayers.Hair:
-      limit: 0
+      limit: 1 # VG: vg13 Unathi take vg13's hair styles (frills, horns, human hair vg13 allows them)
       required: false
     enum.HumanoidVisualLayers.FacialHair:
-      limit: 0
+      limit: 1 # VG
       required: false
     enum.HumanoidVisualLayers.Tail:
       limit: 1
@@ -217,6 +217,8 @@
   components:
   - type: VisualOrganMarkings
     hideableLayers:
+    - enum.HumanoidVisualLayers.Hair # VG
+    - enum.HumanoidVisualLayers.FacialHair # VG
     - enum.HumanoidVisualLayers.Snout
     - enum.HumanoidVisualLayers.HeadTop
     - enum.HumanoidVisualLayers.HeadSide

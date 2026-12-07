@@ -5,4 +5,4 @@
   roundStart: true
   prototype: MobHuman
   dollPrototype: AppearanceHuman
-  skinColoration: HumanToned
+  skinColoration: VgHumanToned # VG: vg13's skin tone

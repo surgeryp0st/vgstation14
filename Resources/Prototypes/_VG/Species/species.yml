@@ -134,3 +134,9 @@
   heatLevel1: 323.15
   heatLevel2: 348.15
   heatLevel3: 373.15
+
+# vg13's skin tone for species with HAS_SKIN_TONE.
+- type: skinColoration
+  id: VgHumanToned
+  strategy: !type:VgTonedSkinColoration {}
+  realisticColors: true

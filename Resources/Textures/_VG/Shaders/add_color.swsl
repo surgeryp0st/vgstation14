@@ -1,0 +1,9 @@
+// BYOND's COLOR_MATRIX_ADD: the colour a sprite is drawn with is added to it instead of multiplying it
+// (vg13 hair: a dark sprite plus the hair colour). Added in sRGB, as BYOND adds byte values.
+void fragment()
+{
+    highp vec4 tex = zTexture(UV);
+    highp vec3 sum = min(zToSrgb(tex).rgb + zToSrgb(MODULATE).rgb, vec3(1.0));
+    COLOR = vec4(zFromSrgb(vec4(sum, 1.0)).rgb, tex.a);
+    MODULATE = vec4(1.0, 1.0, 1.0, MODULATE.a);
+}

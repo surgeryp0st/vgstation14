@@ -15,69 +15,22 @@ using Direction = Robust.Shared.Maths.Direction;
 namespace Content.Client.Lobby.UI;
 
 /// <summary>
-///     vg13's "Character Setup" window (preferences_ui.dm ShowChoices() and setup_character_options()), shown in place
-///     of SS14's editor. It changes the editor's profile through the editor's own methods; SS14's editor, with the
-///     options only SS14 has, is a button away.
+///     vg13's "Character Setup" page (preferences_ui.dm ShowChoices() and setup_character_options()). It changes the
+///     editor's profile through the editor's own methods; SS14's editor, with the options only SS14 has, is a link away.
 /// </summary>
 public sealed partial class HumanoidProfileEditor
 {
     /// <summary>The character setup in vg13's layout.</summary>
     public VgCharacterSetupView VgSetup { get; private set; } = default!;
 
-    private readonly List<Control> _vgSs14Controls = new();
-    private Button _vgSs14Button = default!;
-    private bool _vgShowSs14;
-
-    /// <summary>Raised when the player switches between vg13's window and SS14's editor.</summary>
-    public event Action<bool>? VgSs14Toggled;
+    /// <summary>The longest name the server takes.</summary>
+    public int VgMaxNameLength => _maxNameLength;
 
     private void SetupVgCharacterSetup()
     {
-        _vgSs14Controls.AddRange(Children);
-        Orientation = LayoutOrientation.Vertical;
-
-        // SS14's editor lays its columns side by side.
-        var ss14 = new BoxContainer { Orientation = LayoutOrientation.Horizontal, VerticalExpand = true, Visible = false };
-        foreach (var child in _vgSs14Controls)
-        {
-            child.Orphan();
-            ss14.AddChild(child);
-        }
-
-        _vgSs14Controls.Clear();
-        _vgSs14Controls.Add(ss14);
-
-        _vgSs14Button = new Button
-        {
-            Text = Loc.GetString("vg-prefs-ss14-options"),
-            HorizontalAlignment = HAlignment.Right,
-            Margin = new Thickness(4),
-        };
-        _vgSs14Button.OnPressed += _ => VgShowSs14(!_vgShowSs14);
-
-        VgSetup = new VgCharacterSetupView { VerticalExpand = true, HorizontalExpand = true };
-        AddChild(_vgSs14Button);
-        AddChild(VgSetup);
-        AddChild(ss14);
+        // The page is shown in a window of its own over the lobby (VgLobbyView); SS14's editor stays as it is.
+        VgSetup = new VgCharacterSetupView { HorizontalExpand = true };
         HookVgSetup();
-    }
-
-    private void VgShowSs14(bool show)
-    {
-        _vgShowSs14 = show;
-        VgSetup.Visible = !show;
-        foreach (var control in _vgSs14Controls)
-        {
-            control.Visible = show;
-        }
-
-        _vgSs14Button.Text = Loc.GetString(show ? "vg-prefs-back" : "vg-prefs-ss14-options");
-        // SS14's controls may be showing what vg13's window changed.
-        if (show)
-            VgReload();
-
-        RefreshVgSetup();
-        VgSs14Toggled?.Invoke(show);
     }
 
     /// <summary>Reloads the editor around its current profile, keeping unsaved changes.</summary>
@@ -110,7 +63,7 @@ public sealed partial class HumanoidProfileEditor
 
     private void RefreshVgSetup()
     {
-        if (VgSetup is not { } view || !view.Visible)
+        if (VgSetup is not { } view || !view.IsInsideTree)
             return;
 
         view.Fill(this);
@@ -141,6 +94,7 @@ public sealed partial class HumanoidProfileEditor
             RefreshVgSetup();
         };
 
+        view.Ss14Requested += () => _controller.VgOpenSs14Editor();
         view.OptionsRequested += () => UserInterfaceManager.GetUIController<OptionsUIController>().OpenWindow();
 
         view.SpeciesChosen += species =>
@@ -155,14 +109,6 @@ public sealed partial class HumanoidProfileEditor
         };
         view.RandomName.OnPressed += _ =>
             VgChange(p => p.WithName(HumanoidCharacterProfile.GetName(p.Species, p.Gender)));
-        view.NameChanged += name =>
-        {
-            if (name.Length > _maxNameLength || Profile == null)
-                return;
-
-            Profile = Profile.WithName(name);
-            SetDirty();
-        };
         view.RandomBody.OnPressed += _ =>
         {
             if (Profile == null)
@@ -253,35 +199,40 @@ public sealed partial class HumanoidProfileEditor
         if (_preferencesManager.Preferences is not { } preferences)
             return;
 
-        var window = new DefaultWindow { Title = Loc.GetString("vg-prefs-select-slot"), MinSize = new Vector2(300, 340) };
-        var list = new BoxContainer { Orientation = LayoutOrientation.Vertical };
+        var window = new Content.Client._VG.NanoUI.VgBrowserWindow
+        {
+            Title = Loc.GetString("vg-prefs-select-slot"),
+            MinSize = new Vector2(300, 340),
+            SetSize = new Vector2(300, 340),
+        };
 
         foreach (var (slot, character) in preferences.Characters.OrderBy(p => p.Key))
         {
-            var button = new Button { Text = character.Name, Disabled = slot == preferences.SelectedCharacterIndex };
+            var button = new Content.Client._VG.NanoUI.VgNanoButton { Selected = slot == preferences.SelectedCharacterIndex, HorizontalExpand = true };
+            button.Label.Text = character.Name;
             button.OnPressed += _ =>
             {
                 _preferencesManager.SelectCharacter(slot);
                 _controller.ReloadCharacterSetup();
                 window.Close();
             };
-            list.AddChild(button);
+            window.Contents.AddChild(button);
         }
 
-        var create = new Button
+        var create = new Content.Client._VG.NanoUI.VgNanoButton
         {
-            Text = Loc.GetString("vg-prefs-new-character"),
             Disabled = preferences.Characters.Count >= _cfgManager.GetCVar(Shared.CCVar.CCVars.GameMaxCharacterSlots),
+            HorizontalAlignment = HAlignment.Center,
+            Margin = new Thickness(0, 10, 0, 0),
         };
+        create.Label.Text = Loc.GetString("vg-prefs-new-character");
         create.OnPressed += _ =>
         {
             _preferencesManager.CreateCharacter(HumanoidCharacterProfile.Random());
             _controller.ReloadCharacterSetup();
             window.Close();
         };
-        list.AddChild(create);
-
-        window.Contents.AddChild(list);
+        window.Contents.AddChild(create);
         window.OpenCentered();
     }
 }

@@ -1,3 +1,76 @@
+# vg13's species take the hair styles vg13 allows them (Resources/Prototypes/_VG/Entities/Mobs/Customization/hair.yml).
+- type: markingsGroup
+  parent: Undergarments
+  id: VgTajaran
+  onlyGroupWhitelisted: true
+  limits:
+    enum.HumanoidVisualLayers.Hair:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.FacialHair:
+      limit: 1
+      required: false
+
+- type: markingsGroup
+  parent: Undergarments
+  id: VgSkrell
+  onlyGroupWhitelisted: true
+  limits:
+    enum.HumanoidVisualLayers.Hair:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.FacialHair:
+      limit: 1
+      required: false
+
+- type: markingsGroup
+  parent: Undergarments
+  id: VgGrey
+  onlyGroupWhitelisted: true
+  limits:
+    enum.HumanoidVisualLayers.Hair:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.FacialHair:
+      limit: 1
+      required: false
+
+- type: markingsGroup
+  parent: Undergarments
+  id: VgInsectoid
+  onlyGroupWhitelisted: true
+  limits:
+    enum.HumanoidVisualLayers.Hair:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.FacialHair:
+      limit: 1
+      required: false
+
+- type: markingsGroup
+  parent: Undergarments
+  id: VgPlasmaman
+  onlyGroupWhitelisted: true
+  limits:
+    enum.HumanoidVisualLayers.Hair:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.FacialHair:
+      limit: 1
+      required: false
+
+- type: markingsGroup
+  parent: Undergarments
+  id: VgMushroom
+  onlyGroupWhitelisted: true
+  limits:
+    enum.HumanoidVisualLayers.Hair:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.FacialHair:
+      limit: 1
+      required: false
+
 # vg13-only species on upstream's organ-based body (see Resources/Prototypes/Body/Species/human.yml).
 # Body sprites are vg13's (Tools/_VG/species_rsi.py); internal organs are human ones.
 
@@ -63,7 +136,7 @@
       sprite: _VG/mob/human_races/tajaran.rsi
   - type: VisualOrganMarkings
     markingData:
-      group: Human
+      group: VgTajaran
 
 - type: entity
   parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganTajaranExternal ]
@@ -173,7 +246,7 @@
       sprite: _VG/mob/human_races/skrell.rsi
   - type: VisualOrganMarkings
     markingData:
-      group: Human
+      group: VgSkrell
 
 - type: entity
   parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganSkrellExternal ]
@@ -305,7 +378,7 @@
       sprite: _VG/mob/human_races/grey.rsi
   - type: VisualOrganMarkings
     markingData:
-      group: Human
+      group: VgGrey
 
 - type: entity
   parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganGreyExternal ]
@@ -415,7 +488,7 @@
       sprite: _VG/mob/human_races/insectoid.rsi
   - type: VisualOrganMarkings
     markingData:
-      group: Human
+      group: VgInsectoid
 
 - type: entity
   parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganInsectoidExternal ]
@@ -529,7 +602,7 @@
       sprite: _VG/mob/human_races/plasmaman.rsi
   - type: VisualOrganMarkings
     markingData:
-      group: Human
+      group: VgPlasmaman
 
 - type: entity
   parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganPlasmamanExternal ]
@@ -646,7 +719,7 @@
       sprite: _VG/mob/human_races/mushroom.rsi
   - type: VisualOrganMarkings
     markingData:
-      group: Human
+      group: VgMushroom
 
 - type: entity
   parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganMushroomExternal ]

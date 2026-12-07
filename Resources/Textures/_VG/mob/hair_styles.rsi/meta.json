@@ -1,0 +1,1231 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/hair_styles.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "insect_antennae_s",
+      "directions": 4
+    },
+    {
+      "name": "insect_antennae_long_s",
+      "directions": 4
+    },
+    {
+      "name": "insect_curly_s",
+      "directions": 4
+    },
+    {
+      "name": "insect_crest_short_s",
+      "directions": 4
+    },
+    {
+      "name": "insect_thick_s",
+      "directions": 4
+    },
+    {
+      "name": "crest_sharp_s",
+      "directions": 4
+    },
+    {
+      "name": "insect_quad_s",
+      "directions": 4
+    },
+    {
+      "name": "insect_swept_s",
+      "directions": 4
+    },
+    {
+      "name": "insect_ridges_s",
+      "directions": 4
+    },
+    {
+      "name": "insect_mandibles_s",
+      "directions": 4
+    },
+    {
+      "name": "insect_wide_s",
+      "directions": 4
+    },
+    {
+      "name": "insect_nasute_s",
+      "directions": 4
+    },
+    {
+      "name": "insect_triple_s",
+      "directions": 4
+    },
+    {
+      "name": "insect_wedge_s",
+      "directions": 4
+    },
+    {
+      "name": "insect_hiver_s",
+      "directions": 4
+    },
+    {
+      "name": "insect_soldier_s",
+      "directions": 4
+    },
+    {
+      "name": "insect_shiny_s",
+      "directions": 4
+    },
+    {
+      "name": "insect_hornet_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_schierke_s",
+      "directions": 4
+    },
+    {
+      "name": "skrell_hair_m_s",
+      "directions": 4
+    },
+    {
+      "name": "skrell_hair_f_s",
+      "directions": 4
+    },
+    {
+      "name": "skrell_goldhair_f_s",
+      "directions": 4
+    },
+    {
+      "name": "skrell_goldhair_m_s",
+      "directions": 4
+    },
+    {
+      "name": "skrell_clothhair_f_s",
+      "directions": 4
+    },
+    {
+      "name": "skrell_clothhair_m_s",
+      "directions": 4
+    },
+    {
+      "name": "ears_plain_s",
+      "directions": 4
+    },
+    {
+      "name": "ears_black_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_clean_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_shaggy_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_mohawk_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_plait_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_straight_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_long_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_rattail_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_tajspiky_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_messy_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_mutton_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_pencilstache_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_moustache_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_goatee_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_smallstache_s",
+      "directions": 4
+    },
+    {
+      "name": "soghun_longspines_s",
+      "directions": 4
+    },
+    {
+      "name": "soghun_longfrills_s",
+      "directions": 4
+    },
+    {
+      "name": "soghun_shortspines_s",
+      "directions": 4
+    },
+    {
+      "name": "soghun_horns_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_shortquills_7_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_shortquills_1_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_shortquills_2_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_shortquills_3_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_shortquills_4_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_shortquills_5_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_shortquills_6_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_kingly_7_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_kingly_1_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_kingly_2_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_kingly_3_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_kingly_4_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_kingly_5_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_kingly_6_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_afro_1_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_afro_7_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_afro_2_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_afro_3_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_afro_4_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_afro_5_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_afro_6_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_mohawk_7_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_mohawk_1_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_mohawk_2_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_mohawk_3_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_mohawk_4_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_mohawk_5_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_mohawk_6_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_yasu_7_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_yasu_1_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_yasu_2_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_yasu_3_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_yasu_4_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_yasu_5_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_yasu_6_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_horns_7_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_horns_1_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_horns_2_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_horns_3_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_horns_4_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_horns_5_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_horns_6_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_nights_7_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_nights_1_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_nights_2_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_nights_3_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_nights_4_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_nights_5_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_nights_6_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_surf_7_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_surf_1_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_surf_2_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_surf_3_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_surf_4_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_surf_5_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_surf_6_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_cropped_7_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_cropped_1_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_cropped_2_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_cropped_3_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_cropped_4_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_cropped_5_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_cropped_6_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_bald_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_ruff_beard_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_ruff_hawk_7_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_ruff_hawk_1_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_ruff_hawk_2_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_ruff_hawk_3_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_ruff_hawk_4_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_ruff_hawk_5_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_ruff_hawk_6_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_rows_7_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_rows_1_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_rows_2_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_rows_3_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_rows_4_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_rows_5_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_rows_6_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_pony_7_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_pony_1_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_pony_2_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_pony_3_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_pony_4_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_pony_5_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_pony_6_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_mange_7_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_mange_1_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_mange_2_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_mange_3_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_mange_4_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_mange_5_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_mange_6_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_emperor_7_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_emperor_1_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_emperor_2_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_emperor_3_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_emperor_4_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_emperor_5_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_emperor_6_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_razor_7_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_razor_1_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_razor_2_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_razor_3_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_razor_4_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_razor_5_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_razor_6_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_colonel_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_fu_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_neck_s",
+      "directions": 4
+    },
+    {
+      "name": "vox_beard_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_watson_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_chaplin_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_fullbeard_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_vandyke_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_elvis_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_abe_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_chin_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_gt_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_hip_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_hogan_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_selleck_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_neckbeard_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_longbeard_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_robotnik_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_wise_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_dwarf_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_jensen_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_britstache_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_martialartist_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_moonshiner_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_tribeard_s",
+      "directions": 4
+    },
+    {
+      "name": "facial_unshaven_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_a_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_b_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_c_s",
+      "directions": 4
+    },
+    {
+      "name": "mohawk_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_e_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_f_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_bedhead_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_dreads_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_vlong_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_jensen_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_skinhead_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_halfbang_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_kusanagi_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_ponytail_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_pa_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_ponytail3_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_halfbang_alt_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_bedheadv2_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_longfringe_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_curls_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_himecut_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_bedheadv3_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_vlongfringe_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_longest_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_spikey_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_bigafro_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_afro_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_braid_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_gelled_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_sargeant_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_kagami_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_afro2_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_beehive_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_bobcut_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_bobcurl_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_bowlcut_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_buzzcut_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_combover_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_crewcut_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_devilock_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_emo_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_feather_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_hitop_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_odango_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_ombre_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_partedalt_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_pompadour_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_quiff_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_updo_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_sidepony1_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_thefamilyman_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_drillruru_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_dandypompadour_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_poofy_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_toriyama_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_toriyama2_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_cia_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_mulder_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_scully_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_marisa_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_marisa_acc",
+      "directions": 4
+    },
+    {
+      "name": "hair_nitori_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_nitori_acc",
+      "directions": 4
+    },
+    {
+      "name": "hair_joestar_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_80s_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_edgeworth_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_objection_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_dubs_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_blackswordsman_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_mentalist_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_fujisaki_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_akari_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_fujiyabashi_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_nia_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_nia_short_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_longpony_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_highpony_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_mediumpony_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_sidepony2_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_oneshoulder_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_tressshoulder_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_shinobu_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_birdnest_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_unkept_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_duelist_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_modern_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_unshavenmohawk_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_twincurl_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_twincurl2_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_poofy2_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_kanade_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_popcorn_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_halfshave_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_manbun_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_nightcrawler_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_fastline_s",
+      "directions": 4
+    },
+    {
+      "name": "slime_tendrils_s",
+      "directions": 4
+    },
+    {
+      "name": "slime_spikes_s",
+      "directions": 4
+    },
+    {
+      "name": "slime_droplet_s",
+      "directions": 4
+    },
+    {
+      "name": "slime_suu_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_twintail_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_fullbloom_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_bushy_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_flowers_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_mushroom_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_weepingwillow_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_vines_s",
+      "directions": 4
+    },
+    {
+      "name": "mush_plumphelmet_s",
+      "directions": 4
+    },
+    {
+      "name": "mush_amanita_s",
+      "directions": 4
+    },
+    {
+      "name": "mush_flat_s",
+      "directions": 4
+    },
+    {
+      "name": "mush_chanterelle_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_baum_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_bluntbangs_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_slightlymessy_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_longsidepartstraight_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_rightside_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_amazon_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_halfshaved_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_slick_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_sideswept_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_wolfmane_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_gipsy_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_sonicboom_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_dreads_long_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_parted_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_sailormoon_s",
+      "directions": 4
+    },
+    {
+      "name": "hair_sailormoon_acc",
+      "directions": 4
+    }
+  ]
+}

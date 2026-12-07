@@ -138,6 +138,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
     public void OnStateExited(LobbyState state)
     {
         PreviewPanel?.SetLoaded(false);
+        VgCloseCharacterSetup(); // VG
         _profileEditor?.Dispose();
         _characterSetup?.Dispose();
 

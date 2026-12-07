@@ -3,6 +3,12 @@
   id: Diona
   onlyGroupWhitelisted: true
   limits:
+    enum.HumanoidVisualLayers.Hair: # VG: vg13 Diona take vg13's hair styles
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.FacialHair: # VG
+      limit: 1
+      required: false
     enum.HumanoidVisualLayers.Head:
       limit: 2
       required: false

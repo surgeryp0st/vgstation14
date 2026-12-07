@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using Content.Client._VG.NanoUI;
 using Content.Client._VG.Preferences;
 using Content.Client.Lobby;
 using Content.Client.Lobby.UI;
@@ -48,10 +49,11 @@ public sealed class VgCharacterSetupTest
         await client.WaitAssertion(() =>
         {
             var lobby = (LobbyState) client.ResolveDependency<IStateManager>().CurrentState;
-            lobby.SwitchState(LobbyGui.LobbyGuiState.CharacterSetup);
+            client.ResolveDependency<IUserInterfaceManager>().GetUIController<LobbyUIController>().VgOpenCharacterSetup();
             editor = Find<HumanoidProfileEditor>(lobby.Lobby!.CharacterSetupState)!;
             Assert.That(editor, Is.Not.Null);
-            Assert.That(editor.VgSetup.Visible, "vg13's window is what shows");
+            Assert.That(editor.VgSetup.IsInsideTree, "vg13's window is what shows");
+            Assert.That(lobby.Lobby.CharacterSetupState.Visible, Is.False, "over the lobby, not in place of it");
             Assert.That(editor.VgSetup.SaveButton.Disabled, "nothing to save yet");
         });
 
@@ -113,7 +115,7 @@ public sealed class VgCharacterSetupTest
         await client.WaitAssertion(() =>
         {
             var lobby = (LobbyState) client.ResolveDependency<IStateManager>().CurrentState;
-            lobby.SwitchState(LobbyGui.LobbyGuiState.CharacterSetup);
+            client.ResolveDependency<IUserInterfaceManager>().GetUIController<LobbyUIController>().VgOpenCharacterSetup();
             var view = Find<HumanoidProfileEditor>(lobby.Lobby!.CharacterSetupState)!.VgSetup;
             var root = client.ResolveDependency<IUserInterfaceManager>().WindowRoot;
             var unworded = new HashSet<string>();
@@ -122,49 +124,52 @@ public sealed class VgCharacterSetupTest
             {
                 foreach (var child in All(control))
                 {
-                    var text = child switch { Button button => button.Text, Label label => label.Text, _ => null };
+                    var text = child switch { Button button => button.Text, Label label => label.Text, VgBrowserWindow window => window.Title, _ => null };
                     if (text != null && (text.StartsWith("vg-") || text.StartsWith("marking-")))
                         unworded.Add(text);
                 }
             }
 
+            List<VgBrowserWindow> Popups() => root.Children.OfType<VgBrowserWindow>().Where(w => !All(w).Contains(view)).ToList();
+
             void CloseWindows()
             {
-                foreach (var window in root.Children.OfType<DefaultWindow>().ToList())
+                foreach (var window in Popups())
                 {
                     window.Close();
                 }
             }
 
-            // Both pages; the options menu tabs and the links that replace the profile are left out.
+            // Both pages; the options menu tabs and the links that replace the profile or leave the window are left out.
             var skip = new[] { view.UndoButton, view.ResetButton, view.ReloadSlotButton, view.SaveButton, view.SaveSlotButton };
             foreach (var page in new[] { "Character Settings", "Special Roles" })
             {
-                Press(All(view).OfType<Button>().Single(b => b.Text == page));
+                Press(All(view).OfType<VgNanoButton>().Single(b => b.Label.Text == page));
                 Check(view);
-                var count = All(view).OfType<Button>().Count();
+                var count = All(view).OfType<VgNanoButton>().Count();
                 for (var i = 0; i < count; i++)
                 {
                     // The page is rebuilt after a change: look the button up again.
-                    var buttons = All(view).OfType<Button>().ToList();
+                    var buttons = All(view).OfType<VgNanoButton>().ToList();
                     if (i >= buttons.Count)
                         break;
 
                     var button = buttons[i];
-                    if (button.Disabled || skip.Contains(button) || button.Text!.EndsWith("Settings") || button.Text == "Special Roles")
+                    var text = button.Label.Text!;
+                    if (button.Disabled || skip.Contains(button) || text.EndsWith("Settings") || text == "Special Roles" || text.StartsWith("SS14 editor"))
                         continue;
 
                     Press(button);
-                    foreach (var window in root.Children.OfType<DefaultWindow>().ToList())
+                    foreach (var window in Popups())
                     {
                         Check(window);
                         // Each popup's first choice, which may open a further window.
-                        var first = All(window.Contents).OfType<Button>().FirstOrDefault(b => !b.Disabled);
+                        var first = All(window.Contents).OfType<VgNanoButton>().FirstOrDefault(b => !b.Disabled);
                         if (first != null)
                             Press(first);
                     }
 
-                    foreach (var window in root.Children.OfType<DefaultWindow>().ToList())
+                    foreach (var window in Popups())
                     {
                         Check(window);
                     }
@@ -173,6 +178,7 @@ public sealed class VgCharacterSetupTest
                 }
             }
 
+            Assert.That(view.IsInsideTree, "the window is still open");
             Assert.That(unworded, Is.Empty);
         });
 
@@ -191,6 +197,51 @@ public sealed class VgCharacterSetupTest
 
             var random = profile.WithVg(new VgCharacterSettings { AlwaysRandomName = true });
             Assert.That(random.VgRandomised().Name, Is.Not.EqualTo("Same Name"));
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>Hair and facial hair are vg13's styles, each on the species vg13 allows; human skin is vg13's tone.</summary>
+    [Test]
+    public async Task HairAndSkinToneAreVg13s()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        await server.WaitAssertion(() =>
+        {
+            var markings = server.ResolveDependency<Content.Shared.Humanoid.Markings.MarkingManager>();
+            var human = markings.MarkingsByLayerAndGroupAndSex(HumanoidVisualLayers.Hair, "Human", Sex.Male);
+            Assert.That(human, Has.Count.GreaterThan(100));
+            Assert.That(human.Keys, Is.All.StartsWith("VgHair"));
+            Assert.That(human.Keys, Does.Contain("VgHairLonger"));
+            Assert.That(human.Keys, Has.None.StartsWith("VgHairVox"));
+
+            var beards = markings.MarkingsByLayerAndGroupAndSex(HumanoidVisualLayers.FacialHair, "Human", Sex.Male);
+            Assert.That(beards.Keys, Does.Contain("VgFacialHairFullbeard"));
+            Assert.That(beards.Keys, Is.All.StartsWith("VgFacialHair"));
+
+            // vg13 species_allowed: a Tajaran takes Tajaran styles, not a human's; a vox its quills.
+            var tajaran = markings.MarkingsByLayerAndGroupAndSex(HumanoidVisualLayers.Hair, "VgTajaran", Sex.Male);
+            Assert.That(tajaran, Is.Not.Empty);
+            Assert.That(tajaran.Keys, Has.None.EqualTo("VgHairLonger"));
+            var vox = markings.MarkingsByLayerAndGroupAndSex(HumanoidVisualLayers.Hair, "Vox", Sex.Male);
+            Assert.That(vox.Keys, Is.All.StartsWith("VgHair"));
+            Assert.That(vox, Is.Not.Empty);
+
+            // vg13 s_tone: 35 at the lightest down to -185, added to vg13's flesh colour.
+            var tone = new Content.Shared._VG.Species.VgTonedSkinColoration();
+            Assert.That((int) tone.FromUnary(0).GByte, Is.EqualTo(237).Within(1));
+            Assert.That((int) tone.FromUnary(100).GByte, Is.EqualTo(17).Within(1));
+            Assert.That(tone.ToUnary(tone.FromUnary(40)), Is.EqualTo(40f).Within(0.5f));
+            Assert.That(tone.VerifySkinColor(tone.FromUnary(73), out _));
+            Assert.That(tone.VerifySkinColor(Robust.Shared.Maths.Color.Green, out _), Is.False);
+
+            // A random human gets vg13's hair, if any, and a vg13 skin tone.
+            for (var i = 0; i < 10; i++)
+            {
+                var profile = HumanoidCharacterProfile.RandomWithSpecies("Human");
+                Assert.That(tone.VerifySkinColor(profile.Appearance.SkinColor, out var reason), reason);
+            }
         });
         await pair.CleanReturnAsync();
     }

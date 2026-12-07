@@ -14,3 +14,15 @@
   id: VgMultiply
   kind: source
   path: "/Textures/_VG/Shaders/multiply.swsl"
+
+# BYOND's COLOR_MATRIX_ADD for sprites tinted by adding a colour (vg13 hair).
+- type: shader
+  id: VgAddColor
+  kind: source
+  path: "/Textures/_VG/Shaders/add_color.swsl"
+
+# vg13's skin tone on a body sprite that has its own colours (VgTonedSkinColoration).
+- type: shader
+  id: VgSkinTone
+  kind: source
+  path: "/Textures/_VG/Shaders/skin_tone.swsl"
