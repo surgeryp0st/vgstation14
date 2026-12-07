@@ -144,6 +144,9 @@ def main():
             groups = levels.reader(*wanted)
             if groups:
                 lines += ['  - type: AccessReader', '    access: ' + json.dumps(groups)]
+            if path.startswith('/obj/structure/closet/secure_closet/personal'):
+                # Owned by the first card swiped on it (VgPersonalLockerSystem).
+                lines += ['  - type: VgPersonalLocker']
 
         table = fill(spawn or [], translate, unmapped, path, on_map[path])
         if spawn is None:

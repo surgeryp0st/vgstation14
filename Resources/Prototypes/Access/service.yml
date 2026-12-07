@@ -33,6 +33,13 @@
 - type: accessGroup
   id: Service
   tags:
+  # VG: vg13's access levels (Tools/_VG/access/gen_access.py)
+  - VgShop
+  - VgCrematorium
+  - VgLibrary
+  - VgClown
+  - VgMime
+  # VG: end
   - HeadOfPersonnel
   - Bar
   - Kitchen

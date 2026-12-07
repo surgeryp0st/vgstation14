@@ -1,0 +1,78 @@
+<!-- vg13's nano/templates/identification_computer.tmpl (code/game/machinery/computer/card.dm): VgIdComputerSystem. -->
+{{if printing}}
+  <h4>The computer is currently busy.</h4>
+  <notice><bad>Printing...</bad></notice>
+  <vbox>Thank you for your patience!</vbox>
+{{else}}
+  <hbox gap="2">
+    <button act="mode" arg-mode_target="0" icon="home" enabled="{{mode}}">Access Modification</button>
+    <button act="mode" arg-mode_target="1" icon="folder-open" enabled="{{!mode}}">Crew Manifest</button>
+    <button act="print" icon="print" enabled="{{mode || has_modify}}">{{mode ? 'Print Manifest' : 'Print Access Report'}}</button>
+  </hbox>
+  {{if mode}}
+    <row wide><h2>Crew Manifest</h2></row>
+    {{for manifest}}
+      <row label="{{value.name}}" labelwidth="260">{{value.rank}}</row>
+    {{empty}}
+      <row wide><i>No crew on record.</i></row>
+    {{/for}}
+  {{else}}
+    <row wide><h2>Access Modification</h2></row>
+    <row label="Target Identity:"><button act="modify" icon="eject">{{target_name}}</button></row>
+    <row label="Authorized Identity:"><button act="scan" icon="eject">{{scan_name}}</button></row>
+    <br/>
+    <divider/>
+    {{if !authenticated}}
+      <i>Please insert the IDs into the terminal to proceed.</i><br/>
+    {{else if has_modify}}
+      <row wide><h2>Details</h2></row>
+      <row label="Registered Name:">
+        <hbox gap="4" valign="center">
+          <input local="reg" act="reg" arg-value="{{local.reg ?? ''}}" placeholder="{{target_owner}}" width="250"/>
+          <button act="reg" arg-value="{{local.reg ?? ''}}" enabled="{{local.reg}}">Rename</button>
+        </hbox>
+      </row>
+      <row label="Account Number:">
+        <hbox gap="4" valign="center">
+          <input local="account" act="account" arg-value="{{local.account ?? ''}}" placeholder="{{account_number}}" width="250"/>
+          <button act="account" arg-value="{{local.account ?? ''}}" enabled="{{local.account}}">Modify</button>
+        </hbox>
+      </row>
+
+      <row wide><h2>Assignment</h2></row>
+      {{if !local.jobs}}
+        <row wide><button local="jobs" value="1">{{target_rank}}</button></row>
+      {{else}}
+        <row wide><button local="jobs" value="">Hide</button></row>
+        <row label="Special" labelwidth="110">
+          <hbox gap="4" valign="center">
+            <input local="custom" act="assign" arg-assign_target="Custom" arg-value="{{local.custom ?? ''}}" placeholder="Custom assignment" width="200"/>
+            <button act="assign" arg-assign_target="Custom" arg-value="{{local.custom ?? ''}}" enabled="{{local.custom}}">Custom</button>
+          </hbox>
+        </row>
+        {{for department in departments}}
+          <row labelwidth="110" label="{{department.name}}">
+            <flow>
+              {{for department.jobs}}
+                <button act="assign" arg-assign_target="{{value.job}}" enabled="{{target_rank != value.display_name}}">{{value.display_name}}</button>
+              {{/for}}
+            </flow>
+          </row>
+        {{/for}}
+      {{/if}}
+
+      <row wide><h2>{{station_name}}</h2></row>
+      <flow>
+        {{for regions}}
+          <vbox width="175">
+            <average><b>{{value.name}}</b></average>
+            {{for access in value.accesses}}
+              <button act="access" arg-access_target="{{access.ref}}" arg-allowed="{{access.allowed ? 1 : 0}}" selected="{{access.allowed}}">{{access.desc}}</button>
+            {{/for}}
+            <space size="10"/>
+          </vbox>
+        {{/for}}
+      </flow>
+    {{/if}}
+  {{/if}}
+{{/if}}

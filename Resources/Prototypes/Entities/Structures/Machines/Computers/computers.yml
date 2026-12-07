@@ -533,7 +533,8 @@
 
 - type: entity
   parent: BaseComputerAiAccess
-  id: ComputerId
+  id: SS14ComputerId # VG: dormant; ComputerId is vg13's VgComputerCard
+  categories: [ HideSpawnMenu ] # VG
   name: ID card computer
   description: Terminal for programming Nanotrasen employee ID cards to access parts of the station.
   components:
@@ -1493,3 +1494,9 @@
     name: store-preset-name-nukie-delivery
     categories:
     - NukieDelivery
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgComputerCard
+  id: ComputerId
+  categories: [ HideSpawnMenu ]

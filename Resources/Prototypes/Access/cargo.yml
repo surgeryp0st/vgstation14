@@ -13,6 +13,11 @@
 - type: accessGroup
   id: Cargo
   tags:
+  # VG: vg13's access levels (Tools/_VG/access/gen_access.py)
+  - VgMailsorting
+  - VgMiningStation
+  - VgCargoBot
+  # VG: end
   - Quartermaster
   - Salvage
   - Cargo

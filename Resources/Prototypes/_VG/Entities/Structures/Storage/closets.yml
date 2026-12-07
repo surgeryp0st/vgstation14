@@ -3452,6 +3452,7 @@
     stateUnlocked: secure
   - type: AccessReader
     access: [["VgAllPersonalLockers"]]
+  - type: VgPersonalLocker
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -3500,6 +3501,7 @@
     stateUnlocked: secure
   - type: AccessReader
     access: [["VgAllPersonalLockers"]]
+  - type: VgPersonalLocker
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector

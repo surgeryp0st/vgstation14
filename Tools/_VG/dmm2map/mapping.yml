@@ -563,7 +563,7 @@ atoms:
   /obj/machinery/computer/general_air_control/large_tank_control: {proto: VgLargeTankControl, name: true, air_control: true}
   /obj/machinery/computer/med_data: {proto: ComputerMedicalRecords, rot: dir}
   /obj/machinery/computer/crew: {proto: ComputerCrewMonitoring, rot: dir}
-  /obj/machinery/computer/card: {proto: ComputerId, rot: dir}
+  /obj/machinery/computer/card: {proto: VgComputerCard, rot: dir}
   /obj/machinery/optable: {proto: OperatingTable}
   /obj/machinery/portable_atmospherics/canister: {proto: StorageCanister}
   /obj/machinery/portable_atmospherics/canister/sleeping_agent: {proto: NitrousOxideCanister}

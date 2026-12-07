@@ -13,6 +13,18 @@
 - type: accessGroup
   id: Command
   tags:
+  # VG: vg13's access levels (Tools/_VG/access/gen_access.py)
+  - VgRCAnnounce
+  - VgKeycardAuth
+  - VgChangeIds
+  - VgAiUpload
+  - VgTeleporter
+  - VgEva
+  - VgTcomsat
+  - VgGateway
+  - VgAllPersonalLockers
+  - VgHeadsVault
+  # VG: end
   - Captain
   - Command
   - ChiefEngineer

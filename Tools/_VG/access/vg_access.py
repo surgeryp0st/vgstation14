@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""
-vg13's access constants (code/modules/jobs/access.dm) as SS14 access levels: SS14's own level where
-access.yml names one, a new Vg<Name> level otherwise.
-
-    levels = vg_access.load("../vgstation13")
-    levels.by_number["39"].id        # VgVirology
-    levels.by_name["access_medical"].id   # Medical
-    levels.reader(req_access, req_one_access)   # an AccessReader's access lists
-"""
+"""\nvg13's access constants (code/modules/jobs/access.dm) as SS14 access levels: SS14's own level where\naccess.yml names one, a new Vg<Name> level otherwise.\n\n    levels = vg_access.load("../vgstation13")\n    levels.by_number["39"].id        # VgVirology\n    levels.by_name["access_medical"].id   # Medical\n    levels.reader(req_access, req_one_access)   # an AccessReader's access lists\n"""
 import os
 import re
 
@@ -27,6 +19,7 @@ class Levels:
         self.by_number = {l.number: l for l in levels}
         self.by_name = {l.const: l for l in levels}
         self.station = station  # get_all_accesses(), as level ids
+        self.regions = []  # (name, level ids), in vg13's order
 
     def ids(self, values):
         """Level ids for access numbers or constant names, unknown ones dropped, in order, without repeats."""
@@ -69,6 +62,12 @@ def load(vg13):
     out = Levels(levels, [])
     station = re.search(r"/proc/get_all_accesses\(\)\s*\n\s*return list\((.*?)\)", text, re.S).group(1)
     out.station = out.ids(re.findall(r"access_\w+", station))
+    # get_region_accesses(1..7) with get_region_accesses_name(): the ID computer's columns.
+    lists = re.search(r"/proc/get_region_accesses\(var/code\)(.*?)\n/proc/", text, re.S).group(1)
+    names = re.search(r"/proc/get_region_accesses_name\(var/code\)(.*?)\n/proc/", text, re.S).group(1)
+    names = dict(re.findall(r'if\((\d)\)[^\n]*\n\s*return "([^"]*)"', names))
+    for code, body in re.findall(r"if\(([1-9])\)[^\n]*\n\s*return list\((.*?)\)", lists, re.S):
+        out.regions.append((names[code], out.ids(re.findall(r"access_\w+", body))))
     return out
 
 

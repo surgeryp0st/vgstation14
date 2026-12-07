@@ -316,3 +316,96 @@
   - Paramedic
   - VgMechanic
   - VgBiohazard
+
+# vg13's get_region_accesses(): the columns of the ID computer, in order (VgIdComputerSystem.Regions).
+- type: accessGroup
+  id: VgRegionSecurity
+  tags:
+  - VgSecDoors
+  - VgWeapons
+  - Security
+  - Brig
+  - Armory
+  - Detective
+  - VgCourt
+  - HeadOfSecurity
+
+- type: accessGroup
+  id: VgRegionMedbay
+  tags:
+  - Medical
+  - VgGenetics
+  - VgMorgue
+  - Chemistry
+  - Paramedic
+  - VgVirology
+  - VgSurgery
+  - VgBiohazard
+  - ChiefMedicalOfficer
+
+- type: accessGroup
+  id: VgRegionResearch
+  tags:
+  - Research
+  - VgRnd
+  - VgToxStorage
+  - VgRobotics
+  - VgMechanic
+  - VgXenobiology
+  - ResearchDirector
+
+- type: accessGroup
+  id: VgRegionEngineering
+  tags:
+  - VgConstruction
+  - Maintenance
+  - VgEngineMajor
+  - Engineering
+  - External
+  - VgTechStorage
+  - VgMechanic
+  - Atmospherics
+  - ChiefEngineer
+
+- type: accessGroup
+  id: VgRegionCommand
+  tags:
+  - Command
+  - VgRCAnnounce
+  - VgKeycardAuth
+  - VgChangeIds
+  - VgAiUpload
+  - VgTeleporter
+  - VgEva
+  - VgTcomsat
+  - VgGateway
+  - VgAllPersonalLockers
+  - VgHeadsVault
+  - HeadOfPersonnel
+  - Captain
+
+- type: accessGroup
+  id: VgRegionStationGeneral
+  tags:
+  - VgShop
+  - Kitchen
+  - Bar
+  - Hydroponics
+  - Janitor
+  - Chapel
+  - VgCrematorium
+  - VgLibrary
+  - Theatre
+  - Lawyer
+  - VgClown
+  - VgMime
+
+- type: accessGroup
+  id: VgRegionSupply
+  tags:
+  - VgMailsorting
+  - Salvage
+  - VgMiningStation
+  - Cargo
+  - VgCargoBot
+  - Quartermaster

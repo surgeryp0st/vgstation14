@@ -860,6 +860,13 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                 if rule.get("access") or a.path.startswith(("/obj/machinery/door/airlock", "/obj/machinery/door/window")):
                     # `access: true` copies vg13's req_access_txt / req_one_access_txt; airlocks and windoors always do.
                     extra += access_reader(a) or []
+                    side = a.vars.get("req_access_dir", "").strip()
+                    if side.isdigit() and int(side):
+                        # req_access_dir (a BYOND dir bitfield): access is only checked from those sides.
+                        flags = [name for bit, name in ((1, "North"), (2, "South"), (4, "East"), (8, "West")) if int(side) & bit]
+                        extra += ["    - type: VgAccessDir", "      dir: " + ", ".join(flags)]
+                        if a.vars.get("access_not_dir", "").strip() in ("0", "FALSE"):
+                            extra.append("      notDir: false")
                 if "area_tag" in rule:
                     # `area_tag: Component` tags it with its vg13 area, for things vg13 links by area (morgue signs).
                     extra += ["    - type: " + rule["area_tag"], f"      idTag: {json.dumps(tile_area)}"]

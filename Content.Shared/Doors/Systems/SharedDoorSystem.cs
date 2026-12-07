@@ -697,6 +697,10 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (TryComp<AirlockComponent>(uid, out var airlock) && airlock.EmergencyAccess)
             return true;
 
+        // VG: vg13 req_access_dir: a door that only checks access from one side.
+        if (VgAccessFromSide(uid, user.Value) is { } free)
+            return free;
+
         // Anyone can click to open firelocks
         if (Resolve(uid, ref door) && door.State == DoorState.Closed &&
             TryComp<FirelockComponent>(uid, out var firelock))

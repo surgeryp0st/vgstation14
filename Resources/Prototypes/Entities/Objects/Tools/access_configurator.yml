@@ -19,6 +19,42 @@
         - Belt
     - type: AccessOverrider
       accessLevels:
+      # VG: vg13's access levels (Tools/_VG/access/gen_access.py) (configurator)
+      - VgMorgue
+      - VgRnd
+      - VgToxStorage
+      - VgGenetics
+      - VgEngineMajor
+      - VgChangeIds
+      - VgAiUpload
+      - VgTeleporter
+      - VgEva
+      - VgAllPersonalLockers
+      - VgTechStorage
+      - VgCrematorium
+      - VgRobotics
+      - VgConstruction
+      - VgCargoBot
+      - VgLibrary
+      - VgVirology
+      - VgCourt
+      - VgClown
+      - VgMime
+      - VgSurgery
+      - VgMailsorting
+      - VgHeadsVault
+      - VgMiningStation
+      - VgXenobiology
+      - VgRCAnnounce
+      - VgKeycardAuth
+      - VgTcomsat
+      - VgGateway
+      - VgSecDoors
+      - VgWeapons
+      - VgShop
+      - VgBiohazard
+      - VgMechanic
+      # VG: end (configurator)
       - Armory
       - Atmospherics
       - Bar
@@ -89,6 +125,42 @@
     sprite: Objects/Tools/universal_access_configurator.rsi
   - type: AccessOverrider
     accessLevels:
+    # VG: vg13's access levels (Tools/_VG/access/gen_access.py) (universal)
+    - VgMorgue
+    - VgRnd
+    - VgToxStorage
+    - VgGenetics
+    - VgEngineMajor
+    - VgChangeIds
+    - VgAiUpload
+    - VgTeleporter
+    - VgEva
+    - VgAllPersonalLockers
+    - VgTechStorage
+    - VgCrematorium
+    - VgRobotics
+    - VgConstruction
+    - VgCargoBot
+    - VgLibrary
+    - VgVirology
+    - VgCourt
+    - VgClown
+    - VgMime
+    - VgSurgery
+    - VgMailsorting
+    - VgHeadsVault
+    - VgMiningStation
+    - VgXenobiology
+    - VgRCAnnounce
+    - VgKeycardAuth
+    - VgTcomsat
+    - VgGateway
+    - VgSecDoors
+    - VgWeapons
+    - VgShop
+    - VgBiohazard
+    - VgMechanic
+    # VG: end (universal)
     - Armory
     - Atmospherics
     - Bar

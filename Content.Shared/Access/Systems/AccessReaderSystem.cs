@@ -43,6 +43,7 @@ public sealed partial class AccessReaderSystem : EntitySystem
     {
         base.Initialize();
 
+        VgInitialize(); // VG: access a map gives a door moves to its electronics.
         SubscribeLocalEvent<AccessReaderComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<AccessReaderComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<AccessReaderComponent, GotEmaggedEvent>(OnEmagged);
