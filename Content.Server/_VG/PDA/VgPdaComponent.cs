@@ -85,6 +85,9 @@ public sealed partial class VgPdaComponent : Component
     /// <summary>The Station Holo-Map application's map is up for this mob.</summary>
     public EntityUid? MapWatcher;
 
+    /// <summary>vg13 /datum/pda_app/spesspets (bought).</summary>
+    public VgSpessPet Pet = new();
+
     // Minesweeper (bought)
     public VgMinesweeperGame Mines = new();
 

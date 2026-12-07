@@ -326,6 +326,23 @@
     <img src="snake/pda_snake_arrow_south" act="snakeDir" arg-dir="South"/>
   </vbox>
 
+{{else if app == 'spesspets'}}
+  <h4><icon name="pda_egg"/> Spess Pets</h4>
+  Name = {{petName}}<br/>
+  Level = {{level}}<br/>
+  <canvas dir="spesspets" width="160" height="128" images="{{images}}"/>
+  {{if naming}}
+    <hbox gap="4" valign="center">
+      What do you want to name your new pet?
+      <input local="petName" value="{{petName}}" width="160"/>
+      <button act="eggName" arg-name="{{local.petName ?? petName}}">Confirm</button>
+    </hbox>
+  {{/if}}
+  {{if spoken}}
+    {{if spokenBy}}<b>{{petName}}</b> says: "{{spoken}}"{{else if spokenItalic}}<i>{{spoken}}</i>{{else}}{{spoken}}{{/if}}<br/>
+  {{/if}}
+  {{if coins}}nanocoins: {{coins}}{{/if}}
+
 <!-- vg13 PDA/cart/: the cartridge's applications. -->
 {{else if app == 'status'}}
   <h4><icon name="pda_status"/> Station Status Display Interlink</h4>

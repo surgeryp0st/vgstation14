@@ -50,6 +50,7 @@ public sealed partial class VgPdaSystem
             }
         }
         _playing.Clear();
+        ResetPets();
     }
 
     private static Dictionary<string, object?> Image(string src, int x, int y, string? act = null, string? arg = null)
@@ -69,6 +70,7 @@ public sealed partial class VgPdaSystem
 
     private void GameUpdate(float frameTime)
     {
+        PetUpdate();
         if (_playing.Count == 0)
             return;
         foreach (var uid in _playing.ToArray())
@@ -112,6 +114,14 @@ public sealed partial class VgPdaSystem
             busy = true;
             if (now >= comp.SnakeNextTick)
                 SnakeTick(ent);
+        }
+
+        // Spess Pets lives by the second from the chosen egg to the pet's death, whatever the PDA shows.
+        if (comp.Pet.State is 1 or 2)
+        {
+            busy = true;
+            if (now >= comp.Pet.NextTick)
+                PetTick(ent);
         }
         return busy;
     }

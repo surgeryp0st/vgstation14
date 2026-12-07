@@ -135,6 +135,8 @@ public sealed partial class VgPdaSystem : EntitySystem
             Desc: "A video game. This old classic from Earth made it all the way to the far reaches of space! Includes station leaderboard."),
         [Snake] = new("Snake II", "Games", "pda_game", Price: 3,
             Desc: "A video game. This old classic from Earth made it all the way to the far reaches of space! Includes station leaderboard."),
+        [SpessPets] = new("Spess Pets", "Games", "pda_egg", Price: 10,
+            Desc: "A virtual pet simulator. For when you don't have the balls to own a real pet. Includes multi-PDA interactions and Nanocoin mining."),
     };
 
     private static readonly SoundSpecifier TwoBeep = new SoundPathSpecifier("/Audio/Machines/twobeep.ogg");

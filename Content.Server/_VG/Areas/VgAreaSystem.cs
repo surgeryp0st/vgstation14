@@ -29,6 +29,24 @@ public sealed class VgAreaSystem : EntitySystem
         return TryGetTile(uid, out var grid, out var tile) ? GetArea((grid, null), tile) : null;
     }
 
+    /// <summary>vg13 locate(/area/...): the area of that type on any map, or the first of its subtypes.</summary>
+    public VgArea? FindArea(string path)
+    {
+        VgArea? child = null;
+        var query = EntityQueryEnumerator<VgAreaMapComponent>();
+        while (query.MoveNext(out _, out var comp))
+        {
+            foreach (var area in comp.Areas)
+            {
+                if (area.Path == path)
+                    return area;
+                if (child == null && area.Path.StartsWith(path + "/"))
+                    child = area;
+            }
+        }
+        return child;
+    }
+
     /// <summary>The grid tile something is on.</summary>
     public bool TryGetTile(EntityUid uid, out EntityUid grid, out Vector2i tile)
     {

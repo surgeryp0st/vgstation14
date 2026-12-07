@@ -629,4 +629,153 @@ public sealed class VgPdaTest
 
         await pair.CleanReturnAsync();
     }
+
+    /// <summary>vg13 PDA/apps/games/spess pets.dm.</summary>
+    [Test]
+    public async Task SpessPets()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        EntityUid user = default, pda = default, other = default;
+        VgPdaComponent comp = default!;
+        VgSpessPet pet = default!, guest = default!;
+
+        List<Dictionary<string, object>> Images() =>
+            ((List<object>) Data(entMan, pda, user)["images"]).Cast<Dictionary<string, object>>().ToList();
+        bool Offers(string act) => Images().Any(i => (string) i["act"] == act);
+
+        await server.WaitAssertion(() =>
+        {
+            var sys = entMan.System<VgPdaSystem>();
+            user = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            pda = Pda(entMan, "PassengerPDA", "Alice", map.GridCoords);
+            other = Pda(entMan, "PassengerPDA", "Bob", map.GridCoords);
+            comp = entMan.GetComponent<VgPdaComponent>(pda);
+            pet = comp.Pet;
+            guest = entMan.GetComponent<VgPdaComponent>(other).Pet;
+            Assert.That(entMan.System<SharedHandsSystem>().TryPickupAnyHand(user, pda));
+            sys.Install((pda, comp), VgPdaSystem.SpessPets);
+            sys.Install((other, entMan.GetComponent<VgPdaComponent>(other)), VgPdaSystem.SpessPets);
+            Do(entMan, pda, user, "app", ("id", VgPdaSystem.SpessPets));
+
+            // The eggs go round; the chosen one is named and starts to hatch.
+            Do(entMan, pda, user, "eggNext");
+            Assert.That((pet.Race, pet.Name), Is.EqualTo(("Borgegg", "Borgitchi")));
+            Do(entMan, pda, user, "eggPrev");
+            Do(entMan, pda, user, "eggPrev");
+            Assert.That((pet.Race, pet.Name), Is.EqualTo(("Syndegg", "Nukitchi")));
+            Do(entMan, pda, user, "eggChose");
+            Assert.That(Data(entMan, pda, user)["naming"], Is.EqualTo(true));
+            Do(entMan, pda, user, "eggName", ("name", "  Rex  "));
+            Assert.That((pet.State, pet.Name), Is.EqualTo((1, "Rex")));
+            Assert.That(Offers("eggHatch"), Is.False);
+        });
+        await pair.RunTicksSync(100);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(pet.Hatching, Is.GreaterThan(1), "the egg ages by the second");
+            Assert.That(pet.Spoken, Is.EqualTo("The egg stands still."));
+
+            // Ten minutes in, it can be helped out.
+            pet.Hatching = 601;
+            Assert.That(Offers("eggHatch"));
+            Do(entMan, pda, user, "eggHatch");
+            Assert.That((pet.State, pet.Level), Is.EqualTo((2, 1)));
+            Assert.That(pet.Spoken, Is.EqualTo("Rex is born!"));
+
+            Do(entMan, pda, user, "eggTalk");
+            Assert.That(pet.SpokenBy);
+            Assert.That(new[] { "arrr", "errr", "newkemm", "madabone?" }, Does.Contain(pet.Spoken));
+
+            // No vg13 areas on the test map: nowhere to walk to, and nobody to meet yet.
+            Do(entMan, pda, user, "eggVisit");
+            Assert.That(pet.Spoken, Is.EqualTo("There is no one to meet nearby."));
+
+            // A wild animal: the fight is settled two seconds later.
+            Do(entMan, pda, user, "eggFight");
+            Assert.That(pet.Spoken, Does.StartWith("Rex runs accross a level"));
+        });
+        await pair.RunTicksSync(150);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(pet.Spoken, Is.EqualTo("Rex has defeated the enemy!").Or.EqualTo("Rex has lost to the enemy!"));
+            Assert.That(pet.Happy > 0 || pet.Hurt > 0);
+            Assert.That(pet.Exp, Is.GreaterThan(0));
+            pet.Hurt = 1;
+            Assert.That(Offers("eggHeal"));
+            Do(entMan, pda, user, "eggHeal");
+            Assert.That(pet.Hurt, Is.Zero);
+
+            // Another hatched pet within three tiles: they meet, and not again for ten minutes.
+            guest.State = 2;
+            guest.Level = 1;
+            guest.Name = "Ian";
+            Do(entMan, pda, user, "eggVisit");
+            Assert.That(pet.Spoken, Is.EqualTo("Rex meets Ian"));
+            Assert.That(guest.Spoken, Is.EqualTo("Ian meets Rex"));
+        });
+        await pair.RunTicksSync(150);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(pet.Spoken, Does.StartWith("Rex and Ian are"));
+            Assert.That(guest.Spoken, Does.StartWith("Ian and Rex are"));
+            Do(entMan, pda, user, "eggVisit");
+            Assert.That(pet.Spoken, Is.EqualTo("There is no one to meet nearby."));
+
+            // Work from level 16: nanocoins, then sleep; the coins go to the ID's bank account at the day's rate.
+            Assert.That(Offers("eggWork"), Is.False);
+            pet.Level = 16;
+            Do(entMan, pda, user, "eggWork");
+            Assert.That(pet.AtWork, Is.EqualTo(600));
+            Assert.That(Offers("eggTalk"), Is.False);
+            pet.AtWork = 2;
+            pet.NextCoin = 1;
+        });
+        await pair.RunTicksSync(150);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(pet.AtWork, Is.Zero);
+            Assert.That(pet.Sleeping, Is.GreaterThan(500));
+            Assert.That(pet.Coins, Is.EqualTo(1));
+            Assert.That(Offers("eggCash"));
+
+            var sys = entMan.System<VgPdaSystem>();
+            var economy = entMan.System<Content.Server._VG.Economy.VgEconomySystem>();
+            var id = entMan.GetComponent<PdaComponent>(pda).ContainedId!.Value;
+            pet.Coins = 100;
+            Do(entMan, pda, user, "eggRate");
+            Assert.That(pet.Spoken, Does.StartWith("At the current rates you will get"));
+            var bank = economy.GetCardAccount(id);
+            var before = bank?.Money ?? 0;
+            Do(entMan, pda, user, "eggCash");
+            if (bank == null)
+            {
+                Assert.That(pet.Spoken, Does.StartWith("Unable to access account."));
+                Assert.That(pet.Coins, Is.EqualTo(100));
+            }
+            else
+            {
+                Assert.That(pet.Coins, Is.Zero);
+                Assert.That(bank.Money - before, Is.EqualTo((int) MathF.Floor(100 * sys.NanocoinRate)));
+            }
+
+            // Left hurt for ten minutes, the pet dies, and that is that.
+            pet.Hurt = 599;
+        });
+        await pair.RunTicksSync(100);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(pet.State, Is.EqualTo(3));
+            Assert.That(Images(), Has.Count.EqualTo(1));
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

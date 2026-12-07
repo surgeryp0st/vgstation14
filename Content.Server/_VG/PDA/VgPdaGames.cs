@@ -489,3 +489,63 @@ public sealed class VgSnakeGame
         }
     }
 }
+
+/// <summary>vg13 /datum/pda_app/spesspets: the virtual pet's state.</summary>
+public sealed class VgSpessPet
+{
+    /// <summary>vg13 game_state: 0 first startup, 1 egg chosen, 2 hatched, 3 dead.</summary>
+    public int State;
+
+    public string Name = "Ianitchi";
+    public int Level;
+    public float Exp;
+    public string Race = "Corgegg";
+
+    /// <summary>Seconds since the egg was chosen.</summary>
+    public int Hatching;
+
+    // vg13 never makes a pet hungry or dirty; the states and their buttons are kept as it has them.
+    public bool Hungry;
+    public bool Dirty;
+
+    /// <summary>Seconds hurt; at 600 the pet dies.</summary>
+    public int Hurt;
+
+    /// <summary>Seconds left of being happy, at work, asleep.</summary>
+    public int Happy;
+    public int AtWork;
+    public int Sleeping;
+
+    /// <summary>vg13 last_spoken: the line under the picture. With <see cref="SpokenBy"/> the pet says it.</summary>
+    public string Spoken = "Corgegg";
+    public bool SpokenBy;
+    public bool SpokenItalic;
+
+    /// <summary>vg13 walk_target: the name of the area the pet wants to see.</summary>
+    public string? WalkTarget;
+    public TimeSpan WalkStart;
+
+    public int TotalHappiness;
+    public int TotalHunger;
+    public int TotalDirty;
+    public int WalkCompleted;
+
+    public int NextCoin;
+    public int Coins;
+
+    /// <summary>vg13 challenged and visited: when each other pet's PDA was last fought or met.</summary>
+    public Dictionary<EntityUid, TimeSpan> Challenged = new();
+    public Dictionary<EntityUid, TimeSpan> Visited = new();
+
+    /// <summary>The name is being asked for (vg13's input dialog).</summary>
+    public bool Naming;
+
+    public TimeSpan NextTick;
+
+    public void Say(string text, bool pet = false, bool italic = false)
+    {
+        Spoken = text;
+        SpokenBy = pet;
+        SpokenItalic = italic;
+    }
+}

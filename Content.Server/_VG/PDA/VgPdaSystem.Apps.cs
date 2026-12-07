@@ -80,6 +80,10 @@ public sealed partial class VgPdaSystem
                 SnakeData(ent, data);
                 break;
 
+            case SpessPets:
+                PetData(ent, data);
+                break;
+
             default:
                 CartridgeData(ent, user, data);
                 break;
@@ -146,6 +150,10 @@ public sealed partial class VgPdaSystem
 
             case Snake:
                 SnakeAction(ent, user, ref args);
+                break;
+
+            case SpessPets:
+                PetAction(ent, ref args);
                 break;
 
             default:
