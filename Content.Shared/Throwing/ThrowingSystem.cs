@@ -182,7 +182,7 @@ public sealed partial class ThrowingSystem : EntitySystem
         ThrowingAngleComponent? throwingAngle = null;
 
         // Give it a l'il spin.
-        if (doSpin)
+        if (doSpin && !vgTileThrow) // VG: nothing spins or turns when thrown in vg13
         {
             if (physics.InvI > 0f && (!TryComp(uid, out throwingAngle) || throwingAngle.AngularVelocity))
             {

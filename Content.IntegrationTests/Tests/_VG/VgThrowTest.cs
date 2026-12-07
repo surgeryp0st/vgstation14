@@ -40,7 +40,6 @@ public sealed class VgThrowTest
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
-        // vg13 tile throws are off by default for now.
         await server.WaitPost(() => server.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.TileThrows, true));
         var map = await pair.CreateTestMap();
         var entMan = server.EntMan;
@@ -64,6 +63,8 @@ public sealed class VgThrowTest
             overLying = entMan.SpawnEntity("Crowbar", At(map.Grid, 1, 7));
 
             // Four tiles east, onto open floor; at a wall three tiles off; at someone standing; past someone lying.
+            // Turned in the hand before it's thrown: vg13 draws an item one way, and nothing spins in flight.
+            entMan.System<SharedTransformSystem>().SetLocalRotation(landing, Angle.FromDegrees(70));
             Assert.That(throwing.TryThrow(landing, new Vector2(4.2f, 0.1f), user: thrower));
             // On a slant, past a wall corner: diagonal steps, round the corner.
             entMan.SpawnEntity("WallSolid", At(map.Grid, 10, 0));
@@ -82,6 +83,8 @@ public sealed class VgThrowTest
             {
                 Assert.That(Pos(entMan, landing), Is.EqualTo(new Vector2(5.5f, 1.5f)), "lands on the clicked tile, at its centre");
                 Assert.That(entMan.HasComponent<ThrownItemComponent>(landing), Is.False, "and the throw is over");
+                Assert.That(entMan.GetComponent<TransformComponent>(landing).LocalRotation.Theta, Is.EqualTo(0).Within(0.001), "upright, not spun");
+                Assert.That(entMan.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(landing).AngularVelocity, Is.EqualTo(0f), "and not spinning");
                 Assert.That(Pos(entMan, atWall), Is.EqualTo(new Vector2(5.5f, 3.5f)), "stops in front of the wall");
                 Assert.That(Pos(entMan, atMob), Is.EqualTo(new Vector2(4.5f, 5.5f)), "stops at the person standing in the way");
                 Assert.That(Pos(entMan, overLying), Is.EqualTo(new Vector2(7.5f, 7.5f)), "flies over someone lying down");
@@ -97,7 +100,6 @@ public sealed class VgThrowTest
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
-        // vg13 tile throws are off by default for now.
         await server.WaitPost(() => server.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.TileThrows, true));
         var map = await pair.CreateTestMap();
         var entMan = server.EntMan;
@@ -127,7 +129,6 @@ public sealed class VgThrowTest
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
-        // vg13 tile throws are off by default for now.
         await server.WaitPost(() => server.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.TileThrows, true));
         var map = await pair.CreateTestMap();
         var entMan = server.EntMan;

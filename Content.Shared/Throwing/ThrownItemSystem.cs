@@ -80,6 +80,10 @@ namespace Content.Shared.Throwing
 
         private void OnSleep(EntityUid uid, ThrownItemComponent thrownItem, ref PhysicsSleepEvent @event)
         {
+            // VG: a vg13 tile throw has no velocity (it steps), so its body may sleep in flight; it ends itself.
+            if (HasComp<Content.Shared._VG.Movement.VgThrownComponent>(uid))
+                return;
+
             StopThrow(uid, thrownItem);
         }
 

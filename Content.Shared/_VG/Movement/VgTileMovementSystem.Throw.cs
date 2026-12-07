@@ -45,6 +45,12 @@ public sealed partial class VgTileMovementSystem
             return true;
 
         EnsureComp<VgGlideComponent>(uid);
+        // vg13: nothing spins in flight (BYOND has no rotation), and an item is drawn the one way it always is,
+        // however it was turned in the thrower's hand. Mobs and furniture keep their facing.
+        if (TryComp<PhysicsComponent>(uid, out var spinning))
+            _physics.SetAngularVelocity(uid, 0f, body: spinning);
+        if (HasComp<Content.Shared.Item.ItemComponent>(uid))
+            _transform.SetLocalRotation(uid, Angle.Zero, xform);
         var frame = ThrowFrame(uid, thrower);
         var start = _transform.GetWorldPosition(xform);
         var startTile = FrameTile(frame, start);
@@ -210,6 +216,13 @@ public sealed partial class VgTileMovementSystem
         var query = EntityQueryEnumerator<VgThrownComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var comp, out var xform))
         {
+            // Nowhere to step: off every map (deleted with its map, in nullspace), or a map or grid itself.
+            if (!xform.ParentUid.IsValid() || xform.MapUid == null)
+            {
+                RemCompDeferred<VgThrownComponent>(uid);
+                continue;
+            }
+
             // Picked up, caught, or otherwise stopped by SS14 (or a drift that's been picked up or anchored).
             ThrownItemComponent? thrown = null;
             if (comp.Drift
