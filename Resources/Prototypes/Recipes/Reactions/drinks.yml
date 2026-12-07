@@ -705,19 +705,20 @@
   products:
     Kalimotxo: 2
 
-- type: reaction
-  id: OrangeLimeSoda
-  requiredMixerCategories:
-  - Stir
-  reactants:
-    JuiceLime:
-      amount: 1
-    JuiceOrange:
-      amount: 1
-    SodaWater:
-      amount: 1
-  products:
-    OrangeLimeSoda: 3
+# VG: disabled (SS14-only; it clashed with a vg13 recipe that uses the same reagents, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: OrangeLimeSoda
+#  requiredMixerCategories:
+#  - Stir
+#  reactants:
+#    JuiceLime:
+#      amount: 1
+#    JuiceOrange:
+#      amount: 1
+#    SodaWater:
+#      amount: 1
+#  products:
+#    OrangeLimeSoda: 3
 
 - type: reaction
   id: Lemonade
@@ -925,17 +926,18 @@
   products:
     PinaColada: 6
 
-- type: reaction
-  id: Posca
-  reactants:
-    TableSalt:
-      amount: 1
-    Vinegar:
-      amount: 1
-    Water:
-      amount: 1
-  products:
-    Posca: 3
+# VG: disabled (SS14-only; it clashed with a vg13 recipe that uses the same reagents, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Posca
+#  reactants:
+#    TableSalt:
+#      amount: 1
+#    Vinegar:
+#      amount: 1
+#    Water:
+#      amount: 1
+#  products:
+#    Posca: 3
 
 - type: reaction
   id: Radler
@@ -1327,15 +1329,16 @@
 
 # VG: WaterBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
-- type: reaction
-  id: WhiteGilgamesh
-  reactants:
-    Beer:
-      amount: 2
-    Milk:
-      amount: 1
-  products:
-    WhiteGilgamesh: 3
+# VG: disabled (SS14-only; it clashed with a vg13 recipe that uses the same reagents, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: WhiteGilgamesh
+#  reactants:
+#    Beer:
+#      amount: 2
+#    Milk:
+#      amount: 1
+#  products:
+#    WhiteGilgamesh: 3
 
 - type: reaction
   id: Cola

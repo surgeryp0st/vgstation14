@@ -166,31 +166,33 @@
     - !type:SpawnEntity
       entity: MaterialGunpowder
 
-- type: reaction
-  id: SolidifyGold
-  impact: Low
-  quantized: true
-  reactants:
-    Gold:
-      amount: 10
-    FrostOil:
-      amount: 5
-  effects:
-  - !type:SpawnEntity
-    entity: IngotGold1
+# VG: disabled (SS14-only; it clashed with a vg13 recipe that uses the same reagents, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: SolidifyGold
+#  impact: Low
+#  quantized: true
+#  reactants:
+#    Gold:
+#      amount: 10
+#    FrostOil:
+#      amount: 5
+#  effects:
+#  - !type:SpawnEntity
+#    entity: IngotGold1
 
-- type: reaction
-  id: SolidifySilver
-  impact: Low
-  quantized: true
-  reactants:
-    Silver:
-      amount: 10
-    FrostOil:
-      amount: 5
-  effects:
-  - !type:SpawnEntity
-    entity: IngotSilver1
+# VG: disabled (SS14-only; it clashed with a vg13 recipe that uses the same reagents, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: SolidifySilver
+#  impact: Low
+#  quantized: true
+#  reactants:
+#    Silver:
+#      amount: 10
+#    FrostOil:
+#      amount: 5
+#  effects:
+#  - !type:SpawnEntity
+#    entity: IngotSilver1
 
 - type: reaction
   id: SolidifyBrass

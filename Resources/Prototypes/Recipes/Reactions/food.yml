@@ -88,25 +88,26 @@
   - !type:SpawnEntity
     entity: FoodDoughCotton
 
-- type: reaction
-  id: CreateCakeBatter
-  impact: Low
-  quantized: true
-  conserveEnergy: false
-  reactants:
-    Flour:
-      amount: 20
-    Butter:
-      amount: 10
-    Egg:
-      amount: 6
-    Sugar:
-      amount: 10
-    Milk:
-      amount: 10
-  effects:
-    - !type:SpawnEntity
-      entity: FoodCakeBatter
+# VG: disabled (SS14-only; it clashed with a vg13 recipe that uses the same reagents, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: CreateCakeBatter
+#  impact: Low
+#  quantized: true
+#  conserveEnergy: false
+#  reactants:
+#    Flour:
+#      amount: 20
+#    Butter:
+#      amount: 10
+#    Egg:
+#      amount: 6
+#    Sugar:
+#      amount: 10
+#    Milk:
+#      amount: 10
+#  effects:
+#    - !type:SpawnEntity
+#      entity: FoodCakeBatter
 
 - type: reaction
   id: CreateButter
