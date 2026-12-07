@@ -226,3 +226,52 @@ public sealed class VgNanoWidth : Container
         return finalSize;
     }
 }
+
+/// <summary>
+/// The canvas tag: pictures at fixed places, as vg13's browser pages lay out their absolutely positioned images (the
+/// PDA's games). <c>images</c> is a list of {src, x, y} in pixels from the top left, drawn in order; one with
+/// <c>act</c> is a button that sends that action, with its <c>arg</c> if it has one. The pictures are the PNGs of
+/// /Textures/_VG/pda_icons/&lt;dir&gt;/.
+/// </summary>
+public sealed class VgNanoCanvas : Control
+{
+    public readonly record struct Image(Texture Texture, Vector2 At, string? Act, string? Arg);
+
+    public List<Image> Images = new();
+
+    /// <summary>The img tag it stands for, if any.</summary>
+    public Content.Shared._VG.NanoUI.Templates.NanoNode? Node;
+
+    public event Action<string, string?>? OnAct;
+
+    public VgNanoCanvas()
+    {
+        MouseFilter = MouseFilterMode.Stop;
+    }
+
+    protected override void Draw(DrawingHandleScreen handle)
+    {
+        foreach (var image in Images)
+        {
+            handle.DrawTextureRect(image.Texture, UIBox2.FromDimensions(image.At * UIScale, image.Texture.Size * UIScale));
+        }
+    }
+
+    protected override void KeyBindDown(GUIBoundKeyEventArgs args)
+    {
+        base.KeyBindDown(args);
+        if (args.Function != Robust.Shared.Input.EngineKeyFunctions.UIClick)
+            return;
+
+        // The topmost button under the pointer.
+        for (var i = Images.Count - 1; i >= 0; i--)
+        {
+            var image = Images[i];
+            if (image.Act == null || !UIBox2.FromDimensions(image.At, image.Texture.Size).Contains(args.RelativePosition))
+                continue;
+            OnAct?.Invoke(image.Act, image.Arg);
+            args.Handle();
+            return;
+        }
+    }
+}

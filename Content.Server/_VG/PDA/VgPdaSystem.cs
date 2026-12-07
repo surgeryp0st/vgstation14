@@ -129,6 +129,12 @@ public sealed partial class VgPdaSystem : EntitySystem
             Desc: "Spam messages won't ring your PDA anymore. Enjoy the quiet."),
         [StationMap] = new("Station Holo-Map ver. 2.0", "General Functions", "pda_map", HasScreen: false, Price: 50,
             Desc: "Displays a holo-map of the station. Useful for finding your way."),
+
+        // vg13 apps/games/.
+        [Minesweeper] = new("Minesweeper", "Games", "pda_game", Price: 5,
+            Desc: "A video game. This old classic from Earth made it all the way to the far reaches of space! Includes station leaderboard."),
+        [Snake] = new("Snake II", "Games", "pda_game", Price: 3,
+            Desc: "A video game. This old classic from Earth made it all the way to the far reaches of space! Includes station leaderboard."),
     };
 
     private static readonly SoundSpecifier TwoBeep = new SoundPathSpecifier("/Audio/Machines/twobeep.ogg");
@@ -142,6 +148,7 @@ public sealed partial class VgPdaSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(_ => _types.Clear());
+        InitializeGames();
         SubscribeLocalEvent<VgPdaComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<VgPdaComponent, VgNanoDataEvent>(OnData);
         SubscribeLocalEvent<VgPdaComponent, VgNanoActionEvent>(OnAction);
@@ -555,6 +562,7 @@ public sealed partial class VgPdaSystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+        GameUpdate(frameTime);
         if (_timing.CurTime < _nextAlarmCheck)
             return;
         _nextAlarmCheck = _timing.CurTime + TimeSpan.FromSeconds(1);

@@ -510,4 +510,123 @@ public sealed class VgPdaTest
 
         await pair.CleanReturnAsync();
     }
+
+    /// <summary>vg13 PDA/apps/games/: Minesweeper and Snake II.</summary>
+    [Test]
+    public async Task Games()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        EntityUid user = default, pda = default;
+        VgPdaComponent comp = default!;
+
+        await server.WaitAssertion(() =>
+        {
+            var sys = entMan.System<VgPdaSystem>();
+            user = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            pda = Pda(entMan, "PassengerPDA", "Alice", map.GridCoords);
+            comp = entMan.GetComponent<VgPdaComponent>(pda);
+            Assert.That(entMan.System<SharedHandsSystem>().TryPickupAnyHand(user, pda));
+            sys.Install((pda, comp), VgPdaSystem.Minesweeper);
+            sys.Install((pda, comp), VgPdaSystem.Snake);
+
+            // Minesweeper: a covered board; the first click starts the game and is never a mine.
+            Do(entMan, pda, user, "app", ("id", VgPdaSystem.Minesweeper));
+            var images = ((List<object>) Data(entMan, pda, user)["images"]).Cast<Dictionary<string, object>>().ToList();
+            Assert.That(images.Count(i => (string) i["act"] == "mineNewGame"), Is.EqualTo(64));
+            Do(entMan, pda, user, "mineNewGame", ("arg", "4,4"));
+            var game = comp.Mines;
+            Assert.That(comp.MineIngame);
+            Assert.That(game.MineCount, Is.EqualTo(10));
+            Assert.That(game.At(4, 4)!.Dug && !game.At(4, 4)!.Mined);
+
+            // A click selects, a second digs; the flag button marks the selected tile.
+            var mine = game.Tiles.First(t => t.Mined);
+            Do(entMan, pda, user, "mineDig", ("arg", $"{mine.X},{mine.Y}"));
+            Assert.That(mine.Selected && !mine.Dug);
+            Do(entMan, pda, user, "mineFlag");
+            Assert.That(mine.Flagged, Is.EqualTo(1));
+            Do(entMan, pda, user, "mineDig", ("arg", $"{mine.X},{mine.Y}"));
+            Assert.That(!mine.Dug && !game.GameOver, "a flagged tile isn't dug");
+
+            // Digging everything else wins and takes the station's high score.
+            foreach (var tile in game.Tiles.Where(t => !t.Mined).ToList())
+            {
+                Do(entMan, pda, user, "mineDig", ("arg", $"{tile.X},{tile.Y}"));
+                Do(entMan, pda, user, "mineDig", ("arg", $"{tile.X},{tile.Y}"));
+            }
+            Assert.That(game.GameOver);
+            Assert.That(game.Face, Is.EqualTo("win"));
+            Assert.That(Data(entMan, pda, user)["bestPlayer"], Is.EqualTo("Alice"));
+
+            Do(entMan, pda, user, "mineDifficulty", ("difficulty", "expert"));
+            Assert.That((game.Columns, game.Rows, game.InitialMines), Is.EqualTo((30, 16, 99)));
+            Assert.That(!comp.MineIngame);
+
+            // A mine ends it; the smiley makes a new board half a second later.
+            Do(entMan, pda, user, "mineNewGame", ("arg", "1,1"));
+            mine = game.Tiles.First(t => t.Mined);
+            Do(entMan, pda, user, "mineDig", ("arg", $"{mine.X},{mine.Y}"));
+            Do(entMan, pda, user, "mineDig", ("arg", $"{mine.X},{mine.Y}"));
+            Assert.That(game.GameOver);
+            Assert.That(game.Face, Is.EqualTo("dead"));
+            Do(entMan, pda, user, "mineReset");
+        });
+        await pair.RunTicksSync(40);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(!comp.MineIngame && !comp.Mines.GameOver);
+            Assert.That(comp.Mines.Tiles.All(t => !t.Dug && !t.Mined));
+
+            // Snake II runs while its player has it on screen.
+            Do(entMan, pda, user, "return");
+            Do(entMan, pda, user, "app", ("id", VgPdaSystem.Snake));
+            Assert.That(entMan.System<Content.Server._VG.NanoUI.VgNanoUiSystem>().Open(pda, user));
+            Do(entMan, pda, user, "snakeLevel", ("level", "9"));
+            Do(entMan, pda, user, "snakeNewGame");
+            Assert.That(comp.SnakeIngame);
+            Assert.That(comp.Snake.Head.X, Is.EqualTo(10));
+        });
+        await pair.RunTicksSync(40);
+
+        var x = 0;
+        await server.WaitAssertion(() =>
+        {
+            x = comp.Snake.Head.X;
+            Assert.That(x, Is.GreaterThan(10), "the snake moves east");
+            Assert.That(!comp.SnakePaused);
+            Assert.That(Data(entMan, pda, user)["images"], Is.Not.Empty);
+
+            // Leaving the application pauses it.
+            Do(entMan, pda, user, "return");
+        });
+        await pair.RunTicksSync(40);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(comp.SnakePaused);
+            var paused = comp.Snake.Head.X;
+            Do(entMan, pda, user, "app", ("id", VgPdaSystem.Snake));
+            Do(entMan, pda, user, "snakeUnPause");
+            Assert.That(!comp.SnakePaused);
+            Assert.That(comp.Snake.Head.X, Is.EqualTo(paused));
+
+            // Eat the egg by hand, then turn back into itself: game over, and the score is kept.
+            comp.Snake.Score = 37;
+            comp.Snake.GameOver = true;
+        });
+        await pair.RunTicksSync(400);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(!comp.SnakeIngame);
+            Assert.That(comp.SnakeScores[9, 0], Is.EqualTo(37));
+            Assert.That(Data(entMan, pda, user)["bestPlayer"], Is.EqualTo("Alice"));
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

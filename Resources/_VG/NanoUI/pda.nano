@@ -266,6 +266,66 @@
     <button act="setFilter" arg-filter="0" selected="{{spamFilter == 0}}">Do nothing.</button>
   </vbox>
 
+{{else if app == 'minesweeper'}}
+  <h4>Minesweeper</h4>
+  <canvas dir="minesweeper" width="{{width}}" height="{{height}}" images="{{images}}"/>
+  {{if mineSettings}}
+    <notice>Changing the settings will reset the game.</notice>
+    <hbox gap="4">
+      <button act="mineDifficulty" arg-difficulty="beginner" selected="{{difficulty == 'beginner'}}">Beginner</button>
+      <button act="mineDifficulty" arg-difficulty="intermediate" selected="{{difficulty == 'intermediate'}}">Intermediate</button>
+      <button act="mineDifficulty" arg-difficulty="expert" selected="{{difficulty == 'expert'}}">Expert</button>
+    </hbox>
+    <hbox gap="4" valign="center">
+      Custom:
+      <input local="mineColumns" value="{{columns}}" width="40"/> columns,
+      <input local="mineRows" value="{{rows}}" width="40"/> rows,
+      <input local="mineMines" value="{{mines}}" width="40"/> mines
+      <button act="mineDifficulty" arg-difficulty="custom" arg-columns="{{local.mineColumns ?? columns}}" arg-rows="{{local.mineRows ?? rows}}" arg-mines="{{local.mineMines ?? mines}}">Set</button>
+    </hbox>
+  {{/if}}
+  {{if difficulty != 'custom'}}
+    {{difficulty}} difficulty highscore held by <b>{{bestPlayer}}</b> (in <b>{{bestTime}}</b> seconds)
+  {{/if}}
+
+{{else if app == 'snake'}}
+  <hbox gap="4" valign="center">
+    <h4>Snake II</h4>
+    <button act="snakeVolume" arg-d="-1">-</button>
+    <img src="snake/snake_volume{{volume}}"/>
+    <button act="snakeVolume" arg-d="1">+</button>
+  </hbox>
+  <canvas dir="snake" width="352" height="204" images="{{images}}"/>
+  {{if !snakeIngame}}
+    (Station Highscore held by <b>{{bestPlayer}}</b>)
+    <hbox gap="2" valign="center">
+      Set speed:
+      {{for n in [1, 2, 3, 4, 5, 6, 7, 8, 9]}}
+        <button act="snakeLevel" arg-level="{{n}}" selected="{{level == n}}">{{n}}</button>
+      {{/for}}
+    </hbox>
+    <hbox gap="2" valign="center">
+      Set labyrinth:
+      <button act="snakeLabyrinth" arg-type="0" selected="{{labyrinth == 0}}">None</button>
+      {{for n in [1, 2, 3, 4, 5, 6, 7]}}
+        <button act="snakeLabyrinth" arg-type="{{n}}" selected="{{labyrinth == n}}">{{n}}</button>
+      {{/for}}
+    </hbox>
+    <hbox gap="4" valign="center">
+      Gyroscope (orient yourself to control):
+      <button act="snakeGyro">{{gyroscope ? 'ON' : 'OFF'}}</button>
+    </hbox>
+  {{/if}}
+  <h4>Controls</h4>
+  <vbox>
+    <img src="snake/pda_snake_arrow_north" act="snakeDir" arg-dir="North"/>
+    <hbox>
+      <img src="snake/pda_snake_arrow_west" act="snakeDir" arg-dir="West"/>
+      <img src="snake/pda_snake_arrow_east" act="snakeDir" arg-dir="East"/>
+    </hbox>
+    <img src="snake/pda_snake_arrow_south" act="snakeDir" arg-dir="South"/>
+  </vbox>
+
 <!-- vg13 PDA/cart/: the cartridge's applications. -->
 {{else if app == 'status'}}
   <h4><icon name="pda_status"/> Station Status Display Interlink</h4>

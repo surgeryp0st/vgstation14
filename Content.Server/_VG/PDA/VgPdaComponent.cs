@@ -85,6 +85,32 @@ public sealed partial class VgPdaComponent : Component
     /// <summary>The Station Holo-Map application's map is up for this mob.</summary>
     public EntityUid? MapWatcher;
 
+    // Minesweeper (bought)
+    public VgMinesweeperGame Mines = new();
+
+    /// <summary>vg13 ingame: the mines are laid.</summary>
+    public bool MineIngame;
+    public bool MineSettings;
+    public TimeSpan? MineResetAt;
+    public TimeSpan MineNextSecond;
+
+    // Snake II (bought)
+    public VgSnakeGame Snake = new();
+    public bool SnakeIngame;
+    public bool SnakePaused;
+    public int SnakeLabyrinth;
+
+    /// <summary>vg13 volume: 0 to 6.</summary>
+    public int SnakeVolume = 6;
+
+    /// <summary>The PDA's own best scores, by speed and maze.</summary>
+    public int[,] SnakeScores = new int[10, 8];
+    public TimeSpan SnakeNextTick;
+
+    /// <summary>Which blink of vg13's game_over() it is on; 0 while playing.</summary>
+    public int SnakeOverPhase;
+    public EntityUid? SnakePlayer;
+
     // Current Events
     public string[] CurrentEvents = Array.Empty<string>();
     public string OnThisDay = string.Empty;

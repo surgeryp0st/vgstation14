@@ -254,6 +254,13 @@ public sealed partial class VgNanoView : BoxContainer
         return true;
     }
 
+    /// <summary>Sends an action that is not a tag's own (a picture of a canvas).</summary>
+    public void SendAction(string act, Dictionary<string, string> args)
+    {
+        if (Interactive)
+            OnAction?.Invoke(act, args);
+    }
+
     public void SendNumber(NanoNode? node, double value)
     {
         if (node == null)

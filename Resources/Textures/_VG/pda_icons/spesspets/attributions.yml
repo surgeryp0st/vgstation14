@@ -1,0 +1,4 @@
+- files: ["spesspets_Borgegg.png", "spesspets_Chimpegg.png", "spesspets_Corgegg.png", "spesspets_Syndegg.png", "spesspets_arrow_left.png", "spesspets_arrow_right.png", "spesspets_bg.png", "spesspets_cash.png", "spesspets_clean.png", "spesspets_dirty.png", "spesspets_egg0.png", "spesspets_egg1.png", "spesspets_egg2.png", "spesspets_egg3.png", "spesspets_feed.png", "spesspets_fight.png", "spesspets_hatch.png", "spesspets_heal.png", "spesspets_hunger.png", "spesspets_hurt.png", "spesspets_mine.png", "spesspets_rate.png", "spesspets_sleep.png", "spesspets_talk.png", "spesspets_visit.png", "spesspets_walk.png", "spesspets_work.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/icons/pda_icons/spesspets_icons"
+  source: "https://github.com/vgstation-coders/vgstation13"

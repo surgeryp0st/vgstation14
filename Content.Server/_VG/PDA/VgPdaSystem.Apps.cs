@@ -72,6 +72,14 @@ public sealed partial class VgPdaSystem
                 data["spamFilter"] = comp.SpamFilter;
                 break;
 
+            case Minesweeper:
+                MinesweeperData(ent, data);
+                break;
+
+            case Snake:
+                SnakeData(ent, data);
+                break;
+
             default:
                 CartridgeData(ent, user, data);
                 break;
@@ -130,6 +138,14 @@ public sealed partial class VgPdaSystem
 
             case SpamFilter when args.Action == "setFilter" && args.TryGetInt("filter", out var filter):
                 comp.SpamFilter = Math.Clamp(filter, 0, 2);
+                break;
+
+            case Minesweeper:
+                MinesweeperAction(ent, ref args);
+                break;
+
+            case Snake:
+                SnakeAction(ent, user, ref args);
                 break;
 
             default:

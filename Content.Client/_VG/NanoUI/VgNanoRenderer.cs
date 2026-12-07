@@ -24,7 +24,7 @@ public sealed class VgNanoRenderer(VgNanoView view)
 
     private static readonly HashSet<string> InlineControls = new()
     {
-        "button", "toggle", "number", "bar", "icon", "sprite", "input", "select", "checkbox",
+        "button", "toggle", "number", "bar", "icon", "sprite", "input", "select", "checkbox", "img",
     };
 
     private static bool IsInline(NanoNode n) => n.IsText || TextTags.Contains(n.Tag) || InlineControls.Contains(n.Tag);
@@ -328,6 +328,8 @@ public sealed class VgNanoRenderer(VgNanoView view)
             "checkbox" => CheckBox(node, old),
             "tab" => Block(node.Children, style, old),
             "mask" => Mask(node, old),
+            "canvas" => Canvas(node, old),
+            "img" => Img(node, old),
             _ => Unknown(node, style, old),
         };
 
@@ -743,6 +745,53 @@ public sealed class VgNanoRenderer(VgNanoView view)
             bar.MinWidth = width >= 1 ? width : 236;
         }
         return bar;
+    }
+
+    /// <summary>One picture of /Textures/_VG/pda_icons/ in the text; with <c>act</c> it is a button.</summary>
+    private Control Img(NanoNode node, Control? old)
+    {
+        var img = Reuse(old, "img", () =>
+        {
+            var c = new VgNanoCanvas { VerticalAlignment = Control.VAlignment.Center };
+            c.OnAct += (_, _) => { if (c.Node != null) view.SendAction(c.Node, null); };
+            return c;
+        });
+        img.Node = node;
+        img.Images.Clear();
+        if (VgNanoStyle.Texture(new ResPath($"/Textures/_VG/pda_icons/{node.AttrText("src")}.png")) is { } texture)
+        {
+            img.MinSize = img.SetSize = texture.Size;
+            img.Images.Add(new VgNanoCanvas.Image(texture, Vector2.Zero, node.Has("act") ? "act" : null, null));
+        }
+        return img;
+    }
+
+    private Control Canvas(NanoNode node, Control? old)
+    {
+        var canvas = Reuse(old, "canvas", () =>
+        {
+            var c = new VgNanoCanvas { HorizontalAlignment = Control.HAlignment.Left };
+            c.OnAct += (act, arg) => view.SendAction(act, arg == null ? new() : new() { ["arg"] = arg });
+            return c;
+        });
+        canvas.MinSize = canvas.SetSize = new Vector2((float) node.AttrNumber("width", 32), (float) node.AttrNumber("height", 32));
+
+        var dir = node.AttrText("dir");
+        canvas.Images.Clear();
+        if (node.Attr("images") is { Kind: VgNanoKind.List, Items: { } items })
+        {
+            foreach (var item in items)
+            {
+                if (VgNanoStyle.Texture(new ResPath($"/Textures/_VG/pda_icons/{dir}/{item.Get("src").AsText()}.png")) is not { } texture)
+                    continue;
+                var act = item.Get("act");
+                var arg = item.Get("arg");
+                canvas.Images.Add(new VgNanoCanvas.Image(texture,
+                    new Vector2((float) item.Get("x").AsNumber(), (float) item.Get("y").AsNumber()),
+                    act.IsNull ? null : act.AsText(), arg.IsNull ? null : arg.AsText()));
+            }
+        }
+        return canvas;
     }
 
     private static Control Icon(NanoNode node, Control? old)
