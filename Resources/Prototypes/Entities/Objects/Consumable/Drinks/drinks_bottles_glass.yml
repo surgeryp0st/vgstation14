@@ -451,7 +451,8 @@
 
 - type: entity
   parent: DrinkBottleWhiskey
-  id: DrinkWhiskeyBottleFull
+  id: SS14DrinkWhiskeyBottleFull # VG: dormant; DrinkWhiskeyBottleFull is vg13's VgDrinkBottleWhiskey
+  categories: [ HideSpawnMenu ] # VG
   suffix: Full
   components:
   - type: Solution
@@ -638,3 +639,9 @@
     localizedLabel: reagent-name-sake
   - type: Sprite
     sprite: Objects/Consumable/Drinks/sakebottle.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgDrinkBottleWhiskey
+  id: DrinkWhiskeyBottleFull
+  categories: [ HideSpawnMenu ]

@@ -121,7 +121,8 @@
 
 - type: entity
   parent: [DrinkBaseMaterialStrongMetal, SolutionSmall, DrinkBase]
-  id: DrinkShaker
+  id: SS14DrinkShaker # VG: dormant; DrinkShaker is vg13's VgDrinkShaker
+  categories: [ HideSpawnMenu ] # VG
   name: shaker
   description: The trusty mixing buddy of the bartender.
   components:
@@ -149,7 +150,7 @@
     - Shake
 
 - type: entity
-  parent: DrinkShaker
+  parent: SS14DrinkShaker
   id: DrinkShakerGold
   name: golden shaker
   description: A gold-plated shaker given as a token of appreciation for years of service. It doesn't make the drinks taste any different.
@@ -291,3 +292,9 @@
         Quantity: 30
   - type: Sprite
     sprite: Objects/Consumable/Drinks/shake-white.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgDrinkShaker
+  id: DrinkShaker
+  categories: [ HideSpawnMenu ]

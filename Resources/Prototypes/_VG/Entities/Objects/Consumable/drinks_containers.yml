@@ -1,0 +1,188 @@
+# vg13's drinking glass, mugs, flasks, shaker and cola (reagent_containers/food/drinks.dm, drinks/drinkingglass.dm).
+# SS14's ids are aliases of these.
+
+# vg13 /obj/item/weapon/reagent_containers/food/drinks/drinkingglass: looks, name and description follow the drink
+# (VgDrinkingGlassSystem, vgGlass prototypes).
+- type: entity
+  parent: [ DrinkBaseMaterialGlass, DrinkBaseCup ]
+  id: VgDrinkingGlass
+  name: drinking glass
+  description: Your standard drinking glass.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/drinks.rsi
+    layers:
+    - state: glass_empty
+      map: ["enum.VgGlassLayers.Base"]
+    - sprite: _VG/obj/reagentfillings.rsi
+      state: glass
+      map: ["enum.VgGlassLayers.Fill"]
+      visible: false
+  - type: Item
+    size: Small
+    sprite: _VG/mob/in-hand/drinkingglass.rsi
+    heldPrefix: glass_empty
+  - type: Solution
+    solution:
+      maxVol: 50
+  - type: Appearance
+  # Only for what it sends the client (fill fraction, colour, main reagent): VgDrinkingGlassVisualsSystem draws it.
+  - type: SolutionContainerVisuals
+    solutionName: drink
+  - type: VgDrinkingGlass
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 5
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:SpillBehavior { }
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 1
+            max: 1
+        transferForensics: true
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 25
+
+# vg13 /obj/item/weapon/reagent_containers/food/drinks/mug
+- type: entity
+  parent: [ DrinkBaseMaterialMetal, DrinkBaseCup ]
+  id: VgDrinkMug
+  name: mug
+  description: A simple mug.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cafe.rsi
+    layers:
+    - state: mug_empty
+      map: ["enum.VgGlassLayers.Base"]
+    - sprite: _VG/obj/reagentfillings.rsi
+      state: mug
+      map: ["enum.VgGlassLayers.Fill"]
+      visible: false
+  - type: Item
+    size: Small
+    sprite: _VG/mob/in-hand/drinkingglass.rsi
+    heldPrefix: mug_empty
+  - type: Solution
+    solution:
+      maxVol: 30
+  - type: Appearance
+  # Only for what it sends the client (fill fraction, colour, main reagent): VgDrinkingGlassVisualsSystem draws it.
+  - type: SolutionContainerVisuals
+    solutionName: drink
+  - type: VgDrinkingGlass
+    mug: true
+    emptyState: mug_empty
+    plainState: mug_empty
+
+# vg13 /obj/item/weapon/reagent_containers/food/drinks/gromitmug
+- type: entity
+  parent: [ DrinkBaseMaterialMetal, DrinkBaseCup ]
+  id: VgDrinkGromitMug
+  name: Gromit Mug
+  description: Gromit Mug.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/cafe.rsi
+    state: gromitmug
+  - type: Item
+    size: Small
+    sprite: _VG/mob/in-hand/drinkingglass.rsi
+    heldPrefix: mug_empty
+  - type: Solution
+    solution:
+      maxVol: 30
+
+# vg13 /obj/item/weapon/reagent_containers/food/drinks/flask
+- type: entity
+  parent: [ DrinkBaseMaterialStrongMetal, DrinkBase ]
+  id: VgDrinkFlask
+  name: Captain's flask
+  description: A metal flask belonging to the captain.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/drinks.rsi
+    state: flask
+  - type: Item
+    size: Small
+    sprite: _VG/mob/in-hand/drinkingglass.rsi
+    heldPrefix: flask
+  - type: Solution
+    solution:
+      maxVol: 60
+  - type: FitsInDispenser
+    solution: drink
+
+# vg13 /obj/item/weapon/reagent_containers/food/drinks/flask/detflask
+- type: entity
+  parent: VgDrinkFlask
+  id: VgDrinkFlaskDet
+  name: Detective's flask
+  description: A metal flask with a leather band and golden badge belonging to the detective.
+  components:
+  - type: Sprite
+    state: detflask
+  - type: Item
+    heldPrefix: detflask
+
+# vg13 /obj/item/weapon/reagent_containers/food/drinks/flask/barflask
+- type: entity
+  parent: VgDrinkFlask
+  id: VgDrinkFlaskBar
+  name: flask
+  description: For those who can't be bothered to hang out at the bar to drink.
+  components:
+  - type: Sprite
+    state: barflask
+  - type: Item
+    heldPrefix: barflask
+
+# vg13 /obj/item/weapon/reagent_containers/food/drinks/shaker
+- type: entity
+  parent: SS14DrinkShaker
+  id: VgDrinkShaker
+  name: Shaker
+  description: A metal shaker to mix drinks in.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/drinks.rsi
+    state: shaker
+  - type: Item
+    sprite: _VG/mob/in-hand/drinkingglass.rsi
+    heldPrefix: shaker
+  - type: Solution
+    solution:
+      maxVol: 100
+
+# vg13 /obj/item/weapon/reagent_containers/food/drinks/soda_cans/cola
+- type: entity
+  parent: VgDrinkVendingCan
+  id: VgDrinkSodaCansCola
+  name: Space Cola
+  description: Cola. in space.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/drinks.rsi
+    state: cola
+  - type: Item
+    sprite: _VG/mob/in-hand/drinkingglass.rsi
+    heldPrefix: cola
+  - type: Solution
+    solution:
+      maxVol: 50
+      reagents:
+      - ReagentId: Cola
+        Quantity: 30
+  - type: Tag
+    tags:
+    - Cola
+    - DrinkCan

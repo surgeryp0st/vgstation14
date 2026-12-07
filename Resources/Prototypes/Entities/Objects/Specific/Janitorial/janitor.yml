@@ -299,7 +299,8 @@
 
 - type: entity
   parent: [SolutionMopSmall, BaseItem]
-  id: RagItem
+  id: SS14RagItem # VG: dormant; RagItem is vg13's VgRag
+  categories: [ HideSpawnMenu ] # VG
   name: damp rag
   description: For cleaning up messes, you suppose.
   components:
@@ -387,3 +388,9 @@
   components:
   - type: Tool
     speedModifier: 1.5
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgRag
+  id: RagItem
+  categories: [ HideSpawnMenu ]

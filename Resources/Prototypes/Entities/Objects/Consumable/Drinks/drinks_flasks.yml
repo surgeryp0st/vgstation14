@@ -55,7 +55,8 @@
 
 - type: entity
   parent: FlaskBase
-  id: DrinkDetFlask
+  id: SS14DrinkDetFlask # VG: dormant; DrinkDetFlask is vg13's VgDrinkFlaskDet
+  categories: [ HideSpawnMenu ] # VG
   name: inspector's flask
   description: A metal flask with a leather band and golden badge belonging to the inspector.
   components:
@@ -73,7 +74,8 @@
 
 - type: entity
   parent: FlaskBase
-  id: DrinkFlask
+  id: SS14DrinkFlask # VG: dormant; DrinkFlask is vg13's VgDrinkFlask
+  categories: [ HideSpawnMenu ] # VG
   name: captain's flask
   description: A metal flask belonging to the captain.
   components:
@@ -82,7 +84,8 @@
 
 - type: entity
   parent: FlaskBase
-  id: DrinkFlaskBar
+  id: SS14DrinkFlaskBar # VG: dormant; DrinkFlaskBar is vg13's VgDrinkFlaskBar
+  categories: [ HideSpawnMenu ] # VG
   name: flask
   description: A reusable metal flask. Classier than drinking straight from a bottle.
   components:
@@ -110,3 +113,19 @@
     qualities:
     - Rolling # Perfectly cylindrical flask
     speedModifier: 0.75
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgDrinkFlaskDet
+  id: DrinkDetFlask
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgDrinkFlask
+  id: DrinkFlask
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgDrinkFlaskBar
+  id: DrinkFlaskBar
+  categories: [ HideSpawnMenu ]

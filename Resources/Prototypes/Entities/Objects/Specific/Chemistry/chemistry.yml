@@ -162,7 +162,8 @@
   name: beaker
   parent: BaseBeaker
   description: Used to contain a moderate amount of chemicals and solutions.
-  id: Beaker
+  id: SS14Beaker # VG: dormant; Beaker is vg13's VgBeaker
+  categories: [ HideSpawnMenu ] # VG
   components:
   - type: Spillable
     solution: beaker
@@ -179,7 +180,7 @@
 
 - type: entity
   suffix: cryoxadone
-  parent: Beaker
+  parent: SS14Beaker
   id: CryoxadoneBeakerSmall
   components:
   - type: Label
@@ -191,7 +192,7 @@
         Quantity: 60
 
 - type: entity
-  parent: Beaker
+  parent: SS14Beaker
   id: BeakerSmallArith
   suffix: arithrazine
   components:
@@ -204,7 +205,7 @@
         Quantity: 60
 
 - type: entity
-  parent: Beaker
+  parent: SS14Beaker
   id: BeakerSmallSigy
   suffix: sigynate
   components:
@@ -217,7 +218,7 @@
         Quantity: 60
 
 - type: entity
-  parent: Beaker
+  parent: SS14Beaker
   id: BeakerSmallPhal
   suffix: phalanximine
   components:
@@ -230,7 +231,7 @@
         Quantity: 60
 
 - type: entity
-  parent: Beaker
+  parent: SS14Beaker
   id: BeakerSmallDiph
   suffix: diphenhydramine
   components:
@@ -243,7 +244,7 @@
         Quantity: 60
 
 - type: entity
-  parent: Beaker
+  parent: SS14Beaker
   id: BeakerSmallBruiz
   suffix: bruizine
   components:
@@ -256,7 +257,7 @@
         Quantity: 60
 
 - type: entity
-  parent: Beaker
+  parent: SS14Beaker
   id: BeakerSmallLace
   suffix: lacerinol
   components:
@@ -272,7 +273,8 @@
   name: large beaker
   parent: [SolutionNormal, BaseBeaker]
   description: Used to contain a large amount of chemicals or solutions.
-  id: LargeBeaker
+  id: SS14LargeBeaker # VG: dormant; LargeBeaker is vg13's VgLargeBeaker
+  categories: [ HideSpawnMenu ] # VG
   components:
   - type: Spillable
     solution: beaker
@@ -365,7 +367,8 @@
   name: dropper
   parent: [SolutionInjector, SolutionToolTiny, BaseItem]
   description: Used to transfer small amounts of chemical solution between containers.
-  id: Dropper
+  id: SS14Dropper # VG: dormant; Dropper is vg13's VgDropper
+  categories: [ HideSpawnMenu ] # VG
   components:
   - type: Sprite
     sprite: Objects/Specific/Chemistry/dropper.rsi
@@ -408,7 +411,7 @@
   - type: PhysicalComposition
 
 - type: entity
-  parent: Dropper
+  parent: SS14Dropper
   id: BorgDropper
   name: hydraulic pipette
   description: State-of-the-art hydraulic dropper built for cyborgs.
@@ -677,3 +680,19 @@
       tags:
       - Pill
   - type: Dumpable
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBeaker
+  id: Beaker
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgLargeBeaker
+  id: LargeBeaker
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgDropper
+  id: Dropper
+  categories: [ HideSpawnMenu ]

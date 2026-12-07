@@ -86,8 +86,8 @@
 /obj/item/weapon/batteringram: null
 /obj/item/device/eftpos: null
 /obj/item/device/taperecorder: null
-/obj/item/weapon/reagent_containers/glass/bucket: Bucket
-/obj/item/weapon/reagent_containers/spray/cleaner: SprayBottleSpaceCleaner
+/obj/item/weapon/reagent_containers/glass/bucket: VgBucket
+/obj/item/weapon/reagent_containers/spray/cleaner: VgSprayCleaner
 /obj/item/weapon/storage/box/lights/he: BoxLighttube
 /obj/item/weapon/storage/box/labels: null
 /obj/item/weapon/camera_assembly: null
@@ -101,7 +101,7 @@
 /obj/item/weapon/storage/box/pillbottles: BoxPillCanister
 /obj/item/weapon/book/manual/chemistry_manual: null
 /obj/item/weapon/reagent_containers/glass/jar/erlenmeyer: null
-/obj/item/weapon/reagent_containers/hypospray: Hypospray
+/obj/item/weapon/reagent_containers/hypospray: VgHypospray
 /obj/item/weapon/reagent_containers/syringe/giant/chloral: VgGiantSyringeChloral
 /obj/item/weapon/reagent_containers/syringe/giant: VgGiantSyringe
 /obj/item/weapon/storage/pill_bottle/inaprovaline: VgPillBottleInaprovaline
@@ -188,7 +188,7 @@
 /obj/item/weapon/storage/lockbox/lawgiver/with_magazine: null
 
 # Food and drink
-/obj/item/weapon/reagent_containers/food/drinks/beer: DrinkBeerCan
+/obj/item/weapon/reagent_containers/food/drinks/beer: VgDrinkBeer
 /obj/item/weapon/reagent_containers/food/drinks/milk: DrinkMilkCarton
 /obj/item/weapon/reagent_containers/food/drinks/soymilk: DrinkSoyMilkCarton
 /obj/item/weapon/reagent_containers/food/drinks/flour: VgCondimentFlour
@@ -426,7 +426,7 @@
 /obj/item/device/paicard: PersonalAI
 /obj/item/weapon/gun/energy/ionrifle: null
 /obj/item/weapon/gun/projectile/detective: WeaponRevolverInspector
-/obj/item/weapon/reagent_containers/food/drinks/soda_cans/cola: DrinkColaCan
+/obj/item/weapon/reagent_containers/food/drinks/soda_cans/cola: VgDrinkSodaCansCola
 
 # Loose items on Box (tgstation.dmm) that name matching misses
 /obj/item/weapon/coin/silver: TreasureCoinSilver
@@ -453,7 +453,7 @@
 /obj/item/weapon/bedsheet/captain: BedsheetCaptain
 /obj/item/weapon/storage/fancy/crayons: CrayonBox
 /obj/item/weapon/storage/fancy/matchbox: Matchbox
-/obj/item/weapon/reagent_containers/food/drinks/drinkingglass: DrinkGlass
+/obj/item/weapon/reagent_containers/food/drinks/drinkingglass: VgDrinkingGlass
 /obj/item/weapon/reagent_containers/food/condiment/peppermill: VgCondimentPeppermill
 /obj/item/weapon/am_containment: AmeJar
 /obj/item/stack/sheet/mineral/plasma: SheetPlasma
@@ -477,10 +477,10 @@
 /obj/item/weapon/card/id/captains_spare: CaptainIDCard
 /obj/item/weapon/storage/bible: Bible
 /obj/item/weapon/shard: ShardGlass
-/obj/item/weapon/reagent_containers/glass/rag: RagItem
+/obj/item/weapon/reagent_containers/glass/rag: VgRag
 /obj/item/weapon/reagent_containers/food/snacks/sliceable/pizza/margherita: VgFoodSliceablePizzaMargherita
 /obj/item/weapon/reagent_containers/food/snacks/bananabreadslice: VgFoodBananabreadslice
-/obj/item/weapon/reagent_containers/food/drinks/gromitmug: DrinkMug
+/obj/item/weapon/reagent_containers/food/drinks/gromitmug: VgDrinkGromitMug
 /obj/item/stack/rcd_ammo: RCDAmmo
 /obj/item/device/radio/headset/headset_medsci: ClothingHeadsetMedicalScience
 /obj/item/device/deskbell: DeskBell

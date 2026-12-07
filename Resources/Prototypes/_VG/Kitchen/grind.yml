@@ -70,6 +70,10 @@
   id: DrinkCanBase
   mortar: { Aluminium: 10 }
 
+- type: vgGrind
+  id: VgDrinkVendingCan
+  mortar: { Aluminium: 10 }
+
 # --- Produce: ground from its nutriment (times the factor), and juiced by potency; the mortar makes a fixed amount.
 - type: vgGrind
   id: VgProduceSoybeans

@@ -11,7 +11,175 @@
       "name": "mug_empty"
     },
     {
+      "name": "gromitmug"
+    },
+    {
+      "name": "yinyang"
+    },
+    {
+      "name": "acidtea",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "dantea",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "mint"
+    },
+    {
       "name": "tea"
+    },
+    {
+      "name": "greentea"
+    },
+    {
+      "name": "fancydan"
+    },
+    {
+      "name": "coffee"
+    },
+    {
+      "name": "latte"
+    },
+    {
+      "name": "cappuccino"
+    },
+    {
+      "name": "espresso"
+    },
+    {
+      "name": "tonio",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "passione"
+    },
+    {
+      "name": "doppio"
+    },
+    {
+      "name": "exchamomile"
+    },
+    {
+      "name": "chamomile"
+    },
+    {
+      "name": "singularitea",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "gyro",
+      "delays": [
+        [
+          0.045,
+          0.045,
+          0.045,
+          0.045,
+          0.045,
+          0.045
+        ]
+      ]
+    },
+    {
+      "name": "redtea"
+    },
+    {
+      "name": "chifir"
+    },
+    {
+      "name": "plasmatea",
+      "delays": [
+        [
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05
+        ]
+      ]
+    },
+    {
+      "name": "seccoffee",
+      "delays": [
+        [
+          1.4,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "etank"
+    },
+    {
+      "name": "detcoffee"
+    },
+    {
+      "name": "medcoffee"
+    },
+    {
+      "name": "greytea"
+    },
+    {
+      "name": "gravsingularitea",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
     }
   ]
 }

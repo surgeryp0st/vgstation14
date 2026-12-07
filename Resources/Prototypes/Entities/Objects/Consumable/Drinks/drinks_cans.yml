@@ -73,7 +73,8 @@
 
 - type: entity
   parent: DrinkColaCanBase
-  id: DrinkColaCan
+  id: SS14DrinkColaCan # VG: dormant; DrinkColaCan is vg13's VgDrinkSodaCansCola
+  categories: [ HideSpawnMenu ] # VG
   suffix: Full
   components:
   - type: Solution
@@ -425,7 +426,8 @@
 
 - type: entity
   parent: DrinkCanBaseFull
-  id: DrinkBeerCan
+  id: SS14DrinkBeerCan # VG: dormant; DrinkBeerCan is vg13's VgDrinkBeer
+  categories: [ HideSpawnMenu ] # VG
   name: beer can
   description: Small joy, big taste, no worries!
   components:
@@ -462,3 +464,14 @@
     tags:
     - Wine
     - DrinkCan
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgDrinkSodaCansCola
+  id: DrinkColaCan
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgDrinkBeer
+  id: DrinkBeerCan
+  categories: [ HideSpawnMenu ]

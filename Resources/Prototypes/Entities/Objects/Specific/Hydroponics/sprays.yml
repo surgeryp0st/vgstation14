@@ -1,6 +1,7 @@
 - type: entity
   parent: SprayBottleBase
-  id: PlantBGoneSpray
+  id: SS14PlantBGoneSpray # VG: dormant; PlantBGoneSpray is vg13's VgPlantBGone
+  categories: [ HideSpawnMenu ] # VG
   name: Plant-B-Gone
   suffix: "Filled"
   description: Kills those pesky weeds!
@@ -59,3 +60,9 @@
         Quantity: 60
   - type: Item
     sprite: Objects/Tools/Hydroponics/sprays.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgPlantBGone
+  id: PlantBGoneSpray
+  categories: [ HideSpawnMenu ]

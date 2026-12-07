@@ -109,7 +109,8 @@
 # Mugs
 - type: entity
   parent: DrinkBaseMug
-  id: DrinkMug
+  id: SS14DrinkMug # VG: dormant; DrinkMug is vg13's VgDrinkMug
+  categories: [ HideSpawnMenu ] # VG
   name: mug
   description: A plain white mug.
   components:
@@ -335,3 +336,9 @@
 
 #[1] https://en.wikipedia.org/wiki/Cup
 #[2] https://en.wikipedia.org/wiki/Mug
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgDrinkMug
+  id: DrinkMug
+  categories: [ HideSpawnMenu ]

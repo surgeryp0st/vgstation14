@@ -47,7 +47,8 @@
 
 - type: entity
   parent: [SolutionToolSmall, BaseHypospray, BaseGrandTheftContraband]
-  id: Hypospray
+  id: SS14Hypospray # VG: dormant; Hypospray is vg13's VgHypospray
+  categories: [ HideSpawnMenu ] # VG
   name: hypospray
   description: A sterile injector for rapid administration of drugs to patients.
   components:
@@ -733,3 +734,9 @@
       reagents:
       - ReagentId: JuiceThatMakesYouWeh
         Quantity: 60 # Need at least 50 to transform
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgHypospray
+  id: Hypospray
+  categories: [ HideSpawnMenu ]

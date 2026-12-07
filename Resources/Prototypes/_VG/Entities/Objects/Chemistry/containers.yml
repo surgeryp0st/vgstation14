@@ -1,0 +1,246 @@
+# vg13's beakers, bucket, sprays, hypospray, dropper and rag (code/modules/reagents/reagent_containers), with vg13's
+# names, descriptions, volumes and sprites on SS14's container components. SS14's ids are aliases of these.
+
+# vg13 /obj/item/weapon/reagent_containers/glass/beaker
+- type: entity
+  parent: SS14Beaker
+  id: VgBeaker
+  name: beaker
+  description: A beaker. Can hold up to 50 units.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/containers/beaker.rsi
+    layers:
+    - state: icon
+    - state: fill1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: Item
+    sprite: _VG/obj/containers/beaker.rsi
+  - type: Solution
+    solution:
+      maxVol: 50
+  - type: SolutionContainerVisuals
+    maxFillLevels: 7
+    fillBaseName: fill
+    inHandsMaxFillLevels: 0
+    inHandsFillBaseName: null
+
+# vg13 /obj/item/weapon/reagent_containers/glass/beaker/large
+- type: entity
+  parent: SS14LargeBeaker
+  id: VgLargeBeaker
+  name: large beaker
+  description: A large beaker. Can hold up to 100 units.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/containers/beakerlarge.rsi
+    layers:
+    - state: icon
+    - state: fill1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: Item
+    sprite: _VG/obj/containers/beakerlarge.rsi
+  - type: Solution
+    solution:
+      maxVol: 100
+  - type: SolutionContainerVisuals
+    maxFillLevels: 7
+    fillBaseName: fill
+    inHandsMaxFillLevels: 0
+    inHandsFillBaseName: null
+
+# vg13 /obj/item/weapon/reagent_containers/glass/beaker/cryoxadone
+- type: entity
+  parent: VgBeaker
+  id: VgBeakerCryoxadone
+  suffix: cryoxadone
+  components:
+  - type: Solution
+    solution:
+      maxVol: 50
+      reagents:
+      - ReagentId: Cryoxadone
+        Quantity: 30
+
+# vg13 /obj/item/weapon/reagent_containers/glass/beaker/sulphuric
+- type: entity
+  parent: VgBeaker
+  id: VgBeakerSulphuric
+  suffix: sulphuric acid
+  components:
+  - type: Solution
+    solution:
+      maxVol: 50
+      reagents:
+      - ReagentId: SulfuricAcid
+        Quantity: 50
+
+# vg13 /obj/item/weapon/reagent_containers/glass/bucket
+- type: entity
+  parent: SS14Bucket
+  id: VgBucket
+  name: plastic bucket
+  description: Can be used to store, carry, and pour reagents.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/containers/bucket.rsi
+    layers:
+    - state: icon
+    - state: fill1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: Item
+    sprite: _VG/obj/containers/bucket.rsi
+    size: Normal
+  - type: Clothing
+    sprite: _VG/obj/containers/bucket.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+  - type: Solution
+    solution:
+      maxVol: 150
+  - type: SolutionTransfer
+    transferAmount: 20
+    minTransferAmount: 10
+    maxTransferAmount: 150
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    fillBaseName: fill
+    inHandsMaxFillLevels: 0
+    inHandsFillBaseName: null
+
+# vg13 /obj/item/weapon/reagent_containers/spray
+- type: entity
+  parent: SS14SprayBottle
+  id: VgSprayBottle
+  name: spray bottle
+  description: A spray bottle, with an unscrewable top.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/containers/spray.rsi
+    layers:
+    - state: icon
+    - state: fill1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: Item
+    sprite: _VG/obj/containers/spray.rsi
+  - type: Solution
+    solution:
+      maxVol: 250
+  - type: SolutionContainerVisuals
+    maxFillLevels: 3
+    fillBaseName: fill
+    inHandsMaxFillLevels: 0
+    inHandsFillBaseName: null
+
+# vg13 /obj/item/weapon/reagent_containers/spray/cleaner
+- type: entity
+  parent: VgSprayBottle
+  id: VgSprayCleaner
+  name: space cleaner
+  suffix: ""
+  description: BLAM!-brand non-foaming space cleaner!
+  components:
+  - type: Solution
+    solution:
+      maxVol: 250
+      reagents:
+      - ReagentId: SpaceCleaner
+        Quantity: 250
+
+# vg13 /obj/item/weapon/reagent_containers/spray/plantbgone
+- type: entity
+  parent: SS14PlantBGoneSpray
+  id: VgPlantBGone
+  name: Plant-B-Gone
+  suffix: ""
+  description: Kills those pesky weeds!
+  components:
+  - type: Sprite
+    sprite: _VG/obj/containers/plantbgone.rsi
+    state: icon
+  - type: Item
+    sprite: _VG/obj/containers/plantbgone.rsi
+    heldPrefix: null
+  - type: Solution
+    solution:
+      maxVol: 250
+      reagents:
+      - ReagentId: PlantBGone
+        Quantity: 250
+
+# vg13 /obj/item/weapon/reagent_containers/hypospray: comes loaded with doctor's delight.
+- type: entity
+  parent: SS14Hypospray
+  id: VgHypospray
+  name: hypospray
+  description: The DeForest Medical Corporation hypospray is a sterile, air-needle autoinjector for rapid administration of drugs to patients.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/containers/hypospray.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/containers/hypospray.rsi
+  - type: Solution
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: DoctorsDelight
+        Quantity: 30
+  - type: SolutionContainerVisuals
+    maxFillLevels: 0
+    fillBaseName: null
+
+# vg13 /obj/item/weapon/reagent_containers/dropper
+- type: entity
+  parent: SS14Dropper
+  id: VgDropper
+  name: dropper
+  description: A dropper. Transfers 5 units.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/containers/dropper.rsi
+    layers:
+    - state: icon
+    - state: fill1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: Item
+    sprite: _VG/obj/containers/dropper.rsi
+  - type: Solution
+    solution:
+      maxVol: 5
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    fillBaseName: fill
+    changeColor: false
+    inHandsMaxFillLevels: 0
+    inHandsFillBaseName: null
+
+# vg13 /obj/item/weapon/reagent_containers/glass/rag
+- type: entity
+  parent: SS14RagItem
+  id: VgRag
+  name: rag
+  description: For cleaning up messes, you suppose.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/containers/rag.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/containers/rag.rsi
+    size: Tiny
+  - type: SolutionContainerVisuals
+    maxFillLevels: 0
+    fillBaseName: null
+  - type: Clothing
+    sprite: _VG/obj/containers/rag.rsi
+    slots:
+    - MASK
+    quickEquip: false

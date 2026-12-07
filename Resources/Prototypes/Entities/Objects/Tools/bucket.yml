@@ -1,6 +1,7 @@
 - type: entity
   parent: [ SolutionLarge, DrinkBaseMaterialStrongPlastic, DrinkBase, DrinkVisualsFill ]
-  id: Bucket
+  id: SS14Bucket # VG: dormant; Bucket is vg13's VgBucket
+  categories: [ HideSpawnMenu ] # VG
   name: bucket
   description: It's a boring old bucket.
   components:
@@ -41,7 +42,7 @@
       Plastic: 50
 
 - type: entity
-  parent: [SolutionHuge, Bucket]
+  parent: [SolutionHuge, SS14Bucket]
   id: BorgBucket
   name: internal tank
   description: The internal reservoir of a cyborg, twice the normal size of a bucket.
@@ -49,3 +50,9 @@
   - type: SolutionTransfer
     transferAmount: 240
     maxTransferAmount: 480
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBucket
+  id: Bucket
+  categories: [ HideSpawnMenu ]

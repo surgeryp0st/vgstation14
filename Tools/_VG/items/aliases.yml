@@ -1,0 +1,22 @@
+# SS14 entity id -> vg13's item that stands in for it (the user, 2026-12-07: vg13's items and sprites are the default).
+# Tools/_VG/items/alias_ss14.py keeps the SS14 entity dormant as SS14<id> and makes <id> a hidden child of the vg item.
+
+# Reagent containers
+Beaker: VgBeaker
+LargeBeaker: VgLargeBeaker
+Bucket: VgBucket
+Dropper: VgDropper
+Hypospray: VgHypospray
+SprayBottle: VgSprayBottle
+SprayBottleSpaceCleaner: VgSprayCleaner
+PlantBGoneSpray: VgPlantBGone
+RagItem: VgRag
+DrinkGlass: VgDrinkingGlass
+DrinkMug: VgDrinkMug
+DrinkFlask: VgDrinkFlask
+DrinkFlaskBar: VgDrinkFlaskBar
+DrinkDetFlask: VgDrinkFlaskDet
+DrinkShaker: VgDrinkShaker
+DrinkColaCan: VgDrinkSodaCansCola
+DrinkBeerCan: VgDrinkBeer
+DrinkWhiskeyBottleFull: VgDrinkBottleWhiskey

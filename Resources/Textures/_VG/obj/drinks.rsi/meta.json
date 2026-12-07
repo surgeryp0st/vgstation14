@@ -8,6 +8,9 @@
   },
   "states": [
     {
+      "name": "shaker"
+    },
+    {
       "name": "beer"
     },
     {
@@ -65,10 +68,240 @@
       "name": "glass_empty"
     },
     {
+      "name": "glass_colour"
+    },
+    {
+      "name": "gintonicglass"
+    },
+    {
+      "name": "whiskeyglass"
+    },
+    {
+      "name": "ginvodkaglass"
+    },
+    {
+      "name": "tequilaglass"
+    },
+    {
+      "name": "rumglass"
+    },
+    {
+      "name": "kahluaglass"
+    },
+    {
+      "name": "wineglass"
+    },
+    {
+      "name": "cognacglass"
+    },
+    {
+      "name": "bittersglass"
+    },
+    {
+      "name": "fireballglass"
+    },
+    {
+      "name": "triplesecglass"
+    },
+    {
+      "name": "schnappsglass"
+    },
+    {
+      "name": "champagneglass",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "cubalibreglass"
+    },
+    {
+      "name": "beepskysmashglass",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "manlydorfglass"
+    },
+    {
+      "name": "martiniglass"
+    },
+    {
+      "name": "driestmartiniglass"
+    },
+    {
+      "name": "patronglass"
+    },
+    {
+      "name": "whiskeycolaglass"
+    },
+    {
+      "name": "irishcreamglass"
+    },
+    {
+      "name": "tequilasunriseglass"
+    },
+    {
+      "name": "screwdriverglass"
+    },
+    {
+      "name": "bloodymaryglass"
+    },
+    {
+      "name": "bravebullglass"
+    },
+    {
+      "name": "whiterussianglass"
+    },
+    {
+      "name": "gargleblasterglass",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "doctorsdelightglass",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "aleglass"
+    },
+    {
+      "name": "beerglass"
+    },
+    {
+      "name": "toxinsspecialglass",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "vermouthglass"
+    },
+    {
+      "name": "vodkatonicglass"
+    },
+    {
+      "name": "manhattanglass"
+    },
+    {
+      "name": "proj_manhattanglass",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "ginfizzglass"
+    },
+    {
+      "name": "longislandicedteaglass"
+    },
+    {
+      "name": "threemileislandglass",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "margaritaglass"
+    },
+    {
+      "name": "irishcoffeeglass"
+    },
+    {
+      "name": "b52glass"
+    },
+    {
+      "name": "atomicbombglass",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "whiskeysodaglass2"
+    },
+    {
+      "name": "blackrussianglass"
+    },
+    {
+      "name": "Space_mountain_wind_glass"
+    },
+    {
+      "name": "thirteen_loko_glass"
+    },
+    {
+      "name": "dr_gibb_glass"
+    },
+    {
+      "name": "space-up_glass"
+    },
+    {
+      "name": "mojito"
+    },
+    {
+      "name": "bahama_mama"
+    },
+    {
       "name": "sodawater"
     },
     {
       "name": "tonic"
+    },
+    {
+      "name": "cola"
     },
     {
       "name": "thirteen_loko"
@@ -95,10 +328,142 @@
       "name": "tomatosoup"
     },
     {
+      "name": "flask"
+    },
+    {
       "name": "ramen"
     },
     {
+      "name": "sbitenglass"
+    },
+    {
+      "name": "red_meadglass"
+    },
+    {
+      "name": "meadglass"
+    },
+    {
+      "name": "iced_beerglass"
+    },
+    {
+      "name": "grogglass"
+    },
+    {
+      "name": "nuka_colaglass",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "soy_latte"
+    },
+    {
+      "name": "cafe_latte"
+    },
+    {
+      "name": "acidspitglass",
+      "delays": [
+        [
+          3.0,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "amasecglass"
+    },
+    {
+      "name": "hippiesdelightglass"
+    },
+    {
+      "name": "bananahonkglass"
+    },
+    {
+      "name": "singulo",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "silencerglass"
+    },
+    {
       "name": "holyflask"
+    },
+    {
+      "name": "aloe"
+    },
+    {
+      "name": "andalusia"
+    },
+    {
+      "name": "alliescocktail"
+    },
+    {
+      "name": "snowwhite"
+    },
+    {
+      "name": "antifreeze"
+    },
+    {
+      "name": "b&p"
+    },
+    {
+      "name": "demonsblood",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "devilskiss"
+    },
+    {
+      "name": "changelingsting",
+      "delays": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "irishcarbomb"
+    },
+    {
+      "name": "syndicatebomb"
+    },
+    {
+      "name": "erikasurprise"
     },
     {
       "name": "vermouthbottle"
@@ -113,7 +478,72 @@
       "name": "winebottle"
     },
     {
+      "name": "iceglass"
+    },
+    {
+      "name": "icedcoffeeglass"
+    },
+    {
+      "name": "detflask"
+    },
+    {
+      "name": "barflask"
+    },
+    {
+      "name": "kiraspecial",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "rewriter"
+    },
+    {
+      "name": "brownstar"
+    },
+    {
+      "name": "milkshake"
+    },
+    {
+      "name": "absintheglass"
+    },
+    {
+      "name": "curacaoglass"
+    },
+    {
+      "name": "icedteaglass"
+    },
+    {
+      "name": "lemonadeglass"
+    },
+    {
+      "name": "arnoldpalmer"
+    },
+    {
       "name": "pwinebottle"
+    },
+    {
+      "name": "pwineglass",
+      "delays": [
+        [
+          15.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
     },
     {
       "name": "vacuumflask"
@@ -191,6 +621,9 @@
       "name": "mannsdrink"
     },
     {
+      "name": "blackglass"
+    },
+    {
       "name": "nuka"
     },
     {
@@ -208,10 +641,19 @@
       "name": "brawndo"
     },
     {
+      "name": "pinacolada"
+    },
+    {
+      "name": "sangria"
+    },
+    {
       "name": "degreasercustom"
     },
     {
       "name": "degreasercustom_filling"
+    },
+    {
+      "name": "dans_whiskey"
     },
     {
       "name": "strongebow"
@@ -247,6 +689,347 @@
       "name": "cannedcoffee"
     },
     {
+      "name": "beepsky_classic",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "smokyroom",
+      "delays": [
+        [
+          0.4,
+          0.4,
+          0.4
+        ]
+      ]
+    },
+    {
+      "name": "spiders",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "waifu",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "husbando",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "tomboy",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "electric_sheep",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "metabuddy",
+      "delays": [
+        [
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4
+        ]
+      ]
+    },
+    {
+      "name": "weed_eater",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "suicide",
+      "delays": [
+        [
+          0.4,
+          0.4,
+          0.4,
+          0.4
+        ]
+      ]
+    },
+    {
+      "name": "ragstoriches",
+      "delays": [
+        [
+          0.8,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.8,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "bad_touch",
+      "delays": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "bwineglass"
+    },
+    {
+      "name": "wwineglass"
+    },
+    {
+      "name": "plumphwineglass"
+    },
+    {
+      "name": "sakeglass"
+    },
+    {
+      "name": "cosmopolitan"
+    },
+    {
+      "name": "sexonthebeach"
+    },
+    {
+      "name": "moscowmule"
+    },
+    {
+      "name": "midnightkiss"
+    },
+    {
+      "name": "americano"
+    },
+    {
+      "name": "corpsereviver"
+    },
+    {
+      "name": "bluelagoon"
+    },
+    {
+      "name": "sidecar"
+    },
+    {
+      "name": "betweenthesheets"
+    },
+    {
+      "name": "champagnecocktail",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "espressomartini"
+    },
+    {
+      "name": "kamikaze"
+    },
+    {
+      "name": "whiskeytonic"
+    },
+    {
+      "name": "c4cocktail",
+      "delays": [
+        [
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "dragonsspit"
+    },
+    {
+      "name": "dragonsblood"
+    },
+    {
+      "name": "fireballcider"
+    },
+    {
+      "name": "cinnamontoastcocktail"
+    },
+    {
+      "name": "manhattanfireball"
+    },
+    {
+      "name": "fireballcola"
+    },
+    {
+      "name": "firerita"
+    },
+    {
+      "name": "magica",
+      "delays": [
+        [
+          3.2,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "magicadeluxe",
+      "delays": [
+        [
+          3.2,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "monster_mash",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "eggnog"
+    },
+    {
+      "name": "festive_eggnog"
+    },
+    {
+      "name": "mudslide"
+    },
+    {
+      "name": "boysenberryblizzard",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "sacrificialmary",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "creamyhotchocolate"
+    },
+    {
+      "name": "gravsingulo",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
       "name": "Zam_SulphuricSplash"
     },
     {
@@ -266,6 +1049,100 @@
     },
     {
       "name": "Zam_NitroFreeze"
+    },
+    {
+      "name": "pinklady"
+    },
+    {
+      "name": "mimosa",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "lemondrop"
+    },
+    {
+      "name": "liberatorglass",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "blobbeerglass",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "evoluatorglass",
+      "delays": [
+        [
+          0.6,
+          0.3,
+          0.2,
+          0.2,
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "sporeglass",
+      "delays": [
+        [
+          0.8,
+          0.4,
+          0.4,
+          0.4
+        ]
+      ]
+    },
+    {
+      "name": "ciderglass"
+    },
+    {
+      "name": "stoutglass"
+    },
+    {
+      "name": "mintymule"
+    },
+    {
+      "name": "oldcuban"
+    },
+    {
+      "name": "frostbite",
+      "delays": [
+        [
+          0.25,
+          0.25,
+          0.25
+        ]
+      ]
+    },
+    {
+      "name": "caipirinha"
     }
   ]
 }

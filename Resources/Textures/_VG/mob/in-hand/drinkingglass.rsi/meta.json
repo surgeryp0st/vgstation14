@@ -1,0 +1,1879 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/in-hand/left/drinkingglass.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/in-hand/right/drinkingglass.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "invisible-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "glass_empty-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "glass_colour-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "mug_empty-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "britcup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "americup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "francecup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "italycup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "germancup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "spanishcup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "irelandcup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "uruguaycup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "argentinacup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "brasilcup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "bluespaceshaker-shake-inhand-left",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "bluespaceshaker-inhand-left",
+      "directions": 4,
+      "delays": [
+        [
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ],
+        [
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ],
+        [
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ],
+        [
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ]
+      ]
+    },
+    {
+      "name": "chilecup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "uncup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "eucup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "ramen-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "coffee-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "soy_latte-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "cafe_latte-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "barflask-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "detflask-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "flask-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "flask_old-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "beer-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "alebottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "rumbottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "whiskeybottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "vodkabottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "ginbottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "cognacbottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "goldenschlagerbottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "patronbottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "vermouthbottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "kahluabottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "tequilabottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "winebottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "orangejuice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "limejuice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "cream-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "tomatojuice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "cola-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "dr_gibb-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "space_mountain_wind-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "tonic-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "purple_can-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "sodawater-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "starkist-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "energy_drink-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "ice_tea_can-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "space-up-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "lemon-lime-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "beepskysmashglass-inhand-left",
+      "directions": 4,
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "snowwhite-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "silencerglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "acidspitglass-inhand-left",
+      "directions": 4,
+      "delays": [
+        [
+          3.0,
+          0.1
+        ],
+        [
+          3.0,
+          0.1
+        ],
+        [
+          3.0,
+          0.1
+        ],
+        [
+          3.0,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "aleglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "antifreeze-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "beerglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "iced_beerglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "glass_clear-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "glass_white-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "nothing-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "glass_yellow-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "glass_brown-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "glass_brown2-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "glass_green-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "glass_orange-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "glass_red-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "Space_mountain_wind_glass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "thirteen_loko_glass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "dr_gibb_glass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "space-up_glass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "berryjuice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "banana-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "carrotjuice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "chocolateglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "lemonglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "poisonberryjuice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "booger-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "irishcarbomb-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "iceglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "icedcoffeeglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "lemonade-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "icetea-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "brownstar-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "milkshake-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "grapejuice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "whiskeyglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "ginvodkaglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "changelingsting-inhand-left",
+      "directions": 4,
+      "delays": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "golden_cup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "shaker-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "shaker-shake-inhand-left",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "manlydorfglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "holyflask-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "holysalts-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "milk-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "soymilk-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "water_cup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "water_cup_e-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "whiskeycustom-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "vodkacustom-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "vermouthcustom-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "winecustom-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "emptycondiment-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "mixedcondiments-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "coldsauce-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "hotsauce-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "enzyme-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "ketchup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "soysauce-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "saltshakersmall-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "peppermillsmall-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "cornoil-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "vinegar_container-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "honey-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "chillwax-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "cinnamon-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "flour-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "rice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "sugar-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "mayo-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "whippedcream-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "mustard-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "caramel-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "coco-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "maple_syrup-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "sangria-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "vacuumflask-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "vacuumflask_open-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "vacuumflask_cap-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "waterbottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "waterbottle_small-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "degreasercustom-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "cult-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "gargleblasterglass-inhand-left",
+      "directions": 4,
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "bittersbottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "triplesecbottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "champagnebottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "bluecuracaobottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "fireballwhiskybottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "schnappsbottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "sakebottle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "thirteen_loko-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "threemileislandglass-inhand-left",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "doctorsdelightglass-inhand-left",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "cubalibreglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "ginfizzglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "gintonicglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "engicoffee-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "engicoffee_shard-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "liberatorglass-inhand-left",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "sporeglass-inhand-left",
+      "directions": 4,
+      "delays": [
+        [
+          0.4,
+          0.4,
+          0.4
+        ],
+        [
+          0.4,
+          0.4,
+          0.4
+        ],
+        [
+          0.4,
+          0.4,
+          0.4
+        ],
+        [
+          0.4,
+          0.4,
+          0.4
+        ]
+      ]
+    },
+    {
+      "name": "blobbeerglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "sacredwater-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "ciderglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "stoutglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "neurotoxinglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "hippiesdelightglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "bananahonkglass-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "invisible-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "glass_empty-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "glass_colour-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "mug_empty-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "britcup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "americup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "francecup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "italycup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "germancup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "spanishcup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "irelandcup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "uruguaycup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "argentinacup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "brasilcup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "chilecup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "uncup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "eucup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "ramen-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "coffee-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "soy_latte-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cafe_latte-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "barflask-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "detflask-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "flask-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "flask_old-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "beer-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "alebottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "rumbottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "whiskeybottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "vodkabottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "ginbottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cognacbottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "goldenschlagerbottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "patronbottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "vermouthbottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "kahluabottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "tequilabottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "winebottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "orangejuice-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "limejuice-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cream-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "tomatojuice-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cola-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "dr_gibb-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "space_mountain_wind-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "tonic-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "purple_can-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "sodawater-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "starkist-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "energy_drink-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "ice_tea_can-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "space-up-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "lemon-lime-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "beepskysmashglass-inhand-right",
+      "directions": 4,
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "snowwhite-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "silencerglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "acidspitglass-inhand-right",
+      "directions": 4,
+      "delays": [
+        [
+          3.0,
+          0.1
+        ],
+        [
+          3.0,
+          0.1
+        ],
+        [
+          3.0,
+          0.1
+        ],
+        [
+          3.0,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "aleglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "antifreeze-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "beerglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "iced_beerglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "glass_clear-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "glass_white-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "nothing-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "glass_yellow-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "glass_brown-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "glass_brown2-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "glass_green-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "glass_orange-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "glass_red-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "Space_mountain_wind_glass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "thirteen_loko_glass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "dr_gibb_glass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "space-up_glass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "berryjuice-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "banana-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "carrotjuice-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "chocolateglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "lemonglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "poisonberryjuice-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "booger-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "irishcarbomb-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "iceglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "icedcoffeeglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "lemonade-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "icetea-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "brownstar-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "milkshake-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "grapejuice-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "whiskeyglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "ginvodkaglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "changelingsting-inhand-right",
+      "directions": 4,
+      "delays": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "golden_cup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "shaker-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "shaker-shake-inhand-right",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "manlydorfglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "holyflask-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "holysalts-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "milk-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "soymilk-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "water_cup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "water_cup_e-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "whiskeycustom-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "vodkacustom-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "vermouthcustom-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "winecustom-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "emptycondiment-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "mixedcondiments-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "coldsauce-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "hotsauce-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "enzyme-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "ketchup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "soysauce-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "saltshakersmall-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "peppermillsmall-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cornoil-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "vinegar_container-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "honey-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "chillwax-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cinnamon-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "flour-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "rice-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "sugar-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "mayo-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "whippedcream-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "mustard-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "caramel-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "coco-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "maple_syrup-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "sangria-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "vacuumflask-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "vacuumflask_open-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "vacuumflask_cap-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "waterbottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "waterbottle_small-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "degreasercustom-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cult-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "gargleblasterglass-inhand-right",
+      "directions": 4,
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "bittersbottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "triplesecbottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "champagnebottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "bluecuracaobottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "fireballwhiskybottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "schnappsbottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "sakebottle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "thirteen_loko-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "threemileislandglass-inhand-right",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "doctorsdelightglass-inhand-right",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "cubalibreglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "ginfizzglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "gintonicglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "engicoffee-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "engicoffee_shard-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "liberatorglass-inhand-right",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "sporeglass-inhand-right",
+      "directions": 4,
+      "delays": [
+        [
+          0.4,
+          0.4,
+          0.4
+        ],
+        [
+          0.4,
+          0.4,
+          0.4
+        ],
+        [
+          0.4,
+          0.4,
+          0.4
+        ],
+        [
+          0.4,
+          0.4,
+          0.4
+        ]
+      ]
+    },
+    {
+      "name": "blobbeerglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "bluespaceshaker-shake-inhand-right",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "bluespaceshaker-inhand-right",
+      "directions": 4,
+      "delays": [
+        [
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ],
+        [
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ],
+        [
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ],
+        [
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ]
+      ]
+    },
+    {
+      "name": "sacredwater-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "ciderglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "stoutglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "neurotoxinglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "hippiesdelightglass-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "bananahonkglass-inhand-right",
+      "directions": 4
+    }
+  ]
+}
