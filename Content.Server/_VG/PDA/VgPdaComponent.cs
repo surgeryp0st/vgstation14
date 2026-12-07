@@ -29,6 +29,12 @@ public sealed partial class VgPdaComponent : Component
     /// <summary>vg13 app.mode of the messenger: 0 the PDA list, 1 messages, 2 polls.</summary>
     public int MessengerMode;
 
+    /// <summary>vg13 scanning_app: the cartridge scanner that is switched on; the PDA scans what it is used on.</summary>
+    public string? ScanningApp;
+
+    /// <summary>vg13 honkamt: honks left from the clown's virus.</summary>
+    public int HonkAmount;
+
     /// <summary>vg13 hidden: not listed by other PDAs.</summary>
     [DataField]
     public bool Hidden;

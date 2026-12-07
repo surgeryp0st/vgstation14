@@ -232,4 +232,150 @@ public sealed class VgPdaTest
 
         await pair.CleanReturnAsync();
     }
+
+    /// <summary>vg13 PDA/cart/: default cartridges, eject and insert, the scanners, the viruses and the cartridge screens.</summary>
+    [Test]
+    public async Task Cartridges()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        EntityUid user = default, alice = default, clown = default, medic = default, captain = default, syndi = default,
+            hop = default, janitor = default, rd = default, chef = default, engineer = default, warden = default;
+
+        await server.WaitPost(() =>
+        {
+            user = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            alice = Pda(entMan, "PassengerPDA", "Alice", map.GridCoords);
+            clown = Pda(entMan, "ClownPDA", "Bob", map.GridCoords);
+            medic = Pda(entMan, "MedicalPDA", "Mia", map.GridCoords);
+            captain = Pda(entMan, "CaptainPDA", "Cap", map.GridCoords);
+            syndi = Pda(entMan, "SyndiPDA", "Nobody", map.GridCoords);
+            hop = Pda(entMan, "HoPPDA", "Hank", map.GridCoords);
+            janitor = Pda(entMan, "JanitorPDA", "Jan", map.GridCoords);
+            rd = Pda(entMan, "RnDPDA", "Rita", map.GridCoords);
+            chef = Pda(entMan, "ChefPDA", "Carl", map.GridCoords);
+            engineer = Pda(entMan, "EngineerPDA", "Eve", map.GridCoords);
+            warden = Pda(entMan, "WardenPDA", "Wes", map.GridCoords);
+        });
+        await pair.RunTicksSync(5);
+
+        await server.WaitAssertion(() =>
+        {
+            var sys = entMan.System<VgPdaSystem>();
+            var interact = entMan.System<SharedInteractionSystem>();
+            var hands = entMan.System<SharedHandsSystem>();
+            VgPdaComponent Comp(EntityUid uid) => entMan.GetComponent<VgPdaComponent>(uid);
+            List<string> Menu(EntityUid uid) => ((List<Dictionary<string, object>>) Data(entMan, uid, user)["categories"])
+                .SelectMany(c => ((List<object>) c["apps"]).Select(a => (string) ((Dictionary<string, object>) a)["name"])).ToList();
+
+            // A job's PDA comes with vg13's cartridge, whose applications join the menu; a plain PDA has none.
+            Assert.That(sys.CartridgeOf(alice), Is.Null);
+            Assert.That(Data(entMan, alice, user)["cartridge"], Is.Null);
+            Assert.That(Data(entMan, clown, user)["cartridge"], Is.EqualTo("Honkworks 5.0"));
+            Assert.That(Comp(clown).Apps, Does.Contain(VgPdaSystem.Honk).And.Contain(VgPdaSystem.VirusHonk));
+            Assert.That(Menu(clown), Does.Contain("Honk Synthesizer").And.Not.Contain("Send Virus"));
+            Assert.That(Menu(captain), Does.Contain("Set Status Display").And.Contain("Power Monitor").And.Contain("Enable Gas Scanner"));
+            // Applications that are not ported yet are left out.
+            Assert.That(Comp(janitor).Apps, Does.Contain(VgPdaSystem.Custodial).And.Not.Contain("janibot"));
+
+            // The clown's virus: sent from the messenger's list, five charges, and the victim's PDA honks.
+            Do(entMan, clown, user, "app", ("id", VgPdaSystem.Messenger));
+            var data = Data(entMan, clown, user);
+            Assert.That(((List<object>) data["virusLines"])[0], Is.EqualTo("5 viral files left."));
+            var first = (Dictionary<string, object>) ((List<object>) data["pdas"])[0];
+            Assert.That((List<object>) first["viruses"], Has.Count.EqualTo(1));
+            Do(entMan, clown, user, "virus", ("target", entMan.GetNetEntity(alice).Id.ToString()), ("app", VgPdaSystem.VirusHonk));
+            Assert.That(Comp(alice).HonkAmount, Is.InRange(15, 20));
+            Assert.That(sys.CartridgeOf(clown)!.Value.Comp.Charges, Is.EqualTo(4));
+            Do(entMan, clown, user, "return");
+
+            // The mime's makes it silent.
+            var mime = Pda(entMan, "MimePDA", "Marcel", map.GridCoords);
+            Do(entMan, mime, user, "app", ("id", VgPdaSystem.Messenger));
+            Do(entMan, mime, user, "virus", ("target", entMan.GetNetEntity(alice).Id.ToString()), ("app", VgPdaSystem.VirusSilent));
+            Assert.That(Comp(alice).Silent);
+            Assert.That(Comp(alice).Ttone, Is.EqualTo("silence"));
+
+            // Eject is on the main menu: the cartridge comes to the hand and its applications go. It fits any PDA.
+            Do(entMan, clown, user, "eject");
+            Assert.That(sys.CartridgeOf(clown), Is.Null);
+            Assert.That(Comp(clown).Apps, Does.Not.Contain(VgPdaSystem.Honk));
+            var cart = hands.GetActiveItem(user);
+            Assert.That(cart, Is.Not.Null);
+            Assert.That(interact.InteractUsing(user, cart!.Value, alice, map.GridCoords, checkCanInteract: false, checkCanUse: false));
+            Assert.That(sys.CartridgeOf(alice)?.Owner, Is.EqualTo(cart));
+            Assert.That(Comp(alice).Apps, Does.Contain(VgPdaSystem.Honk));
+
+            // Scanners: the menu entry switches one on, and the PDA then scans what it is used on.
+            Do(entMan, medic, user, "app", ("id", VgPdaSystem.ScanMedical));
+            Assert.That(Comp(medic).ScanningApp, Is.EqualTo(VgPdaSystem.ScanMedical));
+            Assert.That(Comp(medic).CurrentApp, Is.Null);
+            Assert.That(Menu(medic), Does.Contain("Disable Medical Scanner"));
+            var patient = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            Assert.That(interact.InteractUsing(user, medic, patient, map.GridCoords, checkCanInteract: false, checkCanUse: false));
+            Do(entMan, medic, user, "app", ("id", VgPdaSystem.ScanMedical));
+            Assert.That(Comp(medic).ScanningApp, Is.Null);
+
+            Do(entMan, chef, user, "app", ("id", VgPdaSystem.ScanReagent));
+            var beaker = entMan.SpawnEntity("Beaker", map.GridCoords);
+            Assert.That(interact.InteractUsing(user, chef, beaker, map.GridCoords, checkCanInteract: false, checkCanUse: false));
+            Do(entMan, captain, user, "app", ("id", VgPdaSystem.ScanAtmos));
+            Assert.That(interact.InteractUsing(user, captain, beaker, map.GridCoords, checkCanInteract: false, checkCanUse: false));
+            Do(entMan, captain, user, "app", ("id", VgPdaSystem.ScanEngineer));
+            Assert.That(Comp(captain).ScanningApp, Is.EqualTo(VgPdaSystem.ScanEngineer), "one scanner at a time");
+            Assert.That(interact.InteractUsing(user, captain, patient, map.GridCoords, checkCanInteract: false, checkCanUse: false));
+
+            // Status displays show the lines.
+            var display = entMan.SpawnEntity("VgStatusDisplay", map.GridCoords);
+            Do(entMan, hop, user, "app", ("id", VgPdaSystem.Status));
+            Do(entMan, hop, user, "line1", ("value", "HELLO"));
+            Do(entMan, hop, user, "line2", ("value", "CREW"));
+            Assert.That(Data(entMan, hop, user)["message1"], Is.EqualTo("HELLO"));
+            Do(entMan, hop, user, "statusMessage");
+            Assert.That(entMan.System<SharedAppearanceSystem>().TryGetData<string>(display, Content.Shared.TextScreen.TextScreenVisuals.ScreenText, out var shown));
+            Assert.That(shown, Is.EqualTo("HELLO CREW"));
+            Do(entMan, hop, user, "return");
+
+            // Custodial locator.
+            entMan.SpawnEntity("MopItem", map.GridCoords);
+            Do(entMan, hop, user, "app", ("id", VgPdaSystem.Custodial));
+            Assert.That((List<object>) Data(entMan, hop, user)["mops"], Has.Count.EqualTo(1));
+
+            // Signaler.
+            Do(entMan, rd, user, "app", ("id", VgPdaSystem.Signaler));
+            Do(entMan, rd, user, "freq", ("d", "2"));
+            Do(entMan, rd, user, "code", ("d", "5"));
+            data = Data(entMan, rd, user);
+            Assert.That(data["frequency"], Is.EqualTo("145.9"));
+            Assert.That(data["code"], Is.EqualTo(35));
+            Do(entMan, rd, user, "send");
+
+            // The monitors and the records open with nothing to show here.
+            Do(entMan, engineer, user, "app", ("id", VgPdaSystem.Power));
+            Assert.That(Data(entMan, engineer, user)["monitor"], Is.Null);
+            Do(entMan, engineer, user, "return");
+            Do(entMan, engineer, user, "app", ("id", VgPdaSystem.Alert));
+            Assert.That((List<object>) Data(entMan, engineer, user)["monitors"], Is.Empty);
+            Do(entMan, warden, user, "app", ("id", VgPdaSystem.SecRecords));
+            Assert.That(Data(entMan, warden, user)["recordId"], Is.Null);
+
+            // Detomatix: not offered against the captain's PDA; against another it takes a charge, and the PDA
+            // either blows up or its owner gets the garbled message.
+            Do(entMan, syndi, user, "app", ("id", VgPdaSystem.Messenger));
+            var targets = ((List<object>) Data(entMan, syndi, user)["pdas"]).Cast<Dictionary<string, object>>().ToList();
+            var cap = targets.Single(t => (int) t["id"] == entMan.GetNetEntity(captain).Id);
+            Assert.That((List<object>) cap["viruses"], Is.Empty);
+            Do(entMan, syndi, user, "virus", ("target", entMan.GetNetEntity(captain).Id.ToString()), ("app", VgPdaSystem.VirusDetonate));
+            Assert.That(sys.CartridgeOf(syndi)!.Value.Comp.Charges, Is.EqualTo(5));
+            var before = Comp(janitor).Messages.Count;
+            Do(entMan, syndi, user, "virus", ("target", entMan.GetNetEntity(janitor).Id.ToString()), ("app", VgPdaSystem.VirusDetonate));
+            Assert.That(sys.CartridgeOf(syndi)!.Value.Comp.Charges, Is.EqualTo(4));
+            Assert.That(entMan.IsQueuedForDeletion(janitor) || Comp(janitor).Messages.Count == before + 1);
+        });
+        await pair.RunTicksSync(5);
+
+        await pair.CleanReturnAsync();
+    }
 }

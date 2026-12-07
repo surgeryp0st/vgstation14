@@ -16,6 +16,7 @@ from PIL import Image
 
 VG = sys.argv[1]
 OUT = 'Resources/Textures/_VG/obj/pda.rsi'
+CARTS = 'Resources/Textures/_VG/obj/pda_cartridge.rsi'
 SS14 = 'Resources/Textures/Objects/Devices/pda.rsi'
 ICONS = 'Resources/Textures/_VG/nano/icons16.rsi'
 
@@ -75,6 +76,20 @@ def main():
     meta['copyright'] = (meta['copyright'] + ' (icons/obj/pda.dmi; in-hands from icons/mob/in-hand). States vg13 has no PDA for are SS14\'s: '
                          + ss14['copyright'])
     json.dump(meta, open(os.path.join(OUT, 'meta.json'), 'w', newline='\n'), indent=2)
+
+    # vg13's cartridges (the cart* states), with the same in-hands.
+    if os.path.exists(CARTS):
+        shutil.rmtree(CARTS)
+    os.makedirs(CARTS)
+    carts = [s for s in json.load(open(os.path.join(src, 'meta.json')))['states'] if s['name'].startswith('cart')]
+    for s in carts:
+        shutil.copy(os.path.join(src, s['name'] + '.png'), os.path.join(CARTS, s['name'] + '.png'))
+    for side in ('left', 'right'):
+        shutil.copy(os.path.join(OUT, f'inhand-{side}.png'), os.path.join(CARTS, f'inhand-{side}.png'))
+        carts.append({'name': f'inhand-{side}', 'directions': 4})
+    cart_meta = dict(meta, states=carts)
+    cart_meta['copyright'] = meta['copyright'].split(' States vg13 has no PDA for')[0]
+    json.dump(cart_meta, open(os.path.join(CARTS, 'meta.json'), 'w', newline='\n'), indent=2)
 
     # The PDA's own icons (icons/pda_icons/pda_*.png, 16x16), beside vg13's NanoUI icons.
     icons = json.load(open(os.path.join(ICONS, 'meta.json')))

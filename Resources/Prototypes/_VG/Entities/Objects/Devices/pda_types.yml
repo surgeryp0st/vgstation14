@@ -1,22 +1,28 @@
 # vg13 PDA_types.dm and the PDA multicaster's redirection_list, by entity prototype (children inherit): which
 # Department Messenger groups a PDA is in, its ringtone, whether its ringer starts off and whether other PDAs list it.
-# SS14 jobs vg13 has no PDA for are filed with the department they work in.
+# SS14 jobs vg13 has no PDA for are filed with the department they work in. `cartridge` is vg13's default_cartridge.
+# The first entry found going up an entity's parents is the one used, so an entry for a child repeats what it keeps.
 - type: vgPdaType
   id: BaseSecurityPDA
+  cartridge: VgCartridgeSecurity
   departments: [ Security ]
 
 - type: vgPdaType
   id: LawyerPDA
+  cartridge: VgCartridgeLawyer
   ttone: "..."
 
 - type: vgPdaType
   id: CentcomPDA
+  cartridge: VgCartridgeHead
 
 - type: vgPdaType
   id: ERTLeaderPDA
+  cartridge: VgCartridgeSecurity
 
 - type: vgPdaType
   id: BaseMedicalPDA
+  cartridge: VgCartridgeMedical
   departments: [ Medical ]
 
 - type: vgPdaType
@@ -25,59 +31,73 @@
 
 - type: vgPdaType
   id: VgPdaViro
+  cartridge: VgCartridgeMedical
   departments: [ Medical ]
 
 - type: vgPdaType
   id: VgPdaGeneticist
+  cartridge: VgCartridgeMedical
   departments: [ Medical, Research ]
 
 - type: vgPdaType
   id: EngineerPDA
+  cartridge: VgCartridgeEngineering
   departments: [ Engineering ]
 
 - type: vgPdaType
   id: AtmosPDA
+  cartridge: VgCartridgeAtmos
   departments: [ Engineering ]
 
 - type: vgPdaType
   id: CEPDA
+  cartridge: VgCartridgeCe
   departments: [ Engineering ]
 
 - type: vgPdaType
   id: TechnicalAssistantPDA
+  cartridge: VgCartridgeEngineering
   departments: [ Engineering ]
 
 - type: vgPdaType
   id: SeniorEngineerPDA
+  cartridge: VgCartridgeEngineering
   departments: [ Engineering ]
 
 - type: vgPdaType
   id: VgPdaMechanic
+  cartridge: VgCartridgeMechanic
   departments: [ Engineering, Research ]
 
 - type: vgPdaType
   id: SciencePDA
+  cartridge: VgCartridgeToxins
   departments: [ Research ]
   ttone: boom
 
 - type: vgPdaType
   id: RnDPDA
+  cartridge: VgCartridgeRd
   departments: [ Research ]
 
 - type: vgPdaType
   id: ResearchAssistantPDA
+  cartridge: VgCartridgeToxins
   departments: [ Research ]
 
 - type: vgPdaType
   id: SeniorResearcherPDA
+  cartridge: VgCartridgeToxins
   departments: [ Research ]
 
 - type: vgPdaType
   id: VgPdaRoboticist
+  cartridge: VgCartridgeRobotics
   departments: [ Research ]
 
 - type: vgPdaType
   id: CargoPDA
+  cartridge: VgCartridgeQuartermaster
   departments: [ Cargo ]
 
 - type: vgPdaType
@@ -86,10 +106,12 @@
 
 - type: vgPdaType
   id: QuartermasterPDA
+  cartridge: VgCartridgeQuartermaster
   departments: [ Cargo ]
 
 - type: vgPdaType
   id: SeniorCourierPDA
+  cartridge: VgCartridgeQuartermaster
   departments: [ Cargo ]
 
 - type: vgPdaType
@@ -98,6 +120,7 @@
 
 - type: vgPdaType
   id: ChefPDA
+  cartridge: VgCartridgeChef
   departments: [ Service ]
 
 - type: vgPdaType
@@ -110,14 +133,17 @@
 
 - type: vgPdaType
   id: JanitorPDA
+  cartridge: VgCartridgeJanitor
   ttone: slip
 
 - type: vgPdaType
   id: ClownPDA
+  cartridge: VgCartridgeClown
   ttone: honk
 
 - type: vgPdaType
   id: MimePDA
+  cartridge: VgCartridgeMime
   ttone: silence
   silent: true
 
@@ -131,4 +157,46 @@
 
 - type: vgPdaType
   id: SyndiPDA
+  cartridge: VgCartridgeSyndicate
   hidden: true
+
+- type: vgPdaType
+  id: DetectivePDA
+  departments: [ Security ]
+  cartridge: VgCartridgeDetective
+
+- type: vgPdaType
+  id: HoSPDA
+  departments: [ Security ]
+  cartridge: VgCartridgeHos
+
+- type: vgPdaType
+  id: CMOPDA
+  departments: [ Medical ]
+  cartridge: VgCartridgeCmo
+
+- type: vgPdaType
+  id: ChemistryPDA
+  departments: [ Medical ]
+  cartridge: VgCartridgeChemistry
+
+- type: vgPdaType
+  id: CaptainPDA
+  noDetonate: true
+  cartridge: VgCartridgeCaptain
+
+- type: vgPdaType
+  id: HoPPDA
+  cartridge: VgCartridgeHop
+
+- type: vgPdaType
+  id: VgPdaHeads
+  cartridge: VgCartridgeHead
+
+- type: vgPdaType
+  id: VgPdaTrader
+  cartridge: VgCartridgeTrader
+
+- type: vgPdaType
+  id: VgPdaMerchant
+  cartridge: VgCartridgeTrader

@@ -10,6 +10,7 @@
 <hbox gap="4">
   {{if app}}<button act="return" icon="pda_menu">Return</button>{{/if}}
   <button act="refresh" icon="pda_refresh">Refresh</button>
+  {{if cartridge && !app && owner}}<button act="eject" icon="pda_eject">Eject {{cartridge}}</button>{{/if}}
 </hbox>
 
 {{if !owner}}
@@ -89,11 +90,17 @@
         <ask act="ringtone" label="Set" field="tone" placeholder="{{ttone}}" target=""/>
       </row>
     {{/if}}
+    {{for line in virusLines}}
+      <b>{{line}}</b><br/>
+    {{/for}}
     <h4><icon name="pda_menu"/> Detected PDAs</h4>
     {{for p in pdas}}
       <hbox gap="4" valign="center">
         <button local="to" value="{{p.id}}" selected="{{local.to == p.id}}">{{p.name}}</button>
         {{if hasId}}<button local="pay" value="{{local.pay == p.id ? 0 : p.id}}" selected="{{local.pay == p.id}}" icon="pda_money">*Send Money*</button>{{/if}}
+        {{for v in p.viruses}}
+          <button act="virus" arg-target="{{p.id}}" arg-app="{{v.app}}" icon="{{v.icon}}">*{{v.name}}*</button>
+        {{/for}}
       </hbox>
       {{if local.pay == p.id}}
         <ask act="transfer" label="Transfer" field="payAmount" placeholder="How much money?" target="{{p.id}}"/>
@@ -238,4 +245,142 @@
     {{/if}}
     Temperature: {{temperature}}°C
   {{/if}}
+
+<!-- vg13 PDA/cart/: the cartridge's applications. -->
+{{else if app == 'status'}}
+  <h4><icon name="pda_status"/> Station Status Display Interlink</h4>
+  <vbox gap="2">
+    <button act="statusBlank">Clear</button>
+    <button act="statusShuttle">Shuttle ETA</button>
+    <button act="statusMessage">Message</button>
+  </vbox>
+  <space size="4"/>
+  <row label="Line 1: {{message1 ? message1 : '(none)'}}" labelwidth="170">
+    <ask act="line1" label="Set" field="line1" placeholder="Line 1" target=""/>
+  </row>
+  <row label="Line 2: {{message2 ? message2 : '(none)'}}" labelwidth="170">
+    <ask act="line2" label="Set" field="line2" placeholder="Line 2" target=""/>
+  </row>
+
+{{else if app == 'custodial'}}
+  <h4><icon name="pda_bucket"/> Persistent Custodial Object Locator</h4>
+  Current Orbital Location: <b>{{location}}</b>
+  <h4>Located Mops:</h4>
+  {{for m in mops}}{{m}}<br/>{{empty}}None{{/for}}
+  <h4>Located Mop Buckets:</h4>
+  {{for b in buckets}}{{b}}<br/>{{empty}}None{{/for}}
+  <h4>Located Cleanbots:</h4>
+  {{for b in cleanbots}}{{b}}<br/>{{empty}}None{{/for}}
+  <h4>Located Jani-Carts:</h4>
+  {{for c in carts}}{{c}}<br/>{{empty}}None{{/for}}
+
+{{else if app == 'power'}}
+  {{if !monitor}}
+    <h4><icon name="pda_power"/> Please select a Power Monitoring Computer</h4>
+    <vbox gap="2">
+      {{for m in monitors}}
+        <button act="monitor" arg-target="{{m.id}}">{{m.name}}</button>
+      {{empty}}
+        No Power Monitoring Computer detected in the vicinity.
+      {{/for}}
+    </vbox>
+  {{else}}
+    <h4><icon name="pda_power"/> {{monitor}}</h4>
+    Total power: {{power}}<br/>
+    Total load: {{load}}
+    <space size="4"/>
+    <columns count="4">
+      <b>Area</b><b>Eqp./Lgt./Env.</b><b>Load</b><b>Cell</b>
+      {{for a in apcs}}
+        {{a.name}}{{a.channels}}{{a.load}}{{a.cell}}
+      {{/for}}
+    </columns>
+  {{/if}}
+
+{{else if app == 'alert'}}
+  {{if !monitor}}
+    <h4><icon name="pda_alert"/> Please select an Alert Computer</h4>
+    <vbox gap="2">
+      {{for m in monitors}}
+        <button act="monitor" arg-target="{{m.id}}">{{m.name}}</button>
+      {{empty}}
+        No Alert Computer detected in the vicinity.
+      {{/for}}
+    </vbox>
+  {{else}}
+    <h4><icon name="pda_alert"/> {{monitor}}</h4>
+    {{for cat in alarms}}
+      <b>{{cat.title}}</b><br/>
+      {{for source in cat.sources}}
+        • {{source}}<br/>
+      {{empty}}
+        -- All Systems Nominal<br/>
+      {{/for}}
+      <space size="4"/>
+    {{/for}}
+  {{/if}}
+
+{{else if app == 'medRecords' || app == 'secRecords'}}
+  {{if recordId == null}}
+    <h4><icon name="{{app == 'secRecords' ? 'pda_cuffs' : 'pda_medical'}}"/> {{app == 'secRecords' ? 'Security' : 'Medical'}} Record List</h4>
+    <vbox gap="2">
+      {{for r in records}}
+        <button act="record" arg-target="{{r.id}}">{{r.id}}: {{r.name}}</button>
+      {{/for}}
+    </vbox>
+  {{else}}
+    <h4><icon name="{{app == 'secRecords' ? 'pda_cuffs' : 'pda_medical'}}"/> {{app == 'secRecords' ? 'Security' : 'Medical'}} Record</h4>
+    {{if general}}
+      Name: {{general.name}} ID: {{recordId}}<br/>
+      Sex: {{general.sex}}<br/>
+      Age: {{general.age}}<br/>
+      Rank: {{general.rank}}<br/>
+      Species: {{general.species}}<br/>
+      Fingerprint: {{general.fingerprint}}
+    {{else}}
+      <b>Record Lost!</b>
+    {{/if}}
+    {{if app == 'secRecords'}}
+      <h4><icon name="pda_cuffs"/> Security Data</h4>
+      {{if criminal}}
+        Criminal Status: {{criminal.status}}{{criminal.reason ? ' (' + criminal.reason + ')' : ''}}<br/>
+        Important Notes:<br/>
+        {{general ? general.notes : ''}}<br/>
+        Comments/Log:<br/>
+        {{for line in criminal.log}}
+          {{line}}<br/>
+        {{/for}}
+      {{else}}
+        <b>Record Lost!</b>
+      {{/if}}
+    {{else}}
+      <h4><icon name="pda_medical"/> Medical Data</h4>
+      {{if general}}
+        DNA: {{general.dna}}
+      {{else}}
+        <b>Record Lost!</b>
+      {{/if}}
+    {{/if}}
+  {{/if}}
+
+{{else if app == 'signaler'}}
+  <h4><icon name="pda_signaler"/> Remote Signaling System</h4>
+  <button act="send">Send Signal</button>
+  <space size="4"/>
+  <hbox gap="4" valign="center">
+    Frequency:
+    <button act="freq" arg-d="-10">-</button>
+    <button act="freq" arg-d="-2">-</button>
+    {{frequency}}
+    <button act="freq" arg-d="2">+</button>
+    <button act="freq" arg-d="10">+</button>
+  </hbox>
+  <hbox gap="4" valign="center">
+    Code:
+    <button act="code" arg-d="-5">-</button>
+    <button act="code" arg-d="-1">-</button>
+    {{code}}
+    <button act="code" arg-d="1">+</button>
+    <button act="code" arg-d="5">+</button>
+  </hbox>
 {{/if}}

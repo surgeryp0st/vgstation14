@@ -1,0 +1,293 @@
+# vg13 /obj/item/weapon/cartridge (PDA/cart/): ROM cartridges for the PDA. `apps` are VgPdaSystem.AppInfo ids, in vg13's
+# order; the ones that are not ported yet (bot control, supply records, the hailer, the device and cyborg analyzers,
+# the fake uplink, the remote door, the trader shuttle, the camera) are listed too and skipped until they are.
+- type: entity
+  parent: BaseItem
+  id: VgCartridge
+  name: Generic cartridge
+  description: A data cartridge for portable microcomputers.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/pda_cartridge.rsi
+    state: cart
+  - type: Item
+    size: Tiny
+  - type: VgPdaCartridge
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeChef
+  name: ChefBuddy Cartridge
+  components:
+  - type: Sprite
+    state: cart-chef
+  - type: VgPdaCartridge
+    apps: [ scanReagent ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeJanitor
+  name: CustodiPRO Cartridge
+  description: The ultimate in clean-room design.
+  components:
+  - type: Sprite
+    state: cart-j
+  - type: VgPdaCartridge
+    apps: [ custodial, janibot ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeClown
+  name: Honkworks 5.0
+  components:
+  - type: Sprite
+    state: cart-clown
+  - type: VgPdaCartridge
+    apps: [ honk, virusHonk ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeMime
+  name: Gestur-O 1000
+  components:
+  - type: Sprite
+    state: cart-mi
+  - type: VgPdaCartridge
+    apps: [ virusSilent ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeQuartermaster
+  name: Space Parts & Space Vendors Cartridge
+  description: Perfect for the Quartermaster on the go!
+  components:
+  - type: Sprite
+    state: cart-q
+  - type: VgPdaCartridge
+    apps: [ supply, mulebot ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeEngineering
+  name: Power-ON Cartridge
+  components:
+  - type: Sprite
+    state: cart-e
+  - type: VgPdaCartridge
+    apps: [ power, alert, scanEngineer, floorbot ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeAtmos
+  name: BreatheDeep Cartridge
+  components:
+  - type: Sprite
+    state: cart-a
+  - type: VgPdaCartridge
+    apps: [ power, alert, scanAtmos ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeMechanic
+  name: Screw-E Cartridge
+  components:
+  - type: Sprite
+    state: cart-mech
+  - type: VgPdaCartridge
+    apps: [ power, scanMechanic ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeHead
+  name: Easy-Record DELUXE
+  components:
+  - type: Sprite
+    state: cart-h
+  - type: VgPdaCartridge
+    apps: [ status ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeHop
+  name: HumanResources9001
+  components:
+  - type: Sprite
+    state: cart-h
+  - type: VgPdaCartridge
+    apps: [ status, custodial, supply, mulebot ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeHos
+  name: R.O.B.U.S.T. DELUXE
+  components:
+  - type: Sprite
+    state: cart-hos
+  - type: VgPdaCartridge
+    apps: [ status, secRecords, hailer, secbot ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeCe
+  name: Power-On DELUXE
+  components:
+  - type: Sprite
+    state: cart-ce
+  - type: VgPdaCartridge
+    apps: [ status, power, alert, floorbot, scanEngineer, scanAtmos, scanMechanic ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeCmo
+  name: Med-U DELUXE
+  components:
+  - type: Sprite
+    state: cart-cmo
+  - type: VgPdaCartridge
+    apps: [ status, medRecords, scanMedical, medbot, scanReagent ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeRd
+  name: Signal Ace DELUXE
+  components:
+  - type: Sprite
+    state: cart-rd
+  - type: VgPdaCartridge
+    apps: [ status, signaler, scanRobotics, scanAtmos ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeCaptain
+  name: Value-PAK Cartridge
+  description: Now with 200% more value!
+  components:
+  - type: Sprite
+    state: cart-c
+  - type: VgPdaCartridge
+    apps: [ status, power, alert, scanMechanic, medRecords, scanMedical, secRecords, hailer, supply, custodial, scanReagent, scanEngineer, scanAtmos, scanRobotics ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeMedical
+  name: Med-U Cartridge
+  components:
+  - type: Sprite
+    state: cart-m
+  - type: VgPdaCartridge
+    apps: [ medRecords, scanMedical, medbot ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeChemistry
+  name: ChemWhiz Cartridge
+  components:
+  - type: Sprite
+    state: cart-chem
+  - type: VgPdaCartridge
+    apps: [ scanReagent ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeRobotics
+  name: R.O.B.U.T.T. Cartridge
+  description: Allows you to use your pda as a cyborg analyzer.
+  components:
+  - type: Sprite
+    state: cart-robo
+  - type: VgPdaCartridge
+    apps: [ scanRobotics ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeSignal
+  name: Generic signaler cartridge
+  description: A data cartridge with an integrated radio signaler module.
+  components:
+  - type: VgPdaCartridge
+    apps: [ signaler ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeToxins
+  name: Signal Ace 2
+  description: Complete with integrated radio signaler!
+  components:
+  - type: Sprite
+    state: cart-tox
+  - type: VgPdaCartridge
+    apps: [ signaler, scanAtmos ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeSecurity
+  name: R.O.B.U.S.T. Cartridge
+  components:
+  - type: Sprite
+    state: cart-s
+  - type: VgPdaCartridge
+    apps: [ secRecords, hailer, secbot ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeDetective
+  name: D.E.T.E.C.T. Cartridge
+  components:
+  - type: Sprite
+    state: cart-s
+  - type: VgPdaCartridge
+    apps: [ medRecords, scanMedical, medbot, secRecords, hailer, secbot ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeLawyer
+  name: P.R.O.V.E. Cartridge
+  components:
+  - type: Sprite
+    state: cart-s
+  - type: VgPdaCartridge
+    apps: [ secRecords, hailer, secbot ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeSyndicate
+  name: Detomatix Cartridge
+  components:
+  - type: VgPdaCartridge
+    apps: [ virusDetonate ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeSyndifake
+  name: F.R.A.M.E. Cartridge
+  components:
+  - type: VgPdaCartridge
+    apps: [ fakeUplink ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeSyndicateDoor
+  name: Doorman Cartridge
+  components:
+  - type: VgPdaCartridge
+    apps: [ remoteDoor ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeTrader
+  name: Trader Cartridge
+  components:
+  - type: Sprite
+    state: cart-vox
+  - type: VgPdaCartridge
+    apps: [ sendShuttle ]
+
+- type: entity
+  parent: VgCartridge
+  id: VgCartridgeCamera
+  name: Camera Cartridge
+  components:
+  - type: Sprite
+    state: cart-gbcam
+  - type: VgPdaCartridge
+    apps: [ scanCamera, photos ]

@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/pda.dmi (icons/obj/pda.dmi; in-hands from icons/mob/in-hand).",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "cart"
+    },
+    {
+      "name": "cart-e"
+    },
+    {
+      "name": "cart-mech"
+    },
+    {
+      "name": "cart-m"
+    },
+    {
+      "name": "cart-chem"
+    },
+    {
+      "name": "cart-chef"
+    },
+    {
+      "name": "cart-c"
+    },
+    {
+      "name": "cart-h"
+    },
+    {
+      "name": "cart-s"
+    },
+    {
+      "name": "cart-clown"
+    },
+    {
+      "name": "cart-a"
+    },
+    {
+      "name": "cart-j"
+    },
+    {
+      "name": "cart-tox"
+    },
+    {
+      "name": "cart-robo"
+    },
+    {
+      "name": "cart-q"
+    },
+    {
+      "name": "cart-tear"
+    },
+    {
+      "name": "cart-eye"
+    },
+    {
+      "name": "cart-mi"
+    },
+    {
+      "name": "cart-hos"
+    },
+    {
+      "name": "cart-ce"
+    },
+    {
+      "name": "cart-cmo"
+    },
+    {
+      "name": "cart-rd"
+    },
+    {
+      "name": "cart-b"
+    },
+    {
+      "name": "cart-lib"
+    },
+    {
+      "name": "cart-gbcam"
+    },
+    {
+      "name": "cart-gbcam2"
+    },
+    {
+      "name": "cart-vox"
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    }
+  ]
+}

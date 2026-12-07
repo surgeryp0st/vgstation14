@@ -28,6 +28,14 @@ public sealed partial class VgPdaTypePrototype : IPrototype
     /// <summary>vg13 hidden: not listed by other PDAs.</summary>
     [DataField]
     public bool Hidden;
+
+    /// <summary>vg13 default_cartridge: the cartridge it comes with.</summary>
+    [DataField]
+    public EntProtoId? Cartridge;
+
+    /// <summary>vg13 accepted_viruses without the Detomatix's (the captain's PDA).</summary>
+    [DataField]
+    public bool NoDetonate;
 }
 
 [Serializable, NetSerializable]

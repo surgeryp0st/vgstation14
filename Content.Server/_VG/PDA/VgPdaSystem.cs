@@ -37,7 +37,8 @@ namespace Content.Server._VG.PDA;
 
 /// <summary>
 ///     vg13's PDA (PDA.dm): the owner, the main menu and its applications (apps/general.dm, apps/messenger.dm) in a
-///     NanoUI window laid out like vg13's browse() page. Cartridges, bought applications and the games are not here yet.
+///     NanoUI window laid out like vg13's browse() page, and its cartridge (PDA/cart/, VgPdaSystem.Cartridge.cs). Bought
+///     applications and the games are not here yet.
 /// </summary>
 public sealed partial class VgPdaSystem : EntitySystem
 {
@@ -77,7 +78,8 @@ public sealed partial class VgPdaSystem : EntitySystem
     public const int MaxMessageLength = 1024;
 
     /// <summary>vg13 /datum/pda_app: name, category, icon, whether the menu lists it and whether it has a screen.</summary>
-    public sealed record App(string Name, string Category, string Icon, bool Menu = true, bool HasScreen = true);
+    public sealed record App(string Name, string Category, string Icon, bool Menu = true, bool HasScreen = true,
+        bool Scanner = false, string? Virus = null);
 
     public static readonly Dictionary<string, App> AppInfo = new()
     {
@@ -90,6 +92,24 @@ public sealed partial class VgPdaSystem : EntitySystem
         [Balance] = new("Virtual Wallet and Balance Check", "General Functions", "pda_money"),
         [AtmosScan] = new("Atmospheric Scan", "Utilities", "pda_atmos"),
         [Light] = new("Flashlight", "Utilities", "pda_flashlight", HasScreen: false),
+
+        // vg13 PDA/cart/: the cartridges' applications. A scanner's entry switches it on or off; a virus is sent
+        // from the messenger's list (Virus: what its charges are called).
+        [Status] = new("Set Status Display", "General Functions", "pda_status"),
+        [Custodial] = new("Custodial Locator", "Utilities", "pda_bucket"),
+        [Honk] = new("Honk Synthesizer", "General Functions", "pda_honk", HasScreen: false),
+        [VirusHonk] = new("Send Virus", "General Functions", "pda_honk", Menu: false, Virus: "viral files"),
+        [VirusSilent] = new("Send Virus", "General Functions", "pda_blank", Menu: false, Virus: "viral files"),
+        [VirusDetonate] = new("Detonate", "General Functions", "pda_boom", Menu: false, Virus: "detonation charges"),
+        [Power] = new("Power Monitor", "Engineering Functions", "pda_power"),
+        [Alert] = new("Alert Monitor", "Engineering Functions", "pda_alert"),
+        [ScanEngineer] = new("Halogen counter", "Utilities", "pda_reagent", HasScreen: false, Scanner: true),
+        [ScanAtmos] = new("Gas Scanner", "Utilities", "pda_reagent", HasScreen: false, Scanner: true),
+        [ScanMedical] = new("Medical Scanner", "Medical Functions", "pda_scanner", HasScreen: false, Scanner: true),
+        [ScanReagent] = new("Reagent Scanner", "Utilities", "pda_reagent", HasScreen: false, Scanner: true),
+        [MedRecords] = new("Medical Records", "Medical Functions", "pda_medical"),
+        [SecRecords] = new("Security Records", "Security Functions", "pda_cuffs"),
+        [Signaler] = new("Signaler System", "Utilities", "pda_signaler"),
     };
 
     private static readonly SoundSpecifier TwoBeep = new SoundPathSpecifier("/Audio/Machines/twobeep.ogg");
@@ -110,7 +130,8 @@ public sealed partial class VgPdaSystem : EntitySystem
         SubscribeLocalEvent<VgPdaComponent, InteractUsingEvent>(OnInteractUsing, before: new[] { typeof(ItemSlotsSystem) });
         SubscribeLocalEvent<VgPdaComponent, AfterInteractEvent>(OnAfterInteract);
         SubscribeLocalEvent<VgPdaComponent, EntInsertedIntoContainerMessage>(OnInserted);
-        SubscribeLocalEvent<VgPdaComponent, EntRemovedFromContainerMessage>((uid, _, _) => _nano.Update(uid));
+        SubscribeLocalEvent<VgPdaComponent, EntRemovedFromContainerMessage>(OnRemoved);
+        SubscribeLocalEvent<VgPdaComponent, BeforeRangedInteractEvent>(OnBeforeInteract);
         SubscribeLocalEvent<VgPdaComponent, LightToggleEvent>((uid, _, _) => _nano.Update(uid));
         SubscribeLocalEvent<VgTransactionLoggedEvent>(OnTransaction);
     }
@@ -146,6 +167,7 @@ public sealed partial class VgPdaSystem : EntitySystem
         ent.Comp.CurrentEvents = new[] { Pick("VgPdaEvents1"), Pick("VgPdaEvents2"), Pick("VgPdaEvents3") };
         ent.Comp.OnThisDay = Pick("VgPdaHistory");
         ent.Comp.Fact = Pick("VgPdaFacts");
+        SpawnCartridge(ent);
     }
 
     private string Pick(string dataset) => Loc.GetString(_random.Pick(_proto.Index<Content.Shared.Dataset.LocalizedDatasetPrototype>(dataset)));
@@ -223,6 +245,12 @@ public sealed partial class VgPdaSystem : EntitySystem
             return;
         }
 
+        if (HasComp<VgPdaCartridgeComponent>(args.Used))
+        {
+            args.Handled = TryInsertCartridge(ent, args.User, args.Used);
+            return;
+        }
+
         if (TryComp<VgCashComponent>(args.Used, out var cash))
         {
             args.Handled = true;
@@ -249,7 +277,7 @@ public sealed partial class VgPdaSystem : EntitySystem
         // vg13 afterattack(): a paper is scanned into the notekeeper.
         if (args.Handled || !args.CanReach || args.Target is not { } target || !TryComp<PaperComponent>(target, out var paper))
             return;
-        if (!HasOwner(ent) || !ent.Comp.Apps.Contains(Notekeeper))
+        if (ent.Comp.ScanningApp != null || !HasOwner(ent) || !ent.Comp.Apps.Contains(Notekeeper))
             return;
 
         args.Handled = true;
@@ -262,6 +290,15 @@ public sealed partial class VgPdaSystem : EntitySystem
     {
         if (args.Container.ID == PdaComponent.PdaIdSlotId && ent.Comp.Incoming.Count > 0 && HasComp<IdCardComponent>(args.Entity))
             ReceiveIncoming(ent, args.Entity);
+        if (args.Container.ID == CartridgeContainer && TryComp<VgPdaCartridgeComponent>(args.Entity, out var cart))
+            InstallCartridge(ent, cart);
+        _nano.Update(ent);
+    }
+
+    private void OnRemoved(Entity<VgPdaComponent> ent, ref EntRemovedFromContainerMessage args)
+    {
+        if (args.Container.ID == CartridgeContainer && TryComp<VgPdaCartridgeComponent>(args.Entity, out var cart))
+            UninstallCartridge(ent, cart);
         _nano.Update(ent);
     }
 
@@ -296,6 +333,7 @@ public sealed partial class VgPdaSystem : EntitySystem
             ["hasAlarm"] = comp.Apps.Contains(Alarm),
             ["uplink"] = TryComp<RingerUplinkComponent>(ent, out var uplink) && uplink.Unlocked,
             ["categories"] = Categories(ent),
+            ["cartridge"] = CartridgeOf(ent) is { } cart ? Name(cart) : null,
         };
 
         if (comp.CurrentApp != null)
@@ -319,7 +357,9 @@ public sealed partial class VgPdaSystem : EntitySystem
             {
                 ["id"] = id,
                 // vg13 /datum/pda_app/light: the entry says what a click does.
-                ["name"] = id == Light ? (lightOn ? "Disable Flashlight" : "Enable Flashlight") : app.Name,
+                ["name"] = id == Light ? (lightOn ? "Disable Flashlight" : "Enable Flashlight")
+                    : app.Scanner ? $"{(ent.Comp.ScanningApp == id ? "Disable" : "Enable")} {app.Name}"
+                    : app.Name,
                 ["icon"] = app.Icon,
             });
         }
@@ -335,6 +375,13 @@ public sealed partial class VgPdaSystem : EntitySystem
         if (comp.CurrentApp != null)
             _appearance.SetData(ent, VgPdaVisuals.Alert, false);
 
+        // vg13: the clown's virus.
+        if (comp.HonkAmount > 0 && _random.Prob(0.6f))
+        {
+            comp.HonkAmount--;
+            _audio.PlayPvs(BikeHorn, ent, AudioParams.Default.WithVolume(-4f));
+        }
+
         switch (args.Action)
         {
             case "refresh":
@@ -346,8 +393,14 @@ public sealed partial class VgPdaSystem : EntitySystem
                 // An application on one of its inner screens goes back to its first; otherwise back to the menu.
                 if (comp.CurrentApp == Messenger && comp.MessengerMode != 0)
                     comp.MessengerMode = 0;
-                else
+                else if (!ReturnInCartridgeApp(ent))
                     comp.CurrentApp = null;
+                return;
+
+            case "eject":
+                // vg13: only from the main menu.
+                if (comp.CurrentApp == null)
+                    EjectCartridge(ent, user);
                 return;
 
             case "authenticate":
@@ -388,7 +441,9 @@ public sealed partial class VgPdaSystem : EntitySystem
             // vg13 on_select(): the flashlight has no screen, it just toggles.
             if (app == Light)
                 _flashlight.TryToggleLight(ent.Owner, user);
-            if (!info.HasScreen)
+            else
+                SelectCartridgeApp(ent, user, app, info);
+            if (!info.HasScreen || info.Virus != null)
                 return;
             comp.CurrentApp = app;
             comp.MessengerMode = 0;

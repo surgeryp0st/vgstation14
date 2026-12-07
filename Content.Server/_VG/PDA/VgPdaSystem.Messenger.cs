@@ -49,12 +49,22 @@ public sealed partial class VgPdaSystem
         switch (comp.MessengerMode)
         {
             case 0:
+                // vg13: the cartridge's viruses, with their charges, and a link beside each PDA that takes them.
+                var viruses = Viruses(ent);
+                var charges = CartridgeOf(ent)?.Comp.Charges ?? 0;
+                data["virusLines"] = viruses.Select(v => (object?) $"{charges} {AppInfo[v].Virus} left.").ToList();
                 data["pdas"] = comp.ReceiverOff
                     ? new List<object?>()
                     : ViewablePdas(ent).Select(p => (object?) new Dictionary<string, object?>
                     {
                         ["id"] = GetNetEntity(p.Owner).Id,
                         ["name"] = Name(p),
+                        ["viruses"] = viruses.Where(v => Accepts(p, v)).Select(v => (object?) new Dictionary<string, object?>
+                        {
+                            ["app"] = v,
+                            ["name"] = AppInfo[v].Name,
+                            ["icon"] = AppInfo[v].Icon,
+                        }).ToList(),
                     }).ToList();
                 break;
 
@@ -112,6 +122,10 @@ public sealed partial class VgPdaSystem
             case "message" when TryGetPda(args, out var target) && args.TryGetString("value", out var text):
                 args.TryGetString("poll", out var poll);
                 SendMessage(ent, user, target, text, poll: poll);
+                break;
+
+            case "virus" when TryGetPda(args, out var target) && args.TryGetString("app", out var virus):
+                SendVirus(ent, user, target, virus);
                 break;
 
             case "transfer" when TryGetPda(args, out var target) && args.TryGetFloat("value", out var amount):

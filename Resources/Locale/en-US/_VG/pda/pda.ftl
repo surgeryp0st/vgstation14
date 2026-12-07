@@ -30,3 +30,6 @@ vg-pda-transfer-received = [bold]Money transfer from {$name} ({$amount}$)[/bold]
 vg-pda-transfer-received-no-id = [bold]Money transfer from {$name} ({$amount}$)[/bold] Insert your ID in the PDA to receive the funds.
 vg-pda-transfer-note = Money transfer from {$name} ({$amount}$)
 vg-pda-transactions-received = [bold]Transactions successfully received![/bold]
+
+# PDA/cart/
+vg-pda-cartridge-insert = You insert {THE($cartridge)} into {THE($pda)}.

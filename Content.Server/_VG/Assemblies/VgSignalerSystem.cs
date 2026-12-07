@@ -127,13 +127,24 @@ public sealed class VgSignalerSystem : EntitySystem
         if (!asm.Silent)
             _audio.PlayPvs(signaler.SendSound, uid);
 
+        Broadcast(uid, signaler.Frequency, signaler.Code);
+    }
+
+    /// <summary>
+    ///     A signal on a frequency and code from something that isn't a signaler itself (a PDA cartridge's radio).
+    /// </summary>
+    public void Broadcast(EntityUid? uid, int frequency, int code)
+    {
+        if (frequency is < MinFrequency or > MaxFrequency || code is < 1 or > 100)
+            return;
+
         var query = EntityQueryEnumerator<VgSignalerComponent, VgAssemblyComponent>();
         var receivers = new List<Entity<VgAssemblyComponent>>();
         while (query.MoveNext(out var other, out var otherSignaler, out var otherAsm))
         {
             if (other == uid
-                || otherSignaler.Frequency != signaler.Frequency
-                || otherSignaler.Code != signaler.Code
+                || otherSignaler.Frequency != frequency
+                || otherSignaler.Code != code
                 || (otherAsm.Wires & VgAssemblyWires.RadioReceive) == 0)
                 continue;
             receivers.Add((other, otherAsm));

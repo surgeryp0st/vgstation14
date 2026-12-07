@@ -62,6 +62,10 @@ public sealed partial class VgPdaSystem
             case AtmosScan:
                 AtmosData(user, data);
                 break;
+
+            default:
+                CartridgeData(ent, user, data);
+                break;
         }
     }
 
@@ -104,6 +108,10 @@ public sealed partial class VgPdaSystem
 
             case Balance when args.Action == "printCurrency" && args.TryGetFloat("value", out var amount):
                 PrintCurrency(ent, user, (int) MathF.Round(amount));
+                break;
+
+            default:
+                CartridgeAction(ent, user, ref args);
                 break;
         }
     }
