@@ -5,9 +5,17 @@
 # the layer sprite by a couple pixels everytime a new donut is added. It also requires
 # an alpha color which -Y- said he would implement.
 
+# VG: FoodBoxDonut is vg13's donut box (Resources/Prototypes/_VG/Entities/Objects/Consumable/food_boxes.yml);
+# SS14's is kept, dormant, as SS14FoodBoxDonut.
+- type: entity
+  id: FoodBoxDonut
+  parent: VgFoodBoxDonut
+  categories: [ HideSpawnMenu ]
+
 - type: entity
   parent: [ BoxCardboard, BaseBagOpenClose ]
-  id: FoodBoxDonut
+  id: SS14FoodBoxDonut # VG: was FoodBoxDonut
+  categories: [ HideSpawnMenu ] # VG
   name: donut box
   description: Mmm, Donuts.
   components:

@@ -232,6 +232,10 @@ def main():
                 comps.insert(comps.index('  - type: Item') + 1, '    size: Tiny')
             else:
                 comps += ['  - type: Item', '    size: Tiny']
+        if (path == SNACKS + '/donut' or path.startswith(SNACKS + '/donut/') or path == SNACKS + '/donutiron'
+                or path == SNACKS + '/customizable/candy/donut' or path == SNACKS + '/riceball'):
+            # vg13 donut_box can_only_hold.
+            comps += ['  - type: Tag', '    tags:', '    - Donut']
         if path in POISON_SACS:
             comps += ['  - type: VgPoisonSacs', f'    gland: {food_id(POISON_SACS[path])}']
         flags = set(re.findall(r'FOOD_\w+', f.food_flags))

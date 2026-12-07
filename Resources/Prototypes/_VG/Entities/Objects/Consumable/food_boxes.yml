@@ -47,3 +47,65 @@
         children:
         - id: VgFoodVoxChickenDrumstick
           amount: 6
+
+# vg13 /obj/item/weapon/storage/fancy/donut_box (fancy.dm): six slots for donuts (and rice balls), drawn by how many
+# are left, six plain donuts inside; vg13 gives it no description. SS14's FoodBoxDonut is this.
+- type: entity
+  parent: BoxCardboard
+  id: VgFoodBoxDonut
+  name: donut box
+  description: ""
+  components:
+  - type: Sprite
+    sprite: _VG/obj/food_container.rsi
+    layers:
+    - state: donutbox0
+    - state: donutbox1
+      map: ["donutbox1"]
+      visible: false
+    - state: donutbox2
+      map: ["donutbox2"]
+      visible: false
+    - state: donutbox3
+      map: ["donutbox3"]
+      visible: false
+    - state: donutbox4
+      map: ["donutbox4"]
+      visible: false
+    - state: donutbox5
+      map: ["donutbox5"]
+      visible: false
+    - state: donutbox6
+      map: ["donutbox6"]
+      visible: false
+  - type: Icon
+    sprite: _VG/obj/food_container.rsi
+    state: donutbox6
+  - type: Storage
+    grid:
+    - 0,0,5,0
+    whitelist:
+      tags:
+      - Donut
+  - type: Item
+    size: Normal
+    shape:
+    - 0,0,2,1
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: VgFoodDonutNormal
+          amount: 6
+  - type: ItemCounter
+    count:
+      tags: [Donut]
+    composite: true
+    layerStates:
+    - donutbox1
+    - donutbox2
+    - donutbox3
+    - donutbox4
+    - donutbox5
+    - donutbox6
+  - type: Appearance

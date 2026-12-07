@@ -118,7 +118,7 @@
 # Eyes, masks
 /obj/item/clothing/glasses/scanner/meson: ClothingEyesGlassesMeson
 /obj/item/clothing/glasses/scanner/meson/prescription: ClothingEyesGlassesMeson
-/obj/item/clothing/glasses/scanner/science: ClothingEyesGlassesChemical
+/obj/item/clothing/glasses/scanner/science: VgClothingEyesScienceGoggles
 /obj/item/clothing/glasses/scanner/material: null
 /obj/item/clothing/glasses/scanner/dual/chiefengineer: ClothingEyesGlassesMeson
 /obj/item/clothing/glasses/welding: null
@@ -536,3 +536,4 @@
 /obj/item/device/pda/mechanic: VgPdaMechanic
 /obj/item/device/pda/trader: VgPdaTrader
 /obj/item/device/pda/trader/fancy: VgPdaMerchant
+/obj/item/weapon/storage/fancy/donut_box: VgFoodBoxDonut

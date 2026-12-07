@@ -3759,6 +3759,9 @@
     ingMax: 100
   - type: VgFood
     flags: [Dippable]
+  - type: Tag
+    tags:
+    - Donut
 
 - type: entity
   parent: VgFoodCustomizableCandy
@@ -4654,6 +4657,9 @@
     transferAmount: 1
   - type: VgFood
     flags: [Animal, Dippable, Sweet]
+  - type: Tag
+    tags:
+    - Donut
 
 - type: entity
   parent: VgFoodDonut
@@ -4678,6 +4684,9 @@
     transferAmount: 10
   - type: VgFood
     flags: [Animal, Dippable, Sweet]
+  - type: Tag
+    tags:
+    - Donut
 
 - type: entity
   parent: VgFoodDonutChaos
@@ -4702,6 +4711,9 @@
     transferAmount: 10
   - type: VgFood
     flags: [Animal, Dippable, Sweet]
+  - type: Tag
+    tags:
+    - Donut
 
 - type: entity
   parent: VgFoodDonut
@@ -4726,6 +4738,9 @@
     transferAmount: 5
   - type: VgFood
     flags: [Animal, Dippable, Sweet]
+  - type: Tag
+    tags:
+    - Donut
 
 - type: entity
   parent: VgFoodDonutCherryjelly
@@ -4750,6 +4765,9 @@
     transferAmount: 5
   - type: VgFood
     flags: [Animal, Dippable, Sweet]
+  - type: Tag
+    tags:
+    - Donut
 
 - type: entity
   parent: VgFoodDonut
@@ -4774,6 +4792,9 @@
     transferAmount: 5
   - type: VgFood
     flags: [Animal, Dippable, Sweet]
+  - type: Tag
+    tags:
+    - Donut
 
 - type: entity
   parent: VgFoodDonutJelly
@@ -4798,6 +4819,9 @@
     transferAmount: 5
   - type: VgFood
     flags: [Animal, Dippable, Sweet]
+  - type: Tag
+    tags:
+    - Donut
 
 - type: entity
   parent: VgFoodDonut
@@ -4822,6 +4846,9 @@
     transferAmount: 3
   - type: VgFood
     flags: [Animal, Dippable, Sweet]
+  - type: Tag
+    tags:
+    - Donut
 
 - type: entity
   parent: VgFoodDonutNormal
@@ -4846,6 +4873,9 @@
     transferAmount: 3
   - type: VgFood
     flags: [Animal, Dippable, Sweet]
+  - type: Tag
+    tags:
+    - Donut
 
 - type: entity
   parent: VgFoodDonut
@@ -4870,6 +4900,9 @@
     transferAmount: 5
   - type: VgFood
     flags: [Animal, Dippable, Sweet]
+  - type: Tag
+    tags:
+    - Donut
 
 - type: entity
   parent: VgFoodDonutSlimejelly
@@ -4894,6 +4927,9 @@
     transferAmount: 5
   - type: VgFood
     flags: [Animal, Dippable, Sweet]
+  - type: Tag
+    tags:
+    - Donut
 
 - type: entity
   parent: VgFoodBase
@@ -4940,6 +4976,9 @@
         Quantity: 6
   - type: Edible
     transferAmount: 3
+  - type: Tag
+    tags:
+    - Donut
 
 - type: entity
   parent: VgFoodBase
@@ -12266,6 +12305,9 @@
         Quantity: 2
   - type: Edible
     transferAmount: 1
+  - type: Tag
+    tags:
+    - Donut
 
 - type: entity
   parent: VgFoodBase
