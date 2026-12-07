@@ -205,6 +205,9 @@ public sealed class EntityTest : GameTest
 
             // VG: spesos turn themselves into vg13 credit chips.
             "Cash",
+
+            // VG: an EFTPOS scanner comes with its access code in a parcel (vg13 print_reference()).
+            "VgEftpos",
         };
 
         Assert.That(Server.CfgMan.GetCVar(CVars.NetPVS), Is.False);

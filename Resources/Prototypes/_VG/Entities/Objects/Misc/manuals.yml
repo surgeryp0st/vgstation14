@@ -1,0 +1,47 @@
+# vg13 /obj/item/weapon/book/manual (manuals.dm, bees_items.dm): the manuals lying around Box. The text is vg13's,
+# except the cloning manual, which vg13 shows from its wiki: that one describes the cloning this port has.
+- type: entity
+  abstract: true
+  parent: BookBase
+  id: VgBookManualBase
+  components:
+  - type: Sprite
+    sprite: _VG/obj/library.rsi
+  - type: Item
+    sprite: Objects/Misc/books.rsi
+
+- type: entity
+  parent: VgBookManualBase
+  id: VgBookMedicalCloning
+  name: Cloning techniques of the 26th century
+  description: "By Medical Journal, volume 3."
+  components:
+  - type: Sprite
+    layers:
+    - state: bookCloning
+  - type: Paper
+    content: vg-book-text-medical-cloning
+
+- type: entity
+  parent: VgBookManualBase
+  id: VgBookHydroponicsBeekeeping
+  name: The Ins and Outs of Apiculture - A Precise Art
+  description: By Beekeeper Dave.
+  components:
+  - type: Sprite
+    layers:
+    - state: bookHydroponicsBees
+  - type: Paper
+    content: vg-book-text-hydroponics-beekeeping
+
+- type: entity
+  parent: VgBookManualBase
+  id: VgBookHydroponicsPodPeople
+  name: Growing Dionae and YOU! A book on growing your new best friends!
+  description: By Farmer John.
+  components:
+  - type: Sprite
+    layers:
+    - state: bookHydroponicsPodPeople
+  - type: Paper
+    content: vg-book-text-hydroponics-pod-people

@@ -90,6 +90,33 @@
     },
     {
       "name": "trashcartopen"
+    },
+    {
+      "name": "deliverytag"
+    },
+    {
+      "name": "deliverycrate"
+    },
+    {
+      "name": "deliverycloset"
+    },
+    {
+      "name": "deliverycrateSmall"
+    },
+    {
+      "name": "deliverycrate5"
+    },
+    {
+      "name": "deliverycrate4"
+    },
+    {
+      "name": "deliverycrate3"
+    },
+    {
+      "name": "deliverycrate2"
+    },
+    {
+      "name": "deliverycrate1"
     }
   ]
 }

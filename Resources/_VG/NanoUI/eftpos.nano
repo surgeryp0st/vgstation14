@@ -1,0 +1,68 @@
+<!-- vg13's EFTPOS scanner (code/modules/Economy/EFTPOS.dm), from its browse() page. Data: VgEftposSystem.OnData. -->
+<h2>{{name}}</h2>
+<i>This terminal is</i> {{machineId}}. <i>Report this code when contacting Nanotrasen IT Support</i>
+<divider/>
+{{if locked}}
+  <row label="Transaction purpose:" labelwidth="150"><b>"{{purpose}}"</b></row>
+  <row label="Value:" labelwidth="150"><b>${{amount | number}}</b></row>
+  <row label="Linked account:" labelwidth="150"><b>{{account ?? 'None'}}</b></row>
+  <divider/>
+  {{if paid}}
+    <notice><good><i>This transaction has been processed successfully.</i></good></notice>
+  {{else if prompt == 'Pin'}}
+    <notice>
+      Enter the PIN of the account tied to the card:
+      <hbox gap="4">
+        <input local="pin" act="pin" arg-value="{{local.pin ?? ''}}" placeholder="PIN" width="120"/>
+        <button act="pin" arg-value="{{local.pin ?? ''}}" icon="key">Enter</button>
+      </hbox>
+    </notice>
+  {{else if prompt == 'WalletChoice'}}
+    <notice>
+      Your virtual wallet holds ${{walletBalance | number}}, not enough for this. Spend what's in it first, and the rest from your bank account?
+      <hbox gap="4">
+        <button act="wallet" arg-value="1">Yes</button>
+        <button act="wallet" arg-value="0">No, all from the bank</button>
+      </hbox>
+    </notice>
+  {{else}}
+    <i>Swipe your card on the scanner, or press the reader with your ID in hand or worn, to finish this transaction.</i>
+    <space size="4"/>
+    <button act="scan" icon="contact">[------] Scan card</button>
+  {{/if}}
+  <divider/>
+  <row label="Reset:" labelwidth="150">
+    <hbox gap="4">
+      <input local="code" act="unlock" arg-code="{{local.code ?? ''}}" placeholder="Access code" width="120"/>
+      <button act="unlock" arg-code="{{local.code ?? ''}}" icon="unlocked">Reset{{paid ? '' : ' (authentication required)'}}</button>
+    </hbox>
+  </row>
+{{else}}
+  <row label="Transaction purpose:" labelwidth="150"><input act="purpose" value="{{purpose}}" placeholder="{{purpose}}" width="240"/></row>
+  <row label="Value:" labelwidth="150"><hbox gap="4" valign="center"><b>${{amount | number}}</b> <input act="value" placeholder="New value" width="120"/></hbox></row>
+  <row label="Linked account:" labelwidth="150"><b>{{account ?? 'None'}}</b></row>
+  <row label=" " labelwidth="150">
+    <hbox gap="4">
+      <input local="linkAccount" placeholder="Account #" width="100"/>
+      <input local="linkPin" placeholder="PIN" width="70"/>
+      <button act="link" arg-account="{{local.linkAccount ?? ''}}" arg-pin="{{local.linkPin ?? ''}}" icon="link">Link</button>
+    </hbox>
+  </row>
+  <space size="4"/>
+  <button act="lock" icon="locked">Lock in new transaction</button>
+  <divider/>
+  <row label="Access code:" labelwidth="150"><input local="code" placeholder="Current access code" width="160"/></row>
+  <row label="Change access code:" labelwidth="150">
+    <hbox gap="4">
+      <input local="newCode" placeholder="4-6 digits" width="100"/>
+      <button act="change_code" arg-code="{{local.code ?? ''}}" arg-value="{{local.newCode ?? ''}}">Change</button>
+    </hbox>
+  </row>
+  <row label="Change EFTPOS ID:" labelwidth="150">
+    <hbox gap="4">
+      <input local="newName" placeholder="New terminal ID" width="160"/>
+      <button act="change_id" arg-code="{{local.code ?? ''}}" arg-value="{{local.newName ?? ''}}">Change</button>
+    </hbox>
+  </row>
+  <row label="Forgotten code:" labelwidth="150"><button act="reset" icon="contact">[------] Scan a head's card to reset it</button></row>
+{{/if}}

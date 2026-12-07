@@ -1,12 +1,10 @@
 28	/obj/effect/landmark carpspawn
-24	/obj/item/stack/package_wrap
 20	/obj/effect/landmark blobstart
 17	/obj/effect/landmark xeno_spawn
 13	/obj/machinery/media/receiver/boombox/wallmount/muzak
 12	/obj/item/ammo_storage/magazine/m380auto
 11	/obj/item/weapon/camera_assembly
 10	/obj/item/weapon/storage/box/labels
-10	/obj/item/device/eftpos
 9	/obj/machinery/atm
 9	/obj/item/device/camera
 9	/obj/machinery/turret
@@ -17,7 +15,6 @@
 6	/obj/structure/reagent_dispensers/silicate
 6	/obj/item/weapon/book/manual/security_antag_guide
 6	/obj/item/device/camera_film
-6	/obj/machinery/pos
 6	/obj/machinery/keycard_auth
 6	/obj/item/weapon/storage/bag/gadgets
 5	/obj/effect/landmark lightsout
@@ -83,7 +80,6 @@
 2	/obj/item/weapon/chisel
 2	/obj/machinery/atmospherics/trinary/tvalve/digital/mirrored
 2	/obj/item/weapon/storage/photo_album
-2	/obj/item/stack/package_wrap/gift
 2	/obj/item/weapon/newspaper
 2	/obj/machinery/shield_gen
 2	/obj/machinery/computer/tetris
@@ -366,7 +362,6 @@
 1	/obj/machinery/chem_dispenser/soda_dispenser/mapping
 1	/obj/machinery/chem_dispenser/brewer/mapping
 1	/obj/docking_port/destination/elite_syndie/near_station
-1	/obj/machinery/cooking/icemachine
 1	/obj/item/device/rcd/matter/rsf
 1	/obj/item/device/breathalyzer
 1	/obj/item/toy/gasha/doctor
@@ -374,8 +369,6 @@
 1	/obj/structure/reagent_dispensers/virusfood
 1	/obj/item/weapon/book/manual/virology_encyclopedia
 1	/obj/machinery/computer/diseasesplicer
-1	/obj/item/weapon/book/manual/hydroponics_beekeeping
-1	/obj/item/weapon/book/manual/hydroponics_pod_people
 1	/obj/item/weapon/storage/fancy/vials
 1	/obj/item/weapon/storage/lockbox/vials
 1	/obj/machinery/disease2/diseaseanalyser
@@ -383,7 +376,6 @@
 1	/obj/item/critter_cage/with_mouse
 1	/obj/machinery/disease2/centrifuge
 1	/obj/machinery/disease2/incubator
-1	/obj/item/weapon/book/manual/medical_cloning
 1	/obj/machinery/media/transmitter/broadcast
 1	/obj/machinery/computer/HolodeckControl
 1	/obj/item/weapon/cartridge/chemistry

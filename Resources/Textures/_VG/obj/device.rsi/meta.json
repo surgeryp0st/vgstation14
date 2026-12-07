@@ -42,6 +42,9 @@
     },
     {
       "name": "implant_melted"
+    },
+    {
+      "name": "eftpos"
     }
   ]
 }

@@ -462,6 +462,13 @@ atoms:
   /obj/item/clothing/under/waiter: {proto: VgClothingUnderWaiter}
   /obj/item/clothing/under/sundress: {proto: VgClothingUnderSundress}
   /obj/item/clothing/under/rank/chef: {proto: ClothingUniformJumpsuitChef}
+  /obj/machinery/cooking/icemachine: {proto: VgIcecreamVat}
+  /obj/item/stack/package_wrap: {proto: VgPackageWrap}
+  /obj/machinery/pos: {proto: VgPos}
+  /obj/item/device/eftpos: {proto: VgEftpos}
+  /obj/item/weapon/book/manual/medical_cloning: {proto: VgBookMedicalCloning}
+  /obj/item/weapon/book/manual/hydroponics_beekeeping: {proto: VgBookHydroponicsBeekeeping}
+  /obj/item/weapon/book/manual/hydroponics_pod_people: {proto: VgBookHydroponicsPodPeople}
   /obj/item/weapon/book/manual/chef_recipes: {proto: VgBookChefRecipes}
   /obj/machinery/computer/supplycomp: {proto: ComputerCargoOrders, rot: dir}
   /obj/machinery/r_n_d/fabricator/mechanic_fab/autolathe: {proto: Autolathe}

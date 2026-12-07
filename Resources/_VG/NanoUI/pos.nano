@@ -1,0 +1,123 @@
+<!-- vg13's point of sale (code/modules/Economy/POS.dm), from its browse() pages. Data: VgPosSystem.OnData. -->
+{{time}}, {{date}}
+{{if screen != 0}}
+  <hbox gap="4">
+    <button act="logout" icon="close" confirm="You sure you want to log out?">{{cashier}}</button>
+    <button act="screen" arg-value="1" selected="{{screen == 1 || screen == 2}}" enabled="{{isCashier && screen != 2}}">Order</button>
+    <button act="screen" arg-value="3" selected="{{screen == 3}}" enabled="{{isCashier && screen != 2}}">Products</button>
+    <button act="screen" arg-value="6" selected="{{screen == 6}}" enabled="{{isCashier && screen != 2}}">Settings</button>
+  </hbox>
+{{/if}}
+<divider/>
+
+{{if screen == 0}}
+  <notice><b>Please swipe ID to log in.</b></notice>
+
+{{else if screen == 1}}
+  <panel>
+    <b>POS Info</b><br/>
+    POINT OF SALE #{{id}}<br/>
+    Paying to: {{account ?? 'None'}}<br/>
+    Cashier: {{cashier}}
+  </panel>
+  <space size="4"/>
+  <b>Order Data</b>
+  <columns count="5">
+    <b>Item</b><b>Amount</b><b>Unit Price</b><b>Line Total</b><b> </b>
+    {{for l in lines}}
+      <b>{{l.name}}</b>
+      <input act="set_units" arg-id="{{l.id}}" placeholder="{{l.units}}" width="60"/>
+      <flow>${{l.price | number}}</flow>
+      <flow>${{l.total | number}}</flow>
+      <button act="remove_line" arg-id="{{l.id}}" color="red" icon="close"> </button>
+    {{/for}}
+    <i>SUBTOTAL</i><flow> </flow><flow> </flow><i>${{subtotal | number}}</i><flow> </flow>
+    <flow>TAXES ({{taxRate}}%)</flow><flow> </flow><flow> </flow><flow>${{taxes | number}}</flow><flow> </flow>
+    <b>TOTAL</b><flow> </flow><flow> </flow><b>${{total | number}}</b><flow> </flow>
+  </columns>
+  <space size="4"/>
+  {{if len(products) == 0}}
+    <i>(No presets available: add products on the Products page)</i>
+  {{else}}
+    <hbox gap="4" valign="center"><b>Add to order:</b> <input local="units" placeholder="1.0" width="60"/> units of</hbox>
+    <flow>
+      {{for p in products}}
+        <button act="add_to_order" arg-id="{{p.id}}" arg-units="{{local.units ?? '1'}}" tooltip="${{p.price | number}} each">{{p.name}}</button>
+      {{/for}}
+    </flow>
+  {{/if}}
+  <space size="6"/>
+  <hbox gap="4">
+    <button act="finalize" icon="check" enabled="{{isCashier}}">Finalize Sale</button>
+    <button act="reset" icon="refresh" enabled="{{isCashier}}">Reset</button>
+  </hbox>
+
+{{else if screen == 2}}
+  <notice>
+    <b>Waiting for Credit</b><br/>
+    Total: <b>${{needed | number}}</b>{{if held > 0}}, paid in cash so far: <b>${{held | number}}</b>{{/if}}<br/>
+    <i>Insert credit chips, or swipe an ID on the register.</i>
+  </notice>
+  {{if prompt == 'Pin'}}
+    <notice>
+      Enter the PIN of the account tied to the card:
+      <hbox gap="4">
+        <input local="pin" act="pin" arg-value="{{local.pin ?? ''}}" placeholder="PIN" width="120"/>
+        <button act="pin" arg-value="{{local.pin ?? ''}}" icon="key">Enter</button>
+      </hbox>
+    </notice>
+  {{else if prompt == 'WalletChoice'}}
+    <notice>
+      Your virtual wallet holds ${{walletBalance | number}}, not enough for this. Spend what's in it first, and the rest from your bank account?
+      <hbox gap="4">
+        <button act="wallet" arg-value="1">Yes</button>
+        <button act="wallet" arg-value="0">No, all from the bank</button>
+      </hbox>
+    </notice>
+  {{/if}}
+  <hbox gap="4">
+    <button act="pay" icon="contact">Pay with ID</button>
+    <button act="reset" icon="close" enabled="{{isCashier}}">Cancel</button>
+  </hbox>
+
+{{else if screen == 3}}
+  <b>Product List</b>
+  <columns count="4">
+    <b>Item</b><b>Unit Price</b><b>Rename / reprice</b><b> </b>
+    {{for p in products}}
+      <b>{{p.name}}</b>
+      <flow>${{p.price | number}}</flow>
+      <hbox gap="4">
+        <input act="set_pname" arg-id="{{p.id}}" placeholder="Name" width="130"/>
+        <input act="set_price" arg-id="{{p.id}}" placeholder="$" width="60"/>
+      </hbox>
+      <button act="rm_product" arg-id="{{p.id}}" color="red" icon="close"> </button>
+    {{/for}}
+  </columns>
+  <divider/>
+  <b>New Product:</b>
+  <row label="Name:" labelwidth="60"><input local="newName" placeholder="Name" width="220"/></row>
+  <row label="Price:" labelwidth="60"><input local="newPrice" placeholder="$" width="100"/></row>
+  <button act="add_product" arg-name="{{local.newName ?? ''}}" arg-price="{{local.newPrice ?? ''}}" icon="plus">Add Product</button>
+
+{{else if screen == 6}}
+  <panel>
+    <b>Account Settings</b>
+    <row label="Name of Account:" labelwidth="150">{{account ?? 'None'}}</row>
+    <row label="Payable Account:" labelwidth="150">
+      <hbox gap="4">
+        <input local="payable" placeholder="{{accountNumber}}" width="120"/>
+        <button act="payable" arg-value="{{local.payable ?? ''}}" icon="disk">Save Settings</button>
+      </hbox>
+    </row>
+  </panel>
+  <panel>
+    <b>Locality Settings</b>
+    <row label="Tax Rate:" labelwidth="150">{{taxRate}}% (LOCKED)</row>
+  </panel>
+  <panel>
+    <b>Denomination Settings</b>
+    <row label="Lowest Denomination:" labelwidth="150">$1 (LOCKED)</row>
+    <i>Subtotals and Taxes are rounded to the nearest, lowest denomination</i>
+  </panel>
+{{/if}}

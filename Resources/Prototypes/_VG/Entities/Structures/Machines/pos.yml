@@ -1,0 +1,73 @@
+# vg13 /obj/machinery/pos (code/modules/Economy/POS.dm): VgPosSystem. A cash register that sits on a table.
+- type: entity
+  parent: BaseStructure
+  id: VgPos
+  name: point of sale
+  description: Also known as a cash register, or, more commonly, "robbery magnet".
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/machines/pos.rsi
+    drawdepth: SmallObjects
+    noRot: true
+    layers:
+    - state: pos
+    - state: pos-standby
+      map: [ "screen" ]
+  - type: Icon
+    sprite: _VG/obj/machines/pos.rsi
+    state: pos
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgPosVisuals.State:
+        screen:
+          Off: { visible: false }
+          Standby: { visible: true, state: pos-standby }
+          Working: { visible: true, state: pos-working }
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.2,0.3,0.2"
+        density: 100
+        mask:
+        - TabletopMachineMask
+        layer:
+        - TabletopMachineLayer
+  - type: Anchorable
+  - type: ApcPowerReceiver
+    powerLoad: 10
+  - type: ExtensionCableReceiver
+  - type: VgPos
+  - type: VgNanoUi
+    template: pos
+    title: Point of Sale
+    width: 520
+    height: 560
+  - type: ActivatableUI
+    key: enum.VgNanoUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

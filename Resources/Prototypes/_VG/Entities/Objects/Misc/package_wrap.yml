@@ -1,0 +1,74 @@
+# vg13 /obj/item/stack/package_wrap and /obj/item/delivery (packagewrap.dm), on SS14's parcel wrapping
+# (ParcelWrappingSystem): 24 sheets, an item takes one and becomes a small parcel of its size, opened in hand.
+- type: entity
+  parent: ParcelWrap
+  id: VgPackageWrap
+  name: package wrap
+  description: Wrapping paper designed to help goods safely navigate the mail system.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    state: deliveryPaper
+  - type: Item
+    sprite: Objects/Misc/ParcelWrap/parcel_wrap.rsi
+    size: Small
+  - type: ParcelWrap
+    parcelPrototype: VgDelivery
+    wrapDelay: 1.0
+    wrapSound:
+      path: /Audio/Items/Handcuffs/rope_start.ogg
+      params:
+        volume: -5
+        variation: 0.05
+    whitelist:
+      components:
+      - Item
+      - ParcelWrapOverride
+    blacklist:
+      components:
+      - NukeDisk
+      - WrappedParcel
+      tags:
+      - ParcelWrapBlacklist
+      - FakeNukeDisk
+  - type: LimitedCharges
+    maxCharges: 24
+
+- type: entity
+  parent: WrappedParcel
+  id: VgDelivery
+  name: small parcel
+  description: A small wrapped package.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    layers:
+    - state: deliverycrate2
+      map: [ "enum.WrappedParcelVisuals.Layer" ]
+    - sprite: Objects/Misc/ParcelWrap/paper_labels.rsi
+      state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+  - type: Item
+    sprite: Objects/Misc/ParcelWrap/wrapped_parcel.rsi
+  - type: GenericVisualizer
+    visuals:
+      # vg13: deliverycrate[min(w_class, 5)]
+      enum.WrappedParcelVisuals.Size:
+        enum.WrappedParcelVisuals.Layer:
+          "Tiny": { state: deliverycrate1 }
+          "Small": { state: deliverycrate2 }
+          "Medium": { state: deliverycrate3 }
+          "Large": { state: deliverycrate4 }
+          "Huge": { state: deliverycrate5 }
+          "Ginormous": { state: deliverycrate5 }
+      enum.PaperLabelVisuals.HasLabel:
+        enum.PaperLabelVisuals.Layer:
+          True: { visible: true }
+          False: { visible: false }
+      enum.PaperLabelVisuals.LabelType:
+        enum.PaperLabelVisuals.Layer:
+          Paper: { state: paper }
+          Bounty: { state: bounty }
+          CaptainsPaper: { state: captains_paper }
+          Invoice: { state: invoice }
