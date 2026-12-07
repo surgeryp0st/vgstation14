@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/computer.dmi; the screen states are what each computer's on picture changes on its off picture (Tools/_VG/computers/gen_computers.py)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "alert-00"
+    },
+    {
+      "name": "alert-0"
+    },
+    {
+      "name": "alert-1"
+    },
+    {
+      "name": "alert-2",
+      "delays": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "tank0"
+    },
+    {
+      "name": "tank"
+    },
+    {
+      "name": "shuttle0"
+    },
+    {
+      "name": "shuttle"
+    },
+    {
+      "name": "syndishuttle0"
+    },
+    {
+      "name": "syndishuttle"
+    },
+    {
+      "name": "power0"
+    },
+    {
+      "name": "power",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "medcomp0"
+    },
+    {
+      "name": "medcomp",
+      "delays": [
+        [
+          0.5,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.5,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.5,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "security0"
+    },
+    {
+      "name": "security"
+    },
+    {
+      "name": "medlaptop0"
+    },
+    {
+      "name": "medlaptop",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "crew0"
+    },
+    {
+      "name": "crew",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "teleport0"
+    },
+    {
+      "name": "teleport",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "rdcomp0"
+    },
+    {
+      "name": "rdcomp"
+    },
+    {
+      "name": "artcomp0"
+    },
+    {
+      "name": "artcomp"
+    },
+    {
+      "name": "id0"
+    },
+    {
+      "name": "id"
+    },
+    {
+      "name": "comm0"
+    },
+    {
+      "name": "comm"
+    },
+    {
+      "name": "solar0"
+    },
+    {
+      "name": "solar"
+    },
+    {
+      "name": "supply0"
+    },
+    {
+      "name": "supply"
+    },
+    {
+      "name": "request0"
+    },
+    {
+      "name": "request"
+    },
+    {
+      "name": "cameras0"
+    },
+    {
+      "name": "cameras",
+      "delays": [
+        [
+          1.8,
+          0.1,
+          1.8,
+          0.1,
+          1.8,
+          0.1,
+          1.8,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "robot0"
+    },
+    {
+      "name": "robot"
+    },
+    {
+      "name": "upload0"
+    },
+    {
+      "name": "upload",
+      "delays": [
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          2.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "arcade0"
+    },
+    {
+      "name": "arcade",
+      "delays": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "security_det0"
+    },
+    {
+      "name": "security_det"
+    },
+    {
+      "name": "computer_genericb"
+    }
+  ]
+}

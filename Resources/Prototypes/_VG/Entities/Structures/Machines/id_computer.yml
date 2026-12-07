@@ -6,6 +6,25 @@
   name: Identification Computer
   description: Terminal for programming Nanotrasen employee ID cards to access parts of the station.
   components:
+  # vg13's sprite: Tools/_VG/computers/gen_computers.py.
+  - type: Sprite
+    sprite: _VG/obj/computer_screens.rsi
+    noRot: true
+    layers:
+    - map: ["enum.ComputerVisualLayers.Frame"]
+      state: id0
+    - map: ["enum.ComputerVisualLayers.Screen"]
+      state: id
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      sprite: Structures/Machines/computers.rsi
+      state: generic_panel_open
+      visible: false
+  - type: ComputerVisuals
+    stateFrame: id0
+    stateKeyboard: null
+    stateScreen: id
+    stateKeys: null
+    statePanel: generic_panel_open
   - type: VgIdComputer
   - type: AccessReader
     access: [["VgChangeIds"]]

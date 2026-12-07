@@ -68,7 +68,8 @@
 
 - type: entity
   parent: [ BaseStructureComputerIndestructible, StructureHealthMachineFlimsy ]
-  id: ComputerBroken
+  id: SS14ComputerBroken # VG: dormant; ComputerBroken is vg13's VgComputerBroken
+  categories: [ HideSpawnMenu ] # VG
   name: broken computer
   description: This computer has seen better days.
   components:
@@ -100,3 +101,9 @@
           ShardGlass:
             min: 0
             max: 2
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgComputerBroken
+  id: ComputerBroken
+  categories: [ HideSpawnMenu ]

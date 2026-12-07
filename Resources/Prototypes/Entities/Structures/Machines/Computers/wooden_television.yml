@@ -1,6 +1,7 @@
 - type: entity
   parent: ComputerSurveillanceWirelessCameraMonitor
-  id: ComputerTelevision
+  id: SS14ComputerTelevision # VG: dormant; ComputerTelevision is vg13's VgComputerTelevision
+  categories: [ HideSpawnMenu ] # VG
   name: wooden television
   description: Finally, some decent reception around here...
   components:
@@ -30,3 +31,9 @@
           - TabletopMachineMask
         layer:
           - TabletopMachineLayer
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgComputerTelevision
+  id: ComputerTelevision
+  categories: [ HideSpawnMenu ]

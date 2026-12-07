@@ -1,0 +1,36 @@
+# SS14 computers that vg13 has too: each gets vg13's sprite (icons/obj/computer.dmi), and vg13's name and
+# description where `path` names the vg13 type. gen_computers.py writes the prototypes and the RSI; SS14's id becomes
+# an alias (Tools/_VG/items/aliases.yml). `also` lists further screens the computer switches to.
+# `existing` marks a vg prototype written by hand that only needs the sprites. `plain` is a one-state sprite.
+ComputerAlert: {state: "alert:0", path: /obj/machinery/computer/atmos_alert, also: ["alert:1", "alert:2"]}
+ComputerAtmosMonitoring: {state: tank}
+ComputerEmergencyShuttle: {state: shuttle}
+ComputerShuttle: {state: shuttle, path: /obj/machinery/computer/shuttle_control}
+ComputerShuttleSyndie: {state: syndishuttle}
+ComputerShuttleCargo: {state: shuttle}
+ComputerPowerMonitoring: {state: power, path: /obj/machinery/computer/powermonitor}
+ComputerMedicalRecords: {state: medcomp, path: /obj/machinery/computer/med_data}
+ComputerCriminalRecords: {state: security, path: /obj/machinery/computer/secure_data}
+ComputerStationRecords: {state: medlaptop}
+ComputerCrewMonitoring: {state: crew, path: /obj/machinery/computer/crew}
+ComputerStationTeleportersControl: {state: teleport}
+ComputerStationTeleportersControlFilled: {state: teleport}
+ComputerResearchAndDevelopment: {state: rdcomp, path: /obj/machinery/computer/rdconsole}
+ComputerAnalysisConsole: {state: artcomp}
+ComputerId: {state: id, existing: VgComputerCard}
+ComputerComms: {state: comm, path: /obj/machinery/computer/communications}
+ComputerSolarControl: {state: solar}
+ComputerCargoOrders: {state: supply, path: /obj/machinery/computer/supplycomp}
+ComputerCargoOrdersEngineering: {state: request}
+ComputerCargoOrdersMedical: {state: request}
+ComputerCargoOrdersScience: {state: request}
+ComputerCargoOrdersSecurity: {state: request}
+ComputerCargoOrdersService: {state: request}
+ComputerSurveillanceCameraMonitor: {state: cameras, path: /obj/machinery/computer/security}
+ComputerRoboticsControl: {state: robot, path: /obj/machinery/computer/robotics}
+StationAiUploadComputer: {state: upload, path: /obj/machinery/computer/aiupload}
+SpaceVillainArcade: {state: arcade}
+SpaceVillainArcadeFilled: {state: arcade}
+BlockGameArcade: {state: arcade}
+ComputerTelevision: {state: security_det, path: /obj/machinery/computer/security/wooden_tv}
+ComputerBroken: {state: computer_genericb, plain: true}

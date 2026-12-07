@@ -51,7 +51,8 @@
         variation: 0.05
 
 - type: entity
-  id: SpaceVillainArcade
+  id: SS14SpaceVillainArcade # VG: dormant; SpaceVillainArcade is vg13's VgSpaceVillainArcade
+  categories: [ HideSpawnMenu ] # VG
   name: space villain arcade
   parent: ArcadeBase
   components:
@@ -172,8 +173,9 @@
     pack: SpaceVillainGoodbyes
 
 - type: entity
-  id: SpaceVillainArcadeFilled
-  parent: SpaceVillainArcade
+  id: SS14SpaceVillainArcadeFilled # VG: dormant; SpaceVillainArcadeFilled is vg13's VgSpaceVillainArcadeFilled
+  categories: [ HideSpawnMenu ] # VG
+  parent: SS14SpaceVillainArcade
   suffix: Filled
   components:
   - type: SpaceVillainArcade
@@ -181,7 +183,8 @@
     rewardMaxAmount: 8
 
 - type: entity
-  id: BlockGameArcade
+  id: SS14BlockGameArcade # VG: dormant; BlockGameArcade is vg13's VgBlockGameArcade
+  categories: [ HideSpawnMenu ] # VG
   description: An arcade cabinet with a strangely familiar game.
   name: NT block game
   parent: ArcadeBase
@@ -209,3 +212,20 @@
     dataset: BlockGameAds
   - type: SpeakOnUIClosed
     pack: BlockGameGoodbyes
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgSpaceVillainArcade
+  id: SpaceVillainArcade
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBlockGameArcade
+  id: BlockGameArcade
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgSpaceVillainArcadeFilled
+  id: SpaceVillainArcadeFilled
+  categories: [ HideSpawnMenu ]

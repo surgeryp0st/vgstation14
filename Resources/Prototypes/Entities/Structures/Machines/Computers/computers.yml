@@ -1,6 +1,7 @@
 - type: entity
   parent: BaseComputerAiAccess
-  id: ComputerAlert
+  id: SS14ComputerAlert # VG: dormant; ComputerAlert is vg13's VgComputerAlert
+  categories: [ HideSpawnMenu ] # VG
   name: atmospheric alerts computer
   description: Used to access the station's atmospheric automated alert system.
   components:
@@ -36,7 +37,8 @@
 
 - type: entity
   parent: BaseComputerAiAccess
-  id: ComputerAtmosMonitoring
+  id: SS14ComputerAtmosMonitoring # VG: dormant; ComputerAtmosMonitoring is vg13's VgComputerAtmosMonitoring
+  categories: [ HideSpawnMenu ] # VG
   name: atmospheric network monitor
   description: Used to monitor the station's atmospheric networks.
   components:
@@ -64,7 +66,8 @@
 
 - type: entity
   parent: BaseComputer
-  id: ComputerEmergencyShuttle
+  id: SS14ComputerEmergencyShuttle # VG: dormant; ComputerEmergencyShuttle is vg13's VgComputerEmergencyShuttle
+  categories: [ HideSpawnMenu ] # VG
   name: emergency shuttle console
   description: Handles authorization to early launch the shuttle.
   components:
@@ -128,7 +131,8 @@
 
 - type: entity
   parent: BaseComputerShuttle
-  id: ComputerShuttle
+  id: SS14ComputerShuttle # VG: dormant; ComputerShuttle is vg13's VgComputerShuttle
+  categories: [ HideSpawnMenu ] # VG
   name: shuttle console
   description: Used to pilot a shuttle.
   components:
@@ -139,7 +143,8 @@
 
 - type: entity
   parent: BaseComputerShuttle
-  id: ComputerShuttleSyndie
+  id: SS14ComputerShuttleSyndie # VG: dormant; ComputerShuttleSyndie is vg13's VgComputerShuttleSyndie
+  categories: [ HideSpawnMenu ] # VG
   name: syndicate shuttle console
   description: Used to pilot a syndicate shuttle.
   components:
@@ -160,7 +165,8 @@
 
 - type: entity
   parent: BaseComputerShuttle
-  id: ComputerShuttleCargo
+  id: SS14ComputerShuttleCargo # VG: dormant; ComputerShuttleCargo is vg13's VgComputerShuttleCargo
+  categories: [ HideSpawnMenu ] # VG
   name: cargo shuttle console
   description: Used to pilot the cargo shuttle.
   components:
@@ -226,7 +232,8 @@
 
 - type: entity
   parent: BaseComputerAiAccess
-  id: ComputerPowerMonitoring
+  id: SS14ComputerPowerMonitoring # VG: dormant; ComputerPowerMonitoring is vg13's VgComputerPowerMonitoring
+  categories: [ HideSpawnMenu ] # VG
   name: power monitoring computer
   description: It monitors power levels across the station.
   components:
@@ -260,7 +267,8 @@
 
 - type: entity
   parent: BaseComputerAiAccess
-  id: ComputerMedicalRecords
+  id: SS14ComputerMedicalRecords # VG: dormant; ComputerMedicalRecords is vg13's VgComputerMedicalRecords
+  categories: [ HideSpawnMenu ] # VG
   name: medical records computer
   description: This can be used to check medical records.
   components:
@@ -277,7 +285,8 @@
 
 - type: entity
   parent: BaseComputerAiAccess
-  id: ComputerCriminalRecords
+  id: SS14ComputerCriminalRecords # VG: dormant; ComputerCriminalRecords is vg13's VgComputerCriminalRecords
+  categories: [ HideSpawnMenu ] # VG
   name: criminal records computer
   description: This can be used to check criminal records. Only security can modify them.
   components:
@@ -307,7 +316,8 @@
 
 - type: entity
   parent: BaseComputerAiAccess
-  id: ComputerStationRecords
+  id: SS14ComputerStationRecords # VG: dormant; ComputerStationRecords is vg13's VgComputerStationRecords
+  categories: [ HideSpawnMenu ] # VG
   name: station records computer
   description: This can be used to check station records.
   components:
@@ -332,7 +342,8 @@
 
 - type: entity
   parent: BaseComputerAiAccess
-  id: ComputerCrewMonitoring
+  id: SS14ComputerCrewMonitoring # VG: dormant; ComputerCrewMonitoring is vg13's VgComputerCrewMonitoring
+  categories: [ HideSpawnMenu ] # VG
   name: crew monitoring console
   description: Used to monitor active health sensors built into most of the crew's uniforms.
   components:
@@ -364,7 +375,8 @@
 
 - type: entity
   parent: BaseComputerAiAccess
-  id: ComputerStationTeleportersControl
+  id: SS14ComputerStationTeleportersControl # VG: dormant; ComputerStationTeleportersControl is vg13's VgComputerStationTeleportersControl
+  categories: [ HideSpawnMenu ] # VG
   name: station teleporters control console
   description: Used to monitor station teleport system operations.
   components:
@@ -422,15 +434,16 @@
 
 
 - type: entity
-  parent: ComputerStationTeleportersControl
-  id: ComputerStationTeleportersControlFilled
+  parent: SS14ComputerStationTeleportersControl
+  id: SS14ComputerStationTeleportersControlFilled # VG: dormant; ComputerStationTeleportersControlFilled is vg13's VgComputerStationTeleportersControlFilled
+  categories: [ HideSpawnMenu ] # VG
   suffix: Autofilled, Nanotrasen Network
   components:
   - type: StationTeleporterConsole
     autoLinkKey: Nanotrasen
 
 - type: entity
-  parent: ComputerStationTeleportersControl
+  parent: SS14ComputerStationTeleportersControl
   id: ComputerSyndicateTeleportersControl
   name: syndicate teleporters control console
   components:
@@ -448,7 +461,8 @@
 
 - type: entity
   parent: BaseComputerAiAccess
-  id: ComputerResearchAndDevelopment
+  id: SS14ComputerResearchAndDevelopment # VG: dormant; ComputerResearchAndDevelopment is vg13's VgComputerResearchAndDevelopment
+  categories: [ HideSpawnMenu ] # VG
   name: R&D computer
   description: A computer used to interface with R&D tools.
   components:
@@ -490,7 +504,8 @@
 
 - type: entity
   parent: BaseComputerAiAccess
-  id: ComputerAnalysisConsole
+  id: SS14ComputerAnalysisConsole # VG: dormant; ComputerAnalysisConsole is vg13's VgComputerAnalysisConsole
+  categories: [ HideSpawnMenu ] # VG
   name: analysis console
   description: A computer used to interface with the artifact analyzer.
   components:
@@ -676,7 +691,8 @@
 
 - type: entity
   parent: BaseComputerAiAccess
-  id: ComputerComms
+  id: SS14ComputerComms # VG: dormant; ComputerComms is vg13's VgComputerComms
+  categories: [ HideSpawnMenu ] # VG
   name: communications computer
   description: A computer used to make station wide announcements via keyboard, set the appropriate alert level, and call the emergency shuttle.
   components:
@@ -705,7 +721,7 @@
     color: "#3c5eb5"
 
 - type: entity
-  parent: ComputerComms
+  parent: SS14ComputerComms
   id: SyndicateComputerComms
   name: syndicate communications computer
   description: A computer capable of remotely hacking into the station's communications systems. Using this to make an announcement will alert the station to your presence.
@@ -730,7 +746,7 @@
     color: "#f71713"
 
 - type: entity
-  parent: ComputerComms
+  parent: SS14ComputerComms
   id: WizardComputerComms
   name: wizard communications computer
   description: A computer capable of magically projecting your speech to the station. Using this to make an announcement will alert the station to your presence.
@@ -755,7 +771,7 @@
     color: "#F317F3"
 
 - type: entity
-  parent: ComputerComms
+  parent: SS14ComputerComms
   id: CentcommComputerComms
   name: central command communications computer
   description: A computer used to make world wide announcements via keyboard. The superior cousin of the regular communications computer.
@@ -778,7 +794,8 @@
 
 - type: entity
   parent: BaseComputerAiAccess
-  id: ComputerSolarControl
+  id: SS14ComputerSolarControl # VG: dormant; ComputerSolarControl is vg13's VgComputerSolarControl
+  categories: [ HideSpawnMenu ] # VG
   name: solar control computer
   description: A controller for solar panel arrays.
   components:
@@ -829,7 +846,8 @@
     color: "#e6e227"
 
 - type: entity
-  id: ComputerCargoOrders
+  id: SS14ComputerCargoOrders # VG: dormant; ComputerCargoOrders is vg13's VgComputerCargoOrders
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseComputerAiAccess
   name: cargo request computer
   description: Used to order supplies and approve requests.
@@ -872,8 +890,9 @@
 
 # Request console variants.
 - type: entity
-  id: ComputerCargoOrdersEngineering
-  parent: ComputerCargoOrders
+  id: SS14ComputerCargoOrdersEngineering # VG: dormant; ComputerCargoOrdersEngineering is vg13's VgComputerCargoOrdersEngineering
+  categories: [ HideSpawnMenu ] # VG
+  parent: SS14ComputerCargoOrders
   name: engineering request computer
   description: Used by the engineering department to order supplies.
   components:
@@ -896,8 +915,9 @@
   - type: AmbientMusicMarkerEngineering
 
 - type: entity
-  id: ComputerCargoOrdersMedical
-  parent: ComputerCargoOrders
+  id: SS14ComputerCargoOrdersMedical # VG: dormant; ComputerCargoOrdersMedical is vg13's VgComputerCargoOrdersMedical
+  categories: [ HideSpawnMenu ] # VG
+  parent: SS14ComputerCargoOrders
   name: medical request computer
   description: Used by the medical department to order supplies.
   components:
@@ -920,8 +940,9 @@
   - type: AmbientMusicMarkerMedical
 
 - type: entity
-  id: ComputerCargoOrdersScience
-  parent: ComputerCargoOrders
+  id: SS14ComputerCargoOrdersScience # VG: dormant; ComputerCargoOrdersScience is vg13's VgComputerCargoOrdersScience
+  categories: [ HideSpawnMenu ] # VG
+  parent: SS14ComputerCargoOrders
   name: science request computer
   description: Used by the science department to order supplies.
   components:
@@ -943,8 +964,9 @@
     access: [["Research"]]
 
 - type: entity
-  id: ComputerCargoOrdersSecurity
-  parent: ComputerCargoOrders
+  id: SS14ComputerCargoOrdersSecurity # VG: dormant; ComputerCargoOrdersSecurity is vg13's VgComputerCargoOrdersSecurity
+  categories: [ HideSpawnMenu ] # VG
+  parent: SS14ComputerCargoOrders
   name: security request computer
   description: Used by the security department to order supplies.
   components:
@@ -966,8 +988,9 @@
     access: [["Security"]]
 
 - type: entity
-  id: ComputerCargoOrdersService
-  parent: ComputerCargoOrders
+  id: SS14ComputerCargoOrdersService # VG: dormant; ComputerCargoOrdersService is vg13's VgComputerCargoOrdersService
+  categories: [ HideSpawnMenu ] # VG
+  parent: SS14ComputerCargoOrders
   name: service request computer
   description: Used by the service department to order supplies.
   components:
@@ -1112,7 +1135,8 @@
 
 - type: entity
   parent: BaseComputer
-  id: ComputerSurveillanceCameraMonitor
+  id: SS14ComputerSurveillanceCameraMonitor # VG: dormant; ComputerSurveillanceCameraMonitor is vg13's VgComputerSurveillanceCameraMonitor
+  categories: [ HideSpawnMenu ] # VG
   name: camera monitor
   description: A surveillance camera monitor. You're watching them. Maybe.
   components:
@@ -1287,7 +1311,8 @@
 
 - type: entity
   parent: BaseComputerAiAccess
-  id: ComputerRoboticsControl
+  id: SS14ComputerRoboticsControl # VG: dormant; ComputerRoboticsControl is vg13's VgComputerRoboticsControl
+  categories: [ HideSpawnMenu ] # VG
   name: robotics control console
   description: Used to remotely monitor the station's cyborgs.
   components:
@@ -1360,7 +1385,8 @@
     board: ComputerXenoborgsControlCircuitboard
 
 - type: entity
-  id: StationAiUploadComputer
+  id: SS14StationAiUploadComputer # VG: dormant; StationAiUploadComputer is vg13's VgStationAiUploadComputer
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseComputer
   name: AI upload console
   description: Used to update the laws of the station AI.
@@ -1499,4 +1525,136 @@
 - type: entity
   parent: VgComputerCard
   id: ComputerId
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgComputerAlert
+  id: ComputerAlert
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerAtmosMonitoring
+  id: ComputerAtmosMonitoring
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerEmergencyShuttle
+  id: ComputerEmergencyShuttle
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerShuttle
+  id: ComputerShuttle
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerShuttleSyndie
+  id: ComputerShuttleSyndie
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerShuttleCargo
+  id: ComputerShuttleCargo
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerPowerMonitoring
+  id: ComputerPowerMonitoring
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerMedicalRecords
+  id: ComputerMedicalRecords
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerCriminalRecords
+  id: ComputerCriminalRecords
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerStationRecords
+  id: ComputerStationRecords
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerCrewMonitoring
+  id: ComputerCrewMonitoring
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerStationTeleportersControl
+  id: ComputerStationTeleportersControl
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerResearchAndDevelopment
+  id: ComputerResearchAndDevelopment
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerAnalysisConsole
+  id: ComputerAnalysisConsole
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerComms
+  id: ComputerComms
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerSolarControl
+  id: ComputerSolarControl
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerCargoOrders
+  id: ComputerCargoOrders
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerCargoOrdersEngineering
+  id: ComputerCargoOrdersEngineering
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerCargoOrdersMedical
+  id: ComputerCargoOrdersMedical
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerCargoOrdersScience
+  id: ComputerCargoOrdersScience
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerCargoOrdersSecurity
+  id: ComputerCargoOrdersSecurity
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerCargoOrdersService
+  id: ComputerCargoOrdersService
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerSurveillanceCameraMonitor
+  id: ComputerSurveillanceCameraMonitor
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgComputerRoboticsControl
+  id: ComputerRoboticsControl
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgStationAiUploadComputer
+  id: StationAiUploadComputer
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgComputerStationTeleportersControlFilled
+  id: ComputerStationTeleportersControlFilled
   categories: [ HideSpawnMenu ]

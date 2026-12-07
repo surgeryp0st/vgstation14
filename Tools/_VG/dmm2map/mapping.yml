@@ -298,9 +298,9 @@ atoms:
   /obj/machinery/field_generator: {proto: ContainmentFieldGenerator}
   /obj/machinery/the_singularitygen: {proto: SingularityGenerator}
   /obj/machinery/power/solar_assembly: {proto: SolarAssembly}
-  /obj/machinery/power/solar/control: {proto: ComputerSolarControl, rot: dir}
+  /obj/machinery/power/solar/control: {proto: ComputerSolarControl}
   /obj/machinery/computer/pda_terminal: {proto: VgPdaTerminal}
-  /obj/machinery/computer/powermonitor: {proto: ComputerPowerMonitoring, rot: dir}
+  /obj/machinery/computer/powermonitor: {proto: ComputerPowerMonitoring}
   /obj/machinery/power/port_gen/pacman: {proto: PortableGeneratorPacman}
   /obj/machinery/power/treadmill: {proto: VgTreadmill, rot: dir}
   /obj/machinery/disposal: {proto: DisposalUnit}
@@ -490,7 +490,7 @@ atoms:
   /obj/item/weapon/book/manual/hydroponics_beekeeping: {proto: VgBookHydroponicsBeekeeping}
   /obj/item/weapon/book/manual/hydroponics_pod_people: {proto: VgBookHydroponicsPodPeople}
   /obj/item/weapon/book/manual/chef_recipes: {proto: VgBookChefRecipes}
-  /obj/machinery/computer/supplycomp: {proto: ComputerCargoOrders, rot: dir}
+  /obj/machinery/computer/supplycomp: {proto: ComputerCargoOrders}
   /obj/machinery/r_n_d/fabricator/mechanic_fab/autolathe: {proto: Autolathe}
   /obj/machinery/media/jukebox/bar: {proto: Jukebox}
   /obj/structure/painting: {proto: VgPainting, paint: true}
@@ -499,12 +499,12 @@ atoms:
   /obj/structure/stacklifter: {proto: VgStackLifter}
   /obj/machinery/suit_storage_unit/standard_unit: {proto: SuitStorageEVA}
   /obj/machinery/suit_storage_unit/engie: {proto: SuitStorageEngi}
-  /obj/machinery/computer/secure_data: {proto: ComputerCriminalRecords, rot: dir}
-  /obj/machinery/computer/security: {proto: ComputerSurveillanceCameraMonitor, rot: dir}
+  /obj/machinery/computer/secure_data: {proto: ComputerCriminalRecords}
+  /obj/machinery/computer/security: {proto: ComputerSurveillanceCameraMonitor}
   /obj/machinery/computer/security/telescreen: {proto: VgTelescreen}
   /obj/machinery/computer/security/telescreen/entertainment: {proto: VgEntertainmentMonitor}
-  /obj/machinery/computer/security/wooden_tv: {proto: ComputerTelevision, rot: dir}
-  /obj/machinery/computer/arcade: {proto: RandomArcade, rot: dir}
+  /obj/machinery/computer/security/wooden_tv: {proto: ComputerTelevision}
+  /obj/machinery/computer/arcade: {proto: RandomArcade}
   /obj/machinery/station_map: {proto: VgStationMap, pixel_dir: 32, dir: 1} # drawn onto the wall its dir faces (update_icon())
   # vg13 conveyors move things along their dir (a diagonal one is a corner: its first dir); switches run the belts with
   # their id_tag, linked as SS14 levers to belts. One-way switches run one way from either side.
@@ -518,8 +518,8 @@ atoms:
   /obj/structure/curtain/open: {proto: CurtainsWhiteOpen}
   /obj/machinery/suit_storage_unit/security: {proto: SuitStorageSec}
   /obj/machinery/suit_storage_unit/atmos: {proto: SuitStorageAtmos}
-  /obj/machinery/computer/station_alert: {proto: ComputerAlert, rot: dir}
-  /obj/machinery/computer/atmos_alert: {proto: ComputerAlert, rot: dir}
+  /obj/machinery/computer/station_alert: {proto: ComputerAlert}
+  /obj/machinery/computer/atmos_alert: {proto: ComputerAlert}
   /obj/item/weapon/hair_dye: {proto: VgHairDye}
   /obj/machinery/computer/fluff/shuttle_control: {proto: VgFluffShuttleControl, name: true}
   /obj/machinery/computer/fluff/shuttle_control/syndicate: {proto: VgFluffShuttleControlSyndicate, name: true}
@@ -561,9 +561,9 @@ atoms:
   /obj/item/weapon/storage/box/balloons: {proto: VgBoxBalloons}
   /obj/machinery/computer/general_air_control: {proto: VgGeneralAirControl, name: true, air_control: true}
   /obj/machinery/computer/general_air_control/large_tank_control: {proto: VgLargeTankControl, name: true, air_control: true}
-  /obj/machinery/computer/med_data: {proto: ComputerMedicalRecords, rot: dir}
-  /obj/machinery/computer/crew: {proto: ComputerCrewMonitoring, rot: dir}
-  /obj/machinery/computer/card: {proto: VgComputerCard, rot: dir}
+  /obj/machinery/computer/med_data: {proto: ComputerMedicalRecords}
+  /obj/machinery/computer/crew: {proto: ComputerCrewMonitoring}
+  /obj/machinery/computer/card: {proto: VgComputerCard}
   /obj/machinery/optable: {proto: OperatingTable}
   /obj/machinery/portable_atmospherics/canister: {proto: StorageCanister}
   /obj/machinery/portable_atmospherics/canister/sleeping_agent: {proto: NitrousOxideCanister}
