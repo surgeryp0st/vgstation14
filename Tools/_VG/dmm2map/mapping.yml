@@ -412,7 +412,7 @@ atoms:
   /obj/item/weapon/circuitboard/incubator: {proto: VgDiseaseIncubatorMachineCircuitboard}
   /obj/item/weapon/circuitboard/splicer: {proto: VgDiseaseSplicerMachineCircuitboard}
   /obj/structure/reagent_dispensers/virusfood: {proto: VgVirusFoodTank}
-  /obj/item/clothing/glasses/scanner/science: {proto: ClothingEyesGlassesChemical}
+  /obj/item/clothing/glasses/scanner/science: {proto: VgClothingEyesScienceGoggles}
   /obj/item/device/toner: {proto: VgTonerCartridge}
   /obj/item/device/camera: {proto: VgCamera}
   /obj/item/device/camera_film: {proto: VgCameraFilm}

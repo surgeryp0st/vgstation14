@@ -240,9 +240,17 @@
     coverage: EYES
   - type: ThermalSight
 
+# VG: ClothingEyesGlassesChemical is vg13's science goggles (Resources/Prototypes/_VG/Entities/Clothing/misc.yml);
+# SS14's is kept, dormant, as SS14ClothingEyesGlassesChemical.
+- type: entity
+  id: ClothingEyesGlassesChemical
+  parent: VgClothingEyesScienceGoggles
+  categories: [ HideSpawnMenu ]
+
 - type: entity
   parent: ClothingEyesBase
-  id: ClothingEyesGlassesChemical
+  id: SS14ClothingEyesGlassesChemical # VG: was ClothingEyesGlassesChemical
+  categories: [ HideSpawnMenu ] # VG
   name: chemical analysis goggles
   description: Goggles that can scan the chemical composition of a solution.
   components:
@@ -251,7 +259,6 @@
     - type: Clothing
       sprite: Clothing/Eyes/Glasses/science.rsi
     - type: SolutionScanner
-    - type: VgPathogenHud # VG: these are vg13's science goggles, which show pathogens when switched on
     - type: IdentityBlocker
       coverage: EYES
     - type: Tag

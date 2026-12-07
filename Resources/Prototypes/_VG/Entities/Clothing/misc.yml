@@ -48,6 +48,27 @@
       Steel: 10
       Glass: 30
 
+# vg13 /obj/item/clothing/glasses/scanner/science (scanners.dm): the pathogen HUD (VgPathogenHud), off until switched
+# on. SS14's chemical analysis goggles (ClothingEyesGlassesChemical) are these.
+- type: entity
+  parent: ClothingEyesBase
+  id: VgClothingEyesScienceGoggles
+  name: science goggles
+  description: Almost nothing.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/science_goggles.rsi
+  - type: Clothing
+    sprite: _VG/obj/clothing/science_goggles.rsi
+  - type: VgPathogenHud
+  - type: Tag
+    tags:
+    - PetWearable
+    - WhitelistChameleon
+  - type: PhysicalComposition # vg13 starting_materials: a quarter sheet of glass
+    materialComposition:
+      Glass: 25
+
 # vg13 /obj/item/clothing/mask/balaclava (miscellaneous.dm): covers the hair and mouth, and hides who you are.
 - type: entity
   parent: ClothingMaskBase

@@ -48,7 +48,7 @@ public sealed class VgDiseaseRoundTest
             Assert.That(diseases.Infect(sick, virus, forced: true));
             key = virus.Key;
 
-            goggles = entMan.SpawnEntity("ClothingEyesGlassesChemical", map.GridCoords);
+            goggles = entMan.SpawnEntity("VgClothingEyesScienceGoggles", map.GridCoords);
             Assert.That(entMan.GetComponent<VgPathogenHudComponent>(goggles).On, Is.False, "vg13: they start off");
             Assert.That(entMan.System<InventorySystem>().TryEquip(viewer, goggles, "eyes", force: true));
         });
