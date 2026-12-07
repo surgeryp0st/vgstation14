@@ -52,22 +52,4 @@ public sealed class VgSyringeTest : InteractionTest
         await RunTicks(Pair.SecondsToTicks(4));
         Assert.That(Volume(syringe), Is.EqualTo(left));
     }
-
-    /// <summary>vg13 amount_per_transfer_from_this = 5: it draws 5 units a go from a beaker.</summary>
-    [Test]
-    public async Task DrawsFiveUnitsAtATime()
-    {
-        await SpawnTarget("Beaker");
-        var beaker = SEntMan.GetEntity(Target!.Value);
-        await Server.WaitPost(() =>
-        {
-            var solutions = SEntMan.System<SharedSolutionContainerSystem>();
-            solutions.TryGetRefillableSolution(beaker, out var soln, out _);
-            solutions.TryAddReagent(soln!.Value, "Water", 30, out _);
-        });
-        var syringe = await PlaceInHands("Syringe");
-        await Interact();
-        await RunTicks(Pair.SecondsToTicks(1));
-        Assert.That(Volume(syringe), Is.EqualTo(FixedPoint2.New(5)));
-    }
 }

@@ -27,13 +27,10 @@
 - type: injectorMode
   abstract: true
   id: BaseSyringeMode
-  # VG: vg13 syringes move 5 units at a time, take 3 seconds on someone else and none on yourself.
   transferAmounts:
   - 5
-  mobTime: 3
-  selfModifier: 0
-  downedModifier: 1
-  delayPerVolume: 0
+  - 10
+  - 15
 
 - type: injectorMode
   abstract: true
@@ -61,7 +58,6 @@
 - type: injectorMode
   parent: [ BaseSyringeMode, BaseDrawMode ]
   id: SyringeDrawMode
-  mobTime: 0 # VG: vg13 handle_draw() takes blood at once
 
 - type: injectorMode
   parent: [ BaseBluespaceSyringeMode, BaseInjectMode ]

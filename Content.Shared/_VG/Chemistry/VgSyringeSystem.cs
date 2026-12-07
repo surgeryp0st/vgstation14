@@ -33,7 +33,6 @@ public sealed class VgSyringeSystem : EntitySystem
     [Dependency] private INetManager _net = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;
-    [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private VgArmorSystem _armor = default!;
@@ -47,36 +46,9 @@ public sealed class VgSyringeSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<VgSyringeComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<VgSyringeComponent, AfterInteractEvent>(OnAfterInteract, before: [typeof(InjectorSystem)]);
         SubscribeLocalEvent<VgSyringeComponent, UseInHandEvent>(OnUseInHand, before: [typeof(InjectorSystem)]);
-        SubscribeLocalEvent<VgSyringeComponent, EntGotInsertedIntoContainerMessage>(OnInserted);
-        SubscribeLocalEvent<VgSyringeComponent, EntGotRemovedFromContainerMessage>(OnRemoved);
         SubscribeLocalEvent<VgSyringeComponent, ExaminedEvent>(OnExamined);
-    }
-
-    private void OnMapInit(Entity<VgSyringeComponent> ent, ref MapInitEvent args)
-    {
-        _appearance.SetData(ent, VgSyringeVisuals.Broken, ent.Comp.Broken);
-        if (TryComp<InjectorComponent>(ent, out var injector) && _proto.Resolve(injector.ActiveModeProtoId, out var mode))
-            SetMode(ent, mode);
-    }
-
-    /// <summary>Called when SS14's injector changes mode (a `// VG` line in InjectorSystem.ToggleMode).</summary>
-    public void SetMode(EntityUid uid, InjectorModePrototype mode)
-    {
-        if (HasComp<VgSyringeComponent>(uid))
-            _appearance.SetData(uid, VgSyringeVisuals.Draw, mode.Behavior.HasFlag(InjectorBehavior.Draw));
-    }
-
-    private void OnInserted(Entity<VgSyringeComponent> ent, ref EntGotInsertedIntoContainerMessage args)
-    {
-        _appearance.SetData(ent, VgSyringeVisuals.Held, HasComp<MobStateComponent>(args.Container.Owner));
-    }
-
-    private void OnRemoved(Entity<VgSyringeComponent> ent, ref EntGotRemovedFromContainerMessage args)
-    {
-        _appearance.SetData(ent, VgSyringeVisuals.Held, false);
     }
 
     private void OnExamined(Entity<VgSyringeComponent> ent, ref ExaminedEvent args)
@@ -192,6 +164,5 @@ public sealed class VgSyringeSystem : EntitySystem
     {
         ent.Comp.Broken = true;
         Dirty(ent);
-        _appearance.SetData(ent, VgSyringeVisuals.Broken, true);
     }
 }

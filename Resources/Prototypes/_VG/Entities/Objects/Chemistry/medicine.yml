@@ -86,9 +86,6 @@
     scale: 1.2,1.2
   - type: VgSyringe
     canStab: false
-    volume: 50
-    roundTo: 50
-    fill: false
   - type: Solution
     solution:
       maxVol: 50
