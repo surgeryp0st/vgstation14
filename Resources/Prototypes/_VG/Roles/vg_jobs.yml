@@ -4,6 +4,8 @@
 # Captain (/datum/job/captain, /datum/outfit/captain)
 - type: vgJob
   id: Captain
+  access: [ VgShop, Security, VgSecDoors, Brig, Armory, Detective, VgCourt, Medical, VgGenetics, VgMorgue, ResearchDirector, VgRnd, VgToxStorage, Chemistry, VgEngineMajor, Engineering, Maintenance, External, VgChangeIds, VgAiUpload, VgTeleporter, VgEva, Command, Captain, VgAllPersonalLockers, VgTechStorage, Chapel, Atmospherics, Kitchen, Bar, Janitor, VgCrematorium, VgRobotics, Cargo, VgCargoBot, VgConstruction, Hydroponics, VgLibrary, Lawyer, VgVirology, ChiefMedicalOfficer, Quartermaster, VgClown, VgMime, VgSurgery, Theatre, Research, Salvage, VgMailsorting, VgWeapons, VgHeadsVault, VgMiningStation, VgXenobiology, ChiefEngineer, HeadOfPersonnel, HeadOfSecurity, VgRCAnnounce, VgKeycardAuth, VgTcomsat, VgGateway, Paramedic, VgMechanic, VgBiohazard ]
+  minimalAccess: [ VgShop, Security, VgSecDoors, Brig, Armory, Detective, VgCourt, Medical, VgGenetics, VgMorgue, ResearchDirector, VgRnd, VgToxStorage, Chemistry, VgEngineMajor, Engineering, Maintenance, External, VgChangeIds, VgAiUpload, VgTeleporter, VgEva, Command, Captain, VgAllPersonalLockers, VgTechStorage, Chapel, Atmospherics, Kitchen, Bar, Janitor, VgCrematorium, VgRobotics, Cargo, VgCargoBot, VgConstruction, Hydroponics, VgLibrary, Lawyer, VgVirology, ChiefMedicalOfficer, Quartermaster, VgClown, VgMime, VgSurgery, Theatre, Research, Salvage, VgMailsorting, VgWeapons, VgHeadsVault, VgMiningStation, VgXenobiology, ChiefEngineer, HeadOfPersonnel, HeadOfSecurity, VgRCAnnounce, VgKeycardAuth, VgTcomsat, VgGateway, Paramedic, VgMechanic, VgBiohazard ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitCaptain
@@ -19,6 +21,8 @@
 # Head of Personnel (/datum/job/hop, /datum/outfit/hop)
 - type: vgJob
   id: HeadOfPersonnel
+  access: [ Security, VgSecDoors, Brig, VgCourt, VgWeapons, Detective, Medical, VgEngineMajor, VgChangeIds, VgAiUpload, VgEva, Command, VgAllPersonalLockers, Maintenance, Bar, Janitor, VgConstruction, VgMorgue, VgCrematorium, Kitchen, Cargo, VgCargoBot, VgMailsorting, Quartermaster, Hydroponics, Lawyer, Theatre, Chapel, VgLibrary, Research, Salvage, VgHeadsVault, VgMiningStation, VgClown, VgMime, HeadOfPersonnel, VgRCAnnounce, VgKeycardAuth, VgGateway ]
+  minimalAccess: [ Security, VgSecDoors, Brig, VgCourt, VgWeapons, Detective, Medical, VgEngineMajor, VgChangeIds, VgAiUpload, VgEva, Command, VgAllPersonalLockers, Maintenance, Bar, Janitor, VgConstruction, VgMorgue, VgCrematorium, Kitchen, Cargo, VgCargoBot, VgMailsorting, Quartermaster, Hydroponics, Lawyer, Theatre, Chapel, VgLibrary, Research, Salvage, VgHeadsVault, VgMiningStation, VgClown, VgMime, HeadOfPersonnel, VgRCAnnounce, VgKeycardAuth, VgGateway ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitHoP
@@ -32,6 +36,8 @@
 # Bartender (/datum/job/bartender, /datum/outfit/bartender)
 - type: vgJob
   id: Bartender
+  access: [ Hydroponics, Bar, Kitchen, VgMorgue, VgWeapons ]
+  minimalAccess: [ Bar, VgWeapons ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitBartender
@@ -46,6 +52,8 @@
 - type: vgJob
   id: Chef
   altTitles: [ cook ]
+  access: [ Hydroponics, Bar, Kitchen, VgMorgue ]
+  minimalAccess: [ Kitchen, VgMorgue, Bar ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitChef
@@ -61,6 +69,8 @@
 - type: vgJob
   id: Botanist
   altTitles: [ hydroponicist, beekeeper, gardener ]
+  access: [ Hydroponics, Bar, Kitchen, VgMorgue ]
+  minimalAccess: [ Hydroponics, VgMorgue ]
   outfit:
     equipment:
       jumpsuit: VgClothingUnderRankBotany
@@ -106,6 +116,8 @@
 # Quartermaster (/datum/job/qm, /datum/outfit/qm)
 - type: vgJob
   id: Quartermaster
+  access: [ Maintenance, VgMailsorting, Cargo, VgCargoBot, Quartermaster, Salvage, VgMiningStation ]
+  minimalAccess: [ Maintenance, VgMailsorting, Cargo, VgCargoBot, Quartermaster, Salvage, VgMiningStation ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitQM
@@ -121,13 +133,15 @@
 - type: vgJob
   id: CargoTechnician
   altTitles: [ mailman ]
+  access: [ Maintenance, VgMailsorting, Cargo, VgCargoBot, Salvage, VgMiningStation ]
+  minimalAccess: [ Maintenance, Cargo, VgCargoBot, VgMailsorting ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitCargo
       ears: ClothingHeadsetCargo
       shoes: ClothingShoesColorBlack
       back: ClothingBackpack
-    bag: [ BoxSurvival ]
+    bag: [ BoxSurvival, VgBeltSlim ]
     pda: CargoPDA
   titleOutfits:
     mailman:
@@ -137,12 +151,14 @@
         ears: ClothingHeadsetCargo
         shoes: ClothingShoesColorBrown
         back: ClothingBackpack
-      bag: [ BoxSurvival ]
+      bag: [ BoxSurvival, VgBeltSlim ]
       pda: CargoPDA
 
 # Shaft Miner (/datum/job/mining, /datum/outfit/mining)
 - type: vgJob
   id: SalvageSpecialist
+  access: [ Maintenance, VgMailsorting, Cargo, VgCargoBot, Salvage, VgMiningStation ]
+  minimalAccess: [ Salvage, VgMiningStation, VgMailsorting ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitSalvageSpecialist
@@ -156,6 +172,8 @@
 - type: vgJob
   id: Clown
   altTitles: [ jester ]
+  access: [ VgClown, Theatre, Maintenance ]
+  minimalAccess: [ VgClown, Theatre ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitClown
@@ -180,6 +198,8 @@
 # Mime (/datum/job/mime, /datum/outfit/mime)
 - type: vgJob
   id: Mime
+  access: [ VgMime, Theatre, Maintenance ]
+  minimalAccess: [ VgMime, Theatre ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitMime
@@ -197,6 +217,8 @@
 # Janitor (/datum/job/janitor, /datum/outfit/janitor)
 - type: vgJob
   id: Janitor
+  access: [ Janitor, Maintenance ]
+  minimalAccess: [ Janitor, Maintenance ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitJanitor
@@ -210,37 +232,47 @@
 - type: vgJob
   id: Librarian
   altTitles: [ journalist, game-master, curator ]
+  access: [ VgLibrary, Maintenance ]
+  minimalAccess: [ VgLibrary ]
   outfit:
     equipment:
       jumpsuit: VgClothingSuitRedSuit
       ears: ClothingHeadsetGrey
       shoes: ClothingShoesColorBlack
+      belt: VgBookbag
       back: ClothingBackpack
     bag: [ BoxSurvival ]
     pda: LibrarianPDA
+    pdaSlot: pocket1
   titleOutfits:
     game-master:
       equipment:
         jumpsuit: VgClothingSuitRedSuit
         ears: ClothingHeadsetGrey
         shoes: ClothingShoesColorBlack
+        belt: VgBookbag
         back: ClothingBackpack
       bag: [ BoxSurvival, VgDiceBag ]
       pda: LibrarianPDA
+      pdaSlot: pocket1
     curator:
       equipment:
         jumpsuit: VgClothingSuitRedSuit
         head: ClothingHeadHatBeret
         ears: ClothingHeadsetGrey
         shoes: ClothingShoesColorBlack
+        belt: VgBookbag
         back: ClothingBackpack
       bag: [ BoxSurvival, CrayonBox ]
       pda: LibrarianPDA
+      pdaSlot: pocket1
 
 # Internal Affairs Agent (/datum/job/iaa, /datum/outfit/iaa)
 - type: vgJob
   id: Lawyer
   altTitles: [ lawyer, bridge-officer ]
+  access: [ Lawyer, VgCourt, Command, VgRCAnnounce, VgSecDoors, VgMailsorting, Medical, Bar, Kitchen, Hydroponics ]
+  minimalAccess: [ Lawyer, VgCourt, Command, VgRCAnnounce, VgSecDoors, VgMailsorting, Bar, Kitchen ]
   outfit:
     equipment:
       jumpsuit: VgClothingUnderRankInternalaffairs
@@ -284,6 +316,8 @@
 # Chaplain (/datum/job/chaplain, /datum/outfit/chaplain)
 - type: vgJob
   id: Chaplain
+  access: [ VgMorgue, Chapel, VgCrematorium, Maintenance ]
+  minimalAccess: [ VgMorgue, Chapel, VgCrematorium ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitChaplain
@@ -296,6 +330,8 @@
 # Chief Engineer (/datum/job/chief_engineer, /datum/outfit/chief_engineer)
 - type: vgJob
   id: ChiefEngineer
+  access: [ VgEngineMajor, Engineering, VgTechStorage, Maintenance, VgTeleporter, External, Atmospherics, VgEmergencyStorage, VgEva, Command, VgConstruction, VgSecDoors, ChiefEngineer, VgRCAnnounce, VgKeycardAuth, VgTcomsat, VgAiUpload, VgMechanic ]
+  minimalAccess: [ VgEngineMajor, Engineering, VgTechStorage, Maintenance, VgTeleporter, External, Atmospherics, VgEmergencyStorage, VgEva, Command, VgConstruction, VgSecDoors, ChiefEngineer, VgRCAnnounce, VgKeycardAuth, VgTcomsat, VgAiUpload, VgMechanic ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitChiefEngineer
@@ -313,6 +349,8 @@
 - type: vgJob
   id: StationEngineer
   altTitles: [ maintenance-technician, engine-technician, electrician ]
+  access: [ VgEva, VgEngineMajor, Engineering, VgTechStorage, Maintenance, External, VgConstruction, Atmospherics ]
+  minimalAccess: [ VgEngineMajor, Engineering, VgTechStorage, Maintenance, External, VgConstruction ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitEngineering
@@ -368,6 +406,8 @@
 - type: vgJob
   id: AtmosphericTechnician
   altTitles: [ firefighter ]
+  access: [ VgEva, VgEngineMajor, Engineering, VgTechStorage, Maintenance, External, VgConstruction, Atmospherics ]
+  minimalAccess: [ Atmospherics, Maintenance, VgEmergencyStorage, VgConstruction, Engineering, External ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitAtmos
@@ -398,6 +438,8 @@
 - type: vgJob
   id: VgMechanic
   altTitles: [ telecommunications-technician, spacepod-mechanic, greasemonkey ]
+  access: [ VgEva, Engineering, VgTechStorage, Maintenance, External, VgConstruction, VgMechanic, VgTcomsat, Research ]
+  minimalAccess: [ Maintenance, VgEmergencyStorage, VgConstruction, Engineering, External, VgMechanic, VgTcomsat, Research ]
   outfit:
     equipment:
       jumpsuit: VgClothingUnderRankMechanic
@@ -412,10 +454,13 @@
 # Chief Medical Officer (/datum/job/cmo, /datum/outfit/cmo)
 - type: vgJob
   id: ChiefMedicalOfficer
+  access: [ Medical, VgMorgue, VgGenetics, Command, Chemistry, VgVirology, VgBiohazard, ChiefMedicalOfficer, VgSurgery, VgRCAnnounce, VgKeycardAuth, VgSecDoors, Paramedic, VgEva ]
+  minimalAccess: [ Medical, VgMorgue, VgGenetics, Command, Chemistry, VgVirology, VgBiohazard, ChiefMedicalOfficer, VgSurgery, VgRCAnnounce, VgKeycardAuth, VgSecDoors, Paramedic ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitCMO
       outerClothing: ClothingOuterCoatLabCmo
+      suitstorage: VgFlashlightPen
       eyes: ClothingEyesHudMedical
       ears: ClothingHeadsetCMO
       shoes: ClothingShoesColorBrown
@@ -428,10 +473,13 @@
 - type: vgJob
   id: MedicalDoctor
   altTitles: [ emergency-physician, surgeon ]
+  access: [ Medical, VgMorgue, VgSurgery, Chemistry, VgVirology, VgGenetics, VgEva ]
+  minimalAccess: [ Medical, VgMorgue, VgSurgery, VgVirology ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitMedicalDoctor
       outerClothing: ClothingOuterCoatLab
+      suitstorage: VgFlashlightPen
       eyes: ClothingEyesHudMedical
       ears: ClothingHeadsetMedical
       shoes: ClothingShoesColorWhite
@@ -444,6 +492,7 @@
       equipment:
         jumpsuit: ClothingUniformJumpsuitMedicalDoctor
         outerClothing: VgClothingSuitStorageFrJacket
+        suitstorage: VgFlashlightPen
         eyes: ClothingEyesHudMedical
         ears: ClothingHeadsetMedical
         shoes: ClothingShoesColorWhite
@@ -455,6 +504,7 @@
       equipment:
         jumpsuit: UniformScrubsColorBlue
         outerClothing: ClothingOuterCoatLab
+        suitstorage: VgFlashlightPen
         head: ClothingHeadHatSurgcapBlue
         eyes: ClothingEyesHudMedical
         ears: ClothingHeadsetMedical
@@ -468,6 +518,8 @@
 - type: vgJob
   id: Chemist
   altTitles: [ pharmacist ]
+  access: [ Medical, VgMorgue, VgSurgery, Chemistry, VgVirology, VgGenetics, VgEva ]
+  minimalAccess: [ Medical, Chemistry ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitChemistry
@@ -493,10 +545,13 @@
 # Geneticist (/datum/job/geneticist, /datum/outfit/geneticist)
 - type: vgJob
   id: VgGeneticist
+  access: [ Medical, VgMorgue, VgSurgery, Chemistry, VgVirology, VgGenetics, Research, VgEva ]
+  minimalAccess: [ Medical, VgMorgue, VgGenetics, Research ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitGenetics
       outerClothing: ClothingOuterCoatLabGene
+      suitstorage: VgFlashlightPen
       eyes: ClothingEyesHudMedical
       ears: ClothingHeadsetMedicalScience
       shoes: ClothingShoesColorWhite
@@ -508,10 +563,13 @@
 - type: vgJob
   id: VgVirologist
   altTitles: [ pathologist, microbiologist ]
+  access: [ Medical, VgMorgue, VgSurgery, Chemistry, VgVirology, VgBiohazard, VgGenetics, VgEva ]
+  minimalAccess: [ Medical, VgVirology, VgBiohazard ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitVirology
       outerClothing: ClothingOuterCoatLabViro
+      suitstorage: VgFlashlightPen
       mask: ClothingMaskSterile
       eyes: ClothingEyesHudMedical
       ears: ClothingHeadsetMedical
@@ -524,6 +582,8 @@
 - type: vgJob
   id: Paramedic
   altTitles: [ brig-medic ]
+  access: [ Paramedic, Medical, VgSecDoors, Maintenance, External, VgEva, VgMorgue, VgSurgery ]
+  minimalAccess: [ Paramedic, Medical, VgSecDoors, Maintenance, External, VgEva, VgMorgue, VgSurgery ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitParamedic
@@ -534,8 +594,10 @@
       ears: ClothingHeadsetMedical
       shoes: ClothingShoesColorBlack
       pocket1: VgBiofoamInjector
+      pocket2: VgFlashlightPen
       back: ClothingBackpackMedical
     bag: [ BoxSurvivalEngineering, VgHealthAnalyzer ]
+    hands: [ VgPcmcParamed ]
     pda: ParamedicPDA
   titleOutfits:
     brig-medic:
@@ -548,6 +610,7 @@
         ears: ClothingHeadsetBrigmedic
         shoes: ClothingShoesColorBlack
         pocket1: VgBiofoamInjector
+        pocket2: VgFlashlightPen
         back: ClothingBackpackMedical
       bag: [ BoxSurvivalEngineering, VgHealthAnalyzer ]
       implants: [ MindShieldImplant ]
@@ -557,6 +620,8 @@
 - type: vgJob
   id: VgOrderly
   altTitles: [ nurse ]
+  access: [ Medical, VgMorgue, VgSurgery, Chemistry ]
+  minimalAccess: [ Medical, VgMorgue, VgSurgery ]
   outfit:
     equipment:
       jumpsuit: VgClothingUnderRankOrderly
@@ -572,6 +637,8 @@
 # Research Director (/datum/job/rd, /datum/outfit/rd)
 - type: vgJob
   id: ResearchDirector
+  access: [ ResearchDirector, Command, VgRnd, VgGenetics, VgMorgue, VgToxStorage, VgTeleporter, VgSecDoors, VgTechStorage, Research, VgRobotics, VgXenobiology, VgAiUpload, VgRCAnnounce, VgKeycardAuth, VgTcomsat, VgGateway, VgMechanic ]
+  minimalAccess: [ ResearchDirector, Command, VgRnd, VgGenetics, VgMorgue, VgToxStorage, VgTeleporter, VgSecDoors, VgTechStorage, Research, VgRobotics, VgXenobiology, VgAiUpload, VgRCAnnounce, VgKeycardAuth, VgTcomsat, VgGateway, VgMechanic ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitResearchDirector
@@ -587,6 +654,8 @@
 - type: vgJob
   id: Scientist
   altTitles: [ plasma-researcher, research-botanist ]
+  access: [ VgRnd, VgRobotics, VgToxStorage, Research, VgXenobiology ]
+  minimalAccess: [ VgRnd, VgToxStorage, Research, VgXenobiology ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitScientist
@@ -621,6 +690,8 @@
 - type: vgJob
   id: VgXenoarchaeologist
   altTitles: [ anomalist ]
+  access: [ VgRnd, VgRobotics, VgToxStorage, Research, VgXenobiology ]
+  minimalAccess: [ VgRnd, VgToxStorage, Research, VgXenobiology ]
   outfit:
     equipment:
       jumpsuit: VgClothingUnderRankXenoarch
@@ -644,6 +715,8 @@
 # Xenobiologist (/datum/job/xenobiologist, /datum/outfit/xenobiologist)
 - type: vgJob
   id: VgXenobiologist
+  access: [ VgRnd, VgRobotics, VgToxStorage, Research, VgXenobiology ]
+  minimalAccess: [ VgRnd, VgToxStorage, Research, VgXenobiology ]
   outfit:
     equipment:
       jumpsuit: VgClothingUnderRankXenobio
@@ -658,6 +731,8 @@
 - type: vgJob
   id: VgRoboticist
   altTitles: [ biomechanical-engineer, mechatronic-engineer ]
+  access: [ VgRnd, VgRobotics, VgTechStorage, VgMorgue, Research ]
+  minimalAccess: [ VgRobotics, VgTechStorage, VgMorgue, Research ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitRoboticist
@@ -696,6 +771,8 @@
 # Head of Security (/datum/job/hos, /datum/outfit/hos)
 - type: vgJob
   id: HeadOfSecurity
+  access: [ VgWeapons, Security, VgSecDoors, Brig, Armory, VgCourt, Detective, VgMorgue, Maintenance, VgAllPersonalLockers, Research, VgEngineMajor, Salvage, Medical, VgConstruction, VgMailsorting, Command, HeadOfSecurity, VgRCAnnounce, VgKeycardAuth, VgGateway, VgEva ]
+  minimalAccess: [ VgWeapons, Security, VgSecDoors, Brig, Armory, VgCourt, Detective, VgMorgue, Maintenance, VgAllPersonalLockers, Research, VgEngineMajor, Salvage, Medical, VgConstruction, VgMailsorting, Command, HeadOfSecurity, VgRCAnnounce, VgKeycardAuth, VgGateway ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitHoS
@@ -712,6 +789,8 @@
 # Warden (/datum/job/warden, /datum/outfit/warden)
 - type: vgJob
   id: Warden
+  access: [ VgWeapons, Security, VgSecDoors, Brig, Armory, VgCourt, Maintenance, VgMorgue, VgEva ]
+  minimalAccess: [ VgWeapons, Security, VgSecDoors, Brig, Armory, VgCourt, Maintenance ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitWarden
@@ -728,6 +807,8 @@
 - type: vgJob
   id: Detective
   altTitles: [ forensic-technician, gumshoe, private-eye ]
+  access: [ VgWeapons, Security, VgSecDoors, Detective, VgMorgue, Maintenance, VgCourt, VgEva ]
+  minimalAccess: [ VgWeapons, Security, VgSecDoors, Detective, VgMorgue, Maintenance, VgCourt ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitDetective
@@ -788,6 +869,8 @@
 # Security Officer (/datum/job/officer, /datum/outfit/officer)
 - type: vgJob
   id: SecurityOfficer
+  access: [ VgWeapons, Security, VgSecDoors, Brig, VgCourt, Maintenance, VgMorgue, VgEva ]
+  minimalAccess: [ VgWeapons, Security, VgSecDoors, Brig, VgCourt, Maintenance ]
   outfit:
     equipment:
       jumpsuit: ClothingUniformJumpsuitSec

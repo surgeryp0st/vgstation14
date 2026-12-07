@@ -532,6 +532,8 @@
   - type: LockVisuals
     stateLocked: largemetalr
     stateUnlocked: largemetalg
+  - type: AccessReader
+    access: [["Engineering"]]
 
 - type: entity
   parent: CrateBaseSecure
@@ -569,6 +571,8 @@
   - type: LockVisuals
     stateLocked: securecrater
     stateUnlocked: securecrateg
+  - type: AccessReader
+    access: [["VgSalvageCaptain"]]
 
 - type: entity
   parent: CrateBaseSecure
@@ -606,6 +610,8 @@
   - type: LockVisuals
     stateLocked: securecrater
     stateUnlocked: securecrateg
+  - type: AccessReader
+    access: [["VgSalvageCaptain"]]
 
 - type: entity
   parent: CrateBaseSecure
@@ -643,6 +649,8 @@
   - type: LockVisuals
     stateLocked: securecrater
     stateUnlocked: securecrateg
+  - type: AccessReader
+    access: [["VgSalvageCaptain"]]
 
 - type: entity
   parent: CrateBaseSecure
@@ -680,6 +688,8 @@
   - type: LockVisuals
     stateLocked: securecrater
     stateUnlocked: securecrateg
+  - type: AccessReader
+    access: [["VgSalvageCaptain"]]
 
 - type: entity
   parent: CrateBaseSecure
@@ -717,6 +727,8 @@
   - type: LockVisuals
     stateLocked: securecrater
     stateUnlocked: securecrateg
+  - type: AccessReader
+    access: [["VgSalvageCaptain"]]
 
 - type: entity
   parent: CrateBaseSecure
@@ -941,14 +953,14 @@
               amount: 2
             - id: ClothingMaskBreath
               amount: 2
-            - id: ToolboxEmergencyFilled
+            - id: VgToolboxEmergency
           - !type:AllSelector
             weight: 25
             children:
             - id: EmergencyOxygenTankFilled
-            - id: ToolboxEmergencyFilled
+            - id: VgToolboxEmergency
             - id: ClothingMaskBreath
-            - id: MedkitOxygenFilled
+            - id: VgFirstAidO2
           - !type:AllSelector
             weight: 10
             children:
@@ -956,14 +968,14 @@
             - id: ClothingMaskBreath
             - id: ExtendedEmergencyOxygenTankFilled
             - id: ClothingMaskBreath
-            - id: MedkitOxygenFilled
+            - id: VgFirstAidO2
           - !type:AllSelector
             weight: 10
             children:
-            - id: ToolboxEmergencyFilled
+            - id: VgToolboxEmergency
             - id: ExtendedEmergencyOxygenTankFilled
             - id: ClothingMaskBreath
-            - id: MedkitOxygenFilled
+            - id: VgFirstAidO2
 
 - type: entity
   parent: ClosetSteelBase
@@ -1234,6 +1246,7 @@
       entity_storage: !type:AllSelector
         children:
         - id: ClothingUniformJumpsuitJanitor
+        - id: VgCartridgeJanitor
         - id: FlashlightLantern
         - id: ClothingShoesGaloshes
         - id: WetFloorSign
@@ -1283,7 +1296,7 @@
         children:
         - id: ClothingOuterBioGeneral
         - id: ClothingHeadHatHoodBioGeneral
-        - id: ClothingEyesGlassesChemical
+        - id: VgClothingEyesScienceGoggles
 
 - type: entity
   parent: ClosetSteelBase
@@ -1321,7 +1334,7 @@
         children:
         - id: ClothingOuterBioJanitor
         - id: ClothingHeadHatHoodBioJanitor
-        - id: ClothingEyesGlassesChemical
+        - id: VgClothingEyesScienceGoggles
 
 - type: entity
   parent: ClosetSteelBase
@@ -1359,7 +1372,7 @@
         children:
         - id: ClothingOuterBioScientist
         - id: ClothingHeadHatHoodBioScientist
-        - id: ClothingEyesGlassesChemical
+        - id: VgClothingEyesScienceGoggles
 
 - type: entity
   parent: ClosetSteelBase
@@ -1397,7 +1410,7 @@
         children:
         - id: ClothingOuterBioSecurity
         - id: ClothingHeadHatHoodBioSecurity
-        - id: ClothingEyesGlassesChemical
+        - id: VgClothingEyesScienceGoggles
 
 - type: entity
   parent: ClosetSteelBase
@@ -1435,7 +1448,7 @@
         children:
         - id: ClothingOuterBioVirology
         - id: ClothingHeadHatHoodBioVirology
-        - id: ClothingEyesGlassesChemical
+        - id: VgClothingEyesScienceGoggles
 
 - type: entity
   parent: ClosetSteelBase
@@ -1692,7 +1705,7 @@
           amount: 2
         - id: ClothingOuterCoatParamedicWB
           amount: 2
-        - id: BoxInflatable
+        - id: VgBoxInflatables
           amount: 2
         - id: ExtendedEmergencyOxygenTankFilled
           amount: 2
@@ -1774,6 +1787,8 @@
   - type: LockVisuals
     stateLocked: cmosecure1
     stateUnlocked: cmosecure
+  - type: AccessReader
+    access: [["ChiefMedicalOfficer"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -1805,13 +1820,14 @@
             - id: ClothingHeadHatSurgcapPurple
         - id: ClothingUniformJumpsuitCMO
         - id: ClothingOuterCoatLabCmo
+        - id: VgCartridgeCmo
         - id: ClothingHandsGlovesLatex
         - id: ClothingShoesColorBrown
         - id: ClothingHeadsetCMO
         - id: ClothingEyesHudMedical
         - id: ClothingBeltMedical
         - id: Flash
-        - id: Hypospray
+        - id: VgHypospray
         - id: VgHealthAnalyzer
 
 - type: entity
@@ -1849,6 +1865,8 @@
   - type: LockVisuals
     stateLocked: rdsecure1
     stateUnlocked: rdsecure
+  - type: AccessReader
+    access: [["ResearchDirector"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -1858,6 +1876,7 @@
         - id: ClothingUniformJumpsuitResearchDirector
         - id: ClothingUniformJumpskirtResearchDirector
         - id: ClothingOuterCoatRD
+        - id: VgCartridgeRd
         - id: ClothingShoesColorBrown
         - id: ClothingHandsGlovesLatex
         - id: ClothingHeadsetRD
@@ -1900,11 +1919,13 @@
   - type: LockVisuals
     stateLocked: cabinetdetective_locked
     stateUnlocked: cabinetdetective
+  - type: AccessReader
+    access: [["Bar"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
         children:
-        - id: DrinkBeerCan
+        - id: VgDrinkBeer
           amount: 10
 
 - type: entity
@@ -1942,6 +1963,8 @@
   - type: LockVisuals
     stateLocked: secure1
     stateUnlocked: secure
+  - type: AccessReader
+    access: [["Brig"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -1984,6 +2007,8 @@
   - type: LockVisuals
     stateLocked: capsecure1
     stateUnlocked: capsecure
+  - type: AccessReader
+    access: [["Captain"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -1998,6 +2023,7 @@
         - id: ClothingUniformJumpsuitCaptain
         - id: ClothingOuterArmorBasic
         - id: ClothingOuterArmorCaptainCarapace
+        - id: VgCartridgeCaptain
         - id: ClothingHeadHelmetSwat
         - id: ClothingShoesColorBrown
         - id: ClothingHeadsetAltCommand
@@ -2041,6 +2067,8 @@
   - type: LockVisuals
     stateLocked: securecargo1
     stateUnlocked: securecargo
+  - type: AccessReader
+    access: [["Cargo"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -2086,11 +2114,13 @@
   - type: LockVisuals
     stateLocked: medical1
     stateUnlocked: medical
+  - type: AccessReader
+    access: [["Chemistry"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
         children:
-        - id: BoxPillCanister
+        - id: VgBoxPillbottles
           amount: 2
 
 - type: entity
@@ -2128,6 +2158,8 @@
   - type: LockVisuals
     stateLocked: secure1
     stateUnlocked: secure
+  - type: AccessReader
+    access: [["VgCourt"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -2175,6 +2207,8 @@
   - type: LockVisuals
     stateLocked: cabinetdetective_locked
     stateUnlocked: cabinetdetective
+  - type: AccessReader
+    access: [["Detective"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -2228,6 +2262,8 @@
   - type: LockVisuals
     stateLocked: secureatmos1
     stateUnlocked: secureatmos
+  - type: AccessReader
+    access: [["Atmospherics"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -2239,8 +2275,8 @@
           - id: ClothingBackpackDuffelEngineering
         - id: ClothingUniformJumpsuitAtmos
         - id: ClothingShoesBootsWork
-        - id: BoxInflatable
-        - id: ToolboxMechanicalFilled
+        - id: VgBoxInflatables
+        - id: VgToolboxMechanical
         - id: FireExtinguisher
         - id: ClothingHeadsetEngineering
         - id: ClothingOuterVestHazard
@@ -2286,6 +2322,8 @@
   - type: LockVisuals
     stateLocked: securece1
     stateUnlocked: securece
+  - type: AccessReader
+    access: [["ChiefEngineer"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -2300,8 +2338,9 @@
         - id: ClothingHeadHatWelding
         - id: ClothingHandsGlovesColorYellow
         - id: ClothingShoesBootsWork
+        - id: VgCartridgeCe
         - id: ClothingHeadsetCE
-        - id: BoxInflatable
+        - id: VgBoxInflatables
         - id: ClothingOuterVestHazard
         - id: ClothingMaskGas
         - id: Flash
@@ -2345,11 +2384,13 @@
   - type: LockVisuals
     stateLocked: secureengelec1
     stateUnlocked: secureengelec
+  - type: AccessReader
+    access: [["Engineering"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
         children:
-        - id: ToolboxElectricalFilled
+        - id: VgToolboxElectrical
           amount: 3
         - id: APCElectronics
           amount: 3
@@ -2393,6 +2434,8 @@
   - type: LockVisuals
     stateLocked: secureeng1
     stateUnlocked: secureeng
+  - type: AccessReader
+    access: [["Engineering"]]
 
 - type: entity
   parent: LockerBase
@@ -2429,6 +2472,8 @@
   - type: LockVisuals
     stateLocked: securemechni1
     stateUnlocked: securemechni
+  - type: AccessReader
+    access: [["VgMechanic"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -2440,7 +2485,7 @@
           - id: ClothingBackpackDuffelEngineering
         - id: ClothingUniformJumpsuitEngineering
         - id: ClothingShoesBootsWork
-        - id: ToolboxMechanicalFilled
+        - id: VgToolboxMechanical
         - id: ClothingHeadsetScience
         - id: ClothingOuterVestHazard
         - id: Soap
@@ -2482,6 +2527,8 @@
   - type: LockVisuals
     stateLocked: secureeng1
     stateUnlocked: secureeng
+  - type: AccessReader
+    access: [["Engineering"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -2493,8 +2540,8 @@
           - id: ClothingBackpackDuffelEngineering
         - id: ClothingUniformJumpsuitEngineering
         - id: ClothingShoesBootsWork
-        - id: BoxInflatable
-        - id: ToolboxMechanicalFilled
+        - id: VgBoxInflatables
+        - id: VgToolboxMechanical
         - id: ClothingHeadsetEngineering
         - id: ClothingOuterVestHazard
         - id: ClothingMaskGas
@@ -2537,6 +2584,8 @@
   - type: LockVisuals
     stateLocked: secureengweld1
     stateUnlocked: secureengweld
+  - type: AccessReader
+    access: [["Engineering"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -2581,6 +2630,8 @@
   - type: LockVisuals
     stateLocked: securexen1
     stateUnlocked: securexen0
+  - type: AccessReader
+    access: [["VgToxStorage"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -2626,6 +2677,8 @@
   - type: LockVisuals
     stateLocked: secure1
     stateUnlocked: secure
+  - type: AccessReader
+    access: [["Armory"]]
 
 - type: entity
   parent: LockerBase
@@ -2709,6 +2762,8 @@
   - type: LockVisuals
     stateLocked: secure1
     stateUnlocked: secure
+  - type: AccessReader
+    access: [["Kitchen"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -2794,6 +2849,8 @@
   - type: LockVisuals
     stateLocked: fridge1
     stateUnlocked: fridge
+  - type: AccessReader
+    access: [["VgHeadsVault"]]
 
 - type: entity
   parent: LockerBase
@@ -2830,6 +2887,8 @@
   - type: LockVisuals
     stateLocked: hopsecure1
     stateUnlocked: hopsecure
+  - type: AccessReader
+    access: [["HeadOfPersonnel"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -2837,8 +2896,9 @@
         - id: ClothingEyesGlassesSunglasses
         - id: ClothingOuterWinterHoP
         - id: ClothingHeadHatHopcap
+        - id: VgCartridgeHop
         - id: ClothingHeadsetCommand
-        - id: BoxID
+        - id: VgBoxIds
           amount: 2
         - id: WeaponLaserGun
         - id: Flash
@@ -2879,6 +2939,8 @@
   - type: LockVisuals
     stateLocked: hopsecure1
     stateUnlocked: hopsecure
+  - type: AccessReader
+    access: [["HeadOfPersonnel"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -2929,6 +2991,8 @@
   - type: LockVisuals
     stateLocked: hossecure1
     stateUnlocked: hossecure
+  - type: AccessReader
+    access: [["HeadOfSecurity"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -2946,10 +3010,11 @@
           - id: ClothingOuterCoatHoSTrench
         - id: ClothingOuterCoatHoSTrench
         - id: ClothingHeadHatCowboyBlack
+        - id: VgCartridgeHos
         - id: ForensicScanner
         - id: ClothingHeadsetAltSecurity
         - id: RiotShield
-        - id: BoxFlashbang
+        - id: VgBoxFlashbangs
         - id: ClothingBeltHolster
         - id: PinpointerNuclear
         - id: BoxSurvivalSecurity
@@ -2989,6 +3054,8 @@
   - type: LockVisuals
     stateLocked: hydrosecure1
     stateUnlocked: hydrosecure
+  - type: AccessReader
+    access: [["Hydroponics"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -3050,6 +3117,8 @@
   - type: LockVisuals
     stateLocked: secure1
     stateUnlocked: secure
+  - type: AccessReader
+    access: [["Captain"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -3092,14 +3161,16 @@
   - type: LockVisuals
     stateLocked: medical1
     stateUnlocked: medical
+  - type: AccessReader
+    access: [["Medical"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
         children:
-        - id: BoxSyringe
-        - id: Dropper
+        - id: VgBoxSyringes
+        - id: VgDropper
           amount: 2
-        - id: Beaker
+        - id: VgBeaker
           amount: 2
         - id: VgBottleInaprovaline
           amount: 2
@@ -3141,6 +3212,8 @@
   - type: LockVisuals
     stateLocked: medical1
     stateUnlocked: medical
+  - type: AccessReader
+    access: [["VgSurgery"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -3185,6 +3258,8 @@
   - type: LockVisuals
     stateLocked: securemed1
     stateUnlocked: securemed
+  - type: AccessReader
+    access: [["VgSurgery"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -3273,6 +3348,8 @@
   - type: LockVisuals
     stateLocked: miningsec1
     stateUnlocked: miningsec
+  - type: AccessReader
+    access: [["Salvage"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -3285,7 +3362,6 @@
         - id: ClothingUniformJumpsuitSalvageSpecialist
         - id: ClothingHandsGlovesColorBlack
         - id: ClothingShoesColorBlack
-        - id: OreProcessorMachineCircuitboard
         - id: OreBag
         - id: Lantern
         - id: Shovel
@@ -3329,12 +3405,14 @@
   - type: LockVisuals
     stateLocked: medical1
     stateUnlocked: medical
+  - type: AccessReader
+    access: [["Paramedic"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
         children:
         - id: ClothingShoesBootsMag
-        - id: MedkitBruteFilled
+        - id: VgFirstAidInternalBleed
           amount: 2
 
 - type: entity
@@ -3372,6 +3450,8 @@
   - type: LockVisuals
     stateLocked: secure1
     stateUnlocked: secure
+  - type: AccessReader
+    access: [["VgAllPersonalLockers"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -3418,6 +3498,8 @@
   - type: LockVisuals
     stateLocked: secure1
     stateUnlocked: secure
+  - type: AccessReader
+    access: [["VgAllPersonalLockers"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -3460,6 +3542,8 @@
   - type: LockVisuals
     stateLocked: secureqm1
     stateUnlocked: secureqm
+  - type: AccessReader
+    access: [["Quartermaster"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -3509,6 +3593,8 @@
   - type: LockVisuals
     stateLocked: secureres1
     stateUnlocked: secureres
+  - type: AccessReader
+    access: [["VgToxStorage"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -3559,6 +3645,8 @@
   - type: LockVisuals
     stateLocked: sec1
     stateUnlocked: sec
+  - type: AccessReader
+    access: [["Security"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -3568,7 +3656,7 @@
           - id: ClothingBackpackSecurity
           - id: ClothingBackpackSatchelSecurity
           - id: ClothingBackpackDuffelSecurity
-        - id: ClothingOuterArmorBasic
+        - id: VgSuitArmorVestSecurity
         - id: ClothingHeadHelmetBasic
         - id: BoxSurvivalSecurity
 
@@ -3607,6 +3695,8 @@
   - type: LockVisuals
     stateLocked: vault1
     stateUnlocked: vault
+  - type: AccessReader
+    access: [["Armory"]]
 
 - type: entity
   parent: LockerBase
@@ -3643,6 +3733,8 @@
   - type: LockVisuals
     stateLocked: wardensecure1
     stateUnlocked: wardensecure
+  - type: AccessReader
+    access: [["Armory"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -3657,7 +3749,7 @@
         - id: ClothingOuterCoatWarden
         - id: ClothingHeadHatWarden
         - id: ClothingHeadHatCowboyBrown
-        - id: BoxFlashbang
+        - id: VgBoxFlashbangs
         - id: BoxSurvivalSecurity
 
 - type: entity
@@ -3695,6 +3787,8 @@
   - type: LockVisuals
     stateLocked: secureres1
     stateUnlocked: secureres
+  - type: AccessReader
+    access: [["VgToxStorage"]]
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -3702,7 +3796,7 @@
         - id: ClothingUniformJumpsuitScientist
         - id: ClothingOuterCoatRnd
         - id: ClothingShoesColorWhite
-        - id: ClothingEyesGlassesChemical
+        - id: VgClothingEyesScienceGoggles
         - id: ClothingHeadsetScience
 
 - type: entity
@@ -3739,8 +3833,8 @@
     containers:
       entity_storage: !type:AllSelector
         children:
-        - id: BoxHandcuff
-        - id: BoxFlashbang
+        - id: VgBoxHandcuffs
+        - id: VgBoxFlashbangs
         - id: WeaponLaserGun
           amount: 5
 

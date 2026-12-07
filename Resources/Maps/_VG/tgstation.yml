@@ -90928,6 +90928,8 @@ entities:
     - type: VgAccessButton
       masterTag: "engineering_west_airlock"
       command: "cycle_interior"
+    - type: AccessReader
+      access: [["VgEngineMajor", "External"]]
   - uid: 14769
     components:
     - type: Transform
@@ -90940,6 +90942,8 @@ entities:
     - type: VgAccessButton
       masterTag: "virology_airlock_control"
       command: "cycle_interior"
+    - type: AccessReader
+      access: [["VgVirology"]]
   - uid: 14770
     components:
     - type: Transform
@@ -90952,6 +90956,8 @@ entities:
     - type: VgAccessButton
       masterTag: "virology_airlock_control"
       command: "cycle_exterior"
+    - type: AccessReader
+      access: [["VgVirology"]]
   - uid: 14771
     components:
     - type: Transform
@@ -90965,7 +90971,7 @@ entities:
       masterTag: "xeno_airlock_control"
       command: "cycle_interior"
     - type: AccessReader
-      access: [["Research"]]
+      access: [["VgXenobiology"]]
   - uid: 14772
     components:
     - type: Transform
@@ -90979,7 +90985,7 @@ entities:
       masterTag: "xeno_airlock_control"
       command: "cycle_exterior"
     - type: AccessReader
-      access: [["Research"]]
+      access: [["VgXenobiology"]]
 - proto: VgAccessController
   entities:
   - uid: 14773
@@ -90995,6 +91001,8 @@ entities:
       idTag: "incinerator_access_control"
       exteriorTag: "incinerator_airlock_exterior"
       interiorTag: "incinerator_airlock_interior"
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 14774
     components:
     - type: Transform
@@ -92351,11 +92359,15 @@ entities:
     - type: Transform
       pos: 92.5,99.5
       parent: 1
+    - type: AccessReader
+      access: [["Janitor"]]
   - uid: 14950
     components:
     - type: Transform
       pos: 106.5,129.5
       parent: 1
+    - type: AccessReader
+      access: [["Lawyer"]]
   - uid: 14951
     components:
     - type: Transform
@@ -92440,11 +92452,15 @@ entities:
     - type: Transform
       pos: 131.5,114.5
       parent: 1
+    - type: AccessReader
+      access: [["Theatre"]]
   - uid: 14965
     components:
     - type: Transform
       pos: 135.5,116.5
       parent: 1
+    - type: AccessReader
+      access: [["Theatre"]]
   - uid: 14966
     components:
     - type: Transform
@@ -92460,6 +92476,8 @@ entities:
     - type: Transform
       pos: 148.5,107.5
       parent: 1
+    - type: AccessReader
+      access: [["Kitchen"]]
   - uid: 14969
     components:
     - type: Transform
@@ -92475,6 +92493,8 @@ entities:
     - type: Transform
       pos: 159.5,123.5
       parent: 1
+    - type: AccessReader
+      access: [["Theatre"]]
   - uid: 14972
     components:
     - type: Transform
@@ -92485,6 +92505,8 @@ entities:
     - type: Transform
       pos: 173.5,111.5
       parent: 1
+    - type: AccessReader
+      access: [["VgCrematorium"]]
 - proto: VgAirlockAtmos
   entities:
   - uid: 14974
@@ -92492,16 +92514,22 @@ entities:
     - type: Transform
       pos: 115.5,62.5
       parent: 1
+    - type: AccessReader
+      access: [["Atmospherics"]]
   - uid: 14975
     components:
     - type: Transform
       pos: 119.5,62.5
       parent: 1
+    - type: AccessReader
+      access: [["Atmospherics"]]
   - uid: 14976
     components:
     - type: Transform
       pos: 134.5,139.5
       parent: 1
+    - type: AccessReader
+      access: [["Atmospherics"]]
 - proto: VgAirlockAtmosGlass
   entities:
   - uid: 14977
@@ -92509,11 +92537,15 @@ entities:
     - type: Transform
       pos: 105.5,120.5
       parent: 1
+    - type: AccessReader
+      access: [["Atmospherics"]]
   - uid: 14978
     components:
     - type: Transform
       pos: 126.5,65.5
       parent: 1
+    - type: AccessReader
+      access: [["Atmospherics"]]
 - proto: VgAirlockCommand
   entities:
   - uid: 14979
@@ -92521,46 +92553,64 @@ entities:
     - type: Transform
       pos: 55.5,104.5
       parent: 1
+    - type: AccessReader
+      access: [["VgGateway"]]
   - uid: 14980
     components:
     - type: Transform
       pos: 103.5,100.5
       parent: 1
+    - type: AccessReader
+      access: [["Command"]]
   - uid: 14981
     components:
     - type: Transform
       pos: 103.5,93.5
       parent: 1
+    - type: AccessReader
+      access: [["Command"]]
   - uid: 14982
     components:
     - type: Transform
       pos: 103.5,90.5
       parent: 1
+    - type: AccessReader
+      access: [["HeadOfPersonnel"]]
   - uid: 14983
     components:
     - type: Transform
       pos: 103.5,82.5
       parent: 1
+    - type: AccessReader
+      access: [["HeadOfPersonnel"]]
   - uid: 14984
     components:
     - type: Transform
       pos: 117.5,100.5
       parent: 1
+    - type: AccessReader
+      access: [["Captain"]]
   - uid: 14985
     components:
     - type: Transform
       pos: 118.5,91.5
       parent: 1
+    - type: AccessReader
+      access: [["Captain"]]
   - uid: 14986
     components:
     - type: Transform
       pos: 124.5,85.5
       parent: 1
+    - type: AccessReader
+      access: [["VgTeleporter"]]
   - uid: 14987
     components:
     - type: Transform
       pos: 171.5,82.5
       parent: 1
+    - type: AccessReader
+      access: [["ResearchDirector"]]
 - proto: VgAirlockCommandGlass
   entities:
   - uid: 14988
@@ -92568,51 +92618,71 @@ entities:
     - type: Transform
       pos: 97.5,102.5
       parent: 1
+    - type: AccessReader
+      access: [["Command"]]
   - uid: 14989
     components:
     - type: Transform
       pos: 98.5,113.5
       parent: 1
+    - type: AccessReader
+      access: [["VgEva"]]
   - uid: 14990
     components:
     - type: Transform
       pos: 99.5,102.5
       parent: 1
+    - type: AccessReader
+      access: [["Command"]]
   - uid: 14991
     components:
     - type: Transform
       pos: 102.5,111.5
       parent: 1
+    - type: AccessReader
+      access: [["VgEva"]]
   - uid: 14992
     components:
     - type: Transform
       pos: 103.5,111.5
       parent: 1
+    - type: AccessReader
+      access: [["VgEva"]]
   - uid: 14993
     components:
     - type: Transform
       pos: 109.5,45.5
       parent: 1
+    - type: AccessReader
+      access: [["ChiefEngineer"]]
   - uid: 14994
     components:
     - type: Transform
       pos: 121.5,102.5
       parent: 1
+    - type: AccessReader
+      access: [["Command"]]
   - uid: 14995
     components:
     - type: Transform
       pos: 123.5,102.5
       parent: 1
+    - type: AccessReader
+      access: [["Command"]]
   - uid: 14996
     components:
     - type: Transform
       pos: 124.5,152.5
       parent: 1
+    - type: AccessReader
+      access: [["HeadOfSecurity"]]
   - uid: 14997
     components:
     - type: Transform
       pos: 153.5,76.5
       parent: 1
+    - type: AccessReader
+      access: [["ChiefMedicalOfficer"]]
   - uid: 14998
     components:
     - type: Transform
@@ -92620,11 +92690,15 @@ entities:
       parent: 1
     - type: DoorBolt
       boltsDown: true
+    - type: AccessReader
+      access: [["ResearchDirector"]]
   - uid: 14999
     components:
     - type: Transform
       pos: 183.5,78.5
       parent: 1
+    - type: AccessReader
+      access: [["ResearchDirector"]]
 - proto: VgAirlockController
   entities:
   - uid: 15000
@@ -92649,26 +92723,36 @@ entities:
     - type: Transform
       pos: 55.5,132.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"]]
   - uid: 15002
     components:
     - type: Transform
       pos: 85.5,48.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"]]
   - uid: 15003
     components:
     - type: Transform
       pos: 107.5,55.5
       parent: 1
+    - type: AccessReader
+      access: [["VgTechStorage"]]
   - uid: 15004
     components:
     - type: Transform
       pos: 159.5,132.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"]]
   - uid: 15005
     components:
     - type: Transform
       pos: 198.5,57.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"]]
 - proto: VgAirlockEngineeringGlass
   entities:
   - uid: 15006
@@ -92681,96 +92765,134 @@ entities:
     - type: Transform
       pos: 96.5,45.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15008
     components:
     - type: Transform
       pos: 96.5,44.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15009
     components:
     - type: Transform
       pos: 105.5,116.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15010
     components:
     - type: Transform
       pos: 107.5,44.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15011
     components:
     - type: Transform
       pos: 107.5,43.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15012
     components:
     - type: Transform
       pos: 110.5,42.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"]]
   - uid: 15013
     components:
     - type: Transform
       pos: 113.5,57.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15014
     components:
     - type: Transform
       pos: 114.5,64.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15015
     components:
     - type: Transform
       pos: 114.5,60.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15016
     components:
     - type: Transform
       pos: 114.5,51.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15017
     components:
     - type: Transform
       pos: 114.5,45.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15018
     components:
     - type: Transform
       pos: 115.5,43.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15019
     components:
     - type: Transform
       pos: 119.5,51.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15020
     components:
     - type: Transform
       pos: 120.5,45.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15021
     components:
     - type: Transform
       pos: 121.5,39.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15022
     components:
     - type: Transform
       pos: 122.5,18.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15023
     components:
     - type: Transform
       pos: 124.5,28.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15024
     components:
     - type: Transform
       pos: 124.5,20.5
       parent: 1
+    - type: AccessReader
+      access: [["VgEngineMajor"], ["Atmospherics"]]
   - uid: 15025
     components:
     - type: Transform
       pos: 124.5,19.5
       parent: 1
+    - type: AccessReader
+      access: [["VgEngineMajor"], ["Atmospherics"]]
 - proto: VgAirlockExternal
   entities:
   - uid: 15026
@@ -92905,66 +93027,92 @@ entities:
     - type: Transform
       pos: 55.5,138.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15052
     components:
     - type: Transform
       pos: 55.5,136.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15053
     components:
     - type: Transform
       pos: 58.5,131.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15054
     components:
     - type: Transform
       pos: 58.5,128.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15055
     components:
     - type: Transform
       pos: 66.5,86.5
       parent: 1
+    - type: AccessReader
+      access: [["Cargo"]]
   - uid: 15056
     components:
     - type: Transform
       pos: 66.5,84.5
       parent: 1
+    - type: AccessReader
+      access: [["Cargo"]]
   - uid: 15057
     components:
     - type: Transform
       pos: 68.5,86.5
       parent: 1
+    - type: AccessReader
+      access: [["Cargo"]]
   - uid: 15058
     components:
     - type: Transform
       pos: 68.5,84.5
       parent: 1
+    - type: AccessReader
+      access: [["Cargo"]]
   - uid: 15059
     components:
     - type: Transform
       pos: 78.5,76.5
       parent: 1
+    - type: AccessReader
+      access: [["Salvage"]]
   - uid: 15060
     components:
     - type: Transform
       pos: 79.5,48.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15061
     components:
     - type: Transform
       pos: 81.5,48.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15062
     components:
     - type: Transform
       pos: 83.5,146.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15063
     components:
     - type: Transform
       pos: 83.5,144.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15064
     components:
     - type: Transform
@@ -92974,6 +93122,8 @@ entities:
       idTag: "sec_eva_ext_airlock"
     - type: DoorBolt
       boltsDown: true
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 15065
     components:
     - type: Transform
@@ -92983,166 +93133,232 @@ entities:
       idTag: "sec_eva_int_airlock"
     - type: DoorBolt
       boltsDown: true
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 15066
     components:
     - type: Transform
       pos: 87.5,63.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15067
     components:
     - type: Transform
       pos: 90.5,141.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
   - uid: 15068
     components:
     - type: Transform
       pos: 90.5,63.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15069
     components:
     - type: Transform
       pos: 101.5,38.5
       parent: 1
+    - type: AccessReader
+      access: [["VgEngineMajor", "External"], ["VgEngineMajor", "External"]]
   - uid: 15070
     components:
     - type: Transform
       pos: 101.5,35.5
       parent: 1
+    - type: AccessReader
+      access: [["VgEngineMajor", "External"], ["VgEngineMajor", "External"]]
   - uid: 15071
     components:
     - type: Transform
       pos: 119.5,38.5
       parent: 1
+    - type: AccessReader
+      access: [["VgEngineMajor", "External"], ["VgEngineMajor", "External"]]
   - uid: 15072
     components:
     - type: Transform
       pos: 119.5,35.5
       parent: 1
+    - type: AccessReader
+      access: [["VgEngineMajor", "External"], ["VgEngineMajor", "External"]]
   - uid: 15073
     components:
     - type: Transform
       pos: 124.5,143.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
   - uid: 15074
     components:
     - type: Transform
       pos: 124.5,33.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15075
     components:
     - type: Transform
       pos: 124.5,30.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["External"]]
   - uid: 15076
     components:
     - type: Transform
       pos: 125.5,41.5
       parent: 1
+    - type: AccessReader
+      access: [["Atmospherics"]]
   - uid: 15077
     components:
     - type: Transform
       pos: 128.5,30.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["External"]]
   - uid: 15078
     components:
     - type: Transform
       pos: 129.5,41.5
       parent: 1
+    - type: AccessReader
+      access: [["Atmospherics"]]
   - uid: 15079
     components:
     - type: Transform
       pos: 131.5,15.5
       parent: 1
+    - type: AccessReader
+      access: [["VgEngineMajor"], ["Atmospherics"]]
   - uid: 15080
     components:
     - type: Transform
       pos: 134.5,135.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15081
     components:
     - type: Transform
       pos: 135.5,48.5
       parent: 1
+    - type: AccessReader
+      access: [["Atmospherics"]]
   - uid: 15082
     components:
     - type: Transform
       pos: 137.5,48.5
       parent: 1
+    - type: AccessReader
+      access: [["Atmospherics"]]
   - uid: 15083
     components:
     - type: Transform
       pos: 138.5,137.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15084
     components:
     - type: Transform
       pos: 141.5,60.5
       parent: 1
+    - type: AccessReader
+      access: [["Atmospherics"]]
   - uid: 15085
     components:
     - type: Transform
       pos: 141.5,56.5
       parent: 1
+    - type: AccessReader
+      access: [["Atmospherics"]]
   - uid: 15086
     components:
     - type: Transform
       pos: 141.5,52.5
       parent: 1
+    - type: AccessReader
+      access: [["Atmospherics"]]
   - uid: 15087
     components:
     - type: Transform
       pos: 145.5,51.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15088
     components:
     - type: Transform
       pos: 145.5,48.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15089
     components:
     - type: Transform
       pos: 147.5,62.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15090
     components:
     - type: Transform
       pos: 147.5,59.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15091
     components:
     - type: Transform
       pos: 159.5,138.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15092
     components:
     - type: Transform
       pos: 159.5,136.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15093
     components:
     - type: Transform
       pos: 160.5,61.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15094
     components:
     - type: Transform
       pos: 160.5,58.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15095
     components:
     - type: Transform
       pos: 180.5,37.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15096
     components:
     - type: Transform
       pos: 183.5,37.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15097
     components:
     - type: Transform
       pos: 192.5,108.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
   - uid: 15098
     components:
     - type: Transform
@@ -93178,31 +93394,43 @@ entities:
     - type: Transform
       pos: 198.5,53.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15105
     components:
     - type: Transform
       pos: 198.5,51.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15106
     components:
     - type: Transform
       pos: 201.5,82.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 15107
     components:
     - type: Transform
       pos: 201.5,66.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
   - uid: 15108
     components:
     - type: Transform
       pos: 203.5,83.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 15109
     components:
     - type: Transform
       pos: 204.5,66.5
       parent: 1
+    - type: AccessReader
+      access: [["External"]]
 - proto: VgAirlockGlass
   entities:
   - uid: 15110
@@ -93235,6 +93463,8 @@ entities:
     - type: Transform
       pos: 53.5,85.5
       parent: 1
+    - type: AccessReader
+      access: [["VgAiUpload"]]
   - uid: 15116
     components:
     - type: Transform
@@ -93274,6 +93504,8 @@ entities:
       idTag: "incinerator_airlock_exterior"
     - type: DoorBolt
       boltsDown: true
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15123
     components:
     - type: Transform
@@ -93283,6 +93515,8 @@ entities:
       idTag: "incinerator_airlock_interior"
     - type: DoorBolt
       boltsDown: true
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15124
     components:
     - type: Transform
@@ -93293,6 +93527,8 @@ entities:
     - type: Transform
       pos: 89.5,107.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15126
     components:
     - type: Transform
@@ -93478,16 +93714,22 @@ entities:
     - type: Transform
       pos: 154.5,109.5
       parent: 1
+    - type: AccessReader
+      access: [["Hydroponics"]]
   - uid: 15163
     components:
     - type: Transform
       pos: 154.5,99.5
       parent: 1
+    - type: AccessReader
+      access: [["Bar", "Kitchen", "Hydroponics"]]
   - uid: 15164
     components:
     - type: Transform
       pos: 155.5,99.5
       parent: 1
+    - type: AccessReader
+      access: [["Bar", "Kitchen", "Hydroponics"]]
   - uid: 15165
     components:
     - type: Transform
@@ -93523,6 +93765,8 @@ entities:
     - type: Transform
       pos: 177.5,109.5
       parent: 1
+    - type: AccessReader
+      access: [["Chapel"]]
   - uid: 15172
     components:
     - type: Transform
@@ -93571,51 +93815,71 @@ entities:
     - type: Transform
       pos: 100.5,61.5
       parent: 1
+    - type: AccessReader
+      access: [["VgTcomsat"]]
   - uid: 15180
     components:
     - type: Transform
       pos: 100.5,55.5
       parent: 1
+    - type: AccessReader
+      access: [["Command", "VgTechStorage"]]
   - uid: 15181
     components:
     - type: Transform
       pos: 106.5,155.5
       parent: 1
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 15182
     components:
     - type: Transform
       pos: 108.5,84.5
       parent: 1
+    - type: AccessReader
+      access: [["VgAiUpload"]]
   - uid: 15183
     components:
     - type: Transform
       pos: 108.5,61.5
       parent: 1
+    - type: AccessReader
+      access: [["VgTcomsat"]]
   - uid: 15184
     components:
     - type: Transform
       pos: 110.5,85.5
       parent: 1
+    - type: AccessReader
+      access: [["VgAiUpload"]]
   - uid: 15185
     components:
     - type: Transform
       pos: 110.5,82.5
       parent: 1
+    - type: AccessReader
+      access: [["VgAiUpload"]]
   - uid: 15186
     components:
     - type: Transform
       pos: 112.5,84.5
       parent: 1
+    - type: AccessReader
+      access: [["VgAiUpload"]]
   - uid: 15187
     components:
     - type: Transform
       pos: 146.5,131.5
       parent: 1
+    - type: AccessReader
+      access: [["VgRobotics"]]
   - uid: 15188
     components:
     - type: Transform
       pos: 157.5,129.5
       parent: 1
+    - type: AccessReader
+      access: [["VgTcomsat"]]
 - proto: VgAirlockMaintenance
   entities:
   - uid: 15189
@@ -93623,426 +93887,596 @@ entities:
     - type: Transform
       pos: 45.5,102.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15190
     components:
     - type: Transform
       pos: 47.5,96.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15191
     components:
     - type: Transform
       pos: 48.5,120.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15192
     components:
     - type: Transform
       pos: 48.5,100.5
       parent: 1
+    - type: AccessReader
+      access: [["VgGateway"]]
   - uid: 15193
     components:
     - type: Transform
       pos: 49.5,124.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15194
     components:
     - type: Transform
       pos: 51.5,129.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15195
     components:
     - type: Transform
       pos: 51.5,127.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15196
     components:
     - type: Transform
       pos: 51.5,96.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"], ["Cargo"]]
   - uid: 15197
     components:
     - type: Transform
       pos: 54.5,127.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15198
     components:
     - type: Transform
       pos: 55.5,115.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
   - uid: 15199
     components:
     - type: Transform
       pos: 58.5,124.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15200
     components:
     - type: Transform
       pos: 58.5,116.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15201
     components:
     - type: Transform
       pos: 58.5,112.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15202
     components:
     - type: Transform
       pos: 59.5,92.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"], ["Cargo"]]
   - uid: 15203
     components:
     - type: Transform
       pos: 61.5,107.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15204
     components:
     - type: Transform
       pos: 63.5,127.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15205
     components:
     - type: Transform
       pos: 63.5,115.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15206
     components:
     - type: Transform
       pos: 65.5,93.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"], ["Research"]]
   - uid: 15207
     components:
     - type: Transform
       pos: 67.5,120.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15208
     components:
     - type: Transform
       pos: 68.5,120.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15209
     components:
     - type: Transform
       pos: 71.5,91.5
       parent: 1
+    - type: AccessReader
+      access: [["Cargo"]]
   - uid: 15210
     components:
     - type: Transform
       pos: 74.5,96.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15211
     components:
     - type: Transform
       pos: 75.5,111.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15212
     components:
     - type: Transform
       pos: 80.5,107.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15213
     components:
     - type: Transform
       pos: 81.5,100.5
       parent: 1
+    - type: AccessReader
+      access: [["Cargo"]]
   - uid: 15214
     components:
     - type: Transform
       pos: 82.5,120.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15215
     components:
     - type: Transform
       pos: 83.5,113.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15216
     components:
     - type: Transform
       pos: 83.5,73.5
       parent: 1
+    - type: AccessReader
+      access: [["Salvage"]]
   - uid: 15217
     components:
     - type: Transform
       pos: 83.5,70.5
       parent: 1
+    - type: AccessReader
+      access: [["Salvage"], ["Maintenance"]]
   - uid: 15218
     components:
     - type: Transform
       pos: 84.5,101.5
       parent: 1
+    - type: AccessReader
+      access: [["Janitor"]]
   - uid: 15219
     components:
     - type: Transform
       pos: 85.5,111.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15220
     components:
     - type: Transform
       pos: 86.5,141.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15221
     components:
     - type: Transform
       pos: 86.5,139.5
       parent: 1
+    - type: AccessReader
+      access: [["Detective"]]
   - uid: 15222
     components:
     - type: Transform
       pos: 87.5,97.5
       parent: 1
+    - type: AccessReader
+      access: [["Janitor"]]
   - uid: 15223
     components:
     - type: Transform
       pos: 87.5,75.5
       parent: 1
+    - type: AccessReader
+      access: [["Salvage"]]
   - uid: 15224
     components:
     - type: Transform
       pos: 87.5,52.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15225
     components:
     - type: Transform
       pos: 89.5,120.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15226
     components:
     - type: Transform
       pos: 90.5,69.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15227
     components:
     - type: Transform
       pos: 91.5,133.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15228
     components:
     - type: Transform
       pos: 91.5,74.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15229
     components:
     - type: Transform
       pos: 91.5,48.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15230
     components:
     - type: Transform
       pos: 92.5,126.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15231
     components:
     - type: Transform
       pos: 92.5,54.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15232
     components:
     - type: Transform
       pos: 93.5,129.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15233
     components:
     - type: Transform
       pos: 94.5,111.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15234
     components:
     - type: Transform
       pos: 94.5,76.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15235
     components:
     - type: Transform
       pos: 95.5,46.5
       parent: 1
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15236
     components:
     - type: Transform
       pos: 96.5,91.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15237
     components:
     - type: Transform
       pos: 97.5,75.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15238
     components:
     - type: Transform
       pos: 99.5,72.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15239
     components:
     - type: Transform
       pos: 102.5,121.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance", "VgEva"]]
   - uid: 15240
     components:
     - type: Transform
       pos: 105.5,73.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15241
     components:
     - type: Transform
       pos: 108.5,122.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15242
     components:
     - type: Transform
       pos: 108.5,75.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15243
     components:
     - type: Transform
       pos: 108.5,72.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15244
     components:
     - type: Transform
       pos: 109.5,52.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15245
     components:
     - type: Transform
       pos: 112.5,121.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15246
     components:
     - type: Transform
       pos: 112.5,72.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15247
     components:
     - type: Transform
       pos: 116.5,129.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15248
     components:
     - type: Transform
       pos: 118.5,114.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15249
     components:
     - type: Transform
       pos: 120.5,128.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15250
     components:
     - type: Transform
       pos: 122.5,75.5
       parent: 1
+    - type: AccessReader
+      access: [["VgMechanic"]]
   - uid: 15251
     components:
     - type: Transform
       pos: 123.5,128.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15252
     components:
     - type: Transform
       pos: 123.5,91.5
       parent: 1
+    - type: AccessReader
+      access: [["Captain"]]
   - uid: 15253
     components:
     - type: Transform
       pos: 123.5,87.5
       parent: 1
+    - type: AccessReader
+      access: [["VgTeleporter"]]
   - uid: 15254
     components:
     - type: Transform
       pos: 123.5,78.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15255
     components:
     - type: Transform
       pos: 124.5,70.5
       parent: 1
+    - type: AccessReader
+      access: [["Atmospherics", "Maintenance"]]
   - uid: 15256
     components:
     - type: Transform
       pos: 126.5,141.5
       parent: 1
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 15257
     components:
     - type: Transform
       pos: 126.5,73.5
       parent: 1
+    - type: AccessReader
+      access: [["VgSurgery"]]
   - uid: 15258
     components:
     - type: Transform
       pos: 128.5,142.5
       parent: 1
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 15259
     components:
     - type: Transform
       pos: 130.5,132.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15260
     components:
     - type: Transform
       pos: 131.5,127.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15261
     components:
     - type: Transform
       pos: 132.5,135.5
       parent: 1
+    - type: AccessReader
+      access: [["VgMailsorting"], ["VgSecDoors"]]
   - uid: 15262
     components:
     - type: Transform
       pos: 134.5,129.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15263
     components:
     - type: Transform
       pos: 138.5,127.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15264
     components:
     - type: Transform
       pos: 138.5,114.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15265
     components:
     - type: Transform
       pos: 142.5,109.5
       parent: 1
+    - type: AccessReader
+      access: [["Bar"], ["Kitchen"]]
   - uid: 15266
     components:
     - type: Transform
       pos: 144.5,112.5
       parent: 1
+    - type: AccessReader
+      access: [["Bar"], ["Kitchen"]]
   - uid: 15267
     components:
     - type: Transform
       pos: 147.5,44.5
       parent: 1
+    - type: AccessReader
+      access: [["VgVirology"]]
   - uid: 15268
     components:
     - type: Transform
       pos: 148.5,113.5
       parent: 1
+    - type: AccessReader
+      access: [["Kitchen"]]
   - uid: 15269
     components:
     - type: Transform
       pos: 149.5,65.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15270
     components:
     - type: Transform
       pos: 153.5,125.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15271
     components:
     - type: Transform
       pos: 153.5,120.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15272
     components:
     - type: Transform
       pos: 153.5,65.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15273
     components:
     - type: Transform
       pos: 154.5,113.5
       parent: 1
+    - type: AccessReader
+      access: [["Hydroponics"]]
   - uid: 15274
     components:
     - type: Transform
@@ -94050,166 +94484,232 @@ entities:
       parent: 1
     - type: DoorBolt
       boltsDown: true
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15275
     components:
     - type: Transform
       pos: 159.5,90.5
       parent: 1
+    - type: AccessReader
+      access: [["VgMorgue"], ["Paramedic"]]
   - uid: 15276
     components:
     - type: Transform
       pos: 159.5,72.5
       parent: 1
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 15277
     components:
     - type: Transform
       pos: 161.5,77.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15278
     components:
     - type: Transform
       pos: 162.5,103.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15279
     components:
     - type: Transform
       pos: 162.5,74.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15280
     components:
     - type: Transform
       pos: 162.5,70.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15281
     components:
     - type: Transform
       pos: 163.5,128.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15282
     components:
     - type: Transform
       pos: 164.5,118.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15283
     components:
     - type: Transform
       pos: 164.5,95.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15284
     components:
     - type: Transform
       pos: 164.5,85.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15285
     components:
     - type: Transform
       pos: 164.5,81.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15286
     components:
     - type: Transform
       pos: 164.5,65.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15287
     components:
     - type: Transform
       pos: 165.5,114.5
       parent: 1
+    - type: AccessReader
+      access: [["VgLibrary"], ["Maintenance"]]
   - uid: 15288
     components:
     - type: Transform
       pos: 165.5,87.5
       parent: 1
+    - type: AccessReader
+      access: [["VgRobotics"]]
   - uid: 15289
     components:
     - type: Transform
       pos: 165.5,71.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 15290
     components:
     - type: Transform
       pos: 169.5,121.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15291
     components:
     - type: Transform
       pos: 172.5,114.5
       parent: 1
+    - type: AccessReader
+      access: [["VgCrematorium"]]
   - uid: 15292
     components:
     - type: Transform
       pos: 176.5,121.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15293
     components:
     - type: Transform
       pos: 178.5,59.5
       parent: 1
+    - type: AccessReader
+      access: [["VgXenobiology"]]
   - uid: 15294
     components:
     - type: Transform
       pos: 179.5,67.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15295
     components:
     - type: Transform
       pos: 181.5,116.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15296
     components:
     - type: Transform
       pos: 183.5,67.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15297
     components:
     - type: Transform
       pos: 189.5,95.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15298
     components:
     - type: Transform
       pos: 191.5,85.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15299
     components:
     - type: Transform
       pos: 191.5,82.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15300
     components:
     - type: Transform
       pos: 193.5,69.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15301
     components:
     - type: Transform
       pos: 195.5,66.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15302
     components:
     - type: Transform
       pos: 196.5,72.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15303
     components:
     - type: Transform
       pos: 197.5,63.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15304
     components:
     - type: Transform
       pos: 198.5,75.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15305
     components:
     - type: Transform
       pos: 201.5,68.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 15306
     components:
     - type: Transform
       pos: 201.5,61.5
       parent: 1
+    - type: AccessReader
+      access: [["Maintenance"]]
 - proto: VgAirlockMaintenanceHatch
   entities:
   - uid: 15307
@@ -94217,11 +94717,15 @@ entities:
     - type: Transform
       pos: 105.5,65.5
       parent: 1
+    - type: AccessReader
+      access: [["VgTcomsat"]]
   - uid: 15308
     components:
     - type: Transform
       pos: 106.5,64.5
       parent: 1
+    - type: AccessReader
+      access: [["VgTcomsat"]]
 - proto: VgAirlockMedical
   entities:
   - uid: 15309
@@ -94229,36 +94733,50 @@ entities:
     - type: Transform
       pos: 128.5,76.5
       parent: 1
+    - type: AccessReader
+      access: [["VgSurgery"]]
   - uid: 15310
     components:
     - type: Transform
       pos: 134.5,76.5
       parent: 1
+    - type: AccessReader
+      access: [["VgSurgery"]]
   - uid: 15311
     components:
     - type: Transform
       pos: 149.5,71.5
       parent: 1
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 15312
     components:
     - type: Transform
       pos: 149.5,69.5
       parent: 1
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 15313
     components:
     - type: Transform
       pos: 151.5,90.5
       parent: 1
+    - type: AccessReader
+      access: [["Paramedic"]]
   - uid: 15314
     components:
     - type: Transform
       pos: 151.5,67.5
       parent: 1
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 15315
     components:
     - type: Transform
       pos: 151.5,58.5
       parent: 1
+    - type: AccessReader
+      access: [["VgVirology"]]
   - uid: 15316
     components:
     - type: Transform
@@ -94268,6 +94786,8 @@ entities:
       idTag: "virology_airlock_exterior"
     - type: DoorBolt
       boltsDown: true
+    - type: AccessReader
+      access: [["VgVirology"]]
   - uid: 15317
     components:
     - type: Transform
@@ -94277,16 +94797,22 @@ entities:
       idTag: "virology_airlock_interior"
     - type: DoorBolt
       boltsDown: true
+    - type: AccessReader
+      access: [["VgVirology"]]
   - uid: 15318
     components:
     - type: Transform
       pos: 152.5,89.5
       parent: 1
+    - type: AccessReader
+      access: [["Medical"], ["Paramedic"]]
   - uid: 15319
     components:
     - type: Transform
       pos: 154.5,95.5
       parent: 1
+    - type: AccessReader
+      access: [["VgMorgue"], ["Paramedic"]]
 - proto: VgAirlockMedicalGlass
   entities:
   - uid: 15320
@@ -94296,6 +94822,8 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "MedbayFoyer"
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 15321
     components:
     - type: Transform
@@ -94303,11 +94831,15 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "MedbayFoyer"
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 15322
     components:
     - type: Transform
       pos: 130.5,87.5
       parent: 1
+    - type: AccessReader
+      access: [["Medical", "Chemistry"]]
   - uid: 15323
     components:
     - type: Transform
@@ -94320,6 +94852,8 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "MedbayFoyerL"
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 15325
     components:
     - type: Transform
@@ -94332,11 +94866,15 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "MedbayFoyerL"
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 15327
     components:
     - type: Transform
       pos: 139.5,77.5
       parent: 1
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 15328
     components:
     - type: Transform
@@ -94344,6 +94882,8 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "MedbayFoyerR"
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 15329
     components:
     - type: Transform
@@ -94351,21 +94891,29 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "MedbayFoyerR"
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 15330
     components:
     - type: Transform
       pos: 147.5,92.5
       parent: 1
+    - type: AccessReader
+      access: [["Paramedic"]]
   - uid: 15331
     components:
     - type: Transform
       pos: 149.5,89.5
       parent: 1
+    - type: AccessReader
+      access: [["Paramedic"]]
   - uid: 15332
     components:
     - type: Transform
       pos: 149.5,77.5
       parent: 1
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 15333
     components:
     - type: Transform
@@ -94373,6 +94921,8 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "GeneticsDoor"
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 15334
     components:
     - type: Transform
@@ -94380,11 +94930,15 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "GeneticsDoor"
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 15335
     components:
     - type: Transform
       pos: 153.5,83.5
       parent: 1
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 15336
     components:
     - type: Transform
@@ -94392,26 +94946,36 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "MedbayFoyer"
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 15337
     components:
     - type: Transform
       pos: 155.5,42.5
       parent: 1
+    - type: AccessReader
+      access: [["VgVirology"]]
   - uid: 15338
     components:
     - type: Transform
       pos: 156.5,85.5
       parent: 1
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 15339
     components:
     - type: Transform
       pos: 157.5,45.5
       parent: 1
+    - type: AccessReader
+      access: [["VgVirology"]]
   - uid: 15340
     components:
     - type: Transform
       pos: 159.5,42.5
       parent: 1
+    - type: AccessReader
+      access: [["VgVirology"]]
 - proto: VgAirlockMining
   entities:
   - uid: 15341
@@ -94419,6 +94983,8 @@ entities:
     - type: Transform
       pos: 85.5,82.5
       parent: 1
+    - type: AccessReader
+      access: [["Salvage"]]
 - proto: VgAirlockMiningGlass
   entities:
   - uid: 15342
@@ -94426,36 +94992,50 @@ entities:
     - type: Transform
       pos: 81.5,90.5
       parent: 1
+    - type: AccessReader
+      access: [["Cargo"]]
   - uid: 15343
     components:
     - type: Transform
       pos: 81.5,89.5
       parent: 1
+    - type: AccessReader
+      access: [["Cargo"]]
   - uid: 15344
     components:
     - type: Transform
       pos: 81.5,76.5
       parent: 1
+    - type: AccessReader
+      access: [["Salvage"]]
   - uid: 15345
     components:
     - type: Transform
       pos: 85.5,91.5
       parent: 1
+    - type: AccessReader
+      access: [["VgMailsorting"]]
   - uid: 15346
     components:
     - type: Transform
       pos: 87.5,85.5
       parent: 1
+    - type: AccessReader
+      access: [["VgMailsorting"]]
   - uid: 15347
     components:
     - type: Transform
       pos: 87.5,78.5
       parent: 1
+    - type: AccessReader
+      access: [["Quartermaster"]]
   - uid: 15348
     components:
     - type: Transform
       pos: 89.5,90.5
       parent: 1
+    - type: AccessReader
+      access: [["VgMailsorting"], ["Janitor"]]
 - proto: VgAirlockResearch
   entities:
   - uid: 15349
@@ -94463,51 +95043,71 @@ entities:
     - type: Transform
       pos: 162.5,83.5
       parent: 1
+    - type: AccessReader
+      access: [["VgGenetics"]]
   - uid: 15350
     components:
     - type: Transform
       pos: 166.5,83.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 15351
     components:
     - type: Transform
       pos: 167.5,94.5
       parent: 1
+    - type: AccessReader
+      access: [["VgRobotics"]]
   - uid: 15352
     components:
     - type: Transform
       pos: 174.5,71.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 15353
     components:
     - type: Transform
       pos: 174.5,70.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 15354
     components:
     - type: Transform
       pos: 179.5,74.5
       parent: 1
+    - type: AccessReader
+      access: [["VgToxStorage"]]
   - uid: 15355
     components:
     - type: Transform
       pos: 181.5,92.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 15356
     components:
     - type: Transform
       pos: 181.5,89.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 15357
     components:
     - type: Transform
       pos: 181.5,68.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 15358
     components:
     - type: Transform
       pos: 181.5,65.5
       parent: 1
+    - type: AccessReader
+      access: [["VgXenobiology"]]
   - uid: 15359
     components:
     - type: Transform
@@ -94517,6 +95117,8 @@ entities:
       idTag: "xeno_airlock_exterior"
     - type: DoorBolt
       boltsDown: true
+    - type: AccessReader
+      access: [["VgXenobiology"]]
   - uid: 15360
     components:
     - type: Transform
@@ -94526,21 +95128,29 @@ entities:
       idTag: "xeno_airlock_interior"
     - type: DoorBolt
       boltsDown: true
+    - type: AccessReader
+      access: [["VgXenobiology"]]
   - uid: 15361
     components:
     - type: Transform
       pos: 190.5,84.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 15362
     components:
     - type: Transform
       pos: 193.5,84.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 15363
     components:
     - type: Transform
       pos: 193.5,83.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
 - proto: VgAirlockResearchGlass
   entities:
   - uid: 15364
@@ -94552,6 +95162,8 @@ entities:
       idTag: "inc_airlock_exterior"
     - type: DoorBolt
       boltsDown: true
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15365
     components:
     - type: Transform
@@ -94561,31 +95173,43 @@ entities:
       idTag: "inc_airlock_interior"
     - type: DoorBolt
       boltsDown: true
+    - type: AccessReader
+      access: [["Engineering"], ["Atmospherics"]]
   - uid: 15366
     components:
     - type: Transform
       pos: 171.5,92.5
       parent: 1
+    - type: AccessReader
+      access: [["VgRobotics"]]
   - uid: 15367
     components:
     - type: Transform
       pos: 177.5,85.5
       parent: 1
+    - type: AccessReader
+      access: [["VgRobotics", "Research"]]
   - uid: 15368
     components:
     - type: Transform
       pos: 183.5,72.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 15369
     components:
     - type: Transform
       pos: 183.5,71.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 15370
     components:
     - type: Transform
       pos: 187.5,85.5
       parent: 1
+    - type: AccessReader
+      access: [["VgRnd"]]
 - proto: VgAirlockScience
   entities:
   - uid: 15371
@@ -94593,6 +95217,8 @@ entities:
     - type: Transform
       pos: 112.5,75.5
       parent: 1
+    - type: AccessReader
+      access: [["VgMechanic"]]
 - proto: VgAirlockScienceGlass
   entities:
   - uid: 15372
@@ -94600,6 +95226,8 @@ entities:
     - type: Transform
       pos: 179.5,80.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
 - proto: VgAirlockSecurity
   entities:
   - uid: 15373
@@ -94607,46 +95235,64 @@ entities:
     - type: Transform
       pos: 50.5,113.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
   - uid: 15374
     components:
     - type: Transform
       pos: 90.5,160.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
   - uid: 15375
     components:
     - type: Transform
       pos: 98.5,140.5
       parent: 1
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 15376
     components:
     - type: Transform
       pos: 98.5,137.5
       parent: 1
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 15377
     components:
     - type: Transform
       pos: 100.5,150.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
   - uid: 15378
     components:
     - type: Transform
       pos: 103.5,152.5
       parent: 1
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 15379
     components:
     - type: Transform
       pos: 111.5,152.5
       parent: 1
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 15380
     components:
     - type: Transform
       pos: 121.5,156.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
   - uid: 15381
     components:
     - type: Transform
       pos: 123.5,158.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
 - proto: VgAirlockSecurityGlass
   entities:
   - uid: 15382
@@ -94654,6 +95300,8 @@ entities:
     - type: Transform
       pos: 86.5,133.5
       parent: 1
+    - type: AccessReader
+      access: [["Detective"]]
   - uid: 15383
     components:
     - type: Transform
@@ -94664,51 +95312,71 @@ entities:
     - type: Transform
       pos: 92.5,151.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"], ["Detective"]]
   - uid: 15385
     components:
     - type: Transform
       pos: 93.5,156.5
       parent: 1
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 15386
     components:
     - type: Transform
       pos: 95.5,164.5
       parent: 1
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 15387
     components:
     - type: Transform
       pos: 95.5,161.5
       parent: 1
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 15388
     components:
     - type: Transform
       pos: 95.5,154.5
       parent: 1
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 15389
     components:
     - type: Transform
       pos: 95.5,149.5
       parent: 1
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 15390
     components:
     - type: Transform
       pos: 96.5,164.5
       parent: 1
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 15391
     components:
     - type: Transform
       pos: 96.5,161.5
       parent: 1
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 15392
     components:
     - type: Transform
       pos: 98.5,158.5
       parent: 1
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 15393
     components:
     - type: Transform
       pos: 99.5,145.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
   - uid: 15394
     components:
     - type: Transform
@@ -94716,6 +95384,8 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "BrigWest"
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 15395
     components:
     - type: Transform
@@ -94723,21 +95393,29 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "BrigWest"
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 15396
     components:
     - type: Transform
       pos: 101.5,158.5
       parent: 1
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 15397
     components:
     - type: Transform
       pos: 101.5,145.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
   - uid: 15398
     components:
     - type: Transform
       pos: 103.5,148.5
       parent: 1
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 15399
     components:
     - type: Transform
@@ -94745,6 +95423,8 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "BrigFoyer"
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 15400
     components:
     - type: Transform
@@ -94755,11 +95435,15 @@ entities:
     - type: Transform
       pos: 108.5,150.5
       parent: 1
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 15402
     components:
     - type: Transform
       pos: 108.5,145.5
       parent: 1
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 15403
     components:
     - type: Transform
@@ -94767,6 +95451,8 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "BrigFoyer"
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 15404
     components:
     - type: Transform
@@ -94777,31 +95463,43 @@ entities:
     - type: Transform
       pos: 113.5,145.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
   - uid: 15406
     components:
     - type: Transform
       pos: 114.5,155.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
   - uid: 15407
     components:
     - type: Transform
       pos: 115.5,154.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
   - uid: 15408
     components:
     - type: Transform
       pos: 115.5,146.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
   - uid: 15409
     components:
     - type: Transform
       pos: 116.5,155.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
   - uid: 15410
     components:
     - type: Transform
       pos: 116.5,145.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
   - uid: 15411
     components:
     - type: Transform
@@ -94809,11 +95507,15 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "BrigEast"
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 15412
     components:
     - type: Transform
       pos: 117.5,145.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
   - uid: 15413
     components:
     - type: Transform
@@ -94821,21 +95523,29 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "BrigEast"
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 15414
     components:
     - type: Transform
       pos: 118.5,139.5
       parent: 1
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 15415
     components:
     - type: Transform
       pos: 120.5,141.5
       parent: 1
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 15416
     components:
     - type: Transform
       pos: 188.5,107.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
 - proto: VgAirlockSensor
   entities:
   - uid: 15417
@@ -94924,6 +95634,8 @@ entities:
       parent: 1
     - type: DoorBolt
       boltsDown: true
+    - type: AccessReader
+      access: [["VgHeadsVault"]]
 - proto: VgAssemblyIgniter
   entities:
   - uid: 15425
@@ -120732,7 +121444,7 @@ entities:
     - type: MetaData
       name: "Private Study"
     - type: AccessReader
-      access: [["Service"]]
+      access: [["VgLibrary"]]
   - uid: 20026
     components:
     - type: Transform
@@ -123712,14 +124424,14 @@ entities:
       pos: 166.5,73.5
       parent: 1
     - type: AccessReader
-      access: [["Research"]]
+      access: [["VgXenobiology"]]
   - uid: 20529
     components:
     - type: Transform
       pos: 173.5,73.5
       parent: 1
     - type: AccessReader
-      access: [["Research"]]
+      access: [["VgXenobiology"]]
 - proto: VgShower
   entities:
   - uid: 20530
@@ -129053,7 +129765,7 @@ entities:
       pos: 171.5,105.5
       parent: 1
     - type: AccessReader
-      access: [["Service"]]
+      access: [["VgLibrary"]]
 - proto: VgTablePoker
   entities:
   - uid: 21467
@@ -148286,6 +148998,8 @@ entities:
     - type: Transform
       pos: 85.5,102.5
       parent: 1
+    - type: AccessReader
+      access: [["Janitor"]]
   - uid: 25295
     components:
     - type: Transform
@@ -148303,17 +149017,23 @@ entities:
       rot: 4.71238898038469 rad
       pos: 87.5,88.5
       parent: 1
+    - type: AccessReader
+      access: [["VgMailsorting"]]
   - uid: 25298
     components:
     - type: Transform
       pos: 88.5,162.5
       parent: 1
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 25299
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 89.5,154.5
       parent: 1
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 25300
     components:
     - type: Transform
@@ -148324,12 +149044,16 @@ entities:
     - type: Transform
       pos: 90.5,157.5
       parent: 1
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 25302
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 93.5,147.5
       parent: 1
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 25303
     components:
     - type: Transform
@@ -148348,34 +149072,46 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 107.5,96.5
       parent: 1
+    - type: AccessReader
+      access: [["VgAiUpload"]]
   - uid: 25306
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 107.5,60.5
       parent: 1
+    - type: AccessReader
+      access: [["VgTcomsat"]]
   - uid: 25307
     components:
     - type: Transform
       pos: 110.5,95.5
       parent: 1
+    - type: AccessReader
+      access: [["VgAiUpload"]]
   - uid: 25308
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 112.5,67.5
       parent: 1
+    - type: AccessReader
+      access: [["VgConstruction"]]
   - uid: 25309
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 113.5,91.5
       parent: 1
+    - type: AccessReader
+      access: [["Captain"]]
   - uid: 25310
     components:
     - type: Transform
       pos: 119.5,78.5
       parent: 1
+    - type: AccessReader
+      access: [["VgMechanic"]]
   - uid: 25311
     components:
     - type: Transform
@@ -148388,18 +149124,24 @@ entities:
       rot: 3.141592653589793 rad
       pos: 121.5,78.5
       parent: 1
+    - type: AccessReader
+      access: [["VgMechanic"]]
   - uid: 25313
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 129.5,83.5
       parent: 1
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 25314
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 132.5,87.5
       parent: 1
+    - type: AccessReader
+      access: [["Chemistry"]]
   - uid: 25315
     components:
     - type: Transform
@@ -148423,92 +149165,124 @@ entities:
     - type: Transform
       pos: 141.5,89.5
       parent: 1
+    - type: AccessReader
+      access: [["Medical"]]
   - uid: 25319
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 145.5,111.5
       parent: 1
+    - type: AccessReader
+      access: [["Bar"]]
   - uid: 25320
     components:
     - type: Transform
       pos: 147.5,112.5
       parent: 1
+    - type: AccessReader
+      access: [["Kitchen"]]
   - uid: 25321
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 158.5,100.5
       parent: 1
+    - type: AccessReader
+      access: [["Hydroponics"]]
   - uid: 25322
     components:
     - type: Transform
       pos: 160.5,86.5
       parent: 1
+    - type: AccessReader
+      access: [["VgGenetics"]]
   - uid: 25323
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 169.5,73.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 25324
     components:
     - type: Transform
       pos: 169.5,73.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 25325
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 176.5,57.5
       parent: 1
+    - type: AccessReader
+      access: [["VgXenobiology"]]
   - uid: 25326
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 176.5,53.5
       parent: 1
+    - type: AccessReader
+      access: [["VgXenobiology"]]
   - uid: 25327
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 176.5,49.5
       parent: 1
+    - type: AccessReader
+      access: [["VgXenobiology"]]
   - uid: 25328
     components:
     - type: Transform
       pos: 177.5,94.5
       parent: 1
+    - type: AccessReader
+      access: [["VgRobotics"]]
   - uid: 25329
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 178.5,112.5
       parent: 1
+    - type: AccessReader
+      access: [["Chapel"]]
   - uid: 25330
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 179.5,114.5
       parent: 1
+    - type: AccessReader
+      access: [["Chapel"]]
   - uid: 25331
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 183.5,115.5
       parent: 1
+    - type: AccessReader
+      access: [["Chapel"]]
   - uid: 25332
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 183.5,111.5
       parent: 1
+    - type: AccessReader
+      access: [["Chapel"]]
   - uid: 25333
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 189.5,83.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
 - proto: VgWindoorRight
   entities:
   - uid: 25334
@@ -148522,29 +149296,39 @@ entities:
     - type: Transform
       pos: 72.5,90.5
       parent: 1
+    - type: AccessReader
+      access: [["Cargo"]]
   - uid: 25336
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 90.5,154.5
       parent: 1
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 25337
     components:
     - type: Transform
       pos: 91.5,157.5
       parent: 1
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 25338
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 92.5,92.5
       parent: 1
+    - type: AccessReader
+      access: [["VgMailsorting"]]
   - uid: 25339
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 93.5,146.5
       parent: 1
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 25340
     components:
     - type: Transform
@@ -148563,6 +149347,8 @@ entities:
       rot: 3.141592653589793 rad
       pos: 97.5,94.5
       parent: 1
+    - type: AccessReader
+      access: [["Command"]]
   - uid: 25343
     components:
     - type: Transform
@@ -148581,24 +149367,32 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 106.5,84.5
       parent: 1
+    - type: AccessReader
+      access: [["VgAiUpload"]]
   - uid: 25346
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 107.5,91.5
       parent: 1
+    - type: AccessReader
+      access: [["Captain"]]
   - uid: 25347
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 107.5,61.5
       parent: 1
+    - type: AccessReader
+      access: [["VgTcomsat"]]
   - uid: 25348
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 109.5,141.5
       parent: 1
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 25349
     components:
     - type: Transform
@@ -148611,24 +149405,32 @@ entities:
       rot: 4.71238898038469 rad
       pos: 113.5,96.5
       parent: 1
+    - type: AccessReader
+      access: [["VgAiUpload"]]
   - uid: 25351
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 123.5,146.5
       parent: 1
+    - type: AccessReader
+      access: [["Security"]]
   - uid: 25352
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 134.5,93.5
       parent: 1
+    - type: AccessReader
+      access: [["Chemistry"]]
   - uid: 25353
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 134.5,91.5
       parent: 1
+    - type: AccessReader
+      access: [["Chemistry"]]
   - uid: 25354
     components:
     - type: Transform
@@ -148640,97 +149442,131 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 152.5,112.5
       parent: 1
+    - type: AccessReader
+      access: [["Hydroponics"]]
   - uid: 25356
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 152.5,104.5
       parent: 1
+    - type: AccessReader
+      access: [["Bar"], ["Kitchen"], ["Hydroponics"]]
   - uid: 25357
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 159.5,100.5
       parent: 1
+    - type: AccessReader
+      access: [["Hydroponics"]]
   - uid: 25358
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 170.5,73.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 25359
     components:
     - type: Transform
       pos: 170.5,73.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 25360
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 175.5,57.5
       parent: 1
+    - type: AccessReader
+      access: [["VgXenobiology"]]
   - uid: 25361
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 175.5,53.5
       parent: 1
+    - type: AccessReader
+      access: [["VgXenobiology"]]
   - uid: 25362
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 175.5,49.5
       parent: 1
+    - type: AccessReader
+      access: [["VgXenobiology"]]
   - uid: 25363
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 177.5,46.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 25364
     components:
     - type: Transform
       pos: 177.5,45.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 25365
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 181.5,46.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 25366
     components:
     - type: Transform
       pos: 181.5,45.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 25367
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 183.5,94.5
       parent: 1
+    - type: AccessReader
+      access: [["VgRnd"]]
   - uid: 25368
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 183.5,93.5
       parent: 1
+    - type: AccessReader
+      access: [["VgRnd"]]
   - uid: 25369
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 185.5,46.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 25370
     components:
     - type: Transform
       pos: 185.5,45.5
       parent: 1
+    - type: AccessReader
+      access: [["Research"]]
   - uid: 25371
     components:
     - type: Transform
       pos: 188.5,80.5
       parent: 1
+    - type: AccessReader
+      access: [["ResearchDirector"]]
 - proto: VgWindoorSecure
   entities:
   - uid: 25372
@@ -148741,6 +149577,8 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "Cell 1"
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 25373
     components:
     - type: Transform
@@ -148749,6 +149587,8 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "Cell 2"
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 25374
     components:
     - type: Transform
@@ -148757,6 +149597,8 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "IDTagBoxArmoury"
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 25375
     components:
     - type: Transform
@@ -148764,6 +149606,8 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "IDTagBoxArmoury"
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 25376
     components:
     - type: Transform
@@ -148772,6 +149616,8 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "IDTagBoxArmoury"
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 25377
     components:
     - type: Transform
@@ -148779,6 +149625,8 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "IDTagBoxArmoury"
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 25378
     components:
     - type: Transform
@@ -148787,12 +149635,16 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "IDTagBoxArmoury"
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 25379
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 107.5,141.5
       parent: 1
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 25380
     components:
     - type: Transform
@@ -148801,6 +149653,8 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "IDTagBoxArmoury"
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 25381
     components:
     - type: Transform
@@ -148809,6 +149663,8 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "IDTagBoxArmoury"
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 25382
     components:
     - type: Transform
@@ -148816,6 +149672,8 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "IDTagBoxArmoury"
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 25383
     components:
     - type: Transform
@@ -148824,6 +149682,8 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "IDTagBoxArmoury"
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 25384
     components:
     - type: Transform
@@ -148831,18 +149691,24 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "IDTagBoxArmoury"
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 25385
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 111.5,153.5
       parent: 1
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 25386
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 111.5,148.5
       parent: 1
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 25387
     components:
     - type: Transform
@@ -148851,6 +149717,8 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "Cell 3"
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 25388
     components:
     - type: Transform
@@ -148859,38 +149727,52 @@ entities:
       parent: 1
     - type: VgIdTag
       idTag: "Cell 4"
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 25389
     components:
     - type: Transform
       pos: 121.5,134.5
       parent: 1
+    - type: AccessReader
+      access: [["Lawyer"], ["VgSecDoors"]]
   - uid: 25390
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 121.5,134.5
       parent: 1
+    - type: AccessReader
+      access: [["Lawyer"], ["VgSecDoors"]]
   - uid: 25391
     components:
     - type: Transform
       pos: 123.5,136.5
       parent: 1
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 25392
     components:
     - type: Transform
       pos: 125.5,134.5
       parent: 1
+    - type: AccessReader
+      access: [["Lawyer"], ["VgSecDoors"]]
   - uid: 25393
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 125.5,134.5
       parent: 1
+    - type: AccessReader
+      access: [["Lawyer"], ["VgSecDoors"]]
   - uid: 25394
     components:
     - type: Transform
       pos: 131.5,143.5
       parent: 1
+    - type: AccessReader
+      access: [["VgSecDoors"]]
 - proto: VgWindoorSecureRight
   entities:
   - uid: 25395
@@ -148899,6 +149781,8 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 98.5,88.5
       parent: 1
+    - type: AccessReader
+      access: [["HeadOfPersonnel"]]
 - proto: VgWindowReinforced
   entities:
   - uid: 25396

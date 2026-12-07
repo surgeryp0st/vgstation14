@@ -271,34 +271,33 @@ def device_state(rule, atom):
     return None
 
 
-# vg13 access numbers (code/modules/jobs/access.dm) as SS14 access levels, for the ones Box's mapped things use.
-VG_ACCESS = {
-    "5": "Medical",
-    "20": "Captain",
-    "22": "Chapel",  # access_chapel_office
-    "25": "Bar",
-    "28": "Kitchen",
-    "35": "Hydroponics",
-    "37": "Service",  # access_library: SS14 has no library access; the librarian has Service.
-    "55": "Research",  # access_xenobiology
+# vg13's access numbers as access levels (Tools/_VG/access); set by main() from the map's vg13 checkout.
+ACCESS_LEVELS = None
+
+# req_access that vg13's code, not the map, gives a mapped type.
+CODE_ACCESS = {
+    "/obj/machinery/door/window/brigdoor": ["access_brig"],
 }
 
 
 def access_reader(atom):
-    """vg13 req_access_txt (all of them) or req_one_access_txt (any of them) as an AccessReader, or None if open."""
-    def levels(name):
+    """vg13 req_access_txt (all of them) and req_one_access_txt (any of them) as an AccessReader, or None if open."""
+    if ACCESS_LEVELS is None:
+        return None
+
+    def numbers(name):
         raw = atom.vars.get(name, "").strip().strip('"')
-        return [VG_ACCESS[a] for a in raw.split(";") if a.strip() in VG_ACCESS] if raw and raw != "0" else []
-    every, one = levels("req_access_txt"), levels("req_one_access_txt")
-    listed = re.fullmatch(r"list\((.*)\)", atom.vars.get("req_access", "").strip())
-    if listed and not every:
-        # A map that sets req_access itself (as a list of numbers) rather than req_access_txt.
-        every = [VG_ACCESS[a.strip()] for a in listed.group(1).split(",") if a.strip() in VG_ACCESS]
-    if every:
-        groups = [every]
-    elif one:
-        groups = [[a] for a in one]
-    else:
+        return [a.strip() for a in raw.split(";") if a.strip() not in ("", "0")] if raw else []
+    every, one = numbers("req_access_txt"), numbers("req_one_access_txt")
+    for var, into in (("req_access", every), ("req_one_access", one)):
+        # A map that sets the list itself (numbers or constants) rather than the _txt var.
+        listed = re.fullmatch(r"list\((.*)\)", atom.vars.get(var, "").strip())
+        if listed and not into:
+            into += [a.strip() for a in listed.group(1).split(",") if a.strip()]
+    if not every and not one:
+        every = list(CODE_ACCESS.get(atom.path, []))
+    groups = ACCESS_LEVELS.reader(every, one)
+    if not groups:
         return None
     return ["    - type: AccessReader", "      access: " + json.dumps(groups)]
 
@@ -858,8 +857,8 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                 if rule.get("vent_off"):
                     # `vent_off: true`: vg13 vents start off unless the map turns them on (dual-port airlock vents).
                     extra += ["    - type: GasVentPump", f"      enabled: {str(var_flag(a, 'on')).lower()}"]
-                if rule.get("access"):
-                    # `access: true` copies vg13's req_access_txt / req_one_access_txt.
+                if rule.get("access") or a.path.startswith(("/obj/machinery/door/airlock", "/obj/machinery/door/window")):
+                    # `access: true` copies vg13's req_access_txt / req_one_access_txt; airlocks and windoors always do.
                     extra += access_reader(a) or []
                 if "area_tag" in rule:
                     # `area_tag: Component` tags it with its vg13 area, for things vg13 links by area (morgue signs).
@@ -975,6 +974,15 @@ def main():
         sys.exit("fix mapping.yml first")
     if not args.src or not args.dst:
         ap.error("src and dst are required")
+    # The map's own checkout (<vg13>/maps/x.dmm) says what its access numbers are.
+    global ACCESS_LEVELS
+    vg13 = os.path.dirname(os.path.dirname(os.path.abspath(args.src)))
+    if os.path.exists(os.path.join(vg13, "code/modules/jobs/access.dm")):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "access"))
+        import vg_access
+        ACCESS_LEVELS = vg_access.load(vg13)
+    else:
+        print("no code/modules/jobs/access.dm beside the map: doors get no access", file=sys.stderr)
     convert(args.src, args.dst, args.z, args.margin, rules, args.rig_power, args.station)
 
 

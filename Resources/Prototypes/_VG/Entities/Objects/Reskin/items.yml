@@ -2952,8 +2952,6 @@
   components:
   - type: Sprite
     sprite: _VG/obj/reskin/suitstoragedetsuitnoir.rsi
-  - type: Item
-    sprite: _VG/obj/reskin/suitstoragedetsuitnoir.rsi
   - type: Clothing
     sprite: _VG/obj/reskin/suitstoragedetsuitnoir.rsi
 
@@ -4027,3 +4025,57 @@
     sprite: _VG/obj/reskin/crayonrainbow.rsi
   - type: Item
     sprite: _VG/obj/reskin/crayonrainbow.rsi
+
+# vg13 /obj/item/device/flashlight/pen
+- type: entity
+  parent: VgFlashlight
+  id: VgFlashlightPen
+  name: "penlight"
+  description: "A pen-sized light, used by medical staff."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/flashlightpen.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/flashlightpen.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/flashlightpen.rsi
+
+# vg13 /obj/item/weapon/storage/bag/bookbag
+- type: entity
+  parent: SS14BooksBag
+  id: VgBookbag
+  name: "book bag"
+  description: "A bag designed to hold books, dictionaries, bibles, papers, and all matters of text. It's very bulky, but can store a whole library."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/bookbag.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/bookbag.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/bookbag.rsi
+
+# vg13 /obj/item/weapon/storage/belt/slim
+- type: entity
+  parent: VgBeltUtility
+  id: VgBeltSlim
+  name: "slim-belt"
+  description: "Grey belt that holds less and matches certain jumpsuits.  It looks like it can fit in a backpack."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/beltslim.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/beltslim.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/beltslim.rsi
+
+# vg13 /obj/item/device/pcmc/paramed
+- type: entity
+  parent: SS14HandheldCrewMonitor
+  id: VgPcmcParamed
+  name: "Vito-tron"
+  description: "A breakthrough of technology. Lists detected suit sensors. A warning label reads, \"Do not use in areas with heavy electromagnetic interference.\""
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/pcmcparamed.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/pcmcparamed.rsi

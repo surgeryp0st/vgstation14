@@ -538,6 +538,76 @@
   description: Terminal for programming Nanotrasen employee ID cards to access parts of the station.
   components:
   - type: IdCardConsole
+    # VG: vg13's access levels (Tools/_VG/access/gen_access.py)
+    accessLevels:
+    - Armory
+    - Atmospherics
+    - Bar
+    - Brig
+    - Detective
+    - Captain
+    - Cargo
+    - Chapel
+    - Chemistry
+    - ChiefEngineer
+    - ChiefMedicalOfficer
+    - Command
+    - Cryogenics
+    - Engineering
+    - External
+    - GenpopEnter
+    - GenpopLeave
+    - HeadOfPersonnel
+    - HeadOfSecurity
+    - Hydroponics
+    - Janitor
+    - Kitchen
+    - Lawyer
+    - Maintenance
+    - Medical
+    - Paramedic
+    - Quartermaster
+    - Research
+    - ResearchDirector
+    - Salvage
+    - Security
+    - Service
+    - Theatre
+    - VgMorgue
+    - VgRnd
+    - VgToxStorage
+    - VgGenetics
+    - VgEngineMajor
+    - VgChangeIds
+    - VgAiUpload
+    - VgTeleporter
+    - VgEva
+    - VgAllPersonalLockers
+    - VgTechStorage
+    - VgCrematorium
+    - VgRobotics
+    - VgConstruction
+    - VgCargoBot
+    - VgLibrary
+    - VgVirology
+    - VgCourt
+    - VgClown
+    - VgMime
+    - VgSurgery
+    - VgMailsorting
+    - VgHeadsVault
+    - VgMiningStation
+    - VgXenobiology
+    - VgRCAnnounce
+    - VgKeycardAuth
+    - VgTcomsat
+    - VgGateway
+    - VgSecDoors
+    - VgWeapons
+    - VgShop
+    - VgBiohazard
+    - VgMechanic
+    # VG: end
     privilegedIdSlot:
       name: id-card-console-privileged-id
       ejectSound: /Audio/Machines/id_swipe.ogg

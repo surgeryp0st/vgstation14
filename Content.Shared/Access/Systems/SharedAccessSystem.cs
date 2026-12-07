@@ -101,6 +101,10 @@ namespace Content.Shared.Access.Systems
             if (!Resolve(uid, ref access))
                 return;
 
+            // VG: a vg13 job has vg13's access list.
+            if (VgSetAccessToJob(uid, prototype, access))
+                return;
+
             access.Tags.Clear();
             access.Tags.UnionWith(prototype.Access);
             Dirty(uid, access);

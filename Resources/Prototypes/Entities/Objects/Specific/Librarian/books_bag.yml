@@ -1,6 +1,7 @@
 - type: entity
   name: books bag
-  id: BooksBag
+  id: SS14BooksBag # VG: dormant; BooksBag is vg13's VgBookbag
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseStorageItem
   description: A refined bag to carry your own library.
   components:
@@ -28,3 +29,9 @@
           - TabletopBoard
           - Write
     - type: Dumpable
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBookbag
+  id: BooksBag
+  categories: [ HideSpawnMenu ]

@@ -56,6 +56,12 @@ public sealed class VgJobOutfitTest
                                 Assert.That(entMan.GetComponent<MetaDataComponent>(worn.Value).EntityPrototype?.ID, Is.EqualTo(item.Id), $"{what}: {slot}");
                         }
 
+                        if (title != null)
+                        {
+                            Assert.That(entMan.TryGetComponent<Content.Server._VG.Jobs.VgJobTitleComponent>(mob, out var spawned) ? spawned.Title : null,
+                                Is.EqualTo(VgJobPrototype.TitleName(title)), $"{what}: title for the greeting");
+                        }
+
                         if (outfit.Pda != null)
                         {
                             Assert.That(inventory.TryGetSlotEntity(mob, "id", out var id) && entMan.HasComponent<IdCardComponent>(id),

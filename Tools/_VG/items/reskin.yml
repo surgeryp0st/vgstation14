@@ -504,3 +504,12 @@
 - { vg: /obj/item/weapon/stamp/clown, id: VgStampClown, ss14: RubberStampClown }
 - { vg: /obj/item/toy/crayon/mime, id: VgCrayonMime, ss14: CrayonMime }
 - { vg: /obj/item/toy/crayon/rainbow, id: VgCrayonRainbow, ss14: CrayonRainbow }
+
+# Job outfits, second pass
+- vg: /obj/item/device/flashlight/pen
+  id: VgFlashlightPen
+  base: VgFlashlight
+  states: { flashlight-overlay: "~:penlight-on", flashlight-on: ":penlight-on" }
+- { vg: /obj/item/weapon/storage/bag/bookbag, id: VgBookbag, ss14: BooksBag }
+- { vg: /obj/item/weapon/storage/belt/slim, id: VgBeltSlim, base: VgBeltUtility }
+- { vg: /obj/item/device/pcmc/paramed, id: VgPcmcParamed, ss14: HandheldCrewMonitor, states: { screen: "~:pcmcon" } }

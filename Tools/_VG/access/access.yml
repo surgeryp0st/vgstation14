@@ -1,0 +1,43 @@
+# vg13 access constants (code/modules/jobs/access.dm) that are SS14's access level of the same meaning.
+# Every other constant becomes a new level, Vg<Name>, named by vg13's get_access_desc().
+access_security: Security
+access_brig: Brig
+access_armory: Armory
+access_forensics_lockers: Detective
+access_medical: Medical
+access_engine_minor: Engineering   # "Basic Engineering"; access_engine_major is the new VgEngineMajor
+access_maint_tunnels: Maintenance
+access_external_airlocks: External
+access_heads: Command
+access_captain: Captain
+access_chapel_office: Chapel
+access_atmospherics: Atmospherics
+access_bar: Bar
+access_janitor: Janitor
+access_kitchen: Kitchen
+access_rd: ResearchDirector
+access_cargo: Cargo
+access_chemistry: Chemistry
+access_hydroponics: Hydroponics
+access_lawyer: Lawyer
+access_cmo: ChiefMedicalOfficer
+access_qm: Quartermaster
+access_theatre: Theatre
+access_science: Research           # the Research Division hallway; access_rnd is the new VgRnd
+access_mining: Salvage
+access_ce: ChiefEngineer
+access_hop: HeadOfPersonnel
+access_hos: HeadOfSecurity
+access_paramedic: Paramedic
+access_syndicate: SyndicateAgent
+# Central Command's are one level in SS14.
+access_cent_general: CentralCommand
+access_cent_thunder: CentralCommand
+access_cent_specops: CentralCommand
+access_cent_medical: CentralCommand
+access_cent_living: CentralCommand
+access_cent_storage: CentralCommand
+access_cent_teleporter: CentralCommand
+access_cent_creed: CentralCommand
+access_cent_captain: CentralCommand
+access_cent_ert: CentralCommand

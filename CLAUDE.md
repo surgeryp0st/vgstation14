@@ -70,6 +70,11 @@ export PATH=$HOME/.dotnet:$PATH DOTNET_ROOT=$HOME/.dotnet MSBUILDDISABLENODEREUS
 - `VgPopupSystem.Visible`/`Self` are vg13's `visible_message`/`to_chat` for predicted code; pass the predicting user.
 - `VgMedicalSystem`: vg13 medical stacks act on the aimed limb from `AfterInteractEvent`. SS14's `Brutepack`/`Gauze`/`Ointment` ids are aliases of the vg items.
 
+### Jobs and access
+
+- A `vgJob` prototype (same id as the job; `Tools/_VG/jobs/gen_jobs.py`) holds vg13's outfit, alternative titles and access lists. `VgJobSystem` equips the outfit in place of SS14's loadouts and starting gear; `SharedAccessSystem.SetAccessToJob` gives its `minimalAccess` (or `access` with `vg.jobs_minimal_access` off).
+- Access levels are vg13's: SS14's level where `Tools/_VG/access/access.yml` names one, otherwise a generated `Vg…` level. dmm2map copies door access from the map; gen_closets copies locker access from vg13's types. Use `vg_access.load(vg13)` for anything else that needs a vg13 access number or constant.
+
 ### Areas and the holomap
 
 - `VgAreaMapComponent` on a converted map's grid holds vg13's areas (name, holomap settings) and the area of each tile, written by `Tools/_VG/dmm2map`. `VgAreaSystem.GetArea(uid)` is vg13's get_area(); `Turf` gives the vg13 turf coordinates of a grid tile. Server-only.

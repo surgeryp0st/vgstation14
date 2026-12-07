@@ -206,4 +206,11 @@ public sealed class VgCCVars
     /// </summary>
     public static readonly CVarDef<string> DevJoinSpecies =
         CVarDef.Create("vg.dev_join_species", "", CVar.SERVERONLY);
+
+    /// <summary>
+    ///     vg13 JOBS_HAVE_MINIMAL_ACCESS: jobs get their minimal access list, for where each department is staffed.
+    ///     Off: the wide lists, for low population.
+    /// </summary>
+    public static readonly CVarDef<bool> JobsMinimalAccess =
+        CVarDef.Create("vg.jobs_minimal_access", true, CVar.SERVER | CVar.REPLICATED);
 }

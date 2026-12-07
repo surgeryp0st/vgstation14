@@ -53,8 +53,14 @@ public sealed partial class VgJobSystem : EntitySystem
 
     private void OnGear(Entity<InventoryComponent> ent, ref VgJobGearEvent args)
     {
-        if (_prototypes.TryIndex<VgJobPrototype>(args.Job.Id, out var job))
-            Equip(ent, job.OutfitOf(job.TitleOf(args.Profile)), args.Profile?.Species);
+        if (!_prototypes.TryIndex<VgJobPrototype>(args.Job.Id, out var job))
+            return;
+
+        var title = job.TitleOf(args.Profile);
+        if (title != null)
+            EnsureComp<VgJobTitleComponent>(ent).Title = VgJobPrototype.TitleName(title);
+
+        Equip(ent, job.OutfitOf(title), args.Profile?.Species);
     }
 
     /// <summary>

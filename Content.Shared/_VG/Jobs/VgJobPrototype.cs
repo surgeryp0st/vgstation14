@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+using Content.Shared.Access;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
@@ -30,6 +31,14 @@ public sealed partial class VgJobPrototype : IPrototype
     /// </summary>
     [DataField]
     public Dictionary<string, VgJobOutfit> TitleOutfits = new();
+
+    /// <summary>vg13 <c>access</c>: the job's wide access list.</summary>
+    [DataField]
+    public List<ProtoId<AccessLevelPrototype>> Access = new();
+
+    /// <summary>vg13 <c>minimal_access</c>, used while <c>vg.jobs_minimal_access</c> is on.</summary>
+    [DataField]
+    public List<ProtoId<AccessLevelPrototype>> MinimalAccess = new();
 
     public static string TitleName(string title) => Loc.GetString($"vg-job-title-{title}");
 

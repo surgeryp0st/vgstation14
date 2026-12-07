@@ -34,6 +34,43 @@
   - Atmospherics
   - GenpopEnter
   - GenpopLeave
+  # VG: vg13's access levels (Tools/_VG/access/gen_access.py)
+  - VgMorgue
+  - VgRnd
+  - VgToxStorage
+  - VgGenetics
+  - VgEngineMajor
+  - VgChangeIds
+  - VgAiUpload
+  - VgTeleporter
+  - VgEva
+  - VgAllPersonalLockers
+  - VgTechStorage
+  - VgCrematorium
+  - VgRobotics
+  - VgConstruction
+  - VgCargoBot
+  - VgLibrary
+  - VgVirology
+  - VgCourt
+  - VgClown
+  - VgMime
+  - VgSurgery
+  - VgMailsorting
+  - VgHeadsVault
+  - VgMiningStation
+  - VgXenobiology
+  - VgRCAnnounce
+  - VgKeycardAuth
+  - VgTcomsat
+  - VgGateway
+  - VgSecDoors
+  - VgWeapons
+  - VgShop
+  - VgBiohazard
+  - VgMechanic
+  - Paramedic
+  # VG: end
 
 - type: accessGroup
   id: General

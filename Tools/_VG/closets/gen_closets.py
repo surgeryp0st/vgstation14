@@ -9,6 +9,7 @@ Tools/_VG/items/items.yml; items without an SS14 counterpart are left out and li
     python3 Tools/_VG/closets/gen_closets.py ../vgstation13 ../vgstation13/maps/tgstation.dmm
 """
 import collections
+import json
 import os
 import re
 import sys
@@ -59,6 +60,10 @@ def main():
     types, procs = vg_closets.read(os.path.join(vg_dir, 'code'))
     item_types = dm_types.read_types(os.path.join(vg_dir, 'code'), '/obj/item')
     items = yaml.safe_load(open(os.path.join(HERE, '..', 'items', 'items.yml'), encoding='utf-8')) or {}
+
+    sys.path.insert(0, os.path.join(HERE, '..', 'access'))
+    import vg_access
+    levels = vg_access.load(vg_dir)
 
     text = open(dmm, encoding='utf-8', errors='replace').read()
     on_map = collections.Counter(re.findall(r'(/obj/structure/closet[\w/]*)', text))
@@ -134,6 +139,11 @@ def main():
             lines += ['  - type: LockVisuals', f'    stateLocked: {lock_state}', f'    stateUnlocked: {unlock_state}']
             if v.get('locked', '1').strip() in ('0', 'FALSE', 'false'):
                 lines += ['  - type: Lock', '    locked: false']
+            # req_access (all of them) / req_one_access (any of them), as the lock's AccessReader.
+            wanted = [re.findall(r'access_\w+', v.get(var) or '') for var in ('req_access', 'req_one_access')]
+            groups = levels.reader(*wanted)
+            if groups:
+                lines += ['  - type: AccessReader', '    access: ' + json.dumps(groups)]
 
         table = fill(spawn or [], translate, unmapped, path, on_map[path])
         if spawn is None:
@@ -160,6 +170,10 @@ def main():
 
     for icon, names in states.items():
         dst = os.path.join(ROOT, 'Resources', 'Textures', RSI[icon].replace('/', os.sep))
+        # Other things draw from the same RSI (package wrap's delivery states): keep what is already there.
+        meta = os.path.join(dst, 'meta.json')
+        if os.path.exists(meta):
+            names = set(names) | {s['name'] for s in json.load(open(meta, encoding='utf-8'))['states']}
         dmi2rsi.convert(os.path.join(vg_dir, icon), dst, sorted(names), quiet=True)
     print(f'{len(rules)} closets, {sum(unmapped.values())} untranslated items of {len(unmapped)} types, '
           f'{len(random_fill)} unreadable fills')

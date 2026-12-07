@@ -38,11 +38,18 @@ public sealed partial class VgJoinMessagesSystem : EntitySystem
         ToOne(session, text, VgChatFormat.Wrap("vg-chat-motd", ("text", FormattedMessage.EscapeText(text))));
     }
 
+    // vg13 uses mind.role_alt_title where there is one.
+    private string TitleOf(EntityUid? mob, string jobName)
+    {
+        return TryComp<Content.Server._VG.Jobs.VgJobTitleComponent>(mob, out var title) ? title.Title : jobName;
+    }
+
     /// <summary>
     ///     vg13's job greeting: "You are the Passenger. Special circumstances may change this."
     /// </summary>
     public void Greet(ICommonSession session, string jobName)
     {
+        jobName = TitleOf(session.AttachedEntity, jobName);
         var line = VgChatFormat.Wrap("vg-job-greet", ("job", FormattedMessage.EscapeText(jobName)));
         ToOne(session, Content.Shared._VG.Chat.VgHtml.Plain(line), line);
     }
@@ -52,6 +59,7 @@ public sealed partial class VgJoinMessagesSystem : EntitySystem
     /// </summary>
     public void AnnounceArrival(EntityUid mob, string jobName)
     {
+        jobName = TitleOf(mob, jobName);
         if (!_prototype.TryIndex(Common, out var channel))
             return;
 

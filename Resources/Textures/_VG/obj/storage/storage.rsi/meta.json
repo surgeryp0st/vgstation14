@@ -86,12 +86,6 @@
       "name": "largemetalg"
     },
     {
-      "name": "trashcart"
-    },
-    {
-      "name": "trashcartopen"
-    },
-    {
       "name": "deliverytag"
     },
     {
@@ -117,6 +111,12 @@
     },
     {
       "name": "deliverycrate1"
+    },
+    {
+      "name": "trashcart"
+    },
+    {
+      "name": "trashcartopen"
     }
   ]
 }

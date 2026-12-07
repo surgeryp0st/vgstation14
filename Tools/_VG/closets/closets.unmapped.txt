@@ -1,5 +1,6 @@
 # vg13 items in closets on the map with no SS14 counterpart in items.yml (count = closets on the map)
 7	/obj/item/weapon/paper/demotion_key	Human Resources: Demotion Fax Key
+7	/obj/item/device/mining_scanner	mining scanner
 6	/obj/item/clothing/glasses/scanner/material	optical material scanner
 6	/obj/item/device/pager	station alerts pager
 6	/obj/item/weapon/bee_net	bug net
@@ -32,16 +33,13 @@
 3	/obj/item/clothing/under/rank/nurse	nurse's dress
 3	/obj/item/mounted/poster/cargo	rolled-up poster
 2	/obj/item/clothing/under/shorts/black	athletic shorts
-2	/obj/item/weapon/cartridge/cmo	\improper Med-U DELUXE
 2	/obj/item/weapon/card/debit/preferred/department/medical	\improper department debit card
 2	/obj/item/weapon/switchtool/surgery	surgeon's switchtool
-2	/obj/item/weapon/cartridge/rd	\improper Signal Ace DELUXE
 2	/obj/item/weapon/switchtool/holo	holo switchtool
 2	/obj/item/weapon/card/debit/preferred/department/science	\improper department debit card
 2	/obj/item/device/artifact_finder	\improper Anomalous Energies Locator
 2	/obj/item/clothing/suit/captunic	captain's parade tunic
 2	/obj/item/clothing/suit/storage/capjacket	captain's uniform jacket
-2	/obj/item/weapon/cartridge/captain	\improper Value-PAK Cartridge
 2	/obj/item/weapon/card/debit/preferred/department/elite/command	\improper department debit card
 2	/obj/item/weapon/storage/fancy/vials	vial storage box
 2	/obj/item/weapon/book/manual/chemistry_manual	Chemistry 101
@@ -70,7 +68,6 @@
 1	/obj/item/clothing/shoes/purplepumps	purple pumps
 1	/obj/item/clothing/monkeyclothes	monkey-sized waiter suit
 1	/obj/item/weapon/reagent_containers/food/drinks/coloring	\improper vial of food coloring
-1	/obj/item/weapon/cartridge/janitor	\improper Generic cartridge
 1	/obj/item/weapon/gun/energy/tag/blue	laser tag gun
 1	/obj/item/clothing/suit/tag/bluetag	blue laser tag armour
 1	/obj/item/weapon/gun/energy/tag/red	laser tag gun
@@ -84,17 +81,14 @@
 1	/obj/item/clothing/suit/storage/forensics/red	red jacket
 1	/obj/item/weapon/storage/box/nt_disguise_kit	box
 1	/obj/item/blueprints/primary	station blueprints
-1	/obj/item/weapon/cartridge/ce	\improper Power-On DELUXE
 1	/obj/item/device/device_analyser/advanced	advanced device analyzer
 1	/obj/item/weapon/card/debit/preferred/department/engineering	\improper department debit card
 1	/obj/item/weapon/storage/lockbox/exile	lockbox (exile implants)
-1	/obj/item/weapon/cartridge/hop	\improper Generic cartridge
 1	/obj/item/weapon/card/debit/preferred/department/civilian	\improper department debit card
 1	/obj/item/clothing/glasses/hud/wage	wage HUD
 1	/obj/item/clothing/under/dress/dress_hr	human resources director uniform
 1	/obj/item/weapon/storage/box/smartbox/clothing_box/surveyorset	hos surveyor outfit box
 1	/obj/item/clothing/head/HoS/dermal	Dermal Armour Patch
-1	/obj/item/weapon/cartridge/hos	\improper R.O.B.U.S.T. DELUXE
 1	/obj/item/weapon/storage/lockbox/loyalty	lockbox (loyalty implants)
 1	/obj/item/weapon/storage/lockbox/lawgiver/with_magazine	lockbox (lawgiver)
 1	/obj/item/weapon/card/debit/preferred/department/security	\improper department debit card
