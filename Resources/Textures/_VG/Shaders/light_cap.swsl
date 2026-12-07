@@ -1,0 +1,12 @@
+// vg13 lighting_corner.dm update_overlays(): where the light on a spot adds up to more than full, it is scaled back
+// to full, keeping its colour. Reads the light buffer and writes the scale; light_cap_apply.swsl multiplies it in.
+light_mode unshaded;
+blend_mode none;
+
+void fragment()
+{
+    highp vec3 light = zTexture(UV).rgb;
+    highp float most = max(light.r, max(light.g, light.b));
+    highp float scale = 1.0 / max(1.0, most);
+    COLOR = vec4(scale, scale, scale, 1.0);
+}

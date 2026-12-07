@@ -1,0 +1,8 @@
+// Multiplies the light buffer by the scale light_cap.swsl worked out.
+light_mode unshaded;
+blend_mode multiply;
+
+void fragment()
+{
+    COLOR = vec4(zTexture(UV).rgb, 1.0);
+}

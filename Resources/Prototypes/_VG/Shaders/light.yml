@@ -1,0 +1,10 @@
+# vg13's cap on light (VgLightCapOverlay).
+- type: shader
+  id: VgLightCap
+  kind: source
+  path: "/Textures/_VG/Shaders/light_cap.swsl"
+
+- type: shader
+  id: VgLightCapApply
+  kind: source
+  path: "/Textures/_VG/Shaders/light_cap_apply.swsl"

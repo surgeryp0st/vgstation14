@@ -180,6 +180,13 @@ public sealed class VgCCVars
         CVarDef.Create("vg.byond_view", false, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
+    ///     vg13's lighting on SS14's lighting engine: every light falls off in vg13's straight line and the light on a
+    ///     spot is capped at fully lit, so lit rooms show their sprites as drawn (the user, 2026-12-07).
+    /// </summary>
+    public static readonly CVarDef<bool> ByondLighting =
+        CVarDef.Create("vg.byond_lighting", true, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
     ///     vg13 world.view (15x15): how many tiles out BYOND's view reaches (more while zoomed out, as vg13's scopes
     ///     widen it). 0 for as far as the screen goes.
     /// </summary>
