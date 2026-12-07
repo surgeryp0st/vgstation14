@@ -146,7 +146,8 @@
 - { vg: /obj/item/weapon/cell/high, id: VgCellHigh, ss14: PowerCellHigh, all: false, states: { o1: ":cell-o1", o2: ":cell-o2" } }
 - { vg: /obj/item/weapon/shield/riot, id: VgShieldRiot, ss14: RiotShield, all: false }
 - { vg: /obj/item/weapon/handcuffs, id: VgHandcuffs, ss14: Handcuffs }
-- { vg: /obj/item/weapon/soap, id: VgSoap, ss14: Soap, all: false, states: { soap-1: ":soap", soap-2: ":soap", soap-3: ":soap" } }
+# The syndicate and homemade soaps still follow Soap and pick their own states of its sheet, fill levels and in-hands included.
+- { vg: /obj/item/weapon/soap, id: VgSoap, ss14: Soap, all: false, keep: "(gibs|syndie|nt|deluxe)-.*", states: { soap-1: ":soap", soap-2: ":soap", soap-3: ":soap" } }
 - { vg: /obj/item/weapon/soap/nanotrasen, id: VgSoapNanotrasen, ss14: SoapNT, all: false, map: false, states: { nt-1: ":soapnt", nt-2: ":soapnt", nt-3: ":soapnt" } }
 - { vg: /obj/item/weapon/soap/deluxe, id: VgSoapDeluxe, ss14: SoapDeluxe, all: false, map: false, states: { deluxe-1: ":soapdeluxe", deluxe-2: ":soapdeluxe", deluxe-3: ":soapdeluxe" } }
 - { vg: /obj/item/weapon/mop, id: VgMop, ss14: MopItem }

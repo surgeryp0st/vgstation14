@@ -9,6 +9,42 @@
   "states": [
     {
       "name": "lollipop_stick"
+    },
+    {
+      "name": "sweet1"
+    },
+    {
+      "name": "sweet10"
+    },
+    {
+      "name": "sweet11"
+    },
+    {
+      "name": "sweet12"
+    },
+    {
+      "name": "sweet2"
+    },
+    {
+      "name": "sweet3"
+    },
+    {
+      "name": "sweet4"
+    },
+    {
+      "name": "sweet5"
+    },
+    {
+      "name": "sweet6"
+    },
+    {
+      "name": "sweet7"
+    },
+    {
+      "name": "sweet8"
+    },
+    {
+      "name": "sweet9"
     }
   ]
 }

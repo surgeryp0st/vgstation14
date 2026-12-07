@@ -103,16 +103,18 @@ public sealed class AirlockTest : GameTest
         EntityUid airlockPhysicsDummy = default;
         Entity<DoorComponent> airlock = default;
 
-        const int airlockPhysicsDummyStartingX = -1;
+        // VG: on tile centres. A loose object without gravity drifts tile by tile (VgTileMovementSystem), and a
+        // door on a tile corner fills no tile.
+        const float airlockPhysicsDummyStartingX = -1.5f;
 
         await CreateTestMap();
 
         await Server.WaitAssertion(() =>
         {
-            var dummyCoordinates = new EntityCoordinates(TestMap.Grid, new Vector2(airlockPhysicsDummyStartingX, 0));
+            var dummyCoordinates = new EntityCoordinates(TestMap.Grid, new Vector2(airlockPhysicsDummyStartingX, 0.5f)); // VG
             airlockPhysicsDummy = SSpawnAtPosition(AirlockPhysicsDummy, dummyCoordinates);
 
-            var uid = SSpawnAtPosition(AirlockDummy, TestMap.GridCoords);
+            var uid = SSpawnAtPosition(AirlockDummy, TestMap.GridCoords.Offset(new Vector2(0.5f, 0.5f))); // VG
             airlock = SEntity<DoorComponent>(uid);
 
             Assert.That(STryComp(airlockPhysicsDummy, out physBody), Is.True);

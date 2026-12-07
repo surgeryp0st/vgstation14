@@ -62,6 +62,9 @@ public sealed class ReclaimerLoopTest : InteractionTest
             foreach (var material in ProtoMan.EnumeratePrototypes<MaterialPrototype>())
             {
                 var matStack = material.StackEntity;
+                // VG: spesos turn into vg13's credit chips as they spawn (VgCashSystem), which no reclaimer takes.
+                if (material.ID == "Credit")
+                    continue;
                 Assert.That(
                     matStack,
                     Is.Not.Null,

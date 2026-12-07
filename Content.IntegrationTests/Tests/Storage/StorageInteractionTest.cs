@@ -35,7 +35,7 @@ public sealed class StorageInteractionTest : InteractionTest
 
         // Initially no BUI is open.
         Assert.That(IsUiOpen(StorageComponent.StorageUiKey.Key), Is.False);
-        Assert.That(IsUiOpen(PdaUiKey.Key), Is.False);
+        Assert.That(IsUiOpen(Content.Shared._VG.NanoUI.VgNanoUiKey.Key), Is.False); // VG: the PDA's window is vg13's; was PdaUiKey.Key
 
         await Server.WaitPost(() => SEntMan.RemoveComponent<UseDelayComponent>(STarget!.Value));
         await RunTicks(5);
@@ -43,7 +43,7 @@ public sealed class StorageInteractionTest : InteractionTest
         // Activating the backpack opens the UI
         await Activate();
         Assert.That(IsUiOpen(StorageComponent.StorageUiKey.Key), Is.True);
-        Assert.That(IsUiOpen(PdaUiKey.Key), Is.False);
+        Assert.That(IsUiOpen(Content.Shared._VG.NanoUI.VgNanoUiKey.Key), Is.False); // VG: the PDA's window is vg13's; was PdaUiKey.Key
 
         // Activating it again closes the UI
         await Activate();
@@ -70,7 +70,7 @@ public sealed class StorageInteractionTest : InteractionTest
         await ClickControl(ctrl, ContentKeyFunctions.ActivateItemInWorld);
         await RunTicks(10);
         Assert.That(IsUiOpen(StorageComponent.StorageUiKey.Key), Is.True);
-        Assert.That(IsUiOpen(PdaUiKey.Key), Is.True);
+        Assert.That(IsUiOpen(Content.Shared._VG.NanoUI.VgNanoUiKey.Key), Is.False); // VG: a vg13 PDA only works while it is on you (VgPdaSystem.OnStatus); SS14 opened PdaUiKey here
 
         // Click on the pda to pick it up and remove it from the backpack.
         await ClickControl(ctrl, ContentKeyFunctions.MoveStoredItem);
@@ -80,7 +80,7 @@ public sealed class StorageInteractionTest : InteractionTest
 
         // UIs should still be open
         Assert.That(IsUiOpen(StorageComponent.StorageUiKey.Key), Is.True);
-        Assert.That(IsUiOpen(PdaUiKey.Key), Is.True);
+        Assert.That(IsUiOpen(Content.Shared._VG.NanoUI.VgNanoUiKey.Key), Is.False); // VG: a vg13 PDA only works while it is on you (VgPdaSystem.OnStatus); SS14 opened PdaUiKey here
     }
 
     /// <summary>

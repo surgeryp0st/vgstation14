@@ -1,17 +1,51 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/items.dmi; deluxe-4, gibs-4, inhand-left, inhand-right, nt-4, syndie-4: Taken from tgstation at https://github.com/tgstation/tgstation/commit/f8f4aeda930fcd0805ca4cc76d9bc9412a5b3428",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/items.dmi; deluxe-1, deluxe-2, deluxe-3, deluxe-4, deluxe-inhand-left, deluxe-inhand-right, gibs-1, gibs-2, gibs-3, gibs-4, gibs-inhand-left, gibs-inhand-right, inhand-left, inhand-right, nt-1, nt-2, nt-3, nt-4, nt-inhand-left, nt-inhand-right, syndie-1, syndie-2, syndie-3, syndie-4, syndie-inhand-left, syndie-inhand-right, syndie-soaplet: Taken from tgstation at https://github.com/tgstation/tgstation/commit/f8f4aeda930fcd0805ca4cc76d9bc9412a5b3428",
   "size": {
     "x": 32,
     "y": 32
   },
   "states": [
     {
+      "name": "deluxe-1"
+    },
+    {
+      "name": "deluxe-2"
+    },
+    {
+      "name": "deluxe-3"
+    },
+    {
       "name": "deluxe-4"
     },
     {
+      "name": "deluxe-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "deluxe-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "gibs-1"
+    },
+    {
+      "name": "gibs-2"
+    },
+    {
+      "name": "gibs-3"
+    },
+    {
       "name": "gibs-4"
+    },
+    {
+      "name": "gibs-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "gibs-inhand-right",
+      "directions": 4
     },
     {
       "name": "inhand-left",
@@ -22,7 +56,24 @@
       "directions": 4
     },
     {
+      "name": "nt-1"
+    },
+    {
+      "name": "nt-2"
+    },
+    {
+      "name": "nt-3"
+    },
+    {
       "name": "nt-4"
+    },
+    {
+      "name": "nt-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "nt-inhand-right",
+      "directions": 4
     },
     {
       "name": "soap-1"
@@ -37,7 +88,27 @@
       "name": "soap-4"
     },
     {
+      "name": "syndie-1"
+    },
+    {
+      "name": "syndie-2"
+    },
+    {
+      "name": "syndie-3"
+    },
+    {
       "name": "syndie-4"
+    },
+    {
+      "name": "syndie-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "syndie-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "syndie-soaplet"
     }
   ]
 }

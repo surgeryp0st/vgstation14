@@ -495,6 +495,15 @@
       "name": "chinesecoldsalad"
     },
     {
+      "name": "chipbasket-empty"
+    },
+    {
+      "name": "chipbasket-full"
+    },
+    {
+      "name": "chipbasket-half"
+    },
+    {
       "name": "chips"
     },
     {
@@ -620,6 +629,21 @@
     },
     {
       "name": "confederatespirit"
+    },
+    {
+      "name": "conversationheart_b"
+    },
+    {
+      "name": "conversationheart_g"
+    },
+    {
+      "name": "conversationheart_p"
+    },
+    {
+      "name": "conversationheart_w"
+    },
+    {
+      "name": "conversationheart_y"
     },
     {
       "name": "cookiebowl"
@@ -994,6 +1018,9 @@
       "name": "eggplantsushi"
     },
     {
+      "name": "empty_dip"
+    },
+    {
       "name": "enchiladas"
     },
     {
@@ -1216,6 +1243,9 @@
       "name": "greymeat"
     },
     {
+      "name": "guacamole"
+    },
+    {
       "name": "gunkbread"
     },
     {
@@ -1346,6 +1376,9 @@
     },
     {
       "name": "hugemushroomslice"
+    },
+    {
+      "name": "hummus"
     },
     {
       "name": "icecreamsandwich"
@@ -1814,6 +1847,9 @@
       "name": "pumpkinpieslice"
     },
     {
+      "name": "queso"
+    },
+    {
       "name": "quiche"
     },
     {
@@ -1885,6 +1921,9 @@
     },
     {
       "name": "rpudding"
+    },
+    {
+      "name": "salsa"
     },
     {
       "name": "salt_vinegar_chips"
@@ -2437,30 +2476,6 @@
     },
     {
       "name": "zhulongcaofan"
-    },
-    {
-      "name": "chipbasket-empty"
-    },
-    {
-      "name": "chipbasket-half"
-    },
-    {
-      "name": "chipbasket-full"
-    },
-    {
-      "name": "guacamole"
-    },
-    {
-      "name": "queso"
-    },
-    {
-      "name": "salsa"
-    },
-    {
-      "name": "hummus"
-    },
-    {
-      "name": "empty_dip"
     }
   ]
 }

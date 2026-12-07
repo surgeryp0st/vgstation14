@@ -7,6 +7,17 @@
   name: cookie
   description: "Oh god, it's self-replicating!"
   components:
+  - type: Sprite
+    sprite: _VG/obj/food2.rsi
+    layers:
+    - state: paicookie1
+      map: ["enum.DamageStateVisualLayers.Base"]
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        paicookie1: ""
+        paicookie2: ""
+        paicookie3: ""
   - type: Solution
     solution:
       maxVol: 100
@@ -172,6 +183,34 @@
   name: alien snack
   description: "A strange long lost brand of snack. You're not sure if this even ever existed."
   components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    layers:
+    - state: candy
+      map: ["enum.DamageStateVisualLayers.Base"]
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        candy: ""
+        chips: ""
+        sosjerky: ""
+        4no_raisins: ""
+        space_twinkie: ""
+        cheesie_honkers: ""
+        magbites: ""
+        valentinebar: ""
+        goburger: ""
+        cheap_raisins: ""
+        danitos: ""
+        danburrito: ""
+        meatpie: ""
+        zamitos_original: ""
+        zam_mooncheese_wrapped: ""
+        zambiscuit: ""
+        zam_spiderslider_wrapped: ""
+        zam_notraisins: ""
+        zamitos_stokjerky: ""
+        danbar: ""
   - type: Solution
     solution:
       maxVol: 100
@@ -881,21 +920,6 @@
 
 - type: entity
   parent: VgFoodBase
-  id: VgFoodBoiledslimecore
-  name: Boiled slime Core
-  description: A boiled red thing.
-  components:
-  - type: Solution
-    solution:
-      maxVol: 100
-      reagents:
-      - ReagentId: Slime
-        Quantity: 5
-  - type: Edible
-    transferAmount: 3
-
-- type: entity
-  parent: VgFoodBase
   id: VgFoodBoiledspaghetti
   name: Boiled Spaghetti
   description: "A plain dish of noodles, this sucks."
@@ -1601,6 +1625,19 @@
   name: candy heart
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    layers:
+    - state: conversationheart_p
+      map: ["enum.DamageStateVisualLayers.Base"]
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        conversationheart_p: ""
+        conversationheart_b: ""
+        conversationheart_w: ""
+        conversationheart_y: ""
+        conversationheart_g: ""
   - type: Solution
     solution:
       maxVol: 100
@@ -2870,7 +2907,7 @@
       - ReagentId: honkserum
         Quantity: 6
   - type: Edible
-    transferAmount: 1
+    transferAmount: 2
 
 - type: entity
   parent: VgFoodBase
@@ -3345,6 +3382,7 @@
     flags: [Meat]
 
 - type: entity
+  abstract: true
   parent: VgFoodBase
   id: VgFoodCustomizable
   name: snack
@@ -3590,6 +3628,7 @@
     addTop: true
 
 - type: entity
+  abstract: true
   parent: VgFoodCustomizable
   id: VgFoodCustomizableCandy
   name: snack
@@ -3757,11 +3796,11 @@
   - type: VgCustomizable
     baseState: donutcustom
     ingMax: 100
-  - type: VgFood
-    flags: [Dippable]
   - type: Tag
     tags:
     - Donut
+  - type: VgFood
+    flags: [Dippable]
 
 - type: entity
   parent: VgFoodCustomizableCandy
@@ -4655,11 +4694,11 @@
       maxVol: 100
   - type: Edible
     transferAmount: 1
-  - type: VgFood
-    flags: [Animal, Dippable, Sweet]
   - type: Tag
     tags:
     - Donut
+  - type: VgFood
+    flags: [Animal, Dippable, Sweet]
 
 - type: entity
   parent: VgFoodDonut
@@ -4682,11 +4721,11 @@
         Quantity: 1
   - type: Edible
     transferAmount: 10
-  - type: VgFood
-    flags: [Animal, Dippable, Sweet]
   - type: Tag
     tags:
     - Donut
+  - type: VgFood
+    flags: [Animal, Dippable, Sweet]
 
 - type: entity
   parent: VgFoodDonutChaos
@@ -4709,11 +4748,11 @@
         Quantity: 1
   - type: Edible
     transferAmount: 10
-  - type: VgFood
-    flags: [Animal, Dippable, Sweet]
   - type: Tag
     tags:
     - Donut
+  - type: VgFood
+    flags: [Animal, Dippable, Sweet]
 
 - type: entity
   parent: VgFoodDonut
@@ -4736,11 +4775,11 @@
         Quantity: 5
   - type: Edible
     transferAmount: 5
-  - type: VgFood
-    flags: [Animal, Dippable, Sweet]
   - type: Tag
     tags:
     - Donut
+  - type: VgFood
+    flags: [Animal, Dippable, Sweet]
 
 - type: entity
   parent: VgFoodDonutCherryjelly
@@ -4763,11 +4802,11 @@
         Quantity: 5
   - type: Edible
     transferAmount: 5
-  - type: VgFood
-    flags: [Animal, Dippable, Sweet]
   - type: Tag
     tags:
     - Donut
+  - type: VgFood
+    flags: [Animal, Dippable, Sweet]
 
 - type: entity
   parent: VgFoodDonut
@@ -4790,11 +4829,11 @@
         Quantity: 5
   - type: Edible
     transferAmount: 5
-  - type: VgFood
-    flags: [Animal, Dippable, Sweet]
   - type: Tag
     tags:
     - Donut
+  - type: VgFood
+    flags: [Animal, Dippable, Sweet]
 
 - type: entity
   parent: VgFoodDonutJelly
@@ -4817,11 +4856,11 @@
         Quantity: 5
   - type: Edible
     transferAmount: 5
-  - type: VgFood
-    flags: [Animal, Dippable, Sweet]
   - type: Tag
     tags:
     - Donut
+  - type: VgFood
+    flags: [Animal, Dippable, Sweet]
 
 - type: entity
   parent: VgFoodDonut
@@ -4844,11 +4883,11 @@
         Quantity: 1
   - type: Edible
     transferAmount: 3
-  - type: VgFood
-    flags: [Animal, Dippable, Sweet]
   - type: Tag
     tags:
     - Donut
+  - type: VgFood
+    flags: [Animal, Dippable, Sweet]
 
 - type: entity
   parent: VgFoodDonutNormal
@@ -4871,11 +4910,11 @@
         Quantity: 1
   - type: Edible
     transferAmount: 3
-  - type: VgFood
-    flags: [Animal, Dippable, Sweet]
   - type: Tag
     tags:
     - Donut
+  - type: VgFood
+    flags: [Animal, Dippable, Sweet]
 
 - type: entity
   parent: VgFoodDonut
@@ -4898,11 +4937,11 @@
         Quantity: 5
   - type: Edible
     transferAmount: 5
-  - type: VgFood
-    flags: [Animal, Dippable, Sweet]
   - type: Tag
     tags:
     - Donut
+  - type: VgFood
+    flags: [Animal, Dippable, Sweet]
 
 - type: entity
   parent: VgFoodDonutSlimejelly
@@ -4925,11 +4964,11 @@
         Quantity: 5
   - type: Edible
     transferAmount: 5
-  - type: VgFood
-    flags: [Animal, Dippable, Sweet]
   - type: Tag
     tags:
     - Donut
+  - type: VgFood
+    flags: [Animal, Dippable, Sweet]
 
 - type: entity
   parent: VgFoodBase
@@ -9945,6 +9984,7 @@
     flags: [Animal, Dippable, Lactose, Sweet]
 
 - type: entity
+  abstract: true
   parent: VgFoodBase
   id: VgFoodMultispawner
   name: food spawner
@@ -9962,6 +10002,9 @@
   name: Candy Hearts
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    state: conversationheart_p
   - type: VgMultispawner
     child: VgFoodCandyheart
     childVolume: 3
@@ -9982,6 +10025,9 @@
   name: Seasonal Cookies
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    state: "COOKIE!!!"
   - type: VgMultispawner
     child: VgFoodCookieHoliday
     childVolume: 3
@@ -10002,6 +10048,9 @@
   name: salt cubes
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    state: sugarsaltcube
   - type: VgMultispawner
     child: VgFoodSaltcube
     childVolume: 3
@@ -10020,6 +10069,9 @@
   name: sliders
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    state: slider
   - type: VgMultispawner
     child: VgFoodSlider
     childVolume: 2.5
@@ -10038,6 +10090,9 @@
   name: carp sliders
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    state: slider_carp
   - type: VgMultispawner
     child: VgFoodSliderCarp
     childVolume: 3.5
@@ -10056,6 +10111,9 @@
   name: chicken sliders
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    state: slider_chicken
   - type: VgMultispawner
     child: VgFoodSliderChicken
     childVolume: 3.5
@@ -10074,6 +10132,9 @@
   name: honky sliders
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    state: slider_clown
   - type: VgMultispawner
     child: VgFoodSliderClown
     childVolume: 5
@@ -10094,6 +10155,9 @@
   name: gunk sliders
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    state: gunkslider
   - type: VgMultispawner
     child: VgFoodSkitterGunkslider
     childVolume: 2
@@ -10114,6 +10178,9 @@
   name: quiet sliders
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    state: slider_mime
   - type: VgMultispawner
     child: VgFoodSliderMime
     childVolume: 5
@@ -10134,6 +10201,9 @@
   name: nothingsliders
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    state: slider_nothing
   - type: VgMultispawner
     child: VgFoodSliderNothing
     childVolume: 5
@@ -10154,6 +10224,9 @@
   name: slippery sliders
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    state: slider_slippery
   - type: VgMultispawner
     child: VgFoodSliderSlippery
     childVolume: 5
@@ -10172,6 +10245,9 @@
   name: spidey slideys
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    state: slider_spider
   - type: VgMultispawner
     child: VgFoodSliderSpider
     childVolume: 3.5
@@ -10190,6 +10266,9 @@
   name: synth sliders
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    state: slider
   - type: VgMultispawner
     child: VgFoodSliderSynth
     childVolume: 2.5
@@ -10208,6 +10287,9 @@
   name: carp sliders
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    state: slider_carp
   - type: VgMultispawner
     child: VgFoodSliderToxiccarp
     childVolume: 5.5
@@ -10228,6 +10310,9 @@
   name: xeno sliders
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    state: slider_xeno
   - type: VgMultispawner
     child: VgFoodSliderXeno
     childVolume: 3.5
@@ -10246,6 +10331,9 @@
   name: sugar cube
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/food.rsi
+    state: sugarsaltcube
   - type: VgMultispawner
     child: VgFoodSugarcube
     childVolume: 3
@@ -10264,6 +10352,9 @@
   name: Ebi Sushi
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/seafood.rsi
+    state: sushi_Ebi
   - type: VgMultispawner
     child: VgFoodSushiSushiEbi
     childVolume: 3
@@ -10282,6 +10373,9 @@
   name: Ikura Sushi
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/seafood.rsi
+    state: sushi_Ikura
   - type: VgMultispawner
     child: VgFoodSushiSushiIkura
     childVolume: 3
@@ -10300,6 +10394,9 @@
   name: Inari Sushi
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/seafood.rsi
+    state: sushi_Inari
   - type: VgMultispawner
     child: VgFoodSushiSushiInari
     childVolume: 3
@@ -10318,6 +10415,12 @@
   name: Masago Sushi
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/seafood.rsi
+    state: sushi_Masago
+  - type: VgMultispawner
+    child: VgFoodSushiSushiMasago
+    childVolume: 3
   - type: Solution
     solution:
       maxVol: 100
@@ -10333,6 +10436,9 @@
   name: Sake Sushi
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/seafood.rsi
+    state: sushi_Sake
   - type: VgMultispawner
     child: VgFoodSushiSushiSake
     childVolume: 3
@@ -10351,6 +10457,9 @@
   name: Smoked Salmon Sushi
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/seafood.rsi
+    state: sushi_SmokedSalmon
   - type: VgMultispawner
     child: VgFoodSushiSushiSmokedSalmon
     childVolume: 3
@@ -10369,6 +10478,9 @@
   name: Tai Sushi
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/seafood.rsi
+    state: sushi_Tai
   - type: VgMultispawner
     child: VgFoodSushiSushiTai
     childVolume: 3
@@ -10387,6 +10499,9 @@
   name: Tamago Sushi
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/seafood.rsi
+    state: sushi_Tamago
   - type: VgMultispawner
     child: VgFoodSushiSushiTamago
     childVolume: 3
@@ -10405,6 +10520,9 @@
   name: Tobiko Sushi
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/seafood.rsi
+    state: sushi_Masago
   - type: VgMultispawner
     child: VgFoodSushiSushiTobiko
     childVolume: 3
@@ -10423,6 +10541,9 @@
   name: Unagi Sushi
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/seafood.rsi
+    state: sushi_Hokki
   - type: VgMultispawner
     child: VgFoodSushiSushiUnagi
     childVolume: 3
@@ -10441,6 +10562,9 @@
   name: Avocado Sushi
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/seafood.rsi
+    state: sushi_avocado
   - type: VgMultispawner
     child: VgFoodSushiSushiAvocado
     childVolume: 3
@@ -10459,6 +10583,9 @@
   name: taaitaai mannetjes
   description: Yummy.
   components:
+  - type: Sprite
+    sprite: _VG/obj/food_seasonal.rsi
+    state: taaitaai_1
   - type: VgMultispawner
     child: VgFoodTaaitaai
     childVolume: 3
@@ -13588,6 +13715,7 @@
     flags: [Animal, Lactose, Sweet]
 
 - type: entity
+  abstract: true
   parent: VgFoodBase
   id: VgFoodSliceablePizza
   name: snack
@@ -14881,6 +15009,7 @@
     transferAmount: 3
 
 - type: entity
+  abstract: true
   parent: VgFoodBase
   id: VgFoodSushi
   name: generic sushi
@@ -14935,6 +15064,23 @@
   - type: Sprite
     sprite: _VG/obj/seafood.rsi
     state: sushi_Inari
+  - type: Solution
+    solution:
+      maxVol: 100
+  - type: Edible
+    transferAmount: 3
+  - type: VgFood
+    flags: [Meat]
+
+- type: entity
+  parent: VgFoodSushi
+  id: VgFoodSushiSushiMasago
+  name: Masago Sushi
+  description: A simple sushi consisting of goldfish roe.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/seafood.rsi
+    state: sushi_Masago
   - type: Solution
     solution:
       maxVol: 100
@@ -15086,6 +15232,26 @@
   name: Sweet
   description: "Comes in many different and unique flavours! One of the flagship products of the Getmore Chocolate Corp. Not suitable for children aged 0-3. Do not consume around open flames or expose to radiation. Flavors may not match the description. Expiration date: 2921."
   components:
+  - type: Sprite
+    sprite: _VG/obj/candymachine.rsi
+    layers:
+    - state: sweet1
+      map: ["enum.DamageStateVisualLayers.Base"]
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        sweet1: ""
+        sweet2: ""
+        sweet3: ""
+        sweet4: ""
+        sweet5: ""
+        sweet6: ""
+        sweet7: ""
+        sweet8: ""
+        sweet9: ""
+        sweet10: ""
+        sweet11: ""
+        sweet12: ""
   - type: Solution
     solution:
       maxVol: 100
@@ -16254,11 +16420,6 @@
   - type: Solution
     solution:
       maxVol: 100
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 2
-      - ReagentId: zamspices
-        Quantity: 5
   - type: Edible
     transferAmount: 1
     trash:

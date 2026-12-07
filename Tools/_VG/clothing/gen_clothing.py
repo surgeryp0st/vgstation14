@@ -234,6 +234,9 @@ class Clothing:
     sprite: _VG/obj/clothing/clothing_box.rsi
   - type: Storage
     maxItemSize: Huge
+    # Room for the largest outfit (a suit, uniform, hat, gloves and shoes).
+    grid:
+    - 0,0,5,2
   - type: VgSmartBox
 ''')
         icons = {ent: rsi for ent, rsi, _ in self.wanted.values()}

@@ -88,6 +88,23 @@ def reagent_mapper():
     return map_id
 
 
+# Types vg13 never makes by themselves (and the boiled slime core, which no recipe makes and vg13's sheets don't draw).
+ABSTRACT = {SNACKS + t for t in ('/multispawner', '/customizable', '/customizable/candy', '/sliceable/pizza', '/sushi',
+                                 '/boiledslimecore')}
+# Types whose New() picks the look: the icon states to pick from (None: the alien snack, which looks like a vending snack).
+RANDOM_LOOK = {
+    SNACKS + '/candyheart': ['conversationheart_' + c for c in 'pbwyg'],
+    SNACKS + '/sweet': [f'sweet{i}' for i in range(1, 13)],
+    SNACKS + '/PAIcookie': ['paicookie1', 'paicookie2', 'paicookie3'],
+    SNACKS + '/artifact': None,
+}
+ARTIFACT_LOOKS = [SNACKS + t for t in (
+    '/candy', '/chips', '/sosjerky', '/no_raisin', '/spacetwinkie', '/cheesiehonkers', '/magbites',
+    '/chocolatebar/wrapped/valentine', '/discountburger', '/cheap_raisins', '/danitos', '/discountburrito',
+    '/pie/discount', '/zamitos', '/zam_mooncheese/wrapped', '/zambiscuit', '/zam_spiderslider/wrapped',
+    '/zam_notraisins', '/zamitos_stokjerky', '/discountchocolate')]
+
+
 def rsi_for(icon):
     """'icons/obj/food.dmi' -> ('obj/food.rsi' relative to _VG textures)."""
     rel = icon[len('icons/'):] if icon.startswith('icons/') else icon
@@ -143,14 +160,41 @@ def main():
         state = f.icon_state if f.icon_state and has_state(f.icon, f.icon_state) else None
         if state:
             rsi_states.setdefault(rsi, set()).add(state)
-        lines = ['- type: entity', f'  parent: {parent_id}', f'  id: {food_id(path)}',
-                 f'  name: {yaml_str(f.name or "snack")}']
+        lines = ['- type: entity']
+        if path in ABSTRACT:
+            lines.append('  abstract: true')
+        lines += [f'  parent: {parent_id}', f'  id: {food_id(path)}', f'  name: {yaml_str(f.name or "snack")}']
         if f.desc:
             lines.append(f'  description: {yaml_str(f.desc)}')
         comps = []
         # Without a state of its own it keeps its parent's sprite whole (an RSI without the parent's state would error).
         if state:
             comps += ['  - type: Sprite', f'    sprite: _VG/{rsi}', f'    state: {yaml_str(state)}']
+        elif path in RANDOM_LOOK:
+            # vg13 picks one of these in New().
+            looks = RANDOM_LOOK[path]
+            if looks is None:
+                looks = [foods[t].icon_state for t in ARTIFACT_LOOKS if t in foods and foods[t].icon == f.icon]
+            looks = [l for l in looks if has_state(f.icon, l)]
+            rsi_states.setdefault(rsi, set()).update(looks)
+            comps += ['  - type: Sprite', f'    sprite: _VG/{rsi}', '    layers:', f'    - state: {yaml_str(looks[0])}',
+                      '      map: ["enum.DamageStateVisualLayers.Base"]', '  - type: RandomSprite', '    available:',
+                      '    - enum.DamageStateVisualLayers.Base:'] + [f'        {yaml_str(l)}: ""' for l in looks]
+        elif path.startswith(SNACKS + '/multispawner/'):
+            # A spawner is gone as soon as it spawns; in menus it shows what it makes.
+            child_path = (f.var('child_type') or '').strip()
+            look = None
+            # The child's own look, the first of the ones it picks from, or what it inherits.
+            while child_path in foods and not look:
+                child = foods[child_path]
+                if child.icon_state and has_state(child.icon, child.icon_state):
+                    look = (child.icon, child.icon_state)
+                elif RANDOM_LOOK.get(child_path):
+                    look = (child.icon, RANDOM_LOOK[child_path][0])
+                child_path = child_path.rsplit('/', 1)[0]
+            if look:
+                rsi_states.setdefault(rsi_for(look[0]), set()).add(look[1])
+                comps += ['  - type: Sprite', f'    sprite: _VG/{rsi_for(look[0])}', f'    state: {yaml_str(look[1])}']
         if path.startswith(SNACKS + '/multispawner/'):
             child = (f.var('child_type') or '').strip()
             # vg13's masago spawner names a type that doesn't exist; it spawns nothing there either.

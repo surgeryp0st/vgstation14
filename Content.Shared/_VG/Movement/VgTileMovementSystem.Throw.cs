@@ -137,7 +137,9 @@ public sealed partial class VgTileMovementSystem
             if (TerminatingOrDeleted(uid) || !body.Awake || body.BodyType == Robust.Shared.Physics.BodyType.Static || body.LinearVelocity.LengthSquared() < 0.01f ||
                 xform.Anchored || xform.MapUid == null || xform.ParentUid != xform.GridUid && xform.ParentUid != xform.MapUid ||
                 HasComp<VgTileMoverComponent>(uid) || HasComp<VgThrownComponent>(uid) || HasComp<ThrownItemComponent>(uid) ||
-                HasComp<Content.Shared.Projectiles.ProjectileComponent>(uid) || !ZeroGravityAt(uid))
+                HasComp<Content.Shared.Projectiles.ProjectileComponent>(uid) || !ZeroGravityAt(uid) ||
+                // A grid (a shuttle under way) is not a loose object: stepping it would land it on the station.
+                HasComp<Robust.Shared.Map.Components.MapGridComponent>(uid))
             {
                 continue;
             }
