@@ -1,5 +1,6 @@
 - type: entity
-  id: HandTeleporter
+  id: SS14HandTeleporter # VG: dormant; HandTeleporter is vg13's VgHandTele
+  categories: [ HideSpawnMenu ] # VG
   parent: [BaseItem, BaseGrandTheftContraband]
   name: hand teleporter
   description: "A Nanotrasen signature item--only the finest bluespace tech. Instructions: Use once to create a portal which teleports at random. Use again to link it to a portal at your current location. Use again to clear all portals."
@@ -37,3 +38,9 @@
     allowPortalsOnDifferentMaps: true
     firstPortalPrototype: PortalGatewayBlue
     secondPortalPrototype: PortalGatewayOrange
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgHandTele
+  id: HandTeleporter
+  categories: [ HideSpawnMenu ]

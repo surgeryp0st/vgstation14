@@ -1,7 +1,8 @@
 - type: entity
   name: broken bottle
   parent: BaseItem
-  id: BrokenBottle
+  id: SS14BrokenBottle # VG: dormant; BrokenBottle is vg13's VgBrokenBottle
+  categories: [ HideSpawnMenu ] # VG
   description: In Space Glasgow this is called a conversation starter.
   components:
   - type: Tool
@@ -33,3 +34,9 @@
   - type: ToolRefinable
     refineResult:
     - id: SheetGlass1
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBrokenBottle
+  id: BrokenBottle
+  categories: [ HideSpawnMenu ]

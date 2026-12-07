@@ -149,7 +149,8 @@
 
 - type: entity
   parent: ClothingOuterBase
-  id: ClothingOuterRobesJudge
+  id: SS14ClothingOuterRobesJudge # VG: dormant; ClothingOuterRobesJudge is vg13's VgSuitJudgerobe
+  categories: [ HideSpawnMenu ] # VG
   name: judge robes
   description: This robe commands authority.
   components:
@@ -429,3 +430,9 @@
     sprite: Clothing/OuterClothing/Misc/red_racoon.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Misc/red_racoon.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgSuitJudgerobe
+  id: ClothingOuterRobesJudge
+  categories: [ HideSpawnMenu ]

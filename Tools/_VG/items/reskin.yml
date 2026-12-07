@@ -1,0 +1,92 @@
+# vg13 items that are an SS14 item with vg13's name, description and sprites (Tools/_VG/items/gen_reskin.py).
+
+# Belts, bags and cases
+- { vg: /obj/item/weapon/storage/belt/utility, id: VgBeltUtility, ss14: ClothingBeltUtility }
+- { vg: /obj/item/weapon/storage/belt/medical, id: VgBeltMedical, ss14: ClothingBeltMedical }
+- { vg: /obj/item/weapon/storage/belt/champion, id: VgBeltChampion, ss14: ClothingBeltChampion }
+- { vg: /obj/item/clothing/accessory/holster/handgun/waist, id: VgHolsterWaist, ss14: ClothingBeltHolster }
+- { vg: /obj/item/clothing/accessory/storage/bandolier, id: VgBandolier, ss14: ClothingBeltBandolier }
+- { vg: /obj/item/weapon/storage/backpack/security, id: VgBackpackSecurity, ss14: ClothingBackpackSecurity }
+- { vg: /obj/item/device/radio/electropack, id: VgElectropack, ss14: ClothingBackpackElectropack }
+- vg: /obj/item/weapon/storage/bag/clipboard
+  id: VgClipboard
+  ss14: BoxFolderClipboardEmpty
+  states: { clipboard_over: ":clipboard_over", clipboard_pen: ":clipboard_pen", clipboard_paper: ":paper" }
+- vg: /obj/item/weapon/storage/bag/trash
+  id: VgTrashBag
+  ss14: TrashBag
+  states: { icon-1: ":trashbag1", icon-2: ":trashbag2", icon-3: ":trashbag3" }
+- { vg: /obj/item/weapon/storage/bible, id: VgBible, ss14: Bible }
+- { vg: /obj/item/weapon/storage/briefcase, id: VgBriefcase, ss14: BriefcaseBrown }
+
+# The rest of Box's loose items
+- { vg: /obj/item/clothing/accessory/stethoscope, id: VgAccessoryStethoscope, ss14: ClothingNeckStethoscope }
+- { vg: /obj/item/clothing/glasses/hud/health, id: VgGlassesHudHealth, ss14: ClothingEyesHudMedical }
+- { vg: /obj/item/clothing/glasses/scanner/meson, id: VgGlassesScannerMeson, ss14: ClothingEyesGlassesMeson }
+- { vg: /obj/item/clothing/glasses/sunglasses, id: VgGlassesSunglasses, ss14: ClothingEyesGlassesSunglasses }
+- { vg: /obj/item/clothing/glasses/sunglasses/big, id: VgGlassesSunglassesBig, base: VgGlassesSunglasses }
+- { vg: /obj/item/clothing/glasses/sunglasses/blindfold, id: VgGlassesSunglassesBlindfold, ss14: ClothingEyesBlindfold }
+- { vg: /obj/item/clothing/gloves/black, id: VgGlovesBlack, ss14: ClothingHandsGlovesColorBlack }
+- { vg: /obj/item/clothing/gloves/fyellow, id: VgGlovesFyellow, ss14: ClothingHandsGlovesColorYellowBudget }
+- { vg: /obj/item/clothing/gloves/latex, id: VgGlovesLatex, ss14: ClothingHandsGlovesLatex }
+- { vg: /obj/item/clothing/gloves/swat, id: VgGlovesSwat, ss14: ClothingHandsGlovesCombat }
+- { vg: /obj/item/clothing/gloves/yellow, id: VgGlovesYellow, ss14: ClothingHandsGlovesColorYellow }
+- { vg: /obj/item/clothing/head/bio_hood/janitor, id: VgHeadBioHoodJanitor, ss14: ClothingHeadHatHoodBioJanitor }
+- { vg: /obj/item/clothing/head/bowlerhat, id: VgHeadBowlerhat, ss14: ClothingHeadHatBowlerHat }
+- { vg: /obj/item/clothing/head/chefhat, id: VgHeadChefhat, ss14: ClothingHeadHatChef }
+- { vg: /obj/item/clothing/head/det_hat, id: VgHeadDetHat, ss14: ClothingHeadHatFedoraBrown }
+- { vg: /obj/item/clothing/head/helmet/tactical/swat, id: VgHeadHelmetTacticalSwat, ss14: ClothingHeadHelmetSwat }
+- { vg: /obj/item/clothing/head/powdered_wig, id: VgHeadPowderedWig, ss14: ClothingHeadHatPwig }
+- { vg: /obj/item/clothing/head/that, id: VgHeadThat, ss14: ClothingHeadHatTophat }
+- { vg: /obj/item/clothing/mask/breath, id: VgMaskBreath, ss14: ClothingMaskBreath }
+- { vg: /obj/item/clothing/mask/breath/medical, id: VgMaskBreathMedical, ss14: ClothingMaskBreathMedical }
+- { vg: /obj/item/clothing/mask/gas, id: VgMaskGas, ss14: ClothingMaskGas }
+- { vg: /obj/item/clothing/mask/muzzle, id: VgMaskMuzzle, ss14: ClothingMaskMuzzle }
+- { vg: /obj/item/clothing/shoes/galoshes, id: VgShoesGaloshes, ss14: ClothingShoesGaloshes }
+- { vg: /obj/item/clothing/suit/armor/bulletproof, id: VgSuitArmorBulletproof, ss14: ClothingOuterArmorBulletproof }
+- { vg: /obj/item/clothing/suit/armor/hos, id: VgSuitArmorHos, ss14: ClothingOuterCoatHoSTrench }
+- { vg: /obj/item/clothing/suit/armor/riot, id: VgSuitArmorRiot, ss14: ClothingOuterArmorRiot }
+- { vg: /obj/item/clothing/suit/armor/vest, id: VgSuitArmorVest, ss14: ClothingOuterArmorBasic }
+- { vg: /obj/item/clothing/suit/armor/vest/security, id: VgSuitArmorVestSecurity, base: VgSuitArmorVest }
+- { vg: /obj/item/clothing/suit/bio_suit/janitor, id: VgSuitBioSuitJanitor, ss14: ClothingOuterBioJanitor }
+- { vg: /obj/item/clothing/suit/fire/firefighter, id: VgSuitFireFirefighter, ss14: ClothingOuterSuitFire }
+- { vg: /obj/item/clothing/suit/judgerobe, id: VgSuitJudgerobe, ss14: ClothingOuterRobesJudge }
+- { vg: /obj/item/clothing/suit/wcoat, id: VgSuitWcoat, ss14: ClothingOuterVest }
+- { vg: /obj/item/clothing/under/lawyer/oldman, id: VgUnderLawyerOldman, ss14: ClothingUniformJumpsuitLawyerGood }
+- { vg: /obj/item/clothing/under/rank/miner, id: VgUnderRankMiner, ss14: ClothingUniformJumpsuitSalvageSpecialist }
+- { vg: /obj/item/clothing/under/suit_jacket/really_black, id: VgUnderSuitJacketReallyBlack, ss14: ClothingUniformJumpsuitLawyerBlack }
+- { vg: /obj/item/device/instrument/violin, id: VgInstrumentViolin, ss14: ViolinInstrument }
+- { vg: /obj/item/device/radio/headset/headset_medsci, id: VgRadioHeadsetHeadsetMedsci, ss14: ClothingHeadsetMedicalScience }
+- { vg: /obj/item/device/radio/headset/headset_service, id: VgRadioHeadsetHeadsetService, ss14: ClothingHeadsetService }
+- { vg: /obj/item/target, id: VgTarget, ss14: TargetHuman }
+- { vg: /obj/item/target/syndicate, id: VgTargetSyndicate, ss14: TargetSyndicate }
+- { vg: /obj/item/tool/wirecutters/clippers, id: VgWirecuttersClippers, ss14: HydroponicsToolClippers }
+- { vg: /obj/item/toy/gasha/skub, id: VgGashaSkub, ss14: Skub }
+- { vg: /obj/item/weapon/am_containment, id: VgAmContainment, ss14: AmeJar }
+- { vg: /obj/item/weapon/beach_ball/holoball, id: VgBeachBallHoloball, ss14: Basketball }
+- { vg: /obj/item/weapon/broken_bottle, id: VgBrokenBottle, ss14: BrokenBottle }
+- { vg: /obj/item/weapon/circuitboard/airlock, id: VgCircuitboardAirlock, ss14: DoorElectronics }
+- { vg: /obj/item/weapon/circuitboard/aiupload, id: VgCircuitboardAiupload, ss14: StationAiUploadCircuitboard }
+- { vg: /obj/item/weapon/circuitboard/arcade, id: VgCircuitboardArcade, ss14: SpaceVillainArcadeComputerCircuitboard }
+- { vg: /obj/item/weapon/circuitboard/atmos_alert, id: VgCircuitboardAtmosAlert, ss14: AlertsComputerCircuitboard }
+- { vg: /obj/item/weapon/circuitboard/autolathe, id: VgCircuitboardAutolathe, ss14: AutolatheMachineCircuitboard }
+- { vg: /obj/item/weapon/circuitboard/card, id: VgCircuitboardCard, ss14: IDComputerCircuitboard }
+- { vg: /obj/item/weapon/circuitboard/circuit_imprinter, id: VgCircuitboardCircuitImprinter, ss14: CircuitImprinterMachineCircuitboard }
+- { vg: /obj/item/weapon/circuitboard/communications, id: VgCircuitboardCommunications, ss14: CommsComputerCircuitboard }
+- { vg: /obj/item/weapon/circuitboard/crew, id: VgCircuitboardCrew, ss14: CrewMonitoringComputerCircuitboard }
+- { vg: /obj/item/weapon/circuitboard/med_data, id: VgCircuitboardMedData, ss14: MedicalRecordsComputerCircuitboard }
+- { vg: /obj/item/weapon/circuitboard/power_control, id: VgCircuitboardPowerControl, ss14: APCElectronics }
+- { vg: /obj/item/weapon/circuitboard/powermonitor, id: VgCircuitboardPowermonitor, ss14: PowerComputerCircuitboard }
+- { vg: /obj/item/weapon/circuitboard/protolathe, id: VgCircuitboardProtolathe, ss14: ProtolatheMachineCircuitboard }
+- { vg: /obj/item/weapon/circuitboard/rdconsole, id: VgCircuitboardRdconsole, ss14: ResearchComputerCircuitboard }
+- { vg: /obj/item/weapon/circuitboard/rdserver, id: VgCircuitboardRdserver, ss14: ResearchAndDevelopmentServerMachineCircuitboard }
+- { vg: /obj/item/weapon/circuitboard/robotics, id: VgCircuitboardRobotics, ss14: RoboticsConsoleCircuitboard }
+- { vg: /obj/item/weapon/circuitboard/security, id: VgCircuitboardSecurity, ss14: SurveillanceCameraMonitorCircuitboard }
+- { vg: /obj/item/weapon/circuitboard/solar_control, id: VgCircuitboardSolarControl, ss14: SolarControlComputerCircuitboard }
+- { vg: /obj/item/weapon/disk/nuclear, id: VgDiskNuclear, ss14: NukeDisk }
+- { vg: /obj/item/weapon/hand_labeler, id: VgHandLabeler, ss14: HandLabeler }
+- { vg: /obj/item/weapon/hand_tele, id: VgHandTele, ss14: HandTeleporter }
+- { vg: /obj/item/weapon/phone, id: VgPhone, ss14: PhoneInstrument }
+- { vg: /obj/item/weapon/pickaxe, id: VgPickaxe, ss14: Pickaxe }
+- { vg: /obj/item/weapon/pickaxe/drill, id: VgPickaxeDrill, ss14: MiningDrill }
+- { vg: /obj/item/weapon/pickaxe/shovel, id: VgPickaxeShovel, ss14: Shovel }

@@ -1,7 +1,8 @@
 - type: entity
   name: nuclear authentication disk
   parent: [BaseItem, BaseGrandTheftContraband]
-  id: NukeDisk
+  id: SS14NukeDisk # VG: dormant; NukeDisk is vg13's VgDiskNuclear
+  categories: [ HideSpawnMenu ] # VG
   description: A nuclear auth disk, capable of arming a nuke if used along with a code. Note from nanotrasen reads "THIS IS YOUR MOST IMPORTANT POSESSION, SECURE DAT FUKKEN DISK!"
   components:
   - type: NukeDisk
@@ -39,3 +40,9 @@
   - type: Tag
     tags:
     - FakeNukeDisk
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgDiskNuclear
+  id: NukeDisk
+  categories: [ HideSpawnMenu ]

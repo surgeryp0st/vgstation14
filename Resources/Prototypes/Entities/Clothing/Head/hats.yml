@@ -255,7 +255,8 @@
 
 - type: entity
   parent: ClothingHeadBase
-  id: ClothingHeadHatBowlerHat
+  id: SS14ClothingHeadHatBowlerHat # VG: dormant; ClothingHeadHatBowlerHat is vg13's VgHeadBowlerhat
+  categories: [ HideSpawnMenu ] # VG
   name: bowler hat
   description: A stylish bowler hat.
   components:
@@ -321,7 +322,8 @@
 
 - type: entity
   parent: ClothingHeadBase
-  id: ClothingHeadHatChef
+  id: SS14ClothingHeadHatChef # VG: dormant; ClothingHeadHatChef is vg13's VgHeadChefhat
+  categories: [ HideSpawnMenu ] # VG
   name: chef's hat
   description: A hat used by chefs to keep their hair out of your food. Judging by the food in the mess, they don't work.
   components:
@@ -354,7 +356,8 @@
 
 - type: entity
   parent: ClothingHeadBase
-  id: ClothingHeadHatFedoraBrown
+  id: SS14ClothingHeadHatFedoraBrown # VG: dormant; ClothingHeadHatFedoraBrown is vg13's VgHeadDetHat
+  categories: [ HideSpawnMenu ] # VG
   name: brown fedora
   description: A brown fedora.
   components:
@@ -372,7 +375,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: ClothingHeadHatFedoraBrown
+  parent: SS14ClothingHeadHatFedoraBrown
   id: ClothingHeadHatFedoraGrey
   name: grey fedora
   description: A grey fedora.
@@ -383,7 +386,7 @@
     sprite: Clothing/Head/Hats/greyfedora.rsi
 
 - type: entity
-  parent: ClothingHeadHatFedoraBrown
+  parent: SS14ClothingHeadHatFedoraBrown
   id: ClothingHeadHatFedoraPress
   name: press fedora
   description: It has a little note stuck in the band saying "PRESS". Practically an all-access pass!
@@ -639,7 +642,8 @@
 
 - type: entity
   parent: ClothingHeadBase
-  id: ClothingHeadHatTophat
+  id: SS14ClothingHeadHatTophat # VG: dormant; ClothingHeadHatTophat is vg13's VgHeadThat
+  categories: [ HideSpawnMenu ] # VG
   name: tophat
   description: A stylish black tophat.
   components:
@@ -1584,3 +1588,24 @@
     - ClothMade
     - Recyclable
     - WhitelistChameleon
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgHeadBowlerhat
+  id: ClothingHeadHatBowlerHat
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHeadChefhat
+  id: ClothingHeadHatChef
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHeadDetHat
+  id: ClothingHeadHatFedoraBrown
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHeadThat
+  id: ClothingHeadHatTophat
+  categories: [ HideSpawnMenu ]

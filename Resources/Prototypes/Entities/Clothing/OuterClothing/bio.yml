@@ -37,7 +37,8 @@
 
 - type: entity
   parent: ClothingOuterBioGeneral
-  id: ClothingOuterBioJanitor
+  id: SS14ClothingOuterBioJanitor # VG: dormant; ClothingOuterBioJanitor is vg13's VgSuitBioSuitJanitor
+  categories: [ HideSpawnMenu ] # VG
   name: bio suit
   suffix: Janitor
   description: A suit that protects against biological contamination and caustic spills.
@@ -103,3 +104,9 @@
     sprite: Clothing/OuterClothing/Bio/virology.rsi
   - type: ZombificationResistance
     zombificationResistanceCoefficient: 0.25
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgSuitBioSuitJanitor
+  id: ClothingOuterBioJanitor
+  categories: [ HideSpawnMenu ]

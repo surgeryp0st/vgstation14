@@ -53,7 +53,8 @@
 
 - type: entity
   parent: BaseTarget
-  id: TargetHuman
+  id: SS14TargetHuman # VG: dormant; TargetHuman is vg13's VgTarget
+  categories: [ HideSpawnMenu ] # VG
   name: human target
   description: A shooting target. This one is a human.
   components:
@@ -63,7 +64,8 @@
 
 - type: entity
   parent: BaseTarget
-  id: TargetSyndicate
+  id: SS14TargetSyndicate # VG: dormant; TargetSyndicate is vg13's VgTargetSyndicate
+  categories: [ HideSpawnMenu ] # VG
   name: syndicate target
   description: A shooting target. This one is a syndicate agent.
   components:
@@ -91,3 +93,14 @@
   - type: Sprite
     sprite: Objects/Specific/Security/target.rsi
     state: target_f
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgTarget
+  id: TargetHuman
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgTargetSyndicate
+  id: TargetSyndicate
+  categories: [ HideSpawnMenu ]

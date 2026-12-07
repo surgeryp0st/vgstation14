@@ -9,7 +9,8 @@
 
 - type: entity
   parent: [ClothingUniformBase, ClothingUniformFoldableBase]
-  id: ClothingUniformJumpsuitSalvageSpecialist
+  id: SS14ClothingUniformJumpsuitSalvageSpecialist # VG: dormant; ClothingUniformJumpsuitSalvageSpecialist is vg13's VgUnderRankMiner
+  categories: [ HideSpawnMenu ] # VG
   name: salvage specialist's jumpsuit
   description: It's a snappy jumpsuit with a sturdy set of overalls. It's very dirty.
   components:
@@ -48,3 +49,9 @@
     sprite: Clothing/Uniforms/Jumpsuits/Cargo/qmformal.rsi
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpsuits/Cargo/qmformal.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgUnderRankMiner
+  id: ClothingUniformJumpsuitSalvageSpecialist
+  categories: [ HideSpawnMenu ]

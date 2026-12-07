@@ -1,7 +1,8 @@
 - type: entity
   name: pickaxe
   parent: BaseItem
-  id: Pickaxe
+  id: SS14Pickaxe # VG: dormant; Pickaxe is vg13's VgPickaxe
+  categories: [ HideSpawnMenu ] # VG
   description: Notched to perfection, for jamming it into rocks.
   components:
   - type: Tag
@@ -42,7 +43,8 @@
 - type: entity
   name: mining drill
   parent: BaseItem
-  id: MiningDrill
+  id: SS14MiningDrill # VG: dormant; MiningDrill is vg13's VgPickaxeDrill
+  categories: [ HideSpawnMenu ] # VG
   description: Powerful tool used to quickly drill through rocks.
   components:
   - type: Item
@@ -67,7 +69,7 @@
 
 - type: entity
   name: diamond tipped mining drill
-  parent: MiningDrill
+  parent: SS14MiningDrill
   id: MiningDrillDiamond
   description: A significantly more efficient mining drill tipped with diamond.
   components:
@@ -258,3 +260,14 @@
         Blunt: 2
         Slash: 6
         Structural: 12
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgPickaxe
+  id: Pickaxe
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgPickaxeDrill
+  id: MiningDrill
+  categories: [ HideSpawnMenu ]

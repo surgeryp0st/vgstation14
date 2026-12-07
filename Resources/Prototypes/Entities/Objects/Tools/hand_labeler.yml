@@ -1,6 +1,7 @@
 - type: entity
   parent: BaseItem
-  id: HandLabeler
+  id: SS14HandLabeler # VG: dormant; HandLabeler is vg13's VgHandLabeler
+  categories: [ HideSpawnMenu ] # VG
   name: hand labeler
   description: A hand labeler, used to label items and objects.
   components:
@@ -26,3 +27,9 @@
         tags:
           - Structure
     - type: PhysicalComposition
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgHandLabeler
+  id: HandLabeler
+  categories: [ HideSpawnMenu ]

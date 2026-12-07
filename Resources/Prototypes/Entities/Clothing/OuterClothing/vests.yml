@@ -41,7 +41,8 @@
 #(Bartender) vest
 - type: entity
   parent: ClothingOuterBase
-  id: ClothingOuterVest
+  id: SS14ClothingOuterVest # VG: dormant; ClothingOuterVest is vg13's VgSuitWcoat
+  categories: [ HideSpawnMenu ] # VG
   name: vest
   description: A thick vest with a rubbery, water-resistant shell.
   components:
@@ -94,3 +95,9 @@
     modifiers:
       coefficients:
         Piercing: 0.99 #1% pierce resist (funni)
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgSuitWcoat
+  id: ClothingOuterVest
+  categories: [ HideSpawnMenu ]

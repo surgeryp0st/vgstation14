@@ -44,7 +44,8 @@
 
 - type: entity
   parent: [ClothingEyesHudBase, ShowMedicalIcons]
-  id: ClothingEyesHudMedical
+  id: SS14ClothingEyesHudMedical # VG: dormant; ClothingEyesHudMedical is vg13's VgGlassesHudHealth
+  categories: [ HideSpawnMenu ] # VG
   name: medical hud
   description: A heads-up display that scans the humanoids in view and provides accurate data about their health status.
   components:
@@ -270,7 +271,7 @@
     - ClothingEyesHuds
 
 - type: entity
-  parent: [ClothingEyesHudMedical, ClothingHeadEyeBaseFlippable]
+  parent: [SS14ClothingEyesHudMedical, ClothingHeadEyeBaseFlippable]
   id: ClothingEyesEyepatchHudMedical
   name: medical hud eyepatch
   description: A heads-up display that scans the humanoids in view and provides accurate data about their health status. For true patriots.
@@ -342,3 +343,9 @@
   parent: [ClothingEyesEyepatchHudDiag, ClothingHeadEyeBaseFlipped]
   id: ClothingEyesEyepatchHudDiagFlipped
   name: diagnostic hud eyepatch
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGlassesHudHealth
+  id: ClothingEyesHudMedical
+  categories: [ HideSpawnMenu ]

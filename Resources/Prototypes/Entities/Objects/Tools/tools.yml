@@ -475,7 +475,8 @@
 - type: entity
   name: shovel
   parent: BaseItem
-  id: Shovel
+  id: SS14Shovel # VG: dormant; Shovel is vg13's VgPickaxeShovel
+  categories: [ HideSpawnMenu ] # VG
   description: A large tool for digging and moving dirt.
   components:
   - type: Sprite
@@ -504,3 +505,8 @@
   parent: VgRollingPin # VG: vg13's, in _VG/Entities/Objects/Specific/Kitchen/utensils.yml
   categories: [ HideSpawnMenu ]
 
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgPickaxeShovel
+  id: Shovel
+  categories: [ HideSpawnMenu ]

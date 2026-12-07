@@ -16,7 +16,8 @@
 
 - type: entity
   parent: BriefcaseBase
-  id: BriefcaseBrown
+  id: SS14BriefcaseBrown # VG: dormant; BriefcaseBrown is vg13's VgBriefcase
+  categories: [ HideSpawnMenu ] # VG
   name: brown briefcase
   components:
   - type: Sprite
@@ -26,7 +27,7 @@
     sprite: Objects/Storage/Briefcases/briefcase_brown.rsi
 
 - type: entity
-  parent: BriefcaseBrown
+  parent: SS14BriefcaseBrown
   id: BriefcaseSyndie
   suffix: Syndicate, Empty
   components:
@@ -78,3 +79,9 @@
     maxItemSize: Large
     grid:
     - 0,0,3,1
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBriefcase
+  id: BriefcaseBrown
+  categories: [ HideSpawnMenu ]

@@ -61,7 +61,8 @@
 
 - type: entity
   parent: [ClothingEyesBase, BaseEngineeringContraband]
-  id: ClothingEyesGlassesMeson
+  id: SS14ClothingEyesGlassesMeson # VG: dormant; ClothingEyesGlassesMeson is vg13's VgGlassesScannerMeson
+  categories: [ HideSpawnMenu ] # VG
   name: engineering goggles #less confusion
   description: Green-tinted goggles using a proprietary polymer that provides protection from eye damage of all types.
   components:
@@ -158,7 +159,8 @@
 
 - type: entity
   parent: [ClothingEyesGlassesCheapSunglasses, ClothingEyesSunglassesBase]
-  id: ClothingEyesGlassesSunglasses
+  id: SS14ClothingEyesGlassesSunglasses # VG: dormant; ClothingEyesGlassesSunglasses is vg13's VgGlassesSunglasses
+  categories: [ HideSpawnMenu ] # VG
   name: sunglasses
   description: A pair of black sunglasses.
   components:
@@ -293,3 +295,14 @@
     tags:
     - HamsterWearable
     - WhitelistChameleon
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGlassesScannerMeson
+  id: ClothingEyesGlassesMeson
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGlassesSunglasses
+  id: ClothingEyesGlassesSunglasses
+  categories: [ HideSpawnMenu ]

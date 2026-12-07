@@ -171,7 +171,8 @@
 #### Medical
 - type: entity
   parent: ClothingHandsButcherable
-  id: ClothingHandsGlovesLatex
+  id: SS14ClothingHandsGlovesLatex # VG: dormant; ClothingHandsGlovesLatex is vg13's VgGlovesLatex
+  categories: [ HideSpawnMenu ] # VG
   name: latex gloves
   description: Thin sterile latex gloves. Basic PPE for any doctor.
   components:
@@ -302,8 +303,9 @@
       - type: CriminalRecordsHacker
 
 - type: entity
-  parent: [ ClothingHandsGlovesColorBlack, BaseSecurityEngineeringContraband ]
-  id: ClothingHandsGlovesCombat
+  parent: [ SS14ClothingHandsGlovesColorBlack, BaseSecurityEngineeringContraband ]
+  id: SS14ClothingHandsGlovesCombat # VG: dormant; ClothingHandsGlovesCombat is vg13's VgGlovesSwat
+  categories: [ HideSpawnMenu ] # VG
   name: combat gloves
   description: These tactical gloves are fireproof and shock resistant.
   components:
@@ -331,7 +333,7 @@
     fiberColor: fibers-black
 
 - type: entity
-  parent: [ BaseSecurityCargoContraband, ClothingHandsGlovesCombat, BaseSlicingRefinable ]
+  parent: [ BaseSecurityCargoContraband, SS14ClothingHandsGlovesCombat, BaseSlicingRefinable ]
   id: ClothingHandsMercGlovesCombat
   name: mercenary combat gloves
   description: High-quality combat gloves to protect hands from mechanical damage during combat.
@@ -700,3 +702,14 @@
   - type: Tag
     tags:
     - Kangaroo
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGlovesLatex
+  id: ClothingHandsGlovesLatex
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGlovesSwat
+  id: ClothingHandsGlovesCombat
+  categories: [ HideSpawnMenu ]

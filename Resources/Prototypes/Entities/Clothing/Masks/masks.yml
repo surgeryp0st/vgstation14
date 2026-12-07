@@ -1,6 +1,7 @@
 - type: entity
   parent: ClothingMaskPullableBase
-  id: ClothingMaskGas
+  id: SS14ClothingMaskGas # VG: dormant; ClothingMaskGas is vg13's VgMaskGas
+  categories: [ HideSpawnMenu ] # VG
   name: gas mask
   description: A face-covering mask that can be connected to an air supply.
   components:
@@ -21,7 +22,7 @@
     hideOnToggle: true
 
 - type: entity
-  parent: [ClothingMaskGas, BaseSecurityContraband]
+  parent: [SS14ClothingMaskGas, BaseSecurityContraband]
   id: ClothingMaskGasSecurity
   name: security gas mask
   description: A standard issue Security gas mask.
@@ -41,7 +42,7 @@
         Heat: 0.95
 
 - type: entity
-  parent: [ClothingMaskGas, BaseSyndicateContraband]
+  parent: [SS14ClothingMaskGas, BaseSyndicateContraband]
   id: ClothingMaskGasSyndicate
   name: syndicate gas mask
   description: A close-fitting tactical mask that can be connected to an air supply.
@@ -61,7 +62,7 @@
         Heat: 0.95
 
 - type: entity
-  parent: ClothingMaskGas
+  parent: SS14ClothingMaskGas
   id: ClothingMaskGasAtmos
   name: atmospheric gas mask
   description: Improved gas mask utilized by atmospheric technicians. It's flameproof!
@@ -102,7 +103,7 @@
   - type: IngestionBlocker
 
 - type: entity
-  parent: [ClothingMaskGas, BaseCargoContraband]
+  parent: [SS14ClothingMaskGas, BaseCargoContraband]
   id: ClothingMaskGasExplorer
   name: explorer gas mask
   description: A military-grade gas mask that can be connected to an air supply.
@@ -121,7 +122,8 @@
 
 - type: entity
   parent: ClothingMaskPullableBase
-  id: ClothingMaskBreathMedical
+  id: SS14ClothingMaskBreathMedical # VG: dormant; ClothingMaskBreathMedical is vg13's VgMaskBreathMedical
+  categories: [ HideSpawnMenu ] # VG
   name: medical mask
   description: A close-fitting sterile mask that can be connected to an air supply.
   components:
@@ -143,7 +145,7 @@
       Plastic: 50
 
 - type: entity
-  parent: ClothingMaskBreathMedical
+  parent: SS14ClothingMaskBreathMedical
   id: ClothingMaskBreathMedicalSecurity
   name: military-style medical mask
   description: A medical mask with a small layer of protection against damage and viruses, similar to the one used in the medical units of the first corporate war.
@@ -164,7 +166,8 @@
 
 - type: entity
   parent: ClothingMaskPullableBase
-  id: ClothingMaskBreath
+  id: SS14ClothingMaskBreath # VG: dormant; ClothingMaskBreath is vg13's VgMaskBreath
+  categories: [ HideSpawnMenu ] # VG
   name: breath mask
   description: Might as well keep this on 24/7.
   components:
@@ -317,7 +320,8 @@
 
 - type: entity
   parent: ClothingMaskBase
-  id: ClothingMaskMuzzle
+  id: SS14ClothingMaskMuzzle # VG: dormant; ClothingMaskMuzzle is vg13's VgMaskMuzzle
+  categories: [ HideSpawnMenu ] # VG
   name: muzzle
   description: To stop that awful noise.
   components:
@@ -373,7 +377,7 @@
     relayAccent: true
 
 - type: entity
-  parent: [ ClothingMaskGas, BaseSecurityContraband ]
+  parent: [ SS14ClothingMaskGas, BaseSecurityContraband ]
   id: ClothingMaskGasSwat
   name: swat gas mask
   description: A elite issue Security gas mask.
@@ -401,7 +405,7 @@
         Heat: 0.95
 
 - type: entity
-  parent: [ ClothingMaskGas, BaseSecurityCargoContraband ]
+  parent: [ SS14ClothingMaskGas, BaseSecurityCargoContraband ]
   id: ClothingMaskGasMerc
   name: mercenary gas mask
   description: Slightly outdated, but reliable military-style gas mask.
@@ -419,7 +423,7 @@
         Heat: 0.95
 
 - type: entity
-  parent: [ ClothingMaskGas, BaseTaskForceContraband ]
+  parent: [ SS14ClothingMaskGas, BaseTaskForceContraband ]
   id: ClothingMaskGasERT
   name: ERT gas mask
   description: The gas mask of the elite squad of the ERT.
@@ -703,7 +707,7 @@
   - type: IdentityBlocker
 
 - type: entity
-  parent: [ClothingMaskGas, WeldingMaskBase]
+  parent: [SS14ClothingMaskGas, WeldingMaskBase]
   id: ClothingMaskWeldingGas
   name: welding gas mask
   description: A gas mask with built in welding goggles and face shield. Looks like a skull, clearly designed by a nerd.
@@ -734,3 +738,24 @@
     - id: ClothingMaskRaven
     - id: ClothingMaskRat
     - id: ClothingMaskJackal
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgMaskGas
+  id: ClothingMaskGas
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgMaskBreathMedical
+  id: ClothingMaskBreathMedical
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgMaskBreath
+  id: ClothingMaskBreath
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgMaskMuzzle
+  id: ClothingMaskMuzzle
+  categories: [ HideSpawnMenu ]

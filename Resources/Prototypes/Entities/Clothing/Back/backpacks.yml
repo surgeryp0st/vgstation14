@@ -71,7 +71,8 @@
 
 - type: entity
   parent: [ClothingBackpack, BaseSecurityContraband]
-  id: ClothingBackpackSecurity
+  id: SS14ClothingBackpackSecurity # VG: dormant; ClothingBackpackSecurity is vg13's VgBackpackSecurity
+  categories: [ HideSpawnMenu ] # VG
   name: security backpack
   description: It's a very robust backpack.
   components:
@@ -346,7 +347,8 @@
 
 - type: entity
   parent: ClothingBackpack
-  id: ClothingBackpackElectropack
+  id: SS14ClothingBackpackElectropack # VG: dormant; ClothingBackpackElectropack is vg13's VgElectropack
+  categories: [ HideSpawnMenu ] # VG
   name: electropack
   suffix: SelfUnremovable
   description: Shocks on the signal. It is used to keep a particularly dangerous criminal under control.
@@ -432,3 +434,14 @@
   - type: Storage
     grid:
     - 5,5,11,8
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBackpackSecurity
+  id: ClothingBackpackSecurity
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgElectropack
+  id: ClothingBackpackElectropack
+  categories: [ HideSpawnMenu ]

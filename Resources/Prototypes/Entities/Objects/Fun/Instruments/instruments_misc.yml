@@ -43,7 +43,8 @@
 
 - type: entity
   parent: BaseHandheldInstrument
-  id: PhoneInstrument
+  id: SS14PhoneInstrument # VG: dormant; PhoneInstrument is vg13's VgPhone
+  categories: [ HideSpawnMenu ] # VG
   name: red phone
   description: Should anything ever go wrong...
   components:
@@ -65,7 +66,7 @@
     verbImage: null
 
 - type: entity
-  parent: PhoneInstrument
+  parent: SS14PhoneInstrument
   id: PhoneInstrumentSyndicate
   name: blood-red phone
   description: For evil people to call their friends.
@@ -146,7 +147,7 @@
     quickEquip: false
 
 - type: entity
-  parent: PhoneInstrument
+  parent: SS14PhoneInstrument
   id: BananaPhoneInstrument
   name: banana phone
   description: A direct line to the Honkmother. Seems to always go to voicemail.
@@ -181,3 +182,9 @@
     notificationPrefix: prayer-chat-notify-honkmother
     verb: prayer-verbs-call
     verbImage: null
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgPhone
+  id: PhoneInstrument
+  categories: [ HideSpawnMenu ]

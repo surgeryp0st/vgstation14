@@ -180,7 +180,8 @@
 
 - type: entity
   parent: BaseStringInstrument
-  id: ViolinInstrument
+  id: SS14ViolinInstrument # VG: dormant; ViolinInstrument is vg13's VgInstrumentViolin
+  categories: [ HideSpawnMenu ] # VG
   name: violin
   description: The favorite of musical virtuosos and bluegrass bands.
   components:
@@ -218,3 +219,9 @@
     size: Large
     shape:
     - 0,0,1,3
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgInstrumentViolin
+  id: ViolinInstrument
+  categories: [ HideSpawnMenu ]

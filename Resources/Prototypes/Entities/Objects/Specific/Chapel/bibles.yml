@@ -2,7 +2,8 @@
   name: space bible
   description: New Interstellar Version 2340.
   parent: BaseStorageItem
-  id: Bible
+  id: SS14Bible # VG: dormant; Bible is vg13's VgBible
+  categories: [ HideSpawnMenu ] # VG
   components:
   - type: UseDelay
     delay: 10.0
@@ -63,7 +64,7 @@
     - Bible
 
 - type: entity
-  parent: [Bible, BaseSyndicateContraband]
+  parent: [SS14Bible, BaseSyndicateContraband]
   name: necronomicon
   description: "There's a note: Klatuu, Verata, Nikto -- Don't forget it again!"
   id: BibleNecronomicon
@@ -114,7 +115,7 @@
 - type: entity
   id: BibleDruid
   name: druidic tablet
-  parent: Bible
+  parent: SS14Bible
   description: "It's the mystery of the druids!"
   components:
   - type: Sprite
@@ -125,7 +126,7 @@
 - type: entity
   id: BibleCommunistManifesto
   name: communist manifesto
-  parent: Bible
+  parent: SS14Bible
   description: "Remove the mask of humanity from Capital."
   components:
   - type: Sprite
@@ -136,7 +137,7 @@
 - type: entity
   id: BibleNarsie
   name: tome of nar'sie
-  parent: Bible
+  parent: SS14Bible
   description: "What could possibly go wrong with a book covered in blood?"
   components:
   - type: Sprite
@@ -147,7 +148,7 @@
 - type: entity
   id: BibleNanoTrasen
   name: codex nanotrasimus
-  parent: Bible
+  parent: SS14Bible
   description: "A familiar book containing the Sacred Operating Procedures."
   components:
   - type: Sprite
@@ -158,7 +159,7 @@
 - type: entity
   id: BibleHonk
   name: mirth of the honkmother
-  parent: Bible
+  parent: SS14Bible
   description: "Oh great and glorious Mother, Mistress of Mirth, Matron of Mask and Merriments, Blessed is she amongst us jesters."
   components:
   - type: Sprite
@@ -169,7 +170,7 @@
 - type: entity
   id: BibleRatvar
   name: tablet of ratvar
-  parent: Bible
+  parent: SS14Bible
   description: "A holy relic of the Clockwork Cult, blessed by the Clockwork Justice, Ratvar."
   components:
   - type: Sprite
@@ -199,3 +200,9 @@
   components:
     - type: PointLight
       color: red
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBible
+  id: Bible
+  categories: [ HideSpawnMenu ]

@@ -1,5 +1,6 @@
 - type: entity
-  id: DoorElectronics
+  id: SS14DoorElectronics # VG: dormant; DoorElectronics is vg13's VgCircuitboardAirlock
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseElectronics
   name: door electronics
   description: An electronics board used in doors and airlocks.
@@ -21,3 +22,9 @@
       interfaces:
         enum.DoorElectronicsConfigurationUiKey.Key:
           type: DoorElectronicsBoundUserInterface
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgCircuitboardAirlock
+  id: DoorElectronics
+  categories: [ HideSpawnMenu ]

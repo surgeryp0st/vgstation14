@@ -1,6 +1,7 @@
 # APC
 - type: entity
-  id: APCElectronics
+  id: SS14APCElectronics # VG: dormant; APCElectronics is vg13's VgCircuitboardPowerControl
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseElectronics
   name: APC electronics
   description: Circuit used in APC construction.
@@ -83,3 +84,9 @@
     - type: Tag
       tags:
         - SolarTrackerElectronics
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgCircuitboardPowerControl
+  id: APCElectronics
+  categories: [ HideSpawnMenu ]

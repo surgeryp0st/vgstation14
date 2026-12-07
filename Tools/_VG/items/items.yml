@@ -24,7 +24,7 @@
 /obj/item/clothing/glasses/scanner/meson/prescription: ClothingEyesGlassesMeson
 /obj/item/clothing/glasses/scanner/science: VgClothingEyesScienceGoggles
 /obj/item/clothing/glasses/sunglasses: ClothingEyesGlassesSunglasses
-/obj/item/clothing/glasses/sunglasses/big: ClothingEyesGlassesSunglasses
+/obj/item/clothing/glasses/sunglasses/big: VgGlassesSunglassesBig
 /obj/item/clothing/glasses/sunglasses/blindfold: ClothingEyesBlindfold
 /obj/item/clothing/glasses/welding: null
 /obj/item/clothing/gloves/black: ClothingHandsGlovesColorBlack
@@ -138,7 +138,7 @@
 /obj/item/clothing/suit/armor/hos/sundowner: ClothingOuterCoatHoSTrench
 /obj/item/clothing/suit/armor/riot: ClothingOuterArmorRiot
 /obj/item/clothing/suit/armor/vest: ClothingOuterArmorBasic
-/obj/item/clothing/suit/armor/vest/security: ClothingOuterArmorBasic
+/obj/item/clothing/suit/armor/vest/security: VgSuitArmorVestSecurity
 /obj/item/clothing/suit/armor/vest/warden: ClothingOuterCoatWarden
 /obj/item/clothing/suit/armor/vest/wardenshort: ClothingOuterCoatWarden
 /obj/item/clothing/suit/bio_suit/beekeeping: ClothingOuterBioGeneral
@@ -256,10 +256,10 @@
 /obj/item/device/analyzer/plant_analyzer: PlantAnalyzer
 /obj/item/device/antibody_scanner: null
 /obj/item/device/artifact_finder: null
-/obj/item/device/assembly/igniter: Igniter
-/obj/item/device/assembly/prox_sensor: ProximitySensor
-/obj/item/device/assembly/signaler: RemoteSignaller
-/obj/item/device/assembly/timer: TimerTrigger
+/obj/item/device/assembly/igniter: VgAssemblyIgniter
+/obj/item/device/assembly/prox_sensor: VgProxSensor
+/obj/item/device/assembly/signaler: VgSignaler
+/obj/item/device/assembly/timer: VgAssemblyTimer
 /obj/item/device/assembly_frame: null
 /obj/item/device/camera: null
 /obj/item/device/core_sampler: null
@@ -288,7 +288,7 @@
 /obj/item/device/instrument/violin: ViolinInstrument
 /obj/item/device/lightreplacer/loaded/mixed: LightReplacerFilled
 /obj/item/device/measuring_tape: null
-/obj/item/device/mining_scanner: OreProcessorMachineCircuitboard
+/obj/item/device/mining_scanner: null
 /obj/item/device/mmi: MMIFilled
 /obj/item/device/mmi/posibrain: PositronicBrain
 /obj/item/device/multitool: Multitool
@@ -459,7 +459,7 @@
 /obj/item/weapon/circuitboard/security: SurveillanceCameraMonitorCircuitboard
 /obj/item/weapon/circuitboard/solar_control: SolarControlComputerCircuitboard
 /obj/item/weapon/circuitboard/stationalert: AlertsComputerCircuitboard
-/obj/item/weapon/coin/silver: TreasureCoinSilver
+/obj/item/weapon/coin/silver: VgCoinSilver
 /obj/item/weapon/dice: d6Dice
 /obj/item/weapon/dice/d20: d20Dice
 /obj/item/weapon/disk/nuclear: NukeDisk

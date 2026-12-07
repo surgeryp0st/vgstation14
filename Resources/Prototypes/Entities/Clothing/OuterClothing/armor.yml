@@ -27,7 +27,8 @@
 #Standard armor vest, allowed for security only
 - type: entity
   parent: [ BaseSecurityContraband, ClothingOuterArmorBase ]
-  id: ClothingOuterArmorBasic
+  id: SS14ClothingOuterArmorBasic # VG: dormant; ClothingOuterArmorBasic is vg13's VgSuitArmorVest
+  categories: [ HideSpawnMenu ] # VG
   components:
   - type: Tag
     tags:
@@ -35,7 +36,7 @@
 
 #Alternate / slim basic armor vest, allowed for security and bartenders
 - type: entity
-  parent: [ BaseSecurityBartenderContraband, ClothingOuterArmorBasic ]
+  parent: [ BaseSecurityBartenderContraband, SS14ClothingOuterArmorBasic ]
   id: ClothingOuterArmorBasicSlim
   name: armor vest
   suffix: slim
@@ -47,8 +48,9 @@
     sprite: Clothing/OuterClothing/Armor/security_slim.rsi
 
 - type: entity
-  parent: ClothingOuterArmorBasic
-  id: ClothingOuterArmorBulletproof
+  parent: SS14ClothingOuterArmorBasic
+  id: SS14ClothingOuterArmorBulletproof # VG: dormant; ClothingOuterArmorBulletproof is vg13's VgSuitArmorBulletproof
+  categories: [ HideSpawnMenu ] # VG
   name: bulletproof vest
   description: A Type III heavy bulletproof vest that excels in protecting the wearer against traditional projectile weaponry and explosives to a minor extent.
   components:
@@ -67,7 +69,7 @@
     damageCoefficient: 0.80
 
 - type: entity
-  parent: ClothingOuterArmorBasic
+  parent: SS14ClothingOuterArmorBasic
   id: ClothingOuterArmorReflective
   name: reflective vest
   description: An armored vest with advanced shielding to protect against energy weapons.
@@ -91,7 +93,7 @@
 
 #Detective's vest
 - type: entity
-  parent: [ClothingOuterArmorBasic, BaseSecurityContraband]
+  parent: [SS14ClothingOuterArmorBasic, BaseSecurityContraband]
   id: ClothingOuterVestDetective
   name: detective's vest
   description: A hard-boiled private investigator's armored vest.
@@ -284,7 +286,8 @@
 
 - type: entity
   parent: [ClothingOuterBaseLarge, AllowSuitStorageClothing, BaseSecurityContraband]
-  id: ClothingOuterArmorRiot
+  id: SS14ClothingOuterArmorRiot # VG: dormant; ClothingOuterArmorRiot is vg13's VgSuitArmorRiot
+  categories: [ HideSpawnMenu ] # VG
   name: riot suit
   description: A suit of semi-flexible polycarbonate body armor with heavy padding to protect against melee attacks. Perfect for fighting delinquents around the station.
   components:
@@ -485,3 +488,19 @@
   - type: Construction
     graph: cardArmour
     node: cardarmour
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgSuitArmorVest
+  id: ClothingOuterArmorBasic
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSuitArmorBulletproof
+  id: ClothingOuterArmorBulletproof
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSuitArmorRiot
+  id: ClothingOuterArmorRiot
+  categories: [ HideSpawnMenu ]

@@ -74,7 +74,8 @@
 
 - type: entity
   parent: [ClothingBeltAmmoProviderBase, BaseSecurityBartenderContraband]
-  id: ClothingBeltBandolier
+  id: SS14ClothingBeltBandolier # VG: dormant; ClothingBeltBandolier is vg13's VgBandolier
+  categories: [ HideSpawnMenu ] # VG
   name: bandolier
   description: A bandolier for holding shotgun ammunition.
   components:
@@ -112,7 +113,8 @@
 
 - type: entity
   parent: ClothingBeltStorageBase
-  id: ClothingBeltHolster
+  id: SS14ClothingBeltHolster # VG: dormant; ClothingBeltHolster is vg13's VgHolsterWaist
+  categories: [ HideSpawnMenu ] # VG
   name: shoulder holster
   description: 'A holster to carry a handgun and ammo. WARNING: Badasses only.'
   components:
@@ -227,3 +229,14 @@
     sprite: Clothing/Belt/militarywebbingert.rsi
   - type: Clothing
     sprite: Clothing/Belt/militarywebbingert.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBandolier
+  id: ClothingBeltBandolier
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHolsterWaist
+  id: ClothingBeltHolster
+  categories: [ HideSpawnMenu ]

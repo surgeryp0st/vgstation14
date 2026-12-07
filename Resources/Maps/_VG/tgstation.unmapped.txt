@@ -172,6 +172,7 @@
 1	/obj/item/paint_roller
 1	/obj/effect/landmark/xtra_cleanergrenades 
 1	/obj/machinery/computer/ordercomp
+1	/obj/item/device/mining_scanner
 1	/obj/item/weapon/storage/pill_bottle/happy
 1	/obj/machinery/computer/forensic_scanning
 1	/obj/machinery/vending/art

@@ -283,7 +283,8 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitLawyerBlack
+  id: SS14ClothingUniformJumpsuitLawyerBlack # VG: dormant; ClothingUniformJumpsuitLawyerBlack is vg13's VgUnderSuitJacketReallyBlack
+  categories: [ HideSpawnMenu ] # VG
   name: black lawyer suit
   description: A subtle black suit worn by lawyers and gangsters.
   components:
@@ -305,7 +306,8 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitLawyerGood
+  id: SS14ClothingUniformJumpsuitLawyerGood # VG: dormant; ClothingUniformJumpsuitLawyerGood is vg13's VgUnderLawyerOldman
+  categories: [ HideSpawnMenu ] # VG
   name: good lawyer's suit
   description: A tacky suit perfect for a CRIMINAL lawyer!
   components:
@@ -335,3 +337,14 @@
     sprite: Clothing/Uniforms/Jumpsuits/Service/virtual_ice.rsi
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpsuits/Service/virtual_ice.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgUnderSuitJacketReallyBlack
+  id: ClothingUniformJumpsuitLawyerBlack
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderLawyerOldman
+  id: ClothingUniformJumpsuitLawyerGood
+  categories: [ HideSpawnMenu ]

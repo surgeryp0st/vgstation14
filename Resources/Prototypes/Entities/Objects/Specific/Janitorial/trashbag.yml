@@ -1,6 +1,7 @@
 - type: entity
   name: trash bag
-  id: TrashBag
+  id: SS14TrashBag # VG: dormant; TrashBag is vg13's VgTrashBag
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseStorageItem
   components:
   - type: Sprite
@@ -40,7 +41,7 @@
 
 - type: entity
   id: TrashBagHolding
-  parent: TrashBag
+  parent: SS14TrashBag
   name: trash bag of holding
   description: A trash bag that opens into a localized pocket of bluespace.
   components:
@@ -77,3 +78,9 @@
     maxItemSize: Huge
     grid:
     - 0,0,7,6
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgTrashBag
+  id: TrashBag
+  categories: [ HideSpawnMenu ]

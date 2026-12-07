@@ -60,7 +60,10 @@ def main():
     if missing:
         print('not found upstream: ' + ' '.join(missing))
 
-    # Upstream entities that inherited from a renamed one keep SS14's version.
+    # Upstream entities that inherited from a renamed one keep SS14's version. Under a re-skin (reskin.yml: the vg13
+    # item is the SS14 one with vg13's look) those with no look of their own, such as filled ones, take vg13's.
+    follow = {r['ss14'] for r in yaml.safe_load(open(os.path.join(HERE, 'reskin.yml'), encoding='utf-8')) if 'ss14' in r}
+    own_look = re.compile('(?m)^  - type: (Sprite|Item|Clothing)[ ]*$')
     names = '|'.join(sorted(aliases, key=len, reverse=True))
     pattern = re.compile('(?<![A-Za-z0-9_])(' + names + ')(?![A-Za-z0-9_])')
     for path in upstream_files():
@@ -73,8 +76,10 @@ def main():
             lines = block.split(chr(10))
             for i, line in enumerate(lines):
                 if line.startswith('  parent: ') and pattern.search(line) and not line.strip().startswith('parent: Vg'):
-                    lines[i] = pattern.sub(lambda m: 'SS14' + m.group(1), line)
-                    changed = True
+                    keep = not own_look.search(block)
+                    new = pattern.sub(lambda m: m.group(1) if keep and m.group(1) in follow else 'SS14' + m.group(1), line)
+                    changed = changed or new != line
+                    lines[i] = new
             blocks[b] = chr(10).join(lines)
         if changed:
             open(path, 'w', encoding='utf-8', newline=chr(10)).write(''.join(blocks))

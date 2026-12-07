@@ -2,7 +2,8 @@
 
 - type: entity
   parent: ClothingBeltBase
-  id: ClothingBeltChampion
+  id: SS14ClothingBeltChampion # VG: dormant; ClothingBeltChampion is vg13's VgBeltChampion
+  categories: [ HideSpawnMenu ] # VG
   name: championship belt
   description: Proves to the world that you are the strongest!
   components:
@@ -42,3 +43,9 @@
     sprite: Clothing/Belt/suspenders_black.rsi
   - type: Clothing
     sprite: Clothing/Belt/suspenders_black.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBeltChampion
+  id: ClothingBeltChampion
+  categories: [ HideSpawnMenu ]

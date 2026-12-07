@@ -1,6 +1,7 @@
 - type: entity
   parent: ClothingEyesBase
-  id: ClothingEyesBlindfold
+  id: SS14ClothingEyesBlindfold # VG: dormant; ClothingEyesBlindfold is vg13's VgGlassesSunglassesBlindfold
+  categories: [ HideSpawnMenu ] # VG
   name: blindfold
   description: The bind leading the blind.
   components:
@@ -33,3 +34,9 @@
   parent: [ClothingEyesEyepatch, ClothingHeadEyeBaseFlipped]
   id: ClothingEyesEyepatchFlipped
   suffix: flipped
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGlassesSunglassesBlindfold
+  id: ClothingEyesBlindfold
+  categories: [ HideSpawnMenu ]

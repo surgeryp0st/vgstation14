@@ -296,7 +296,8 @@
 # TECHNICALLY, if you ported the worn state to the RSI, this could be greyscaled, but I do not really feel like doing that.
 - type: entity
   parent: [ClothingHandsGlovesSyntheticBase, BaseSlicingRefinable]
-  id: ClothingHandsGlovesColorBlack
+  id: SS14ClothingHandsGlovesColorBlack # VG: dormant; ClothingHandsGlovesColorBlack is vg13's VgGlovesBlack
+  categories: [ HideSpawnMenu ] # VG
   name: black gloves
   description: Regular black gloves that do not keep you from frying.
   components:
@@ -320,7 +321,8 @@
 # Currently can not be greyscaled without looking like shit.
 - type: entity
   parent: [ClothingHandsBase, BaseSlicingRefinable]
-  id: ClothingHandsGlovesColorYellow
+  id: SS14ClothingHandsGlovesColorYellow # VG: dormant; ClothingHandsGlovesColorYellow is vg13's VgGlovesYellow
+  categories: [ HideSpawnMenu ] # VG
   name: insulated gloves
   description: These gloves will protect the wearer from electric shocks.
   components:
@@ -340,7 +342,8 @@
 # Budget Insulated Gloves
 - type: entity
   parent: ClothingHandsGlovesColorYellow
-  id: ClothingHandsGlovesColorYellowBudget
+  id: SS14ClothingHandsGlovesColorYellowBudget # VG: dormant; ClothingHandsGlovesColorYellowBudget is vg13's VgGlovesFyellow
+  categories: [ HideSpawnMenu ] # VG
   name: budget insulated gloves
   description: These gloves are cheap knockoffs of the coveted ones - no way this can end badly.
   components:
@@ -372,3 +375,19 @@
   components:
   - type: Insulated
     coefficient: 5 # zap em good
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGlovesBlack
+  id: ClothingHandsGlovesColorBlack
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGlovesYellow
+  id: ClothingHandsGlovesColorYellow
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGlovesFyellow
+  id: ClothingHandsGlovesColorYellowBudget
+  categories: [ HideSpawnMenu ]

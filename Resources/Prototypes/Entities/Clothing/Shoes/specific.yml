@@ -104,7 +104,8 @@
 
 - type: entity
   parent: [ ClothingShoesBase, BaseJanitorContraband ]
-  id: ClothingShoesGaloshes
+  id: SS14ClothingShoesGaloshes # VG: dormant; ClothingShoesGaloshes is vg13's VgShoesGaloshes
+  categories: [ HideSpawnMenu ] # VG
   name: galoshes
   description: Specialised non-slip rubber boots, designed to reduce janitorial workplace accidents; a tider's treasure.
   components:
@@ -272,3 +273,9 @@
       collection: FootstepSkates
       params:
         variation: 0.08
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgShoesGaloshes
+  id: ClothingShoesGaloshes
+  categories: [ HideSpawnMenu ]

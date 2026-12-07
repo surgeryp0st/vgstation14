@@ -90,7 +90,8 @@
 
 - type: entity
   parent: [BaseSecurityCommandContraband, ClothingOuterArmorHoS]
-  id: ClothingOuterCoatHoSTrench
+  id: SS14ClothingOuterCoatHoSTrench # VG: dormant; ClothingOuterCoatHoSTrench is vg13's VgSuitArmorHos
+  categories: [ HideSpawnMenu ] # VG
   name: head of security's armored trenchcoat
   description: A greatcoat enhanced with a special alloy for some extra protection and style for those with a commanding presence.
   components:
@@ -384,7 +385,7 @@
     sprite: Clothing/OuterClothing/Coats/syndicate/coatsyndiecap.rsi
 
 - type: entity
-  parent: [BaseSyndicateContraband, ClothingOuterCoatHoSTrench] # BaseSyndicateContraband as first parent so contraband system takes that as priority, yeah I know
+  parent: [BaseSyndicateContraband, SS14ClothingOuterCoatHoSTrench] # BaseSyndicateContraband as first parent so contraband system takes that as priority, yeah I know
   id: ClothingOuterCoatSyndieCapArmored
   name: syndicate's armored coat
   description: The syndicate's armored coat is made of durable fabric, with gilded patterns.
@@ -495,3 +496,9 @@
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterCoatVirtualIce]
   id: ClothingOuterCoatVirtualIceOpened
   name: ice singer's coat
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgSuitArmorHos
+  id: ClothingOuterCoatHoSTrench
+  categories: [ HideSpawnMenu ]

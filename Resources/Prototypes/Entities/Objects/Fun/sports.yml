@@ -18,7 +18,8 @@
 
 - type: entity
   parent: [ BaseItem, BaseSportsBall ]
-  id: Basketball
+  id: SS14Basketball # VG: dormant; Basketball is vg13's VgBeachBallHoloball
+  categories: [ HideSpawnMenu ] # VG
   name: basketball
   description: Where dah courts at?
   components:
@@ -160,3 +161,9 @@
     keysIn:
     - OnCollide
     targetUser: true
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBeachBallHoloball
+  id: Basketball
+  categories: [ HideSpawnMenu ]

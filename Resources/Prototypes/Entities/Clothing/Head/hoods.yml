@@ -43,7 +43,8 @@
 
 - type: entity
   parent: ClothingHeadHatHoodBioGeneral
-  id: ClothingHeadHatHoodBioJanitor
+  id: SS14ClothingHeadHatHoodBioJanitor # VG: dormant; ClothingHeadHatHoodBioJanitor is vg13's VgHeadBioHoodJanitor
+  categories: [ HideSpawnMenu ] # VG
   name: bio hood
   suffix: Janitor
   description: A hood that protects the head and face from biological contaminants.
@@ -774,3 +775,9 @@
   - type: HideLayerClothing
     slots:
     - Hair
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgHeadBioHoodJanitor
+  id: ClothingHeadHatHoodBioJanitor
+  categories: [ HideSpawnMenu ]

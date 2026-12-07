@@ -21,7 +21,8 @@
 
 - type: entity
   parent: BaseComputerCircuitboard
-  id: AlertsComputerCircuitboard
+  id: SS14AlertsComputerCircuitboard # VG: dormant; AlertsComputerCircuitboard is vg13's VgCircuitboardAtmosAlert
+  categories: [ HideSpawnMenu ] # VG
   name: atmospheric alerts computer board
   description: A computer printed circuit board for an atmospheric alerts computer.
   components:
@@ -43,7 +44,8 @@
 
 - type: entity
   parent: BaseComputerCircuitboard
-  id: PowerComputerCircuitboard
+  id: SS14PowerComputerCircuitboard # VG: dormant; PowerComputerCircuitboard is vg13's VgCircuitboardPowermonitor
+  categories: [ HideSpawnMenu ] # VG
   name: power monitoring computer board
   description: A computer printed circuit board for a power monitoring computer.
   components:
@@ -54,7 +56,8 @@
 
 - type: entity
   parent: BaseComputerCircuitboard
-  id: MedicalRecordsComputerCircuitboard
+  id: SS14MedicalRecordsComputerCircuitboard # VG: dormant; MedicalRecordsComputerCircuitboard is vg13's VgCircuitboardMedData
+  categories: [ HideSpawnMenu ] # VG
   name: medical records computer board
   description: A computer printed circuit board for a medical records computer.
   components:
@@ -240,7 +243,8 @@
 
 - type: entity
   parent: BaseComputerCircuitboard
-  id: SurveillanceCameraMonitorCircuitboard
+  id: SS14SurveillanceCameraMonitorCircuitboard # VG: dormant; SurveillanceCameraMonitorCircuitboard is vg13's VgCircuitboardSecurity
+  categories: [ HideSpawnMenu ] # VG
   name: surveillance camera monitor board
   description: A computer printed circuit board for a surveillance camera monitor.
   components:
@@ -288,7 +292,8 @@
 
 - type: entity
   parent: BaseComputerCircuitboard
-  id: ResearchComputerCircuitboard
+  id: SS14ResearchComputerCircuitboard # VG: dormant; ResearchComputerCircuitboard is vg13's VgCircuitboardRdconsole
+  categories: [ HideSpawnMenu ] # VG
   name: R&D computer board
   description: A computer printed circuit board for a R&D console.
   components:
@@ -321,7 +326,8 @@
 
 - type: entity
   parent: BaseComputerCircuitboard
-  id: CrewMonitoringComputerCircuitboard
+  id: SS14CrewMonitoringComputerCircuitboard # VG: dormant; CrewMonitoringComputerCircuitboard is vg13's VgCircuitboardCrew
+  categories: [ HideSpawnMenu ] # VG
   name: crew monitoring computer board
   description: A computer printed circuit board for a crew monitoring console.
   components:
@@ -332,7 +338,8 @@
 
 - type: entity
   parent: [BaseComputerCircuitboard, BaseCommandContraband]
-  id: IDComputerCircuitboard
+  id: SS14IDComputerCircuitboard # VG: dormant; IDComputerCircuitboard is vg13's VgCircuitboardCard
+  categories: [ HideSpawnMenu ] # VG
   name: ID card computer board
   description: A computer printed circuit board for an ID card console.
   components:
@@ -359,7 +366,8 @@
 
 - type: entity
   parent: [ BaseComputerCircuitboard, BaseCommandContraband ]
-  id: CommsComputerCircuitboard
+  id: SS14CommsComputerCircuitboard # VG: dormant; CommsComputerCircuitboard is vg13's VgCircuitboardCommunications
+  categories: [ HideSpawnMenu ] # VG
   name: communications computer board
   description: A computer printed circuit board for a communications console.
   components:
@@ -413,7 +421,8 @@
 
 - type: entity
   parent: BaseComputerCircuitboard
-  id: SolarControlComputerCircuitboard
+  id: SS14SolarControlComputerCircuitboard # VG: dormant; SolarControlComputerCircuitboard is vg13's VgCircuitboardSolarControl
+  categories: [ HideSpawnMenu ] # VG
   name: solar control computer board
   description: A computer printed circuit board for a solar control console.
   components:
@@ -424,7 +433,8 @@
 
 - type: entity
   parent: BaseComputerCircuitboard
-  id: SpaceVillainArcadeComputerCircuitboard
+  id: SS14SpaceVillainArcadeComputerCircuitboard # VG: dormant; SpaceVillainArcadeComputerCircuitboard is vg13's VgCircuitboardArcade
+  categories: [ HideSpawnMenu ] # VG
   name: space villain arcade board
   description: A computer printed circuit board for a space villain arcade cabinet.
   components:
@@ -527,7 +537,8 @@
 
 - type: entity
   parent: BaseComputerCircuitboard
-  id: RoboticsConsoleCircuitboard
+  id: SS14RoboticsConsoleCircuitboard # VG: dormant; RoboticsConsoleCircuitboard is vg13's VgCircuitboardRobotics
+  categories: [ HideSpawnMenu ] # VG
   name: robotics control console board
   description: A computer printed circuit board for a robotics control console.
   components:
@@ -549,7 +560,8 @@
 
 - type: entity
   parent: BaseComputerCircuitboard
-  id: StationAiUploadCircuitboard
+  id: SS14StationAiUploadCircuitboard # VG: dormant; StationAiUploadCircuitboard is vg13's VgCircuitboardAiupload
+  categories: [ HideSpawnMenu ] # VG
   name: AI upload console board
   description: A computer printed circuit board for an AI upload console.
   components:
@@ -588,3 +600,64 @@
       state: cpu_science
     - type: ComputerBoard
       prototype: StationAiFixerComputer
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgCircuitboardAtmosAlert
+  id: AlertsComputerCircuitboard
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCircuitboardPowermonitor
+  id: PowerComputerCircuitboard
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCircuitboardMedData
+  id: MedicalRecordsComputerCircuitboard
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCircuitboardSecurity
+  id: SurveillanceCameraMonitorCircuitboard
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCircuitboardRdconsole
+  id: ResearchComputerCircuitboard
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCircuitboardCrew
+  id: CrewMonitoringComputerCircuitboard
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCircuitboardCard
+  id: IDComputerCircuitboard
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCircuitboardCommunications
+  id: CommsComputerCircuitboard
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCircuitboardSolarControl
+  id: SolarControlComputerCircuitboard
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCircuitboardArcade
+  id: SpaceVillainArcadeComputerCircuitboard
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCircuitboardRobotics
+  id: RoboticsConsoleCircuitboard
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCircuitboardAiupload
+  id: StationAiUploadCircuitboard
+  categories: [ HideSpawnMenu ]

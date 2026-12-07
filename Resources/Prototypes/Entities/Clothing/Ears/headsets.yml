@@ -182,7 +182,8 @@
 
 - type: entity
   parent: ClothingHeadsetScience
-  id: ClothingHeadsetMedicalScience
+  id: SS14ClothingHeadsetMedicalScience # VG: dormant; ClothingHeadsetMedicalScience is vg13's VgRadioHeadsetHeadsetMedsci
+  categories: [ HideSpawnMenu ] # VG
   name: medical research headset
   description: A headset that is a result of the mating between medical and science.
   components:
@@ -260,7 +261,8 @@
 
 - type: entity
   parent: ClothingHeadset
-  id: ClothingHeadsetService
+  id: SS14ClothingHeadsetService # VG: dormant; ClothingHeadsetService is vg13's VgRadioHeadsetHeadsetService
+  categories: [ HideSpawnMenu ] # VG
   name: service headset
   description: Headset used by the service staff, tasked with keeping the station full, happy and clean.
   components:
@@ -328,3 +330,13 @@
       key_slots:
       - EncryptionKeySyndie
 
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgRadioHeadsetHeadsetMedsci
+  id: ClothingHeadsetMedicalScience
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgRadioHeadsetHeadsetService
+  id: ClothingHeadsetService
+  categories: [ HideSpawnMenu ]

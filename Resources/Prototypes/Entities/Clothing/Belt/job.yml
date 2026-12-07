@@ -82,7 +82,8 @@
 
 - type: entity
   parent: BaseClothingBeltEngineering
-  id: ClothingBeltUtility
+  id: SS14ClothingBeltUtility # VG: dormant; ClothingBeltUtility is vg13's VgBeltUtility
+  categories: [ HideSpawnMenu ] # VG
   name: utility belt
   description: Can hold various things.
   components:
@@ -199,7 +200,8 @@
 
 - type: entity
   parent: ClothingBeltStorageBase
-  id: ClothingBeltMedical
+  id: SS14ClothingBeltMedical # VG: dormant; ClothingBeltMedical is vg13's VgBeltMedical
+  categories: [ HideSpawnMenu ] # VG
   name: medical belt
   description: Can hold various medical equipment.
   components:
@@ -264,7 +266,7 @@
   - type: Appearance
 
 - type: entity
-  parent: ClothingBeltMedical
+  parent: SS14ClothingBeltMedical
   id: ClothingBeltMedicalEMT
   name: EMT belt
   description: Perfect for holding various equipment for medical emergencies.
@@ -479,3 +481,14 @@
           components:
           - SmokeOnTrigger
   - type: Appearance
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBeltUtility
+  id: ClothingBeltUtility
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBeltMedical
+  id: ClothingBeltMedical
+  categories: [ HideSpawnMenu ]

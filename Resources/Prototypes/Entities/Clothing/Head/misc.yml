@@ -101,7 +101,8 @@
 
 - type: entity
   parent: ClothingHeadBase
-  id: ClothingHeadHatPwig
+  id: SS14ClothingHeadHatPwig # VG: dormant; ClothingHeadHatPwig is vg13's VgHeadPowderedWig
+  categories: [ HideSpawnMenu ] # VG
   name: powdered wig
   description: Ridiculous? You be the judge.
   components:
@@ -505,3 +506,9 @@
     - Hair
     - HeadTop
     - HeadSide
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgHeadPowderedWig
+  id: ClothingHeadHatPwig
+  categories: [ HideSpawnMenu ]

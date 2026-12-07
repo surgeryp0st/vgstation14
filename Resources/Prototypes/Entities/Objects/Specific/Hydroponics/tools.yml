@@ -29,7 +29,8 @@
 - type: entity
   name: plant clippers
   parent: BaseItem
-  id: HydroponicsToolClippers
+  id: SS14HydroponicsToolClippers # VG: dormant; HydroponicsToolClippers is vg13's VgWirecuttersClippers
+  categories: [ HideSpawnMenu ] # VG
   description: A tool used to take samples from plants.
   components:
   - type: Tag
@@ -186,3 +187,9 @@
         - VgGrown # VG: vg13 produce and seed packets
         - VgSeedPacket
   - type: Dumpable
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgWirecuttersClippers
+  id: HydroponicsToolClippers
+  categories: [ HideSpawnMenu ]

@@ -1,5 +1,6 @@
 - type: entity
-  id: AutolatheMachineCircuitboard
+  id: SS14AutolatheMachineCircuitboard # VG: dormant; AutolatheMachineCircuitboard is vg13's VgCircuitboardAutolathe
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseMachineCircuitboard
   name: autolathe machine board
   description: A machine printed circuit board for an autolathe.
@@ -27,7 +28,8 @@
         defaultPrototype: Igniter
 
 - type: entity
-  id: ProtolatheMachineCircuitboard
+  id: SS14ProtolatheMachineCircuitboard # VG: dormant; ProtolatheMachineCircuitboard is vg13's VgCircuitboardProtolathe
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseMachineCircuitboard
   name: protolathe machine board
   description: A machine printed circuit board for a protolathe.
@@ -128,7 +130,8 @@
       - MedicalTechFabCircuitboard
 
 - type: entity
-  id: CircuitImprinterMachineCircuitboard
+  id: SS14CircuitImprinterMachineCircuitboard # VG: dormant; CircuitImprinterMachineCircuitboard is vg13's VgCircuitboardCircuitImprinter
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseMachineCircuitboard
   name: circuit imprinter machine board
   components:
@@ -181,7 +184,8 @@
 
 # yes i know this prototype name is long i'm just following conventions
 - type: entity
-  id: ResearchAndDevelopmentServerMachineCircuitboard
+  id: SS14ResearchAndDevelopmentServerMachineCircuitboard # VG: dormant; ResearchAndDevelopmentServerMachineCircuitboard is vg13's VgCircuitboardRdserver
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseMachineCircuitboard
   name: R&D server machine board
   description: A machine printed circuit board for the R&D server.
@@ -1447,3 +1451,24 @@
         GlassBeaker:
           amount: 2
           defaultPrototype: Beaker
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgCircuitboardAutolathe
+  id: AutolatheMachineCircuitboard
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCircuitboardProtolathe
+  id: ProtolatheMachineCircuitboard
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCircuitboardCircuitImprinter
+  id: CircuitImprinterMachineCircuitboard
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCircuitboardRdserver
+  id: ResearchAndDevelopmentServerMachineCircuitboard
+  categories: [ HideSpawnMenu ]

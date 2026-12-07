@@ -463,7 +463,8 @@
 
 - type: entity
   parent: BaseItem
-  id: Skub
+  id: SS14Skub # VG: dormant; Skub is vg13's VgGashaSkub
+  categories: [ HideSpawnMenu ] # VG
   name: skub
   description: Skub is the fifth Chaos God.
   components:
@@ -494,3 +495,9 @@
     hidden: true
   - type: UseDelay
     delay: 2.0
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGashaSkub
+  id: Skub
+  categories: [ HideSpawnMenu ]

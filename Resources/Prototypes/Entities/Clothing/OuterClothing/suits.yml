@@ -45,7 +45,8 @@
 
 - type: entity
   parent: [ ClothingOuterBaseLargeFireproof, AllowSuitStorageClothing ]
-  id: ClothingOuterSuitFire
+  id: SS14ClothingOuterSuitFire # VG: dormant; ClothingOuterSuitFire is vg13's VgSuitFireFirefighter
+  categories: [ HideSpawnMenu ] # VG
   name: fire suit
   description: A suit that helps protect against hazardous temperatures.
   components:
@@ -318,3 +319,9 @@
     sprite: Clothing/OuterClothing/Suits/tramdriver.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Suits/tramdriver.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgSuitFireFirefighter
+  id: ClothingOuterSuitFire
+  categories: [ HideSpawnMenu ]

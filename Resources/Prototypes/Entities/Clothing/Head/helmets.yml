@@ -77,7 +77,8 @@
 #SWAT Helmet
 - type: entity
   parent: [ClothingHeadHelmetBase, BaseSecurityContraband]
-  id: ClothingHeadHelmetSwat
+  id: SS14ClothingHeadHelmetSwat # VG: dormant; ClothingHeadHelmetSwat is vg13's VgHeadHelmetTacticalSwat
+  categories: [ HideSpawnMenu ] # VG
   name: SWAT helmet
   description: An extremely robust helmet, commonly used by paramilitary forces. This one has the Nanotrasen logo emblazoned on the top.
   components:
@@ -102,7 +103,7 @@
 
 #Syndicate SWAT Helmet
 - type: entity
-  parent: ClothingHeadHelmetSwat
+  parent: SS14ClothingHeadHelmetSwat
   id: ClothingHeadHelmetSwatSyndicate
   name: SWAT helmet
   suffix: Syndicate
@@ -650,3 +651,9 @@
   - type: Construction
     graph: cardHelmet
     node: cardhelmet
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgHeadHelmetTacticalSwat
+  id: ClothingHeadHelmetSwat
+  categories: [ HideSpawnMenu ]

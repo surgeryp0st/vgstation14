@@ -349,7 +349,8 @@
 
 - type: entity
   parent: BoxFolderBaseEmpty
-  id: BoxFolderClipboardEmpty
+  id: SS14BoxFolderClipboardEmpty # VG: dormant; BoxFolderClipboardEmpty is vg13's VgClipboard
+  categories: [ HideSpawnMenu ] # VG
   name: clipboard
   description: The weapon of choice for those on the front lines of bureaucracy.
   components:
@@ -416,7 +417,7 @@
   id: BoxFolderClipboardThreePapers
 
 - type: entity
-  parent: BoxFolderClipboardEmpty
+  parent: SS14BoxFolderClipboardEmpty
   id: BoxFolderPlasticClipboardEmpty
   name: plastic clipboard
   description: A cheap clipboard made of blue plastic. For those who aren't yet ready to wield the bureaucratic might of a proper wooden clipboard.
@@ -450,7 +451,7 @@
   id: BoxFolderPlasticClipboardThreePapers
 
 - type: entity
-  parent: BoxFolderClipboardEmpty
+  parent: SS14BoxFolderClipboardEmpty
   id: BoxFolderCentComClipboardEmpty
   name: CentComm clipboard
   description: A luxurious clipboard upholstered with green velvet. Often seen carried by CentComm officials, seldom seen actually used.
@@ -485,7 +486,7 @@
   id: BoxFolderCentComClipboardThreePapers
 
 - type: entity
-  parent: [BoxFolderClipboardEmpty, BaseGrandTheftContraband]
+  parent: [SS14BoxFolderClipboardEmpty, BaseGrandTheftContraband]
   id: BoxFolderQmClipboard
   name: requisition digi-board
   description: A bulky electric clipboard, filled with shipping orders and financing details. With so many compromising documents, you ought to keep this safe.
@@ -554,3 +555,9 @@
   - type: StealTarget
     stealGroup:
     - BoxFolderQmClipboard
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgClipboard
+  id: BoxFolderClipboardEmpty
+  categories: [ HideSpawnMenu ]
