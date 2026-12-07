@@ -662,7 +662,8 @@
 
 - type: entity
   parent: [ClothingHeadBase, BaseFoldable]
-  id: ClothingHeadHatUshanka
+  id: SS14ClothingHeadHatUshanka # VG: dormant; ClothingHeadHatUshanka is vg13's VgUshanka
+  categories: [ HideSpawnMenu ] # VG
   name: ushanka
   description: "\"Perfect for winter in Siberia, da?\""
   components:
@@ -1608,4 +1609,10 @@
 - type: entity
   parent: VgHeadThat
   id: ClothingHeadHatTophat
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgUshanka
+  id: ClothingHeadHatUshanka
   categories: [ HideSpawnMenu ]

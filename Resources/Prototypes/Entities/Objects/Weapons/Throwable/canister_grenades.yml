@@ -25,7 +25,8 @@
 
 - type: entity
   parent: [ BaseServiceContraband, SmokeGrenade ]
-  id: CleanerGrenade
+  id: SS14CleanerGrenade # VG: dormant; CleanerGrenade is vg13's VgCleanerGrenade
+  categories: [ HideSpawnMenu ] # VG
   name: cleanade
   description: Special grenade for janitors, releasing large cloud of space cleaner foam.
   components:
@@ -125,3 +126,9 @@
     components:
     - type: TriggerOnUse
     - type: TimerTrigger
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgCleanerGrenade
+  id: CleanerGrenade
+  categories: [ HideSpawnMenu ]

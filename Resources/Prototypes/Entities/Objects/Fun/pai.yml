@@ -2,7 +2,8 @@
 
 - type: entity
   parent: BaseItem
-  id: PersonalAI
+  id: SS14PersonalAI # VG: dormant; PersonalAI is vg13's VgPaiCard
+  categories: [ HideSpawnMenu ] # VG
   name: personal ai device
   description: Your electronic pal who's fun to be with!
   components:
@@ -109,7 +110,7 @@
       - state: base-inhand-right
 
 - type: entity
-  parent: [ PersonalAI, BaseSyndicateContraband]
+  parent: [ SS14PersonalAI, BaseSyndicateContraband]
   id: SyndicatePersonalAI
   name: syndicate personal ai device
   description: Your Syndicate pal who's fun to be with!
@@ -153,7 +154,7 @@
       - state: syndi-inhand-right
 
 - type: entity
-  parent: PersonalAI
+  parent: SS14PersonalAI
   id: GoldenPersonalAI
   name: golden personal ai device
   description: Your electronic pal who's fun to be with! Special golden edition!
@@ -174,7 +175,7 @@
       - state: gold-inhand-right
 
 - type: entity
-  parent: PersonalAI
+  parent: SS14PersonalAI
   id: PotatoAI
   name: potato artificial intelligence
   description: It's a potato. You forced it to be sentient, you monster.
@@ -264,3 +265,9 @@
   - type: InstantAction
     event: !type:OpenUiActionEvent
       key: enum.StationMapUiKey.Key
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgPaiCard
+  id: PersonalAI
+  categories: [ HideSpawnMenu ]

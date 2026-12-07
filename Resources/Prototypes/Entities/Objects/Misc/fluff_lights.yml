@@ -57,7 +57,8 @@
 
 - type: entity
   name: lamp
-  id: Lamp
+  id: SS14Lamp # VG: dormant; Lamp is vg13's VgFlashlightLampGreen
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseLamp
   description: A light emitting device.
   components:
@@ -100,7 +101,8 @@
 
 - type: entity
   name: desk lamp
-  id: LampGold
+  id: SS14LampGold # VG: dormant; LampGold is vg13's VgFlashlightLamp
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseLamp
   description: A light emitting device that would look great on a desk.
   components:
@@ -299,3 +301,14 @@
     materialComposition:
       Glass: 500
       Steel: 200
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgFlashlightLampGreen
+  id: Lamp
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFlashlightLamp
+  id: LampGold
+  categories: [ HideSpawnMenu ]

@@ -72,7 +72,8 @@
 - type: entity
   name: small-capacity power cell
   description: A rechargeable power cell. This is the cheapest kind you can find.
-  id: PowerCellSmall
+  id: SS14PowerCellSmall # VG: dormant; PowerCellSmall is vg13's VgCellCrap
+  categories: [ HideSpawnMenu ] # VG
   suffix: Full
   parent: BasePowerCell
   components:
@@ -125,7 +126,8 @@
 - type: entity
   name: medium-capacity power cell
   description: A rechargeable power cell. This is the popular and reliable version.
-  id: PowerCellMedium
+  id: SS14PowerCellMedium # VG: dormant; PowerCellMedium is vg13's VgCell
+  categories: [ HideSpawnMenu ] # VG
   suffix: Full
   parent: BasePowerCell
   components:
@@ -165,7 +167,8 @@
 - type: entity
   name: high-capacity power cell
   description: A rechargeable standardized power cell. This premium brand stores ten times as much energy as the competition.
-  id: PowerCellHigh
+  id: SS14PowerCellHigh # VG: dormant; PowerCellHigh is vg13's VgCellHigh
+  categories: [ HideSpawnMenu ] # VG
   suffix: Full
   parent: BasePowerCell
   components:
@@ -464,3 +467,19 @@
       visible: false
   - type: Battery
     startingCharge: 0
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgCellCrap
+  id: PowerCellSmall
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCell
+  id: PowerCellMedium
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCellHigh
+  id: PowerCellHigh
+  categories: [ HideSpawnMenu ]

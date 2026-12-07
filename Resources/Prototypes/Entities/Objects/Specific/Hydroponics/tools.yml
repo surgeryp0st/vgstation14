@@ -1,7 +1,8 @@
 - type: entity
   name: mini hoe
   parent: BaseItem
-  id: HydroponicsToolMiniHoe
+  id: SS14HydroponicsToolMiniHoe # VG: dormant; HydroponicsToolMiniHoe is vg13's VgMinihoe
+  categories: [ HideSpawnMenu ] # VG
   description: It's used for removing weeds or scratching your back.
   components:
   - type: Tag
@@ -91,7 +92,8 @@
 - type: entity
   name: hatchet
   parent: BaseItem
-  id: HydroponicsToolHatchet
+  id: SS14HydroponicsToolHatchet # VG: dormant; HydroponicsToolHatchet is vg13's VgHatchet
+  categories: [ HideSpawnMenu ] # VG
   description: A very sharp axe blade upon a short fibremetal handle. It has a long history of chopping things, but now it is used for chopping wood.
   components:
   - type: Tool
@@ -124,7 +126,8 @@
 - type: entity
   name: spade
   parent: BaseItem
-  id: HydroponicsToolSpade
+  id: SS14HydroponicsToolSpade # VG: dormant; HydroponicsToolSpade is vg13's VgSpade
+  categories: [ HideSpawnMenu ] # VG
   description: A small tool for digging and moving dirt.
   components:
   - type: Tag
@@ -192,4 +195,20 @@
 - type: entity
   parent: VgWirecuttersClippers
   id: HydroponicsToolClippers
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgMinihoe
+  id: HydroponicsToolMiniHoe
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHatchet
+  id: HydroponicsToolHatchet
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSpade
+  id: HydroponicsToolSpade
   categories: [ HideSpawnMenu ]

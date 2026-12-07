@@ -225,7 +225,8 @@
 
 - type: entity
   parent: ClothingMaskClownBase
-  id: ClothingMaskClown
+  id: SS14ClothingMaskClown # VG: dormant; ClothingMaskClown is vg13's VgClownMask
+  categories: [ HideSpawnMenu ] # VG
   description: A clown mask featuring a foldable wig; a true prankster's attire.
   components:
   - type: Sprite
@@ -758,4 +759,10 @@
 - type: entity
   parent: VgMaskMuzzle
   id: ClothingMaskMuzzle
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgClownMask
+  id: ClothingMaskClown
   categories: [ HideSpawnMenu ]

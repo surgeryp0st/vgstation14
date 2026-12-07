@@ -73,7 +73,8 @@
 
 - type: entity
   parent: GasTankRoundBase
-  id: OxygenTank
+  id: SS14OxygenTank # VG: dormant; OxygenTank is vg13's VgTankOxygen
+  categories: [ HideSpawnMenu ] # VG
   name: oxygen tank
   description: A standard cylindrical gas tank for oxygen. It can hold 5 L of gas.
   components:
@@ -99,7 +100,8 @@
 
 - type: entity
   parent: GasTankRoundBase
-  id: EmergencyOxygenTank
+  id: SS14EmergencyOxygenTank # VG: dormant; EmergencyOxygenTank is vg13's VgTankEmergencyOxygen
+  categories: [ HideSpawnMenu ] # VG
   name: emergency oxygen tank
   description: An easily portable tank for emergencies. Contains very little oxygen, rated for survival use only. It can hold 0.66 L of gas.
   components:
@@ -131,7 +133,7 @@
       Steel: 100
 
 - type: entity
-  parent: EmergencyOxygenTank
+  parent: SS14EmergencyOxygenTank
   id: EmergencyNitrogenTank
   name: emergency nitrogen tank
   description: An easily portable tank for emergencies. Contains very little nitrogen, rated for survival use only. It can hold 0.66 L of gas.
@@ -147,8 +149,9 @@
     sprite: Objects/Tanks/emergency_red.rsi
 
 - type: entity
-  parent: EmergencyOxygenTank
-  id: ExtendedEmergencyOxygenTank
+  parent: SS14EmergencyOxygenTank
+  id: SS14ExtendedEmergencyOxygenTank # VG: dormant; ExtendedEmergencyOxygenTank is vg13's VgTankEmergencyOxygenEngi
+  categories: [ HideSpawnMenu ] # VG
   name: extended-capacity emergency oxygen tank
   description: An emergency tank with extended capacity. Technically rated for prolonged use. It can hold 1.5 L of gas.
   components:
@@ -167,7 +170,7 @@
     sprite: Objects/Tanks/emergency_extended.rsi
 
 - type: entity
-  parent: ExtendedEmergencyOxygenTank
+  parent: SS14ExtendedEmergencyOxygenTank
   id: ExtendedEmergencyNitrogenTank
   name: extended-capacity emergency nitrogen tank
   description: An emergency tank with extended capacity. Technically rated for prolonged use. It can hold 1.5 L of gas.
@@ -183,7 +186,7 @@
     sprite: Objects/Tanks/emergency_extended_red.rsi
 
 - type: entity
-  parent: ExtendedEmergencyOxygenTank
+  parent: SS14ExtendedEmergencyOxygenTank
   id: DoubleEmergencyOxygenTank
   name: double emergency oxygen tank
   description: A high-grade dual-tank emergency life support container. It holds a decent amount of oxygen for its small size. It can hold 2.5 L of gas.
@@ -224,7 +227,7 @@
     sprite: Objects/Tanks/emergency_double_red.rsi
 
 - type: entity
-  parent: EmergencyOxygenTank
+  parent: SS14EmergencyOxygenTank
   id: EmergencyFunnyOxygenTank
   name: funny emergency oxygen tank
   description: An easily portable tank for emergencies. Contains very little oxygen with an extra of funny gas, rated for survival use only. It can hold 0.66 L of gas.
@@ -250,7 +253,8 @@
 
 - type: entity
   parent: GasTankRoundBase
-  id: NitrousOxideTank
+  id: SS14NitrousOxideTank # VG: dormant; NitrousOxideTank is vg13's VgTankAnesthetic
+  categories: [ HideSpawnMenu ] # VG
   name: nitrous oxide tank
   description: Contains a mixture of air and nitrous oxide. Make sure you don't refill it with pure N2O. It can hold 5 L of gas.
   components:
@@ -266,7 +270,8 @@
 - type: entity
   # it's a square so no rolling dough
   parent: GasTankBase
-  id: PlasmaTank
+  id: SS14PlasmaTank # VG: dormant; PlasmaTank is vg13's VgTankPlasma
+  categories: [ HideSpawnMenu ] # VG
   name: plasma tank
   description: Contains dangerous plasma. Do not inhale. Extremely flammable. It can hold 5 L of gas.
   components:
@@ -281,3 +286,29 @@
     slots:
     - Belt
     - suitStorage
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgTankOxygen
+  id: OxygenTank
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgTankEmergencyOxygen
+  id: EmergencyOxygenTank
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgTankEmergencyOxygenEngi
+  id: ExtendedEmergencyOxygenTank
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgTankAnesthetic
+  id: NitrousOxideTank
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgTankPlasma
+  id: PlasmaTank
+  categories: [ HideSpawnMenu ]

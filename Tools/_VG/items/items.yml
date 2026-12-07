@@ -469,8 +469,8 @@
 /obj/item/weapon/folder/black: BoxFolderBlack
 /obj/item/weapon/folder/blue: BoxFolderBlue
 /obj/item/weapon/folder/green: BoxFolderGreen
-/obj/item/weapon/folder/orange: BoxFolderYellow
-/obj/item/weapon/folder/purple: BoxFolderBlue
+/obj/item/weapon/folder/orange: VgFolderOrange
+/obj/item/weapon/folder/purple: VgFolderPurple
 /obj/item/weapon/folder/red: BoxFolderRed
 /obj/item/weapon/folder/white: BoxFolderWhite
 /obj/item/weapon/folder/yellow: BoxFolderYellow
@@ -516,11 +516,11 @@
 /obj/item/weapon/paper_bin/white: PaperBin
 /obj/item/weapon/paper_bin/yellow: PaperBin
 /obj/item/weapon/pen: Pen
-/obj/item/weapon/pen/blue: Pen
+/obj/item/weapon/pen/blue: VgPenBlue
 /obj/item/weapon/pen/fountain: LuxuryPen
 /obj/item/weapon/pen/fountain/cap: PenCap
-/obj/item/weapon/pen/multi: Pen
-/obj/item/weapon/pen/red: Pen
+/obj/item/weapon/pen/multi: VgPenMulti
+/obj/item/weapon/pen/red: VgPenRed
 /obj/item/weapon/phone: PhoneInstrument
 /obj/item/weapon/pickaxe: Pickaxe
 /obj/item/weapon/pickaxe/drill: MiningDrill
@@ -590,7 +590,7 @@
 /obj/item/weapon/stamp/hos: RubberStampHos
 /obj/item/weapon/stamp/rd: RubberStampRd
 /obj/item/weapon/stamp/warden: RubberStampWarden
-/obj/item/weapon/stock_parts/manipulator: MicroManipulatorStockPart
+/obj/item/weapon/stock_parts/manipulator: VgManipulator
 /obj/item/weapon/stool: Stool
 /obj/item/weapon/stool/bar: StoolBar
 /obj/item/weapon/storage/backpack: ClothingBackpack
@@ -662,8 +662,8 @@
 /obj/item/weapon/storage/box/teargas: null
 /obj/item/weapon/storage/box/trackimp: VgBoxTrackingImplants
 /obj/item/weapon/storage/briefcase: BriefcaseBrown
-/obj/item/weapon/storage/fancy/cigarettes: CigPackGreen
-/obj/item/weapon/storage/fancy/cigarettes/dromedaryco: CigPackRed
+/obj/item/weapon/storage/fancy/cigarettes: VgCigPack
+/obj/item/weapon/storage/fancy/cigarettes/dromedaryco: VgCigPackDromedaryCo
 /obj/item/weapon/storage/fancy/crayons: CrayonBox
 /obj/item/weapon/storage/fancy/donut_box: VgFoodBoxDonut
 /obj/item/weapon/storage/fancy/egg_box: FoodContainerEgg

@@ -21,7 +21,8 @@
 
 - type: entity
   parent: SheetMetalBase
-  id: SheetSteel
+  id: SS14SheetSteel # VG: dormant; SheetSteel is vg13's VgSheetMetal
+  categories: [ HideSpawnMenu ] # VG
   name: steel
   suffix: Full
   components:
@@ -131,7 +132,8 @@
 
 - type: entity
   parent: SheetMetalBase
-  id: SheetPlasteel
+  id: SS14SheetPlasteel # VG: dormant; SheetPlasteel is vg13's VgSheetPlasteel
+  categories: [ HideSpawnMenu ] # VG
   name: plasteel
   suffix: Full
   components:
@@ -186,3 +188,14 @@
   - type: Stack
     stackType: Plasteel
     count: 1
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgSheetMetal
+  id: SheetSteel
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSheetPlasteel
+  id: SheetPlasteel
+  categories: [ HideSpawnMenu ]

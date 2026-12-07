@@ -41,7 +41,8 @@
 
 - type: entity
   parent: [ClothingShoesBootsMagBase]
-  id: ClothingShoesBootsMag
+  id: SS14ClothingShoesBootsMag # VG: dormant; ClothingShoesBootsMag is vg13's VgMagboots
+  categories: [ HideSpawnMenu ] # VG
 
 - type: entity
   parent: [ClothingShoesBootsMagBase, BaseGrandTheftContraband]
@@ -136,3 +137,9 @@
   components:
   - type: Action
     itemIconStyle: BigItem
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgMagboots
+  id: ClothingShoesBootsMag
+  categories: [ HideSpawnMenu ]

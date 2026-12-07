@@ -17,7 +17,8 @@
 
 - type: entity
   parent: IngotBase
-  id: IngotGold
+  id: SS14IngotGold # VG: dormant; IngotGold is vg13's VgSheetGold
+  categories: [ HideSpawnMenu ] # VG
   name: gold bar
   suffix: Full
   components:
@@ -94,3 +95,9 @@
     state: silver
   - type: Stack
     count: 1
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgSheetGold
+  id: IngotGold
+  categories: [ HideSpawnMenu ]

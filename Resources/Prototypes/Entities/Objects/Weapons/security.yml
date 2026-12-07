@@ -1,7 +1,8 @@
 - type: entity
   name: stun baton
   parent: [BaseItem, BaseSecurityContraband]
-  id: Stunbaton
+  id: SS14Stunbaton # VG: dormant; Stunbaton is vg13's VgStunBaton
+  categories: [ HideSpawnMenu ] # VG
   description: A stun baton for incapacitating people with. Has advanced wrist strap technology to prevent cadets accidentally dropping it.
   components:
   - type: Sprite
@@ -147,7 +148,8 @@
 - type: entity
   name: flash
   parent: [BaseItem, BaseSecurityScienceCommandContraband]
-  id: Flash
+  id: SS14Flash # VG: dormant; Flash is vg13's VgFlash
+  categories: [ HideSpawnMenu ] # VG
   description: An ultrabright flashbulb with a trigger, which causes the victim to be dazed and lose their eyesight for a moment. Useless when burnt out.
   components:
     - type: Sprite
@@ -255,3 +257,14 @@
         - !type:PlaySoundBehavior
           sound:
             collection: MetalGlassBreak
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgStunBaton
+  id: Stunbaton
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFlash
+  id: Flash
+  categories: [ HideSpawnMenu ]

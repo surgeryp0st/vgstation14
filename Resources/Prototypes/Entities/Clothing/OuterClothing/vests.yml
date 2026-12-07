@@ -3,7 +3,8 @@
 #Hazard vest
 - type: entity
   parent: ClothingOuterStorageBase
-  id: ClothingOuterVestHazard
+  id: SS14ClothingOuterVestHazard # VG: dormant; ClothingOuterVestHazard is vg13's VgHazardVest
+  categories: [ HideSpawnMenu ] # VG
   name: hi-viz vest
   description: A high-visibility vest used in work zones.
   components:
@@ -100,4 +101,10 @@
 - type: entity
   parent: VgSuitWcoat
   id: ClothingOuterVest
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgHazardVest
+  id: ClothingOuterVestHazard
   categories: [ HideSpawnMenu ]

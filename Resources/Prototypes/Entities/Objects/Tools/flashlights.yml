@@ -1,7 +1,8 @@
 - type: entity
   name: flashlight
   parent: BaseItem
-  id: FlashlightLantern
+  id: SS14FlashlightLantern # VG: dormant; FlashlightLantern is vg13's VgFlashlight
+  categories: [ HideSpawnMenu ] # VG
   description: It lights the way to freedom.
   components:
   - type: Tag
@@ -78,7 +79,7 @@
 
 - type: entity
   name: seclite
-  parent: [FlashlightLantern, BaseSecurityContraband]
+  parent: [SS14FlashlightLantern, BaseSecurityContraband]
   id: FlashlightSeclite
   description: A robust flashlight used by security.
   components:
@@ -136,3 +137,9 @@
     slots:
       cell_slot:
         name: power-cell-slot-component-slot-name-default
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgFlashlight
+  id: FlashlightLantern
+  categories: [ HideSpawnMenu ]

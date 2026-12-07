@@ -94,7 +94,8 @@
 # Brown Shoes
 - type: entity
   parent: ClothingShoesBaseButcherable
-  id: ClothingShoesColorBrown
+  id: SS14ClothingShoesColorBrown # VG: dormant; ClothingShoesColorBrown is vg13's VgShoesBrown
+  categories: [ HideSpawnMenu ] # VG
   name: brown shoes
   description: A pair of brown shoes.
   components:
@@ -276,3 +277,9 @@
       - state: equipped-FEET
         color: "#9C0DE1"
       - state: soles-equipped-FEET
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgShoesBrown
+  id: ClothingShoesColorBrown
+  categories: [ HideSpawnMenu ]

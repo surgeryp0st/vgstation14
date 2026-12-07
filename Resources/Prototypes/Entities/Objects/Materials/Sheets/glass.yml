@@ -14,7 +14,8 @@
 
 - type: entity
   parent: SheetGlassBase
-  id: SheetGlass
+  id: SS14SheetGlass # VG: dormant; SheetGlass is vg13's VgSheetGlass
+  categories: [ HideSpawnMenu ] # VG
   suffix: Full
   components:
   - type: PhysicalComposition
@@ -86,7 +87,8 @@
 
 - type: entity
   parent: SheetGlassBase
-  id: SheetRGlass
+  id: SS14SheetRGlass # VG: dormant; SheetRGlass is vg13's VgSheetRglass
+  categories: [ HideSpawnMenu ] # VG
   name: reinforced glass
   description: A reinforced sheet of glass.
   suffix: Full
@@ -447,3 +449,14 @@
   - type: Stack
     stackType: ClockworkGlass
     count: 1
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgSheetGlass
+  id: SheetGlass
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSheetRglass
+  id: SheetRGlass
+  categories: [ HideSpawnMenu ]

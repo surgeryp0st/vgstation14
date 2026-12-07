@@ -5,7 +5,8 @@
 
 - type: entity
   parent: BaseItem
-  id: BikeHorn
+  id: SS14BikeHorn # VG: dormant; BikeHorn is vg13's VgBikehorn
+  categories: [ HideSpawnMenu ] # VG
   name: bike horn
   description: A horn off of a bicycle.
   components:
@@ -91,7 +92,7 @@
         Blunt: 5
 
 - type: entity
-  parent: BikeHorn
+  parent: SS14BikeHorn
   id: GoldenBikeHorn
   name: golden honker
   description: A happy honk prize, pray to the gods for your reward.
@@ -116,7 +117,7 @@
     color: "#ffca1b"
 
 - type: entity
-  parent: BikeHorn
+  parent: SS14BikeHorn
   id: BananiumHorn
   name: bananium horn
   description: An air horn made from bananium.
@@ -285,7 +286,8 @@
 
 - type: entity
   parent: BaseRubberToy
-  id: ToyRubberDuck
+  id: SS14ToyRubberDuck # VG: dormant; ToyRubberDuck is vg13's VgRubberDucky
+  categories: [ HideSpawnMenu ] # VG
   name: rubber ducky
   description: Not carried here by ocean currents.
   components:
@@ -500,4 +502,15 @@
 - type: entity
   parent: VgGashaSkub
   id: Skub
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBikehorn
+  id: BikeHorn
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgRubberDucky
+  id: ToyRubberDuck
   categories: [ HideSpawnMenu ]

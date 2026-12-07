@@ -1,7 +1,8 @@
 - type: entity
   name: gas analyzer
   parent: BaseItem
-  id: GasAnalyzer
+  id: SS14GasAnalyzer # VG: dormant; GasAnalyzer is vg13's VgAnalyzer
+  categories: [ HideSpawnMenu ] # VG
   description: A hand-held environmental scanner which reports current gas levels.
   components:
   - type: Sprite
@@ -38,3 +39,9 @@
     - PipeNetworks
     - Pipes
     - GasCanisters
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgAnalyzer
+  id: GasAnalyzer
+  categories: [ HideSpawnMenu ]

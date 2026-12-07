@@ -55,7 +55,8 @@
 
 - type: entity
   parent: BaseDeskBell
-  id: DeskBell
+  id: SS14DeskBell # VG: dormant; DeskBell is vg13's VgDeskbell
+  categories: [ HideSpawnMenu ] # VG
   name: desk bell
   description: The cornerstone of any customer service job. You feel an unending urge to ring it.
   components:
@@ -185,3 +186,9 @@
     sound: *HornSound
   - type: EmitSoundOnCollide
     sound: *HornSound
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgDeskbell
+  id: DeskBell
+  categories: [ HideSpawnMenu ]

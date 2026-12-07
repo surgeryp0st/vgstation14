@@ -32,7 +32,8 @@
 - type: entity
   name: handcuffs
   description: Used to detain criminals and other assholes.
-  id: Handcuffs
+  id: SS14Handcuffs # VG: dormant; Handcuffs is vg13's VgHandcuffs
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseHandcuffs
   components:
   - type: UseDelay
@@ -151,7 +152,8 @@
 
 - type: entity
   parent: BaseHandcuffs
-  id: ClothingOuterStraightjacket
+  id: SS14ClothingOuterStraightjacket # VG: dormant; ClothingOuterStraightjacket is vg13's VgStraitJacket
+  categories: [ HideSpawnMenu ] # VG
   name: straitjacket
   description: Used to restrain those who may cause harm to themselves or others.
   components:
@@ -166,3 +168,14 @@
   - type: Sprite
     sprite: Clothing/OuterClothing/Misc/straight_jacket.rsi
     state: icon
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgHandcuffs
+  id: Handcuffs
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgStraitJacket
+  id: ClothingOuterStraightjacket
+  categories: [ HideSpawnMenu ]

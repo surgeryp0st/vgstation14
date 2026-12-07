@@ -1059,3 +1059,1606 @@
     sprite: _VG/obj/reskin/pickaxeshovel.rsi
   - type: Item
     sprite: _VG/obj/reskin/pickaxeshovel.rsi
+
+# vg13 /obj/item/tool/crowbar
+- type: entity
+  parent: SS14Crowbar
+  id: VgCrowbar
+  name: "crowbar"
+  description: "Used to hit floors."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/crowbar.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/crowbar.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/crowbar.rsi
+
+# vg13 /obj/item/tool/crowbar/red
+- type: entity
+  parent: SS14CrowbarRed
+  id: VgCrowbarRed
+  name: "crowbar"
+  description: "Rise and shine."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/crowbarred.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/crowbarred.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/crowbarred.rsi
+
+# vg13 /obj/item/tool/screwdriver
+- type: entity
+  parent: SS14Screwdriver
+  id: VgScrewdriver
+  name: "screwdriver"
+  description: "You can be totally screwy with this."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/screwdriver.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/screwdriver.rsi
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        screwdriver: ''
+        screwdriver2: ''
+        screwdriver3: ''
+        screwdriver4: ''
+        screwdriver5: ''
+        screwdriver6: ''
+        screwdriver7: ''
+
+# vg13 /obj/item/tool/wirecutters
+- type: entity
+  parent: SS14Wirecutter
+  id: VgWirecutters
+  name: "wirecutters"
+  description: "This cuts wires."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/wirecutters.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/wirecutters.rsi
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        cutters: ''
+        cutters-y: ''
+
+# vg13 /obj/item/tool/weldingtool
+- type: entity
+  parent: SS14Welder
+  id: VgWeldingtool
+  name: "welding tool"
+  description: "Ensure the switch is safely in the off position before refueling."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/weldingtool.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/weldingtool.rsi
+
+# vg13 /obj/item/tool/wrench
+- type: entity
+  parent: SS14Wrench
+  id: VgWrench
+  name: "wrench"
+  description: "A wrench with common uses. Can be found in your hand."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/wrench.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/wrench.rsi
+
+# vg13 /obj/item/device/multitool
+- type: entity
+  parent: SS14Multitool
+  id: VgMultitool
+  name: "multitool"
+  description: "Used for pulsing wires to test which to cut. Not recommended by doctors."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/multitool.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/multitool.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/multitool.rsi
+
+# vg13 /obj/item/device/t_scanner
+- type: entity
+  parent: SS14TRayScanner
+  id: VgTScanner
+  name: "T-ray scanner"
+  description: "A terahertz-ray emitter and scanner that can pick up the faintest traces of energy, used to detect the invisible."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/tscanner.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/tscanner.rsi
+
+# vg13 /obj/item/device/analyzer
+- type: entity
+  parent: SS14GasAnalyzer
+  id: VgAnalyzer
+  name: "atmospheric analyzer"
+  description: "A hand-held environment scanner which reports data about gas mixtures."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/analyzer.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/analyzer.rsi
+
+# vg13 /obj/item/device/flash
+- type: entity
+  parent: SS14Flash
+  id: VgFlash
+  name: "flash"
+  description: "Used for blinding and being an asshole."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/flash.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/flash.rsi
+
+# vg13 /obj/item/device/flashlight
+- type: entity
+  parent: SS14FlashlightLantern
+  id: VgFlashlight
+  name: "flashlight"
+  description: "A hand-held emergency light."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/flashlight.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/flashlight.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/flashlight.rsi
+
+# vg13 /obj/item/device/flashlight/lamp
+- type: entity
+  parent: SS14LampGold
+  id: VgFlashlightLamp
+  name: "desk lamp"
+  description: "A desk lamp with an adjustable mount."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/flashlightlamp.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/flashlightlamp.rsi
+
+# vg13 /obj/item/device/flashlight/lamp/green
+- type: entity
+  parent: SS14Lamp
+  id: VgFlashlightLampGreen
+  name: "desk lamp"
+  description: "A classic green-shaded desk lamp."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/flashlightlampgreen.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/flashlightlampgreen.rsi
+
+# vg13 /obj/item/device/flashlight/lantern
+- type: entity
+  parent: SS14Lantern
+  id: VgFlashlightLantern
+  name: "lantern"
+  description: "A mining lantern."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/flashlightlantern.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/flashlightlantern.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/flashlightlantern.rsi
+
+# vg13 /obj/item/weapon/extinguisher
+- type: entity
+  parent: SS14FireExtinguisher
+  id: VgExtinguisher
+  name: "fire extinguisher"
+  description: "A traditional red fire extinguisher."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/extinguisher.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/extinguisher.rsi
+
+# vg13 /obj/item/device/radio
+- type: entity
+  parent: SS14RadioHandheld
+  id: VgRadio
+  name: "station bounced radio"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/radio.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/radio.rsi
+
+# vg13 /obj/item/device/gps/planetary
+- type: entity
+  parent: SS14HandheldGPSBasic
+  id: VgGpsPlanetary
+  name: "global positioning system"
+  description: "A specialized GPS device designed for planetary exploration. Only tracks other devices on the same planet. Features an emergency distress beacon."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/gpsplanetary.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/gpsplanetary.rsi
+
+# vg13 /obj/item/device/radio/headset/headset_eng
+- type: entity
+  parent: SS14ClothingHeadsetEngineering
+  id: VgHeadsetEng
+  name: "engineering radio headset"
+  description: "When the engineers wish to chat like girls. To access the engineering channel, use :e."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headseteng.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headseteng.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headseteng.rsi
+
+# vg13 /obj/item/device/radio/headset/headset_med
+- type: entity
+  parent: SS14ClothingHeadsetMedical
+  id: VgHeadsetMed
+  name: "medical radio headset"
+  description: "A headset for the trained staff of the medbay. To access the medical channel, use :m."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headsetmed.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headsetmed.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headsetmed.rsi
+
+# vg13 /obj/item/device/radio/headset/headset_sci
+- type: entity
+  parent: SS14ClothingHeadsetScience
+  id: VgHeadsetSci
+  name: "science radio headset"
+  description: "A sciency headset. Like usual. To access the science channel, use :n."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headsetsci.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headsetsci.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headsetsci.rsi
+
+# vg13 /obj/item/weapon/hatchet
+- type: entity
+  parent: SS14HydroponicsToolHatchet
+  id: VgHatchet
+  name: "hatchet"
+  description: "A very sharp axe blade upon a short wooden handle. It has a long history of chopping things, but now it is used for chopping wood."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/hatchet.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/hatchet.rsi
+
+# vg13 /obj/item/weapon/minihoe
+- type: entity
+  parent: SS14HydroponicsToolMiniHoe
+  id: VgMinihoe
+  name: "mini hoe"
+  description: "It's used for removing weeds or scratching your back."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/minihoe.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/minihoe.rsi
+
+# vg13 /obj/item/weapon/pickaxe/shovel/spade
+- type: entity
+  parent: SS14HydroponicsToolSpade
+  id: VgSpade
+  name: "spade"
+  description: "A small tool for digging and moving dirt."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/spade.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/spade.rsi
+
+# vg13 /obj/item/weapon/cell
+- type: entity
+  parent: SS14PowerCellMedium
+  id: VgCell
+  name: "power cell"
+  description: "A rechargeable electrochemical power cell."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/cell.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/cell.rsi
+
+# vg13 /obj/item/weapon/cell/crap
+- type: entity
+  parent: SS14PowerCellSmall
+  id: VgCellCrap
+  name: "Nanotrasen brand rechargeable AA battery"
+  description: "You can't top the plasma top."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/cellcrap.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/cellcrap.rsi
+
+# vg13 /obj/item/weapon/cell/high
+- type: entity
+  parent: SS14PowerCellHigh
+  id: VgCellHigh
+  name: "high-capacity power cell"
+  description: "A rechargeable electrochemical power cell."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/cellhigh.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/cellhigh.rsi
+
+# vg13 /obj/item/weapon/shield/riot
+- type: entity
+  parent: SS14RiotShield
+  id: VgShieldRiot
+  name: "riot shield"
+  description: "A shield adept at blocking blunt objects from connecting with the shield's wielder."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/shieldriot.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/shieldriot.rsi
+
+# vg13 /obj/item/weapon/handcuffs
+- type: entity
+  parent: SS14Handcuffs
+  id: VgHandcuffs
+  name: "handcuffs"
+  description: "Use this to keep prisoners in line."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/handcuffs.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/handcuffs.rsi
+
+# vg13 /obj/item/weapon/soap
+- type: entity
+  parent: SS14Soap
+  id: VgSoap
+  name: "soap"
+  description: "A cheap bar of soap. Doesn't smell."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/soap.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/soap.rsi
+
+# vg13 /obj/item/weapon/soap/nanotrasen
+- type: entity
+  parent: SS14SoapNT
+  id: VgSoapNanotrasen
+  name: "soap"
+  description: "A Nanotrasen brand bar of soap. Smells of plasma."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/soapnanotrasen.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/soapnanotrasen.rsi
+
+# vg13 /obj/item/weapon/soap/deluxe
+- type: entity
+  parent: SS14SoapDeluxe
+  id: VgSoapDeluxe
+  name: "soap"
+  description: "A deluxe Waffle Co. brand bar of soap. Smells of condoms."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/soapdeluxe.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/soapdeluxe.rsi
+
+# vg13 /obj/item/weapon/mop
+- type: entity
+  parent: SS14MopItem
+  id: VgMop
+  name: "mop"
+  description: "The world of janitalia wouldn't be complete without a mop."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/mop.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/mop.rsi
+
+# vg13 /obj/item/weapon/lighter/random
+- type: entity
+  parent: SS14CheapLighter
+  id: VgLighter
+  name: "cheap lighter"
+  description: "A budget lighter. More likely lit more fingers than it did light smokes."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/lighter.rsi
+    layers:
+    - map:
+      - skin
+      state: lighter-g
+    - map:
+      - flame
+      shader: unshaded
+      state: lighter_flame
+      visible: false
+  - type: Item
+    sprite: _VG/obj/reskin/lighter.rsi
+  - type: RandomSprite
+    available:
+    - skin:
+        lighter-g: ''
+        lighter-r: ''
+        lighter-y: ''
+        lighter-c: ''
+
+# vg13 /obj/item/stack/cable_coil
+- type: entity
+  parent: SS14CableApcStack
+  id: VgCableCoil
+  name: "cable coil"
+  description: "A coil of power cable."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/cablecoil.rsi
+    color: "#FF0000"
+  - type: Item
+    sprite: _VG/obj/reskin/cablecoil.rsi
+
+# vg13 /obj/item/stack/ore/iron
+- type: entity
+  parent: SS14SteelOre
+  id: VgOreIron
+  name: "iron ore"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/oreiron.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/oreiron.rsi
+
+# vg13 /obj/item/stack/ore/silver
+- type: entity
+  parent: SS14SilverOre
+  id: VgOreSilver
+  name: "silver ore"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/oresilver.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/oresilver.rsi
+
+# vg13 /obj/item/stack/rcd_ammo
+- type: entity
+  parent: SS14RCDAmmo
+  id: VgRcdAmmo
+  name: "compressed matter cartridge"
+  description: "Highly compressed matter in a cartridge form, used in various fabricators."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/rcdammo.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/rcdammo.rsi
+
+# vg13 /obj/item/stack/rods
+- type: entity
+  parent: SS14PartRodMetal
+  id: VgRods
+  name: "metal rod"
+  description: "Some rods. Can be used for building, or something."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/rods.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/rods.rsi
+
+# vg13 /obj/item/stack/sheet/cardboard
+- type: entity
+  parent: SS14MaterialCardboard
+  id: VgSheetCardboard
+  name: "cardboard"
+  description: "Large sheets of card, like boxes folded flat."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/sheetcardboard.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/sheetcardboard.rsi
+
+# vg13 /obj/item/stack/sheet/glass/glass
+- type: entity
+  parent: SS14SheetGlass
+  id: VgSheetGlass
+  name: "glass"
+  description: "HOLY SHEET! That is a lot of glass."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/sheetglass.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/sheetglass.rsi
+
+# vg13 /obj/item/stack/sheet/glass/rglass
+- type: entity
+  parent: SS14SheetRGlass
+  id: VgSheetRglass
+  name: "reinforced glass"
+  description: "Glass which seems to have rods or something stuck in them."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/sheetrglass.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/sheetrglass.rsi
+
+# vg13 /obj/item/stack/sheet/metal
+- type: entity
+  parent: SS14SheetSteel
+  id: VgSheetMetal
+  name: "metal"
+  description: "Sheets made out of metal. It has been dubbed Metal Sheets."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/sheetmetal.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/sheetmetal.rsi
+
+# vg13 /obj/item/stack/sheet/mineral/gold
+- type: entity
+  parent: SS14IngotGold
+  id: VgSheetGold
+  name: "gold"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/sheetgold.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/sheetgold.rsi
+
+# vg13 /obj/item/stack/sheet/mineral/plasma
+- type: entity
+  parent: SS14SheetPlasma
+  id: VgSheetPlasma
+  name: "solid plasma"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/sheetplasma.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/sheetplasma.rsi
+
+# vg13 /obj/item/stack/sheet/mineral/plastic
+- type: entity
+  parent: SS14SheetPlastic
+  id: VgSheetPlastic
+  name: "plastic"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/sheetplastic.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/sheetplastic.rsi
+
+# vg13 /obj/item/stack/sheet/plasteel
+- type: entity
+  parent: SS14SheetPlasteel
+  id: VgSheetPlasteel
+  name: "plasteel"
+  description: "This sheet is an alloy of iron and plasma."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/sheetplasteel.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/sheetplasteel.rsi
+
+# vg13 /obj/item/weapon/paper
+- type: entity
+  parent: SS14Paper
+  id: VgPaper
+  name: "paper"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/paper.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/paper.rsi
+
+# vg13 /obj/item/weapon/paper_bin
+- type: entity
+  parent: SS14PaperBin
+  id: VgPaperBin
+  name: "paper bin"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/paperbin.rsi
+
+# vg13 /obj/item/weapon/pen
+- type: entity
+  parent: SS14Pen
+  id: VgPen
+  name: "pen"
+  description: "It's a normal black ink pen."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/pen.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/pen.rsi
+
+# vg13 /obj/item/weapon/pen/blue
+- type: entity
+  parent: VgPen
+  id: VgPenBlue
+  name: "pen"
+  description: "It's a normal blue ink pen."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/penblue.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/penblue.rsi
+
+# vg13 /obj/item/weapon/pen/red
+- type: entity
+  parent: VgPen
+  id: VgPenRed
+  name: "pen"
+  description: "It's a normal red ink pen."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/penred.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/penred.rsi
+
+# vg13 /obj/item/weapon/pen/multi
+- type: entity
+  parent: VgPen
+  id: VgPenMulti
+  name: "multi-pen"
+  description: "It's a multicolor ink pen with three different ink colors. Its color is currently set to black."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/penmulti.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/penmulti.rsi
+
+# vg13 /obj/item/weapon/pen/fountain
+- type: entity
+  parent: SS14LuxuryPen
+  id: VgPenFountain
+  name: "fountain pen"
+  description: "A fancy fountain pen, for when you really want to impress. The nib is quite sharp."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/penfountain.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/penfountain.rsi
+
+# vg13 /obj/item/weapon/pen/fountain/cap
+- type: entity
+  parent: SS14PenCap
+  id: VgPenFountainCap
+  name: "captain's fountain pen"
+  description: "A fancy fountain pen, for when you really want to impress. This one comes in a commanding navy and gold. The nib is quite sharp."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/penfountaincap.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/penfountaincap.rsi
+
+# vg13 /obj/item/weapon/folder
+- type: entity
+  parent: SS14BoxFolderGreyEmpty
+  id: VgFolder
+  name: "folder"
+  description: "A folder."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/folder.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/reskin/folder.rsi
+
+# vg13 /obj/item/weapon/folder/black
+- type: entity
+  parent: SS14BoxFolderBlackEmpty
+  id: VgFolderBlack
+  name: "folder"
+  description: "A folder."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/folderblack.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/reskin/folderblack.rsi
+
+# vg13 /obj/item/weapon/folder/blue
+- type: entity
+  parent: SS14BoxFolderBlueEmpty
+  id: VgFolderBlue
+  name: "folder"
+  description: "A folder."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/folderblue.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/reskin/folderblue.rsi
+
+# vg13 /obj/item/weapon/folder/green
+- type: entity
+  parent: SS14BoxFolderGreenEmpty
+  id: VgFolderGreen
+  name: "folder"
+  description: "A folder."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/foldergreen.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/reskin/foldergreen.rsi
+
+# vg13 /obj/item/weapon/folder/red
+- type: entity
+  parent: SS14BoxFolderRedEmpty
+  id: VgFolderRed
+  name: "folder"
+  description: "A folder."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/folderred.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/reskin/folderred.rsi
+
+# vg13 /obj/item/weapon/folder/white
+- type: entity
+  parent: SS14BoxFolderWhiteEmpty
+  id: VgFolderWhite
+  name: "folder"
+  description: "A folder."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/folderwhite.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/reskin/folderwhite.rsi
+
+# vg13 /obj/item/weapon/folder/yellow
+- type: entity
+  parent: SS14BoxFolderYellowEmpty
+  id: VgFolderYellow
+  name: "folder"
+  description: "A folder."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/folderyellow.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/reskin/folderyellow.rsi
+
+# vg13 /obj/item/weapon/folder/orange
+- type: entity
+  parent: VgFolderYellow
+  id: VgFolderOrange
+  name: "folder"
+  description: "A folder."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/folderorange.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/folderorange.rsi
+
+# vg13 /obj/item/weapon/folder/purple
+- type: entity
+  parent: VgFolderBlue
+  id: VgFolderPurple
+  name: "folder"
+  description: "A folder."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/folderpurple.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/folderpurple.rsi
+
+# vg13 /obj/item/weapon/stamp/captain
+- type: entity
+  parent: SS14RubberStampCaptain
+  id: VgStampCaptain
+  name: "captain's rubber stamp"
+  description: "A rubber stamp for stamping important documents."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/stampcaptain.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/stampcaptain.rsi
+
+# vg13 /obj/item/weapon/stamp/ce
+- type: entity
+  parent: SS14RubberStampCE
+  id: VgStampCe
+  name: "chief engineer's rubber stamp"
+  description: "A rubber stamp for stamping important documents."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/stampce.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/stampce.rsi
+
+# vg13 /obj/item/weapon/stamp/cmo
+- type: entity
+  parent: SS14RubberStampCMO
+  id: VgStampCmo
+  name: "chief medical officer's rubber stamp"
+  description: "A rubber stamp for stamping important documents."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/stampcmo.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/stampcmo.rsi
+
+# vg13 /obj/item/weapon/stamp/denied
+- type: entity
+  parent: SS14RubberStampDenied
+  id: VgStampDenied
+  name: "DENIED rubber stamp"
+  description: "A rubber stamp for stamping important documents."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/stampdenied.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/stampdenied.rsi
+
+# vg13 /obj/item/weapon/stamp/hop
+- type: entity
+  parent: SS14RubberStampHop
+  id: VgStampHop
+  name: "head of personnel's rubber stamp"
+  description: "A rubber stamp for stamping important documents."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/stamphop.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/stamphop.rsi
+
+# vg13 /obj/item/weapon/stamp/hos
+- type: entity
+  parent: SS14RubberStampHos
+  id: VgStampHos
+  name: "head of security's rubber stamp"
+  description: "A rubber stamp for stamping important documents."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/stamphos.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/stamphos.rsi
+
+# vg13 /obj/item/weapon/stamp/rd
+- type: entity
+  parent: SS14RubberStampRd
+  id: VgStampRd
+  name: "research director's rubber stamp"
+  description: "A rubber stamp for stamping important documents."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/stamprd.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/stamprd.rsi
+
+# vg13 /obj/item/weapon/stamp/warden
+- type: entity
+  parent: SS14RubberStampWarden
+  id: VgStampWarden
+  name: "warden's rubber stamp"
+  description: "A rubber stamp for stamping important documents."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/stampwarden.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/stampwarden.rsi
+
+# vg13 /obj/item/weapon/book/manual/security_space_law
+- type: entity
+  parent: SS14BookSpaceLaw
+  id: VgBookSpaceLaw
+  name: "Space Law"
+  description: "A set of Nanotrasen guidelines for keeping law and order on their space stations."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/bookspacelaw.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/reskin/bookspacelaw.rsi
+
+# vg13 /obj/item/weapon/bedsheet
+- type: entity
+  parent: SS14BedsheetWhite
+  id: VgBedsheet
+  name: "bedsheet"
+  description: "A surprisingly soft linen bedsheet."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/bedsheet.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/bedsheet.rsi
+
+# vg13 /obj/item/weapon/bedsheet/captain
+- type: entity
+  parent: SS14BedsheetCaptain
+  id: VgBedsheetCaptain
+  name: "bedsheet"
+  description: "A surprisingly soft linen bedsheet."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/bedsheetcaptain.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/bedsheetcaptain.rsi
+
+# vg13 /obj/item/weapon/bedsheet/green
+- type: entity
+  parent: SS14BedsheetGreen
+  id: VgBedsheetGreen
+  name: "bedsheet"
+  description: "A surprisingly soft linen bedsheet."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/bedsheetgreen.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/bedsheetgreen.rsi
+
+# vg13 /obj/item/weapon/bedsheet/hos
+- type: entity
+  parent: SS14BedsheetHOS
+  id: VgBedsheetHos
+  name: "bedsheet"
+  description: "A surprisingly soft linen bedsheet."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/bedsheethos.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/bedsheethos.rsi
+
+# vg13 /obj/item/weapon/bedsheet/medical
+- type: entity
+  parent: SS14BedsheetMedical
+  id: VgBedsheetMedical
+  name: "bedsheet"
+  description: "A surprisingly soft linen bedsheet."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/bedsheetmedical.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/bedsheetmedical.rsi
+
+# vg13 /obj/item/weapon/bedsheet/orange
+- type: entity
+  parent: SS14BedsheetOrange
+  id: VgBedsheetOrange
+  name: "bedsheet"
+  description: "A surprisingly soft linen bedsheet."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/bedsheetorange.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/bedsheetorange.rsi
+
+# vg13 /obj/item/weapon/bedsheet/red
+- type: entity
+  parent: SS14BedsheetRed
+  id: VgBedsheetRed
+  name: "bedsheet"
+  description: "A surprisingly soft linen bedsheet."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/bedsheetred.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/bedsheetred.rsi
+
+# vg13 /obj/item/weapon/tank/oxygen
+- type: entity
+  parent: SS14OxygenTank
+  id: VgTankOxygen
+  name: "oxygen tank"
+  description: "A tank of oxygen."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/tankoxygen.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/tankoxygen.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/tankoxygen.rsi
+
+# vg13 /obj/item/weapon/tank/anesthetic
+- type: entity
+  parent: SS14NitrousOxideTank
+  id: VgTankAnesthetic
+  name: "anesthetic tank"
+  description: "A tank with an N2O/O2 gas mix."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/tankanesthetic.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/tankanesthetic.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/tankanesthetic.rsi
+
+# vg13 /obj/item/weapon/tank/plasma
+- type: entity
+  parent: SS14PlasmaTank
+  id: VgTankPlasma
+  name: "plasma tank"
+  description: "Contains dangerous plasma. Do not inhale. Warning: extremely flammable."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/tankplasma.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/tankplasma.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/tankplasma.rsi
+
+# vg13 /obj/item/weapon/tank/emergency_oxygen
+- type: entity
+  parent: SS14EmergencyOxygenTank
+  id: VgTankEmergencyOxygen
+  name: "emergency oxygen tank"
+  description: "Used for emergencies. Contains very little oxygen, so try to conserve it until you actually need it."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/tankemergencyoxygen.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/tankemergencyoxygen.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/tankemergencyoxygen.rsi
+
+# vg13 /obj/item/weapon/tank/emergency_oxygen/engi
+- type: entity
+  parent: SS14ExtendedEmergencyOxygenTank
+  id: VgTankEmergencyOxygenEngi
+  name: "extended-capacity emergency oxygen tank"
+  description: "Used for emergencies. Contains very little oxygen, so try to conserve it until you actually need it."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/tankemergencyoxygenengi.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/tankemergencyoxygenengi.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/tankemergencyoxygenengi.rsi
+
+# vg13 /obj/item/weapon/tank/jetpack
+- type: entity
+  parent: SS14JetpackBlue
+  id: VgJetpack
+  name: "Jetpack (Empty)"
+  description: "A tank of compressed gas for use as propulsion in zero-gravity areas. Use with caution."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/jetpack.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/jetpack.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/jetpack.rsi
+
+# vg13 /obj/item/weapon/dice
+- type: entity
+  parent: SS14d6Dice
+  id: VgDice
+  name: "d6"
+  description: "A die with six sides. Basic and servicable."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/dice.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/dice.rsi
+
+# vg13 /obj/item/weapon/dice/d20
+- type: entity
+  parent: SS14d20Dice
+  id: VgDiceD20
+  name: "d20"
+  description: "A die with twenty sides. The prefered die to throw at the GM."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/diced20.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/diced20.rsi
+
+# vg13 /obj/item/weapon/storage/pill_bottle/dice
+- type: entity
+  parent: SS14DiceBag
+  id: VgDiceBag
+  name: "bag of dice"
+  description: "Contains all the luck you'll ever need."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/dicebag.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/dicebag.rsi
+
+# vg13 /obj/item/toy/plushie/carp
+- type: entity
+  parent: SS14PlushieCarp
+  id: VgPlushieCarp
+  name: "plush carp"
+  description: "Can not be used as a distraction during a space carp attack."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/plushiecarp.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/plushiecarp.rsi
+
+# vg13 /obj/item/weapon/bikehorn
+- type: entity
+  parent: SS14BikeHorn
+  id: VgBikehorn
+  name: "bike horn"
+  description: "A horn off of a bicycle."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/bikehorn.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/bikehorn.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/bikehorn.rsi
+
+# vg13 /obj/item/weapon/bikehorn/rubberducky
+- type: entity
+  parent: SS14ToyRubberDuck
+  id: VgRubberDucky
+  name: "rubber ducky"
+  description: "Rubber ducky, you're the one, you make bathtime lots of fuuun. Rubber ducky, I'm awfully fooooond of yooooouuuu~"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/rubberducky.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/rubberducky.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/rubberducky.rsi
+
+# vg13 /obj/item/weapon/cane
+- type: entity
+  parent: SS14Cane
+  id: VgCane
+  name: "cane"
+  description: "A cane used by a true gentlemen. Or a clown."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/cane.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/cane.rsi
+
+# vg13 /obj/item/weapon/stool
+- type: entity
+  parent: SS14Stool
+  id: VgStool
+  name: "stool"
+  description: "Apply butt."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/stool.rsi
+
+# vg13 /obj/item/weapon/stool/bar
+- type: entity
+  parent: SS14StoolBar
+  id: VgStoolBar
+  name: "bar stool"
+  description: "Apply butt. Get drunk."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/stoolbar.rsi
+
+# vg13 /obj/item/weapon/pocket_mirror/scissors
+- type: entity
+  parent: SS14BarberScissors
+  id: VgScissors
+  name: "barber scissors"
+  description: "Scissors designed for cutting and styling hair."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/scissors.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/scissors.rsi
+
+# vg13 /obj/item/device/deskbell
+- type: entity
+  parent: SS14DeskBell
+  id: VgDeskbell
+  name: "desk bell"
+  description: "Ding. Ding."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/deskbell.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/deskbell.rsi
+
+# vg13 /obj/item/clothing/accessory/tie/red
+- type: entity
+  parent: SS14ClothingNeckTieRed
+  id: VgTieRed
+  name: "red tie"
+  description: "A neosilk clip-on tie."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/tiered.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/tiered.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/tiered.rsi
+
+# vg13 /obj/item/clothing/suit/strait_jacket
+- type: entity
+  parent: SS14ClothingOuterStraightjacket
+  id: VgStraitJacket
+  name: "straitjacket"
+  description: "A suit that completely restrains the wearer."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/straitjacket.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/straitjacket.rsi
+
+# vg13 /obj/item/folding_chair
+- type: entity
+  parent: SS14ChairFolding
+  id: VgFoldingChair
+  name: "folding chair"
+  description: "A collapsed folding chair that can be carried around."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/foldingchair.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/foldingchair.rsi
+
+# vg13 /obj/item/clothing/head/cakehat
+- type: entity
+  parent: SS14ClothingHeadHatCake
+  id: VgCakeHat
+  name: "cake-hat"
+  description: "It's tasty looking!"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/cakehat.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/cakehat.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/cakehat.rsi
+
+# vg13 /obj/item/clothing/head/hardhat
+- type: entity
+  parent: SS14ClothingHeadHatHardhatYellow
+  id: VgHardhat
+  name: "hard hat"
+  description: "A piece of headgear used in dangerous working conditions to protect the head. Comes with a built-in flashlight."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/hardhat.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/hardhat.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/hardhat.rsi
+
+# vg13 /obj/item/clothing/head/hardhat/red
+- type: entity
+  parent: SS14ClothingHeadHelmetFire
+  id: VgHardhatRed
+  name: "firefighter helmet"
+  description: "A piece of headgear used in dangerous working conditions to protect the head. Comes with a built-in flashlight."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/hardhatred.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/hardhatred.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/hardhatred.rsi
+
+# vg13 /obj/item/clothing/head/helmet/tactical/riot
+- type: entity
+  parent: SS14ClothingHeadHelmetRiot
+  id: VgHelmetRiot
+  name: "riot helmet"
+  description: "It's a helmet specifically designed to protect against close range attacks."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/helmetriot.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/helmetriot.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/helmetriot.rsi
+
+# vg13 /obj/item/clothing/head/soft
+- type: entity
+  parent: SS14ClothingHeadHatCargosoft
+  id: VgSoftCap
+  name: "cargo cap"
+  description: "It's a baseball hat in a tasteless yellow color."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/softcap.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/softcap.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/softcap.rsi
+
+# vg13 /obj/item/clothing/head/soft/grey
+- type: entity
+  parent: SS14ClothingHeadHatGreysoft
+  id: VgSoftCapGrey
+  name: "grey cap"
+  description: "It's a baseball hat in a tasteful grey color."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/softcapgrey.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/softcapgrey.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/softcapgrey.rsi
+
+# vg13 /obj/item/clothing/head/ushanka
+- type: entity
+  parent: SS14ClothingHeadHatUshanka
+  id: VgUshanka
+  name: "ushanka"
+  description: "Perfect for winter in Siberia, da?"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/ushanka.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/ushanka.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/ushanka.rsi
+
+# vg13 /obj/item/clothing/head/welding
+- type: entity
+  parent: SS14ClothingHeadHatWelding
+  id: VgWeldingMask
+  name: "welding helmet"
+  description: "A head-mounted face cover designed to protect the wearer completely from space-arc eye."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/weldingmask.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/weldingmask.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/weldingmask.rsi
+
+# vg13 /obj/item/clothing/mask/gas/clown_hat
+- type: entity
+  parent: SS14ClothingMaskClown
+  id: VgClownMask
+  name: "clown wig and mask"
+  description: "A true prankster's facial attire. A clown is incomplete without his wig and mask."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/clownmask.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/clownmask.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/clownmask.rsi
+
+# vg13 /obj/item/clothing/shoes/magboots
+- type: entity
+  parent: SS14ClothingShoesBootsMag
+  id: VgMagboots
+  name: "magboots"
+  description: "Magnetic boots, often used during extravehicular activity to ensure the user remains safely attached to the vehicle. They're large enough to be worn over other footwear."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/magboots.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/magboots.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/magboots.rsi
+
+# vg13 /obj/item/clothing/mask/cigarette/pipe
+- type: entity
+  parent: SS14SmokingPipe
+  id: VgPipe
+  name: "smoking pipe"
+  description: "A pipe, for smoking. Probably made of meershaum or something."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/pipe.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/pipe.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/pipe.rsi
+
+# vg13 /obj/item/clothing/shoes/brown
+- type: entity
+  parent: SS14ClothingShoesColorBrown
+  id: VgShoesBrown
+  name: "brown shoes"
+  description: "A pair of brown shoes."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/shoesbrown.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/reskin/shoesbrown.rsi
+    inhandVisuals:
+      left:
+      - state: inhand-left
+      right:
+      - state: inhand-right
+  - type: Clothing
+    sprite: _VG/obj/reskin/shoesbrown.rsi
+    clothingVisuals:
+      shoes:
+      - state: equipped-FEET
+
+# vg13 /obj/item/clothing/under/color/green
+- type: entity
+  parent: SS14ClothingUniformJumpsuitColorGreen
+  id: VgUnderGreen
+  name: "green jumpsuit"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/undergreen.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/reskin/undergreen.rsi
+    inhandVisuals:
+      left:
+      - state: inhand-left
+      right:
+      - state: inhand-right
+  - type: Clothing
+    sprite: _VG/obj/reskin/undergreen.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+
+# vg13 /obj/item/clothing/suit/storage/hazardvest
+- type: entity
+  parent: SS14ClothingOuterVestHazard
+  id: VgHazardVest
+  name: "hazard vest"
+  description: "A high-visibility vest used in work zones."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/hazardvest.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/hazardvest.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/hazardvest.rsi
+
+# vg13 /obj/item/weapon/shard
+- type: entity
+  parent: SS14ShardGlass
+  id: VgShard
+  name: "shard"
+  description: "Could probably be used as... a throwing weapon?"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/shard.rsi
+    color: "#ffffff"
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: shard1
+  - type: Item
+    sprite: _VG/obj/reskin/shard.rsi
+
+# vg13 /obj/item/weapon/melee/baton/loaded
+- type: entity
+  parent: SS14Stunbaton
+  id: VgStunBaton
+  name: "stun baton"
+  description: "A stun baton for incapacitating people with."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/stunbaton.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/stunbaton.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/stunbaton.rsi
+
+# vg13 /obj/item/weapon/grenade/chem_grenade/cleaner
+- type: entity
+  parent: SS14CleanerGrenade
+  id: VgCleanerGrenade
+  name: "Cleaner Grenade"
+  description: "BLAM!-brand foaming space cleaner. In a special applicator for rapid cleaning of wide areas."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/cleanergrenade.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/cleanergrenade.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/cleanergrenade.rsi
+
+# vg13 /obj/item/weapon/pinpointer
+- type: entity
+  parent: SS14PinpointerNuclear
+  id: VgPinpointer
+  name: "pinpointer"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/pinpointer.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/pinpointer.rsi
+    inhandVisuals:
+      left:
+      - state: inhand-left
+      right:
+      - state: inhand-right
+
+# vg13 /obj/item/device/mmi
+- type: entity
+  parent: SS14MMI
+  id: VgMmi
+  name: "Man-Machine Interface"
+  description: "The Warrior's bland acronym, MMI, obscures the true horror of this monstrosity."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/mmi.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/mmi.rsi
+
+# vg13 /obj/item/device/mmi/posibrain
+- type: entity
+  parent: SS14PositronicBrain
+  id: VgPosibrain
+  name: "positronic brain"
+  description: "A cube of shining metal, four inches to a side and covered in shallow grooves."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/posibrain.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/posibrain.rsi
+
+# vg13 /obj/item/device/paicard
+- type: entity
+  parent: SS14PersonalAI
+  id: VgPaiCard
+  name: "personal AI device"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/paicard.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/paicard.rsi
+
+# vg13 /obj/item/weapon/storage/box/beanbagshells
+- type: entity
+  parent: SS14BoxBeanbag
+  id: VgBoxBeanbagShells
+  name: "12-gauge beanbag shells"
+  description: "A warning sticker states that improper aim can cause grievous injury with this less-than-lethal ammunition."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/boxbeanbagshells.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/boxbeanbagshells.rsi
+
+# vg13 /obj/item/weapon/storage/box/buckshotshells
+- type: entity
+  parent: SS14BoxLethalshot
+  id: VgBoxBuckshotShells
+  name: "12-gauge 00 buckshot shells"
+  description: "Covered in bright labels showing the number 9 in large print."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/boxbuckshotshells.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/boxbuckshotshells.rsi
+
+# vg13 /obj/item/weapon/storage/box/lights/mixed
+- type: entity
+  parent: SS14BoxLightMixed
+  id: VgBoxLightsMixed
+  name: "replacement lights"
+  description: "This box is shaped on the inside so that only light tubes and bulbs fit."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/boxlightsmixed.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/boxlightsmixed.rsi

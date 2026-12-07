@@ -101,7 +101,8 @@
 
 - type: entity
   parent: Lighter
-  id: CheapLighter
+  id: SS14CheapLighter # VG: dormant; CheapLighter is vg13's VgLighter
+  categories: [ HideSpawnMenu ] # VG
   name: cheap lighter
   description: "A dangerously inexpensive plastic lighter. Don't burn your thumb!"
   components:
@@ -444,3 +445,9 @@
   - type: Edible
     trash:
     - DiscountDanLighter # A prize hidden inside the donk!
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgLighter
+  id: CheapLighter
+  categories: [ HideSpawnMenu ]

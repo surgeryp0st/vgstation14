@@ -57,7 +57,8 @@
 
 - type: entity
   parent: ClothingHeadHeadHatBaseFlippable
-  id: ClothingHeadHatCargosoft
+  id: SS14ClothingHeadHatCargosoft # VG: dormant; ClothingHeadHatCargosoft is vg13's VgSoftCap
+  categories: [ HideSpawnMenu ] # VG
   name: cargo cap
   description: A baseball cap colored to match cargo's uniforms.
   components:
@@ -166,7 +167,8 @@
 
 - type: entity
   parent: ClothingHeadHeadHatBaseFlippable
-  id: ClothingHeadHatGreysoft
+  id: SS14ClothingHeadHatGreysoft # VG: dormant; ClothingHeadHatGreysoft is vg13's VgSoftCapGrey
+  categories: [ HideSpawnMenu ] # VG
   name: grey cap
   description: A grey baseball cap.
   components:
@@ -333,3 +335,14 @@
     - Recyclable
     - HamsterWearable
     - WhitelistChameleon
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgSoftCap
+  id: ClothingHeadHatCargosoft
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSoftCapGrey
+  id: ClothingHeadHatGreysoft
+  categories: [ HideSpawnMenu ]

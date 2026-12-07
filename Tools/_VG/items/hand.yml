@@ -182,7 +182,7 @@
 /obj/item/weapon/storage/box/nt_disguise_kit: null
 /obj/item/weapon/storage/box/smartbox/clothing_box/surveyorset: null
 /obj/item/weapon/storage/fancy/egg_box: FoodContainerEgg
-/obj/item/weapon/storage/fancy/cigarettes: CigPackGreen
+/obj/item/weapon/storage/fancy/cigarettes: VgCigPack
 /obj/item/weapon/storage/lockbox/loyalty: null
 /obj/item/weapon/storage/lockbox/exile: null
 /obj/item/weapon/storage/lockbox/lawgiver/with_magazine: null

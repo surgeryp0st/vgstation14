@@ -29,7 +29,8 @@
 
 - type: entity
   parent: WeldingMaskBase
-  id: ClothingHeadHatWelding
+  id: SS14ClothingHeadHatWelding # VG: dormant; ClothingHeadHatWelding is vg13's VgWeldingMask
+  categories: [ HideSpawnMenu ] # VG
   name: welding mask
   description: A head-mounted face cover designed to protect the wearer completely from space-arc eye.
   components:
@@ -75,3 +76,9 @@
     sprite: Clothing/Head/Welding/paintedwelding.rsi
   - type: Clothing
     sprite: Clothing/Head/Welding/paintedwelding.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgWeldingMask
+  id: ClothingHeadHatWelding
+  categories: [ HideSpawnMenu ]

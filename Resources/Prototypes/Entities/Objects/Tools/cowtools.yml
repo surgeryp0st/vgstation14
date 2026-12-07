@@ -115,7 +115,7 @@
 
 - type: entity
   name: cowelding tool
-  parent: Welder
+  parent: SS14Welder
   id: Cowelder
   description: "Melts anything as long as it's fueled, don't forget your eye protection! Moo!"
   components:

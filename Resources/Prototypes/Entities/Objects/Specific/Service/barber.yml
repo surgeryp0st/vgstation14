@@ -1,5 +1,6 @@
 - type: entity
-  id: BarberScissors
+  id: SS14BarberScissors # VG: dormant; BarberScissors is vg13's VgScissors
+  categories: [ HideSpawnMenu ] # VG
   name: barber scissors
   description: Is able to reshape the hairstyle of any crew cut to your liking.
   parent: BaseItem
@@ -39,3 +40,9 @@
   - type: PhysicalComposition
     materialComposition:
       Steel: 200
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgScissors
+  id: BarberScissors
+  categories: [ HideSpawnMenu ]

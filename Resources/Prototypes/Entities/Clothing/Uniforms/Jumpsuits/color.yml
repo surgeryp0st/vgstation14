@@ -183,7 +183,8 @@
 # Green Jumpsuit
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitColorGreen
+  id: SS14ClothingUniformJumpsuitColorGreen # VG: dormant; ClothingUniformJumpsuitColorGreen is vg13's VgUnderGreen
+  categories: [ HideSpawnMenu ] # VG
   name: green jumpsuit
   description: A generic green jumpsuit with no rank markings.
   components:
@@ -501,3 +502,9 @@
     sprite: Clothing/Uniforms/Jumpsuits/Color/rainbow.rsi
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpsuits/Color/rainbow.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgUnderGreen
+  id: ClothingUniformJumpsuitColorGreen
+  categories: [ HideSpawnMenu ]

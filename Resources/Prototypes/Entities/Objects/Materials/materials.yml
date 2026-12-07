@@ -1,6 +1,7 @@
 - type: entity
   parent: MaterialBase
-  id: MaterialCardboard
+  id: SS14MaterialCardboard # VG: dormant; MaterialCardboard is vg13's VgSheetCardboard
+  categories: [ HideSpawnMenu ] # VG
   name: cardboard
   suffix: Full
   components:
@@ -756,3 +757,9 @@
   components:
   - type: Stack
     count: 1
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgSheetCardboard
+  id: MaterialCardboard
+  categories: [ HideSpawnMenu ]

@@ -104,7 +104,8 @@
 - type: entity
   name: riot shield
   parent: [ BaseRepairableShield, BaseGinormousShield, BaseShieldDestructible, BaseSecurityContraband ]
-  id: RiotShield
+  id: SS14RiotShield # VG: dormant; RiotShield is vg13's VgShieldRiot
+  categories: [ HideSpawnMenu ] # VG
   description: A large tower shield. Good for controlling crowds.
   components:
     - type: StaticPrice
@@ -511,3 +512,9 @@
     - type: Appearance
     - type: StaticPrice
       price: 150
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgShieldRiot
+  id: RiotShield
+  categories: [ HideSpawnMenu ]

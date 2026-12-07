@@ -349,7 +349,8 @@
     - Lawsets
 
 - type: entity
-  id: BookSpaceLaw
+  id: SS14BookSpaceLaw # VG: dormant; BookSpaceLaw is vg13's VgBookSpaceLaw
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseGuidebook
   name: space law
   description: A set of Nanotrasen guidelines for keeping law and order on their space stations.
@@ -513,3 +514,9 @@
       color: gold
   - type: Paper
     content: book-text-atmos-vents
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBookSpaceLaw
+  id: BookSpaceLaw
+  categories: [ HideSpawnMenu ]

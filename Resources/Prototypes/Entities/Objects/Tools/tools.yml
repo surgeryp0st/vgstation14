@@ -1,7 +1,8 @@
 - type: entity
   name: wirecutter
   parent: BaseItem
-  id: Wirecutter
+  id: SS14Wirecutter # VG: dormant; Wirecutter is vg13's VgWirecutters
+  categories: [ HideSpawnMenu ] # VG
   description: This kills the wire.
   components:
   - type: EmitSoundOnLand
@@ -48,7 +49,8 @@
 - type: entity
   name: screwdriver
   parent: BaseItem
-  id: Screwdriver
+  id: SS14Screwdriver # VG: dormant; Screwdriver is vg13's VgScrewdriver
+  categories: [ HideSpawnMenu ] # VG
   description: Industrial grade torque in a small screwdriving package.
   components:
   - type: EmitSoundOnLand
@@ -92,7 +94,8 @@
 - type: entity
   name: wrench
   parent: BaseItem
-  id: Wrench
+  id: SS14Wrench # VG: dormant; Wrench is vg13's VgWrench
+  categories: [ HideSpawnMenu ] # VG
   description: 'A common tool for assembly and disassembly. Remember: lefty latchy, righty removey.'
   components:
   - type: EmitSoundOnLand
@@ -134,7 +137,8 @@
 - type: entity
   name: multitool
   parent: BaseItem
-  id: Multitool
+  id: SS14Multitool # VG: dormant; Multitool is vg13's VgMultitool
+  categories: [ HideSpawnMenu ] # VG
   description: An advanced tool to copy, store, and send electrical pulses and signals through wires and machines.
   components:
   - type: EmitSoundOnLand
@@ -389,7 +393,8 @@
 - type: entity
   name: compressed matter
   parent: BaseItem
-  id: RCDAmmo
+  id: SS14RCDAmmo # VG: dormant; RCDAmmo is vg13's VgRcdAmmo
+  categories: [ HideSpawnMenu ] # VG
   description: A cartridge of raw matter compacted by bluespace technology. Used in rapid construction devices.
   components:
   - type: RCDAmmo
@@ -509,4 +514,30 @@
 - type: entity
   parent: VgPickaxeShovel
   id: Shovel
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgWirecutters
+  id: Wirecutter
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgScrewdriver
+  id: Screwdriver
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgWrench
+  id: Wrench
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgMultitool
+  id: Multitool
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgRcdAmmo
+  id: RCDAmmo
   categories: [ HideSpawnMenu ]

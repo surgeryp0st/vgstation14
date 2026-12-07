@@ -137,7 +137,8 @@
 
 - type: entity
   parent: [ ChairBase, StructureHealthFurniture ]
-  id: Stool
+  id: SS14Stool # VG: dormant; Stool is vg13's VgStool
+  categories: [ HideSpawnMenu ] # VG
   name: stool
   description: Apply butt.
   components:
@@ -153,7 +154,8 @@
 
 - type: entity
   parent: [ StoolBase, StructureHealthFurniture ]
-  id: StoolBar
+  id: SS14StoolBar # VG: dormant; StoolBar is vg13's VgStoolBar
+  categories: [ HideSpawnMenu ] # VG
   name: bar stool
   components:
   - type: Sprite
@@ -377,7 +379,8 @@
 
 - type: entity
   parent: [SeatBase, BaseDeployFoldable, StructureHealthFurniture]
-  id: ChairFolding
+  id: SS14ChairFolding # VG: dormant; ChairFolding is vg13's VgFoldingChair
+  categories: [ HideSpawnMenu ] # VG
   name: folding chair
   description: If you carry six of these you become the coolest kid at church.
   components:
@@ -503,3 +506,19 @@
     damageModifierSet: SteelMod
   - type: Destructible
     thresholds: *ThresholdsFurnitureNormalSteel
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgStool
+  id: Stool
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgStoolBar
+  id: StoolBar
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFoldingChair
+  id: ChairFolding
+  categories: [ HideSpawnMenu ]

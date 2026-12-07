@@ -125,7 +125,8 @@
 
 - type: entity
   parent: BoxFolderBaseEmpty
-  id: BoxFolderRedEmpty
+  id: SS14BoxFolderRedEmpty # VG: dormant; BoxFolderRedEmpty is vg13's VgFolderRed
+  categories: [ HideSpawnMenu ] # VG
   suffix: Red
   components:
   - type: Sprite
@@ -154,7 +155,8 @@
 
 - type: entity
   parent: BoxFolderBaseEmpty
-  id: BoxFolderBlueEmpty
+  id: SS14BoxFolderBlueEmpty # VG: dormant; BoxFolderBlueEmpty is vg13's VgFolderBlue
+  categories: [ HideSpawnMenu ] # VG
   suffix: Blue
   components:
   - type: Sprite
@@ -183,7 +185,8 @@
 
 - type: entity
   parent: BoxFolderBaseEmpty
-  id: BoxFolderYellowEmpty
+  id: SS14BoxFolderYellowEmpty # VG: dormant; BoxFolderYellowEmpty is vg13's VgFolderYellow
+  categories: [ HideSpawnMenu ] # VG
   suffix: Yellow
   components:
   - type: Sprite
@@ -212,7 +215,8 @@
 
 - type: entity
   parent: BoxFolderBaseEmpty
-  id: BoxFolderGreyEmpty
+  id: SS14BoxFolderGreyEmpty # VG: dormant; BoxFolderGreyEmpty is vg13's VgFolder
+  categories: [ HideSpawnMenu ] # VG
   suffix: Grey
   components:
   - type: Sprite
@@ -241,7 +245,8 @@
 
 - type: entity
   parent: BoxFolderBaseEmpty
-  id: BoxFolderBlackEmpty
+  id: SS14BoxFolderBlackEmpty # VG: dormant; BoxFolderBlackEmpty is vg13's VgFolderBlack
+  categories: [ HideSpawnMenu ] # VG
   suffix: Black
   components:
   - type: Sprite
@@ -270,7 +275,8 @@
 
 - type: entity
   parent: BoxFolderBaseEmpty
-  id: BoxFolderGreenEmpty
+  id: SS14BoxFolderGreenEmpty # VG: dormant; BoxFolderGreenEmpty is vg13's VgFolderGreen
+  categories: [ HideSpawnMenu ] # VG
   suffix: Green
   components:
   - type: Sprite
@@ -299,7 +305,8 @@
 
 - type: entity
   parent: BoxFolderBaseEmpty
-  id: BoxFolderWhiteEmpty
+  id: SS14BoxFolderWhiteEmpty # VG: dormant; BoxFolderWhiteEmpty is vg13's VgFolderWhite
+  categories: [ HideSpawnMenu ] # VG
   suffix: White
   components:
   - type: Sprite
@@ -560,4 +567,40 @@
 - type: entity
   parent: VgClipboard
   id: BoxFolderClipboardEmpty
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgFolderRed
+  id: BoxFolderRedEmpty
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFolderBlue
+  id: BoxFolderBlueEmpty
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFolderYellow
+  id: BoxFolderYellowEmpty
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFolder
+  id: BoxFolderGreyEmpty
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFolderBlack
+  id: BoxFolderBlackEmpty
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFolderGreen
+  id: BoxFolderGreenEmpty
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFolderWhite
+  id: BoxFolderWhiteEmpty
   categories: [ HideSpawnMenu ]

@@ -51,7 +51,8 @@
 
 - type: entity
   parent: SheetOtherBase
-  id: SheetPlasma
+  id: SS14SheetPlasma # VG: dormant; SheetPlasma is vg13's VgSheetPlasma
+  categories: [ HideSpawnMenu ] # VG
   name: plasma
   suffix: Full
   components:
@@ -101,7 +102,8 @@
 
 - type: entity
   parent: SheetOtherBase
-  id: SheetPlastic
+  id: SS14SheetPlastic # VG: dormant; SheetPlastic is vg13's VgSheetPlastic
+  categories: [ HideSpawnMenu ] # VG
   name: plastic
   suffix: Full
   components:
@@ -250,3 +252,14 @@
       state: meat
     - type: Stack
       count: 1
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgSheetPlasma
+  id: SheetPlasma
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSheetPlastic
+  id: SheetPlastic
+  categories: [ HideSpawnMenu ]

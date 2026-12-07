@@ -16,7 +16,8 @@
 
 - type: entity
   parent: PartBase
-  id: PartRodMetal
+  id: SS14PartRodMetal # VG: dormant; PartRodMetal is vg13's VgRods
+  categories: [ HideSpawnMenu ] # VG
   name: metal rod
   suffix: Full
   components:
@@ -82,3 +83,9 @@
     state: rods
   - type: Stack
     count: 1
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgRods
+  id: PartRodMetal
+  categories: [ HideSpawnMenu ]

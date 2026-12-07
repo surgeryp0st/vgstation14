@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/assemblies.dmi; empty, mmi_brain_alien, mmi_icon, mmi_on, posibrain, posibrain-occupied, posibrain-searching: mmi textures made by Marum (https://github.com/marianolarre). Posibrain taken from tgstation at https://github.com/tgstation/tgstation/commit/cf45322c7ee16f9d7e43d5260daf24ceb77c1b25, posibrain-*/mmi-on/mmi-light edited by whatston3",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "empty"
+    },
+    {
+      "name": "mmi_brain"
+    },
+    {
+      "name": "mmi_brain_alien"
+    },
+    {
+      "name": "mmi_icon"
+    },
+    {
+      "name": "mmi_light"
+    },
+    {
+      "name": "mmi_off"
+    },
+    {
+      "name": "mmi_on"
+    },
+    {
+      "name": "posibrain"
+    },
+    {
+      "name": "posibrain-occupied",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.2,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "posibrain-searching",
+      "delays": [
+        [
+          0.7,
+          0.1,
+          0.1,
+          0.1,
+          0.3,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    }
+  ]
+}

@@ -129,7 +129,8 @@
 
 - type: entity
   parent: BaseLightPackage
-  id: BoxLightMixed
+  id: SS14BoxLightMixed # VG: dormant; BoxLightMixed is vg13's VgBoxLightsMixed
+  categories: [ HideSpawnMenu ] # VG
   name: mixed standard lights box
   description: A cardboard package containing 5 fluorescent light tubes and 5 incandescent light bulbs.
   components:
@@ -185,3 +186,9 @@
       LightTubeCrystalPink: 2
       LightTubeCrystalRed: 2
       LightTubeCrystalOrange: 2
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBoxLightsMixed
+  id: BoxLightMixed
+  categories: [ HideSpawnMenu ]

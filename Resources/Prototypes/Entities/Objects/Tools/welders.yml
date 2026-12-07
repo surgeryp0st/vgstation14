@@ -101,7 +101,8 @@
 
 - type: entity
   parent: [SolutionToolWelder, BaseWelder]
-  id: Welder
+  id: SS14Welder # VG: dormant; Welder is vg13's VgWeldingtool
+  categories: [ HideSpawnMenu ] # VG
   name: welding tool
   description: "Melts anything as long as it's fueled, don't forget your eye protection!"
   components:
@@ -250,3 +251,9 @@
       reagents:
       - ReagentId: WeldingFuel
         Quantity: 0.1
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgWeldingtool
+  id: Welder
+  categories: [ HideSpawnMenu ]

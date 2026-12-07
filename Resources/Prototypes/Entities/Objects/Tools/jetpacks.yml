@@ -87,7 +87,8 @@
 
 #Empty blue
 - type: entity
-  id: JetpackBlue
+  id: SS14JetpackBlue # VG: dormant; JetpackBlue is vg13's VgJetpack
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseJetpack
   name: jetpack
   suffix: Empty
@@ -318,3 +319,9 @@
     weightlessAcceleration: 1.3
     weightlessFriction: 0.3
     weightlessModifier: 1
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgJetpack
+  id: JetpackBlue
+  categories: [ HideSpawnMenu ]

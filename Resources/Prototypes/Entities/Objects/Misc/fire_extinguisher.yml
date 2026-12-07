@@ -54,7 +54,8 @@
 
 - type: entity
   parent: [SolutionFireExtinguisher, BaseFireExtinguisher]
-  id: FireExtinguisher
+  id: SS14FireExtinguisher # VG: dormant; FireExtinguisher is vg13's VgExtinguisher
+  categories: [ HideSpawnMenu ] # VG
   name: fire extinguisher
   description: It extinguishes fires.
   components:
@@ -172,3 +173,9 @@
       reagents:
       - ReagentId: Water
         Quantity: 1
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgExtinguisher
+  id: FireExtinguisher
+  categories: [ HideSpawnMenu ]

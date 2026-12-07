@@ -61,9 +61,10 @@ def main():
         print('not found upstream: ' + ' '.join(missing))
 
     # Upstream entities that inherited from a renamed one keep SS14's version. Under a re-skin (reskin.yml: the vg13
-    # item is the SS14 one with vg13's look) those with no look of their own, such as filled ones, take vg13's.
+    # item is the SS14 one with vg13's look) those that name no sprite sheet of their own, such as filled ones
+    # and single sheets of a stack, take vg13's (gen_reskin.py keeps the states they name).
     follow = {r['ss14'] for r in yaml.safe_load(open(os.path.join(HERE, 'reskin.yml'), encoding='utf-8')) if 'ss14' in r}
-    own_look = re.compile('(?m)^  - type: (Sprite|Item|Clothing)[ ]*$')
+    own_look = re.compile('(?m)^ +sprite: ')
     names = '|'.join(sorted(aliases, key=len, reverse=True))
     pattern = re.compile('(?<![A-Za-z0-9_])(' + names + ')(?![A-Za-z0-9_])')
     for path in upstream_files():

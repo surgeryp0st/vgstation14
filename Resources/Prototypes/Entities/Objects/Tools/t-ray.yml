@@ -1,7 +1,8 @@
 - type: entity
   name: t-ray scanner
   parent: BaseItem
-  id: TRayScanner
+  id: SS14TRayScanner # VG: dormant; TRayScanner is vg13's VgTScanner
+  categories: [ HideSpawnMenu ] # VG
   description: A high-tech scanning device that uses Terahertz Radiation to detect subfloor infrastructure.
   components:
   - type: Sprite
@@ -28,3 +29,9 @@
     price: 85
   - type: UseDelay
     delay: 1
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgTScanner
+  id: TRayScanner
+  categories: [ HideSpawnMenu ]

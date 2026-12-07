@@ -1,7 +1,8 @@
 - type: entity
   name: global positioning system
   parent: BaseItem
-  id: HandheldGPSBasic
+  id: SS14HandheldGPSBasic # VG: dormant; HandheldGPSBasic is vg13's VgGpsPlanetary
+  categories: [ HideSpawnMenu ] # VG
   description: Helping lost spacemen find their way through the planets since 2016.
   components:
   - type: Sprite
@@ -25,3 +26,9 @@
   parent: HandheldGPSBasic
   id: BorgHandheldGPSBasic
   description: A miniaturized Global Positioning System for use in cyborg units.
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGpsPlanetary
+  id: HandheldGPSBasic
+  categories: [ HideSpawnMenu ]

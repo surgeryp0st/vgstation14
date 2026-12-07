@@ -11,7 +11,8 @@
 
 - type: entity
   parent: ClothingHeadBase
-  id: ClothingHeadHatCake
+  id: SS14ClothingHeadHatCake # VG: dormant; ClothingHeadHatCake is vg13's VgCakeHat
+  categories: [ HideSpawnMenu ] # VG
   name: cake hat
   description: You put the cake on your head. Brilliant.
   components:
@@ -511,4 +512,10 @@
 - type: entity
   parent: VgHeadPowderedWig
   id: ClothingHeadHatPwig
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgCakeHat
+  id: ClothingHeadHatCake
   categories: [ HideSpawnMenu ]

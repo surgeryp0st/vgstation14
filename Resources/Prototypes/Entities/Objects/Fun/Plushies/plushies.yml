@@ -801,7 +801,8 @@
 
 - type: entity
   parent: BasePlushieSmall
-  id: PlushieCarp
+  id: SS14PlushieCarp # VG: dormant; PlushieCarp is vg13's VgPlushieCarp
+  categories: [ HideSpawnMenu ] # VG
   name: carp plushie
   description: An adorable stuffed toy that resembles the monstrous space carp.
   components:
@@ -1399,3 +1400,9 @@
 #  - type: FoodSequenceElement - does not work with randomized sprites
 #    entries:
 #      CottonBurger: AmongPequeno
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgPlushieCarp
+  id: PlushieCarp
+  categories: [ HideSpawnMenu ]

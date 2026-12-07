@@ -33,7 +33,7 @@
 
 - type: entity
   name: forensic scanner report
-  parent: Paper
+  parent: SS14Paper
   id: ForensicReportPaper
   description: Circumstantial evidence, at best.
   components:

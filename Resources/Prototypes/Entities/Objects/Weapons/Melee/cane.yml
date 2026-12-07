@@ -1,6 +1,7 @@
 - type: entity
   parent: BaseItem
-  id: Cane
+  id: SS14Cane # VG: dormant; Cane is vg13's VgCane
+  categories: [ HideSpawnMenu ] # VG
   name: cane
   description: A wooden cane.
   components:
@@ -51,7 +52,7 @@
   - type: DisarmMalus
 
 - type: entity
-  parent: [Cane, SelectableLock]
+  parent: [SS14Cane, SelectableLock]
   id: CaneSheath
   suffix: Empty
   components:
@@ -99,3 +100,9 @@
     containers:
       item:
       - CaneBlade
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgCane
+  id: Cane
+  categories: [ HideSpawnMenu ]

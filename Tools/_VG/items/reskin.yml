@@ -90,3 +90,256 @@
 - { vg: /obj/item/weapon/pickaxe, id: VgPickaxe, ss14: Pickaxe }
 - { vg: /obj/item/weapon/pickaxe/drill, id: VgPickaxeDrill, ss14: MiningDrill }
 - { vg: /obj/item/weapon/pickaxe/shovel, id: VgPickaxeShovel, ss14: Shovel }
+
+# Tools and devices. SS14 draws "lit" as a layer over the plain sprite: ~ makes that layer from vg13's lit sprite.
+- { vg: /obj/item/tool/crowbar, id: VgCrowbar, ss14: Crowbar, states: { storage: ":crowbar" } }
+- vg: /obj/item/tool/crowbar/red
+  id: VgCrowbarRed
+  ss14: CrowbarRed
+  states: { red-storage: ":red_crowbar", cover-icon: "-", cover-inhand-left: "-", cover-inhand-right: "-", cover-equipped-BELT: "-" }
+- vg: /obj/item/tool/screwdriver
+  id: VgScrewdriver
+  ss14: Screwdriver
+  drop: [ screwdriver-map ]
+  states: { screwdriver-screwybits: "-", screwdriver2: ":screwdriver2", screwdriver3: ":screwdriver3", screwdriver4: ":screwdriver4", screwdriver5: ":screwdriver5", screwdriver6: ":screwdriver6", screwdriver7: ":screwdriver7" }
+  components:
+  # vg13 picks one of its seven handle colours.
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base: { screwdriver: "", screwdriver2: "", screwdriver3: "", screwdriver4: "", screwdriver5: "", screwdriver6: "", screwdriver7: "" }
+- vg: /obj/item/tool/wirecutters
+  id: VgWirecutters
+  ss14: Wirecutter
+  drop: [ cutters-map ]
+  states: { cutters-cutty-thingy: "-", cutters-y: ":cutters-y" }
+  components:
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base: { cutters: "", cutters-y: "" }
+- vg: /obj/item/tool/weldingtool
+  id: VgWeldingtool
+  ss14: Welder
+  states: { welder_flame: "~:welder1", inhand-left-flame: "~L:welder1", inhand-right-flame: "~R:welder1" }
+- { vg: /obj/item/tool/wrench, id: VgWrench, ss14: Wrench, states: { storage: ":wrench" } }
+- { vg: /obj/item/device/multitool, id: VgMultitool, ss14: Multitool, drop: [ red-unlit, yellow-unlit ], states: { green-unlit: "-" } }
+- { vg: /obj/item/device/t_scanner, id: VgTScanner, ss14: TRayScanner, states: { tray-on: ":t-ray1" } }
+- { vg: /obj/item/device/analyzer, id: VgAnalyzer, ss14: GasAnalyzer, states: { working: ":atmos" } }
+- { vg: /obj/item/device/flash, id: VgFlash, ss14: Flash, states: { burnt: ":flashburnt", flashing: "~:flash2" } }
+- vg: /obj/item/device/flashlight
+  id: VgFlashlight
+  ss14: FlashlightLantern
+  states: { flashlight-overlay: "~:flashlight-on", flashlight-on: ":flashlight-on", inhand-left-light: "-", inhand-right-light: "-" }
+- { vg: /obj/item/device/flashlight/lamp, id: VgFlashlightLamp, ss14: LampGold, states: { lampgreen-on: "~:lamp-on" } }
+- { vg: /obj/item/device/flashlight/lamp/green, id: VgFlashlightLampGreen, ss14: Lamp, states: { lamp-on: "~:lampgreen-on" } }
+- { vg: /obj/item/device/flashlight/lantern, id: VgFlashlightLantern, ss14: Lantern, states: { lantern-on: "~:lantern-on" } }
+- { vg: /obj/item/weapon/extinguisher, id: VgExtinguisher, ss14: FireExtinguisher, states: { fire_extinguisher_open: ":fire_extinguisher1" } }
+- { vg: /obj/item/device/radio, id: VgRadio, ss14: RadioHandheld, states: { walkietalkie-on: "-", walkietalkie-active: "-" } }
+- { vg: /obj/item/device/gps/planetary, id: VgGpsPlanetary, ss14: HandheldGPSBasic, states: { active: "-" } }
+- { vg: /obj/item/device/radio/headset/headset_eng, id: VgHeadsetEng, ss14: ClothingHeadsetEngineering, states: { icon_alt: ":eng_headset" } }
+- { vg: /obj/item/device/radio/headset/headset_med, id: VgHeadsetMed, ss14: ClothingHeadsetMedical, states: { icon_alt: ":med_headset" } }
+- { vg: /obj/item/device/radio/headset/headset_sci, id: VgHeadsetSci, ss14: ClothingHeadsetScience, states: { icon_alt: ":headset" } }
+- { vg: /obj/item/weapon/hatchet, id: VgHatchet, ss14: HydroponicsToolHatchet, states: { storage: ":hatchet" } }
+- { vg: /obj/item/weapon/minihoe, id: VgMinihoe, ss14: HydroponicsToolMiniHoe, states: { storage: ":hoe" } }
+- { vg: /obj/item/weapon/pickaxe/shovel/spade, id: VgSpade, ss14: HydroponicsToolSpade, states: { storage: ":spade" } }
+- { vg: /obj/item/weapon/cell, id: VgCell, ss14: PowerCellMedium, all: false, states: { o1: ":cell-o1", o2: ":cell-o2" } }
+- { vg: /obj/item/weapon/cell/crap, id: VgCellCrap, ss14: PowerCellSmall, all: false, states: { o1: ":cell-o1", o2: ":cell-o2" } }
+- { vg: /obj/item/weapon/cell/high, id: VgCellHigh, ss14: PowerCellHigh, all: false, states: { o1: ":cell-o1", o2: ":cell-o2" } }
+- { vg: /obj/item/weapon/shield/riot, id: VgShieldRiot, ss14: RiotShield, all: false }
+- { vg: /obj/item/weapon/handcuffs, id: VgHandcuffs, ss14: Handcuffs }
+- { vg: /obj/item/weapon/soap, id: VgSoap, ss14: Soap, all: false, states: { soap-1: ":soap", soap-2: ":soap", soap-3: ":soap" } }
+- { vg: /obj/item/weapon/soap/nanotrasen, id: VgSoapNanotrasen, ss14: SoapNT, all: false, map: false, states: { nt-1: ":soapnt", nt-2: ":soapnt", nt-3: ":soapnt" } }
+- { vg: /obj/item/weapon/soap/deluxe, id: VgSoapDeluxe, ss14: SoapDeluxe, all: false, map: false, states: { deluxe-1: ":soapdeluxe", deluxe-2: ":soapdeluxe", deluxe-3: ":soapdeluxe" } }
+- { vg: /obj/item/weapon/mop, id: VgMop, ss14: MopItem }
+- vg: /obj/item/weapon/lighter/random
+  id: VgLighter
+  ss14: CheapLighter
+  icon: lighter-g
+  all: false
+  drop: [ icon_map, cheap_icon_base, cheap_icon_top ]
+  states: { lighter-g: ":lighter-g", lighter-r: ":lighter-r", lighter-y: ":lighter-y", lighter-c: ":lighter-c", lighter_flame: "~:lighter-g-on", inhand-left-flame: "-", inhand-right-flame: "-" }
+  layers:
+  - { state: lighter-g, map: [ skin ] }
+  - { state: lighter_flame, visible: false, shader: unshaded, map: [ flame ] }
+  components:
+  # vg13's random lighter is green, red, yellow or cyan.
+  - type: RandomSprite
+    available:
+    - skin: { lighter-g: "", lighter-r: "", lighter-y: "", lighter-c: "" }
+
+# Stacks: SS14 shows how full a stack is, vg13 has one picture a material.
+- { vg: /obj/item/stack/cable_coil, id: VgCableCoil, ss14: CableApcStack, color: "#FF0000", states: { coillv-10: ":coil_1", coillv-20: ":coil_2" } }
+- { vg: /obj/item/stack/ore/iron, id: VgOreIron, ss14: SteelOre }
+- { vg: /obj/item/stack/ore/silver, id: VgOreSilver, ss14: SilverOre }
+- { vg: /obj/item/stack/rcd_ammo, id: VgRcdAmmo, ss14: RCDAmmo }
+- { vg: /obj/item/stack/rods, id: VgRods, ss14: PartRodMetal }
+- { vg: /obj/item/stack/sheet/cardboard, id: VgSheetCardboard, ss14: MaterialCardboard }
+- { vg: /obj/item/stack/sheet/glass/glass, id: VgSheetGlass, ss14: SheetGlass }
+- { vg: /obj/item/stack/sheet/glass/rglass, id: VgSheetRglass, ss14: SheetRGlass }
+- { vg: /obj/item/stack/sheet/metal, id: VgSheetMetal, ss14: SheetSteel }
+- { vg: /obj/item/stack/sheet/mineral/gold, id: VgSheetGold, ss14: IngotGold }
+- { vg: /obj/item/stack/sheet/mineral/plasma, id: VgSheetPlasma, ss14: SheetPlasma }
+- { vg: /obj/item/stack/sheet/mineral/plastic, id: VgSheetPlastic, ss14: SheetPlastic }
+- { vg: /obj/item/stack/sheet/plasteel, id: VgSheetPlasteel, ss14: SheetPlasteel }
+
+# Paperwork
+- { vg: /obj/item/weapon/paper, id: VgPaper, ss14: Paper, keep: "paper_stamp-.*", same: true, states: { paper_words: "~:paper_words", paper_stamp-centcom: ":paper_stamp-cent" } }
+- { vg: /obj/item/weapon/paper_bin, id: VgPaperBin, ss14: PaperBin, states: { paper_bin1: ":paper_bin_+:paper_bin_blank" } }
+- { vg: /obj/item/weapon/pen, id: VgPen, ss14: Pen }
+- { vg: /obj/item/weapon/pen/blue, id: VgPenBlue, base: VgPen }
+- { vg: /obj/item/weapon/pen/red, id: VgPenRed, base: VgPen }
+- { vg: /obj/item/weapon/pen/multi, id: VgPenMulti, base: VgPen }
+- { vg: /obj/item/weapon/pen/fountain, id: VgPenFountain, ss14: LuxuryPen }
+- { vg: /obj/item/weapon/pen/fountain/cap, id: VgPenFountainCap, ss14: PenCap }
+- { vg: /obj/item/weapon/folder, id: VgFolder, ss14: BoxFolderGreyEmpty, layers: [ { state: icon } ] }
+- { vg: /obj/item/weapon/folder/black, id: VgFolderBlack, ss14: BoxFolderBlackEmpty, layers: [ { state: icon } ] }
+- { vg: /obj/item/weapon/folder/blue, id: VgFolderBlue, ss14: BoxFolderBlueEmpty, layers: [ { state: icon } ] }
+- { vg: /obj/item/weapon/folder/green, id: VgFolderGreen, ss14: BoxFolderGreenEmpty, layers: [ { state: icon } ] }
+- { vg: /obj/item/weapon/folder/red, id: VgFolderRed, ss14: BoxFolderRedEmpty, layers: [ { state: icon } ] }
+- { vg: /obj/item/weapon/folder/white, id: VgFolderWhite, ss14: BoxFolderWhiteEmpty, layers: [ { state: icon } ] }
+- { vg: /obj/item/weapon/folder/yellow, id: VgFolderYellow, ss14: BoxFolderYellowEmpty, layers: [ { state: icon } ] }
+- { vg: /obj/item/weapon/folder/orange, id: VgFolderOrange, base: VgFolderYellow }
+- { vg: /obj/item/weapon/folder/purple, id: VgFolderPurple, base: VgFolderBlue }
+- { vg: /obj/item/weapon/stamp/captain, id: VgStampCaptain, ss14: RubberStampCaptain }
+- { vg: /obj/item/weapon/stamp/ce, id: VgStampCe, ss14: RubberStampCE }
+- { vg: /obj/item/weapon/stamp/cmo, id: VgStampCmo, ss14: RubberStampCMO }
+- { vg: /obj/item/weapon/stamp/denied, id: VgStampDenied, ss14: RubberStampDenied }
+- { vg: /obj/item/weapon/stamp/hop, id: VgStampHop, ss14: RubberStampHop }
+- { vg: /obj/item/weapon/stamp/hos, id: VgStampHos, ss14: RubberStampHos }
+- { vg: /obj/item/weapon/stamp/rd, id: VgStampRd, ss14: RubberStampRd }
+- { vg: /obj/item/weapon/stamp/warden, id: VgStampWarden, ss14: RubberStampWarden }
+- { vg: /obj/item/weapon/book/manual/security_space_law, id: VgBookSpaceLaw, ss14: BookSpaceLaw, layers: [ { state: icon } ] }
+
+# Bedsheets (worn as a cape they stay SS14's: vg13 bedsheets aren't worn)
+- { vg: /obj/item/weapon/bedsheet, id: VgBedsheet, ss14: BedsheetWhite }
+- { vg: /obj/item/weapon/bedsheet/captain, id: VgBedsheetCaptain, ss14: BedsheetCaptain }
+- { vg: /obj/item/weapon/bedsheet/green, id: VgBedsheetGreen, ss14: BedsheetGreen }
+- { vg: /obj/item/weapon/bedsheet/hos, id: VgBedsheetHos, ss14: BedsheetHOS }
+- { vg: /obj/item/weapon/bedsheet/medical, id: VgBedsheetMedical, ss14: BedsheetMedical }
+- { vg: /obj/item/weapon/bedsheet/orange, id: VgBedsheetOrange, ss14: BedsheetOrange }
+- { vg: /obj/item/weapon/bedsheet/red, id: VgBedsheetRed, ss14: BedsheetRed }
+
+# Tanks (SS14's pressure-damage overlays are drawn for its own tank shapes: left empty)
+- { vg: /obj/item/weapon/tank/oxygen, id: VgTankOxygen, ss14: OxygenTank, states: { integrity-unshaded-0: "-", integrity-unshaded-1: "-", integrity-unshaded-2: "-", integrity-unshaded-3: "-", integrity-unshaded-4: "-", mask: "-" } }
+- { vg: /obj/item/weapon/tank/anesthetic, id: VgTankAnesthetic, ss14: NitrousOxideTank, states: { integrity-unshaded-0: "-", integrity-unshaded-1: "-", integrity-unshaded-2: "-", integrity-unshaded-3: "-", integrity-unshaded-4: "-", mask: "-" } }
+- { vg: /obj/item/weapon/tank/plasma, id: VgTankPlasma, ss14: PlasmaTank, states: { integrity-unshaded-0: "-", integrity-unshaded-1: "-", integrity-unshaded-2: "-", integrity-unshaded-3: "-", integrity-unshaded-4: "-", mask: "-" } }
+- { vg: /obj/item/weapon/tank/emergency_oxygen, id: VgTankEmergencyOxygen, ss14: EmergencyOxygenTank, states: { storage: ":emergency", integrity-unshaded-0: "-", integrity-unshaded-1: "-", integrity-unshaded-2: "-", integrity-unshaded-3: "-", integrity-unshaded-4: "-", mask: "-" } }
+- { vg: /obj/item/weapon/tank/emergency_oxygen/engi, id: VgTankEmergencyOxygenEngi, ss14: ExtendedEmergencyOxygenTank, states: { storage: ":emergency_engi", integrity-unshaded-0: "-", integrity-unshaded-1: "-", integrity-unshaded-2: "-", integrity-unshaded-3: "-", integrity-unshaded-4: "-", mask: "-" } }
+- { vg: /obj/item/weapon/tank/jetpack, id: VgJetpack, ss14: JetpackBlue, states: { icon-on: ":jetpack-on" } }
+
+# Odds and ends
+- { vg: /obj/item/weapon/dice, id: VgDice, ss14: d6Dice }
+- { vg: /obj/item/weapon/dice/d20, id: VgDiceD20, ss14: d20Dice }
+- { vg: /obj/item/weapon/storage/pill_bottle/dice, id: VgDiceBag, ss14: DiceBag }
+- { vg: /obj/item/toy/plushie/carp, id: VgPlushieCarp, ss14: PlushieCarp }
+- { vg: /obj/item/weapon/bikehorn, id: VgBikehorn, ss14: BikeHorn }
+- { vg: /obj/item/weapon/bikehorn/rubberducky, id: VgRubberDucky, ss14: ToyRubberDuck }
+- { vg: /obj/item/weapon/cane, id: VgCane, ss14: Cane }
+- { vg: /obj/item/weapon/stool, id: VgStool, ss14: Stool }
+- { vg: /obj/item/weapon/stool/bar, id: VgStoolBar, ss14: StoolBar }
+- { vg: /obj/item/weapon/pocket_mirror/scissors, id: VgScissors, ss14: BarberScissors }
+- { vg: /obj/item/device/deskbell, id: VgDeskbell, ss14: DeskBell }
+- { vg: /obj/item/clothing/accessory/tie/red, id: VgTieRed, ss14: ClothingNeckTieRed }
+- { vg: /obj/item/clothing/suit/strait_jacket, id: VgStraitJacket, ss14: ClothingOuterStraightjacket }
+- { vg: /obj/item/folding_chair, id: VgFoldingChair, ss14: ChairFolding }
+
+# Clothing with a second look (lit, flipped, raised). H: is vg13's worn head sheet.
+- vg: /obj/item/clothing/head/cakehat
+  id: VgCakeHat
+  ss14: ClothingHeadHatCake
+  states: { icon-on: ":cake1", on-equipped-HELMET: "icons/mob/head.dmi:cake1" }
+- vg: /obj/item/clothing/head/hardhat
+  id: VgHardhat
+  ss14: ClothingHeadHatHardhatYellow
+  states: { light-icon: "~:hardhat1_yellow", equipped-helmet: "icons/mob/head.dmi:hardhat0_yellow", equipped-helmet-light: "~icons/mob/head.dmi:hardhat1_yellow", inhand-left-light: "-", inhand-right-light: "-" }
+- vg: /obj/item/clothing/head/hardhat/red
+  id: VgHardhatRed
+  ss14: ClothingHeadHelmetFire
+  drop: [ equipped-helmet-vox, equipped-helmet-light-vox ]
+  states: { icon-flash: "~:hardhat1_red", equipped-helmet: "icons/mob/head.dmi:hardhat0_red", equipped-helmet-light: "~icons/mob/head.dmi:hardhat1_red", inhand-left-light: "-", inhand-right-light: "-" }
+- { vg: /obj/item/clothing/head/helmet/tactical/riot, id: VgHelmetRiot, ss14: ClothingHeadHelmetRiot, states: { visor-icon: ":riot" } }
+- vg: /obj/item/clothing/head/soft
+  id: VgSoftCap
+  ss14: ClothingHeadHatCargosoft
+  states: { icon_flipped: ":cargosoft_flipped", flipped-equipped-HELMET: "icons/mob/head.dmi:cargosoft_flipped" }
+- vg: /obj/item/clothing/head/soft/grey
+  id: VgSoftCapGrey
+  ss14: ClothingHeadHatGreysoft
+  states: { icon_flipped: ":greysoft_flipped", flipped-equipped-HELMET: "icons/mob/head.dmi:greysoft_flipped" }
+- vg: /obj/item/clothing/head/ushanka
+  id: VgUshanka
+  ss14: ClothingHeadHatUshanka
+  states: { icon-up: ":ushankaup", up-equipped-HELMET: "icons/mob/head.dmi:ushankaup" }
+- vg: /obj/item/clothing/head/welding
+  id: VgWeldingMask
+  ss14: ClothingHeadHatWelding
+  states: { icon-up: ":weldingup", up-equipped-HELMET: "icons/mob/head.dmi:weldingup" }
+- { vg: /obj/item/clothing/mask/gas/clown_hat, id: VgClownMask, ss14: ClothingMaskClown, states: { icon-opened: ":clown" } }
+- vg: /obj/item/clothing/shoes/magboots
+  id: VgMagboots
+  ss14: ClothingShoesBootsMag
+  states: { icon-on: ":magboots1", on-equipped-FEET: "icons/mob/feet.dmi:magboots1" }
+- vg: /obj/item/clothing/mask/cigarette/pipe
+  id: VgPipe
+  ss14: SmokingPipe
+  icon: pipeoff
+  states: { lit-icon: ":pipeon", burnt-icon: ":pipeoff", lit-equipped-MASK: "icons/mob/mask.dmi:pipeon", unlit-equipped-MASK: "icons/mob/mask.dmi:pipeoff" }
+
+# SS14 tints a grey sprite for these; vg13's has its colour.
+- vg: /obj/item/clothing/shoes/brown
+  id: VgShoesBrown
+  ss14: ClothingShoesColorBrown
+  layers: [ { state: icon } ]
+  item: { inhandVisuals: { left: [ { state: inhand-left } ], right: [ { state: inhand-right } ] } }
+  clothing: { clothingVisuals: { shoes: [ { state: equipped-FEET } ] } }
+- vg: /obj/item/clothing/under/color/green
+  id: VgUnderGreen
+  ss14: ClothingUniformJumpsuitColorGreen
+  layers: [ { state: icon } ]
+  item: { inhandVisuals: { left: [ { state: inhand-left } ], right: [ { state: inhand-right } ] } }
+  clothing: { clothingVisuals: { jumpsuit: [ { state: equipped-INNERCLOTHING } ] } }
+- vg: /obj/item/clothing/suit/storage/hazardvest
+  id: VgHazardVest
+  ss14: ClothingOuterVestHazard
+  states: { icon-unshaded: "-", equipped-OUTERCLOTHING-unshaded: "-" }
+- vg: /obj/item/weapon/shard
+  id: VgShard
+  ss14: ShardGlass
+  color: "#ffffff"
+  layers: [ { state: shard1, map: [ enum.DamageStateVisualLayers.Base ] } ]
+  states: { shard2: ":medium", shard3: ":small" }
+
+# Devices with a screen or a light
+- vg: /obj/item/weapon/melee/baton/loaded
+  id: VgStunBaton
+  ss14: Stunbaton
+  states: { stunbaton_on: ":stun baton_active" }
+- { vg: /obj/item/weapon/grenade/chem_grenade/cleaner, id: VgCleanerGrenade, ss14: CleanerGrenade, states: { primed: ":chemg_active" } }
+- vg: /obj/item/weapon/pinpointer
+  id: VgPinpointer
+  ss14: PinpointerNuclear
+  drop: [ inhand-left-base, inhand-left-stripe, inhand-left-top, inhand-right-base, inhand-right-stripe, inhand-right-top ]
+  states: { pinonnull: "~:pinonnull", pinondirect: "~:pinondirect", pinonclose: "~:pinonclose", pinonmedium: "~:pinonmedium", pinonfar: "~:pinonfar" }
+  item: { inhandVisuals: { left: [ { state: inhand-left } ], right: [ { state: inhand-right } ] } }
+- vg: /obj/item/device/mmi
+  id: VgMmi
+  ss14: MMI
+  states: { mmi_off: ":mmi_empty", mmi_brain: "~:mmi_full", mmi_light: "-" }
+- vg: /obj/item/device/mmi/posibrain
+  id: VgPosibrain
+  ss14: PositronicBrain
+  states: { empty: "-", posibrain-searching: "~:posibrain-searching", posibrain-occupied: "~:posibrain-occupied" }
+- vg: /obj/item/device/paicard
+  id: VgPaiCard
+  ss14: PersonalAI
+  states: { pai-off-overlay: ":pai-off", pai-searching-overlay: ":pai-off-notify", pai-on-overlay: ":pai-happy" }
+- vg: /obj/item/weapon/storage/box/beanbagshells
+  id: VgBoxBeanbagShells
+  ss14: BoxBeanbag
+  all: false
+  states: { beanbag: "-", mag-beanbag-1: "-", mag-beanbag-2: "-", mag-beanbag-3: "-", mag-beanbag-4: "-", mag-beanbag-5: "-" }
+- vg: /obj/item/weapon/storage/box/buckshotshells
+  id: VgBoxBuckshotShells
+  ss14: BoxLethalshot
+  all: false
+  states: { lethal: "-", mag-1: "-", mag-2: "-", mag-3: "-", mag-4: "-", mag-5: "-" }
+- { vg: /obj/item/weapon/storage/box/lights/mixed, id: VgBoxLightsMixed, ss14: BoxLightMixed, states: { standard-mixed: "-", empty: "-" } }

@@ -28,7 +28,7 @@
 
 - type: entity
   name: disease diagnoser report
-  parent: Paper
+  parent: SS14Paper
   id: DiagnosisReportPaper
   description: 'A chilling medical receipt.'
   components:

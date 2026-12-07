@@ -1,6 +1,7 @@
 - type: entity
   parent: BaseItem
-  id: RadioHandheld
+  id: SS14RadioHandheld # VG: dormant; RadioHandheld is vg13's VgRadio
+  categories: [ HideSpawnMenu ] # VG
   name: handheld radio
   description: A handy handheld radio.
   components:
@@ -43,7 +44,7 @@
     - Radio
 
 - type: entity
-  parent: [ RadioHandheld, BaseSecurityContraband ]
+  parent: [ SS14RadioHandheld, BaseSecurityContraband ]
   id: RadioHandheldSecurity
   name: security radio
   description: A handy security radio.
@@ -58,3 +59,9 @@
     sprite: Objects/Devices/securityhandy.rsi
   - type: Item
     sprite: Objects/Devices/securityhandy.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgRadio
+  id: RadioHandheld
+  categories: [ HideSpawnMenu ]

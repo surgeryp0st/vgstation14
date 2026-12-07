@@ -120,7 +120,8 @@
 #Light Riot Helmet
 - type: entity
   parent: [ClothingHeadHelmetBase, BaseFoldable, BaseSecurityContraband]
-  id: ClothingHeadHelmetRiot
+  id: SS14ClothingHeadHelmetRiot # VG: dormant; ClothingHeadHelmetRiot is vg13's VgHelmetRiot
+  categories: [ HideSpawnMenu ] # VG
   name: light riot helmet
   description: It's a helmet specifically designed to protect against close range attacks, it has a foldable visor.
   components:
@@ -295,7 +296,8 @@
 #Fire Helmet
 - type: entity
   parent: [ClothingHeadLightBase, TemperatureProtection]
-  id: ClothingHeadHelmetFire
+  id: SS14ClothingHeadHelmetFire # VG: dormant; ClothingHeadHelmetFire is vg13's VgHardhatRed
+  categories: [ HideSpawnMenu ] # VG
   name: fire helmet
   description: An atmos tech's best friend. Provides some heat resistance and looks cool.
   components:
@@ -656,4 +658,15 @@
 - type: entity
   parent: VgHeadHelmetTacticalSwat
   id: ClothingHeadHelmetSwat
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgHelmetRiot
+  id: ClothingHeadHelmetRiot
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHardhatRed
+  id: ClothingHeadHelmetFire
   categories: [ HideSpawnMenu ]

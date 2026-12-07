@@ -16,6 +16,13 @@ A row:
       states: { open: "icons/obj/x.dmi:x_open" }  # SS14 state: vg13 sheet:state (or just a state of the item's icon)
       icon: / held: / worn:                        # override the vg13 state used
       drop: [ state, ... ]                        # SS14 states to leave out
+      layers: [ ... ]                             # the Sprite's layers, in place of SS14's
+      color: "#rrggbb"                            # the Sprite's tint
+      item: { ... } / clothing: { ... }           # more fields for the Item / Clothing component (untinted visuals)
+      components: [ ... ]                         # more components
+      all: false                                  # don't carry the SS14 sheet's unnamed states
+      keep: "regex"                               # SS14 states to carry anyway (picked by name at run time)
+      same: true                                  # a carried state vg13's sheet has under the same name is vg13's
       name: / desc:                               # override
       map: false                                  # leave items.yml alone (variants are written to it by default)
 """
@@ -156,16 +163,58 @@ def rsi_path(sprite):
     return os.path.join(TEX, sprite.replace('/Textures/', '').strip('/'))
 
 
+def difference(picture, entry, sheet, plain, tmp):
+    """The parts of each frame of `picture` that differ from the first frame of `plain` in `sheet`."""
+    base_dir = os.path.join(tmp, 'base.rsi')
+    if os.path.isdir(base_dir):
+        shutil.rmtree(base_dir)
+    dmi2rsi.convert(os.path.join(VG, sheet), base_dir, [plain], quiet=True)
+    meta = json.load(open(os.path.join(base_dir, 'meta.json'), encoding='utf-8'))
+    base = Image.open(os.path.join(base_dir, meta['states'][0]['name'] + '.png')).convert('RGBA')
+    dirs = meta['states'][0].get('directions', 1)
+    out = Image.new('RGBA', picture.size)
+    cols = picture.size[0] // 32
+    for i in range(cols * (picture.size[1] // 32)):
+        x, y = (i % cols) * 32, (i // cols) * 32
+        # An RSI sheet holds each direction's frames in turn; the plain picture's first frame of that direction.
+        frames = len(entry['delays'][0]) if entry.get('delays') else 1
+        bframes = len(meta['states'][0]['delays'][0]) if meta['states'][0].get('delays') else 1
+        direction = i // frames
+        bx = direction * bframes if dirs == entry.get('directions', 1) and direction < dirs else 0
+        bcols = base.size[0] // 32
+        b = base.crop(((bx % bcols) * 32, (bx // bcols) * 32, (bx % bcols) * 32 + 32, (bx // bcols) * 32 + 32))
+        cell = picture.crop((x, y, x + 32, y + 32))
+        bp, cp = b.load(), cell.load()
+        for py in range(32):
+            for px in range(32):
+                if cp[px, py] == bp[px, py]:
+                    cp[px, py] = (0, 0, 0, 0)
+        out.paste(cell, (x, y))
+    return out
+
+
 def main():
     rows = yaml.safe_load(open(os.path.join(HERE, 'reskin.yml'), encoding='utf-8'))
     types = dm_types.read_types(os.path.join(VG, 'code'), '/obj/item')
     ents = load_entities()
     by_id = {r['id']: r for r in rows}
-    usage = {}
-    for e in ents.values():
-        for comp in e.get('components') or []:
-            if isinstance(comp, dict) and comp.get('type') == 'Sprite' and comp.get('sprite'):
-                usage[comp['sprite']] = usage.get(comp['sprite'], 0) + 1
+    # How many entities draw themselves from each sheet (their own or an inherited one).
+    usage, resolved = {}, {}
+
+    def sheet_of(i):
+        if i not in resolved:
+            resolved[i] = None
+            e = ents.get(i)
+            if e is not None:
+                own = next((comp.get('sprite') for comp in e.get('components') or []
+                            if isinstance(comp, dict) and comp.get('type') == 'Sprite' and comp.get('sprite')), None)
+                p = e.get('parent') or []
+                resolved[i] = own or next((sheet_of(a) for a in ([p] if isinstance(p, str) else p) if sheet_of(a)), None)
+        return resolved[i]
+
+    for i, e in ents.items():
+        if not e.get('abstract') and sheet_of(i):
+            usage[sheet_of(i)] = usage.get(sheet_of(i), 0) + 1
     out_dir = os.path.join(PROTO, '_VG', 'Entities', 'Objects', 'Reskin')
     os.makedirs(out_dir, exist_ok=True)
     tmp = tempfile.mkdtemp()
@@ -216,6 +265,8 @@ def main():
 
         # Which SS14 states the item needs.
         main_state = layers[0].get('state') if layers else sprite.get('state')
+        if 'layers' in root:
+            main_state = root['layers'][0]['state']
         named = set(strings(c)) & set(old_states)
         item, clothing = c.get('Item', {}), c.get('Clothing', {})
         need = set(named)
@@ -224,22 +275,38 @@ def main():
                 if s.startswith((prefix + '-' if prefix else '') + part):
                     need.add(s)
         # Things that change their look pick states by name at run time: keep the whole sheet for those.
+        # SS14 children that keep following the alias and pick another state of the same sheet.
+        for d, e in ents.items():
+            if d == src or not ({ss14, 'SS14' + ss14} & set(chain(ents, d))):
+                continue
+            for comp in e.get('components') or []:
+                if isinstance(comp, dict) and comp.get('type') == 'Sprite' and 'sprite' not in comp:
+                    need |= set(strings(comp)) & set(old_states)
+        stack_states = set(c.get('Stack', {}).get('layerStates') or [])
         # A sheet of its own is kept whole (states are also picked by name at run time: lit, open, worn up); of a sheet
         # many items share, only what this one names.
         if row.get('all', usage.get(old, 0) <= 3):
             need = set(old_states)
+        # States the game picks by name at run time (a paper's stamps).
+        if 'keep' in row:
+            need |= {s for s in old_states if re.fullmatch(row['keep'], s)}
         if main_state:
             need.add(main_state)
         # vg13's in-hands where SS14 drew nothing in the hand.
-        if 'Item' in c and held and not any(s.endswith('inhand-left') for s in need):
+        if 'Item' in c and held and item.get('sprite') in (None, old) and not any(s.endswith('inhand-left') for s in need):
             prefix = item.get('heldPrefix')
             need |= {(prefix + '-' if prefix else '') + 'inhand-left', (prefix + '-' if prefix else '') + 'inhand-right'}
         need -= set(row.get('drop') or [])
+        if 'layers' in root:
+            # The row draws the item its own way: SS14's layers go.
+            need -= {l.get('state') for l in layers} - {l.get('state') for l in root['layers']}
 
         sources = {}
         for s in sorted(need):
-            if s in (main_state, 'icon') and icon and icon in dmi_states(icon_dmi):
+            if (s in (main_state, 'icon') or s in stack_states) and icon and icon in dmi_states(icon_dmi):
                 sources[s] = (icon_dmi, icon)
+            elif row.get('same') and s in dmi_states(icon_dmi):
+                sources[s] = (icon_dmi, s)
             elif s.endswith('inhand-left') and held:
                 sources[s] = (hands[0], held)
             elif s.endswith('inhand-right') and held:
@@ -259,10 +326,26 @@ def main():
             m = re.match('(.*equipped-[A-Za-z]+)-[a-z]+$', s)
             if m and m.group(1) in sources and s not in sources:
                 need.discard(s)
+        # Row sources: "sheet:state"; the sheet may be empty (the item's icon sheet), L or R (its in-hand sheets). A
+        # "a+b" draws b over a (single frames). A leading ~ keeps only what differs from the item's plain icon (or in-hand): an overlay for SS14's "lit" layers.
+        # "-" is an empty picture, for an SS14 overlay vg13 has nothing for.
+        diffs, blanks, overlays = {}, set(), {}
         for s, spec in (row.get('states') or {}).items():
-            sheet, _, state = spec.rpartition(':')
-            sources[s] = (sheet or icon_dmi, state)
             need.add(s)
+            sources.pop(s, None)
+            if spec == '-':
+                blanks.add(s)
+                continue
+            if '+' in spec:
+                spec, over = spec.split('+', 1)
+                osheet, _, ostate = over.rpartition(':')
+                overlays[s] = (osheet or icon_dmi, ostate)
+            diff = spec.startswith('~')
+            sheet, _, state = spec.lstrip('~').rpartition(':')
+            sheet = {'': icon_dmi, 'L': hands[0], 'R': hands[1]}.get(sheet, sheet)
+            sources[s] = (sheet, state)
+            if diff:
+                diffs[s] = (sheet, held if sheet in hands else icon)
 
         name = vid[2:].lower()
         rel = f'_VG/obj/reskin/{name}.rsi'
@@ -273,7 +356,10 @@ def main():
             os.makedirs(dest)
             states, rights, kept = [], [], []
             for s in sorted(need):
-                if s in sources:
+                if s in blanks:
+                    Image.new('RGBA', (32, 32)).save(os.path.join(dest, s + '.png'))
+                    states.append({'name': s})
+                elif s in sources:
                     sheet, state = sources[s]
                     if state not in dmi_states(sheet):
                         report.append(f'{vid}: no state {state} in {sheet} (for {s})')
@@ -284,7 +370,17 @@ def main():
                     dmi2rsi.convert(os.path.join(VG, sheet), one, [state], quiet=True)
                     meta = json.load(open(os.path.join(one, 'meta.json'), encoding='utf-8'))
                     entry = meta['states'][0]
-                    shutil.copy(os.path.join(one, entry['name'] + '.png'), os.path.join(dest, s + '.png'))
+                    picture = Image.open(os.path.join(one, entry['name'] + '.png')).convert('RGBA')
+                    if s in diffs:
+                        picture = difference(picture, entry, *diffs[s], tmp)
+                    if s in overlays:
+                        over_dir = os.path.join(tmp, 'over.rsi')
+                        if os.path.isdir(over_dir):
+                            shutil.rmtree(over_dir)
+                        dmi2rsi.convert(os.path.join(VG, overlays[s][0]), over_dir, [overlays[s][1]], quiet=True)
+                        over = json.load(open(os.path.join(over_dir, 'meta.json'), encoding='utf-8'))['states'][0]['name']
+                        picture.alpha_composite(Image.open(os.path.join(over_dir, over + '.png')).convert('RGBA'))
+                    picture.save(os.path.join(dest, s + '.png'))
                     states.append(dict(entry, name=s))
                     if meta['copyright'] not in rights:
                         rights.append(meta['copyright'])
@@ -311,14 +407,24 @@ def main():
         if desc:
             lines.append(f'  description: {quote(desc)}')
         lines += ['  components:', '  - type: Sprite', f'    sprite: {rel}']
+        if 'color' in root:
+            lines.append(f'    color: "{root["color"]}"')
         if 'layers' in row:
             lines += ['    layers:'] + ['    ' + l for l in yaml.safe_dump(row['layers'], default_flow_style=False).splitlines()]
         elif any(l.get('sprite') for l in layers):
             report.append(f'{vid}: {ss14} layers name their own sprite')
-        if 'Item' in c:
-            lines += ['  - type: Item', f'    sprite: {rel}']
-        if 'Clothing' in c:
-            lines += ['  - type: Clothing', f'    sprite: {rel}']
+        # In-hands and worn sprites SS14 keeps in another sheet stay SS14's.
+        def more(key):
+            return ['    ' + l for l in yaml.safe_dump(root[key], default_flow_style=False, sort_keys=False).splitlines()] if key in root else []
+
+        if 'Item' in c and item.get('sprite') in (None, old):
+            lines += ['  - type: Item', f'    sprite: {rel}'] + more('item')
+        elif 'Item' in c:
+            report.append(f'{vid}: in-hands stay {item["sprite"]}')
+        if 'Clothing' in c and clothing.get('sprite') in (None, old):
+            lines += ['  - type: Clothing', f'    sprite: {rel}'] + more('clothing')
+        elif 'Clothing' in c:
+            report.append(f'{vid}: worn sprite stays {clothing["sprite"]}')
         for extra in row.get('components') or []:
             dumped = yaml.safe_dump([extra], default_flow_style=False, sort_keys=False).splitlines()
             lines += ['  ' + l for l in dumped]

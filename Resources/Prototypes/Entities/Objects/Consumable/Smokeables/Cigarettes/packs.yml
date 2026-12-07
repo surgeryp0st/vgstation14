@@ -134,7 +134,8 @@
   - type: Appearance
 
 - type: entity
-  id: CigPackGreen
+  id: SS14CigPackGreen # VG: dormant; CigPackGreen is vg13's VgCigPack
+  categories: [ HideSpawnMenu ] # VG
   parent: CigPackBase
   name: Spessman's Smokes packet
   description: A label on the packaging reads, Wouldn't a slow death make a change?
@@ -145,7 +146,8 @@
     sprite: Objects/Consumable/Smokeables/Cigarettes/Packs/green.rsi
 
 - type: entity
-  id: CigPackRed
+  id: SS14CigPackRed # VG: dormant; CigPackRed is vg13's VgCigPackDromedaryCo
+  categories: [ HideSpawnMenu ] # VG
   parent: CigPackBase
   name: DromedaryCo packet
   description: The most popular brand of Space Cigarettes, sponsors of the Space Olympics.
@@ -268,3 +270,13 @@
     - id: CigaretteSaline
       weight: 7
 
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgCigPack
+  id: CigPackGreen
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCigPackDromedaryCo
+  id: CigPackRed
+  categories: [ HideSpawnMenu ]

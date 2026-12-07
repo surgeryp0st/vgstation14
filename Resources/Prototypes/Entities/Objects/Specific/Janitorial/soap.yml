@@ -75,7 +75,8 @@
 
 - type: entity
   parent: BaseSoap
-  id: Soap
+  id: SS14Soap # VG: dormant; Soap is vg13's VgSoap
+  categories: [ HideSpawnMenu ] # VG
   description: A cheap bar of soap. Doesn't smell.
   components:
   - type: Sprite
@@ -92,7 +93,8 @@
 
 - type: entity
   parent: Soap
-  id: SoapNT
+  id: SS14SoapNT # VG: dormant; SoapNT is vg13's VgSoapNanotrasen
+  categories: [ HideSpawnMenu ] # VG
   description: A Nanotrasen brand bar of soap. Smells of plasma.
   components:
   - type: Sprite
@@ -115,7 +117,8 @@
 
 - type: entity
   parent: Soap
-  id: SoapDeluxe
+  id: SS14SoapDeluxe # VG: dormant; SoapDeluxe is vg13's VgSoapDeluxe
+  categories: [ HideSpawnMenu ] # VG
   description: A deluxe Waffle Co. brand bar of soap. Smells of strawberries.
   components:
   - type: Sprite
@@ -258,3 +261,19 @@
         Quantity: 240 #In the Greek alphabet, Omega is the 24th letter
   - type: Residue
     residueColor: residue-blue
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgSoap
+  id: Soap
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSoapNanotrasen
+  id: SoapNT
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSoapDeluxe
+  id: SoapDeluxe
+  categories: [ HideSpawnMenu ]

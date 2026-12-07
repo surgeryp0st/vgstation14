@@ -50,7 +50,7 @@
 - type: entity
   name: captain's rubber stamp
   parent: [RubberStampBase, BaseCommandContraband]
-  id: RubberStampCaptain
+  id: SS14RubberStampCaptain # VG: dormant; RubberStampCaptain is vg13's VgStampCaptain
   categories: [ DoNotMap ]
   components:
   - type: Stamp
@@ -165,7 +165,7 @@
 - type: entity
   name: chief engineer's rubber stamp
   parent: [RubberStampBase, BaseCommandContraband]
-  id: RubberStampCE
+  id: SS14RubberStampCE # VG: dormant; RubberStampCE is vg13's VgStampCe
   categories: [ DoNotMap ]
   components:
   - type: Stamp
@@ -188,7 +188,7 @@
 - type: entity
   name: chief medical officer's rubber stamp
   parent: [RubberStampBase, BaseCommandContraband]
-  id: RubberStampCMO
+  id: SS14RubberStampCMO # VG: dormant; RubberStampCMO is vg13's VgStampCmo
   categories: [ DoNotMap ]
   components:
   - type: Stamp
@@ -211,7 +211,7 @@
 - type: entity
   name: head of personnel's rubber stamp
   parent: [RubberStampBase, BaseCommandContraband]
-  id: RubberStampHop
+  id: SS14RubberStampHop # VG: dormant; RubberStampHop is vg13's VgStampHop
   categories: [ DoNotMap ]
   components:
   - type: Stamp
@@ -234,7 +234,7 @@
 - type: entity
   name: head of security's rubber stamp
   parent: [RubberStampBase, BaseCommandContraband]
-  id: RubberStampHos
+  id: SS14RubberStampHos # VG: dormant; RubberStampHos is vg13's VgStampHos
   categories: [ DoNotMap ]
   components:
   - type: Stamp
@@ -304,7 +304,7 @@
 - type: entity
   name: research director's rubber stamp
   parent: [RubberStampBase, BaseCommandContraband]
-  id: RubberStampRd
+  id: SS14RubberStampRd # VG: dormant; RubberStampRd is vg13's VgStampRd
   categories: [ DoNotMap ]
   components:
   - type: Stamp
@@ -374,7 +374,7 @@
 - type: entity
   name: warden's rubber stamp
   parent: [RubberStampBase, BaseSecurityContraband]
-  id: RubberStampWarden
+  id: SS14RubberStampWarden # VG: dormant; RubberStampWarden is vg13's VgStampWarden
   categories: [ DoNotMap ]
   components:
   - type: Stamp
@@ -419,7 +419,8 @@
 - type: entity
   name: DENIED rubber stamp
   parent: RubberStampBaseAlt
-  id: RubberStampDenied
+  id: SS14RubberStampDenied # VG: dormant; RubberStampDenied is vg13's VgStampDenied
+  categories: [ HideSpawnMenu ] # VG
   components:
   - type: Stamp
     stampedName: stamp-component-stamped-name-denied
@@ -531,3 +532,44 @@
       - state: stamp-inhand-right
       - state: handle-inhand-right
         color: "#881bc1"
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgStampCaptain
+  id: RubberStampCaptain
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgStampCe
+  id: RubberStampCE
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgStampCmo
+  id: RubberStampCMO
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgStampHop
+  id: RubberStampHop
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgStampHos
+  id: RubberStampHos
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgStampRd
+  id: RubberStampRd
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgStampWarden
+  id: RubberStampWarden
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgStampDenied
+  id: RubberStampDenied
+  categories: [ HideSpawnMenu ]

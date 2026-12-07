@@ -30,7 +30,8 @@
 
 - type: entity
   parent: BaseDice
-  id: d20Dice
+  id: SS14d20Dice # VG: dormant; d20Dice is vg13's VgDiceD20
+  categories: [ HideSpawnMenu ] # VG
   name: d20
   description: A die with twenty sides. The preferred die to throw at the GM.
   components:
@@ -79,7 +80,8 @@
 
 - type: entity
   parent: BaseDice
-  id: d6Dice
+  id: SS14d6Dice # VG: dormant; d6Dice is vg13's VgDice
+  categories: [ HideSpawnMenu ] # VG
   name: d6
   description: A die with six sides. Basic and serviceable.
   components:
@@ -165,7 +167,8 @@
 
 - type: entity
   parent: BaseStorageItem
-  id: DiceBag
+  id: SS14DiceBag # VG: dormant; DiceBag is vg13's VgDiceBag
+  categories: [ HideSpawnMenu ] # VG
   name: bag of dice
   description: Contains all the luck you'll ever need.
   components:
@@ -194,7 +197,7 @@
       - Dice
 
 - type: entity
-  parent: DiceBag
+  parent: SS14DiceBag
   id: MagicDiceBag
   name: bag of dice
   components:
@@ -204,3 +207,19 @@
   - type: Storage
     grid:
     - 0,0,4,3
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgDiceD20
+  id: d20Dice
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgDice
+  id: d6Dice
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgDiceBag
+  id: DiceBag
+  categories: [ HideSpawnMenu ]

@@ -1,7 +1,8 @@
 - type: entity
   name: pen
   parent: BaseItem
-  id: Pen
+  id: SS14Pen # VG: dormant; Pen is vg13's VgPen
+  categories: [ HideSpawnMenu ] # VG
   description: A dark ink pen.
   components:
   - type: Sprite
@@ -62,7 +63,8 @@
 - type: entity
   name: luxury pen
   parent: Pen
-  id: LuxuryPen
+  id: SS14LuxuryPen # VG: dormant; LuxuryPen is vg13's VgPenFountain
+  categories: [ HideSpawnMenu ] # VG
   description: A fancy and expensive pen that you only deserve to own if you're qualified to handle vast amounts of paperwork.
   components:
   - type: Sprite
@@ -120,7 +122,8 @@
 - type: entity
   name: captain's fountain pen
   parent: PenEmbeddable
-  id: PenCap
+  id: SS14PenCap # VG: dormant; PenCap is vg13's VgPenFountainCap
+  categories: [ HideSpawnMenu ] # VG
   description: A luxurious fountain pen for the captain of the station.
   components:
   - type: Sprite
@@ -148,3 +151,19 @@
     - WriteIgnoreStamps
     - Write
     - Pen
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgPen
+  id: Pen
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgPenFountain
+  id: LuxuryPen
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgPenFountainCap
+  id: PenCap
+  categories: [ HideSpawnMenu ]

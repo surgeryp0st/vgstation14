@@ -79,7 +79,8 @@
 
 - type: entity
   parent: ShardBase
-  id: ShardGlass
+  id: SS14ShardGlass # VG: dormant; ShardGlass is vg13's VgShard
+  categories: [ HideSpawnMenu ] # VG
   name: glass shard
   description: A small piece of glass.
   components:
@@ -257,3 +258,9 @@
         Quantity: 5
       - ReagentId: Brass
         Quantity: 5
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgShard
+  id: ShardGlass
+  categories: [ HideSpawnMenu ]

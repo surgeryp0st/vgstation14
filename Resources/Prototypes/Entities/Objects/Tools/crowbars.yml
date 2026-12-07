@@ -44,7 +44,8 @@
 # Standard (grey) Crowbar
 - type: entity
   parent: BaseCrowbar
-  id: Crowbar
+  id: SS14Crowbar # VG: dormant; Crowbar is vg13's VgCrowbar
+  categories: [ HideSpawnMenu ] # VG
   components:
   - type: Sprite
     state: icon
@@ -56,7 +57,8 @@
 # Emergency (red) Crowbar
 - type: entity
   parent: BaseCrowbar
-  id: CrowbarRed
+  id: SS14CrowbarRed # VG: dormant; CrowbarRed is vg13's VgCrowbarRed
+  categories: [ HideSpawnMenu ] # VG
   components:
   - type: Tag
     tags:
@@ -176,3 +178,14 @@
       - state: equipped-BELT
       - state: cover-equipped-BELT
         color: "#968000"
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgCrowbar
+  id: Crowbar
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCrowbarRed
+  id: CrowbarRed
+  categories: [ HideSpawnMenu ]

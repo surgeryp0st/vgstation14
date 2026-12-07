@@ -1,6 +1,7 @@
 - type: entity
   parent: BaseItem
-  id: MMI
+  id: SS14MMI # VG: dormant; MMI is vg13's VgMmi
+  categories: [ HideSpawnMenu ] # VG
   name: man-machine interface
   description: A machine able to facilitate communication between a biological brain and electronics, enabling crew to continue to provide value after work-related incidents.
   components:
@@ -72,7 +73,8 @@
 
 - type: entity
   parent: BaseItem
-  id: PositronicBrain
+  id: SS14PositronicBrain # VG: dormant; PositronicBrain is vg13's VgPosibrain
+  categories: [ HideSpawnMenu ] # VG
   name: positronic brain
   description: An artificial brain capable of spontaneous neural activity.
   components:
@@ -142,3 +144,14 @@
       whitelist:
         components:
         - SecretStash
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgMmi
+  id: MMI
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgPosibrain
+  id: PositronicBrain
+  categories: [ HideSpawnMenu ]

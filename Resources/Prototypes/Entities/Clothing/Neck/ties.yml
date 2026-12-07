@@ -15,7 +15,8 @@
 
 - type: entity
   parent: ClothingNeckTieBase
-  id: ClothingNeckTieRed
+  id: SS14ClothingNeckTieRed # VG: dormant; ClothingNeckTieRed is vg13's VgTieRed
+  categories: [ HideSpawnMenu ] # VG
   name: red tie
   description: A neosilk clip-on red tie.
   components:
@@ -84,3 +85,9 @@
     - Recyclable
     - WhitelistChameleon
     - MonkeyWearable
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgTieRed
+  id: ClothingNeckTieRed
+  categories: [ HideSpawnMenu ]

@@ -153,7 +153,8 @@
 
 - type: entity
   parent: [SolutionCompositeCable, CableStack]
-  id: CableApcStack
+  id: SS14CableApcStack # VG: dormant; CableApcStack is vg13's VgCableCoil
+  categories: [ HideSpawnMenu ] # VG
   name: LV cable coil
   description: Low-Voltage stack of wires for connecting APCs to machines and other purposes.
   suffix: Full
@@ -194,3 +195,9 @@
     state: coillv-10
   - type: Stack
     count: 1
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgCableCoil
+  id: CableApcStack
+  categories: [ HideSpawnMenu ]

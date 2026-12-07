@@ -108,7 +108,8 @@
 
 - type: entity
   parent: ClothingHeadset
-  id: ClothingHeadsetEngineering
+  id: SS14ClothingHeadsetEngineering # VG: dormant; ClothingHeadsetEngineering is vg13's VgHeadsetEng
+  categories: [ HideSpawnMenu ] # VG
   name: engineering headset
   description: A headset for engineers to chat while the station burns around them.
   components:
@@ -137,7 +138,8 @@
 
 - type: entity
   parent: ClothingHeadset
-  id: ClothingHeadsetMedical
+  id: SS14ClothingHeadsetMedical # VG: dormant; ClothingHeadsetMedical is vg13's VgHeadsetMed
+  categories: [ HideSpawnMenu ] # VG
   name: medical headset
   description: A headset for the trained staff of the medbay.
   components:
@@ -166,7 +168,8 @@
 
 - type: entity
   parent: ClothingHeadset
-  id: ClothingHeadsetScience
+  id: SS14ClothingHeadsetScience # VG: dormant; ClothingHeadsetScience is vg13's VgHeadsetSci
+  categories: [ HideSpawnMenu ] # VG
   name: science headset
   description: A sciency headset. Like usual.
   components:
@@ -181,7 +184,7 @@
     sprite: Clothing/Ears/Headsets/science.rsi
 
 - type: entity
-  parent: ClothingHeadsetScience
+  parent: SS14ClothingHeadsetScience
   id: SS14ClothingHeadsetMedicalScience # VG: dormant; ClothingHeadsetMedicalScience is vg13's VgRadioHeadsetHeadsetMedsci
   categories: [ HideSpawnMenu ] # VG
   name: medical research headset
@@ -198,7 +201,7 @@
     sprite: Clothing/Ears/Headsets/medicalscience.rsi
 
 - type: entity
-  parent: ClothingHeadsetScience
+  parent: SS14ClothingHeadsetScience
   id: ClothingHeadsetRobotics
   name: robotics headset
   description: Made specifically for the roboticists, who cannot decide between departments.
@@ -339,4 +342,20 @@
 - type: entity
   parent: VgRadioHeadsetHeadsetService
   id: ClothingHeadsetService
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgHeadsetEng
+  id: ClothingHeadsetEngineering
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHeadsetMed
+  id: ClothingHeadsetMedical
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHeadsetSci
+  id: ClothingHeadsetScience
   categories: [ HideSpawnMenu ]

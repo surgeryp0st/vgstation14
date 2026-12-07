@@ -54,7 +54,8 @@
 
 - type: entity
   name: pinpointer
-  id: PinpointerNuclear
+  id: SS14PinpointerNuclear # VG: dormant; PinpointerNuclear is vg13's VgPinpointer
+  categories: [ HideSpawnMenu ] # VG
   parent: [ PinpointerBase, BaseCommandContraband ]
   components:
   - type: Pinpointer
@@ -236,3 +237,9 @@
   - type: Construction
     graph: RepairMothershipPinpointer
     node: repairedPinpointer
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgPinpointer
+  id: PinpointerNuclear
+  categories: [ HideSpawnMenu ]

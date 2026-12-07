@@ -74,7 +74,8 @@
 
 - type: entity
   parent: BasePaper
-  id: Paper
+  id: SS14Paper # VG: dormant; Paper is vg13's VgPaper
+  categories: [ HideSpawnMenu ] # VG
   name: paper
   description: A piece of white paper.
   components:
@@ -239,7 +240,7 @@
 
 - type: entity
   id: PaperNanoTaskItem
-  parent: Paper
+  parent: SS14Paper
   name: NanoTask item
   description: A printed NanoTask item. Can be inserted into your PDA to add it to your tasks.
   components:
@@ -530,3 +531,9 @@
         acts: [ "Destruction" ]
   - type: Injurable
   - type: StationAiWhitelist
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgPaper
+  id: Paper
+  categories: [ HideSpawnMenu ]

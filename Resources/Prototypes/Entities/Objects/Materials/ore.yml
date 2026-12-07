@@ -81,7 +81,8 @@
 
 - type: entity
   parent: OreBase
-  id: SteelOre
+  id: SS14SteelOre # VG: dormant; SteelOre is vg13's VgOreIron
+  categories: [ HideSpawnMenu ] # VG
   name: iron ore
   suffix: Full
   components:
@@ -138,7 +139,8 @@
 
 - type: entity
   parent: OreBase
-  id: SilverOre
+  id: SS14SilverOre # VG: dormant; SilverOre is vg13's VgOreSilver
+  categories: [ HideSpawnMenu ] # VG
   name: silver ore
   suffix: Full
   components:
@@ -345,3 +347,14 @@
   components:
   - type: Stack
     count: 1
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgOreIron
+  id: SteelOre
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgOreSilver
+  id: SilverOre
+  categories: [ HideSpawnMenu ]

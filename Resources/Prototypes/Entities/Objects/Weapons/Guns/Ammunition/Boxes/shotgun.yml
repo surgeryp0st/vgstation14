@@ -33,7 +33,8 @@
 # Shotgun Shells
 - type: entity
   parent: AmmoProviderShotgunShell
-  id: BoxBeanbag
+  id: SS14BoxBeanbag # VG: dormant; BoxBeanbag is vg13's VgBoxBeanbagShells
+  categories: [ HideSpawnMenu ] # VG
   name: ammunition box (.50 beanbag)
   description: A cardboard box of .50 shotgun shells. Intended to hold less-than-lethal beanbag ammunition.
   components:
@@ -53,7 +54,8 @@
 
 - type: entity
   parent: AmmoProviderShotgunShell
-  id: BoxLethalshot
+  id: SS14BoxLethalshot # VG: dormant; BoxLethalshot is vg13's VgBoxBuckshotShells
+  categories: [ HideSpawnMenu ] # VG
   name: ammunition box (.50 pellet)
   description: A cardboard box of .50 shotgun shells. Intended to hold general-purpose kinetic ammunition.
   components:
@@ -186,3 +188,14 @@
       - state: mag-tranq-1
         map: ["enum.GunVisualLayers.Mag"]
       - state: tranquilizer
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBoxBeanbagShells
+  id: BoxBeanbag
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBoxBuckshotShells
+  id: BoxLethalshot
+  categories: [ HideSpawnMenu ]
