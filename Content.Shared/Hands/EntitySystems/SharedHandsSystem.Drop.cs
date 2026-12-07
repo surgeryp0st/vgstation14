@@ -254,7 +254,10 @@ public abstract partial class SharedHandsSystem
             // otherwise, also move dropped item and rotate it properly according to grid/map
             var origin = new MapCoordinates(itemPos, Transform(entity.Value).MapID);
             var target = TransformSystem.ToMapCoordinates(targetDropLocation.Value);
-            TransformSystem.SetWorldPositionRotation(entity.Value, GetFinalDropCoordinates(ent, origin, target, entity.Value), itemRot);
+            var finalDrop = GetFinalDropCoordinates(ent, origin, target, entity.Value);
+            // VG: 1.5 tiles out is a turf border; keep the drop on a turf the dropper reaches (vg13 Adjacent()).
+            finalDrop = EntityManager.System<Content.Shared._VG.Interaction.VgAdjacencySystem>().ClampToReach(ent, finalDrop);
+            TransformSystem.SetWorldPositionRotation(entity.Value, finalDrop, itemRot);
         }
 
         Dirty(ent);

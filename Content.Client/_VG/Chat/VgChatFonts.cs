@@ -18,6 +18,7 @@ public static class VgChatFonts
     {
         ["body"] = "Verdana",
         ["serif"] = "Georgia",
+        ["times"] = "Times New Roman",
         ["mono"] = "Courier New",
         ["comic"] = "Comic Sans MS",
         ["rough"] = "Trebuchet MS",

@@ -35,8 +35,8 @@
   - type: VgNanoUi
     template: pda
     title: Personal Data Assistant
-    width: 400
-    height: 444
+    width: 460 # vg13 opens it at 400x444; its text is wider here
+    height: 520
   - type: GenericVisualizer
     visuals:
       enum.VgPdaVisuals.Alert:

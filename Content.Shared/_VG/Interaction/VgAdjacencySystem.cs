@@ -84,6 +84,25 @@ public sealed class VgAdjacencySystem : EntitySystem
         return true;
     }
 
+    /// <summary>
+    ///     A world position pulled back onto the user's turf or the eight around it. SS14 puts a dropped thing up to 1.5
+    ///     tiles towards the pointer, which is the far border of the next turf: north and east that border belongs to
+    ///     the turf beyond, out of reach.
+    /// </summary>
+    public Vector2 ClampToReach(EntityUid user, Vector2 worldPos)
+    {
+        if (!TryUserTile(user, out var grid, out var tile))
+            return worldPos;
+
+        const float inset = 0.05f;
+        var size = grid.Comp.TileSize;
+        var local = Vector2.Transform(worldPos, _xform.GetInvWorldMatrix(grid));
+        var clamped = new Vector2(
+            Math.Clamp(local.X, (tile.X - 1) * size + inset, (tile.X + 2) * size - inset),
+            Math.Clamp(local.Y, (tile.Y - 1) * size + inset, (tile.Y + 2) * size - inset));
+        return clamped == local ? worldPos : Vector2.Transform(clamped, _xform.GetWorldMatrix(grid));
+    }
+
     private bool TryUserTile(EntityUid user, out Entity<MapGridComponent> grid, out Vector2i tile)
     {
         grid = default;

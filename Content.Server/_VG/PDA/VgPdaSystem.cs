@@ -381,7 +381,8 @@ public sealed partial class VgPdaSystem : EntitySystem
             ["app"] = comp.CurrentApp,
             ["hasAlarm"] = comp.Apps.Contains(Alarm),
             ["uplink"] = TryComp<RingerUplinkComponent>(ent, out var uplink) && uplink.Unlocked,
-            ["categories"] = Categories(ent),
+            ["categories"] = Categories(ent, args.Actor),
+            ["theme"] = "pda",
             ["cartridge"] = CartridgeOf(ent) is { } cart ? Name(cart) : null,
             ["photo"] = PhotoOf(ent) != null,
         };
@@ -392,7 +393,7 @@ public sealed partial class VgPdaSystem : EntitySystem
     }
 
     /// <summary>vg13 categorised_applications: the menu's headings, in the order their first application was installed.</summary>
-    private List<Dictionary<string, object?>> Categories(Entity<VgPdaComponent> ent)
+    private List<Dictionary<string, object?>> Categories(Entity<VgPdaComponent> ent, EntityUid? viewer = null)
     {
         var lightOn = CompOrNull<PdaComponent>(ent)?.FlashlightOn ?? false;
         var result = new List<Dictionary<string, object?>>();
@@ -409,6 +410,8 @@ public sealed partial class VgPdaSystem : EntitySystem
                 // vg13 /datum/pda_app/light: the entry says what a click does.
                 ["name"] = id == Light ? (lightOn ? "Disable Flashlight" : "Enable Flashlight")
                     : app.Scanner ? $"{(ent.Comp.ScanningApp == id ? "Disable" : "Enable")} {app.Name}"
+                    // vg13 keeps the one name; here the entry says it closes a map that is up.
+                    : id == StationMap && viewer is { } watching && _holomap.IsWatching(watching, ent) ? $"Close {app.Name}"
                     : app.Name,
                 ["icon"] = app.Icon,
             });
@@ -526,7 +529,16 @@ public sealed partial class VgPdaSystem : EntitySystem
     /// </summary>
     private void SelectStationMap(Entity<VgPdaComponent> ent, EntityUid user)
     {
-        var mapped = _holomap.IsWatching(user, ent) || _holomap.ShowPortable(ent, user);
+        // vg13 toggleHolomap(): chosen again by the one watching, it goes away.
+        if (_holomap.IsWatching(user, ent))
+        {
+            _holomap.Hide(user);
+            _nano.Update(ent);
+            return;
+        }
+
+        var mapped = _holomap.ShowPortable(ent, user);
+        _nano.Update(ent);
         if (!_holomap.IsWatching(user, ent))
             return;
         if (!mapped)

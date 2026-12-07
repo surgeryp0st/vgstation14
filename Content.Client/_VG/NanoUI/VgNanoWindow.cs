@@ -39,6 +39,8 @@ public sealed class VgNanoWindow : BaseWindow
         Margin = new Thickness(4, 0, 6, 0),
     };
 
+    private readonly VgNanoBackground _background = new() { TitleHeight = TitleHeight };
+
     private bool _sized;
 
     public VgNanoWindow()
@@ -75,11 +77,13 @@ public sealed class VgNanoWindow : BaseWindow
             Children = { View },
         };
 
-        AddChild(new VgNanoBackground());
+        AddChild(_background);
         AddChild(new BoxContainer
         {
             Orientation = BoxContainer.LayoutOrientation.Vertical,
             // The mask covers the template's area without scrolling with it.
+            // The edges stay the window's own, so it can be resized by them.
+            Margin = new Thickness(ResizeMargin - 2, 0, ResizeMargin - 2, ResizeMargin - 2),
             Children = { titleBar, new Control { VerticalExpand = true, Children = { scroll, View.MaskLayer } } },
         });
 
@@ -111,6 +115,18 @@ public sealed class VgNanoWindow : BaseWindow
         View.User = msg.User;
         SetStatus(msg.Status);
         View.Update(data, msg.Status);
+        ApplyTheme();
+    }
+
+    private void ApplyTheme()
+    {
+        var theme = View.Theme;
+        if (_background.Theme == theme)
+            return;
+        _background.Theme = theme;
+        _title.FontColorOverride = theme.Title;
+        // The close button keeps NanoUI's look on its own bar, and takes a page's where the bar is the page's.
+        _close.Theme = theme.TitleBar != null ? VgNanoTheme.Default : theme;
     }
 
     /// <summary>Shows a template without a server, for previews.</summary>

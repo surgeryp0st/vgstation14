@@ -34,6 +34,7 @@ public sealed partial class VgNanoNumber : Control
     public int Places = 2;
     public string Unit = string.Empty;
     public Color Fill = VgNanoStyle.Link;
+    private readonly VgNanoTheme _theme = VgNanoStyle.Current;
     public bool Disabled;
 
     private readonly Label _label = new() { Align = Label.AlignMode.Center, VAlign = Label.VAlignMode.Center };
@@ -80,7 +81,7 @@ public sealed partial class VgNanoNumber : Control
     public void UpdateLabel()
     {
         _label.Text = VgNanoValue.FormatNumber(NanoFunctions.Round(_value, Places)) + (Unit.Length > 0 ? " " + Unit : string.Empty);
-        _label.FontColorOverride = Disabled ? VgNanoStyle.Disabled : VgNanoStyle.Text;
+        _label.FontColorOverride = Disabled ? _theme.Disabled : _theme.Text;
     }
 
     private double Snap(double value)
@@ -225,6 +226,6 @@ public sealed partial class VgNanoNumber : Control
         var fraction = Max > Min ? (float) ((_value - Min) / (Max - Min)) : 0;
         var fill = new UIBox2(inner.Left, inner.Top, inner.Left + inner.Width * Math.Clamp(fraction, 0, 1), inner.Bottom);
         if (fill.Width > 0)
-            handle.DrawRect(fill, Disabled ? VgNanoStyle.DisabledBorder : _dragging ? VgNanoStyle.LinkHover : Fill);
+            handle.DrawRect(fill, Disabled ? _theme.DisabledBorder : _dragging ? _theme.LinkHover : Fill);
     }
 }

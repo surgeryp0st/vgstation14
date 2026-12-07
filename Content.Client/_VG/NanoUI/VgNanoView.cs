@@ -101,7 +101,24 @@ public sealed partial class VgNanoView : BoxContainer
         Render();
     }
 
+    /// <summary>The look the window's data asks for with its <c>theme</c> value.</summary>
+    public VgNanoTheme Theme { get; private set; } = VgNanoTheme.Default;
+
     public void Render()
+    {
+        Theme = VgNanoTheme.Get(Data.Kind == VgNanoKind.Map ? Data.Get("theme").AsText() : null);
+        VgNanoStyle.Current = Theme;
+        try
+        {
+            RenderThemed();
+        }
+        finally
+        {
+            VgNanoStyle.Current = VgNanoTheme.Default;
+        }
+    }
+
+    private void RenderThemed()
     {
         _renderErrors.Clear();
         _masks.Clear();

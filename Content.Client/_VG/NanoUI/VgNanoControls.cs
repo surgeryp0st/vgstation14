@@ -10,6 +10,10 @@ public sealed class VgNanoBackground : Control
 {
     private readonly Texture? _texture = VgNanoStyle.Texture(VgNanoStyle.BackgroundTexture);
 
+    /// <summary>The window's theme and the height of its title bar.</summary>
+    public VgNanoTheme Theme = VgNanoTheme.Default;
+    public float TitleHeight;
+
     public VgNanoBackground()
     {
         MouseFilter = MouseFilterMode.Ignore;
@@ -17,8 +21,10 @@ public sealed class VgNanoBackground : Control
 
     protected override void Draw(DrawingHandleScreen handle)
     {
-        handle.DrawRect(PixelSizeBox, VgNanoStyle.Background);
-        if (_texture == null)
+        handle.DrawRect(PixelSizeBox, Theme.Background);
+        if (Theme.TitleBar is { } bar)
+            handle.DrawRect(new UIBox2(0, 0, PixelSize.X, TitleHeight * UIScale), bar);
+        if (_texture == null || !Theme.BackgroundArt)
             return;
 
         // background: url(uiBackground.png) 50% 0 repeat-x
@@ -58,6 +64,20 @@ public sealed class VgNanoButton : ContainerButton
     public bool Pending;
     public Color? Color;
 
+    private VgNanoTheme _theme = VgNanoStyle.Current;
+
+    /// <summary>The look it is drawn in: that of the window it was made for.</summary>
+    public VgNanoTheme Theme
+    {
+        get => _theme;
+        set
+        {
+            _theme = value;
+            Label.FontOverride = VgNanoStyle.Font(theme: value);
+            Label.FontColorOverride = value.FlatLinks ? value.Link : value.Text;
+        }
+    }
+
     public VgNanoButton()
     {
         StyleBoxOverride = _box;
@@ -65,8 +85,7 @@ public sealed class VgNanoButton : ContainerButton
         Margin = new Thickness(0, 0, 2, 2);
         Icon.MinSize = new Vector2(18, 18);
         Icon.Margin = new Thickness(-2, 0, 2, 0);
-        Label.FontOverride = VgNanoStyle.Font();
-        Label.FontColorOverride = VgNanoStyle.Text;
+        Theme = _theme;
         Content.AddChild(Icon);
         Content.AddChild(Label);
         AddChild(Content);
@@ -74,25 +93,43 @@ public sealed class VgNanoButton : ContainerButton
 
     protected override void Draw(DrawingHandleScreen handle)
     {
+        var danger = Color == VgNanoStyle.Danger;
+        if (_theme.FlatLinks && !danger)
+        {
+            // A browser's link: its text underlined; what is chosen or under the mouse gets a lighter patch.
+            var hover = Pending || DrawMode is DrawModeEnum.Hover or DrawModeEnum.Pressed;
+            _box.BackgroundColor = Selected ? _theme.Selected : hover && !Disabled ? _theme.LinkHover : Robust.Shared.Maths.Color.Transparent;
+            _box.BorderColor = Robust.Shared.Maths.Color.Transparent;
+            var text = Disabled && !Selected ? _theme.Disabled : Color ?? _theme.Link;
+            Label.FontColorOverride = text;
+            base.Draw(handle);
+            if (Disabled && !Selected)
+                return;
+            var from = Label.GlobalPixelPosition - GlobalPixelPosition;
+            var y = MathF.Round(from.Y + Label.PixelSize.Y - 2 * UIScale);
+            handle.DrawRect(new UIBox2(from.X, y, from.X + Label.PixelSize.X, y + MathF.Max(1, MathF.Round(UIScale))), text);
+            return;
+        }
+
         Color bg;
-        var border = VgNanoStyle.LinkBorder;
+        var border = _theme.LinkBorder;
         if (Disabled && !Selected)
         {
-            bg = VgNanoStyle.Disabled;
-            border = VgNanoStyle.DisabledBorder;
+            bg = _theme.Disabled;
+            border = _theme.DisabledBorder;
         }
         else if (Selected)
         {
-            bg = VgNanoStyle.Selected;
+            bg = _theme.Selected;
         }
         else if (Pending || DrawMode is DrawModeEnum.Hover or DrawModeEnum.Pressed)
         {
-            bg = Color == VgNanoStyle.Danger ? Color.Value.WithAlpha(0.6f) : VgNanoStyle.LinkHover;
+            bg = danger ? Color!.Value.WithAlpha(0.6f) : _theme.LinkHover;
         }
         else
         {
-            bg = Color ?? VgNanoStyle.Link;
-            if (Color == VgNanoStyle.Danger)
+            bg = Color ?? _theme.Link;
+            if (danger)
                 border = VgNanoStyle.DangerBorder;
         }
 
@@ -134,6 +171,8 @@ public sealed class VgNanoBar : Control
 /// <summary>A horizontal line (vg13's hr).</summary>
 public sealed class VgNanoDivider : Control
 {
+    private readonly Color _color = VgNanoStyle.Divider;
+
     public VgNanoDivider()
     {
         MinHeight = 1;
@@ -143,7 +182,7 @@ public sealed class VgNanoDivider : Control
 
     protected override void Draw(DrawingHandleScreen handle)
     {
-        handle.DrawRect(PixelSizeBox, VgNanoStyle.Divider);
+        handle.DrawRect(PixelSizeBox, _color);
     }
 }
 

@@ -82,18 +82,20 @@
 
 {{else if screen == 3}}
   <b>Product List</b>
-  <columns count="4">
-    <b>Item</b><b>Unit Price</b><b>Rename / reprice</b><b> </b>
-    {{for p in products}}
-      <b>{{p.name}}</b>
-      <flow>${{p.price | number}}</flow>
+  <!-- Rows with a name column of a fixed width: a long name wraps in it instead of running over the rest. -->
+  <row label="Item" labelwidth="150">
+    <hbox gap="4"><vbox width="70"><b>Unit Price</b></vbox><b>Rename / reprice</b></hbox>
+  </row>
+  {{for p in products}}
+    <row label="{{p.name}}" labelwidth="150">
       <hbox gap="4">
+        <vbox width="70">${{p.price | number}}</vbox>
         <input act="set_pname" arg-id="{{p.id}}" placeholder="Name" width="130"/>
         <input act="set_price" arg-id="{{p.id}}" placeholder="$" width="60"/>
+        <button act="rm_product" arg-id="{{p.id}}" color="red" icon="close"> </button>
       </hbox>
-      <button act="rm_product" arg-id="{{p.id}}" color="red" icon="close"> </button>
-    {{/for}}
-  </columns>
+    </row>
+  {{/for}}
   <divider/>
   <b>New Product:</b>
   <row label="Name:" labelwidth="60"><input local="newName" placeholder="Name" width="220"/></row>

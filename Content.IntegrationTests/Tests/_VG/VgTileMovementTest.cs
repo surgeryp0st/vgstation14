@@ -321,6 +321,82 @@ public sealed class VgTileMovementTest
         await pair.CleanReturnAsync();
     }
 
+    /// <summary>
+    ///     Animals are on help intent too (vg13 a_intent starts as help): you swap places with a monkey.
+    /// </summary>
+    [Test]
+    public async Task SwapWithMonkeyOnHelp()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        EntityUid human = default, monkey = default;
+
+        await server.WaitPost(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            human = entMan.SpawnEntity("MobHuman", At(map.Grid, 1, 1));
+            monkey = entMan.SpawnEntity("MobMonkey", At(map.Grid, 2, 1));
+            entMan.RemoveComponent<Content.Server._VG.NPC.VgWanderComponent>(monkey);
+        });
+        await server.WaitRunTicks(30);
+
+        // With the key held, as a player walks.
+        await server.WaitPost(() => Walk(entMan, human, Direction.East, running: true));
+        await server.WaitRunTicks(5);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Pos(entMan, human).X, Is.GreaterThanOrEqualTo(2.5f), "you step into the monkey's tile");
+            Assert.That(Pos(entMan, monkey), Is.EqualTo(new Vector2(1.5f, 1.5f)), "and it into yours");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    ///     SS14 drops a thing up to 1.5 tiles towards the pointer, which is a turf border. Whichever way it's dropped it
+    ///     lands on a turf next to the dropper, so it can be picked up again (north and east it used to land on the
+    ///     turf beyond).
+    /// </summary>
+    [Test]
+    public async Task DroppedThingsStayInReach()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        var hands = entMan.System<Content.Shared.Hands.EntitySystems.SharedHandsSystem>();
+        var interaction = entMan.System<Content.Shared.Interaction.SharedInteractionSystem>();
+        EntityUid human = default;
+
+        await server.WaitPost(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            human = entMan.SpawnEntity("MobHuman", At(map.Grid, 3, 3));
+        });
+        await server.WaitRunTicks(1);
+
+        foreach (var offset in new[] { new Vector2(0, 4), new Vector2(0, -4), new Vector2(4, 0), new Vector2(-4, 0), new Vector2(4, 4) })
+        {
+            await server.WaitAssertion(() =>
+            {
+                var item = entMan.SpawnEntity("Crowbar", At(map.Grid, 3, 3));
+                Assert.That(hands.TryPickupAnyHand(human, item));
+                Assert.That(hands.TryDrop(human, item, new EntityCoordinates(map.Grid, new Vector2(3.5f, 3.5f) + offset)));
+                var at = Pos(entMan, item);
+                Assert.That((at - new Vector2(3.5f, 3.5f)).Length(), Is.GreaterThan(1f), $"dropped towards {offset}");
+                Assert.That(interaction.InRangeUnobstructed(human, item), Is.True, $"dropped towards {offset}, at {at}");
+                entMan.DeleteEntity(item);
+            });
+        }
+
+        await pair.CleanReturnAsync();
+    }
+
     [Test]
     public async Task PushingAndPullingThings()
     {

@@ -257,6 +257,8 @@ public sealed class VgNanoRenderer(VgNanoView view)
             "h4" => 12,
             _ => 14,
         };
+        // The sizes are NanoUI's against its 12 pixel text; another theme's text scales them.
+        px = px * VgNanoStyle.Current.BodyPx / VgNanoStyle.BodyPx;
         return style with { Color = VgNanoStyle.Heading, Bold = true, Px = px };
     }
 
@@ -987,11 +989,13 @@ public sealed class VgNanoLineEdit : LineEdit
 {
     public NanoNode? Node;
 
-    private static Stylesheet? _sheet;
+    private static readonly Dictionary<VgNanoTheme, Stylesheet> Sheets = new();
 
     public VgNanoLineEdit()
     {
-        Stylesheet = _sheet ??= MakeSheet();
+        if (!Sheets.TryGetValue(VgNanoStyle.Current, out var sheet))
+            Sheets[VgNanoStyle.Current] = sheet = MakeSheet();
+        Stylesheet = sheet;
         MinHeight = 18;
         Margin = new Thickness(0, 0, 5, 2);
     }
@@ -1000,7 +1004,7 @@ public sealed class VgNanoLineEdit : LineEdit
     {
         var box = new StyleBoxFlat
         {
-            BackgroundColor = Color.FromHex("#1a1a1a"),
+            BackgroundColor = VgNanoStyle.Current.Input,
             BorderColor = VgNanoStyle.BarBorder,
             BorderThickness = new Thickness(1),
             ContentMarginLeftOverride = 4,
@@ -1014,13 +1018,13 @@ public sealed class VgNanoLineEdit : LineEdit
         {
             new StyleRule(element, new[]
             {
-                new StyleProperty("font", VgNanoStyle.Font()),
-                new StyleProperty("font-color", VgNanoStyle.Text),
+                new StyleProperty("font", VgNanoStyle.Font(VgNanoStyle.BodyPx)),
+                new StyleProperty("font-color", VgNanoStyle.Current.Input == Color.White ? Color.Black : VgNanoStyle.Text),
                 new StyleProperty(LineEdit.StylePropertyStyleBox, box),
-                new StyleProperty(LineEdit.StylePropertyCursorColor, VgNanoStyle.Text),
+                new StyleProperty(LineEdit.StylePropertyCursorColor, VgNanoStyle.Current.Input == Color.White ? Color.Black : VgNanoStyle.Text),
                 new StyleProperty(LineEdit.StylePropertySelectionColor, VgNanoStyle.Link.WithAlpha(0.6f)),
             }),
-            new StyleRule(placeholder, new[] { new StyleProperty("font-color", VgNanoStyle.Disabled) }),
+            new StyleRule(placeholder, new[] { new StyleProperty("font-color", VgNanoTheme.Default.Disabled) }),
         });
     }
 }
