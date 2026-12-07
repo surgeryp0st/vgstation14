@@ -101,7 +101,7 @@
 
 # vg13 /obj/item/weapon/storage/box/balloons: seven balloons of various colours.
 - type: entity
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: VgBoxBalloons
   name: box of balloons
   description: A box containing seven balloons of various colors.

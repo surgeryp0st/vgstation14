@@ -1,7 +1,8 @@
 - type: entity
   name: syringe box
-  parent: BoxCardboard
-  id: BoxSyringe
+  parent: SS14BoxCardboard
+  id: SS14BoxSyringe # VG: dormant; BoxSyringe is vg13's VgBoxSyringes
+  categories: [ HideSpawnMenu ] # VG
   description: A box full of syringes.
   components:
   - type: EntityTableContainerFill
@@ -16,8 +17,9 @@
 
 - type: entity
   name: pill canister box
-  parent: BoxCardboard
-  id: BoxPillCanister
+  parent: SS14BoxCardboard
+  id: SS14BoxPillCanister # VG: dormant; BoxPillCanister is vg13's VgBoxPillbottles
+  categories: [ HideSpawnMenu ] # VG
   description: A box full of pill canisters.
   components:
   - type: EntityTableContainerFill
@@ -32,7 +34,7 @@
 
 - type: entity
   name: bottle box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxBottle
   description: A box full of bottles.
   components:
@@ -48,8 +50,9 @@
 
 - type: entity
   name: sterile mask box
-  parent: BoxCardboard
-  id: BoxSterileMask
+  parent: SS14BoxCardboard
+  id: SS14BoxSterileMask # VG: dormant; BoxSterileMask is vg13's VgBoxMasks
+  categories: [ HideSpawnMenu ] # VG
   description: This box contains sterile medical masks.
   components:
   - type: EntityTableContainerFill
@@ -64,8 +67,9 @@
 
 - type: entity
   name: latex gloves box
-  parent: BoxCardboard
-  id: BoxLatexGloves
+  parent: SS14BoxCardboard
+  id: SS14BoxLatexGloves # VG: dormant; BoxLatexGloves is vg13's VgBoxGloves
+  categories: [ HideSpawnMenu ] # VG
   description: Contains sterile latex gloves.
   components:
   - type: EntityTableContainerFill
@@ -80,7 +84,7 @@
 
 - type: entity
   name: nitrile gloves box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxNitrileGloves
   description: Contains sterile nitrile gloves. Better than latex.
   components:
@@ -96,8 +100,9 @@
 
 - type: entity
   name: body bag box
-  parent: BoxCardboard
-  id: BoxBodyBag
+  parent: SS14BoxCardboard
+  id: SS14BoxBodyBag # VG: dormant; BoxBodyBag is vg13's VgBoxBodybags
+  categories: [ HideSpawnMenu ] # VG
   description: Contains body bags.
   components:
   - type: EntityTableContainerFill
@@ -116,7 +121,7 @@
 
 - type: entity
   name: vial box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxVial
   description: A box full of vials.
   components:
@@ -135,3 +140,29 @@
     layers:
       - state: box
       - state: vials
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBoxSyringes
+  id: BoxSyringe
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBoxPillbottles
+  id: BoxPillCanister
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBoxMasks
+  id: BoxSterileMask
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBoxGloves
+  id: BoxLatexGloves
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBoxBodybags
+  id: BoxBodyBag
+  categories: [ HideSpawnMenu ]

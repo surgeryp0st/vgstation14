@@ -406,7 +406,7 @@
 # Kits (vg13 boxes.dm)
 
 - type: entity
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: VgBoxTrackingImplants
   name: tracking implant kit
   description: Box full of scum-bag tracking utensils.
@@ -423,7 +423,7 @@
     - id: VgImplantPad
 
 - type: entity
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: VgBoxChemImplants
   name: chemical implant kit
   description: Box of stuff used to implant chemicals.
@@ -440,7 +440,7 @@
     - id: VgImplantPad
 
 - type: entity
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: VgBoxDeathAlarmImplants
   name: Death Alarm Kit
   description: Box of stuff used to implant death alarms.

@@ -20,3 +20,27 @@ DrinkShaker: VgDrinkShaker
 DrinkColaCan: VgDrinkSodaCansCola
 DrinkBeerCan: VgDrinkBeer
 DrinkWhiskeyBottleFull: VgDrinkBottleWhiskey
+
+# Storage (Tools/_VG/items/gen_storage.py)
+BoxCardboard: VgBox
+BoxBeaker: VgBoxBeakers
+BoxBodyBag: VgBoxBodybags
+FoodBoxDonkpocket: VgBoxDonkpockets
+BoxFlashbang: VgBoxFlashbangs
+BoxLatexGloves: VgBoxGloves
+BoxHandcuff: VgBoxHandcuffs
+BoxID: VgBoxIds
+BoxInflatable: VgBoxInflatables
+BoxSterileMask: VgBoxMasks
+MonkeyCubeBox: VgBoxMonkeycubes
+BoxMousetrap: VgBoxMousetraps
+BoxPillCanister: VgBoxPillbottles
+BoxSyringe: VgBoxSyringes
+Medkit: VgFirstAidEmpty
+MedkitFilled: VgFirstAid
+MedkitBurnFilled: VgFirstAidFire
+MedkitToxinFilled: VgFirstAidToxin
+MedkitOxygenFilled: VgFirstAidO2
+ToolboxEmergencyFilled: VgToolboxEmergency
+ToolboxMechanicalFilled: VgToolboxMechanical
+ToolboxElectricalFilled: VgToolboxElectrical

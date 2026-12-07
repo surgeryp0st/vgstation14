@@ -1,5 +1,6 @@
 - type: entity
-  id: ToolboxEmergencyFilled
+  id: SS14ToolboxEmergencyFilled # VG: dormant; ToolboxEmergencyFilled is vg13's VgToolboxEmergency
+  categories: [ HideSpawnMenu ] # VG
   name: emergency toolbox
   parent: ToolboxEmergency
   suffix: Filled
@@ -25,7 +26,8 @@
           prob: 0.15
 
 - type: entity
-  id: ToolboxElectricalFilled
+  id: SS14ToolboxElectricalFilled # VG: dormant; ToolboxElectricalFilled is vg13's VgToolboxElectrical
+  categories: [ HideSpawnMenu ] # VG
   name: electrical toolbox
   suffix: Filled
   parent: ToolboxElectrical
@@ -87,7 +89,8 @@
         - id: CrayonRainbow
 
 - type: entity
-  id: ToolboxMechanicalFilled
+  id: SS14ToolboxMechanicalFilled # VG: dormant; ToolboxMechanicalFilled is vg13's VgToolboxMechanical
+  categories: [ HideSpawnMenu ] # VG
   name: mechanical toolbox
   suffix: Filled
   parent: ToolboxMechanical
@@ -260,3 +263,19 @@
     - id: ClothingHandsGlovesJanitor # Janitor
     - id: ClothingUniformJumpsuitReporter # Reporter
     - id: ClothingOuterWinterMime # Mime
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgToolboxEmergency
+  id: ToolboxEmergencyFilled
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgToolboxElectrical
+  id: ToolboxElectricalFilled
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgToolboxMechanical
+  id: ToolboxMechanicalFilled
+  categories: [ HideSpawnMenu ]

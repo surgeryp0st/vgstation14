@@ -15,7 +15,7 @@
 
 # vg13 /obj/item/weapon/storage/box/botanydisk: a box of seven flora disks.
 - type: entity
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: VgBoxFloraDisk
   name: flora disk box
   description: A box of flora data disks.

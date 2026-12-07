@@ -1,7 +1,8 @@
 - type: entity
   name: beaker box
-  parent: BoxCardboard
-  id: BoxBeaker
+  parent: SS14BoxCardboard
+  id: SS14BoxBeaker # VG: dormant; BoxBeaker is vg13's VgBoxBeakers
+  categories: [ HideSpawnMenu ] # VG
   description: A box full of beakers.
   components:
   - type: Storage
@@ -20,3 +21,9 @@
     layers:
       - state: box
       - state: beaker
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBoxBeakers
+  id: BoxBeaker
+  categories: [ HideSpawnMenu ]

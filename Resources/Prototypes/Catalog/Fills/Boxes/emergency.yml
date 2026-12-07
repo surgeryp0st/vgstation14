@@ -196,7 +196,7 @@
 # Contains food and water because, unlike normal crew, we don't want to force them to seek food mid-round.
 # Later down the line we might want to make these more specialized per antag (e.g, maybe wizards get a box with magical self-regenerating food and a magical light source).
 - type: entity
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxSurvivalDeluxeExtended
   name: deluxe extended-capacity O2 survival box
   description: A deluxe survival box containing a breath mask, an extended-capacity emergency oxygen tank, an emergency medipen, an emergency flare, and a bit of food and water.
@@ -241,7 +241,7 @@
 # Contains food because we don't want to force nukies to go get lunch in the middle of a mission.
 # Not enough space left to fit the water bottle (syndie gas mask is 1x2), but that's not a problem since the nukies have a whole bar on the nukie planet.
 - type: entity
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxSurvivalSyndicate
   name: syndicate O2 survival box
   description: A Syndicate-designed survival box containing a syndicate gas mask, an extended-capacity emergency oxygen tank, an emergency medipen, an emergency flare, and a bit of food.

@@ -1,8 +1,9 @@
 #Entities found at entities/objects/specific/medical
 - type: entity
-  id: MedkitFilled
+  id: SS14MedkitFilled # VG: dormant; MedkitFilled is vg13's VgFirstAid
+  categories: [ HideSpawnMenu ] # VG
   suffix: Filled
-  parent: Medkit
+  parent: SS14Medkit
   components:
   - type: EntityTableContainerFill
     containers:
@@ -15,7 +16,8 @@
       # see https://github.com/tgstation/blob/master/code/game/objects/items/storage/firstaid.dm for example contents
 
 - type: entity
-  id: MedkitBurnFilled
+  id: SS14MedkitBurnFilled # VG: dormant; MedkitBurnFilled is vg13's VgFirstAidFire
+  categories: [ HideSpawnMenu ] # VG
   suffix: Filled
   parent: MedkitBurn
   components:
@@ -43,7 +45,8 @@
         - id: PillCanisterCopper
 
 - type: entity
-  id: MedkitToxinFilled
+  id: SS14MedkitToxinFilled # VG: dormant; MedkitToxinFilled is vg13's VgFirstAidToxin
+  categories: [ HideSpawnMenu ] # VG
   suffix: Filled
   parent: MedkitToxin
   components:
@@ -58,7 +61,8 @@
         - id: PillCanisterCharcoal
 
 - type: entity
-  id: MedkitOxygenFilled
+  id: SS14MedkitOxygenFilled # VG: dormant; MedkitOxygenFilled is vg13's VgFirstAidO2
+  categories: [ HideSpawnMenu ] # VG
   suffix: Filled
   parent: MedkitO2
   components:
@@ -121,10 +125,31 @@
 - type: entity
   id: StimkitFilled
   suffix: Stimkit, Filled
-  parent: Medkit
+  parent: SS14Medkit
   components:
   - type: StorageFill
     # VG: every item was an SS14-only chem item, disabled; empty until vg13's replacements exist
     contents: []
 #      - id: StimpackMini
 #        amount: 6
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgFirstAid
+  id: MedkitFilled
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFirstAidFire
+  id: MedkitBurnFilled
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFirstAidToxin
+  id: MedkitToxinFilled
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFirstAidO2
+  id: MedkitOxygenFilled
+  categories: [ HideSpawnMenu ]

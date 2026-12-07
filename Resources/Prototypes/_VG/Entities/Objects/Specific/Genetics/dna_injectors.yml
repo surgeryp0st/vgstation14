@@ -1025,7 +1025,7 @@
 
 # vg13 /obj/item/weapon/storage/box/injectors: three human-to-monkey and three monkey-to-human injectors.
 - type: entity
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: VgBoxDnaInjectors
   name: DNA injectors
   description: This box contains injectors, it seems.

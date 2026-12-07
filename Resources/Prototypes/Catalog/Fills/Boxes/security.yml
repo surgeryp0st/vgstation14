@@ -1,7 +1,8 @@
 - type: entity
   name: handcuff box
-  parent: BoxCardboard
-  id: BoxHandcuff
+  parent: SS14BoxCardboard
+  id: SS14BoxHandcuff # VG: dormant; BoxHandcuff is vg13's VgBoxHandcuffs
+  categories: [ HideSpawnMenu ] # VG
   description: A box full of handcuffs.
   components:
   - type: EntityTableContainerFill
@@ -16,7 +17,7 @@
 
 - type: entity
   name: ziptie box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxZiptie
   description: A box full of zipties.
   components:
@@ -32,8 +33,9 @@
 
 - type: entity
   name: flashbang box
-  parent: BoxCardboard
-  id: BoxFlashbang
+  parent: SS14BoxCardboard
+  id: SS14BoxFlashbang # VG: dormant; BoxFlashbang is vg13's VgBoxFlashbangs
+  categories: [ HideSpawnMenu ] # VG
   description: 'WARNING: These devices are extremely dangerous and can cause blindness or deafness in repeated use.'
   components:
   - type: EntityTableContainerFill
@@ -48,7 +50,7 @@
 
 - type: entity
   name: stinger grenade box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxStinger
   description: A box full of stinger grenades. Disperse!
   components:
@@ -64,7 +66,7 @@
 
 - type: entity
   name: tear gas grenade box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxTearGas
   description: A box full of tear gas grenades. Hold your breath.
   components:
@@ -80,7 +82,7 @@
 
 - type: entity
   name: sechud box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxSechud
   description: A box of sechuds.
   components:
@@ -96,7 +98,7 @@
 
 - type: entity
   name: secglasses box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxSecglasses
   description: A box of security glasses.
   components:
@@ -112,7 +114,7 @@
 
 - type: entity
   name: sunglasses box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxSunglasses
   description: A box of cool flash-proof sunglasses.
   components:
@@ -128,7 +130,7 @@
 
 - type: entity
   name: forensic pad box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxForensicPad
   description: A box of forensic pads.
   components:
@@ -146,7 +148,7 @@
     - state: forensic
 
 - type: entity
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxDetonator
   name: detonator box
   description: A box of explosive detonators and triggers.
@@ -167,3 +169,14 @@
     layers:
     - state: box_security
     - state: trigger
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBoxHandcuffs
+  id: BoxHandcuff
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBoxFlashbangs
+  id: BoxFlashbang
+  categories: [ HideSpawnMenu ]

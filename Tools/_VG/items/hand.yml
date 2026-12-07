@@ -2,9 +2,9 @@
 # null: no counterpart, left out). vg13 messenger bags are SS14 duffel bags. Merged over the name matches by build_items.py into items.yml.
 
 # Corrections to name matches
-/obj/item/weapon/storage/toolbox/emergency: ToolboxEmergencyFilled
-/obj/item/weapon/storage/toolbox/mechanical: ToolboxMechanicalFilled
-/obj/item/weapon/storage/toolbox/electrical: ToolboxElectricalFilled
+/obj/item/weapon/storage/toolbox/emergency: VgToolboxEmergency
+/obj/item/weapon/storage/toolbox/mechanical: VgToolboxMechanical
+/obj/item/weapon/storage/toolbox/electrical: VgToolboxElectrical
 /obj/item/weapon/tank/emergency_oxygen: EmergencyOxygenTankFilled
 /obj/item/weapon/tank/emergency_oxygen/engi: ExtendedEmergencyOxygenTankFilled
 /obj/item/weapon/tank/emergency_nitrogen: EmergencyNitrogenTankFilled
@@ -14,12 +14,12 @@
 /obj/item/weapon/tank/air: AirTankFilled
 /obj/item/weapon/tank/plasma: PlasmaTankFilled
 /obj/item/weapon/tank/anesthetic: NitrousOxideTankFilled
-/obj/item/weapon/storage/firstaid/regular: MedkitFilled
-/obj/item/weapon/storage/firstaid/o2: MedkitOxygenFilled
+/obj/item/weapon/storage/firstaid/regular: VgFirstAid
+/obj/item/weapon/storage/firstaid/o2: VgFirstAidO2
 /obj/item/weapon/storage/firstaid/vox: MedkitOxygenFilled
-/obj/item/weapon/storage/firstaid/fire: MedkitBurnFilled
-/obj/item/weapon/storage/firstaid/toxin: MedkitToxinFilled
-/obj/item/weapon/storage/firstaid/internalbleed: MedkitBruteFilled
+/obj/item/weapon/storage/firstaid/fire: VgFirstAidFire
+/obj/item/weapon/storage/firstaid/toxin: VgFirstAidToxin
+/obj/item/weapon/storage/firstaid/internalbleed: VgFirstAidInternalBleed
 /obj/item/weapon/folder: BoxFolderGrey
 /obj/item/weapon/folder/red: BoxFolderRed
 /obj/item/weapon/folder/blue: BoxFolderBlue
@@ -56,7 +56,7 @@
 /obj/item/weapon/storage/bag/ore: OreBag
 /obj/item/weapon/storage/belt/mining: ClothingBeltSalvageWebbing
 /obj/item/weapon/pickaxe/hand: Pickaxe
-/obj/item/weapon/storage/box/inflatables: BoxInflatable
+/obj/item/weapon/storage/box/inflatables: VgBoxInflatables
 /obj/item/weapon/circuitboard/power_control: APCElectronics
 /obj/item/weapon/circuitboard/airlock: DoorElectronics
 /obj/item/taperoll/engineering: null
@@ -94,11 +94,11 @@
 /obj/item/device/am_shielding_container: AmeShielding
 
 # Medical and chemistry
-/obj/item/weapon/storage/box/syringes: BoxSyringe
+/obj/item/weapon/storage/box/syringes: VgBoxSyringes
 /obj/item/weapon/reagent_containers/glass/bottle/inaprovaline: VgBottleInaprovaline
 /obj/item/weapon/reagent_containers/glass/bottle/antitoxin: VgBottleAntiToxin
 /obj/item/weapon/storage/fancy/vials: null
-/obj/item/weapon/storage/box/pillbottles: BoxPillCanister
+/obj/item/weapon/storage/box/pillbottles: VgBoxPillbottles
 /obj/item/weapon/book/manual/chemistry_manual: null
 /obj/item/weapon/reagent_containers/glass/jar/erlenmeyer: null
 /obj/item/weapon/reagent_containers/hypospray: VgHypospray
@@ -173,12 +173,12 @@
 # Boxes
 /obj/item/weapon/storage/box/large/securitygear: BoxSurvivalSecurity
 /obj/item/weapon/storage/box/large/detectivegear: BoxForensicPad
-/obj/item/weapon/storage/box/flashbangs: BoxFlashbang
+/obj/item/weapon/storage/box/flashbangs: VgBoxFlashbangs
 /obj/item/weapon/storage/box/teargas: null
-/obj/item/weapon/storage/box/handcuffs: BoxHandcuff
+/obj/item/weapon/storage/box/handcuffs: VgBoxHandcuffs
 /obj/item/weapon/storage/box/emps: null
 /obj/item/weapon/storage/box/bolas: null
-/obj/item/weapon/storage/box/ids: BoxID
+/obj/item/weapon/storage/box/ids: VgBoxIds
 /obj/item/weapon/storage/box/nt_disguise_kit: null
 /obj/item/weapon/storage/box/smartbox/clothing_box/surveyorset: null
 /obj/item/weapon/storage/fancy/egg_box: FoodContainerEgg
@@ -433,11 +433,11 @@
 /obj/item/trash/cigbutt: CigaretteSpent
 /obj/item/ashtray: Ashtray
 /obj/item/weapon/storage/box/lights/mixed: BoxLightMixed
-/obj/item/weapon/storage/box/bodybags: BoxBodyBag
-/obj/item/weapon/storage/box/mousetraps: BoxMousetrap
-/obj/item/weapon/storage/box: BoxCardboard
-/obj/item/weapon/storage/box/masks: BoxSterileMask
-/obj/item/weapon/storage/box/gloves: BoxLatexGloves
+/obj/item/weapon/storage/box/bodybags: VgBoxBodybags
+/obj/item/weapon/storage/box/mousetraps: VgBoxMousetraps
+/obj/item/weapon/storage/box: VgBox
+/obj/item/weapon/storage/box/masks: VgBoxMasks
+/obj/item/weapon/storage/box/gloves: VgBoxGloves
 /obj/item/weapon/storage/box/beanbagshells: BoxBeanbag
 /obj/item/weapon/storage/box/buckshotshells: BoxLethalshot
 /obj/item/weapon/stock_parts/manipulator: MicroManipulatorStockPart
@@ -460,7 +460,7 @@
 /obj/item/stack/sheet/mineral/gold: IngotGold
 /obj/item/weapon/tank/jetpack: JetpackBlue
 /obj/item/weapon/tank/jetpack/oxygen: JetpackBlueFilled
-/obj/item/weapon/storage/firstaid/regular/empty: Medkit
+/obj/item/weapon/storage/firstaid/regular/empty: VgFirstAidEmpty
 /obj/item/weapon/pen/multi: Pen
 /obj/item/weapon/pen/fountain: LuxuryPen
 /obj/item/weapon/gun/energy/laser: WeaponLaserGun

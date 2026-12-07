@@ -2,7 +2,8 @@
   name: first aid kit
   description: It's an emergency medical kit for those serious boo-boos.
   parent: BaseStorageItem
-  id: Medkit
+  id: SS14Medkit # VG: dormant; Medkit is vg13's VgFirstAidEmpty
+  categories: [ HideSpawnMenu ] # VG
   components:
   - type: Sprite
     sprite: Objects/Specific/Medical/firstaidkits.rsi
@@ -25,7 +26,7 @@
 - type: entity
   name: burn treatment kit
   description: "A specialized medical kit for when the toxins lab spontaneously burns down."
-  parent: Medkit
+  parent: SS14Medkit
   id: MedkitBurn
   components:
   - type: Sprite
@@ -36,7 +37,7 @@
 - type: entity
   name: toxin treatment kit
   description: "Used to treat toxic blood content."
-  parent: Medkit
+  parent: SS14Medkit
   id: MedkitToxin
   components:
   - type: Sprite
@@ -47,7 +48,7 @@
 - type: entity
   name: oxygen deprivation treatment kit
   description: "A box full of oxygen goodies."
-  parent: Medkit
+  parent: SS14Medkit
   id: MedkitO2
   components:
   - type: Sprite
@@ -58,7 +59,7 @@
 - type: entity
   name: brute trauma treatment kit
   description: "A first aid kit for when you get toolboxed."
-  parent: Medkit
+  parent: SS14Medkit
   id: MedkitBrute
   components:
   - type: Sprite
@@ -69,7 +70,7 @@
 - type: entity
   name: advanced first aid kit
   description: "An advanced kit to help deal with advanced wounds."
-  parent: Medkit
+  parent: SS14Medkit
   id: MedkitAdvanced
   components:
   - type: Sprite
@@ -80,7 +81,7 @@
 - type: entity
   name: radiation treatment kit
   description: "If you took your Rad-X you wouldn't need this."
-  parent: Medkit
+  parent: SS14Medkit
   id: MedkitRadiation
   components:
   - type: Sprite
@@ -91,7 +92,7 @@
 - type: entity
   name: combat medical kit
   description: "For the big weapons among us."
-  parent: Medkit
+  parent: SS14Medkit
   id: MedkitCombat
   components:
   - type: Sprite
@@ -100,3 +101,8 @@
     heldPrefix: blackkit
     size: Normal
 
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgFirstAidEmpty
+  id: Medkit
+  categories: [ HideSpawnMenu ]

@@ -106,7 +106,7 @@
 
 # vg13 /obj/item/weapon/storage/box/boxen.
 - type: entity
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: VgBoxBoxen
   name: boxen ranching kit
   description: Everything you need to engage in your own horrific flesh cloning.

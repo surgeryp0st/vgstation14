@@ -1,7 +1,8 @@
 - type: entity
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   name: monkey cube box
-  id: MonkeyCubeBox
+  id: SS14MonkeyCubeBox # VG: dormant; MonkeyCubeBox is vg13's VgBoxMonkeycubes
+  categories: [ HideSpawnMenu ] # VG
   description: Drymate® brand monkey cubes. Just add water!
   components:
   - type: EntityTableContainerFill
@@ -47,7 +48,7 @@
     - WrappedCube
 
 - type: entity
-  parent: MonkeyCubeBox
+  parent: SS14MonkeyCubeBox
   name: kobold cube box
   id: KoboldCubeBox
   description: Condensed kobolds in a cube. Just add water!
@@ -62,7 +63,7 @@
     state: box_kobold
 
 - type: entity
-  parent: MonkeyCubeBox
+  parent: SS14MonkeyCubeBox
   name: variant cube box
   id: VariantCubeBox
   description: Both kobold cubes and monkey cubes. Just add water!
@@ -92,7 +93,7 @@
     state: wrapper_kobold
 
 - type: entity
-  parent: MonkeyCubeBox
+  parent: SS14MonkeyCubeBox
   name: monkey cube box
   suffix: Syndicate
   id: SyndicateSpongeBox
@@ -130,7 +131,7 @@
     state: wrapper_slime
 
 - type: entity
-  parent: MonkeyCubeBox
+  parent: SS14MonkeyCubeBox
   id: SlimeCubeBox
   name: slime cube box
   description: Condensed slimes in a cube. Just add water! Drymate® is not responsible for undue hostility from inappropriate fluid application.
@@ -143,3 +144,9 @@
   - type: Sprite
     sprite: Objects/Misc/monkeycube.rsi
     state: box_slime
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBoxMonkeycubes
+  id: MonkeyCubeBox
+  categories: [ HideSpawnMenu ]

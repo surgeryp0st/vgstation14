@@ -3,7 +3,7 @@
 # vg13 /food_box/chicken_bucket: microwaved from cardboard and two raw chickens, six drumsticks inside. Not ported:
 # becoming an empty bucket (VgTrashChickenBucket) when the last drumstick comes out.
 - type: entity
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: VgFoodBoxChickenBucket
   name: chicken bucket
   description: Now we're doing it!
@@ -51,7 +51,7 @@
 # vg13 /obj/item/weapon/storage/fancy/donut_box (fancy.dm): six slots for donuts (and rice balls), drawn by how many
 # are left, six plain donuts inside; vg13 gives it no description. SS14's FoodBoxDonut is this.
 - type: entity
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: VgFoodBoxDonut
   name: donut box
   description: ""

@@ -36,7 +36,7 @@
     usedSound: /Audio/Effects/guardian_deck_shuffle.ogg
 
 - type: entity
-  parent: [BoxCardboard, BaseSyndicateContraband]
+  parent: [SS14BoxCardboard, BaseSyndicateContraband]
   id: BoxHoloparasite
   name: holoparasite box
   description: A box containing a holoparasite injector.
@@ -54,7 +54,7 @@
       - state: holo
 
 - type: entity
-  parent: [BoxCardboard, BaseSyndicateContraband]
+  parent: [SS14BoxCardboard, BaseSyndicateContraband]
   id: BoxHoloclown
   name: holoclown box
   description: A box containing a holoclown injector.

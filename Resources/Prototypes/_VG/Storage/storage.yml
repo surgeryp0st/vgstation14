@@ -116,3 +116,9 @@
   fitsMaxWClass: 3
   maxCombinedWClass: 200
   storageSlots: 50
+
+# bodybag.dm: /obj/item/weapon/storage/box/bodybags
+- type: vgStorage
+  id: VgBoxBodybags
+  fitsMaxWClass: 3
+  maxCombinedWClass: 21

@@ -244,3 +244,49 @@
     slots:
     - MASK
     quickEquip: false
+
+# vg13 /obj/item/weapon/reagent_containers/hypospray/autoinjector: 5 units, shown spent once empty.
+- type: entity
+  parent: VgHypospray
+  id: VgAutoinjector
+  name: autoinjector
+  description: A rapid and safe way to administer small amounts of drugs by untrained or trained personnel.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/containers/autoinjector.rsi
+    layers:
+    - state: icon
+    - state: fill1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: Item
+    sprite: _VG/obj/containers/autoinjector.rsi
+    size: Tiny
+  - type: Solution
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: DoctorsDelight
+        Quantity: 5
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    fillBaseName: fill
+    changeColor: false
+
+# vg13 /obj/item/weapon/reagent_containers/hypospray/autoinjector/biofoam_injector
+- type: entity
+  parent: VgAutoinjector
+  id: VgBiofoamInjector
+  name: biofoam injector
+  description: A small, single-use device used to administer biofoam in the field.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/containers/biofoam_injector.rsi
+  - type: Item
+    sprite: _VG/obj/containers/biofoam_injector.rsi
+  - type: Solution
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: biofoam
+        Quantity: 15

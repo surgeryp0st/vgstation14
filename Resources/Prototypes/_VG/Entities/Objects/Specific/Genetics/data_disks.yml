@@ -36,7 +36,7 @@
 
 # vg13 /obj/item/weapon/storage/box/disks: seven data disks.
 - type: entity
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: VgBoxDataDisks
   name: Diskette Box
   components:

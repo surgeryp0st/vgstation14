@@ -1,6 +1,7 @@
 - type: entity
   parent: BoxBase
-  id: BoxCardboard
+  id: SS14BoxCardboard # VG: dormant; BoxCardboard is vg13's VgBox
+  categories: [ HideSpawnMenu ] # VG
   name: cardboard box
   description: A cardboard box for storing things.
   components:
@@ -57,7 +58,7 @@
     - BoxHug
 
 - type: entity
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxLighttubeHoliday
   name: holiday lighttube box
   components:
@@ -81,7 +82,7 @@
 
 - type: entity
   name: PDA box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxPDA
   description: A box of spare PDA microcomputers.
   components:
@@ -97,8 +98,9 @@
 
 - type: entity
   name: ID card box
-  parent: BoxCardboard
-  id: BoxID
+  parent: SS14BoxCardboard
+  id: SS14BoxID # VG: dormant; BoxID is vg13's VgBoxIds
+  categories: [ HideSpawnMenu ] # VG
   description: A box of spare blank ID cards.
   components:
   - type: EntityTableContainerFill
@@ -113,7 +115,7 @@
 
 - type: entity
   name: headset box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxHeadset
   description: A box of spare passenger headsets.
   components:
@@ -140,7 +142,7 @@
 
 - type: entity
   name: meson box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxMesonScanners
   description: A box of spare meson goggles.
   components:
@@ -156,7 +158,7 @@
 
 - type: entity
   name: M.R.E.
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxMRE
   description: A box of decades old military surplus rations. It is surprisingly not rotten.
   components:
@@ -186,8 +188,9 @@
 
 - type: entity
   name: inflatable wall box
-  parent: BoxCardboard
-  id: BoxInflatable
+  parent: SS14BoxCardboard
+  id: SS14BoxInflatable # VG: dormant; BoxInflatable is vg13's VgBoxInflatables
+  categories: [ HideSpawnMenu ] # VG
   description: Inflatable walls are not to be used as floatation devices.
   components:
   - type: EntityTableContainerFill
@@ -221,7 +224,7 @@
 
 - type: entity
   name: flare box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxFlare
   description: A box of flares. Party time.
   components:
@@ -237,7 +240,7 @@
 
 - type: entity
   name: trashbag box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxTrashbag
   description: A box of trashbags. Happy janitor noises.
   components:
@@ -261,7 +264,7 @@
 
 - type: entity
   name: passenger encryption key box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxEncryptionKeyPassenger
   description: A box of spare encryption keys.
   components:
@@ -384,7 +387,7 @@
 
 - type: entity
   name: lead-lined box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   suffix: DEBUG
   id: BoxLeadLined
   description: This box stymies the transmission of harmful radiation.
@@ -396,7 +399,7 @@
 
 - type: entity
   name: candle box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxCandle
   description: This box is specifically moulded to only carry candles.
   components:
@@ -446,7 +449,7 @@
           amount: 4
 
 - type: entity
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxDarts
   name: darts box
   description: A box filled with colorful darts.
@@ -476,7 +479,7 @@
 
 - type: entity
   name: envelope box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxEnvelope
   description: A box filled with envelopes.
   components:
@@ -492,7 +495,7 @@
 
 - type: entity
   name: utensil box
-  parent: BoxCardboard
+  parent: SS14BoxCardboard
   id: BoxUtensil
   description: A box filled with forks and spoons.
   components:
@@ -508,3 +511,19 @@
           amount: 2
         - id: Spoon
           amount: 2
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBox
+  id: BoxCardboard
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBoxIds
+  id: BoxID
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBoxInflatables
+  id: BoxInflatable
+  categories: [ HideSpawnMenu ]

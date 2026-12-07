@@ -106,4 +106,37 @@ public sealed class VgItemAliasTest
 
         await pair.CleanReturnAsync();
     }
+
+    /// <summary>SS14's boxes, first-aid kits and toolboxes are vg13's, with vg13's contents.</summary>
+    [Test]
+    public async Task StorageIsVg13s()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            foreach (var (id, name, count) in new[]
+                     {
+                         ("BoxCardboard", "box", 0), ("BoxBeaker", "beaker box", 7), ("BoxBodyBag", "body bag kit", 6),
+                         ("FoodBoxDonkpocket", "box of donk-pockets", 6), ("BoxSyringe", "syringes", 7),
+                         ("BoxInflatable", "inflatable barrier box", 7), ("MonkeyCubeBox", "monkey cube box", 6),
+                         ("Medkit", "First-Aid (empty)", 0), ("MedkitFilled", "first-aid kit", 6),
+                         ("MedkitBurnFilled", "fire first-aid kit", 7), ("MedkitToxinFilled", "toxin first-aid kit", 7),
+                         ("MedkitOxygenFilled", "oxygen deprivation first-aid kit", 7),
+                         ("VgFirstAidInternalBleed", "internal bleeding first-aid kit", 4),
+                         ("ToolboxEmergencyFilled", "emergency toolbox", 4), ("ToolboxMechanicalFilled", "mechanical toolbox", 6),
+                         ("ToolboxElectricalFilled", "electrical toolbox", 6),
+                     })
+            {
+                var item = entMan.SpawnEntity(id, map.GridCoords);
+                Assert.That(entMan.GetComponent<MetaDataComponent>(item).EntityName, Is.EqualTo(name), id);
+                Assert.That(entMan.GetComponent<StorageComponent>(item).Container.ContainedEntities, Has.Count.EqualTo(count), id);
+            }
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }
