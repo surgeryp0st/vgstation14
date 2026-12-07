@@ -84193,6 +84193,7 @@ entities:
   - uid: 13669
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 155.5,94.5
       parent: 1
     - type: VgIdTag
@@ -84200,6 +84201,7 @@ entities:
   - uid: 13670
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 155.5,93.5
       parent: 1
     - type: VgIdTag
@@ -84207,6 +84209,7 @@ entities:
   - uid: 13671
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 155.5,92.5
       parent: 1
     - type: VgIdTag
@@ -84214,6 +84217,7 @@ entities:
   - uid: 13672
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 155.5,91.5
       parent: 1
     - type: VgIdTag
@@ -84253,6 +84257,7 @@ entities:
   - uid: 13677
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 171.5,110.5
       parent: 1
     - type: VgIdTag
@@ -84260,6 +84265,7 @@ entities:
   - uid: 13678
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 173.5,125.5
       parent: 1
     - type: VgIdTag
@@ -84267,6 +84273,7 @@ entities:
   - uid: 13679
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 173.5,124.5
       parent: 1
     - type: VgIdTag
@@ -84274,6 +84281,7 @@ entities:
   - uid: 13680
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 173.5,123.5
       parent: 1
     - type: VgIdTag

@@ -374,7 +374,8 @@ atoms:
   /obj/structure/filingcabinet: {proto: VgFilingCabinet}
   /obj/structure/filingcabinet/chestdrawer: {proto: VgChestDrawer}
   /obj/structure/bookcase: {proto: Bookshelf}
-  /obj/structure/morgue: {proto: Morgue, rot: dir, area_tag: VgIdTag}
+  # vg13 morgue trays have dir = EAST; the map only writes a dir that differs.
+  /obj/structure/morgue: {proto: Morgue, rot: dir, dir: 4, area_tag: VgIdTag}
   /obj/structure/ore_box: {proto: OreBox}
   /obj/structure/noticeboard: {proto: NoticeBoard}
   /obj/machinery/portable_atmospherics/canister/oxygen: {proto: OxygenCanister}
