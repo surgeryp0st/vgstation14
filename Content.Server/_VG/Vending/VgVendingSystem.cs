@@ -590,7 +590,7 @@ public sealed partial class VgVendingSystem : EntitySystem
     }
 
     /// <summary>vg13's get_card: the card in the active hand, else the worn one.</summary>
-    private EntityUid? GetCard(EntityUid user)
+    public EntityUid? GetCard(EntityUid user)
     {
         if (_hands.GetActiveItem(user) is { } held && CardOf(held) is { } heldCard)
             return heldCard;

@@ -59,6 +59,7 @@
   name: desk bell
   description: The cornerstone of any customer service job. You feel an unending urge to ring it.
   components:
+  - type: VgDeskBell # VG: rings the PDAs whose Ringer application listens on its frequency
   - type: Sprite
     state: icon-bell
   - type: Tag

@@ -246,6 +246,18 @@
     Temperature: {{temperature}}°C
   {{/if}}
 
+{{else if app == 'ringer'}}
+  <h4>Ringer Application</h4>
+  <hbox gap="4" valign="center">Status: <button act="toggleRinger">{{ringerOn ? 'On' : 'Off'}}</button></hbox>
+  <hbox gap="4" valign="center">
+    Frequency:
+    <button act="freq" arg-d="-10">-</button>
+    <button act="freq" arg-d="-2">-</button>
+    {{frequency}}
+    <button act="freq" arg-d="2">+</button>
+    <button act="freq" arg-d="10">+</button>
+  </hbox>
+
 <!-- vg13 PDA/cart/: the cartridge's applications. -->
 {{else if app == 'status'}}
   <h4><icon name="pda_status"/> Station Status Display Interlink</h4>

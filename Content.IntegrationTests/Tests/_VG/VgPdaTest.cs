@@ -378,4 +378,83 @@ public sealed class VgPdaTest
 
         await pair.CleanReturnAsync();
     }
+
+    /// <summary>vg13's PDA terminal: applications bought for the PDA in it, a new PDA, and the Ringer hearing a desk bell.</summary>
+    [Test]
+    public async Task TerminalAndBoughtApps()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        EntityUid user = default, alice = default, terminal = default;
+
+        await server.WaitPost(() =>
+        {
+            entMan.System<VgEconomySystem>().EnsureSetup();
+            user = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            alice = Pda(entMan, "PassengerPDA", "Alice", map.GridCoords);
+            terminal = entMan.SpawnEntity("VgPdaTerminal", map.GridCoords);
+            // The test map has no power.
+            entMan.System<Content.Shared.Power.EntitySystems.SharedPowerReceiverSystem>().SetNeedsPower(terminal, false);
+        });
+        await pair.RunTicksSync(5);
+
+        await server.WaitAssertion(() =>
+        {
+            var sys = entMan.System<VgPdaSystem>();
+            var term = entMan.System<VgPdaTerminalSystem>();
+            var eco = entMan.System<VgEconomySystem>();
+            var slots = entMan.System<ItemSlotsSystem>();
+            var comp = entMan.GetComponent<VgPdaComponent>(alice);
+            var termComp = entMan.GetComponent<VgPdaTerminalComponent>(terminal);
+            Assert.That(entMan.System<SharedPointLightSystem>().TryGetLight(alice, out var light));
+
+            // Nothing to buy for until a PDA is in.
+            Assert.That(Data(entMan, terminal, user)["hasPda"], Is.EqualTo(false));
+            Assert.That(slots.TryInsert(terminal, "pda", alice, user));
+            var data = Data(entMan, terminal, user);
+            Assert.That(data["hasPda"], Is.EqualTo(true));
+            Assert.That(data["pdaOwner"], Is.EqualTo("Alice"));
+            var offered = ((List<object>) data["apps"]).Cast<Dictionary<string, object>>().Select(a => (string) a["name"]).ToList();
+            Assert.That(offered, Does.Contain("Ringer (10$)").And.Contain("PDA Flashlight Enhancer (60$)"));
+
+            // The buyer has no card on them, so the one in the PDA pays, from its virtual wallet.
+            var wallet = eco.GetWallet(sys.IdOf(alice)!.Value);
+            wallet.Money = 5;
+            Do(entMan, terminal, user, "purchase", ("id", VgPdaSystem.Ringer));
+            Assert.That(comp.Apps, Does.Not.Contain(VgPdaSystem.Ringer), "not enough money");
+            wallet.Money = 200;
+            Do(entMan, terminal, user, "purchase", ("id", VgPdaSystem.Ringer));
+            Assert.That(comp.Apps, Does.Contain(VgPdaSystem.Ringer));
+            Assert.That(wallet.Money, Is.EqualTo(190));
+            Assert.That(term.Available(comp), Does.Not.Contain(VgPdaSystem.Ringer));
+
+            var radius = light.Radius;
+            Do(entMan, terminal, user, "purchase", ("id", VgPdaSystem.LightUpgrade));
+            Assert.That(wallet.Money, Is.EqualTo(130));
+            Assert.That(light.Radius, Is.GreaterThan(radius));
+
+            // A new PDA costs 100.
+            var pdas = entMan.Count<VgPdaComponent>();
+            Do(entMan, terminal, user, "new_pda");
+            Assert.That(wallet.Money, Is.EqualTo(30));
+            Assert.That(entMan.Count<VgPdaComponent>(), Is.EqualTo(pdas + 1));
+            Do(entMan, terminal, user, "new_pda");
+            Assert.That(entMan.Count<VgPdaComponent>(), Is.EqualTo(pdas + 1));
+
+            // The Ringer: its screen, and a desk bell on its frequency.
+            Do(entMan, terminal, user, "pda");
+            Assert.That(term.PdaOf((terminal, termComp)), Is.Null);
+            Do(entMan, alice, user, "app", ("id", VgPdaSystem.Ringer));
+            Assert.That(Data(entMan, alice, user)["frequency"], Is.EqualTo("145.7"));
+            Do(entMan, alice, user, "freq", ("d", "2"));
+            Assert.That(comp.RingerFrequency, Is.EqualTo(1459));
+            Do(entMan, alice, user, "freq", ("d", "-2"));
+            var bell = entMan.SpawnEntity("DeskBell", map.GridCoords);
+            term.Ring((bell, entMan.GetComponent<VgDeskBellComponent>(bell)));
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

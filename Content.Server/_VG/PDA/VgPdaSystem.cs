@@ -54,6 +54,7 @@ public sealed partial class VgPdaSystem : EntitySystem
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedPointLightSystem _light = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedRingerSystem _ringer = default!;
     [Dependency] private SharedStoreSystem _store = default!;
@@ -73,13 +74,15 @@ public sealed partial class VgPdaSystem : EntitySystem
     public const string Balance = "balance";
     public const string AtmosScan = "atmos";
     public const string Light = "light";
+    public const string Ringer = "ringer";
+    public const string LightUpgrade = "lightUpgrade";
 
     /// <summary>vg13 MAX_MESSAGE_LEN.</summary>
     public const int MaxMessageLength = 1024;
 
     /// <summary>vg13 /datum/pda_app: name, category, icon, whether the menu lists it and whether it has a screen.</summary>
     public sealed record App(string Name, string Category, string Icon, bool Menu = true, bool HasScreen = true,
-        bool Scanner = false, string? Virus = null);
+        bool Scanner = false, string? Virus = null, int? Price = null, string Desc = "");
 
     public static readonly Dictionary<string, App> AppInfo = new()
     {
@@ -110,6 +113,12 @@ public sealed partial class VgPdaSystem : EntitySystem
         [MedRecords] = new("Medical Records", "Medical Functions", "pda_medical"),
         [SecRecords] = new("Security Records", "Security Functions", "pda_cuffs"),
         [Signaler] = new("Signaler System", "Utilities", "pda_signaler"),
+
+        // vg13 apps/purchased.dm: bought at a PDA terminal (Price).
+        [Ringer] = new("Ringer", "General Functions", "pda_bell", Price: 10,
+            Desc: "Set the frequency to that of a desk bell to be notified anytime someone presses it."),
+        [LightUpgrade] = new("PDA Flashlight Enhancer", "General Functions", "pda_flashlight", Menu: false, HasScreen: false, Price: 60,
+            Desc: "Slightly increases the luminosity of your PDA's flashlight."),
     };
 
     private static readonly SoundSpecifier TwoBeep = new SoundPathSpecifier("/Audio/Machines/twobeep.ogg");
@@ -168,6 +177,19 @@ public sealed partial class VgPdaSystem : EntitySystem
         ent.Comp.OnThisDay = Pick("VgPdaHistory");
         ent.Comp.Fact = Pick("VgPdaFacts");
         SpawnCartridge(ent);
+    }
+
+    /// <summary>vg13 onInstall() of an application bought at a PDA terminal.</summary>
+    public void Install(Entity<VgPdaComponent> ent, string app)
+    {
+        if (!AppInfo.ContainsKey(app) || ent.Comp.Apps.Contains(app))
+            return;
+        ent.Comp.Apps.Add(app);
+
+        // vg13 light_upgrade: f_lum 2 becomes 3.
+        if (app == LightUpgrade && _light.TryGetLight(ent, out var light))
+            _light.SetRadius(ent, light.Radius * 1.5f, light);
+        _nano.Update(ent);
     }
 
     private string Pick(string dataset) => Loc.GetString(_random.Pick(_proto.Index<Content.Shared.Dataset.LocalizedDatasetPrototype>(dataset)));

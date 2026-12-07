@@ -1,0 +1,36 @@
+<!-- vg13's PDA terminal (nano/templates/pda_terminal.tmpl). Data: VgPdaTerminalSystem.OnData. -->
+{{if !hasPda}}
+  <notice><i>Please insert your PDA into the terminal to proceed.</i></notice>
+{{/if}}
+<row label="Target PDA:" labelwidth="110"><button act="pda" icon="eject">{{pdaName}}</button></row>
+{{if hasPda}}
+  <h4>Available Downloads</h4>
+  {{for a in apps}}
+    <button act="purchase" arg-id="{{a.id}}">{{a.name}}</button><br/>
+    <i>{{a.desc}}</i>
+    <space size="4"/>
+  {{empty}}
+    <i>This PDA has every application on offer.</i>
+  {{/for}}
+{{/if}}
+<divider/>
+<button act="new_pda">Purchase a new PDA ({{newPdaPrice}}$)</button>
+{{if prompt == 'Pin'}}
+  <notice>
+    Enter the PIN of the account tied to the card:
+    <hbox gap="4">
+      <input local="pin" act="pin" arg-value="{{local.pin ?? ''}}" placeholder="PIN" width="120"/>
+      <button act="pin" arg-value="{{local.pin ?? ''}}" icon="key">Enter</button>
+      <button act="cancel" icon="close">Cancel</button>
+    </hbox>
+  </notice>
+{{else if prompt == 'WalletChoice'}}
+  <notice>
+    Your virtual wallet holds ${{walletBalance | number}}, not enough for this. Spend what's in it first, and the rest from your bank account?
+    <hbox gap="4">
+      <button act="wallet" arg-value="1">Yes</button>
+      <button act="wallet" arg-value="0">No, all from the bank</button>
+      <button act="cancel" icon="close">Cancel</button>
+    </hbox>
+  </notice>
+{{/if}}

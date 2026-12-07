@@ -31,14 +31,12 @@
 4	/obj/item/weapon/grenade/chem_grenade
 4	/obj/item/weapon/table_parts/wood/poker
 3	/obj/item/weapon/storage/bag/plasticbag
-3	/obj/machinery/computer/pda_terminal
 3	/obj/item/weapon/storage/belt/slim
 3	/obj/machinery/computer/shuttle_control/mining
 3	/obj/item/weapon/book/manual/engineering_guide
 3	/obj/machinery/computer/area_atmos
 3	/obj/item/weapon/storage/secure/safe
 3	/obj/item/weapon/stamp
-3	/obj/item/weapon/cartridge/quartermaster
 3	/obj/effect/landmark/grinchstart 
 3	/obj/item/weapon/stock_parts/subspace/ansible
 3	/obj/item/weapon/stock_parts/subspace/crystal
@@ -47,7 +45,6 @@
 3	/obj/item/weapon/stock_parts/subspace/analyzer
 3	/obj/item/weapon/stock_parts/subspace/treatment
 3	/obj/item/weapon/stock_parts/subspace/amplifier
-3	/obj/item/weapon/cartridge/engineering
 3	/obj/machinery/computer/message_monitor
 3	/obj/machinery/media/receiver/boombox/wallmount
 3	/obj/machinery/computer/security_alerts
@@ -63,10 +60,8 @@
 3	/obj/machinery/computer/slot_machine
 3	/obj/item/device/antibody_scanner
 3	/obj/item/weapon/virusdish/random
-3	/obj/item/weapon/cartridge/medical
 3	/obj/machinery/light_construct/small
 3	/obj/item/weapon/reagent_containers/food/snacks/grown/harebell
-3	/obj/item/weapon/cartridge/signal/toxins
 3	/obj/item/weapon/stock_parts/console_screen
 2	/obj/docking_port/destination/ert/station
 2	/obj/item/device/silicate_sprayer
@@ -113,7 +108,6 @@
 2	/obj/item/device/device_analyser
 2	/obj/item/ammo_storage/magazine/m380auto/practice
 2	/obj/item/device/modkit/gold_rig
-2	/obj/item/weapon/cartridge/atmos
 2	/obj/machinery/sweet
 2	/obj/machinery/chem_dispenser/mapping
 2	/obj/item/weapon/storage/bag/chem
@@ -342,9 +336,7 @@
 1	/obj/item/toy/gasha/greytide
 1	/obj/item/trash/tray
 1	/obj/machinery/atmospherics/miner/oxygen
-1	/obj/item/weapon/cartridge/detective
 1	/obj/machinery/floodlight
-1	/obj/item/weapon/cartridge/clown
 1	/obj/item/clothing/accessory/waterflower
 1	/obj/item/device/soundsynth
 1	/obj/item/toy/cards
@@ -378,7 +370,6 @@
 1	/obj/machinery/disease2/incubator
 1	/obj/machinery/media/transmitter/broadcast
 1	/obj/machinery/computer/HolodeckControl
-1	/obj/item/weapon/cartridge/chemistry
 1	/obj/item/clothing/suit/wizrobe/magician/fake
 1	/obj/item/weapon/bucket_sensor
 1	/obj/item/weapon/c_tube

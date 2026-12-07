@@ -75,6 +75,10 @@ public sealed partial class VgPdaComponent : Component
     // Department Messenger
     public bool SendPoll;
 
+    // Ringer (bought)
+    public bool RingerOn = true;
+    public int RingerFrequency = 1457;
+
     // Current Events
     public string[] CurrentEvents = Array.Empty<string>();
     public string OnThisDay = string.Empty;

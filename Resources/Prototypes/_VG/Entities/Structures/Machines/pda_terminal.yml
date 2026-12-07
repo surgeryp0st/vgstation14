@@ -1,0 +1,80 @@
+# vg13 /obj/machinery/computer/pda_terminal (pda_terminal.dm): buy applications for the PDA put in it, or a new PDA.
+# See VgPdaTerminalSystem. Not ported: the purchase and problem screen flicks, emagging, and building it from its board.
+- type: entity
+  parent: BaseStructure
+  id: VgPdaTerminal
+  name: PDA Terminal
+  description: It can be used to download Apps on your PDA.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/computer.rsi
+    noRot: true
+    layers:
+    - state: pdaterm
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: pdaterm-full
+      map: ["enum.VgPdaTerminalLayers.Pda"]
+      visible: false
+  - type: Icon
+    sprite: _VG/obj/computer.rsi
+    state: pdaterm
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ApcPowerReceiver
+    powerLoad: 300
+  - type: ExtensionCableReceiver
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { state: pdaterm }
+          False: { state: pdaterm0 }
+      enum.VgPdaTerminalVisuals.HasPda:
+        enum.VgPdaTerminalLayers.Pda:
+          True: { visible: true }
+          False: { visible: false }
+  - type: LitOnPowered
+  - type: PointLight
+    radius: 3
+    energy: 1
+    color: "#FFA500" # vg13 LIGHT_COLOR_ORANGE
+  - type: VgPdaTerminal
+  - type: ItemSlots
+    slots:
+      pda:
+        name: PDA
+        whitelist:
+          components:
+          - VgPda
+  - type: ContainerContainer
+    containers:
+      pda: !type:ContainerSlot
+  - type: VgNanoUi
+    template: pda_terminal
+    title: PDA Terminal
+    width: 480
+    height: 420
+  - type: ActivatableUI
+    key: enum.VgNanoUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false

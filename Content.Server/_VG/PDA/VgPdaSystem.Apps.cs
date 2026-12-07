@@ -63,6 +63,11 @@ public sealed partial class VgPdaSystem
                 AtmosData(user, data);
                 break;
 
+            case Ringer:
+                data["ringerOn"] = comp.RingerOn;
+                data["frequency"] = Content.Server._VG.Assemblies.VgSignalerSystem.FormatFrequency(comp.RingerFrequency);
+                break;
+
             default:
                 CartridgeData(ent, user, data);
                 break;
@@ -108,6 +113,15 @@ public sealed partial class VgPdaSystem
 
             case Balance when args.Action == "printCurrency" && args.TryGetFloat("value", out var amount):
                 PrintCurrency(ent, user, (int) MathF.Round(amount));
+                break;
+
+            case Ringer when args.Action == "toggleRinger":
+                comp.RingerOn = !comp.RingerOn;
+                break;
+
+            case Ringer when args.Action == "freq" && args.TryGetInt("d", out var d):
+                // vg13: 1201 to 1599.
+                comp.RingerFrequency = Math.Clamp(comp.RingerFrequency + d, 1201, 1599);
                 break;
 
             default:

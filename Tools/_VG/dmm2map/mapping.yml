@@ -299,6 +299,7 @@ atoms:
   /obj/machinery/the_singularitygen: {proto: SingularityGenerator}
   /obj/machinery/power/solar_assembly: {proto: SolarAssembly}
   /obj/machinery/power/solar/control: {proto: ComputerSolarControl, rot: dir}
+  /obj/machinery/computer/pda_terminal: {proto: VgPdaTerminal}
   /obj/machinery/computer/powermonitor: {proto: ComputerPowerMonitoring, rot: dir}
   /obj/machinery/power/port_gen/pacman: {proto: PortableGeneratorPacman}
   /obj/machinery/power/treadmill: {proto: VgTreadmill, rot: dir}

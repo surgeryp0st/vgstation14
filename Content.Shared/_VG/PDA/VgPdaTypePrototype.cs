@@ -45,6 +45,18 @@ public enum VgPdaVisuals : byte
     Alert,
 }
 
+[Serializable, NetSerializable]
+public enum VgPdaTerminalVisuals : byte
+{
+    /// <summary>vg13's pdaterm-full overlay: a PDA is in the terminal.</summary>
+    HasPda,
+}
+
+public enum VgPdaTerminalLayers : byte
+{
+    Pda,
+}
+
 public enum VgPdaLayers : byte
 {
     Alert,

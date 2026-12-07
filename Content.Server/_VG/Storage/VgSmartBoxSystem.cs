@@ -21,6 +21,9 @@ public sealed class VgSmartBoxSystem : EntitySystem
         if (args.Container.ID != StorageComponent.ContainerId
             || args.Container.ContainedEntities.Count > 0
             || TerminatingOrDeleted(ent)
+            // Taken out, not deleted inside it (with the box, or with the map it is on).
+            || TerminatingOrDeleted(args.Entity)
+            || TerminatingOrDeleted(Transform(ent).ParentUid)
             || MetaData(ent).EntityLifeStage < EntityLifeStage.MapInitialized)
             return;
 
