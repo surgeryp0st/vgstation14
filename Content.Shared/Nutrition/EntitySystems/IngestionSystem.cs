@@ -244,15 +244,14 @@ public sealed partial class IngestionSystem : EntitySystem
         var food = args.Ingested;
         var forceFed = args.User != entity.Owner;
 
-        // VG: vg13 bodies have no SS14 stomachs, and eat what a human stomach does.
-        var vgIngest = _vgIngestion.Applies(entity);
-        List<Entity<StomachComponent>>? stomachs = null;
-        if (!vgIngest && !_body.TryGetOrgansWithComponent<StomachComponent>(entity!, out stomachs))
+        if (args.Handled) // VG: vg13 mobs eat the vg13 way (VgEatingSystem)
+            return;
+
+        if (!_body.TryGetOrgansWithComponent<StomachComponent>(entity!, out var stomachs))
             return;
 
         // Can we digest the specific item we're trying to eat?
-        var popup = true; // VG
-        if (vgIngest ? !_vgIngestion.IsDigestible(args.Ingested) : !IsDigestibleBy(args.Ingested, stomachs!, out popup))
+        if (!IsDigestibleBy(args.Ingested, stomachs, out var popup))
         {
             if (!args.Ingest || !popup)
                 return;
@@ -313,17 +312,14 @@ public sealed partial class IngestionSystem : EntitySystem
         if (!CanConsume(args.User, entity, food, out var solution, out _))
             return;
 
-        // VG: vg13 bodies take food straight into the bloodstream instead of a stomach.
-        var vgIngest = _vgIngestion.Applies(entity);
-        List<Entity<StomachComponent>>? stomachs = null;
-        if (!vgIngest && !_body.TryGetOrgansWithComponent<StomachComponent>(entity!, out stomachs))
+        if (!_body.TryGetOrgansWithComponent<StomachComponent>(entity!, out var stomachs))
             return;
 
         var forceFed = args.User != entity.Owner;
 
-        var highestAvailable = vgIngest ? _vgIngestion.AvailableVolume(entity) : FixedPoint2.Zero; // VG
+        var highestAvailable = FixedPoint2.Zero;
         Entity<StomachComponent>? stomachToUse = null;
-        foreach (var ent in stomachs ?? new()) // VG
+        foreach (var ent in stomachs)
         {
             var owner = ent.Owner;
             if (!_solutionContainer.ResolveSolution(owner, StomachSystem.DefaultSolutionName, ref ent.Comp.Solution, out var stomachSol))
@@ -340,7 +336,7 @@ public sealed partial class IngestionSystem : EntitySystem
         }
 
         // All stomachs are full or we have no stomachs
-        if (vgIngest ? highestAvailable <= FixedPoint2.Zero : stomachToUse == null) // VG
+        if (stomachToUse == null)
         {
             // Very long
             _popup.PopupEntity(Loc.GetString("ingestion-you-cannot-ingest-any-more", ("verb", GetEdibleVerb(food))), entity, entity);
@@ -382,10 +378,7 @@ public sealed partial class IngestionSystem : EntitySystem
         var afterEv = new IngestedEvent(args.User, entity, split, forceFed, beforeEv.Transfer >= beforeEv.Max);
         RaiseLocalEvent(food, ref afterEv);
 
-        if (vgIngest) // VG
-            _vgIngestion.TryIngest(entity, split);
-        else
-            _stomach.TryTransferSolution((stomachToUse!.Value, stomachToUse.Value.Comp), split);
+        _stomach.TryTransferSolution((stomachToUse.Value, stomachToUse.Value.Comp), split);
 
         if (!afterEv.Destroy)
         {
