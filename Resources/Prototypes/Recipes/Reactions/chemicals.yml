@@ -23,24 +23,26 @@
   products:
     Diethylamine: 2
 
-- type: reaction
-  id: Phenol
-  reactants:
-    Hydroxide:
-      amount: 1
-    Benzene:
-      amount: 1
-  products:
-    Phenol: 2
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Phenol
+#  reactants:
+#    Hydroxide:
+#      amount: 1
+#    Benzene:
+#      amount: 1
+#  products:
+#    Phenol: 2
 
 - type: reaction
   id: Acetone
+  # VG: vg13's recipe (Carbon 1, Water 1, Hydrogen 1 makes 2)
   reactants:
-    Oil:
+    Carbon:
       amount: 1
-    WeldingFuel:
+    Water:
       amount: 1
-    Oxygen:
+    Hydrogen:
       amount: 1
   products:
     Acetone: 2
@@ -260,17 +262,18 @@
 #  products:
 #    UnstableMutagen: 3
 
-- type: reaction
-  id: Oil
-  reactants:
-    WeldingFuel:
-      amount: 1
-    Hydrogen:
-      amount: 1
-    Carbon:
-      amount: 1
-  products:
-    Oil: 3
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Oil
+#  reactants:
+#    WeldingFuel:
+#      amount: 1
+#    Hydrogen:
+#      amount: 1
+#    Carbon:
+#      amount: 1
+#  products:
+#    Oil: 3
 
 - type: reaction
   id: Fluorosurfactant
@@ -317,23 +320,24 @@
 #  products:
 #    Stimulants: 2
 
-- type: reaction
-  id: StrawberryIce
-  impact: Medium
-  minTemp: 370
-  reactants:
-    Desoxyephedrine:
-      amount: 1
-    UnstableMutagen:
-      amount: 1
-    Benzene:
-      amount: 1
-    SodiumPolyacrylate:
-      amount: 1
-    Ice:
-      amount: 1
-  products:
-    StrawberryIce: 4
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: StrawberryIce
+#  impact: Medium
+#  minTemp: 370
+#  reactants:
+#    Desoxyephedrine:
+#      amount: 1
+#    UnstableMutagen:
+#      amount: 1
+#    Benzene:
+#      amount: 1
+#    SodiumPolyacrylate:
+#      amount: 1
+#    Ice:
+#      amount: 1
+#  products:
+#    StrawberryIce: 4
 
 # VG: disabled (SS14-only, docs/_VG/port-decisions.md)
 #- type: reaction
@@ -392,15 +396,16 @@
 #  products:
 #    Pax: 3
 
-- type: reaction
-  id: Charcoal
-  reactants:
-    Carbon:
-      amount: 1
-    Ash:
-      amount: 1
-  products:
-    Charcoal: 1
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Charcoal
+#  reactants:
+#    Carbon:
+#      amount: 1
+#    Ash:
+#      amount: 1
+#  products:
+#    Charcoal: 1
 
 # VG: disabled (SS14-only, docs/_VG/port-decisions.md)
 #- type: reaction
@@ -440,31 +445,33 @@
 #  products:
 #    Diphenylmethylamine: 3
 
-- type: reaction
-  id: SodiumCarbonate
-  impact: Medium
-  reactants:
-    Ammonia:
-      amount: 1
-    TableSalt:
-      amount: 1
-    Carbon:
-      amount: 1
-    Oxygen:
-      amount: 1
-  products:
-    SodiumCarbonate: 4
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: SodiumCarbonate
+#  impact: Medium
+#  reactants:
+#    Ammonia:
+#      amount: 1
+#    TableSalt:
+#      amount: 1
+#    Carbon:
+#      amount: 1
+#    Oxygen:
+#      amount: 1
+#  products:
+#    SodiumCarbonate: 4
 
-- type: reaction
-  id: Benzene
-  minTemp: 310
-  reactants:
-    Hydrogen:
-      amount: 1
-    Carbon:
-      amount: 1
-  products:
-    Benzene: 1
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Benzene
+#  minTemp: 310
+#  reactants:
+#    Hydrogen:
+#      amount: 1
+#    Carbon:
+#      amount: 1
+#  products:
+#    Benzene: 1
 
 - type: reaction
   minTemp: 310
@@ -478,15 +485,16 @@
   products:
     Hydroxide: 2
 
-- type: reaction
-  id: SodiumHydroxide
-  reactants:
-    Hydroxide:
-      amount: 1
-    Sodium:
-      amount: 1
-  products:
-    SodiumHydroxide: 2
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: SodiumHydroxide
+#  reactants:
+#    Hydroxide:
+#      amount: 1
+#    Sodium:
+#      amount: 1
+#  products:
+#    SodiumHydroxide: 2
 
 - type: reaction
   minTemp: 310
@@ -502,15 +510,16 @@
 - type: reaction
   id: SodiumPolyacrylate
   impact: Medium
+  # VG: vg13's recipe (Carbon 3, Sodium 1, Water 2 makes 8)
   reactants:
-    Oxygen:
-      amount: 2
+    Carbon:
+      amount: 3
     Sodium:
       amount: 1
-    Nitrogen:
-      amount: 1
+    Water:
+      amount: 2
   products:
-    SodiumPolyacrylate: 4
+    SodiumPolyacrylate: 8
 
 # VG: disabled (SS14-only, docs/_VG/port-decisions.md)
 #- type: reaction
@@ -536,74 +545,80 @@
 #  products:
 #    Tazinide: 1
 
-- type: reaction
-  id: ArtifactGlue
-  reactants:
-    SpaceGlue:
-      amount: 1
-    Artifexium:
-      amount: 1
-  products:
-    ArtifactGlue: 2
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: ArtifactGlue
+#  reactants:
+#    SpaceGlue:
+#      amount: 1
+#    Artifexium:
+#      amount: 1
+#  products:
+#    ArtifactGlue: 2
 
-- type: reaction
-  id: Lye
-  reactants:
-    Water:
-      amount: 1
-    Ash:
-      amount: 1
-  products:
-    Lye: 2
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Lye
+#  reactants:
+#    Water:
+#      amount: 1
+#    Ash:
+#      amount: 1
+#  products:
+#    Lye: 2
 
-- type: reaction
-  id: PhosphoricAcid
-  minTemp: 373.15
-  reactants:
-    Phosphorus:
-      amount: 2
-    Oxygen:
-      amount: 5
-    Water:
-      amount: 3
-  products:
-    PhosphoricAcid: 10
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: PhosphoricAcid
+#  minTemp: 373.15
+#  reactants:
+#    Phosphorus:
+#      amount: 2
+#    Oxygen:
+#      amount: 5
+#    Water:
+#      amount: 3
+#  products:
+#    PhosphoricAcid: 10
 
-- type: reaction
-  id: Nyctalon
-  reactants:
-    Oculine:
-      amount: 1
-    Radium:
-      amount: 1
-    Uranium:
-      amount: 1
-      catalyst: true
-    Phosphorus:
-      amount: 1
-  products:
-    Nyctalon: 2
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Nyctalon
+#  reactants:
+#    Oculine:
+#      amount: 1
+#    Radium:
+#      amount: 1
+#    Uranium:
+#      amount: 1
+#      catalyst: true
+#    Phosphorus:
+#      amount: 1
+#  products:
+#    Nyctalon: 2
 
-- type: reaction
-  id: TearGas
-  reactants:
-    CapsaicinOil:
-      amount: 1
-    Phosphorus:
-      amount: 1
-    Chlorine:
-      amount: 1
-  products:
-    TearGas: 3
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: TearGas
+#  reactants:
+#    CapsaicinOil:
+#      amount: 1
+#    Phosphorus:
+#      amount: 1
+#    Chlorine:
+#      amount: 1
+#  products:
+#    TearGas: 3
 
-- type: reaction
-  id: Hypersomnolene
-  reactants:
-    Aluminium:
-      amount: 1
-    Hydroxide:
-      amount: 1
-    Mercury:
-      amount: 1
-  products:
-    Hypersomnolene: 1
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Hypersomnolene
+#  reactants:
+#    Aluminium:
+#      amount: 1
+#    Hydroxide:
+#      amount: 1
+#    Mercury:
+#      amount: 1
+#  products:
+#    Hypersomnolene: 1

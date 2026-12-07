@@ -263,17 +263,18 @@
 
 # VG: ApotheosoticExtract removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
-- type: reaction
-  id: Omnizine
-  reactants:
-    ApotheosoticExtract:
-      amount: 5
-    Diphenhydramine:
-      amount: 1
-    Sigynate:
-      amount: 1
-  products:
-    Omnizine: 4
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Omnizine
+#  reactants:
+#    ApotheosoticExtract:
+#      amount: 5
+#    Diphenhydramine:
+#      amount: 1
+#    Sigynate:
+#      amount: 1
+#  products:
+#    Omnizine: 4
 
 # VG: disabled (SS14-only, docs/_VG/port-decisions.md)
 #- type: reaction
@@ -378,24 +379,25 @@
 #  products:
 #    Ultravasculine: 1
 
-- type: reaction
-  id: Histamine
-  reactants:
-    Carbon:
-      amount: 6 # If we ever add Histidine, replace the non catalysts here with that.
-    Ammonia:
-      amount: 3
-    Oxygen:
-      amount: 2
-    PhosphoricAcid: # Really shitty simulation of ATP ADP nonsense for synthesizing histamine... Should probably use Enzyme in the future :P, or be replaced with a Phoron acid with this as a derivative.
-      amount: 1
-      catalyst: true
-  effects:
-  - !type:CreateGas
-    gas: CarbonDioxide
-    moles: 0.3 # Check my math on this, but 1u carbon 2u oxygen = about this many mols of CO2
-  products:
-    Histamine: 8
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Histamine
+#  reactants:
+#    Carbon:
+#      amount: 6 # If we ever add Histidine, replace the non catalysts here with that.
+#    Ammonia:
+#      amount: 3
+#    Oxygen:
+#      amount: 2
+#    PhosphoricAcid: # Really shitty simulation of ATP ADP nonsense for synthesizing histamine... Should probably use Enzyme in the future :P, or be replaced with a Phoron acid with this as a derivative.
+#      amount: 1
+#      catalyst: true
+#  effects:
+#  - !type:CreateGas
+#    gas: CarbonDioxide
+#    moles: 0.3 # Check my math on this, but 1u carbon 2u oxygen = about this many mols of CO2
+#  products:
+#    Histamine: 8
 
 # VG: disabled (SS14-only, docs/_VG/port-decisions.md)
 #- type: reaction
@@ -639,57 +641,61 @@
 #  products:
 #    Opporozidone: 3
 
-- type: reaction
-  id: OpporozidoneLivingTissue
-  minTemp: 400
-  reactants:
-    LivingTissue: # Do you want to save the victim from rotting, or check if the dude is a changeling? Hmm...
-      amount: 2
-    Plasma:
-      amount: 2
-    Doxarubixadone:
-      amount: 2
-  products:
-    Opporozidone: 6
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: OpporozidoneLivingTissue
+#  minTemp: 400
+#  reactants:
+#    LivingTissue: # Do you want to save the victim from rotting, or check if the dude is a changeling? Hmm...
+#      amount: 2
+#    Plasma:
+#      amount: 2
+#    Doxarubixadone:
+#      amount: 2
+#  products:
+#    Opporozidone: 6
 
-- type: reaction
-  id: Arcryox
-  minTemp: 370
-  reactants:
-    Lithium:
-      amount: 1
-    Tricordrazine:
-      amount: 1
-    Cryoxadone:
-      amount: 1
-  products:
-    Arcryox: 3
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Arcryox
+#  minTemp: 370
+#  reactants:
+#    Lithium:
+#      amount: 1
+#    Tricordrazine:
+#      amount: 1
+#    Cryoxadone:
+#      amount: 1
+#  products:
+#    Arcryox: 3
 
-- type: reaction
-  id: Aloxadone
-  impact: Medium
-  reactants:
-    Cryoxadone:
-      amount: 2
-    Aloe:
-      amount: 1
-    Leporazine:
-      amount: 2
-  products:
-      Aloxadone: 4
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Aloxadone
+#  impact: Medium
+#  reactants:
+#    Cryoxadone:
+#      amount: 2
+#    Aloe:
+#      amount: 1
+#    Leporazine:
+#      amount: 2
+#  products:
+#      Aloxadone: 4
 
-- type: reaction
-  id: Psicodine
-  impact: Medium
-  reactants:
-    Mannitol:
-      amount: 2
-    Impedrezene:
-      amount: 1
-    Water:
-      amount: 2
-  products:
-      Psicodine: 4
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Psicodine
+#  impact: Medium
+#  reactants:
+#    Mannitol:
+#      amount: 2
+#    Impedrezene:
+#      amount: 1
+#    Water:
+#      amount: 2
+#  products:
+#      Psicodine: 4
 
 # VG: disabled (SS14-only, docs/_VG/port-decisions.md)
 #- type: reaction
@@ -748,26 +754,28 @@
 #  products:
 #    Haloperidol: 5
 
-- type: reaction
-  id: Heparin
-  reactants:
-    SulfuricAcid:
-      amount: 1
-    Nitrogen:
-      amount: 1
-    Sodium:
-      amount: 1
-  products:
-    Heparin: 2
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Heparin
+#  reactants:
+#    SulfuricAcid:
+#      amount: 1
+#    Nitrogen:
+#      amount: 1
+#    Sodium:
+#      amount: 1
+#  products:
+#    Heparin: 2
 
-- type: reaction
-  id: Hemorrhinol
-  reactants:
-    Heparin:
-      amount: 2
-    Razorium:
-      amount: 2
-    Plasma:
-      amount: 1
-  products:
-    Hemorrhinol: 2
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Hemorrhinol
+#  reactants:
+#    Heparin:
+#      amount: 2
+#    Razorium:
+#      amount: 2
+#    Plasma:
+#      amount: 1
+#  products:
+#    Hemorrhinol: 2

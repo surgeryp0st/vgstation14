@@ -19,24 +19,26 @@
 # AcidSpit (Recipes/Reactions/drinks.yml) with formic_acid for SACIDS.
 - type: reaction
   id: AcidSpitFormicAcid
+ 
   reactants:
-    Wine:
-      amount: 2
     formic_acid:
       amount: 1
+    Wine:
+      amount: 5
   products:
-    AcidSpit: 3
+    AcidSpit: 6
 
 # CookingSoysauce (Recipes/Reactions/food.yml) with formic_acid for SACIDS.
 - type: reaction
   id: CookingSoysauceFormicAcid
+ 
   reactants:
     MilkSoy:
-      amount: 2
+      amount: 4
     formic_acid:
       amount: 1
   products:
-    Soysauce: 3
+    Soysauce: 5
 
 # VgAcidTea (_VG/Reagents/drink_reactions.yml) with formic_acid for SACIDS.
 - type: reaction

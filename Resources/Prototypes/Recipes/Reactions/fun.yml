@@ -26,22 +26,23 @@
 #  products:
 #    BuzzochloricBees: 3
 
-- type: reaction
-  id: Meatification
-  impact: Low
-  quantized: true
-  reactants:
-    Fat:
-      amount: 25
-    Nutriment:
-      amount: 5
-    Blood:
-      amount: 10
-    Carbon:
-      amount: 10
-  effects:
-    - !type:SpawnEntity
-      entity: FoodMeat
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Meatification
+#  impact: Low
+#  quantized: true
+#  reactants:
+#    Fat:
+#      amount: 25
+#    Nutriment:
+#      amount: 5
+#    Blood:
+#      amount: 10
+#    Carbon:
+#      amount: 10
+#  effects:
+#    - !type:SpawnEntity
+#      entity: FoodMeat
 
 - type: reaction
   id: SpaceGlue
@@ -64,16 +65,17 @@
 #  products:
 #    Licoxide: 1
 
-- type: reaction
-  id: BrassAlloy
-  minTemp: 1358 # Melting point of copper
-  reactants:
-    Zinc:
-      amount: 3.3
-    Copper:
-      amount: 6.7
-  products:
-    Brass: 10
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: BrassAlloy
+#  minTemp: 1358 # Melting point of copper
+#  reactants:
+#    Zinc:
+#      amount: 3.3
+#    Copper:
+#      amount: 6.7
+#  products:
+#    Brass: 10
 
 # VG: BrassBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
@@ -134,37 +136,39 @@
 
 # VG: FiberBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
-- type: reaction
-  id: CreateCrystals
-  quantized: true
-  minTemp: 374
-  reactants:
-    Sugar:
-      amount: 15
-    Water:
-      amount: 15
-    Ethanol:
-      amount: 5
-  effects:
-  - !type:SpawnEntityTable
-    table: !type:NestedSelector
-      tableId: RandomCrystalShardTable
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: CreateCrystals
+#  quantized: true
+#  minTemp: 374
+#  reactants:
+#    Sugar:
+#      amount: 15
+#    Water:
+#      amount: 15
+#    Ethanol:
+#      amount: 5
+#  effects:
+#  - !type:SpawnEntityTable
+#    table: !type:NestedSelector
+#      tableId: RandomCrystalShardTable
 
-- type: reaction
-  id: Gunpowder
-  impact: Low
-  quantized: true
-  minTemp: 374
-  reactants:
-    Potassium:
-      amount: 6
-    Sulfur:
-      amount: 2
-    Charcoal:
-      amount: 2
-  effects:
-    - !type:SpawnEntity
-      entity: MaterialGunpowder
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Gunpowder
+#  impact: Low
+#  quantized: true
+#  minTemp: 374
+#  reactants:
+#    Potassium:
+#      amount: 6
+#    Sulfur:
+#      amount: 2
+#    Charcoal:
+#      amount: 2
+#  effects:
+#    - !type:SpawnEntity
+#      entity: MaterialGunpowder
 
 # VG: disabled (SS14-only; it clashed with a vg13 recipe that uses the same reagents, docs/_VG/port-decisions.md)
 #- type: reaction
@@ -194,80 +198,85 @@
 #  - !type:SpawnEntity
 #    entity: IngotSilver1
 
-- type: reaction
-  id: SolidifyBrass
-  impact: Low
-  quantized: true
-  reactants:
-    Brass:
-      amount: 10
-    FrostOil:
-      amount: 5
-  effects:
-  - !type:SpawnEntity
-    entity: SheetBrass1
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: SolidifyBrass
+#  impact: Low
+#  quantized: true
+#  reactants:
+#    Brass:
+#      amount: 10
+#    FrostOil:
+#      amount: 5
+#  effects:
+#  - !type:SpawnEntity
+#    entity: SheetBrass1
 
-- type: reaction
-  id: WehHewExplosion
-  impact: High
-  priority: 20
-  reactants:
-    JuiceThatMakesYouWeh:
-      amount: 1
-    JuiceThatMakesYouHew:
-      amount: 1
-  effects:
-  - !type:Explosion
-    explosionType: Radioactive
-    maxIntensity: 200
-    intensityPerUnit: 2
-    intensitySlope: 1
-    maxTotalIntensity: 250
-    tileBreakScale: 0.00001
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: WehHewExplosion
+#  impact: High
+#  priority: 20
+#  reactants:
+#    JuiceThatMakesYouWeh:
+#      amount: 1
+#    JuiceThatMakesYouHew:
+#      amount: 1
+#  effects:
+#  - !type:Explosion
+#    explosionType: Radioactive
+#    maxIntensity: 200
+#    intensityPerUnit: 2
+#    intensitySlope: 1
+#    maxTotalIntensity: 250
+#    tileBreakScale: 0.00001
 
-- type: reaction
-  id: Felinase
-  reactants:
-    Haloperidol:
-      amount: 3
-    Psicodine:
-      amount: 2
-    CarpoToxin:
-      amount: 2
-    Enzyme:
-      amount: 1
-  products:
-    Felinase: 2
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Felinase
+#  reactants:
+#    Haloperidol:
+#      amount: 3
+#    Psicodine:
+#      amount: 2
+#    CarpoToxin:
+#      amount: 2
+#    Enzyme:
+#      amount: 1
+#  products:
+#    Felinase: 2
 
-- type: reaction
-  id: Caninase
-  reactants:
-    Haloperidol:
-      amount: 3
-    Psicodine:
-      amount: 2
-    Happiness:
-      amount: 2
-    Enzyme:
-      amount: 1
-  products:
-    Caninase: 2
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Caninase
+#  reactants:
+#    Haloperidol:
+#      amount: 3
+#    Psicodine:
+#      amount: 2
+#    Happiness:
+#      amount: 2
+#    Enzyme:
+#      amount: 1
+#  products:
+#    Caninase: 2
 
-- type: reaction
-  id: CaninaseFelinaseReaction
-  impact: High
-  priority: 20
-  reactants:
-    Caninase:
-      amount: 1
-    Felinase:
-      amount: 1
-  products:
-    Razorium: 2
-  effects:
-  - !type:Explosion
-    explosionType: Radioactive
-    maxIntensity: 5
-    intensityPerUnit: 1
-    intensitySlope: 2.7
-    maxTotalIntensity: 50
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: CaninaseFelinaseReaction
+#  impact: High
+#  priority: 20
+#  reactants:
+#    Caninase:
+#      amount: 1
+#    Felinase:
+#      amount: 1
+#  products:
+#    Razorium: 2
+#  effects:
+#  - !type:Explosion
+#    explosionType: Radioactive
+#    maxIntensity: 5
+#    intensityPerUnit: 1
+#    intensitySlope: 2.7
+#    maxTotalIntensity: 50

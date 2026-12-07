@@ -221,38 +221,43 @@
 
 - type: reaction
   id: CookingMayoVinegar
+  # VG: vg13's recipe (Mustard 1, TableSalt 1, Vinegar 4, Egg 4 makes 10)
   reactants:
+    Mustard:
+      amount: 1
+    TableSalt:
+      amount: 1
     Vinegar:
-      amount: 5
-    Oil:
-      amount: 5
+      amount: 4
     Egg:
-      amount: 6
+      amount: 4
   products:
-    Mayo: 15
+    Mayo: 10
 
-- type: reaction
-  id: CookingMayoLemon
-  reactants:
-    JuiceLemon:
-      amount: 5
-    Oil:
-      amount: 5
-    Egg:
-      amount: 6
-  products:
-    Mayo: 15
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: CookingMayoLemon
+#  reactants:
+#    JuiceLemon:
+#      amount: 5
+#    Oil:
+#      amount: 5
+#    Egg:
+#      amount: 6
+#  products:
+#    Mayo: 15
 
 # Gas not included
-- type: reaction
-  id: CookingMustard
-  reactants:
-    Bleach:
-      amount: 1
-    Ammonia:
-      amount: 1
-  products:
-    Mustard: 2
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: CookingMustard
+#  reactants:
+#    Bleach:
+#      amount: 1
+#    Ammonia:
+#      amount: 1
+#  products:
+#    Mustard: 2
 
 - type: reaction
   id: CookingKetchunaise
@@ -302,23 +307,28 @@
 
 - type: reaction
   id: CookingVinegar
+  # VG: vg13's recipe (Ethanol 1, Water 1, Enzyme 1 as a catalyst makes 2)
   reactants:
     Ethanol:
       amount: 1
-    Oxygen:
+    Water:
       amount: 1
+    Enzyme:
+      amount: 1
+      catalyst: true
   products:
     Vinegar: 2
 
 - type: reaction
   id: CookingSoysauce
+  # VG: vg13's recipe (MilkSoy 4, SulfuricAcid 1 makes 5)
   reactants:
     MilkSoy:
-      amount: 2
+      amount: 4
     SulfuricAcid:
       amount: 1
   products:
-    Soysauce: 3
+    Soysauce: 5
 
 - type: reaction
   id: CookingVinaigrette
@@ -350,11 +360,11 @@
 
 - type: reaction
   id: ReduceMilk #makes Cream renewable
-  minTemp: 320
-  requiredMixerCategories:
-  - Shake
+  # VG: vg13's recipe (Milk 10, SulfuricAcid 1 makes 5), no heat or shaking
   reactants:
-   Milk:
-    amount: 2
+    Milk:
+      amount: 10
+    SulfuricAcid:
+      amount: 1
   products:
-   Cream: 1
+    Cream: 5

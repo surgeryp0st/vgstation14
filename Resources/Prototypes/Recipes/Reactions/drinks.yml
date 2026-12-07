@@ -1,12 +1,13 @@
 - type: reaction
   id: AcidSpit
+  # VG: vg13's recipe (SulfuricAcid 1, Wine 5 makes 6)
   reactants:
-    Wine:
-      amount: 2
     SulfuricAcid:
       amount: 1
+    Wine:
+      amount: 5
   products:
-    AcidSpit: 3
+    AcidSpit: 6
 
 - type: reaction
   id: AlienBrainHemorrhage
@@ -24,27 +25,29 @@
   id: AlliesCocktail
   requiredMixerCategories:
   - Stir
+  # VG: vg13's recipe (Martini 1, Vodka 1 makes 2)
   reactants:
     Martini:
-      amount: 2
+      amount: 1
     Vodka:
       amount: 1
   products:
-    AlliesCocktail: 3
+    AlliesCocktail: 2
 
 - type: reaction
   id: Amasec
   requiredMixerCategories:
   - Shake
+  # VG: vg13's recipe (Iron 1, Wine 5, Vodka 5 makes 10)
   reactants:
-    Wine:
-      amount: 2
-    Vodka:
-      amount: 2
     Iron:
       amount: 1
+    Wine:
+      amount: 5
+    Vodka:
+      amount: 5
   products:
-    Amasec: 5
+    Amasec: 10
 
 - type: reaction
   id: Andalusia
@@ -148,18 +151,15 @@
   id: BahamaMama
   requiredMixerCategories:
   - Shake
+  # VG: vg13's recipe (Rum 2, JuiceOrange 2, JuiceLime 1, Ice 1 makes 6)
   reactants:
-    Ice:
-      amount: 1
-    JuiceOrange:
-      amount: 1
-    JuicePineapple:
-      amount: 1
     Rum:
+      amount: 2
+    JuiceOrange:
+      amount: 2
+    JuiceLime:
       amount: 1
-    CoconutRum:
-      amount: 1
-    Grenadine:
+    Ice:
       amount: 1
   products:
     BahamaMama: 6
@@ -178,69 +178,72 @@
 
 - type: reaction
   id: BananaHonk
+  # VG: vg13's recipe (JuiceBanana 1, Cream 1, Sugar 1 makes 3)
   reactants:
-    Cream:
-      amount: 1
     JuiceBanana:
+      amount: 1
+    Cream:
       amount: 1
     Sugar:
       amount: 1
-    Vodka:
-      amount: 1
   products:
-    BananaHonk: 4
+    BananaHonk: 3
 
 - type: reaction
   id: BeepskySmash
   requiredMixerCategories:
   - Shake
+  # VG: vg13's recipe (JuiceLime 2, Whiskey 2, Iron 1 makes 4)
   reactants:
+    JuiceLime:
+      amount: 2
+    Whiskey:
+      amount: 2
     Iron:
       amount: 1
-    JuiceLime:
-      amount: 1
-    Whiskey:
-      amount: 1
   products:
-    BeepskySmash: 2
+    BeepskySmash: 4
 
 - type: reaction
   id: BlackRussian
+  # VG: vg13's recipe (Vodka 3, CoffeeLiqueur 2 makes 5)
   reactants:
-    CoffeeLiqueur:
-      amount: 1
     Vodka:
+      amount: 3
+    CoffeeLiqueur:
       amount: 2
   products:
-    BlackRussian: 3
+    BlackRussian: 5
 
 - type: reaction
   id: BloodyMary
   requiredMixerCategories:
   - Stir
+  # VG: vg13's recipe (Vodka 1, JuiceTomato 2, JuiceLime 1 makes 4)
   reactants:
-    JuiceLime:
+    Vodka:
       amount: 1
     JuiceTomato:
-      amount: 3
-    Vodka:
       amount: 2
+    JuiceLime:
+      amount: 1
   products:
-    BloodyMary: 6
+    BloodyMary: 4
 
 - type: reaction
   id: Booger
+  # VG: vg13's recipe (Cream 1, JuiceBanana 1, Rum 1, JuiceWatermelon 1 makes 4)
   reactants:
     Cream:
-      amount: 2
-    JuiceBanana:
       amount: 1
-    JuiceWatermelon:
+    JuiceBanana:
       amount: 1
     Rum:
       amount: 1
+    JuiceWatermelon:
+      amount: 1
   products:
-    Booger: 5
+    Booger: 4
 
 - type: reaction
   id: BraveBull
@@ -276,39 +279,40 @@
   products:
     CafeLatte: 2
 
-- type: reaction
-  id: CoconutRum
-  reactants:
-    Rum:
-      amount: 2
-    CoconutWater:
-      amount: 1
-  products:
-    CoconutRum: 3
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: CoconutRum
+#  reactants:
+#    Rum:
+#      amount: 2
+#    CoconutWater:
+#      amount: 1
+#  products:
+#    CoconutRum: 3
 
 - type: reaction
   id: Cosmopolitan
+  # VG: vg13's recipe (JuiceBerry 1, kamikaze 1 makes 2)
   reactants:
-    Vodka:
-      amount: 1
     JuiceBerry:
       amount: 1
-    JuiceLime:
+    kamikaze:
       amount: 1
   products:
-    Cosmopolitan: 3
+    Cosmopolitan: 2
 
-- type: reaction
-  id: CreamOfCoconut
-  reactants:
-    CoconutWater:
-      amount: 1
-    Sugar:
-      amount: 1
-    Milk:
-      amount: 1
-  products:
-    CreamOfCoconut: 3
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: CreamOfCoconut
+#  reactants:
+#    CoconutWater:
+#      amount: 1
+#    Sugar:
+#      amount: 1
+#    Milk:
+#      amount: 1
+#  products:
+#    CreamOfCoconut: 3
 
 - type: reaction
   id: CrushDepth
@@ -322,10 +326,11 @@
 
 - type: reaction
   id: CubaLibre
+  # VG: vg13's recipe (Rum 2, Cola 1 makes 3)
   reactants:
-    Cola:
-      amount: 2
     Rum:
+      amount: 2
+    Cola:
       amount: 1
   products:
     CubaLibre: 3
@@ -374,19 +379,20 @@
   id: DoctorsDelight
   requiredMixerCategories:
   - Stir
+  # VG: vg13's recipe (JuiceLime 1, JuiceTomato 1, JuiceOrange 1, Cream 1, Tricordrazine 1 makes 5)
   reactants:
-    Cream:
-      amount: 2
     JuiceLime:
+      amount: 1
+    JuiceTomato:
       amount: 1
     JuiceOrange:
       amount: 1
-    JuiceTomato:
+    Cream:
       amount: 1
     Tricordrazine:
       amount: 1
   products:
-    DoctorsDelight: 6
+    DoctorsDelight: 5
 
 - type: reaction
   id: DriestMartini
@@ -432,19 +438,20 @@
   id: ErikaSurprise
   requiredMixerCategories:
   - Shake
+  # VG: vg13's recipe (Ale 1, JuiceLime 1, Whiskey 1, JuiceBanana 1, Ice 1 makes 5)
   reactants:
     Ale:
-      amount: 2
-    Ice:
-      amount: 1
-    JuiceBanana:
       amount: 1
     JuiceLime:
       amount: 1
     Whiskey:
       amount: 1
+    JuiceBanana:
+      amount: 1
+    Ice:
+      amount: 1
   products:
-    ErikaSurprise: 6
+    ErikaSurprise: 5
 
 # VG: EthanolBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
@@ -480,23 +487,25 @@
 
 - type: reaction
   id: GinFizz
+  # VG: vg13's recipe (Gin 2, SodaWater 1, JuiceLime 1 makes 4)
   reactants:
     Gin:
+      amount: 2
+    SodaWater:
       amount: 1
     JuiceLime:
       amount: 1
-    SodaWater:
-      amount: 1
   products:
-    GinFizz: 3
+    GinFizz: 4
 
 - type: reaction
   id: GinTonic
+  # VG: vg13's recipe (Gin 2, TonicWater 1 makes 3)
   reactants:
     Gin:
-      amount: 1
-    TonicWater:
       amount: 2
+    TonicWater:
+      amount: 1
   products:
     GinTonic: 3
 
@@ -514,15 +523,14 @@
 
 - type: reaction
   id: Grog
+  # VG: vg13's recipe (Rum 1, Water 1 makes 2)
   reactants:
     Rum:
       amount: 1
     Water:
-      amount: 2
-    Sugar:
       amount: 1
   products:
-    Grog: 4
+    Grog: 2
 
 - type: reaction
   id: HippiesDelight
@@ -536,12 +544,13 @@
 
 - type: reaction
   id: Hooch
+  # VG: vg13's recipe (Sugar 1, Ethanol 2, WeldingFuel 1 makes 3)
   reactants:
+    Sugar:
+      amount: 1
     Ethanol:
       amount: 2
     WeldingFuel:
-      amount: 1
-    Enzyme:
       amount: 1
   products:
     Hooch: 3
@@ -571,13 +580,14 @@
 
 - type: reaction
   id: IcedBeer
+  # VG: vg13's recipe (Beer 5, Ice 1 makes 6)
   reactants:
     Beer:
       amount: 5
     Ice:
       amount: 1
   products:
-    IcedBeer: 5
+    IcedBeer: 6
 
 - type: reaction
   id: IcedBeerAlt
@@ -751,17 +761,20 @@
   id: LongIslandIcedTea
   requiredMixerCategories:
   - Stir
+  # VG: vg13's recipe (Vodka 1, Gin 1, Tequila 1, CubaLibre 1, Ice 1 makes 5)
   reactants:
-    CubaLibre:
-      amount: 3
+    Vodka:
+      amount: 1
     Gin:
       amount: 1
     Tequila:
       amount: 1
-    Vodka:
+    CubaLibre:
+      amount: 1
+    Ice:
       amount: 1
   products:
-    LongIslandIcedTea: 6
+    LongIslandIcedTea: 5
 
 - type: reaction
   id: Manhattan
@@ -777,8 +790,9 @@
 
 - type: reaction
   id: ManhattanProject
+  # VG: vg13's recipe (Manhattan 10, Uranium 1 makes 10)
   reactants:
-    Whiskey:
+    Manhattan:
       amount: 10
     Uranium:
       amount: 1
@@ -817,16 +831,17 @@
   products:
     Martini: 3
 
-- type: reaction
-  id: Mead
-  reactants:
-    Sugar:
-      amount: 1
-      # TODO replace Sugar with Honey once added
-    Enzyme:
-      amount: 1
-  products:
-    Mead: 2
+# VG: disabled (SS14-only, docs/_VG/port-decisions.md)
+#- type: reaction
+#  id: Mead
+#  reactants:
+#    Sugar:
+#      amount: 1
+#      # TODO replace Sugar with Honey once added
+#    Enzyme:
+#      amount: 1
+#  products:
+#    Mead: 2
 
 - type: reaction
   id: Mojito
@@ -862,15 +877,15 @@
 
 - type: reaction
   id: Moonshine
+  # VG: vg13's recipe (Cornoil 10, Enzyme 5 as a catalyst makes 10)
   reactants:
-    Tequila:
-      amount: 1
-    Vodka:
-      amount: 1
-    Whiskey:
-      amount: 1
+    Cornoil:
+      amount: 10
+    Enzyme:
+      amount: 5
+      catalyst: true
   products:
-    Moonshine: 3
+    Moonshine: 10
 
 - type: reaction
   id: NuclearCola
@@ -914,17 +929,16 @@
 
 - type: reaction
   id: PinaColada
+  # VG: vg13's recipe (Rum 2, Ice 1, Cream 1 makes 4)
   reactants:
-    JuicePineapple:
-      amount: 3
-    JuiceLime:
-      amount: 1
     Rum:
+      amount: 2
+    Ice:
       amount: 1
-    CreamOfCoconut:
+    Cream:
       amount: 1
   products:
-    PinaColada: 6
+    PinaColada: 4
 
 # VG: disabled (SS14-only; it clashed with a vg13 recipe that uses the same reagents, docs/_VG/port-decisions.md)
 #- type: reaction
@@ -1005,22 +1019,24 @@
 
 - type: reaction
   id: Sbiten
+  # VG: vg13's recipe (Vodka 10, CapsaicinOil 1 makes 10)
   reactants:
     Vodka:
-      amount: 1
+      amount: 10
     CapsaicinOil:
       amount: 1
   products:
-    Sbiten: 2
+    Sbiten: 10
 
 - type: reaction
   id: ScrewdriverCocktail
   requiredMixerCategories:
   - Shake
+  # VG: vg13's recipe (Vodka 2, JuiceOrange 1 makes 3)
   reactants:
-    JuiceOrange:
-      amount: 2
     Vodka:
+      amount: 2
+    JuiceOrange:
       amount: 1
   products:
     ScrewdriverCocktail: 3
@@ -1126,13 +1142,14 @@
 
 - type: reaction
   id: Tea
+  # VG: vg13's recipe (TeaPowder 1, Water 5 makes 5)
   reactants:
     TeaPowder:
       amount: 1
     Water:
       amount: 5
   products:
-    Tea: 6
+    Tea: 5
 
 - type: reaction
   id: TequilaSunrise
@@ -1220,20 +1237,22 @@
 
 - type: reaction
   id: VodkaTonic
+  # VG: vg13's recipe (Vodka 2, TonicWater 1 makes 3)
   reactants:
     Vodka:
-      amount: 1
-    TonicWater:
       amount: 2
+    TonicWater:
+      amount: 1
   products:
     VodkaTonic: 3
 
 - type: reaction
   id: WhiskeyCola
+  # VG: vg13's recipe (Whiskey 2, Cola 1 makes 3)
   reactants:
-    Cola:
-      amount: 2
     Whiskey:
+      amount: 2
+    Cola:
       amount: 1
   products:
     WhiskeyCola: 3
@@ -1252,20 +1271,22 @@
 
 - type: reaction
   id: WhiteRussian
+  # VG: vg13's recipe (BlackRussian 3, Cream 2 makes 5)
   reactants:
     BlackRussian:
-      amount: 1
+      amount: 3
     Cream:
-      amount: 1
+      amount: 2
   products:
-    WhiteRussian: 2
+    WhiteRussian: 5
 
 - type: reaction
   id: WhiskeySoda
+  # VG: vg13's recipe (Whiskey 2, SodaWater 1 makes 3)
   reactants:
-    SodaWater:
-      amount: 2
     Whiskey:
+      amount: 2
+    SodaWater:
       amount: 1
   products:
     WhiskeySoda: 3
@@ -1282,14 +1303,15 @@
 
 - type: reaction
   id: HotRamen
-  minTemp: 323.15
+  minTemp: 373.15 # VG: vg13's 100 C
+  # VG: vg13's recipe (Water 1, DryRamen 3 makes 3)
   reactants:
-    DryRamen:
-      amount: 5
     Water:
-      amount: 2
+      amount: 1
+    DryRamen:
+      amount: 3
   products:
-    HotRamen: 6
+    HotRamen: 3
 
 - type: reaction
   id: Pilk
@@ -1317,15 +1339,15 @@
 
 - type: reaction
   id: Vodka
-  requiredMixerCategories:
-  - Stir
+  # VG: vg13's recipe (JuicePotato 10, Enzyme 5 as a catalyst makes 10)
   reactants:
-    Ethanol:
-      amount: 1
-    Water:
-      amount: 1
+    JuicePotato:
+      amount: 10
+    Enzyme:
+      amount: 5
+      catalyst: true
   products:
-    Vodka: 2
+    Vodka: 10
 
 # VG: WaterBreakdown removed: SS14 electrolysis/centrifuge-only reaction; those machines are vg13's tools now.
 
@@ -1414,10 +1436,11 @@
   id: EspressoMartini
   requiredMixerCategories:
   - Shake
+  # VG: vg13's recipe (Vodka 1, espresso 1 makes 2)
   reactants:
-    BlackRussian:
+    Vodka:
       amount: 1
-    Coffee:
+    espresso:
       amount: 1
   products:
     EspressoMartini: 2
@@ -1456,15 +1479,16 @@
   id: MoscowMule
   requiredMixerCategories:
   - Stir
+  # VG: vg13's recipe (Beer 3, Vodka 1, JuiceLime 1 makes 5)
   reactants:
+    Beer:
+      amount: 3
     Vodka:
-      amount: 4
+      amount: 1
     JuiceLime:
       amount: 1
-    SolDry:
-      amount: 1
   products:
-    MoscowMule: 6
+    MoscowMule: 5
 
 - type: reaction
   id: TheSunAlsoRises
