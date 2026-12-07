@@ -131,13 +131,14 @@ Text can be wrapped in `<b>`, `<i>`, `<good>`, `<average>`, `<bad>` (vg13's gree
 
 | Tag | What it does |
 |---|---|
-| `<button act="eject" arg-slot="1" icon="eject">Eject</button>` | Sends action `eject` with `slot=1`. `enabled="{{expr}}"`, `selected="{{expr}}"`, `color="red"` (or `yellow`, `green`), `confirm="Are you sure?"` (asks first). `local="name" value="x"` sets client state instead of sending. `args="{{map}}"` adds a map from the data as arguments; without `act`, its first key is the action (vg13 links whose `href_list` the server builds) |
+| `<button act="eject" arg-slot="1" icon="eject">Eject</button>` | Sends action `eject` with `slot=1`. `enabled="{{expr}}"`, `selected="{{expr}}"`, `color="red"` (or `yellow`, `green`), `confirm="Are you sure?"` (asks first). `local="name" value="x"` sets client state instead of sending. With an `act` as well, the action is sent and the state set with it (a pick from a list that closes the list). `args="{{map}}"` adds a map from the data as arguments; without `act`, its first key is the action (vg13 links whose `href_list` the server builds) |
 | `<toggle act="valve" on="{{valveOpen}}" ontext="Open" offtext="Closed"/>` | vg13's pair of buttons. Sends `value=1` or `value=0` |
 | `<number act="pressure" value="{{p}}" min="0" max="1000" unit="kPa"/>` | A bar with the value on it: click or drag to set it, scroll to nudge it (Shift: ten steps), double-click to type it. The new value shows at once and is sent when the drag ends. `step="5"` (default: a round 1/200 of the range), `round="1"`, `color=`. Without both `min` and `max` it's a text box. `mode="buttons" steps="1,10,100"` is vg13's row of `-`/`+` buttons, `mode="slider"` and `mode="input"` the engine's controls. Sends `value=` the new number |
 | `<input act="rename" placeholder="Name"/>` | Text entry, sends `value=` on Enter. `local="search"` keeps it client-side instead; a `local` input with an `act` sends that action on Enter with its `arg-*` attributes, so several local fields make a form (see `atm.nano`'s login) |
 | `<select act="mode" value="{{mode}}" options="{{modes}}"/>` | A dropdown. Options are text, or `{value, text}` maps. `local=` works too |
 | `<checkbox act="auto" checked="{{auto}}">Auto</checkbox>` | Sends `value=1` or `0`; `local=` works too |
 | `<tabs local="tab"><tab id="main" title="Main">...</tab></tabs>` | Tabs, switched client-side |
+| `<mask width="430">...</mask>` | vg13's `div.mask`: its content is drawn centred over the whole window, which is dimmed and takes no clicks under it ("Irradiating Subject", a list to pick from). It takes no room where it stands in the template; show it with `{{if}}`, and close a picker by setting its `local` back from a button. `width` fixes the content's width |
 
 Every input is greyed out while the window isn't interactive. A clicked button shows as pending until the next update arrives.
 

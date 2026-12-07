@@ -91,6 +91,7 @@ NEW_MACHINES = {
 
 # Stock items the name match got wrong or couldn't decide.
 HAND = {
+    '/obj/item/sushimat': 'VgSushiMat',
     SNACKS + '/grown/potato': 'VgProducePotato',
     DRINKS + '/soda_cans/space_up': 'DrinkSpaceUpCan',
     '/obj/item/weapon/tray': 'VgServingTray',

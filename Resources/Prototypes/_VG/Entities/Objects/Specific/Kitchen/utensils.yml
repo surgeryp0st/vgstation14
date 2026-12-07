@@ -384,3 +384,37 @@
   - type: Tag
     tags:
     - Metal
+
+# vg13 /obj/item/sushimat (code/modules/trader/crates/zincsaucier.dm)
+- type: entity
+  parent: BaseItem
+  id: VgSushiMat
+  name: sushi mat
+  description: A mat for sushi.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items_weird.rsi
+    layers:
+    - state: sushimat
+    - state: rice_bowl_empty
+      map: [ "rice" ]
+  - type: Item
+    size: Large
+  - type: VgSushiMat
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgSushiMatVisuals.Rice:
+        rice:
+          0: { state: rice_bowl_empty }
+          1: { state: rice_bowl_almost_empty }
+          2: { state: rice_bowl_full }
+
+- type: entity
+  parent: VgSushiMat
+  id: VgSushiMatBottomless
+  name: bottomless sushi mat
+  description: Since the 1800s, top researchers, clowns, and magicians have known that there are alternate dimensions full of one object repeated forever. Previously this was thought to be limited to just dimensions of colorful handkerchiefs, doves, etc. -- but this mat connects to limitless rice to feed your sushi addiction.
+  components:
+  - type: VgSushiMat
+    rice: -1

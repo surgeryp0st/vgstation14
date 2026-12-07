@@ -33,8 +33,10 @@ public sealed class VgRunechatBubble : SpeechBubble
     // vg13's map style (interface/skin.dmf): .maptext {font-family: 'Small Fonts'; font-size: 7px}, .small 6px,
     // .very_small 5px. Windows draws a bitmap font at the strike for that size: 7px is Small Fonts' 5pt strike, 6px
     // and 5px its 4pt one. They're map pixels: the text grows with the map's zoom, like BYOND's.
-    private const int NormalStrike = 5;
-    private const int SmallStrike = 4;
+    // Not vg13's sizes (user decision, 2026-12-06): the 5pt strike's lowercase is three pixels tall and reads badly, so
+    // speech is one strike up, 6pt (8px, a four-pixel lowercase with real ascenders), and the small text is 5pt.
+    private const int NormalStrike = 6;
+    private const int SmallStrike = 5;
 
     private const float ExpDecay = 0.8f;
     private const float HeightDecay = 0.7f;

@@ -43,3 +43,10 @@ vg-tray-slam-face = {CAPITALIZE(THE($user))} slams {THE($target)} in the face wi
 vg-tray-slam-face-victim = You get slammed in the face with the tray!
 vg-tray-slam-mask = You get slammed in the face with the tray, against your mask!
 vg-tray-slam-yourself = You accidentally slam yourself with {THE($tray)}!
+
+vg-sushimat-add-rice = You add some rice to the rice bowl.
+vg-sushimat-no-rice = You don't have enough rice for more sushi.
+vg-sushimat-roll = {CAPITALIZE(THE($user))} rolls the sushi!
+vg-sushimat-examine-empty = [color=#6ea8dc]It's out of rice.[/color]
+vg-sushimat-examine = [color=#6ea8dc]You think there's enough rice for {$rice} batches of sushi.[/color]
+vg-sushimat-examine-infinite = [color=#6ea8dc]It looks like there's infinite rice![/color]

@@ -657,7 +657,7 @@ public sealed class VgDnaConsoleSystem : EntitySystem
     public void UpdateUi(Entity<VgDnaConsoleComponent> ent) => _nano.Update(ent);
 
     /// <summary>vg13 GetData(): a buffer or disk record as the template reads it.</summary>
-    private static Dictionary<string, object?> RecordData(VgDnaRecord? record)
+    private static Dictionary<string, object?> RecordData(VgDnaRecord? record, List<VgBlockLabel>? labels = null)
     {
         if (record == null || record.Empty)
             return new() { ["data"] = null, ["owner"] = null, ["label"] = null, ["type"] = null, ["ue"] = false };
@@ -669,6 +669,8 @@ public sealed class VgDnaConsoleSystem : EntitySystem
             ["label"] = record.Name,
             ["type"] = (record.Types & VgDnaBuffer.UI) != 0 ? "ui" : "se",
             ["ue"] = (record.Types & VgDnaBuffer.UE) == VgDnaBuffer.UE,
+            // vg13 all_dna_blocks(): what the block injector's list offers, "number:hex" (SE blocks with their labels).
+            ["blocks"] = Blocks(record.Blocks, (record.Types & VgDnaBuffer.UI) != 0 ? null : labels),
         };
     }
 
@@ -682,6 +684,7 @@ public sealed class VgDnaConsoleSystem : EntitySystem
             {
                 ["block"] = i + 1,
                 ["digits"] = VgDna.Encode(values[i]).Select(c => c.ToString()).ToList(),
+                ["hex"] = VgDna.Encode(values[i]),
             };
             if (labels != null && i < labels.Count)
             {
@@ -710,7 +713,7 @@ public sealed class VgDnaConsoleSystem : EntitySystem
             ["hasDisk"] = disk != null,
             ["isDiskProtected"] = disk?.Comp.ReadOnly ?? false,
             ["disk"] = RecordData(disk?.Comp.Record),
-            ["buffers"] = comp.Buffers.Select(RecordData).ToList(),
+            ["buffers"] = comp.Buffers.Select(b => RecordData(b, comp.Labels)).ToList(),
             ["radiationIntensity"] = comp.RadiationIntensity,
             ["radiationDuration"] = comp.RadiationDuration,
             ["irradiating"] = comp.Pending != null
@@ -822,13 +825,14 @@ public sealed class VgDnaConsoleSystem : EntitySystem
                 break;
             case "bufferOption" when args.TryGetString("option", out var option):
                 args.TryGetInt("id", out var id);
-                BufferTopic(ent, user, option, id, args.TryGetInt("block", out var blockInjector) && blockInjector == 1);
+                args.TryGetInt("block", out var injectorBlock);
+                BufferTopic(ent, user, option, id, injectorBlock);
                 break;
         }
     }
 
     /// <summary>vg13 bufferOption hrefs.</summary>
-    private void BufferTopic(Entity<VgDnaConsoleComponent> ent, EntityUid user, string option, int id, bool blockInjector)
+    private void BufferTopic(Entity<VgDnaConsoleComponent> ent, EntityUid user, string option, int id, int block)
     {
         VgDnaConsoleAction? action = option switch
         {
@@ -858,19 +862,10 @@ public sealed class VgDnaConsoleSystem : EntitySystem
                 Prompt<string>(ent, user, Loc.GetString("vg-dna-console-new-label"), text =>
                     Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.ChangeLabel, id, text: text.Trim())));
                 break;
-            case "createInjector" when !blockInjector:
-                Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.CreateInjector, id));
-                break;
             case "createInjector":
-                // vg13: input("Select Block") from the buffer's blocks.
-                var count = ent.Comp.Buffers[id - 1].Blocks.Count;
-                if (count == 0)
-                    return;
-                Prompt<int>(ent, user, Loc.GetString("vg-dna-console-select-block-prompt", ("max", count)), block =>
-                {
-                    if (block >= 1 && block <= count)
-                        Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.CreateInjector, id, block));
-                });
+                // vg13: the whole buffer, or the block picked from input("Select Block") (the window's own list here).
+                if (block >= 0 && block <= ent.Comp.Buffers[id - 1].Blocks.Count)
+                    Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.CreateInjector, id, block));
                 break;
         }
     }

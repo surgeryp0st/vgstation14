@@ -101,6 +101,22 @@ public sealed class VgDnaModifierTest
             var injector = entMan.EntityQuery<VgDnaInjectorComponent>().Single();
             Assert.That(injector.Block, Is.EqualTo(hulk));
 
+            // The window's own block list (vg13's input("Select Block")): every block of the buffer with its hex, and
+            // the pick comes back as the injector's block.
+            var data = new VgNanoDataEvent(user);
+            entMan.EventBus.RaiseLocalEvent(console, ref data);
+            var buffers = (System.Collections.IList) ((Dictionary<string, object?>) data.Data!)["buffers"]!;
+            var blocks = (System.Collections.IList) ((Dictionary<string, object?>) buffers[0]!)["blocks"]!;
+            Assert.That(blocks, Has.Count.EqualTo(ent.Comp.Buffers[0].Blocks.Count));
+            Assert.That(((Dictionary<string, object?>) blocks[hulk - 1]!)["hex"], Is.EqualTo("FFF"));
+            ent.Comp.InjectorReadyAt = TimeSpan.Zero;
+            var pick = new VgNanoActionEvent(user, "bufferOption", new Dictionary<string, string>
+            {
+                ["option"] = "createInjector", ["id"] = "1", ["block"] = "3",
+            });
+            entMan.EventBus.RaiseLocalEvent(console, ref pick);
+            Assert.That(entMan.EntityQuery<VgDnaInjectorComponent>().Count(i => i.Block == 3), Is.EqualTo(1));
+
             // The injector carries just that block onto someone else.
             var subjectDna = entMan.GetComponent<VgDnaComponent>(subject);
             entMan.System<VgDnaInjectorSystem>().Inject((injector.Owner, injector), (subject, subjectDna));

@@ -271,7 +271,7 @@ public sealed class VgNanoRenderer(VgNanoView view)
     private Control Element(NanoNode node, VgNanoTextStyle style, Control? old)
     {
         // A width wraps the tag in a sizing box (bar, input and select size themselves).
-        if (node.Has("width") && node.Tag is not ("bar" or "input" or "select" or "space"))
+        if (node.Has("width") && node.Tag is not ("bar" or "input" or "select" or "space" or "mask"))
         {
             var width = ParseWidth(node.AttrText("width"));
             if (width > 0)
@@ -324,12 +324,24 @@ public sealed class VgNanoRenderer(VgNanoView view)
             "select" => Select(node, old),
             "checkbox" => CheckBox(node, old),
             "tab" => Block(node.Children, style, old),
+            "mask" => Mask(node, old),
             _ => Unknown(node, style, old),
         };
 
         if (node.Has("tooltip"))
             control.ToolTip = node.AttrText("tooltip");
         return control;
+    }
+
+    /// <summary>
+    /// vg13's <c>div.mask</c>: its content is drawn over the whole window, dimming and blocking what is under it
+    /// (a modal: "Irradiating Subject", a list to pick from). It takes no room where it stands in the template.
+    /// <c>width</c> fixes the content's width.
+    /// </summary>
+    private Control Mask(NanoNode node, Control? old)
+    {
+        view.AddMask(node);
+        return Reuse(old, "mask", () => new Control { Visible = false });
     }
 
     private Control Unknown(NanoNode node, VgNanoTextStyle style, Control? old)

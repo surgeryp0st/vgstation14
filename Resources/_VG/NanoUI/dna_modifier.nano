@@ -23,11 +23,12 @@
   {{/if}}
 </define>
 
+<!-- vg13's div.mask: over the whole window while the emitter runs. -->
 {{if irradiating}}
-  <notice>
+  <mask>
     <h1>Irradiating Subject</h1>
     <h3>For {{irradiating}} seconds.</h3>
-  </notice>
+  </mask>
 {{/if}}
 
 <section title="Status">
@@ -132,12 +133,35 @@
           <flow>
             <button act="bufferOption" arg-option="clear" arg-id="{{index + 1}}" icon="trash" enabled="{{value.data}}">Clear</button>
             <button act="bufferOption" arg-option="createInjector" arg-id="{{index + 1}}" icon="{{isInjectorReady ? 'pencil' : 'clock'}}" enabled="{{isInjectorReady && value.data}}">Injector</button>
-            <button act="bufferOption" arg-option="createInjector" arg-id="{{index + 1}}" arg-block="1" icon="{{isInjectorReady ? 'pencil' : 'clock'}}" enabled="{{isInjectorReady && value.data}}">Block Injector</button>
+            <button local="pickBlock" value="{{index + 1}}" icon="{{isInjectorReady ? 'pencil' : 'clock'}}" enabled="{{isInjectorReady && value.data}}">Block Injector</button>
             <button act="bufferOption" arg-option="transfer" arg-id="{{index + 1}}" icon="radiation" enabled="{{hasOccupant && value.data}}">Transfer</button>
             <button act="bufferOption" arg-option="saveDisk" arg-id="{{index + 1}}" icon="disk" enabled="{{value.data && hasDisk}}">Save To Disk</button>
           </flow>
         </row>
       </panel>
+      <!-- vg13 input("Select Block") in all_dna_blocks(): the buffer's blocks, "number:hex", to pick one from. -->
+      {{if local.pickBlock == index + 1 && value.data && !irradiating}}
+        <mask width="430">
+          <h3>Select Block</h3>
+          <flow>Buffer {{index + 1}}: {{value.label}}</flow>
+          <space size="4"/>
+          <panel>
+            <scroll height="260">
+              <flow>
+                {{for b in value.blocks}}
+                  {{if b.color}}
+                    <button act="bufferOption" arg-option="createInjector" arg-id="{{index + 1}}" arg-block="{{b.block}}" local="pickBlock" value="{{0}}" color="{{b.color}}" tooltip="{{b.label}}" width="76">{{b.block}}:{{b.hex}}</button>
+                  {{else}}
+                    <button act="bufferOption" arg-option="createInjector" arg-id="{{index + 1}}" arg-block="{{b.block}}" local="pickBlock" value="{{0}}" width="76">{{b.block}}:{{b.hex}}</button>
+                  {{/if}}
+                {{/for}}
+              </flow>
+            </scroll>
+          </panel>
+          <space size="4"/>
+          <button local="pickBlock" value="{{0}}" icon="close">Cancel</button>
+        </mask>
+      {{/if}}
     {{/for}}
 
     <h4>Data Disk</h4>

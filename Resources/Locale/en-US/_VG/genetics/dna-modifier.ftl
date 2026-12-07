@@ -37,7 +37,6 @@ vg-dna-injector-didnt-work = <span class='warning'>Apparently, the DNA injector 
 vg-dna-console-edit-label-title = Edit Label
 vg-dna-console-new-label = New Label:
 vg-dna-console-label-color = Tab Color (#rrggbb):
-vg-dna-console-select-block-prompt = Select Block (1-{ $max }):
 
 vg-dna-scrambler-self = <span class='danger'>{ $user } injects { $user } with { $scrambler }!</span>
 vg-dna-scrambler-injects = <span class='danger'>{ $user } injects { $target } with { $scrambler }.</span>

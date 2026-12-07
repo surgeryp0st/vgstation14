@@ -182,8 +182,11 @@ class Rules:
 
 def dir_of(atom, rule=None):
     """The atom's dir; a rule's `dir` is its type's default (vg13 mapping subtypes like urinal/east set dir by type)."""
+    # vg13 /obj/machinery/door has dir = EAST (door.dm), and the map only writes a dir that differs from the type's:
+    # a windoor, shutter, morgue or table door with no dir faces east. Fire doors set theirs back to south.
+    default = "4" if atom.path.startswith("/obj/machinery/door/") and not atom.path.startswith("/obj/machinery/door/firedoor") else "2"
     try:
-        return int(atom.vars.get("dir", (rule or {}).get("dir", "2")))
+        return int(atom.vars.get("dir", (rule or {}).get("dir", default)))
     except ValueError:
         return 2
 

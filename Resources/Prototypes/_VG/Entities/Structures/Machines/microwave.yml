@@ -66,3 +66,17 @@
         - vg_microwave
   - type: Machine
     board: MicrowaveMachineCircuitboard
+  # Kept from SS14 (the user, 2026-12-06): an unanchored microwave is picked up in both hands, swung and thrown.
+  - type: Item
+    sprite: Structures/Machines/microwave.rsi
+    size: Ginormous
+    shape:
+    - 0,0,5,4
+  - type: MultiHandedItem
+  - type: MeleeWeapon
+    attackRate: 0.5
+    soundHit:
+      collection: MetalBreak
+    damage:
+      types:
+        Blunt: 25

@@ -204,6 +204,33 @@ public sealed class VgHydroponicsTest : InteractionTest
         Assert.That(tray.Comp.PlantHealth, Is.LessThan(tray.Comp.Seed!.Endurance));
     }
 
+    /// <summary>
+    ///     vg13: only a scalpel or wirecutters sample. A hatchet is no scalpel (SS14 gives it the same Slicing quality):
+    ///     it takes no sample, and on harm intent it hits the plant, like anything with force.
+    /// </summary>
+    [Test]
+    public async Task HatchetHitsThePlantAndTakesNoSample()
+    {
+        var tray = await SpawnTray();
+        await InteractUsing(AppleSeeds);
+        var before = SEntMan.EntityQuery<VgSeedPacketComponent>().Count();
+        var health = tray.Comp.PlantHealth;
+
+        await InteractUsing("HydroponicsToolHatchet");
+        Assert.That(SEntMan.EntityQuery<VgSeedPacketComponent>().Count(), Is.EqualTo(before), "no sample on help intent");
+        Assert.That(tray.Comp.PlantHealth, Is.EqualTo(health), "and no harm done");
+
+        await Server.WaitPost(() =>
+        {
+            SEntMan.EnsureComponent<Content.Shared._VG.Combat.VgIntentComponent>(SPlayer);
+            SEntMan.System<Content.Shared._VG.Combat.VgCombatSystem>().SetIntent(SPlayer, Content.Shared._VG.Combat.VgIntent.Harm);
+        });
+        await RunTicks(5);
+        await Interact();
+        Assert.That(SEntMan.EntityQuery<VgSeedPacketComponent>().Count(), Is.EqualTo(before), "no sample on harm intent");
+        Assert.That(tray.Comp.PlantHealth, Is.LessThan(health), "the plant is hit");
+    }
+
     [Test]
     public async Task AnalyzerReportsTheLine()
     {

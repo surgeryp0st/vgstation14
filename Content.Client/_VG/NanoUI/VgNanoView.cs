@@ -19,6 +19,26 @@ public sealed partial class VgNanoView : BoxContainer
     private readonly VgNanoRenderer _renderer;
     private readonly Label _errors = new() { Visible = false, FontColorOverride = VgNanoStyle.Bad };
     private Control? _root;
+    private Control? _maskRoot;
+    private readonly List<NanoNode> _masks = new();
+    private readonly BoxContainer _maskContent = new()
+    {
+        Orientation = LayoutOrientation.Vertical,
+        HorizontalAlignment = HAlignment.Center,
+        VerticalAlignment = VAlignment.Center,
+        Margin = new Thickness(16),
+    };
+
+    /// <summary>
+    /// Where <c>&lt;mask&gt;</c> content is drawn. The window lays it over everything under the title bar; it is only
+    /// visible, and only takes clicks, while the template has a mask.
+    /// </summary>
+    public readonly PanelContainer MaskLayer = new()
+    {
+        Visible = false,
+        MouseFilter = MouseFilterMode.Stop,
+        PanelOverride = new Robust.Client.Graphics.StyleBoxFlat { BackgroundColor = new Color(0, 0, 0, 0.82f) },
+    };
     private readonly List<string> _renderErrors = new();
     private readonly HashSet<Control> _pending = new();
     private TimeSpan _confirmUntil;
@@ -54,7 +74,11 @@ public sealed partial class VgNanoView : BoxContainer
         _renderer = new VgNanoRenderer(this);
         _errors.FontOverride = VgNanoStyle.Font();
         AddChild(_errors);
+        MaskLayer.AddChild(_maskContent);
     }
+
+    /// <summary>The renderer met a <c>&lt;mask&gt;</c>.</summary>
+    public void AddMask(NanoNode node) => _masks.Add(node);
 
     protected override void EnteredTree()
     {
@@ -80,6 +104,7 @@ public sealed partial class VgNanoView : BoxContainer
     public void Render()
     {
         _renderErrors.Clear();
+        _masks.Clear();
         var templates = _systems.GetEntitySystem<VgNanoTemplateSystem>();
         var context = new NanoContext
         {
@@ -123,6 +148,20 @@ public sealed partial class VgNanoView : BoxContainer
             AddChild(built);
         }
 
+        MaskLayer.Visible = _masks.Count > 0;
+        if (_masks.Count > 0)
+        {
+            var width = _masks[0].Has("width") ? (float) _masks[0].AttrNumber("width", 0) : 0;
+            _maskContent.SetWidth = width > 0 ? width : float.NaN;
+            var mask = _renderer.Block(_masks.SelectMany(m => m.Children).ToList(), VgNanoTextStyle.Body, _maskRoot);
+            if (mask != _maskRoot)
+            {
+                _maskRoot?.Orphan();
+                _maskRoot = mask;
+                _maskContent.AddChild(mask);
+            }
+        }
+
         _errors.Text = string.Join("\n", _renderErrors);
         _errors.Visible = _renderErrors.Count > 0;
     }
@@ -152,6 +191,9 @@ public sealed partial class VgNanoView : BoxContainer
 
         if (node.Has("local"))
         {
+            // With an act too, the action goes out and the state changes with it (a pick from a list that closes it).
+            if (node.Has("act"))
+                SendAction(node, null);
             SetLocal(node.AttrText("local"), node.Has("value") ? node.Attr("value") : VgNanoValue.True);
             return;
         }

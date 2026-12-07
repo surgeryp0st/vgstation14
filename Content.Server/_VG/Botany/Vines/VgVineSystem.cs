@@ -57,6 +57,7 @@ public sealed class VgVineSystem : EntitySystem
     [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private SharedBuckleSystem _buckle = default!;
     [Dependency] private SharedToolSystem _tool = default!;
+    [Dependency] private Content.Shared.Tag.TagSystem _tag = default!;
     [Dependency] private Content.Shared.Storage.EntitySystems.SharedStorageSystem _storage = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TurfSystem _turf = default!;
@@ -505,7 +506,12 @@ public sealed class VgVineSystem : EntitySystem
             return;
         }
 
-        if (!_tool.HasQuality(args.Used, "Cutting") && !_tool.HasQuality(args.Used, "Slicing"))
+        // vg13: wirecutters or a scalpel, on help intent. Anything else (a hatchet, a knife; SS14 gives those the
+        // scalpel's Slicing quality) hacks at the vine instead.
+        var samples = _tool.HasQuality(args.Used, "Cutting")
+                      || _tool.HasQuality(args.Used, "Slicing") && _tag.HasTag(args.Used, "SurgeryTool");
+        if (!samples || EntityManager.System<Content.Shared._VG.Combat.VgCombatSystem>().GetIntent(args.User)
+                is { } intent && intent != Content.Shared._VG.Combat.VgIntent.Help)
             return;
         args.Handled = true;
 

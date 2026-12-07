@@ -665,6 +665,9 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     ///     Whether <paramref name="other"/> holds the mover back on this step: null if not, otherwise whether it's a
     ///     border object (on the edge, not filling the tile).
     /// </summary>
+    /// <summary>How far in from a tile edge, as a fraction of a tile, a border object is looked for.</summary>
+    private const float BorderProbe = 0.06f;
+
     private bool? Blocks(Entity<PhysicsComponent, FixturesComponent> mover, EntityUid other, Vector2 fromCentre, Vector2 toCentre, Vector2 edge)
     {
         if (!TryComp<PhysicsComponent>(other, out var body) || !body.CanCollide || !body.Hard ||
@@ -690,7 +693,12 @@ public sealed partial class VgTileMovementSystem : EntitySystem
                 return null;
 
             var to = _fixtures.TestPoint(fixture.Shape, xf, toCentre);
-            var onEdge = _fixtures.TestPoint(fixture.Shape, xf, edge);
+            // A border object's fixture stops a hair short of the edge itself (0.36 to 0.49 from its tile's centre,
+            // reaching the edge only with the shape's 0.01 radius), so a test of the exact edge point went either
+            // way with rounding, by which way the thing was turned: some windoors and windows let you through. Test
+            // just inside the edge on both tiles instead.
+            var inward = (toCentre - fromCentre) * BorderProbe;
+            var onEdge = _fixtures.TestPoint(fixture.Shape, xf, edge - inward) || _fixtures.TestPoint(fixture.Shape, xf, edge + inward);
             if (!to && !onEdge)
                 continue;
 

@@ -215,6 +215,7 @@
       VgCondimentPeppermill: 5
       VgCondimentSaltshaker: 5
       VgCondimentVinegar: 5
+      VgSushiMat: 2
     contrabandInventory:
       VgSpork: 10
       VgRollingPin: 2

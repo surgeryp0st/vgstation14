@@ -67,7 +67,6 @@
 3	/obj/item/device/antibody_scanner
 3	/obj/item/weapon/virusdish/random
 3	/obj/item/weapon/cartridge/medical
-3	/obj/machinery/dna_scannernew
 3	/obj/machinery/light_construct/small
 3	/obj/item/weapon/reagent_containers/food/snacks/grown/harebell
 3	/obj/item/weapon/cartridge/signal/toxins
@@ -124,8 +123,6 @@
 2	/obj/item/weapon/storage/bag/chem
 2	/obj/machinery/suit_storage_unit/medical
 2	/obj/item/weapon/book/manual/virology_guide
-2	/obj/item/clothing/under/waiter
-2	/obj/machinery/computer/scan_consolenew
 2	/obj/machinery/r_n_d/fabricator/mech
 2	/obj/item/device/robotanalyzer
 2	/obj/machinery/constructable_frame/machine_frame
@@ -372,14 +369,10 @@
 1	/obj/machinery/cooking/icemachine
 1	/obj/item/device/rcd/matter/rsf
 1	/obj/item/device/breathalyzer
-1	/obj/item/weapon/reagent_containers/pan
 1	/obj/item/toy/gasha/doctor
 1	/obj/item/clothing/accessory/storage/webbing/paramed
 1	/obj/structure/reagent_dispensers/virusfood
 1	/obj/item/weapon/book/manual/virology_encyclopedia
-1	/obj/item/weapon/reagent_containers/food/snacks/snackbar/nutriment
-1	/obj/item/clothing/under/rank/chef
-1	/obj/item/clothing/under/sundress
 1	/obj/machinery/computer/diseasesplicer
 1	/obj/item/weapon/book/manual/hydroponics_beekeeping
 1	/obj/item/weapon/book/manual/hydroponics_pod_people
@@ -393,13 +386,10 @@
 1	/obj/item/weapon/book/manual/medical_cloning
 1	/obj/machinery/media/transmitter/broadcast
 1	/obj/machinery/computer/HolodeckControl
-1	/obj/item/weapon/storage/lockbox/diskettebox/open/cloning
 1	/obj/item/weapon/cartridge/chemistry
 1	/obj/item/clothing/suit/wizrobe/magician/fake
-1	/obj/machinery/computer/cloning
 1	/obj/item/weapon/bucket_sensor
 1	/obj/item/weapon/c_tube
-1	/obj/machinery/cloning/clonepod/full
 1	/obj/item/toy/plushie/cat
 1	/obj/item/weapon/reagent_containers/food/drinks/flagmug/britcup
 1	/obj/item/weapon/reagent_containers/blood/chemo

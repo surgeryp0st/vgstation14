@@ -8,6 +8,27 @@
   },
   "states": [
     {
+      "name": "sushimat"
+    },
+    {
+      "name": "sushimat-flickfast",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
       "name": "cosmicgrill0"
     },
     {
@@ -21,6 +42,15 @@
     },
     {
       "name": "cosmicgrillfolded"
+    },
+    {
+      "name": "rice_bowl_full"
+    },
+    {
+      "name": "rice_bowl_empty"
+    },
+    {
+      "name": "rice_bowl_almost_empty"
     }
   ]
 }

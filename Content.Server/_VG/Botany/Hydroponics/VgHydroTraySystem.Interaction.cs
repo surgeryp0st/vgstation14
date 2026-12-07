@@ -48,6 +48,9 @@ public sealed partial class VgHydroTraySystem
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private VgPlantTraitSystem _traits = default!;
     [Dependency] private VgSliceableSystem _slicing = default!;
+    [Dependency] private Content.Shared._VG.Combat.VgCombatSystem _vgCombat = default!;
+
+    private static readonly ProtoId<TagPrototype> SurgeryToolTag = "SurgeryTool";
 
     private static readonly ProtoId<TagPrototype> BotanyShovelTag = "BotanyShovel";
 
@@ -85,6 +88,20 @@ public sealed partial class VgHydroTraySystem
             return;
         }
 
+        // vg13: on harm intent anything with force hits the plant itself, before any tool use.
+        if (tray.Seed is { } attacked
+            && _vgCombat.GetIntent(user) == Content.Shared._VG.Combat.VgIntent.Harm
+            && TryComp<MeleeWeaponComponent>(used, out var weapon)
+            && weapon.Damage.GetTotal() > 0)
+        {
+            args.Handled = true;
+            _popup.PopupEntity(Loc.GetString("vg-tray-attacked", ("plant", attacked.DisplayName), ("user", user), ("item", used)),
+                ent, Content.Shared.Popups.PopupType.MediumCaution);
+            _audio.PlayPvs(weapon.HitSound ?? weapon.SwingSound, ent);
+            AddHealth(ent, -weapon.Damage.GetTotal().Float());
+            return;
+        }
+
         if (HasComp<ShovelComponent>(used) || _tag.HasTag(used, BotanyShovelTag))
         {
             args.Handled = true;
@@ -112,8 +129,10 @@ public sealed partial class VgHydroTraySystem
         }
 
         // vg13 checks scalpels and wirecutters before blades, so a scalpel takes a sample even from a ready plant.
-        // Plant clippers are vg13 wirecutters (SS14's have Shearing).
-        if (_tool.HasQuality(used, "Slicing") || _tool.HasQuality(used, "Cutting") || _tool.HasQuality(used, "Shearing"))
+        // Plant clippers are vg13 wirecutters (SS14's have Shearing). Only those sample: SS14 gives knives and the
+        // hatchet the scalpel's Slicing quality too, and in vg13 those are blades, which harvest.
+        if (_tool.HasQuality(used, "Slicing") && _tag.HasTag(used, SurgeryToolTag)
+            || _tool.HasQuality(used, "Cutting") || _tool.HasQuality(used, "Shearing"))
         {
             args.Handled = true;
             Sample(ent, user, used);

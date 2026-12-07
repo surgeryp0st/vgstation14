@@ -79,7 +79,8 @@ public sealed class VgNanoWindow : BaseWindow
         AddChild(new BoxContainer
         {
             Orientation = BoxContainer.LayoutOrientation.Vertical,
-            Children = { titleBar, scroll },
+            // The mask covers the template's area without scrolling with it.
+            Children = { titleBar, new Control { VerticalExpand = true, Children = { scroll, View.MaskLayer } } },
         });
 
         SetStatus(VgNanoStatus.Interactive);

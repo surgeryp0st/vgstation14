@@ -15,6 +15,7 @@ vg-tray-empty-packet = The packet seems to be empty. You throw it away.
 vg-tray-plant = You plant the {$seed} {$noun}.
 vg-tray-dig-lid = <span class='warning'>You can't dig soil while the lid is shut.</span>
 vg-tray-need-claypot = <span class='warning'>You need an empty clay pot next to you.</span>
+vg-tray-attacked = The {$plant} has been attacked by {THE($user)} with {THE($item)}!
 vg-tray-sample-nothing = There is nothing to take a sample from in {THE($tray)}.
 vg-tray-sample-already = You have already sampled from this plant.
 vg-tray-sample-dead = The plant is dead.

@@ -174,6 +174,57 @@ public sealed class VgTileMovementTest
         await pair.CleanReturnAsync();
     }
 
+    /// <summary>
+    ///     A closed windoor or directional window stops a step across its edge from either side, whichever way it faces
+    ///     and wherever on the grid it stands (the edge itself is a rounding coin-flip against a thin fixture: the check
+    ///     probes a little to each side of it).
+    /// </summary>
+    [Test]
+    [TestCase("VgWindowReinforcedDirectional")]
+    [TestCase("VgWindoor")]
+    public async Task BorderObjectsBlockCrossingFromBothSides(string proto)
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        var placed = new List<(Vector2i Tile, Direction Facing)>();
+        EntityUid mob = default;
+
+        await server.WaitPost(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            var xforms = entMan.System<SharedTransformSystem>();
+            var dirs = new[] { Direction.North, Direction.East, Direction.South, Direction.West };
+            for (var x = 1; x < 15; x += 3)
+            for (var y = 1; y < 15; y += 3)
+            {
+                var facing = dirs[(x + y) / 3 % 4];
+                var window = entMan.SpawnEntity(proto, At(map.Grid, x, y));
+                xforms.SetLocalRotation(window, facing.ToAngle() - Direction.South.ToAngle());
+                placed.Add((new Vector2i(x, y), facing));
+            }
+            mob = entMan.SpawnEntity("MobHuman", At(map.Grid, 0, 0));
+        });
+        await server.WaitRunTicks(5);
+
+        await server.WaitAssertion(() =>
+        {
+            var tiles = entMan.System<VgTileMovementSystem>();
+            foreach (var (tile, facing) in placed)
+            {
+                var beyond = tile + facing.ToIntVec();
+                Assert.That(tiles.Blocker(mob, map.Grid, tile, beyond), Is.Not.Null, $"{proto} at {tile} facing {facing}: out");
+                Assert.That(tiles.Blocker(mob, map.Grid, beyond, tile), Is.Not.Null, $"{proto} at {tile} facing {facing}: in");
+                var behind = tile - facing.ToIntVec();
+                Assert.That(tiles.Blocker(mob, map.Grid, behind, tile), Is.Null, $"{proto} at {tile} facing {facing}: from behind");
+            }
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
     [Test]
     public async Task WallsBlockAndDiagonalsGoRound()
     {

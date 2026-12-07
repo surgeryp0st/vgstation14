@@ -447,6 +447,21 @@ atoms:
   /obj/machinery/botany/extractor: {proto: VgBotanyExtractor}
   /obj/machinery/botany/editor: {proto: VgBotanyEditor}
   /obj/item/weapon/storage/lockbox/diskettebox/open/botanydisk: {proto: VgBoxFloraDisk}
+  /obj/item/weapon/storage/lockbox/diskettebox/large/open/botanydisk: {proto: VgBoxFloraDisk}
+  /obj/item/weapon/storage/lockbox/diskettebox/open/cloning: {proto: VgBoxDataDisks}
+  # Genetics and cloning (dna_modifier.dm, cloning.dm, computer/cloning.dm).
+  /obj/machinery/dna_scannernew: {proto: VgDnaScanner}
+  /obj/machinery/computer/scan_consolenew: {proto: VgDnaConsole}
+  /obj/machinery/computer/cloning: {proto: VgCloningConsole}
+  /obj/machinery/cloning/clonepod: {proto: VgCloningPod}
+  /obj/machinery/cloning/clonepod/full: {proto: VgCloningPodFull}
+  # Kitchen bits.
+  /obj/item/weapon/reagent_containers/pan: {proto: VgPan}
+  /obj/item/sushimat: {proto: VgSushiMat}
+  /obj/item/weapon/reagent_containers/food/snacks/snackbar/nutriment: {proto: VgFoodSnackbarNutriment}
+  /obj/item/clothing/under/waiter: {proto: VgClothingUnderWaiter}
+  /obj/item/clothing/under/sundress: {proto: VgClothingUnderSundress}
+  /obj/item/clothing/under/rank/chef: {proto: ClothingUniformJumpsuitChef}
   /obj/item/weapon/book/manual/chef_recipes: {proto: VgBookChefRecipes}
   /obj/machinery/computer/supplycomp: {proto: ComputerCargoOrders, rot: dir}
   /obj/machinery/r_n_d/fabricator/mechanic_fab/autolathe: {proto: Autolathe}
