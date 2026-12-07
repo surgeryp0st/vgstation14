@@ -13,6 +13,8 @@
     - id: GreytideVirus
     - id: IonStorm # its calm like 90% of the time smh
     - id: VgPdaSpam # VG: vg13's PDA spam
+    - id: VgViralInfection # VG: vg13's minor outbreak
+    - id: VgViralOutbreak # VG: vg13's major outbreak
     - id: KudzuGrowth
     - id: MassHallucinations
     - id: MouseMigration

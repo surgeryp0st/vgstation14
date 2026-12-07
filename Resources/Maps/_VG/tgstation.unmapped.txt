@@ -56,8 +56,6 @@
 3	/obj/item/device/megaphone
 3	/obj/machinery/computer/operating
 3	/obj/machinery/computer/slot_machine
-3	/obj/item/device/antibody_scanner
-3	/obj/item/weapon/virusdish/random
 3	/obj/machinery/light_construct/small
 3	/obj/item/weapon/reagent_containers/food/snacks/grown/harebell
 3	/obj/item/weapon/stock_parts/console_screen
@@ -246,10 +244,6 @@
 1	/obj/item/weapon/storage/lockbox/secway
 1	/obj/item/weapon/disk/design_disk/ammolathe
 1	/obj/machinery/telecomms/server/presets/service
-1	/obj/item/weapon/circuitboard/diseaseanalyser
-1	/obj/item/weapon/circuitboard/centrifuge
-1	/obj/item/weapon/circuitboard/incubator
-1	/obj/item/weapon/circuitboard/splicer
 1	/obj/item/toy/gasha/wizard
 1	/obj/item/clothing/suit/armor/xcomarmor
 1	/obj/item/clothing/suit/armor/laserproof
@@ -355,16 +349,11 @@
 1	/obj/item/device/breathalyzer
 1	/obj/item/toy/gasha/doctor
 1	/obj/item/clothing/accessory/storage/webbing/paramed
-1	/obj/structure/reagent_dispensers/virusfood
 1	/obj/item/weapon/book/manual/virology_encyclopedia
-1	/obj/machinery/computer/diseasesplicer
 1	/obj/item/weapon/storage/fancy/vials
 1	/obj/item/weapon/storage/lockbox/vials
-1	/obj/machinery/disease2/diseaseanalyser
 1	/obj/item/weapon/autopsy_scanner
 1	/obj/item/critter_cage/with_mouse
-1	/obj/machinery/disease2/centrifuge
-1	/obj/machinery/disease2/incubator
 1	/obj/machinery/media/transmitter/broadcast
 1	/obj/machinery/computer/HolodeckControl
 1	/obj/item/clothing/suit/wizrobe/magician/fake

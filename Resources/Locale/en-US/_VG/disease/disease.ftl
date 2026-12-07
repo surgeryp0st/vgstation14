@@ -201,3 +201,13 @@ vg-disease-magnitis-slight = [color=red]You feel a slight shock course through y
 vg-disease-magnitis-powerful = [color=red]You feel a powerful shock course through your body.[/color]
 vg-disease-dnaspread = [color=red]You don't feel like yourself..[/color]
 vg-disease-insectoid-say = How about if I sleep a little bit longer and forget all this nonsense.
+
+# vg13 /datum/command_alert/biohazard_alert
+vg-biohazard-alert-title = Biohazard Alert
+vg-biohazard-alert = Confirmed outbreak of level {$level} biohazard aboard {$station}. All personnel must contain the outbreak.
+vg-biohazard-alert-the-station = the station
+
+# vg13 science goggles (glasses/scanners.dm)
+vg-pathogen-hud-verb = Toggle pathogen scanner
+vg-pathogen-hud-on = You turn the pathogen scanner on.
+vg-pathogen-hud-off = You turn the pathogen scanner off.

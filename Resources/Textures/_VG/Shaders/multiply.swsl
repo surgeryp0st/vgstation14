@@ -1,0 +1,9 @@
+// Multiplies what is already drawn by the colour it is drawn with (BYOND's BLEND_MULTIPLY on a flat colour).
+light_mode unshaded;
+blend_mode multiply;
+
+void fragment()
+{
+    // The draw colour is applied to this afterwards.
+    COLOR = vec4(zTexture(UV).rgb, 1.0);
+}

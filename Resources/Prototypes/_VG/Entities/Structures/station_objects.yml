@@ -97,6 +97,31 @@
       - ReagentId: condensedcapsaicin
         Quantity: 1000
 
+# vg13 /obj/structure/reagent_dispensers/virusfood (reagent_dispenser.dm): a wall tank of 1000 units of virus food,
+# 10 units at a time.
+- type: entity
+  parent: VgPepperTank
+  id: VgVirusFoodTank
+  name: Virus Food Dispenser
+  description: A dispenser of virus food.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/objects.rsi
+    drawdepth: WallMountedItems
+    layers:
+    - state: virusfoodtank
+  - type: Icon
+    sprite: _VG/obj/objects.rsi
+    state: virusfoodtank
+  - type: ReagentTank
+    transferAmount: 10
+  - type: Solution
+    solution:
+      maxVol: 1000
+      reagents:
+      - ReagentId: virusfood
+        Quantity: 1000
+
 # vg13 /obj/structure/girder and girder/reinforced (structures.dmi).
 - type: entity
   parent: Girder

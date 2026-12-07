@@ -1,0 +1,4 @@
+- files: ["outbreak1.ogg", "outbreak2.ogg", "outbreak3.ogg", "outbreak4.ogg", "outbreak5.ogg", "outbreak6.ogg", "outbreak7.ogg", "outbreak8.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13: outbreak_before.ogg, the level's number (one.ogg to eight.ogg) and outbreak_after.ogg joined into one file, mono"
+  source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/AI"

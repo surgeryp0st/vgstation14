@@ -8,3 +8,56 @@
     reoccurrenceDelay: 30
     duration: 1800
   - type: VgPdaSpamRule
+
+# vg13 /datum/event/viral_infection ("Minor Outbreak"): a mild random strain in a tenth of the crew, the biohazard
+# alert up to 300 event ticks later. Only with two medical staff around (vg13 weight 40).
+- type: entity
+  parent: BaseGameRule
+  id: VgViralInfection
+  components:
+  - type: StationEvent
+    weight: 10 # vg13 40, where the ion storm is 30 (8 here)
+    reoccurrenceDelay: 30
+    duration: 660
+  - type: VgViralEventRule
+    source: Infection
+    origin: Minor Outbreak
+    strength: 50, 90
+    robustness: 50, 90
+    antigens:
+      Blood: 1
+      Common: 1
+      Rare: 2
+    badness:
+      Flavor: 1
+      Annoying: 2
+      Hindrance: 3
+      Harmful: 1
+    maxAnnounceDelay: 600
+
+# vg13 /datum/event/viral_outbreak ("Major Outbreak"): a strong, dangerous strain, the alert up to 3000 event ticks
+# later (vg13 weight 25).
+- type: entity
+  parent: BaseGameRule
+  id: VgViralOutbreak
+  components:
+  - type: StationEvent
+    weight: 7 # vg13 25
+    reoccurrenceDelay: 60
+    duration: 6060
+  - type: VgViralEventRule
+    source: Outbreak
+    origin: Major Outbreak
+    strength: 80, 100
+    robustness: 60, 100
+    antigens:
+      Common: 1
+      Rare: 2
+      Alien: 2
+    badness:
+      Flavor: 1
+      Annoying: 1
+      Hindrance: 1
+      Harmful: 2
+      Deadly: 3
+    maxAnnounceDelay: 6000

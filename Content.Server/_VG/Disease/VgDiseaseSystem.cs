@@ -50,6 +50,7 @@ public sealed partial class VgDiseaseSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        InitializeHud();
 
         foreach (var type in _reflection.GetAllChildren<VgDiseaseEffect>())
         {

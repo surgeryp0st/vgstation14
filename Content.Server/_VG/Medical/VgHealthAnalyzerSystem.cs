@@ -47,6 +47,7 @@ public sealed class VgHealthAnalyzerSystem : SharedVgHealthAnalyzerSystem
     [Dependency] private SharedMindSystem _minds = default!;
     [Dependency] private VgSpeciesSystem _species = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private Content.Server._VG.Disease.VgDiseaseSystem _disease = default!;
 
     private const float T0C = 273.15f;
 
@@ -90,8 +91,22 @@ public sealed class VgHealthAnalyzerSystem : SharedVgHealthAnalyzerSystem
 
     protected override void ScanItem(Entity<VgHealthAnalyzerComponent> ent, EntityUid user, EntityUid item)
     {
-        // vg13 names the analyzer itself here, not the item (virology isn't ported, so nothing is ever found).
-        Send(user, Loc.GetString("vg-analyzer-no-pathogen-item", ("analyzer", Name(ent))));
+        // vg13 names the analyzer itself here, not the item.
+        var found = _disease.Contamination(item);
+        if (found.Count == 0)
+        {
+            Send(user, Loc.GetString("vg-analyzer-no-pathogen-item", ("analyzer", Name(ent))));
+            return;
+        }
+
+        Beep(ent, user);
+        foreach (var (key, disease) in found)
+        {
+            Send(user, _disease.VirusDb.TryGetValue(key, out var record)
+                ? Loc.GetString("vg-analyzer-pathogen-item-known", ("analyzer", Name(ent)), ("antigen", disease.AntigenString()),
+                    ("name", record.Nickname == string.Empty ? record.Name : $"{record.Name} {record.Nickname}"))
+                : Loc.GetString("vg-analyzer-pathogen-item-unknown", ("analyzer", Name(ent)), ("form", Content.Server._VG.Disease.VgDisease.FormName(disease.Form))));
+        }
     }
 
     protected override void ShowLastReading(Entity<VgHealthAnalyzerComponent> ent, EntityUid user)
@@ -206,7 +221,17 @@ public sealed class VgHealthAnalyzerSystem : SharedVgHealthAnalyzerSystem
                 message.Append(Loc.GetString("vg-analyzer-no-limb-damage"));
         }
 
-        message.Append(Loc.GetString("vg-analyzer-no-pathogen"));
+        // vg13: strains the virus database knows are named, with their antigens.
+        var pathogens = _disease.Diseases(target);
+        if (pathogens.Count == 0)
+            message.Append(Loc.GetString("vg-analyzer-no-pathogen"));
+        foreach (var (key, disease) in pathogens)
+        {
+            message.Append(_disease.VirusDb.TryGetValue(key, out var record)
+                ? Loc.GetString("vg-analyzer-pathogen-known", ("strength", disease.Strength), ("antigen", disease.AntigenString()),
+                    ("name", record.Nickname == string.Empty ? record.Name : $"{record.Name} \"{record.Nickname}\""))
+                : Loc.GetString("vg-analyzer-pathogen-unknown", ("strength", disease.Strength), ("form", Content.Server._VG.Disease.VgDisease.FormName(disease.Form))));
+        }
 
         if (clone > 0)
             message.Append(Loc.GetString("vg-analyzer-clone"));

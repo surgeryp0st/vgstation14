@@ -398,6 +398,21 @@ atoms:
   /obj/item/clothing/under/greaser: {proto: VgClothingUniformGreaser}
   /obj/machinery/requests_console: {proto: VgRequestsConsole, fields: {VgRequestsConsole: {department: department, departmentType: departmentType, announcementConsole: "?announcementConsole"}}}
   /obj/machinery/requests_console/mechanic: {proto: VgRequestsConsoleMechanics}
+  # Virology (vg13 virus2).
+  /obj/machinery/disease2/centrifuge: {proto: VgIsolationCentrifuge}
+  /obj/machinery/disease2/diseaseanalyser: {proto: VgDiseaseAnalyser}
+  /obj/machinery/disease2/incubator: {proto: VgDiseaseIncubator}
+  /obj/machinery/computer/diseasesplicer: {proto: VgDiseaseSplicer}
+  /obj/item/weapon/virusdish: {proto: VgVirusDish}
+  /obj/item/weapon/virusdish/random: {proto: VgVirusDishRandom}
+  /obj/item/device/antibody_scanner: {proto: VgImmunityScanner}
+  /obj/item/weapon/disk/disease: {proto: VgGnaDisk}
+  /obj/item/weapon/circuitboard/centrifuge: {proto: VgIsolationCentrifugeMachineCircuitboard}
+  /obj/item/weapon/circuitboard/diseaseanalyser: {proto: VgDiseaseAnalyserMachineCircuitboard}
+  /obj/item/weapon/circuitboard/incubator: {proto: VgDiseaseIncubatorMachineCircuitboard}
+  /obj/item/weapon/circuitboard/splicer: {proto: VgDiseaseSplicerMachineCircuitboard}
+  /obj/structure/reagent_dispensers/virusfood: {proto: VgVirusFoodTank}
+  /obj/item/clothing/glasses/scanner/science: {proto: ClothingEyesGlassesChemical}
   /obj/item/device/toner: {proto: VgTonerCartridge}
   /obj/item/device/camera: {proto: VgCamera}
   /obj/item/device/camera_film: {proto: VgCameraFilm}

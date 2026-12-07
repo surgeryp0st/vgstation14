@@ -251,6 +251,7 @@
     - type: Clothing
       sprite: Clothing/Eyes/Glasses/science.rsi
     - type: SolutionScanner
+    - type: VgPathogenHud # VG: these are vg13's science goggles, which show pathogens when switched on
     - type: IdentityBlocker
       coverage: EYES
     - type: Tag

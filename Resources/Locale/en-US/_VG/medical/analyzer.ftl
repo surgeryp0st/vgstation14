@@ -10,6 +10,8 @@ vg-analyzer-floor = <span class='notice'>Analyzing Results for the floor:<br>Ove
 vg-analyzer-dead-jim = <span class='game say'><b>The { $analyzer } beeps</b>, "It's dead, Jim."</span>
 vg-analyzer-glows = <span class='notice'>The { $analyzer } glows { $colour }! You wonder what that would mean.</span>
 vg-analyzer-no-pathogen-item = <span class='notice'>No pathogen detected on the { $analyzer }.</span>
+vg-analyzer-pathogen-item-known = <span class='warning'>Warning: { $name } detected on the { $analyzer }. Antigen: { $antigen }</span>
+vg-analyzer-pathogen-item-unknown = <span class='warning'>Warning: Unknown { $form } detected on the { $analyzer }.</span>
 
 vg-analyzer-results = <span class='notice'>Analyzing Results for { $target }:<br>Overall Status: { $status }</span>
 vg-analyzer-status-dead = Dead
@@ -25,6 +27,8 @@ vg-analyzer-limb-wood = <span class='bnotice'>[WOOD DETECTED?]</span>
 vg-analyzer-limb-metal = <span class='bnotice'>[METAL DETECTED?]</span>
 vg-analyzer-no-limb-damage = <br><span class='notice'>No limb damage detected.</span>
 vg-analyzer-no-pathogen = <br><span class='notice'>No pathogen detected in subject's blood.</span>
+vg-analyzer-pathogen-known = <br><span class='warning'>{ $name } detected in subject's blood. Strength: { $strength }. Antigen: { $antigen }</span>
+vg-analyzer-pathogen-unknown = <br><span class='warning'>Unknown { $form } detected in subject's blood. Strength: { $strength }</span>
 vg-analyzer-clone = <br><span class='warning'>Genetic decomposition detected.</span>
 vg-analyzer-braindead = <br><span class='warning'>No brain activity has been detected. Subject is braindead.</span>
 vg-analyzer-brain-severe = <br><span class='warning'>Severe brain damage detected. Potential mental retardation.</span>

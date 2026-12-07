@@ -8,3 +8,9 @@
   id: VgLightCapApply
   kind: source
   path: "/Textures/_VG/Shaders/light_cap_apply.swsl"
+
+# BYOND's BLEND_MULTIPLY for flat fullscreen tints (VgPathogenHudOverlay).
+- type: shader
+  id: VgMultiply
+  kind: source
+  path: "/Textures/_VG/Shaders/multiply.swsl"

@@ -33,6 +33,7 @@ public sealed partial class VgDiseaseSystem
 
         UpdateClouds();
         SweepContaminatedItems();
+        UpdateHud();
 
         if (_later.Count == 0)
             return;

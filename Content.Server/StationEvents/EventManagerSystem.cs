@@ -305,6 +305,10 @@ public sealed partial class EventManagerSystem : EntitySystem
         if (_gameTicker.IsIgnored(prototype))
             return false;
 
+        // VG: vg13's viral events are only picked with enough medical staff around (can_start()).
+        if (!EntityManager.System<Content.Server._VG.Disease.VgViralEventRuleSystem>().CanStart(prototype))
+            return false;
+
         // Slightly slower if we don't care about MaxOccurrences, but that's not a huge issue in the context of the event scheduler.
         var count = 0;
         var lastRun = TimeSpan.Zero;
