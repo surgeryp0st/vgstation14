@@ -53,7 +53,8 @@
 
 - type: entity
   parent: Crayon
-  id: CrayonMime
+  id: SS14CrayonMime # VG: dormant; CrayonMime is vg13's VgCrayonMime
+  categories: [ HideSpawnMenu ] # VG
   name: mime crayon
   description: ...
   components:
@@ -73,7 +74,8 @@
 
 - type: entity
   parent: Crayon
-  id: CrayonRainbow
+  id: SS14CrayonRainbow # VG: dormant; CrayonRainbow is vg13's VgCrayonRainbow
+  categories: [ HideSpawnMenu ] # VG
   name: rainbow crayon
   components:
   - type: Sprite
@@ -340,3 +342,14 @@
         - id: CrayonPurple
         - id: CrayonBlack
         - id: CrayonWhite
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgCrayonMime
+  id: CrayonMime
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCrayonRainbow
+  id: CrayonRainbow
+  categories: [ HideSpawnMenu ]

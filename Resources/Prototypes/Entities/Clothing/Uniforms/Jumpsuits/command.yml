@@ -1,6 +1,7 @@
 - type: entity
   parent: [ClothingUniformBase, BaseCommandContraband]
-  id: ClothingUniformJumpsuitCaptain
+  id: SS14ClothingUniformJumpsuitCaptain # VG: dormant; ClothingUniformJumpsuitCaptain is vg13's VgUnderRankCaptain
+  categories: [ HideSpawnMenu ] # VG
   name: captain's jumpsuit
   description: It's a blue jumpsuit with some gold markings denoting the rank of "Captain".
   components:
@@ -11,7 +12,8 @@
 
 - type: entity
   parent: [ClothingUniformBase, BaseCommandContraband, ClothingUniformFoldableBase]
-  id: ClothingUniformJumpsuitHoP
+  id: SS14ClothingUniformJumpsuitHoP # VG: dormant; ClothingUniformJumpsuitHoP is vg13's VgUnderRankHeadOfPersonnel
+  categories: [ HideSpawnMenu ] # VG
   name: head of personnel's jumpsuit
   description: Rather bland and inoffensive. Perfect for vanishing off the face of the universe.
   components:
@@ -50,3 +52,14 @@
     sprite: Clothing/Uniforms/Jumpsuits/Command/capformal.rsi
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpsuits/Command/capformal.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgUnderRankCaptain
+  id: ClothingUniformJumpsuitCaptain
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderRankHeadOfPersonnel
+  id: ClothingUniformJumpsuitHoP
+  categories: [ HideSpawnMenu ]

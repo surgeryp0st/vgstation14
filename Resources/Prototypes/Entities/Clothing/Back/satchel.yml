@@ -1,6 +1,7 @@
 - type: entity
-  parent: ClothingBackpack
-  id: ClothingBackpackSatchel
+  parent: SS14ClothingBackpack
+  id: SS14ClothingBackpackSatchel # VG: dormant; ClothingBackpackSatchel is vg13's VgBackpackSatchelNorm
+  categories: [ HideSpawnMenu ] # VG
   name: satchel
   description: A trendy looking satchel.
   components:
@@ -13,8 +14,9 @@
     - 8,0,9,3
 
 - type: entity
-  parent: ClothingBackpackSatchel
-  id: ClothingBackpackSatchelLeather
+  parent: SS14ClothingBackpackSatchel
+  id: SS14ClothingBackpackSatchelLeather # VG: dormant; ClothingBackpackSatchelLeather is vg13's VgBackpackSatchel
+  categories: [ HideSpawnMenu ] # VG
   name: leather satchel
   description: A trend-setting satchel from a bygone era.
   components:
@@ -22,8 +24,9 @@
     sprite: Clothing/Back/Satchels/leather.rsi
 
 - type: entity
-  parent: ClothingBackpackSatchel
-  id: ClothingBackpackSatchelEngineering
+  parent: SS14ClothingBackpackSatchel
+  id: SS14ClothingBackpackSatchelEngineering # VG: dormant; ClothingBackpackSatchelEngineering is vg13's VgBackpackSatchelEng
+  categories: [ HideSpawnMenu ] # VG
   name: engineering satchel
   description: A tough satchel with extra pockets.
   components:
@@ -31,7 +34,7 @@
     sprite: Clothing/Back/Satchels/engineering.rsi
 
 - type: entity
-  parent: ClothingBackpackSatchel
+  parent: SS14ClothingBackpackSatchel
   id: ClothingBackpackSatchelAtmospherics
   name: atmospherics satchel
   description: A tough satchel made of fire resistant fibers. Smells like plasma.
@@ -40,7 +43,7 @@
     sprite: Clothing/Back/Satchels/atmospherics.rsi
 
 - type: entity
-  parent: ClothingBackpackSatchel
+  parent: SS14ClothingBackpackSatchel
   id: ClothingBackpackSatchelClown
   name: clown satchel
   description: For fast running from security.
@@ -58,7 +61,7 @@
         variation: 0.125
 
 - type: entity
-  parent: ClothingBackpackSatchel
+  parent: SS14ClothingBackpackSatchel
   id: ClothingBackpackSatchelMime
   name: mime satchel
   description: A satchel designed for the silent and expressive art of miming.
@@ -70,8 +73,9 @@
     storageInsertSound: null
 
 - type: entity
-  parent: ClothingBackpackSatchel
-  id: ClothingBackpackSatchelMedical
+  parent: SS14ClothingBackpackSatchel
+  id: SS14ClothingBackpackSatchelMedical # VG: dormant; ClothingBackpackSatchelMedical is vg13's VgBackpackSatchelMed
+  categories: [ HideSpawnMenu ] # VG
   name: medical satchel
   description: A sterile satchel used in medical departments.
   components:
@@ -79,8 +83,9 @@
     sprite: Clothing/Back/Satchels/medical.rsi
 
 - type: entity
-  parent: ClothingBackpackSatchel
-  id: ClothingBackpackSatchelChemistry
+  parent: SS14ClothingBackpackSatchel
+  id: SS14ClothingBackpackSatchelChemistry # VG: dormant; ClothingBackpackSatchelChemistry is vg13's VgBackpackSatchelChem
+  categories: [ HideSpawnMenu ] # VG
   name: chemistry satchel
   description: A sterile satchel with chemist colours.
   components:
@@ -88,8 +93,9 @@
     sprite: Clothing/Back/Satchels/chemistry.rsi
 
 - type: entity
-  parent: ClothingBackpackSatchel
-  id: ClothingBackpackSatchelVirology
+  parent: SS14ClothingBackpackSatchel
+  id: SS14ClothingBackpackSatchelVirology # VG: dormant; ClothingBackpackSatchelVirology is vg13's VgBackpackSatchelVir
+  categories: [ HideSpawnMenu ] # VG
   name: virology satchel
   description: A satchel made of hypo-allergenic fibers. It's designed to help prevent the spread of disease. Smells like monkey.
   components:
@@ -97,8 +103,9 @@
     sprite: Clothing/Back/Satchels/virology.rsi
 
 - type: entity
-  parent: ClothingBackpackSatchel
-  id: ClothingBackpackSatchelGenetics
+  parent: SS14ClothingBackpackSatchel
+  id: SS14ClothingBackpackSatchelGenetics # VG: dormant; ClothingBackpackSatchelGenetics is vg13's VgBackpackSatchelGen
+  categories: [ HideSpawnMenu ] # VG
   name: genetics satchel
   description: A sterile satchel with geneticist colours.
   components:
@@ -106,8 +113,9 @@
     sprite: Clothing/Back/Satchels/genetics.rsi
 
 - type: entity
-  parent: ClothingBackpackSatchel
-  id: ClothingBackpackSatchelScience
+  parent: SS14ClothingBackpackSatchel
+  id: SS14ClothingBackpackSatchelScience # VG: dormant; ClothingBackpackSatchelScience is vg13's VgBackpackSatchelTox
+  categories: [ HideSpawnMenu ] # VG
   name: science satchel
   description: Useful for holding research materials.
   components:
@@ -115,8 +123,9 @@
     sprite: Clothing/Back/Satchels/science.rsi
 
 - type: entity
-  parent: [ClothingBackpackSatchel, BaseSecurityContraband]
-  id: ClothingBackpackSatchelSecurity
+  parent: [SS14ClothingBackpackSatchel, BaseSecurityContraband]
+  id: SS14ClothingBackpackSatchelSecurity # VG: dormant; ClothingBackpackSatchelSecurity is vg13's VgBackpackSatchelSec
+  categories: [ HideSpawnMenu ] # VG
   name: security satchel
   description: A robust satchel for security related needs.
   components:
@@ -124,7 +133,7 @@
     sprite: Clothing/Back/Satchels/security.rsi
 
 - type: entity
-  parent: [ClothingBackpackSatchel, BaseSecurityContraband]
+  parent: [SS14ClothingBackpackSatchel, BaseSecurityContraband]
   id: ClothingBackpackSatchelBrigmedic
   name: brigmedic satchel
   description: A sterile satchel for medical related needs.
@@ -133,8 +142,9 @@
     sprite: Clothing/Back/Satchels/brigmedic.rsi
 
 - type: entity
-  parent: [ClothingBackpackSatchel, BaseCommandContraband]
-  id: ClothingBackpackSatchelCaptain
+  parent: [SS14ClothingBackpackSatchel, BaseCommandContraband]
+  id: SS14ClothingBackpackSatchelCaptain # VG: dormant; ClothingBackpackSatchelCaptain is vg13's VgBackpackSatchelCap
+  categories: [ HideSpawnMenu ] # VG
   name: captain's satchel
   description: An exclusive satchel for Nanotrasen officers.
   components:
@@ -142,8 +152,9 @@
     sprite: Clothing/Back/Satchels/captain.rsi
 
 - type: entity
-  parent: ClothingBackpackSatchel
-  id: ClothingBackpackSatchelHydroponics
+  parent: SS14ClothingBackpackSatchel
+  id: SS14ClothingBackpackSatchelHydroponics # VG: dormant; ClothingBackpackSatchelHydroponics is vg13's VgBackpackSatchelHyd
+  categories: [ HideSpawnMenu ] # VG
   name: hydroponics satchel
   description: A satchel made of all natural fibers.
   components:
@@ -151,7 +162,7 @@
     sprite: Clothing/Back/Satchels/hydroponics.rsi
 
 - type: entity
-  parent: ClothingBackpackSatchel
+  parent: SS14ClothingBackpackSatchel
   id: ClothingBackpackSatchelCargo
   name: cargo satchel
   description: A robust satchel for stealing cargo's loot.
@@ -160,7 +171,7 @@
       sprite: Clothing/Back/Satchels/cargo.rsi
 
 - type: entity
-  parent: ClothingBackpackSatchel
+  parent: SS14ClothingBackpackSatchel
   id: ClothingBackpackSatchelSalvage
   name: salvage satchel
   description: A robust satchel for stashing your loot.
@@ -169,7 +180,7 @@
       sprite: Clothing/Back/Satchels/salvage.rsi
 
 - type: entity
-  parent: [ClothingBackpackSatchel, BaseHighlyIllegalContraband]
+  parent: [SS14ClothingBackpackSatchel, BaseHighlyIllegalContraband]
   id: ClothingBackpackSatchelNinja
   name: spider clan satchel
   description: A robust satchel for stashing your loot.
@@ -207,3 +218,59 @@
     maxItemSize: Colossal # Can hold ANYTHING
     grid:
     - 0,0,19,9
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBackpackSatchelNorm
+  id: ClothingBackpackSatchel
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBackpackSatchel
+  id: ClothingBackpackSatchelLeather
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBackpackSatchelEng
+  id: ClothingBackpackSatchelEngineering
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBackpackSatchelMed
+  id: ClothingBackpackSatchelMedical
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBackpackSatchelChem
+  id: ClothingBackpackSatchelChemistry
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBackpackSatchelVir
+  id: ClothingBackpackSatchelVirology
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBackpackSatchelGen
+  id: ClothingBackpackSatchelGenetics
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBackpackSatchelTox
+  id: ClothingBackpackSatchelScience
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBackpackSatchelSec
+  id: ClothingBackpackSatchelSecurity
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBackpackSatchelCap
+  id: ClothingBackpackSatchelCaptain
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBackpackSatchelHyd
+  id: ClothingBackpackSatchelHydroponics
+  categories: [ HideSpawnMenu ]

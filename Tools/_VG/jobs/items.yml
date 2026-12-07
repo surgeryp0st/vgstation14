@@ -1,0 +1,51 @@
+# vg13 outfit item -> entity, for what Tools/_VG/items/items.yml doesn't hold (it only knows what maps place) or gets
+# wrong for an outfit. null: not ported, left out of the outfit.
+/obj/item/weapon/implant/loyalty: MindShieldImplant
+/obj/item/weapon/storage/box/survival: BoxSurvival
+/obj/item/weapon/storage/box/survival/engineer: BoxSurvivalEngineering
+/obj/item/clothing/shoes/centcom: VgClothingShoesCentcom
+/obj/item/clothing/shoes/jackboots/knifeholster: ClothingShoesBootsJack
+/obj/item/clothing/shoes/jackboots: ClothingShoesBootsJack
+/obj/item/clothing/under/suit_jacket/red: VgClothingSuitRedSuit
+/obj/item/clothing/suit/armor/vest/security/medic: VgSuitArmorVestSecurity
+/obj/item/clothing/accessory/storage/fannypack: null # accessories are not ported
+/obj/item/queen_bee: VgQueenBeePacket
+/obj/item/weapon/reagent_containers/food/drinks/bottle/bottleofnothing: DrinkBottleOfNothingFull
+/obj/item/weapon/reagent_containers/food/snacks/grown/banana: VgProduceBanana
+/obj/item/weapon/reagent_containers/hypospray/autoinjector/biofoam_injector: VgBiofoamInjector
+/obj/item/weapon/storage/backpack/clown: ClothingBackpackClown
+/obj/item/weapon/storage/belt/utility/full: ClothingBeltUtilityFilled
+/obj/item/weapon/storage/belt/utility/complete: ClothingBeltUtilityFilled
+/obj/item/weapon/storage/belt/utility/atmostech: ClothingBeltUtilityFilled
+/obj/item/weapon/storage/briefcase/centcomm: VgBriefcase
+/obj/item/weapon/storage/briefcase/orderly: VgBriefcase
+/obj/item/weapon/storage/pill_bottle/dice/with_die: VgDiceBag
+/obj/item/weapon/storage/box/evidence: BoxForensicPad
+# vg13's IAA headset hears security, the brig medic's medical and security, the research botanist's science and service.
+/obj/item/device/radio/headset/headset_iaa: ClothingHeadsetSecurity
+/obj/item/device/radio/headset/headset_medsec: ClothingHeadsetBrigmedic
+/obj/item/device/radio/headset/headset_servsci: ClothingHeadsetScience
+# SS14 has no taser; the disabler is its stun gun.
+/obj/item/weapon/gun/energy/taser: WeaponDisabler
+# Not ported.
+/obj/abstract/spawn_all/bartender: null
+/obj/item/battlemat: null
+/obj/item/dicetower: null
+/obj/item/palette: null
+/obj/item/weapon/chisel: null
+/obj/item/weapon/barcodescanner: null
+/obj/item/stack/sheet/wood/biggerstack: null
+/obj/item/weapon/storage/box/redcore: null
+/obj/item/clothing/accessory/waterflower: null
+/obj/item/device/flashlight/pen: null
+/obj/item/device/pcmc/paramed: null
+/obj/item/weapon/book/manual/virology_guide: null
+/obj/item/weapon/nullrod: null
+/obj/item/weapon/thurible: null
+/obj/item/weapon/rcl/pre_loaded/yellow: null
+/obj/item/weapon/lighter/zippo: FlippoLighter
+/obj/item/weapon/storage/bag/bookbag: null
+/obj/item/weapon/storage/bag/plasticbag: null
+/obj/item/weapon/storage/bag/xenobio: null
+/obj/item/weapon/storage/belt/slim: null
+/obj/item/weapon/storage/fancy/beer_box: null

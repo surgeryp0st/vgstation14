@@ -1,0 +1,37 @@
+# vg13 clothing the job outfits hand out that SS14 has no counterpart for: made by Tools/_VG/clothing/gen_clothing.py
+# when Tools/_VG/vending/gen_vending.py runs, as VgClothing<Kind><Rest>.
+/obj/item/clothing/under/rank/electrician
+/obj/item/clothing/under/rank/engine_tech
+/obj/item/clothing/under/rank/maintenance_tech
+/obj/item/clothing/under/rank/mechanic
+/obj/item/clothing/under/rank/beekeeper
+/obj/item/clothing/under/rank/botany
+/obj/item/clothing/under/rank/gardener
+/obj/item/clothing/under/rank/orderly
+/obj/item/clothing/under/rank/pharma
+/obj/item/clothing/under/rank/biomechanical
+/obj/item/clothing/under/rank/mechatronic
+/obj/item/clothing/under/rank/anomalist
+/obj/item/clothing/under/rank/firefighter
+/obj/item/clothing/under/rank/internalaffairs
+/obj/item/clothing/under/rank/mailman
+/obj/item/clothing/under/rank/plasmares
+/obj/item/clothing/under/rank/xenoarch
+/obj/item/clothing/under/rank/xenobio
+/obj/item/clothing/under/rank/nurse
+/obj/item/clothing/under/rank/nursesuit
+/obj/item/clothing/under/det/noir
+/obj/item/clothing/under/bridgeofficer
+/obj/item/clothing/under/color/grey/cadet
+/obj/item/clothing/under/color/grey/intern
+/obj/item/clothing/under/color/grey/research
+/obj/item/clothing/under/color/grey/tech
+/obj/item/clothing/suit/storage/forensics/blue
+/obj/item/clothing/suit/storage/internalaffairs
+/obj/item/clothing/suit/storage/lawyer/bluejacket
+/obj/item/clothing/suit/storage/lawyer/bridgeofficer
+/obj/item/clothing/suit/storage/fr_jacket
+/obj/item/clothing/suit/suspenders
+/obj/item/clothing/head/mailman
+/obj/item/clothing/head/soft/bridgeofficer
+/obj/item/clothing/shoes/mime

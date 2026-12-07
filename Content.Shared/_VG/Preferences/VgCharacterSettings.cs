@@ -96,6 +96,8 @@ public enum VgBankSecurity : byte
 public sealed partial class VgCharacterSettings : IEquatable<VgCharacterSettings>
 {
     public const int MaxRecordLength = 3000;
+    public const int MaxJobTitles = 64;
+    public const int MaxJobTitleLength = 48;
 
     /// <summary>vg13 has 19 entries in underwear_m and underwear_f, "None" included.</summary>
     public const int UnderwearCount = 19;
@@ -131,6 +133,9 @@ public sealed partial class VgCharacterSettings : IEquatable<VgCharacterSettings
 
     /// <summary>Percent of wages paid into the ID's virtual wallet.</summary>
     [DataField] public int WageRatio { get; set; } = 50;
+
+    /// <summary>vg13 player_alt_titles: the alternative title picked for a job (job id to a vgJob title key).</summary>
+    [DataField] public Dictionary<string, string> JobTitles { get; set; } = new();
 
     [DataField] public bool AlwaysRandomName { get; set; }
     [DataField] public bool AlwaysRandomBody { get; set; }
@@ -209,6 +214,11 @@ public sealed partial class VgCharacterSettings : IEquatable<VgCharacterSettings
             BankSecurity = VgBankSecurity.Zero;
 
         WageRatio = Math.Clamp(WageRatio, 0, 100);
+        // Whether a title is one of the job's is checked where it is used (VgJobPrototype.TitleOf).
+        JobTitles = JobTitles
+            .Where(p => p.Key.Length <= MaxJobTitleLength && p.Value is { Length: > 0 and <= MaxJobTitleLength })
+            .Take(MaxJobTitles)
+            .ToDictionary();
         MedicalRecord = CleanRecord(MedicalRecord);
         SecurityRecord = CleanRecord(SecurityRecord);
         EmploymentRecord = CleanRecord(EmploymentRecord);
@@ -225,6 +235,7 @@ public sealed partial class VgCharacterSettings : IEquatable<VgCharacterSettings
         var clone = (VgCharacterSettings) MemberwiseClone();
         clone.LimbChoices = new Dictionary<string, VgLimbChoice>(LimbChoices);
         clone.OrganChoices = new Dictionary<string, VgOrganChoice>(OrganChoices);
+        clone.JobTitles = new Dictionary<string, string>(JobTitles);
         return clone;
     }
 
@@ -242,6 +253,8 @@ public sealed partial class VgCharacterSettings : IEquatable<VgCharacterSettings
                EmploymentRecord == other.EmploymentRecord &&
                BankSecurity == other.BankSecurity &&
                WageRatio == other.WageRatio &&
+               JobTitles.Count == other.JobTitles.Count &&
+               JobTitles.All(p => other.JobTitles.TryGetValue(p.Key, out var title) && title == p.Value) &&
                AlwaysRandomName == other.AlwaysRandomName &&
                AlwaysRandomBody == other.AlwaysRandomBody;
     }

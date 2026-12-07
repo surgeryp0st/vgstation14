@@ -11,7 +11,8 @@
 
 - type: entity
   parent: [ ClothingOuterArmorBase, ClothingOuterStorageBase, AllowSuitStorageClothing, BaseSecurityContraband ]
-  id: ClothingOuterCoatDetective
+  id: SS14ClothingOuterCoatDetective # VG: dormant; ClothingOuterCoatDetective is vg13's VgSuitStorageDetSuit
+  categories: [ HideSpawnMenu ] # VG
   name: detective's armored trenchcoat
   description: An 20th-century trenchcoat with an armored underlay. Someone who wears this means serious business.
   components:
@@ -28,7 +29,8 @@
 
 - type: entity
   parent: [ClothingOuterCoatDetectiveLoadout]
-  id: ClothingOuterCoatDetectiveLoadoutGrey
+  id: SS14ClothingOuterCoatDetectiveLoadoutGrey # VG: dormant; ClothingOuterCoatDetectiveLoadoutGrey is vg13's VgSuitStorageDetSuitNoir
+  categories: [ HideSpawnMenu ] # VG
   name: noir armored trenchcoat
   description: Ah, your trusty coat. There's a few tears here and there, giving it a more timely look. Or at least, that's what you told yourself when you found out gettin' it repaired would set you back 200 spesos.
   components:
@@ -140,7 +142,8 @@
 
 - type: entity
   parent: ClothingOuterStorageFoldableBase
-  id: ClothingOuterCoatLab
+  id: SS14ClothingOuterCoatLab # VG: dormant; ClothingOuterCoatLab is vg13's VgSuitStorageLabcoat
+  categories: [ HideSpawnMenu ] # VG
   name: lab coat
   description: A suit that protects against minor chemical spills.
   components:
@@ -160,7 +163,8 @@
 
 - type: entity
   parent: ClothingOuterStorageFoldableBase
-  id: ClothingOuterCoatLabChem
+  id: SS14ClothingOuterCoatLabChem # VG: dormant; ClothingOuterCoatLabChem is vg13's VgSuitStorageLabcoatChemist
+  categories: [ HideSpawnMenu ] # VG
   name: chemist lab coat
   description: A suit that protects against minor chemical spills. Has an orange stripe on the shoulder.
   components:
@@ -180,7 +184,8 @@
 
 - type: entity
   parent: ClothingOuterStorageFoldableBase
-  id: ClothingOuterCoatLabViro
+  id: SS14ClothingOuterCoatLabViro # VG: dormant; ClothingOuterCoatLabViro is vg13's VgSuitStorageLabcoatVirologist
+  categories: [ HideSpawnMenu ] # VG
   name: virologist lab coat
   description: A suit that protects against bacteria and viruses. Has an green stripe on the shoulder.
   components:
@@ -200,7 +205,8 @@
 
 - type: entity
   parent: ClothingOuterStorageFoldableBase
-  id: ClothingOuterCoatLabGene
+  id: SS14ClothingOuterCoatLabGene # VG: dormant; ClothingOuterCoatLabGene is vg13's VgSuitStorageLabcoatGenetics
+  categories: [ HideSpawnMenu ] # VG
   name: geneticist lab coat
   description: A suit that protects against minor chemical spills. Has an blue stripe on the shoulder.
   components:
@@ -220,7 +226,8 @@
 
 - type: entity
   parent: ClothingOuterStorageFoldableBase
-  id: ClothingOuterCoatLabCmo
+  id: SS14ClothingOuterCoatLabCmo # VG: dormant; ClothingOuterCoatLabCmo is vg13's VgSuitStorageLabcoatCmo
+  categories: [ HideSpawnMenu ] # VG
   name: chief medical officer's lab coat
   description: Custom made blue lab coat for the Chief Medical Officer, offers improved protection against chemical spills and minor cuts.
   components:
@@ -242,7 +249,8 @@
 
 - type: entity
   parent: ClothingOuterStorageFoldableBase
-  id: ClothingOuterCoatRnd
+  id: SS14ClothingOuterCoatRnd # VG: dormant; ClothingOuterCoatRnd is vg13's VgSuitStorageLabcoatScience
+  categories: [ HideSpawnMenu ] # VG
   name: scientist lab coat
   description: A suit that protects against minor chemical spills. Has a purple stripe on the shoulder.
   components:
@@ -282,7 +290,8 @@
 
 - type: entity
   parent: ClothingOuterStorageFoldableBase
-  id: ClothingOuterCoatRD
+  id: SS14ClothingOuterCoatRD # VG: dormant; ClothingOuterCoatRD is vg13's VgSuitStorageLabcoatRd
+  categories: [ HideSpawnMenu ] # VG
   name: research director lab coat
   description: Woven with top of the line technology, this labcoat helps protect against radiation in similar way to the experimental hardsuit.
   components:
@@ -364,7 +373,8 @@
 
 - type: entity
   parent: ClothingOuterStorageBase
-  id: ClothingOuterCoatParamedicWB
+  id: SS14ClothingOuterCoatParamedicWB # VG: dormant; ClothingOuterCoatParamedicWB is vg13's VgSuitStorageParamedic
+  categories: [ HideSpawnMenu ] # VG
   name: paramedic windbreaker
   description: A paramedic's trusty windbreaker, for all the space wind.
   components:
@@ -501,4 +511,55 @@
 - type: entity
   parent: VgSuitArmorHos
   id: ClothingOuterCoatHoSTrench
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgSuitStorageDetSuit
+  id: ClothingOuterCoatDetective
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSuitStorageDetSuitNoir
+  id: ClothingOuterCoatDetectiveLoadoutGrey
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSuitStorageLabcoat
+  id: ClothingOuterCoatLab
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSuitStorageLabcoatChemist
+  id: ClothingOuterCoatLabChem
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSuitStorageLabcoatVirologist
+  id: ClothingOuterCoatLabViro
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSuitStorageLabcoatGenetics
+  id: ClothingOuterCoatLabGene
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSuitStorageLabcoatCmo
+  id: ClothingOuterCoatLabCmo
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSuitStorageLabcoatScience
+  id: ClothingOuterCoatRnd
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSuitStorageLabcoatRd
+  id: ClothingOuterCoatRD
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSuitStorageParamedic
+  id: ClothingOuterCoatParamedicWB
   categories: [ HideSpawnMenu ]

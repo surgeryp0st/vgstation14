@@ -1,0 +1,22 @@
+# vg13 jobs SS14 has no job for (Resources/Prototypes/_VG/Roles/jobs.yml).
+vg-job-name-mechanic = Mechanic
+vg-job-description-mechanic = Keep telecommunications running, build spacepods and fix what the engineers have no time for.
+vg-job-supervisors-mechanic = the research director and the chief engineer
+vg-job-name-geneticist = Geneticist
+vg-job-description-geneticist = Scan the crew's DNA, study what its blocks do, and clone the dead.
+vg-job-supervisors-geneticist = the chief medical officer and research director
+vg-job-name-virologist = Virologist
+vg-job-description-virologist = Study the diseases that reach the station and make the vaccines that cure them.
+vg-job-supervisors-virologist = the chief medical officer
+vg-job-name-orderly = Orderly
+vg-job-description-orderly = Help the doctors: fetch patients, keep medbay in order and restrain the unruly.
+vg-job-supervisors-orderly = the chief medical officer
+vg-job-name-xenoarchaeologist = Xenoarchaeologist
+vg-job-description-xenoarchaeologist = Dig up what earlier civilizations left on the asteroid and find out what it does.
+vg-job-supervisors-xenoarchaeologist = the research director
+vg-job-name-xenobiologist = Xenobiologist
+vg-job-description-xenobiologist = Breed slimes and study their extracts.
+vg-job-supervisors-xenobiologist = the research director
+vg-job-name-roboticist = Roboticist
+vg-job-description-roboticist = Build and repair cyborgs, exosuits and bots, and fit the crew with mechanical parts.
+vg-job-supervisors-roboticist = the research director

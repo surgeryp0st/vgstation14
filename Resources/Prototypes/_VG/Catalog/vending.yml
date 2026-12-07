@@ -114,9 +114,9 @@
   id: VgRobustSoftdrinksInventory
   categories:
   - name: vg-vend-category-products
-    icon: { entity: DrinkColaCan }
+    icon: { entity: VgDrinkSodaCansCola }
     startingInventory:
-      DrinkColaCan: 10
+      VgDrinkSodaCansCola: 10
       VgDrinkSodaCansSpaceMountainWind: 10
       VgDrinkSodaCansDrGibb: 10
       VgDrinkSodaCansStarkist: 10
@@ -128,7 +128,7 @@
 - type: vgVending
   id: VendingMachineCola
   prices:
-    DrinkColaCan: 10
+    VgDrinkSodaCansCola: 10
     VgDrinkSodaCansSpaceMountainWind: 10
     VgDrinkSodaCansDrGibb: 10
     VgDrinkSodaCansStarkist: 10
@@ -208,7 +208,7 @@
       VgSpoon: 10
       VgKnifeSmall: 10
       VgKitchenKnife: 3
-      DrinkGlass: 8
+      VgDrinkingGlass: 8
       VgClothingSuitChefClassic: 2
       VgTrashBowl: 20
       VgTrashPlateCleanStack: 5
@@ -348,8 +348,8 @@
       ChemistryEmptyVial: 8
       VgHealthAnalyzer: 5
       VgImmunityScanner: 5
-      Beaker: 4
-      Dropper: 2
+      VgBeaker: 4
+      VgDropper: 2
       VgSplint: 4
       VgThermometer: 3
     contrabandInventory:
@@ -399,10 +399,10 @@
       DrinkMilkCarton: 4
       DrinkSoyMilkCarton: 4
       VgDrinkSodaCansTonic: 8
-      DrinkColaCan: 8
+      VgDrinkSodaCansCola: 8
       VgDrinkSodaCansSodawater: 15
-      DrinkGlass: 30
-      DrinkMug: 30
+      VgDrinkingGlass: 30
+      VgDrinkMug: 30
       VgDrinkIce: 9
     contrabandInventory:
       VgDrinkTea: 10
@@ -451,7 +451,7 @@
       VgBottleRobustHarvest: 10
       VgBottleInsecticide: 10
       Syringe: 5
-      Dropper: 2
+      VgDropper: 2
       PlantBag: 5
     contrabandInventory:
       VgBottleToxin: 10
@@ -510,6 +510,7 @@
       VgSignaler: 4
       VgInfraredEmitter: 6
       Wirecutter: 1
+      VgCartridgeSignal: 4
       VgManipulator: 5
       VgMicroLaser: 3
       VgMatterBin: 5
@@ -569,7 +570,7 @@
       VgTapeRollPolice: 5
     contrabandInventory:
       ClothingEyesGlassesSecurity: 2
-      FoodBoxDonut: 2
+      VgFoodBoxDonut: 2
       VgClothingHeadHelmetMetrocop: 2
       VgClothingUnderRankMetrocop: 2
       VgClothingSuitArmorVestMetrocop: 2

@@ -1,6 +1,7 @@
 - type: entity
   parent: [Clothing, ContentsExplosionResistanceBase]
-  id: ClothingBackpack
+  id: SS14ClothingBackpack # VG: dormant; ClothingBackpack is vg13's VgBackpack
+  categories: [ HideSpawnMenu ] # VG
   name: backpack
   description: You wear this on your back and put items into it.
   components:
@@ -40,8 +41,9 @@
     - Backpack
 
 - type: entity
-  parent: ClothingBackpack
-  id: ClothingBackpackClown
+  parent: SS14ClothingBackpack
+  id: SS14ClothingBackpackClown # VG: dormant; ClothingBackpackClown is vg13's VgBackpackClown
+  categories: [ HideSpawnMenu ] # VG
   name: giggles von honkerton
   description: It's a backpack made by Honk! Co.
   components:
@@ -58,7 +60,7 @@
         variation: 0.125
 
 - type: entity
-  parent: ClothingBackpack
+  parent: SS14ClothingBackpack
   id: ClothingBackpackIan
   name: Ian's backpack
   description: Sometimes he wears it.
@@ -70,7 +72,7 @@
       collection: IanBark
 
 - type: entity
-  parent: [ClothingBackpack, BaseSecurityContraband]
+  parent: [SS14ClothingBackpack, BaseSecurityContraband]
   id: SS14ClothingBackpackSecurity # VG: dormant; ClothingBackpackSecurity is vg13's VgBackpackSecurity
   categories: [ HideSpawnMenu ] # VG
   name: security backpack
@@ -80,7 +82,7 @@
     sprite: Clothing/Back/Backpacks/security.rsi
 
 - type: entity
-  parent: [ClothingBackpack, BaseSecurityContraband]
+  parent: [SS14ClothingBackpack, BaseSecurityContraband]
   id: ClothingBackpackBrigmedic
   name: brigmedic backpack
   description: It's a very sterile backpack.
@@ -89,8 +91,9 @@
     sprite: Clothing/Back/Backpacks/brigmedic.rsi
 
 - type: entity
-  parent: ClothingBackpack
-  id: ClothingBackpackEngineering
+  parent: SS14ClothingBackpack
+  id: SS14ClothingBackpackEngineering # VG: dormant; ClothingBackpackEngineering is vg13's VgBackpackIndustrial
+  categories: [ HideSpawnMenu ] # VG
   name: engineering backpack
   description: It's a tough backpack for the daily grind of station life.
   components:
@@ -98,7 +101,7 @@
     sprite: Clothing/Back/Backpacks/engineering.rsi
 
 - type: entity
-  parent: ClothingBackpack
+  parent: SS14ClothingBackpack
   id: ClothingBackpackAtmospherics
   name: atmospherics backpack
   description: It's a backpack made of fire resistant fibers. Smells like plasma.
@@ -107,8 +110,9 @@
     sprite: Clothing/Back/Backpacks/atmospherics.rsi
 
 - type: entity
-  parent: ClothingBackpack
-  id: ClothingBackpackMedical
+  parent: SS14ClothingBackpack
+  id: SS14ClothingBackpackMedical # VG: dormant; ClothingBackpackMedical is vg13's VgBackpackMedic
+  categories: [ HideSpawnMenu ] # VG
   name: medical backpack
   description: It's a backpack especially designed for use in a sterile environment.
   components:
@@ -116,8 +120,9 @@
     sprite: Clothing/Back/Backpacks/medical.rsi
 
 - type: entity
-  parent: [ClothingBackpack, BaseCommandContraband]
-  id: ClothingBackpackCaptain
+  parent: [SS14ClothingBackpack, BaseCommandContraband]
+  id: SS14ClothingBackpackCaptain # VG: dormant; ClothingBackpackCaptain is vg13's VgBackpackCaptain
+  categories: [ HideSpawnMenu ] # VG
   name: captain's backpack
   description: It's a special backpack made exclusively for Nanotrasen officers.
   components:
@@ -125,7 +130,7 @@
     sprite: Clothing/Back/Backpacks/captain.rsi
 
 - type: entity
-  parent: ClothingBackpack
+  parent: SS14ClothingBackpack
   id: ClothingBackpackMime
   name: mime backpack
   description: A silent backpack made for those silent workers. Silence Co.
@@ -137,7 +142,7 @@
     storageInsertSound: null
 
 - type: entity
-  parent: ClothingBackpack
+  parent: SS14ClothingBackpack
   id: ClothingBackpackChemistry
   name: chemistry backpack
   description: A backpack specially designed to repel stains and hazardous liquids.
@@ -146,7 +151,7 @@
     sprite: Clothing/Back/Backpacks/chemistry.rsi
 
 - type: entity
-  parent: ClothingBackpack
+  parent: SS14ClothingBackpack
   id: ClothingBackpackHydroponics
   name: hydroponics backpack
   description: It's a backpack made of all-natural fibers.
@@ -155,7 +160,7 @@
     sprite: Clothing/Back/Backpacks/hydroponics.rsi
 
 - type: entity
-  parent: ClothingBackpack
+  parent: SS14ClothingBackpack
   id: ClothingBackpackScience
   name: science backpack
   description: A backpack specially designed to repel stains and hazardous liquids.
@@ -164,7 +169,7 @@
     sprite: Clothing/Back/Backpacks/science.rsi
 
 - type: entity
-  parent: ClothingBackpack
+  parent: SS14ClothingBackpack
   id: ClothingBackpackVirology
   name: virology backpack
   description: A backpack made of hypo-allergenic fibers. It's designed to help prevent the spread of disease. Smells like monkey.
@@ -173,7 +178,7 @@
     sprite: Clothing/Back/Backpacks/virology.rsi
 
 - type: entity
-  parent: ClothingBackpack
+  parent: SS14ClothingBackpack
   id: ClothingBackpackGenetics
   name: genetics backpack
   description: A backpack designed to be super tough, just in case someone hulks out on you.
@@ -182,7 +187,7 @@
     sprite: Clothing/Back/Backpacks/genetics.rsi
 
 - type: entity
-  parent: ClothingBackpack
+  parent: SS14ClothingBackpack
   id: ClothingBackpackCargo
   name: cargo backpack
   description: A robust backpack for stealing cargo's loot.
@@ -191,7 +196,7 @@
       sprite: Clothing/Back/Backpacks/cargo.rsi
 
 - type: entity
-  parent: ClothingBackpack
+  parent: SS14ClothingBackpack
   id: ClothingBackpackSalvage
   name: salvage bag
   description: A robust backpack for stashing your loot.
@@ -200,7 +205,7 @@
       sprite: Clothing/Back/Backpacks/salvage.rsi
 
 - type: entity
-  parent: ClothingBackpack
+  parent: SS14ClothingBackpack
   id: ClothingBackpackMerc
   name: mercenary bag
   description: A backpack that has been in many dangerous places, a reliable combat backpack.
@@ -210,7 +215,7 @@
 
 #ERT
 - type: entity
-  parent: [ ClothingBackpack, BaseTaskForceContraband ]
+  parent: [ SS14ClothingBackpack, BaseTaskForceContraband ]
   id: ClothingBackpackERTLeader
   name: ERT leader backpack
   description: A spacious backpack with lots of pockets, worn by the Leader of an Emergency Response Team.
@@ -288,7 +293,7 @@
 
 #Syndicate
 - type: entity
-  parent: [ClothingBackpack, BaseSyndicateContraband]
+  parent: [SS14ClothingBackpack, BaseSyndicateContraband]
   id: ClothingBackpackSyndicate
   name: syndicate backpack
   description:
@@ -334,7 +339,7 @@
       shader: unshaded
 
 - type: entity
-  parent: ClothingBackpackClown
+  parent: SS14ClothingBackpackClown
   id: ClothingBackpackCluwne
   name: jiggles von jonkerton
   suffix: Unremoveable
@@ -346,7 +351,7 @@
     deleteOnDrop: false
 
 - type: entity
-  parent: ClothingBackpack
+  parent: SS14ClothingBackpack
   id: SS14ClothingBackpackElectropack # VG: dormant; ClothingBackpackElectropack is vg13's VgElectropack
   categories: [ HideSpawnMenu ] # VG
   name: electropack
@@ -444,4 +449,30 @@
 - type: entity
   parent: VgElectropack
   id: ClothingBackpackElectropack
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBackpack
+  id: ClothingBackpack
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBackpackClown
+  id: ClothingBackpackClown
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBackpackIndustrial
+  id: ClothingBackpackEngineering
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBackpackMedic
+  id: ClothingBackpackMedical
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBackpackCaptain
+  id: ClothingBackpackCaptain
   categories: [ HideSpawnMenu ]

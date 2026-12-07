@@ -435,6 +435,11 @@
   coverage: [ Head ]
 
 - type: vgClothing
+  id: VgClothingHeadMailman
+  # /obj/item/clothing/head/mailman
+  coverage: [ Head ]
+
+- type: vgClothing
   id: VgClothingHeadMitre
   # /obj/item/clothing/head/mitre
   coverage: [ Head ]
@@ -492,6 +497,11 @@
 - type: vgClothing
   id: VgClothingHeadSoftBlue
   # /obj/item/clothing/head/soft/blue
+  coverage: [ Head ]
+
+- type: vgClothing
+  id: VgClothingHeadSoftBridgeofficer
+  # /obj/item/clothing/head/soft/bridgeofficer
   coverage: [ Head ]
 
 - type: vgClothing
@@ -809,6 +819,12 @@
   heatConductivity: 0.4
 
 - type: vgClothing
+  id: VgClothingShoesMime
+  # /obj/item/clothing/shoes/mime
+  coverage: [ Feet ]
+  heatConductivity: 0.4
+
+- type: vgClothing
   id: VgClothingShoesProtoboots
   # /obj/item/clothing/shoes/protoboots
   coverage: [ Feet ]
@@ -1119,6 +1135,19 @@
   heatConductivity: 0.4
 
 - type: vgClothing
+  id: VgClothingSuitStorageForensicsBlue
+  # /obj/item/clothing/suit/storage/forensics/blue
+  armor: { melee: 10, bullet: 10, laser: 15, energy: 10 }
+  coverage: [ Arms, FullTorso ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingSuitStorageFrJacket
+  # /obj/item/clothing/suit/storage/fr_jacket
+  coverage: [ Arms, FullTorso ]
+  heatConductivity: 0.4
+
+- type: vgClothing
   id: VgClothingSuitStorageGreaserjacket
   # /obj/item/clothing/suit/storage/greaserjacket
   coverage: [ Arms, FullTorso ]
@@ -1139,6 +1168,24 @@
 - type: vgClothing
   id: VgClothingSuitStorageGreaserjacketSpider
   # /obj/item/clothing/suit/storage/greaserjacket/spider
+  coverage: [ Arms, FullTorso ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingSuitStorageInternalaffairs
+  # /obj/item/clothing/suit/storage/internalaffairs
+  coverage: [ Arms, FullTorso ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingSuitStorageLawyerBluejacket
+  # /obj/item/clothing/suit/storage/lawyer/bluejacket
+  coverage: [ Arms, FullTorso ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingSuitStorageLawyerBridgeofficer
+  # /obj/item/clothing/suit/storage/lawyer/bridgeofficer
   coverage: [ Arms, FullTorso ]
   heatConductivity: 0.4
 
@@ -1281,6 +1328,12 @@
   # /obj/item/clothing/suit/storage/wintercoat/hoodie/yellow
   coverage: [ Arms, LowerTorso, UpperTorso ]
   heatConductivity: 0
+
+- type: vgClothing
+  id: VgClothingSuitSuspenders
+  # /obj/item/clothing/suit/suspenders
+  coverage: [  ]
+  heatConductivity: 0.4
 
 - type: vgClothing
   id: VgClothingSuitSyndieFootball
@@ -1438,6 +1491,12 @@
   heatConductivity: 0.4
 
 - type: vgClothing
+  id: VgClothingUnderBridgeofficer
+  # /obj/item/clothing/under/bridgeofficer
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
   id: VgClothingUnderBrown
   # /obj/item/clothing/under/brown
   coverage: [ Arms, FullTorso, Legs ]
@@ -1468,6 +1527,30 @@
   heatConductivity: 0.4
 
 - type: vgClothing
+  id: VgClothingUnderColorGreyCadet
+  # /obj/item/clothing/under/color/grey/cadet
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderColorGreyIntern
+  # /obj/item/clothing/under/color/grey/intern
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderColorGreyResearch
+  # /obj/item/clothing/under/color/grey/research
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderColorGreyTech
+  # /obj/item/clothing/under/color/grey/tech
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
   id: VgClothingUnderColorRed
   # /obj/item/clothing/under/color/red
   coverage: [ Arms, FullTorso, Legs ]
@@ -1488,6 +1571,13 @@
 - type: vgClothing
   id: VgClothingUnderDarkred
   # /obj/item/clothing/under/darkred
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderDetNoir
+  # /obj/item/clothing/under/det/noir
+  armor: { melee: 10 }
   coverage: [ Arms, FullTorso, Legs ]
   heatConductivity: 0.4
 
@@ -1660,8 +1750,33 @@
   heatConductivity: 0.4
 
 - type: vgClothing
+  id: VgClothingUnderRankAnomalist
+  # /obj/item/clothing/under/rank/anomalist
+  armor: { rad: 10 }
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
   id: VgClothingUnderRankBarber
   # /obj/item/clothing/under/rank/barber
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderRankBeekeeper
+  # /obj/item/clothing/under/rank/beekeeper
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderRankBiomechanical
+  # /obj/item/clothing/under/rank/biomechanical
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderRankBotany
+  # /obj/item/clothing/under/rank/botany
   coverage: [ Arms, FullTorso, Legs ]
   heatConductivity: 0.4
 
@@ -1696,9 +1811,115 @@
   heatConductivity: 0.4
 
 - type: vgClothing
+  id: VgClothingUnderRankElectrician
+  # /obj/item/clothing/under/rank/electrician
+  armor: { energy: 10 }
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderRankEngineTech
+  # /obj/item/clothing/under/rank/engine_tech
+  armor: { rad: 10 }
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderRankFirefighter
+  # /obj/item/clothing/under/rank/firefighter
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderRankGardener
+  # /obj/item/clothing/under/rank/gardener
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderRankInternalaffairs
+  # /obj/item/clothing/under/rank/internalaffairs
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderRankMailman
+  # /obj/item/clothing/under/rank/mailman
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderRankMaintenanceTech
+  # /obj/item/clothing/under/rank/maintenance_tech
+  armor: { rad: 10 }
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderRankMechanic
+  # /obj/item/clothing/under/rank/mechanic
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderRankMechatronic
+  # /obj/item/clothing/under/rank/mechatronic
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
   id: VgClothingUnderRankMetrocop
   # /obj/item/clothing/under/rank/metrocop
   armor: { melee: 10 }
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderRankNurse
+  # /obj/item/clothing/under/rank/nurse
+  armor: { bio: 10 }
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderRankNursesuit
+  # /obj/item/clothing/under/rank/nursesuit
+  armor: { bio: 10 }
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderRankOrderly
+  # /obj/item/clothing/under/rank/orderly
+  armor: { bio: 10 }
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderRankPharma
+  # /obj/item/clothing/under/rank/pharma
+  armor: { bio: 10 }
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderRankPlasmares
+  # /obj/item/clothing/under/rank/plasmares
+  armor: { bomb: 10 }
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderRankXenoarch
+  # /obj/item/clothing/under/rank/xenoarch
+  armor: { rad: 10 }
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderRankXenobio
+  # /obj/item/clothing/under/rank/xenobio
+  armor: { bio: 10 }
   coverage: [ Arms, FullTorso, Legs ]
   heatConductivity: 0.4
 

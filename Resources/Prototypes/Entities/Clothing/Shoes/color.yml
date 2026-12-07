@@ -3,7 +3,8 @@
 # Black Shoes
 - type: entity
   parent: ClothingShoesBaseButcherable
-  id: ClothingShoesColorBlack
+  id: SS14ClothingShoesColorBlack # VG: dormant; ClothingShoesColorBlack is vg13's VgShoesBlack
+  categories: [ HideSpawnMenu ] # VG
   name: black shoes
   description: Stylish black shoes.
   components:
@@ -34,7 +35,8 @@
 # White Shoes
 - type: entity
   parent: ClothingShoesBaseButcherable
-  id: ClothingShoesColorWhite
+  id: SS14ClothingShoesColorWhite # VG: dormant; ClothingShoesColorWhite is vg13's VgShoesWhite
+  categories: [ HideSpawnMenu ] # VG
   name: white shoes
   description: Don't take them off at your office Christmas party.
   components:
@@ -282,4 +284,15 @@
 - type: entity
   parent: VgShoesBrown
   id: ClothingShoesColorBrown
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgShoesBlack
+  id: ClothingShoesColorBlack
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgShoesWhite
+  id: ClothingShoesColorWhite
   categories: [ HideSpawnMenu ]

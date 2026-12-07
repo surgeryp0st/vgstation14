@@ -343,3 +343,164 @@
   all: false
   states: { lethal: "-", mag-1: "-", mag-2: "-", mag-3: "-", mag-4: "-", mag-5: "-" }
 - { vg: /obj/item/weapon/storage/box/lights/mixed, id: VgBoxLightsMixed, ss14: BoxLightMixed, states: { standard-mixed: "-", empty: "-" } }
+
+# Job outfits (Tools/_VG/jobs): what vg13's outfit datums hand out that SS14 has a counterpart for.
+- { vg: /obj/item/clothing/head/det_hat/noir, id: VgHeadDetHatNoir, ss14: ClothingHeadHatFedoraGrey }
+- vg: /obj/item/clothing/head/hardhat/white
+  id: VgHeadHardhatWhite
+  ss14: ClothingHeadHatHardhatWhite
+  states: { light-icon: "~:hardhat1_white", equipped-helmet: "icons/mob/head.dmi:hardhat0_white", equipped-helmet-light: "~icons/mob/head.dmi:hardhat1_white", inhand-left-light: "-", inhand-right-light: "-" }
+- { vg: /obj/item/clothing/head/soft/paramedic, id: VgHeadSoftParamedic, ss14: ClothingHeadHatParamedicsoft }
+- { vg: /obj/item/clothing/head/surgery/blue, id: VgHeadSurgeryBlue, ss14: ClothingHeadHatSurgcapBlue }
+- { vg: /obj/item/clothing/head/surgery/purple, id: VgHeadSurgeryPurple, ss14: ClothingHeadHatSurgcapPurple }
+- { vg: /obj/item/clothing/head/caphat, id: VgHeadCaphat, ss14: ClothingHeadHatCaptain }
+- { vg: /obj/item/clothing/head/beret, id: VgHeadBeret, ss14: ClothingHeadHatBeret }
+- { vg: /obj/item/clothing/head/jesterhat, id: VgHeadJesterhat, ss14: ClothingHeadHatJester }
+- { vg: /obj/item/clothing/head/nursehat, id: VgHeadNursehat, ss14: ClothingHeadNurseHat }
+- { vg: /obj/item/clothing/mask/surgical, id: VgMaskSurgical, ss14: ClothingMaskSterile }
+- { vg: /obj/item/clothing/mask/gas/mime, id: VgMaskGasMime, ss14: ClothingMaskMime }
+- { vg: /obj/item/clothing/shoes/jackboots, id: VgShoesJackboots, ss14: ClothingShoesBootsJack }
+- { vg: /obj/item/clothing/shoes/laceup, id: VgShoesLaceup, ss14: ClothingShoesBootsLaceup }
+- { vg: /obj/item/clothing/shoes/leather, id: VgShoesLeather, ss14: ClothingShoesLeather }
+- { vg: /obj/item/clothing/shoes/workboots, id: VgShoesWorkboots, ss14: ClothingShoesBootsWork }
+- { vg: /obj/item/clothing/shoes/clown_shoes, id: VgShoesClownShoes, ss14: ClothingShoesClown }
+- { vg: /obj/item/clothing/shoes/jestershoes, id: VgShoesJestershoes, ss14: ClothingShoesJester }
+- { vg: /obj/item/clothing/suit/apron, id: VgSuitApron, ss14: ClothingOuterApron }
+- { vg: /obj/item/clothing/suit/chef, id: VgSuitChef, ss14: ClothingOuterApronChef }
+- { vg: /obj/item/clothing/suit/storage/det_suit, id: VgSuitStorageDetSuit, ss14: ClothingOuterCoatDetective }
+- { vg: /obj/item/clothing/suit/storage/det_suit/noir, id: VgSuitStorageDetSuitNoir, ss14: ClothingOuterCoatDetectiveLoadoutGrey }
+- vg: /obj/item/clothing/suit/storage/labcoat
+  id: VgSuitStorageLabcoat
+  ss14: ClothingOuterCoatLab
+  icon: labcoat
+  worn: labcoat
+  held: labcoat
+  states: { icon-open: ":labcoat_open", open-equipped-OUTERCLOTHING: "icons/mob/suit.dmi:labcoat_open", open-inhand-left: "L:labcoat", open-inhand-right: "R:labcoat" }
+- vg: /obj/item/clothing/suit/storage/labcoat/chemist
+  id: VgSuitStorageLabcoatChemist
+  ss14: ClothingOuterCoatLabChem
+  icon: labcoat_chem
+  worn: labcoat_chem
+  held: labcoat
+  states: { icon-open: ":labcoat_chem_open", open-equipped-OUTERCLOTHING: "icons/mob/suit.dmi:labcoat_chem_open", open-inhand-left: "L:labcoat", open-inhand-right: "R:labcoat" }
+- vg: /obj/item/clothing/suit/storage/labcoat/cmo
+  id: VgSuitStorageLabcoatCmo
+  ss14: ClothingOuterCoatLabCmo
+  icon: labcoat_cmo
+  worn: labcoat_cmo
+  held: labcoat
+  states: { icon-open: ":labcoat_cmo_open", open-equipped-OUTERCLOTHING: "icons/mob/suit.dmi:labcoat_cmo_open", open-inhand-left: "L:labcoat", open-inhand-right: "R:labcoat" }
+- vg: /obj/item/clothing/suit/storage/labcoat/genetics
+  id: VgSuitStorageLabcoatGenetics
+  ss14: ClothingOuterCoatLabGene
+  icon: labcoat_gen
+  worn: labcoat_gen
+  held: labcoat
+  states: { icon-open: ":labcoat_gen_open", open-equipped-OUTERCLOTHING: "icons/mob/suit.dmi:labcoat_gen_open", open-inhand-left: "L:labcoat", open-inhand-right: "R:labcoat" }
+- vg: /obj/item/clothing/suit/storage/labcoat/rd
+  id: VgSuitStorageLabcoatRd
+  ss14: ClothingOuterCoatRD
+  icon: labcoat_rd
+  worn: labcoat_rd
+  held: labcoat
+  states: { icon-open: ":labcoat_rd_open", open-equipped-OUTERCLOTHING: "icons/mob/suit.dmi:labcoat_rd_open", open-inhand-left: "L:labcoat", open-inhand-right: "R:labcoat" }
+- vg: /obj/item/clothing/suit/storage/labcoat/science
+  id: VgSuitStorageLabcoatScience
+  ss14: ClothingOuterCoatRnd
+  icon: labcoat_tox
+  worn: labcoat_tox
+  held: labcoat
+  states: { icon-open: ":labcoat_tox_open", open-equipped-OUTERCLOTHING: "icons/mob/suit.dmi:labcoat_tox_open", open-inhand-left: "L:labcoat", open-inhand-right: "R:labcoat" }
+- vg: /obj/item/clothing/suit/storage/labcoat/virologist
+  id: VgSuitStorageLabcoatVirologist
+  ss14: ClothingOuterCoatLabViro
+  icon: labcoat_vir
+  worn: labcoat_vir
+  held: labcoat
+  states: { icon-open: ":labcoat_vir_open", open-equipped-OUTERCLOTHING: "icons/mob/suit.dmi:labcoat_vir_open", open-inhand-left: "L:labcoat", open-inhand-right: "R:labcoat" }
+- vg: /obj/item/clothing/suit/storage/paramedic
+  id: VgSuitStorageParamedic
+  ss14: ClothingOuterCoatParamedicWB
+  states: { icon-open: ":paramedic-vest", open-equipped-OUTERCLOTHING: "icons/mob/suit.dmi:paramedic-vest" }
+- { vg: /obj/item/clothing/under/det, id: VgUnderDet, ss14: ClothingUniformJumpsuitDetective }
+- { vg: /obj/item/clothing/under/lawyer/bluesuit, id: VgUnderLawyerBluesuit, ss14: ClothingUniformJumpsuitLawyerBlue }
+- { vg: /obj/item/clothing/under/rank/atmospheric_technician, id: VgUnderRankAtmosphericTechnician, ss14: ClothingUniformJumpsuitAtmos }
+- { vg: /obj/item/clothing/under/rank/bartender, id: VgUnderRankBartender, ss14: ClothingUniformJumpsuitBartender }
+- { vg: /obj/item/clothing/under/rank/captain, id: VgUnderRankCaptain, ss14: ClothingUniformJumpsuitCaptain }
+- { vg: /obj/item/clothing/under/rank/cargo, id: VgUnderRankCargo, ss14: ClothingUniformJumpsuitQM }
+- { vg: /obj/item/clothing/under/rank/cargotech, id: VgUnderRankCargotech, ss14: ClothingUniformJumpsuitCargo }
+- { vg: /obj/item/clothing/under/rank/chemist, id: VgUnderRankChemist, ss14: ClothingUniformJumpsuitChemistry }
+- { vg: /obj/item/clothing/under/rank/chief_engineer, id: VgUnderRankChiefEngineer, ss14: ClothingUniformJumpsuitChiefEngineer }
+- { vg: /obj/item/clothing/under/rank/chief_medical_officer, id: VgUnderRankChiefMedicalOfficer, ss14: ClothingUniformJumpsuitCMO }
+- { vg: /obj/item/clothing/under/rank/engineer, id: VgUnderRankEngineer, ss14: ClothingUniformJumpsuitEngineering }
+- { vg: /obj/item/clothing/under/rank/geneticist, id: VgUnderRankGeneticist, ss14: ClothingUniformJumpsuitGenetics }
+- { vg: /obj/item/clothing/under/rank/head_of_personnel, id: VgUnderRankHeadOfPersonnel, ss14: ClothingUniformJumpsuitHoP }
+- { vg: /obj/item/clothing/under/rank/head_of_security, id: VgUnderRankHeadOfSecurity, ss14: ClothingUniformJumpsuitHoS }
+- { vg: /obj/item/clothing/under/rank/hydroponics, id: VgUnderRankHydroponics, ss14: ClothingUniformJumpsuitHydroponics }
+- { vg: /obj/item/clothing/under/rank/janitor, id: VgUnderRankJanitor, ss14: ClothingUniformJumpsuitJanitor }
+- { vg: /obj/item/clothing/under/rank/medical, id: VgUnderRankMedical, ss14: ClothingUniformJumpsuitMedicalDoctor }
+- { vg: /obj/item/clothing/under/rank/medical/blue, id: VgUnderRankMedicalBlue, ss14: UniformScrubsColorBlue }
+- { vg: /obj/item/clothing/under/rank/medical/purple, id: VgUnderRankMedicalPurple, ss14: UniformScrubsColorPurple }
+- { vg: /obj/item/clothing/under/rank/medical/paramedic, id: VgUnderRankMedicalParamedic, ss14: ClothingUniformJumpsuitParamedic }
+- { vg: /obj/item/clothing/under/rank/medical/brigmedic, id: VgUnderRankMedicalBrigmedic, ss14: ClothingUniformJumpsuitBrigmedic }
+- { vg: /obj/item/clothing/under/rank/research_director, id: VgUnderRankResearchDirector, ss14: ClothingUniformJumpsuitResearchDirector }
+- { vg: /obj/item/clothing/under/rank/roboticist, id: VgUnderRankRoboticist, ss14: ClothingUniformJumpsuitRoboticist }
+- { vg: /obj/item/clothing/under/rank/scientist, id: VgUnderRankScientist, ss14: ClothingUniformJumpsuitScientist }
+- { vg: /obj/item/clothing/under/rank/security, id: VgUnderRankSecurity, ss14: ClothingUniformJumpsuitSec }
+- { vg: /obj/item/clothing/under/rank/virologist, id: VgUnderRankVirologist, ss14: ClothingUniformJumpsuitVirology }
+- { vg: /obj/item/clothing/under/rank/warden, id: VgUnderRankWarden, ss14: ClothingUniformJumpsuitWarden }
+- { vg: /obj/item/clothing/under/rank/chef, id: VgUnderRankChef, ss14: ClothingUniformJumpsuitChef }
+- { vg: /obj/item/clothing/under/mime, id: VgUnderMime, ss14: ClothingUniformJumpsuitMime }
+- { vg: /obj/item/clothing/under/jester, id: VgUnderJester, ss14: ClothingUniformJumpsuitJester }
+- { vg: /obj/item/clothing/under/rank/chaplain, id: VgUnderRankChaplain, ss14: ClothingUniformJumpsuitChaplain }
+- { vg: /obj/item/clothing/under/rank/clown, id: VgUnderRankClown, ss14: ClothingUniformJumpsuitClown }
+- { vg: /obj/item/clothing/gloves/botanic_leather, id: VgGlovesBotanicLeather, ss14: ClothingHandsGlovesLeather }
+- { vg: /obj/item/clothing/glasses/hud/security/sunglasses, id: VgGlassesHudSecuritySunglasses, ss14: ClothingEyesGlassesSecurity }
+- { vg: /obj/item/clothing/glasses/hud/combinedsecmed, id: VgGlassesHudCombinedsecmed, ss14: ClothingEyesHudMedSec }
+- vg: /obj/item/clothing/shoes/black
+  id: VgShoesBlack
+  ss14: ClothingShoesColorBlack
+  layers: [ { state: icon } ]
+  item: { inhandVisuals: { left: [ { state: inhand-left } ], right: [ { state: inhand-right } ] } }
+  clothing: { clothingVisuals: { shoes: [ { state: equipped-FEET } ] } }
+- vg: /obj/item/clothing/shoes/white
+  id: VgShoesWhite
+  ss14: ClothingShoesColorWhite
+  layers: [ { state: icon } ]
+  item: { inhandVisuals: { left: [ { state: inhand-left } ], right: [ { state: inhand-right } ] } }
+  clothing: { clothingVisuals: { shoes: [ { state: equipped-FEET } ] } }
+- vg: /obj/item/clothing/under/color/grey
+  id: VgUnderGrey
+  ss14: ClothingUniformJumpsuitColorGrey
+  layers: [ { state: icon } ]
+  item: { inhandVisuals: { left: [ { state: inhand-left } ], right: [ { state: inhand-right } ] } }
+  clothing: { clothingVisuals: { jumpsuit: [ { state: equipped-INNERCLOTHING } ] } }
+- { vg: /obj/item/clothing/gloves/white, id: VgGlovesWhite, ss14: ClothingHandsGlovesColorWhite }
+- { vg: /obj/item/weapon/storage/backpack, id: VgBackpack, ss14: ClothingBackpack }
+- { vg: /obj/item/weapon/storage/backpack/captain, id: VgBackpackCaptain, ss14: ClothingBackpackCaptain }
+- { vg: /obj/item/weapon/storage/backpack/industrial, id: VgBackpackIndustrial, ss14: ClothingBackpackEngineering }
+- { vg: /obj/item/weapon/storage/backpack/medic, id: VgBackpackMedic, ss14: ClothingBackpackMedical }
+- { vg: /obj/item/weapon/storage/backpack/clown, id: VgBackpackClown, ss14: ClothingBackpackClown }
+- { vg: /obj/item/weapon/storage/backpack/satchel, id: VgBackpackSatchel, ss14: ClothingBackpackSatchelLeather }
+- { vg: /obj/item/weapon/storage/backpack/satchel_norm, id: VgBackpackSatchelNorm, ss14: ClothingBackpackSatchel }
+- { vg: /obj/item/weapon/storage/backpack/satchel_cap, id: VgBackpackSatchelCap, ss14: ClothingBackpackSatchelCaptain }
+- { vg: /obj/item/weapon/storage/backpack/satchel_chem, id: VgBackpackSatchelChem, ss14: ClothingBackpackSatchelChemistry }
+- { vg: /obj/item/weapon/storage/backpack/satchel_eng, id: VgBackpackSatchelEng, ss14: ClothingBackpackSatchelEngineering }
+- { vg: /obj/item/weapon/storage/backpack/satchel_gen, id: VgBackpackSatchelGen, ss14: ClothingBackpackSatchelGenetics }
+- { vg: /obj/item/weapon/storage/backpack/satchel_hyd, id: VgBackpackSatchelHyd, ss14: ClothingBackpackSatchelHydroponics }
+- { vg: /obj/item/weapon/storage/backpack/satchel_med, id: VgBackpackSatchelMed, ss14: ClothingBackpackSatchelMedical }
+- { vg: /obj/item/weapon/storage/backpack/satchel_sec, id: VgBackpackSatchelSec, ss14: ClothingBackpackSatchelSecurity }
+- { vg: /obj/item/weapon/storage/backpack/satchel_tox, id: VgBackpackSatchelTox, ss14: ClothingBackpackSatchelScience }
+- { vg: /obj/item/weapon/storage/backpack/satchel_vir, id: VgBackpackSatchelVir, ss14: ClothingBackpackSatchelVirology }
+- { vg: /obj/item/device/radio/headset, id: VgHeadset, ss14: ClothingHeadsetGrey, states: { icon_alt: ":headset" } }
+- { vg: /obj/item/device/radio/headset/heads/captain, id: VgHeadsetHeadsCaptain, ss14: ClothingHeadsetAltCommand, states: { icon_alt: ":com_headset" } }
+- { vg: /obj/item/device/radio/headset/heads/hop, id: VgHeadsetHeadsHop, ss14: ClothingHeadsetCommand, states: { icon_alt: ":com_headset" } }
+- { vg: /obj/item/device/radio/headset/heads/hos, id: VgHeadsetHeadsHos, ss14: ClothingHeadsetAltSecurity, states: { icon_alt: ":com_headset" } }
+- { vg: /obj/item/device/radio/headset/headset_cargo, id: VgHeadsetCargo, ss14: ClothingHeadsetCargo, states: { icon_alt: ":cargo_headset" } }
+- { vg: /obj/item/device/radio/headset/headset_mining, id: VgHeadsetMining, ss14: ClothingHeadsetMining, states: { icon_alt: ":mine_headset" } }
+- { vg: /obj/item/device/radio/headset/headset_sec, id: VgHeadsetSec, ss14: ClothingHeadsetSecurity, states: { icon_alt: ":sec_headset" } }
+- { vg: /obj/item/device/detective_scanner, id: VgDetectiveScanner, ss14: ForensicScanner }
+- { vg: /obj/item/weapon/stamp/mime, id: VgStampMime, ss14: RubberStampMime }
+- { vg: /obj/item/weapon/stamp/clown, id: VgStampClown, ss14: RubberStampClown }
+- { vg: /obj/item/toy/crayon/mime, id: VgCrayonMime, ss14: CrayonMime }
+- { vg: /obj/item/toy/crayon/rainbow, id: VgCrayonRainbow, ss14: CrayonRainbow }

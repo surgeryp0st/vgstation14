@@ -1,6 +1,7 @@
 - type: entity
   parent: [ClothingUniformBase, ClothingUniformFoldableBase]
-  id: ClothingUniformJumpsuitChemistry
+  id: SS14ClothingUniformJumpsuitChemistry # VG: dormant; ClothingUniformJumpsuitChemistry is vg13's VgUnderRankChemist
+  categories: [ HideSpawnMenu ] # VG
   name: chemistry jumpsuit
   description: There's some odd stains on this jumpsuit. Hm.
   components:
@@ -9,7 +10,8 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitVirology
+  id: SS14ClothingUniformJumpsuitVirology # VG: dormant; ClothingUniformJumpsuitVirology is vg13's VgUnderRankVirologist
+  categories: [ HideSpawnMenu ] # VG
   name: virology jumpsuit
   description: It's made of a special fiber that gives special protection against biohazards. It has a virologist rank stripe on it.
   components:
@@ -20,7 +22,8 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitGenetics
+  id: SS14ClothingUniformJumpsuitGenetics # VG: dormant; ClothingUniformJumpsuitGenetics is vg13's VgUnderRankGeneticist
+  categories: [ HideSpawnMenu ] # VG
   name: genetics jumpsuit
   description: It's made of a special fiber that gives special protection against biohazards. It has a geneticist rank stripe on it.
   components:
@@ -31,7 +34,8 @@
 
 - type: entity
   parent: [ClothingUniformBase, BaseCommandContraband, ClothingUniformFoldableBase]
-  id: ClothingUniformJumpsuitCMO
+  id: SS14ClothingUniformJumpsuitCMO # VG: dormant; ClothingUniformJumpsuitCMO is vg13's VgUnderRankChiefMedicalOfficer
+  categories: [ HideSpawnMenu ] # VG
   name: chief medical officer's jumpsuit
   description: It's a jumpsuit worn by those with the experience to be Chief Medical Officer. It provides minor biological protection.
   components:
@@ -51,7 +55,8 @@
 
 - type: entity
   parent: [ClothingUniformBase, ClothingUniformFoldableBase]
-  id: ClothingUniformJumpsuitMedicalDoctor
+  id: SS14ClothingUniformJumpsuitMedicalDoctor # VG: dormant; ClothingUniformJumpsuitMedicalDoctor is vg13's VgUnderRankMedical
+  categories: [ HideSpawnMenu ] # VG
   name: medical doctor jumpsuit
   description: It's made of a special fiber that provides minor protection against biohazards. It has a cross on the chest denoting that the wearer is trained medical personnel.
   components:
@@ -60,7 +65,8 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitParamedic
+  id: SS14ClothingUniformJumpsuitParamedic # VG: dormant; ClothingUniformJumpsuitParamedic is vg13's VgUnderRankMedicalParamedic
+  categories: [ HideSpawnMenu ] # VG
   name: paramedic jumpsuit
   description: It's got a plus on it, that's a good thing right?
   components:
@@ -79,3 +85,34 @@
     sprite: Clothing/Uniforms/Jumpsuits/Medical/senior_physician.rsi
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpsuits/Medical/senior_physician.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgUnderRankChemist
+  id: ClothingUniformJumpsuitChemistry
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderRankVirologist
+  id: ClothingUniformJumpsuitVirology
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderRankGeneticist
+  id: ClothingUniformJumpsuitGenetics
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderRankChiefMedicalOfficer
+  id: ClothingUniformJumpsuitCMO
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderRankMedical
+  id: ClothingUniformJumpsuitMedicalDoctor
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderRankMedicalParamedic
+  id: ClothingUniformJumpsuitParamedic
+  categories: [ HideSpawnMenu ]

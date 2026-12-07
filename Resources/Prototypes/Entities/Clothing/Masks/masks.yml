@@ -280,7 +280,8 @@
 
 - type: entity
   parent: ClothingMaskBase
-  id: ClothingMaskMime
+  id: SS14ClothingMaskMime # VG: dormant; ClothingMaskMime is vg13's VgMaskGasMime
+  categories: [ HideSpawnMenu ] # VG
   name: mime mask
   description: The traditional mime's mask. It has an eerie facial posture.
   components:
@@ -300,7 +301,8 @@
 
 - type: entity
   parent: ClothingMaskPullableBase
-  id: ClothingMaskSterile
+  id: SS14ClothingMaskSterile # VG: dormant; ClothingMaskSterile is vg13's VgMaskSurgical
+  categories: [ HideSpawnMenu ] # VG
   name: sterile mask
   description: A sterile mask designed to help prevent the spread of diseases.
   components:
@@ -628,7 +630,7 @@
     sprite: Clothing/Mask/blushingclown.rsi
 
 - type: entity
-  parent: ClothingMaskMime
+  parent: SS14ClothingMaskMime
   id: ClothingMaskBlushingMime
   name: blushing mime mask
   description: Those ruddy cheeks just want to be rubbed.
@@ -639,7 +641,7 @@
     sprite: Clothing/Mask/blushingmime.rsi
 
 - type: entity
-  parent: ClothingMaskMime
+  parent: SS14ClothingMaskMime
   id: ClothingMaskSadMime
   name: sad mime mask
   description: Many people think this is what a real mime mask looks like.
@@ -650,7 +652,7 @@
     sprite: Clothing/Mask/sadmime.rsi
 
 - type: entity
-  parent: ClothingMaskMime
+  parent: SS14ClothingMaskMime
   id: ClothingMaskScaredMime
   name: scared mime mask
   description: Looks like it would scream if it wasn't a mask.
@@ -661,7 +663,7 @@
     sprite: Clothing/Mask/scaredmime.rsi
 
 - type: entity
-  parent: [ClothingMaskMime, BaseSecurityContraband]
+  parent: [SS14ClothingMaskMime, BaseSecurityContraband]
   id: ClothingMaskMimeSecurity
   name: security mime mask
   description: You have the right to remain silent.
@@ -765,4 +767,15 @@
 - type: entity
   parent: VgClownMask
   id: ClothingMaskClown
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgMaskGasMime
+  id: ClothingMaskMime
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgMaskSurgical
+  id: ClothingMaskSterile
   categories: [ HideSpawnMenu ]

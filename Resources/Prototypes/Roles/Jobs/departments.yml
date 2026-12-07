@@ -55,6 +55,7 @@
   - ChiefEngineer
   - StationEngineer
   - TechnicalAssistant
+  - VgMechanic # VG: vg13 job
 
 - type: department
   id: Medical
@@ -68,6 +69,9 @@
   - MedicalIntern
   - Psychologist
   - Paramedic
+  - VgGeneticist # VG: vg13 job
+  - VgVirologist # VG: vg13 job
+  - VgOrderly # VG: vg13 job
 
 - type: department
   id: Science
@@ -78,6 +82,9 @@
   - ResearchDirector
   - Scientist
   - ResearchAssistant
+  - VgXenoarchaeologist # VG: vg13 job
+  - VgXenobiologist # VG: vg13 job
+  - VgRoboticist # VG: vg13 job
 
 - type: department
   id: Security

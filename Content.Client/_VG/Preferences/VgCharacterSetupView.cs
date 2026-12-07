@@ -5,6 +5,7 @@ using Content.Client.Lobby.UI;
 using Content.Client._VG.NanoUI;
 using Content.Client.Lobby.UI.ProfileEditorControls;
 using Content.Client.Players.PlayTimeTracking;
+using Content.Shared._VG.Jobs;
 using Content.Shared._VG.Preferences;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
@@ -321,7 +322,7 @@ public sealed partial class VgCharacterSetupView : BoxContainer
         JobUIComparer.TryCreate(_prototypes, null, out var comparer);
         foreach (var department in departments.OrderBy(d => !d.Primary))
         {
-            var jobs = department.Roles.Select(id => _prototypes.Index(id)).Where(j => j.SetPreference).ToList();
+            var jobs = department.Roles.Select(id => _prototypes.Index(id)).Where(j => j.SetPreference).Where(VgJob).ToList();
             if (comparer != null)
                 jobs.Sort(comparer);
             foreach (var job in jobs)
@@ -345,11 +346,39 @@ public sealed partial class VgCharacterSetupView : BoxContainer
                 var priority = profile.JobPriorities.GetValueOrDefault(job.ID, JobPriority.Never);
                 var allowed = _requirements.IsAllowed(job, profile, out _);
 
-                var rank = Plain(job.LocalizedName, bold: head, color: allowed ? Color.Black : Color.Red);
+                // A job with alt_titles is a link showing the chosen title (GetPlayerAltTitle).
+                Control rank;
+                if (allowed && _prototypes.TryIndex<VgJobPrototype>(job.ID, out var vgJob) && vgJob.AltTitles.Count > 0)
+                {
+                    var chosen = vgJob.TitleOf(profile);
+                    var link = Value(chosen == null ? job.LocalizedName : VgJobPrototype.TitleName(chosen),
+                        () => OpenList("vg-prefs-job-title",
+                            vgJob.AltTitles.Select(t => (VgJobPrototype.TitleName(t), (string?) t))
+                                .Prepend((job.LocalizedName, null)),
+                            title => ChangeSettings(s =>
+                            {
+                                if (title == null)
+                                    s.JobTitles.Remove(job.ID);
+                                else
+                                    s.JobTitles[job.ID] = title;
+                            })));
+                    link.Color = Color.Transparent;
+                    link.Label.FontOverride = VgNanoStyle.Font(bold: head);
+                    link.Label.FontColorOverride = Color.Black;
+                    link.Label.Align = Label.AlignMode.Right;
+                    link.Label.ClipText = true;
+                    rank = link;
+                }
+                else
+                {
+                    var label = Plain(job.LocalizedName, bold: head, color: allowed ? Color.Black : Color.Red);
+                    label.Align = Label.AlignMode.Right;
+                    label.ClipText = true;
+                    rank = label;
+                }
+
                 rank.HorizontalExpand = true;
                 rank.SizeFlagsStretchRatio = 3;
-                rank.Align = Label.AlignMode.Right;
-                rank.ClipText = true;
 
                 // <a class='white'><font color=...>
                 var button = Value(Loc.GetString($"vg-prefs-priority-{priority.ToString().ToLowerInvariant()}"),
@@ -413,6 +442,12 @@ public sealed partial class VgCharacterSetupView : BoxContainer
 
             return p;
         }))));
+    }
+
+    // vg13's job list: SS14's own jobs are not offered (docs/_VG/port-decisions.md). The AI and cyborgs stay SS14's.
+    private bool VgJob(JobPrototype job)
+    {
+        return _prototypes.HasIndex<VgJobPrototype>(job.ID) || job.ID is "StationAi" or "Borg";
     }
 
     private void SetJob(ProtoId<JobPrototype> job, int priority)

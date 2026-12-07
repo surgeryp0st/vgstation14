@@ -1,6 +1,7 @@
 - type: entity
   parent: [ClothingUniformBase, ClothingUniformFoldableBase]
-  id: ClothingUniformJumpsuitBartender
+  id: SS14ClothingUniformJumpsuitBartender # VG: dormant; ClothingUniformJumpsuitBartender is vg13's VgUnderRankBartender
+  categories: [ HideSpawnMenu ] # VG
   name: bartender's uniform
   description: A nice and tidy uniform. Shame about the bar though.
   components:
@@ -35,7 +36,8 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitChaplain
+  id: SS14ClothingUniformJumpsuitChaplain # VG: dormant; ClothingUniformJumpsuitChaplain is vg13's VgUnderRankChaplain
+  categories: [ HideSpawnMenu ] # VG
   name: chaplain's jumpsuit
   description: It's a black jumpsuit, often worn by religious folk.
   components:
@@ -46,7 +48,8 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitChef
+  id: SS14ClothingUniformJumpsuitChef # VG: dormant; ClothingUniformJumpsuitChef is vg13's VgUnderRankChef
+  categories: [ HideSpawnMenu ] # VG
   name: chef uniform
   description: Can't cook without this.
   components:
@@ -57,7 +60,8 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitClown
+  id: SS14ClothingUniformJumpsuitClown # VG: dormant; ClothingUniformJumpsuitClown is vg13's VgUnderRankClown
+  categories: [ HideSpawnMenu ] # VG
   name: clown suit
   description: HONK!
   components:
@@ -71,7 +75,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: ClothingUniformJumpsuitClown
+  parent: SS14ClothingUniformJumpsuitClown
   id: ClothingUniformJumpsuitClownBanana
   name: banana clown suit
   components:
@@ -89,7 +93,8 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitJester
+  id: SS14ClothingUniformJumpsuitJester # VG: dormant; ClothingUniformJumpsuitJester is vg13's VgUnderJester
+  categories: [ HideSpawnMenu ] # VG
   name: jester suit
   description: A jolly dress, well suited to entertain your master, nuncle.
   components:
@@ -99,7 +104,7 @@
     sprite: Clothing/Uniforms/Jumpsuits/Service/jester.rsi
 
 - type: entity
-  parent: ClothingUniformJumpsuitJester
+  parent: SS14ClothingUniformJumpsuitJester
   id: ClothingUniformJumpsuitJesterAlt
   components:
   - type: Sprite
@@ -109,7 +114,8 @@
 
 - type: entity
   parent: [ClothingUniformBase, ClothingUniformFoldableBase]
-  id: ClothingUniformJumpsuitHydroponics
+  id: SS14ClothingUniformJumpsuitHydroponics # VG: dormant; ClothingUniformJumpsuitHydroponics is vg13's VgUnderRankHydroponics
+  categories: [ HideSpawnMenu ] # VG
   name: hydroponics jumpsuit
   description: Has a strong earthy smell to it. Hopefully it's merely dirty as opposed to soiled.
   components:
@@ -118,7 +124,8 @@
 
 - type: entity
   parent: [ClothingUniformBase, ClothingUniformFoldableBase]
-  id: ClothingUniformJumpsuitJanitor
+  id: SS14ClothingUniformJumpsuitJanitor # VG: dormant; ClothingUniformJumpsuitJanitor is vg13's VgUnderRankJanitor
+  categories: [ HideSpawnMenu ] # VG
   name: janitor jumpsuit
   description: The jumpsuit for the poor sop with a mop.
   components:
@@ -127,7 +134,8 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitMime
+  id: SS14ClothingUniformJumpsuitMime # VG: dormant; ClothingUniformJumpsuitMime is vg13's VgUnderMime
+  categories: [ HideSpawnMenu ] # VG
   name: mime suit
   description: ...
   components:
@@ -247,7 +255,7 @@
     sprite: Clothing/Uniforms/Jumpsuits/Service/musician.rsi
 
 - type: entity
-  parent: ClothingUniformJumpsuitClown
+  parent: SS14ClothingUniformJumpsuitClown
   id: ClothingUniformJumpsuitCluwne
   name: cluwne suit
   suffix: Unremoveable
@@ -272,7 +280,8 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitLawyerBlue
+  id: SS14ClothingUniformJumpsuitLawyerBlue # VG: dormant; ClothingUniformJumpsuitLawyerBlue is vg13's VgUnderLawyerBluesuit
+  categories: [ HideSpawnMenu ] # VG
   name: blue lawyer suit
   description: A flashy blue suit worn by lawyers and show-offs.
   components:
@@ -347,4 +356,50 @@
 - type: entity
   parent: VgUnderLawyerOldman
   id: ClothingUniformJumpsuitLawyerGood
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgUnderRankBartender
+  id: ClothingUniformJumpsuitBartender
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderRankChaplain
+  id: ClothingUniformJumpsuitChaplain
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderRankChef
+  id: ClothingUniformJumpsuitChef
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderRankClown
+  id: ClothingUniformJumpsuitClown
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderJester
+  id: ClothingUniformJumpsuitJester
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderRankHydroponics
+  id: ClothingUniformJumpsuitHydroponics
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderRankJanitor
+  id: ClothingUniformJumpsuitJanitor
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderMime
+  id: ClothingUniformJumpsuitMime
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderLawyerBluesuit
+  id: ClothingUniformJumpsuitLawyerBlue
   categories: [ HideSpawnMenu ]

@@ -2662,3 +2662,1368 @@
     sprite: _VG/obj/reskin/boxlightsmixed.rsi
   - type: Item
     sprite: _VG/obj/reskin/boxlightsmixed.rsi
+
+# vg13 /obj/item/clothing/head/det_hat/noir
+- type: entity
+  parent: SS14ClothingHeadHatFedoraGrey
+  id: VgHeadDetHatNoir
+  name: "hat"
+  description: "This hat's been with you for some time now. It was a gift from your ex, and you wore it during the war. Thinking back on it, the war was prettier."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headdethatnoir.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headdethatnoir.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headdethatnoir.rsi
+
+# vg13 /obj/item/clothing/head/hardhat/white
+- type: entity
+  parent: SS14ClothingHeadHatHardhatWhite
+  id: VgHeadHardhatWhite
+  name: "white hard hat"
+  description: "A piece of headgear used in dangerous working conditions to protect the head. Comes with a built-in flashlight."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headhardhatwhite.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headhardhatwhite.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headhardhatwhite.rsi
+
+# vg13 /obj/item/clothing/head/soft/paramedic
+- type: entity
+  parent: SS14ClothingHeadHatParamedicsoft
+  id: VgHeadSoftParamedic
+  name: "paramedic cap"
+  description: "It's a baseball hat in a tasteful blue color."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headsoftparamedic.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headsoftparamedic.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headsoftparamedic.rsi
+
+# vg13 /obj/item/clothing/head/surgery/blue
+- type: entity
+  parent: SS14ClothingHeadHatSurgcapBlue
+  id: VgHeadSurgeryBlue
+  name: "surgical cap"
+  description: "A cap surgeons wear during operations. Keeps their hair from tickling your internal organs. This one is baby blue."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headsurgeryblue.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headsurgeryblue.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headsurgeryblue.rsi
+
+# vg13 /obj/item/clothing/head/surgery/purple
+- type: entity
+  parent: SS14ClothingHeadHatSurgcapPurple
+  id: VgHeadSurgeryPurple
+  name: "surgical cap"
+  description: "A cap surgeons wear during operations. Keeps their hair from tickling your internal organs. This one is deep purple."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headsurgerypurple.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headsurgerypurple.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headsurgerypurple.rsi
+
+# vg13 /obj/item/clothing/head/caphat
+- type: entity
+  parent: SS14ClothingHeadHatCaptain
+  id: VgHeadCaphat
+  name: "captain's hat"
+  description: "It's good being the king."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headcaphat.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headcaphat.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headcaphat.rsi
+
+# vg13 /obj/item/clothing/head/beret
+- type: entity
+  parent: SS14ClothingHeadHatBeret
+  id: VgHeadBeret
+  name: "beret"
+  description: "A beret, an artists favorite headwear."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headberet.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headberet.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headberet.rsi
+
+# vg13 /obj/item/clothing/head/jesterhat
+- type: entity
+  parent: SS14ClothingHeadHatJester
+  id: VgHeadJesterhat
+  name: "jester hat"
+  description: "A hat fit for a fool."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headjesterhat.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headjesterhat.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headjesterhat.rsi
+
+# vg13 /obj/item/clothing/head/nursehat
+- type: entity
+  parent: SS14ClothingHeadNurseHat
+  id: VgHeadNursehat
+  name: "nurse's hat"
+  description: "It allows quick identification of trained medical personnel."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headnursehat.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headnursehat.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headnursehat.rsi
+
+# vg13 /obj/item/clothing/mask/surgical
+- type: entity
+  parent: SS14ClothingMaskSterile
+  id: VgMaskSurgical
+  name: "sterile mask"
+  description: "A sterile mask designed to help prevent the spread of diseases."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/masksurgical.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/masksurgical.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/masksurgical.rsi
+
+# vg13 /obj/item/clothing/mask/gas/mime
+- type: entity
+  parent: SS14ClothingMaskMime
+  id: VgMaskGasMime
+  name: "mime mask"
+  description: "The traditional mime's mask. It has an eerie facial posture."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/maskgasmime.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/maskgasmime.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/maskgasmime.rsi
+
+# vg13 /obj/item/clothing/shoes/jackboots
+- type: entity
+  parent: SS14ClothingShoesBootsJack
+  id: VgShoesJackboots
+  name: "jackboots"
+  description: "Nanotrasen-issue Security combat boots for combat scenarios or combat situations. All combat, all the time."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/shoesjackboots.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/shoesjackboots.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/shoesjackboots.rsi
+
+# vg13 /obj/item/clothing/shoes/laceup
+- type: entity
+  parent: SS14ClothingShoesBootsLaceup
+  id: VgShoesLaceup
+  name: "laceup shoes"
+  description: "The height of fashion, and they're pre-polished!"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/shoeslaceup.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/shoeslaceup.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/shoeslaceup.rsi
+
+# vg13 /obj/item/clothing/shoes/leather
+- type: entity
+  parent: SS14ClothingShoesLeather
+  id: VgShoesLeather
+  name: "leather shoes"
+  description: "A sturdy pair of leather shoes."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/shoesleather.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/shoesleather.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/shoesleather.rsi
+
+# vg13 /obj/item/clothing/shoes/workboots
+- type: entity
+  parent: SS14ClothingShoesBootsWork
+  id: VgShoesWorkboots
+  name: "Workboots"
+  description: "Thick-soled boots for industrial work environments."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/shoesworkboots.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/shoesworkboots.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/shoesworkboots.rsi
+
+# vg13 /obj/item/clothing/shoes/clown_shoes
+- type: entity
+  parent: SS14ClothingShoesClown
+  id: VgShoesClownShoes
+  name: "clown shoes"
+  description: "The prankster's standard-issue clowning shoes. Damn they're huge!"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/shoesclownshoes.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/shoesclownshoes.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/shoesclownshoes.rsi
+
+# vg13 /obj/item/clothing/shoes/jestershoes
+- type: entity
+  parent: SS14ClothingShoesJester
+  id: VgShoesJestershoes
+  name: "Jester Shoes"
+  description: "As worn by the clowns of old."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/shoesjestershoes.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/shoesjestershoes.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/shoesjestershoes.rsi
+
+# vg13 /obj/item/clothing/suit/apron
+- type: entity
+  parent: SS14ClothingOuterApron
+  id: VgSuitApron
+  name: "apron"
+  description: "A basic blue apron."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/suitapron.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/suitapron.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/suitapron.rsi
+
+# vg13 /obj/item/clothing/suit/chef
+- type: entity
+  parent: SS14ClothingOuterApronChef
+  id: VgSuitChef
+  name: "Chef's apron"
+  description: "An apron used by a high class chef."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/suitchef.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/suitchef.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/suitchef.rsi
+
+# vg13 /obj/item/clothing/suit/storage/det_suit
+- type: entity
+  parent: SS14ClothingOuterCoatDetective
+  id: VgSuitStorageDetSuit
+  name: "coat"
+  description: "An 18th-century multi-purpose trenchcoat. Someone who wears this means serious business."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/suitstoragedetsuit.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/suitstoragedetsuit.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/suitstoragedetsuit.rsi
+
+# vg13 /obj/item/clothing/suit/storage/det_suit/noir
+- type: entity
+  parent: SS14ClothingOuterCoatDetectiveLoadoutGrey
+  id: VgSuitStorageDetSuitNoir
+  name: "coat"
+  description: "Ah, your trusty coat. There's a few tears here and there, giving it a more timely look. Or at least, that's what you told yourself when you found out gettin' it repaired would set you back 200 credits."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/suitstoragedetsuitnoir.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/suitstoragedetsuitnoir.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/suitstoragedetsuitnoir.rsi
+
+# vg13 /obj/item/clothing/suit/storage/labcoat
+- type: entity
+  parent: SS14ClothingOuterCoatLab
+  id: VgSuitStorageLabcoat
+  name: "labcoat"
+  description: "A suit that protects against minor chemical spills."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/suitstoragelabcoat.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/suitstoragelabcoat.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/suitstoragelabcoat.rsi
+
+# vg13 /obj/item/clothing/suit/storage/labcoat/chemist
+- type: entity
+  parent: SS14ClothingOuterCoatLabChem
+  id: VgSuitStorageLabcoatChemist
+  name: "chemist labcoat"
+  description: "A suit that protects against minor chemical spills. Has an orange stripe on the shoulder."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/suitstoragelabcoatchemist.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/suitstoragelabcoatchemist.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/suitstoragelabcoatchemist.rsi
+
+# vg13 /obj/item/clothing/suit/storage/labcoat/cmo
+- type: entity
+  parent: SS14ClothingOuterCoatLabCmo
+  id: VgSuitStorageLabcoatCmo
+  name: "chief medical officer's labcoat"
+  description: "Bluer than the standard model."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/suitstoragelabcoatcmo.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/suitstoragelabcoatcmo.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/suitstoragelabcoatcmo.rsi
+
+# vg13 /obj/item/clothing/suit/storage/labcoat/genetics
+- type: entity
+  parent: SS14ClothingOuterCoatLabGene
+  id: VgSuitStorageLabcoatGenetics
+  name: "geneticist labcoat"
+  description: "A suit that protects against minor chemical spills. Has a blue stripe on the shoulder."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/suitstoragelabcoatgenetics.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/suitstoragelabcoatgenetics.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/suitstoragelabcoatgenetics.rsi
+
+# vg13 /obj/item/clothing/suit/storage/labcoat/rd
+- type: entity
+  parent: SS14ClothingOuterCoatRD
+  id: VgSuitStorageLabcoatRd
+  name: "research director's labcoat"
+  description: "It smells like weird science."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/suitstoragelabcoatrd.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/suitstoragelabcoatrd.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/suitstoragelabcoatrd.rsi
+
+# vg13 /obj/item/clothing/suit/storage/labcoat/science
+- type: entity
+  parent: SS14ClothingOuterCoatRnd
+  id: VgSuitStorageLabcoatScience
+  name: "scientist labcoat"
+  description: "A suit that protects against minor chemical spills. Has a purple stripe on the shoulder."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/suitstoragelabcoatscience.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/suitstoragelabcoatscience.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/suitstoragelabcoatscience.rsi
+
+# vg13 /obj/item/clothing/suit/storage/labcoat/virologist
+- type: entity
+  parent: SS14ClothingOuterCoatLabViro
+  id: VgSuitStorageLabcoatVirologist
+  name: "virologist labcoat"
+  description: "A suit that protects against minor chemical spills. Offers slightly more protection against biohazards than the standard model. Has a green stripe on the shoulder."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/suitstoragelabcoatvirologist.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/suitstoragelabcoatvirologist.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/suitstoragelabcoatvirologist.rsi
+
+# vg13 /obj/item/clothing/suit/storage/paramedic
+- type: entity
+  parent: SS14ClothingOuterCoatParamedicWB
+  id: VgSuitStorageParamedic
+  name: "paramedic vest"
+  description: "A hazard vest used in the recovery of bodies."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/suitstorageparamedic.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/suitstorageparamedic.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/suitstorageparamedic.rsi
+
+# vg13 /obj/item/clothing/under/det
+- type: entity
+  parent: SS14ClothingUniformJumpsuitDetective
+  id: VgUnderDet
+  name: "hard-worn suit"
+  description: "Someone who wears this means business."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underdet.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underdet.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underdet.rsi
+
+# vg13 /obj/item/clothing/under/lawyer/bluesuit
+- type: entity
+  parent: SS14ClothingUniformJumpsuitLawyerBlue
+  id: VgUnderLawyerBluesuit
+  name: "Blue Suit"
+  description: "A classy suit and tie."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underlawyerbluesuit.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underlawyerbluesuit.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underlawyerbluesuit.rsi
+
+# vg13 /obj/item/clothing/under/rank/atmospheric_technician
+- type: entity
+  parent: SS14ClothingUniformJumpsuitAtmos
+  id: VgUnderRankAtmosphericTechnician
+  name: "atmospheric technician's jumpsuit"
+  description: "It's a jumpsuit worn by atmospheric technicians."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankatmospherictechnician.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankatmospherictechnician.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankatmospherictechnician.rsi
+
+# vg13 /obj/item/clothing/under/rank/bartender
+- type: entity
+  parent: SS14ClothingUniformJumpsuitBartender
+  id: VgUnderRankBartender
+  name: "bartender's uniform"
+  description: "It looks like it could use some more flair."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankbartender.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankbartender.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankbartender.rsi
+
+# vg13 /obj/item/clothing/under/rank/captain
+- type: entity
+  parent: SS14ClothingUniformJumpsuitCaptain
+  id: VgUnderRankCaptain
+  name: "captain's jumpsuit"
+  description: "It's a blue jumpsuit with some gold markings denoting the rank of \"Captain\"."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankcaptain.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankcaptain.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankcaptain.rsi
+
+# vg13 /obj/item/clothing/under/rank/cargo
+- type: entity
+  parent: SS14ClothingUniformJumpsuitQM
+  id: VgUnderRankCargo
+  name: "quartermaster's jumpsuit"
+  description: "It's a jumpsuit worn by the quartermaster. It's specially designed to prevent back injuries caused by pushing paper."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankcargo.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankcargo.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankcargo.rsi
+
+# vg13 /obj/item/clothing/under/rank/cargotech
+- type: entity
+  parent: SS14ClothingUniformJumpsuitCargo
+  id: VgUnderRankCargotech
+  name: "cargo technician's jumpsuit"
+  description: "Shooooorts! They're comfy and easy to wear!"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankcargotech.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankcargotech.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankcargotech.rsi
+
+# vg13 /obj/item/clothing/under/rank/chemist
+- type: entity
+  parent: SS14ClothingUniformJumpsuitChemistry
+  id: VgUnderRankChemist
+  name: "chemist's jumpsuit"
+  description: "It's made of a special fiber that gives special protection against biohazards. It has a chemist rank stripe on it."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankchemist.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankchemist.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankchemist.rsi
+
+# vg13 /obj/item/clothing/under/rank/chief_engineer
+- type: entity
+  parent: SS14ClothingUniformJumpsuitChiefEngineer
+  id: VgUnderRankChiefEngineer
+  name: "chief engineer's jumpsuit"
+  description: "It's a high visibility jumpsuit given to those engineers insane enough to achieve the rank of \"Chief engineer\". It has minor radiation shielding."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankchiefengineer.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankchiefengineer.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankchiefengineer.rsi
+
+# vg13 /obj/item/clothing/under/rank/chief_medical_officer
+- type: entity
+  parent: SS14ClothingUniformJumpsuitCMO
+  id: VgUnderRankChiefMedicalOfficer
+  name: "chief medical officer's jumpsuit"
+  description: "It's a jumpsuit worn by those with the experience to be \"Chief Medical Officer\". It provides minor biological protection."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankchiefmedicalofficer.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankchiefmedicalofficer.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankchiefmedicalofficer.rsi
+
+# vg13 /obj/item/clothing/under/rank/engineer
+- type: entity
+  parent: SS14ClothingUniformJumpsuitEngineering
+  id: VgUnderRankEngineer
+  name: "engineer's jumpsuit"
+  description: "It's an orange high visibility jumpsuit worn by engineers. It has minor radiation shielding."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankengineer.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankengineer.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankengineer.rsi
+
+# vg13 /obj/item/clothing/under/rank/geneticist
+- type: entity
+  parent: SS14ClothingUniformJumpsuitGenetics
+  id: VgUnderRankGeneticist
+  name: "geneticist's jumpsuit"
+  description: "It's made of a special fiber that gives special protection against biohazards. It has a genetics rank stripe on it."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankgeneticist.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankgeneticist.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankgeneticist.rsi
+
+# vg13 /obj/item/clothing/under/rank/head_of_personnel
+- type: entity
+  parent: SS14ClothingUniformJumpsuitHoP
+  id: VgUnderRankHeadOfPersonnel
+  name: "head of personnel's jumpsuit"
+  description: "It's a jumpsuit worn by someone who works in the position of \"Head of Personnel\"."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankheadofpersonnel.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankheadofpersonnel.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankheadofpersonnel.rsi
+
+# vg13 /obj/item/clothing/under/rank/head_of_security
+- type: entity
+  parent: SS14ClothingUniformJumpsuitHoS
+  id: VgUnderRankHeadOfSecurity
+  name: "head of security's jumpsuit"
+  description: "It's a jumpsuit worn by those few with the dedication to achieve the position of \"Head of Security\". It has additional armor to protect the wearer."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankheadofsecurity.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankheadofsecurity.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankheadofsecurity.rsi
+
+# vg13 /obj/item/clothing/under/rank/hydroponics
+- type: entity
+  parent: SS14ClothingUniformJumpsuitHydroponics
+  id: VgUnderRankHydroponics
+  name: "hydroponicist's jumpsuit"
+  description: "It's a jumpsuit designed to protect against minor plant-related hazards."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankhydroponics.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankhydroponics.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankhydroponics.rsi
+
+# vg13 /obj/item/clothing/under/rank/janitor
+- type: entity
+  parent: SS14ClothingUniformJumpsuitJanitor
+  id: VgUnderRankJanitor
+  name: "janitor's jumpsuit"
+  description: "It's the official uniform of the station's janitor. It has minor protection from biohazards."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankjanitor.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankjanitor.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankjanitor.rsi
+
+# vg13 /obj/item/clothing/under/rank/medical
+- type: entity
+  parent: SS14ClothingUniformJumpsuitMedicalDoctor
+  id: VgUnderRankMedical
+  name: "medical doctor's jumpsuit"
+  description: "It's made of a special fiber that provides minor protection against biohazards. It has a cross on the chest denoting that the wearer is trained medical personnel."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankmedical.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankmedical.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankmedical.rsi
+
+# vg13 /obj/item/clothing/under/rank/medical/blue
+- type: entity
+  parent: SS14UniformScrubsColorBlue
+  id: VgUnderRankMedicalBlue
+  name: "medical scrubs"
+  description: "They're made of a special fiber that provides minor protection against biohazards. These are in baby blue."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankmedicalblue.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankmedicalblue.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankmedicalblue.rsi
+
+# vg13 /obj/item/clothing/under/rank/medical/purple
+- type: entity
+  parent: SS14UniformScrubsColorPurple
+  id: VgUnderRankMedicalPurple
+  name: "medical scrubs"
+  description: "They're made of a special fiber that provides minor protection against biohazards. These are in deep purple."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankmedicalpurple.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankmedicalpurple.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankmedicalpurple.rsi
+
+# vg13 /obj/item/clothing/under/rank/medical/paramedic
+- type: entity
+  parent: SS14ClothingUniformJumpsuitParamedic
+  id: VgUnderRankMedicalParamedic
+  name: "paramedic's jumpsuit"
+  description: "It's made of a special fiber that provides minor protection against biohazards and radiation. It has a cross on the chest denoting that the wearer is trained medical personnel."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankmedicalparamedic.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankmedicalparamedic.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankmedicalparamedic.rsi
+
+# vg13 /obj/item/clothing/under/rank/medical/brigmedic
+- type: entity
+  parent: SS14ClothingUniformJumpsuitBrigmedic
+  id: VgUnderRankMedicalBrigmedic
+  name: "brig medic's jumpsuit"
+  description: "It's made of a special fiber that provides minor protection against biohazards and radiation. It has a cross on the chest denoting that the wearer is trained medical personnel."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankmedicalbrigmedic.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankmedicalbrigmedic.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankmedicalbrigmedic.rsi
+
+# vg13 /obj/item/clothing/under/rank/research_director
+- type: entity
+  parent: SS14ClothingUniformJumpsuitResearchDirector
+  id: VgUnderRankResearchDirector
+  name: "research director's jumpsuit"
+  description: "It's a jumpsuit worn by those with the know-how to achieve the position of \"Research Director\". Its fabric provides minor protection from biological contaminants."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankresearchdirector.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankresearchdirector.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankresearchdirector.rsi
+
+# vg13 /obj/item/clothing/under/rank/roboticist
+- type: entity
+  parent: SS14ClothingUniformJumpsuitRoboticist
+  id: VgUnderRankRoboticist
+  name: "roboticist's jumpsuit"
+  description: "It's a slimming black jumpsuit with reinforced seams; great for industrial work."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankroboticist.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankroboticist.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankroboticist.rsi
+
+# vg13 /obj/item/clothing/under/rank/scientist
+- type: entity
+  parent: SS14ClothingUniformJumpsuitScientist
+  id: VgUnderRankScientist
+  name: "scientist's jumpsuit"
+  description: "It's made of a special fiber that provides minor protection against bombs. It has markings that denote the wearer as a scientist."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankscientist.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankscientist.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankscientist.rsi
+
+# vg13 /obj/item/clothing/under/rank/security
+- type: entity
+  parent: SS14ClothingUniformJumpsuitSec
+  id: VgUnderRankSecurity
+  name: "security officer's jumpsuit"
+  description: "A jumpsuit made of strong material, providing robust protection."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underranksecurity.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underranksecurity.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underranksecurity.rsi
+
+# vg13 /obj/item/clothing/under/rank/virologist
+- type: entity
+  parent: SS14ClothingUniformJumpsuitVirology
+  id: VgUnderRankVirologist
+  name: "virologist's jumpsuit"
+  description: "It's made of a special fiber that gives special protection against biohazards. It has a virologist rank stripe on it."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankvirologist.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankvirologist.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankvirologist.rsi
+
+# vg13 /obj/item/clothing/under/rank/warden
+- type: entity
+  parent: SS14ClothingUniformJumpsuitWarden
+  id: VgUnderRankWarden
+  name: "warden's jumpsuit"
+  description: "A jumpsuit made of strong material, providing robust protection. It has the word \"WARDEN\" written on the shoulders."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankwarden.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankwarden.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankwarden.rsi
+
+# vg13 /obj/item/clothing/under/rank/chef
+- type: entity
+  parent: SS14ClothingUniformJumpsuitChef
+  id: VgUnderRankChef
+  name: "chef's uniform"
+  description: "It's an apron which is given only to the most hardcore chefs in space."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankchef.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankchef.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankchef.rsi
+
+# vg13 /obj/item/clothing/under/mime
+- type: entity
+  parent: SS14ClothingUniformJumpsuitMime
+  id: VgUnderMime
+  name: "mime's outfit"
+  description: "It's not very colourful."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/undermime.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/undermime.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/undermime.rsi
+
+# vg13 /obj/item/clothing/under/jester
+- type: entity
+  parent: SS14ClothingUniformJumpsuitJester
+  id: VgUnderJester
+  name: "jester suit"
+  description: "Only a fool would wear such a suit."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underjester.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underjester.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underjester.rsi
+
+# vg13 /obj/item/clothing/under/rank/chaplain
+- type: entity
+  parent: SS14ClothingUniformJumpsuitChaplain
+  id: VgUnderRankChaplain
+  name: "chaplain's jumpsuit"
+  description: "It's a black jumpsuit, often worn by religious folk."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankchaplain.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankchaplain.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankchaplain.rsi
+
+# vg13 /obj/item/clothing/under/rank/clown
+- type: entity
+  parent: SS14ClothingUniformJumpsuitClown
+  id: VgUnderRankClown
+  name: "clown suit"
+  description: "'HONK!'"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/underrankclown.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/underrankclown.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/underrankclown.rsi
+
+# vg13 /obj/item/clothing/gloves/botanic_leather
+- type: entity
+  parent: SS14ClothingHandsGlovesLeather
+  id: VgGlovesBotanicLeather
+  name: "botany gloves"
+  description: "These leather gloves protect against thorns, barbs, prickles, spikes and other harmful objects of floral origin."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/glovesbotanicleather.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/glovesbotanicleather.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/glovesbotanicleather.rsi
+
+# vg13 /obj/item/clothing/glasses/hud/security/sunglasses
+- type: entity
+  parent: SS14ClothingEyesGlassesSecurity
+  id: VgGlassesHudSecuritySunglasses
+  name: "HUDSunglasses"
+  description: "Sunglasses with a HUD."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/glasseshudsecuritysunglasses.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/glasseshudsecuritysunglasses.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/glasseshudsecuritysunglasses.rsi
+
+# vg13 /obj/item/clothing/glasses/hud/combinedsecmed
+- type: entity
+  parent: SS14ClothingEyesHudMedSec
+  id: VgGlassesHudCombinedsecmed
+  name: "combined health and security HUD"
+  description: "Two scanners synced up and able to provide both health and security information at once."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/glasseshudcombinedsecmed.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/glasseshudcombinedsecmed.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/glasseshudcombinedsecmed.rsi
+
+# vg13 /obj/item/clothing/shoes/black
+- type: entity
+  parent: SS14ClothingShoesColorBlack
+  id: VgShoesBlack
+  name: "black shoes"
+  description: "A pair of black shoes."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/shoesblack.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/reskin/shoesblack.rsi
+    inhandVisuals:
+      left:
+      - state: inhand-left
+      right:
+      - state: inhand-right
+  - type: Clothing
+    sprite: _VG/obj/reskin/shoesblack.rsi
+    clothingVisuals:
+      shoes:
+      - state: equipped-FEET
+
+# vg13 /obj/item/clothing/shoes/white
+- type: entity
+  parent: SS14ClothingShoesColorWhite
+  id: VgShoesWhite
+  name: "white shoes"
+  description: "Comfortable-looking shoes."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/shoeswhite.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/reskin/shoeswhite.rsi
+    inhandVisuals:
+      left:
+      - state: inhand-left
+      right:
+      - state: inhand-right
+  - type: Clothing
+    sprite: _VG/obj/reskin/shoeswhite.rsi
+    clothingVisuals:
+      shoes:
+      - state: equipped-FEET
+
+# vg13 /obj/item/clothing/under/color/grey
+- type: entity
+  parent: SS14ClothingUniformJumpsuitColorGrey
+  id: VgUnderGrey
+  name: "grey jumpsuit"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/undergrey.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/reskin/undergrey.rsi
+    inhandVisuals:
+      left:
+      - state: inhand-left
+      right:
+      - state: inhand-right
+  - type: Clothing
+    sprite: _VG/obj/reskin/undergrey.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+
+# vg13 /obj/item/clothing/gloves/white
+- type: entity
+  parent: SS14ClothingHandsGlovesColorWhite
+  id: VgGlovesWhite
+  name: "white gloves"
+  description: "These look pretty fancy."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/gloveswhite.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/gloveswhite.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/gloveswhite.rsi
+
+# vg13 /obj/item/weapon/storage/backpack
+- type: entity
+  parent: SS14ClothingBackpack
+  id: VgBackpack
+  name: "backpack"
+  description: "You wear this on your back and put items into it."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/backpack.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/backpack.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/backpack.rsi
+
+# vg13 /obj/item/weapon/storage/backpack/captain
+- type: entity
+  parent: SS14ClothingBackpackCaptain
+  id: VgBackpackCaptain
+  name: "captain's backpack"
+  description: "It's a special backpack made exclusively for Nanotrasen officers."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/backpackcaptain.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/backpackcaptain.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/backpackcaptain.rsi
+
+# vg13 /obj/item/weapon/storage/backpack/industrial
+- type: entity
+  parent: SS14ClothingBackpackEngineering
+  id: VgBackpackIndustrial
+  name: "industrial backpack"
+  description: "It's a tough backpack for the daily grind of station life."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/backpackindustrial.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/backpackindustrial.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/backpackindustrial.rsi
+
+# vg13 /obj/item/weapon/storage/backpack/medic
+- type: entity
+  parent: SS14ClothingBackpackMedical
+  id: VgBackpackMedic
+  name: "medical backpack"
+  description: "It's a backpack especially designed for use in a sterile environment."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/backpackmedic.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/backpackmedic.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/backpackmedic.rsi
+
+# vg13 /obj/item/weapon/storage/backpack/clown
+- type: entity
+  parent: SS14ClothingBackpackClown
+  id: VgBackpackClown
+  name: "Giggles Von Honkerton"
+  description: "It's a backpack made by Honk! Co."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/backpackclown.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/backpackclown.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/backpackclown.rsi
+
+# vg13 /obj/item/weapon/storage/backpack/satchel
+- type: entity
+  parent: SS14ClothingBackpackSatchelLeather
+  id: VgBackpackSatchel
+  name: "leather satchel"
+  description: "It's a very fancy satchel made with fine leather."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/backpacksatchel.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/backpacksatchel.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/backpacksatchel.rsi
+
+# vg13 /obj/item/weapon/storage/backpack/satchel_norm
+- type: entity
+  parent: SS14ClothingBackpackSatchel
+  id: VgBackpackSatchelNorm
+  name: "satchel"
+  description: "A trendy looking satchel."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/backpacksatchelnorm.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/backpacksatchelnorm.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/backpacksatchelnorm.rsi
+
+# vg13 /obj/item/weapon/storage/backpack/satchel_cap
+- type: entity
+  parent: SS14ClothingBackpackSatchelCaptain
+  id: VgBackpackSatchelCap
+  name: "captain's satchel"
+  description: "An exclusive satchel for Nanotrasen officers."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/backpacksatchelcap.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/backpacksatchelcap.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/backpacksatchelcap.rsi
+
+# vg13 /obj/item/weapon/storage/backpack/satchel_chem
+- type: entity
+  parent: SS14ClothingBackpackSatchelChemistry
+  id: VgBackpackSatchelChem
+  name: "chemist satchel"
+  description: "A sterile satchel with chemist colours."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/backpacksatchelchem.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/backpacksatchelchem.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/backpacksatchelchem.rsi
+
+# vg13 /obj/item/weapon/storage/backpack/satchel_eng
+- type: entity
+  parent: SS14ClothingBackpackSatchelEngineering
+  id: VgBackpackSatchelEng
+  name: "industrial satchel"
+  description: "A tough satchel with extra pockets."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/backpacksatcheleng.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/backpacksatcheleng.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/backpacksatcheleng.rsi
+
+# vg13 /obj/item/weapon/storage/backpack/satchel_gen
+- type: entity
+  parent: SS14ClothingBackpackSatchelGenetics
+  id: VgBackpackSatchelGen
+  name: "geneticist satchel"
+  description: "A sterile satchel with geneticist colours."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/backpacksatchelgen.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/backpacksatchelgen.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/backpacksatchelgen.rsi
+
+# vg13 /obj/item/weapon/storage/backpack/satchel_hyd
+- type: entity
+  parent: SS14ClothingBackpackSatchelHydroponics
+  id: VgBackpackSatchelHyd
+  name: "hydroponics satchel"
+  description: "A green satchel for plant related work."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/backpacksatchelhyd.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/backpacksatchelhyd.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/backpacksatchelhyd.rsi
+
+# vg13 /obj/item/weapon/storage/backpack/satchel_med
+- type: entity
+  parent: SS14ClothingBackpackSatchelMedical
+  id: VgBackpackSatchelMed
+  name: "medical satchel"
+  description: "A sterile satchel used in medical departments."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/backpacksatchelmed.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/backpacksatchelmed.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/backpacksatchelmed.rsi
+
+# vg13 /obj/item/weapon/storage/backpack/satchel_sec
+- type: entity
+  parent: SS14ClothingBackpackSatchelSecurity
+  id: VgBackpackSatchelSec
+  name: "security satchel"
+  description: "A robust satchel for security related needs."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/backpacksatchelsec.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/backpacksatchelsec.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/backpacksatchelsec.rsi
+
+# vg13 /obj/item/weapon/storage/backpack/satchel_tox
+- type: entity
+  parent: SS14ClothingBackpackSatchelScience
+  id: VgBackpackSatchelTox
+  name: "scientist satchel"
+  description: "Useful for holding research materials."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/backpacksatcheltox.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/backpacksatcheltox.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/backpacksatcheltox.rsi
+
+# vg13 /obj/item/weapon/storage/backpack/satchel_vir
+- type: entity
+  parent: SS14ClothingBackpackSatchelVirology
+  id: VgBackpackSatchelVir
+  name: "virologist satchel"
+  description: "A sterile satchel with virologist colours."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/backpacksatchelvir.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/backpacksatchelvir.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/backpacksatchelvir.rsi
+
+# vg13 /obj/item/device/radio/headset
+- type: entity
+  parent: SS14ClothingHeadsetGrey
+  id: VgHeadset
+  name: "radio headset"
+  description: "An updated, modular intercom that fits over the head. Takes encryption keys."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headset.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headset.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headset.rsi
+
+# vg13 /obj/item/device/radio/headset/heads/captain
+- type: entity
+  parent: SS14ClothingHeadsetAltCommand
+  id: VgHeadsetHeadsCaptain
+  name: "captain's headset"
+  description: "The headset of the boss. Channels are as follows: :c - command, :s - security, :e - engineering, :u - supply, :d - service, :m - medical, :n - science."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headsetheadscaptain.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headsetheadscaptain.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headsetheadscaptain.rsi
+
+# vg13 /obj/item/device/radio/headset/heads/hop
+- type: entity
+  parent: SS14ClothingHeadsetCommand
+  id: VgHeadsetHeadsHop
+  name: "head of personnel's headset"
+  description: "The headset of the guy who will one day be captain. Channels are as follows: :u - supply, :d - service, :c - command, :s - security."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headsetheadshop.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headsetheadshop.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headsetheadshop.rsi
+
+# vg13 /obj/item/device/radio/headset/heads/hos
+- type: entity
+  parent: SS14ClothingHeadsetAltSecurity
+  id: VgHeadsetHeadsHos
+  name: "head of security's headset"
+  description: "The headset of the man who protects your worthless lifes. To access the security channel, use :s. For command, use :c."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headsetheadshos.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headsetheadshos.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headsetheadshos.rsi
+
+# vg13 /obj/item/device/radio/headset/headset_cargo
+- type: entity
+  parent: SS14ClothingHeadsetCargo
+  id: VgHeadsetCargo
+  name: "supply radio headset"
+  description: "A headset used by the QM and his slaves. To access the supply channel, use :u."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headsetcargo.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headsetcargo.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headsetcargo.rsi
+
+# vg13 /obj/item/device/radio/headset/headset_mining
+- type: entity
+  parent: SS14ClothingHeadsetMining
+  id: VgHeadsetMining
+  name: "supply radio headset"
+  description: "A headset used by the shaft miners to be yelled at from the QM and R&D at the same time. Channels are as follows: :u - supply, :n - science."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headsetmining.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headsetmining.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headsetmining.rsi
+
+# vg13 /obj/item/device/radio/headset/headset_sec
+- type: entity
+  parent: SS14ClothingHeadsetSecurity
+  id: VgHeadsetSec
+  name: "security radio headset"
+  description: "This is used by your elite security force. To access the security channel, use :s."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headsetsec.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headsetsec.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headsetsec.rsi
+
+# vg13 /obj/item/device/detective_scanner
+- type: entity
+  parent: SS14ForensicScanner
+  id: VgDetectiveScanner
+  name: "forensic scanner"
+  description: "Used to scan objects for DNA and fingerprints."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/detectivescanner.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/detectivescanner.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/detectivescanner.rsi
+
+# vg13 /obj/item/weapon/stamp/mime
+- type: entity
+  parent: SS14RubberStampMime
+  id: VgStampMime
+  name: "mimes's rubber stamp"
+  description: "A rubber stamp for stamping important documents."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/stampmime.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/stampmime.rsi
+
+# vg13 /obj/item/weapon/stamp/clown
+- type: entity
+  parent: SS14RubberStampClown
+  id: VgStampClown
+  name: "clown's rubber stamp"
+  description: "A rubber stamp for stamping important documents."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/stampclown.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/stampclown.rsi
+
+# vg13 /obj/item/toy/crayon/mime
+- type: entity
+  parent: SS14CrayonMime
+  id: VgCrayonMime
+  name: "crayon"
+  description: "A very sad-looking crayon."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/crayonmime.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/crayonmime.rsi
+
+# vg13 /obj/item/toy/crayon/rainbow
+- type: entity
+  parent: SS14CrayonRainbow
+  id: VgCrayonRainbow
+  name: "crayon"
+  description: "A colourful crayon. Looks tasty. Mmmm..."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/crayonrainbow.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/crayonrainbow.rsi

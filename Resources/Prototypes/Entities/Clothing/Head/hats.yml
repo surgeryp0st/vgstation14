@@ -11,7 +11,8 @@
 
 - type: entity
   parent: ClothingHeadBase
-  id: ClothingHeadHatBeret
+  id: SS14ClothingHeadHatBeret # VG: dormant; ClothingHeadHatBeret is vg13's VgHeadBeret
+  categories: [ HideSpawnMenu ] # VG
   name: beret
   description: An artist's favorite headwear.
   components:
@@ -272,7 +273,8 @@
 
 - type: entity
   parent: [ClothingHeadBase, BaseCommandContraband]
-  id: ClothingHeadHatCaptain
+  id: SS14ClothingHeadHatCaptain # VG: dormant; ClothingHeadHatCaptain is vg13's VgHeadCaphat
+  categories: [ HideSpawnMenu ] # VG
   name: captain's hardhat
   description: Feels good being the king.
   components:
@@ -376,7 +378,8 @@
 
 - type: entity
   parent: SS14ClothingHeadHatFedoraBrown
-  id: ClothingHeadHatFedoraGrey
+  id: SS14ClothingHeadHatFedoraGrey # VG: dormant; ClothingHeadHatFedoraGrey is vg13's VgHeadDetHatNoir
+  categories: [ HideSpawnMenu ] # VG
   name: grey fedora
   description: A grey fedora.
   components:
@@ -588,7 +591,8 @@
 
 - type: entity
   parent: ClothingHeadBase
-  id: ClothingHeadHatSurgcapBlue
+  id: SS14ClothingHeadHatSurgcapBlue # VG: dormant; ClothingHeadHatSurgcapBlue is vg13's VgHeadSurgeryBlue
+  categories: [ HideSpawnMenu ] # VG
   name: blue surgical cap
   description: A blue cap surgeons wear during operations. Keeps their hair from tickling your internal organs.
   components:
@@ -626,7 +630,8 @@
 
 - type: entity
   parent: ClothingHeadBase
-  id: ClothingHeadHatSurgcapPurple
+  id: SS14ClothingHeadHatSurgcapPurple # VG: dormant; ClothingHeadHatSurgcapPurple is vg13's VgHeadSurgeryPurple
+  categories: [ HideSpawnMenu ] # VG
   name: purple surgical cap
   description: A purple cap surgeons wear during operations. Keeps their hair from tickling your internal organs.
   components:
@@ -981,7 +986,8 @@
 
 - type: entity
   parent: ClothingHeadBase
-  id: ClothingHeadNurseHat
+  id: SS14ClothingHeadNurseHat # VG: dormant; ClothingHeadNurseHat is vg13's VgHeadNursehat
+  categories: [ HideSpawnMenu ] # VG
   name: nurse hat
   description: Somehow I feel I'm not supposed to leave this place.
   components:
@@ -1025,7 +1031,8 @@
 
 - type: entity
   parent: ClothingHeadBase
-  id: ClothingHeadHatJester
+  id: SS14ClothingHeadHatJester # VG: dormant; ClothingHeadHatJester is vg13's VgHeadJesterhat
+  categories: [ HideSpawnMenu ] # VG
   name: jester hat
   description: A hat with bells, to add some merriness to your head.
   components:
@@ -1035,7 +1042,7 @@
       sprite: Clothing/Head/Hats/jester.rsi
 
 - type: entity
-  parent: ClothingHeadHatJester
+  parent: SS14ClothingHeadHatJester
   id: ClothingHeadHatJesterAlt
   components:
     - type: Sprite
@@ -1615,4 +1622,40 @@
 - type: entity
   parent: VgUshanka
   id: ClothingHeadHatUshanka
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgHeadBeret
+  id: ClothingHeadHatBeret
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHeadCaphat
+  id: ClothingHeadHatCaptain
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHeadDetHatNoir
+  id: ClothingHeadHatFedoraGrey
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHeadSurgeryBlue
+  id: ClothingHeadHatSurgcapBlue
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHeadSurgeryPurple
+  id: ClothingHeadHatSurgcapPurple
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHeadNursehat
+  id: ClothingHeadNurseHat
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHeadJesterhat
+  id: ClothingHeadHatJester
   categories: [ HideSpawnMenu ]

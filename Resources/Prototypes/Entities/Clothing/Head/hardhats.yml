@@ -107,7 +107,8 @@
 
 - type: entity
   parent: ClothingHeadHatHardhatBase
-  id: ClothingHeadHatHardhatWhite
+  id: SS14ClothingHeadHatHardhatWhite # VG: dormant; ClothingHeadHatHardhatWhite is vg13's VgHeadHardhatWhite
+  categories: [ HideSpawnMenu ] # VG
   name: white hard hat
   description: A hard hat, painted in white, used in dangerous working conditions to protect the head. Comes with a built-in flashlight.
   components:
@@ -153,4 +154,10 @@
 - type: entity
   parent: VgHardhat
   id: ClothingHeadHatHardhatYellow
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgHeadHardhatWhite
+  id: ClothingHeadHatHardhatWhite
   categories: [ HideSpawnMenu ]

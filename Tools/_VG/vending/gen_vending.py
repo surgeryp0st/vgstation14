@@ -514,6 +514,11 @@ def main():
 
     open(OUT_PROTO, 'w', encoding='utf-8', newline='\n').write(''.join(protos))
     write_machines(machines)
+    # vg13 clothing the job outfits want as well (Tools/_VG/jobs/gen_jobs.py reads the same list).
+    for line in open(os.path.join(HERE, '..', 'jobs', 'clothing.txt'), encoding='utf-8'):
+        path = line.strip()
+        if path and not path.startswith('#') and not clothing.want(path):
+            print('job clothing: no vg13 sprites found for', path)
     clothing.write()
     open(OUT_DRINKS, 'w', encoding='utf-8', newline='\n').write(''.join(out))
     os.makedirs(os.path.dirname(OUT_FTL), exist_ok=True)

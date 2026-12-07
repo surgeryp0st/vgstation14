@@ -1,6 +1,7 @@
 - type: entity
   parent: [ClothingUniformBase, BaseCommandContraband]
-  id: ClothingUniformJumpsuitResearchDirector
+  id: SS14ClothingUniformJumpsuitResearchDirector # VG: dormant; ClothingUniformJumpsuitResearchDirector is vg13's VgUnderRankResearchDirector
+  categories: [ HideSpawnMenu ] # VG
   name: research director's turtleneck
   description: It's a turtleneck worn by those with the know-how to achieve the position of Research Director. Its fabric provides minor protection from biological contaminants.
   components:
@@ -11,7 +12,8 @@
 
 - type: entity
   parent: [ClothingUniformBase, ClothingUniformFoldableBase]
-  id: ClothingUniformJumpsuitScientist
+  id: SS14ClothingUniformJumpsuitScientist # VG: dormant; ClothingUniformJumpsuitScientist is vg13's VgUnderRankScientist
+  categories: [ HideSpawnMenu ] # VG
   name: scientist jumpsuit
   description: It's made of a special fiber that increases perceived intelligence and decreases personal ethics. It has markings that denote the wearer as a scientist.
   components:
@@ -31,7 +33,8 @@
 
 - type: entity
   parent: [ClothingUniformBase, ClothingUniformFoldableBase]
-  id: ClothingUniformJumpsuitRoboticist
+  id: SS14ClothingUniformJumpsuitRoboticist # VG: dormant; ClothingUniformJumpsuitRoboticist is vg13's VgUnderRankRoboticist
+  categories: [ HideSpawnMenu ] # VG
   name: roboticist jumpsuit
   description: It's a slimming black with reinforced seams; great for industrial work.
   components:
@@ -48,3 +51,19 @@
     sprite: Clothing/Uniforms/Jumpsuits/Science/senior_researcher.rsi
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpsuits/Science/senior_researcher.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgUnderRankResearchDirector
+  id: ClothingUniformJumpsuitResearchDirector
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderRankScientist
+  id: ClothingUniformJumpsuitScientist
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderRankRoboticist
+  id: ClothingUniformJumpsuitRoboticist
+  categories: [ HideSpawnMenu ]

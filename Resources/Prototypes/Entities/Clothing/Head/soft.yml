@@ -309,7 +309,8 @@
 
 - type: entity
   parent: ClothingHeadHeadHatBaseFlippable
-  id: ClothingHeadHatParamedicsoft
+  id: SS14ClothingHeadHatParamedicsoft # VG: dormant; ClothingHeadHatParamedicsoft is vg13's VgHeadSoftParamedic
+  categories: [ HideSpawnMenu ] # VG
   name: paramedic cap
   description: A blue baseball cap with a cross on the front.
   components:
@@ -345,4 +346,10 @@
 - type: entity
   parent: VgSoftCapGrey
   id: ClothingHeadHatGreysoft
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgHeadSoftParamedic
+  id: ClothingHeadHatParamedicsoft
   categories: [ HideSpawnMenu ]

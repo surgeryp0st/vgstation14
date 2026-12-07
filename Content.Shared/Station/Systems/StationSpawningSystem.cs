@@ -373,6 +373,17 @@ public sealed partial class StationSpawningSystem : EntitySystem
             }
         }
 
+        // VG: a job with vg13's outfit (vgJob) wears that instead of SS14's loadout and starting gear (VgJobSystem, server-side)
+        if (job != null && ProtoMan.HasIndex<Content.Shared._VG.Jobs.VgJobPrototype>(job.Value.Id))
+        {
+            if (loadout != null)
+                EquipRoleName(entity.Value, loadout, roleProto!);
+
+            var vgJobGear = new Content.Shared._VG.Jobs.VgJobGearEvent(job.Value, profile);
+            RaiseLocalEvent(entity.Value, ref vgJobGear);
+        }
+        else
+        {
         if (loadout != null)
         {
             EquipRoleLoadout(entity.Value, loadout, roleProto!);
@@ -383,6 +394,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
             var startingGear = ProtoMan.Index<StartingGearPrototype>(prototype.StartingGear);
             EquipStartingGear(entity.Value, startingGear, raiseEvent: false);
         }
+        } // VG
 
         // VG: the species' own job outfit (VgSpeciesGearSystem, server-side)
         var vgGear = new Content.Shared._VG.Species.VgSpeciesGearEvent(job);

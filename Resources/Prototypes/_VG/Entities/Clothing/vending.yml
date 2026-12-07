@@ -1084,6 +1084,19 @@
   - type: Clothing
     sprite: _VG/obj/clothing/head/maidhat.rsi
 
+# vg13 /obj/item/clothing/head/mailman
+- type: entity
+  parent: ClothingHeadBase
+  id: VgClothingHeadMailman
+  name: "mailman's hat"
+  description: "'Right-on-time' mail service head wear."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/head/mailman.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/head/mailman.rsi
+
 # vg13 /obj/item/clothing/head/mitre
 - type: entity
   parent: ClothingHeadBase
@@ -1256,6 +1269,19 @@
     state: icon
   - type: Clothing
     sprite: _VG/obj/clothing/head/soft_blue.rsi
+
+# vg13 /obj/item/clothing/head/soft/bridgeofficer
+- type: entity
+  parent: ClothingHeadBase
+  id: VgClothingHeadSoftBridgeofficer
+  name: "bridge officer cap"
+  description: "It's a baseball hat in a tasteful blue color."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/head/soft_bridgeofficer.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/head/soft_bridgeofficer.rsi
 
 # vg13 /obj/item/clothing/head/soft/green
 - type: entity
@@ -2023,6 +2049,19 @@
   - type: Clothing
     sprite: _VG/obj/clothing/shoes/megaboots.rsi
 
+# vg13 /obj/item/clothing/shoes/mime
+- type: entity
+  parent: ClothingShoesBase
+  id: VgClothingShoesMime
+  name: "mime shoes"
+  description: "Comfortable-looking shoes."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/shoes/mime.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/shoes/mime.rsi
+
 # vg13 /obj/item/clothing/shoes/protoboots
 - type: entity
   parent: ClothingShoesBase
@@ -2674,6 +2713,32 @@
   - type: Item
     sprite: _VG/obj/clothing/suit/sonicsuit.rsi
 
+# vg13 /obj/item/clothing/suit/storage/forensics/blue
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: VgClothingSuitStorageForensicsBlue
+  name: "blue jacket"
+  description: "A blue forensics technician jacket."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/suit/storage_forensics_blue.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/suit/storage_forensics_blue.rsi
+
+# vg13 /obj/item/clothing/suit/storage/fr_jacket
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: VgClothingSuitStorageFrJacket
+  name: "first responder jacket"
+  description: "A high-visibility jacket worn by medical first responders."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/suit/storage_fr_jacket.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/suit/storage_fr_jacket.rsi
+
 # vg13 /obj/item/clothing/suit/storage/greaserjacket
 - type: entity
   parent: ClothingOuterStorageBase
@@ -2725,6 +2790,45 @@
     state: icon
   - type: Clothing
     sprite: _VG/obj/clothing/suit/storage_greaserjacket_spider.rsi
+
+# vg13 /obj/item/clothing/suit/storage/internalaffairs
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: VgClothingSuitStorageInternalaffairs
+  name: "Internal Affairs Jacket"
+  description: "A smooth black jacket."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/suit/storage_internalaffairs.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/suit/storage_internalaffairs.rsi
+
+# vg13 /obj/item/clothing/suit/storage/lawyer/bluejacket
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: VgClothingSuitStorageLawyerBluejacket
+  name: "Blue Suit Jacket"
+  description: "A snappy dress jacket."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/suit/storage_lawyer_bluejacket.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/suit/storage_lawyer_bluejacket.rsi
+
+# vg13 /obj/item/clothing/suit/storage/lawyer/bridgeofficer
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: VgClothingSuitStorageLawyerBridgeofficer
+  name: "bridge officer dress jacket"
+  description: "A classy dress jacket, for special occasions."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/suit/storage_lawyer_bridgeofficer.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/suit/storage_lawyer_bridgeofficer.rsi
 
 # vg13 /obj/item/clothing/suit/storage/syndicateexec
 - type: entity
@@ -3061,6 +3165,19 @@
   - type: Item
     sprite: _VG/obj/clothing/suit/storage_wintercoat_hoodie_yellow.rsi
 
+# vg13 /obj/item/clothing/suit/suspenders
+- type: entity
+  parent: ClothingOuterBase
+  id: VgClothingSuitSuspenders
+  name: "suspenders"
+  description: "They suspend the illusion of the mime's play."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/suit/suspenders.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/suit/suspenders.rsi
+
 # vg13 /obj/item/clothing/suit/syndie_football
 - type: entity
   parent: ClothingOuterBase
@@ -3372,6 +3489,19 @@
   - type: Clothing
     sprite: _VG/obj/clothing/under/bluepants.rsi
 
+# vg13 /obj/item/clothing/under/bridgeofficer
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderBridgeofficer
+  name: "bridge officer uniform"
+  description: "A jumpsuit for those ranked high enough to stand at the bridge, but not high enough to touch any buttons."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/bridgeofficer.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/bridgeofficer.rsi
+
 # vg13 /obj/item/clothing/under/brown
 - type: entity
   parent: ClothingUniformBase
@@ -3438,6 +3568,58 @@
   - type: Clothing
     sprite: _VG/obj/clothing/under/clownsuit.rsi
 
+# vg13 /obj/item/clothing/under/color/grey/cadet
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderColorGreyCadet
+  name: "security cadet uniform"
+  description: "Jr. Security special forces. Very special."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/color_grey_cadet.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/color_grey_cadet.rsi
+
+# vg13 /obj/item/clothing/under/color/grey/intern
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderColorGreyIntern
+  name: "medical intern uniform"
+  description: "Much more stylish than the insurance broker described."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/color_grey_intern.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/color_grey_intern.rsi
+
+# vg13 /obj/item/clothing/under/color/grey/research
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderColorGreyResearch
+  name: "research assistant uniform"
+  description: "The tag on the inside has guinea pig scribbled out and 'research ass' written over it."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/color_grey_research.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/color_grey_research.rsi
+
+# vg13 /obj/item/clothing/under/color/grey/tech
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderColorGreyTech
+  name: "technical assistant uniform"
+  description: "Technically assisting."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/color_grey_tech.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/color_grey_tech.rsi
+
 # vg13 /obj/item/clothing/under/color/red
 - type: entity
   parent: ClothingUniformBase
@@ -3486,6 +3668,19 @@
     state: icon
   - type: Clothing
     sprite: _VG/obj/clothing/under/darkred.rsi
+
+# vg13 /obj/item/clothing/under/det/noir
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderDetNoir
+  name: "hard-worn suit"
+  description: "This suit's stayed with you for years, like an old friend. Sure, it's seen better days, but it ain't shabby; after all, you can afford a blemish on your character, but not on your clothes."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/det_noir.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/det_noir.rsi
 
 # vg13 /obj/item/clothing/under/dress/plaid_blue
 - type: entity
@@ -3853,6 +4048,19 @@
   - type: Clothing
     sprite: _VG/obj/clothing/under/rainbow.rsi
 
+# vg13 /obj/item/clothing/under/rank/anomalist
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankAnomalist
+  name: "anomalist's jumpsuit"
+  description: "It's made of a special fiber that provides minor protection against radiation. It has markings that denote the wearer as an anomalist."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_anomalist.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_anomalist.rsi
+
 # vg13 /obj/item/clothing/under/rank/barber
 - type: entity
   parent: ClothingUniformBase
@@ -3865,6 +4073,45 @@
     state: icon
   - type: Clothing
     sprite: _VG/obj/clothing/under/rank_barber.rsi
+
+# vg13 /obj/item/clothing/under/rank/beekeeper
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankBeekeeper
+  name: "beekeeper's jumpsuit"
+  description: "It's a jumpsuit designed to protect against minor plant-related hazards. Hopefully bees will see you as one of them."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_beekeeper.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_beekeeper.rsi
+
+# vg13 /obj/item/clothing/under/rank/biomechanical
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankBiomechanical
+  name: "biomechanical engineer's jumpsuit"
+  description: "It's a slim black jumpsuit with a long white undercoat, perfect for surgery and service."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_biomechanical.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_biomechanical.rsi
+
+# vg13 /obj/item/clothing/under/rank/botany
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankBotany
+  name: "botanist's jumpsuit"
+  description: "It's a jumpsuit designed to protect against minor plant-related hazards. For the more garden-minded botanist."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_botany.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_botany.rsi
 
 # vg13 /obj/item/clothing/under/rank/centcom/captain
 - type: entity
@@ -3931,6 +4178,123 @@
   - type: Clothing
     sprite: _VG/obj/clothing/under/rank_chaplain.rsi
 
+# vg13 /obj/item/clothing/under/rank/electrician
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankElectrician
+  name: "electrician's jumpsuit"
+  description: "It's a yellow jumpsuit worn by electricians. It has minor energy shielding."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_electrician.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_electrician.rsi
+
+# vg13 /obj/item/clothing/under/rank/engine_tech
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankEngineTech
+  name: "engine technician's jumpsuit"
+  description: "It's a yellow jumpsuit worn by engine technicians. It has minor radiation shielding."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_engine_tech.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_engine_tech.rsi
+
+# vg13 /obj/item/clothing/under/rank/firefighter
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankFirefighter
+  name: "firefighter's jumpsuit"
+  description: "It's turnout gear worn by a firefighter."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_firefighter.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_firefighter.rsi
+
+# vg13 /obj/item/clothing/under/rank/gardener
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankGardener
+  name: "gardener's jumpsuit"
+  description: "It's a jumpsuit designed to protect against minor plant-related hazards. For those who value the embelishment of the station."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_gardener.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_gardener.rsi
+
+# vg13 /obj/item/clothing/under/rank/internalaffairs
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankInternalaffairs
+  name: "Internal Affairs uniform"
+  description: "The plain, professional attire of an Internal Affairs Agent. The collar is immaculately starched."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_internalaffairs.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_internalaffairs.rsi
+
+# vg13 /obj/item/clothing/under/rank/mailman
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankMailman
+  name: "mailman's jumpsuit"
+  description: "'Special delivery!'"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_mailman.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_mailman.rsi
+
+# vg13 /obj/item/clothing/under/rank/maintenance_tech
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankMaintenanceTech
+  name: "maintenance technician's jumpsuit"
+  description: "It's a blue high visibility jumpsuit worn by maintenance technicians. It has minor radiation shielding."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_maintenance_tech.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_maintenance_tech.rsi
+
+# vg13 /obj/item/clothing/under/rank/mechanic
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankMechanic
+  name: "mechanic's overalls"
+  description: "It's a set of blue and yellow overalls worn by station mechanics. Greaseproof, says the label."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_mechanic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_mechanic.rsi
+
+# vg13 /obj/item/clothing/under/rank/mechatronic
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankMechatronic
+  name: "mechatronic engineer's jumpsuit"
+  description: "It's a lilac-blue jumpsuit with a pink duffel jacket, all the rage for mechatronic engineers."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_mechatronic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_mechatronic.rsi
+
 # vg13 /obj/item/clothing/under/rank/metrocop
 - type: entity
   parent: ClothingUniformBase
@@ -3943,6 +4307,99 @@
     state: icon
   - type: Clothing
     sprite: _VG/obj/clothing/under/rank_metrocop.rsi
+
+# vg13 /obj/item/clothing/under/rank/nurse
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankNurse
+  name: "nurse's dress"
+  description: "A dress commonly worn by the nursing staff in the medical department."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_nurse.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_nurse.rsi
+
+# vg13 /obj/item/clothing/under/rank/nursesuit
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankNursesuit
+  name: "nurse's suit"
+  description: "It's a jumpsuit commonly worn by nursing staff in the medical department."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_nursesuit.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_nursesuit.rsi
+
+# vg13 /obj/item/clothing/under/rank/orderly
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankOrderly
+  name: "orderly's uniform"
+  description: "A white suit to be worn by orderly people who love orderly things."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_orderly.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_orderly.rsi
+
+# vg13 /obj/item/clothing/under/rank/pharma
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankPharma
+  name: "pharmacist's jumpsuit"
+  description: "It's made of a special fiber that gives special protection against biohazards. It has a pharmacist rank stripe on it."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_pharma.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_pharma.rsi
+  - type: Item
+    sprite: _VG/obj/clothing/under/rank_pharma.rsi
+
+# vg13 /obj/item/clothing/under/rank/plasmares
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankPlasmares
+  name: "plasma researcher's jumpsuit"
+  description: "It's made of a special fiber that provides minor protection against bombs. It has markings that denote the wearer as a plasma researcher."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_plasmares.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_plasmares.rsi
+
+# vg13 /obj/item/clothing/under/rank/xenoarch
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankXenoarch
+  name: "xenoarcheologist's jumpsuit"
+  description: "It's made of a special fiber that provides minor protection against radiation. It has markings that denote the wearer as a xenoarcheologist."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_xenoarch.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_xenoarch.rsi
+
+# vg13 /obj/item/clothing/under/rank/xenobio
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderRankXenobio
+  name: "xenobiologist's jumpsuit"
+  description: "It's made of a special fiber that provides minor protection against biohazards. It has markings that denote the wearer as a xenobiologist."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/rank_xenobio.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/rank_xenobio.rsi
 
 # vg13 /obj/item/clothing/under/redpants
 - type: entity

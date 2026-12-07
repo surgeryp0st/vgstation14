@@ -1,0 +1,271 @@
+# vg13 jobs SS14 has no job for (code/modules/jobs/job/*.dm): the job, its play time tracker, its ID card and PDA (SS14's
+# nearest, renamed) and its spawn point. Their outfits and alternative titles are in vg_jobs.yml.
+
+- type: job
+  id: VgMechanic
+  name: vg-job-name-mechanic
+  description: vg-job-description-mechanic
+  playTimeTracker: JobVgMechanic
+  icon: JobIconStationEngineer
+  supervisors: vg-job-supervisors-mechanic
+  access:
+  - Engineering
+  - Maintenance
+  - External
+  - Research
+
+- type: playTimeTracker
+  id: JobVgMechanic
+
+- type: entity
+  parent: EngineeringIDCard
+  id: VgMechanicIDCard
+  name: mechanic ID card
+  components:
+  - type: PresetIdCard
+    job: VgMechanic
+
+- type: entity
+  parent: EngineerPDA
+  id: VgMechanicPDA
+  name: mechanic PDA
+  components:
+  - type: Pda
+    id: VgMechanicIDCard
+
+- type: entity
+  parent: SpawnPointStationEngineer
+  id: SpawnPointVgMechanic
+  name: mechanic
+  components:
+  - type: SpawnPoint
+    job_id: VgMechanic
+
+- type: job
+  id: VgGeneticist
+  name: vg-job-name-geneticist
+  description: vg-job-description-geneticist
+  playTimeTracker: JobVgGeneticist
+  icon: JobIconGeneticist
+  supervisors: vg-job-supervisors-geneticist
+  access:
+  - Medical
+  - Research
+  - Maintenance
+
+- type: playTimeTracker
+  id: JobVgGeneticist
+
+- type: entity
+  parent: MedicalIDCard
+  id: VgGeneticistIDCard
+  name: geneticist ID card
+  components:
+  - type: PresetIdCard
+    job: VgGeneticist
+
+- type: entity
+  parent: MedicalPDA
+  id: VgGeneticistPDA
+  name: geneticist PDA
+  components:
+  - type: Pda
+    id: VgGeneticistIDCard
+
+- type: entity
+  parent: SpawnPointMedicalDoctor
+  id: SpawnPointVgGeneticist
+  name: geneticist
+  components:
+  - type: SpawnPoint
+    job_id: VgGeneticist
+
+- type: job
+  id: VgVirologist
+  name: vg-job-name-virologist
+  description: vg-job-description-virologist
+  playTimeTracker: JobVgVirologist
+  icon: JobIconVirologist
+  supervisors: vg-job-supervisors-virologist
+  access:
+  - Medical
+  - Maintenance
+
+- type: playTimeTracker
+  id: JobVgVirologist
+
+- type: entity
+  parent: MedicalIDCard
+  id: VgVirologistIDCard
+  name: virologist ID card
+  components:
+  - type: PresetIdCard
+    job: VgVirologist
+
+- type: entity
+  parent: MedicalPDA
+  id: VgVirologistPDA
+  name: virologist PDA
+  components:
+  - type: Pda
+    id: VgVirologistIDCard
+
+- type: entity
+  parent: SpawnPointMedicalDoctor
+  id: SpawnPointVgVirologist
+  name: virologist
+  components:
+  - type: SpawnPoint
+    job_id: VgVirologist
+
+- type: job
+  id: VgOrderly
+  name: vg-job-name-orderly
+  description: vg-job-description-orderly
+  playTimeTracker: JobVgOrderly
+  icon: JobIconMedicalDoctor
+  supervisors: vg-job-supervisors-orderly
+  access:
+  - Medical
+  - Maintenance
+
+- type: playTimeTracker
+  id: JobVgOrderly
+
+- type: entity
+  parent: MedicalIDCard
+  id: VgOrderlyIDCard
+  name: orderly ID card
+  components:
+  - type: PresetIdCard
+    job: VgOrderly
+
+- type: entity
+  parent: MedicalPDA
+  id: VgOrderlyPDA
+  name: orderly PDA
+  components:
+  - type: Pda
+    id: VgOrderlyIDCard
+
+- type: entity
+  parent: SpawnPointMedicalDoctor
+  id: SpawnPointVgOrderly
+  name: orderly
+  components:
+  - type: SpawnPoint
+    job_id: VgOrderly
+
+- type: job
+  id: VgXenoarchaeologist
+  name: vg-job-name-xenoarchaeologist
+  description: vg-job-description-xenoarchaeologist
+  playTimeTracker: JobVgXenoarchaeologist
+  icon: JobIconScientist
+  supervisors: vg-job-supervisors-xenoarchaeologist
+  access:
+  - Research
+  - Maintenance
+
+- type: playTimeTracker
+  id: JobVgXenoarchaeologist
+
+- type: entity
+  parent: ResearchIDCard
+  id: VgXenoarchaeologistIDCard
+  name: xenoarchaeologist ID card
+  components:
+  - type: PresetIdCard
+    job: VgXenoarchaeologist
+
+- type: entity
+  parent: SciencePDA
+  id: VgXenoarchaeologistPDA
+  name: xenoarchaeologist PDA
+  components:
+  - type: Pda
+    id: VgXenoarchaeologistIDCard
+
+- type: entity
+  parent: SpawnPointScientist
+  id: SpawnPointVgXenoarchaeologist
+  name: xenoarchaeologist
+  components:
+  - type: SpawnPoint
+    job_id: VgXenoarchaeologist
+
+- type: job
+  id: VgXenobiologist
+  name: vg-job-name-xenobiologist
+  description: vg-job-description-xenobiologist
+  playTimeTracker: JobVgXenobiologist
+  icon: JobIconScientist
+  supervisors: vg-job-supervisors-xenobiologist
+  access:
+  - Research
+  - Maintenance
+
+- type: playTimeTracker
+  id: JobVgXenobiologist
+
+- type: entity
+  parent: ResearchIDCard
+  id: VgXenobiologistIDCard
+  name: xenobiologist ID card
+  components:
+  - type: PresetIdCard
+    job: VgXenobiologist
+
+- type: entity
+  parent: SciencePDA
+  id: VgXenobiologistPDA
+  name: xenobiologist PDA
+  components:
+  - type: Pda
+    id: VgXenobiologistIDCard
+
+- type: entity
+  parent: SpawnPointScientist
+  id: SpawnPointVgXenobiologist
+  name: xenobiologist
+  components:
+  - type: SpawnPoint
+    job_id: VgXenobiologist
+
+- type: job
+  id: VgRoboticist
+  name: vg-job-name-roboticist
+  description: vg-job-description-roboticist
+  playTimeTracker: JobVgRoboticist
+  icon: JobIconRoboticist
+  supervisors: vg-job-supervisors-roboticist
+  access:
+  - Research
+  - Maintenance
+
+- type: playTimeTracker
+  id: JobVgRoboticist
+
+- type: entity
+  parent: ResearchIDCard
+  id: VgRoboticistIDCard
+  name: roboticist ID card
+  components:
+  - type: PresetIdCard
+    job: VgRoboticist
+
+- type: entity
+  parent: SciencePDA
+  id: VgRoboticistPDA
+  name: roboticist PDA
+  components:
+  - type: Pda
+    id: VgRoboticistIDCard
+
+- type: entity
+  parent: SpawnPointScientist
+  id: SpawnPointVgRoboticist
+  name: roboticist
+  components:
+  - type: SpawnPoint
+    job_id: VgRoboticist

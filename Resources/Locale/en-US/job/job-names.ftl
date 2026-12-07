@@ -29,22 +29,26 @@ job-name-hop = Head of Personnel
 job-name-hos = Head of Security
 job-name-intern = Medical Intern
 job-name-janitor = Janitor
-job-name-lawyer = Lawyer
+# VG: vg13's title
+job-name-lawyer = Internal Affairs Agent
 job-name-librarian = Librarian
 job-name-mime = Mime
 job-name-musician = Musician
 job-name-paramedic = Paramedic
-job-name-passenger = Passenger
+# VG: vg13's title
+job-name-passenger = Assistant
 job-name-psychologist = Psychologist
 job-name-qm = Quartermaster
 job-name-rd = Research Director
 job-name-reporter = Reporter
 job-name-research-assistant = Research Assistant
-job-name-salvagespec = Salvage Specialist
+# VG: vg13's title
+job-name-salvagespec = Shaft Miner
 job-name-scientist = Scientist
 job-name-security = Security Officer
 job-name-serviceworker = Service Worker
-job-name-station-ai = Station AI
+# VG: vg13's title
+job-name-station-ai = AI
 job-name-technical-assistant = Technical Assistant
 job-name-tram-driver = Tram Driver
 job-name-visitor = Visitor

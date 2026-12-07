@@ -1,6 +1,7 @@
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitDetective
+  id: SS14ClothingUniformJumpsuitDetective # VG: dormant; ClothingUniformJumpsuitDetective is vg13's VgUnderDet
+  categories: [ HideSpawnMenu ] # VG
   name: hard-worn suit
   description: Someone who wears this means business.
   components:
@@ -22,7 +23,8 @@
 
 - type: entity
   parent: [ClothingUniformBase, BaseCommandContraband]
-  id: ClothingUniformJumpsuitHoS
+  id: SS14ClothingUniformJumpsuitHoS # VG: dormant; ClothingUniformJumpsuitHoS is vg13's VgUnderRankHeadOfSecurity
+  categories: [ HideSpawnMenu ] # VG
   name: head of security's jumpsuit
   description: It's bright red and rather crisp, much like security's victims tend to be.
   components:
@@ -89,7 +91,8 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitBrigmedic
+  id: SS14ClothingUniformJumpsuitBrigmedic # VG: dormant; ClothingUniformJumpsuitBrigmedic is vg13's VgUnderRankMedicalBrigmedic
+  categories: [ HideSpawnMenu ] # VG
   name: brigmedic jumpsuit
   description: This uniform is issued to qualified personnel who have been trained. No one cares that the training took half a day.
   components:
@@ -140,7 +143,8 @@
 
 - type: entity
   parent: [ClothingUniformBase, BaseSecurityContraband, ClothingUniformFoldableBase]
-  id: ClothingUniformJumpsuitSec
+  id: SS14ClothingUniformJumpsuitSec # VG: dormant; ClothingUniformJumpsuitSec is vg13's VgUnderRankSecurity
+  categories: [ HideSpawnMenu ] # VG
   name: security jumpsuit
   description: A jumpsuit made of strong material, providing robust protection.
   components:
@@ -194,7 +198,8 @@
 
 - type: entity
   parent: [ClothingUniformBase, BaseSecurityContraband]
-  id: ClothingUniformJumpsuitWarden
+  id: SS14ClothingUniformJumpsuitWarden # VG: dormant; ClothingUniformJumpsuitWarden is vg13's VgUnderRankWarden
+  categories: [ HideSpawnMenu ] # VG
   name: warden's uniform
   description: A formal security suit for officers complete with Nanotrasen belt buckle.
   components:
@@ -236,3 +241,29 @@
     sprite: Clothing/Uniforms/Jumpsuits/Security/senior_officer.rsi
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpsuits/Security/senior_officer.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgUnderDet
+  id: ClothingUniformJumpsuitDetective
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderRankHeadOfSecurity
+  id: ClothingUniformJumpsuitHoS
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderRankMedicalBrigmedic
+  id: ClothingUniformJumpsuitBrigmedic
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderRankSecurity
+  id: ClothingUniformJumpsuitSec
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgUnderRankWarden
+  id: ClothingUniformJumpsuitWarden
+  categories: [ HideSpawnMenu ]

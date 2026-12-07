@@ -27,7 +27,8 @@
 
 - type: entity
   parent: ClothingShoesClownBase
-  id: ClothingShoesClown
+  id: SS14ClothingShoesClown # VG: dormant; ClothingShoesClown is vg13's VgShoesClownShoes
+  categories: [ HideSpawnMenu ] # VG
   name: clown shoes
   description: "The prankster's standard-issue clowning shoes. Damn they're huge!"
   components:
@@ -47,7 +48,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: ClothingShoesClown
+  parent: SS14ClothingShoesClown
   id: ClothingShoesClownBanana
   name: banana clown shoes
   description: "When humor and footwear combine into new levels of absurdity."
@@ -198,8 +199,9 @@
   - type: NoSlip
 
 - type: entity
-  parent: ClothingShoesClown
-  id: ClothingShoesJester
+  parent: SS14ClothingShoesClown
+  id: SS14ClothingShoesJester # VG: dormant; ClothingShoesJester is vg13's VgShoesJestershoes
+  categories: [ HideSpawnMenu ] # VG
   name: jester shoes
   description: A court jester's shoes, updated with modern squeaking technology.
   components:
@@ -214,7 +216,7 @@
           variation: 0.07
 
 - type: entity
-  parent: ClothingShoesClown
+  parent: SS14ClothingShoesClown
   id: ClothingShoesCluwne
   name: cluwne shoes
   suffix: Unremoveable
@@ -227,7 +229,7 @@
   - type: Unremoveable
 
 - type: entity
-  parent: ClothingShoesClown
+  parent: SS14ClothingShoesClown
   id: ClothingShoesClownLarge
   name: large clown shoes
   description: "When you need to stand out in a room full of clowns!"
@@ -278,4 +280,15 @@
 - type: entity
   parent: VgShoesGaloshes
   id: ClothingShoesGaloshes
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgShoesClownShoes
+  id: ClothingShoesClown
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgShoesJestershoes
+  id: ClothingShoesJester
   categories: [ HideSpawnMenu ]

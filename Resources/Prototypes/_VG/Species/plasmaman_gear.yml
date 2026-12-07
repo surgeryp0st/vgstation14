@@ -202,7 +202,7 @@
 - type: vgSpeciesGear
   id: VgPlasmamanGearEngineer
   species: Plasmaman
-  jobs: [ StationEngineer, TechnicalAssistant, ERTEngineer ]
+  jobs: [ StationEngineer, TechnicalAssistant, ERTEngineer, VgMechanic ]
   gear: VgPlasmamanGearEngineerStarting
 
 - type: startingGear
@@ -267,7 +267,7 @@
 - type: vgSpeciesGear
   id: VgPlasmamanGearMedical
   species: Plasmaman
-  jobs: [ MedicalDoctor, MedicalIntern, Psychologist, ERTMedical ]
+  jobs: [ MedicalDoctor, MedicalIntern, Psychologist, ERTMedical, VgGeneticist, VgVirologist, VgOrderly ]
   gear: VgPlasmamanGearMedicalStarting
 
 - type: startingGear
@@ -293,7 +293,7 @@
 - type: vgSpeciesGear
   id: VgPlasmamanGearScience
   species: Plasmaman
-  jobs: [ Scientist, ResearchAssistant ]
+  jobs: [ Scientist, ResearchAssistant, VgXenoarchaeologist, VgXenobiologist, VgRoboticist ]
   gear: VgPlasmamanGearScienceStarting
 
 - type: startingGear

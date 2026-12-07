@@ -1,6 +1,7 @@
 - type: entity
   parent: ClothingOuterStorageBase
-  id: ClothingOuterApron
+  id: SS14ClothingOuterApron # VG: dormant; ClothingOuterApron is vg13's VgSuitApron
+  categories: [ HideSpawnMenu ] # VG
   name: apron
   description: A fancy apron for a stylish person.
   components:
@@ -47,7 +48,8 @@
 
 - type: entity
   parent: ClothingOuterStorageBase
-  id: ClothingOuterApronChef
+  id: SS14ClothingOuterApronChef # VG: dormant; ClothingOuterApronChef is vg13's VgSuitChef
+  categories: [ HideSpawnMenu ] # VG
   name: apron
   suffix: Chef
   description: An apron-jacket used by a high class chef.
@@ -435,4 +437,15 @@
 - type: entity
   parent: VgSuitJudgerobe
   id: ClothingOuterRobesJudge
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgSuitApron
+  id: ClothingOuterApron
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgSuitChef
+  id: ClothingOuterApronChef
   categories: [ HideSpawnMenu ]

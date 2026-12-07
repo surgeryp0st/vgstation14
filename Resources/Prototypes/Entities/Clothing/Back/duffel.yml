@@ -1,5 +1,5 @@
 - type: entity
-  parent: ClothingBackpack
+  parent: SS14ClothingBackpack
   id: ClothingBackpackDuffel
   name: duffel bag
   description: A large duffel bag for holding extra things.

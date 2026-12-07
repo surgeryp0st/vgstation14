@@ -200,7 +200,8 @@
 
 - type: entity
   parent: ClothingHandsButcherable
-  id: ClothingHandsGlovesLeather
+  id: SS14ClothingHandsGlovesLeather # VG: dormant; ClothingHandsGlovesLeather is vg13's VgGlovesBotanicLeather
+  categories: [ HideSpawnMenu ] # VG
   name: botanist's leather gloves
   description: These leather gloves protect against thorns, barbs, prickles, spikes and other harmful objects of floral origin. They're also quite warm.
   components:
@@ -712,4 +713,10 @@
 - type: entity
   parent: VgGlovesSwat
   id: ClothingHandsGlovesCombat
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGlovesBotanicLeather
+  id: ClothingHandsGlovesLeather
   categories: [ HideSpawnMenu ]

@@ -43,7 +43,8 @@
 
 - type: entity
   parent: [ClothingHeadsetAlt, BaseCommandContraband]
-  id: ClothingHeadsetAltCommand
+  id: SS14ClothingHeadsetAltCommand # VG: dormant; ClothingHeadsetAltCommand is vg13's VgHeadsetHeadsCaptain
+  categories: [ HideSpawnMenu ] # VG
   name: command over-ear headset
   components:
   - type: ContainerFill
@@ -92,7 +93,8 @@
 
 - type: entity
   parent: [ClothingHeadsetAlt, BaseCommandContraband]
-  id: ClothingHeadsetAltSecurity
+  id: SS14ClothingHeadsetAltSecurity # VG: dormant; ClothingHeadsetAltSecurity is vg13's VgHeadsetHeadsHos
+  categories: [ HideSpawnMenu ] # VG
   name: head of security's over-ear headset
   components:
   - type: ContainerFill
@@ -173,3 +175,14 @@
       sprite: Clothing/Ears/Headsets/wizard.rsi
     - type: Clothing
       sprite: Clothing/Ears/Headsets/wizard.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgHeadsetHeadsCaptain
+  id: ClothingHeadsetAltCommand
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHeadsetHeadsHos
+  id: ClothingHeadsetAltSecurity
+  categories: [ HideSpawnMenu ]

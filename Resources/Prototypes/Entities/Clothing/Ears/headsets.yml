@@ -29,7 +29,8 @@
 
 - type: entity
   parent: ClothingHeadset
-  id: ClothingHeadsetGrey
+  id: SS14ClothingHeadsetGrey # VG: dormant; ClothingHeadsetGrey is vg13's VgHeadset
+  categories: [ HideSpawnMenu ] # VG
   name: passenger headset
   components:
   - type: Sprite
@@ -37,7 +38,8 @@
 
 - type: entity
   parent: ClothingHeadset
-  id: ClothingHeadsetCargo
+  id: SS14ClothingHeadsetCargo # VG: dormant; ClothingHeadsetCargo is vg13's VgHeadsetCargo
+  categories: [ HideSpawnMenu ] # VG
   name: cargo headset
   description: A headset used by supply employees.
   components:
@@ -52,8 +54,9 @@
     sprite: Clothing/Ears/Headsets/cargo.rsi
 
 - type: entity
-  parent: ClothingHeadsetCargo
-  id: ClothingHeadsetMining
+  parent: SS14ClothingHeadsetCargo
+  id: SS14ClothingHeadsetMining # VG: dormant; ClothingHeadsetMining is vg13's VgHeadsetMining
+  categories: [ HideSpawnMenu ] # VG
   name: mining headset
   description: Headset used by shaft miners.
   components:
@@ -93,7 +96,8 @@
 
 - type: entity
   parent: [ClothingHeadset, BaseCommandContraband]
-  id: ClothingHeadsetCommand
+  id: SS14ClothingHeadsetCommand # VG: dormant; ClothingHeadsetCommand is vg13's VgHeadsetHeadsHop
+  categories: [ HideSpawnMenu ] # VG
   name: command headset
   description: A headset with a commanding channel.
   components:
@@ -231,7 +235,8 @@
 
 - type: entity
   parent: [ClothingHeadset, BaseSecurityLawyerContraband]
-  id: ClothingHeadsetSecurity
+  id: SS14ClothingHeadsetSecurity # VG: dormant; ClothingHeadsetSecurity is vg13's VgHeadsetSec
+  categories: [ HideSpawnMenu ] # VG
   name: security headset
   description: This is used by your elite security force.
   components:
@@ -358,4 +363,30 @@
 - type: entity
   parent: VgHeadsetSci
   id: ClothingHeadsetScience
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgHeadset
+  id: ClothingHeadsetGrey
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHeadsetCargo
+  id: ClothingHeadsetCargo
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHeadsetMining
+  id: ClothingHeadsetMining
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHeadsetHeadsHop
+  id: ClothingHeadsetCommand
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgHeadsetSec
+  id: ClothingHeadsetSecurity
   categories: [ HideSpawnMenu ]

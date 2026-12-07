@@ -11,7 +11,8 @@
 
 - type: entity
   parent: ClothingShoesBaseButcherable
-  id: ClothingShoesLeather
+  id: SS14ClothingShoesLeather # VG: dormant; ClothingShoesLeather is vg13's VgShoesLeather
+  categories: [ HideSpawnMenu ] # VG
   name: leather shoes
   description: Very stylish pair of boots, made from fine leather.
   components:
@@ -246,3 +247,9 @@
     price: 220
   - type: Tag
     tags: []
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgShoesLeather
+  id: ClothingShoesLeather
+  categories: [ HideSpawnMenu ]

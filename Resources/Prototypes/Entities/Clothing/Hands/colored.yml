@@ -266,7 +266,8 @@
 # White Gloves
 - type: entity
   parent: ClothingHandsGlovesSyntheticBase
-  id: ClothingHandsGlovesColorWhite
+  id: SS14ClothingHandsGlovesColorWhite # VG: dormant; ClothingHandsGlovesColorWhite is vg13's VgGlovesWhite
+  categories: [ HideSpawnMenu ] # VG
   name: white gloves
   description: Regular white gloves that do not keep you from frying.
   components:
@@ -390,4 +391,10 @@
 - type: entity
   parent: VgGlovesFyellow
   id: ClothingHandsGlovesColorYellowBudget
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGlovesWhite
+  id: ClothingHandsGlovesColorWhite
   categories: [ HideSpawnMenu ]

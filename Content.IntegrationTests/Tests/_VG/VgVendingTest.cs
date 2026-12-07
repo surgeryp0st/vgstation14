@@ -136,23 +136,23 @@ public sealed class VgVendingTest
         {
             vg = entMan.GetComponent<VgVendingComponent>(machine);
             var stock = entMan.GetComponent<VendingMachineComponent>(machine).Inventory;
-            stock["DrinkColaCan"].Amount = 5;
+            stock["VgDrinkSodaCansCola"].Amount = 5;
             stock["VgDrinkSodaCansStarkist"].Amount = 5;
             vg.Prices["VgDrinkSodaCansStarkist"] = 15;
-            vg.Prices.Remove("DrinkColaCan");
+            vg.Prices.Remove("VgDrinkSodaCansCola");
 
             Assert.DoesNotThrow(() => entMan.System<VgNanoUiSystem>().GetData(machine, user), "the window has data");
 
             Assert.That(entMan.System<Content.Server.VendingMachines.VendingMachineSystem>().VgCanVend((machine, null, null)), "the machine can vend");
             // Free: vends at once.
-            vending.TrySelect((machine, vg), user, "DrinkColaCan", VgVendSource.Regular);
+            vending.TrySelect((machine, vg), user, "VgDrinkSodaCansCola", VgVendSource.Regular);
             Assert.That(vg.Selected, Is.Null);
         });
         await pair.RunTicksSync((int) (server.Timing.TickRate * 3)); // past the vend animation
 
         await server.WaitAssertion(() =>
         {
-            Assert.That(Count("DrinkColaCan"), Is.EqualTo(1), "the free can came out");
+            Assert.That(Count("VgDrinkSodaCansCola"), Is.EqualTo(1), "the free can came out");
 
             // Priced: the pay screen, then $20 in chips pays $15 and gives $5 change.
             vending.TrySelect((machine, vg), user, "VgDrinkSodaCansStarkist", VgVendSource.Regular);

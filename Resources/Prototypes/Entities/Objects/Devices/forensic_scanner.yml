@@ -1,7 +1,8 @@
 - type: entity
   name: forensic scanner
   parent: [ BaseItem, BaseSecurityContraband ]
-  id: ForensicScanner
+  id: SS14ForensicScanner # VG: dormant; ForensicScanner is vg13's VgDetectiveScanner
+  categories: [ HideSpawnMenu ] # VG
   description: A handheld device that can scan objects for fingerprints and fibers.
   components:
   - type: Sprite
@@ -68,3 +69,9 @@
   - type: PaperVisuals
     headerImagePath: null
     headerMargin: 0.0, 0.0, 0.0, 0.0
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgDetectiveScanner
+  id: ForensicScanner
+  categories: [ HideSpawnMenu ]

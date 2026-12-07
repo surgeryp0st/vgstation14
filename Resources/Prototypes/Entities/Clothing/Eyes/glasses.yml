@@ -173,7 +173,8 @@
 
 - type: entity
   parent: [ClothingEyesSunglassesBase, ShowSecurityIcons, BaseSecurityContraband]
-  id: ClothingEyesGlassesSecurity
+  id: SS14ClothingEyesGlassesSecurity # VG: dormant; ClothingEyesGlassesSecurity is vg13's VgGlassesHudSecuritySunglasses
+  categories: [ HideSpawnMenu ] # VG
   name: security glasses
   description: Upgraded sunglasses that provide flash immunity and a security HUD.
   components:
@@ -305,4 +306,10 @@
 - type: entity
   parent: VgGlassesSunglasses
   id: ClothingEyesGlassesSunglasses
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGlassesHudSecuritySunglasses
+  id: ClothingEyesGlassesSecurity
   categories: [ HideSpawnMenu ]

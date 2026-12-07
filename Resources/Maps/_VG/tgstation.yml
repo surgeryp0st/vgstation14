@@ -87631,357 +87631,371 @@ entities:
   - uid: 14318
     components:
     - type: Transform
-      pos: 139.5,90.5
-      parent: 1
-  - uid: 14319
-    components:
-    - type: Transform
-      pos: 143.5,90.5
-      parent: 1
-  - uid: 14320
-    components:
-    - type: Transform
       pos: 146.5,82.5
-      parent: 1
-  - uid: 14321
-    components:
-    - type: Transform
-      pos: 152.5,41.5
-      parent: 1
-  - uid: 14322
-    components:
-    - type: Transform
-      pos: 157.5,87.5
-      parent: 1
-  - uid: 14323
-    components:
-    - type: Transform
-      pos: 157.5,83.5
-      parent: 1
-  - uid: 14324
-    components:
-    - type: Transform
-      pos: 159.5,83.5
       parent: 1
 - proto: SpawnPointMime
   entities:
-  - uid: 14325
+  - uid: 14319
     components:
     - type: Transform
       pos: 133.5,116.5
       parent: 1
 - proto: SpawnPointObserver
   entities:
-  - uid: 14326
+  - uid: 14320
     components:
     - type: Transform
       pos: 37.5,113.5
       parent: 1
 - proto: SpawnPointParamedic
   entities:
-  - uid: 14327
+  - uid: 14321
     components:
     - type: Transform
       pos: 148.5,93.5
       parent: 1
-  - uid: 14328
+  - uid: 14322
     components:
     - type: Transform
       pos: 149.5,91.5
       parent: 1
 - proto: SpawnPointPassenger
   entities:
-  - uid: 14329
+  - uid: 14323
     components:
     - type: Transform
       pos: 65.5,115.5
       parent: 1
-  - uid: 14330
+  - uid: 14324
     components:
     - type: Transform
       pos: 65.5,114.5
       parent: 1
-  - uid: 14331
+  - uid: 14325
     components:
     - type: Transform
       pos: 65.5,113.5
       parent: 1
-  - uid: 14332
+  - uid: 14326
     components:
     - type: Transform
       pos: 66.5,115.5
       parent: 1
-  - uid: 14333
+  - uid: 14327
     components:
     - type: Transform
       pos: 66.5,114.5
       parent: 1
-  - uid: 14334
+  - uid: 14328
     components:
     - type: Transform
       pos: 66.5,113.5
       parent: 1
-  - uid: 14335
+  - uid: 14329
     components:
     - type: Transform
       pos: 67.5,115.5
       parent: 1
-  - uid: 14336
+  - uid: 14330
     components:
     - type: Transform
       pos: 67.5,114.5
       parent: 1
-  - uid: 14337
+  - uid: 14331
     components:
     - type: Transform
       pos: 67.5,113.5
       parent: 1
-  - uid: 14338
+  - uid: 14332
     components:
     - type: Transform
       pos: 68.5,115.5
       parent: 1
-  - uid: 14339
+  - uid: 14333
     components:
     - type: Transform
       pos: 68.5,114.5
       parent: 1
-  - uid: 14340
+  - uid: 14334
     components:
     - type: Transform
       pos: 68.5,113.5
       parent: 1
-  - uid: 14341
+  - uid: 14335
     components:
     - type: Transform
       pos: 69.5,115.5
       parent: 1
-  - uid: 14342
+  - uid: 14336
     components:
     - type: Transform
       pos: 69.5,114.5
       parent: 1
-  - uid: 14343
+  - uid: 14337
     components:
     - type: Transform
       pos: 69.5,113.5
       parent: 1
-  - uid: 14344
+  - uid: 14338
     components:
     - type: Transform
       pos: 70.5,115.5
       parent: 1
-  - uid: 14345
+  - uid: 14339
     components:
     - type: Transform
       pos: 70.5,114.5
       parent: 1
-  - uid: 14346
+  - uid: 14340
     components:
     - type: Transform
       pos: 70.5,113.5
       parent: 1
-  - uid: 14347
+  - uid: 14341
     components:
     - type: Transform
       pos: 71.5,115.5
       parent: 1
-  - uid: 14348
+  - uid: 14342
     components:
     - type: Transform
       pos: 71.5,114.5
       parent: 1
-  - uid: 14349
+  - uid: 14343
     components:
     - type: Transform
       pos: 71.5,113.5
       parent: 1
-  - uid: 14350
+  - uid: 14344
     components:
     - type: Transform
       pos: 72.5,115.5
       parent: 1
-  - uid: 14351
+  - uid: 14345
     components:
     - type: Transform
       pos: 72.5,114.5
       parent: 1
-  - uid: 14352
+  - uid: 14346
     components:
     - type: Transform
       pos: 72.5,113.5
       parent: 1
 - proto: SpawnPointQuartermaster
   entities:
-  - uid: 14353
+  - uid: 14347
     components:
     - type: Transform
       pos: 89.5,81.5
       parent: 1
 - proto: SpawnPointResearchDirector
   entities:
-  - uid: 14354
+  - uid: 14348
     components:
     - type: Transform
       pos: 185.5,80.5
       parent: 1
 - proto: SpawnPointSalvageSpecialist
   entities:
-  - uid: 14355
+  - uid: 14349
     components:
     - type: Transform
       pos: 83.5,77.5
       parent: 1
-  - uid: 14356
+  - uid: 14350
     components:
     - type: Transform
       pos: 84.5,80.5
       parent: 1
-  - uid: 14357
+  - uid: 14351
     components:
     - type: Transform
       pos: 85.5,76.5
       parent: 1
 - proto: SpawnPointScientist
   entities:
-  - uid: 14358
+  - uid: 14352
     components:
     - type: Transform
       pos: 167.5,71.5
       parent: 1
-  - uid: 14359
-    components:
-    - type: Transform
-      pos: 173.5,93.5
-      parent: 1
-  - uid: 14360
-    components:
-    - type: Transform
-      pos: 173.5,90.5
-      parent: 1
-  - uid: 14361
+  - uid: 14353
     components:
     - type: Transform
       pos: 175.5,81.5
       parent: 1
-  - uid: 14362
-    components:
-    - type: Transform
-      pos: 175.5,79.5
-      parent: 1
-  - uid: 14363
-    components:
-    - type: Transform
-      pos: 176.5,80.5
-      parent: 1
-  - uid: 14364
-    components:
-    - type: Transform
-      pos: 178.5,52.5
-      parent: 1
-  - uid: 14365
-    components:
-    - type: Transform
-      pos: 181.5,53.5
-      parent: 1
-  - uid: 14366
-    components:
-    - type: Transform
-      pos: 181.5,51.5
-      parent: 1
-  - uid: 14367
+  - uid: 14354
     components:
     - type: Transform
       pos: 184.5,94.5
       parent: 1
-  - uid: 14368
+  - uid: 14355
     components:
     - type: Transform
       pos: 185.5,87.5
       parent: 1
-  - uid: 14369
-    components:
-    - type: Transform
-      pos: 198.5,81.5
-      parent: 1
-  - uid: 14370
-    components:
-    - type: Transform
-      pos: 199.5,81.5
-      parent: 1
 - proto: SpawnPointSecurityOfficer
   entities:
-  - uid: 14371
+  - uid: 14356
     components:
     - type: Transform
       pos: 113.5,153.5
       parent: 1
-  - uid: 14372
+  - uid: 14357
     components:
     - type: Transform
       pos: 113.5,152.5
       parent: 1
-  - uid: 14373
+  - uid: 14358
     components:
     - type: Transform
       pos: 113.5,151.5
       parent: 1
-  - uid: 14374
+  - uid: 14359
     components:
     - type: Transform
       pos: 113.5,149.5
       parent: 1
-  - uid: 14375
+  - uid: 14360
     components:
     - type: Transform
       pos: 113.5,148.5
       parent: 1
-  - uid: 14376
+  - uid: 14361
     components:
     - type: Transform
       pos: 113.5,147.5
       parent: 1
-  - uid: 14377
+  - uid: 14362
     components:
     - type: Transform
       pos: 120.5,158.5
       parent: 1
 - proto: SpawnPointStationEngineer
   entities:
-  - uid: 14378
-    components:
-    - type: Transform
-      pos: 116.5,77.5
-      parent: 1
-  - uid: 14379
+  - uid: 14363
     components:
     - type: Transform
       pos: 116.5,54.5
       parent: 1
-  - uid: 14380
+  - uid: 14364
     components:
     - type: Transform
       pos: 116.5,53.5
       parent: 1
-  - uid: 14381
+  - uid: 14365
     components:
     - type: Transform
       pos: 116.5,52.5
       parent: 1
-  - uid: 14382
+  - uid: 14366
     components:
     - type: Transform
       pos: 118.5,53.5
       parent: 1
-  - uid: 14383
+  - uid: 14367
     components:
     - type: Transform
       pos: 118.5,52.5
       parent: 1
-  - uid: 14384
+- proto: SpawnPointVgGeneticist
+  entities:
+  - uid: 14368
+    components:
+    - type: Transform
+      pos: 157.5,87.5
+      parent: 1
+  - uid: 14369
+    components:
+    - type: Transform
+      pos: 157.5,83.5
+      parent: 1
+  - uid: 14370
+    components:
+    - type: Transform
+      pos: 159.5,83.5
+      parent: 1
+- proto: SpawnPointVgMechanic
+  entities:
+  - uid: 14371
+    components:
+    - type: Transform
+      pos: 116.5,77.5
+      parent: 1
+  - uid: 14372
     components:
     - type: Transform
       pos: 119.5,77.5
+      parent: 1
+- proto: SpawnPointVgOrderly
+  entities:
+  - uid: 14373
+    components:
+    - type: Transform
+      pos: 139.5,90.5
+      parent: 1
+  - uid: 14374
+    components:
+    - type: Transform
+      pos: 143.5,90.5
+      parent: 1
+- proto: SpawnPointVgRoboticist
+  entities:
+  - uid: 14375
+    components:
+    - type: Transform
+      pos: 173.5,93.5
+      parent: 1
+  - uid: 14376
+    components:
+    - type: Transform
+      pos: 173.5,90.5
+      parent: 1
+- proto: SpawnPointVgVirologist
+  entities:
+  - uid: 14377
+    components:
+    - type: Transform
+      pos: 152.5,41.5
+      parent: 1
+- proto: SpawnPointVgXenoarchaeologist
+  entities:
+  - uid: 14378
+    components:
+    - type: Transform
+      pos: 175.5,79.5
+      parent: 1
+  - uid: 14379
+    components:
+    - type: Transform
+      pos: 176.5,80.5
+      parent: 1
+  - uid: 14380
+    components:
+    - type: Transform
+      pos: 198.5,81.5
+      parent: 1
+  - uid: 14381
+    components:
+    - type: Transform
+      pos: 199.5,81.5
+      parent: 1
+- proto: SpawnPointVgXenobiologist
+  entities:
+  - uid: 14382
+    components:
+    - type: Transform
+      pos: 178.5,52.5
+      parent: 1
+  - uid: 14383
+    components:
+    - type: Transform
+      pos: 181.5,53.5
+      parent: 1
+  - uid: 14384
+    components:
+    - type: Transform
+      pos: 181.5,51.5
       parent: 1
 - proto: SpawnPointWarden
   entities:

@@ -1,0 +1,38 @@
+# vg13 job (the last part of /datum/job/...) -> the port's job, its PDA (which comes with the job's ID inside), and what
+# vg13's post_equip() code hands out that the outfit lists don't hold. `hands` goes to everyone, `titleHands` to one
+# alternative title, `exceptHands` to every title but those listed.
+captain: { job: Captain, pda: CaptainPDA }
+hop: { job: HeadOfPersonnel, pda: HoPPDA }
+bartender: { job: Bartender, pda: BartenderPDA }
+chef: { job: Chef, pda: ChefPDA }
+hydro: { job: Botanist, pda: BotanistPDA }
+qm: { job: Quartermaster, pda: QuartermasterPDA, hands: [ /obj/item/weapon/storage/bag/clipboard ] }
+cargo_tech: { job: CargoTechnician, pda: CargoPDA }
+mining: { job: SalvageSpecialist, pda: SalvagePDA }
+clown: { job: Clown, pda: ClownPDA }
+mime: { job: Mime, pda: MimePDA }
+janitor: { job: Janitor, pda: JanitorPDA }
+librarian: { job: Librarian, pda: LibrarianPDA }
+iaa: { job: Lawyer, pda: LawyerPDA, hands: [ /obj/item/weapon/storage/briefcase/centcomm ] }
+chaplain: { job: Chaplain, pda: ChaplainPDA, hands: [ /obj/item/weapon/thurible ] }
+chief_engineer: { job: ChiefEngineer, pda: CEPDA }
+engineer: { job: StationEngineer, pda: EngineerPDA, titleHands: { Electrician: [ /obj/item/weapon/storage/toolbox/electrical ] } }
+atmos: { job: AtmosphericTechnician, pda: AtmosPDA }
+mechanic: { job: VgMechanic, pda: VgMechanicPDA }
+cmo: { job: ChiefMedicalOfficer, pda: CMOPDA, hands: [ /obj/item/weapon/storage/firstaid/regular ] }
+doctor: { job: MedicalDoctor, pda: MedicalPDA, hands: [ /obj/item/weapon/storage/firstaid/regular ] }
+chemist: { job: Chemist, pda: ChemistryPDA }
+geneticist: { job: VgGeneticist, pda: VgGeneticistPDA }
+virologist: { job: VgVirologist, pda: VgVirologistPDA, hands: [ /obj/item/weapon/book/manual/virology_guide ] }
+paramedic: { job: Paramedic, pda: ParamedicPDA, exceptHands: { Brig Medic: [ /obj/item/device/pcmc/paramed ] }, titleImplants: { Brig Medic: [ /obj/item/weapon/implant/loyalty ] } }
+orderly: { job: VgOrderly, pda: VgOrderlyPDA, hands: [ /obj/item/weapon/storage/briefcase/orderly ] }
+rd: { job: ResearchDirector, pda: RnDPDA, hands: [ /obj/item/weapon/storage/bag/clipboard ] }
+scientist: { job: Scientist, pda: SciencePDA }
+xenoarchaeologist: { job: VgXenoarchaeologist, pda: VgXenoarchaeologistPDA }
+xenobiologist: { job: VgXenobiologist, pda: VgXenobiologistPDA }
+roboticist: { job: VgRoboticist, pda: VgRoboticistPDA }
+hos: { job: HeadOfSecurity, pda: HoSPDA }
+warden: { job: Warden, pda: WardenPDA }
+detective: { job: Detective, pda: DetectivePDA }
+officer: { job: SecurityOfficer, pda: SecurityPDA }
+assistant: { job: Passenger, pda: PassengerPDA, hands: [ /obj/item/weapon/storage/bag/plasticbag ] }

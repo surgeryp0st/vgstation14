@@ -228,3 +228,38 @@
 - type: vgJobPay
   id: CBURN
   noStartingMoney: true
+
+- type: vgJobPay
+  id: VgMechanic
+  wage: 45
+  department: Engineering
+
+- type: vgJobPay
+  id: VgGeneticist
+  wage: 55
+  department: Medical
+
+- type: vgJobPay
+  id: VgVirologist
+  wage: 55
+  department: Medical
+
+- type: vgJobPay
+  id: VgOrderly
+  wage: 55
+  department: Medical
+
+- type: vgJobPay
+  id: VgXenoarchaeologist
+  wage: 55
+  department: Science
+
+- type: vgJobPay
+  id: VgXenobiologist
+  wage: 55
+  department: Science
+
+- type: vgJobPay
+  id: VgRoboticist
+  wage: 55
+  department: Science

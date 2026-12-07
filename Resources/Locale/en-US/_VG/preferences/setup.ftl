@@ -167,3 +167,4 @@ vg-prefs-bank-title = Bank account security
 vg-prefs-flavor-text-title = Set the flavor text in your 'examine' verb
 vg-prefs-records-title = Character records
 vg-prefs-wage-ratio-title = Percent of wages sent to your ID's virtual wallet
+vg-prefs-job-title = Choose a title

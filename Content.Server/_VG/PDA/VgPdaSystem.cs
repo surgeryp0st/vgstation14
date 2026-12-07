@@ -239,7 +239,8 @@ public sealed partial class VgPdaSystem : EntitySystem
         return true;
     }
 
-    private void SetOwner(Entity<VgPdaComponent> ent, IdCardComponent card)
+    /// <summary>vg13 sets a PDA's owner and job from the ID when it equips a job, wherever the ID is worn.</summary>
+    public void SetOwner(Entity<VgPdaComponent> ent, IdCardComponent card)
     {
         ent.Comp.Owner = card.FullName;
         UpdateInfo(ent, card);

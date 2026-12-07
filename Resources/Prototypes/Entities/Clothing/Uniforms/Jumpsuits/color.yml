@@ -28,7 +28,8 @@
 # Grey Jumpsuit
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitColorGrey
+  id: SS14ClothingUniformJumpsuitColorGrey # VG: dormant; ClothingUniformJumpsuitColorGrey is vg13's VgUnderGrey
+  categories: [ HideSpawnMenu ] # VG
   name: grey jumpsuit
   description: A tasteful grey jumpsuit that reminds you of the good old days.
   components:
@@ -507,4 +508,10 @@
 - type: entity
   parent: VgUnderGreen
   id: ClothingUniformJumpsuitColorGreen
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgUnderGrey
+  id: ClothingUniformJumpsuitColorGrey
   categories: [ HideSpawnMenu ]

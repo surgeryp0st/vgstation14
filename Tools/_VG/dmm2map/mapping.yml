@@ -76,18 +76,18 @@ atoms:
       Cargo Technician: SpawnPointCargoTechnician
       Shaft Miner: SpawnPointSalvageSpecialist
       Station Engineer: SpawnPointStationEngineer
-      Mechanic: SpawnPointStationEngineer
+      Mechanic: SpawnPointVgMechanic
       Atmospheric Technician: SpawnPointAtmos
       Medical Doctor: SpawnPointMedicalDoctor
-      Orderly: SpawnPointMedicalDoctor
-      Geneticist: SpawnPointMedicalDoctor
-      Virologist: SpawnPointMedicalDoctor
+      Orderly: SpawnPointVgOrderly
+      Geneticist: SpawnPointVgGeneticist
+      Virologist: SpawnPointVgVirologist
       Paramedic: SpawnPointParamedic
       Chemist: SpawnPointChemist
       Scientist: SpawnPointScientist
-      Roboticist: SpawnPointScientist
-      Xenoarchaeologist: SpawnPointScientist
-      Xenobiologist: SpawnPointScientist
+      Roboticist: SpawnPointVgRoboticist
+      Xenoarchaeologist: SpawnPointVgXenoarchaeologist
+      Xenobiologist: SpawnPointVgXenobiologist
       Warden: SpawnPointWarden
       Detective: SpawnPointDetective
       Security Officer: SpawnPointSecurityOfficer

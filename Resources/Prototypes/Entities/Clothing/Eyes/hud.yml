@@ -180,7 +180,8 @@
 
 - type: entity
   parent: [ClothingEyesHudBase, ShowSecurityIcons, ShowMedicalIcons, BaseSecurityCommandContraband]
-  id: ClothingEyesHudMedSec
+  id: SS14ClothingEyesHudMedSec # VG: dormant; ClothingEyesHudMedSec is vg13's VgGlassesHudCombinedsecmed
+  categories: [ HideSpawnMenu ] # VG
   name: medsec hud
   description: An eye display that looks like a mixture of medical and security huds.
   components:
@@ -348,4 +349,10 @@
 - type: entity
   parent: VgGlassesHudHealth
   id: ClothingEyesHudMedical
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGlassesHudCombinedsecmed
+  id: ClothingEyesHudMedSec
   categories: [ HideSpawnMenu ]

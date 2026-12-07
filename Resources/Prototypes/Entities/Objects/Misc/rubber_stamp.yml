@@ -142,7 +142,7 @@
 - type: entity
   name: clown's rubber stamp
   parent: RubberStampBase
-  id: RubberStampClown
+  id: SS14RubberStampClown # VG: dormant; RubberStampClown is vg13's VgStampClown
   categories: [ DoNotMap ]
   components:
   - type: Stamp
@@ -257,7 +257,7 @@
 - type: entity
   name: mime's rubber stamp
   parent: RubberStampBase
-  id: RubberStampMime
+  id: SS14RubberStampMime # VG: dormant; RubberStampMime is vg13's VgStampMime
   categories: [ DoNotMap ]
   components:
   - type: Stamp
@@ -572,4 +572,15 @@
 - type: entity
   parent: VgStampDenied
   id: RubberStampDenied
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgStampClown
+  id: RubberStampClown
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgStampMime
+  id: RubberStampMime
   categories: [ HideSpawnMenu ]

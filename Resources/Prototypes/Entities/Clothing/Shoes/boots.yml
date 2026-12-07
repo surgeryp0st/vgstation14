@@ -1,6 +1,7 @@
 - type: entity
   parent: ClothingShoesBaseButcherable
-  id: ClothingShoesBootsWork
+  id: SS14ClothingShoesBootsWork # VG: dormant; ClothingShoesBootsWork is vg13's VgShoesWorkboots
+  categories: [ HideSpawnMenu ] # VG
   name: workboots
   description: Engineering lace-up work boots for the especially blue-collar.
   components:
@@ -12,7 +13,8 @@
 
 - type: entity
   parent: [ClothingShoesMilitaryBase, BaseSecurityContraband]
-  id: ClothingShoesBootsJack
+  id: SS14ClothingShoesBootsJack # VG: dormant; ClothingShoesBootsJack is vg13's VgShoesJackboots
+  categories: [ HideSpawnMenu ] # VG
   name: jackboots
   description: Nanotrasen-issue Security combat boots for combat scenarios or combat situations. All combat, all the time.
   components:
@@ -84,7 +86,8 @@
 
 - type: entity
   parent: ClothingShoesBaseButcherable
-  id: ClothingShoesBootsLaceup
+  id: SS14ClothingShoesBootsLaceup # VG: dormant; ClothingShoesBootsLaceup is vg13's VgShoesLaceup
+  categories: [ HideSpawnMenu ] # VG
   name: laceup shoes
   description: The height of fashion, and they're pre-polished!
   components:
@@ -293,3 +296,19 @@
     sprite: Clothing/Shoes/Boots/virtual_ice.rsi
   - type: Clothing
     sprite: Clothing/Shoes/Boots/virtual_ice.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgShoesWorkboots
+  id: ClothingShoesBootsWork
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgShoesJackboots
+  id: ClothingShoesBootsJack
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgShoesLaceup
+  id: ClothingShoesBootsLaceup
+  categories: [ HideSpawnMenu ]
