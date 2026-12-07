@@ -1,0 +1,95 @@
+# vg13 code/modules/paperwork/photography.dm
+
+- type: entity
+  parent: BaseItem
+  id: VgCamera
+  name: camera
+  description: A polaroid camera. This model uses space technology to expand polaroids to an appropriate size.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    layers:
+    - state: polaroid
+      map: [ "enum.VgCameraVisuals.State" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgCameraVisuals.State:
+        enum.VgCameraVisuals.State:
+          New: { state: polaroid }
+          On: { state: camera }
+          Off: { state: camera_off }
+  - type: Item
+    size: Small
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - belt
+  - type: VgCamera
+
+- type: entity
+  parent: BaseItem
+  id: VgCameraFilm
+  name: film cartridge
+  description: A camera film cartridge. Insert it into a camera to reload it.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    state: film
+  - type: Item
+    size: Tiny
+  - type: VgCameraFilm
+
+- type: entity
+  parent: BaseItem
+  id: VgPhoto
+  name: photo
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    state: photo
+  - type: Item
+    size: Tiny
+  - type: VgPhoto
+  - type: Flammable
+    fireSpread: true
+    alwaysCombustible: true
+    damage:
+      types:
+        Heat: 1
+  - type: FireVisuals
+    sprite: Effects/fire.rsi
+    normalState: fire
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ash:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: BaseStorageItem
+  id: VgPhotoAlbum
+  name: photo album
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+    state: album
+  - type: Item
+    size: Normal
+  - type: Storage
+    maxItemSize: Tiny
+    grid:
+    - 0,0,9,4
+    whitelist:
+      components:
+      - VgPhoto

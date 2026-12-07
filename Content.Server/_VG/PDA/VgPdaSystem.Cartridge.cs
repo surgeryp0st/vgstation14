@@ -202,6 +202,10 @@ public sealed partial class VgPdaSystem
         var comp = cart.Comp;
         switch (ent.Comp.CurrentApp)
         {
+            case Photos:
+                PhotosData(comp, user, data);
+                break;
+
             case Status:
                 data["message1"] = comp.Message1;
                 data["message2"] = comp.Message2;
@@ -241,6 +245,10 @@ public sealed partial class VgPdaSystem
         var comp = cart.Comp;
         switch (ent.Comp.CurrentApp)
         {
+            case Photos:
+                PhotosAction(comp, ref args);
+                break;
+
             case Status:
                 switch (args.Action)
                 {
@@ -601,10 +609,20 @@ public sealed partial class VgPdaSystem
     /// <summary>vg13 preattack(), attack() and afterattack() with a scanning_app: the PDA scans what it is used on.</summary>
     private void OnBeforeInteract(Entity<VgPdaComponent> ent, ref BeforeRangedInteractEvent args)
     {
-        if (args.Handled || !args.CanReach || ent.Comp.ScanningApp is not { } app || !ent.Comp.Apps.Contains(app))
+        if (args.Handled || ent.Comp.ScanningApp is not { } app || !ent.Comp.Apps.Contains(app))
             return;
 
         var user = args.User;
+        // The camera works at any distance.
+        if (app == ScanCamera)
+        {
+            args.Handled = true;
+            CameraScan(ent, user, args.ClickLocation);
+            return;
+        }
+        if (!args.CanReach)
+            return;
+
         if (app == ScanAtmos)
         {
             args.Handled = true;

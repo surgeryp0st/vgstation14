@@ -35,7 +35,7 @@ public sealed partial class VgPdaSystem
                 break;
 
             case Messenger:
-                MessengerData(ent, data);
+                MessengerData(ent, user, data);
                 break;
 
             case Multimessage:

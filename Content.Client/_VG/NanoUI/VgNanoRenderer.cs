@@ -330,6 +330,7 @@ public sealed class VgNanoRenderer(VgNanoView view)
             "mask" => Mask(node, old),
             "canvas" => Canvas(node, old),
             "img" => Img(node, old),
+            "photo" => Photo(node, old),
             _ => Unknown(node, style, old),
         };
 
@@ -764,6 +765,20 @@ public sealed class VgNanoRenderer(VgNanoView view)
             img.Images.Add(new VgNanoCanvas.Image(texture, Vector2.Zero, node.Has("act") ? "act" : null, null));
         }
         return img;
+    }
+
+    /// <summary>
+    /// A vg13 photo's picture: <c>id</c> is its scene (what the server sent), <c>size</c> its tiles a side,
+    /// <c>width</c> how wide it is shown, <c>tint</c> gives it a PDA screen's colour.
+    /// </summary>
+    private static Control Photo(NanoNode node, Control? old)
+    {
+        var photo = Reuse(old, "photo", () => new Content.Client._VG.Photography.VgPhotoView { HorizontalAlignment = Control.HAlignment.Left });
+        var width = (float) node.AttrNumber("width", 192);
+        photo.SetSize = new Vector2(width, width);
+        photo.Tint = node.AttrFlag("tint");
+        photo.Show(new NetEntity((int) node.AttrNumber("id", 0)), (int) node.AttrNumber("size", 3));
+        return photo;
     }
 
     private Control Canvas(NanoNode node, Control? old)

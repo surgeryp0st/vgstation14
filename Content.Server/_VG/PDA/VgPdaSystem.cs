@@ -116,6 +116,8 @@ public sealed partial class VgPdaSystem : EntitySystem
         [ScanAtmos] = new("Gas Scanner", "Utilities", "pda_reagent", HasScreen: false, Scanner: true),
         [ScanMedical] = new("Medical Scanner", "Medical Functions", "pda_scanner", HasScreen: false, Scanner: true),
         [ScanReagent] = new("Reagent Scanner", "Utilities", "pda_reagent", HasScreen: false, Scanner: true),
+        [ScanCamera] = new("Camera", "Utilities", "pda_app", HasScreen: false, Scanner: true),
+        [Photos] = new("Show Photos", "Utilities", "pda_app"),
         [MedRecords] = new("Medical Records", "Medical Functions", "pda_medical"),
         [SecRecords] = new("Security Records", "Security Functions", "pda_cuffs"),
         [Signaler] = new("Signaler System", "Utilities", "pda_signaler"),
@@ -292,6 +294,12 @@ public sealed partial class VgPdaSystem : EntitySystem
             return;
         }
 
+        if (HasComp<Content.Server._VG.Photography.VgPhotoComponent>(args.Used))
+        {
+            args.Handled = TryInsertPhoto(ent, args.User, args.Used);
+            return;
+        }
+
         if (TryComp<VgCashComponent>(args.Used, out var cash))
         {
             args.Handled = true;
@@ -375,6 +383,7 @@ public sealed partial class VgPdaSystem : EntitySystem
             ["uplink"] = TryComp<RingerUplinkComponent>(ent, out var uplink) && uplink.Unlocked,
             ["categories"] = Categories(ent),
             ["cartridge"] = CartridgeOf(ent) is { } cart ? Name(cart) : null,
+            ["photo"] = PhotoOf(ent) != null,
         };
 
         if (comp.CurrentApp != null)
@@ -436,6 +445,10 @@ public sealed partial class VgPdaSystem : EntitySystem
                     comp.MessengerMode = 0;
                 else if (!ReturnInCartridgeApp(ent))
                     comp.CurrentApp = null;
+                return;
+
+            case "ejectPhoto":
+                EjectPhoto(ent, user);
                 return;
 
             case "eject":

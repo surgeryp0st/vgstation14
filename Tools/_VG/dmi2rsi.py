@@ -206,10 +206,12 @@ def main() -> int:
     parser.add_argument("--batch", action="store_true", help="Convert every .dmi under input, mirroring the folder layout")
     parser.add_argument("--states", nargs="+", help="Only convert these DMI states")
     parser.add_argument("--quiet", action="store_true", help="Don't print renamed states")
+    parser.add_argument("--merge", action="store_true",
+                        help="With --states: keep the states the RSI already has (they are converted again too)")
     args = parser.parse_args()
 
     if not args.batch:
-        return 1 if convert(args.input, args.output, args.states, args.quiet) else 0
+        return 1 if convert(args.input, args.output, args.states, args.quiet, args.merge) else 0
 
     total = failed = problems = 0
     for root, _, files in os.walk(args.input):

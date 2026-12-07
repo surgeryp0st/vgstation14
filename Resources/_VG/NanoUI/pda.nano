@@ -11,6 +11,7 @@
   {{if app}}<button act="return" icon="pda_menu">Return</button>{{/if}}
   <button act="refresh" icon="pda_refresh">Refresh</button>
   {{if cartridge && !app && owner}}<button act="eject" icon="pda_eject">Eject {{cartridge}}</button>{{/if}}
+  {{if photo && !app && owner}}<button act="ejectPhoto" icon="pda_eject">Eject Photo</button>{{/if}}
 </hbox>
 
 {{if !owner}}
@@ -116,6 +117,7 @@
     {{for m, i in reverse(messages)}}
       <i><b>{{m.incoming ? '←' : '→'}} {{m.header}}</b></i><br/>
       {{if m.text}}{{m.text}}<br/>{{/if}}
+      {{if m.image}}<photo id="{{m.image}}" size="{{m.imageSize}}" width="192" tint="true"/>{{/if}}
       {{if m.replyTo}}
         {{if m.options}}
           <flow>
@@ -344,6 +346,20 @@
   {{if coins}}nanocoins: {{coins}}{{/if}}
 
 <!-- vg13 PDA/cart/: the cartridge's applications. -->
+{{else if app == 'photos'}}
+  <h4>View Photos</h4>
+  <button act="clearPhotos">Delete All Photos</button>
+  <space size="4"/>
+  {{for p, i in photos}}
+    <vbox>
+      <photo id="{{p.id}}" size="{{p.size}}" width="{{p.width}}" tint="true"/>
+      <button act="attachPhoto" arg-index="{{i}}" selected="{{p.attach}}">{{p.attach ? 'Sent with your messages' : 'Send with messages'}}</button>
+    </vbox>
+    <space size="4"/>
+  {{empty}}
+    None found.
+  {{/for}}
+
 {{else if app == 'status'}}
   <h4><icon name="pda_status"/> Station Status Display Interlink</h4>
   <vbox gap="2">

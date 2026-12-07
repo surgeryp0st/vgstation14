@@ -45,4 +45,11 @@ public sealed partial class VgPdaCartridgeComponent : Component
     /// <summary>vg13 medical_records.active1 and security_records.active1: the open record's number.</summary>
     public uint? MedRecord;
     public uint? SecRecord;
+
+    /// <summary>vg13 /obj/item/weapon/cartridge/camera stored_photos and photo_number.</summary>
+    public List<VgStoredPhoto> StoredPhotos = new();
+    public int PhotoNumber;
+
+    /// <summary>The stored photo that goes with the next messages (vg13 asks at each message).</summary>
+    public int? AttachPhoto;
 }

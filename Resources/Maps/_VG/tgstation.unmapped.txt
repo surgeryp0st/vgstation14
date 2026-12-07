@@ -6,7 +6,6 @@
 11	/obj/item/weapon/camera_assembly
 10	/obj/item/weapon/storage/box/labels
 9	/obj/machinery/atm
-9	/obj/item/device/camera
 9	/obj/machinery/turret
 8	/obj/docking_port/shuttle
 8	/obj/item/device/taperecorder
@@ -14,7 +13,6 @@
 6	/obj/item/beacon
 6	/obj/structure/reagent_dispensers/silicate
 6	/obj/item/weapon/book/manual/security_antag_guide
-6	/obj/item/device/camera_film
 6	/obj/machinery/keycard_auth
 6	/obj/item/weapon/storage/bag/gadgets
 5	/obj/effect/landmark lightsout
@@ -74,7 +72,6 @@
 2	/obj/item/device/rcd/tile_painter
 2	/obj/item/weapon/chisel
 2	/obj/machinery/atmospherics/trinary/tvalve/digital/mirrored
-2	/obj/item/weapon/storage/photo_album
 2	/obj/item/weapon/newspaper
 2	/obj/machinery/shield_gen
 2	/obj/machinery/computer/tetris

@@ -36,7 +36,7 @@ public sealed partial class VgPdaSystem
         return result;
     }
 
-    private void MessengerData(Entity<VgPdaComponent> ent, Dictionary<string, object?> data)
+    private void MessengerData(Entity<VgPdaComponent> ent, EntityUid user, Dictionary<string, object?> data)
     {
         var comp = ent.Comp;
         data["mode"] = comp.MessengerMode;
@@ -69,8 +69,14 @@ public sealed partial class VgPdaSystem
                 break;
 
             case 1:
+                foreach (var message in comp.Messages)
+                {
+                    _photo.Send(user, message.Image);
+                }
                 data["messages"] = comp.Messages.Select(m => (object?) new Dictionary<string, object?>
                 {
+                    ["image"] = m.Image > 0 ? _photo.SceneOf(m.Image).Id : null,
+                    ["imageSize"] = m.ImageSize,
                     ["incoming"] = m.Incoming,
                     ["header"] = m.Header,
                     ["text"] = m.Text,
@@ -231,15 +237,16 @@ public sealed partial class VgPdaSystem
             return false;
 
         var safe = FormattedMessage.EscapeText(text);
+        var (image, imageSize) = MessagePhoto(ent);
         if (!multicast)
         {
             comp.LastText = _timing.CurTime;
-            comp.Messages.Add(new VgPdaMessage(false, Loc.GetString("vg-pda-message-to", ("name", target.Comp.Owner!)), text));
+            comp.Messages.Add(new VgPdaMessage(false, Loc.GetString("vg-pda-message-to", ("name", target.Comp.Owner!)), text, Image: image, ImageSize: imageSize));
         }
 
         var fromName = multicast ? "CAMO" : comp.Owner!;
         var fromJob = multicast ? comp.Owner! : comp.OwnJob;
-        target.Comp.Messages.Add(new VgPdaMessage(true, Loc.GetString("vg-pda-message-from", ("name", fromName), ("job", fromJob)), text, ent.Owner, options));
+        target.Comp.Messages.Add(new VgPdaMessage(true, Loc.GetString("vg-pda-message-from", ("name", fromName), ("job", fromJob)), text, ent.Owner, options, image, imageSize));
 
         // vg13: an answer to a poll counts on the PDA that asked, once for each PDA and option.
         if (poll != null && target.Comp.Polls.TryGetValue(poll, out var answers) && answers.ContainsKey(text))

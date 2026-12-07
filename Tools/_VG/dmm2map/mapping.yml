@@ -398,6 +398,9 @@ atoms:
   /obj/machinery/requests_console: {proto: VgRequestsConsole, fields: {VgRequestsConsole: {department: department, departmentType: departmentType, announcementConsole: "?announcementConsole"}}}
   /obj/machinery/requests_console/mechanic: {proto: VgRequestsConsoleMechanics}
   /obj/item/device/toner: {proto: VgTonerCartridge}
+  /obj/item/device/camera: {proto: VgCamera}
+  /obj/item/device/camera_film: {proto: VgCameraFilm}
+  /obj/item/weapon/storage/photo_album: {proto: VgPhotoAlbum}
   /obj/machinery/portable_atmospherics/hydroponics: {proto: HydroponicsTrayEmpty}
   /obj/machinery/space_heater: {proto: SpaceHeater}
   /obj/machinery/space_heater/campfire: {proto: VgCampfire}

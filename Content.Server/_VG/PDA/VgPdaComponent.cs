@@ -121,6 +121,7 @@ public sealed partial class VgPdaComponent : Component
 }
 
 /// <summary>One line of vg13's tnote. A poll's question comes with its options to answer with.</summary>
-public sealed record VgPdaMessage(bool Incoming, string Header, string Text, EntityUid? ReplyTo = null, List<string>? Options = null);
+public sealed record VgPdaMessage(bool Incoming, string Header, string Text, EntityUid? ReplyTo = null, List<string>? Options = null,
+    int Image = 0, int ImageSize = 3);
 
 public sealed record VgPdaTransfer(string Creditor, int Amount, string Terminal);

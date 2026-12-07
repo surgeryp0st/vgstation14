@@ -74,6 +74,10 @@ export PATH=$HOME/.dotnet:$PATH DOTNET_ROOT=$HOME/.dotnet MSBUILDDISABLENODEREUS
 - `VgAreaMapComponent` on a converted map's grid holds vg13's areas (name, holomap settings) and the area of each tile, written by `Tools/_VG/dmm2map`. `VgAreaSystem.GetArea(uid)` is vg13's get_area(); `Turf` gives the vg13 turf coordinates of a grid tile. Server-only.
 - `VgHolomapSystem` (server) makes a grid's station holomap once and shows it to a mob (`VgHolomapWatcherComponent`) from a wall `VgStationMap` or the PDA's map application; the client's `VgHolomapSystem` keeps the pictures and `VgHolomapUIController` draws them on the vg HUD layout.
 
+### Cameras and photos
+
+- `VgPhotoSystem` (server): a photo's picture is a copy of the scene, not an image. `Capture` copies the tiles in view and a stand-in for each thing on them (same prototype, look copied, not map-initialized; people keep clothes and held items) onto a hidden paused map and returns the scene's number; `Send` subscribes a viewer to it. The client's `VgPhotoView` (also the NanoUI `<photo>` tag) draws the scene. Nothing a client sends is ever shown to another player.
+
 ### Body (`Content.Shared/_VG/Body/`, in progress)
 
 - `VgBodyComponent` holds vg13 limbs (`VgLimb`: wounds, fractures, internal bleeding, robotic/peg status), laid out by a `vgBody` prototype. Wound kinds are `vgWound` prototypes.
