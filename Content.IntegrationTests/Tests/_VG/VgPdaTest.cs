@@ -457,4 +457,57 @@ public sealed class VgPdaTest
 
         await pair.CleanReturnAsync();
     }
+
+    /// <summary>vg13's PDA spam event and the Spam Filter application bought against it.</summary>
+    [Test]
+    public async Task SpamAndFilter()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var sys = entMan.System<VgPdaSystem>();
+            var user = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var pda = Pda(entMan, "PassengerPDA", "Alice", map.GridCoords);
+            var comp = entMan.GetComponent<VgPdaComponent>(pda);
+            Assert.That(entMan.System<SharedHandsSystem>().TryPickupAnyHand(user, pda));
+            Assert.That(sys.ViewablePdas().Select(p => p.Owner), Does.Contain(pda));
+
+            // Every kind of spam has someone it claims to be from and something to say.
+            var rule = entMan.System<VgPdaSpamRuleSystem>();
+            for (var i = 0; i < 200; i++)
+            {
+                var (sender, message) = rule.Roll();
+                Assert.That(sender, Is.Not.Empty);
+                Assert.That(message, Is.Not.Empty);
+            }
+
+            // Without the filter it lands in the messenger's log.
+            sys.ReceiveSpam((pda, comp), "MaxBet", "Triple deposits are waiting for you.");
+            Assert.That(comp.Messages, Has.Count.EqualTo(1));
+            Assert.That(comp.Messages[0].Header, Does.Contain("MaxBet").And.Contain("Unknown"));
+
+            // A new filter conceals: still logged. Set to block, nothing arrives.
+            sys.Install((pda, comp), VgPdaSystem.SpamFilter);
+            Assert.That(comp.SpamFilter, Is.EqualTo(1));
+            sys.ReceiveSpam((pda, comp), "MaxBet", "Second.");
+            Assert.That(comp.Messages, Has.Count.EqualTo(2));
+
+            Do(entMan, pda, user, "app", ("id", VgPdaSystem.SpamFilter));
+            Assert.That(Data(entMan, pda, user)["spamFilter"], Is.EqualTo(1));
+            Do(entMan, pda, user, "setFilter", ("filter", "2"));
+            Assert.That(comp.SpamFilter, Is.EqualTo(2));
+            sys.ReceiveSpam((pda, comp), "MaxBet", "Third.");
+            Assert.That(comp.Messages, Has.Count.EqualTo(2));
+        });
+
+        // The event itself runs without trouble.
+        await server.WaitPost(() => entMan.System<Content.Server.GameTicking.ServerGameTicker>().StartGameRule("VgPdaSpam"));
+        await pair.RunTicksSync(150);
+
+        await pair.CleanReturnAsync();
+    }
 }

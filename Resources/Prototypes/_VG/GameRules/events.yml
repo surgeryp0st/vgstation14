@@ -1,0 +1,10 @@
+# vg13 /datum/event/pda_spam: 900 event ticks (2 s each) of spam on the station's PDAs.
+- type: entity
+  parent: BaseGameRule
+  id: VgPdaSpam
+  components:
+  - type: StationEvent
+    weight: 10
+    reoccurrenceDelay: 30
+    duration: 1800
+  - type: VgPdaSpamRule

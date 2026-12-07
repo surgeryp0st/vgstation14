@@ -69,6 +69,11 @@ export PATH=$HOME/.dotnet:$PATH DOTNET_ROOT=$HOME/.dotnet MSBUILDDISABLENODEREUS
 - `VgPopupSystem.Visible`/`Self` are vg13's `visible_message`/`to_chat` for predicted code; pass the predicting user.
 - `VgMedicalSystem`: vg13 medical stacks act on the aimed limb from `AfterInteractEvent`. SS14's `Brutepack`/`Gauze`/`Ointment` ids are aliases of the vg items.
 
+### Areas and the holomap
+
+- `VgAreaMapComponent` on a converted map's grid holds vg13's areas (name, holomap settings) and the area of each tile, written by `Tools/_VG/dmm2map`. `VgAreaSystem.GetArea(uid)` is vg13's get_area(); `Turf` gives the vg13 turf coordinates of a grid tile. Server-only.
+- `VgHolomapSystem` (server) makes a grid's station holomap once and shows it to a mob (`VgHolomapWatcherComponent`) from a wall `VgStationMap` or the PDA's map application; the client's `VgHolomapSystem` keeps the pictures and `VgHolomapUIController` draws them on the vg HUD layout.
+
 ### Body (`Content.Shared/_VG/Body/`, in progress)
 
 - `VgBodyComponent` holds vg13 limbs (`VgLimb`: wounds, fractures, internal bleeding, robotic/peg status), laid out by a `vgBody` prototype. Wound kinds are `vgWound` prototypes.

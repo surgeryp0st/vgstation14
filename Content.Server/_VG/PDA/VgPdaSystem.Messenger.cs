@@ -190,6 +190,24 @@ public sealed partial class VgPdaSystem
     }
 
     /// <summary>
+    ///     vg13 /datum/event/pda_spam: a message from nobody. The Spam Filter application blocks it (2), lets it into
+    ///     the log without a ring or a chat line (1, what a new filter does), or does nothing (0).
+    /// </summary>
+    public void ReceiveSpam(Entity<VgPdaComponent> target, string sender, string message)
+    {
+        var filter = target.Comp.Apps.Contains(SpamFilter) ? target.Comp.SpamFilter : 0;
+        if (filter == 2)
+            return;
+
+        target.Comp.Messages.Add(new VgPdaMessage(true, Loc.GetString("vg-pda-message-from", ("name", sender), ("job", "Unknown")), message));
+        _nano.Update(target);
+        if (filter != 0)
+            return;
+        Ring(target);
+        Tell(Holder(target), Loc.GetString("vg-pda-message-received", ("name", Esc(sender)), ("job", "Unknown"), ("message", Esc(message))));
+    }
+
+    /// <summary>
     ///     vg13 create_message(). <paramref name="replyTo"/> and <paramref name="from"/> are the Department
     ///     Messenger's: the message comes from CAMO in the sender's name, and answers go to the sender.
     /// </summary>

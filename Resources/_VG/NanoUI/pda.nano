@@ -258,6 +258,14 @@
     <button act="freq" arg-d="10">+</button>
   </hbox>
 
+{{else if app == 'spamFilter'}}
+  <h4>Spam Filtering Application</h4>
+  <vbox>
+    <button act="setFilter" arg-filter="2" selected="{{spamFilter == 2}}">Block the spam.</button>
+    <button act="setFilter" arg-filter="1" selected="{{spamFilter == 1}}">Conceal the spam.</button>
+    <button act="setFilter" arg-filter="0" selected="{{spamFilter == 0}}">Do nothing.</button>
+  </vbox>
+
 <!-- vg13 PDA/cart/: the cartridge's applications. -->
 {{else if app == 'status'}}
   <h4><icon name="pda_status"/> Station Status Display Interlink</h4>

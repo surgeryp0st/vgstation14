@@ -68,6 +68,10 @@ public sealed partial class VgPdaSystem
                 data["frequency"] = Content.Server._VG.Assemblies.VgSignalerSystem.FormatFrequency(comp.RingerFrequency);
                 break;
 
+            case SpamFilter:
+                data["spamFilter"] = comp.SpamFilter;
+                break;
+
             default:
                 CartridgeData(ent, user, data);
                 break;
@@ -122,6 +126,10 @@ public sealed partial class VgPdaSystem
             case Ringer when args.Action == "freq" && args.TryGetInt("d", out var d):
                 // vg13: 1201 to 1599.
                 comp.RingerFrequency = Math.Clamp(comp.RingerFrequency + d, 1201, 1599);
+                break;
+
+            case SpamFilter when args.Action == "setFilter" && args.TryGetInt("filter", out var filter):
+                comp.SpamFilter = Math.Clamp(filter, 0, 2);
                 break;
 
             default:

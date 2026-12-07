@@ -348,7 +348,7 @@ def atmosphere_lines(tiles, vacuum=(), size=4):
     return out
 
 
-def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False, vacuum=()):
+def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False, vacuum=(), grid_extra=()):
     """Writes an SS14 map: tilemap {name: id}, tiles {(x, y): id}, placed {proto: [(x, y, rot)]}.
 
     inherent_gravity gives the grid gravity without a gravity generator."""
@@ -379,7 +379,7 @@ def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False,
             "      fixtures: {}", "    - type: Gravity", "      enabled: true", *(["      inherent: true"] if inherent_gravity else []), "    - type: DecalGrid", "    - type: OccluderTree",
             "    - type: Shuttle", "    - type: RadiationGridResistance", "    - type: GridAtmosphere", "      version: 2", *atmosphere_lines(tiles, vacuum),
             "    - type: GasTileOverlay", "    - type: SpreaderGrid", "    - type: GridPathfinding", "    - type: NavMap",
-            *(["    - type: BecomesStation", f"      id: {station}"] if station else []),
+            *(["    - type: BecomesStation", f"      id: {station}"] if station else []), *grid_extra,
             f"  - uid: {map_uid}", "    components:", "    - type: MetaData", "    - type: Transform", "    - type: Map",
             "      mapPaused: True", "    - type: GridTree",
             "    - type: Broadphase", "    - type: OccluderTree", "    - type: LoadedMap"]
@@ -509,10 +509,12 @@ def wire_smes(smes_tiles, terminals, cables, cable_dirs, apc_tiles, placed):
     return hv, substations, anchors, summary
 
 
-def unpowered_areas(vg13):
-    """vg13 areas with requires_power = 0 (own or inherited; code/game/area): shuttles, pods and the like run without
-    an APC."""
-    own = {}
+AREA_VARS = ("requires_power", "name", "holomap_color", "holomap_marker", "holomap_filter", "holomap_draw_override")
+
+
+def area_vars(vg13):
+    """vg13's area definitions (code/**.dm): lookup(path, var) gives a var's text, own or inherited, or None."""
+    own = collections.defaultdict(dict)
     for f in glob.glob(os.path.join(vg13, "code", "**", "*.dm"), recursive=True):
         current = None
         for line in open(f, encoding="utf-8", errors="replace"):
@@ -521,18 +523,76 @@ def unpowered_areas(vg13):
                 continue
             if current and line.strip() and not line[0].isspace():
                 current = None
-            m = re.match(r"\s+requires_power\s*=\s*(\w+)", line)
-            if current and m:
-                own[current] = m.group(1) not in ("0", "FALSE", "null")
+            m = re.match(r"\s+(?:var/)?(\w+)\s*=\s*(.*?)\s*(?://.*)?$", line)
+            if current and m and m.group(1) in AREA_VARS:
+                own[current][m.group(1)] = m.group(2)
 
-    def requires(path):
+    def lookup(path, var):
         while path.startswith("/area"):
-            if path in own:
-                return own[path]
+            if var in own.get(path, ()):
+                return own[path][var]
             path = path.rsplit("/", 1)[0]
-        return True
+        return None
 
-    return requires
+    return lookup
+
+
+def unpowered_areas(vg13):
+    """vg13 areas with requires_power = 0 (own or inherited; code/game/area): shuttles, pods and the like run without
+    an APC."""
+    lookup = area_vars(vg13)
+    return lambda path: lookup(path, "requires_power") not in ("0", "FALSE", "null")
+
+
+# vg13 __DEFINES/setup.dm.
+HOLOMAP_COLORS = {
+    "HOLOMAP_AREACOLOR_COMMAND": "#447FC299", "HOLOMAP_AREACOLOR_SECURITY": "#AE121299",
+    "HOLOMAP_AREACOLOR_MEDICAL": "#35803099", "HOLOMAP_AREACOLOR_SCIENCE": "#A154A699",
+    "HOLOMAP_AREACOLOR_ENGINEERING": "#F1C23199", "HOLOMAP_AREACOLOR_CARGO": "#E06F0099",
+    "HOLOMAP_AREACOLOR_HALLWAYS": "#FFFFFF66", "HOLOMAP_AREACOLOR_ARRIVALS": "#0000FFCC",
+    "HOLOMAP_AREACOLOR_ESCAPE": "#FF0000CC",
+}
+HOLOMAP_DRAW = {"HOLOMAP_DRAW_FULL": "Full", "HOLOMAP_DRAW_EMPTY": "Empty", "HOLOMAP_DRAW_PATH": "Path"}
+HOLOMAP_FILTERS = {"HOLOMAP_FILTER_STATIONMAP": "Station", "HOLOMAP_FILTER_STATIONMAP_STRATEGIC": "Strategic",
+                   "HOLOMAP_FILTER_TAXI": "Taxi"}
+
+
+def area_map_lines(vg13, areas, origin, size):
+    """The grid's VgAreaMap component: vg13's areas (name and holomap settings) and which one each tile is in, as runs
+    of "index*count" row by row from the grid's (0, 0). origin is the vg13 turf of that tile."""
+    lookup = area_vars(vg13)
+    paths = ["/area"] + sorted(set(areas.values()) - {"/area"})
+    index = {p: i for i, p in enumerate(paths)}
+    out = ["    - type: VgAreaMap", f"      origin: {origin[0]},{origin[1]}", f"      width: {size[0]}", "      areas:"]
+    for p in paths:
+        name = (lookup(p, "name") or '"Space"').strip('"').replace("\\improper ", "").replace("\\improper", "")
+        out += [f"      - path: {p}", f"        name: {json.dumps(name)}"]
+        color = HOLOMAP_COLORS.get(lookup(p, "holomap_color") or "")
+        if color:
+            out.append(f'        holomapColor: "{color}"')
+        marker = lookup(p, "holomap_marker")
+        if marker and marker != "null":
+            out.append(f"        holomapMarker: {marker}")
+            filters = [n for k, n in HOLOMAP_FILTERS.items()
+                       if k in re.split(r"\W+", lookup(p, "holomap_filter") or "")]
+            if filters:
+                out.append(f"        holomapFilters: [{', '.join(filters)}]")
+        draw = HOLOMAP_DRAW.get(lookup(p, "holomap_draw_override") or "")
+        if draw:
+            out.append(f"        holomapDraw: {draw}")
+    runs, last, n = [], None, 0
+    for gy in range(size[1]):
+        for gx in range(size[0]):
+            i = index[areas.get((gx, gy), "/area")]
+            if i == last:
+                n += 1
+                continue
+            if last is not None:
+                runs.append(f"{last}*{n}")
+            last, n = i, 1
+    runs.append(f"{last}*{n}")
+    out.append("      tiles: " + json.dumps(" ".join(runs)))
+    return out
 
 
 LV_REACH = 2  # tiles: SS14 cables power receivers within 3 (ExtensionCable ranges); a tile of margin.
@@ -861,8 +921,11 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
             vacuum.add((gx, gy))
 
     # vg13 has gravity per area, not from a generator, so a station grid gets gravity of its own.
+    # vg13's areas, for the grid to know them by (holomap, "Current Location").
+    vg13 = os.path.join(os.path.dirname(os.path.abspath(src)), "..")
+    area_lines = area_map_lines(vg13, areas, (x0, y0), (x1 - x0 + 1, y1 - y0 + 1))
     entities = write_map(dst, tilemap, tiles, placed, station=station, inherent_gravity=station is not None,
-                         vacuum=vacuum)
+                         vacuum=vacuum, grid_extra=area_lines)
 
     # SS14 splits a grid into pieces that touch only at corners; report them, since cables and pipes do not cross.
     todo = {t for t, i in tiles.items() if i != 0}

@@ -23,6 +23,8 @@ using Content.Shared.Light.EntitySystems;
 using Content.Shared.Paper;
 using Content.Shared.PDA;
 using Content.Shared.PDA.Ringer;
+using Content.Server._VG.Areas;
+using Content.Server._VG.Holomap;
 using Content.Shared.Popups;
 using Content.Shared.Store;
 using Robust.Shared.Audio;
@@ -64,6 +66,8 @@ public sealed partial class VgPdaSystem : EntitySystem
     [Dependency] private VgChatLineSystem _chat = default!;
     [Dependency] private VgEconomySystem _economy = default!;
     [Dependency] private VgNanoUiSystem _nano = default!;
+    [Dependency] private VgHolomapSystem _holomap = default!;
+    [Dependency] private VgAreaSystem _areas = default!;
 
     public const string Alarm = "alarm";
     public const string Notekeeper = "notekeeper";
@@ -76,6 +80,8 @@ public sealed partial class VgPdaSystem : EntitySystem
     public const string Light = "light";
     public const string Ringer = "ringer";
     public const string LightUpgrade = "lightUpgrade";
+    public const string SpamFilter = "spamFilter";
+    public const string StationMap = "stationMap";
 
     /// <summary>vg13 MAX_MESSAGE_LEN.</summary>
     public const int MaxMessageLength = 1024;
@@ -119,6 +125,10 @@ public sealed partial class VgPdaSystem : EntitySystem
             Desc: "Set the frequency to that of a desk bell to be notified anytime someone presses it."),
         [LightUpgrade] = new("PDA Flashlight Enhancer", "General Functions", "pda_flashlight", Menu: false, HasScreen: false, Price: 60,
             Desc: "Slightly increases the luminosity of your PDA's flashlight."),
+        [SpamFilter] = new("Spam Filter", "General Functions", "pda_mail", Price: 30,
+            Desc: "Spam messages won't ring your PDA anymore. Enjoy the quiet."),
+        [StationMap] = new("Station Holo-Map ver. 2.0", "General Functions", "pda_map", HasScreen: false, Price: 50,
+            Desc: "Displays a holo-map of the station. Useful for finding your way."),
     };
 
     private static readonly SoundSpecifier TwoBeep = new SoundPathSpecifier("/Audio/Machines/twobeep.ogg");
@@ -456,10 +466,19 @@ public sealed partial class VgPdaSystem : EntitySystem
         if (!HasOwner(ent))
             return;
 
+        // vg13 Topic(): anything but the map application's own entry takes the holomap down.
+        if (!(args.Action == "app" && args.TryGetString("id", out var chosen) && chosen == StationMap))
+            _holomap.HideSource(ent);
+
         if (args.Action == "app")
         {
             if (!args.TryGetString("id", out var app) || !comp.Apps.Contains(app) || !AppInfo.TryGetValue(app, out var info))
                 return;
+            if (app == StationMap)
+            {
+                SelectStationMap(ent, user);
+                return;
+            }
             // vg13 on_select(): the flashlight has no screen, it just toggles.
             if (app == Light)
                 _flashlight.TryToggleLight(ent.Owner, user);
@@ -477,6 +496,30 @@ public sealed partial class VgPdaSystem : EntitySystem
 
         if (comp.CurrentApp != null)
             AppAction(ent, user, ref args);
+    }
+
+    /// <summary>
+    ///     vg13 /datum/pda_app/station_map/on_select(): the holomap comes up (it stays until something else on the PDA
+    ///     is pressed or the PDA leaves its holder), and a line says where the PDA is.
+    /// </summary>
+    private void SelectStationMap(Entity<VgPdaComponent> ent, EntityUid user)
+    {
+        var mapped = _holomap.IsWatching(user, ent) || _holomap.ShowPortable(ent, user);
+        if (!_holomap.IsWatching(user, ent))
+            return;
+        if (!mapped)
+        {
+            Tell(user, "<span class='warning'>The holomap failed to initialize. This area of space cannot be mapped.</span>");
+            return;
+        }
+
+        Tell(user, "<span class='notice'>A hologram of the station appears before your eyes.</span>");
+        if (_areas.TryGetTile(ent, out var grid, out var tile) && TryComp<VgAreaMapComponent>(grid, out var areaMap)
+            && _areas.GetArea((grid, areaMap), tile) is { } area)
+        {
+            var turf = _areas.Turf(areaMap, tile);
+            Tell(user, $"Current Location: <b>{Content.Shared._VG.Chat.VgHtml.Escape(area.Name)} ({turf.X},{turf.Y},1)</b>");
+        }
     }
 
     /// <summary>vg13 id_check(user, 1): the ID comes out, or the one in hand goes in.</summary>

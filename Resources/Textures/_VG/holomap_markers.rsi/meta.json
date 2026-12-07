@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/holomap_markers.dmi",
+  "size": {
+    "x": 16,
+    "y": 16
+  },
+  "states": [
+    {
+      "name": "ds1"
+    },
+    {
+      "name": "ds2"
+    },
+    {
+      "name": "ds3"
+    },
+    {
+      "name": "mar1"
+    },
+    {
+      "name": "mar0"
+    },
+    {
+      "name": "ser1"
+    },
+    {
+      "name": "ser0"
+    },
+    {
+      "name": "op1"
+    },
+    {
+      "name": "op2"
+    },
+    {
+      "name": "op3"
+    },
+    {
+      "name": "ertc1"
+    },
+    {
+      "name": "ertc2"
+    },
+    {
+      "name": "ertc3"
+    },
+    {
+      "name": "erte1"
+    },
+    {
+      "name": "erte2"
+    },
+    {
+      "name": "erte3"
+    },
+    {
+      "name": "ertm1"
+    },
+    {
+      "name": "ertm2"
+    },
+    {
+      "name": "ertm3"
+    },
+    {
+      "name": "erts1"
+    },
+    {
+      "name": "erts2"
+    },
+    {
+      "name": "erts3"
+    },
+    {
+      "name": "ert1"
+    },
+    {
+      "name": "ert2"
+    },
+    {
+      "name": "ert3"
+    },
+    {
+      "name": "syndi1"
+    },
+    {
+      "name": "syndi2"
+    },
+    {
+      "name": "syndi3"
+    },
+    {
+      "name": "mau1"
+    },
+    {
+      "name": "mau0"
+    },
+    {
+      "name": "raid1"
+    },
+    {
+      "name": "raid2"
+    },
+    {
+      "name": "raid3"
+    },
+    {
+      "name": "raidpress1"
+    },
+    {
+      "name": "raidpress2"
+    },
+    {
+      "name": "raidpress3"
+    },
+    {
+      "name": "chicka1"
+    },
+    {
+      "name": "chicka2"
+    },
+    {
+      "name": "chicka3"
+    },
+    {
+      "name": "chickb1"
+    },
+    {
+      "name": "chickb2"
+    },
+    {
+      "name": "chickb3"
+    },
+    {
+      "name": "chickc1"
+    },
+    {
+      "name": "chickc2"
+    },
+    {
+      "name": "chickc3"
+    },
+    {
+      "name": "you",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "bar"
+    },
+    {
+      "name": "chapel"
+    },
+    {
+      "name": "library"
+    },
+    {
+      "name": "courtroom"
+    },
+    {
+      "name": "hop"
+    },
+    {
+      "name": "cap"
+    },
+    {
+      "name": "eva"
+    },
+    {
+      "name": "diskspawn"
+    },
+    {
+      "name": "armory"
+    },
+    {
+      "name": "smes"
+    },
+    {
+      "name": "ai"
+    },
+    {
+      "name": "tcomms"
+    },
+    {
+      "name": "bridge"
+    },
+    {
+      "name": "brig"
+    },
+    {
+      "name": "med"
+    },
+    {
+      "name": "engi"
+    },
+    {
+      "name": "robot1"
+    },
+    {
+      "name": "robot2"
+    },
+    {
+      "name": "robot3"
+    },
+    {
+      "name": "bloodstone-old"
+    },
+    {
+      "name": "bloodstone-broken"
+    },
+    {
+      "name": "bloodstone-here"
+    },
+    {
+      "name": "tearreality"
+    },
+    {
+      "name": "bloodstone"
+    },
+    {
+      "name": "altar-here"
+    },
+    {
+      "name": "altar"
+    },
+    {
+      "name": "forge"
+    },
+    {
+      "name": "spire"
+    },
+    {
+      "name": "obsidian_pillar"
+    },
+    {
+      "name": "obsidian_pillar_alt"
+    },
+    {
+      "name": "path_entrance"
+    },
+    {
+      "name": "path_exit"
+    },
+    {
+      "name": "rune"
+    },
+    {
+      "name": "tracker",
+      "delays": [
+        [
+          1.0,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "tracker-malfunction",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "tracker-malfunction-alt",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "tracker-dead",
+      "delays": [
+        [
+          1.0,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "tracker-locator"
+    },
+    {
+      "name": "signal"
+    },
+    {
+      "name": "signal_dir"
+    },
+    {
+      "name": "taxi"
+    }
+  ]
+}

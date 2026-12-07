@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
+
+namespace Content.Server._VG.Areas;
+
+/// <summary>vg13's areas: which area a tile of a converted map is in (<see cref="VgAreaMapComponent"/>).</summary>
+public sealed class VgAreaSystem : EntitySystem
+{
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+
+    /// <summary>The area of a grid tile, or null where the grid knows no areas or the tile is outside the map.</summary>
+    public VgArea? GetArea(Entity<VgAreaMapComponent?> grid, Vector2i tile)
+    {
+        if (!Resolve(grid, ref grid.Comp, false))
+            return null;
+        var comp = grid.Comp;
+        var indices = Indices(comp);
+        if (comp.Width <= 0 || tile.X < 0 || tile.X >= comp.Width || tile.Y < 0)
+            return null;
+        var at = tile.Y * comp.Width + tile.X;
+        return at < indices.Length && indices[at] < comp.Areas.Count ? comp.Areas[indices[at]] : null;
+    }
+
+    /// <summary>vg13 get_area(): the area something is in.</summary>
+    public VgArea? GetArea(EntityUid uid)
+    {
+        return TryGetTile(uid, out var grid, out var tile) ? GetArea((grid, null), tile) : null;
+    }
+
+    /// <summary>The grid tile something is on.</summary>
+    public bool TryGetTile(EntityUid uid, out EntityUid grid, out Vector2i tile)
+    {
+        grid = default;
+        tile = default;
+        var xform = Transform(uid);
+        if (xform.GridUid is not { } gridUid || !TryComp<MapGridComponent>(gridUid, out var mapGrid))
+            return false;
+        grid = gridUid;
+        tile = _map.CoordinatesToTile(gridUid, mapGrid, _transform.GetMapCoordinates(uid, xform));
+        return true;
+    }
+
+    /// <summary>The vg13 turf (x, y) of a grid tile: what vg13 shows as coordinates.</summary>
+    public Vector2i Turf(VgAreaMapComponent comp, Vector2i tile) => tile + comp.Origin;
+
+    public int Height(VgAreaMapComponent comp) => comp.Width <= 0 ? 0 : Indices(comp).Length / comp.Width;
+
+    private static ushort[] Indices(VgAreaMapComponent comp)
+    {
+        if (comp.Indices != null)
+            return comp.Indices;
+
+        var list = new List<ushort>();
+        foreach (var run in comp.Tiles.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var star = run.IndexOf('*');
+            if (star < 0 || !ushort.TryParse(run.AsSpan(0, star), out var index) || !int.TryParse(run.AsSpan(star + 1), out var count))
+                continue;
+            for (var i = 0; i < count; i++)
+            {
+                list.Add(index);
+            }
+        }
+        return comp.Indices = list.ToArray();
+    }
+}

@@ -361,17 +361,22 @@
       shader: unshaded
 
 # vg13 /obj/machinery/station_map (station_map.dm): stands on the floor and is drawn onto the wall its dir faces
-# (update_icon()'s 32 pixel offset). SS14's station map window for now; vg13's holomap later.
+# (update_icon()'s 32 pixel offset). Used from its own tile, facing it, it puts vg13's holomap on the screen
+# (VgHolomapSystem); its screen shows the small map of the grid. SS14's station map (the nav map window) is the parent
+# for its power, damage and construction only.
 - type: entity
-  parent: StationMap
+  parent: [ BaseStationMap, BaseWallmountMachine, StructureHealthMachineWeak ]
   id: VgStationMap
   name: station holomap
+  description: A virtual map of the surrounding station.
   placement:
     mode: SnapgridCenter
   components:
+  - type: VgStationMap
   - type: WallMount
     arc: 6.2831855
     directionalVisibility: false
+  - type: Appearance
   - type: Sprite
     sprite: _VG/obj/stationobjs.rsi
     noRot: true
@@ -382,6 +387,47 @@
     - state: station_map
       shader: unshaded
       map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+    - map: [ "enum.VgStationMapLayers.Small" ]
+      shader: unshaded
   - type: Icon
     sprite: _VG/obj/stationobjs.rsi
     state: station_map
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+        enum.VgStationMapLayers.Small:
+          True: { visible: true }
+          False: { visible: false }
+  # vg13 light_color "#64C864", light_range_on 2.
+  - type: PointLight
+    radius: 2
+    energy: 1
+    color: "#64C864"
+  - type: LitOnPowered
+  - type: ApcPowerReceiver
+    powerLoad: 10
+  - type: EntityTableContainerFill
+    contextContainers: true
+    containers:
+      board:
+        id: StationMapCircuitboard
+        conditions:
+        - !type:EmptyContainerCondition
+  - type: Construction
+    node: station_map
+  - type: Damageable
+    damageModifierSet: GlassMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: broken

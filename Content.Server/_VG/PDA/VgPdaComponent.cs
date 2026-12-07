@@ -79,6 +79,12 @@ public sealed partial class VgPdaComponent : Component
     public bool RingerOn = true;
     public int RingerFrequency = 1457;
 
+    /// <summary>vg13 spam_filter.function: 0 does nothing, 1 conceals the spam (it only reaches the log), 2 blocks it.</summary>
+    public int SpamFilter = 1;
+
+    /// <summary>The Station Holo-Map application's map is up for this mob.</summary>
+    public EntityUid? MapWatcher;
+
     // Current Events
     public string[] CurrentEvents = Array.Empty<string>();
     public string OnThisDay = string.Empty;
