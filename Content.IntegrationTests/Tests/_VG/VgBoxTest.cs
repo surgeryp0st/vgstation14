@@ -17,6 +17,7 @@ using Content.Shared.Power.Components;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._VG;
@@ -62,6 +63,28 @@ public sealed class VgBoxTest
             TestContext.Out.WriteLine($"{lit} of {lights} lights powered");
             Assert.That(lights, Is.GreaterThan(100));
             Assert.That(lit, Is.GreaterThanOrEqualTo(lights * 0.8), $"only {lit} of {lights} lights are powered");
+
+            // vg13's always-lit places: space (the map's own light is full white) and the holodeck, which the
+            // grid's roof leaves open.
+            var areas = entMan.System<Content.Server._VG.Areas.VgAreaSystem>();
+            var roofs = entMan.System<Content.Shared.Light.EntitySystems.SharedRoofSystem>();
+            var mapSys = entMan.System<SharedMapSystem>();
+            var areaQuery = entMan.EntityQueryEnumerator<Content.Server._VG.Areas.VgAreaMapComponent, Robust.Shared.Map.Components.MapGridComponent>();
+            Assert.That(areaQuery.MoveNext(out var box, out var areaMap, out var boxGrid));
+            Assert.That(entMan.HasComponent<ImplicitRoofComponent>(box), Is.False);
+            var roof = entMan.GetComponent<RoofComponent>(box);
+            var open = 0;
+            foreach (var tile in mapSys.GetAllTiles(box, boxGrid))
+            {
+                var area = areas.GetArea((box, areaMap), tile.GridIndices);
+                var holodeck = area != null && area.Path.StartsWith("/area/holodeck");
+                if (holodeck)
+                    open++;
+                Assert.That(roofs.IsRooved((box, boxGrid, roof), tile.GridIndices), Is.EqualTo(!holodeck), $"{area?.Path} at {tile.GridIndices}");
+            }
+            Assert.That(open, Is.GreaterThan(20));
+            var mapUid = entMan.GetComponent<TransformComponent>(box).MapUid!.Value;
+            Assert.That(entMan.GetComponent<Robust.Shared.Map.Components.MapLightComponent>(mapUid).AmbientLightColor, Is.EqualTo(Color.White));
 
             // The converter's LV runs reach every anchored machine that takes power (bar Box's gas chambers across
             // space, and the shuttles that dock).

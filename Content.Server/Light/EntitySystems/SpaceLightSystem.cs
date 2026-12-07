@@ -50,6 +50,9 @@ public sealed partial class SpaceLightSystem : EntitySystem
     private void OnSpaceLightColorChanged(string value)
     {
         _spaceLightColor = ParseSpaceLightColor(value);
+        // VG: vg13's space is always fully lit (/turf/space dynamic_lighting = 0), and so is what stands in it.
+        if (_cfg.GetCVar(Content.Shared._VG.CCVar.VgCCVars.ByondLighting))
+            _spaceLightColor = Color.White;
 
         foreach (var mapId in _spaceLightMaps)
         {
