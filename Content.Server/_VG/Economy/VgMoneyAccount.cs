@@ -66,3 +66,7 @@ public enum VgChargeResult : byte
     /// <summary>The virtual wallet can't cover it: ask whether to spend what's left in it first, and try again.</summary>
     NeedWalletChoice,
 }
+
+/// <summary>Raised (broadcast) when money moves on a bank account, for the PDAs that watch it.</summary>
+[ByRefEvent]
+public readonly record struct VgTransactionLoggedEvent(VgMoneyAccount Account, int Amount, string Terminal);

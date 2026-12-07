@@ -224,6 +224,13 @@ public sealed partial class VgEconomySystem : EntitySystem
     {
         account.Log.Add(new VgTransaction(target ?? account.OwnerName, purpose, amount, date ?? DateString(), time ?? TimeString(), terminal));
         Register(account);
+
+        // vg13 /datum/transaction/New() send2PDAs: PDAs holding the account's ID are told (not for backdated lines).
+        if (!account.Virtual && amount != 0 && date == null)
+        {
+            var ev = new VgTransactionLoggedEvent(account, amount, terminal);
+            RaiseLocalEvent(ref ev);
+        }
     }
 
     #endregion

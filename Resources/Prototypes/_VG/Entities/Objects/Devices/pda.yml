@@ -1,0 +1,130 @@
+# vg13 PDA types SS14 has no PDA for, and PDAs with no ID in them for the map (vg13's lie around empty; SS14's job
+# PDAs come with their job's ID card inside). Sprites: Tools/_VG/pda/build_pda_rsi.py.
+
+- type: entity
+  parent: PassengerPDA
+  id: VgPda
+  name: PDA
+  description: A portable microcomputer by Thinktronic Systems, LTD. Functionality determined by applications on ROM cartridge.
+  suffix: No ID
+  components:
+  - type: Pda
+    id: null
+
+- type: entity
+  parent: SecurityPDA
+  id: VgPdaSecurity
+  name: Security PDA
+  description: A portable microcomputer by Thinktronic Systems, LTD. Functionality determined by applications on ROM cartridge.
+  suffix: No ID
+  components:
+  - type: Pda
+    id: null
+
+- type: entity
+  parent: CaptainPDA
+  id: VgPdaCaptain
+  name: Captain PDA
+  description: A portable microcomputer by Thinktronic Systems, LTD. Functionality determined by applications on ROM cartridge.
+  suffix: No ID
+  components:
+  - type: Pda
+    id: null
+
+- type: entity
+  parent: BasePDA
+  id: VgPdaHeads
+  name: Head of department PDA
+  description: A portable microcomputer by Thinktronic Systems, LTD. Functionality determined by applications on ROM cartridge.
+  components:
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-h
+  - type: Icon
+    state: pda-h
+
+- type: entity
+  parent: BasePDA
+  id: VgPdaViro
+  name: Virology PDA
+  description: A portable microcomputer by Thinktronic Systems, LTD. Functionality determined by applications on ROM cartridge.
+  components:
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-v
+  - type: Icon
+    state: pda-v
+
+- type: entity
+  parent: BasePDA
+  id: VgPdaGeneticist
+  name: Genetics PDA
+  description: A portable microcomputer by Thinktronic Systems, LTD. Functionality determined by applications on ROM cartridge.
+  components:
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-gene
+  - type: Icon
+    state: pda-gene
+
+- type: entity
+  parent: BasePDA
+  id: VgPdaRoboticist
+  name: Robotics PDA
+  description: A portable microcomputer by Thinktronic Systems, LTD. Functionality determined by applications on ROM cartridge.
+  components:
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-robot
+  - type: Icon
+    state: pda-robot
+
+- type: entity
+  parent: BasePDA
+  id: VgPdaMechanic
+  name: Mechanic PDA
+  description: A portable microcomputer by Thinktronic Systems, LTD. Functionality determined by applications on ROM cartridge.
+  components:
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-atmo
+  - type: Icon
+    state: pda-atmo
+
+- type: entity
+  parent: BasePDA
+  id: VgPdaTrader
+  name: Trader PDA
+  description: A portable microcomputer by Thinktronic Systems, LTD. Functionality determined by applications on ROM cartridge.
+  components:
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-trader
+  - type: Icon
+    state: pda-trader
+
+- type: entity
+  parent: BasePDA
+  id: VgPdaMerchant
+  name: Merchant PDA
+  description: A portable microcomputer by Thinktronic Systems, LTD. Functionality determined by applications on ROM cartridge.
+  components:
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-trader-fancy
+  - type: Icon
+    state: pda-trader-fancy

@@ -11,7 +11,7 @@
        !type:String
        pda
   - type: Sprite
-    sprite: Objects/Devices/pda.rsi
+    sprite: _VG/obj/pda.rsi # VG: vg13's PDAs, under SS14's state names (Tools/_VG/pda/build_pda_rsi.py)
     layers:
     - map: [ "enum.PdaVisualLayers.Base" ]
       state: "pda"
@@ -23,9 +23,26 @@
       map: [ "enum.PdaVisualLayers.IdLight" ]
       shader: "unshaded"
       visible: false
+    - state: "pda-r" # VG: vg13's new message overlay
+      map: [ "enum.VgPdaLayers.Alert" ]
+      shader: "unshaded"
+      visible: false
   - type: Icon
-    sprite: Objects/Devices/pda.rsi
+    sprite: _VG/obj/pda.rsi # VG
     state: pda
+  # VG: vg13's PDA (VgPdaSystem) in a NanoUI window; SS14's PDA window and programs are not used.
+  - type: VgPda
+  - type: VgNanoUi
+    template: pda
+    title: Personal Data Assistant
+    width: 400
+    height: 444
+  - type: GenericVisualizer
+    visuals:
+      enum.VgPdaVisuals.Alert:
+        enum.VgPdaLayers.Alert:
+          True: { visible: true }
+          False: { visible: false }
   - type: Pda
     paiSlot:
       priority: -2
@@ -97,10 +114,14 @@
         - id: NanoTaskCartridge
         - id: NewsReaderCartridge
   - type: ActivatableUI
-    key: enum.PdaUiKey.Key
+    key: enum.VgNanoUiKey.Key # VG: was enum.PdaUiKey.Key
     singleUser: true
   - type: UserInterface
     interfaces:
+      enum.VgNanoUiKey.Key: # VG
+        type: VgNanoBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
       enum.PdaUiKey.Key:
         type: PdaBoundUserInterface
       enum.StoreUiKey.Key:
@@ -135,7 +156,7 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: Objects/Devices/pda.rsi
+    sprite: _VG/obj/pda.rsi # VG
     layers:
     - map: [ "enum.PdaVisualLayers.Base" ]
       state: "pda"
@@ -145,6 +166,10 @@
       visible: false
     - state: "id_overlay_wide"
       map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: "unshaded"
+      visible: false
+    - state: "pda-r" # VG
+      map: [ "enum.VgPdaLayers.Alert" ]
       shader: "unshaded"
       visible: false
 
@@ -1608,6 +1633,10 @@
     requireTag: WhitelistChameleonPDA
   - type: UserInterface
     interfaces:
+      enum.VgNanoUiKey.Key: # VG
+        type: VgNanoBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
       enum.PdaUiKey.Key:
         type: PdaBoundUserInterface
       enum.StoreUiKey.Key:

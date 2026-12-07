@@ -294,7 +294,17 @@
 /obj/item/device/multitool: Multitool
 /obj/item/device/pager: null
 /obj/item/device/paicard: PersonalAI
+/obj/item/device/pda/captain: VgPdaCaptain
+/obj/item/device/pda/geneticist: VgPdaGeneticist
+/obj/item/device/pda/heads: VgPdaHeads
+/obj/item/device/pda/mechanic: VgPdaMechanic
+/obj/item/device/pda/roboticist: VgPdaRoboticist
+/obj/item/device/pda/security: VgPdaSecurity
 /obj/item/device/pda/syndicate: null
+/obj/item/device/pda/trader/fancy: VgPdaMerchant
+/obj/item/device/pda/trader: VgPdaTrader
+/obj/item/device/pda/viro: VgPdaViro
+/obj/item/device/pda: VgPda
 /obj/item/device/radio: RadioHandheld
 /obj/item/device/radio/electropack: ClothingBackpackElectropack
 /obj/item/device/radio/headset: ClothingHeadsetGrey

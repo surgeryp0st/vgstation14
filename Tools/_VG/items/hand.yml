@@ -496,3 +496,15 @@
 /obj/item/weapon/reagent_containers/food/drinks/dry_ramen: DrinkRamen
 /obj/item/weapon/storage/fancy/food_box/chicken_bucket: VgFoodBoxChickenBucket
 /obj/item/weapon/storage/fancy/food_box/vox_chicken_bucket: VgFoodBoxVoxChickenBucket
+
+# PDAs: vg13's lie around with no ID in them
+/obj/item/device/pda: VgPda
+/obj/item/device/pda/security: VgPdaSecurity
+/obj/item/device/pda/captain: VgPdaCaptain
+/obj/item/device/pda/heads: VgPdaHeads
+/obj/item/device/pda/viro: VgPdaViro
+/obj/item/device/pda/geneticist: VgPdaGeneticist
+/obj/item/device/pda/roboticist: VgPdaRoboticist
+/obj/item/device/pda/mechanic: VgPdaMechanic
+/obj/item/device/pda/trader: VgPdaTrader
+/obj/item/device/pda/trader/fancy: VgPdaMerchant

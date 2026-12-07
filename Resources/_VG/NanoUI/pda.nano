@@ -1,0 +1,241 @@
+<!-- vg13's PDA (code/game/objects/items/devices/PDA/PDA.dm attack_self() and its apps' get_dat()), from its browse()
+     page. vg13 asks with input() boxes; here the text is typed in the window. Data: VgPdaSystem.OnData. -->
+<define name="ask" params="act label field placeholder target">
+  <hbox gap="4">
+    <input local="{{field}}" act="{{act}}" arg-target="{{target}}" arg-value="{{local[field] ?? ''}}" placeholder="{{placeholder}}" width="190"/>
+    <button act="{{act}}" arg-target="{{target}}" arg-value="{{local[field] ?? ''}}" local="{{field}}" value="">{{label}}</button>
+  </hbox>
+</define>
+
+<hbox gap="4">
+  {{if app}}<button act="return" icon="pda_menu">Return</button>{{/if}}
+  <button act="refresh" icon="pda_refresh">Refresh</button>
+</hbox>
+
+{{if !owner}}
+  Warning: No owner information entered.  Please swipe card.
+  <space size="8"/>
+  <button act="refresh" icon="pda_refresh">Retry</button>
+
+{{else if !app}}
+  <h2>PERSONAL DATA ASSISTANT v.1.4</h2>
+  Owner: {{owner}}, {{ownjob}}
+  <hbox gap="4" valign="center">ID: <button act="authenticate">{{idName ?? '----------'}}</button></hbox>
+  {{if idName}}<button act="updateInfo">Update PDA Info</button>{{/if}}
+  <space size="8"/>
+  <hbox gap="4" valign="center">
+    Station Time: {{time}}
+    {{if hasAlarm}}<button act="app" arg-id="alarm" icon="pda_clock">Set Alarm</button>{{/if}}
+  </hbox>
+  <space size="8"/>
+  {{if hasPai}}
+    <button act="pai" icon="pda_eject">Eject pAI Device</button>
+  {{/if}}
+  {{if uplink}}
+    <hbox gap="4">
+      <button act="uplink" icon="pda_locked">Uplink</button>
+      <button act="lockUplink" icon="pda_locked">Lock Uplink</button>
+    </hbox>
+  {{/if}}
+  {{for cat in categories}}
+    <h4>{{cat.title}}</h4>
+    <vbox gap="2">
+      {{for a in cat.apps}}
+        <button act="app" arg-id="{{a.id}}" icon="{{a.icon}}">{{a.name}}</button>
+      {{/for}}
+    </vbox>
+  {{empty}}
+    <h4>No application currently installed.</h4>
+  {{/for}}
+
+{{else if app == 'alarm'}}
+  <h4>Alarm Application</h4>
+  <hbox gap="4" valign="center">The alarm is currently <button act="toggleAlarm">{{alarmOn ? 'ON' : 'OFF'}}</button></hbox>
+  Current Time: {{time}}<br/>
+  Alarm Time: {{alarmTime ?? 'Unset'}}
+  <row label="Seconds until it triggers:" labelwidth="170">
+    <ask act="setAlarm" label="SET" field="alarm" placeholder="Seconds" target=""/>
+  </row>
+  {{if alarmDone && alarmLast > 0}}
+    <button act="restartAlarm" icon="pda_clock">Restart the {{alarmLast}} second timer</button>
+  {{/if}}
+
+{{else if app == 'notekeeper'}}
+  <h4><icon name="pda_notes"/> Notekeeper V2.1</h4>
+  {{if local.editNote}}
+    <textarea local="note" value="{{note}}" height="220"/>
+    <hbox gap="4">
+      <button act="note" arg-value="{{local.note ?? note}}" local="editNote" value="{{false}}">Save</button>
+      <button local="editNote" value="{{false}}">Cancel</button>
+    </hbox>
+  {{else}}
+    <button local="editNote" value="{{true}}">Edit</button>
+    <space size="4"/>
+    {{note}}
+  {{/if}}
+
+{{else if app == 'messenger'}}
+  <h4><icon name="pda_mail"/> SpaceMessenger V3.9.4</h4>
+  {{if mode == 0}}
+    <flow>
+      <button act="toggleRinger" icon="pda_bell">Ringer: {{silent ? 'Off' : 'On'}}</button>
+      <button act="toggleMessenger" icon="pda_mail">Send / Receive: {{toff ? 'Off' : 'On'}}</button>
+      <button local="setTone" value="{{!local.setTone}}" icon="pda_bell">Set Ringtone</button>
+      <button act="mode" arg-value="1" icon="pda_mail">Messages</button>
+      {{if hasPolls}}<button act="mode" arg-value="2" icon="pda_mail">Polls</button>{{/if}}
+    </flow>
+    {{if local.setTone}}
+      <row label="New ringtone:" labelwidth="110">
+        <ask act="ringtone" label="Set" field="tone" placeholder="{{ttone}}" target=""/>
+      </row>
+    {{/if}}
+    <h4><icon name="pda_menu"/> Detected PDAs</h4>
+    {{for p in pdas}}
+      <hbox gap="4" valign="center">
+        <button local="to" value="{{p.id}}" selected="{{local.to == p.id}}">{{p.name}}</button>
+        {{if hasId}}<button local="pay" value="{{local.pay == p.id ? 0 : p.id}}" selected="{{local.pay == p.id}}" icon="pda_money">*Send Money*</button>{{/if}}
+      </hbox>
+      {{if local.pay == p.id}}
+        <ask act="transfer" label="Transfer" field="payAmount" placeholder="How much money?" target="{{p.id}}"/>
+      {{else if local.to == p.id}}
+        <ask act="message" label="Send" field="msg" placeholder="Message to {{p.name}}" target="{{p.id}}"/>
+      {{/if}}
+    {{empty}}
+      None detected.
+    {{/for}}
+  {{else if mode == 1}}
+    <button act="clear" icon="pda_blank">Clear Messages</button>
+    <h4><icon name="pda_mail"/> Messages</h4>
+    {{for m, i in reverse(messages)}}
+      <i><b>{{m.incoming ? '←' : '→'}} {{m.header}}</b></i><br/>
+      {{if m.text}}{{m.text}}<br/>{{/if}}
+      {{if m.replyTo}}
+        {{if m.options}}
+          <flow>
+            {{for o in m.options}}
+              <button act="message" arg-target="{{m.replyTo}}" arg-value="{{o}}" arg-poll="{{m.text}}">{{o}}</button>
+            {{/for}}
+          </flow>
+        {{/if}}
+        {{if local.reply == i}}
+          <ask act="message" label="Send" field="msg" placeholder="Reply" target="{{m.replyTo}}"/>
+        {{else}}
+          <button local="reply" value="{{i}}" icon="pda_mail">Reply</button>
+        {{/if}}
+      {{/if}}
+      <space size="4"/>
+    {{/for}}
+  {{else}}
+    <button act="clearPolls" icon="pda_blank">Clear Polls</button>
+    <h4><icon name="pda_mail"/> Polls</h4>
+    {{for poll in polls}}
+      Poll name: {{poll.name}}<br/>
+      Results:<br/>
+      {{for a in poll.answers}}
+        * {{a.answer}}: {{a.votes}}<br/>
+      {{/for}}
+    {{empty}}
+      No polls found. Create one using a multimessage app.
+    {{/for}}
+  {{/if}}
+
+{{else if app == 'multimessage'}}
+  <h4><icon name="pda_mail"/> MultiMessenger V2.0.6</h4>
+  <button act="togglePoll" icon="pda_mail">Poll creation: {{sendPoll ? 'On' : 'Off'}}</button>
+  <h4><icon name="pda_menu"/> Select Department</h4>
+  <flow>
+    {{for d in departments}}
+      <button local="dept" value="{{d}}" selected="{{local.dept == d}}">{{d}}</button>
+    {{/for}}
+  </flow>
+  {{if local.dept}}
+    <space size="4"/>
+    <row label="Message to {{local.dept}}:" labelwidth="150"><input local="cast" placeholder="Message" width="260"/></row>
+    {{if sendPoll}}
+      {{for n in [1, 2, 3, 4, 5]}}
+        <row label="Poll option {{n}}:" labelwidth="150"><input local="{{'opt' + n}}" placeholder="{{n < 3 ? 'Two or more make a poll' : 'Optional'}}" width="260"/></row>
+      {{/for}}
+    {{/if}}
+    <row label=" " labelwidth="150">
+      <button act="multicast" arg-target="{{local.dept}}" arg-value="{{local.cast ?? ''}}"
+              arg-option1="{{local.opt1 ?? ''}}" arg-option2="{{local.opt2 ?? ''}}" arg-option3="{{local.opt3 ?? ''}}"
+              arg-option4="{{local.opt4 ?? ''}}" arg-option5="{{local.opt5 ?? ''}}"
+              local="cast" value="" icon="pda_mail">Send</button>
+    </row>
+  {{/if}}
+
+{{else if app == 'events'}}
+  <h4><icon name="pda_clock"/> Current Events</h4>
+  Station Time: <b>{{time}}</b>.<br/>
+  Empire Date: <b>{{date}}</b>.
+  <space size="8"/>
+  <b>Current Events,</b>
+  {{for e in events}}
+    <row wide>• {{e}}</row>
+  {{/for}}
+  <space size="8"/>
+  <b>On this day,</b>
+  <row wide>• {{onThisDay}}</row>
+  <space size="8"/>
+  <b>Did you know...</b>
+  <row wide>• {{fact}}</row>
+
+{{else if app == 'manifest'}}
+  <h4><icon name="pda_notes"/> Crew Manifest</h4>
+  Entries cannot be modified from this terminal.
+  <space size="8"/>
+  <columns count="2">
+    <b>Name</b><b>Rank</b>
+    {{for m in manifest}}
+      {{m.name}}{{m.rank}}
+    {{/for}}
+  </columns>
+
+{{else if app == 'balance'}}
+  <h4><icon name="pda_money"/> Virtual Wallet and Balance Check Application</h4>
+  {{if !hasId}}
+    <i>Insert an ID card in the PDA to use this application.</i>
+  {{else}}
+    <divider/>
+    <h4>Virtual Wallet</h4>
+    Owner: <b>{{walletOwner}}</b><br/>
+    <hbox gap="4" valign="center">
+      Balance: <b>{{wallet}}</b>$
+      <ask act="printCurrency" label="Print Currency" field="print" placeholder="How much money?" target=""/>
+    </hbox>
+    <b>Transaction History</b><br/>
+    On {{date}}:
+    {{for t in walletLog}}
+      <row wide>• [{{t.time}}] {{t.amount}}$, {{t.purpose}} at {{t.terminal}}</row>
+    {{/for}}
+    <divider/>
+    <h4>Bank Account</h4>
+    {{if hasBank}}
+      Owner: <b>{{bankOwner}}</b><br/>
+      Balance: <b>{{bank}}</b>$<br/>
+      <b>Transaction History</b><br/>
+      On {{date}}:
+      {{for t in bankLog}}
+        <row wide>• [{{t.time}}] {{t.amount}}$, {{t.purpose}} at {{t.terminal}}</row>
+      {{/for}}
+    {{else}}
+      <i>Unable to access bank account. Either its security settings don't allow remote checking or the account is nonexistent.</i>
+    {{/if}}
+  {{/if}}
+
+{{else if app == 'atmos'}}
+  <h4><icon name="pda_atmos"/> Atmospheric Readings</h4>
+  {{if !hasAir}}
+    No gasses detected.
+  {{else}}
+    Air Pressure: {{pressure}} kPa<br/>
+    {{if hasGas}}
+      Nitrogen: {{n2}}%<br/>
+      Oxygen: {{o2}}%<br/>
+      Carbon Dioxide: {{co2}}%<br/>
+      Plasma: {{plasma}}%<br/>
+      {{if other}}OTHER: {{other}}%<br/>{{/if}}
+    {{/if}}
+    Temperature: {{temperature}}°C
+  {{/if}}
+{{/if}}

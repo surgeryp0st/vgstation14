@@ -1,0 +1,134 @@
+# vg13 PDA_types.dm and the PDA multicaster's redirection_list, by entity prototype (children inherit): which
+# Department Messenger groups a PDA is in, its ringtone, whether its ringer starts off and whether other PDAs list it.
+# SS14 jobs vg13 has no PDA for are filed with the department they work in.
+- type: vgPdaType
+  id: BaseSecurityPDA
+  departments: [ Security ]
+
+- type: vgPdaType
+  id: LawyerPDA
+  ttone: "..."
+
+- type: vgPdaType
+  id: CentcomPDA
+
+- type: vgPdaType
+  id: ERTLeaderPDA
+
+- type: vgPdaType
+  id: BaseMedicalPDA
+  departments: [ Medical ]
+
+- type: vgPdaType
+  id: PsychologistPDA
+  departments: [ Medical ]
+
+- type: vgPdaType
+  id: VgPdaViro
+  departments: [ Medical ]
+
+- type: vgPdaType
+  id: VgPdaGeneticist
+  departments: [ Medical, Research ]
+
+- type: vgPdaType
+  id: EngineerPDA
+  departments: [ Engineering ]
+
+- type: vgPdaType
+  id: AtmosPDA
+  departments: [ Engineering ]
+
+- type: vgPdaType
+  id: CEPDA
+  departments: [ Engineering ]
+
+- type: vgPdaType
+  id: TechnicalAssistantPDA
+  departments: [ Engineering ]
+
+- type: vgPdaType
+  id: SeniorEngineerPDA
+  departments: [ Engineering ]
+
+- type: vgPdaType
+  id: VgPdaMechanic
+  departments: [ Engineering, Research ]
+
+- type: vgPdaType
+  id: SciencePDA
+  departments: [ Research ]
+  ttone: boom
+
+- type: vgPdaType
+  id: RnDPDA
+  departments: [ Research ]
+
+- type: vgPdaType
+  id: ResearchAssistantPDA
+  departments: [ Research ]
+
+- type: vgPdaType
+  id: SeniorResearcherPDA
+  departments: [ Research ]
+
+- type: vgPdaType
+  id: VgPdaRoboticist
+  departments: [ Research ]
+
+- type: vgPdaType
+  id: CargoPDA
+  departments: [ Cargo ]
+
+- type: vgPdaType
+  id: SalvagePDA
+  departments: [ Cargo ]
+
+- type: vgPdaType
+  id: QuartermasterPDA
+  departments: [ Cargo ]
+
+- type: vgPdaType
+  id: SeniorCourierPDA
+  departments: [ Cargo ]
+
+- type: vgPdaType
+  id: BotanistPDA
+  departments: [ Service ]
+
+- type: vgPdaType
+  id: ChefPDA
+  departments: [ Service ]
+
+- type: vgPdaType
+  id: BartenderPDA
+  departments: [ Service ]
+
+- type: vgPdaType
+  id: ServiceWorkerPDA
+  departments: [ Service ]
+
+- type: vgPdaType
+  id: JanitorPDA
+  ttone: slip
+
+- type: vgPdaType
+  id: ClownPDA
+  ttone: honk
+
+- type: vgPdaType
+  id: MimePDA
+  ttone: silence
+  silent: true
+
+- type: vgPdaType
+  id: ChaplainPDA
+  ttone: "..."
+
+- type: vgPdaType
+  id: LibrarianPDA
+  silent: true
+
+- type: vgPdaType
+  id: SyndiPDA
+  hidden: true

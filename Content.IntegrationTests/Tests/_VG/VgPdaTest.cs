@@ -1,0 +1,235 @@
+using System.Collections.Generic;
+using System.Linq;
+using Content.Server._VG.Economy;
+using Content.Server._VG.PDA;
+using Content.Shared._VG.Economy;
+using Content.Shared._VG.NanoUI;
+using Content.Shared._VG.PDA;
+using Content.Shared.Access.Components;
+using Content.Shared.Access.Systems;
+using Content.Shared.Containers.ItemSlots;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Interaction;
+using Content.Shared.PDA;
+using Robust.Shared.GameObjects;
+
+namespace Content.IntegrationTests.Tests._VG;
+
+/// <summary>vg13's PDA (code/game/objects/items/devices/PDA/): owner, main menu, and the applications every PDA starts with.</summary>
+[TestFixture]
+public sealed class VgPdaTest
+{
+    private static void Do(IEntityManager entMan, EntityUid pda, EntityUid actor, string action, params (string, string)[] args)
+    {
+        var ev = new VgNanoActionEvent(actor, action, args.ToDictionary(a => a.Item1, a => a.Item2));
+        entMan.EventBus.RaiseLocalEvent(pda, ref ev);
+    }
+
+    private static Dictionary<string, object> Data(IEntityManager entMan, EntityUid pda, EntityUid actor)
+    {
+        var ev = new VgNanoDataEvent(actor);
+        entMan.EventBus.RaiseLocalEvent(pda, ref ev);
+        return (Dictionary<string, object>) ev.Data!;
+    }
+
+    /// <summary>A job PDA whose ID card has a name on it, as after spawning into a job.</summary>
+    private static EntityUid Pda(IEntityManager entMan, string proto, string name, Robust.Shared.Map.EntityCoordinates coords)
+    {
+        var pda = entMan.SpawnEntity(proto, coords);
+        var id = entMan.GetComponent<PdaComponent>(pda).ContainedId!.Value;
+        entMan.System<SharedIdCardSystem>().TryChangeFullName(id, name);
+        return pda;
+    }
+
+    [Test]
+    public async Task OwnerAndIdCards()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var sys = entMan.System<VgPdaSystem>();
+            var interact = entMan.System<SharedInteractionSystem>();
+            var ids = entMan.System<SharedIdCardSystem>();
+            var user = entMan.SpawnEntity("MobHuman", map.GridCoords);
+
+            // A job's PDA is its holder's as soon as the card in it has a name.
+            var job = Pda(entMan, "PassengerPDA", "Urist McHands", map.GridCoords);
+            var jobComp = entMan.GetComponent<VgPdaComponent>(job);
+            Assert.That(sys.HasOwner((job, jobComp)));
+            Assert.That(jobComp.Owner, Is.EqualTo("Urist McHands"));
+            Assert.That(entMan.GetComponent<MetaDataComponent>(job).EntityName, Does.StartWith("PDA-Urist McHands ("));
+
+            // The map's PDAs have no ID in them: nothing but the warning until a card is swiped, which stays in the hand.
+            var blank = entMan.SpawnEntity("VgPdaSecurity", map.GridCoords);
+            var comp = entMan.GetComponent<VgPdaComponent>(blank);
+            var pda = entMan.GetComponent<PdaComponent>(blank);
+            Assert.That(pda.ContainedId, Is.Null);
+            Assert.That(Data(entMan, blank, user)["owner"], Is.Null);
+            Do(entMan, blank, user, "app", ("id", VgPdaSystem.Messenger));
+            Assert.That(comp.CurrentApp, Is.Null);
+
+            var nameless = entMan.SpawnEntity("PassengerIDCard", map.GridCoords);
+            interact.InteractUsing(user, nameless, blank, map.GridCoords, checkCanInteract: false, checkCanUse: false);
+            Assert.That(comp.Owner, Is.Null, "a card with no name is rejected");
+            Assert.That(pda.ContainedId, Is.Null);
+
+            var card = entMan.SpawnEntity("PassengerIDCard", map.GridCoords);
+            ids.TryChangeFullName(card, "Ian Beepsky");
+            interact.InteractUsing(user, card, blank, map.GridCoords, checkCanInteract: false, checkCanUse: false);
+            Assert.That(comp.Owner, Is.EqualTo("Ian Beepsky"));
+            Assert.That(pda.ContainedId, Is.Null, "the first swipe only scans the card");
+            Assert.That(Data(entMan, blank, user)["owner"], Is.EqualTo("Ian Beepsky"));
+
+            // After that a card goes in, and its name doesn't change whose PDA it is.
+            var other = entMan.SpawnEntity("PassengerIDCard", map.GridCoords);
+            ids.TryChangeFullName(other, "Someone Else");
+            entMan.System<ItemSlotsSystem>().TryInsert(blank, pda.IdSlot, other, user);
+            Assert.That(pda.ContainedId, Is.EqualTo(other));
+            Assert.That(comp.Owner, Is.EqualTo("Ian Beepsky"));
+
+            // Every application opens and has something to show.
+            foreach (var app in comp.Apps.Where(a => VgPdaSystem.AppInfo[a].HasScreen))
+            {
+                Do(entMan, blank, user, "app", ("id", app));
+                Assert.That(comp.CurrentApp, Is.EqualTo(app));
+                Assert.That(Data(entMan, blank, user)["app"], Is.EqualTo(app));
+                Do(entMan, blank, user, "return");
+                Assert.That(comp.CurrentApp, Is.Null);
+            }
+
+            // The flashlight has no screen: it toggles.
+            Do(entMan, blank, user, "app", ("id", VgPdaSystem.Light));
+            Assert.That(pda.FlashlightOn);
+            Assert.That(comp.CurrentApp, Is.Null);
+
+            // Notekeeper and alarm.
+            Do(entMan, blank, user, "app", ("id", VgPdaSystem.Notekeeper));
+            Do(entMan, blank, user, "note", ("value", "Buy milk\nand eggs"));
+            Assert.That(Data(entMan, blank, user)["note"], Is.EqualTo("Buy milk\nand eggs"));
+            Do(entMan, blank, user, "return");
+            Do(entMan, blank, user, "app", ("id", VgPdaSystem.Alarm));
+            Do(entMan, blank, user, "setAlarm", ("value", "30"));
+            Assert.That(comp.AlarmPending);
+            Assert.That(comp.AlarmLast, Is.EqualTo(30));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task MessagesMoneyAndPolls()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        EntityUid alice = default, bob = default, sec = default, user = default;
+
+        await server.WaitPost(() =>
+        {
+            entMan.System<VgEconomySystem>().EnsureSetup();
+            user = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            alice = Pda(entMan, "PassengerPDA", "Alice", map.GridCoords);
+            bob = Pda(entMan, "ClownPDA", "Bob", map.GridCoords);
+            sec = Pda(entMan, "WardenPDA", "Carol", map.GridCoords);
+        });
+        await pair.RunTicksSync(5);
+
+        await server.WaitAssertion(() =>
+        {
+            var sys = entMan.System<VgPdaSystem>();
+            var eco = entMan.System<VgEconomySystem>();
+            var aliceComp = entMan.GetComponent<VgPdaComponent>(alice);
+            var bobComp = entMan.GetComponent<VgPdaComponent>(bob);
+            var secComp = entMan.GetComponent<VgPdaComponent>(sec);
+            Assert.That(bobComp.Ttone, Is.EqualTo("honk"), "vg13's clown PDA");
+
+            // The messenger lists the other PDAs, and a message lands in both logs.
+            Do(entMan, alice, user, "app", ("id", VgPdaSystem.Messenger));
+            var listed = (List<object>) Data(entMan, alice, user)["pdas"];
+            Assert.That(listed, Has.Count.EqualTo(2));
+            var bobId = entMan.GetNetEntity(bob).Id.ToString();
+            Do(entMan, alice, user, "message", ("target", bobId), ("value", "honk?"));
+            Assert.That(aliceComp.Messages, Has.Count.EqualTo(1));
+            Assert.That(bobComp.Messages, Has.Count.EqualTo(1));
+            Assert.That(bobComp.Messages[0].Text, Is.EqualTo("honk?"));
+            Assert.That(bobComp.Messages[0].ReplyTo, Is.EqualTo(alice));
+            Assert.That(entMan.System<SharedAppearanceSystem>().TryGetData<bool>(bob, VgPdaVisuals.Alert, out var alert) && alert);
+
+            // No spamming, and nothing reaches a PDA whose receiver is off.
+            Do(entMan, alice, user, "message", ("target", bobId), ("value", "again"));
+            Assert.That(bobComp.Messages, Has.Count.EqualTo(1));
+            aliceComp.LastText = System.TimeSpan.Zero;
+            bobComp.ReceiverOff = true;
+            Do(entMan, alice, user, "message", ("target", bobId), ("value", "hello?"));
+            Assert.That(bobComp.Messages, Has.Count.EqualTo(1));
+            bobComp.ReceiverOff = false;
+
+            // Money: from the virtual wallet of the ID in one PDA to the other's.
+            var aliceWallet = eco.GetWallet(sys.IdOf(alice)!.Value);
+            var bobWallet = eco.GetWallet(sys.IdOf(bob)!.Value);
+            aliceWallet.Money = 100;
+            var bobBefore = bobWallet.Money;
+            Do(entMan, alice, user, "transfer", ("target", bobId), ("value", "40"));
+            Assert.That(aliceWallet.Money, Is.EqualTo(60));
+            Assert.That(bobWallet.Money, Is.EqualTo(bobBefore + 40));
+
+            // With no ID in the other PDA, it waits there until one goes in.
+            var bobPda = entMan.GetComponent<PdaComponent>(bob);
+            var bobCard = bobPda.ContainedId!.Value;
+            var slots = entMan.System<ItemSlotsSystem>();
+            Assert.That(slots.TryEject(bob, bobPda.IdSlot, null, out _));
+            Do(entMan, alice, user, "transfer", ("target", bobId), ("value", "1000"));
+            Assert.That(aliceWallet.Money, Is.Zero, "no more than the wallet holds");
+            Assert.That(bobComp.Incoming, Has.Count.EqualTo(1));
+            Assert.That(slots.TryInsert(bob, bobPda.IdSlot, bobCard, null));
+            Assert.That(bobComp.Incoming, Is.Empty);
+            Assert.That(bobWallet.Money, Is.EqualTo(bobBefore + 100));
+
+            // Cash used on a PDA goes into its ID's wallet, and the balance app prints it back out.
+            entMan.System<SharedInteractionSystem>().InteractUsing(user, entMan.SpawnEntity("VgSpaceCash10", map.GridCoords), alice,
+                map.GridCoords, checkCanInteract: false, checkCanUse: false);
+            Assert.That(aliceWallet.Money, Is.EqualTo(10));
+            Do(entMan, alice, user, "return");
+            Do(entMan, alice, user, "app", ("id", VgPdaSystem.Balance));
+            Assert.That(Data(entMan, alice, user)["wallet"], Is.EqualTo(10));
+            Do(entMan, alice, user, "printCurrency", ("value", "4"));
+            Assert.That(aliceWallet.Money, Is.EqualTo(6));
+
+            // Department Messenger: only that department's PDAs get it; a poll's answers count once per PDA.
+            Do(entMan, alice, user, "return");
+            Do(entMan, alice, user, "app", ("id", VgPdaSystem.Multimessage));
+            Do(entMan, alice, user, "togglePoll");
+            aliceComp.LastText = System.TimeSpan.Zero;
+            var bobMessages = bobComp.Messages.Count;
+            Do(entMan, alice, user, "multicast", ("target", "Security"), ("value", "Lunch?"), ("option1", "Yes"), ("option2", "No"));
+            Assert.That(bobComp.Messages, Has.Count.EqualTo(bobMessages));
+            Assert.That(secComp.Messages, Has.Count.EqualTo(1));
+            Assert.That(secComp.Messages[0].Options, Is.EquivalentTo(new[] { "Yes", "No" }));
+            Assert.That(aliceComp.Polls["Lunch?"]["Yes"], Is.Zero);
+
+            var aliceId = entMan.GetNetEntity(alice).Id.ToString();
+            Do(entMan, sec, user, "app", ("id", VgPdaSystem.Messenger));
+            Do(entMan, sec, user, "message", ("target", aliceId), ("value", "Yes"), ("poll", "Lunch?"));
+            Assert.That(aliceComp.Polls["Lunch?"]["Yes"], Is.EqualTo(1));
+            secComp.LastText = System.TimeSpan.Zero;
+            Do(entMan, sec, user, "message", ("target", aliceId), ("value", "Yes"), ("poll", "Lunch?"));
+            Assert.That(aliceComp.Polls["Lunch?"]["Yes"], Is.EqualTo(1));
+
+            aliceComp.LastText = System.TimeSpan.Zero;
+            Do(entMan, alice, user, "multicast", ("target", "Everyone"), ("value", "Hi all"));
+            Assert.That(bobComp.Messages, Has.Count.EqualTo(bobMessages + 1));
+
+            // A hidden PDA (vg13's syndicate ones) isn't listed.
+            var syndi = Pda(entMan, "SyndiPDA", "Nobody", map.GridCoords);
+            Assert.That(entMan.GetComponent<VgPdaComponent>(syndi).Hidden);
+            Assert.That(sys.ViewablePdas().Select(p => p.Owner), Does.Not.Contain(syndi));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+}

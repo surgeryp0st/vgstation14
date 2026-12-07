@@ -8,6 +8,8 @@ using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Client._VG.NanoUI;
 
@@ -321,6 +323,7 @@ public sealed class VgNanoRenderer(VgNanoView view)
             "icon" => Icon(node, old),
             "sprite" => Sprite(node, old),
             "input" => Input(node, old),
+            "textarea" => TextArea(node, old),
             "select" => Select(node, old),
             "checkbox" => CheckBox(node, old),
             "tab" => Block(node.Children, style, old),
@@ -814,6 +817,18 @@ public sealed class VgNanoRenderer(VgNanoView view)
         return edit;
     }
 
+    /// <summary>
+    /// Text over several lines (vg13's <c>input() as message</c>), kept in <c>local</c> state; a button sends it.
+    /// <c>value</c> is what it starts with.
+    /// </summary>
+    private Control TextArea(NanoNode node, Control? old)
+    {
+        var area = Reuse(old, "textarea", () => new VgNanoTextArea(view));
+        area.SetHeight = (float) node.AttrNumber("height", 120);
+        area.Seed(node.AttrText("local"), node.AttrText("value"));
+        return area;
+    }
+
     private Control Select(NanoNode node, Control? old)
     {
         var option = Reuse(old, "select", () =>
@@ -956,4 +971,52 @@ public sealed class VgNanoOption : OptionButton
 public sealed class VgNanoCheckBox : CheckBox
 {
     public NanoNode? Node;
+}
+
+/// <summary>A box of editable text over several lines. The engine's text edit has no change event, so it is watched.</summary>
+public sealed class VgNanoTextArea : PanelContainer
+{
+    private readonly VgNanoView _view;
+    private readonly TextEdit _edit = new() { Editable = true };
+    private string _local = string.Empty;
+    private string _last = string.Empty;
+    private bool _seeded;
+
+    public VgNanoTextArea(VgNanoView view)
+    {
+        _view = view;
+        HorizontalExpand = true;
+        Margin = new Thickness(0, 0, 5, 2);
+        PanelOverride = new Robust.Client.Graphics.StyleBoxFlat
+        {
+            BackgroundColor = new Color(0, 0, 0, 0.6f),
+            BorderColor = new Color(64, 98, 138),
+            BorderThickness = new Thickness(1),
+            ContentMarginLeftOverride = 3,
+            ContentMarginTopOverride = 2,
+        };
+        AddChild(_edit);
+    }
+
+    public void Seed(string local, string value)
+    {
+        _local = local;
+        if (_seeded)
+            return;
+        _seeded = true;
+        _last = value;
+        _edit.TextRope = new Rope.Leaf(value);
+        if (local.Length > 0)
+            _view.Locals[local] = VgNanoValue.Of(value);
+    }
+
+    protected override void FrameUpdate(FrameEventArgs args)
+    {
+        base.FrameUpdate(args);
+        var text = Rope.Collapse(_edit.TextRope);
+        if (text == _last)
+            return;
+        _last = text;
+        _view.SetLocal(_local, VgNanoValue.Of(text));
+    }
 }

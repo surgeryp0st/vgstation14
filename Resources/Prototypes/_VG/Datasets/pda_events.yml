@@ -1,0 +1,30 @@
+# vg13 currentevents1-3, history and facts (PDA Current Events app). The lines are in Locale/en-US/_VG/pda/events.ftl.
+- type: localizedDataset
+  id: VgPdaEvents1
+  values:
+    prefix: vg-pda-events1-
+    count: 16
+
+- type: localizedDataset
+  id: VgPdaEvents2
+  values:
+    prefix: vg-pda-events2-
+    count: 19
+
+- type: localizedDataset
+  id: VgPdaEvents3
+  values:
+    prefix: vg-pda-events3-
+    count: 15
+
+- type: localizedDataset
+  id: VgPdaHistory
+  values:
+    prefix: vg-pda-history-
+    count: 15
+
+- type: localizedDataset
+  id: VgPdaFacts
+  values:
+    prefix: vg-pda-facts-
+    count: 33

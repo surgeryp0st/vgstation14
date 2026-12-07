@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/nano/images/uiIcons16.png",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/nano/images/uiIcons16.png and icons/pda_icons (pda_*)",
   "size": {
     "x": 16,
     "y": 16
@@ -531,6 +531,105 @@
     },
     {
       "name": "grip-diagonal-se"
+    },
+    {
+      "name": "pda_alert"
+    },
+    {
+      "name": "pda_atmos"
+    },
+    {
+      "name": "pda_back"
+    },
+    {
+      "name": "pda_bell"
+    },
+    {
+      "name": "pda_blank"
+    },
+    {
+      "name": "pda_boom"
+    },
+    {
+      "name": "pda_bucket"
+    },
+    {
+      "name": "pda_chatroom"
+    },
+    {
+      "name": "pda_clock"
+    },
+    {
+      "name": "pda_crate"
+    },
+    {
+      "name": "pda_cuffs"
+    },
+    {
+      "name": "pda_egg"
+    },
+    {
+      "name": "pda_eject"
+    },
+    {
+      "name": "pda_exit"
+    },
+    {
+      "name": "pda_flashlight"
+    },
+    {
+      "name": "pda_game"
+    },
+    {
+      "name": "pda_honk"
+    },
+    {
+      "name": "pda_locked"
+    },
+    {
+      "name": "pda_mail"
+    },
+    {
+      "name": "pda_map"
+    },
+    {
+      "name": "pda_medical"
+    },
+    {
+      "name": "pda_menu"
+    },
+    {
+      "name": "pda_money"
+    },
+    {
+      "name": "pda_mule"
+    },
+    {
+      "name": "pda_news"
+    },
+    {
+      "name": "pda_notes"
+    },
+    {
+      "name": "pda_power"
+    },
+    {
+      "name": "pda_rdoor"
+    },
+    {
+      "name": "pda_reagent"
+    },
+    {
+      "name": "pda_refresh"
+    },
+    {
+      "name": "pda_scanner"
+    },
+    {
+      "name": "pda_signaler"
+    },
+    {
+      "name": "pda_status"
     }
   ]
 }
