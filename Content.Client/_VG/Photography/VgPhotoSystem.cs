@@ -76,12 +76,15 @@ public sealed class VgPhotoView : Control
         if (_viewport == null)
         {
             var pixels = _size * VgPhotography.TilePixels;
-            _viewport = _clyde.CreateViewport(new Vector2i(pixels, pixels), "vg-photo");
+            // Unfiltered: the picture is shown at twice its size, pixel for pixel, as vg13 shows it.
+            _viewport = _clyde.CreateViewport(new Vector2i(pixels, pixels), new Robust.Shared.Graphics.TextureSampleParameters { Filter = false }, "vg-photo");
             _viewport.RenderScale = Vector2.One;
         }
         _viewport.Eye = new Robust.Shared.Graphics.Eye
         {
             Position = _entMan.System<SharedTransformSystem>().GetMapCoordinates(root.Value, xform),
+            // An eye starts zoomed out to half size; a photo's tile is 32 pixels.
+            Zoom = Vector2.One,
             DrawFov = false,
             DrawLight = false,
         };

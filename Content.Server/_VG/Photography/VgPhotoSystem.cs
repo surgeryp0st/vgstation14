@@ -86,11 +86,13 @@ public sealed class VgPhotoSystem : EntitySystem
     /// <summary>The scenes a client keeps in view at a time.</summary>
     private const int ShownLimit = 12;
 
-    // What a stand-in must not carry: it would show up in the round's lists and networks.
+    // What a stand-in must not carry: it would show up in the round's lists and networks, or draw HUD markers
+    // (status icons: the SSD mark, job and HUD icons; the typing bubble) onto the picture.
     private static readonly string[] Stripped =
     {
         "GhostRole", "GhostTakeoverAvailable", "SurveillanceCamera", "DeviceNetwork", "ApcPowerReceiver", "StationMember",
         "ActiveListener", "ActiveRadio", "NavMapBeacon", "WarpPoint", "HTN", "VgPda", "VgStationMap",
+        "StatusIcon", "SSDIndicator", "TypingIndicator",
     };
 
     private static readonly EntityWhitelist EquipmentBlacklist = new() { Components = new[] { "AttachedClothing", "VirtualItem" } };
