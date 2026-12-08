@@ -102,6 +102,45 @@ public sealed partial class VgFirearmComponent : Component
     public TimeSpan NextPump;
 
     /// <summary>
+    ///     vg13's Righteous Bison: it is charged by hand, this much a pull of the pump (use in hand).
+    /// </summary>
+    [DataField]
+    public float HandPump;
+
+    [DataField]
+    public SoundSpecifier? HandPumpSound;
+
+    /// <summary>
+    ///     The sound of the pull that fills it.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier? HandPumpFullSound;
+
+    /// <summary>
+    ///     A revolver that starts with only this many rounds, somewhere in its cylinder (0: full).
+    /// </summary>
+    [DataField]
+    public int StartRounds;
+
+    /// <summary>
+    ///     vg13's Russian revolver: use in hand spins the cylinder instead of emptying it.
+    /// </summary>
+    [DataField]
+    public bool SpinOnUse;
+
+    /// <summary>
+    ///     vg13's energy shotgun: the firing mode is switched by alt-click, as use in hand pumps it.
+    /// </summary>
+    [DataField]
+    public bool ModeAltClick;
+
+    /// <summary>
+    ///     vg13's Roulette Revolver: every shot is a projectile picked at random from these.
+    /// </summary>
+    [DataField]
+    public List<Robust.Shared.Prototypes.EntProtoId> Roulette = new();
+
+    /// <summary>
     ///     vg13 conventional_firearm: examining shows the rounds left.
     /// </summary>
     [DataField]

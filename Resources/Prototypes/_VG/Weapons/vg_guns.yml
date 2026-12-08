@@ -395,6 +395,47 @@
   armor: Laser
   eyeblur: 4.0
 
+# /obj/item/projectile/beam/weaklaser
+- type: vgProjectile
+  id: VgProjectileBeamWeaklaser
+  damage: 15.0
+  damageType: Burn
+  armor: Laser
+  eyeblur: 4.0
+
+# /obj/item/weapon/gun/energy/bison
+- type: vgGun
+  id: VgGunBison
+  fireDelay: 0.8
+
+# /obj/item/projectile/beam/bison
+- type: vgProjectile
+  id: VgProjectileBeamBison
+  damage: 15.0
+  damageType: Burn
+  armor: Laser
+  eyeblur: 4.0
+
+# /obj/item/projectile/energy/electrode/fast
+- type: vgProjectile
+  id: VgProjectileEnergyElectrodeFast
+  armor: Energy
+  stun: 10.0
+  weaken: 10.0
+  agony: 10.0
+  stutter: 10.0
+  jittery: 20.0
+
+# /obj/item/projectile/energy/electrode/scatter
+- type: vgProjectile
+  id: VgProjectileEnergyElectrodeScatter
+  armor: Energy
+  stun: 10.0
+  weaken: 10.0
+  agony: 10.0
+  stutter: 10.0
+  jittery: 20.0
+
 # /obj/item/projectile/bullet/suffocationbullet
 - type: vgProjectile
   id: VgProjectileBulletSuffocationbullet

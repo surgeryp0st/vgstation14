@@ -12,7 +12,7 @@ BALLISTIC rows: (vg13 path under /obj/item/weapon/gun, entity id, options). Opti
     components  more components
 
 Left for later batches: the portal gun, gravity well gun, hookshot and whips, bows, the constructable guns (blast
-cannon, railgun, flamethrower, revialver, laser musket), the lawgiver, the Russian and roulette revolvers, the clown
+cannon, railgun, flamethrower, revialver, laser musket), the lawgiver, the clown
 launchers, the bee guns, and the lockbox, cyborg and admin variants.
 """
 
@@ -68,6 +68,9 @@ BALLISTIC = [
     ('projectile/flare/syndicate', 'VgGunFlareSyndicate', {}),
     ('projectile/rocketlauncher', 'VgGunRocketLauncher', {}),
     ('projectile/rocketlauncher/nanotrasen', 'VgGunRocketLauncherNT', {}),
+    # The oddities that are still plain guns.
+    ('projectile/russian', 'VgGunRussianRevolver', {'revolver': 1}),
+    ('projectile/roulette_revolver', 'VgGunRouletteRevolver', {'roulette': True, 'sound': 'sound/weapons/Gunshot.ogg'}),
     ('gatling', 'VgGunGatling', {'basic': 'bullet/gatling', 'sprite': 'minigun', 'held': 'minigun0'}),
 ]
 
@@ -81,9 +84,8 @@ def mode(name, proj, cost, sound, state=None, switch=None):
 #     modes       vg13 attack_self(): the firing modes in order, the first being the one it starts in
 #     quarters    the charge shows in quarters (the nuclear gun's overlays, composited onto the gun here)
 #     sprite, held, name, desc, components    as above
-# Left for later: the gatling laser (bursts, two hands), the Righteous Bison (pumped up by hand), the energy shotgun,
-# laser tag, the temperature gun, the kinetic accelerators, Mr. Laser (a bullet that creeps and bounces), the staffs and
-# wands, and the toys.
+# Left for later: laser tag (the game and its vests), the temperature gun (its settings window), the kinetic
+# accelerators, Mr. Laser (a bullet that creeps and bounces), the staffs and wands, and the toys.
 ENERGY = [
     ('energy/gun', 'VgGunEnergy', {'modes': [
         mode('stun', 'energy/electrode', 100, 'Taser', 'energystun', 'taser'),
@@ -135,6 +137,16 @@ ENERGY = [
         mode('immolate', 'beam/scorchray/immolationray', 50, 'ray1', 'heavydisintegratorimmolate', 'taser'),
         mode('scramble', 'energy/scramblerray', 50, 'ray2', 'heavydisintegratorscramble', 'laser')]}),
     ('energy/advdisintegrator', 'VgGunDisintegratorAdvanced', {}),
+    # Worked by hand.
+    ('energy/gatling', 'VgGunGatlingLaser', {'held': 'minigun_laser0', 'burst': {
+        'shots': 10, 'endSound': 'sound/weapons/gatling_energy_end.ogg'}}),
+    ('energy/gatling/rusty', 'VgGunGatlingLaserRusty', {'held': 'minigun_laser0', 'burst': {
+        'shots': 10, 'endSound': 'sound/weapons/gatling_energy_end.ogg'}}),
+    # vg13 update_icon(): empty, something, full.
+    ('energy/bison', 'VgGunBison', {'handPump': 200, 'chargeStep': 50}),
+    ('energy/shotgun', 'VgGunEnergyShotgun', {'pump': 'sound/weapons/shotgunpump.ogg', 'modeAlt': True, 'modes': [
+        mode('HUNTER', 'energy/electrode/fast', 100, 'Gunshot_smg'),
+        mode('SWEEPER', 'energy/electrode/scatter', 100, 'Gunshot_smg')]}),
 ]
 
 # Types that stand in for another in the item table the map, locker and outfit tools read (paths under /obj/item):
@@ -186,6 +198,8 @@ STORAGE = {
 # type's own icon_state isn't one; spread: a shell that throws several projectiles; components: more components.
 PROJECTILES = {
     'bullet/buckshot': {'spread': {'proto': 'bullet/pellet', 'count': 9, 'angle': 20}},
+    # vg13 OnFired(): the SWEEPER electrode splits in three on the way out.
+    'energy/electrode/scatter': {'spread': {'proto': 'energy/electrode', 'count': 3, 'angle': 30}},
     'bullet/hecate': {'state': 'hecate'},
     'bullet/gatling': {'state': 'minigun'},
     'flare': {'unshaded': True, 'components': [{'type': 'IgniteOnCollide', 'fireStacks': 1},

@@ -580,9 +580,12 @@
 /obj/item/weapon/folder/yellow: BoxFolderYellow
 /obj/item/weapon/grenade/chem_grenade/cleaner: CleanerGrenade
 /obj/item/weapon/gun/energy/advdisintegrator: VgGunDisintegratorAdvanced
+/obj/item/weapon/gun/energy/bison: VgGunBison
 /obj/item/weapon/gun/energy/crossbow: VgGunCrossbow
 /obj/item/weapon/gun/energy/crossbow/largecrossbow: VgGunCrossbowLarge
 /obj/item/weapon/gun/energy/decloner: VgGunDecloner
+/obj/item/weapon/gun/energy/gatling: VgGunGatlingLaser
+/obj/item/weapon/gun/energy/gatling/rusty: VgGunGatlingLaserRusty
 /obj/item/weapon/gun/energy/gun: VgGunEnergy
 /obj/item/weapon/gun/energy/gun/nuclear: VgGunNuclear
 /obj/item/weapon/gun/energy/heavydisintegrator: VgGunDisintegratorHeavy
@@ -609,6 +612,7 @@
 /obj/item/weapon/gun/energy/pulse_rifle/M1911: VgGunPulseM1911
 /obj/item/weapon/gun/energy/pulse_rifle/destroyer: VgGunPulseDestroyer
 /obj/item/weapon/gun/energy/radgun: VgGunRadgun
+/obj/item/weapon/gun/energy/shotgun: VgGunEnergyShotgun
 /obj/item/weapon/gun/energy/smalldisintegrator: VgGunDisintegrator
 /obj/item/weapon/gun/energy/stunrevolver: VgGunStunRevolver
 /obj/item/weapon/gun/energy/tag/blue: null
@@ -650,6 +654,8 @@
 /obj/item/weapon/gun/projectile/revolver: VgGunRevolver
 /obj/item/weapon/gun/projectile/rocketlauncher: VgGunRocketLauncher
 /obj/item/weapon/gun/projectile/rocketlauncher/nanotrasen: VgGunRocketLauncherNT
+/obj/item/weapon/gun/projectile/roulette_revolver: VgGunRouletteRevolver
+/obj/item/weapon/gun/projectile/russian: VgGunRussianRevolver
 /obj/item/weapon/gun/projectile/shotgun/doublebarrel: VgGunDoubleBarrel
 /obj/item/weapon/gun/projectile/shotgun/doublebarrel/sawnoff: VgGunSawnOff
 /obj/item/weapon/gun/projectile/shotgun/nt12: VgGunNT12

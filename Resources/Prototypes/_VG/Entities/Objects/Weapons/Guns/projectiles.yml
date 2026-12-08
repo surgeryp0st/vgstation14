@@ -700,6 +700,70 @@
       types:
         Heat: 40.0
 
+# /obj/item/projectile/beam/weaklaser
+- type: entity
+  parent: RedLightLaser
+  id: VgProjectileBeamWeaklaser
+  name: weak laser
+  categories: [HideSpawnMenu]
+  components:
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Heat: 15.0
+
+# /obj/item/projectile/beam/bison
+- type: entity
+  parent: RedLaser
+  id: VgProjectileBeamBison
+  name: heat ray
+  categories: [HideSpawnMenu]
+  components:
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Heat: 15.0
+
+# /obj/item/projectile/energy/electrode/fast
+- type: entity
+  parent: VgBaseProjectile
+  id: VgProjectileEnergyElectrodeFast
+  name: electrode
+  categories: [HideSpawnMenu]
+  components:
+  - type: Sprite
+    sprite: _VG/obj/projectiles.rsi
+    layers:
+    - state: spark
+      shader: unshaded
+  - type: Projectile
+    damage:
+      types:
+        Heat: 0
+    impactEffect: BulletImpactEffectOrangeDisabler
+
+# /obj/item/projectile/energy/electrode/scatter
+- type: entity
+  parent: VgBaseProjectile
+  id: VgProjectileEnergyElectrodeScatter
+  name: electrode
+  categories: [HideSpawnMenu]
+  components:
+  - type: Sprite
+    sprite: _VG/obj/projectiles.rsi
+    layers:
+    - state: spark
+      shader: unshaded
+  - type: Projectile
+    damage:
+      types:
+        Heat: 0
+    impactEffect: BulletImpactEffectOrangeDisabler
+  - type: ProjectileSpread
+    proto: VgProjectileEnergyElectrode
+    count: 3
+    spread: 30
+
 # /obj/item/projectile/bullet/suffocationbullet
 - type: entity
   parent: VgBaseProjectile

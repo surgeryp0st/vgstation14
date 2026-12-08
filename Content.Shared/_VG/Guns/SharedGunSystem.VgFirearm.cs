@@ -1,9 +1,11 @@
 using Content.Shared._VG.Guns;
 using Content.Shared.Examine;
 using Content.Shared.Interaction.Events;
+using Content.Shared.Verbs;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Containers;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Weapons.Ranged.Systems;
 
@@ -29,6 +31,7 @@ public abstract partial class SharedGunSystem
         SubscribeLocalEvent<VgFirearmComponent, AttemptShootEvent>(VgFirearmAttemptShoot);
         SubscribeLocalEvent<VgFirearmComponent, ExaminedEvent>(VgFirearmExamined);
         SubscribeLocalEvent<VgFirearmComponent, GunRefreshModifiersEvent>(VgFirearmRefreshModifiers);
+        SubscribeLocalEvent<VgFirearmComponent, GetVerbsEvent<AlternativeVerb>>(VgFirearmAltVerb);
     }
 
     /// <summary>
@@ -106,7 +109,17 @@ public abstract partial class SharedGunSystem
     /// </summary>
     private void VgFirearmAttemptShoot(Entity<VgFirearmComponent> gun, ref AttemptShootEvent args)
     {
-        if (args.Cancelled || !gun.Comp.Pump || gun.Comp.Pumped)
+        if (args.Cancelled)
+            return;
+
+        // vg13 choose_projectile(): the Roulette Revolver's next shot is anyone's guess.
+        if (gun.Comp.Roulette.Count > 0 && _netManager.IsServer && TryComp<BasicEntityAmmoProviderComponent>(gun, out var basic))
+        {
+            basic.Proto = gun.Comp.Roulette[Random.Next(gun.Comp.Roulette.Count)];
+            Dirty(gun.Owner, basic);
+        }
+
+        if (!gun.Comp.Pump || gun.Comp.Pumped)
             return;
 
         args.Cancelled = true;
@@ -163,6 +176,13 @@ public abstract partial class SharedGunSystem
         }
         else if (TryComp<RevolverAmmoProviderComponent>(uid, out var revolver))
         {
+            // vg13's Russian revolver: attack_self() spins the cylinder.
+            if (vg.SpinOnUse)
+            {
+                SpinRevolver((uid, revolver), user);
+                return true;
+            }
+
             // CHAMBERSPENT: live rounds and spent casings all come out.
             var ev = new GetAmmoCountEvent();
             RaiseLocalEvent(uid, ref ev);
@@ -194,6 +214,96 @@ public abstract partial class SharedGunSystem
 
         VgFirearmUpdateIcon((uid, vg));
         return true;
+    }
+
+    /// <summary>
+    ///     vg13 attack_self() on the energy guns that are worked by hand: the Righteous Bison is pumped up a pull at
+    ///     a time, the energy shotgun is pumped before every shot. The other energy guns switch mode (SS14's
+    ///     <see cref="BatteryWeaponFireModesSystem"/>, which this runs before: <see cref="VgEnergyGunUseSystem"/>).
+    /// </summary>
+    public void VgFirearmEnergyUse(Entity<VgFirearmComponent> gun, ref UseInHandEvent args)
+    {
+        if (args.Handled || !TryComp<BatteryAmmoProviderComponent>(gun, out var battery) ||
+            gun.Comp.HandPump <= 0 && !gun.Comp.Pump)
+        {
+            return;
+        }
+
+        args.Handled = true;
+        if (!_netManager.IsServer)
+            return;
+
+        var user = args.User;
+        if (gun.Comp.HandPump > 0)
+        {
+            // vg13: half a second a pull.
+            if (Timing.CurTime < gun.Comp.NextPump)
+                return;
+
+            gun.Comp.NextPump = Timing.CurTime + TimeSpan.FromSeconds(0.5);
+            _battery.ChangeCharge(gun.Owner, gun.Comp.HandPump);
+            var full = _battery.IsFull(gun.Owner);
+            Audio.PlayPvs(full ? gun.Comp.HandPumpFullSound : gun.Comp.HandPumpSound, gun);
+            PopupSystem.PopupEntity(Loc.GetString(full ? "vg-gun-bison-pump-full" : "vg-gun-bison-pump"), user, user);
+            UpdateShots((gun.Owner, battery));
+            return;
+        }
+
+        // vg13 energy shotgun pump(): a second between pumps, and only with a shot's charge left.
+        if (Timing.CurTime < gun.Comp.NextPump)
+            return;
+
+        if (battery.Shots <= 0)
+        {
+            if (TryComp<GunComponent>(gun, out var gunComp))
+                Audio.PlayPvs(gunComp.SoundEmpty, gun);
+            return;
+        }
+
+        gun.Comp.NextPump = Timing.CurTime + VgPumpDelay;
+        gun.Comp.Pumped = true;
+        Audio.PlayPvs(gun.Comp.PumpSound, gun);
+    }
+
+    /// <summary>
+    ///     vg13's Russian revolver New(): one round, and a spin so nobody knows where it is.
+    /// </summary>
+    private void VgFirearmRevolverInit(Entity<RevolverAmmoProviderComponent> ent)
+    {
+        if (!TryComp<VgFirearmComponent>(ent, out var vg) || vg.StartRounds <= 0)
+            return;
+
+        for (var i = vg.StartRounds; i < ent.Comp.Capacity; i++)
+        {
+            ent.Comp.Chambers[i] = null;
+        }
+
+        if (_netManager.IsServer)
+            ent.Comp.CurrentIndex = Random.Next(ent.Comp.Capacity);
+    }
+
+    /// <summary>
+    ///     vg13 AltClick() on the energy shotgun: the toggle between its modes.
+    /// </summary>
+    private void VgFirearmAltVerb(Entity<VgFirearmComponent> gun, ref GetVerbsEvent<AlternativeVerb> args)
+    {
+        if (!gun.Comp.ModeAltClick || !args.CanAccess || !args.CanInteract ||
+            !TryComp<BatteryWeaponFireModesComponent>(gun, out var modes))
+        {
+            return;
+        }
+
+        var fireModes = modes.FireModes;
+        if (fireModes.Count < 2)
+            return;
+
+        var user = args.User;
+        args.Verbs.Add(new AlternativeVerb
+        {
+            Text = Loc.GetString("vg-gun-toggle-mode"),
+            Priority = 2,
+            Act = () => EntityManager.System<BatteryWeaponFireModesSystem>().TryCycleFireMode((gun.Owner, modes), user),
+        });
     }
 
     /// <summary>
@@ -240,6 +350,14 @@ public abstract partial class SharedGunSystem
             return;
 
         vg.Pumped = false;
+
+        // vg13: "X fires a [projectile] from their Roulette Revolver!"
+        if (vg.Roulette.Count > 0 && _netManager.IsServer && TryComp<BasicEntityAmmoProviderComponent>(uid, out var basic) &&
+            ProtoMan.TryIndex<EntityPrototype>(basic.Proto, out var shot))
+        {
+            PopupSystem.PopupEntity(Loc.GetString("vg-gun-roulette-fires", ("user", user), ("shot", shot.Name), ("gun", uid)),
+                user, Content.Shared.Popups.PopupType.MediumCaution);
+        }
 
         if (vg.AutoMagDrop && _netManager.IsServer && GetChamberEntity(uid) == null &&
             GetMagazineEntity(uid) is { } magazine && _slots.TryGetSlot(uid, MagazineSlot, out var slot))

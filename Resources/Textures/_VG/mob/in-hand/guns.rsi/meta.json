@@ -446,6 +446,22 @@
     {
       "name": "advdisintegrator100-inhand-right",
       "directions": 4
+    },
+    {
+      "name": "minigun_laser0-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "minigun_laser0-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "bison100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "bison100-inhand-right",
+      "directions": 4
     }
   ]
 }

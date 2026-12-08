@@ -2322,6 +2322,145 @@
       ballistic-ammo: !type:Container {}
   - type: VgFirearm
 
+# /obj/item/weapon/gun/projectile/russian
+- type: entity
+  parent: VgBaseGun
+  id: VgGunRussianRevolver
+  name: russian revolver
+  description: A Russian made revolver. Uses .357 ammo. It has six slots for ammo.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/gun.rsi
+    state: revolver
+  - type: Item
+    size: Normal
+    sprite: _VG/mob/in-hand/guns.rsi
+    heldPrefix: gun
+  - type: Gun
+    fireRate: 2.5
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    resetOnHandSelected: false
+    soundGunshot:
+      path: /Audio/_VG/weapons/guns/Gunshot.ogg
+    soundEmpty:
+      path: /Audio/_VG/weapons/guns/empty.ogg
+    projectileSpeed: 20.0
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - Belt
+    - suitStorage
+  - type: RevolverAmmoProvider
+    whitelist:
+      tags:
+      - VgCaliberPoint357
+    proto: VgCasingA357
+    capacity: 6
+    chambers: [true, true, true, true, true, true]
+    ammoSlots: [null, null, null, null, null, null]
+    soundInsert:
+      path: /Audio/_VG/weapons/guns/Deconstruct.ogg
+    soundSpin:
+      path: /Audio/_VG/weapons/guns/revolver_spin.ogg
+    soundEject:
+      path: /Audio/_VG/weapons/guns/casing_drop.ogg
+  - type: ContainerContainer
+    containers:
+      revolver-ammo: !type:Container {}
+  - type: VgFirearm
+    spinOnUse: true
+    startRounds: 1
+
+# /obj/item/weapon/gun/projectile/roulette_revolver
+- type: entity
+  parent: VgBaseGun
+  id: VgGunRouletteRevolver
+  name: Roulette Revolver
+  description: A strange-looking revolver. Its construction appears somewhat slapdash.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/gun.rsi
+    state: roulette_revolver
+  - type: Item
+    size: Small
+    sprite: _VG/mob/in-hand/guns.rsi
+    heldPrefix: gun
+  - type: Gun
+    fireRate: 2.5
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    resetOnHandSelected: false
+    soundGunshot:
+      path: /Audio/_VG/weapons/guns/Gunshot.ogg
+    soundEmpty:
+      path: /Audio/_VG/weapons/guns/empty.ogg
+    projectileSpeed: 20
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - Belt
+    - suitStorage
+  - type: BasicEntityAmmoProvider
+    proto: VgProjectileBullet
+    capacity: 6
+    count: 6
+  - type: RechargeBasicEntityAmmo
+    rechargeCooldown: 16
+    rechargeSound: null
+    showExamineText: false
+  - type: VgFirearm
+    roulette:
+    - VgProjectileBullet
+    - VgProjectileBulletA762x55
+    - VgProjectileBulletAuto380
+    - VgProjectileBulletAuto380Practice
+    - VgProjectileBulletAuto380Rubber
+    - VgProjectileBulletBlank
+    - VgProjectileBulletBuckshot
+    - VgProjectileBulletCyanideround
+    - VgProjectileBulletDart
+    - VgProjectileBulletFourtyfive
+    - VgProjectileBulletFourtyfivePractice
+    - VgProjectileBulletFourtyfiveRubber
+    - VgProjectileBulletGatling
+    - VgProjectileBulletGyro
+    - VgProjectileBulletHecate
+    - VgProjectileBulletLR22
+    - VgProjectileBulletMidbullet
+    - VgProjectileBulletMidbullet2
+    - VgProjectileBulletMidbulletAssault
+    - VgProjectileBulletPellet
+    - VgProjectileBulletRocksalt
+    - VgProjectileBulletStunshot
+    - VgProjectileBulletSuffocationbullet
+    - VgProjectileBulletSuperbeanbag
+    - VgProjectileBulletWeakbullet
+    - VgProjectileEnergyBolt
+    - VgProjectileEnergyBoltLarge
+    - VgProjectileEnergyDeclone
+    - VgProjectileEnergyElectrode
+    - VgProjectileEnergyElectrodeFast
+    - VgProjectileEnergyElectrodeScatter
+    - VgProjectileEnergyMicrowaveray
+    - VgProjectileEnergyPlasmaLight
+    - VgProjectileEnergyPlasmaMP40k
+    - VgProjectileEnergyPlasmaPistol
+    - VgProjectileEnergyPlasmaRifle
+    - VgProjectileEnergyRad
+    - VgProjectileEnergyScramblerray
+    - VgProjectileFlare
+    - VgProjectileIon
+    - VgProjectileIonSmall
+    - VgProjectileRocket
+    - VgProjectileRocketBlank
+    - VgProjectileRocketBlankEmp
+    - VgProjectileRocketBlankStun
+    - VgProjectileRocketLowyield
+    - VgProjectileRocketLowyieldExtreme
+
 # /obj/item/weapon/gun/gatling
 - type: entity
   parent: VgBaseGun
@@ -3900,4 +4039,204 @@
     showRounds: false
     state: advdisintegrator
     chargeStep: 25
+  - type: Appearance
+
+# /obj/item/weapon/gun/energy/gatling
+- type: entity
+  parent: VgBaseGun
+  id: VgGunGatlingLaser
+  name: gatling laser
+  description: An ancient gatling laser. The inscriptions are unreadable. Rigged to be powered by energy cells.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/gun_experimental.rsi
+    state: minigun_laser100
+  - type: Item
+    size: Huge
+    sprite: _VG/mob/in-hand/guns.rsi
+    heldPrefix: minigun_laser0
+  - type: Gun
+    fireRate: 2.5
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    resetOnHandSelected: false
+    soundGunshot:
+      path: /Audio/_VG/weapons/guns/gatling_energy.ogg
+    soundEmpty:
+      path: /Audio/_VG/weapons/guns/empty.ogg
+    projectileSpeed: 20
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - Belt
+    - suitStorage
+  - type: Battery
+    maxCharge: 10000.0
+    startingCharge: 10000.0
+  - type: BatteryAmmoProvider
+    proto: VgProjectileBeamWeaklaser
+    fireCost: 100.0
+  - type: VgBurstFire
+    shots: 10
+    endSound:
+      path: /Audio/_VG/weapons/guns/gatling_energy_end.ogg
+  - type: VgFirearm
+    showRounds: false
+    state: minigun_laser
+    chargeStep: 25
+  - type: Appearance
+
+# /obj/item/weapon/gun/energy/gatling/rusty
+- type: entity
+  parent: VgBaseGun
+  id: VgGunGatlingLaserRusty
+  name: gatling laser
+  description: An ancient gatling laser. The battery compartment is rusted shut.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/gun_experimental.rsi
+    state: minigun_laser100
+  - type: Item
+    size: Huge
+    sprite: _VG/mob/in-hand/guns.rsi
+    heldPrefix: minigun_laser0
+  - type: Gun
+    fireRate: 2.5
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    resetOnHandSelected: false
+    soundGunshot:
+      path: /Audio/_VG/weapons/guns/gatling_energy.ogg
+    soundEmpty:
+      path: /Audio/_VG/weapons/guns/empty.ogg
+    projectileSpeed: 20
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - Belt
+    - suitStorage
+  - type: Battery
+    maxCharge: 10000.0
+    startingCharge: 10000.0
+  - type: BatteryAmmoProvider
+    proto: VgProjectileBeamWeakerlaser
+    fireCost: 100.0
+  - type: VgBurstFire
+    shots: 10
+    endSound:
+      path: /Audio/_VG/weapons/guns/gatling_energy_end.ogg
+  - type: VgFirearm
+    showRounds: false
+    state: minigun_laser
+    chargeStep: 25
+  - type: Appearance
+
+# /obj/item/weapon/gun/energy/bison
+- type: entity
+  parent: VgBaseGun
+  id: VgGunBison
+  name: Righteous Bison
+  description: A replica of Lord Cockswain's very own personal ray gun.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/gun_experimental.rsi
+    state: bison100
+  - type: Item
+    size: Normal
+    sprite: _VG/mob/in-hand/guns.rsi
+    heldPrefix: bison100
+  - type: Gun
+    fireRate: 2.5
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    resetOnHandSelected: false
+    soundGunshot:
+      path: /Audio/_VG/weapons/guns/bison_fire.ogg
+    soundEmpty:
+      path: /Audio/_VG/weapons/guns/empty.ogg
+    projectileSpeed: 20
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - Belt
+    - suitStorage
+  - type: Battery
+    maxCharge: 1000.0
+    startingCharge: 0
+  - type: BatteryAmmoProvider
+    proto: VgProjectileBeamBison
+    fireCost: 100.0
+  - type: VgFirearm
+    showRounds: false
+    handPump: 200
+    handPumpSound:
+      path: /Audio/_VG/weapons/guns/bison_reload.ogg
+    handPumpFullSound:
+      path: /Audio/_VG/weapons/guns/click.ogg
+    state: bison
+    chargeStep: 50
+  - type: Appearance
+
+# /obj/item/weapon/gun/energy/shotgun
+- type: entity
+  parent: VgBaseGun
+  id: VgGunEnergyShotgun
+  name: energy shotgun
+  description: An experimental energy shotgun from Alcatraz IV. It has two modes that fire experimental stun electrodes codenamed HUNTER and SWEEPER.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/gun.rsi
+    state: eshotgun100
+  - type: Item
+    size: Large
+    sprite: _VG/mob/in-hand/guns.rsi
+    heldPrefix: shotgun
+  - type: Gun
+    fireRate: 2.5
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    resetOnHandSelected: false
+    soundGunshot:
+      path: /Audio/_VG/weapons/guns/Gunshot_smg.ogg
+    soundEmpty:
+      path: /Audio/_VG/weapons/guns/empty.ogg
+    projectileSpeed: 20.0
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: Battery
+    maxCharge: 500.0
+    startingCharge: 500.0
+  - type: BatteryAmmoProvider
+    proto: VgProjectileEnergyElectrodeFast
+    fireCost: 100
+  - type: BatteryWeaponFireModes
+    fireModes:
+    - proto: VgProjectileEnergyElectrodeFast
+      fireCost: 100
+    - proto: VgProjectileEnergyElectrodeScatter
+      fireCost: 100
+  - type: VgFirearm
+    showRounds: false
+    pump: true
+    pumpSound:
+      path: /Audio/_VG/weapons/guns/shotgunpump.ogg
+    modeAltClick: true
+    state: eshotgun
+    chargeStep: 25
+    modes:
+      VgProjectileEnergyElectrodeFast:
+        name: HUNTER
+        sound:
+          path: /Audio/_VG/weapons/guns/Gunshot_smg.ogg
+      VgProjectileEnergyElectrodeScatter:
+        name: SWEEPER
+        sound:
+          path: /Audio/_VG/weapons/guns/Gunshot_smg.ogg
   - type: Appearance

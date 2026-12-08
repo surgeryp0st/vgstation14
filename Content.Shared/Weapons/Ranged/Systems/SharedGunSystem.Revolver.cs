@@ -459,6 +459,8 @@ public partial class SharedGunSystem
             }
         }
 
+        VgFirearmRevolverInit(ent); // VG: vg13's Russian revolver starts with one round
+
         DebugTools.Assert(ent.Comp.AmmoSlots.Count == ent.Comp.Capacity);
     }
 

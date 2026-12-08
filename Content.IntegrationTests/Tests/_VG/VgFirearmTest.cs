@@ -245,6 +245,113 @@ public sealed class VgFirearmTest
     }
 
     /// <summary>
+    ///     The guns worked by hand: the Righteous Bison is pumped up from flat, the energy shotgun is pumped before
+    ///     each shot, the Russian revolver holds one round and spins, the Roulette Revolver fires what it picks, and
+    ///     the gatling laser fires a burst.
+    /// </summary>
+    [Test]
+    public async Task HandWorkedGuns()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var battery = entMan.System<Content.Shared.Power.EntitySystems.SharedBatterySystem>();
+        var interaction = entMan.System<SharedInteractionSystem>();
+        var hands = entMan.System<SharedHandsSystem>();
+        EntityUid human = default, gun = default;
+
+        async Task Take(string id)
+        {
+            await server.WaitAssertion(() =>
+            {
+                if (gun.IsValid())
+                    entMan.DeleteEntity(gun);
+                if (!human.IsValid())
+                    human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+                gun = entMan.SpawnEntity(id, map.GridCoords);
+                Assert.That(hands.TryPickupAnyHand(human, gun), $"{id}: picked up");
+            });
+            await server.WaitRunTicks(40);
+        }
+
+        // Bison: flat, 200 a pull, five pulls to full.
+        await Take("VgGunBison");
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Rounds(entMan, gun), Is.EqualTo(0), "the Bison starts flat");
+            interaction.UseInHandInteraction(human, gun);
+            Assert.That(battery.GetCharge(gun).Charge, Is.EqualTo(200).Within(0.01), "one pull");
+            Assert.That(Rounds(entMan, gun), Is.EqualTo(2));
+        });
+        await server.WaitRunTicks(90);
+        await server.WaitAssertion(() => Assert.That(Shoot(entMan, human, gun), "a pumped Bison fires"));
+        await server.WaitRunTicks(40);
+
+        // Energy shotgun: pumped before each shot, mode by alt-click rather than use in hand.
+        await Take("VgGunEnergyShotgun");
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Shoot(entMan, human, gun), Is.False, "not pumped");
+            interaction.UseInHandInteraction(human, gun);
+            Assert.That(entMan.GetComponent<VgFirearmComponent>(gun).Pumped, "pumped");
+            Assert.That(entMan.GetComponent<BatteryAmmoProviderComponent>(gun).Prototype, Is.EqualTo("VgProjectileEnergyElectrodeFast"),
+                "use in hand leaves the mode alone");
+        });
+        await server.WaitRunTicks(40);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Shoot(entMan, human, gun), "pumped: it fires");
+            Assert.That(entMan.GetComponent<VgFirearmComponent>(gun).Pumped, Is.False);
+            interaction.AltInteract(human, gun);
+            Assert.That(entMan.GetComponent<BatteryAmmoProviderComponent>(gun).Prototype, Is.EqualTo("VgProjectileEnergyElectrodeScatter"),
+                "alt-click switches to SWEEPER");
+        });
+        await server.WaitRunTicks(40);
+
+        // Russian revolver: one round in six, and use in hand spins rather than empties.
+        await Take("VgGunRussianRevolver");
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Rounds(entMan, gun), Is.EqualTo(1));
+            interaction.UseInHandInteraction(human, gun);
+            Assert.That(Rounds(entMan, gun), Is.EqualTo(1), "spun, not emptied");
+        });
+
+        // Roulette Revolver: the shot is picked from its list.
+        await Take("VgGunRouletteRevolver");
+        await server.WaitAssertion(() =>
+        {
+            var firearm = entMan.GetComponent<VgFirearmComponent>(gun);
+            Assert.That(firearm.Roulette, Has.Count.GreaterThan(20));
+            firearm.Roulette.Clear();
+            firearm.Roulette.Add("VgProjectileBulletPellet");
+            Assert.That(Shoot(entMan, human, gun), "the Roulette Revolver fires");
+            Assert.That(entMan.GetComponent<BasicEntityAmmoProviderComponent>(gun).Proto.Id, Is.EqualTo("VgProjectileBulletPellet"));
+            Assert.That(Rounds(entMan, gun), Is.EqualTo(5));
+        });
+        await server.WaitRunTicks(40);
+
+        // Gatling laser: one pull, ten beams.
+        await Take("VgGunGatlingLaser");
+        var before = 0f;
+        await server.WaitAssertion(() =>
+        {
+            before = battery.GetCharge(gun).Charge;
+            Assert.That(Shoot(entMan, human, gun), "the gatling laser fires");
+        });
+        await server.WaitRunTicks(60);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(before - battery.GetCharge(gun).Charge, Is.EqualTo(1000).Within(0.01), "ten beams' charge");
+            entMan.DeleteEntity(gun);
+            entMan.DeleteEntity(human);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
     ///     Every vg13 gun that spawns loaded fires.
     /// </summary>
     [Test]
@@ -256,7 +363,10 @@ public sealed class VgFirearmTest
         var entMan = server.EntMan;
         var protos = server.ResolveDependency<IPrototypeManager>();
         var ids = protos.EnumeratePrototypes<EntityPrototype>()
-            .Where(p => !p.Abstract && p.Components.ContainsKey("VgFirearm"))
+            // The Roulette Revolver may fire a rocket that takes the test's floor with it, and the Russian revolver
+            // only fires one pull in six.
+            .Where(p => !p.Abstract && p.Components.ContainsKey("VgFirearm") && p.ID != "VgGunRouletteRevolver" &&
+                        p.ID != "VgGunRussianRevolver")
             .Select(p => p.ID)
             .OrderBy(id => id)
             .ToList();
