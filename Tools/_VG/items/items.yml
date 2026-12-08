@@ -769,8 +769,9 @@
 /obj/item/weapon/reagent_containers/syringe/giant: VgGiantSyringe
 /obj/item/weapon/reagent_containers/syringe/giant/chloral: VgGiantSyringeChloral
 /obj/item/weapon/shard: ShardGlass
-/obj/item/weapon/shield/energy: EnergyShield
+/obj/item/weapon/shield/energy: VgShieldEnergy
 /obj/item/weapon/shield/riot: RiotShield
+/obj/item/weapon/shield/riot/buckler: VgShieldBuckler
 /obj/item/weapon/soap: Soap
 /obj/item/weapon/soap/deluxe: Soap
 /obj/item/weapon/soap/nanotrasen: Soap

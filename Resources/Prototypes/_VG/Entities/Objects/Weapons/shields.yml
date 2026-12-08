@@ -1,0 +1,76 @@
+# vg13 shields (code/game/objects/items/weapons/shields.dm): see VgShieldSystem. The riot shield is VgShieldRiot
+# (Tools/_VG/items/reskin.yml). Not ported: the roman, proto-kinetic and joe shields (and their spear bash), the tower
+# and rune shields, the borer's bone shield, the suicides.
+
+# vg13 /obj/item/weapon/shield/energy: a shield only while it's on; force 3 and tiny off, force 10 and large on.
+- type: entity
+  parent: BaseItem
+  id: VgShieldEnergy
+  name: energy combat shield
+  description: A shield capable of stopping most projectile and melee attacks. It can be retracted, expanded, and stored anywhere.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/weapons/eshield.rsi
+    layers:
+    - state: icon
+    - state: "on"
+      visible: false
+      map: [ "shield" ]
+  - type: Item
+    size: Tiny
+    sprite: _VG/obj/weapons/eshield.rsi
+  - type: ItemToggle
+    soundActivate:
+      path: /Audio/_VG/weapons/saberon.ogg
+      params:
+        volume: -6
+        variation: 0.1
+    soundDeactivate:
+      path: /Audio/_VG/weapons/saberoff.ogg
+      params:
+        volume: -6
+        variation: 0.1
+  - type: ItemToggleSize
+    activatedSize: Large
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Brute: 10
+  - type: MeleeWeapon
+    damage:
+      types:
+        Brute: 3
+  - type: ToggleableVisuals
+    spriteLayer: shield
+    inhandVisuals:
+      left:
+      - state: on-inhand-left
+      right:
+      - state: on-inhand-right
+  - type: Appearance
+  - type: VgShield
+    whenActive: true
+  - type: VgEnergyShield
+
+# vg13 /obj/item/weapon/shield/riot/buckler: tries a third of the time, and its on_block() never calls the parent's,
+# so it blocks nothing; a hit of more than 10 may knock it apart (out of the hand).
+- type: entity
+  parent: BaseItem
+  id: VgShieldBuckler
+  name: buckler
+  description: A small wooden shield. Its surface area is small, but it's still somewhat effective.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/weapons/buckler.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _VG/obj/weapons/buckler.rsi
+  - type: MeleeWeapon
+    damage:
+      types:
+        Brute: 5
+  - type: VgShield
+    chance: 0.33
+    batonBash: true
+  - type: VgBuckler

@@ -502,6 +502,15 @@ public sealed partial class VgTileMovementSystem
             if (!HasComp<Content.Shared.Mobs.Components.MobStateComponent>(other) || _standing.IsDown(other))
                 continue;
 
+            // vg13 /mob/living/carbon/PreImpact(): a shield may stop an object (not a mob) before it hits, and the
+            // throw is over (on_block(): throwing = FALSE).
+            if (!HasComp<Content.Shared.Mobs.Components.MobStateComponent>(ent) &&
+                EntityManager.System<Content.Shared._VG.Combat.VgShieldSystem>().CheckShields(other, (ThrowStats(ent)?.Force ?? 1f) * (ent.Comp1.VgSpeed / 5f), ent))
+            {
+                stopped = true;
+                continue;
+            }
+
             ThrowImpact(ent, other, step, bumped: false);
             // Caught: it's in a hand, and hits nobody else.
             if (!HasComp<VgThrownComponent>(ent))

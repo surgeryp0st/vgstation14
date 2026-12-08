@@ -180,6 +180,7 @@
   name: hypospray
   description: The DeForest Medical Corporation hypospray is a sterile, air-needle autoinjector for rapid administration of drugs to patients.
   components:
+  - type: VgShieldChecked
   - type: Sprite
     sprite: _VG/obj/containers/hypospray.rsi
     layers:

@@ -114,3 +114,12 @@ vg-throw-staggers = <span class='warning'>{CAPITALIZE(THE($target))} staggers un
 vg-throw-staggers-self = <span class='warning'>You stagger under the impact!</span>
 vg-throw-pinned = <span class='warning'>{CAPITALIZE(THE($target))} is pinned to the wall by {THE($item)}!</span>
 vg-throw-pinned-self = <span class='warning'>You are pinned to the wall by {THE($item)}!</span>
+
+## vg13 shields (check_shields(), on_block(), shields.dm)
+vg-shield-blocks = [color=orange]{CAPITALIZE(THE($user))} blocks {THE($blocked)} with {THE($shield)}![/color]
+vg-shield-touch = [color=orange]{CAPITALIZE(THE($user))} attempts to touch {THE($target)}![/color]
+vg-shield-bash = [color=red]{CAPITALIZE(THE($user))} bashes {THE($shield)} with {THE($item)}![/color]
+vg-shield-buckler-breaks = [color=red][bold]{CAPITALIZE(THE($shield))} breaks apart![/bold][/color]
+vg-shield-energy-clumsy = [color=red]You beat yourself in the head with {THE($shield)}.[/color]
+vg-shield-energy-on = [color=blue]{CAPITALIZE(THE($shield))} is now active.[/color]
+vg-shield-energy-off = [color=blue]{CAPITALIZE(THE($shield))} can now be concealed.[/color]

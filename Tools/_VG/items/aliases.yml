@@ -152,6 +152,8 @@ PowerCellMedium: VgCell
 PowerCellSmall: VgCellCrap
 PowerCellHigh: VgCellHigh
 RiotShield: VgShieldRiot
+EnergyShield: VgShieldEnergy
+WoodenBuckler: VgShieldBuckler
 Handcuffs: VgHandcuffs
 Soap: VgSoap
 SoapNT: VgSoapNanotrasen

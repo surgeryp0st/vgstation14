@@ -159,7 +159,8 @@
 - type: entity
   name: wooden buckler
   parent: BaseRoundShield
-  id: WoodenBuckler
+  id: SS14WoodenBuckler # VG: dormant; WoodenBuckler is vg13's VgShieldBuckler
+  categories: [ HideSpawnMenu ] # VG
   description: A small round wooden makeshift shield.
   components:
     - type: Sprite
@@ -362,7 +363,8 @@
 - type: entity
   name: energy shield
   parent: [BaseShield, BaseSyndicateContraband]
-  id: EnergyShield
+  id: SS14EnergyShield # VG: dormant; EnergyShield is vg13's VgShieldEnergy
+  categories: [ HideSpawnMenu ] # VG
   description: Exotic energy shield, when folded, can even fit in your pocket.
   components:
     - type: ItemToggleExaminableStatus
@@ -517,4 +519,15 @@
 - type: entity
   parent: VgShieldRiot
   id: RiotShield
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgShieldBuckler
+  id: WoodenBuckler
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgShieldEnergy
+  id: EnergyShield
   categories: [ HideSpawnMenu ]

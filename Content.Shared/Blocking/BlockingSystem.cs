@@ -60,6 +60,10 @@ public sealed partial class BlockingSystem : EntitySystem
         if (!_handsSystem.IsHeld(entity.Owner, out var holder))
             return;
 
+        // VG: see CanBlock().
+        if (HasComp<Content.Shared._VG.Combat.VgShieldComponent>(entity))
+            return;
+
         if (args.Activated)
             StartBlocking(entity, holder.Value);
         else
@@ -90,6 +94,10 @@ public sealed partial class BlockingSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnGetActions(Entity<BlockingComponent> entity, ref GetItemActionsEvent args)
     {
+        // VG: see CanBlock().
+        if (HasComp<Content.Shared._VG.Combat.VgShieldComponent>(entity))
+            return;
+
         args.AddAction(ref entity.Comp.BlockingToggleActionEntity, entity.Comp.BlockingToggleAction);
     }
 
@@ -269,6 +277,10 @@ public sealed partial class BlockingSystem : EntitySystem
     public bool CanBlock(Entity<BlockingComponent?> entity)
     {
         if (!_blockQuery.Resolve(entity, ref entity.Comp))
+            return false;
+
+        // VG: a vg13 shield blocks vg13's way (check_shields()), not by being raised.
+        if (HasComp<Content.Shared._VG.Combat.VgShieldComponent>(entity))
             return false;
 
         if (!_toggle.IsActivated(entity.Owner))

@@ -1200,6 +1200,7 @@
     sprite: _VG/obj/reskin/flash.rsi
   - type: Item
     sprite: _VG/obj/reskin/flash.rsi
+  - type: VgIgnoreBlocking
 
 # vg13 /obj/item/device/flashlight
 - type: entity
@@ -1413,6 +1414,8 @@
     sprite: _VG/obj/reskin/shieldriot.rsi
   - type: Item
     sprite: _VG/obj/reskin/shieldriot.rsi
+  - type: VgShield
+    batonBash: true
 
 # vg13 /obj/item/weapon/handcuffs
 - type: entity

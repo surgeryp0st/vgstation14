@@ -183,7 +183,8 @@ public sealed partial class VgBuckleSystem : EntitySystem
     private void OnRelayFace(Entity<VgBedComponent> ent, ref VgRelayFaceEvent args)
     {
         if (!ent.Comp.Chair || !ent.Comp.RotatesAnchored || _mobState.IsIncapacitated(args.User) ||
-            HasComp<StunnedComponent>(args.User) || HasComp<KnockedDownComponent>(args.User))
+            HasComp<StunnedComponent>(args.User) || HasComp<KnockedDownComponent>(args.User) ||
+            TryComp<CuffableComponent>(args.User, out var cuffs) && _cuffable.IsCuffed((args.User, cuffs)))
         {
             return;
         }

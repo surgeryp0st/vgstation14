@@ -114,6 +114,10 @@ public sealed class VgSyringeSystem : EntitySystem
                 return;
             }
 
+            // vg13: (user != target) && H.check_shields(7, src).
+            if (user != target && EntityManager.System<VgShieldSystem>().CheckShields(target, 7, ent))
+                return;
+
             // Armour on the spot turns the needle half the time, and breaks it.
             if (target != user && _armor.GetArmor(target, limb.BodyPart, VgArmorType.Melee).Armor > 5 && _random.Prob(0.5f))
             {
