@@ -21,6 +21,7 @@
 - type: vgSpecies
   id: Vox
   sweats: true
+  footprints: VgFootprintsVox # bird claws
   coldLevel1: 80
   coldLevel2: 50
   coldLevel3: 0

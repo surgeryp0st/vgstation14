@@ -65,6 +65,9 @@
   tileReactions:
   - !type:CleanDecalsReaction
     cleanCost: 0.01
+  - !type:VgCleanTileReaction # vg13 zeta dust cleans up blood
+    bloodOnly: true
+    minVolume: 1
 
 - type: vgReagent
   id: zetadust

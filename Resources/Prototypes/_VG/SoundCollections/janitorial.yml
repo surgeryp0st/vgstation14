@@ -1,0 +1,9 @@
+# vg13 get_sfx("mop"): a mop cleaning the floor.
+- type: soundCollection
+  id: VgMop
+  files:
+  - /Audio/_VG/Effects/mop1.ogg
+  - /Audio/_VG/Effects/mop2.ogg
+  - /Audio/_VG/Effects/mop3.ogg
+  - /Audio/_VG/Effects/mop4.ogg
+  - /Audio/_VG/Effects/mop5.ogg

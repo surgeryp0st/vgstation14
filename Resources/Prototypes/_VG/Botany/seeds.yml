@@ -605,6 +605,7 @@
   visibleRoots: false
   large: true
   constrained: true
+  splatType: VgBloodSplatter
   products:
   - VgProduceBloodtomato
   mutants: [VgSeedKillertomato]
@@ -714,6 +715,7 @@
   visibleRoots: false
   large: true
   constrained: true
+  splatType: VgOil
   products:
   - VgProduceBluespacetomato
   chems:
@@ -768,6 +770,7 @@
   visibleRoots: false
   large: true
   constrained: true
+  splatType: VgOil
   products:
   - VgProduceBluetomato
   mutants: [VgSeedBluespacetomato]
@@ -2562,6 +2565,7 @@
   visibleRoots: false
   large: true
   constrained: false
+  splatType: VgTomatoSmudge
   products:
   - VgProduceKillertomato
   chems:
@@ -5024,6 +5028,7 @@
   visibleRoots: false
   large: true
   constrained: true
+  splatType: VgTomatoSmudge
   products:
   - VgProduceTomato
   mutants: [VgSeedBluetomato, VgSeedBloodtomato]
@@ -5186,6 +5191,10 @@
   constrained: false
   products:
   - VgProduceVaporsac
+  chems:
+  - reagent: vaporsalt
+    amount: 1
+    divisor: 2
 
 - type: vgSeed
   id: VgSeedWalkingmushroom

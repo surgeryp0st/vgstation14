@@ -725,3 +725,6 @@
   physicalDesc: reagent-physical-desc-crystalline
   flavor: salty
   color: "#BDE5F2"
+  tileReactions:
+  - !type:VgSoakUpTileReaction # vg13 vapor salt dries a wet floor
+    gel: false

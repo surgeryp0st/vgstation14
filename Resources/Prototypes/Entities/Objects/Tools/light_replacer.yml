@@ -1,7 +1,8 @@
 - type: entity
   parent: BaseItem
   name: light replacer
-  id: LightReplacer
+  id: SS14LightReplacer # VG: dormant; LightReplacer is vg13's VgLightReplacer
+  categories: [ HideSpawnMenu ] # VG
   description: An item which uses magnets to easily replace broken lights. Refill by adding more lights into the replacer.
   components:
   - type: Sprite
@@ -29,8 +30,9 @@
     - LightReplacer
 
 - type: entity
-  parent: LightReplacer
-  id: LightReplacerFilled
+  parent: SS14LightReplacer
+  id: SS14LightReplacerFilled # VG: dormant; LightReplacerFilled is vg13's VgLightReplacerLoadedMixed
+  categories: [ HideSpawnMenu ] # VG
   suffix: Filled
   components:
   - type: EntityProvider
@@ -54,3 +56,15 @@
   - type: Sprite
     sprite: Objects/Specific/Janitorial/light_replacer.rsi
     state: eject-bulbs
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgLightReplacer
+  id: LightReplacer
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgLightReplacerLoadedMixed
+  id: LightReplacerFilled
+  categories: [ HideSpawnMenu ]

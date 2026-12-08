@@ -96,7 +96,8 @@
 - type: entity
   parent: BaseLightbulb
   name: incandescent light bulb
-  id: LightBulb
+  id: SS14LightBulb # VG: dormant; LightBulb is vg13's VgLightBulb
+  categories: [ HideSpawnMenu ] # VG
   description: A light bulb.
   components:
   - type: LightBulb
@@ -168,7 +169,7 @@
     - Trash
 
 - type: entity
-  parent: LightBulb
+  parent: SS14LightBulb
   name: old incandescent light bulb
   id: LightBulbOld
   description: An aging light bulb.
@@ -216,7 +217,8 @@
 - type: entity
   parent: BaseLightTube
   name: fluorescent light tube
-  id: LightTube
+  id: SS14LightTube # VG: dormant; LightTube is vg13's VgLightTube
+  categories: [ HideSpawnMenu ] # VG
   description: A light fixture.
   components:
   - type: LightBulb
@@ -228,7 +230,7 @@
     shortName: comp-light-bulb-fluorescent
 
 - type: entity
-  parent: LightTube
+  parent: SS14LightTube
   name: old fluorescent light tube
   id: LightTubeOld
   description: An aging light fixture.
@@ -593,3 +595,14 @@
     - id: ShardCrystalGreen
 
 #endregion
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgLightBulb
+  id: LightBulb
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgLightTube
+  id: LightTube
+  categories: [ HideSpawnMenu ]

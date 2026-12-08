@@ -8,7 +8,6 @@ using Content.Shared.Botany.Items.Components;
 using Content.Shared.Botany.Systems;
 using Content.Shared.Damage.Systems;
 using Content.IntegrationTests.Tests.Helpers;
-using Content.Shared.Fluids.Components;
 using Content.Shared.Kitchen.Components;
 using Content.Shared.Storage;
 using Robust.Shared.Containers;
@@ -164,7 +163,6 @@ public sealed class VgBotanyPhase1Test : InteractionTest
         await RunTicks(60);
 
         Assert.That(SEntMan.Deleted(tomato), Is.True, "Juicy produce should splatter when it lands");
-        Assert.That(SEntMan.EntityQuery<PuddleComponent>().Any(), Is.True, "Splattered produce should leave a puddle");
     }
 
     /// <summary>

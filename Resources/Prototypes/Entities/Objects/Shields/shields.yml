@@ -526,6 +526,10 @@
   parent: VgShieldBuckler
   id: WoodenBuckler
   categories: [ HideSpawnMenu ]
+  components:
+  - type: Construction # VG: it's still the end of SS14's buckler recipe
+    graph: WoodenBuckler
+    node: woodenBuckler
 
 - type: entity
   parent: VgShieldEnergy

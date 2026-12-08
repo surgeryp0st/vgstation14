@@ -193,6 +193,12 @@ public sealed class VgCCVars
         CVarDef.Create("vg.roundstart_lights_on", true, CVar.SERVERONLY);
 
     /// <summary>
+    ///     vg13 map.broken_lights: a light fixture that spawns with a bulb breaks it 2% of the time (5% for small ones).
+    /// </summary>
+    public static readonly CVarDef<bool> BrokenLights =
+        CVarDef.Create("vg.broken_lights", true, CVar.SERVERONLY);
+
+    /// <summary>
     ///     vg13 world.view (15x15): how many tiles out BYOND's view reaches (more while zoomed out, as vg13's scopes
     ///     widen it). 0 for as far as the screen goes.
     /// </summary>

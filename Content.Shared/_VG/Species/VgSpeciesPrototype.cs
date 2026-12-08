@@ -29,6 +29,13 @@ public sealed partial class VgSpeciesPrototype : IPrototype
     public bool RequireLight;
 
     /// <summary>
+    ///     vg13 footprint_type: the footprints this species leaves barefoot (vg13 get_footprint_type()); shoes have
+    ///     their own. Null for human footprints.
+    /// </summary>
+    [DataField]
+    public EntProtoId? Footprints;
+
+    /// <summary>
     ///     vg13 attack_verb: what an empty-hand harm attack is called.
     /// </summary>
     [DataField]

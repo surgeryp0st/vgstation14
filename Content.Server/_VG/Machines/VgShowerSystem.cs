@@ -3,7 +3,6 @@ using Content.Shared._VG.Machines;
 using Content.Shared._VG.Temperature;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Reagent;
-using Content.Shared.Fluids.Components;
 using Content.Shared.Forensics.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
@@ -113,11 +112,11 @@ public sealed partial class VgShowerSystem : EntitySystem
                 _reactive.ReactionEntity(under, ReactionMethod.Touch, new ReagentQuantity("Water", shower.WaterPerTick));
             }
 
-            // The turf: puddles (blood and the like) wash away.
-            foreach (var puddle in _lookup.GetEntitiesInRange<PuddleComponent>(Transform(uid).Coordinates, 0.4f))
+            // The turf: the mess (blood and the like) washes away.
+            foreach (var mess in _lookup.GetEntitiesInRange<Content.Shared._VG.Cleaning.VgCleanableComponent>(Transform(uid).Coordinates, 0.4f))
             {
                 if (_random.Prob(shower.CleanChance))
-                    QueueDel(puddle);
+                    QueueDel(mess);
             }
         }
     }
@@ -144,6 +143,9 @@ public sealed partial class VgShowerSystem : EntitySystem
 
     public void Clean(EntityUid uid)
     {
+        // vg13 clean_blood(): bloody clothes, hands, shoes and feet.
+        RemComp<Content.Shared._VG.Body.VgBloodStainedComponent>(uid);
+        RemComp<Content.Shared._VG.Cleaning.VgTrackBloodComponent>(uid);
         if (!TryComp<ForensicsComponent>(uid, out var forensics))
             return;
         forensics.Fingerprints.Clear();

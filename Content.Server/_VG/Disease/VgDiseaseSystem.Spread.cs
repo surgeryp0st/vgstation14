@@ -1,10 +1,12 @@
 using System.Linq;
 using Content.Server.Atmos.Components;
 using Content.Shared._VG.Body;
+using Content.Shared._VG.Cleaning;
 using Content.Shared._VG.Clothing;
 using Content.Shared._VG.Disease;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Fluids;
 using Content.Shared.Fluids.Components;
@@ -13,6 +15,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Server._VG.Disease;
@@ -27,6 +30,7 @@ public sealed partial class VgDiseaseSystem
     [Dependency] private SharedInternalsSystem _internals = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedPuddleSystem _puddle = default!;
+    [Dependency] private Content.Server._VG.Cleaning.VgFloorSystem _floor = default!;
     [Dependency] private VgClothingSystem _vgClothing = default!;
     [Dependency] private VgSterility _sterility = default!;
     [Dependency] private Content.Shared.Maps.TurfSystem _turf = default!;
@@ -240,6 +244,37 @@ public sealed partial class VgDiseaseSystem
         }
     }
 
+    /// <summary>
+    ///     vg13 blood_splatter() from a mob: its blood-borne pathogens onto the blood it left.
+    /// </summary>
+    public void BloodMess(EntityUid mess, EntityUid mob)
+    {
+        foreach (var d in Diseases(mob).Values.ToList())
+        {
+            if ((d.Spread & VgSpread.Blood) == 0)
+                continue;
+            var comp = EnsureComp<VgPathogenContaminatedComponent>(mess);
+            comp.Diseases.TryAdd(d.Key, d.Copy());
+        }
+    }
+
+    /// <summary>
+    ///     vg13 blood_splatter() from spilled blood: the pathogens in its data["virus2"] onto the splatter.
+    /// </summary>
+    public void BloodMess(EntityUid mess, IEnumerable<ReagentData>? data)
+    {
+        if (data?.OfType<VgPathogenData>().FirstOrDefault() is not { Strains.Count: > 0 } tag)
+            return;
+
+        foreach (var key in tag.Strains)
+        {
+            if (Strain(key) is not { } d)
+                continue;
+            var comp = EnsureComp<VgPathogenContaminatedComponent>(mess);
+            comp.Diseases.TryAdd(d.Key, d);
+        }
+    }
+
     public IReadOnlyDictionary<string, VgDisease> Contamination(EntityUid thing)
     {
         return TryComp<VgPathogenContaminatedComponent>(thing, out var comp) ? comp.Diseases : new Dictionary<string, VgDisease>();
@@ -303,28 +338,27 @@ public sealed partial class VgDiseaseSystem
     }
 
     /// <summary>
-    ///     Puts everything the mob carries into the puddles on its tile (vomit, blood, mucus).
+    ///     Puts everything the mob carries into the mess on its tile (vomit, blood, mucus).
     /// </summary>
     public void ContaminateFloor(EntityUid mob)
     {
         if (Diseases(mob).Count == 0)
             return;
 
-        foreach (var puddle in TileEntities(mob))
+        foreach (var mess in TileEntities(mob))
         {
-            if (HasComp<PuddleComponent>(puddle))
-                ContaminateWithAll(puddle, mob);
+            if (HasComp<VgCleanableComponent>(mess))
+                ContaminateWithAll(mess, mob);
         }
     }
 
     /// <summary>
-    ///     Spills a little of a reagent under the mob, carrying what it has (vg13 mucus, sputum and blood decals).
+    ///     A mess under the mob carrying what it has (vg13 mucus and viral sputum decals, with the mob's virus2).
     /// </summary>
-    public void SpillInfected(EntityUid mob, string reagent, float amount)
+    public void MessInfected(EntityUid mob, EntProtoId mess)
     {
-        var solution = new Solution(reagent, Content.Shared.FixedPoint.FixedPoint2.New(amount));
-        if (_puddle.TrySpillAt(mob, solution, out var puddle, sound: false))
-            ContaminateWithAll(puddle, mob);
+        if (_floor.TryFloor(Transform(mob).Coordinates, out var tile))
+            ContaminateWithAll(_floor.MakeMess(mess, tile.Value), mob);
     }
 
     /// <summary>
@@ -332,7 +366,7 @@ public sealed partial class VgDiseaseSystem
     /// </summary>
     public void Mucus(EntityUid mob)
     {
-        SpillInfected(mob, "mucus", 1);
+        MessInfected(mob, "VgMucus");
     }
 
     /// <summary>
@@ -346,7 +380,12 @@ public sealed partial class VgDiseaseSystem
         var reagent = bloodstream.BloodReferenceSolution.Contents[0];
 
         EntityManager.System<BloodstreamSystem>().TryModifyBloodLevel((mob, bloodstream), Content.Shared.FixedPoint.FixedPoint2.New(-amount));
-        SpillInfected(mob, reagent.Reagent.Prototype, amount);
+        var dna = TryComp<Content.Shared.Forensics.Components.DnaComponent>(mob, out var mobDna) && mobDna.DNA is { } strand ? new[] { strand } : null;
+        var color = _proto.TryIndex<Content.Shared.Chemistry.Reagent.ReagentPrototype>(reagent.Reagent.Prototype, out var blood)
+            ? blood.SubstanceColor
+            : Color.FromHex("#A10808");
+        if (_floor.BloodSplatter(Transform(mob).Coordinates, color, dna, large: false) is { } drop)
+            ContaminateWithAll(drop, mob);
     }
 
     private HashSet<EntityUid> TileEntities(EntityUid mob)
@@ -374,7 +413,7 @@ public sealed partial class VgDiseaseSystem
 
         foreach (var thing in TileEntities(ent).ToList())
         {
-            if (!TryComp<VgPathogenContaminatedComponent>(thing, out var comp) || !HasComp<PuddleComponent>(thing))
+            if (!TryComp<VgPathogenContaminatedComponent>(thing, out var comp) || !HasComp<VgCleanableComponent>(thing))
                 continue;
 
             block ??= ContactSterile(ent, part);
@@ -422,7 +461,7 @@ public sealed partial class VgDiseaseSystem
 
         foreach (var thing in TileEntities(mob).ToList())
         {
-            if (!TryComp<VgPathogenContaminatedComponent>(thing, out var comp) || !HasComp<PuddleComponent>(thing))
+            if (!TryComp<VgPathogenContaminatedComponent>(thing, out var comp) || !HasComp<VgCleanableComponent>(thing))
                 continue;
 
             foreach (var d in comp.Diseases.Values.ToList())

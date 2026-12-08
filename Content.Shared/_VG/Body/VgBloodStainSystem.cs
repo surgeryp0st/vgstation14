@@ -21,5 +21,6 @@ public sealed partial class VgBloodStainSystem : EntitySystem
             return;
 
         RemComp<VgBloodStainedComponent>(target);
+        RemComp<Content.Shared._VG.Cleaning.VgTrackBloodComponent>(target);
     }
 }

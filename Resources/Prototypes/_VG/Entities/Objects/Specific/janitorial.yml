@@ -1,0 +1,339 @@
+# vg13's janitorial gear (VgJanitorSystem). SS14's WetFloorSign, MopBucket, MopBucketFull and VehicleJanicart are
+# aliases of these.
+
+# vg13 /obj/item/weapon/caution
+- type: entity
+  parent: BaseItem
+  id: VgCaution
+  name: wet floor sign
+  description: Caution! Wet Floor!
+  components:
+  - type: Sprite
+    sprite: _VG/obj/janitor.rsi
+    state: caution
+  - type: Item
+    sprite: _VG/obj/janitor.rsi
+    size: Small
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 1
+    attackRate: 1
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 3
+  - type: Tag
+    tags:
+    - WetFloorSign
+
+# vg13 /obj/structure/mopbucket
+- type: entity
+  parent: [BaseStructure, StructureWheeled]
+  id: VgMopBucket
+  name: mop bucket
+  description: Fill it with water, but don't forget a mop!
+  components:
+  - type: Transform
+    anchored: false
+    noRot: true
+  - type: Physics
+    bodyType: Dynamic
+  - type: Sprite
+    sprite: _VG/obj/janitor.rsi
+    noRot: true
+    drawdepth: Objects
+    layers:
+    - state: mopbucket
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgWheelLockVisuals.Locked:
+        base:
+          True: { state: mopbucket_deploy }
+          False: { state: mopbucket }
+  - type: InteractionOutline
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 100
+  - type: DrainableSolution
+    solution: tank
+  - type: RefillableSolution
+    solution: tank
+  - type: DrawableSolution
+    solution: tank
+  - type: ExaminableSolution
+    solution: tank
+  - type: Spillable
+    solution: tank
+    spillDelay: 3.0
+    spillWhenThrown: false
+  - type: VgMopRefill
+    fillTo: 25
+    minVolume: 1
+    sound: /Audio/_VG/Effects/mopbucket.ogg
+    soundCooldown: 2
+    wetMessage: vg-mop-wet
+    emptyMessage: vg-mop-bucket-empty
+  - type: VgWheelLock
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:SpillBehavior
+        solution: tank
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: VgMopBucket
+  id: VgMopBucketFull
+  suffix: Full
+  components:
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Water
+        Quantity: 100
+
+# vg13 /obj/structure/bed/chair/vehicle/janicart
+- type: entity
+  parent: BaseVehicleStrap
+  id: VgJanicart
+  name: janicart
+  description: The janitor's trusty steed.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/vehicles.rsi
+    drawdepth: Mobs
+    layers:
+    - state: pussywagon
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgJanicartVisuals.Look:
+        base:
+          Plain: { state: pussywagon }
+          Upgraded: { state: pussywagon_upgraded }
+          UpgradedOff: { state: pussywagon_upgraded_off }
+  - type: GenericKeyedVehicle
+    containerId: key_slot
+    keyWhitelist:
+      tags:
+      - JanicartKeys
+  - type: ItemSlots
+    slots:
+      key_slot:
+        name: vg-janicart-ignition
+        whitelist:
+          tags:
+          - JanicartKeys
+  - type: ContainerContainer
+    containers:
+      key_slot: !type:ContainerSlot
+      vg_trash_bag: !type:ContainerSlot
+  - type: GravityAffected
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 100
+  - type: DrainableSolution
+    solution: tank
+  - type: RefillableSolution
+    solution: tank
+  - type: DrawableSolution
+    solution: tank
+  - type: VgMopRefill
+    amount: 3
+    minVolume: 2
+    sound:
+      path: /Audio/_VG/Effects/slosh.ogg
+      params:
+        volume: -6
+    wetMessage: vg-janicart-wet
+    emptyMessage: vg-janicart-empty
+    warnWhenLow: true
+  - type: VgJanicart
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          VgJanicartWreckage:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: VgJanicart
+  id: VgJanicartUpgraded
+  name: upgraded janicart
+  components:
+  - type: VgJanicart
+    upgraded: true
+  - type: Sprite
+    layers:
+    - state: pussywagon_upgraded
+      map: [ "base" ]
+
+# vg13 /obj/effect/decal/mecha_wreckage/vehicle/janicart
+- type: entity
+  parent: BaseStructure
+  id: VgJanicartWreckage
+  name: janicart wreckage
+  description: Guess it's back to the mop.
+  components:
+  - type: Transform
+    anchored: false
+  - type: Physics
+    bodyType: Dynamic
+  - type: Sprite
+    sprite: _VG/obj/vehicles.rsi
+    state: pussywagon_destroyed
+    drawdepth: Objects
+  - type: InteractionOutline
+
+# vg13 /obj/item/mecha_parts/janicart_upgrade
+- type: entity
+  parent: BaseItem
+  id: VgJanicartUpgrade
+  name: Janicart Cleaner Upgrade
+  description: This device upgrades the janicart to automatically clean surfaces when driving.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: cyborg_upgrade
+  - type: Item
+    size: Normal
+  - type: VgJanicartUpgrade
+
+# vg13 /obj/item/device/lightreplacer (code/game/objects/items/devices/lightreplacer.dm): a supply and a waste light
+# box, glass and cardboard (VgLightReplacerSystem). Use it in hand for its window.
+- type: entity
+  parent: BaseItem
+  id: VgLightReplacer
+  name: light replacer
+  description: A device to automatically replace lights. Holds two boxes for supply and waste. Slotted to only accept light boxes.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/janitor.rsi
+    layers:
+    - state: lightreplacer0
+      map: [ "enum.VgLightReplacerVisuals.Emagged" ]
+  - type: Item
+    sprite: _VG/obj/reskin/lightreplacer.rsi
+    size: Normal
+  - type: Clothing
+    slots: [ belt ]
+    quickEquip: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgLightReplacerVisuals.Emagged:
+        enum.VgLightReplacerVisuals.Emagged:
+          True: { state: lightreplacer1 }
+          False: { state: lightreplacer0 }
+  - type: VgLightReplacer
+  - type: ContainerContainer
+    containers:
+      vg_light_supply: !type:ContainerSlot
+      vg_light_waste: !type:ContainerSlot
+  - type: VgNanoUi
+    template: lightreplacer
+    title: light replacer
+    width: 430
+    height: 280
+  - type: UserInterface
+    interfaces:
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        interactionRange: 1.5
+        requireInputValidation: false
+  - type: Tag
+    tags:
+    - LightReplacer
+  - type: StaticPrice
+    price: 100
+
+# vg13 /loaded: tubes to put in, an empty box for waste, full of glass and cardboard.
+- type: entity
+  parent: VgLightReplacer
+  id: VgLightReplacerLoaded
+  suffix: Loaded
+  components:
+  - type: VgLightReplacer
+    startFull: true
+    startSupply: VgBoxLightsTubes
+    startWaste: VgBoxLightsEmpty
+
+# vg13's /loaded/he and /loaded/mixed: another supply box (the loaded one's New() runs first, so they're full too).
+- type: entity
+  parent: VgLightReplacerLoaded
+  id: VgLightReplacerLoadedHe
+  suffix: Loaded, high efficiency
+  components:
+  - type: VgLightReplacer
+    startSupply: VgBoxLightsHe
+
+- type: entity
+  parent: VgLightReplacerLoaded
+  id: VgLightReplacerLoadedMixed
+  suffix: Loaded, mixed
+  components:
+  - type: VgLightReplacer
+    startSupply: VgBoxLightsMixed
+
+# vg13 /advanced: smart lights, 15 sheets of glass and 10 of cardboard.
+- type: entity
+  parent: VgLightReplacer
+  id: VgLightReplacerAdvanced
+  name: advanced light replacer
+  components:
+  - type: VgLightReplacer
+    advanced: true
+    glassMax: 56250
+    cardboardMax: 10
+  - type: VgNanoUi
+    title: advanced light replacer
+
+- type: entity
+  parent: VgLightReplacerAdvanced
+  id: VgLightReplacerAdvancedLoaded
+  suffix: Loaded
+  components:
+  - type: VgLightReplacer
+    startFull: true
+    startSupply: VgBoxLightsTubes
+    startWaste: VgBoxLightsEmpty
+
+- type: entity
+  parent: VgLightReplacerAdvancedLoaded
+  id: VgLightReplacerAdvancedLoadedHe
+  suffix: Loaded, high efficiency
+  components:
+  - type: VgLightReplacer
+    startSupply: VgBoxLightsHe
+
+- type: entity
+  parent: VgLightReplacerAdvancedLoaded
+  id: VgLightReplacerAdvancedLoadedMixed
+  suffix: Loaded, mixed
+  components:
+  - type: VgLightReplacer
+    startSupply: VgBoxLightsMixed

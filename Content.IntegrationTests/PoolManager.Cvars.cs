@@ -36,5 +36,6 @@ public static partial class PoolManager
         (CCVars.InteractionRateLimitPeriod.Name, "0.1"),
         (CCVars.MovementMobPushing.Name, "false"),
         (CCVars.ResourceUploadingStoreDeletionDays.Name, "0"),
+        ("vg.broken_lights", "false"), // VG: no fixture breaks its bulb at random in a test
     };
 }

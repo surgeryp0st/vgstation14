@@ -193,6 +193,8 @@
         type: Local
         messages: [ "generic-reagent-effect-parched" ]
         probability: 0.1
+  tileReactions:
+  - !type:VgSoakUpTileReaction { } # VG: vg13 sodium polyacrylate soaks up a wet floor
 
 - type: reagent
   id: Cellulose

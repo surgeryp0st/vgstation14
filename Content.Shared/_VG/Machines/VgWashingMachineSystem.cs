@@ -326,6 +326,7 @@ public sealed class VgWashingMachineSystem : EntitySystem
         foreach (var item in Contents(ent).ContainedEntities)
         {
             RemComp<VgBloodStainedComponent>(item);
+            RemComp<Content.Shared._VG.Cleaning.VgTrackBloodComponent>(item);
             if (TryComp<ForensicsComponent>(item, out var forensics))
             {
                 forensics.Fibers.Clear();

@@ -19,6 +19,9 @@
   color: "#22282b"
   boilingPoint: 4200.0
   meltingPoint: 3550.0
+  tileReactions:
+  - !type:VgMessTileReaction # VG: vg13 carbon leaves dirt on the floor
+    mess: VgDirt
 
 - type: reagent
   id: Chlorine
@@ -258,6 +261,10 @@
   - !type:PlantAdjustMutationLevel
     amount: 1
     mutationTable: VgGeneMorphology
+  tileReactions:
+  - !type:VgMessTileReaction # VG: vg13 radium leaves glowing goo (3 units)
+    mess: VgGreenGlow
+    minVolume: 3
 
 - type: reagent
   id: Silicon
@@ -349,6 +356,10 @@
         damage:
           types:
             Radiation: 2
+  tileReactions:
+  - !type:VgMessTileReaction # VG: vg13 uranium leaves glowing goo (3 units)
+    mess: VgGreenGlow
+    minVolume: 3
 
 - type: reagent
   id: Zinc

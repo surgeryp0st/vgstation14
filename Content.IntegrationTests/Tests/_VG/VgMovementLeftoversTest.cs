@@ -256,10 +256,7 @@ public sealed class VgMovementLeftoversTest
             Assert.That(TileOf(entMan, grid, crate), Is.EqualTo(new Vector2i(2, 0)), "a mouse doesn't push a crate");
 
             // vg13 CheckSlip(): simple animals never slip; the slip is handled (and nothing happens).
-            var puddle = entMan.SpawnEntity("Puddle", At(grid, 3, 1));
-            var solutions = entMan.System<Content.Shared.Chemistry.EntitySystems.SharedSolutionContainerSystem>();
-            Assert.That(solutions.TryGetSolution(puddle, entMan.GetComponent<Content.Shared.Fluids.Components.PuddleComponent>(puddle).SolutionName, out var soln));
-            solutions.TryAddSolution(soln!.Value, new Content.Shared.Chemistry.Components.Solution("Water", 20));
+            var puddle = entMan.SpawnEntity("VgWetFloor", At(grid, 3, 1));
             var slippery = entMan.GetComponent<Content.Shared.Slippery.SlipperyComponent>(puddle);
             Assert.That(entMan.System<Content.Shared._VG.Slip.VgSlipSystem>().TrySlip(puddle, slippery, mouse), "a mouse's slip is vg13's: none");
             Assert.That(entMan.HasComponent<Content.Shared.Stunnable.KnockedDownComponent>(mouse), Is.False);

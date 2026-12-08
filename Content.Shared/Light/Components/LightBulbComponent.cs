@@ -115,6 +115,7 @@ public enum LightBulbType : byte
 {
     Bulb,
     Tube,
+    VgLargeTube, // VG: vg13's large tube, for its spotlight
 }
 
 [Serializable, NetSerializable]
