@@ -1,0 +1,544 @@
+{
+"decals": {
+"icons/effects/blood.dmi|floor2|2": "VgDecalBloodFloor2",
+"icons/effects/blood.dmi|floor3|2": "VgDecalBloodFloor3",
+"icons/effects/blood.dmi|floor4|2": "VgDecalBloodFloor4",
+"icons/effects/blood.dmi|floor5|2": "VgDecalBloodFloor5",
+"icons/effects/blood.dmi|floor6-old|2": "VgDecalBloodFloor6Old",
+"icons/effects/blood.dmi|floor6|2": "VgDecalBloodFloor6",
+"icons/effects/blood.dmi|floor6|4": "VgDecalBloodFloor6",
+"icons/effects/blood.dmi|floor7|2": "VgDecalBloodFloor7",
+"icons/effects/blood.dmi|gib1|2": "VgDecalBloodGib1",
+"icons/effects/blood.dmi|gib2|2": "VgDecalBloodGib2",
+"icons/effects/blood.dmi|gib3|2": "VgDecalBloodGib3S",
+"icons/effects/blood.dmi|gib4|2": "VgDecalBloodGib4S",
+"icons/effects/blood.dmi|gib4|8": "VgDecalBloodGib4W",
+"icons/effects/blood.dmi|gib5|2": "VgDecalBloodGib5S",
+"icons/effects/blood.dmi|gibbearcore|2": "VgDecalBloodGibbearcore",
+"icons/effects/blood.dmi|gibbl4|2": "VgDecalBloodGibbl4",
+"icons/effects/blood.dmi|gibbl5|2": "VgDecalBloodGibbl5",
+"icons/effects/blood.dmi|gibdown1|2": "VgDecalBloodGibdown1",
+"icons/effects/blood.dmi|gibhead|2": "VgDecalBloodGibheadS",
+"icons/effects/blood.dmi|gibleg|2": "VgDecalBloodGiblegS",
+"icons/effects/blood.dmi|gibmid1|2": "VgDecalBloodGibmid1",
+"icons/effects/blood.dmi|gibmid2|2": "VgDecalBloodGibmid2",
+"icons/effects/blood.dmi|gibmid3|2": "VgDecalBloodGibmid3",
+"icons/effects/blood.dmi|gibtorso|2": "VgDecalBloodGibtorsoS",
+"icons/effects/blood.dmi|gibup1|2": "VgDecalBloodGibup1",
+"icons/effects/blood.dmi|mfloor1|1": "VgDecalBloodMfloor1",
+"icons/effects/blood.dmi|mfloor1|10": "VgDecalBloodMfloor1",
+"icons/effects/blood.dmi|mfloor1|2": "VgDecalBloodMfloor1",
+"icons/effects/blood.dmi|mfloor1|4": "VgDecalBloodMfloor1",
+"icons/effects/blood.dmi|mfloor1|5": "VgDecalBloodMfloor1",
+"icons/effects/blood.dmi|mfloor1|6": "VgDecalBloodMfloor1",
+"icons/effects/blood.dmi|mfloor1|8": "VgDecalBloodMfloor1",
+"icons/effects/blood.dmi|mfloor1|9": "VgDecalBloodMfloor1",
+"icons/effects/blood.dmi|mucus|2": "VgDecalBloodMucus",
+"icons/effects/blood.dmi|vomit_1_dry|2": "VgDecalBloodVomit1Dry",
+"icons/effects/blood.dmi|vomit_1|2": "VgDecalBloodVomit1",
+"icons/effects/blood.dmi|xgib1|2": "VgDecalBloodXgib1",
+"icons/effects/crayondecal.dmi|down|2": "VgDecalCrayondecalDown",
+"icons/effects/drip.dmi|1|2": "VgDecalDrip1",
+"icons/effects/effects.dmi|cobweb1|2": "VgDecalEffectsCobweb1",
+"icons/effects/effects.dmi|cobweb2|1": "VgDecalEffectsCobweb2",
+"icons/effects/effects.dmi|cobweb2|2": "VgDecalEffectsCobweb2",
+"icons/effects/effects.dmi|crumbs|2": "VgDecalEffectsCrumbsS",
+"icons/effects/effects.dmi|dirt|2": "VgDecalEffectsDirt",
+"icons/effects/effects.dmi|flour|2": "VgDecalEffectsFlour",
+"icons/effects/effects.dmi|fuel|2": "VgDecalEffectsFuel",
+"icons/effects/effects.dmi|greenglow|2": "VgDecalEffectsGreenglow",
+"icons/effects/effects.dmi|greenshatter|2": "VgDecalEffectsGreenshatter",
+"icons/effects/effects.dmi|lspaceclutter|2": "VgDecalEffectsLspaceclutter",
+"icons/effects/effects.dmi|pepper|2": "VgDecalEffectsPepperS",
+"icons/effects/effects.dmi|salt|2": "VgDecalEffectsSalt",
+"icons/effects/effects.dmi|sand|2": "VgDecalEffectsSand",
+"icons/effects/floor_decals.dmi|1|2": "VgDecalFloorDecals1S",
+"icons/effects/floor_decals.dmi|2|2": "VgDecalFloorDecals2S",
+"icons/effects/floor_decals.dmi|2|4": "VgDecalFloorDecals2E",
+"icons/effects/floor_decals.dmi|3|2": "VgDecalFloorDecals3S",
+"icons/effects/floor_decals.dmi|4|2": "VgDecalFloorDecals4S",
+"icons/effects/floor_decals.dmi|5|2": "VgDecalFloorDecals5S",
+"icons/effects/floor_decals.dmi|6|2": "VgDecalFloorDecals6S",
+"icons/effects/floor_decals.dmi|7|2": "VgDecalFloorDecals7S",
+"icons/effects/floor_decals.dmi|air|2": "VgDecalFloorDecalsAirS",
+"icons/effects/floor_decals.dmi|air|4": "VgDecalFloorDecalsAirE",
+"icons/effects/floor_decals.dmi|air|8": "VgDecalFloorDecalsAirW",
+"icons/effects/floor_decals.dmi|all-asteroid|2": "VgDecalFloorDecalsAllAsteroid",
+"icons/effects/floor_decals.dmi|all|10": "VgDecalFloorDecalsAll",
+"icons/effects/floor_decals.dmi|all|2": "VgDecalFloorDecalsAll",
+"icons/effects/floor_decals.dmi|all|9": "VgDecalFloorDecalsAll",
+"icons/effects/floor_decals.dmi|bar|2": "VgDecalFloorDecalsBarS",
+"icons/effects/floor_decals.dmi|bot|2": "VgDecalFloorDecalsBot",
+"icons/effects/floor_decals.dmi|carbon_dioxide|2": "VgDecalFloorDecalsCarbonDioxideS",
+"icons/effects/floor_decals.dmi|carbon_dioxide|4": "VgDecalFloorDecalsCarbonDioxideE",
+"icons/effects/floor_decals.dmi|carbon_dioxide|8": "VgDecalFloorDecalsCarbonDioxideW",
+"icons/effects/floor_decals.dmi|cargo|2": "VgDecalFloorDecalsCargoS",
+"icons/effects/floor_decals.dmi|hop|2": "VgDecalFloorDecalsHopS",
+"icons/effects/floor_decals.dmi|loading_area|1": "VgDecalFloorDecalsLoadingAreaN",
+"icons/effects/floor_decals.dmi|loading_area|2": "VgDecalFloorDecalsLoadingAreaS",
+"icons/effects/floor_decals.dmi|loading_area|4": "VgDecalFloorDecalsLoadingAreaE",
+"icons/effects/floor_decals.dmi|loading_area|8": "VgDecalFloorDecalsLoadingAreaW",
+"icons/effects/floor_decals.dmi|maintguide|2": "VgDecalFloorDecalsMaintguideS",
+"icons/effects/floor_decals.dmi|med|2": "VgDecalFloorDecalsMedS",
+"icons/effects/floor_decals.dmi|mine|2": "VgDecalFloorDecalsMineS",
+"icons/effects/floor_decals.dmi|mix|2": "VgDecalFloorDecalsMixS",
+"icons/effects/floor_decals.dmi|nitrogen|2": "VgDecalFloorDecalsNitrogenS",
+"icons/effects/floor_decals.dmi|nitrogen|4": "VgDecalFloorDecalsNitrogenE",
+"icons/effects/floor_decals.dmi|nitrogen|8": "VgDecalFloorDecalsNitrogenW",
+"icons/effects/floor_decals.dmi|nitrous_oxide|2": "VgDecalFloorDecalsNitrousOxideS",
+"icons/effects/floor_decals.dmi|nitrous_oxide|4": "VgDecalFloorDecalsNitrousOxideE",
+"icons/effects/floor_decals.dmi|nitrous_oxide|8": "VgDecalFloorDecalsNitrousOxideW",
+"icons/effects/floor_decals.dmi|no|2": "VgDecalFloorDecalsNo",
+"icons/effects/floor_decals.dmi|oxygen|2": "VgDecalFloorDecalsOxygenS",
+"icons/effects/floor_decals.dmi|oxygen|4": "VgDecalFloorDecalsOxygenE",
+"icons/effects/floor_decals.dmi|oxygen|8": "VgDecalFloorDecalsOxygenW",
+"icons/effects/floor_decals.dmi|pathmarker|1": "VgDecalFloorDecalsPathmarkerN",
+"icons/effects/floor_decals.dmi|pathmarker|2": "VgDecalFloorDecalsPathmarkerS",
+"icons/effects/floor_decals.dmi|pathmarker|4": "VgDecalFloorDecalsPathmarkerE",
+"icons/effects/floor_decals.dmi|pathmarker|8": "VgDecalFloorDecalsPathmarkerW",
+"icons/effects/floor_decals.dmi|plasma|1": "VgDecalFloorDecalsPlasmaN",
+"icons/effects/floor_decals.dmi|plasma|2": "VgDecalFloorDecalsPlasmaS",
+"icons/effects/floor_decals.dmi|plasma|8": "VgDecalFloorDecalsPlasmaW",
+"icons/effects/floor_decals.dmi|radiation-w|2": "VgDecalFloorDecalsRadiationWS",
+"icons/effects/floor_decals.dmi|radiation-w|4": "VgDecalFloorDecalsRadiationWE",
+"icons/effects/floor_decals.dmi|radiation-w|8": "VgDecalFloorDecalsRadiationWW",
+"icons/effects/floor_decals.dmi|radiation_huge|2": "VgDecalFloorDecalsRadiationHuge",
+"icons/effects/floor_decals.dmi|radiation|1": "VgDecalFloorDecalsRadiationN",
+"icons/effects/floor_decals.dmi|radiation|2": "VgDecalFloorDecalsRadiationS",
+"icons/effects/floor_decals.dmi|sci|2": "VgDecalFloorDecalsSciS",
+"icons/effects/floor_decals.dmi|sec|2": "VgDecalFloorDecalsSecS",
+"icons/effects/floor_decals.dmi|siding|1": "VgDecalFloorDecalsSidingN",
+"icons/effects/floor_decals.dmi|siding|10": "VgDecalFloorDecalsSidingSw",
+"icons/effects/floor_decals.dmi|siding|2": "VgDecalFloorDecalsSidingS",
+"icons/effects/floor_decals.dmi|siding|4": "VgDecalFloorDecalsSidingE",
+"icons/effects/floor_decals.dmi|siding|5": "VgDecalFloorDecalsSidingNe",
+"icons/effects/floor_decals.dmi|siding|6": "VgDecalFloorDecalsSidingSe",
+"icons/effects/floor_decals.dmi|siding|8": "VgDecalFloorDecalsSidingW",
+"icons/effects/floor_decals.dmi|siding|9": "VgDecalFloorDecalsSidingNw",
+"icons/effects/floor_decals.dmi|unloading|10": "VgDecalFloorDecalsUnloading",
+"icons/effects/floor_decals.dmi|unloading|2": "VgDecalFloorDecalsUnloading",
+"icons/effects/floor_decals.dmi|unloading|4": "VgDecalFloorDecalsUnloading",
+"icons/effects/floor_decals.dmi|unloading|8": "VgDecalFloorDecalsUnloading",
+"icons/effects/floor_decals.dmi|warning-asteroid|1": "VgDecalFloorDecalsWarningAsteroidN",
+"icons/effects/floor_decals.dmi|warning-asteroid|10": "VgDecalFloorDecalsWarningAsteroidSw",
+"icons/effects/floor_decals.dmi|warning-asteroid|2": "VgDecalFloorDecalsWarningAsteroidS",
+"icons/effects/floor_decals.dmi|warning-asteroid|6": "VgDecalFloorDecalsWarningAsteroidSe",
+"icons/effects/floor_decals.dmi|warning_corner|1": "VgDecalFloorDecalsWarningCornerN",
+"icons/effects/floor_decals.dmi|warning_corner|2": "VgDecalFloorDecalsWarningCornerS",
+"icons/effects/floor_decals.dmi|warning_corner|4": "VgDecalFloorDecalsWarningCornerE",
+"icons/effects/floor_decals.dmi|warning_corner|8": "VgDecalFloorDecalsWarningCornerW",
+"icons/effects/floor_decals.dmi|warning|1": "VgDecalFloorDecalsWarningN",
+"icons/effects/floor_decals.dmi|warning|10": "VgDecalFloorDecalsWarningSw",
+"icons/effects/floor_decals.dmi|warning|2": "VgDecalFloorDecalsWarningS",
+"icons/effects/floor_decals.dmi|warning|20": "VgDecalFloorDecalsWarningS2",
+"icons/effects/floor_decals.dmi|warning|4": "VgDecalFloorDecalsWarningE",
+"icons/effects/floor_decals.dmi|warning|5": "VgDecalFloorDecalsWarningNe",
+"icons/effects/floor_decals.dmi|warning|6": "VgDecalFloorDecalsWarningSe",
+"icons/effects/floor_decals.dmi|warning|8": "VgDecalFloorDecalsWarningW",
+"icons/effects/floor_decals.dmi|warning|9": "VgDecalFloorDecalsWarningNw",
+"icons/effects/floor_decals.dmi|wood_siding_full|2": "VgDecalFloorDecalsWoodSidingFull",
+"icons/effects/floor_decals.dmi|wood_siding|1": "VgDecalFloorDecalsWoodSidingN",
+"icons/effects/floor_decals.dmi|wood_siding|10": "VgDecalFloorDecalsWoodSidingSw",
+"icons/effects/floor_decals.dmi|wood_siding|2": "VgDecalFloorDecalsWoodSidingS",
+"icons/effects/floor_decals.dmi|wood_siding|4": "VgDecalFloorDecalsWoodSidingE",
+"icons/effects/floor_decals.dmi|wood_siding|5": "VgDecalFloorDecalsWoodSidingNe",
+"icons/effects/floor_decals.dmi|wood_siding|6": "VgDecalFloorDecalsWoodSidingSe",
+"icons/effects/floor_decals.dmi|wood_siding|8": "VgDecalFloorDecalsWoodSidingW",
+"icons/effects/floor_decals.dmi|wood_siding|9": "VgDecalFloorDecalsWoodSidingNw",
+"icons/effects/floor_decals.dmi|zoo|2": "VgDecalFloorDecalsZooS",
+"icons/effects/floor_decals.dmi|zoo|4": "VgDecalFloorDecalsZooE",
+"icons/effects/floor_decals.dmi|zoo|8": "VgDecalFloorDecalsZooW",
+"icons/effects/fluidtracks.dmi|claw1|2": "VgDecalFluidtracksClaw1S",
+"icons/effects/fluidtracks.dmi|claw1|4": "VgDecalFluidtracksClaw1E",
+"icons/effects/fluidtracks.dmi|claw2|8": "VgDecalFluidtracksClaw2W",
+"icons/effects/tile_effects.dmi|tile_soot|2": "VgDecalTileEffectsTileSootS",
+"icons/effects/tomatodecal.dmi|fruit_smudge1|2": "VgDecalTomatodecalFruitSmudge1",
+"icons/effects/tomatodecal.dmi|smashed_butter|2": "VgDecalTomatodecalSmashedButter",
+"icons/effects/tomatodecal.dmi|smashed_egg1|2": "VgDecalTomatodecalSmashedEgg1",
+"icons/effects/tomatodecal.dmi|smashed_pie|2": "VgDecalTomatodecalSmashedPie",
+"icons/effects/warning_stripes_old.dmi||2": "VgDecalWarningStripesOldBlank",
+"icons/mob/animal.dmi|cockroach_remains1|2": "VgDecalAnimalCockroachRemains1",
+"icons/mob/robots.dmi|floor1|2": "VgDecalRobotsFloor1",
+"icons/mob/robots.dmi|gib1|2": "VgDecalRobotsGib1",
+"icons/mob/robots.dmi|gib3|2": "VgDecalRobotsGib3",
+"icons/mob/robots.dmi|gib5|2": "VgDecalRobotsGib5",
+"icons/mob/robots.dmi|gib6|2": "VgDecalRobotsGib6",
+"icons/mob/robots.dmi|gib7|2": "VgDecalRobotsGib7",
+"icons/mob/robots.dmi|gibdown|2": "VgDecalRobotsGibdown",
+"icons/obj/apiary_bees_etc.dmi|bee_dead|2": "VgDecalApiaryBeesEtcBeeDeadS",
+"icons/obj/atmos.dmi|campfire_burnt|2": "VgDecalAtmosCampfireBurnt",
+"icons/obj/chemical.dmi|molten|2": "VgDecalChemicalMolten",
+"icons/obj/objects.dmi|ash|2": "VgDecalObjectsAsh",
+"icons/obj/objects.dmi|shards|2": "VgDecalObjectsShards",
+"icons/obj/trash.dmi|brokenplate|2": "VgDecalTrashBrokenplate",
+"icons/obj/virology.dmi|brokendish-persistent|2": "VgDecalVirologyBrokendishPersistent",
+"icons/obj/wizard.dmi|wizrune|2": "VgDecalWizardWizrune"
+},
+"posters": {
+"animeposter1": "VgPosterAnimeposter1",
+"bsposter1": "VgPosterBsposter1",
+"bsposter10": "VgPosterBsposter10",
+"bsposter11": "VgPosterBsposter11",
+"bsposter12": "VgPosterBsposter12",
+"bsposter13": "VgPosterBsposter13",
+"bsposter14": "VgPosterBsposter14",
+"bsposter15": "VgPosterBsposter15",
+"bsposter16": "VgPosterBsposter16",
+"bsposter17": "VgPosterBsposter17",
+"bsposter18": "VgPosterBsposter18",
+"bsposter19": "VgPosterBsposter19",
+"bsposter2": "VgPosterBsposter2",
+"bsposter20": "VgPosterBsposter20",
+"bsposter21": "VgPosterBsposter21",
+"bsposter22": "VgPosterBsposter22",
+"bsposter23": "VgPosterBsposter23",
+"bsposter24": "VgPosterBsposter24",
+"bsposter25": "VgPosterBsposter25",
+"bsposter26": "VgPosterBsposter26",
+"bsposter27": "VgPosterBsposter27",
+"bsposter28": "VgPosterBsposter28",
+"bsposter29": "VgPosterBsposter29",
+"bsposter3": "VgPosterBsposter3",
+"bsposter4": "VgPosterBsposter4",
+"bsposter5": "VgPosterBsposter5",
+"bsposter6": "VgPosterBsposter6",
+"bsposter7": "VgPosterBsposter7",
+"bsposter8": "VgPosterBsposter8",
+"bsposter9": "VgPosterBsposter9",
+"cargoposter-flag": "VgPosterCargoposterFlag",
+"cargoposter-full": "VgPosterCargoposterFull",
+"goldstar": "VgPosterGoldstar",
+"poster-apc": "VgPosterPosterApc",
+"poster1": "VgPosterPoster1",
+"poster10": "VgPosterPoster10",
+"poster2": "VgPosterPoster2",
+"poster3": "VgPosterPoster3",
+"poster4": "VgPosterPoster4",
+"poster5": "VgPosterPoster5",
+"poster6": "VgPosterPoster6",
+"poster7": "VgPosterPoster7",
+"poster8": "VgPosterPoster8",
+"poster9": "VgPosterPoster9",
+"vgposter1": "VgPosterVgposter1",
+"vgposter2": "VgPosterVgposter2",
+"vgposter3": "VgPosterVgposter3",
+"vgposter4": "VgPosterVgposter4",
+"vgposter5": "VgPosterVgposter5",
+"vgposter6": "VgPosterVgposter6",
+"vgposter7": "VgPosterVgposter7"
+},
+"signs": {
+"/obj/structure/sign/atmosplaque|icons/obj/decals.dmi|atmosplaque": {
+"dirs": 1,
+"proto": "VgSignAtmosplaque"
+},
+"/obj/structure/sign/atmosplaque|icons/obj/decals.dmi|kiddieplaque": {
+"dirs": 1,
+"proto": "VgSignAtmosplaqueKiddieplaque"
+},
+"/obj/structure/sign/biohazard|icons/obj/decals.dmi|bio": {
+"dirs": 1,
+"proto": "VgSignBiohazard"
+},
+"/obj/structure/sign/botany|icons/obj/decals.dmi|hydro1": {
+"dirs": 1,
+"proto": "VgSignBotany"
+},
+"/obj/structure/sign/chemistry|icons/obj/decals.dmi|chemistry1": {
+"dirs": 1,
+"proto": "VgSignChemistry"
+},
+"/obj/structure/sign/chemtable|icons/obj/decals.dmi|periodic": {
+"dirs": 1,
+"proto": "VgSignChemtable"
+},
+"/obj/structure/sign/chinese/access_restricted|icons/obj/decals.dmi|CH_access_restricted": {
+"dirs": 1,
+"proto": "VgSignChineseAccessRestricted"
+},
+"/obj/structure/sign/chinese/caution|icons/obj/decals.dmi|CH_caution": {
+"dirs": 1,
+"proto": "VgSignChineseCaution"
+},
+"/obj/structure/sign/chinese/danger|icons/obj/decals.dmi|CH_danger": {
+"dirs": 1,
+"proto": "VgSignChineseDanger"
+},
+"/obj/structure/sign/chinese/electrical_equipment|icons/obj/decals.dmi|CH_electrical_equipment": {
+"dirs": 1,
+"proto": "VgSignChineseElectricalEquipment"
+},
+"/obj/structure/sign/chinese/engineering|icons/obj/decals.dmi|CH_engineering": {
+"dirs": 1,
+"proto": "VgSignChineseEngineering"
+},
+"/obj/structure/sign/chinese/evacuation|icons/obj/decals.dmi|CH_evacuation": {
+"dirs": 1,
+"proto": "VgSignChineseEvacuation"
+},
+"/obj/structure/sign/chinese/medbay|icons/obj/decals.dmi|CH_medbay": {
+"dirs": 1,
+"proto": "VgSignChineseMedbay"
+},
+"/obj/structure/sign/chinese/notice|icons/obj/decals.dmi|CH_notice": {
+"dirs": 1,
+"proto": "VgSignChineseNotice"
+},
+"/obj/structure/sign/chinese/restricted_area|icons/obj/decals.dmi|CH_restricted_area": {
+"dirs": 1,
+"proto": "VgSignChineseRestrictedArea"
+},
+"/obj/structure/sign/chinese/science|icons/obj/decals.dmi|CH_science": {
+"dirs": 1,
+"proto": "VgSignChineseScience"
+},
+"/obj/structure/sign/chinese/security|icons/obj/decals.dmi|CH_security": {
+"dirs": 1,
+"proto": "VgSignChineseSecurity"
+},
+"/obj/structure/sign/crime|icons/obj/decals.dmi|crime": {
+"dirs": 1,
+"proto": "VgSignCrime"
+},
+"/obj/structure/sign/deathsposal|icons/obj/decals.dmi|deathsposal": {
+"dirs": 1,
+"proto": "VgSignDeathsposal"
+},
+"/obj/structure/sign/directions/carg|icons/obj/decals.dmi|direction_carg": {
+"dirs": 4,
+"proto": "VgSignDirectionsCarg"
+},
+"/obj/structure/sign/directions/chap|icons/obj/decals.dmi|direction_chap": {
+"dirs": 4,
+"proto": "VgSignDirectionsChap"
+},
+"/obj/structure/sign/directions/engineering|icons/obj/decals.dmi|direction_eng": {
+"dirs": 4,
+"proto": "VgSignDirectionsEngineering"
+},
+"/obj/structure/sign/directions/evac|icons/obj/decals.dmi|direction_evac": {
+"dirs": 4,
+"proto": "VgSignDirectionsEvac"
+},
+"/obj/structure/sign/directions/medical|icons/obj/decals.dmi|direction_med": {
+"dirs": 4,
+"proto": "VgSignDirectionsMedical"
+},
+"/obj/structure/sign/directions/podbay|icons/obj/decals.dmi|direction_pod": {
+"dirs": 4,
+"proto": "VgSignDirectionsPodbay"
+},
+"/obj/structure/sign/directions/science|icons/obj/decals.dmi|direction_sci": {
+"dirs": 4,
+"proto": "VgSignDirectionsScience"
+},
+"/obj/structure/sign/directions/security|icons/obj/decals.dmi|direction_sec": {
+"dirs": 4,
+"proto": "VgSignDirectionsSecurity"
+},
+"/obj/structure/sign/directions/trader|icons/obj/decals.dmi|direction_trad": {
+"dirs": 4,
+"proto": "VgSignDirectionsTrader"
+},
+"/obj/structure/sign/double/map/left|icons/obj/decals.dmi|map-left": {
+"dirs": 1,
+"proto": "VgSignDoubleMapLeft"
+},
+"/obj/structure/sign/double/map/right|icons/obj/decals.dmi|map-right": {
+"dirs": 1,
+"proto": "VgSignDoubleMapRight"
+},
+"/obj/structure/sign/electricshock|icons/obj/decals.dmi|shock": {
+"dirs": 1,
+"proto": "VgSignElectricshock"
+},
+"/obj/structure/sign/examroom|icons/obj/decals.dmi|examroom": {
+"dirs": 1,
+"proto": "VgSignExamroom"
+},
+"/obj/structure/sign/examroom|icons/obj/posters.dmi|poster7": {
+"dirs": 1,
+"proto": "VgSignExamroomPoster7"
+},
+"/obj/structure/sign/fire|icons/obj/decals.dmi|fire": {
+"dirs": 1,
+"proto": "VgSignFire"
+},
+"/obj/structure/sign/goldenplaque|icons/obj/decals.dmi|goldenplaque": {
+"dirs": 1,
+"proto": "VgSignGoldenplaque"
+},
+"/obj/structure/sign/greencross|icons/obj/decals.dmi|greencross": {
+"dirs": 1,
+"proto": "VgSignGreencross"
+},
+"/obj/structure/sign/kiddieplaque|icons/obj/decals.dmi|kiddieplaque": {
+"dirs": 1,
+"proto": "VgSignKiddieplaque"
+},
+"/obj/structure/sign/map/meta/left|icons/obj/decals.dmi|map-left-MS": {
+"dirs": 1,
+"proto": "VgSignMapMetaLeft"
+},
+"/obj/structure/sign/map/meta/right|icons/obj/decals.dmi|map-right-MS": {
+"dirs": 1,
+"proto": "VgSignMapMetaRight"
+},
+"/obj/structure/sign/ninjaglove|icons/obj/decals.dmi|NJ_glove": {
+"dirs": 1,
+"proto": "VgSignNinjaglove"
+},
+"/obj/structure/sign/nosmoking_1|icons/obj/decals.dmi|nosmoking": {
+"dirs": 1,
+"proto": "VgSignNosmoking1"
+},
+"/obj/structure/sign/nosmoking_2|icons/obj/decals.dmi|nosmoking2": {
+"dirs": 1,
+"proto": "VgSignNosmoking2"
+},
+"/obj/structure/sign/parking|icons/obj/decals.dmi|parking": {
+"dirs": 4,
+"proto": "VgSignParking"
+},
+"/obj/structure/sign/parking|icons/obj/decals.dmi|voxtrade": {
+"dirs": 1,
+"proto": "VgSignParkingVoxtrade"
+},
+"/obj/structure/sign/pods|icons/obj/decals.dmi|pods": {
+"dirs": 1,
+"proto": "VgSignPods"
+},
+"/obj/structure/sign/pox/red/cicle|icons/obj/decals.dmi|novox_circle1": {
+"dirs": 1,
+"proto": "VgSignPoxRedCicle"
+},
+"/obj/structure/sign/pox/red|icons/obj/decals.dmi|novox1-r": {
+"dirs": 1,
+"proto": "VgSignPoxRed"
+},
+"/obj/structure/sign/pox|icons/obj/decals.dmi|feed": {
+"dirs": 1,
+"proto": "VgSignPoxFeed"
+},
+"/obj/structure/sign/pox|icons/obj/decals.dmi|novox1-b": {
+"dirs": 1,
+"proto": "VgSignPox"
+},
+"/obj/structure/sign/pox|icons/obj/decals.dmi|seed": {
+"dirs": 1,
+"proto": "VgSignPoxSeed"
+},
+"/obj/structure/sign/pox|icons/obj/decals.dmi|tradesign": {
+"dirs": 1,
+"proto": "VgSignPoxTradesign"
+},
+"/obj/structure/sign/pox|icons/obj/decals.dmi|voxcross": {
+"dirs": 1,
+"proto": "VgSignPoxVoxcross"
+},
+"/obj/structure/sign/pox|icons/obj/decals.dmi|voxtrade": {
+"dirs": 1,
+"proto": "VgSignPoxVoxtrade"
+},
+"/obj/structure/sign/pox|icons/obj/decals.dmi|voxtrade2": {
+"dirs": 1,
+"proto": "VgSignPoxVoxtrade2"
+},
+"/obj/structure/sign/redcross|icons/obj/decals.dmi|redcross": {
+"dirs": 1,
+"proto": "VgSignRedcross"
+},
+"/obj/structure/sign/russian/caution|icons/obj/decals.dmi|RU_caution": {
+"dirs": 1,
+"proto": "VgSignRussianCaution"
+},
+"/obj/structure/sign/russian/electrical_danger|icons/obj/decals.dmi|RU_electrical_danger": {
+"dirs": 1,
+"proto": "VgSignRussianElectricalDanger"
+},
+"/obj/structure/sign/russian/staff_only|icons/obj/decals.dmi|RU_staff_only": {
+"dirs": 1,
+"proto": "VgSignRussianStaffOnly"
+},
+"/obj/structure/sign/science|icons/obj/decals.dmi|science1": {
+"dirs": 1,
+"proto": "VgSignScience"
+},
+"/obj/structure/sign/securearea|icons/obj/decals.dmi|chemistry2": {
+"dirs": 1,
+"proto": "VgSignSecureareaChemistry2"
+},
+"/obj/structure/sign/securearea|icons/obj/decals.dmi|fauna1": {
+"dirs": 1,
+"proto": "VgSignSecureareaFauna1"
+},
+"/obj/structure/sign/securearea|icons/obj/decals.dmi|fauna2": {
+"dirs": 1,
+"proto": "VgSignSecureareaFauna2"
+},
+"/obj/structure/sign/securearea|icons/obj/decals.dmi|radiation": {
+"dirs": 1,
+"proto": "VgSignSecureareaRadiation"
+},
+"/obj/structure/sign/securearea|icons/obj/decals.dmi|science1": {
+"dirs": 1,
+"proto": "VgSignSecureareaScience1"
+},
+"/obj/structure/sign/securearea|icons/obj/decals.dmi|securearea": {
+"dirs": 1,
+"proto": "VgSignSecurearea"
+},
+"/obj/structure/sign/securearea|icons/obj/decals.dmi|shock": {
+"dirs": 1,
+"proto": "VgSignSecureareaShock"
+},
+"/obj/structure/sign/securearea|icons/obj/decals.dmi|shuttle2": {
+"dirs": 1,
+"proto": "VgSignSecureareaShuttle2"
+},
+"/obj/structure/sign/securearea|icons/obj/decals.dmi|shuttle3": {
+"dirs": 1,
+"proto": "VgSignSecureareaShuttle3"
+},
+"/obj/structure/sign/securearea|icons/obj/decals.dmi|space": {
+"dirs": 1,
+"proto": "VgSignSecureareaSpace"
+},
+"/obj/structure/sign/securearea|icons/obj/decals.dmi|voxcross": {
+"dirs": 1,
+"proto": "VgSignSecureareaVoxcross"
+},
+"/obj/structure/sign/shard/circle|icons/obj/decals.dmi|shard_circle": {
+"dirs": 1,
+"proto": "VgSignShardCircle"
+},
+"/obj/structure/sign/shard/red|icons/obj/decals.dmi|shard_r": {
+"dirs": 1,
+"proto": "VgSignShardRed"
+},
+"/obj/structure/sign/shard/yellow|icons/obj/decals.dmi|shard_y": {
+"dirs": 1,
+"proto": "VgSignShardYellow"
+},
+"/obj/structure/sign/shard|icons/obj/decals.dmi|shard_b": {
+"dirs": 1,
+"proto": "VgSignShard"
+},
+"/obj/structure/sign/shiggymemorial|icons/obj/decals.dmi|goldenplaque": {
+"dirs": 1,
+"proto": "VgSignShiggymemorial"
+},
+"/obj/structure/sign/taxi|icons/obj/decals.dmi|taxi": {
+"dirs": 4,
+"proto": "VgSignTaxi"
+},
+"/obj/structure/sign/vacuum|icons/obj/decals.dmi|space": {
+"dirs": 1,
+"proto": "VgSignVacuum"
+},
+"/obj/structure/sign/xeno_warning_mining|icons/obj/mining.dmi|xeno_warning": {
+"dirs": 1,
+"proto": "VgSignXenoWarningMining"
+}
+}
+}

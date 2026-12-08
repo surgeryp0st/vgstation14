@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/decals.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "bio"
+    },
+    {
+      "name": "fire"
+    },
+    {
+      "name": "nosmoking2"
+    },
+    {
+      "name": "nosmoking"
+    },
+    {
+      "name": "securearea"
+    },
+    {
+      "name": "shock"
+    },
+    {
+      "name": "shard_circle"
+    },
+    {
+      "name": "space"
+    },
+    {
+      "name": "deathsposal"
+    },
+    {
+      "name": "pods"
+    },
+    {
+      "name": "goldenplaque"
+    },
+    {
+      "name": "atmosplaque"
+    },
+    {
+      "name": "kiddieplaque"
+    },
+    {
+      "name": "periodic"
+    },
+    {
+      "name": "redcross"
+    },
+    {
+      "name": "greencross"
+    },
+    {
+      "name": "radiation"
+    },
+    {
+      "name": "examroom"
+    },
+    {
+      "name": "science1"
+    },
+    {
+      "name": "chemistry1"
+    },
+    {
+      "name": "chemistry2"
+    },
+    {
+      "name": "hydro1"
+    },
+    {
+      "name": "shard_b"
+    },
+    {
+      "name": "shard_r"
+    },
+    {
+      "name": "shard_y"
+    },
+    {
+      "name": "map-left"
+    },
+    {
+      "name": "map-right"
+    },
+    {
+      "name": "map-right-MS"
+    },
+    {
+      "name": "map-left-MS"
+    },
+    {
+      "name": "direction_eng",
+      "directions": 4
+    },
+    {
+      "name": "direction_evac",
+      "directions": 4
+    },
+    {
+      "name": "direction_med",
+      "directions": 4
+    },
+    {
+      "name": "direction_sci",
+      "directions": 4
+    },
+    {
+      "name": "direction_sec",
+      "directions": 4
+    },
+    {
+      "name": "crime"
+    },
+    {
+      "name": "CH_restricted_area"
+    },
+    {
+      "name": "CH_caution"
+    },
+    {
+      "name": "CH_danger"
+    },
+    {
+      "name": "CH_electrical_equipment"
+    },
+    {
+      "name": "CH_access_restricted"
+    },
+    {
+      "name": "CH_notice"
+    },
+    {
+      "name": "CH_engineering"
+    },
+    {
+      "name": "CH_evacuation"
+    },
+    {
+      "name": "CH_medbay"
+    },
+    {
+      "name": "CH_security"
+    },
+    {
+      "name": "CH_science"
+    },
+    {
+      "name": "NJ_glove"
+    },
+    {
+      "name": "RU_staff_only"
+    },
+    {
+      "name": "RU_caution"
+    },
+    {
+      "name": "RU_electrical_danger"
+    },
+    {
+      "name": "parking",
+      "directions": 4
+    },
+    {
+      "name": "novox1-b"
+    },
+    {
+      "name": "novox1-r"
+    },
+    {
+      "name": "novox_circle1"
+    },
+    {
+      "name": "taxi",
+      "directions": 4
+    },
+    {
+      "name": "voxtrade2"
+    },
+    {
+      "name": "voxtrade"
+    },
+    {
+      "name": "tradesign"
+    },
+    {
+      "name": "voxcross"
+    },
+    {
+      "name": "seed"
+    },
+    {
+      "name": "feed"
+    },
+    {
+      "name": "direction_trad",
+      "directions": 4
+    },
+    {
+      "name": "direction_pod",
+      "directions": 4
+    },
+    {
+      "name": "direction_chap",
+      "directions": 4
+    },
+    {
+      "name": "direction_carg",
+      "directions": 4
+    },
+    {
+      "name": "fauna1"
+    },
+    {
+      "name": "fauna2"
+    },
+    {
+      "name": "shuttle2"
+    },
+    {
+      "name": "shuttle3"
+    }
+  ]
+}

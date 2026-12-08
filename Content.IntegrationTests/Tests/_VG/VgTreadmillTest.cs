@@ -23,7 +23,7 @@ public sealed class VgTreadmillTest
         EntityUid runner = default;
         await server.WaitPost(() =>
         {
-            entMan.SpawnEntity("CableMV", map.GridCoords);
+            entMan.SpawnEntity("CableHV", map.GridCoords);
             treadmill = entMan.SpawnEntity("VgTreadmill", map.GridCoords);
             runner = entMan.SpawnEntity("MobHuman", map.GridCoords);
         });
@@ -48,7 +48,7 @@ public sealed class VgTreadmillTest
         {
             Assert.That(entMan.GetComponent<VgTreadmillComponent>(treadmill).TickPower, Is.EqualTo(1200));
             Assert.That(entMan.GetComponent<PowerSupplierComponent>(treadmill).MaxSupply, Is.EqualTo(1200));
-            Assert.That(entMan.GetComponent<PowerSupplierComponent>(treadmill).Net, Is.Not.Null, "it is on the MV grid");
+            Assert.That(entMan.GetComponent<PowerSupplierComponent>(treadmill).Net, Is.Not.Null, "it is on the power grid");
         });
 
         await pair.CleanReturnAsync();

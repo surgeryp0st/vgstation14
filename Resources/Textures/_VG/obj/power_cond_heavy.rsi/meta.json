@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/power_cond_heavy.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "0-1"
+    },
+    {
+      "name": "0-2"
+    },
+    {
+      "name": "0-4"
+    },
+    {
+      "name": "0-8"
+    },
+    {
+      "name": "1-2"
+    },
+    {
+      "name": "1-4"
+    },
+    {
+      "name": "1-8"
+    },
+    {
+      "name": "2-4"
+    },
+    {
+      "name": "2-8"
+    },
+    {
+      "name": "4-8"
+    },
+    {
+      "name": "1-2-4"
+    },
+    {
+      "name": "1-4-8"
+    },
+    {
+      "name": "1-2-8"
+    },
+    {
+      "name": "1-2-4-8"
+    }
+  ]
+}

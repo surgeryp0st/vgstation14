@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/pipes/disposal.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "disposal"
+    },
+    {
+      "name": "disposal-flush",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.5,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "dispover-charge",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "dispover-ready"
+    },
+    {
+      "name": "dispover-handle"
+    },
+    {
+      "name": "dispover-full"
+    },
+    {
+      "name": "condisposal"
+    },
+    {
+      "name": "disposal-charging"
+    }
+  ]
+}

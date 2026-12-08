@@ -168,7 +168,8 @@
     - skin: { lighter-g: "", lighter-r: "", lighter-y: "", lighter-c: "" }
 
 # Stacks: SS14 shows how full a stack is, vg13 has one picture a material.
-- { vg: /obj/item/stack/cable_coil, id: VgCableCoil, ss14: CableApcStack, color: "#FF0000", states: { coillv-10: ":coil_1", coillv-20: ":coil_2" } }
+# The coil lays vg13 cable (VgCableCoilSystem handles the click before SS14's cable placer).
+- { vg: /obj/item/stack/cable_coil, id: VgCableCoil, ss14: CableApcStack, color: "#FF0000", states: { coillv-10: ":coil_1", coillv-20: ":coil_2" }, components: [ { type: VgCableCoil } ] }
 - { vg: /obj/item/stack/ore/iron, id: VgOreIron, ss14: SteelOre }
 - { vg: /obj/item/stack/ore/silver, id: VgOreSilver, ss14: SilverOre }
 - { vg: /obj/item/stack/rcd_ammo, id: VgRcdAmmo, ss14: RCDAmmo }

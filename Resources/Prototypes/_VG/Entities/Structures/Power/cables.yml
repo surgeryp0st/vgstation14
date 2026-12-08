@@ -1,0 +1,39 @@
+# vg13's power cable (cable.dm): one kind of wire for the whole station. It runs between two ends of its turf
+# (VgCable d1 and d2; 0 is the knot machines connect to) and joins only the wires its ends meet, so the converter
+# places vg13's wiring as it is on the map. Its picture is vg13's "d1-d2" state in the cable's colour.
+- type: entity
+  parent: CableBase
+  id: VgCable
+  name: power cable
+  description: A flexible superconducting cable for heavy-duty power transfer.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/power_cond_white.rsi
+    state: 0-1
+    color: "#FF0000"
+    drawdepth: ThinWire
+  - type: Icon
+    sprite: _VG/obj/power_cond_white.rsi
+    state: 1-2
+  - type: VgCable
+  - type: NodeContainer
+    nodes:
+      power:
+        !type:VgCableNode
+        nodeGroupID: HVPower
+  - type: Cable
+    cableDroppedOnCutPrototype: CableApcStack1
+    cableType: HighVoltage
+
+# vg13 /obj/structure/cable/heavyduty (cable_heavyduty.dm): joins the same networks; wirecutters don't cut it and only
+# heavy coil joins it.
+- type: entity
+  parent: VgCable
+  id: VgCableHeavy
+  name: large power cable
+  description: This cable is tough. It cannot be cut with simple hand tools.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/power_cond_heavy.rsi
+  - type: VgCable
+    heavy: true

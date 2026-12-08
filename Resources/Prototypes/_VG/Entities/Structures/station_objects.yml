@@ -255,3 +255,77 @@
   - type: Icon
     sprite: _VG/obj/bureaucracy.rsi
     state: chestdrawer
+
+# vg13 /obj/structure/reagent_dispensers/silicate (objects.dmi). Silicate itself is not ported yet, so it starts empty.
+- type: entity
+  parent: WaterTank
+  id: VgSilicateTank
+  name: silicate tank
+  description: A tank filled with silicate.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/objects.rsi
+    layers:
+    - state: silicate tank
+  - type: Icon
+    sprite: _VG/obj/objects.rsi
+    state: silicate tank
+  - type: SolutionContainerVisuals
+    maxFillLevels: 0
+
+# vg13 /obj/machinery/disposal (pipes/disposal.dmi): SS14's disposal unit with vg13's bin. vg13 shows charging with
+# the light alone, so the charging bin is the plain one.
+- type: entity
+  parent: DisposalUnit
+  id: VgDisposalUnit
+  name: disposal unit
+  description: A pneumatic waste disposal unit.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/pipes/disposal.rsi
+
+# vg13 /obj/machinery/space_heater and its air conditioner (atmos.dmi) on SS14's space heater: vg13 has an off and a
+# running picture for each.
+- type: entity
+  parent: SpaceHeater
+  id: VgSpaceHeater
+  name: space heater
+  description: Made by Space Amish using traditional space techniques, this heater is guaranteed not to set the station on fire.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/atmos.rsi
+    layers:
+    - state: sheater0
+      map: ["enum.SpaceHeaterVisualLayers.Main"]
+    - state: sheater-open
+      map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.SpaceHeaterVisuals.State:
+        SpaceHeaterVisualLayers.Main:
+          Off: { state: sheater0 }
+          StandBy: { state: sheater0 }
+          Heating: { state: sheater1 }
+          Cooling: { state: sheater1 }
+
+- type: entity
+  parent: SpaceHeater
+  id: VgAirConditioner
+  name: air conditioner
+  description: If you can't take the heat, use one of these.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/atmos.rsi
+    layers:
+    - state: aircond0
+      map: ["enum.SpaceHeaterVisualLayers.Main"]
+    - state: aircond-open
+      map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.SpaceHeaterVisuals.State:
+        SpaceHeaterVisualLayers.Main:
+          Off: { state: aircond0 }
+          StandBy: { state: aircond0 }
+          Heating: { state: aircond1 }
+          Cooling: { state: aircond1 }

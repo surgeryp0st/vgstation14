@@ -63,6 +63,10 @@
   - type: CablePlacer
     cablePrototypeID: CableHV
     blockingWireType: HighVoltage
+  # VG: vg13 has one kind of cable; this coil lays it too (VgCableCoilSystem handles the click first).
+  - type: VgCableCoil
+    color: "#CA6900"
+    tint: false
   - type: Solution
     solution:
       reagents:
@@ -117,6 +121,10 @@
   - type: CablePlacer
     cablePrototypeID: CableMV
     blockingWireType: MediumVoltage
+  # VG: vg13 has one kind of cable; this coil lays it too (VgCableCoilSystem handles the click first).
+  - type: VgCableCoil
+    color: "#FFED00"
+    tint: false
 
 - type: entity
   abstract: true

@@ -6,6 +6,8 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Placeable;
 using Content.Shared.Weapons.Melee;
+using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Random;
 
 namespace Content.Server._VG.Kitchen;
@@ -23,6 +25,13 @@ public sealed class VgSliceableSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
     [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+
+    /// <summary>vg13 cuts without a sound; this is SS14's.</summary>
+    private static readonly SoundSpecifier ChopSound = new SoundPathSpecifier("/Audio/Items/Culinary/chop.ogg");
+
+    /// <summary>How far from where the whole thing lay its slices land, in tiles.</summary>
+    private const float SpreadRadius = 0.22f;
 
     public const float AccurateSharpness = 1.2f;
 
@@ -97,10 +106,20 @@ public sealed class VgSliceableSystem : EntitySystem
         _solutions.TryGetSolution(ent.Owner, "food", out var wholeSoln, out var whole);
         var perSlice = whole != null && count > 0 ? whole.Volume / count : 0;
         var coords = Transform(ent).Coordinates;
+        _audio.PlayPvs(ChopSound, coords, AudioParams.Default.WithVariation(0.1f));
 
-        for (var i = 0; i < count - lost; i++)
+        // vg13 leaves them all on one spot, where they look like a single slice; these lie in a ring around it.
+        var made = count - lost;
+        var start = _random.NextAngle();
+        for (var i = 0; i < made; i++)
         {
             var slice = Spawn(ent.Comp.Slice, coords);
+            if (made > 1)
+            {
+                var offset = (start + Angle.FromDegrees(360.0 * i / made)).ToVec() * SpreadRadius;
+                _transform.SetLocalPosition(slice, Transform(slice).LocalPosition + offset);
+            }
+
             if (whole == null || wholeSoln == null || perSlice <= 0)
                 continue;
 

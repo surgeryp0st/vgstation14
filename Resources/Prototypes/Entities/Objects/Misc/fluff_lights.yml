@@ -62,6 +62,13 @@
   parent: BaseLamp
   description: A light emitting device.
   components:
+  # VG: vg13's desk lamp (flashlight.dm): range 4, power 1, nothing it carries runs down, lit at round start.
+  - type: PointLight
+    radius: 4
+    energy: 1
+  - type: HandheldLight
+    wattage: 0
+  - type: VgDeskLamp
   - type: Sprite
     sprite: Objects/Misc/Lights/lamp.rsi
     layers:
@@ -106,6 +113,13 @@
   parent: BaseLamp
   description: A light emitting device that would look great on a desk.
   components:
+  # VG: vg13's desk lamp (flashlight.dm): range 4, power 1, nothing it carries runs down, lit at round start.
+  - type: PointLight
+    radius: 4
+    energy: 1
+  - type: HandheldLight
+    wattage: 0
+  - type: VgDeskLamp
   - type: Sprite
     sprite: Objects/Misc/Lights/lampgreen.rsi
     layers:

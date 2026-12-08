@@ -263,6 +263,8 @@ public sealed partial class PowerMonitoringConsoleNavMapControl : NavMapControl
 
         var gridOffset = new Vector2(_grid.TileSize * 0.5f, -_grid.TileSize * 0.5f);
 
+        VgCableLines(chunks, gridOffset, decodedOutput); // VG: vg13 cables, by their ends
+
         for (var index = 0; index < _horizLines.Length; index++)
         {
             var horizLines = _horizLines[index];

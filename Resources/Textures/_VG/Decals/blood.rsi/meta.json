@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/effects/blood.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "floor2"
+    },
+    {
+      "name": "floor3"
+    },
+    {
+      "name": "floor4"
+    },
+    {
+      "name": "floor5"
+    },
+    {
+      "name": "floor6"
+    },
+    {
+      "name": "floor6_old"
+    },
+    {
+      "name": "floor7"
+    },
+    {
+      "name": "gib1"
+    },
+    {
+      "name": "gib2"
+    },
+    {
+      "name": "gib3-s"
+    },
+    {
+      "name": "gib4-s"
+    },
+    {
+      "name": "gib4-w"
+    },
+    {
+      "name": "gib5-s"
+    },
+    {
+      "name": "gibbearcore"
+    },
+    {
+      "name": "gibbl4"
+    },
+    {
+      "name": "gibbl5"
+    },
+    {
+      "name": "gibdown1"
+    },
+    {
+      "name": "gibhead-s"
+    },
+    {
+      "name": "gibleg-s"
+    },
+    {
+      "name": "gibmid1"
+    },
+    {
+      "name": "gibmid2"
+    },
+    {
+      "name": "gibmid3"
+    },
+    {
+      "name": "gibtorso-s"
+    },
+    {
+      "name": "gibup1"
+    },
+    {
+      "name": "mfloor1"
+    },
+    {
+      "name": "mucus"
+    },
+    {
+      "name": "vomit_1"
+    },
+    {
+      "name": "vomit_1_dry"
+    },
+    {
+      "name": "xgib1"
+    }
+  ]
+}

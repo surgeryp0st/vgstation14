@@ -132,7 +132,8 @@ public sealed class VgGunPartsSystem : EntitySystem
         if (gun.Comp.SilencerHeldPrefix != null)
             _item.SetHeldPrefix(gun, silencer != null ? gun.Comp.SilencerHeldPrefix : gun.Comp.BaseHeldPrefix);
 
-        _gun.RefreshModifiers(gun.Owner);
+        if (HasComp<Content.Shared.Weapons.Ranged.Components.GunComponent>(gun))
+            _gun.RefreshModifiers(gun.Owner);
         _gun.VgFirearmRefreshIcon(gun);
     }
 

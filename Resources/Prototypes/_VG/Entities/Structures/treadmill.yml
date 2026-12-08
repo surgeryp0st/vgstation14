@@ -43,9 +43,9 @@
     nodes:
       power:
         !type:CableDeviceNode
-        nodeGroupID: MVPower
+        nodeGroupID: HVPower # vg13's one cable is SS14's HV network
   - type: PowerSupplier
-    voltage: Medium
+    voltage: High # vg13's one cable is SS14's HV network
     supplyRate: 0
     supplyRampRate: 100000
     supplyRampTolerance: 100000

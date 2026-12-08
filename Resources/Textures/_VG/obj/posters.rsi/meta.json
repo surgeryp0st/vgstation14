@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/posters.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "poster_ripped"
+    },
+    {
+      "name": "goldstar"
+    },
+    {
+      "name": "bsposter1"
+    },
+    {
+      "name": "bsposter2"
+    },
+    {
+      "name": "bsposter3"
+    },
+    {
+      "name": "bsposter4"
+    },
+    {
+      "name": "bsposter5"
+    },
+    {
+      "name": "bsposter6"
+    },
+    {
+      "name": "bsposter7"
+    },
+    {
+      "name": "bsposter8"
+    },
+    {
+      "name": "bsposter9"
+    },
+    {
+      "name": "bsposter10"
+    },
+    {
+      "name": "bsposter11"
+    },
+    {
+      "name": "bsposter12"
+    },
+    {
+      "name": "bsposter13"
+    },
+    {
+      "name": "bsposter14"
+    },
+    {
+      "name": "bsposter15"
+    },
+    {
+      "name": "bsposter16"
+    },
+    {
+      "name": "bsposter17"
+    },
+    {
+      "name": "bsposter18"
+    },
+    {
+      "name": "bsposter19"
+    },
+    {
+      "name": "bsposter20"
+    },
+    {
+      "name": "bsposter21"
+    },
+    {
+      "name": "bsposter22"
+    },
+    {
+      "name": "bsposter23"
+    },
+    {
+      "name": "bsposter24"
+    },
+    {
+      "name": "bsposter25"
+    },
+    {
+      "name": "bsposter26"
+    },
+    {
+      "name": "bsposter27"
+    },
+    {
+      "name": "bsposter28"
+    },
+    {
+      "name": "bsposter29"
+    },
+    {
+      "name": "poster1"
+    },
+    {
+      "name": "poster2"
+    },
+    {
+      "name": "poster3"
+    },
+    {
+      "name": "poster4"
+    },
+    {
+      "name": "poster5"
+    },
+    {
+      "name": "poster6"
+    },
+    {
+      "name": "poster7"
+    },
+    {
+      "name": "poster8"
+    },
+    {
+      "name": "poster9"
+    },
+    {
+      "name": "poster10"
+    },
+    {
+      "name": "vgposter1"
+    },
+    {
+      "name": "vgposter2"
+    },
+    {
+      "name": "vgposter3"
+    },
+    {
+      "name": "vgposter4"
+    },
+    {
+      "name": "vgposter5"
+    },
+    {
+      "name": "vgposter6"
+    },
+    {
+      "name": "vgposter7"
+    },
+    {
+      "name": "animeposter1"
+    },
+    {
+      "name": "poster-apc"
+    },
+    {
+      "name": "cargoposter-full"
+    },
+    {
+      "name": "cargoposter-flag"
+    }
+  ]
+}

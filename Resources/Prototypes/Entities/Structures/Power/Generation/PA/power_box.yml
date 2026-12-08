@@ -8,13 +8,13 @@
     sprite: Structures/Power/Generation/PA/power_box.rsi
   - type: ParticleAcceleratorPowerBox
   - type: PowerConsumer
-    voltage: Medium
+    voltage: High # VG: vg13 has one kind of power cable (VgCable, SS14's HV network)
   - type: NodeContainer
     examinable: true
     nodes:
       input:
         !type:CableDeviceNode
-        nodeGroupID: MVPower
+        nodeGroupID: HVPower # VG: vg13 has one kind of power cable (VgCable, SS14's HV network)
   - type: Construction
     graph: ParticleAcceleratorPowerBox
   - type: MultipartMachinePart

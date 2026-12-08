@@ -79,6 +79,9 @@ public sealed class VgStorageSystem : EntitySystem
             {
                 if (_proto.TryIndex<VgStoragePrototype>(parent.ID, out found))
                     break;
+                // A vg13 item made from SS14's dormant original (SS14ClothingBackpackCaptain) is that kind of storage.
+                if (parent.ID.StartsWith("SS14") && _proto.TryIndex<VgStoragePrototype>(parent.ID[4..], out found))
+                    break;
             }
             _cache[proto.ID] = found;
         }
