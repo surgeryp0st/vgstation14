@@ -1584,34 +1584,6 @@
   - type: Item
     sprite: _VG/obj/reskin/keyjanicart.rsi
 
-# vg13 /obj/item/weapon/lighter/random
-- type: entity
-  parent: SS14CheapLighter
-  id: VgLighter
-  name: "cheap lighter"
-  description: "A budget lighter. More likely lit more fingers than it did light smokes."
-  components:
-  - type: Sprite
-    sprite: _VG/obj/reskin/lighter.rsi
-    layers:
-    - map:
-      - skin
-      state: lighter-g
-    - map:
-      - flame
-      shader: unshaded
-      state: lighter_flame
-      visible: false
-  - type: Item
-    sprite: _VG/obj/reskin/lighter.rsi
-  - type: RandomSprite
-    available:
-    - skin:
-        lighter-g: ''
-        lighter-r: ''
-        lighter-y: ''
-        lighter-c: ''
-
 # vg13 /obj/item/stack/cable_coil
 - type: entity
   parent: SS14CableApcStack

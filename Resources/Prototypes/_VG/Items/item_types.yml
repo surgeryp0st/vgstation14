@@ -209,8 +209,6 @@
   - BoxFolderYellow
   - BoxForensicPad
   - BoxLethalshot
-  - BoxLightMixed
-  - BoxLighttube
   - BoxSurvivalSecurity
   - BriefcaseBrown
   - BrokenBottle
@@ -220,7 +218,6 @@
   - Cane
   - CaptainIDCard
   - ChairFolding
-  - CheapLighter
   - CigaretteSpent
   - CircuitImprinterMachineCircuitboard
   - CleanerGrenade
@@ -253,7 +250,7 @@
   - ClothingBackpackSecurity
   - ClothingBeltChampion
   - ClothingBeltChiefEngineerFilled
-  - ClothingBeltJanitorFilled
+  - ClothingBeltJanitor
   - ClothingBeltMedical
   - ClothingBeltPlant
   - ClothingBeltSalvageWebbing
@@ -315,10 +312,9 @@
   - LampGold
   - Lantern
   - LauncherSyringe
-  - LightReplacerFilled
+  - LightReplacer
   - LuxuryPen
   - MMIFilled
-  - Matchbox
   - MaterialCardboard
   - MedicalRecordsComputerCircuitboard
   - MedkitOxygenFilled
@@ -392,6 +388,7 @@
   - TargetSyndicate
   - ToyRubberDuck
   - TrashBag
+  - VehicleKeyJanicart
   - VgAmmoBoxA357
   - VgAmmoBoxA418
   - VgAmmoBoxA50
@@ -482,6 +479,11 @@
   - VgBoxHandcuffs
   - VgBoxIds
   - VgBoxInflatables
+  - VgBoxLights
+  - VgBoxLightsEmpty
+  - VgBoxLightsHe
+  - VgBoxLightsMixed
+  - VgBoxLightsTubes
   - VgBoxMasks
   - VgBoxMonkeycubes
   - VgBoxMousetraps
@@ -595,6 +597,7 @@
   - VgFirstAidO2
   - VgFirstAidToxin
   - VgFixOVein
+  - VgFloorLightFrameItem
   - VgFolderOrange
   - VgFolderPurple
   - VgFoodBananabreadslice
@@ -702,8 +705,38 @@
   - VgHealthAnalyzer
   - VgHemostat
   - VgHypospray
+  - VgJanicartUpgrade
   - VgLargeBeaker
+  - VgLightBulb
+  - VgLightBulbBroken
+  - VgLightBulbHighEfficiency
+  - VgLightBulbSmart
+  - VgLightFrameItem
+  - VgLightFrameItemSmall
+  - VgLightReplacerAdvanced
+  - VgLightReplacerAdvancedLoaded
+  - VgLightReplacerAdvancedLoadedHe
+  - VgLightReplacerAdvancedLoadedMixed
+  - VgLightReplacerLoaded
+  - VgLightReplacerLoadedHe
+  - VgLightReplacerLoadedMixed
+  - VgLightTube
+  - VgLightTubeBroken
+  - VgLightTubeBurned
+  - VgLightTubeHighEfficiency
+  - VgLightTubeHighEfficiencyBroken
+  - VgLightTubeHighEfficiencyBurned
+  - VgLightTubeLarge
+  - VgLightTubeSmart
+  - VgLighter
+  - VgLighterNT
+  - VgLighterVox
   - VgManipulator
+  - VgMatch
+  - VgMatchStrikeAnywhere
+  - VgMatchbox
+  - VgMatchboxEmpty
+  - VgMatchboxStrikeAnywhere
   - VgPda
   - VgPdaCaptain
   - VgPdaGeneticist
@@ -740,6 +773,7 @@
   - VgToolboxElectrical
   - VgToolboxEmergency
   - VgToolboxMechanical
+  - VgZippo
   - ViolinInstrument
   - WeaponShotgunKammerer
   - Welder

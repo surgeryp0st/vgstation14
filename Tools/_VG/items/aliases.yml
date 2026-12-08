@@ -445,3 +445,10 @@ WetFloorSign: VgCaution
 MopBucket: VgMopBucket
 MopBucketFull: VgMopBucketFull
 VehicleJanicart: VgJanicart
+
+# Lighters and matches (VgLighterSystem, Resources/Prototypes/_VG/Entities/Objects/Tools/lighters.yml)
+Lighter: VgLighter
+FlippoLighter: VgZippo
+Matchstick: VgMatch
+MatchstickSpent: VgMatchBurnt
+Matchbox: VgMatchbox

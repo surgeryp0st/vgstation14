@@ -115,10 +115,6 @@
   force: 7
 
 - type: vgThrow
-  id: CheapLighter
-  force: 4
-
-- type: vgThrow
   id: CleanerGrenade
   speed: 4
   range: 20
@@ -1605,6 +1601,66 @@
   speed: 5
 
 - type: vgThrow
+  id: VgLightBulb
+  force: 5
+
+- type: vgThrow
+  id: VgLightBulbBroken
+  force: 5
+
+- type: vgThrow
+  id: VgLightBulbHighEfficiency
+  force: 5
+
+- type: vgThrow
+  id: VgLightBulbSmart
+  force: 5
+
+- type: vgThrow
+  id: VgLightTube
+  force: 5
+
+- type: vgThrow
+  id: VgLightTubeBroken
+  force: 5
+
+- type: vgThrow
+  id: VgLightTubeBurned
+  force: 5
+
+- type: vgThrow
+  id: VgLightTubeHighEfficiency
+  force: 5
+
+- type: vgThrow
+  id: VgLightTubeHighEfficiencyBroken
+  force: 5
+
+- type: vgThrow
+  id: VgLightTubeHighEfficiencyBurned
+  force: 5
+
+- type: vgThrow
+  id: VgLightTubeLarge
+  force: 5
+
+- type: vgThrow
+  id: VgLightTubeSmart
+  force: 5
+
+- type: vgThrow
+  id: VgLighter
+  force: 4
+
+- type: vgThrow
+  id: VgLighterNT
+  force: 4
+
+- type: vgThrow
+  id: VgLighterVox
+  force: 4
+
+- type: vgThrow
   id: VgPenBlue
   force: 0
   speed: 7
@@ -1725,6 +1781,10 @@
   id: VgToolboxMechanical
   force: 10
   speed: 1
+
+- type: vgThrow
+  id: VgZippo
+  force: 4
 
 - type: vgThrow
   id: WeaponShotgunKammerer

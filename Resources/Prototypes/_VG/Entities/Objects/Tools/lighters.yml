@@ -1,0 +1,231 @@
+# vg13 cigs_lighters.dm lighters and matches, fancy.dm matchboxes, run by VgLighterSystem (our own, not SS14's
+# toggles). Sprites from Tools/_VG/smokables/gen_lighters.py. SS14's lighters, matches and matchbox are aliases of these.
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: VgLighterBase
+  components:
+  - type: Sprite
+    sprite: _VG/obj/lighters/lighters.rsi
+    layers:
+    - state: g
+      map: [ enum.VgLighterLayers.Base ]
+    - state: light
+      map: [ enum.VgLighterLayers.Light ]
+      shader: unshaded
+      visible: false
+  - type: Item
+    size: Tiny
+    sprite: _VG/obj/lighters/lighters.rsi
+    heldPrefix: g
+  - type: Appearance
+  - type: PointLight
+    enabled: false
+    netsync: false
+    radius: 2 # vg13 brightness_on 2: "sensibly better than a match or a cigarette"
+    color: "#FAA019" # vg13 LIGHT_COLOR_FIRE
+  - type: UseDelay
+    delay: 0.5 # vg13 delayNextAttack(5): "Hold on there cowboy"
+  - type: VgLighter
+
+# vg13 /obj/item/weapon/lighter/random: green, red, yellow or cyan, picked when it spawns.
+- type: entity
+  parent: VgLighterBase
+  id: VgLighter
+  name: cheap lighter
+  description: A budget lighter. More likely lit more fingers than it did light smokes.
+  components:
+  - type: VgLighter
+    variants: [ g, r, y, c ]
+
+# vg13 /obj/item/weapon/lighter/NT
+- type: entity
+  parent: VgLighterBase
+  id: VgLighterNT
+  name: cheap lighter
+  description: A limited edition, super-exclusive Nanotrasen-colored cheap lighter. You're not thrilled.
+  suffix: Nanotrasen
+  components:
+  - type: Sprite
+    layers:
+    - state: nt
+      map: [ enum.VgLighterLayers.Base ]
+    - state: light
+      map: [ enum.VgLighterLayers.Light ]
+      shader: unshaded
+      visible: false
+  - type: Item
+    heldPrefix: nt
+  - type: VgLighter
+    variant: nt
+
+# vg13 /obj/item/weapon/lighter/vox: "it even works in nitrogen!"
+- type: entity
+  parent: VgLighterBase
+  id: VgLighterVox
+  name: shoal lighter
+  description: A budget lighter. Engineered to be as cheap as possible, and work without oxygen.
+  components:
+  - type: Sprite
+    layers:
+    - state: vox
+      map: [ enum.VgLighterLayers.Base ]
+    - state: light
+      map: [ enum.VgLighterLayers.Light ]
+      shader: unshaded
+      visible: false
+  - type: Item
+    heldPrefix: vox
+  - type: VgLighter
+    variant: vox
+    requiresOxygen: false
+
+# vg13 /obj/item/weapon/lighter/zippo
+- type: entity
+  parent: VgLighterBase
+  id: VgZippo
+  name: Zippo lighter
+  description: The Zippo lighter. Need to light a smoke? Zippo!
+  components:
+  - type: Sprite
+    layers:
+    - state: zippo
+      map: [ enum.VgLighterLayers.Base ]
+    - state: zippo-light
+      map: [ enum.VgLighterLayers.Light ]
+      shader: unshaded
+      visible: false
+  - type: Item
+    heldPrefix: zippo
+  - type: VgLighter
+    variant: zippo
+    lightState: zippo-light
+    zippo: true
+    fuel: 100 # "Zippos da bes"
+    maxFuel: 100
+
+# vg13 /obj/item/weapon/match
+- type: entity
+  parent: BaseItem
+  id: VgMatch
+  name: match
+  description: A budget match stick, used to start fires easily, preferably at the end of a smoke.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/lighters/match.rsi
+    layers:
+    - state: unlit
+      map: [ base ]
+    - state: light
+      map: [ light ]
+      shader: unshaded
+      visible: false
+  - type: Item
+    size: Tiny
+    sprite: _VG/obj/lighters/match.rsi
+    heldPrefix: unlit
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgFlameVisuals.State:
+        base:
+          Unlit: { state: unlit }
+          Lit: { state: lit }
+          Burnt: { state: burnt }
+        light:
+          Unlit: { visible: false }
+          Lit: { visible: true }
+          Burnt: { visible: false }
+  - type: PointLight
+    enabled: false
+    netsync: false
+    radius: 1.1 # vg13 brightness_on 1: "Barely enough to see where you're standing"
+    color: "#FAA019"
+  - type: VgMatch
+  - type: Tag
+    tags:
+    - Matchstick
+    - Trash
+  - type: SpaceGarbage
+
+- type: entity
+  parent: VgMatch
+  id: VgMatchBurnt
+  suffix: burnt
+  components:
+  - type: VgMatch
+    state: Burnt
+
+# vg13 /obj/item/weapon/match/strike_anywhere
+- type: entity
+  parent: VgMatch
+  id: VgMatchStrikeAnywhere
+  name: strike-anywhere match
+  description: An improved match stick, used to start fires easily, preferably at the end of a smoke. Can be lit against any surface.
+  components:
+  - type: VgMatch
+    strikeAnywhere: true
+
+# vg13 /obj/item/weapon/storage/fancy/matchbox: 21 matches, three rows of seven.
+- type: entity
+  parent: BaseStorageItem
+  id: VgMatchbox
+  name: matchbox
+  description: A box of matches. Critical element of a survival kit and equally needed by chain smokers and pyromaniacs.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/lighters/matchbox.rsi
+    layers:
+    - state: matchbox_e
+      map: [ base ]
+  - type: Item
+    size: Tiny
+    sprite: _VG/obj/lighters/matchbox.rsi
+  - type: Storage
+    grid:
+    - 0,0,6,2
+    whitelist:
+      components:
+      - VgMatch
+      - VgCoin
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgMatchboxVisuals.Fill:
+        base:
+          Empty: { state: matchbox_e }
+          AlmostEmpty: { state: matchbox_almostempty }
+          AlmostFull: { state: matchbox_almostfull }
+          Full: { state: matchbox }
+  - type: VgMatchbox
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: VgMatch
+        amount: 21
+  - type: Tag
+    tags:
+    - Trash
+  - type: SpaceGarbage
+
+- type: entity
+  parent: VgMatchbox
+  id: VgMatchboxEmpty
+  suffix: empty
+  components:
+  - type: EntityTableContainerFill
+    containers: {}
+
+# vg13 /obj/item/weapon/storage/fancy/matchbox/strike_anywhere
+- type: entity
+  parent: VgMatchbox
+  id: VgMatchboxStrikeAnywhere
+  name: strike-anywhere matchbox
+  description: A box of strike-anywhere matches. Critical element of a survival kit and equally needed by chain smokers and pyromaniacs. These ones can be lit against any surface.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: VgMatchStrikeAnywhere
+        amount: 21

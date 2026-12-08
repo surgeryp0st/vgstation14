@@ -135,3 +135,11 @@
   id: VgBoxBodybags
   fitsMaxWClass: 3
   maxCombinedWClass: 21
+
+# fancy.dm matchbox: 21 tiny things, three rows of seven.
+- type: vgStorage
+  id: VgMatchbox
+  wClass: 1
+  fitsMaxWClass: 1
+  maxCombinedWClass: 21
+  storageSlots: 21

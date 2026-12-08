@@ -58,7 +58,8 @@
 
 - type: entity
   parent: [SolutionLighter, BaseLighter]
-  id: Lighter
+  id: SS14Lighter # VG: dormant; Lighter is vg13's VgLighter
+  categories: [ HideSpawnMenu ] # VG
   name: basic lighter
   description: A simple plastic cigarette lighter.
   components:
@@ -100,7 +101,7 @@
     sprite: Objects/Tools/Lighters/lighters.rsi
 
 - type: entity
-  parent: Lighter
+  parent: SS14Lighter
   id: SS14CheapLighter # VG: dormant; CheapLighter is vg13's VgLighter
   categories: [ HideSpawnMenu ] # VG
   name: cheap lighter
@@ -223,7 +224,8 @@
 
 - type: entity
   parent: BaseBrandedLighter
-  id: FlippoLighter
+  id: SS14FlippoLighter # VG: dormant; FlippoLighter is vg13's VgZippo
+  categories: [ HideSpawnMenu ] # VG
   name: flippo lighter
   description: A rugged metal lighter that lasts quite a while.
   components:
@@ -255,7 +257,7 @@
         shader: unshaded
 
 - type: entity
-  parent: FlippoLighter
+  parent: SS14FlippoLighter
   id: FlippoEngravedLighter
   name: flippo engraved lighter
   description: A rugged golden lighter that lasts quite a while. Engravings serve no tactical advantage whatsoever.
@@ -450,4 +452,15 @@
 - type: entity
   parent: VgLighter
   id: CheapLighter
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgLighter
+  id: Lighter
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgZippo
+  id: FlippoLighter
   categories: [ HideSpawnMenu ]

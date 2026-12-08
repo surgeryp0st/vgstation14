@@ -1,0 +1,6 @@
+# vg13 /obj/item/weapon/lighter lightersound.
+- type: soundCollection
+  id: VgLighter
+  files:
+  - /Audio/_VG/Items/lighter1.ogg
+  - /Audio/_VG/Items/lighter2.ogg

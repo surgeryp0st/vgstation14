@@ -701,8 +701,13 @@
 /obj/item/weapon/kitchen/utensil/knife: KitchenKnife
 /obj/item/weapon/kitchen/utensil/knife/large: KitchenKnife
 /obj/item/weapon/kitchen/utensil/knife/large/butch: ButchCleaver
-/obj/item/weapon/lighter: CheapLighter
-/obj/item/weapon/lighter/random: CheapLighter
+/obj/item/weapon/lighter: VgLighter
+/obj/item/weapon/lighter/random: VgLighter
+/obj/item/weapon/lighter/NT: VgLighterNT
+/obj/item/weapon/lighter/vox: VgLighterVox
+/obj/item/weapon/lighter/zippo: VgZippo
+/obj/item/weapon/match: VgMatch
+/obj/item/weapon/match/strike_anywhere: VgMatchStrikeAnywhere
 /obj/item/weapon/melee/baton/loaded: Stunbaton
 /obj/item/weapon/melee/telebaton: null
 /obj/item/weapon/minihoe: HydroponicsToolMiniHoe
@@ -894,7 +899,9 @@
 /obj/item/weapon/storage/fancy/egg_box: FoodContainerEgg
 /obj/item/weapon/storage/fancy/food_box/chicken_bucket: VgFoodBoxChickenBucket
 /obj/item/weapon/storage/fancy/food_box/vox_chicken_bucket: VgFoodBoxVoxChickenBucket
-/obj/item/weapon/storage/fancy/matchbox: Matchbox
+/obj/item/weapon/storage/fancy/matchbox: VgMatchbox
+/obj/item/weapon/storage/fancy/matchbox/empty: VgMatchboxEmpty
+/obj/item/weapon/storage/fancy/matchbox/strike_anywhere: VgMatchboxStrikeAnywhere
 /obj/item/weapon/storage/fancy/vials: null
 /obj/item/weapon/storage/firstaid/fire: VgFirstAidFire
 /obj/item/weapon/storage/firstaid/internalbleed: VgFirstAidInternalBleed

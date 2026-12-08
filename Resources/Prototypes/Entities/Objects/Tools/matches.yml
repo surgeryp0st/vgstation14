@@ -12,7 +12,8 @@
 - type: entity
   name: match stick
   parent: BaseItem
-  id: Matchstick
+  id: SS14Matchstick # VG: dormant; Matchstick is vg13's VgMatch
+  categories: [ HideSpawnMenu ] # VG
   description: A simple match stick, used for lighting fine smokables.
   components:
   - type: Tag
@@ -49,8 +50,9 @@
     burntIcon: match_burnt
 
 - type: entity
-  parent: Matchstick
-  id: MatchstickSpent
+  parent: SS14Matchstick
+  id: SS14MatchstickSpent # VG: dormant; MatchstickSpent is vg13's VgMatchBurnt
+  categories: [ HideSpawnMenu ] # VG
   suffix: spent
   components:
   - type: Sprite
@@ -62,7 +64,8 @@
 - type: entity
   name: match box
   parent: [ SmallboxItem, BaseBagOpenClose ]
-  id: Matchbox
+  id: SS14Matchbox # VG: dormant; Matchbox is vg13's VgMatchbox
+  categories: [ HideSpawnMenu ] # VG
   description: A small box of Almost But Not Quite Plasma Premium Matches.
   components:
   - type: EmitSoundOnLand
@@ -111,7 +114,7 @@
   - type: SpaceGarbage
 
 - type: entity
-  parent: [Matchbox, BaseSyndicateContraband]
+  parent: [SS14Matchbox, BaseSyndicateContraband]
   id: GorlexMatchbox
   name: Gorlex match box
   description: "A pneumatic match box styled after the Gorlex Marauders' equipment. Contains 24 matches."
@@ -132,7 +135,7 @@
 
 - type: entity
   name: match stick
-  parent: [Matchstick, BaseSyndicateContraband]
+  parent: [SS14Matchstick, BaseSyndicateContraband]
   id: GorlexMatchstick
   description: A military grade match stick, used for lighting fine smokables and noncombatants alike.
   components:
@@ -150,3 +153,19 @@
     color: green
   - type: Matchstick
     duration: 30
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgMatch
+  id: Matchstick
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgMatchBurnt
+  id: MatchstickSpent
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgMatchbox
+  id: Matchbox
+  categories: [ HideSpawnMenu ]
