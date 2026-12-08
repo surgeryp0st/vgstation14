@@ -11,6 +11,7 @@
     prototype: Human
   - type: VgDna
   - type: VgLife
+  - type: VgHumanLife
   - type: VgIntent
   - type: VgStatus
   - type: VgMovement

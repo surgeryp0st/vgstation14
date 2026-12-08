@@ -395,6 +395,11 @@ public sealed partial class VgStatusSystem : EntitySystem
             _statusEffects.TryUpdateStatusEffectDuration(uid, RainbowsKey, time);
     }
 
+    public bool IsDruggy(EntityUid uid)
+    {
+        return _statusEffects.HasStatusEffect(uid, RainbowsKey);
+    }
+
     /// <summary>
     ///     vg13 drowsyness += ticks, which the Life() tick works off.
     /// </summary>
@@ -459,6 +464,30 @@ public sealed partial class VgStatusSystem : EntitySystem
 
         comp.ShockStage = Math.Max(0, comp.ShockStage + amount);
         Dirty(uid, comp);
+    }
+
+    /// <summary>
+    ///     vg13 <c>paralysis</c>, in Life() ticks: out cold, which sleeping alone isn't.
+    /// </summary>
+    public int ParalysisTicks(EntityUid uid)
+    {
+        if (!TryComp<VgStatusComponent>(uid, out var comp))
+            return 0;
+
+        var left = comp.ParalysedUntil - _timing.CurTime;
+        return left <= TimeSpan.Zero ? 0 : (int) Math.Ceiling(left / LifeTick);
+    }
+
+    /// <summary>
+    ///     vg13 <c>sleeping</c>, in Life() ticks.
+    /// </summary>
+    public int SleepingTicks(EntityUid uid)
+    {
+        if (!TryComp<VgStatusComponent>(uid, out var comp))
+            return 0;
+
+        var left = comp.SleepingUntil - _timing.CurTime;
+        return left <= TimeSpan.Zero ? 0 : (int) Math.Ceiling(left / LifeTick);
     }
 
     public bool IsParalysed(EntityUid uid)
@@ -580,7 +609,10 @@ public sealed partial class VgStatusSystem : EntitySystem
             ent.Comp.Drowsiness--;
             ent.Comp.EyeBlurry = MathF.Max(2, ent.Comp.EyeBlurry);
             if (random.Prob(5))
+            {
                 AddSleeping(ent, 1);
+                Paralyse(ent, 5);
+            }
         }
 
         HandleHallucination(ent);

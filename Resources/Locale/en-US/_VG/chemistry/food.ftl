@@ -57,3 +57,4 @@ vg-zam-too-much = That's way too much zing!
 vg-zam-mothership-burns = By the mothership, that burns!
 vg-zam-flaming = You can't taste anything but flaming spice!
 vg-zam-gut-fire = There's a fire in your gut!
+vg-spaghetti-spill-others = <span class='notice'>{ CAPITALIZE(THE($target)) } spills their spaghetti.</span>

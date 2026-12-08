@@ -110,15 +110,20 @@ public sealed class VgSpeciesTest
             var comp = entMan.GetComponent<Content.Shared._VG.Radiation.VgRadiationComponent>(diona);
             var nutrition = entMan.GetComponent<Content.Shared._VG.Nutrition.VgNutritionComponent>(diona);
 
+            // Another one beside it that isn't irradiated: the test map is dark, which costs a diona nutrition too.
+            var other = entMan.SpawnEntity("MobDiona", map.GridCoords);
+
             rad.Add(diona, 100);
-            var before = nutrition.Nutrition;
             var ev = new Content.Shared._VG.Life.VgLifeTickEvent(1);
             entMan.EventBus.RaiseLocalEvent(diona, ref ev);
+            ev = new Content.Shared._VG.Life.VgLifeTickEvent(1);
+            entMan.EventBus.RaiseLocalEvent(other, ref ev);
 
             Assert.Multiple(() =>
             {
                 Assert.That(comp.Radiation, Is.EqualTo(96).Within(0.01));
-                Assert.That(nutrition.Nutrition, Is.GreaterThan(before));
+                Assert.That(nutrition.Nutrition,
+                    Is.EqualTo(entMan.GetComponent<Content.Shared._VG.Nutrition.VgNutritionComponent>(other).Nutrition + 4).Within(0.01));
             });
         });
 

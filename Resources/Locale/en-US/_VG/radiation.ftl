@@ -17,3 +17,10 @@ vg-radiation-eyes-2 = Are you going blind?
 vg-radiation-go-blind = You go blind!
 vg-radiation-hard-to-see = It becomes hard to see for some reason.
 vg-radiation-meat = A chunk of meat falls off of you!
+vg-vomit-others = <span class='warning'>{ CAPITALIZE(THE($target)) } throws up!</span>
+vg-vomit-self = <span class='danger'>You throw up!</span>
+vg-vomit-into-others = <span class='warning'>{ CAPITALIZE(THE($target)) } throws up into { THE($container) }!</span>
+vg-vomit-into-self = <span class='danger'>You throw up into { THE($container) }!</span>
+vg-vomit-overflows = <span class='warning'>{ CAPITALIZE(THE($container)) } overflows!</span>
+vg-vomit-hairball-others = <span class='warning'>{ CAPITALIZE(THE($target)) } hacks up a hairball!</span>
+vg-vomit-hairball-self = <span class='danger'>You hack up a hairball!</span>

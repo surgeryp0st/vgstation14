@@ -207,8 +207,8 @@ public sealed partial class VgGeneticsSystem
         if (genes.Contains(Hallucinate) && _random.Prob(0.04f) && _status.GetHallucination(ent) < 1)
             _status.AddHallucination(ent, 20);
 
-        // vg13 avoids stunlocks: nothing below while paralysed.
-        if (_status.IsParalysed(ent))
+        // vg13 avoids stunlocks: nothing below while paralysed (paralysis > 1; sleeping doesn't count).
+        if (_status.ParalysisTicks(ent) > 1)
             return;
 
         if (genes.Contains(Cough) && _random.Prob(0.05f))
@@ -220,7 +220,11 @@ public sealed partial class VgGeneticsSystem
         if (genes.Contains(Tourettes))
         {
             if (_random.Prob(0.07f))
-                _chat.TrySendInGameICMessage(ent, _random.Pick(Swears), InGameICChatType.Speak, false, ignoreActionBlocker: true);
+            {
+                // vg13: half of them go out over the radio (";").
+                var swear = (_random.Prob(0.5f) ? ";" : "") + _random.Pick(Swears);
+                _chat.TrySendInGameICMessage(ent, swear, InGameICChatType.Speak, false, ignoreActionBlocker: true);
+            }
 
             if (_random.Prob(0.03f))
                 _chat.TrySendInGameICMessage(ent, Loc.GetString("vg-gene-twitch"), InGameICChatType.Emote, ChatTransmitRange.Normal, ignoreActionBlocker: true);
