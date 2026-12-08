@@ -71,6 +71,12 @@
     },
     {
       "name": "running"
+    },
+    {
+      "name": "act_rest_on"
+    },
+    {
+      "name": "act_rest_off"
     }
   ]
 }

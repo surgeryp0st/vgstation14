@@ -115,6 +115,26 @@ public sealed partial class VgTileMovementSystem
     }
 
     /// <summary>
+    ///     vg13 throw_at(target, range, speed): sent at the turf <paramref name="target"/> is on, at most that many
+    ///     tiles, at that speed. Server only.
+    /// </summary>
+    public bool ThrowAtTarget(EntityUid uid, MapCoordinates target, float range, float speed, EntityUid? thrower = null)
+    {
+        if (_net.IsClient || range < 1 || TerminatingOrDeleted(uid))
+            return false;
+        var from = _transform.GetMapCoordinates(uid);
+        var delta = target.Position - from.Position;
+        if (from.MapId != target.MapId || delta.LengthSquared() < 0.0001f)
+            return false;
+
+        _throwAt = (uid, range, speed);
+        var thrown = EntityManager.System<ThrowingSystem>().TryThrow(uid, delta, user: thrower, pushbackRatio: 0, recoil: false,
+            playSound: false);
+        _throwAt = null;
+        return thrown;
+    }
+
+    /// <summary>
     ///     The VG hook in TryThrow: takes the throw over. Returns whether it did (SS14 then gives no impulse).
     /// </summary>
     public bool TryStartTileThrow(EntityUid uid, Vector2 direction, EntityUid? thrower, ThrownItemComponent thrown, float speed)
