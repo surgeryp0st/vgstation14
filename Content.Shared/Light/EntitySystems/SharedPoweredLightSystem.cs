@@ -92,7 +92,7 @@ public abstract partial class SharedPoweredLightSystem : EntitySystem
 
     private void OnInteractHand(EntityUid uid, PoweredLightComponent light, InteractHandEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || VgHandledByFixture(uid)) // VG: vg13's fixtures take their light out on the server
             return;
 
         // check if light has bulb to eject
@@ -290,6 +290,12 @@ public abstract partial class SharedPoweredLightSystem : EntitySystem
             case LightBulbState.Normal:
                 if (powerReceiver.Powered && light.On)
                 {
+                    // VG: vg13 counts each switch-on, which may burn the bulb out or set off a rigged one
+                    if (!light.CurrentLit && VgSwitchOn(uid, bulbUid.Value, lightBulb, user))
+                    {
+                        UpdateLight(uid, light, powerReceiver, appearance, user);
+                        return;
+                    }
                     SetLight(uid, true, lightBulb.Color, light, lightBulb.LightRadius, lightBulb.LightEnergy, lightBulb.LightSoftness);
                     _appearance.SetData(uid, PoweredLightVisuals.BulbState, PoweredLightState.On, appearance);
                     var time = GameTiming.CurTime;

@@ -361,7 +361,7 @@ public abstract partial class SharedVgBodySystem
 
         bloodMax *= BloodlossSpeedMultiplier;
         if (bloodMax > 0)
-            RemoveBlood(ent, bloodMax * CalcBloodLoss(ent));
+            Drip(ent, bloodMax * CalcBloodLoss(ent));
     }
 
     /// <summary>
@@ -377,7 +377,7 @@ public abstract partial class SharedVgBodySystem
     /// <summary>
     ///     vg13 calcbloodloss(): how fast you're losing blood right now, 1 being normal.
     /// </summary>
-    private float CalcBloodLoss(EntityUid uid)
+    protected float CalcBloodLoss(EntityUid uid)
     {
         var factor = 1f;
 

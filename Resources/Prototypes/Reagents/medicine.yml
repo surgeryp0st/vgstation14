@@ -1245,6 +1245,10 @@
 - type: reagent
   parent: Water # so basic physical properties (e.g recognizability, slippage, evaporation, thirst-quenching) are identical to Water
   id: Holywater
+  tileReactions: # VG: vg13 holy water puts out fires and washes off glue like water, but only wets the floor with over 10 units
+  - !type:VgDouseTileReaction { }
+  - !type:VgWetTileReaction
+    minVolume: 10.01
   name: reagent-name-holywater
   group: Medicine
   desc: reagent-desc-holywater

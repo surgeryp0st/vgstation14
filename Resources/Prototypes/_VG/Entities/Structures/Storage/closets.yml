@@ -1258,7 +1258,7 @@
         - id: ClothingHeadHatPurplesoft
         - id: BoxLighttube
           amount: 2
-        - id: ClothingBeltJanitorFilled
+        - id: ClothingBeltJanitor
 
 - type: entity
   parent: ClosetSteelBase

@@ -29,6 +29,13 @@ public sealed partial class VgSpeciesPrototype : IPrototype
     public bool RequireLight;
 
     /// <summary>
+    ///     vg13 footprint_type: the footprints this species leaves barefoot (vg13 get_footprint_type()); shoes have
+    ///     their own. Null for human footprints.
+    /// </summary>
+    [DataField]
+    public EntProtoId? Footprints;
+
+    /// <summary>
     ///     vg13 attack_verb: what an empty-hand harm attack is called.
     /// </summary>
     [DataField]
@@ -75,6 +82,14 @@ public sealed partial class VgSpeciesPrototype : IPrototype
     /// </summary>
     [DataField]
     public float MoveSpeedMultiplier = 1;
+
+    /// <summary>vg13 tacklePower: added to the tackle force and defense of everyone of the species.</summary>
+    [DataField]
+    public float TacklePower = 50;
+
+    /// <summary>vg13 tackleRange: how many tiles a tackle flies.</summary>
+    [DataField]
+    public float TackleRange = 2;
 
     /// <summary>
     ///     vg13 has_organ: the internal organs this species has. Anything else is removed from the body.

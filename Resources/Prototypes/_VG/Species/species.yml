@@ -20,7 +20,9 @@
 
 - type: vgSpecies
   id: Vox
+  tacklePower: 40
   sweats: true
+  footprints: VgFootprintsVox # bird claws
   coldLevel1: 80
   coldLevel2: 50
   coldLevel3: 0
@@ -28,6 +30,8 @@
 # Skellington: no skin, blood or breath, and only a brain inside. Brute damage is doubled.
 - type: vgSpecies
   id: Skellington
+  tacklePower: 20
+  tackleRange: 3
   noSkin: true
   noBreathe: true
   noBlood: true
@@ -37,6 +41,8 @@
 
 - type: vgSpecies
   id: Diona
+  tacklePower: 65
+  tackleRange: 1
   requireLight: true
   dionaLiver: true
   isPlant: true
@@ -59,6 +65,7 @@
 
 - type: vgSpecies
   id: Slime
+  tacklePower: 35
   noSkin: true
   noBones: true
   attackVerb: vg-attack-verb-glomps
@@ -97,6 +104,7 @@
 
 - type: vgSpecies
   id: Grey
+  tacklePower: 25
   lips: true # vg13 HAS_LIPS
   sweats: true
   maxHurtDamage: 3

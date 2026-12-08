@@ -433,3 +433,15 @@ BoxShotgunFlare: VgAmmoBoxFlare
 WeaponShotgunEnforcerRubber: VgGunCombatShotgun
 WeaponShotgunDoubleBarreledRubber: VgGunDoubleBarrel
 SpeedLoaderLightRifle: VgAmmoSpeedloaderA762x55
+ClothingBeltJanitor: VgBeltJanitor
+LightReplacer: VgLightReplacer
+LightReplacerFilled: VgLightReplacerLoadedMixed
+LightTube: VgLightTube
+LightBulb: VgLightBulb
+BoxLighttube: VgBoxLightsTubes
+BoxLightbulb: VgBoxLights
+VehicleKeyJanicart: VgKeyJanicart
+WetFloorSign: VgCaution
+MopBucket: VgMopBucket
+MopBucketFull: VgMopBucketFull
+VehicleJanicart: VgJanicart

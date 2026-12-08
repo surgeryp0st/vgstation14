@@ -1,8 +1,8 @@
 #nullable enable
+using Content.Shared._VG.Slip;
 using Content.Shared._VG.Movement;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
-using Content.Shared.Fluids.Components;
 using Content.Shared.Slippery;
 using Content.Shared.Standing;
 using Robust.Shared.GameObjects;
@@ -96,14 +96,14 @@ public sealed class VgCrawlTest
         await pair.CleanReturnAsync();
     }
 
+    /// <summary>
+    ///     A vg13 wet floor (there are no puddles): lube for SpaceLube, otherwise water.
+    /// </summary>
     private static EntityUid Puddle(IEntityManager entMan, EntityCoordinates at, string reagent)
     {
-        var puddle = entMan.SpawnEntity("Puddle", at);
-        var solutions = entMan.System<SharedSolutionContainerSystem>();
-        var comp = entMan.GetComponent<PuddleComponent>(puddle);
-        Assert.That(solutions.TryGetSolution(puddle, comp.SolutionName, out var soln));
-        solutions.TryAddSolution(soln!.Value, new Solution(reagent, 20));
-        return puddle;
+        var wet = entMan.SpawnEntity("VgWetFloor", at);
+        entMan.GetComponent<VgSlipComponent>(wet).Kind = reagent == "SpaceLube" ? VgSlipKind.Lube : VgSlipKind.Water;
+        return wet;
     }
 
     [Test]

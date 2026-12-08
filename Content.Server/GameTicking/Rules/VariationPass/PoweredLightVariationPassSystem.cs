@@ -18,6 +18,8 @@ public sealed partial class PoweredLightVariationPassSystem : VariationPassSyste
         {
             if (!IsMemberOfStation((uid, xform), ref args))
                 continue;
+            if (HasComp<Content.Shared._VG.Lighting.VgLightFixtureComponent>(uid)) // VG: vg13's fixtures break their own (vg.broken_lights)
+                continue;
 
             if (Random.Prob(ent.Comp.LightBreakChance))
             {

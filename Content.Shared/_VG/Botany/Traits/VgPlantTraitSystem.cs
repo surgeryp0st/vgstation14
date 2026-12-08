@@ -331,6 +331,10 @@ public sealed partial class VgPlantTraitSystem : EntitySystem
 
     private void Splat(EntityUid produce, EntityCoordinates coords)
     {
+        // vg13 splat_decal(): the mess it leaves, before its reagents hit the floor.
+        var splat = new VgProduceSplatEvent(coords);
+        RaiseLocalEvent(produce, ref splat);
+
         if (_solution.TryGetSolution(produce, ProduceSolution, out var soln, out var solution) && solution.Volume > 0)
         {
             var spill = _solution.SplitSolution(soln.Value, solution.Volume);
@@ -393,3 +397,9 @@ public sealed partial class VgPlantTraitSystem : EntitySystem
         return true;
     }
 }
+
+/// <summary>
+///     Raised on produce splattering at <see cref="Coords"/> (vg13 splat_decal()), before its reagents splash there.
+/// </summary>
+[ByRefEvent]
+public readonly record struct VgProduceSplatEvent(EntityCoordinates Coords);

@@ -1,6 +1,7 @@
 - type: entity
   parent: BaseItem
-  id: VehicleKeyJanicart
+  id: SS14VehicleKeyJanicart # VG: dormant; VehicleKeyJanicart is vg13's VgKeyJanicart
+  categories: [ HideSpawnMenu ] # VG
   name: janicart keys
   description: Interesting design.
   components:
@@ -11,3 +12,9 @@
     size: Small
   - type: Tag
     tags: [ JanicartKeys ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgKeyJanicart
+  id: VehicleKeyJanicart
+  categories: [ HideSpawnMenu ]

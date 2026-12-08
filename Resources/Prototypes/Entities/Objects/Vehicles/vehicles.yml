@@ -94,7 +94,8 @@
     enabled: False
 
 - type: entity
-  id: VehicleJanicart
+  id: SS14VehicleJanicart # VG: dormant; VehicleJanicart is vg13's VgJanicart
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseVehicleStrap
   name: janicart
   description: The janitor's trusty steed.
@@ -180,3 +181,9 @@
           tags:
           - TrashBag
     sprite: Objects/Vehicles/janicart.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgJanicart
+  id: VehicleJanicart
+  categories: [ HideSpawnMenu ]

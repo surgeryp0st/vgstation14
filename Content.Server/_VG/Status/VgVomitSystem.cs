@@ -1,4 +1,4 @@
-using Content.Server.Fluids.EntitySystems;
+using Content.Server._VG.Cleaning;
 using Content.Shared._VG.Chemistry;
 using Content.Shared._VG.Nutrition;
 using Content.Shared._VG.Popups;
@@ -43,7 +43,7 @@ public sealed partial class VgVomitSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private OpenableSystem _openable = default!;
-    [Dependency] private PuddleSystem _puddle = default!;
+    [Dependency] private VgFloorSystem _floor = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedMapSystem _map = default!;
@@ -201,7 +201,7 @@ public sealed partial class VgVomitSystem : EntitySystem
             var taken = TakeRemovable(uid);
             taken.RemoveSolution(FixedPoint2.Max(FixedPoint2.Zero, taken.Volume - (10 - spilled.Volume)));
             spilled.AddSolution(taken, _proto);
-            _puddle.TrySpillAt(uid, spilled, out _, sound: false);
+            _floor.AddVomit(Transform(uid).Coordinates, spilled);
 
             // The puddle carries what the mob does (vg13 copies its viruses onto the decal).
             var vomited = new Content.Shared._VG.Disease.VgVomitedEvent();

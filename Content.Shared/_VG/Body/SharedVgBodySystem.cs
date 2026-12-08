@@ -494,6 +494,14 @@ public abstract partial class SharedVgBodySystem : EntitySystem
     }
 
     /// <summary>
+    ///     vg13 drip(): loses <paramref name="amount"/> of blood (already scaled by calcbloodloss()), dripping it on
+    ///     the floor. Server-only.
+    /// </summary>
+    protected virtual void Drip(EntityUid uid, float amount)
+    {
+    }
+
+    /// <summary>
     ///     DM prob(): a percent chance, where anything over 100 always happens.
     /// </summary>
     private bool Prob(float percent)

@@ -14,3 +14,4 @@ vg-hud-storage-size-2 = small
 vg-hud-storage-size-3 = normal-sized
 vg-hud-storage-size-4 = bulky
 vg-hud-storage-size-5 = huge
+vg-hud-rest = Rest

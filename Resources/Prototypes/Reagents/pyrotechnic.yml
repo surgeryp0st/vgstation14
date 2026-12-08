@@ -164,6 +164,7 @@
   friction: 0.4
   tileReactions:
   - !type:FlammableTileReaction {}
+  - !type:VgFuelTileReaction { } # VG: vg13 fuel lies on the floor, spreads and burns
   metabolisms:
     Bloodstream:
       effects:

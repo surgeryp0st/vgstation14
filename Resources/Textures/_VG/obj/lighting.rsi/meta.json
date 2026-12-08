@@ -122,6 +122,34 @@
     },
     {
       "name": "hebulb-broken"
+    },
+    {
+      "name": "tube-construct-stage1",
+      "directions": 4
+    },
+    {
+      "name": "bulb-construct-stage1",
+      "directions": 4
+    },
+    {
+      "name": "tube-construct-item",
+      "directions": 4
+    },
+    {
+      "name": "bulb-construct-item",
+      "directions": 4
+    },
+    {
+      "name": "floor1"
+    },
+    {
+      "name": "floor0"
+    },
+    {
+      "name": "floor-empty"
+    },
+    {
+      "name": "floor-broken"
     }
   ]
 }

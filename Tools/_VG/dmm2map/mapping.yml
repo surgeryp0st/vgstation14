@@ -208,8 +208,20 @@ atoms:
   /obj/machinery/light: {proto: VgLightFixture, rot: dir}
   /obj/machinery/light/built: {proto: VgLightFixtureEmpty, rot: dir}
   /obj/machinery/light/he: {proto: VgLightFixtureHighEfficiency, rot: dir}
+  /obj/machinery/light/broken: {proto: VgLightFixtureBroken, rot: dir}
+  /obj/machinery/light/burnt: {proto: VgLightFixtureBurned, rot: dir}
+  /obj/machinery/light/he/broken: {proto: VgLightFixtureHighEfficiencyBroken, rot: dir}
+  /obj/machinery/light/he/burned: {proto: VgLightFixtureHighEfficiencyBurned, rot: dir}
+  /obj/machinery/light/small/broken: {proto: VgLightFixtureSmallBroken, rot: dir}
+  /obj/machinery/light_construct: {proto: VgLightFrame, rot: dir}
+  /obj/machinery/light_construct/small: {proto: VgLightFrameSmall, rot: dir}
   /obj/machinery/light/small: {proto: VgLightFixtureSmall, rot: dir}
   /obj/machinery/light/small/built: {proto: VgLightFixtureSmallEmpty, rot: dir}
+  /obj/machinery/light/spot: {proto: VgSpotlight, rot: dir}
+  /obj/machinery/light/floor: {proto: VgFloorLight}
+  /obj/machinery/light/floor/broken: {proto: VgFloorLightBroken}
+  /obj/machinery/light/floor/built: {proto: VgFloorLightEmpty}
+  /obj/machinery/light_construct/floor: {proto: VgFloorLightFrame}
   /obj/machinery/camera: {proto: VgSurveillanceCamera, rot: dir8}
   /obj/machinery/bodyscanner: {proto: VgBodyScanner, rot: dir}
   /obj/machinery/bodyscanner/upgraded: {proto: VgBodyScannerUpgraded, rot: dir}
@@ -326,6 +338,9 @@ atoms:
   # Station fixtures: vg13 icons where Resources/Prototypes/_VG/Entities/Structures/station_objects.yml has them,
   # SS14's own otherwise.
   /obj/structure/reagent_dispensers/watertank: {proto: VgWaterTank}
+  /obj/structure/mopbucket: {proto: VgMopBucket}
+  /obj/structure/bed/chair/vehicle/janicart: {proto: VgJanicart}
+  /obj/structure/bed/chair/vehicle/janicart/upgraded: {proto: VgJanicartUpgraded}
   /obj/structure/reagent_dispensers/fueltank: {proto: VgFuelTank}
   /obj/structure/reagent_dispensers/silicate: {proto: VgSilicateTank}
   /obj/structure/girder: {proto: VgGirder}

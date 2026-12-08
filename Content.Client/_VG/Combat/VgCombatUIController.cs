@@ -4,6 +4,7 @@ using Content.Client._VG.UserInterface.Hud;
 using Content.Client.Gameplay;
 using Content.Shared._VG.Body;
 using Content.Shared._VG.Combat;
+using Content.Shared._VG.Movement;
 using Content.Shared.Input;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Pulling.Components;
@@ -44,6 +45,7 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
     private VgScreenButton? _zone;
     private VgScreenButton? _kick;
     private VgScreenButton? _bite;
+    private VgScreenButton? _rest;
     private VgScreenButton? _gunMode;
     private VgScreenButton? _gunItem;
     private VgScreenButton? _gunMove;
@@ -79,6 +81,14 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
     {
         if (!ThrowMode || args.State != BoundKeyState.Down || !_timing.IsFirstTimePredicted)
             return false;
+        // vg13: an empty hand on disarm intent tackles instead (doTackle()); the server decides everything.
+        if (_player.LocalEntity is { } player
+            && EntityManager.TryGetComponent<VgIntentComponent>(player, out var intent) && intent.Intent == VgIntent.Disarm
+            && EntityManager.System<Content.Shared.Hands.EntitySystems.SharedHandsSystem>().GetActiveItem(player) == null)
+        {
+            EntityManager.RaisePredictiveEvent(new VgTackleRequestEvent(EntityManager.GetNetCoordinates(args.Coordinates)));
+            return true;
+        }
         // vg13 throw_item(): throw mode goes off whether or not there was anything to throw.
         EntityManager.RaisePredictiveEvent(new VgSetThrowModeEvent(false));
         PressKey(ContentKeyFunctions.ThrowItemInHand, args.Coordinates);
@@ -159,14 +169,18 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
         _resist.ToolTip = Loc.GetString("vg-hud-resist");
         _resist.OnClicked += _ => PressKey(VgKeyFunctions.VgResist);
 
-        // ui_kick_bite (EAST-3:24,SOUTH+1:7). vg13 draws both in the tile's bottom half, bite left and kick right;
-        // here bite sits over kick, both in the right half.
+        // ui_kick_bite (EAST-3:24,SOUTH+1:7): vg13 draws both in the tile's bottom half, bite on the left and kick on
+        // the right.
+        _bite = Add("EAST-3:24,SOUTH+1:7", new Vector2(0.5f, 0.5f), new UIBox2(0, 16, 16, 32));
+        _bite.ToolTip = Loc.GetString("vg-bite-button");
+        _bite.OnClicked += _ => EntityManager.RaisePredictiveEvent(new VgToggleAttackTypeEvent(VgAttackType.Bite));
         _kick = Add("EAST-3:40,SOUTH+1:7", new Vector2(0.5f, 0.5f), new UIBox2(16, 16, 32, 32));
         _kick.ToolTip = Loc.GetString("vg-kick-button");
         _kick.OnClicked += _ => EntityManager.RaisePredictiveEvent(new VgToggleAttackTypeEvent(VgAttackType.Kick));
-        _bite = Add("EAST-3:40,SOUTH+1:23", new Vector2(0.5f, 0.5f), new UIBox2(0, 16, 16, 32));
-        _bite.ToolTip = Loc.GetString("vg-bite-button");
-        _bite.OnClicked += _ => EntityManager.RaisePredictiveEvent(new VgToggleAttackTypeEvent(VgAttackType.Bite));
+
+        // ui_rest (EAST-3:24,SOUTH+1.5:7): the rest button, drawn in its tile's bottom half, over kick and bite.
+        _rest = Add("EAST-3:24,SOUTH+1.5:7", new Vector2(1, 0.5f), new UIBox2(0, 16, 32, 32));
+        _rest.OnClicked += _ => PressKey(ContentKeyFunctions.ToggleKnockdown);
 
         // ui_gun_select, ui_gun1 (item), ui_gun2 (move), ui_gun3 (run)
         _gunMode = Add("EAST-1:28,SOUTH+2:7", Vector2.One);
@@ -188,7 +202,7 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
         }
         _buttons.Clear();
         _layout = null;
-        _intent = _zone = _kick = _bite = _gunMode = _gunItem = _gunMove = _gunRun = null;
+        _intent = _zone = _kick = _bite = _rest = _gunMode = _gunItem = _gunMove = _gunRun = null;
         _move = _drop = _throw = _pull = _resist = null;
         _shownIntent = null;
         _shownZone = null;
@@ -222,6 +236,9 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
         UpdateSelectors(comp);
         _kick!.Layers = new[] { Icon(KickBiteRsi, comp.AttackType == VgAttackType.Kick ? "act_kick_on" : "act_kick") };
         _bite!.Layers = new[] { Icon(KickBiteRsi, comp.AttackType == VgAttackType.Bite ? "act_bite_on" : "act_bite") };
+        var resting = EntityManager.HasComponent<VgRestingComponent>(_player.LocalEntity);
+        _rest!.Layers = new[] { Icon(VgHudUIController.ScreenRsi, resting ? "act_rest_on" : "act_rest_off") };
+        _rest.ToolTip = Loc.GetString("vg-hud-rest");
         UpdateGunButtons(comp);
 
         var walking = EntityManager.TryGetComponent<InputMoverComponent>(_player.LocalEntity, out var mover) && !mover.Sprinting;

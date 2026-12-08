@@ -195,6 +195,12 @@ public sealed partial class VgSeedData
     [DataField]
     public bool VisibleRoots;
 
+    /// <summary>
+    ///     vg13 splat_type: the mess its produce leaves when it splatters (a fruit smudge when unset).
+    /// </summary>
+    [DataField]
+    public EntProtoId? SplatType;
+
     /// <summary>vg13 products_per_maturation_level: from the second harvest level on, what each level gives.</summary>
     [DataField]
     public List<List<EntProtoId>> ProductsPerMaturationLevel = new();

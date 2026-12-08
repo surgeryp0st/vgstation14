@@ -31,6 +31,11 @@ ITEMS = [
     ('box/handcuffs', 'VgBoxHandcuffs', 'VgBox'),
     ('box/ids', 'VgBoxIds', 'VgBox'),
     ('box/inflatables', 'VgBoxInflatables', 'VgBox'),
+    ('box/lights', 'VgBoxLights', 'VgBox'),
+    ('box/lights/tubes', 'VgBoxLightsTubes', 'VgBoxLights'),
+    ('box/lights/mixed', 'VgBoxLightsMixed', 'VgBoxLights'),
+    ('box/lights/he', 'VgBoxLightsHe', 'VgBoxLights'),
+    ('box/lights/empty', 'VgBoxLightsEmpty', 'VgBoxLights'),
     ('box/masks', 'VgBoxMasks', 'VgBox'),
     ('box/monkeycubes', 'VgBoxMonkeycubes', 'VgBox'),
     ('box/mousetraps', 'VgBoxMousetraps', 'VgBox'),
@@ -104,6 +109,10 @@ CONTENTS = {
     '/obj/item/tool/crowbar/red': 'CrowbarRed',
     '/obj/item/stack/cable_coil/random/etoolbox': 'VgCableCoilRandomToolbox',
     '/obj/item/weapon/extinguisher/mini': 'FireExtinguisherMini',
+    '/obj/item/weapon/light/tube': 'VgLightTube',
+    '/obj/item/weapon/light/tube/he': 'VgLightTubeHighEfficiency',
+    '/obj/item/weapon/light/bulb': 'VgLightBulb',
+    '/obj/item/weapon/light/bulb/he': 'VgLightBulbHighEfficiency',
 }
 
 # Contents vg13 makes in New() instead of items_to_spawn.
@@ -112,6 +121,13 @@ EXTRA = {
     'box/donkpockets': [('VgFoodDonkpocket', 6)],
     # vg13 picks a flashlight (20), a box of flares (30) or a flare (50), and adds a radio.
     'toolbox/emergency': [('Flare', 1), ('RadioHandheld', 1)],
+}
+
+# Components vg13 sets that SS14's box doesn't have (YAML lines, under `components:`).
+COMPONENTS = {
+    # vg13 can_only_hold tubes and bulbs; the tag is what the light replacer takes as a supply or waste box.
+    'box/lights': ['  - type: Storage', '    whitelist:', '      components:', '      - LightBulb',
+                   '  - type: Tag', '    tags:', '    - BoxCardboard', '    - VgLightBox'],
 }
 
 DESC = {
@@ -185,6 +201,11 @@ def main():
                 f'  description: {yaml.safe_dump(DESC.get(sub) or clean(v("desc")), default_style=chr(34), width=10000).strip()}',
                 '  components:', '  - type: Sprite', f'    sprite: {sprite}', '    layers:', '    - state: icon',
                 '  - type: Item', f'    sprite: {sprite}', '    heldPrefix: null']
+        out += COMPONENTS.get(sub, [])
+        if items == [] and parent != 'SS14BoxCardboard' and not fill:
+            # vg13 items_to_spawn = list(): none of its parent's contents.
+            out += ['  - type: EntityTableContainerFill', '    containers:', '      storagebase: !type:AllSelector',
+                    '        children: []']
         if fill:
             out += ['  - type: EntityTableContainerFill', '    containers:', '      storagebase: !type:AllSelector',
                     '        children:']

@@ -3,7 +3,6 @@
 24	/obj/machinery/media/receiver/boombox/wallmount/muzak
 21	/obj/effect/landmark carpspawn
 19	/obj/item/weapon/camera_assembly
-17	/obj/machinery/light_construct/small
 15	/obj/item/mounted/poster
 15	/obj/item/weapon/reagent_containers/food/snacks/grown/poppy
 14	/obj/effect/landmark xeno_spawn
@@ -55,7 +54,6 @@
 3	/obj/effect/landmark/grinchstart 
 3	/obj/docking_port/shuttle
 3	/obj/item/device/megaphone
-3	/obj/item/weapon/light/bulb
 3	/obj/item/weapon/storage/secure/briefcase
 3	/obj/machinery/computer/security_alerts
 3	/obj/machinery/vending/sale
@@ -85,7 +83,6 @@
 3	/obj/machinery/atm
 3	/obj/machinery/door/firedoor
 2	/obj/effect/landmark/xtra_cleanergrenades 
-2	/obj/structure/mopbucket
 2	/obj/machinery/computer/stacking_unit
 2	/obj/machinery/mineral/stacking_machine
 2	/obj/machinery/computer/smelting
@@ -543,7 +540,6 @@
 1	/obj/item/beacon/bluespace_beacon
 1	/obj/machinery/turret/portable/AIvault
 1	/obj/effect/gibspawner/robot
-1	/obj/item/weapon/light/bulb/broken
 1	/obj/item/toy/gasha/AI/malf
 1	/obj/effect/landmark Marauder Entry
 1	/obj/structure/displaycase/broken

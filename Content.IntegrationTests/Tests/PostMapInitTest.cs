@@ -94,9 +94,17 @@ namespace Content.IntegrationTests.Tests
             .Select(glob => new Regex(GlobToRegex(glob), RegexOptions.IgnoreCase | RegexOptions.Compiled))
             .ToArray();
 
-        private static readonly string[] GameMaps = GameDataScrounger.PrototypesOfKind<GameMapPrototype>().Where(x => x != PoolManager.TestMap).ToArray();
-        private static readonly ResPath[] AllMapFiles = GameDataScrounger.FilesInDirectoryInVfs("/Maps", "*.yml");
-        private static readonly ResPath[] ShuttleMapFiles = GameDataScrounger.FilesInDirectoryInVfs("/Maps/Shuttles", "*.yml");
+        private static readonly string[] GameMaps = GameDataScrounger.PrototypesOfKind<GameMapPrototype>().Where(x => x != PoolManager.TestMap)
+            .Where(x => VgAllMaps || x == "VgBox").ToArray(); // VG
+        private static readonly ResPath[] AllMapFiles = GameDataScrounger.FilesInDirectoryInVfs("/Maps", "*.yml")
+            .Where(x => VgAllMaps || x.ToString() == "/Maps/_VG/tgstation.yml").ToArray(); // VG
+        private static readonly ResPath[] ShuttleMapFiles = GameDataScrounger.FilesInDirectoryInVfs("/Maps/Shuttles", "*.yml")
+            .Where(x => VgAllMaps || VgBoxShuttles.Contains(x.ToString())).ToArray(); // VG
+
+        // VG: only Box's maps are checked (the user, 2026-12-08: the rest took too long); VG_ALL_MAPS=1 checks them all.
+        private static bool VgAllMaps => Environment.GetEnvironmentVariable("VG_ALL_MAPS") == "1";
+        private static string[] VgBoxShuttles =>
+            ["/Maps/Shuttles/emergency.yml", "/Maps/Shuttles/cargo.yml", "/Maps/Shuttles/trading_outpost.yml"];
 
         private static readonly ProtoId<EntityCategoryPrototype> DoNotMapCategory = "DoNotMap";
 

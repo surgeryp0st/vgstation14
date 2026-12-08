@@ -45,6 +45,8 @@ public sealed partial class VgBodySystem
 
         sprite.Selected[GibBloodLayer] = (layer.State, blood);
         Dirty(gib, sprite);
+        if (TryComp<Content.Shared._VG.Cleaning.VgCleanableComponent>(gib, out var cleanable))
+            cleanable.Color = blood;
     }
 
     protected override void StreakGib(EntityUid gib, Direction direction)

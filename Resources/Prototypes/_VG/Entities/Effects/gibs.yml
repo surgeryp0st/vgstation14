@@ -15,7 +15,11 @@
   placement:
     mode: SnapgridCenter
   components:
-  - type: VgCleanable
+  - type: VgCleanable # vg13 gibs are blood: walked through for 5 steps of footprints, soaking up blood and drips
+    amount: 5
+    blood: true
+    colorLayer: blood
+    absorbs: [ VgBlood, VgBloodDrip ]
   - type: Sprite
     sprite: _VG/effects/blood.rsi
     drawdepth: FloorObjects

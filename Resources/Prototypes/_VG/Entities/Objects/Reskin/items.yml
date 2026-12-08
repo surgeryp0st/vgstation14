@@ -1545,6 +1545,45 @@
   - type: Item
     sprite: _VG/obj/reskin/mop.rsi
 
+# vg13 /obj/item/weapon/storage/belt/janitor
+- type: entity
+  parent: SS14ClothingBeltJanitor
+  id: VgBeltJanitor
+  name: "janibelt"
+  description: "A belt used to hold most janitorial supplies."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/beltjanitor.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/beltjanitor.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/beltjanitor.rsi
+  - type: Storage
+    whitelist:
+      tags:
+      - Grenade
+      - CleanerGrenade
+      - LightReplacer
+      - Flashlight
+      - Spray
+      - Soap
+      - JanicartKeys
+      - WetFloorSign
+      - Mop
+      - TrashBag
+
+# vg13 /obj/item/key/janicart
+- type: entity
+  parent: SS14VehicleKeyJanicart
+  id: VgKeyJanicart
+  name: "janicart key"
+  description: "A keyring with a small steel key, and a pink fob reading \"Pussy Wagon\"."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/keyjanicart.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/keyjanicart.rsi
+
 # vg13 /obj/item/weapon/lighter/random
 - type: entity
   parent: SS14CheapLighter
@@ -1656,6 +1695,7 @@
     sprite: _VG/obj/reskin/sheetglass.rsi
   - type: Item
     sprite: _VG/obj/reskin/sheetglass.rsi
+  - type: VgWireableGlass
 
 # vg13 /obj/item/stack/sheet/glass/rglass
 - type: entity
@@ -2527,6 +2567,8 @@
     sprite: _VG/obj/reskin/magboots.rsi
   - type: Clothing
     sprite: _VG/obj/reskin/magboots.rsi
+  - type: VgFootprints
+    tracks: VgFootprintsMagboots
 
 # vg13 /obj/item/clothing/mask/cigarette/pipe
 - type: entity
@@ -2765,18 +2807,6 @@
   - type: BallisticAmmoProvider
     proto: VgCasingShotgunDart
 
-# vg13 /obj/item/weapon/storage/box/lights/mixed
-- type: entity
-  parent: SS14BoxLightMixed
-  id: VgBoxLightsMixed
-  name: "replacement lights"
-  description: "This box is shaped on the inside so that only light tubes and bulbs fit."
-  components:
-  - type: Sprite
-    sprite: _VG/obj/reskin/boxlightsmixed.rsi
-  - type: Item
-    sprite: _VG/obj/reskin/boxlightsmixed.rsi
-
 # vg13 /obj/item/clothing/head/det_hat/noir
 - type: entity
   parent: SS14ClothingHeadHatFedoraGrey
@@ -2944,6 +2974,8 @@
     sprite: _VG/obj/reskin/shoesjackboots.rsi
   - type: Clothing
     sprite: _VG/obj/reskin/shoesjackboots.rsi
+  - type: VgFootprints
+    tracks: VgFootprintsBoots
 
 # vg13 /obj/item/clothing/shoes/laceup
 - type: entity
@@ -2986,6 +3018,8 @@
     sprite: _VG/obj/reskin/shoesworkboots.rsi
   - type: Clothing
     sprite: _VG/obj/reskin/shoesworkboots.rsi
+  - type: VgFootprints
+    tracks: VgFootprintsBoots
 
 # vg13 /obj/item/clothing/shoes/clown_shoes
 - type: entity
@@ -3000,6 +3034,8 @@
     sprite: _VG/obj/reskin/shoesclownshoes.rsi
   - type: Clothing
     sprite: _VG/obj/reskin/shoesclownshoes.rsi
+  - type: VgFootprints
+    tracks: VgFootprintsClown
 
 # vg13 /obj/item/clothing/shoes/jestershoes
 - type: entity

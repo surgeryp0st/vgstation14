@@ -27,6 +27,8 @@ public abstract partial class SharedLightBulbSystem : EntitySystem
 
     private void HandleLand(EntityUid uid, LightBulbComponent bulb, ref LandEvent args)
     {
+        if (VgShattersItself(uid)) // VG: vg13's lights shatter with their own message and sound
+            return;
         PlayBreakSound(uid, bulb);
         SetState(uid, LightBulbState.Broken, bulb);
     }
@@ -60,6 +62,7 @@ public abstract partial class SharedLightBulbSystem : EntitySystem
         bulb.State = state;
         Dirty(uid, bulb);
         UpdateAppearance(uid, bulb);
+        VgStateChanged(uid); // VG: vg13's light items describe their state
     }
 
     public void PlayBreakSound(EntityUid uid, LightBulbComponent? bulb = null, EntityUid? user = null)

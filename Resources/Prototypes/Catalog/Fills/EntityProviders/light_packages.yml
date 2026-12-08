@@ -35,7 +35,8 @@
 # Light Tubes
 - type: entity
   parent: BaseLightPackage
-  id: BoxLighttube
+  id: SS14BoxLighttube # VG: dormant; BoxLighttube is vg13's VgBoxLightsTubes
+  categories: [ HideSpawnMenu ] # VG
   name: fluorescent lighttube package
   description: A cardboard package containing 10 fluorescent light tubes.
   components:
@@ -51,7 +52,7 @@
       LightTube: 10
 
 - type: entity
-  parent: BoxLighttube
+  parent: SS14BoxLighttube
   id: BoxExteriorLighttube
   name: exterior lighttube package
   description: A cardboard package containing 10 exterior light tubes.
@@ -61,7 +62,7 @@
       ExteriorLightTube: 10
 
 - type: entity
-  parent: BoxLighttube
+  parent: SS14BoxLighttube
   id: BoxLedLighttube
   name: led light tube package
   description: A cardboard package containing 10 LED light tubes.
@@ -71,7 +72,7 @@
       LedLightTube: 10
 
 - type: entity
-  parent: BoxLighttube
+  parent: SS14BoxLighttube
   id: BoxSodiumLighttube
   name: sodium light tube package
   description: A cardboard package containing 10 sodium light tubes.
@@ -82,7 +83,8 @@
 
 - type: entity
   parent: BaseLightPackage
-  id: BoxLightbulb
+  id: SS14BoxLightbulb # VG: dormant; BoxLightbulb is vg13's VgBoxLights
+  categories: [ HideSpawnMenu ] # VG
   name: incandescent light bulb box
   description: A cardboard package containing 10 incandescent light bulbs.
   components:
@@ -98,7 +100,7 @@
       LightBulb: 10
 
 - type: entity
-  parent: BoxLightbulb
+  parent: SS14BoxLightbulb
   id: BoxDimLightbulb
   name: dim light bulb box
   description: A cardboard package containing 10 dim light bulbs.
@@ -108,7 +110,7 @@
       DimLightBulb: 10
 
 - type: entity
-  parent: BoxLightbulb
+  parent: SS14BoxLightbulb
   id: BoxWarmLightbulb
   name: warm light bulb box
   description: A cardboard package containing 10 warm light bulbs.
@@ -118,7 +120,7 @@
       WarmLightBulb: 10
 
 - type: entity
-  parent: BoxLightbulb
+  parent: SS14BoxLightbulb
   id: BoxLedLightbulb
   name: led light bulb box
   description: A cardboard package containing 10 LED light bulbs.
@@ -147,7 +149,7 @@
       LightBulb: 5
 
 - type: entity
-  parent: BoxLightMixed
+  parent: SS14BoxLightMixed
   id: BoxLedLightMixed
   name: mixed led lights box
   description: A cardboard package containing 5 LED light tubes and bulbs.
@@ -158,7 +160,7 @@
       LedLightBulb: 5
 
 - type: entity
-  parent: BoxLightbulb
+  parent: SS14BoxLightbulb
   id: BoxLightbulbColorfulMixed
   name: mixed colorful lightbulb box
   description: A cardboard package containing a mixture of colored light bulbs.
@@ -173,7 +175,7 @@
       LightBulbCrystalOrange: 2
 
 - type: entity
-  parent: BoxLighttube
+  parent: SS14BoxLighttube
   id: BoxLighttubeColorfulMixed
   name: mixed colorful lighttube box
   description: A cardboard package containing a mixture of colored light tubes.
@@ -191,4 +193,15 @@
 - type: entity
   parent: VgBoxLightsMixed
   id: BoxLightMixed
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBoxLightsTubes
+  id: BoxLighttube
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBoxLights
+  id: BoxLightbulb
   categories: [ HideSpawnMenu ]

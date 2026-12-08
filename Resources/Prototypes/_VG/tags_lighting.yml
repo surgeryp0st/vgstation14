@@ -1,0 +1,3 @@
+# vg13 /obj/item/weapon/storage/box/lights: what the light replacer takes as a supply or waste box.
+- type: Tag
+  id: VgLightBox
