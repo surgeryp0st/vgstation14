@@ -1,6 +1,8 @@
 #nullable enable
 using Content.IntegrationTests.Tests.Interaction;
+using Content.Server._VG.Lighting;
 using Content.Shared._VG.Lighting;
+using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Maths;
@@ -62,5 +64,84 @@ public sealed class VgLightFixtureTest : InteractionTest
             }
         });
         Assert.That(found, "no light fixture frame on the wall");
+    }
+
+    [Test]
+    public async Task FloorFrameInstallsAndWires()
+    {
+        await PlaceInHands("VgFloorLightFrameItem");
+        await Interact(null, TargetCoords);
+        await RunTicks(5);
+        await AssertEntityLookup(("VgFloorLightFrame", 1));
+
+        // One to a tile.
+        await PlaceInHands("VgFloorLightFrameItem");
+        await Interact(null, TargetCoords);
+        await AssertEntityLookup(("VgFloorLightFrame", 1));
+        Assert.That(HandSys.GetActiveItem((ToServer(Player), Hands)), Is.Not.Null);
+    }
+
+    [Test]
+    public async Task FloorLightFrameWiresAndUnwires()
+    {
+        await SpawnTarget("VgFloorLightFrame");
+        await InteractUsing(Cable);
+        AssertPrototype("VgFloorLightEmpty");
+        await InteractUsing(Cut);
+        AssertPrototype("VgFloorLightFrame");
+        await InteractUsing(Wrench);
+        AssertDeleted();
+    }
+
+    [Test]
+    public async Task SpotlightTakesALargeTube()
+    {
+        await SpawnTarget("VgSpotlight");
+        var fixture = SEntMan.GetEntity(Target!.Value);
+        var bulb = SEntMan.System<SharedPoweredLightSystem>().GetBulb(fixture);
+        Assert.That(bulb, Is.Not.Null);
+        Assert.That(SEntMan.GetComponent<MetaDataComponent>(bulb!.Value).EntityPrototype?.ID, Is.EqualTo("VgLightTubeLarge"));
+        Assert.That(SEntMan.GetComponent<LightBulbComponent>(bulb.Value).Type, Is.EqualTo(LightBulbType.VgLargeTube));
+    }
+
+    [Test]
+    public async Task WiredGlassMakesARgbLight()
+    {
+        await SpawnTarget("VgLightFixture");
+        var fixture = SEntMan.GetEntity(Target!.Value);
+        await InteractUsing("VgWiredGlass");
+        Assert.That(SEntMan.GetComponent<VgLightFixtureComponent>(fixture).RgbUpgrade);
+        await InteractUsing(Pry);
+        Assert.That(SEntMan.GetComponent<VgLightFixtureComponent>(fixture).RgbUpgrade, Is.False);
+        await AssertEntityLookup(("VgWiredGlass", 1));
+        Assert.That(VgLightFixtureSystem.ParseColor("red"), Is.EqualTo(Color.FromHex("#FA8282")));
+        Assert.That(VgLightFixtureSystem.ParseColor("00ff00"), Is.EqualTo(Color.FromHex("#00FF00")));
+        Assert.That(VgLightFixtureSystem.ParseColor(""), Is.Null);
+    }
+
+    [Test]
+    public async Task CableOnGlassMakesWiredGlass()
+    {
+        await SpawnTarget("SheetGlass1");
+        await InteractUsing(Cable, 5);
+        await AssertEntityLookup(("VgWiredGlass", 1));
+        var held = HandSys.GetActiveItem((ToServer(Player), Hands));
+        Assert.That(SEntMan.GetComponent<Content.Shared.Stacks.StackComponent>(held!.Value).Count, Is.EqualTo(3));
+    }
+
+    [Test]
+    public async Task FlickerEnds()
+    {
+        await SpawnTarget("VgLightFixture");
+        var fixture = SEntMan.GetEntity(Target!.Value);
+        var sys = SEntMan.System<VgLightFixtureSystem>();
+        await Server.WaitPost(() => SEntMan.System<Content.Shared.Power.EntitySystems.SharedPowerReceiverSystem>().SetNeedsPower(fixture, false));
+        await RunTicks(30);
+        var flickered = false;
+        await Server.WaitPost(() => flickered = sys.Flicker(fixture, 2));
+        Assert.That(flickered && sys.Flickering(fixture));
+        await RunTicks(300);
+        Assert.That(sys.Flickering(fixture), Is.False);
+        Assert.That(SEntMan.GetComponent<PoweredLightComponent>(fixture).On);
     }
 }

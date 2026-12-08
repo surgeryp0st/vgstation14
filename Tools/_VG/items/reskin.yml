@@ -184,7 +184,7 @@
 - { vg: /obj/item/stack/rcd_ammo, id: VgRcdAmmo, ss14: RCDAmmo }
 - { vg: /obj/item/stack/rods, id: VgRods, ss14: PartRodMetal }
 - { vg: /obj/item/stack/sheet/cardboard, id: VgSheetCardboard, ss14: MaterialCardboard }
-- { vg: /obj/item/stack/sheet/glass/glass, id: VgSheetGlass, ss14: SheetGlass }
+- { vg: /obj/item/stack/sheet/glass/glass, id: VgSheetGlass, ss14: SheetGlass, components: [ { type: VgWireableGlass } ] }
 - { vg: /obj/item/stack/sheet/glass/rglass, id: VgSheetRglass, ss14: SheetRGlass }
 - { vg: /obj/item/stack/sheet/metal, id: VgSheetMetal, ss14: SheetSteel }
 - { vg: /obj/item/stack/sheet/mineral/gold, id: VgSheetGold, ss14: IngotGold }

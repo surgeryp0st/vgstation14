@@ -62,3 +62,28 @@ vg-light-fixture-stick = You stick {THE($item)} into the light socket!
 vg-light-frame-begin = You begin attaching {THE($frame)} to {THE($wall)}.
 vg-light-frame-attach = You attach {THE($frame)} to {THE($wall)}.
 vg-light-frame-attach-others = {CAPITALIZE(THE($user))} attaches {THE($frame)} to {THE($wall)}.
+vg-light-fitting-large-tube = large tube
+
+# vg13 /obj/item/floor_light_frame
+vg-light-floor-frame-floor-only = {CAPITALIZE(THE($frame))} can only be installed on a floor.
+vg-light-floor-frame-taken = There is already a floor light here!
+vg-light-floor-frame-begin = You begin installing {THE($frame)} into the floor.
+vg-light-floor-frame-install = You install {THE($frame)} into the floor.
+vg-light-floor-frame-install-others = {CAPITALIZE(THE($user))} installs {THE($frame)} into the floor.
+
+# vg13 rgb_upgrade
+vg-light-rgb-examine = [color=#4488ff]it is NT-35322 RGB compliant![/color]
+vg-light-rgb-nothing = There's nothing to connect {THE($tool)} to on {THE($fixture)}.
+vg-light-rgb-already = This light is already customizable.
+vg-light-rgb-insert = You insert {THE($item)} into {THE($fixture)}, allowing multitool customization.
+vg-light-rgb-remove = You remove some plastic from {THE($fixture)}.
+vg-light-rgb-remove-others = {CAPITALIZE(THE($user))} removes some plastic from {THE($fixture)}.
+vg-light-rgb-title = Programmable Lights
+vg-light-rgb-color = Colour ({$colors}, or #rrggbb; blank keeps it)
+vg-light-rgb-power = Power (at most {$max}; blank keeps it)
+vg-light-rgb-range = Range (at most {$max}; blank keeps it)
+
+# vg13 /obj/item/stack/light_w
+vg-stack-wired-glass = wired glass sheet
+vg-wired-glass-attach = You attach some wires to {THE($glass)}.
+vg-wired-glass-not-enough = There is not enough wire in this coil. You need at least two lengths.

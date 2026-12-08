@@ -765,3 +765,5 @@
 /obj/item/device/lightreplacer/advanced/loaded/mixed: VgLightReplacerAdvancedLoadedMixed
 /obj/item/mounted/frame/light_fixture: VgLightFrameItem
 /obj/item/mounted/frame/light_fixture/small: VgLightFrameItemSmall
+/obj/item/floor_light_frame: VgFloorLightFrameItem
+/obj/item/weapon/light/tube/large: VgLightTubeLarge

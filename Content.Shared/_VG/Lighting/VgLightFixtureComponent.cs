@@ -17,6 +17,10 @@ public sealed partial class VgLightFixtureComponent : Component
     [DataField]
     public float BreakChance = 2f;
 
+    /// <summary>vg13 rgb_upgrade: wired glass inside, so a multitool sets the light's colour, power and range.</summary>
+    [DataField]
+    public bool RgbUpgrade;
+
     [DataField]
     public SoundSpecifier SmashSound = new SoundPathSpecifier("/Audio/_VG/Effects/Glasshit.ogg");
 }
@@ -36,7 +40,42 @@ public sealed partial class VgLightFrameItemComponent : Component
 
     [DataField]
     public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/_VG/Machines/click.ogg");
+
+    /// <summary>vg13 /obj/item/floor_light_frame: installed into the floor it's used on, not on a wall.</summary>
+    [DataField]
+    public bool Floor;
+
+    /// <summary>The floor tile it's being installed on.</summary>
+    [ViewVariables]
+    public Robust.Shared.Map.EntityCoordinates? PendingTile;
 }
 
 [Serializable, Robust.Shared.Serialization.NetSerializable]
 public sealed partial class VgLightFrameMountDoAfterEvent : Content.Shared.DoAfter.SimpleDoAfterEvent;
+
+/// <summary>vg13 flicker(): the light goes off and on, every 0.5 to 1.5 seconds, this many times.</summary>
+[RegisterComponent]
+public sealed partial class VgLightFlickerComponent : Component
+{
+    [DataField]
+    public int Remaining;
+
+    [DataField]
+    public TimeSpan NextToggle;
+
+    /// <summary>The switch state to go back to.</summary>
+    [DataField]
+    public bool WasOn = true;
+}
+
+/// <summary>vg13 /obj/machinery/light/floor and its frame: one to a tile.</summary>
+[RegisterComponent]
+public sealed partial class VgFloorLightComponent : Component;
+
+/// <summary>vg13 /obj/item/stack/sheet/glass/glass attackby(): two lengths of cable make a sheet of wired glass.</summary>
+[RegisterComponent]
+public sealed partial class VgWireableGlassComponent : Component;
+
+/// <summary>vg13 /obj/item/stack/light_w: wirecutters take a sheet back to glass and two lengths of cable.</summary>
+[RegisterComponent]
+public sealed partial class VgWiredGlassComponent : Component;

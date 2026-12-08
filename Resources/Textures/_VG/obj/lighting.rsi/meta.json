@@ -138,6 +138,18 @@
     {
       "name": "bulb-construct-item",
       "directions": 4
+    },
+    {
+      "name": "floor1"
+    },
+    {
+      "name": "floor0"
+    },
+    {
+      "name": "floor-empty"
+    },
+    {
+      "name": "floor-broken"
     }
   ]
 }

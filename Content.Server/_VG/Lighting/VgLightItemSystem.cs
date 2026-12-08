@@ -33,6 +33,7 @@ public sealed class VgLightItemSystem : EntitySystem
     [Dependency] private SharedPoweredLightSystem _fixtures = default!;
     [Dependency] private VgCombatSystem _combat = default!;
     [Dependency] private VgExplosionSystem _explosion = default!;
+    [Dependency] private VgLightFixtureSystem _fixtureSys = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
 
     public override void Initialize()
@@ -49,7 +50,12 @@ public sealed class VgLightItemSystem : EntitySystem
 
     private void OnMapInit(Entity<VgLightItemComponent> ent, ref MapInitEvent args) => Describe(ent);
 
-    private void OnStateChanged(Entity<VgLightItemComponent> ent, ref VgLightStateChangedEvent args) => Describe(ent);
+    private void OnStateChanged(Entity<VgLightItemComponent> ent, ref VgLightStateChangedEvent args)
+    {
+        Describe(ent);
+        if (TryComp(ent, out LightBulbComponent? bulb) && bulb.State == LightBulbState.Broken)
+            _fixtureSys.LightBroke(ent);
+    }
 
     /// <summary>vg13 update(): the description says what state it's in.</summary>
     private void Describe(EntityUid uid)
@@ -71,6 +77,10 @@ public sealed class VgLightItemSystem : EntitySystem
     {
         ent.Comp.SwitchCount++;
         Dirty(ent);
+
+        // vg13 flicker() updates with trigger 0: the switch counts, nothing more.
+        if (_fixtureSys.Flickering(args.Fixture))
+            return;
 
         if (ent.Comp.Rigged)
         {

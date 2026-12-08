@@ -432,3 +432,157 @@
   - type: Construction
     node: frameItemSmall
 
+
+# vg13 /obj/machinery/light/spot: a fixture that takes a large tube and never breaks at round start.
+- type: entity
+  parent: VgLightFixture
+  id: VgSpotlight
+  name: spotlight
+  suffix: ""
+  components:
+  - type: PoweredLight
+    bulb: VgLargeTube
+    hasLampOnSpawn: VgLightTubeLarge
+  - type: VgLightFixture
+    breakChance: 0
+  - type: Construction
+    graph: VgLightFixture
+    node: spotlight
+
+- type: entity
+  parent: VgLightTube
+  id: VgLightTubeLarge
+  name: large light tube
+  components:
+  - type: Item
+    size: Small # vg13 W_CLASS_SMALL
+  - type: LightBulb
+    bulb: VgLargeTube
+    lightRadius: 15
+    lightEnergy: 4
+    PowerUse: 38 # cost 15
+  - type: VgLightItem
+    glass: 200
+
+# vg13 /obj/machinery/light/floor: a bulb fitting set into the floor, one to a tile.
+- type: entity
+  parent: VgLightFixtureSmallEmpty
+  id: VgFloorLightEmpty
+  name: floor light
+  suffix: Empty
+  description: A floor-mounted lighting fixture.
+  components:
+  - type: Sprite
+    state: floor-empty
+    drawdepth: FloorObjects
+    layers:
+    - map: ["enum.PoweredLightLayers.Base"]
+      state: floor-empty
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.3"
+        density: 190
+        mask:
+        - None
+        layer:
+        - TabletopMachineLayer
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      empty: floor-empty
+      off: floor0
+      on: floor1
+      broken: floor-broken
+      burned: floor-broken
+  - type: VgFloorLight
+  - type: Construction
+    graph: VgLightFixture
+    node: floorLight
+
+- type: entity
+  parent: VgFloorLightEmpty
+  id: VgFloorLight
+  suffix: ""
+  components:
+  - type: Sprite
+    state: floor1
+    layers:
+    - map: ["enum.PoweredLightLayers.Base"]
+      state: floor1
+  - type: PointLight
+    enabled: true
+  - type: PoweredLight
+    hasLampOnSpawn: VgLightBulb
+  - type: AmbientOnPowered
+  - type: AmbientSound
+    volume: -15
+    range: 2
+    sound:
+      path: /Audio/Ambience/Objects/light_hum.ogg
+
+- type: entity
+  parent: VgFloorLight
+  id: VgFloorLightBroken
+  suffix: Broken
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: VgLightBulbBroken
+
+# vg13 /obj/machinery/light_construct/floor and /obj/item/floor_light_frame.
+- type: entity
+  parent: VgLightFrame
+  id: VgFloorLightFrame
+  name: floor light frame
+  description: A floor light fixture under construction.
+  components:
+  - type: Sprite
+    state: floor-empty
+    drawdepth: FloorObjects
+  - type: VgFloorLight
+  - type: Construction
+    node: floorFrame
+
+- type: entity
+  parent: BaseItem
+  id: VgFloorLightFrameItem
+  name: floor light frame
+  description: A frame for constructing a floor light. Use it on a floor to install.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/lighting.rsi
+    state: floor-empty
+  - type: Item
+    size: Normal
+  - type: VgLightFrameItem
+    frame: VgFloorLightFrame
+    floor: true
+  - type: Construction
+    graph: VgLightFixture
+    node: floorFrameItem
+
+# vg13 /obj/item/stack/light_w: glass and two lengths of cable (VgWiredGlassSystem); a sheet in a fixture lets a
+# multitool program its light (VgLightFixtureSystem.Rgb).
+- type: stack
+  id: VgWiredGlass
+  name: vg-stack-wired-glass
+  icon: { sprite: /Textures/_VG/obj/tiles.rsi, state: glass_wire }
+  spawn: VgWiredGlass
+  maxCount: 60
+
+- type: entity
+  parent: BaseItem
+  id: VgWiredGlass
+  name: wired glass sheets
+  description: A sheet of glass with wire attached.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/tiles.rsi
+    state: glass_wire
+  - type: Item
+    size: Normal # vg13 W_CLASS_MEDIUM
+  - type: Stack
+    stackType: VgWiredGlass
+    count: 1
+  - type: VgWiredGlass

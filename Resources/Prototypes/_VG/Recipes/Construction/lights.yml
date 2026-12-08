@@ -14,3 +14,11 @@
   targetNode: frameItemSmall
   category: construction-category-structures
   objectType: Item
+
+- type: construction
+  id: VgFloorLightFrameItem
+  graph: VgLightFixture
+  startNode: start
+  targetNode: floorFrameItem
+  category: construction-category-structures
+  objectType: Item

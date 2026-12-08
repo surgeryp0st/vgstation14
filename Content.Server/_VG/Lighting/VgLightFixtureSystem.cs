@@ -26,14 +26,22 @@ using System.Numerics;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Timing;
+using Robust.Shared.Containers;
+using Content.Server.Ghost;
+using Content.Shared.Ghost.Components;
+using Content.Shared.Atmos;
 
 namespace Content.Server._VG.Lighting;
 
 /// <summary>vg13 /obj/machinery/light and its frames. See <see cref="VgLightFixtureComponent"/>.</summary>
-public sealed class VgLightFixtureSystem : EntitySystem
+public sealed partial class VgLightFixtureSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedContainerSystem _containers = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private ElectrocutionSystem _electrocution = default!;
     [Dependency] private InventorySystem _inventory = default!;
@@ -51,6 +59,8 @@ public sealed class VgLightFixtureSystem : EntitySystem
 
     private static readonly ProtoId<TagPrototype> WindowTag = "Window";
     private const string CuttingQuality = "Cutting";
+    private static readonly EntProtoId Sparks = "EffectSparks";
+    private static readonly SoundSpecifier SparkSound = new SoundCollectionSpecifier("sparks");
     private static readonly ProtoId<MaterialPrototype> Steel = "Steel";
 
     /// <summary>vg13 G.max_heat_protection_temperature > 360: gloves that let you take out a lit light.</summary>
@@ -63,14 +73,89 @@ public sealed class VgLightFixtureSystem : EntitySystem
         SubscribeLocalEvent<VgLightFixtureComponent, InteractHandEvent>(OnInteractHand, before: [typeof(PoweredLightSystem), typeof(DamageOnInteractSystem)]);
         SubscribeLocalEvent<VgLightFixtureComponent, InteractUsingEvent>(OnInteractUsing, after: [typeof(PoweredLightSystem)]);
         SubscribeLocalEvent<VgLightFixtureComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<VgLightFixtureComponent, GhostBooEvent>(OnBoo, before: [typeof(GhostSystem)]);
+        SubscribeLocalEvent<VgLightFixtureComponent, TileFireEvent>(OnTileFire);
         SubscribeLocalEvent<VgLightFrameItemComponent, AfterInteractEvent>(OnFrameAfterInteract);
         SubscribeLocalEvent<VgLightFrameItemComponent, VgLightFrameMountDoAfterEvent>(OnFrameMounted);
     }
 
+    /// <summary>vg13 spook(): a ghost's boo makes the light flicker, rand(10, 20) times.</summary>
+    private void OnBoo(Entity<VgLightFixtureComponent> ent, ref GhostBooEvent args)
+    {
+        if (args.Handled || !Flicker(ent, _random.Next(10, 21)))
+            return;
+        args.SetResponseIntensity(GhostBooIntensity.Normal);
+    }
+
+    /// <summary>vg13 flicker(): a lit, working light goes off and on <paramref name="amount"/> times, then back to what
+    /// its switch says. Its switch-ons count, but they don't burn it out or set it off.</summary>
+    public bool Flicker(EntityUid uid, int amount)
+    {
+        if (HasComp<VgLightFlickerComponent>(uid) || !Lit(uid) || !TryComp(uid, out PoweredLightComponent? light))
+            return false;
+        var flicker = AddComp<VgLightFlickerComponent>(uid);
+        flicker.Remaining = amount;
+        flicker.WasOn = light.On;
+        flicker.NextToggle = _timing.CurTime;
+        return true;
+    }
+
+    public bool Flickering(EntityUid uid) => HasComp<VgLightFlickerComponent>(uid);
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        var now = _timing.CurTime;
+        var query = EntityQueryEnumerator<VgLightFlickerComponent, PoweredLightComponent>();
+        while (query.MoveNext(out var uid, out var flicker, out var light))
+        {
+            if (now < flicker.NextToggle)
+                continue;
+            var working = _fixtures.GetBulb(uid) is { } bulb && TryComp(bulb, out LightBulbComponent? comp)
+                && comp.State == LightBulbState.Normal;
+            if (flicker.Remaining <= 0 || !working)
+            {
+                _fixtures.SetState(uid, flicker.WasOn, light);
+                RemCompDeferred<VgLightFlickerComponent>(uid);
+                continue;
+            }
+            flicker.Remaining--;
+            _fixtures.SetState(uid, !light.On, light);
+            flicker.NextToggle = now + TimeSpan.FromSeconds(_random.NextFloat(0.5f, 1.5f));
+        }
+    }
+
+    /// <summary>vg13 fire_act(): prob(exposed_temperature - 673) of breaking the light.</summary>
+    private void OnTileFire(Entity<VgLightFixtureComponent> ent, ref TileFireEvent args)
+    {
+        if (args.Temperature <= 673 || !_random.Prob(Math.Min(1f, (args.Temperature - 673) / 100f)))
+            return;
+        Break(ent);
+    }
+
+    /// <summary>vg13 broken(): the light breaks, with the sound of glass, and sparks if it was lit.</summary>
+    public void Break(Entity<VgLightFixtureComponent> ent)
+    {
+        if (_fixtures.GetBulb(ent) is not { } bulb || !TryComp(bulb, out LightBulbComponent? comp)
+            || comp.State == LightBulbState.Broken)
+            return;
+        _audio.PlayPvs(ent.Comp.SmashSound, ent, AudioParams.Default.WithVariation(0.125f));
+        _bulbs.SetState(bulb, LightBulbState.Broken, comp);
+    }
+
+    /// <summary>vg13 broken(): a lit light that breaks throws sparks (called as its light's state changes, before the
+    /// fixture goes dark).</summary>
+    public void LightBroke(EntityUid bulb)
+    {
+        if (!_containers.TryGetContainingContainer(bulb, out var container) || !HasComp<VgLightFixtureComponent>(container.Owner)
+            || !Lit(container.Owner))
+            return;
+        Spawn(Sparks, Transform(container.Owner).Coordinates);
+        _audio.PlayPvs(SparkSound, container.Owner);
+    }
+
     private string Fitting(EntityUid uid) =>
-        Loc.GetString(TryComp(uid, out PoweredLightComponent? light) && light.BulbType == LightBulbType.Bulb
-            ? "vg-light-fitting-bulb"
-            : "vg-light-fitting-tube");
+        Loc.GetString(VgLightFitting.LocId(TryComp(uid, out PoweredLightComponent? light) ? light.BulbType : LightBulbType.Tube));
 
     /// <summary>vg13 New(): with map.broken_lights, prob(break_chance) of a broken light, quietly.</summary>
     private void OnMapInit(Entity<VgLightFixtureComponent> ent, ref MapInitEvent args)
@@ -84,6 +169,8 @@ public sealed class VgLightFixtureSystem : EntitySystem
     /// <summary>vg13 examine().</summary>
     private void OnExamined(Entity<VgLightFixtureComponent> ent, ref ExaminedEvent args)
     {
+        if (ent.Comp.RgbUpgrade)
+            args.PushMarkup(Loc.GetString("vg-light-rgb-examine"));
         var fitting = Fitting(ent);
         if (_fixtures.GetBulb(ent) is not { } bulb || !TryComp(bulb, out LightBulbComponent? comp))
         {
@@ -159,6 +246,12 @@ public sealed class VgLightFixtureSystem : EntitySystem
         var fitting = Fitting(ent);
         var bulb = _fixtures.GetBulb(ent);
 
+        if (TryRgb(ent, used, user, bulb))
+        {
+            args.Handled = true;
+            return;
+        }
+
         if (TryComp(used, out LightBulbComponent? item))
         {
             args.Handled = true;
@@ -218,6 +311,11 @@ public sealed class VgLightFixtureSystem : EntitySystem
     /// <summary>vg13 mounted frame: used on a wall or a full window next to you, from the floor.</summary>
     private void OnFrameAfterInteract(Entity<VgLightFrameItemComponent> ent, ref AfterInteractEvent args)
     {
+        if (ent.Comp.Floor)
+        {
+            FloorAfterInteract(ent, ref args);
+            return;
+        }
         if (args.Handled || !args.CanReach || args.Target is not { } wall || !Mountable(wall))
             return;
         args.Handled = true;
@@ -231,12 +329,57 @@ public sealed class VgLightFixtureSystem : EntitySystem
         });
     }
 
+    /// <summary>vg13 floor_light_frame afterattack(): on a floor without a floor light, 3 seconds.</summary>
+    private void FloorAfterInteract(Entity<VgLightFrameItemComponent> ent, ref AfterInteractEvent args)
+    {
+        if (args.Handled || !args.CanReach || args.Target is { } target && !HasComp<MapGridComponent>(target))
+            return;
+        args.Handled = true;
+        var user = args.User;
+        var clicked = _transform.ToMapCoordinates(args.ClickLocation);
+        if (!_maps.TryFindGridAt(clicked, out var grid, out var gridComp)
+            || !_maps.TryGetTileRef(grid, gridComp, _transform.ToCoordinates(grid, clicked), out var tileRef) || tileRef.Tile.IsEmpty)
+        {
+            _vgPopup.Self(user, Loc.GetString("vg-light-floor-frame-floor-only", ("frame", ent.Owner)), null);
+            return;
+        }
+        var coords = _maps.GridTileToLocal(grid, gridComp, tileRef.GridIndices);
+        foreach (var uid in _lookup.GetEntitiesIntersecting(_transform.ToMapCoordinates(coords), LookupFlags.Static | LookupFlags.Sundries))
+        {
+            if (HasComp<VgFloorLightComponent>(uid))
+            {
+                _vgPopup.Self(user, Loc.GetString("vg-light-floor-frame-taken"), null);
+                return;
+            }
+        }
+        ent.Comp.PendingTile = coords;
+        _vgPopup.Self(user, Loc.GetString("vg-light-floor-frame-begin", ("frame", ent.Owner)), null);
+        _audio.PlayPvs(ent.Comp.Sound, ent);
+        _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, ent.Comp.Delay, new VgLightFrameMountDoAfterEvent(), ent, null, ent)
+        {
+            BreakOnMove = true,
+            NeedHand = true,
+        });
+    }
+
     private bool Mountable(EntityUid uid) =>
         EntityManager.ComponentFactory.TryGetRegistration("Wall", out var wall) && HasComp(uid, wall.Type)
         || _tags.HasTag(uid, WindowTag);
 
     private void OnFrameMounted(Entity<VgLightFrameItemComponent> ent, ref VgLightFrameMountDoAfterEvent args)
     {
+        if (ent.Comp.Floor)
+        {
+            if (args.Handled || args.Cancelled || ent.Comp.PendingTile is not { } pending)
+                return;
+            args.Handled = true;
+            Spawn(ent.Comp.Frame, pending);
+            _vgPopup.Visible(args.User,
+                Loc.GetString("vg-light-floor-frame-install-others", ("user", args.User), ("frame", ent.Owner)),
+                Loc.GetString("vg-light-floor-frame-install", ("frame", ent.Owner)), null);
+            QueueDel(ent);
+            return;
+        }
         if (args.Handled || args.Cancelled || args.Target is not { } wall)
             return;
         args.Handled = true;

@@ -217,6 +217,11 @@ atoms:
   /obj/machinery/light_construct/small: {proto: VgLightFrameSmall, rot: dir}
   /obj/machinery/light/small: {proto: VgLightFixtureSmall, rot: dir}
   /obj/machinery/light/small/built: {proto: VgLightFixtureSmallEmpty, rot: dir}
+  /obj/machinery/light/spot: {proto: VgSpotlight, rot: dir}
+  /obj/machinery/light/floor: {proto: VgFloorLight}
+  /obj/machinery/light/floor/broken: {proto: VgFloorLightBroken}
+  /obj/machinery/light/floor/built: {proto: VgFloorLightEmpty}
+  /obj/machinery/light_construct/floor: {proto: VgFloorLightFrame}
   /obj/machinery/camera: {proto: VgSurveillanceCamera, rot: dir8}
   /obj/machinery/bodyscanner: {proto: VgBodyScanner, rot: dir}
   /obj/machinery/bodyscanner/upgraded: {proto: VgBodyScannerUpgraded, rot: dir}

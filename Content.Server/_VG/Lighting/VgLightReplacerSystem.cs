@@ -331,7 +331,7 @@ public sealed class VgLightReplacerSystem : EntitySystem
             return;
         }
         var light = Comp<PoweredLightComponent>(fixture);
-        var fitting = Loc.GetString(light.BulbType == LightBulbType.Bulb ? "vg-light-fitting-bulb" : "vg-light-fitting-tube");
+        var fitting = Loc.GetString(VgLightFitting.LocId(light.BulbType));
         _vgPopup.Self(user, Loc.GetString("vg-light-replacer-replace", ("fitting", fitting), ("replacer", ent.Owner)), null);
         _audio.PlayPvs(ent.Comp.ReplaceSound, ent);
 

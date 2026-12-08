@@ -1695,6 +1695,7 @@
     sprite: _VG/obj/reskin/sheetglass.rsi
   - type: Item
     sprite: _VG/obj/reskin/sheetglass.rsi
+  - type: VgWireableGlass
 
 # vg13 /obj/item/stack/sheet/glass/rglass
 - type: entity

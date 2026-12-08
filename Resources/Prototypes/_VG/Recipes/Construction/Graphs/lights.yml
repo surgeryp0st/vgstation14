@@ -1,6 +1,7 @@
 # vg13 light fixtures (code/modules/power/lighting/lighting.dm, mountable_frames/lights.dm, stack_recipes.dm): a frame
 # item from metal (2 sheets, 1 for a small one), mounted on a wall (VgLightFrameItem), wired with a piece of cable into
 # an empty fixture; wrenched apart for its metal (3 seconds); wirecutters take an empty fixture back to its frame.
+# The floor light frame (2 sheets) is installed into a floor tile instead (floor_light_frame).
 - type: constructionGraph
   id: VgLightFixture
   start: start
@@ -15,10 +16,67 @@
       steps:
       - material: Steel
         amount: 1
+    - to: floorFrameItem
+      steps:
+      - material: Steel
+        amount: 2
   - node: frameItem
     entity: VgLightFrameItem
   - node: frameItemSmall
     entity: VgLightFrameItemSmall
+  # vg13 floor_light_frame attackby(): a wrench takes it back to metal.
+  - node: floorFrameItem
+    entity: VgFloorLightFrameItem
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:DeleteEntity {}
+  - node: floorFrame
+    entity: VgFloorLightFrame
+    edges:
+    - to: floorLight
+      steps:
+      - material: Cable
+        amount: 1
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 3
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:DeleteEntity {}
+  - node: floorLight
+    entity: VgFloorLightEmpty
+    edges:
+    - to: floorFrame
+      conditions:
+      - !type:ContainerEmpty
+        container: light_bulb
+      steps:
+      - tool: Cutting
+      completed:
+      - !type:SpawnPrototype
+        prototype: CableApcStack1
+  # vg13 builds no spotlight; wirecutters take an empty one back to a tube frame.
+  - node: spotlight
+    entity: VgSpotlight
+    edges:
+    - to: frame
+      conditions:
+      - !type:ContainerEmpty
+        container: light_bulb
+      steps:
+      - tool: Cutting
+      completed:
+      - !type:SpawnPrototype
+        prototype: CableApcStack1
   - node: frame
     entity: VgLightFrame
     edges:
