@@ -14,6 +14,8 @@ using Content.Shared.Stacks;
 using Content.Shared.Tools;
 using Content.Shared.Tools.Components;
 using Content.Shared.Tools.Systems;
+using Content.Shared.Weapons.Melee;
+using Content.Server.Power.Events;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
@@ -47,6 +49,7 @@ public sealed class VgCableCoilSystem : EntitySystem
 
     private static readonly EntProtoId Coil = "VgCableCoil";
     private static readonly ProtoId<ToolQualityPrototype> Cutting = "Cutting";
+    private static readonly ProtoId<ToolQualityPrototype> Pulsing = "Pulsing";
 
     /// <summary>The new cable's network exists a moment after it is laid; the shock waits for it.</summary>
     private static readonly TimeSpan ShockDelay = TimeSpan.FromSeconds(0.3);
@@ -118,14 +121,34 @@ public sealed class VgCableCoilSystem : EntitySystem
     // vg13 cable/attackby(): anything that cuts, cuts it at once, unless it shocks you first.
     private void OnCableInteractUsing(Entity<VgCableComponent> cable, ref InteractUsingEvent args)
     {
-        if (args.Handled || !TryComp<ToolComponent>(args.Used, out var tool) || !_tool.HasQuality(args.Used, Cutting, tool))
+        if (args.Handled)
+            return;
+        TryComp<ToolComponent>(args.Used, out var tool);
+        var cutters = tool != null && _tool.HasQuality(args.Used, Cutting, tool);
+        if (!cutters && !Sharp(args.Used, tool))
             return;
         args.Handled = true;
 
-        _tool.PlayToolSound(args.Used, tool, null);
+        // vg13 cable/heavyduty: wirecutters don't do it, though a knife does.
+        if (cutters && cable.Comp.Heavy)
+        {
+            _popup.PopupEntity(Loc.GetString("vg-cable-heavy-tough", ("tool", args.Used)), args.User, args.User);
+            return;
+        }
+
+        if (tool != null)
+            _tool.PlayToolSound(args.Used, tool, null);
         if (Shock(cable, args.User, 0.5f))
             return;
         Cut(cable, args.User);
+    }
+
+    /// <summary>vg13 W.sharpness >= 1 && !W.is_multitool(): a knife, a scalpel, a shard.</summary>
+    private bool Sharp(EntityUid used, ToolComponent? tool)
+    {
+        if (tool != null && _tool.HasQuality(used, Pulsing, tool))
+            return false;
+        return TryComp<MeleeWeaponComponent>(used, out var melee) && melee.Damage.VgSharpness >= 1f;
     }
 
     /// <summary>vg13 cut(): a cable between two edges is two lengths, a stub one, in the cable's colour.</summary>
@@ -210,6 +233,11 @@ public sealed class VgCableCoilSystem : EntitySystem
         var xform = Transform(cable);
         if (xform.GridUid is not { } gridUid || !TryComp<MapGridComponent>(gridUid, out var grid))
             return;
+        if (cable.Comp.Heavy && !coil.Comp.Heavy)
+        {
+            _popup.PopupEntity(Loc.GetString("vg-cable-heavy-join"), user, user);
+            return;
+        }
         var tile = _map.TileIndicesFor((gridUid, grid), xform.Coordinates);
         if (!Bare((gridUid, grid), tile) || !UserTile(user, (gridUid, grid), out var userTile))
             return;
@@ -262,6 +290,10 @@ public sealed class VgCableCoilSystem : EntitySystem
         cable.Comp.D1 = d1;
         cable.Comp.D2 = d2;
         Dirty(cable);
+
+        // The power monitor's map draws the cable by its ends.
+        var moved = new CableAnchorStateChangedEvent((cable.Owner, Transform(cable)));
+        RaiseLocalEvent(cable, ref moved);
 
         if (!TryComp<NodeContainerComponent>(cable, out var container))
             return;

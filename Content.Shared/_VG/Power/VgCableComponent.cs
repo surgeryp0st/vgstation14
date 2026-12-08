@@ -19,4 +19,8 @@ public sealed partial class VgCableComponent : Component
 
     [DataField, AutoNetworkedField]
     public Color Color = Color.FromHex("#FF0000");
+
+    /// <summary>vg13 cable/heavyduty: too tough for wirecutters, and only heavy coil joins it.</summary>
+    [DataField]
+    public bool Heavy;
 }

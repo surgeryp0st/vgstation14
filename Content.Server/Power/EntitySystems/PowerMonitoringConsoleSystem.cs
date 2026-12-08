@@ -173,7 +173,10 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
         var relative = SharedMapSystem.GetChunkRelative(tile, ChunkSize);
         var flag = GetFlag(relative);
 
-        if (args.Anchored)
+        if (VgCableTile(uid, xform.GridUid.Value, grid, tile, chunk, !args.Anchored)) // VG: drawn by its ends
+        {
+        }
+        else if (args.Anchored)
             chunk.PowerCableData[(int) component.CableType] |= flag;
 
         else
@@ -909,6 +912,9 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
             var relative = SharedMapSystem.GetChunkRelative(tile.GridIndices, ChunkSize);
             var flag = GetFlag(relative);
 
+            if (VgCableTile(ent, gridUid, grid, tile.GridIndices, chunk)) // VG: drawn by its ends
+                continue;
+
             chunk.PowerCableData[(int) cable.CableType] |= flag;
         }
 
@@ -934,6 +940,9 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
             var relative = SharedMapSystem.GetChunkRelative(gridIndices, ChunkSize);
             var flag = GetFlag(relative);
+
+            if (VgCableFocus(ent, relative, chunk)) // VG: drawn by its ends
+                continue;
 
             if (TryComp<CableComponent>(ent, out var cable))
                 chunk.PowerCableData[(int) cable.CableType] |= flag;

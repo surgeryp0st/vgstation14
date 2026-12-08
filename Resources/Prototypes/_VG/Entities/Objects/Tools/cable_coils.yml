@@ -95,3 +95,34 @@
   components:
   - type: VgCableCoil
     randomColors: [ "#FF0000", "#FFED00", "#0B8400", "#005C84", "#CA00B6", "#CA6900", "#00B5CA", "#D0D0D0" ]
+
+# vg13 /obj/item/stack/cable_coil/heavyduty (cable_heavyduty.dm): lays ordinary cable, and is the coil that joins
+# heavy cable. It doesn't stack with the other coils.
+- type: stack
+  parent: BaseMediumStack
+  id: VgCableHeavy
+  name: stack-vg-heavy-cable
+  icon: { sprite: "/Textures/_VG/obj/power.rsi", state: wire }
+  spawn: VgCableCoilHeavy
+
+- type: entity
+  parent: VgCableCoil
+  id: VgCableCoilHeavy
+  name: heavy cable coil
+  components:
+  - type: Sprite
+    sprite: _VG/obj/power.rsi
+    color: "#FFFFFF"
+    state: wire
+    layers:
+    - state: wire
+      map: ["base"]
+  - type: Stack
+    stackType: VgCableHeavy
+    baseLayer: base
+    layerStates: # one picture however much is left (the stack visuals want two levels)
+    - wire
+    - wire
+  - type: VgCableCoil
+    heavy: true
+    tint: false

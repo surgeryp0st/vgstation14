@@ -214,4 +214,82 @@ public sealed class VgCableTest
 
         await pair.CleanReturnAsync();
     }
+
+    /// <summary>
+    ///     A knife cuts cable, wirecutters don't cut heavy cable and ordinary coil doesn't join it, the power monitor's
+    ///     map has a vg13 cable's ends, and a reskinned backpack takes what vg13's backpack takes (the captain's gun).
+    /// </summary>
+    [Test]
+    public async Task SharpItemsHeavyCableMonitorAndBags()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var mapSys = entMan.System<SharedMapSystem>();
+        var coils = entMan.System<VgCableCoilSystem>();
+        var interact = entMan.System<Content.Shared.Interaction.SharedInteractionSystem>();
+        var hands = entMan.System<Content.Shared.Hands.EntitySystems.SharedHandsSystem>();
+        var storage = entMan.System<Content.Shared.Storage.EntitySystems.SharedStorageSystem>();
+        var grid = (map.Grid.Owner, map.Grid.Comp);
+
+        EntityUid user = default, plain = default, heavy = default, heavyStub = default, console = default;
+        var gunFits = false;
+        await server.WaitPost(() =>
+        {
+            var plating = server.ResolveDependency<ITileDefinitionManager>()["Plating"].TileId;
+            for (var x = 0; x < 4; x++)
+                mapSys.SetTile(grid, new Vector2i(x, 0), new Tile(plating));
+            EntityCoordinates At(int x) => mapSys.GridTileToLocal(grid.Owner, grid.Comp, new Vector2i(x, 0));
+
+            user = entMan.SpawnEntity("MobHuman", At(0));
+            EntityUid Wire(string proto, int x, int d1, int d2)
+            {
+                var uid = entMan.SpawnEntity(proto, At(x));
+                coils.SetEnds((uid, entMan.GetComponent<VgCableComponent>(uid)), d1, d2);
+                return uid;
+            }
+            plain = Wire("VgCable", 1, 0, 8);
+            heavy = Wire("VgCableHeavy", 1, 1, 2);
+            heavyStub = Wire("VgCableHeavy", 0, 0, 1);
+            console = entMan.SpawnEntity("ComputerPowerMonitoring", At(3));
+
+            void Use(string proto, EntityUid target)
+            {
+                var item = entMan.SpawnEntity(proto, At(0));
+                Assert.That(hands.TryPickupAnyHand(user, item));
+                interact.InteractUsing(user, item, target, entMan.GetComponent<TransformComponent>(target).Coordinates);
+                entMan.DeleteEntity(item);
+            }
+
+            Use("KitchenKnife", plain);
+            Use("Wirecutter", heavy);
+
+            // Ordinary coil on a heavy stub: nothing laid, nothing used.
+            var coil = entMan.SpawnEntity("CableApcStack", At(0));
+            var before = entMan.GetComponent<StackComponent>(coil).Count;
+            coils.Join((coil, entMan.GetComponent<VgCableCoilComponent>(coil)), (heavyStub, entMan.GetComponent<VgCableComponent>(heavyStub)), user);
+            Assert.That(entMan.GetComponent<StackComponent>(coil).Count, Is.EqualTo(before), "ordinary coil does not join heavy cable");
+
+            var bag = entMan.SpawnEntity("ClothingBackpackCaptain", At(0));
+            var gun = entMan.SpawnEntity("VgGunLaserCaptain", At(0));
+            gunFits = storage.CanInsert(bag, gun, out _);
+        });
+
+        await pair.RunTicksSync(10);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.Deleted(plain), "a knife cuts a cable");
+            Assert.That(entMan.Deleted(heavy), Is.False, "wirecutters do not cut heavy cable");
+            Assert.That(gunFits, "the captain's gun goes in the captain's backpack");
+
+            var chunks = entMan.GetComponent<Content.Shared.Power.PowerMonitoringCableNetworksComponent>(console).AllChunks;
+            var chunk = chunks[SharedMapSystem.GetChunkIndices(new Vector2i(1, 0), Content.Shared.Power.SharedPowerMonitoringConsoleSystem.ChunkSize)];
+            var ends = chunk.VgEnds[VgCableEnds.Index(SharedMapSystem.GetChunkRelative(new Vector2i(1, 0), Content.Shared.Power.SharedPowerMonitoringConsoleSystem.ChunkSize))];
+            Assert.That(ends, Is.EqualTo(VgCableEnds.Bit(1) | VgCableEnds.Bit(2)), "the map has the ends of the cable left on the tile");
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

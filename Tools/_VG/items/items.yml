@@ -445,6 +445,7 @@
 /obj/item/stack/cable_coil/blue: VgCableCoilBlue
 /obj/item/stack/cable_coil/cyan: VgCableCoilCyan
 /obj/item/stack/cable_coil/green: VgCableCoilGreen
+/obj/item/stack/cable_coil/heavyduty: VgCableCoilHeavy
 /obj/item/stack/cable_coil/orange: VgCableCoilOrange
 /obj/item/stack/cable_coil/pink: VgCableCoilPink
 /obj/item/stack/cable_coil/random: VgCableCoilRandom

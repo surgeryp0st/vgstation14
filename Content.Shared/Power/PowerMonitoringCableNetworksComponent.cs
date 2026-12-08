@@ -31,9 +31,14 @@ public struct PowerCableChunk
     /// </summary>
     public int[] PowerCableData;
 
+    // VG: vg13 cables are drawn by their ends, not by what lies next to them: for each tile of the chunk, a bit for
+    // each way a cable end on it points (VgCableEnds in _VG/Power).
+    public byte[] VgEnds;
+
     public PowerCableChunk(Vector2i origin)
     {
         Origin = origin;
+        VgEnds = new byte[SharedPowerMonitoringConsoleSystem.ChunkSize * SharedPowerMonitoringConsoleSystem.ChunkSize]; // VG
         PowerCableData = new int[Enum.GetNames(typeof(CableType)).Length];
     }
 }

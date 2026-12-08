@@ -22,6 +22,10 @@ public sealed partial class VgCableCoilComponent : Component
     [DataField]
     public bool Tint = true;
 
+    /// <summary>vg13 cable_coil/heavyduty: the coil that joins heavy cable.</summary>
+    [DataField]
+    public bool Heavy;
+
     /// <summary>vg13 cable_coil/random: one of these is picked when the coil is made.</summary>
     [DataField]
     public List<Color>? RandomColors;

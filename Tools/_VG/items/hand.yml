@@ -46,6 +46,7 @@
 /obj/item/weapon/rcl: null
 /obj/item/stack/cable_coil: CableApcStack
 /obj/item/stack/cable_coil/random: VgCableCoilRandom
+/obj/item/stack/cable_coil/heavyduty: VgCableCoilHeavy
 /obj/item/stack/cable_coil/random/toolbox: VgCableCoilRandomToolbox
 /obj/item/stack/cable_coil/random/etoolbox: VgCableCoilRandomToolbox
 /obj/item/stack/cable_coil/yellow: VgCableCoilYellow

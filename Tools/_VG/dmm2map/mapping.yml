@@ -234,6 +234,7 @@ atoms:
   /obj/machinery/power/solar/panel: {proto: SolarPanel}
   # vg13's wires as they are: VgCable with the wire's own ends and colour.
   /obj/structure/cable: {cable: VgCable}
+  /obj/structure/cable/heavyduty: {cable: VgCableHeavy}
 
   # Pipes: the shape and rotation come from the vg13 dir; colours are vg13's pipe colours.
   /obj/machinery/atmospherics/pipe/simple: {pipe: simple, color: "#B4B4B4"}
