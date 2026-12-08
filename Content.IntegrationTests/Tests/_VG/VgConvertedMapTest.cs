@@ -24,29 +24,14 @@ public sealed class VgConvertedMapTest
 {
     private static bool Joined(Node node) => node.NodeGroup is BaseNodeGroup { NodeCount: > 1 };
 
+    /// <summary>The converted maps. Only Box (tgstation) is checked unless VG_ALL_MAPS=1 (the user, 2026-12-08: the rest
+    ///     took too long).</summary>
+    private static readonly string[] AllMaps = ["line", "metaclub", "tgstation", "bagelstation", "defficiency", "dorfstation", "horizon", "junglestation", "lampreystation", "lowfatbagel", "nervestation", "odyssey", "packedstation", "roidstation", "snaxi", "synergy", "tgstation-sec", "tgstation-snow", "theseus", "waystation", "wheelstation", "xoq"];
+
+    private static string[] Maps => System.Environment.GetEnvironmentVariable("VG_ALL_MAPS") == "1" ? AllMaps : ["tgstation"];
+
     [Test]
-    [TestCase("line")]
-    [TestCase("metaclub")]
-    [TestCase("tgstation")] // vg13's Box Station
-    [TestCase("bagelstation")]
-    [TestCase("defficiency")]
-    [TestCase("dorfstation")]
-    [TestCase("horizon")]
-    [TestCase("junglestation")]
-    [TestCase("lampreystation")]
-    [TestCase("lowfatbagel")]
-    [TestCase("nervestation")]
-    [TestCase("odyssey")]
-    [TestCase("packedstation")]
-    [TestCase("roidstation")]
-    [TestCase("snaxi")]
-    [TestCase("synergy")]
-    [TestCase("tgstation-sec")]
-    [TestCase("tgstation-snow")]
-    [TestCase("theseus")]
-    [TestCase("waystation")]
-    [TestCase("wheelstation")]
-    [TestCase("xoq")]
+    [TestCaseSource(nameof(Maps))]
     public async Task ConvertedMapIsWired(string map)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
