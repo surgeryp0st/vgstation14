@@ -763,3 +763,5 @@
 /obj/item/device/lightreplacer/advanced/loaded: VgLightReplacerAdvancedLoaded
 /obj/item/device/lightreplacer/advanced/loaded/he: VgLightReplacerAdvancedLoadedHe
 /obj/item/device/lightreplacer/advanced/loaded/mixed: VgLightReplacerAdvancedLoadedMixed
+/obj/item/mounted/frame/light_fixture: VgLightFrameItem
+/obj/item/mounted/frame/light_fixture/small: VgLightFrameItemSmall

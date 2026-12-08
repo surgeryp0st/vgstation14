@@ -3,7 +3,6 @@
 24	/obj/machinery/media/receiver/boombox/wallmount/muzak
 21	/obj/effect/landmark carpspawn
 19	/obj/item/weapon/camera_assembly
-17	/obj/machinery/light_construct/small
 15	/obj/item/mounted/poster
 15	/obj/item/weapon/reagent_containers/food/snacks/grown/poppy
 14	/obj/effect/landmark xeno_spawn

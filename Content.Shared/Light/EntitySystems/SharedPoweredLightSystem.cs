@@ -92,7 +92,7 @@ public abstract partial class SharedPoweredLightSystem : EntitySystem
 
     private void OnInteractHand(EntityUid uid, PoweredLightComponent light, InteractHandEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || VgHandledByFixture(uid)) // VG: vg13's fixtures take their light out on the server
             return;
 
         // check if light has bulb to eject

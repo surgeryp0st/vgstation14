@@ -41,3 +41,24 @@ vg-light-replacer-no-glass = {CAPITALIZE(THE($replacer))} doesn't have enough gl
 vg-light-replacer-built = {CAPITALIZE(THE($replacer))} successfully fabricates {INDEFINITE($light)} {$light}.
 vg-light-replacer-built-dropped = {CAPITALIZE(THE($replacer))} successfully fabricates {INDEFINITE($light)} {$light}, but it drops it on the floor.
 vg-light-replacer-recycled = {CAPITALIZE(THE($replacer))} recycles its {$box} box, producing {$glass} units of glass.
+
+# vg13 /obj/machinery/light
+vg-light-fixture-examine-on = It is turned on.
+vg-light-fixture-examine-off = It is turned off.
+vg-light-fixture-examine-burned = The {$fitting} is burnt out.
+vg-light-fixture-examine-broken = The {$fitting} has been smashed.
+vg-light-fixture-examine-removed = The {$fitting} has been removed.
+vg-light-fixture-no-light = There is no {$fitting} in this light.
+vg-light-fixture-too-hot = You try to remove the light {$fitting}, but it's too hot and you don't want to burn your hand.
+vg-light-fixture-remove = You remove the light {$fitting}.
+vg-light-fixture-already = There is a {$fitting} already inserted.
+vg-light-fixture-wrong-type = This type of light requires a {$fitting}.
+vg-light-fixture-hit = You hit the light!
+vg-light-fixture-smashed = You hit the light, and it smashes!
+vg-light-fixture-smashed-others = {CAPITALIZE(THE($user))} smashed the light!
+vg-light-fixture-stick = You stick {THE($item)} into the light socket!
+
+# vg13 /obj/item/mounted/frame/light_fixture
+vg-light-frame-begin = You begin attaching {THE($frame)} to {THE($wall)}.
+vg-light-frame-attach = You attach {THE($frame)} to {THE($wall)}.
+vg-light-frame-attach-others = {CAPITALIZE(THE($user))} attaches {THE($frame)} to {THE($wall)}.

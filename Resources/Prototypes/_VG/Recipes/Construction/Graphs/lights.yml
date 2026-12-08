@@ -1,0 +1,77 @@
+# vg13 light fixtures (code/modules/power/lighting/lighting.dm, mountable_frames/lights.dm, stack_recipes.dm): a frame
+# item from metal (2 sheets, 1 for a small one), mounted on a wall (VgLightFrameItem), wired with a piece of cable into
+# an empty fixture; wrenched apart for its metal (3 seconds); wirecutters take an empty fixture back to its frame.
+- type: constructionGraph
+  id: VgLightFixture
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: frameItem
+      steps:
+      - material: Steel
+        amount: 2
+    - to: frameItemSmall
+      steps:
+      - material: Steel
+        amount: 1
+  - node: frameItem
+    entity: VgLightFrameItem
+  - node: frameItemSmall
+    entity: VgLightFrameItemSmall
+  - node: frame
+    entity: VgLightFrame
+    edges:
+    - to: tube
+      steps:
+      - material: Cable
+        amount: 1
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 3
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:DeleteEntity {}
+  - node: frameSmall
+    entity: VgLightFrameSmall
+    edges:
+    - to: bulb
+      steps:
+      - material: Cable
+        amount: 1
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 3
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 1
+      - !type:DeleteEntity {}
+  - node: tube
+    entity: VgLightFixtureEmpty
+    edges:
+    - to: frame
+      conditions:
+      - !type:ContainerEmpty
+        container: light_bulb
+      steps:
+      - tool: Cutting
+      completed:
+      - !type:SpawnPrototype
+        prototype: CableApcStack1
+  - node: bulb
+    entity: VgLightFixtureSmallEmpty
+    edges:
+    - to: frameSmall
+      conditions:
+      - !type:ContainerEmpty
+        container: light_bulb
+      steps:
+      - tool: Cutting
+      completed:
+      - !type:SpawnPrototype
+        prototype: CableApcStack1

@@ -8,7 +8,6 @@
 15	/obj/machinery/turret
 14	/obj/item/weapon/reagent_containers/food/snacks/grown/harebell
 13	/obj/item/weapon/storage/box/labels
-11	/obj/machinery/light_construct/small
 11	/obj/item/weapon/storage/secure/safe
 11	/obj/item/weapon/storage/secure/briefcase
 11	/obj/item/weapon/camera_assembly
@@ -42,7 +41,6 @@
 4	/obj/machinery/shieldgen
 4	/obj/item/device/rcd/rpd
 4	/obj/item/weapon/stock_parts/micro_laser/high
-3	/obj/machinery/light_construct
 3	/obj/structure/falsewall
 3	/obj/machinery/computer/operating
 3	/obj/machinery/mech_bay_recharge_port

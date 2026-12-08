@@ -561,6 +561,8 @@
 /obj/item/weapon/caution: WetFloorSign
 /obj/item/key/janicart: VehicleKeyJanicart
 /obj/item/mecha_parts/janicart_upgrade: VgJanicartUpgrade
+/obj/item/mounted/frame/light_fixture: VgLightFrameItem
+/obj/item/mounted/frame/light_fixture/small: VgLightFrameItemSmall
 /obj/item/weapon/cell: PowerCellMedium
 /obj/item/weapon/cell/crap: PowerCellSmall
 /obj/item/weapon/cell/high: PowerCellHigh

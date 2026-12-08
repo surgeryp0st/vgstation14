@@ -18,6 +18,9 @@ public abstract partial class SharedLightBulbSystem
 
 public abstract partial class SharedPoweredLightSystem
 {
+    /// <summary>vg13's fixtures (VgLightFixtureSystem, server-side) handle a hand on them.</summary>
+    private bool VgHandledByFixture(EntityUid uid) => HasComp<VgLightFixtureComponent>(uid);
+
     /// <summary>vg13 light update(): a bulb switching on counts the switch and may burn out or explode. True when it
     /// no longer lights.</summary>
     private bool VgSwitchOn(EntityUid fixture, EntityUid bulb, LightBulbComponent comp, EntityUid? user)

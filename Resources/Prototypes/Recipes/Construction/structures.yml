@@ -535,6 +535,7 @@
   id: LightTubeFixture
   graph: LightFixture
   targetNode: tubeLight
+  hide: true # VG: vg13's light fixture frames (VgLightFrameItem) are built instead
   conditions:
   - !type:TileNotBlocked
   - !type:AgainstWall
@@ -543,16 +544,19 @@
   parent: LightTubeFixture
   id: LightSmallFixture
   targetNode: bulbLight
+  hide: true # VG
 
 - type: construction
   parent: LightTubeFixture
   id: EmergencyLightFixture
   targetNode: emergencyLight
+  hide: false # VG: its parent is hidden
 
 - type: construction
   parent: LightTubeFixture
   id: LightStrobeFixture
   targetNode: strobeLight
+  hide: false # VG: its parent is hidden
 
 - type: construction
   parent: BaseStructureFullTile

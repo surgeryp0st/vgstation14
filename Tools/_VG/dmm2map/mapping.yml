@@ -208,6 +208,13 @@ atoms:
   /obj/machinery/light: {proto: VgLightFixture, rot: dir}
   /obj/machinery/light/built: {proto: VgLightFixtureEmpty, rot: dir}
   /obj/machinery/light/he: {proto: VgLightFixtureHighEfficiency, rot: dir}
+  /obj/machinery/light/broken: {proto: VgLightFixtureBroken, rot: dir}
+  /obj/machinery/light/burnt: {proto: VgLightFixtureBurned, rot: dir}
+  /obj/machinery/light/he/broken: {proto: VgLightFixtureHighEfficiencyBroken, rot: dir}
+  /obj/machinery/light/he/burned: {proto: VgLightFixtureHighEfficiencyBurned, rot: dir}
+  /obj/machinery/light/small/broken: {proto: VgLightFixtureSmallBroken, rot: dir}
+  /obj/machinery/light_construct: {proto: VgLightFrame, rot: dir}
+  /obj/machinery/light_construct/small: {proto: VgLightFrameSmall, rot: dir}
   /obj/machinery/light/small: {proto: VgLightFixtureSmall, rot: dir}
   /obj/machinery/light/small/built: {proto: VgLightFixtureSmallEmpty, rot: dir}
   /obj/machinery/camera: {proto: VgSurveillanceCamera, rot: dir8}

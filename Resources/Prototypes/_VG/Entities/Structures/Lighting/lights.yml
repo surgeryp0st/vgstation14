@@ -42,6 +42,15 @@
       broken: ltube-broken
       burned: ltube-burned
   - type: VgLightTint
+  - type: VgLightFixture
+  # vg13: a lit light won't come out barehanded, it doesn't burn you (VgLightFixtureSystem).
+  - type: DamageOnInteract
+    damage:
+      types:
+        Heat: 0
+  - type: Construction
+    graph: VgLightFixture
+    node: tube
 
 - type: entity
   parent: VgLightFixtureEmpty
@@ -88,6 +97,11 @@
         - TabletopMachineLayer
   - type: PoweredLight
     bulb: Bulb
+  - type: VgLightFixture
+    breakChance: 5
+  - type: Construction
+    graph: VgLightFixture
+    node: bulb
   - type: PoweredLightVisuals
     spriteStateMap:
       empty: lbulb-empty
@@ -309,3 +323,112 @@
       on: lhetube1
       broken: lhetube-broken
       burned: lhetube-burned
+
+# vg13's mapped variants: a fixture with a broken or burnt-out light.
+- type: entity
+  parent: VgLightFixture
+  id: VgLightFixtureBroken
+  suffix: Broken
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: VgLightTubeBroken
+
+- type: entity
+  parent: VgLightFixture
+  id: VgLightFixtureBurned
+  suffix: Burned
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: VgLightTubeBurned
+
+- type: entity
+  parent: VgLightFixtureHighEfficiency
+  id: VgLightFixtureHighEfficiencyBroken
+  suffix: High efficiency, broken
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: VgLightTubeHighEfficiencyBroken
+
+- type: entity
+  parent: VgLightFixtureHighEfficiency
+  id: VgLightFixtureHighEfficiencyBurned
+  suffix: High efficiency, burned
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: VgLightTubeHighEfficiencyBurned
+
+- type: entity
+  parent: VgLightFixtureSmall
+  id: VgLightFixtureSmallBroken
+  suffix: Broken
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: VgLightBulbBroken
+
+# vg13 /obj/machinery/light_construct: a frame on the wall. Wire it (a piece of cable) for an empty fixture, or wrench it
+# apart for its metal; wirecutters on an empty fixture take its wires back out (graph VgLightFixture).
+- type: entity
+  parent: BaseStructure
+  id: VgLightFrame
+  name: light fixture frame
+  description: A light fixture under construction. It's empty and lacks wiring.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/lighting.rsi
+    state: tube-construct-stage1
+    drawdepth: WallMountedItems
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Construction
+    graph: VgLightFixture
+    node: frame
+
+- type: entity
+  parent: VgLightFrame
+  id: VgLightFrameSmall
+  name: small light fixture frame
+  description: A small light fixture under construction. It's empty and lacks wiring.
+  components:
+  - type: Sprite
+    state: bulb-construct-stage1
+  - type: Construction
+    node: frameSmall
+
+# vg13 /obj/item/mounted/frame/light_fixture: made from metal, used on a wall from the floor beside it.
+- type: entity
+  parent: BaseItem
+  id: VgLightFrameItem
+  name: light fixture frame
+  description: Used for building lights.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/lighting.rsi
+    state: tube-construct-item
+  - type: Item
+    size: Normal
+  - type: VgLightFrameItem
+    frame: VgLightFrame
+  - type: Construction
+    graph: VgLightFixture
+    node: frameItem
+
+- type: entity
+  parent: VgLightFrameItem
+  id: VgLightFrameItemSmall
+  name: small light fixture frame
+  description: Used for building small lights.
+  components:
+  - type: Sprite
+    state: bulb-construct-item
+  - type: VgLightFrameItem
+    frame: VgLightFrameSmall
+  - type: Construction
+    node: frameItemSmall
+
