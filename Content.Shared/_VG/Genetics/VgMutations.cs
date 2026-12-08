@@ -11,6 +11,8 @@ public static class VgMutations
     public const string NoPrints = "fingerprints";
     public const string NoShock = "no_shock";
     public const string Dwarf = "dwarf";
+    public const string Clumsy = "clumsy";
+    public const string Vegan = "vegan";
     public const string XRay = "xray";
     public const string Sober = "sober";
     public const string PsyResist = "psy_resist";

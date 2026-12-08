@@ -83,6 +83,14 @@ public sealed partial class VgSpeciesPrototype : IPrototype
     [DataField]
     public float MoveSpeedMultiplier = 1;
 
+    /// <summary>vg13 tacklePower: added to the tackle force and defense of everyone of the species.</summary>
+    [DataField]
+    public float TacklePower = 50;
+
+    /// <summary>vg13 tackleRange: how many tiles a tackle flies.</summary>
+    [DataField]
+    public float TackleRange = 2;
+
     /// <summary>
     ///     vg13 has_organ: the internal organs this species has. Anything else is removed from the body.
     /// </summary>

@@ -258,6 +258,9 @@ public abstract partial class SharedStunSystem
         if (playerSession.AttachedEntity is not { Valid: true } playerEnt || !Exists(playerEnt))
             return;
 
+        if (VgRest(playerEnt)) // VG
+            return;
+
         ToggleKnockdown(playerEnt);
     }
 
