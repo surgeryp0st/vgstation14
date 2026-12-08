@@ -482,6 +482,10 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
             return false;
         }
 
+        // VG: vg13 has no puddles: a spill does each reagent's floor reaction (vg13 reaction_turf()) and leaves no puddle.
+        if (EntityManager.System<Content.Server._VG.Cleaning.VgFloorSystem>() is { } vgFloor)
+            return vgFloor.Spill(tileRef, solution, tileReact, out puddleUid);
+
         // If space return early, let that spill go out into the void
         if (tileRef.Tile.IsEmpty || _turf.IsSpace(tileRef))
         {

@@ -7,6 +7,9 @@
   flavor: chalky
   color: white
   recognizable: true
+  tileReactions: # VG: vg13 flour leaves flour on the floor
+  - !type:VgMessTileReaction
+    mess: VgFlour
   metabolisms:
     Digestion:
       metabolites:

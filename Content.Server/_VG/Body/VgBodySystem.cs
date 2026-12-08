@@ -23,6 +23,7 @@ public sealed partial class VgBodySystem : SharedVgBodySystem
     [Dependency] private VgPopupSystem _vgPopup = default!;
     [Dependency] private VgStatusSystem _status = default!;
     [Dependency] private Content.Shared._VG.Species.VgSpeciesSystem _species = default!;
+    [Dependency] private Content.Server._VG.Cleaning.VgFloorSystem _vgFloor = default!;
     [Dependency] private EntityQuery<Content.Shared.Mobs.Components.MobStateComponent> _mobStateQuery = default!;
 
     /// <summary>
@@ -55,7 +56,7 @@ public sealed partial class VgBodySystem : SharedVgBodySystem
         if (!ent.Comp.HasBlood || !TryComp<BloodstreamComponent>(ent, out var bloodstream) || _bloodstream.GetBloodLevel((ent, bloodstream)) <= 0)
             return;
 
-        RemoveBlood(ent, 1);
+        Drip(ent, CalcBloodLoss(ent));
         _vgPopup.Self(ent, Loc.GetString("vg-radiation-nosebleed"), null, Content.Shared.Popups.PopupType.MediumCaution);
     }
 
@@ -138,6 +139,19 @@ public sealed partial class VgBodySystem : SharedVgBodySystem
         return TryComp<BloodstreamComponent>(uid, out var bloodstream) &&
                _vgSolutions.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals) &&
                chemicals.ContainsReagent("clotting_agent", null);
+    }
+
+    protected override void Drip(EntityUid uid, float amount)
+    {
+        if (amount <= 0)
+            return;
+
+        RemoveBlood(uid, amount);
+        if (_species.Get(uid)?.NoBlood == true)
+            return;
+
+        var dna = TryComp<Content.Shared.Forensics.Components.DnaComponent>(uid, out var mobDna) && mobDna.DNA is { } strand ? new[] { strand } : null;
+        _vgFloor.BloodSplatter(Transform(uid).Coordinates, BloodColor(uid), dna, large: false);
     }
 
     protected override void RemoveBlood(EntityUid uid, float amount)

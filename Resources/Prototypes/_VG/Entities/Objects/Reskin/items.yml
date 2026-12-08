@@ -2456,6 +2456,8 @@
     sprite: _VG/obj/reskin/magboots.rsi
   - type: Clothing
     sprite: _VG/obj/reskin/magboots.rsi
+  - type: VgFootprints
+    tracks: VgFootprintsMagboots
 
 # vg13 /obj/item/clothing/mask/cigarette/pipe
 - type: entity
@@ -2873,6 +2875,8 @@
     sprite: _VG/obj/reskin/shoesjackboots.rsi
   - type: Clothing
     sprite: _VG/obj/reskin/shoesjackboots.rsi
+  - type: VgFootprints
+    tracks: VgFootprintsBoots
 
 # vg13 /obj/item/clothing/shoes/laceup
 - type: entity
@@ -2915,6 +2919,8 @@
     sprite: _VG/obj/reskin/shoesworkboots.rsi
   - type: Clothing
     sprite: _VG/obj/reskin/shoesworkboots.rsi
+  - type: VgFootprints
+    tracks: VgFootprintsBoots
 
 # vg13 /obj/item/clothing/shoes/clown_shoes
 - type: entity
@@ -2929,6 +2935,8 @@
     sprite: _VG/obj/reskin/shoesclownshoes.rsi
   - type: Clothing
     sprite: _VG/obj/reskin/shoesclownshoes.rsi
+  - type: VgFootprints
+    tracks: VgFootprintsClown
 
 # vg13 /obj/item/clothing/shoes/jestershoes
 - type: entity

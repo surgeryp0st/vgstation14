@@ -14,7 +14,6 @@ using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
-using Content.Shared.Fluids.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs.Systems;
@@ -62,9 +61,12 @@ public sealed class VgHumanLifeTest
         return entMan.System<DamageableSystem>().GetAllDamage(uid).DamageDict.GetValueOrDefault(type).Float();
     }
 
+    /// <summary>
+    ///     vg13 vomit on the floor (there are no puddles).
+    /// </summary>
     private static int Puddles(IEntityManager entMan)
     {
-        return entMan.EntityQuery<PuddleComponent>().Count();
+        return entMan.EntityQuery<Content.Shared._VG.Cleaning.VgCleanableComponent>().Count();
     }
 
     [Test]
@@ -144,8 +146,9 @@ public sealed class VgHumanLifeTest
                 Assert.That(entMan.GetComponent<VgNutritionComponent>(human).Nutrition, Is.EqualTo(360));
             });
 
-            var puddle = entMan.EntityQuery<PuddleComponent>().Single();
-            Assert.That(solutions.TryGetSolution(puddle.Owner, puddle.SolutionName, out _, out var spilled));
+            // vg13 add_vomit_floor(active = 1): a pool holding the vomit and what came up with it.
+            var puddle = entMan.EntityQuery<Content.Shared._VG.Cleaning.VgCleanableComponent>().Single();
+            Assert.That(solutions.TryGetSolution(puddle.Owner, "vomit", out _, out var spilled));
             Assert.That(spilled!.GetTotalPrototypeQuantity("Vomit").Float(), Is.InRange(2, 5));
             Assert.That(spilled.GetTotalPrototypeQuantity("Iron").Float(), Is.EqualTo(3).Within(0.01f));
         });

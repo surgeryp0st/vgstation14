@@ -280,6 +280,7 @@
   id: VgMagboots
   ss14: ClothingShoesBootsMag
   states: { icon-on: ":magboots1", on-equipped-FEET: "icons/mob/feet.dmi:magboots1" }
+  components: [ { type: VgFootprints, tracks: VgFootprintsMagboots } ]
 - vg: /obj/item/clothing/mask/cigarette/pipe
   id: VgPipe
   ss14: SmokingPipe
@@ -379,11 +380,11 @@
 - { vg: /obj/item/clothing/head/nursehat, id: VgHeadNursehat, ss14: ClothingHeadNurseHat }
 - { vg: /obj/item/clothing/mask/surgical, id: VgMaskSurgical, ss14: ClothingMaskSterile }
 - { vg: /obj/item/clothing/mask/gas/mime, id: VgMaskGasMime, ss14: ClothingMaskMime }
-- { vg: /obj/item/clothing/shoes/jackboots, id: VgShoesJackboots, ss14: ClothingShoesBootsJack }
+- { vg: /obj/item/clothing/shoes/jackboots, id: VgShoesJackboots, ss14: ClothingShoesBootsJack, components: [ { type: VgFootprints, tracks: VgFootprintsBoots } ] }
 - { vg: /obj/item/clothing/shoes/laceup, id: VgShoesLaceup, ss14: ClothingShoesBootsLaceup }
 - { vg: /obj/item/clothing/shoes/leather, id: VgShoesLeather, ss14: ClothingShoesLeather }
-- { vg: /obj/item/clothing/shoes/workboots, id: VgShoesWorkboots, ss14: ClothingShoesBootsWork }
-- { vg: /obj/item/clothing/shoes/clown_shoes, id: VgShoesClownShoes, ss14: ClothingShoesClown }
+- { vg: /obj/item/clothing/shoes/workboots, id: VgShoesWorkboots, ss14: ClothingShoesBootsWork, components: [ { type: VgFootprints, tracks: VgFootprintsBoots } ] }
+- { vg: /obj/item/clothing/shoes/clown_shoes, id: VgShoesClownShoes, ss14: ClothingShoesClown, components: [ { type: VgFootprints, tracks: VgFootprintsClown } ] }
 - { vg: /obj/item/clothing/shoes/jestershoes, id: VgShoesJestershoes, ss14: ClothingShoesJester }
 - { vg: /obj/item/clothing/suit/apron, id: VgSuitApron, ss14: ClothingOuterApron }
 - { vg: /obj/item/clothing/suit/chef, id: VgSuitChef, ss14: ClothingOuterApronChef }

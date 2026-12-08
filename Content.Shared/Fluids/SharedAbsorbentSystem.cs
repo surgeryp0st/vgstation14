@@ -54,6 +54,15 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
         if (!args.CanReach || args.Handled)
             return;
 
+        // VG: vg13's mop cleans the floor and its messes (VgCleanableSystem).
+        var vgMop = new Content.Shared._VG.Cleaning.VgMopEvent(args.User, args.Target, args.ClickLocation);
+        RaiseLocalEvent(ent, ref vgMop);
+        if (vgMop.Handled)
+        {
+            args.Handled = true;
+            return;
+        }
+
         // /vg/: clicking an empty floor tile spills some of the mop's contents.
         if (args.Target is not { } target)
         {

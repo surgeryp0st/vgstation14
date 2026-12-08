@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/effects/fluidtracks.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "human1",
+      "directions": 4
+    },
+    {
+      "name": "human2",
+      "directions": 4
+    },
+    {
+      "name": "paw1",
+      "directions": 4
+    },
+    {
+      "name": "paw2",
+      "directions": 4
+    },
+    {
+      "name": "claw1",
+      "directions": 4
+    },
+    {
+      "name": "claw2",
+      "directions": 4
+    },
+    {
+      "name": "wheels",
+      "directions": 8
+    },
+    {
+      "name": "magboots1",
+      "directions": 4
+    },
+    {
+      "name": "magboots2",
+      "directions": 4
+    },
+    {
+      "name": "catbeast1",
+      "directions": 4
+    },
+    {
+      "name": "catbeast2",
+      "directions": 4
+    },
+    {
+      "name": "clown1",
+      "directions": 4
+    },
+    {
+      "name": "clown2",
+      "directions": 4
+    },
+    {
+      "name": "boots1",
+      "directions": 4
+    },
+    {
+      "name": "boots2",
+      "directions": 4
+    }
+  ]
+}

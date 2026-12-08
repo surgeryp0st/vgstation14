@@ -248,7 +248,7 @@ public sealed class VgEffectViralSputum : VgDiseaseEffect
             return;
 
         args.System.Emote(args.Mob, "Cough");
-        args.System.SpillInfected(args.Mob, "mucus", 3);
+        args.System.MessInfected(args.Mob, "VgViralSputum");
     }
 }
 

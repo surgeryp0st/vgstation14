@@ -1,0 +1,288 @@
+# vg13's floors (VgFloorSystem): no puddles. A spill does each reagent's floor reaction (vg13 reaction_turf()):
+# water and lube wet the floor (vg13 /obj/effect/overlay/puddle), blood and vomit leave a mess
+# (/obj/effect/decal/cleanable), and blood on the feet leaves footprints (/obj/effect/decal/cleanable/blood/tracks).
+# Messes aren't clickable (vg13 mouse_opacity = 0): a mop or soap used on the floor cleans them.
+
+# vg13 /obj/effect/overlay/puddle: slippery until it dries (VgWetFloor); VgSlip says how wet.
+- type: entity
+  id: VgWetFloor
+  name: wet floor
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/effects/water.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: wet_floor
+      map: [ "color" ]
+  - type: RandomSprite
+    available:
+    - color:
+        wet_floor: ""
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      slips:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        hard: false
+        layer:
+        - SlipLayer
+  - type: Slippery
+  - type: StepTrigger
+    intersectRatio: 0.2
+  - type: VgSlip
+    kind: Water
+  - type: VgWetFloor
+
+# vg13 /obj/effect/decal/cleanable.
+- type: entity
+  abstract: true
+  id: VgBaseMess
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    drawdepth: FloorObjects
+  - type: VgCleanable
+
+# vg13 /obj/effect/decal/cleanable/blood: drawn in the blood's colour, gets on feet for 5 steps (amount), soaks up the
+# blood, drips and writing already on its tile.
+- type: entity
+  parent: VgBaseMess
+  id: VgBlood
+  name: blood
+  description: It's thick and gooey. Perhaps it's the chef's cooking?
+  components:
+  - type: Sprite
+    sprite: _VG/effects/blood.rsi
+    layers:
+    - state: mfloor1
+      map: [ "color" ]
+  - type: RandomSprite
+    available:
+    - color: { mfloor1: "", mfloor2: "", mfloor3: "", mfloor4: "", mfloor5: "", mfloor6: "", mfloor7: "" }
+  - type: VgCleanable
+    amount: 5
+    blood: true
+    colorLayer: color
+    absorbs: [ VgBlood, VgBloodDrip ]
+
+# vg13 /obj/effect/decal/cleanable/blood/splatter: blood_splatter()'s big splash.
+- type: entity
+  parent: VgBlood
+  id: VgBloodSplatter
+  components:
+  - type: Sprite
+    layers:
+    - state: mgibbl1
+      map: [ "color" ]
+  - type: RandomSprite
+    available:
+    - color: { mgibbl1: "", mgibbl2: "", mgibbl3: "", mgibbl4: "", mgibbl5: "" }
+  - type: VgCleanable
+    amount: 2
+    blood: true
+    colorLayer: color
+    absorbs: [ VgBlood, VgBloodDrip ]
+
+# vg13 /obj/effect/decal/cleanable/blood/drip: a drop of a bleeding mob's blood; too little to track.
+- type: entity
+  parent: VgBlood
+  id: VgBloodDrip
+  name: drips of blood
+  description: Dried, crusty, and slightly upsetting.
+  components:
+  - type: Sprite
+    sprite: _VG/effects/drip.rsi
+    layers:
+    - state: "1"
+      map: [ "color" ]
+  - type: RandomSprite
+    available:
+    - color: { "1": "", "2": "", "3": "", "4": "", "5": "" }
+  - type: VgCleanable
+    amount: 0
+    blood: true
+    colorLayer: color
+    absorbs: [ VgBlood, VgBloodDrip ]
+
+# vg13 /obj/effect/decal/cleanable/blood/viralsputum: coughed up by the viral sputum symptom; black, and tracks like
+# blood.
+- type: entity
+  parent: VgBlood
+  id: VgViralSputum
+  name: viral sputum
+  description: It's black and nasty.
+  components:
+  - type: Sprite
+    sprite: _VG/mob/robots.rsi
+    layers:
+    - state: floor1
+      map: [ "color" ]
+  - type: RandomSprite
+    available:
+    - color: { floor1: "", floor2: "", floor3: "", floor4: "", floor5: "", floor6: "", floor7: "" }
+  - type: VgCleanable
+    amount: 5
+    blood: true
+    color: "#030303"
+    colorLayer: color
+    absorbs: [ VgBlood, VgBloodDrip ]
+
+# vg13 /obj/effect/decal/cleanable/vomit: tracks like blood, in vomit yellow (basecolor).
+- type: entity
+  parent: VgBaseMess
+  id: VgVomit
+  name: vomit
+  description: Gosh, how unpleasant.
+  components:
+  - type: Sprite
+    sprite: _VG/effects/blood.rsi
+    layers:
+    - state: vomit_1
+      map: [ "color" ]
+  - type: RandomSprite
+    available:
+    - color: { vomit_1: "", vomit_2: "", vomit_3: "", vomit_4: "" }
+  - type: VgCleanable
+    amount: 2
+    color: "#FFFF99"
+
+# vg13 /obj/effect/decal/cleanable/vomit/active (add_vomit_floor(active = 1)): a small pool you can scoop up, holding
+# the vomit and what came up with it, until it dries.
+- type: entity
+  parent: VgVomit
+  id: VgVomitActive
+  description: A small pool of vomit. Gosh, how unpleasant.
+  components:
+  - type: Clickable
+  - type: Solution
+    id: vomit
+    solution:
+      maxVol: 10
+  - type: DrainableSolution
+    solution: vomit
+  - type: RefillableSolution
+    solution: vomit
+  - type: VgDrying
+    dryName: vg-vomit-dry-name
+
+# vg13 /obj/effect/decal/cleanable/mucus: a sneeze.
+- type: entity
+  parent: VgBaseMess
+  id: VgMucus
+  name: mucus
+  description: Disgusting mucus.
+  components:
+  - type: Sprite
+    sprite: _VG/effects/blood.rsi
+    state: mucus
+
+# vg13 /obj/effect/decal/cleanable/flour.
+- type: entity
+  parent: VgBaseMess
+  id: VgFlour
+  name: flour
+  description: It's still good. Four second rule!
+  components:
+  - type: Sprite
+    sprite: _VG/effects/effects.rsi
+    state: flour
+
+# vg13 /obj/effect/decal/cleanable/blood/tracks/footprints: one per tile and kind, a mark for each way they came in
+# and went out (VgTracks, drawn by the client's VgTracksVisualsSystem).
+- type: entity
+  parent: VgBaseMess
+  id: VgFootprints
+  name: wet footprints
+  description: Whoops...
+  components:
+  - type: Sprite
+    sprite: _VG/effects/fluidtracks.rsi
+    noRot: true
+    layers: []
+  - type: VgTracks
+    comingState: human1
+    goingState: human2
+
+- type: entity
+  parent: VgFootprints
+  id: VgFootprintsVox
+  components:
+  - type: VgTracks
+    comingState: claw1
+    goingState: claw2
+
+- type: entity
+  parent: VgFootprints
+  id: VgFootprintsMagboots
+  components:
+  - type: VgTracks
+    comingState: magboots1
+    goingState: magboots2
+
+- type: entity
+  parent: VgFootprints
+  id: VgFootprintsBoots
+  components:
+  - type: VgTracks
+    comingState: boots1
+    goingState: boots2
+
+- type: entity
+  parent: VgFootprints
+  id: VgFootprintsClown
+  components:
+  - type: VgTracks
+    comingState: clown1
+    goingState: clown2
+
+- type: entity
+  parent: VgFootprints
+  id: VgFootprintsCatbeast
+  components:
+  - type: VgTracks
+    comingState: catbeast1
+    goingState: catbeast2
+
+# vg13 /obj/effect/decal/cleanable/blood/tracks/wheels: both ways drawn with the one mark.
+- type: entity
+  parent: VgFootprints
+  id: VgTracksWheels
+  name: wet tracks
+  description: They look like tracks left by wheels.
+  components:
+  - type: VgTracks
+    comingState: wheels
+    goingState: null
+
+# SS14's mapped puddles are vg13's messes (vg13 has no puddles).
+- type: entity
+  parent: VgBlood
+  id: PuddleBlood
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgBloodDrip
+  id: PuddleBloodSmall
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgVomit
+  id: PuddleVomit
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgFlour
+  id: PuddleFlour
+  categories: [ HideSpawnMenu ]
