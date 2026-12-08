@@ -157,6 +157,40 @@ public sealed partial class VgGeneticsSystem
     }
 
     /// <summary>
+    ///     vg13 multicolor_skin_r/g/b: the skin colour of a species that has one (slime people), or null without a
+    ///     visual body.
+    /// </summary>
+    public Color? GetSkinColor(EntityUid uid)
+    {
+        if (!_visualBody.TryGatherMarkingsData(uid, HairLayers, out var profiles, out _, out _))
+            return null;
+
+        foreach (var profile in profiles.Values)
+        {
+            return profile.SkinColor;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    ///     vg13 multicolor_skin_r/g/b = ..., update_body().
+    /// </summary>
+    public void SetSkinColor(EntityUid uid, Color colour)
+    {
+        if (!_visualBody.TryGatherMarkingsData(uid, HairLayers, out var profiles, out _, out _))
+            return;
+
+        var newProfiles = new Dictionary<Robust.Shared.Prototypes.ProtoId<OrganCategoryPrototype>, OrganProfileData>();
+        foreach (var (category, profile) in profiles)
+        {
+            newProfiles[category] = profile with { SkinColor = colour };
+        }
+
+        _visualBody.ApplyProfiles(uid, newProfiles);
+    }
+
+    /// <summary>
     ///     The marking ID of a hair layer's style, or null if bald or clean-shaven.
     /// </summary>
     public string? GetHairStyle(EntityUid uid, HumanoidVisualLayers layer)

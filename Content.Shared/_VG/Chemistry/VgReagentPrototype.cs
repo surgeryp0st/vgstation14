@@ -34,6 +34,12 @@ public sealed partial class VgReagentPrototype : IPrototype, IInheritingPrototyp
     public float Metabolism = DefaultMetabolism;
 
     /// <summary>
+    ///     vg13 CHEMFLAG_NOTREMOVABLE (thallium): charcoal doesn't take it out and it doesn't come up with vomit.
+    /// </summary>
+    [DataField]
+    public bool NotRemovable;
+
+    /// <summary>
     ///     vg13 overdose_am: overdosing starts at this many units in the body. 0 for never.
     /// </summary>
     [DataField]

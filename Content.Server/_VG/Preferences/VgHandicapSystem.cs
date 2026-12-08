@@ -184,8 +184,8 @@ public sealed partial class VgHandicapSystem : EntitySystem
                 _status.AddHalloss(ent, 20);
         }
 
-        // vg13 avoids stunlocks: nothing below while paralysed.
-        if (_status.IsParalysed(ent))
+        // vg13 avoids stunlocks: nothing below while paralysed (paralysis > 1; sleeping doesn't count).
+        if (_status.ParalysisTicks(ent) > 1)
             return;
 
         if (comp.Has(VgDisability.Asthma) && _random.Prob(0.002f))

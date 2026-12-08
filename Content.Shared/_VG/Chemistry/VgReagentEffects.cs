@@ -20,6 +20,12 @@ public static class VgChemistry
     /// <summary>
     ///     vg13 /datum/reagent/ethanol and its subtypes: the reagents with a <see cref="VgEthanol"/> effect.
     /// </summary>
+    /// <summary>vg13 CHEMFLAG_NOTREMOVABLE.</summary>
+    public static bool NotRemovable(IPrototypeManager proto, string reagent)
+    {
+        return proto.TryIndex<VgReagentPrototype>(reagent, out var vg) && vg.NotRemovable;
+    }
+
     public static bool IsEthanol(IPrototypeManager proto, string reagent)
     {
         return proto.TryIndex<VgReagentPrototype>(reagent, out var vg) && vg.Effects.Any(e => e is VgEthanol);
@@ -494,9 +500,10 @@ public sealed partial class VgActivatedCharcoal : VgReagentEffect
         }
 
         var found = false;
+        var proto = IoCManager.Resolve<IPrototypeManager>();
         foreach (var reagent in args.Contents)
         {
-            if (Keep.Contains(reagent))
+            if (Keep.Contains(reagent) || VgChemistry.NotRemovable(proto, reagent))
                 continue;
 
             args.RemoveReagent(reagent, 15 * VgChemistry.Rem);

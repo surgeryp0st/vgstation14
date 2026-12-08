@@ -151,13 +151,17 @@ public abstract partial class SharedVgBodySystem
     }
 
     /// <summary>
-    ///     vg13 handle_disabilities() brain damage effects.
+    ///     vg13 handle_disabilities() brain damage effects. Gibberish and drooling at 60 and up are the server's
+    ///     (VgHumanLifeSystem), as speech is.
     /// </summary>
-    /// <remarks>TODO VG: gibberish and drooling at 60+, once vg13 speech is in.</remarks>
     private void ProcessBrainLoss(Entity<VgBodyComponent> ent)
     {
         var brain = ent.Comp.BrainLoss;
         if (brain <= 0)
+            return;
+
+        // vg13 avoids stunlocks: none of it while paralysed.
+        if (_status.ParalysisTicks(ent) > 1)
             return;
 
         if (brain > 50 && Prob(1.5f))

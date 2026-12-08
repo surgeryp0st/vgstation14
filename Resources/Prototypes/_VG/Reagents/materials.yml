@@ -4,7 +4,7 @@
 # VgBodySystem.Blood.cs. Gold, silver and iron do nothing in the body, as in vg13.
 # Not ported: phazon's random mutations (wait on genetics), diamond dust healing golems (no golems), zeta dust's
 # reticulite and its burning splash on wounds, wax taking dyes, uranium's green glow decal and plant mutations,
-# thallium being unremovable, fission (no reactor), and killer pheromones (retaliating mobs).
+# fission (no reactor), and killer pheromones (retaliating mobs).
 
 # vg13 plasma: 3 REM of toxin a tick (not for plasmamen), and it eats inaprovaline.
 - type: vgReagent
@@ -227,6 +227,7 @@
 - type: vgReagent
   id: thallium
   metabolism: 0.1
+  notRemovable: true
   effects:
   - !type:VgAdjustDamage
     type: Toxin

@@ -194,7 +194,7 @@
   id: mustard_powder
   nutrimentFactor: 0.6 # 3 * REAGENTS_METABOLISM
 
-# vg13 spaghetti: mom's spaghetti. Not ported: the spilled spaghetti on the floor and its splat.
+# vg13 spaghetti: mom's spaghetti.
 - type: reagent
   id: spaghetti
   name: reagent-name-vg-spaghetti
@@ -225,6 +225,9 @@
         lines: [ vg-emote-spills-spaghetti ]
       - !type:VgMessage
         message: vg-spaghetti-spill
+      - !type:VgSpawnNear
+        entity: VgSpaghettiSpill
+        sound: /Audio/_VG/Effects/splat.ogg
 
 - type: reagent
   id: dippingsauce

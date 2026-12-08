@@ -1,0 +1,18 @@
+# vg13 /obj/effect/decal/cleanable/spaghetti_spill: what spaghetti in a pocket, or in the stomach, leaves on the floor.
+- type: entity
+  id: VgSpaghettiSpill
+  name: spilled spaghetti
+  description: A result of bursting into treats from awkward situations.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: VgCleanable
+  - type: Sprite
+    sprite: _VG/effects/tomatodecal.rsi
+    state: smashed_spaghetti
+    drawdepth: FloorObjects
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+    canCollide: false

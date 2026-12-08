@@ -5,3 +5,25 @@
   - /Audio/_VG/Effects/bonebreak2.ogg
   - /Audio/_VG/Effects/bonebreak3.ogg
   - /Audio/_VG/Effects/bonebreak4.ogg
+
+# vg13 scarySounds (__DEFINES/setup.dm): what you hear, now and then, standing in complete darkness.
+- type: soundCollection
+  id: VgScarySounds
+  files:
+  - /Audio/_VG/Hallucination/thudswoosh.ogg
+  - /Audio/_VG/Hallucination/Taser.ogg
+  - /Audio/_VG/Hallucination/armbomb.ogg
+  - /Audio/_VG/Hallucination/hiss1.ogg
+  - /Audio/_VG/Hallucination/hiss2.ogg
+  - /Audio/_VG/Hallucination/hiss3.ogg
+  - /Audio/_VG/Hallucination/hiss4.ogg
+  - /Audio/_VG/Hallucination/hiss5.ogg
+  - /Audio/_VG/Hallucination/hiss6.ogg
+  - /Audio/_VG/Hallucination/Glassbr1.ogg
+  - /Audio/_VG/Hallucination/Glassbr2.ogg
+  - /Audio/_VG/Hallucination/Glassbr3.ogg
+  - /Audio/_VG/Hallucination/Welder.ogg
+  - /Audio/_VG/Hallucination/Welder2.ogg
+  - /Audio/_VG/Hallucination/airlock.ogg
+  - /Audio/_VG/Effects/footstep/clownstep1.ogg
+  - /Audio/_VG/Effects/footstep/clownstep2.ogg

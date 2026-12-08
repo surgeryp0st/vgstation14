@@ -37,6 +37,7 @@
 
 - type: vgSpecies
   id: Diona
+  requireLight: true
   dionaLiver: true
   isPlant: true
   sweats: true
@@ -102,6 +103,7 @@
 
 - type: vgSpecies
   id: Insectoid
+  noBald: true
   sweats: true
   burnMod: 1.1
   toxMod: 0.5
@@ -121,6 +123,7 @@
 
 - type: vgSpecies
   id: Mushroom
+  noBald: true
   noBreathe: true
   noMouth: true
   isPlant: true

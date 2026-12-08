@@ -13,6 +13,21 @@ public sealed partial class VgSpeciesPrototype : IPrototype
     [IdDataField]
     public string ID { get; private set; } = default!;
 
+    /// <summary>vg13 isslimeperson().</summary>
+    public const string Slime = "Slime";
+
+    /// <summary>
+    ///     vg13 anatomy_flags NO_BALD: radiation doesn't take the hair.
+    /// </summary>
+    [DataField]
+    public bool NoBald;
+
+    /// <summary>
+    ///     vg13 flags REQUIRE_LIGHT: light feeds the mob and darkness starves it.
+    /// </summary>
+    [DataField]
+    public bool RequireLight;
+
     /// <summary>
     ///     vg13 attack_verb: what an empty-hand harm attack is called.
     /// </summary>

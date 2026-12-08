@@ -16,6 +16,7 @@ public sealed partial class VgNutritionSystem : EntitySystem
     [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private VgPopupSystem _popup = default!;
+    [Dependency] private Content.Shared._VG.Species.VgSpeciesSystem _species = default!;
 
     // SS14's hunger alerts, which show the same states as vg13's food alert (hungry, starving).
     private static readonly ProtoId<AlertPrototype> HungryAlert = "Peckish";
@@ -81,6 +82,10 @@ public sealed partial class VgNutritionSystem : EntitySystem
         {
             if (comp.OverEatDuration < 600)
                 comp.OverEatDuration++;
+
+            // vg13 isslimeperson(): a slime person never holds more than this.
+            if (_species.Get(ent)?.ID == Content.Shared._VG.Species.VgSpeciesPrototype.Slime)
+                comp.Nutrition = VgNutritionComponent.OverEatThreshold;
         }
         else if (comp.OverEatDuration > 1)
         {
