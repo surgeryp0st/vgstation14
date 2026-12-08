@@ -16,6 +16,7 @@
   categories:
   - Tools
   completetime: 1
+  applyMaterialDiscount: false # an upgraded lathe would make them for less than they recycle into
   materials:
     Steel: 500
     Glass: 50
@@ -26,6 +27,7 @@
   categories:
   - Tools
   completetime: 1
+  applyMaterialDiscount: false # an upgraded lathe would make them for less than they recycle into
   materials:
     Steel: 1000
     Glass: 200
@@ -36,6 +38,7 @@
   categories:
   - Tools
   completetime: 1
+  applyMaterialDiscount: false # an upgraded lathe would make them for less than they recycle into
   materials:
     Steel: 1000
     Glass: 500
@@ -46,6 +49,7 @@
   categories:
   - Tools
   completetime: 1
+  applyMaterialDiscount: false # an upgraded lathe would make them for less than they recycle into
   materials:
     Steel: 500
     Glass: 50
@@ -56,6 +60,7 @@
   categories:
   - Tools
   completetime: 1
+  applyMaterialDiscount: false # an upgraded lathe would make them for less than they recycle into
   materials:
     Steel: 500
     Glass: 50
@@ -66,6 +71,7 @@
   categories:
   - Tools
   completetime: 1
+  applyMaterialDiscount: false # an upgraded lathe would make them for less than they recycle into
   materials:
     Steel: 800
     Glass: 200

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/ammo.dmi",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/ammo.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/beretta.dmi",
   "size": {
     "x": 32,
     "y": 32
@@ -1254,6 +1254,57 @@
     },
     {
       "name": "m380AUTO_n-10"
+    },
+    {
+      "name": "beretta_mag"
+    },
+    {
+      "name": "beretta_mag_n-0"
+    },
+    {
+      "name": "beretta_mag_n-1"
+    },
+    {
+      "name": "beretta_mag_n-2"
+    },
+    {
+      "name": "beretta_mag_n-3"
+    },
+    {
+      "name": "beretta_mag_n-4"
+    },
+    {
+      "name": "beretta_mag_n-5"
+    },
+    {
+      "name": "beretta_mag_n-6"
+    },
+    {
+      "name": "beretta_mag_n-7"
+    },
+    {
+      "name": "beretta_mag_n-8"
+    },
+    {
+      "name": "beretta_mag_n-9"
+    },
+    {
+      "name": "beretta_mag_n-10"
+    },
+    {
+      "name": "beretta_mag_n-11"
+    },
+    {
+      "name": "beretta_mag_n-12"
+    },
+    {
+      "name": "beretta_mag_n-13"
+    },
+    {
+      "name": "beretta_mag_n-14"
+    },
+    {
+      "name": "beretta_mag_n-15"
     },
     {
       "name": "automag-mag_n-0"

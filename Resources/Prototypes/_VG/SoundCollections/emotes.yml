@@ -1,0 +1,55 @@
+# vg13's emote sounds (code/game/sound.dm): screams and coughs, picked by Content.Shared/_VG/Chat/SharedChatSystem.VgEmoteSounds.cs.
+- type: soundCollection
+  id: VgMaleScreams
+  files:
+  - /Audio/_VG/Voice/Emotes/malescream1.ogg
+  - /Audio/_VG/Voice/Emotes/malescream2.ogg
+  - /Audio/_VG/Voice/Emotes/malescream3.ogg
+  - /Audio/_VG/Voice/Emotes/malescream4.ogg
+  - /Audio/_VG/Voice/Emotes/malescream5.ogg
+  - /Audio/_VG/Voice/Emotes/wilhelm.ogg
+  - /Audio/_VG/Voice/Emotes/goofy.ogg
+
+- type: soundCollection
+  id: VgFemaleScreams
+  files:
+  - /Audio/_VG/Voice/Emotes/femalescream1.ogg
+  - /Audio/_VG/Voice/Emotes/femalescream2.ogg
+  - /Audio/_VG/Voice/Emotes/femalescream3.ogg
+  - /Audio/_VG/Voice/Emotes/femalescream4.ogg
+  - /Audio/_VG/Voice/Emotes/femalescream5.ogg
+
+- type: soundCollection
+  id: VgVoxShrieks
+  files:
+  - /Audio/_VG/Voice/Emotes/shriek1.ogg
+
+- type: soundCollection
+  id: VgInsectoidChitters
+  files:
+  - /Audio/_VG/Voice/Emotes/hiss1.ogg
+  - /Audio/_VG/Voice/Emotes/hiss2.ogg
+  - /Audio/_VG/Voice/Emotes/hiss3.ogg
+
+- type: soundCollection
+  id: VgTajaranScreams
+  files:
+  - /Audio/_VG/Voice/Emotes/tom_scream1.ogg
+  - /Audio/_VG/Voice/Emotes/tom_scream2.ogg
+  - /Audio/_VG/Voice/Emotes/tom_scream3.ogg
+
+- type: soundCollection
+  id: VgMaleCoughs
+  files:
+  - /Audio/_VG/Voice/Emotes/cough_m1.ogg
+  - /Audio/_VG/Voice/Emotes/cough_m2.ogg
+  - /Audio/_VG/Voice/Emotes/cough_m3.ogg
+  - /Audio/_VG/Voice/Emotes/cough_m4.ogg
+
+- type: soundCollection
+  id: VgFemaleCoughs
+  files:
+  - /Audio/_VG/Voice/Emotes/cough_f1.ogg
+  - /Audio/_VG/Voice/Emotes/cough_f2.ogg
+  - /Audio/_VG/Voice/Emotes/cough_f3.ogg
+  - /Audio/_VG/Voice/Emotes/cough_f4.ogg

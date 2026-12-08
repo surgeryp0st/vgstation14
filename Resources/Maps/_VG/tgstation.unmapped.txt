@@ -2,14 +2,12 @@
 20	/obj/effect/landmark blobstart
 17	/obj/effect/landmark xeno_spawn
 13	/obj/machinery/media/receiver/boombox/wallmount/muzak
-12	/obj/item/ammo_storage/magazine/m380auto
 11	/obj/item/weapon/camera_assembly
 10	/obj/item/weapon/storage/box/labels
 9	/obj/machinery/atm
 9	/obj/machinery/turret
 8	/obj/docking_port/shuttle
 8	/obj/item/device/taperecorder
-8	/obj/item/ammo_storage/magazine/m380auto/rubber
 6	/obj/item/beacon
 6	/obj/structure/reagent_dispensers/silicate
 6	/obj/item/weapon/book/manual/security_antag_guide
@@ -25,7 +23,6 @@
 4	/obj/item/weapon/stock_parts/micro_laser/high
 4	/obj/machinery/shieldgen
 4	/obj/machinery/vending
-4	/obj/item/weapon/gun/projectile/glock
 4	/obj/item/weapon/grenade/chem_grenade
 4	/obj/item/weapon/table_parts/wood/poker
 3	/obj/item/weapon/storage/bag/plasticbag
@@ -50,7 +47,6 @@
 3	/obj/machinery/mech_bay_recharge_floor
 3	/obj/machinery/computer/shuttle_control/research
 3	/obj/machinery/computer/mech_bay_power_console/autolink_west
-3	/obj/item/weapon/gun/energy/ionrifle
 3	/obj/machinery/turretid
 3	/obj/item/device/rcd/rpd
 3	/obj/item/device/megaphone
@@ -94,14 +90,12 @@
 2	/obj/machinery/computer/communications
 2	/obj/structure/fireaxecabinet
 2	/obj/machinery/ai_slipper
-2	/obj/item/weapon/gun/projectile/automatic/vector
 2	/obj/item/weapon/planning_frame
 2	/obj/machinery/media/receiver/boombox
 2	/obj/machinery/computer/atmoscontrol
 2	/obj/machinery/atmospherics/pipe/layer_adapter/supply/visible
 2	/obj/machinery/atmospherics/pipe/layer_adapter/scrubbers/visible
 2	/obj/item/device/device_analyser
-2	/obj/item/ammo_storage/magazine/m380auto/practice
 2	/obj/item/device/modkit/gold_rig
 2	/obj/machinery/sweet
 2	/obj/machinery/chem_dispenser/mapping
@@ -276,7 +270,6 @@
 1	/obj/structure/particle_accelerator/power_box
 1	/obj/structure/particle_accelerator/particle_emitter/center
 1	/obj/item/toy/gasha/engi
-1	/obj/item/ammo_storage/box/b380auto/rubber
 1	/obj/machinery/bot/secbot
 1	/obj/item/weapon/secbot_assembly
 1	/obj/machinery/computer/aiupload/longrange
@@ -296,7 +289,6 @@
 1	/obj/item/toy/gasha/AI
 1	/obj/machinery/r_n_d/blueprinter
 1	/obj/machinery/r_n_d/fabricator/mechanic_fab/flatpacker
-1	/obj/item/ammo_storage/box/b380auto/practice
 1	/obj/machinery/suit_storage_unit/captain
 1	/obj/structure/displaycase/captains_laser
 1	/obj/machinery/computer/teleporter

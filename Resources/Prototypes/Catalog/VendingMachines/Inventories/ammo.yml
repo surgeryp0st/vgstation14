@@ -4,15 +4,15 @@
   - name: vending-machine-category-ammunition
     icon: { entity: MagazineBoxPistol }
     startingInventory:
-      MagazineBoxCaselessRifle: 6
-      MagazineBoxCaselessRiflePractice: 3
-      MagazineBoxLightRifleBig: 6
-      MagazineBoxLightRiflePractice: 3
+      # VG: SS14-only gun, off the station: MagazineBoxCaselessRifle: 6
+      # VG: SS14-only gun, off the station: MagazineBoxCaselessRiflePractice: 3
+      # VG: SS14-only gun, off the station: MagazineBoxLightRifleBig: 6
+      # VG: SS14-only gun, off the station: MagazineBoxLightRiflePractice: 3
       MagazineBoxMagnum: 6
-      MagazineBoxMagnumPractice: 3
+      # VG: SS14-only gun, off the station: MagazineBoxMagnumPractice: 3
       MagazineBoxPistol: 6
-      MagazineBoxPistolPractice: 3
-      MagazineBoxRifle: 6
-      MagazineBoxRiflePractice: 3
+      # VG: SS14-only gun, off the station: MagazineBoxPistolPractice: 3
+      # VG: SS14-only gun, off the station: MagazineBoxRifle: 6
+      # VG: SS14-only gun, off the station: MagazineBoxRiflePractice: 3
       BoxLethalshot: 6
-      BoxShotgunPractice: 3
+      # VG: SS14-only gun, off the station: BoxShotgunPractice: 3

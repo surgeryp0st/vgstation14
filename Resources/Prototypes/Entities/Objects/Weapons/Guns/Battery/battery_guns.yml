@@ -181,7 +181,8 @@
 - type: entity
   name: retro laser blaster
   parent: [BaseWeaponBatterySmall, BaseMajorContraband]
-  id: WeaponLaserGun
+  id: SS14WeaponLaserGun # VG: dormant; WeaponLaserGun is vg13's VgGunLaserRetro
+  categories: [ HideSpawnMenu ] # VG
   description: A weapon using light amplified by the stimulated emission of radiation.
   components:
   - type: Sprite
@@ -325,13 +326,15 @@
 - type: entity
   name: laser carbine
   parent: [BaseLaserRifle, BaseGunWieldable, BaseSecurityContraband]
-  id: WeaponLaserCarbine
+  id: SS14WeaponLaserCarbine # VG: dormant; WeaponLaserCarbine is vg13's VgGunLaser
+  categories: [ HideSpawnMenu ] # VG
   description: Favoured by Nanotrasen Security for being cheap and easy to use.
 
 - type: entity
   name: practice laser carbine
   parent: [BaseLaserRifle, BaseGunWieldable]
-  id: WeaponLaserCarbinePractice
+  id: SS14WeaponLaserCarbinePractice # VG: dormant; WeaponLaserCarbinePractice is vg13's VgGunLaserPractice
+  categories: [ HideSpawnMenu ] # VG
   description: This modified laser carbine fires nearly harmless beams in the 40-watt range, for target practice.
   components:
   - type: StaticPrice
@@ -344,7 +347,8 @@
 - type: entity
   name: pulse pistol
   parent: [BaseWeaponBatterySmall, BaseDeathSquadContraband]
-  id: WeaponPulsePistol
+  id: SS14WeaponPulsePistol # VG: dormant; WeaponPulsePistol is vg13's VgGunPulseM1911
+  categories: [ HideSpawnMenu ] # VG
   description: A state-of-the-art energy pistol favoured as a sidearm by elite Nanotrasen operatives.
   components:
   - type: Sprite
@@ -384,7 +388,8 @@
 - type: entity
   name: pulse carbine
   parent: [BaseWeaponBattery, BaseGunWieldable, BaseDeathSquadContraband]
-  id: WeaponPulseCarbine
+  id: SS14WeaponPulseCarbine # VG: dormant; WeaponPulseCarbine is vg13's VgGunPulseRifle
+  categories: [ HideSpawnMenu ] # VG
   description: A high-tech energy carbine favoured by elite Nanotrasen operatives.
   components:
   - type: Item
@@ -422,7 +427,8 @@
 - type: entity
   name: pulse rifle
   parent: [BaseWeaponBattery, BaseGunWieldable, BaseDeathSquadContraband]
-  id: WeaponPulseRifle
+  id: SS14WeaponPulseRifle # VG: dormant; WeaponPulseRifle is vg13's VgGunPulseRifle
+  categories: [ HideSpawnMenu ] # VG
   description: A weapon almost as infamous as its users.
   components:
   - type: Item
@@ -458,7 +464,8 @@
 - type: entity
   name: laser cannon
   parent: [BaseWeaponBattery, BaseGunWieldable, BaseSecurityContraband]
-  id: WeaponLaserCannon
+  id: SS14WeaponLaserCannon # VG: dormant; WeaponLaserCannon is vg13's VgGunLaserCannon
+  categories: [ HideSpawnMenu ] # VG
   description: A heavy duty, high powered laser weapon.
   components:
   - type: Item
@@ -527,7 +534,8 @@
 - type: entity
   name: x-ray cannon
   parent: [BaseWeaponBattery, BaseGunWieldable, BaseSecurityContraband]
-  id: WeaponXrayCannon
+  id: SS14WeaponXrayCannon # VG: dormant; WeaponXrayCannon is vg13's VgGunXray
+  categories: [ HideSpawnMenu ] # VG
   description: An experimental weapon that uses concentrated x-ray energy against its target.
   components:
   - type: Item
@@ -604,7 +612,8 @@
 - type: entity
   name: disabler
   parent: [WeaponDisablerPractice, BaseSecurityCommandContraband]
-  id: WeaponDisabler
+  id: SS14WeaponDisabler # VG: dormant; WeaponDisabler is vg13's VgGunTaser
+  categories: [ HideSpawnMenu ] # VG
   description: A self-defense weapon that exhausts organic targets, weakening them until they collapse.
   components:
   - type: Sprite
@@ -673,7 +682,8 @@
 - type: entity
   name: taser
   parent: [BaseWeaponBatterySmall, BaseSecurityContraband]
-  id: WeaponTaser
+  id: SS14WeaponTaser # VG: dormant; WeaponTaser is vg13's VgGunTaser
+  categories: [ HideSpawnMenu ] # VG
   description: A low-capacity, energy-based stun gun used by security teams to subdue targets at close range.
   components:
   - type: Tag
@@ -711,7 +721,7 @@
 
 - type: entity
   name: elite taser
-  parent: [ BaseTaskForceContraband, WeaponTaser ]
+  parent: [ BaseTaskForceContraband, SS14WeaponTaser ]
   id: WeaponTaserSuper
   suffix: ADMEME
   description: A low-capacity, energy-based stun gun used by elite security teams to disable even the toughest of targets.
@@ -729,7 +739,8 @@
 - type: entity
   name: antique laser pistol
   parent: [BaseWeaponBatterySmall, BaseGrandTheftContraband]
-  id: WeaponAntiqueLaser
+  id: SS14WeaponAntiqueLaser # VG: dormant; WeaponAntiqueLaser is vg13's VgGunLaserCaptain
+  categories: [ HideSpawnMenu ] # VG
   description: This is an antique laser pistol. All craftsmanship is of the highest quality. It is decorated with a mahogany grip and chrome filigree. The object menaces with spikes of energy. On the item is an image of a captain and a clown. The clown is dead. The captain is striking a heroic pose.
   components:
   - type: Sprite
@@ -774,7 +785,8 @@
 - type: entity
   name: advanced laser pistol
   parent: [BaseWeaponBatterySmall, BaseSecurityContraband]
-  id: WeaponAdvancedLaser
+  id: SS14WeaponAdvancedLaser # VG: dormant; WeaponAdvancedLaser is vg13's VgGunNuclear
+  categories: [ HideSpawnMenu ] # VG
   description: An experimental high-energy laser pistol with a self-charging nuclear battery.
   components:
   - type: Item
@@ -1041,7 +1053,7 @@
     price: 100
 
 - type: entity
-  parent: [BaseXenoborgContraband, WeaponAdvancedLaser]
+  parent: [BaseXenoborgContraband, SS14WeaponAdvancedLaser]
   id: WeaponLaserGunXenoborg
   name: xenoborg laser gun
   components:
@@ -1056,7 +1068,7 @@
       map: [ "enum.GunVisualLayers.MagUnshaded" ]
 
 - type: entity
-  parent: [BaseXenoborgContraband, WeaponLaserCannon]
+  parent: [BaseXenoborgContraband, SS14WeaponLaserCannon]
   id: WeaponLaserCannonXenoborg
   name: xenoborg laser cannon
   components:
@@ -1082,7 +1094,7 @@
     maxAngle: 2
 
 - type: entity
-  parent: [BaseXenoborgContraband, WeaponAdvancedLaser]
+  parent: [BaseXenoborgContraband, SS14WeaponAdvancedLaser]
   id: WeaponBurstFireLaserXenoborg
   name: xenoborg burst fire laser
   description: An alien weapon, channelling a burst-fire laser through a prism, causing targets to burst into fire.
@@ -1139,3 +1151,64 @@
     - TargetSource
   - type: AutoLinkTransmitter
     channel: XenoborgGuidedMissileLauncher
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGunLaserRetro
+  id: WeaponLaserGun
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunLaser
+  id: WeaponLaserCarbine
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunLaserPractice
+  id: WeaponLaserCarbinePractice
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunPulseM1911
+  id: WeaponPulsePistol
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunPulseRifle
+  id: WeaponPulseCarbine
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunPulseRifle
+  id: WeaponPulseRifle
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunLaserCannon
+  id: WeaponLaserCannon
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunXray
+  id: WeaponXrayCannon
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunTaser
+  id: WeaponDisabler
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunTaser
+  id: WeaponTaser
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunLaserCaptain
+  id: WeaponAntiqueLaser
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunNuclear
+  id: WeaponAdvancedLaser
+  categories: [ HideSpawnMenu ]

@@ -2651,6 +2651,48 @@
   - type: Item
     sprite: _VG/obj/reskin/boxbuckshotshells.rsi
 
+# vg13 /obj/item/weapon/storage/box/lethalshells
+- type: entity
+  parent: VgBoxBeanbagShells
+  id: VgBoxSlugShells
+  name: "12-gauge slugs"
+  description: "The box claims that these slugs have a near-perfect accuracy rating when used in defense situations."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/boxslugshells.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/boxslugshells.rsi
+  - type: BallisticAmmoProvider
+    proto: VgCasingShotgun
+
+# vg13 /obj/item/weapon/storage/box/stunshells
+- type: entity
+  parent: VgBoxBeanbagShells
+  id: VgBoxStunShells
+  name: "12-gauge stun shells"
+  description: "The box claims to only cause minor bruising and discomfort in \"neutralized hostiles\"."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/boxstunshells.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/boxstunshells.rsi
+  - type: BallisticAmmoProvider
+    proto: VgCasingShotgunStunshell
+
+# vg13 /obj/item/weapon/storage/box/dartshells
+- type: entity
+  parent: VgBoxBeanbagShells
+  id: VgBoxDartShells
+  name: "12-gauge darts"
+  description: "Fujinsei brand toxic darts. A red label forbids modifying these shells with alterative chemical payloads."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/boxdartshells.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/boxdartshells.rsi
+  - type: BallisticAmmoProvider
+    proto: VgCasingShotgunDart
+
 # vg13 /obj/item/weapon/storage/box/lights/mixed
 - type: entity
   parent: SS14BoxLightMixed

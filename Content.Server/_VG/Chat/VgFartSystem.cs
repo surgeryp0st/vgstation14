@@ -8,6 +8,9 @@ using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chat;
 using Content.Shared.Chemistry.Components;
+using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Clumsy.Components;
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Mind;
@@ -52,6 +55,8 @@ public sealed class VgFartSystem : EntitySystem
     [Dependency] private ThrowingSystem _throwing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private VgStatusSystem _status = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
     public const string Emote = "VgFart";
     public static readonly TimeSpan Cooldown = TimeSpan.FromSeconds(20);
@@ -64,6 +69,8 @@ public sealed class VgFartSystem : EntitySystem
     private static readonly SoundSpecifier ToxicSound = new SoundPathSpecifier("/Audio/_VG/Effects/superfart.ogg");
     private static readonly SoundSpecifier StrainSound = new SoundPathSpecifier("/Audio/Effects/smoke.ogg");
     private static readonly SoundSpecifier ClownSound = new SoundCollectionSpecifier("VgClownFart");
+    private static readonly SoundSpecifier SadTrombone = new SoundPathSpecifier("/Audio/_VG/Voice/Emotes/sadtrombone.ogg");
+    public static readonly TimeSpan SadTromboneCooldown = TimeSpan.FromSeconds(60);
 
     public override void Initialize()
     {
@@ -92,8 +99,33 @@ public sealed class VgFartSystem : EntitySystem
             ignoreActionBlocker: true);
     }
 
+    /// <summary>
+    ///     vg13 /datum/emote/living/deathgasp: the last breath of the clumsy, and of anyone with honk serum in them,
+    ///     comes with a sad trombone, once a minute at most.
+    /// </summary>
+    private void OnDeathgasp(EntityUid uid)
+    {
+        var clumsy = _statusEffects.HasEffectComp<ClumsyGrabStatusEffectComponent>(uid);
+        if (!clumsy && !(TryComp<BloodstreamComponent>(uid, out var blood) &&
+                         _solutions.ResolveSolution(uid, blood.BloodSolutionName, ref blood.BloodSolution, out var chemicals) &&
+                         chemicals.ContainsPrototype("honkserum")))
+        {
+            return;
+        }
+
+        var farter = EnsureComp<VgFarterComponent>(uid);
+        if (_timing.CurTime - farter.LastDeathgasp < SadTromboneCooldown)
+            return;
+
+        farter.LastDeathgasp = _timing.CurTime;
+        _audio.PlayPvs(SadTrombone, uid, AudioParams.Default.WithVolume(-2).WithVariation(0.125f));
+    }
+
     private void OnEmote(Entity<VgBodyComponent> ent, ref EmoteEvent args)
     {
+        if (args.Emote.ID.EndsWith("Deathgasp"))
+            OnDeathgasp(ent);
+
         if (args.Emote.ID != Emote)
             return;
 
@@ -242,4 +274,7 @@ public sealed partial class VgFarterComponent : Component
 {
     [ViewVariables]
     public TimeSpan LastFart = TimeSpan.MinValue / 2;
+
+    [ViewVariables]
+    public TimeSpan LastDeathgasp = TimeSpan.MinValue / 2;
 }

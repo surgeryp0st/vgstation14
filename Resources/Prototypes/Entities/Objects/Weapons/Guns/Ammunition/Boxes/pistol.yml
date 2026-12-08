@@ -27,7 +27,8 @@
 # Boxes
 - type: entity
   parent: BaseMagazineBoxPistol
-  id: MagazineBoxPistol
+  id: SS14MagazineBoxPistol # VG: dormant; MagazineBoxPistol is vg13's VgAmmoBoxC9mm
+  categories: [ HideSpawnMenu ] # VG
   name: ammunition box (.35 auto)
   description: A cardboard box of .35 auto rounds. Intended to hold general-purpose kinetic ammunition.
   components:
@@ -87,3 +88,9 @@
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
     - state: uranium
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgAmmoBoxC9mm
+  id: MagazineBoxPistol
+  categories: [ HideSpawnMenu ]

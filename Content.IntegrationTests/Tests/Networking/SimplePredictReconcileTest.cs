@@ -44,6 +44,14 @@ namespace Content.IntegrationTests.Tests.Networking
             var cGameStateManager = client.ResolveDependency<IClientGameStateManager>();
             var cfg = client.ResolveDependency<IConfigurationManager>();
             var log = cfg.GetCVar(CVars.NetLogging);
+            // VG: this test is about the engine's own timing; vg's client turns interpolation, the state buffer and
+            // run-ahead off (VgNetTimingSystem), so put SS14's values back for it.
+            var vgTiming = (cfg.GetCVar(CVars.NetInterp), cfg.GetCVar(CVars.NetBufferSize), cfg.GetCVar(CVars.NetPredictTickBias), cfg.GetCVar(CVars.NetPredictLagBias));
+            cfg.SetCVar(CVars.NetInterp, true);
+            cfg.SetCVar(CVars.NetBufferSize, 0); // as the test pool has it; interpolation alone holds two states
+            cfg.SetCVar(CVars.NetPredictTickBias, 1);
+            cfg.SetCVar(CVars.NetPredictLagBias, 0f);
+            await pair.RunTicksSync(200); // VG: let the client fill the buffer again
             Assert.That(cfg.GetCVar(CVars.NetInterp), Is.True);
 
             EntityUid serverEnt = default;
@@ -386,6 +394,11 @@ namespace Content.IntegrationTests.Tests.Networking
             }
 
             cfg.SetCVar(CVars.NetLogging, log);
+            // VG: back to vg's timing.
+            cfg.SetCVar(CVars.NetInterp, vgTiming.Item1);
+            cfg.SetCVar(CVars.NetBufferSize, vgTiming.Item2);
+            cfg.SetCVar(CVars.NetPredictTickBias, vgTiming.Item3);
+            cfg.SetCVar(CVars.NetPredictLagBias, vgTiming.Item4);
         }
 
         public sealed partial class PredictionTestEntitySystem : EntitySystem

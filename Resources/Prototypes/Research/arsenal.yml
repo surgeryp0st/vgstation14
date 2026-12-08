@@ -23,17 +23,18 @@
   discipline: Arsenal
   tier: 1
   cost: 10000
-  recipeUnlocks:
-  - BoxShotgunIncendiary
-  - MagazineRifleIncendiary
-  - MagazinePistolIncendiary
-  - MagazinePistolSubMachineGunIncendiary
-  - MagazineLightRifleIncendiary
-  - SpeedLoaderMagnumIncendiary
-  - MagazineBoxPistolIncendiary
-  - MagazineBoxMagnumIncendiary
-  - MagazineBoxLightRifleIncendiary
-  - MagazineBoxRifleIncendiary
+  recipeUnlocks: [] # VG
+  hidden: true # VG: nothing left to unlock
+  # VG: SS14-only gun, off the station: - BoxShotgunIncendiary
+  # VG: SS14-only gun, off the station: - MagazineRifleIncendiary
+  # VG: SS14-only gun, off the station: - MagazinePistolIncendiary
+  # VG: SS14-only gun, off the station: - MagazinePistolSubMachineGunIncendiary
+  # VG: SS14-only gun, off the station: - MagazineLightRifleIncendiary
+  # VG: SS14-only gun, off the station: - SpeedLoaderMagnumIncendiary
+  # VG: SS14-only gun, off the station: - MagazineBoxPistolIncendiary
+  # VG: SS14-only gun, off the station: - MagazineBoxMagnumIncendiary
+  # VG: SS14-only gun, off the station: - MagazineBoxLightRifleIncendiary
+  # VG: SS14-only gun, off the station: - MagazineBoxRifleIncendiary
 
 - type: technology
   id: WeaponizedLaserManipulation
@@ -57,10 +58,10 @@
   tier: 1
   cost: 5000
   recipeUnlocks:
-  - BoxShellTranquilizer
+  # VG: SS14-only gun, off the station: - BoxShellTranquilizer
   - BoxBeanbag
   - WeaponDisabler
-  - WeaponDisablerSMG
+  # VG: SS14-only gun, off the station: - WeaponDisablerSMG
 
 - type: technology
   id: UraniumMunitions
@@ -71,17 +72,18 @@
   discipline: Arsenal
   tier: 1
   cost: 7500
-  recipeUnlocks:
-  - MagazineRifleUranium
-  - MagazinePistolUranium
-  - MagazinePistolSubMachineGunUranium
-  - MagazineLightRifleUranium
-  - SpeedLoaderMagnumUranium
-  - MagazineBoxPistolUranium
-  - MagazineBoxMagnumUranium
-  - MagazineBoxLightRifleUranium
-  - MagazineBoxRifleUranium
-  - BoxShotgunUranium
+  recipeUnlocks: [] # VG
+  hidden: true # VG: nothing left to unlock
+  # VG: SS14-only gun, off the station: - MagazineRifleUranium
+  # VG: SS14-only gun, off the station: - MagazinePistolUranium
+  # VG: SS14-only gun, off the station: - MagazinePistolSubMachineGunUranium
+  # VG: SS14-only gun, off the station: - MagazineLightRifleUranium
+  # VG: SS14-only gun, off the station: - SpeedLoaderMagnumUranium
+  # VG: SS14-only gun, off the station: - MagazineBoxPistolUranium
+  # VG: SS14-only gun, off the station: - MagazineBoxMagnumUranium
+  # VG: SS14-only gun, off the station: - MagazineBoxLightRifleUranium
+  # VG: SS14-only gun, off the station: - MagazineBoxRifleUranium
+  # VG: SS14-only gun, off the station: - BoxShotgunUranium
 
 - type: technology
   id: ExplosiveTechnology

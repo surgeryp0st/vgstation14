@@ -41,7 +41,8 @@
 - type: entity
   name: Kardashev-Mosin
   parent: [BaseWeaponSniper, BaseGunWieldable, SolutionDart, BaseMajorContraband]
-  id: WeaponSniperMosin
+  id: SS14WeaponSniperMosin # VG: dormant; WeaponSniperMosin is vg13's VgGunMosin
+  categories: [ HideSpawnMenu ] # VG
   description: A true relic, the Kardashev-Mosin has served in nearly every armed conflict since its creation 670 years ago. The bolt-action design of the rifle remains virtually identical to its original design, whether used for hunting, sniping, or endless trench warfare. Loads 10 rounds of .30 rifle.
   components:
   - type: Sprite
@@ -89,7 +90,8 @@
 - type: entity
   name: Hristov
   parent: [BaseWeaponSniper, BaseGunWieldable, BaseSyndicateContraband]
-  id: WeaponSniperHristov
+  id: SS14WeaponSniperHristov # VG: dormant; WeaponSniperHristov is vg13's VgGunHecate
+  categories: [ HideSpawnMenu ] # VG
   description: For when you absolutely, positively need to make someone regret their life choices from a safe distance. Uses .60 anti-materiel ammo.
   components:
   - type: Item
@@ -206,3 +208,14 @@
   components:
   - type: BallisticAmmoProvider
     proto: null
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGunMosin
+  id: WeaponSniperMosin
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunHecate
+  id: WeaponSniperHristov
+  categories: [ HideSpawnMenu ]

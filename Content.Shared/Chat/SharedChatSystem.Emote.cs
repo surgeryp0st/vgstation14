@@ -145,6 +145,10 @@ public abstract partial class SharedChatSystem
         if (proto == null)
             return false;
 
+        // VG: vg13's sound for this emote, if it has one for this mob.
+        if (VgTryPlayEmoteSound(uid, proto, emoteId))
+            return true;
+
         // try to get specific sound for this emote
         if (!proto.Sounds.TryGetValue(emoteId, out var sound))
         {
@@ -153,6 +157,10 @@ public abstract partial class SharedChatSystem
             if (sound == null)
                 return false;
         }
+
+        // VG: SS14's emote sounds are out; only vg13's play.
+        if (!VgIsVgSound(sound))
+            return false;
 
         // optional override params > general params for all sounds in set > individual sound params
         var param = audioParams ?? proto.GeneralParams ?? sound.Params;
@@ -177,8 +185,16 @@ public abstract partial class SharedChatSystem
         if (!AllowedToUseEmote(source, emote))
             return true;
 
-        return TryInvokeEmoteEvent(source, emote);
-
+        // VG: vg13 people only scream and cough aloud when forced, so the sound code is told this one was typed.
+        _vgTypedEmote = true;
+        try
+        {
+            return TryInvokeEmoteEvent(source, emote);
+        }
+        finally
+        {
+            _vgTypedEmote = false;
+        }
     }
     /// <summary>
     /// Checks if we can use this emote based on the emotes whitelist, blacklist, and availability to the entity.

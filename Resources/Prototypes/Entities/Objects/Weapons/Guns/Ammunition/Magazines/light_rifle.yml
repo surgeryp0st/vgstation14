@@ -36,7 +36,8 @@
 # Magazines
 - type: entity
   parent: BaseMagazineLightRifle
-  id: MagazineLightRifleBox
+  id: SS14MagazineLightRifleBox # VG: dormant; MagazineLightRifleBox is vg13's VgAmmoMagazineA762
+  categories: [ HideSpawnMenu ] # VG
   name: "L6 SAW magazine box (.30 rifle)"
   description: Box containing a 100-round belt of linked .30 rifle rounds, used by light machine guns such as the L6. Intended to hold general-purpose kinetic ammunition.
   components:
@@ -178,3 +179,9 @@
       - state: inhand-right-mag
       - state: inhand-right-stripe
         color: "#ff6e52"
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgAmmoMagazineA762
+  id: MagazineLightRifleBox
+  categories: [ HideSpawnMenu ]

@@ -458,7 +458,8 @@ def casing(path):
     if opts.get('deleteOnSpawn'):
         cartridge['deleteOnSpawn'] = True
     comps = [
-        comp('Tag', tags=['Cartridge', caliber_tag(v('caliber'))]),
+        # SS14's shell boxes (vg13's boxes of shells are re-skins of them) take what carries SS14's tag.
+        comp('Tag', tags=['Cartridge', caliber_tag(v('caliber'))] + (['ShellShotgun'] if v('caliber') == 'GAUGE12' else [])),
         cartridge,
         comp('Sprite', sprite=ammo_rsi.rel, layers=[{'state': live, 'map': ['enum.AmmoVisualLayers.Base']}]),
         comp('SpentAmmoVisuals', state=live),
@@ -530,6 +531,11 @@ def storage(path):
 
     # vg13 update_icon(): "[icon_state]-[rounds, rounded down to sprite_modulo]", never 0 while any are left.
     modulo = int(num(v('sprite_modulo'), 1)) or capacity
+    # A magazine drawn on another sheet than ammo.dmi (the Beretta's) is copied into the ammo RSI from there.
+    own = path_of(v('icon')) if v('icon') else None
+    AMMO = Sheet.get(own) if own and own != 'icons/obj/ammo.dmi' else globals()['AMMO']
+    if not ammo_rsi.has(icon) and AMMO.has(icon):
+        ammo_rsi.copy(icon, AMMO, icon)
     if v('multiple_sprites') in ('1', 'TRUE') and AMMO.has(f'{icon}-0'):
         steps = []
         for count in range(0, capacity + 1):
@@ -845,6 +851,24 @@ with open(os.path.join(AUDIO, 'attributions.yml'), 'w', encoding='utf-8', newlin
     for d in sorted(by_dir):
         f.write(f'- files: {json.dumps(by_dir[d])}\n  license: "CC-BY-SA-3.0"\n  copyright: "Taken from vgstation13"\n'
                 f'  source: "https://github.com/vgstation-coders/vgstation13/tree/{COMMIT}/{d}"\n\n')
+
+# The vg13 item table the map, locker and outfit tools read (Tools/_VG/items): every type ported here, and the
+# subtypes that only differ in ways the port doesn't have (table.SAME_AS).
+ported = {**gun_ids, **storages, **casings, **table.ITEMS}
+for rel, same in table.SAME_AS.items():
+    ported[f'/obj/item/{rel}'] = ported[f'/obj/item/{same}']
+ITEMS = os.path.join(HERE, '..', 'items')
+HEADER = '# Guns and ammo: written by Tools/_VG/guns/gen_vg_guns.py, do not edit below.'
+NL = chr(10)
+hand = open(os.path.join(ITEMS, 'hand.yml'), encoding='utf-8').read().split(HEADER)[0].rstrip(NL)
+hand = NL.join(l for l in hand.split(NL) if l.split(':')[0] not in ported)
+open(os.path.join(ITEMS, 'hand.yml'), 'w', encoding='utf-8', newline=NL).write(
+    hand + NL + NL + HEADER + NL + ''.join(f'{p}: {ported[p]}{NL}' for p in sorted(ported)))
+lines = open(os.path.join(ITEMS, 'items.yml'), encoding='utf-8').read().rstrip(NL).split(NL)
+head, rows = lines[:2], dict(l.split(': ', 1) for l in lines[2:])
+rows.update(ported)
+open(os.path.join(ITEMS, 'items.yml'), 'w', encoding='utf-8', newline=NL).write(
+    NL.join(head + [f'{p}: {rows[p]}' for p in sorted(rows)]) + NL)
 
 print(f'{len(gun_entities)} guns, {len(storages)} boxes and magazines, {len(casings)} rounds, {len(projectiles)} projectiles,'
       f' {len(sounds)} sounds')

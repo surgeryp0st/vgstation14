@@ -78,12 +78,12 @@
   category: cargoproduct-category-name-armory
   group: market
 
-- type: cargoProduct
-  id: ArmoryRifle
-  icon:
-    sprite: Objects/Weapons/Guns/Rifles/lecter.rsi
-    state: icon
-  product: CrateArmoryRifle
-  cost: 8000
-  category: cargoproduct-category-name-armory
-  group: market
+# VG: SS14-only gun, off the station: - type: cargoProduct
+# VG: SS14-only gun, off the station:   id: ArmoryRifle
+# VG: SS14-only gun, off the station:   icon:
+# VG: SS14-only gun, off the station:     sprite: Objects/Weapons/Guns/Rifles/lecter.rsi
+# VG: SS14-only gun, off the station:     state: icon
+# VG: SS14-only gun, off the station:   product: CrateArmoryRifle
+# VG: SS14-only gun, off the station:   cost: 8000
+# VG: SS14-only gun, off the station:   category: cargoproduct-category-name-armory
+# VG: SS14-only gun, off the station:   group: market

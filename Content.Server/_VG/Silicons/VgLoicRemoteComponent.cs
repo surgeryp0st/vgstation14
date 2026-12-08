@@ -25,7 +25,7 @@ public sealed partial class VgLoicRemoteComponent : Component
     public TimeSpan ConfirmUntil;
 
     /// <summary>vg13 ion_storm_malicious's sound/AI/ionstorm.ogg (SS14 ships the same sound).</summary>
-    [DataField]
+    [DataField, Content.Shared.Audio.AllowStereo] // an announcement, heard everywhere
     public SoundSpecifier AlertSound = new SoundPathSpecifier("/Audio/Announcements/ion_storm.ogg");
 
     /// <summary>The report printed at every powered communications console.</summary>

@@ -16,7 +16,7 @@ public sealed class WeaponTests : InteractionTest
 {
     protected override string PlayerPrototype => "MobHuman"; // The default test mob only has one hand
     private static readonly EntProtoId MobHuman = "MobHuman";
-    private static readonly EntProtoId SniperMosin = "WeaponSniperMosin";
+    private static readonly EntProtoId SniperMosin = "SS14WeaponSniperMosin"; // VG: WeaponSniperMosin is vg13's Mosin, fired with one hand
 
     [SidedDependency(Side.Server)] private DamageableSystem _sDamageable = default!;
     [SidedDependency(Side.Server)] private SharedGunSystem _sGun = default!;

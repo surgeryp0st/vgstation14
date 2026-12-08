@@ -96,7 +96,7 @@ public sealed partial class VocalSystem : EntitySystem
     private bool TryPlayScreamSound(Entity<VocalComponent> ent, EntityUid user)
     {
         var random = SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(ent.Owner), GetNetEntity(user));
-        if (random.Prob(ent.Comp.WilhelmProbability))
+        if (!HasComp<Content.Shared._VG.Body.VgBodyComponent>(ent) && random.Prob(ent.Comp.WilhelmProbability)) // VG: vg13's scream list has its own Wilhelm
         {
             if (_net.IsServer) // TODO: replace this call with PlayPredicted when chat is predicted. (Remember to pass `user` and not `ent` as user)
                 _audio.PlayPvs(ent.Comp.Wilhelm, ent.Owner, ent.Comp.Wilhelm.Params);

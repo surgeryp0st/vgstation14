@@ -316,7 +316,7 @@
   id: LockerFillHeadOfSecurityNoHardsuit
   table: !type:AllSelector
     children:
-    - id: WeaponEnergyMagnum
+    # VG: SS14-only gun, off the station: - id: WeaponEnergyMagnum
     - id: BookSpaceLaw
     - id: BoxEncryptionKeySecurity
     - id: CigarGoldCase
@@ -378,7 +378,7 @@
   id: LockerFillVault
   table: !type:AllSelector
     children:
-    - id: WeaponRevolverDeckard
+    # VG: SS14-only gun, off the station: - id: WeaponRevolverDeckard
     - id: JetpackBlue
     - id: SpaceCash1000
     - id: BeachBall

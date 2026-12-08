@@ -137,6 +137,18 @@ ENERGY = [
     ('energy/advdisintegrator', 'VgGunDisintegratorAdvanced', {}),
 ]
 
+# Types that stand in for another in the item table the map, locker and outfit tools read (paths under /obj/item):
+# what sets them apart isn't ported.
+SAME_AS = {
+}
+
+# vg13's boxes of shells are re-skins of SS14's shell boxes (Tools/_VG/items/reskin.yml), filled with vg13's shells.
+ITEMS = {
+    '/obj/item/weapon/storage/box/lethalshells': 'VgBoxSlugShells',
+    '/obj/item/weapon/storage/box/stunshells': 'VgBoxStunShells',
+    '/obj/item/weapon/storage/box/dartshells': 'VgBoxDartShells',
+}
+
 # Projectile types vg13 defines only by a proc: they inherit everything else.
 PROC_ONLY_PROJECTILES = ['ion/small']
 

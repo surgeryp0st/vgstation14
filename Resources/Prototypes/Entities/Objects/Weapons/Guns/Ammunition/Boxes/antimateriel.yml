@@ -27,7 +27,8 @@
 # Boxes
 - type: entity
   parent: BaseMagazineBoxAntiMateriel
-  id: MagazineBoxAntiMateriel
+  id: SS14MagazineBoxAntiMateriel # VG: dormant; MagazineBoxAntiMateriel is vg13's VgAmmoBoxBMG50
+  categories: [ HideSpawnMenu ] # VG
   name: ammunition box (.60 anti-materiel)
   description: A cardboard box of .60 anti-materiel rounds.
   components:
@@ -39,3 +40,9 @@
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgAmmoBoxBMG50
+  id: MagazineBoxAntiMateriel
+  categories: [ HideSpawnMenu ]

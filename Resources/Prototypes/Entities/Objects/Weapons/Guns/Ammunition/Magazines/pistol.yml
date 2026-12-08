@@ -99,7 +99,8 @@
 
 - type: entity
   parent: [ BaseItem, BaseSecurityContraband ]
-  id: MagazinePistolSubMachineGunTopMounted
+  id: SS14MagazinePistolSubMachineGunTopMounted # VG: dormant; MagazinePistolSubMachineGunTopMounted is vg13's VgAmmoMagazineSmg9mm
+  categories: [ HideSpawnMenu ] # VG
   name: WT550 magazine (.35 auto top-mounted)
   description: Unconventional 30-round top feeding magazine for the WT550 SMG. Intended to hold general-purpose kinetic ammunition.
   components:
@@ -132,7 +133,7 @@
       ballistic-ammo: !type:Container
 
 - type: entity
-  parent: MagazinePistolSubMachineGunTopMounted
+  parent: SS14MagazinePistolSubMachineGunTopMounted
   id: MagazinePistolSubMachineGunTopMountedEmpty
   name: WT550 magazine (.35 auto top-mounted any)
   suffix: empty
@@ -143,7 +144,8 @@
 
 - type: entity
   parent: BaseMagazinePistol
-  id: MagazinePistol
+  id: SS14MagazinePistol # VG: dormant; MagazinePistol is vg13's VgAmmoMagazineM380auto
+  categories: [ HideSpawnMenu ] # VG
   name: pistol magazine (.35 auto)
   description: 10-round single-stack magazine for pistols. Intended to hold general-purpose kinetic ammunition.
   components:
@@ -163,7 +165,7 @@
       - state: inhand-right-mag
 
 - type: entity
-  parent: MagazinePistol
+  parent: SS14MagazinePistol
   id: MagazinePistolEmpty
   name: pistol magazine (.35 auto any)
   suffix: empty
@@ -185,7 +187,7 @@
       - state: inhand-right-mag
 
 - type: entity
-  parent: MagazinePistol
+  parent: SS14MagazinePistol
   id: MagazinePistolIncendiary
   name: pistol magazine (.35 auto incendiary)
   description: 10-round single-stack magazine for pistols. Intended to hold self-igniting incendiary ammunition.
@@ -267,7 +269,8 @@
 
 - type: entity
   parent: BaseMagazinePistolSubMachineGun
-  id: MagazinePistolSubMachineGun
+  id: SS14MagazinePistolSubMachineGun # VG: dormant; MagazinePistolSubMachineGun is vg13's VgAmmoMagazineA12mm
+  categories: [ HideSpawnMenu ] # VG
   name: SMG magazine (.35 auto)
   description: 30-round double-stack magazine for submachine guns. Intended to hold general-purpose kinetic ammunition.
   components:
@@ -460,3 +463,19 @@
       - state: inhand-right-mag
       - state: inhand-right-stripe
         color: "#dbdbdb"
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgAmmoMagazineSmg9mm
+  id: MagazinePistolSubMachineGunTopMounted
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAmmoMagazineM380auto
+  id: MagazinePistol
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAmmoMagazineA12mm
+  id: MagazinePistolSubMachineGun
+  categories: [ HideSpawnMenu ]

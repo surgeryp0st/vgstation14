@@ -2028,7 +2028,7 @@
         - id: ClothingShoesColorBrown
         - id: ClothingHeadsetAltCommand
         - id: ClothingHandsGlovesCaptain
-        - id: WeaponLaserGun
+        - id: VgGunEnergy
         - id: ClothingUniformJumpskirtCaptain
         - id: HandheldGPSBasic
 
@@ -2224,7 +2224,7 @@
         - id: ClothingShoesBootsLaceup
         - id: ClothingOuterVestDetective
         - id: ClothingBeltHolsterFilled
-        - id: WeaponRevolverInspector
+        - id: VgGunDetective
         - id: BoxForensicPad
 
 - type: entity
@@ -2282,7 +2282,8 @@
         - id: ClothingOuterVestHazard
         - id: ClothingMaskGas
         - id: Wrench
-        - id: WeaponFlareGun
+        - id: VgGunFlare
+        - id: VgAmmoBoxFlare
         - id: GasAnalyzer
         - id: HandheldGPSBasic
         - id: Crowbar
@@ -2900,7 +2901,7 @@
         - id: ClothingHeadsetCommand
         - id: VgBoxIds
           amount: 2
-        - id: WeaponLaserGun
+        - id: VgGunEnergy
         - id: Flash
         - id: HandheldGPSBasic
 
@@ -3746,6 +3747,7 @@
           - id: ClothingBackpackSecurity
           - id: ClothingBackpackSatchelSecurity
           - id: ClothingBackpackDuffelSecurity
+        - id: VgGunGlockFancy
         - id: ClothingUniformJumpsuitWarden
         - id: ClothingOuterCoatWarden
         - id: ClothingOuterCoatWarden
@@ -3835,9 +3837,11 @@
     containers:
       entity_storage: !type:AllSelector
         children:
+        - id: VgAmmoMagazineA12mmOps
+          amount: 5
         - id: VgBoxHandcuffs
         - id: VgBoxFlashbangs
-        - id: WeaponLaserGun
+        - id: VgGunEnergy
           amount: 5
 
 - type: entity

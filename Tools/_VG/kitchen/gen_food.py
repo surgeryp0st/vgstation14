@@ -98,6 +98,10 @@ RANDOM_LOOK = {
     SNACKS + '/PAIcookie': ['paicookie1', 'paicookie2', 'paicookie3'],
     SNACKS + '/artifact': None,
 }
+# Types whose New() rolls what's inside: the usual roll (Zamitos are Blue Goo flavour three times in ten in vg13).
+ROLLED_REAGENTS = {
+    SNACKS + '/zamitos': {'NUTRIMENT': 2, 'ZAMSPICES': 5},
+}
 ARTIFACT_LOOKS = [SNACKS + t for t in (
     '/candy', '/chips', '/sosjerky', '/no_raisin', '/spacetwinkie', '/cheesiehonkers', '/magbites',
     '/chocolatebar/wrapped/valentine', '/discountburger', '/cheap_raisins', '/danitos', '/discountburrito',
@@ -205,7 +209,7 @@ def main():
         if f.icon == 'icons/obj/food.dmi' and item_state in inhand_left:
             comps += ['  - type: Item', f'    heldPrefix: {yaml_str(item_state)}']
         reagents = []
-        for vg, amount in f.reagents.items():
+        for vg, amount in (ROLLED_REAGENTS.get(path) or f.reagents).items():
             pid = map_id(vg)
             if pid is None:
                 missing.setdefault(vg, []).append(path.rsplit('/', 1)[-1])

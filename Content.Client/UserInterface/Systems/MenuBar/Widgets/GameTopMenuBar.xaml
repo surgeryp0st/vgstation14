@@ -46,6 +46,7 @@
     <ui:MenuButton
         Name="EmotesButton"
         Access="Internal"
+        Visible="False"
         Icon="{xe:Tex '/Textures/Interface/emotes.svg.192dpi.png'}"
         ToolTip="{Loc 'game-hud-open-emotes-menu-button-tooltip'}"
         BoundKey = "{x:Static is:ContentKeyFunctions.OpenEmotesMenu}"

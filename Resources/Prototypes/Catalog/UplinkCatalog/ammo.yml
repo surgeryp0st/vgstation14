@@ -1,17 +1,17 @@
 # Ammo
 
-- type: listing
-  id: UplinkPistol9mmMagazine
-  name: uplink-pistol-magazine-name
-  description: uplink-pistol-magazine-desc
-  icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/Pistol/pistol_high_capacity_mag.rsi, state: base-icon }
-  productEntity: MagazinePistolHighCapacity
-  cost:
-    Telecrystal: 1
-  categories:
-  - UplinkAmmo
+# VG: SS14-only gun, off the station: - type: listing
+# VG: SS14-only gun, off the station:   id: UplinkPistol9mmMagazine
+# VG: SS14-only gun, off the station:   name: uplink-pistol-magazine-name
+# VG: SS14-only gun, off the station:   description: uplink-pistol-magazine-desc
+# VG: SS14-only gun, off the station:   icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/Pistol/pistol_high_capacity_mag.rsi, state: base-icon }
+# VG: SS14-only gun, off the station:   productEntity: MagazinePistolHighCapacity
+# VG: SS14-only gun, off the station:   cost:
+# VG: SS14-only gun, off the station:     Telecrystal: 1
+# VG: SS14-only gun, off the station:   categories:
+# VG: SS14-only gun, off the station:   - UplinkAmmo
 
-# For the C20R
+# VG: SS14-only gun, off the station: # For the C20R
 - type: listing
   id: UplinkMagazinePistolSubMachineGun
   name: uplink-pistol-magazine-c20r-name
@@ -24,41 +24,41 @@
   - UplinkAmmo
 
 # For the Bulldog
-- type: listing
-  id: UplinkMagazineShotgunPellet
-  name: uplink-magazine-bulldog-pellet-name
-  description: uplink-magazine-bulldog-pellet-desc
-  icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/Shotgun/m12.rsi, state: pellets }
-  productEntity: MagazineShotgun
-  cost:
-    Telecrystal: 2
-  categories:
-  - UplinkAmmo
+# VG: SS14-only gun, off the station: - type: listing
+# VG: SS14-only gun, off the station:   id: UplinkMagazineShotgunPellet
+# VG: SS14-only gun, off the station:   name: uplink-magazine-bulldog-pellet-name
+# VG: SS14-only gun, off the station:   description: uplink-magazine-bulldog-pellet-desc
+# VG: SS14-only gun, off the station:   icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/Shotgun/m12.rsi, state: pellets }
+# VG: SS14-only gun, off the station:   productEntity: MagazineShotgun
+# VG: SS14-only gun, off the station:   cost:
+# VG: SS14-only gun, off the station:     Telecrystal: 2
+# VG: SS14-only gun, off the station:   categories:
+# VG: SS14-only gun, off the station:   - UplinkAmmo
 
-- type: listing
-  id: UplinkMagazineShotgunSlug
-  name: uplink-magazine-bulldog-slug-name
-  description: uplink-magazine-bulldog-slug-desc
-  icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/Shotgun/m12.rsi, state: slug }
-  productEntity: MagazineShotgunSlug
-  cost:
-    Telecrystal: 2
-  categories:
-  - UplinkAmmo
+# VG: SS14-only gun, off the station: - type: listing
+# VG: SS14-only gun, off the station:   id: UplinkMagazineShotgunSlug
+# VG: SS14-only gun, off the station:   name: uplink-magazine-bulldog-slug-name
+# VG: SS14-only gun, off the station:   description: uplink-magazine-bulldog-slug-desc
+# VG: SS14-only gun, off the station:   icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/Shotgun/m12.rsi, state: slug }
+# VG: SS14-only gun, off the station:   productEntity: MagazineShotgunSlug
+# VG: SS14-only gun, off the station:   cost:
+# VG: SS14-only gun, off the station:     Telecrystal: 2
+# VG: SS14-only gun, off the station:   categories:
+# VG: SS14-only gun, off the station:   - UplinkAmmo
 
-# For the Cobra
-- type: listing
-  id: UplinkMagazinePistolCaselessRifle
-  name: uplink-pistol-magazine-caseless-name
-  description: uplink-pistol-magazine-caseless-desc
-  icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/CaselessRifle/caseless_pistol_mag.rsi, state: red-icon }
-  productEntity: MagazinePistolCaselessRifle
-  cost:
-    Telecrystal: 1
-  categories:
-  - UplinkAmmo
+# VG: SS14-only gun, off the station: # For the Cobra
+# VG: SS14-only gun, off the station: - type: listing
+# VG: SS14-only gun, off the station:   id: UplinkMagazinePistolCaselessRifle
+# VG: SS14-only gun, off the station:   name: uplink-pistol-magazine-caseless-name
+# VG: SS14-only gun, off the station:   description: uplink-pistol-magazine-caseless-desc
+# VG: SS14-only gun, off the station:   icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/CaselessRifle/caseless_pistol_mag.rsi, state: red-icon }
+# VG: SS14-only gun, off the station:   productEntity: MagazinePistolCaselessRifle
+# VG: SS14-only gun, off the station:   cost:
+# VG: SS14-only gun, off the station:     Telecrystal: 1
+# VG: SS14-only gun, off the station:   categories:
+# VG: SS14-only gun, off the station:   - UplinkAmmo
 
-# For the Mosin
+# VG: SS14-only gun, off the station: # For the Mosin
 - type: listing
   id: UplinkMosinAmmo
   name: uplink-mosin-ammo-name
@@ -70,17 +70,17 @@
   - UplinkAmmo
 
 # For the Estoc
-- type: listing
-  id: UplinkEstocAmmo
-  name: uplink-estoc-ammo-name
-  description: uplink-estoc-ammo-desc
-  productEntity: MagazineRifle
-  cost:
-    Telecrystal: 2
-  categories:
-  - UplinkAmmo
+# VG: SS14-only gun, off the station: - type: listing
+# VG: SS14-only gun, off the station:   id: UplinkEstocAmmo
+# VG: SS14-only gun, off the station:   name: uplink-estoc-ammo-name
+# VG: SS14-only gun, off the station:   description: uplink-estoc-ammo-desc
+# VG: SS14-only gun, off the station:   productEntity: MagazineRifle
+# VG: SS14-only gun, off the station:   cost:
+# VG: SS14-only gun, off the station:     Telecrystal: 2
+# VG: SS14-only gun, off the station:   categories:
+# VG: SS14-only gun, off the station:   - UplinkAmmo
 
-# For the Hristov
+# VG: SS14-only gun, off the station: # For the Hristov
 - type: listing
   id: UplinkHristovAmmo
   name: uplink-sniper-ammo-name

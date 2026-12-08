@@ -16420,6 +16420,11 @@
   - type: Solution
     solution:
       maxVol: 100
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 2
+      - ReagentId: zamspices
+        Quantity: 5
   - type: Edible
     transferAmount: 1
     trash:

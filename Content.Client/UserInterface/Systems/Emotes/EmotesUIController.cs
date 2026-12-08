@@ -37,10 +37,11 @@ public sealed partial class EmotesUIController : UIController, IOnStateChanged<G
 
     public void OnStateEntered(GameplayState state)
     {
-        CommandBinds.Builder
-            .Bind(ContentKeyFunctions.OpenEmotesMenu,
-                InputCmdHandler.FromDelegate(_ => ToggleEmotesMenu(false)))
-            .Register<EmotesUIController>();
+        // VG: SS14's emote wheel is out (the radial menu code stays for vg13's radial menus), so its key isn't bound.
+        // CommandBinds.Builder
+        //     .Bind(ContentKeyFunctions.OpenEmotesMenu,
+        //         InputCmdHandler.FromDelegate(_ => ToggleEmotesMenu(false)))
+        //     .Register<EmotesUIController>();
     }
 
     public void OnStateExited(GameplayState state)

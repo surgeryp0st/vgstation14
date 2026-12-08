@@ -44,7 +44,8 @@ public sealed class VgArmorTest
                     }
 
                     var hasVg = protoMan.EnumerateParents<EntityPrototype>(proto.ID, includeSelf: true)
-                        .Any(p => protoMan.HasIndex<VgClothingPrototype>(p.ID));
+                        .Any(p => protoMan.HasIndex<VgClothingPrototype>(p.ID) ||
+                                  p.ID.StartsWith("SS14") && protoMan.HasIndex<VgClothingPrototype>(p.ID[4..]));
                     Assert.That(hasVg, $"{proto.ID} has SS14 armor but no vgClothing");
                 }
             });

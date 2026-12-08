@@ -14,7 +14,7 @@
       ears: ClothingHeadsetAltCommand
       shoes: ClothingShoesColorBrown
       back: ClothingBackpackCaptain
-    bag: [ BoxSurvival, VgBoxIds, WeaponLaserGun ]
+    bag: [ BoxSurvival, VgBoxIds, VgGunEnergy ]
     pda: CaptainPDA
     pdaSlot: pocket1
 
@@ -777,7 +777,7 @@
     equipment:
       jumpsuit: ClothingUniformJumpsuitHoS
       outerClothing: ClothingOuterCoatHoSTrench
-      suitstorage: WeaponLaserGun
+      suitstorage: VgGunEnergy
       eyes: ClothingEyesGlassesSecurity
       ears: ClothingHeadsetAltSecurity
       gloves: ClothingHandsGlovesColorBlack
@@ -800,7 +800,7 @@
       shoes: ClothingShoesBootsJack
       pocket1: Flash
       back: ClothingBackpackSecurity
-    bag: [ BoxSurvival, Handcuffs, WeaponDisabler ]
+    bag: [ BoxSurvival, Handcuffs, VgGunTaser ]
     pda: WardenPDA
 
 # Detective (/datum/job/detective, /datum/outfit/detective)
@@ -875,7 +875,7 @@
     equipment:
       jumpsuit: ClothingUniformJumpsuitSec
       outerClothing: VgSuitArmorVestSecurity
-      suitstorage: WeaponDisabler
+      suitstorage: VgGunTaser
       eyes: ClothingEyesGlassesSecurity
       ears: ClothingHeadsetSecurity
       gloves: ClothingHandsGlovesColorBlack

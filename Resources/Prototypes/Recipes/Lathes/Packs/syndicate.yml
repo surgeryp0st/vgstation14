@@ -5,11 +5,11 @@
   id: SyndicateAmmoStatic
   recipes:
   - MagazineBoxAntiMateriel
-  - MagazinePistolCaselessRifle
-  - MagazineShotgun
-  - MagazineShotgunBeanbag
-  - MagazineShotgunEmpty
-  - MagazineShotgunIncendiary
-  - MagazineShotgunSlug
-  - MagazineShotgunUranium
-  - MagazineShotgunTranquilizer
+  # VG: SS14-only gun, off the station: - MagazinePistolCaselessRifle
+  # VG: SS14-only gun, off the station: - MagazineShotgun
+  # VG: SS14-only gun, off the station: - MagazineShotgunBeanbag
+  # VG: SS14-only gun, off the station: - MagazineShotgunEmpty
+  # VG: SS14-only gun, off the station: - MagazineShotgunIncendiary
+  # VG: SS14-only gun, off the station: - MagazineShotgunSlug
+  # VG: SS14-only gun, off the station: - MagazineShotgunUranium
+  # VG: SS14-only gun, off the station: - MagazineShotgunTranquilizer

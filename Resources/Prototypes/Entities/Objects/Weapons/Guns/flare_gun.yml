@@ -1,7 +1,8 @@
 - type: entity
   name: flare gun
   parent: BaseItem
-  id: WeaponFlareGun
+  id: SS14WeaponFlareGun # VG: dormant; WeaponFlareGun is vg13's VgGunFlare
+  categories: [ HideSpawnMenu ] # VG
   description: A compact, single-shot pistol that fires shotgun shells. Comes with a safety feature that prevents the user from fitting lethal shells inside.
   components:
   - type: Sprite
@@ -53,8 +54,9 @@
 
 - type: entity
   name: security shell gun
-  parent: [WeaponFlareGun, BaseSecurityContraband]
-  id: WeaponFlareGunSecurity
+  parent: [SS14WeaponFlareGun, BaseSecurityContraband]
+  id: SS14WeaponFlareGunSecurity # VG: dormant; WeaponFlareGunSecurity is vg13's VgGunFlare
+  categories: [ HideSpawnMenu ] # VG
   description: A modified flare gun originally designed to be used by security to launch non-lethal shotgun shells, however it can also fire lethal shells without risk.
   components:
   - type: Sprite
@@ -76,3 +78,14 @@
   - type: Tag
     tags:
     - Sidearm
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGunFlare
+  id: WeaponFlareGun
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunFlare
+  id: WeaponFlareGunSecurity
+  categories: [ HideSpawnMenu ]

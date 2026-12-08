@@ -72,7 +72,8 @@
 - type: entity
   name: viper
   parent: [BaseWeaponPistol, BaseSyndicateContraband]
-  id: WeaponPistolViper
+  id: SS14WeaponPistolViper # VG: dormant; WeaponPistolViper is vg13's VgGunStechkin
+  categories: [ HideSpawnMenu ] # VG
   description: A common handgun illegally modified by the Syndicate. The Viper sports a selector switch between semi-auto and ‘rock and roll’. The standard sidearm for any soldier who fights under the three serpents. Feeds from .35 pistol magazines.
   components:
   - type: Gun
@@ -148,7 +149,8 @@
 - type: entity
   name: cobra
   parent: [ BaseWeaponPistol, BaseSyndicateContraband ]
-  id: WeaponPistolCobra
+  id: SS14WeaponPistolCobra # VG: dormant; WeaponPistolCobra is vg13's VgGunSilenced
+  categories: [ HideSpawnMenu ] # VG
   description: Integrally suppressed semi-automatic pistol used by the Syndicate, firing caseless subsonic rounds. Favored by any agent who likes to keep things quiet and leave no evidence behind. Feeds from .25 pistol magazines.
   components:
   - type: Sprite
@@ -202,7 +204,8 @@
 - type: entity
   name: mk 58
   parent: [BaseWeaponPistol, BaseSecurityContraband]
-  id: WeaponPistolMk58
+  id: SS14WeaponPistolMk58 # VG: dormant; WeaponPistolMk58 is vg13's VgGunGlock
+  categories: [ HideSpawnMenu ] # VG
   description: Designed by Nanotrasen’s Small Arms Division, the Mk58 is a conventional semi-automatic pistol with a simple recoil-operated action and excellent reliability. The standard sidearm of Nanotrasen’s station security and emergency response teams. Feeds from .35 pistol magazines.
   components:
   - type: Sprite
@@ -273,3 +276,19 @@
         whitelist:
           tags:
             - CartridgeMagnum
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGunStechkin
+  id: WeaponPistolViper
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunSilenced
+  id: WeaponPistolCobra
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunGlock
+  id: WeaponPistolMk58
+  categories: [ HideSpawnMenu ]

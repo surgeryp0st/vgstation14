@@ -19,6 +19,8 @@ public sealed partial class VgClothingSystem : EntitySystem
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(_ => _cache.Clear());
     }
 
+    public const string DormantPrefix = "SS14";
+
     public VgClothingPrototype? Get(EntityUid item)
     {
         if (MetaData(item).EntityPrototype is not { } entityProto)
@@ -31,6 +33,10 @@ public sealed partial class VgClothingSystem : EntitySystem
         foreach (var parent in _proto.EnumerateParents<EntityPrototype>(entityProto.ID, includeSelf: true))
         {
             if (_proto.TryIndex(parent.ID, out found))
+                break;
+
+            // A dormant SS14 item (SS14<id>, under the vg13 item that took its place) keeps the row of its old id.
+            if (parent.ID.StartsWith(DormantPrefix) && _proto.TryIndex(parent.ID[DormantPrefix.Length..], out found))
                 break;
         }
 

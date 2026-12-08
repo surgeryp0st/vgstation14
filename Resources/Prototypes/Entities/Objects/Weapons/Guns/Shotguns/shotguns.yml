@@ -111,7 +111,8 @@
 - type: entity
   name: double-barreled shotgun
   parent: [BaseWeaponShotgun, BaseGunWieldable, BaseSecurityBartenderContraband]
-  id: WeaponShotgunDoubleBarreled
+  id: SS14WeaponShotgunDoubleBarreled # VG: dormant; WeaponShotgunDoubleBarreled is vg13's VgGunDoubleBarrel
+  categories: [ HideSpawnMenu ] # VG
   description: An immortal classic. Uses .50 shotgun shells.
   components:
   - type: Sprite
@@ -132,8 +133,9 @@
 
 - type: entity
   name: double-barreled shotgun
-  parent: WeaponShotgunDoubleBarreled
-  id: WeaponShotgunDoubleBarreledRubber
+  parent: SS14WeaponShotgunDoubleBarreled
+  id: SS14WeaponShotgunDoubleBarreledRubber # VG: dormant; WeaponShotgunDoubleBarreledRubber is vg13's VgGunDoubleBarrel
+  categories: [ HideSpawnMenu ] # VG
   description: An immortal classic. Uses .50 shotgun shells.
   suffix: Non-Lethal
   components:
@@ -143,7 +145,8 @@
 - type: entity
   name: Enforcer
   parent: [BaseWeaponShotgun, BaseGunWieldable, BaseSecurityContraband]
-  id: WeaponShotgunEnforcer
+  id: SS14WeaponShotgunEnforcer # VG: dormant; WeaponShotgunEnforcer is vg13's VgGunCombatShotgun
+  categories: [ HideSpawnMenu ] # VG
   description: A premium semi-automatic shotgun, and the pride of all security forces. Uses .50 shotgun shells.
   components: # intend for Enforcer to have wider choke for semi-auto function
   - type: Sprite
@@ -156,8 +159,9 @@
   - type: GunRequiresWield #remove when inaccuracy on spreads is fixed
 
 - type: entity
-  parent: WeaponShotgunEnforcer
-  id: WeaponShotgunEnforcerRubber
+  parent: SS14WeaponShotgunEnforcer
+  id: SS14WeaponShotgunEnforcerRubber # VG: dormant; WeaponShotgunEnforcerRubber is vg13's VgGunCombatShotgun
+  categories: [ HideSpawnMenu ] # VG
   suffix: Non-Lethal
   components:
   - type: BallisticAmmoProvider
@@ -166,7 +170,8 @@
 - type: entity
   name: Kammerer
   parent: [BaseWeaponShotgun, BaseGunWieldable, BaseSecurityContraband]
-  id: WeaponShotgunKammerer
+  id: SS14WeaponShotgunKammerer # VG: dormant; WeaponShotgunKammerer is vg13's VgGunShotgun
+  categories: [ HideSpawnMenu ] # VG
   description: An old yet faithful design, and a favorite among irregular forces of many worlds. Uses .50 shotgun shells.
   components: # intend for Kammerer to have tighter choke for slower fire rate and/or manual cycling
   - type: Item
@@ -187,7 +192,8 @@
 - type: entity
   name: sawn-off shotgun
   parent: [ BaseWeaponShotgun, BaseSecurityBartenderContraband ]
-  id: WeaponShotgunSawn
+  id: SS14WeaponShotgunSawn # VG: dormant; WeaponShotgunSawn is vg13's VgGunSawnOff
+  categories: [ HideSpawnMenu ] # VG
   description: Groovy! Uses .50 shotgun shells.
   components: # needs to be super inaccurate because you don't need to wield it
   - type: Sprite
@@ -212,7 +218,7 @@
 
 - type: entity
   name: sawn-off shotgun
-  parent: WeaponShotgunSawn
+  parent: SS14WeaponShotgunSawn
   id: WeaponShotgunSawnEmpty
   description: Groovy! Uses .50 shotgun shells.
   suffix: Empty
@@ -327,3 +333,35 @@
     fireRate: 2
   - type: GunSpreadModifier
     spread: 0.8
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGunDoubleBarrel
+  id: WeaponShotgunDoubleBarreled
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunCombatShotgun
+  id: WeaponShotgunEnforcer
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunShotgun
+  id: WeaponShotgunKammerer
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunSawnOff
+  id: WeaponShotgunSawn
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGunDoubleBarrel
+  id: WeaponShotgunDoubleBarreledRubber
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunCombatShotgun
+  id: WeaponShotgunEnforcerRubber
+  categories: [ HideSpawnMenu ]

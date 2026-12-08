@@ -37,6 +37,10 @@ public sealed partial class EventSchedulerTest : GameTest
         var rule = SProtoMan.Index<EntityPrototype>(ruleId);
         Assert.That(rule.TryComp<GameRuleComponent>(out var ruleComp, SEntMan.ComponentFactory), Is.True);
         Assert.That(rule.TryComp<StationEventComponent>(out var eventComp, SEntMan.ComponentFactory), Is.True);
+        // VG: vg13's viral events also wait for medical staff, which this test has none of.
+        if (rule.TryComp<Content.Server._VG.Disease.VgViralEventRuleComponent>(out _, SEntMan.ComponentFactory))
+            return;
+
         // TODO: This is A LOT of duplicate data we don't need. GameRules refactor some day...
         var time = TimeSpan.Compare(ruleComp!.ActivatedAt, TimeSpan.FromMinutes(eventComp!.EarliestStart)) > 0
             ? ruleComp.ActivatedAt

@@ -14,8 +14,7 @@
   - type: Sprite
     sprite: _VG/obj/coins.rsi
     state: coin
-  - type: StaticPrice
-    price: 5
+  # No StaticPrice: a coin is worth the material it's struck from (a fixed price was less than it recycles into).
 
 - type: entity
   parent: VgCoinBase

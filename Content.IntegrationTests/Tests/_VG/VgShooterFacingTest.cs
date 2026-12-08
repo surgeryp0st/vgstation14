@@ -20,7 +20,9 @@ public sealed class VgShooterFacingTest : InteractionTest
     [Test]
     public async Task ShootingFacesTheShot()
     {
-        var gun = await PlaceInHands("WeaponPistolMk58");
+        // Weightless, the recoil would push the shooter back a tile and turn them that way.
+        await AddGravity();
+        var gun = await PlaceInHands("VgGunGlock");
         await RunSeconds(2);
 
         var playerPos = Transform.GetMapCoordinates(SPlayer);

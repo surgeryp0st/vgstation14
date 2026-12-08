@@ -2,7 +2,8 @@
 
 - type: entity
   parent: [BaseItem, BaseMajorContraband]
-  id: CartridgeRocket
+  id: SS14CartridgeRocket # VG: dormant; CartridgeRocket is vg13's VgCasingRocketRpg
+  categories: [ HideSpawnMenu ] # VG
   name: PG-7VL grenade
   description: A 1.5 warhead designed for the RPG-7 launcher. Has tubular shape.
   components:
@@ -219,3 +220,9 @@
   - type: Sprite
     sprite: Objects/Weapons/Guns/Ammunition/Explosives/explosives.rsi
     state: glassshot
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgCasingRocketRpg
+  id: CartridgeRocket
+  categories: [ HideSpawnMenu ]

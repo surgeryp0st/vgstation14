@@ -51,7 +51,8 @@
 
 - type: entity
   parent: [WeaponEnergyCrossbowBase, BaseSyndicateContraband]
-  id: WeaponEnergyCrossbow
+  id: SS14WeaponEnergyCrossbow # VG: dormant; WeaponEnergyCrossbow is vg13's VgGunCrossbow
+  categories: [ HideSpawnMenu ] # VG
   name: mini energy crossbow
   description: Launches renewable toxic arrows capable of flooring targets instantly.
   components:
@@ -62,3 +63,9 @@
     sprite: Objects/Weapons/Guns/Basic/energy_crossbow.rsi
   - type: StaticPrice
     price: 2500
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGunCrossbow
+  id: WeaponEnergyCrossbow
+  categories: [ HideSpawnMenu ]

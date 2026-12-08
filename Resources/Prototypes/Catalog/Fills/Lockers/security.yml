@@ -242,11 +242,11 @@
 - type: entityTable
   id: FillGunSafeRifleLecter
   table: !type:AllSelector
-    children:
-    - id: WeaponRifleLecter
-      amount: 2
-    - id: MagazineRifle
-      amount: 4
+    children: [] # VG
+    # VG: SS14-only gun, off the station: - id: WeaponRifleLecter
+      # VG: SS14-only gun, off the station: amount: 2
+    # VG: SS14-only gun, off the station: - id: MagazineRifle
+      # VG: SS14-only gun, off the station: amount: 4
 
 - type: entity
   parent: [GunSafeBaseSecure, BaseSecurityContraband]
@@ -262,8 +262,8 @@
   id: FillGunSafeSubMachineGunDrozd
   table: !type:AllSelector
     children:
-    - id: WeaponSubMachineGunDrozd
-      amount: 2
+    # VG: SS14-only gun, off the station: - id: WeaponSubMachineGunDrozd
+      # VG: SS14-only gun, off the station: amount: 2
     - id: MagazinePistolSubMachineGun
       amount: 4
 

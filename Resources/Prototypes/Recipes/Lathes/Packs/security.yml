@@ -16,18 +16,18 @@
 - type: latheRecipePack
   id: SecurityPracticeStatic
   recipes:
-  - BoxShotgunPractice
-  - MagazineBoxLightRiflePractice
-  - MagazineBoxMagnumPractice
-  - MagazineBoxPistolPractice
-  - MagazineBoxRiflePractice
-  - WeaponDisablerPractice
+  # VG: SS14-only gun, off the station: - BoxShotgunPractice
+  # VG: SS14-only gun, off the station: - MagazineBoxLightRiflePractice
+  # VG: SS14-only gun, off the station: - MagazineBoxMagnumPractice
+  # VG: SS14-only gun, off the station: - MagazineBoxPistolPractice
+  # VG: SS14-only gun, off the station: - MagazineBoxRiflePractice
+  # VG: SS14-only gun, off the station: - WeaponDisablerPractice
   - WeaponLaserCarbinePractice
-  - MagazineLightRiflePractice
-  - MagazineRiflePractice
-  - MagazinePistolPractice
-  - SpeedLoaderMagnumPractice
-  - MagazinePistolSubMachineGunPractice
+  # VG: SS14-only gun, off the station: - MagazineLightRiflePractice
+  # VG: SS14-only gun, off the station: - MagazineRiflePractice
+  # VG: SS14-only gun, off the station: - MagazinePistolPractice
+  # VG: SS14-only gun, off the station: - SpeedLoaderMagnumPractice
+  # VG: SS14-only gun, off the station: - MagazinePistolSubMachineGunPractice
   - WeaponFlareGunSecurity
 
 # Shared between secfab and emagged autolathe
@@ -35,23 +35,23 @@
   id: SecurityAmmoStatic
   recipes:
   - BoxLethalshot
-  - BoxShotgunSlug
+  # VG: SS14-only gun, off the station: - BoxShotgunSlug
   - MagazineBoxLightRifle
   - MagazineBoxMagnum
   - MagazineBoxPistol
-  - MagazineBoxRifle
-  - MagazineLightRifle
-  - MagazineLightRifleEmpty
+  # VG: SS14-only gun, off the station: - MagazineBoxRifle
+  # VG: SS14-only gun, off the station: - MagazineLightRifle
+  # VG: SS14-only gun, off the station: - MagazineLightRifleEmpty
   - MagazinePistol
-  - MagazinePistolEmpty
+  # VG: SS14-only gun, off the station: - MagazinePistolEmpty
   - MagazinePistolSubMachineGun
-  - MagazinePistolSubMachineGunEmpty
+  # VG: SS14-only gun, off the station: - MagazinePistolSubMachineGunEmpty
   - MagazinePistolSubMachineGunTopMounted
-  - MagazinePistolSubMachineGunTopMountedEmpty
-  - MagazineRifle
-  - MagazineRifleEmpty
+  # VG: SS14-only gun, off the station: - MagazinePistolSubMachineGunTopMountedEmpty
+  # VG: SS14-only gun, off the station: - MagazineRifle
+  # VG: SS14-only gun, off the station: - MagazineRifleEmpty
   - SpeedLoaderMagnum
-  - SpeedLoaderMagnumEmpty
+  # VG: SS14-only gun, off the station: - SpeedLoaderMagnumEmpty
 
 - type: latheRecipePack
   id: SecurityWeaponsStatic
@@ -101,27 +101,27 @@
   id: SecurityAmmo
   recipes:
   - BoxBeanbag
-  - BoxShotgunIncendiary
-  - BoxShotgunUranium
-  - BoxShellTranquilizer
-  - MagazineBoxLightRifleIncendiary
-  - MagazineBoxLightRifleUranium
-  - MagazineBoxMagnumIncendiary
-  - MagazineBoxMagnumUranium
-  - MagazineBoxPistolIncendiary
-  - MagazineBoxPistolUranium
-  - MagazineBoxRifleIncendiary
-  - MagazineBoxRifleUranium
-  - MagazineLightRifleIncendiary
-  - MagazineLightRifleUranium
-  - MagazinePistolIncendiary
-  - MagazinePistolUranium
-  - MagazinePistolSubMachineGunIncendiary
-  - MagazinePistolSubMachineGunUranium
-  - MagazineRifleIncendiary
-  - MagazineRifleUranium
-  - SpeedLoaderMagnumIncendiary
-  - SpeedLoaderMagnumUranium
+  # VG: SS14-only gun, off the station: - BoxShotgunIncendiary
+  # VG: SS14-only gun, off the station: - BoxShotgunUranium
+  # VG: SS14-only gun, off the station: - BoxShellTranquilizer
+  # VG: SS14-only gun, off the station: - MagazineBoxLightRifleIncendiary
+  # VG: SS14-only gun, off the station: - MagazineBoxLightRifleUranium
+  # VG: SS14-only gun, off the station: - MagazineBoxMagnumIncendiary
+  # VG: SS14-only gun, off the station: - MagazineBoxMagnumUranium
+  # VG: SS14-only gun, off the station: - MagazineBoxPistolIncendiary
+  # VG: SS14-only gun, off the station: - MagazineBoxPistolUranium
+  # VG: SS14-only gun, off the station: - MagazineBoxRifleIncendiary
+  # VG: SS14-only gun, off the station: - MagazineBoxRifleUranium
+  # VG: SS14-only gun, off the station: - MagazineLightRifleIncendiary
+  # VG: SS14-only gun, off the station: - MagazineLightRifleUranium
+  # VG: SS14-only gun, off the station: - MagazinePistolIncendiary
+  # VG: SS14-only gun, off the station: - MagazinePistolUranium
+  # VG: SS14-only gun, off the station: - MagazinePistolSubMachineGunIncendiary
+  # VG: SS14-only gun, off the station: - MagazinePistolSubMachineGunUranium
+  # VG: SS14-only gun, off the station: - MagazineRifleIncendiary
+  # VG: SS14-only gun, off the station: - MagazineRifleUranium
+  # VG: SS14-only gun, off the station: - SpeedLoaderMagnumIncendiary
+  # VG: SS14-only gun, off the station: - SpeedLoaderMagnumUranium
 
 - type: latheRecipePack
   id: SecurityWeapons
@@ -137,4 +137,4 @@
   id: SecurityDisablers
   recipes:
   - WeaponDisabler
-  - WeaponDisablerSMG
+  # VG: SS14-only gun, off the station: - WeaponDisablerSMG

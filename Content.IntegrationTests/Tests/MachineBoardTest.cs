@@ -56,7 +56,8 @@ public sealed class MachineBoardTest : GameTest
                         $"Machine board {p.ID}'s corresponding machine has an invalid prototype.");
                     Assert.That(mProto.TryComp<MachineComponent>(out var mComp, compFact),
                         $"Machine board {p.ID}'s corresponding machine {mId} does not have MachineComponent");
-                    Assert.That(mComp.Board, Is.EqualTo(p.ID),
+                    // VG: a board and its alias (vg13's board, SS14's id for it, SS14's dormant original) count as one.
+                    Assert.That(VgSameBoard(protoMan, p.ID, mComp.Board?.Id),
                         $"Machine {mId}'s BoardPrototype is not equal to it's corresponding machine board, {p.ID}");
                 });
             }
@@ -94,7 +95,8 @@ public sealed class MachineBoardTest : GameTest
                         $"Computer board \"{p.ID}\"'s corresponding computer has an invalid prototype.");
                     Assert.That(cProto.TryComp<ComputerComponent>(out var cComp, compFact),
                         $"Computer board {p.ID}'s corresponding computer \"{cId}\" does not have ComputerComponent");
-                    Assert.That(cComp.BoardPrototype, Is.EqualTo(p.ID),
+                    // VG: the same for an aliased computer board.
+                    Assert.That(VgSameBoard(protoMan, p.ID, cComp.BoardPrototype?.Id),
                         $"Computer \"{cId}\"'s BoardPrototype is not equal to it's corresponding computer board, \"{p.ID}\"");
                 });
             }
@@ -133,5 +135,18 @@ public sealed class MachineBoardTest : GameTest
                 });
             }
         });
+    }
+
+    /// <summary>
+    ///     VG: whether two board ids are one board: the same id, or one inherits from the other (vg13's board, SS14's
+    ///     id standing for it, SS14's dormant original under it).
+    /// </summary>
+    private static bool VgSameBoard(IPrototypeManager protoMan, string board, string machineBoard)
+    {
+        if (machineBoard == null)
+            return false;
+
+        return protoMan.EnumerateParents<EntityPrototype>(board, includeSelf: true).Any(x => x.ID == machineBoard) ||
+               protoMan.EnumerateParents<EntityPrototype>(machineBoard, includeSelf: true).Any(x => x.ID == board);
     }
 }

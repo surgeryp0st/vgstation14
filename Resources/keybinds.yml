@@ -191,9 +191,10 @@ binds:
 - function: OpenCharacterMenu
   type: State
   key: U
-- function: OpenEmotesMenu
-  type: State
-  key: Y
+# VG: SS14's emote wheel is out.
+#- function: OpenEmotesMenu
+#  type: State
+#  key: Y
 - function: TextCursorSelect
   # TextCursorSelect HAS to be above ExamineEntity
   # So that LineEdit receives it correctly.

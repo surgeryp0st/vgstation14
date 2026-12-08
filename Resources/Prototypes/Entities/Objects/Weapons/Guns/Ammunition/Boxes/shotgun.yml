@@ -91,7 +91,8 @@
 
 - type: entity
   parent: AmmoProviderShotgunShell
-  id: BoxShotgunFlare
+  id: SS14BoxShotgunFlare # VG: dormant; BoxShotgunFlare is vg13's VgAmmoBoxFlare
+  categories: [ HideSpawnMenu ] # VG
   name: ammunition box (.50 flare)
   description: A cardboard box of .50 shotgun shells. Intended to hold illuminating flare ammunition.
   components:
@@ -198,4 +199,10 @@
 - type: entity
   parent: VgBoxBuckshotShells
   id: BoxLethalshot
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgAmmoBoxFlare
+  id: BoxShotgunFlare
   categories: [ HideSpawnMenu ]

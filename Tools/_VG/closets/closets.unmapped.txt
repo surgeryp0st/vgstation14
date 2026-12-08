@@ -22,7 +22,6 @@
 3	/obj/item/weapon/melee/telebaton	telescopic baton
 3	/obj/item/taperoll/atmos	atmospherics tape
 3	/obj/item/pipe_planner	pipe planner
-3	/obj/item/ammo_storage/box/flare	ammo box (flare shells)
 3	/obj/item/device/rcd/rpd	\improper Rapid-Piping-Device (RPD)
 3	/obj/item/firefoam_popper	Firefoam Popper
 3	/obj/item/device/depth_scanner	depth analysis scanner
@@ -96,10 +95,8 @@
 1	/obj/item/clothing/head/helmet/space/paramedic	Paramedic EVA helmet
 1	/obj/item/clothing/accessory/storage/webbing/paramed	paramedic webbing
 1	/obj/item/weapon/card/debit/preferred/department/cargo	\improper department debit card
-1	/obj/item/weapon/gun/projectile/glock/fancy	\improper NT Glock Custom
 1	/obj/item/weapon/storage/box/bolas	bolas box
 1	/obj/item/weapon/batteringram	battering ram
-1	/obj/item/ammo_storage/magazine/a12mm/ops	C-20r magazine (12mm SPECIAL)
 1	/obj/item/weapon/storage/box/emps	emp grenades
 1	/obj/item/device/pda/syndicate	Military PDA
 1	/obj/item/device/radio/uplink/nukeops	station bounced radio

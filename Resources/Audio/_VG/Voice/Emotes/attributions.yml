@@ -1,0 +1,19 @@
+- files: ["malescream1.ogg", "malescream2.ogg", "malescream3.ogg", "malescream4.ogg", "malescream5.ogg", "wilhelm.ogg", "goofy.ogg", "femalescream1.ogg", "femalescream2.ogg", "femalescream3.ogg", "femalescream4.ogg", "femalescream5.ogg", "shriek1.ogg", "sadtrombone.ogg", "hiss1.ogg", "hiss2.ogg", "hiss3.ogg", "tom_scream1.ogg", "tom_scream2.ogg", "tom_scream3.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13 (sound/misc), converted to mono OGG"
+  source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/misc"
+
+- files: ["cough_m1.ogg", "cough_m2.ogg", "cough_m3.ogg", "cough_m4.ogg", "cough_f1.ogg", "cough_f2.ogg", "cough_f3.ogg", "cough_f4.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13"
+  source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/misc/cough"
+
+- files: ["twobeep.ogg", "buzz-sigh.ogg", "buzz-two.ogg", "chime.ogg", "ping.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13"
+  source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/machines"
+
+- files: ["bikehorn.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13"
+  source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/items"

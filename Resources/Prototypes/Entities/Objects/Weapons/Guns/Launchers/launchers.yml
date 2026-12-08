@@ -111,7 +111,8 @@
 
 - type: entity
   parent: [ BaseWeaponLauncher, BaseMajorContraband ]
-  id: WeaponLauncherRocket
+  id: SS14WeaponLauncherRocket # VG: dormant; WeaponLauncherRocket is vg13's VgGunRocketLauncher
+  categories: [ HideSpawnMenu ] # VG
   name: RPG-7
   description: A modified ancient rocket-propelled grenade launcher.
   components:
@@ -351,3 +352,9 @@
   components:
   - type: BallisticAmmoProvider
     proto: ImmovableRodSlow
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGunRocketLauncher
+  id: WeaponLauncherRocket
+  categories: [ HideSpawnMenu ]

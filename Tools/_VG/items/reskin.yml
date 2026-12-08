@@ -343,6 +343,24 @@
   ss14: BoxLethalshot
   all: false
   states: { lethal: "-", mag-1: "-", mag-2: "-", mag-3: "-", mag-4: "-", mag-5: "-" }
+- vg: /obj/item/weapon/storage/box/lethalshells
+  id: VgBoxSlugShells
+  base: VgBoxBeanbagShells
+  all: false
+  states: { beanbag: "-", mag-beanbag-1: "-", mag-beanbag-2: "-", mag-beanbag-3: "-", mag-beanbag-4: "-", mag-beanbag-5: "-" }
+  components: [ { type: BallisticAmmoProvider, proto: VgCasingShotgun } ]
+- vg: /obj/item/weapon/storage/box/stunshells
+  id: VgBoxStunShells
+  base: VgBoxBeanbagShells
+  all: false
+  states: { beanbag: "-", mag-beanbag-1: "-", mag-beanbag-2: "-", mag-beanbag-3: "-", mag-beanbag-4: "-", mag-beanbag-5: "-" }
+  components: [ { type: BallisticAmmoProvider, proto: VgCasingShotgunStunshell } ]
+- vg: /obj/item/weapon/storage/box/dartshells
+  id: VgBoxDartShells
+  base: VgBoxBeanbagShells
+  all: false
+  states: { beanbag: "-", mag-beanbag-1: "-", mag-beanbag-2: "-", mag-beanbag-3: "-", mag-beanbag-4: "-", mag-beanbag-5: "-" }
+  components: [ { type: BallisticAmmoProvider, proto: VgCasingShotgunDart } ]
 - { vg: /obj/item/weapon/storage/box/lights/mixed, id: VgBoxLightsMixed, ss14: BoxLightMixed, states: { standard-mixed: "-", empty: "-" } }
 
 # Job outfits (Tools/_VG/jobs): what vg13's outfit datums hand out that SS14 has a counterpart for.

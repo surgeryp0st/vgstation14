@@ -238,19 +238,19 @@
     whitelist:
     - MedicalDoctor
 
-- type: listing
-  id: UplinkBriefcaseGun
-  name: uplink-briefcase-gun-name
-  description: uplink-briefcase-gun-desc
-  productEntity: WeaponSubMachineGunBriefcase
-  discountCategory: veryRareDiscounts
-  discountDownTo:
-    Telecrystal: 10
-  cost:
-    Telecrystal: 14
-  categories:
-  - UplinkJob
-  conditions:
-  - !type:BuyerJobCondition
-    whitelist:
-    - Lawyer
+# VG: SS14-only gun, off the station: - type: listing
+# VG: SS14-only gun, off the station:   id: UplinkBriefcaseGun
+# VG: SS14-only gun, off the station:   name: uplink-briefcase-gun-name
+# VG: SS14-only gun, off the station:   description: uplink-briefcase-gun-desc
+# VG: SS14-only gun, off the station:   productEntity: WeaponSubMachineGunBriefcase
+# VG: SS14-only gun, off the station:   discountCategory: veryRareDiscounts
+# VG: SS14-only gun, off the station:   discountDownTo:
+# VG: SS14-only gun, off the station:     Telecrystal: 10
+# VG: SS14-only gun, off the station:   cost:
+# VG: SS14-only gun, off the station:     Telecrystal: 14
+# VG: SS14-only gun, off the station:   categories:
+# VG: SS14-only gun, off the station:   - UplinkJob
+# VG: SS14-only gun, off the station:   conditions:
+# VG: SS14-only gun, off the station:   - !type:BuyerJobCondition
+# VG: SS14-only gun, off the station:     whitelist:
+# VG: SS14-only gun, off the station:     - Lawyer

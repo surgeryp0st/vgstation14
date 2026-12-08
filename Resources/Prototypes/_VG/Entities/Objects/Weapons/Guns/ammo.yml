@@ -326,7 +326,15 @@
       path: /Audio/_VG/weapons/guns/Deconstruct.ogg
   - type: Sprite
     sprite: _VG/obj/ammo.rsi
-    state: beretta_mag
+    layers:
+    - state: beretta_mag_n-15
+      map:
+      - enum.GunVisualLayers.Mag
+  - type: MagazineVisuals
+    magState: beretta_mag_n
+    steps: 16
+    zeroVisible: true
+  - type: Appearance
   - type: Item
     size: Tiny
 
@@ -749,6 +757,7 @@
     tags:
     - Cartridge
     - VgCaliberGauge12
+    - ShellShotgun
   - type: CartridgeAmmo
     proto: VgProjectileBulletWeakbullet
   - type: Sprite
@@ -771,6 +780,7 @@
     tags:
     - Cartridge
     - VgCaliberGauge12
+    - ShellShotgun
   - type: CartridgeAmmo
     proto: VgProjectileBullet
   - type: Sprite
@@ -793,6 +803,7 @@
     tags:
     - Cartridge
     - VgCaliberGauge12
+    - ShellShotgun
   - type: CartridgeAmmo
     proto: VgProjectileBulletBuckshot
   - type: Sprite
@@ -1909,7 +1920,15 @@
       path: /Audio/_VG/weapons/guns/Deconstruct.ogg
   - type: Sprite
     sprite: _VG/obj/ammo.rsi
-    state: beretta_mag
+    layers:
+    - state: beretta_mag_n-0
+      map:
+      - enum.GunVisualLayers.Mag
+  - type: MagazineVisuals
+    magState: beretta_mag_n
+    steps: 16
+    zeroVisible: true
+  - type: Appearance
   - type: Item
     size: Tiny
   suffix: Empty
@@ -2860,6 +2879,7 @@
     tags:
     - Cartridge
     - VgCaliberGauge12
+    - ShellShotgun
   - type: CartridgeAmmo
     proto: VgProjectileBulletBlank
   - type: Sprite
@@ -2882,6 +2902,7 @@
     tags:
     - Cartridge
     - VgCaliberGauge12
+    - ShellShotgun
   - type: CartridgeAmmo
     proto: VgProjectileBulletDart
   - type: Sprite
@@ -2904,6 +2925,7 @@
     tags:
     - Cartridge
     - VgCaliberGauge12
+    - ShellShotgun
   - type: CartridgeAmmo
     proto: VgProjectileBulletRocksalt
   - type: Sprite
@@ -2926,6 +2948,7 @@
     tags:
     - Cartridge
     - VgCaliberGauge12
+    - ShellShotgun
   - type: CartridgeAmmo
     proto: VgProjectileBulletStunshot
   - type: Sprite
@@ -2948,6 +2971,7 @@
     tags:
     - Cartridge
     - VgCaliberGauge12
+    - ShellShotgun
   - type: CartridgeAmmo
     proto: VgProjectileBulletSuperbeanbag
   - type: Sprite

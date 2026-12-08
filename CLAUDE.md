@@ -61,6 +61,12 @@ export PATH=$HOME/.dotnet:$PATH DOTNET_ROOT=$HOME/.dotnet MSBUILDDISABLENODEREUS
 - `VgIntentComponent` (intent + selected zone) replaces SS14 combat mode on humanoids: combat mode stays off and its toggle action is removed. Hotkeys are `VgKeyFunctions` (vg13 defaults in `keybinds.yml`); the HUD selectors are added to the hotbar row by `VgCombatUIController`.
 - Clicks go through SS14's `SharedInteractionSystem.UserInteraction` (combat itself runs on the server only), with two `// VG` hooks: `VgCombatSystem.TryUnarmed` (empty hand on a mob: disarm, grab, punch by intent; help falls through to SS14's hand interaction) and `ItemFallback` (an item no interaction handled hits a mob on any intent, other things on harm). `SharedMeleeWeaponSystem` calls `TryAimMelee` before a light attack lands (zone, vg13 miss chances, vg13 punch damage). Melee and gun "in combat mode" checks also accept intent users; the client gun loop asks `ShouldFireGun`, then only requests the shot.
 
+### Guns (`Content.Shared/_VG/Guns/`, `Tools/_VG/guns/`)
+
+- vg13's guns, magazines, rounds and projectiles are generated from the DM by `gen_vg_guns.py` (`guns_table.py` lists which, and what the DM can't say) onto SS14's gun components: `VgGun…`, `VgAmmo…`, `VgCasing…`, `VgProjectile…`, with a `vgGun`/`vgProjectile` row each for the vg13 numbers. Don't edit the generated YAML.
+- `VgFirearmComponent` and `SharedGunSystem.VgFirearm.cs` (server-side, like shooting) are vg13's handling and icon states: use in hand takes the magazine out, unloads, pumps or switches an energy gun's mode. Hooks in SS14's gun code are `// VG` one-liners.
+- SS14 guns with a vg13 counterpart are aliases (`Tools/_VG/items/aliases.yml`); the rest are off the station (`disable_ss14_guns.py`). The generator also writes the guns into `Tools/_VG/items/items.yml` for the map, locker and outfit tools.
+
 ### Stuns, pain and treatment
 
 - `VgStatusSystem` is vg13's stun model: `Stun`/`Knockdown`/`Paralyse` take vg13 Life() ticks and set SS14's predicted status effects (stun, knocked down, forced sleep) to the longer of old and new. `VgStatusComponent` holds halloss and traumatic shock, processed on the Life() tick with pain messages. Stamina damage on these mobs is converted in a `// VG` hook at the top of `StaminaSystem.TakeStaminaDamage` (halloss, or a vg13 baton stun via `VgStunOnHit`).

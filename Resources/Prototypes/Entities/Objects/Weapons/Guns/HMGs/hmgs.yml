@@ -28,7 +28,8 @@
 
 - type: entity
   name: minigun
-  id: WeaponMinigun
+  id: SS14WeaponMinigun # VG: dormant; WeaponMinigun is vg13's VgGunGatling
+  categories: [ HideSpawnMenu ] # VG
   parent: [ BaseWeaponHeavyMachineGun, BaseMajorContraband ]
   description: Vzzzzzt! Rahrahrahrah! Vrrrrr! Uses .10 rifle ammo.
   components:
@@ -53,3 +54,9 @@
     containers:
       ballistic-ammo: !type:Container
         ents: []
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGunGatling
+  id: WeaponMinigun
+  categories: [ HideSpawnMenu ]

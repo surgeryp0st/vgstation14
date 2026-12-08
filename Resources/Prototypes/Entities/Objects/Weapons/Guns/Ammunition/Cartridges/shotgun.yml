@@ -20,7 +20,8 @@
 
 - type: entity
   parent: [ BaseShellShotgun, BaseSecurityBartenderContraband ]
-  id: ShellShotgunBeanbag
+  id: SS14ShellShotgunBeanbag # VG: dormant; ShellShotgunBeanbag is vg13's VgCasingShotgunBeanbag
+  categories: [ HideSpawnMenu ] # VG
   name: shell (.50 beanbag)
   description: The standard cartridge used by most modern shotguns. Beanbag ammunition contains a single less-than-lethal projectile that can stun targets.
   components:
@@ -39,7 +40,8 @@
 
 - type: entity
   parent: [ BaseShellShotgun, BaseSecurityContraband]
-  id: ShellShotgunSlug
+  id: SS14ShellShotgunSlug # VG: dormant; ShellShotgunSlug is vg13's VgCasingShotgun
+  categories: [ HideSpawnMenu ] # VG
   name: shell (.50 slug)
   description: The standard cartridge used by most modern shotguns. Slug ammunition contains a single high-density projectile effective at longer ranges than pellet ammunition.
   components:
@@ -54,7 +56,8 @@
 
 - type: entity
   parent: BaseShellShotgun
-  id: ShellShotgunFlare
+  id: SS14ShellShotgunFlare # VG: dormant; ShellShotgunFlare is vg13's VgCasingShotgunFlare
+  categories: [ HideSpawnMenu ] # VG
   name: shell (.50 flare)
   description: The standard cartridge used by most modern shotguns. Flare ammunition contains a single brightly-burning projectile intended for illumination and signalling, rather than combat.
   components:
@@ -73,7 +76,8 @@
 
 - type: entity
   parent: [ BaseShellShotgun, BaseSecurityContraband ]
-  id: ShellShotgun
+  id: SS14ShellShotgun # VG: dormant; ShellShotgun is vg13's VgCasingShotgunBuckshot
+  categories: [ HideSpawnMenu ] # VG
   name: shell (.50 pellet)
   description: The standard cartridge used by most modern shotguns. Standard kinetic ammunition is common and useful in most situations.
   components:
@@ -177,3 +181,24 @@
       proto: PelletShotgunUraniumSpread
     - type: SpentAmmoVisuals
       state: "depleted-uranium"
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgCasingShotgunBeanbag
+  id: ShellShotgunBeanbag
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCasingShotgun
+  id: ShellShotgunSlug
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCasingShotgunFlare
+  id: ShellShotgunFlare
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCasingShotgunBuckshot
+  id: ShellShotgun
+  categories: [ HideSpawnMenu ]

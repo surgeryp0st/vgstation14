@@ -21,7 +21,8 @@
 
 - type: entity
   parent: BaseSpeedLoaderMagnum
-  id: SpeedLoaderMagnum
+  id: SS14SpeedLoaderMagnum # VG: dormant; SpeedLoaderMagnum is vg13's VgAmmoSpeedloaderA357
+  categories: [ HideSpawnMenu ] # VG
   name: "speed loader (.45 magnum)"
   description: Designed to quickly load up to six rounds of .45 magnum into an empty revolver. Intended to hold general-purpose kinetic ammunition.
   components:
@@ -49,7 +50,7 @@
       - state: inhand-right-ammo
 
 - type: entity
-  parent: SpeedLoaderMagnum
+  parent: SS14SpeedLoaderMagnum
   id: SpeedLoaderMagnumEmpty
   name: "speed loader (.45 magnum any)"
   suffix: empty
@@ -75,7 +76,7 @@
       - state: inhand-right-mag
 
 - type: entity
-  parent: SpeedLoaderMagnum
+  parent: SS14SpeedLoaderMagnum
   id: SpeedLoaderMagnumIncendiary
   name: "speed loader (.45 magnum incendiary)"
   description: Designed to quickly load up to six rounds of .45 magnum into an empty revolver. Intended to hold self-igniting incendiary ammunition.
@@ -181,3 +182,9 @@
       - state: inhand-right-ammo
       - state: inhand-right-stripe
         color: "#00cd42"
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgAmmoSpeedloaderA357
+  id: SpeedLoaderMagnum
+  categories: [ HideSpawnMenu ]

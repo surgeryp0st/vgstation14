@@ -377,3 +377,56 @@ ComputerBroken: VgComputerBroken
 # vg13's computer sprites (Tools/_VG/computers/gen_computers.py)
 ComputerStationTeleportersControlFilled: VgComputerStationTeleportersControlFilled
 SpaceVillainArcadeFilled: VgSpaceVillainArcadeFilled
+
+# Guns and ammo (Tools/_VG/guns/gen_vg_guns.py): the SS14 guns with a vg13 counterpart. The rest are SS14-only and off
+# the station (Tools/_VG/guns/disable_ss14_guns.py).
+WeaponFlareGun: VgGunFlare
+WeaponFlareGunSecurity: VgGunFlare
+WeaponEnergyCrossbow: VgGunCrossbow
+WeaponLaserGun: VgGunLaserRetro
+WeaponLaserCarbine: VgGunLaser
+WeaponLaserCarbinePractice: VgGunLaserPractice
+WeaponPulsePistol: VgGunPulseM1911
+WeaponPulseCarbine: VgGunPulseRifle
+WeaponPulseRifle: VgGunPulseRifle
+WeaponLaserCannon: VgGunLaserCannon
+WeaponXrayCannon: VgGunXray
+WeaponDisabler: VgGunTaser
+WeaponTaser: VgGunTaser
+WeaponAntiqueLaser: VgGunLaserCaptain
+WeaponAdvancedLaser: VgGunNuclear
+WeaponMinigun: VgGunGatling
+WeaponLauncherRocket: VgGunRocketLauncher
+WeaponLightMachineGunL6: VgGunL6Saw
+WeaponPistolMk58: VgGunGlock
+WeaponPistolViper: VgGunStechkin
+WeaponPistolCobra: VgGunSilenced
+WeaponRevolverInspector: VgGunDetective
+WeaponRevolverMateba: VgGunMateba
+WeaponRevolverPython: VgGunRevolver
+WeaponShotgunDoubleBarreled: VgGunDoubleBarrel
+WeaponShotgunEnforcer: VgGunCombatShotgun
+WeaponShotgunKammerer: VgGunShotgun
+WeaponShotgunSawn: VgGunSawnOff
+WeaponSubMachineGunC20r: VgGunC20r
+WeaponSubMachineGunWt550: VgGunSaber
+WeaponSniperMosin: VgGunMosin
+WeaponSniperHristov: VgGunHecate
+CartridgeRocket: VgCasingRocketRpg
+ShellShotgun: VgCasingShotgunBuckshot
+ShellShotgunBeanbag: VgCasingShotgunBeanbag
+ShellShotgunSlug: VgCasingShotgun
+ShellShotgunFlare: VgCasingShotgunFlare
+MagazinePistol: VgAmmoMagazineM380auto
+MagazinePistolSubMachineGun: VgAmmoMagazineA12mm
+MagazinePistolSubMachineGunTopMounted: VgAmmoMagazineSmg9mm
+MagazineLightRifleBox: VgAmmoMagazineA762
+SpeedLoaderMagnum: VgAmmoSpeedloaderA357
+MagazineBoxMagnum: VgAmmoBoxA357
+MagazineBoxPistol: VgAmmoBoxC9mm
+MagazineBoxLightRifle: VgAmmoBoxA762
+MagazineBoxAntiMateriel: VgAmmoBoxBMG50
+BoxShotgunFlare: VgAmmoBoxFlare
+WeaponShotgunEnforcerRubber: VgGunCombatShotgun
+WeaponShotgunDoubleBarreledRubber: VgGunDoubleBarrel
+SpeedLoaderLightRifle: VgAmmoSpeedloaderA762x55

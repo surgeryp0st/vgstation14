@@ -82,7 +82,8 @@
 - type: entity
   name: Inspector
   parent: [BaseWeaponRevolver, BaseSecurityContraband]
-  id: WeaponRevolverInspector
+  id: SS14WeaponRevolverInspector # VG: dormant; WeaponRevolverInspector is vg13's VgGunDetective
+  categories: [ HideSpawnMenu ] # VG
   description: A double-action revolver manufactured by various companies. It is readily available on the civilian market, making it a popular choice among private investigators. You feel lucky just holding it. Loads 6 rounds of .45 magnum.
   components:
   - type: Sprite
@@ -102,7 +103,8 @@
 - type: entity
   name: Mateba
   parent: [BaseWeaponRevolver, BaseMajorContraband]
-  id: WeaponRevolverMateba
+  id: SS14WeaponRevolverMateba # VG: dormant; WeaponRevolverMateba is vg13's VgGunMateba
+  categories: [ HideSpawnMenu ] # VG
   description: A modern revolver used by Nanotrasen’s elite, near mythical ‘Death Squad’ task force. Its unique trigger action and barrel placement enable a high fire rate with minimal muzzle flip. Many have looked down this barrel, but few have lived to tell of it. Loads 6 rounds of .45 magnum.
   components:
   - type: Sprite
@@ -117,7 +119,7 @@
       path: /Audio/Weapons/Guns/Gunshots/mateba.ogg
 
 - type: entity
-  parent: WeaponRevolverMateba
+  parent: SS14WeaponRevolverMateba
   id: WeaponRevolverMatebaAP # For deathsquad
   suffix: armor-piercing
   components:
@@ -127,7 +129,8 @@
 - type: entity
   name: Python
   parent: [BaseWeaponRevolver, BaseSyndicateContraband]
-  id: WeaponRevolverPython
+  id: SS14WeaponRevolverPython # VG: dormant; WeaponRevolverPython is vg13's VgGunRevolver
+  categories: [ HideSpawnMenu ] # VG
   description: A powerful double-action revolver manufactured by the Syndicate. Loud and flashy, perfect for any agent looking to make a statement. Loads 6 rounds of .45 magnum.
   components:
   - type: Sprite
@@ -149,7 +152,7 @@
     price: 1500 # Botany can shit these out like candy, but let's see how it goes
 
 - type: entity
-  parent: WeaponRevolverPython
+  parent: SS14WeaponRevolverPython
   id: WeaponRevolverPythonAP # For the uplink.
   suffix: armor-piercing
   components:
@@ -190,3 +193,18 @@
     chambers: [ null, null, null, null, null ]
     ammoSlots: [ null, null, null, null, null ]
 
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGunDetective
+  id: WeaponRevolverInspector
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunMateba
+  id: WeaponRevolverMateba
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGunRevolver
+  id: WeaponRevolverPython
+  categories: [ HideSpawnMenu ]
