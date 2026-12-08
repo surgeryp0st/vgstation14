@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/effects/floor_decals.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "1-s"
+    },
+    {
+      "name": "2-s"
+    },
+    {
+      "name": "2-e"
+    },
+    {
+      "name": "3-s"
+    },
+    {
+      "name": "4-s"
+    },
+    {
+      "name": "5-s"
+    },
+    {
+      "name": "6-s"
+    },
+    {
+      "name": "7-s"
+    },
+    {
+      "name": "air-s"
+    },
+    {
+      "name": "air-e"
+    },
+    {
+      "name": "air-w"
+    },
+    {
+      "name": "all"
+    },
+    {
+      "name": "all_asteroid"
+    },
+    {
+      "name": "bar-s"
+    },
+    {
+      "name": "bot"
+    },
+    {
+      "name": "carbon_dioxide-s"
+    },
+    {
+      "name": "carbon_dioxide-e"
+    },
+    {
+      "name": "carbon_dioxide-w"
+    },
+    {
+      "name": "cargo-s"
+    },
+    {
+      "name": "hop-s"
+    },
+    {
+      "name": "loading_area-n"
+    },
+    {
+      "name": "loading_area-s"
+    },
+    {
+      "name": "loading_area-e"
+    },
+    {
+      "name": "loading_area-w"
+    },
+    {
+      "name": "maintguide-s"
+    },
+    {
+      "name": "med-s"
+    },
+    {
+      "name": "mine-s"
+    },
+    {
+      "name": "mix-s"
+    },
+    {
+      "name": "nitrogen-s"
+    },
+    {
+      "name": "nitrogen-e"
+    },
+    {
+      "name": "nitrogen-w"
+    },
+    {
+      "name": "nitrous_oxide-s"
+    },
+    {
+      "name": "nitrous_oxide-e"
+    },
+    {
+      "name": "nitrous_oxide-w"
+    },
+    {
+      "name": "no"
+    },
+    {
+      "name": "oxygen-s"
+    },
+    {
+      "name": "oxygen-e"
+    },
+    {
+      "name": "oxygen-w"
+    },
+    {
+      "name": "pathmarker-n"
+    },
+    {
+      "name": "pathmarker-s"
+    },
+    {
+      "name": "pathmarker-e"
+    },
+    {
+      "name": "pathmarker-w"
+    },
+    {
+      "name": "plasma-n"
+    },
+    {
+      "name": "plasma-s"
+    },
+    {
+      "name": "plasma-w"
+    },
+    {
+      "name": "radiation-n"
+    },
+    {
+      "name": "radiation-s"
+    },
+    {
+      "name": "radiation_w-s"
+    },
+    {
+      "name": "radiation_w-e"
+    },
+    {
+      "name": "radiation_w-w"
+    },
+    {
+      "name": "radiation_huge"
+    },
+    {
+      "name": "sci-s"
+    },
+    {
+      "name": "sec-s"
+    },
+    {
+      "name": "siding-n"
+    },
+    {
+      "name": "siding-s"
+    },
+    {
+      "name": "siding-e"
+    },
+    {
+      "name": "siding-ne"
+    },
+    {
+      "name": "siding-se"
+    },
+    {
+      "name": "siding-w"
+    },
+    {
+      "name": "siding-nw"
+    },
+    {
+      "name": "siding-sw"
+    },
+    {
+      "name": "unloading"
+    },
+    {
+      "name": "warning-n"
+    },
+    {
+      "name": "warning-s"
+    },
+    {
+      "name": "warning-e"
+    },
+    {
+      "name": "warning-ne"
+    },
+    {
+      "name": "warning-se"
+    },
+    {
+      "name": "warning-w"
+    },
+    {
+      "name": "warning-nw"
+    },
+    {
+      "name": "warning-sw"
+    },
+    {
+      "name": "warning-s_2"
+    },
+    {
+      "name": "warning_asteroid-n"
+    },
+    {
+      "name": "warning_asteroid-s"
+    },
+    {
+      "name": "warning_asteroid-se"
+    },
+    {
+      "name": "warning_asteroid-sw"
+    },
+    {
+      "name": "warning_corner-n"
+    },
+    {
+      "name": "warning_corner-s"
+    },
+    {
+      "name": "warning_corner-e"
+    },
+    {
+      "name": "warning_corner-w"
+    },
+    {
+      "name": "wood_siding-n"
+    },
+    {
+      "name": "wood_siding-s"
+    },
+    {
+      "name": "wood_siding-e"
+    },
+    {
+      "name": "wood_siding-ne"
+    },
+    {
+      "name": "wood_siding-se"
+    },
+    {
+      "name": "wood_siding-w"
+    },
+    {
+      "name": "wood_siding-nw"
+    },
+    {
+      "name": "wood_siding-sw"
+    },
+    {
+      "name": "wood_siding_full"
+    },
+    {
+      "name": "zoo-s"
+    },
+    {
+      "name": "zoo-e"
+    },
+    {
+      "name": "zoo-w"
+    }
+  ]
+}

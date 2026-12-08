@@ -9,7 +9,6 @@
 8	/obj/docking_port/shuttle
 8	/obj/item/device/taperecorder
 6	/obj/item/beacon
-6	/obj/structure/reagent_dispensers/silicate
 6	/obj/item/weapon/book/manual/security_antag_guide
 6	/obj/machinery/keycard_auth
 6	/obj/item/weapon/storage/bag/gadgets
@@ -171,6 +170,7 @@
 1	/obj/machinery/computer/forensic_scanning
 1	/obj/machinery/vending/art
 1	/obj/structure/reagent_dispensers/corn_oil_tank
+1	/obj/effect/decal/cleanable/crayon/fuckyou fuckyou
 1	/obj/item/mounted/frame/painting/custom/landscape
 1	/obj/item/painting_brush
 1	/obj/machinery/sewing_machine
@@ -393,6 +393,7 @@
 1	/obj/machinery/media/jukebox/holyjuke
 1	/obj/machinery/r_n_d/destructive_analyzer
 1	/obj/machinery/computer/rdconsole/core
+1	/obj/effect/decal/warning_stripes
 1	/obj/item/weapon/storage/lockbox/diskettebox/open/research
 1	/obj/item/toy/gasha/borertoy
 1	/obj/machinery/computer/robotics

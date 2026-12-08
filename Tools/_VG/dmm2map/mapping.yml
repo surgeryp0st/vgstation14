@@ -4,6 +4,8 @@
 #
 # rot: "dir" turns the atom to its BYOND dir var (1 north, 2 south, 4 east, 8 west).
 
+# A floor turf takes its tile from floors.json (gen_floors.py: vg13's picture for the turf's icon_state and dir, on the
+# tile named here) unless the rule says `look: false` (terrain that picks its own icon when the round starts).
 tiles:
   /turf/space: {tile: Space}
   /turf/simulated/floor: {tile: FloorSteel}
@@ -14,10 +16,10 @@ tiles:
   /turf/simulated/floor/bluegrid: {tile: FloorBlueCircuit}
   /turf/simulated/floor/wood: {tile: FloorWood}
   /turf/simulated/floor/carpet: {tile: FloorCarpetOffice}
-  /turf/simulated/floor/grass: {tile: FloorGrass}
+  /turf/simulated/floor/grass: {tile: FloorGrass, look: false}
   /turf/simulated/floor/shuttle: {tile: FloorShuttleWhite}
   /turf/simulated/floor/shuttle/plating: {tile: Plating}
-  /turf/simulated/floor/glass: {tile: FloorGlass}
+  /turf/simulated/floor/glass: {tile: FloorGlass, look: false}
   /turf/simulated/floor/arcade: {tile: FloorArcadeBlue}
   /turf/simulated: {tile: FloorSteel}
   /turf/unsimulated/floor: {tile: FloorSteel}
@@ -25,19 +27,19 @@ tiles:
   # Planet, asteroid and snow terrain of the non-station maps (jungle, roid, snaxi, snow). Water has no tile and is left
   # as space.
   /turf/unsimulated/border: {tile: Space}
-  /turf/unsimulated/floor/planetary/grass: {tile: FloorGrassJungle}
-  /turf/unsimulated/floor/planetary/mud: {tile: FloorDirt}
-  /turf/unsimulated/floor/planetary/dirt: {tile: FloorDirt}
-  /turf/unsimulated/floor/planetary/path: {tile: FloorDirt}
+  /turf/unsimulated/floor/planetary/grass: {tile: FloorGrassJungle, look: false}
+  /turf/unsimulated/floor/planetary/mud: {tile: FloorDirt, look: false}
+  /turf/unsimulated/floor/planetary/dirt: {tile: FloorDirt, look: false}
+  /turf/unsimulated/floor/planetary/path: {tile: FloorDirt, look: false}
   /turf/unsimulated/floor/planetary/path/jungle_plated: {tile: FloorConcrete}
-  /turf/unsimulated/floor/planetary/sand: {tile: FloorAsteroidSand}
+  /turf/unsimulated/floor/planetary/sand: {tile: FloorAsteroidSand, look: false}
   /turf/unsimulated/floor/planetary/concrete: {tile: FloorConcrete}
   /turf/unsimulated/beach/sand: {tile: FloorAsteroidSand}
-  /turf/unsimulated/floor/asteroid: {tile: FloorAsteroidSand}
-  /turf/unsimulated/floor/snow: {tile: FloorSnow}
+  /turf/unsimulated/floor/asteroid: {tile: FloorAsteroidSand, look: false}
+  /turf/unsimulated/floor/snow: {tile: FloorSnow, look: false}
   /turf/unsimulated/floor/snow/asphalt: {tile: FloorConcrete}
-  /turf/unsimulated/floor/snow/permafrost: {tile: FloorIce}
-  /turf/unsimulated/floor/noblizz_permafrost: {tile: FloorIce}
+  /turf/unsimulated/floor/snow/permafrost: {tile: FloorIce, look: false}
+  /turf/unsimulated/floor/noblizz_permafrost: {tile: FloorIce, look: false}
   /turf/unsimulated/mineral: {tile: FloorAsteroidSand, proto: WallRock}
   /turf/unsimulated/mineral/snow: {tile: FloorSnow, proto: WallRockSnow}
   /turf/unsimulated/mineral/random/snow: {tile: FloorSnow, proto: WallRockSnow}
@@ -51,6 +53,10 @@ tiles:
 atoms:
   /area: {drop: true}
   /obj/effect/decal: {drop: true}
+  # Drawn on the floor: SS14 decals with vg13's pictures (gen_decor.py). Dirt, cobwebs and the like can be cleaned off.
+  /obj/effect/decal/warning_stripes: {decal: true}
+  /obj/effect/decal/cleanable: {decal: true, cleanable: true}
+  /obj/effect/nmpi: {decal: true}
   # Landmarks by name. Job starts go to the nearest SS14 job's spawn until vg13's jobs are ported; vg13-only jobs
   # (AI, Mobile MMI, Trader, Prisoner) have none. Science's vg13-only jobs start where scientists do, medbay's where
   # doctors do, the Mechanic where engineers do.
@@ -99,7 +105,12 @@ atoms:
       JoinLate: SpawnPointLatejoin
       Observer-Start: SpawnPointObserver
   /obj/abstract: {drop: true}
-  /obj/structure/sign: {drop: true}
+  # Wall signs: an entity for each type and icon_state on a map, with vg13's name, description and sprite
+  # (gen_decor.py). A poster picks its design when the round starts, as in vg13.
+  /obj/structure/sign: {sign: true}
+  /obj/structure/sign/poster: {poster: VgPosterRandom}
+  /obj/structure/sign/poster/goldstar: {poster: VgPosterGoldstar}
+  /obj/structure/sign/double/barsign: {proto: BarSign}
 
   /obj/structure/grille: {proto: VgGrille}
   # vg13 shuttle fittings. The nozzles and diagonal corner walls stand on space; `under` gives them a clear tile.
@@ -303,7 +314,7 @@ atoms:
   /obj/machinery/computer/powermonitor: {proto: ComputerPowerMonitoring}
   /obj/machinery/power/port_gen/pacman: {proto: PortableGeneratorPacman}
   /obj/machinery/power/treadmill: {proto: VgTreadmill, rot: dir}
-  /obj/machinery/disposal: {proto: DisposalUnit}
+  /obj/machinery/disposal: {proto: VgDisposalUnit}
   /obj/machinery/newscaster: {drop: true}
   /obj/machinery/status_display: {proto: VgStatusDisplay}
   /obj/machinery/light_switch: {proto: VgLightSwitch}
@@ -314,6 +325,7 @@ atoms:
   # SS14's own otherwise.
   /obj/structure/reagent_dispensers/watertank: {proto: VgWaterTank}
   /obj/structure/reagent_dispensers/fueltank: {proto: VgFuelTank}
+  /obj/structure/reagent_dispensers/silicate: {proto: VgSilicateTank}
   /obj/structure/girder: {proto: VgGirder}
   /obj/structure/girder/reinforced: {proto: VgGirderReinforced}
   /obj/structure/wc/sink: {proto: VgSink, rot: dir}
@@ -418,7 +430,8 @@ atoms:
   /obj/item/device/camera_film: {proto: VgCameraFilm}
   /obj/item/weapon/storage/photo_album: {proto: VgPhotoAlbum}
   /obj/machinery/portable_atmospherics/hydroponics: {proto: HydroponicsTrayEmpty}
-  /obj/machinery/space_heater: {proto: SpaceHeater}
+  /obj/machinery/space_heater: {proto: VgSpaceHeater}
+  /obj/machinery/space_heater/air_conditioner: {proto: VgAirConditioner}
   /obj/machinery/space_heater/campfire: {proto: VgCampfire}
   /obj/machinery/space_heater/campfire/stove: {proto: VgStove}
   /obj/machinery/space_heater/campfire/stove/fireplace: {proto: VgFireplace}

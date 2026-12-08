@@ -8,22 +8,59 @@
   },
   "states": [
     {
-      "name": "psiphon_0"
+      "name": "sheater0"
     },
     {
-      "name": "psiphon_1",
+      "name": "sheater1",
       "delays": [
         [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
           0.1,
           0.1
         ]
       ]
     },
     {
+      "name": "sheater-open"
+    },
+    {
+      "name": "aircond-open"
+    },
+    {
       "name": "siphon-open"
     },
     {
       "name": "siphon-connector"
+    },
+    {
+      "name": "aircond0"
+    },
+    {
+      "name": "aircond1",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
     },
     {
       "name": "campfire4",

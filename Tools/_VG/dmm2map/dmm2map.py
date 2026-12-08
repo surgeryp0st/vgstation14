@@ -22,6 +22,7 @@ import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dmm  # noqa: E402
+import vg_look  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 CHUNK = 16
@@ -180,6 +181,13 @@ class Rules:
         return bad
 
 
+def vg_text(v):
+    """A DM string from a map as plain text."""
+    v = v.strip().strip('"')
+    v = re.sub(r"\\(improper|proper) ?", "", v)
+    return v.replace("\\'", "'").replace('\\"', '"')
+
+
 def dir_of(atom, rule=None):
     """The atom's dir; a rule's `dir` is its type's default (vg13 mapping subtypes like urinal/east set dir by type)."""
     # vg13 /obj/machinery/door has dir = EAST (door.dm), and the map only writes a dir that differs from the type's:
@@ -331,6 +339,25 @@ def pixel_offset(atom, rule):
     return ["    - type: VgPixelOffset", f"      pixels: {px},{py}"]
 
 
+def decal_lines(decals):
+    """The DecalGrid's decals, (x, y, id, color, cleanable, z) each: grouped by what they are, with their places."""
+    if not decals:
+        return []
+    groups = collections.defaultdict(list)
+    for x, y, pid, color, cleanable, z in decals:
+        groups[(pid, color, cleanable, z)].append((x, y))
+    out = ["      chunkCollection:", "        version: 2", "        nodes:"]
+    n = 0
+    for (pid, color, cleanable, z), spots in sorted(groups.items()):
+        out += ["        - node:", *(["            cleanable: True"] if cleanable else []),
+                f"            color: '{color}'", f"            id: {pid}", *([f"            zIndex: {z}"] if z else []),
+                "          decals:"]
+        for x, y in sorted(spots):
+            out.append(f"            {n}: {x:g},{y:g}")
+            n += 1
+    return out
+
+
 def atmosphere_lines(tiles, vacuum=(), size=4):
     """Standard air (one unique mix) on every tile that has a floor, except vg13's airless ones (vacuum)."""
     flags = collections.defaultdict(int)
@@ -347,7 +374,7 @@ def atmosphere_lines(tiles, vacuum=(), size=4):
     return out
 
 
-def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False, vacuum=(), grid_extra=()):
+def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False, vacuum=(), grid_extra=(), decals=()):
     """Writes an SS14 map: tilemap {name: id}, tiles {(x, y): id}, placed {proto: [(x, y, rot)]}.
 
     inherent_gravity gives the grid gravity without a gravity generator."""
@@ -375,7 +402,7 @@ def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False,
                 "          version: 6"]
     out += ["    - type: Broadphase", "    - type: Physics", "      bodyStatus: InAir", "      angularDamping: 0.05",
             "      linearDamping: 0.05", "      fixedRotation: False", "      bodyType: Dynamic", "    - type: Fixtures",
-            "      fixtures: {}", "    - type: Gravity", "      enabled: true", *(["      inherent: true"] if inherent_gravity else []), "    - type: DecalGrid", "    - type: OccluderTree",
+            "      fixtures: {}", "    - type: Gravity", "      enabled: true", *(["      inherent: true"] if inherent_gravity else []), "    - type: DecalGrid", *decal_lines(decals), "    - type: OccluderTree",
             "    - type: Shuttle", "    - type: RadiationGridResistance", "    - type: GridAtmosphere", "      version: 2", *atmosphere_lines(tiles, vacuum),
             "    - type: GasTileOverlay", "    - type: SpreaderGrid", "    - type: GridPathfinding", "    - type: NavMap",
             *(["    - type: BecomesStation", f"      id: {station}"] if station else []), *grid_extra,
@@ -704,6 +731,15 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
     conveyor_keys = []
     switches = []  # (x, y, id_tag, convdir, extra)
 
+    vg13 = os.path.dirname(os.path.dirname(os.path.abspath(src)))
+    looks = vg_look.Looks(vg13)
+    floors_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "floors.json")
+    floors = json.load(open(floors_path, encoding="utf-8")) if os.path.exists(floors_path) else {}
+    decor_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "decor.json")
+    decor = json.load(open(decor_path, encoding="utf-8")) if os.path.exists(decor_path) else {}
+    decals = []  # (x, y, decal id, color, cleanable, z index)
+    plain_floors = collections.Counter()  # floors left as the SS14 tile: no vg13 picture for their look
+
     def tile_id(name):
         if name not in tilemap:
             tilemap[name] = len(tilemap)
@@ -720,7 +756,14 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                 if rule is None:
                     unmapped[a.path] += 1
                     continue
-                tiles[(gx, gy)] = tile_id(rule["tile"])
+                name = rule["tile"]
+                if vg_look.wants_look(a.path, rule):
+                    # vg13's picture for this turf's icon_state and dir, as a tile of that kind (gen_floors.py).
+                    look = looks.look(a)
+                    name = floors.get(vg_look.floor_key(rule, look), name) if look else name
+                    if name == rule["tile"]:
+                        plain_floors[(a.path, look[1] if look else "")] += 1
+                tiles[(gx, gy)] = tile_id(name)
                 if "airless" in a.path or a.path.endswith("/vacuum"):
                     vacuum.add((gx, gy))
                 if "proto" in rule:
@@ -747,6 +790,41 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                         placed[proto].append((gx, gy, 0.0))
                     continue
                 if rule.get("drop"):
+                    continue
+                if rule.get("decal"):
+                    # Drawn on the floor (vg13's warning stripes add themselves to the turf): an SS14 decal.
+                    look = looks.look(a)
+                    pid = decor.get("decals", {}).get("|".join((look[0], look[1], str(look[2])))) if look else None
+                    if pid is None:
+                        unmapped[f"{a.path} {look[1] if look else ''}".strip()] += 1
+                        continue
+                    try:
+                        px, py = int(looks.var(a, "pixel_x", 0)), int(looks.var(a, "pixel_y", 0))
+                        alpha = max(0, min(255, int(looks.var(a, "alpha", 255))))
+                    except ValueError:
+                        px, py, alpha = 0, 0, 255
+                    color = looks.var(a, "color", "") or ""
+                    color = color.upper() if re.fullmatch(r"#[0-9a-fA-F]{6}", color) else "#FFFFFF"
+                    decals.append((gx + px / 32, gy + py / 32, pid, f"{color}{alpha:02X}", bool(rule.get("cleanable")),
+                                   1 if rule.get("cleanable") else 0))
+                    continue
+                if rule.get("poster") or rule.get("sign"):
+                    if rule.get("poster"):
+                        # A vg13 poster picks its design when it is made, whatever the map shows.
+                        proto, rot = rule["poster"], 0.0
+                    else:
+                        look = looks.look(a)
+                        sign = decor.get("signs", {}).get("|".join((a.path, look[0], look[1]))) if look else None
+                        if sign is None:
+                            unmapped[a.path] += 1
+                            continue
+                        proto, rot = sign["proto"], DIR_ROT.get(dir_of(a), 0.0) if sign["dirs"] > 1 else 0.0
+                    extra = pixel_offset(a, rule)
+                    meta = [f"      {k}: " + json.dumps(vg_text(a.vars[v]))
+                            for k, v in (("name", "name"), ("desc", "desc")) if a.vars.get(v) and not rule.get("poster")]
+                    if meta:
+                        extra += ["    - type: MetaData", *meta]
+                    placed[proto].append((gx, gy, rot, extra))
                     continue
                 if "conveyor" in rule:
                     tag = a.vars.get("id_tag", "").strip('"')
@@ -931,7 +1009,7 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
     vg13 = os.path.join(os.path.dirname(os.path.abspath(src)), "..")
     area_lines = area_map_lines(vg13, areas, (x0, y0), (x1 - x0 + 1, y1 - y0 + 1))
     entities = write_map(dst, tilemap, tiles, placed, station=station, inherent_gravity=station is not None,
-                         vacuum=vacuum, grid_extra=area_lines)
+                         vacuum=vacuum, grid_extra=area_lines, decals=decals)
 
     # SS14 splits a grid into pieces that touch only at corners; report them, since cables and pipes do not cross.
     todo = {t for t, i in tiles.items() if i != 0}
@@ -949,6 +1027,10 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
     sizes.sort(reverse=True)
     print(f"{len(sizes)} separate pieces of floor; largest {sizes[:5]}, {sum(1 for n in sizes if n < 10)} under 10 tiles")
 
+    if plain_floors:
+        print(f"{sum(plain_floors.values())} floors of {len(plain_floors)} looks have no vg13 tile (run gen_floors.py?): "
+              + ", ".join(f"{p} {s!r} x{n}" for (p, s), n in plain_floors.most_common(8)))
+    print(f"{len(decals)} decals")
     report = os.path.splitext(dst)[0] + ".unmapped.txt"
     with open(report, "w", encoding="utf-8") as f:
         for path, n in unmapped.most_common():
