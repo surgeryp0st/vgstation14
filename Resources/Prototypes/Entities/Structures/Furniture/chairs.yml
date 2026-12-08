@@ -30,6 +30,8 @@
   - type: Strap
     position: Stand
     buckleOffset: "0,-0.05"
+  - type: VgBed # VG: vg13 /obj/structure/bed/chair buckling
+    chair: true
   - type: Pullable
   - type: StaticPrice
     price: 50

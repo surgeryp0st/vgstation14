@@ -49,6 +49,7 @@
     rotation: -90
     buckleOffset: "0,0.1875"
     buckleOnInteractHand: false
+  - type: VgBed
   - type: Appearance
   - type: GenericVisualizer
     visuals:

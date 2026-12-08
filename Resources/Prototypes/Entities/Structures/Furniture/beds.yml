@@ -26,6 +26,7 @@
   - type: Strap
     position: Down
     rotation: -90
+  - type: VgBed # VG: vg13 /obj/structure/bed buckling
   # Construction has to be before PlaceableSurface or you'll place things onto the entity instead of deconstructing it.
   - type: Construction
     graph: bed

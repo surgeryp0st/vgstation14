@@ -369,7 +369,8 @@ public abstract partial class SharedBuckleSystem
         else if (user != null)
             _adminLogger.Add(LogType.Action, LogImpact.Low, $"{ToPrettyString(user):player} buckled {ToPrettyString(buckle)} to {ToPrettyString(strap)}");
 
-        _audio.PlayPredicted(strap.Comp.BuckleSound, strap, user);
+        if (!EntityManager.System<Content.Shared._VG.Buckle.VgBuckleSystem>().PlaySound(strap, true)) // VG: vg13's click, to everyone
+            _audio.PlayPredicted(strap.Comp.BuckleSound, strap, user);
 
         SetBuckledTo(buckle, strap!);
         Appearance.SetData(strap, StrapVisuals.State, true);
@@ -464,7 +465,8 @@ public abstract partial class SharedBuckleSystem
         else if (user != null)
             _adminLogger.Add(LogType.Action, LogImpact.Low, $"{ToPrettyString(user):user} unbuckled {ToPrettyString(buckle):target} from {ToPrettyString(strap):strap}");
 
-        _audio.PlayPredicted(strap.Comp.UnbuckleSound, strap, user);
+        if (!EntityManager.System<Content.Shared._VG.Buckle.VgBuckleSystem>().PlaySound(strap, false)) // VG
+            _audio.PlayPredicted(strap.Comp.UnbuckleSound, strap, user);
 
         SetBuckledTo(buckle, null);
 
