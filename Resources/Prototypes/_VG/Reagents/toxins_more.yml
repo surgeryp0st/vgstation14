@@ -238,6 +238,10 @@
   parent: hyperzine
   id: liquidpcp
   effects:
+  - !type:VgEmote # the hyperzine's
+    chance: 5
+    conscious: true
+    lines: [ vg-emote-twitch-s, vg-emote-blink-r, vg-emote-shiver ]
   - !type:VgRemoveReagents
     reagents: [ chillwax ]
     amount: 1

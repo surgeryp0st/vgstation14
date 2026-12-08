@@ -107,12 +107,21 @@
     amount: 1
     mutationTable: VgGeneMetabolism
 
-# vg13 hyperzine: custom_metabolism 0.03, overdose at REAGENTS_OVERDOSE / 2. Not ported: the movement speed (waits on
-# reagents in vg13's movement tally), the twitch emotes and the overdose's heart damage.
+# vg13 hyperzine: custom_metabolism 0.03, overdose at REAGENTS_OVERDOSE / 2. On it a mob ignores slowdown (the movement
+# tally reads `hyperzine`), talks without a breath (`motorMouth`), and twitches, blinks or shivers now and then.
 - type: vgReagent
   id: hyperzine
   metabolism: 0.03
   overdoseAmount: 15
+  hyperzine: true
+  motorMouth: true
+  effects:
+  - !type:VgEmote
+    chance: 5
+    conscious: true
+    lines: [ vg-emote-twitch-s, vg-emote-blink-r, vg-emote-shiver ]
+  overdoseEffects:
+  - !type:VgHyperzineOverdose
 
 - type: reagent
   id: cocaine
@@ -127,10 +136,10 @@
     amount: 1
     mutationTable: VgGeneMetabolism
 
+# vg13 /datum/reagent/hyperzine/cocaine: hyperzine in everything but name.
 - type: vgReagent
+  parent: hyperzine
   id: cocaine
-  metabolism: 0.03
-  overdoseAmount: 15
 
 - type: reagent
   id: creatine

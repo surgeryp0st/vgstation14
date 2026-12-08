@@ -1,3 +1,4 @@
+using Content.Shared._VG.Body;
 using Content.Shared._VG.Combat;
 using Content.Shared._VG.Popups;
 using Content.Shared._VG.Radiation;
@@ -125,5 +126,43 @@ public sealed class VgEmpTouchSystem : EntityEffectSystem<TransformComponent, Vg
     {
         _emp.EmpPulse(_transform.GetMapCoordinates(entity.Owner, entity.Comp), args.Effect.Range,
             args.Effect.EnergyConsumption, TimeSpan.FromSeconds(args.Effect.Seconds));
+    }
+}
+
+/// <summary>
+///     vg13 /datum/reagent/hyperzine/on_overdose(): a toxin a tick (the parent's); a human with a heart who isn't a
+///     diona has a 15% chance, while conscious, of "You feel a sharp pain in your chest!" and a point of heart damage;
+///     a diona, or a human without a heart, takes a burn a tick.
+/// </summary>
+public sealed partial class VgHyperzineOverdose : VgReagentEffect
+{
+    public override void Apply(VgReagentArgs args)
+    {
+        new VgAdjustDamage { Type = "Toxin", Amount = 1, Flat = true }.Apply(args);
+
+        var body = args.System<SharedVgBodySystem>();
+        if (!args.EntityManager.TryGetComponent<VgBodyComponent>(args.Target, out var comp))
+            return;
+
+        var diona = args.System<Content.Shared._VG.Species.VgSpeciesSystem>().Get(args.Target)?.ID == "Diona";
+        if (diona || !body.TryGetOrgan((args.Target, comp), VgOrgans.Heart, out var heart))
+        {
+            new VgAdjustDamage { Type = "Burn", Amount = 1, Flat = true }.Apply(args);
+            return;
+        }
+
+        if (!IsConscious(args) || !IoCManager.Resolve<Robust.Shared.Random.IRobustRandom>().Prob(0.15f))
+            return;
+
+        args.System<Content.Shared._VG.Popups.VgPopupSystem>().Self(args.Target, Loc.GetString("vg-hyperzine-chest"), null,
+            Content.Shared.Popups.PopupType.MediumCaution);
+        body.TakeOrganDamage((args.Target, comp), heart, 1, silent: true);
+    }
+
+    /// <summary>vg13 <c>M.stat == CONSCIOUS</c>.</summary>
+    public static bool IsConscious(VgReagentArgs args)
+    {
+        return args.System<MobStateSystem>().IsAlive(args.Target) &&
+               !args.EntityManager.HasComponent<Content.Shared.Bed.Sleep.SleepingComponent>(args.Target);
     }
 }

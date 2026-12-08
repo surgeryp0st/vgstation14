@@ -152,12 +152,16 @@ public sealed partial class VgMovementSystem : EntitySystem
     {
         var tally = 0f;
 
+        if (HasComp<VgGrabberComponent>(ent))
+            tally += GrabTally;
+
+        // vg13 carbon and human base_movement_tally(): hyperzine ignores slowdown.
+        if (TryComp<VgMovementComponent>(ent, out var movement) && movement.Hyperzine)
+            return tally;
+
         // vg13 species move_speed_mod.
         if (_species.Get(ent) is { } species)
             tally += species.MoveSpeedMod;
-
-        if (HasComp<VgGrabberComponent>(ent))
-            tally += GrabTally;
 
         // vg13: below 400 nutrition you start to slow down (80 at the default level, 100 when overfed).
         var hungry = (500 - _nutrition.GetNutrition(ent)) / 5;
@@ -221,18 +225,10 @@ public sealed partial class VgMovementSystem : EntitySystem
     public float TallyMultiplier(Entity<VgBodyComponent> ent)
     {
         var multiplier = _species.Get(ent)?.MoveSpeedMultiplier ?? 1f;
+        TryComp<VgMovementComponent>(ent, out var movement);
+        var hyperzine = movement?.Hyperzine == true;
 
-        if (!_inventory.TryGetSlotEntity(ent, "shoes", out _) && HasVulnerableFoot(ent.Comp))
-            multiplier *= NoShoesSlowdown;
-
-        // vg13: hyperzine can't save you, fatty!
-        if (TryComp<VgNutritionComponent>(ent, out var nutrition) && nutrition.Fat)
-            multiplier *= 1.5f;
-
-        // vg13 M_RUN, the super speed gene.
-        if (Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, ent, Content.Shared._VG.Genetics.VgMutations.Run))
-            multiplier *= 0.8f;
-
+        // vg13 /mob/living/carbon/movement_tally_multiplier(): what's worn and carried, then hyperzine and suxameth.
         foreach (var slot in WornSlots)
         {
             if (!_inventory.TryGetSlotEntity(ent, slot, out var item) || _clothing.Get(item.Value) is not { } clothing)
@@ -252,6 +248,25 @@ public sealed partial class VgMovementSystem : EntitySystem
             if (TryComp<VgHeldSlowdownComponent>(held, out var heavy))
                 multiplier *= heavy.Current ?? heavy.Slowdown;
         }
+
+        // vg13: "we don't hyperzine to make us move faster than the base speed, unless we were already faster."
+        if (multiplier > 1 && hyperzine)
+            multiplier = MathF.Max(1, multiplier * 0.4f);
+
+        if (movement?.Suxameth == true && !hyperzine)
+            multiplier *= 4;
+
+        // vg13 /mob/living/carbon/human/movement_tally_multiplier().
+        if (!hyperzine && !_inventory.TryGetSlotEntity(ent, "shoes", out _) && HasVulnerableFoot(ent.Comp))
+            multiplier *= NoShoesSlowdown;
+
+        // vg13: hyperzine can't save you, fatty!
+        if (TryComp<VgNutritionComponent>(ent, out var nutrition) && nutrition.Fat)
+            multiplier *= 1.5f;
+
+        // vg13 M_RUN, the super speed gene.
+        if (Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, ent, Content.Shared._VG.Genetics.VgMutations.Run))
+            multiplier *= 0.8f;
 
         return multiplier;
     }

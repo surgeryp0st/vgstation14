@@ -109,8 +109,15 @@ public sealed partial class VgEmote : VgReagentEffect
     [DataField]
     public List<LocId> Lines = new();
 
+    /// <summary>vg13 <c>M.stat == CONSCIOUS</c>: not while out cold, asleep or dead.</summary>
+    [DataField]
+    public bool Conscious;
+
     public override void Apply(VgReagentArgs args)
     {
+        if (Conscious && !VgHyperzineOverdose.IsConscious(args))
+            return;
+
         var line = Lines.Count > 0 ? Loc.GetString(IoCManager.Resolve<IRobustRandom>().Pick(Lines)) : null;
         var ev = new VgEmoteEvent(Emote, line);
         args.EntityManager.EventBus.RaiseLocalEvent(args.Target, ref ev);

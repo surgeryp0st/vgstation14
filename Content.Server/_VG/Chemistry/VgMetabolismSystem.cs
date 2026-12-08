@@ -45,6 +45,7 @@ public sealed partial class VgMetabolismSystem : EntitySystem
     [Dependency] private SharedVgBodySystem _body = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private Content.Shared.Movement.Systems.MovementSpeedModifierSystem _speed = default!;
 
     private readonly List<string> _present = new();
 
@@ -93,8 +94,63 @@ public sealed partial class VgMetabolismSystem : EntitySystem
         SubscribeLocalEvent<TemperatureComponent, VgGetBodyTemperatureEvent>(OnGetTemperature);
         SubscribeLocalEvent<TemperatureComponent, VgMoveBodyTemperatureEvent>(OnMoveTemperature);
         SubscribeLocalEvent<VgMetabolismComponent, VgEmoteEvent>(OnEmote);
+        SubscribeLocalEvent<VgMetabolismComponent, SolutionChangedEvent>(OnSolutionChanged);
         SubscribeLocalEvent<VgMetabolismComponent, VgModifyRadiationEvent>(OnModifyRadiation);
         SubscribeLocalEvent<VgMetabolismComponent, Content.Shared._VG.Movement.VgGetSportinessEvent>(OnGetSportiness);
+    }
+
+    private void OnSolutionChanged(Entity<VgMetabolismComponent> ent, ref SolutionChangedEvent args)
+    {
+        UpdateMovementReagents(ent);
+    }
+
+    /// <summary>
+    ///     vg13 has_any_reagents(HYPERZINES) and has_reagent(SUX) for the movement delay, which the client works out
+    ///     too: kept on the mob's <see cref="Content.Shared._VG.Movement.VgMovementComponent"/> as the blood changes.
+    /// </summary>
+    public void UpdateMovementReagents(EntityUid uid)
+    {
+        if (!TryComp<Content.Shared._VG.Movement.VgMovementComponent>(uid, out var movement))
+            return;
+
+        var hyperzine = HasHyperzine(uid, out _);
+        var sux = HasReagent(uid, "suxameth");
+        if (movement.Hyperzine == hyperzine && movement.Suxameth == sux)
+            return;
+
+        movement.Hyperzine = hyperzine;
+        movement.Suxameth = sux;
+        Dirty(uid, movement);
+        _speed.RefreshMovementSpeedModifiers(uid);
+    }
+
+    /// <summary>
+    ///     vg13 reagents.has_any_reagents(HYPERZINES); <paramref name="motorMouth"/> is whether one of them makes the
+    ///     mob talk without a breath (say.dm).
+    /// </summary>
+    public bool HasHyperzine(EntityUid uid, out bool motorMouth)
+    {
+        motorMouth = false;
+        if (!TryComp<BloodstreamComponent>(uid, out var bloodstream) ||
+            !_solutions.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals))
+        {
+            return false;
+        }
+
+        var any = false;
+        foreach (var quantity in chemicals.Contents)
+        {
+            if (quantity.Quantity <= FixedPoint2.Zero ||
+                !_proto.TryIndex<VgReagentPrototype>(quantity.Reagent.Prototype, out var vg) || !vg.Hyperzine)
+            {
+                continue;
+            }
+
+            any = true;
+            motorMouth |= vg.MotorMouth;
+        }
+
+        return any;
     }
 
     /// <summary>
@@ -189,6 +245,8 @@ public sealed partial class VgMetabolismSystem : EntitySystem
         {
             return;
         }
+
+        UpdateMovementReagents(ent);
 
         // Dead mobs don't process anything, as the Life() tick stops for them in vg13; nor does stasis
         // (handle_chemicals_in_body() is skipped in_stasis).

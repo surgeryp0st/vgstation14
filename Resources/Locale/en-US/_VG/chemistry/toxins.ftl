@@ -27,3 +27,6 @@ vg-emote-twitch = twitches violently.
 vg-emote-drool = drools.
 vg-emote-moan = moans!
 vg-emote-gasp = gasps!
+
+## vg13 hyperzine on_overdose().
+vg-hyperzine-chest = [color=red][bold]You feel a sharp pain in your chest![/bold][/color]

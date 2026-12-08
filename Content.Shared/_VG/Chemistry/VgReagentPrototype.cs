@@ -65,6 +65,21 @@ public sealed partial class VgReagentPrototype : IPrototype, IInheritingPrototyp
     public float Sport = 1;
 
     /// <summary>
+    ///     vg13 HYPERZINES (hyperzine, cocaine, liquid PCP, methamphetamine): with one in the blood a carbon ignores
+    ///     the slowdown of damage, pain, hunger, cold, bad legs and bare feet, and what its clothes and load slow it
+    ///     by is cut to 40% (never faster than unladen).
+    /// </summary>
+    [DataField]
+    public bool Hyperzine;
+
+    /// <summary>
+    ///     vg13 say(): a /datum/reagent/hyperzine in the blood takes the spaces, commas, semicolons and dashes out of
+    ///     what the mob says, unless its data is "no motor mouth" (methamphetamine).
+    /// </summary>
+    [DataField]
+    public bool MotorMouth;
+
+    /// <summary>
     ///     vg13 nutriment_factor: nutrition added every Life() tick the reagent is in the body.
     /// </summary>
     [DataField]

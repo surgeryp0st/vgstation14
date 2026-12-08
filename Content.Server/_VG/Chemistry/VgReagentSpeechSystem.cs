@@ -45,6 +45,18 @@ public sealed class VgReagentSpeechSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<TransformComponent, VgThankDoctorEvent>(OnThank);
         SubscribeLocalEvent<TransformComponent, VgReagentSayEvent>(OnSay);
+        SubscribeLocalEvent<VgMetabolismComponent, Content.Shared.Speech.AccentGetEvent>(OnAccent);
+    }
+
+    /// <summary>
+    ///     vg13 say(): on hyperzine (or cocaine, or liquid PCP) the words run together, "motor mouth".
+    /// </summary>
+    private void OnAccent(Entity<VgMetabolismComponent> ent, ref Content.Shared.Speech.AccentGetEvent args)
+    {
+        if (!EntityManager.System<VgMetabolismSystem>().HasHyperzine(ent, out var motorMouth) || !motorMouth)
+            return;
+
+        args.Message = args.Message.Replace(" ", "").Replace(",", "").Replace(";", "").Replace("-", "");
     }
 
     private void OnSay(EntityUid uid, TransformComponent xform, ref VgReagentSayEvent args)
