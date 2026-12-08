@@ -23,6 +23,12 @@
     {
       "name": "inhand-right",
       "directions": 4
+    },
+    {
+      "name": "lightreplacer1"
+    },
+    {
+      "name": "lightreplacer0"
     }
   ]
 }

@@ -102,7 +102,7 @@
 /obj/item/device/taperecorder: null
 /obj/item/weapon/reagent_containers/glass/bucket: VgBucket
 /obj/item/weapon/reagent_containers/spray/cleaner: VgSprayCleaner
-/obj/item/weapon/storage/box/lights/he: BoxLighttube
+/obj/item/weapon/storage/box/lights/he: VgBoxLightsHe
 /obj/item/weapon/storage/box/labels: null
 /obj/item/weapon/camera_assembly: null
 /obj/item/device/am_shielding_container: AmeShielding
@@ -440,7 +440,7 @@
 /obj/item/weapon/coin/silver: TreasureCoinSilver
 /obj/item/trash/cigbutt: CigaretteSpent
 /obj/item/ashtray: Ashtray
-/obj/item/weapon/storage/box/lights/mixed: BoxLightMixed
+/obj/item/weapon/storage/box/lights/mixed: VgBoxLightsMixed
 /obj/item/weapon/storage/box/bodybags: VgBoxBodybags
 /obj/item/weapon/storage/box/mousetraps: VgBoxMousetraps
 /obj/item/weapon/storage/box: VgBox
@@ -740,3 +740,26 @@
 /obj/item/weapon/storage/box/dartshells: VgBoxDartShells
 /obj/item/weapon/storage/box/lethalshells: VgBoxSlugShells
 /obj/item/weapon/storage/box/stunshells: VgBoxStunShells
+
+# vg13 lights, light boxes and light replacers (Resources/Prototypes/_VG/Entities/Structures/Lighting/lights.yml)
+/obj/item/weapon/light/tube: VgLightTube
+/obj/item/weapon/light/tube/broken: VgLightTubeBroken
+/obj/item/weapon/light/tube/burned: VgLightTubeBurned
+/obj/item/weapon/light/tube/he: VgLightTubeHighEfficiency
+/obj/item/weapon/light/tube/he/broken: VgLightTubeHighEfficiencyBroken
+/obj/item/weapon/light/tube/he/burned: VgLightTubeHighEfficiencyBurned
+/obj/item/weapon/light/tube/smart: VgLightTubeSmart
+/obj/item/weapon/light/bulb: VgLightBulb
+/obj/item/weapon/light/bulb/broken: VgLightBulbBroken
+/obj/item/weapon/light/bulb/he: VgLightBulbHighEfficiency
+/obj/item/weapon/light/bulb/smart: VgLightBulbSmart
+/obj/item/weapon/storage/box/lights: VgBoxLights
+/obj/item/weapon/storage/box/lights/tubes: VgBoxLightsTubes
+/obj/item/weapon/storage/box/lights/empty: VgBoxLightsEmpty
+/obj/item/device/lightreplacer/loaded: VgLightReplacerLoaded
+/obj/item/device/lightreplacer/loaded/he: VgLightReplacerLoadedHe
+/obj/item/device/lightreplacer/loaded/mixed: VgLightReplacerLoadedMixed
+/obj/item/device/lightreplacer/advanced: VgLightReplacerAdvanced
+/obj/item/device/lightreplacer/advanced/loaded: VgLightReplacerAdvancedLoaded
+/obj/item/device/lightreplacer/advanced/loaded/he: VgLightReplacerAdvancedLoadedHe
+/obj/item/device/lightreplacer/advanced/loaded/mixed: VgLightReplacerAdvancedLoadedMixed

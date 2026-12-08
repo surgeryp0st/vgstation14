@@ -55,7 +55,6 @@
 3	/obj/effect/landmark/grinchstart 
 3	/obj/docking_port/shuttle
 3	/obj/item/device/megaphone
-3	/obj/item/weapon/light/bulb
 3	/obj/item/weapon/storage/secure/briefcase
 3	/obj/machinery/computer/security_alerts
 3	/obj/machinery/vending/sale
@@ -542,7 +541,6 @@
 1	/obj/item/beacon/bluespace_beacon
 1	/obj/machinery/turret/portable/AIvault
 1	/obj/effect/gibspawner/robot
-1	/obj/item/weapon/light/bulb/broken
 1	/obj/item/toy/gasha/AI/malf
 1	/obj/effect/landmark Marauder Entry
 1	/obj/structure/displaycase/broken

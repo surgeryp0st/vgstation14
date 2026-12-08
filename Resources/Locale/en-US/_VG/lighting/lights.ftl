@@ -1,0 +1,43 @@
+# vg13 /obj/item/weapon/light (code/modules/power/lighting/lighting.dm)
+vg-light-desc-ok = A replacement {$name}.
+vg-light-desc-burned = A burnt-out {$name}.
+vg-light-desc-broken = A broken {$name}.
+vg-light-shatters = {CAPITALIZE(THE($light))} shatters.
+vg-light-crush = You clench {THE($light)} in your hand, crushing it.
+vg-light-whack = {CAPITALIZE(THE($light))} shatters as you whack it against {THE($target)}.
+vg-light-rig-full = {CAPITALIZE(THE($light))} is already full!
+vg-light-rig-no-effect = Injecting this solution wouldn't have any effect on {THE($light)}.
+vg-light-fitting-tube = tube
+vg-light-fitting-bulb = bulb
+
+# vg13 /obj/item/device/lightreplacer (code/game/objects/items/devices/lightreplacer.dm)
+vg-light-replacer-short-circuited = Short-circuited {$name}
+vg-light-replacer-emagged = As you emag {THE($replacer)}, you unlock its true potential as the greatest hand-portable source of plasma imaginable. A shame the only use for this is injecting the plasma into the lights it deploys.
+vg-light-replacer-full = {CAPITALIZE(THE($replacer))} can't hold any more {$sheets}!
+vg-light-replacer-insert-sheets = You insert {$amount} sheets of {$sheets} into {THE($replacer)}.
+vg-light-replacer-box-inserted-others = {CAPITALIZE(THE($user))} inserts {INDEFINITE($box)} {$box} into {THE($replacer)}.
+vg-light-replacer-box-inserted-supply = You insert {THE($box)} into {THE($replacer)} to be used as the supply container.
+vg-light-replacer-box-inserted-waste = You insert {THE($box)} into {THE($replacer)} to be used as the waste container.
+vg-light-replacer-both-boxes = {CAPITALIZE(THE($replacer))} has both a supply box and a waste box and this box is empty. Remove one first if you want to insert a new one or use a light box with lights in it to insert them.
+vg-light-replacer-accepts = {CAPITALIZE(THE($replacer))} accepts the lights in {THE($box)}.
+vg-light-replacer-accepts-none = {CAPITALIZE(THE($replacer))} cannot accept any of the lights in {THE($box)}!
+vg-light-replacer-no-supply = {CAPITALIZE(THE($replacer))} has no supply container!
+vg-light-replacer-no-waste = {CAPITALIZE(THE($replacer))} has no waste container!
+vg-light-replacer-pick-up-others = {CAPITALIZE(THE($user))} picks up the broken {$light} using {THE($replacer)}.
+vg-light-replacer-pick-up = You pick up {THE($light)} using {THE($replacer)}.
+vg-light-replacer-pick-up-broken = You pick up the broken {$light} using {THE($replacer)}.
+vg-light-replacer-no-compatible = {CAPITALIZE(THE($replacer))} has no compatible light!
+vg-light-replacer-replace = You replace the {$fitting} with {THE($replacer)}.
+vg-light-replacer-waste-full = {CAPITALIZE(THE($replacer))}'s waste container is full and it drops the removed light on the floor!
+vg-light-replacer-no-waste-drop = {CAPITALIZE(THE($replacer))} has no waste container and it drops the removed light on the floor!
+vg-light-replacer-rigs = {CAPITALIZE(THE($replacer))} injects a small amount of plasma into {THE($light)}.
+vg-light-replacer-remove-others = {CAPITALIZE(THE($user))} removes {THE($box)} from {THE($replacer)}.
+vg-light-replacer-remove-supply = You remove {THE($replacer)}'s supply container, {THE($box)}.
+vg-light-replacer-remove-waste = You remove {THE($replacer)}'s waste container, {THE($box)}.
+vg-light-replacer-no-cardboard = {CAPITALIZE(THE($replacer))} is out of cardboard!
+vg-light-replacer-fold-supply = {CAPITALIZE(THE($replacer))} constructs a new supply container.
+vg-light-replacer-fold-waste = {CAPITALIZE(THE($replacer))} constructs a new waste container.
+vg-light-replacer-no-glass = {CAPITALIZE(THE($replacer))} doesn't have enough glass to make that!
+vg-light-replacer-built = {CAPITALIZE(THE($replacer))} successfully fabricates {INDEFINITE($light)} {$light}.
+vg-light-replacer-built-dropped = {CAPITALIZE(THE($replacer))} successfully fabricates {INDEFINITE($light)} {$light}, but it drops it on the floor.
+vg-light-replacer-recycled = {CAPITALIZE(THE($replacer))} recycles its {$box} box, producing {$glass} units of glass.

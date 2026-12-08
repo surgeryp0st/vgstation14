@@ -8,10 +8,7 @@
   },
   "states": [
     {
-      "name": "base"
-    },
-    {
-      "name": "empty"
+      "name": "icon"
     },
     {
       "name": "inhand-left",
@@ -20,9 +17,6 @@
     {
       "name": "inhand-right",
       "directions": 4
-    },
-    {
-      "name": "standard-mixed"
     }
   ]
 }

@@ -1,0 +1,47 @@
+<!-- Converted from vg13's nano/templates/lightreplacer.tmpl by Tools/_VG/nano/convert_tmpl.py. -->
+<!--
+Title: Light Replacer UI
+Used In File(s): /code/game/obj/item/device/lightreplacer.dm
+-->
+<!--resource bars-->
+<panel>
+  <row label="Glass ({{resources.glass}}/{{resources.glass_max}})" labelwidth="138"><bar value="{{resources.glass}}" min="0" max="{{resources.glass_max}}"/>
+  </row>
+  {{if !settings.borg}}
+    <row label="Cardboard ({{resources.cardboard}}/{{resources.cardboard_max}})" labelwidth="138"><bar value="{{resources.cardboard}}" min="0" max="{{resources.cardboard_max}}"/>
+    </row>
+  {{/if}}
+</panel>
+<!--light options-->
+<row label="Options">
+</row>
+<row wide><button act="settings" arg-settings="shape" icon="lightbulb">{{'Shape: ' + settings.shape}}</button><button act="settings" arg-settings="type" icon="sync">{{'Type: ' + settings.type}}</button>
+</row>
+<row wide><button act="build" arg-build="single" icon="hammer">Build light</button><button act="recycle" arg-recycle="supply" icon="lightbulb">Recycle supply</button><button act="recycle" arg-recycle="waste" icon="lightbulb">Recycle waste</button>
+  {{if settings.borg}} <button act="recharge" arg-recharge="recharge" icon="lightbulb">Recharge glass</button> <button act="dump" arg-dump="dump" icon="lightbulb">Dump supply</button>
+  {{/if}}
+</row>
+<!--adv light options-->
+{{if settings.type == 'Smart'}}
+  <row label="Advanced Options">
+  </row>
+  <!-- vg13 asks with input() dialogs; here they're fields in the window. -->
+  <row label="Color"><color value="{{settings.color}}"><b>{{settings.color}}</b></color> <input act="settings" arg-settings="color" placeholder="#RRGGBB"/>
+  </row>
+  <row label="Brightness"><number act="settings" arg-settings="brightness" value="{{settings.brightness}}" min="1" max="10" step="1" round="1"/>
+  </row>
+  <row label="Frequency"><number act="settings" arg-settings="frequency" value="{{settings.frequency}}" min="3000" max="4000" step="1" round="1"/>
+  </row>
+{{/if}}
+<row wide>
+  <panel>
+    <row label="Supply ({{supply.amount}}/21)" labelwidth="138">
+      {{if !settings.borg}} <button act="fold" arg-fold="supply" icon="box-open" enabled="{{!((supply.notexists) == 'linkOff' || (supply.notexists) == 'disabled')}}" selected="{{(supply.notexists) == 'linkOn' || (supply.notexists) == 'selected'}}">Fold</button> <button act="eject" arg-eject="supply" icon="eject" enabled="{{!((supply.exists) == 'linkOff' || (supply.exists) == 'disabled')}}" selected="{{(supply.exists) == 'linkOn' || (supply.exists) == 'selected'}}">Eject</button>
+      {{/if}}
+    </row>
+    <row label="Waste ({{waste.amount}}/21)" labelwidth="138">
+      {{if !settings.borg}} <button act="fold" arg-fold="waste" icon="box-open" enabled="{{!((waste.notexists) == 'linkOff' || (waste.notexists) == 'disabled')}}" selected="{{(waste.notexists) == 'linkOn' || (waste.notexists) == 'selected'}}">Fold</button> <button act="eject" arg-eject="waste" icon="eject" enabled="{{!((waste.exists) == 'linkOff' || (waste.exists) == 'disabled')}}" selected="{{(waste.exists) == 'linkOn' || (waste.exists) == 'selected'}}">Eject</button>
+      {{/if}}
+    </row>
+  </panel>
+</row>

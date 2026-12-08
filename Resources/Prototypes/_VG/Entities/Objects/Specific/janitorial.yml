@@ -222,3 +222,118 @@
   - type: Item
     size: Normal
   - type: VgJanicartUpgrade
+
+# vg13 /obj/item/device/lightreplacer (code/game/objects/items/devices/lightreplacer.dm): a supply and a waste light
+# box, glass and cardboard (VgLightReplacerSystem). Use it in hand for its window.
+- type: entity
+  parent: BaseItem
+  id: VgLightReplacer
+  name: light replacer
+  description: A device to automatically replace lights. Holds two boxes for supply and waste. Slotted to only accept light boxes.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/janitor.rsi
+    layers:
+    - state: lightreplacer0
+      map: [ "enum.VgLightReplacerVisuals.Emagged" ]
+  - type: Item
+    sprite: _VG/obj/reskin/lightreplacer.rsi
+    size: Normal
+  - type: Clothing
+    slots: [ belt ]
+    quickEquip: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgLightReplacerVisuals.Emagged:
+        enum.VgLightReplacerVisuals.Emagged:
+          True: { state: lightreplacer1 }
+          False: { state: lightreplacer0 }
+  - type: VgLightReplacer
+  - type: ContainerContainer
+    containers:
+      vg_light_supply: !type:ContainerSlot
+      vg_light_waste: !type:ContainerSlot
+  - type: VgNanoUi
+    template: lightreplacer
+    title: light replacer
+    width: 430
+    height: 280
+  - type: UserInterface
+    interfaces:
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        interactionRange: 1.5
+        requireInputValidation: false
+  - type: Tag
+    tags:
+    - LightReplacer
+  - type: StaticPrice
+    price: 100
+
+# vg13 /loaded: tubes to put in, an empty box for waste, full of glass and cardboard.
+- type: entity
+  parent: VgLightReplacer
+  id: VgLightReplacerLoaded
+  suffix: Loaded
+  components:
+  - type: VgLightReplacer
+    startFull: true
+    startSupply: VgBoxLightsTubes
+    startWaste: VgBoxLightsEmpty
+
+# vg13's /loaded/he and /loaded/mixed: another supply box (the loaded one's New() runs first, so they're full too).
+- type: entity
+  parent: VgLightReplacerLoaded
+  id: VgLightReplacerLoadedHe
+  suffix: Loaded, high efficiency
+  components:
+  - type: VgLightReplacer
+    startSupply: VgBoxLightsHe
+
+- type: entity
+  parent: VgLightReplacerLoaded
+  id: VgLightReplacerLoadedMixed
+  suffix: Loaded, mixed
+  components:
+  - type: VgLightReplacer
+    startSupply: VgBoxLightsMixed
+
+# vg13 /advanced: smart lights, 15 sheets of glass and 10 of cardboard.
+- type: entity
+  parent: VgLightReplacer
+  id: VgLightReplacerAdvanced
+  name: advanced light replacer
+  components:
+  - type: VgLightReplacer
+    advanced: true
+    glassMax: 56250
+    cardboardMax: 10
+  - type: VgNanoUi
+    title: advanced light replacer
+
+- type: entity
+  parent: VgLightReplacerAdvanced
+  id: VgLightReplacerAdvancedLoaded
+  suffix: Loaded
+  components:
+  - type: VgLightReplacer
+    startFull: true
+    startSupply: VgBoxLightsTubes
+    startWaste: VgBoxLightsEmpty
+
+- type: entity
+  parent: VgLightReplacerAdvancedLoaded
+  id: VgLightReplacerAdvancedLoadedHe
+  suffix: Loaded, high efficiency
+  components:
+  - type: VgLightReplacer
+    startSupply: VgBoxLightsHe
+
+- type: entity
+  parent: VgLightReplacerAdvancedLoaded
+  id: VgLightReplacerAdvancedLoadedMixed
+  suffix: Loaded, mixed
+  components:
+  - type: VgLightReplacer
+    startSupply: VgBoxLightsMixed

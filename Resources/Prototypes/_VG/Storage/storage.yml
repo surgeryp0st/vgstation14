@@ -76,6 +76,12 @@
   maxCombinedWClass: 35
   storageSlots: 14
 
+# boxes.dm: light boxes hold 21 tubes and bulbs (vg13 grows a filled box to fit what it spawns; the empty one is 21).
+- type: vgStorage
+  id: VgBoxLights
+  storageSlots: 21
+  maxCombinedWClass: 21
+
 # toolbox.dm
 - type: vgStorage
   id: ToolboxBase

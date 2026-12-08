@@ -117,7 +117,9 @@
     sound:
       path: /Audio/Ambience/Objects/light_hum.ogg
 
-# vg13 /obj/item/weapon/light: brightness_range is the light's reach in tiles, brightness_color its colour.
+# vg13 /obj/item/weapon/light: brightness_range is the light's reach in tiles, brightness_color its colour, glass what
+# the light replacer spends on one (starting_materials). VgLightItem is vg13's shattering, switch count and rigging;
+# the description is set from its state. PowerUse follows vg13's cost (tube 8 = 20 W).
 - type: entity
   parent: BaseLightTube
   id: VgLightTube
@@ -129,17 +131,37 @@
     layers:
     - map: [ enum.LightBulbVisualLayers.Base ]
       state: tube
+  - type: Item
+    size: Tiny # vg13 W_CLASS_TINY
   - type: LightBulb
     bulb: Tube
     color: "#FFF5E0" # LIGHT_COLOR_TUNGSTEN
     lightRadius: 6
     lightEnergy: 1.5
     lightSoftness: 1
-    PowerUse: 20 # active_power_usage
+    PowerUse: 20 # cost 8
     normalSpriteState: tube
     brokenSpriteState: tube-broken
     burnedSpriteState: tube-burned
     shortName: comp-light-bulb-fluorescent
+  - type: VgLightItem
+    glass: 100
+
+- type: entity
+  parent: VgLightTube
+  id: VgLightTubeBroken
+  suffix: Broken
+  components:
+  - type: LightBulb
+    startingState: Broken
+
+- type: entity
+  parent: VgLightTube
+  id: VgLightTubeBurned
+  suffix: Burned
+  components:
+  - type: LightBulb
+    startingState: Burned
 
 - type: entity
   parent: VgLightTube
@@ -155,9 +177,43 @@
     color: "#F0FAFA" # LIGHT_COLOR_HALOGEN
     lightRadius: 8
     lightEnergy: 4
+    PowerUse: 5 # cost 2
     normalSpriteState: hetube
     brokenSpriteState: hetube-broken
     burnedSpriteState: hetube-burned
+  - type: VgLightItem
+    glass: 300
+    highEfficiency: true
+
+- type: entity
+  parent: VgLightTubeHighEfficiency
+  id: VgLightTubeHighEfficiencyBroken
+  suffix: Broken
+  components:
+  - type: LightBulb
+    startingState: Broken
+
+- type: entity
+  parent: VgLightTubeHighEfficiency
+  id: VgLightTubeHighEfficiencyBurned
+  suffix: Burned
+  components:
+  - type: LightBulb
+    startingState: Burned
+
+# The advanced light replacer sets its colour and brightness.
+- type: entity
+  parent: VgLightTubeHighEfficiency
+  id: VgLightTubeSmart
+  name: smart light tube
+  description: An LED light tube with built-in electronics to control various properties.
+  components:
+  - type: LightBulb
+    color: "#FFFFFF"
+  - type: VgLightItem
+    glass: 200
+    highEfficiency: true
+    smart: true
 
 - type: entity
   parent: BaseLightbulb
@@ -170,13 +226,15 @@
     layers:
     - map: [ enum.LightBulbVisualLayers.Base ]
       state: bulb
+  - type: Item
+    size: Tiny # vg13 W_CLASS_TINY
   - type: LightBulb
     bulb: Bulb
     color: "#FFF5E0" # LIGHT_COLOR_TUNGSTEN
     lightRadius: 3.5
     lightEnergy: 2
     lightSoftness: 1
-    PowerUse: 20
+    PowerUse: 13 # cost 5
     normalSpriteState: bulb
     brokenSpriteState: bulb-broken
     burnedSpriteState: bulb-burned
@@ -185,6 +243,51 @@
     tags:
     - LightBulb
     - Trash
+  - type: VgLightItem
+    glass: 50
+
+- type: entity
+  parent: VgLightBulb
+  id: VgLightBulbBroken
+  suffix: Broken
+  components:
+  - type: LightBulb
+    startingState: Broken
+
+- type: entity
+  parent: VgLightBulb
+  id: VgLightBulbHighEfficiency
+  name: high efficiency light bulb
+  description: An efficient light used to reduce strain on the station's power grid.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ enum.LightBulbVisualLayers.Base ]
+      state: hebulb
+  - type: LightBulb
+    color: "#F0FAFA" # LIGHT_COLOR_HALOGEN
+    lightRadius: 6
+    lightEnergy: 3
+    PowerUse: 3 # cost 1
+    normalSpriteState: hebulb
+    brokenSpriteState: hebulb-broken
+    burnedSpriteState: hebulb-burned
+  - type: VgLightItem
+    glass: 150
+    highEfficiency: true
+
+- type: entity
+  parent: VgLightBulbHighEfficiency
+  id: VgLightBulbSmart
+  name: smart light bulb
+  description: An LED light bulb with built-in electronics to control various properties.
+  components:
+  - type: LightBulb
+    color: "#FFFFFF"
+  - type: VgLightItem
+    glass: 100
+    highEfficiency: true
+    smart: true
 
 - type: entity
   parent: VgLightFixture

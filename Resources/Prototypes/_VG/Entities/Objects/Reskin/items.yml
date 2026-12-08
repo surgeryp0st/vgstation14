@@ -1572,18 +1572,6 @@
       - Mop
       - TrashBag
 
-# vg13 /obj/item/device/lightreplacer
-- type: entity
-  parent: SS14LightReplacer
-  id: VgLightReplacer
-  name: "light replacer"
-  description: "A device to automatically replace lights. Holds two boxes for supply and waste. Slotted to only accept light boxes."
-  components:
-  - type: Sprite
-    sprite: _VG/obj/reskin/lightreplacer.rsi
-  - type: Item
-    sprite: _VG/obj/reskin/lightreplacer.rsi
-
 # vg13 /obj/item/key/janicart
 - type: entity
   parent: SS14VehicleKeyJanicart
@@ -2817,18 +2805,6 @@
     sprite: _VG/obj/reskin/boxdartshells.rsi
   - type: BallisticAmmoProvider
     proto: VgCasingShotgunDart
-
-# vg13 /obj/item/weapon/storage/box/lights/mixed
-- type: entity
-  parent: SS14BoxLightMixed
-  id: VgBoxLightsMixed
-  name: "replacement lights"
-  description: "This box is shaped on the inside so that only light tubes and bulbs fit."
-  components:
-  - type: Sprite
-    sprite: _VG/obj/reskin/boxlightsmixed.rsi
-  - type: Item
-    sprite: _VG/obj/reskin/boxlightsmixed.rsi
 
 # vg13 /obj/item/clothing/head/det_hat/noir
 - type: entity

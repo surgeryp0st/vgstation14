@@ -187,6 +187,121 @@
         - id: InflatableWallStack1
           amount: 4
 
+# vg13 /obj/item/weapon/storage/box/lights
+- type: entity
+  parent: VgBox
+  id: VgBoxLights
+  name: "replacement bulbs"
+  description: "This box is shaped on the inside so that only light tubes and bulbs fit."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/storage/items/boxlights.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/storage/items/boxlights.rsi
+    heldPrefix: null
+  - type: Storage
+    whitelist:
+      components:
+      - LightBulb
+  - type: Tag
+    tags:
+    - BoxCardboard
+    - VgLightBox
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: VgLightBulb
+          amount: 21
+
+# vg13 /obj/item/weapon/storage/box/lights/tubes
+- type: entity
+  parent: VgBoxLights
+  id: VgBoxLightsTubes
+  name: "replacement tubes"
+  description: "This box is shaped on the inside so that only light tubes and bulbs fit."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/storage/items/boxlightstubes.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/storage/items/boxlightstubes.rsi
+    heldPrefix: null
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: VgLightTube
+          amount: 21
+
+# vg13 /obj/item/weapon/storage/box/lights/mixed
+- type: entity
+  parent: VgBoxLights
+  id: VgBoxLightsMixed
+  name: "replacement lights"
+  description: "This box is shaped on the inside so that only light tubes and bulbs fit."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/storage/items/boxlightsmixed.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/storage/items/boxlightsmixed.rsi
+    heldPrefix: null
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: VgLightTube
+          amount: 14
+        - id: VgLightBulb
+          amount: 7
+
+# vg13 /obj/item/weapon/storage/box/lights/he
+- type: entity
+  parent: VgBoxLights
+  id: VgBoxLightsHe
+  name: "high efficiency lights"
+  description: "This box is shaped on the inside so that only light tubes and bulbs fit."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/storage/items/boxlightshe.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/storage/items/boxlightshe.rsi
+    heldPrefix: null
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: VgLightTubeHighEfficiency
+          amount: 14
+        - id: VgLightBulbHighEfficiency
+          amount: 7
+
+# vg13 /obj/item/weapon/storage/box/lights/empty
+- type: entity
+  parent: VgBoxLights
+  id: VgBoxLightsEmpty
+  name: "replacement bulbs"
+  description: "This box is shaped on the inside so that only light tubes and bulbs fit."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/storage/items/boxlightsempty.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/storage/items/boxlightsempty.rsi
+    heldPrefix: null
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children: []
+
 # vg13 /obj/item/weapon/storage/box/masks
 - type: entity
   parent: VgBox
@@ -307,6 +422,10 @@
   - type: Item
     sprite: _VG/obj/storage/items/firstaidempty.rsi
     heldPrefix: null
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children: []
 
 # vg13 /obj/item/weapon/storage/firstaid/regular
 - type: entity

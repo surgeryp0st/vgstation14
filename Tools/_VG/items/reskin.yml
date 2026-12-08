@@ -159,7 +159,6 @@
   - type: Storage
     whitelist:
       tags: [ Grenade, CleanerGrenade, LightReplacer, Flashlight, Spray, Soap, JanicartKeys, WetFloorSign, Mop, TrashBag ]
-- { vg: /obj/item/device/lightreplacer, id: VgLightReplacer, ss14: LightReplacer, icon: lightreplacer0 }
 - { vg: /obj/item/key/janicart, id: VgKeyJanicart, ss14: VehicleKeyJanicart, all: false }
 - vg: /obj/item/weapon/lighter/random
   id: VgLighter
@@ -373,7 +372,6 @@
   all: false
   states: { beanbag: "-", mag-beanbag-1: "-", mag-beanbag-2: "-", mag-beanbag-3: "-", mag-beanbag-4: "-", mag-beanbag-5: "-" }
   components: [ { type: BallisticAmmoProvider, proto: VgCasingShotgunDart } ]
-- { vg: /obj/item/weapon/storage/box/lights/mixed, id: VgBoxLightsMixed, ss14: BoxLightMixed, states: { standard-mixed: "-", empty: "-" } }
 
 # Job outfits (Tools/_VG/jobs): what vg13's outfit datums hand out that SS14 has a counterpart for.
 - { vg: /obj/item/clothing/head/det_hat/noir, id: VgHeadDetHatNoir, ss14: ClothingHeadHatFedoraGrey }
