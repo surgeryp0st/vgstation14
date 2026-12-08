@@ -31,6 +31,11 @@ public static class VgContexts
         yield return VgKeyFunctions.VgKick;
         yield return VgKeyFunctions.VgBite;
         yield return VgKeyFunctions.VgResist;
+        yield return VgKeyFunctions.VgThrowMode;
+        foreach (var (function, _) in VgKeyFunctions.Faces)
+        {
+            yield return function;
+        }
 
         foreach (var (function, _) in VgKeyFunctions.Zones)
         {

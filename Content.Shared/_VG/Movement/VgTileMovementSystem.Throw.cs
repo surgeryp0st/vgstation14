@@ -72,16 +72,22 @@ public sealed partial class VgTileMovementSystem
     /// </summary>
     public void HandThrow(EntityUid thrower, EntityUid item, MapCoordinates target)
     {
+        // vg13 throw_item(): throw_mode_off().
+        _combat.SetThrowMode(thrower, false);
         _handThrow = _enabled && _tileThrows ? (item, thrower, target) : null;
     }
 
     /// <summary>
     ///     vg13 throw_item()'s throw_mult: the species' (1 for all that are in) plus half for each level of
-    ///     get_strength() over 1 (hulk, the strong gene).
+    ///     get_strength() over 1 (hulk, the strong gene, a sportiness of 5 or more from what's in the blood).
     /// </summary>
     public float ThrowMult(EntityUid thrower)
     {
         var mult = 1f;
+        var sport = new VgGetSportinessEvent(1f);
+        RaiseLocalEvent(thrower, ref sport);
+        if (sport.Sportiness >= 5f)
+            mult += 0.5f;
         if (Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, thrower, Content.Shared._VG.Genetics.VgMutations.Hulk))
             mult += 0.5f;
         if (Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, thrower, Content.Shared._VG.Genetics.VgMutations.Strong))
@@ -431,7 +437,8 @@ public sealed partial class VgTileMovementSystem
         {
             if (ent.Comp2 != null)
                 ThrowImpact((ent, comp, ent.Comp2), hit.Value, step, bumped: true);
-            EndThrow(ent);
+            if (HasComp<VgThrownComponent>(ent))
+                EndThrow(ent);
             return false;
         }
 
@@ -451,7 +458,8 @@ public sealed partial class VgTileMovementSystem
         // vg13 hit_check(): everyone standing on the tile it came onto is hit, and an ordinary throw ends there.
         if (ent.Comp2 != null && HitCheck((ent, comp, ent.Comp2), xform, step))
         {
-            EndThrow(ent);
+            if (HasComp<VgThrownComponent>(ent))
+                EndThrow(ent);
             return false;
         }
 
@@ -495,6 +503,9 @@ public sealed partial class VgTileMovementSystem
                 continue;
 
             ThrowImpact(ent, other, step, bumped: false);
+            // Caught: it's in a hand, and hits nobody else.
+            if (!HasComp<VgThrownComponent>(ent))
+                return true;
             if (!ent.Comp1.Strong)
                 stopped = true;
         }
@@ -514,6 +525,10 @@ public sealed partial class VgTileMovementSystem
         // vg13 to_bump() passes no speed, so hitby() falls back to its own 5.
         var hitEv = new VgThrowImpactEvent(ent, hit, comp.Thrower, bumped ? 5f : comp.VgSpeed, dir);
         RaiseLocalEvent(hit, ref hitEv);
+
+        // vg13 throw_impact(): hitby() returned true, "grabbed the item". Nothing else of the impact happens.
+        if (hitEv.Caught)
+            return;
 
         EntityManager.System<ThrownItemSystem>().ThrowCollideInteraction(ent.Comp2, ent, hit);
         // Eggs splat, bottles smash: SS14's high-speed impact, at the speed it was thrown.
@@ -544,6 +559,18 @@ public sealed partial class VgTileMovementSystem
             EnsureComp<VgGlideComponent>(hit);
             StepCardinal(hit, dir, TimeSpan.Zero);
         }
+    }
+
+    /// <summary>
+    ///     Ends a vg13 throw in the air with no landing (vg13 hitby() catching it: throwing = 0 before put_in_hands()),
+    ///     so that nothing splats or shatters in the hand that takes it.
+    /// </summary>
+    public void CatchThrown(EntityUid uid)
+    {
+        RemComp<VgThrownComponent>(uid);
+        RemComp<VgThrowBounceComponent>(uid);
+        if (TryComp<ThrownItemComponent>(uid, out var thrown))
+            EntityManager.System<ThrownItemSystem>().StopThrow(uid, thrown);
     }
 
     /// <summary>A vg13 wall turf: SS14's walls carry a Wall component (server-side).</summary>
@@ -697,7 +724,18 @@ public sealed partial class VgThrowBounceComponent : Component
 /// </summary>
 /// <param name="Speed">throw_at()'s speed for something flown into, hitby()'s default 5 for a bump.</param>
 [ByRefEvent]
-public readonly record struct VgThrowImpactEvent(EntityUid Thrown, EntityUid Target, EntityUid? Thrower, float Speed, Direction Dir);
+public record struct VgThrowImpactEvent(EntityUid Thrown, EntityUid Target, EntityUid? Thrower, float Speed, Direction Dir)
+{
+    /// <summary>vg13 hitby() returning true: the mob caught it, and the throw is over.</summary>
+    public bool Caught;
+}
+
+/// <summary>
+///     vg13 reagents.get_sportiness(): the product of the sport values of the reagents in a mob's blood. Raised on the
+///     mob; the server's metabolism answers.
+/// </summary>
+[ByRefEvent]
+public record struct VgGetSportinessEvent(float Sportiness);
 
 /// <summary>
 ///     vg13's throw numbers of an item (throwforce, throw_speed, throw_range), named after its entity prototype.
@@ -710,4 +748,13 @@ public sealed partial class VgThrowPrototype : Robust.Shared.Prototypes.IPrototy
     [DataField] public float Force = 1;
     [DataField] public float Speed = 2;
     [DataField] public float Range = 7;
+
+    /// <summary>vg13 sharpness: 0 blunt, 1 cutting well, 1.5 really sharp.</summary>
+    [DataField] public float Sharpness;
+
+    /// <summary>vg13 sharpness_flags &amp; SHARP_TIP: a point, which pins who it sticks in to a wall.</summary>
+    [DataField] public bool SharpTip;
+
+    /// <summary>vg13 damtype of an /obj/item/weapon (the vg damage type); brute when not given.</summary>
+    [DataField] public string? Damtype;
 }

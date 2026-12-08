@@ -13,3 +13,6 @@ vg-buckle-target-too-small = <span class='warning'>{CAPITALIZE(THE($target))} is
 vg-buckle-uncuff-first = <span class='warning'>Uncuff yourself first!</span>
 vg-buckle-too-far = <span class='warning'>You're too far away.</span>
 vg-buckle-verb-in-out = Buckle In/Out
+vg-buckle-anemia = <span class='alert'>{CAPITALIZE(THE($target))} collapses to the ground after standing up too fast.</span>
+vg-buckle-anemia-self = <span class='warning'>Your vision swims as you fall over.</span>
+vg-buckle-slips = <span class='warning'>{CAPITALIZE(THE($target))} slips from the chair!</span>

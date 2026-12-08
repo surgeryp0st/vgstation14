@@ -58,6 +58,13 @@ public sealed partial class VgReagentPrototype : IPrototype, IInheritingPrototyp
     public float PainResistance;
 
     /// <summary>
+    ///     vg13 sport: the sportiness of everything in the blood multiplied together shows on a treadmill and, at 5 or
+    ///     more, counts as a level of strength (get_strength()). SPORTINESS_NONE is 1.
+    /// </summary>
+    [DataField]
+    public float Sport = 1;
+
+    /// <summary>
     ///     vg13 nutriment_factor: nutrition added every Life() tick the reagent is in the body.
     /// </summary>
     [DataField]

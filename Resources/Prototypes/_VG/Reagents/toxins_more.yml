@@ -38,6 +38,7 @@
 
 - type: vgReagent
   id: minttoxin
+  sport: 3 # vg13 sport
   metabolism: 0.01
   nutrimentFactor: 0.5
   effects:

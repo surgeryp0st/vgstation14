@@ -68,6 +68,34 @@ public sealed partial class VgCombatSystem
         Dirty(uid.Value, comp);
     }
 
+    /// <summary>vg13 in_throw_mode.</summary>
+    public bool InThrowMode(EntityUid uid)
+    {
+        return TryComp<VgIntentComponent>(uid, out var comp) && comp.ThrowMode;
+    }
+
+    /// <summary>
+    ///     vg13 throw_mode_on() and throw_mode_off(), or toggle_throw_mode() with no value: throw mode needs hands.
+    /// </summary>
+    public void SetThrowMode(EntityUid? uid, bool? on)
+    {
+        if (!TryComp<VgIntentComponent>(uid, out var comp))
+            return;
+
+        var value = on ?? !comp.ThrowMode;
+        if (value == comp.ThrowMode)
+            return;
+
+        if (value && _hands.GetHandCount(uid.Value) == 0)
+        {
+            _vgPopup.Self(uid.Value, Loc.GetString("vg-throw-no-hands"), uid.Value, Content.Shared.Popups.PopupType.SmallCaution);
+            return;
+        }
+
+        comp.ThrowMode = value;
+        Dirty(uid.Value, comp);
+    }
+
     private void ResetAttackType(EntityUid uid, VgIntentComponent comp)
     {
         if (comp.AttackType == VgAttackType.Normal)

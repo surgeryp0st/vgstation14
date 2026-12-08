@@ -597,6 +597,25 @@ binds:
 - function: VgResist
   type: State
   key: B
+- function: VgThrowMode
+  type: State
+  key: End
+- function: VgFaceNorth
+  type: State
+  key: Up
+  mod1: Control
+- function: VgFaceSouth
+  type: State
+  key: Down
+  mod1: Control
+- function: VgFaceEast
+  type: State
+  key: Right
+  mod1: Control
+- function: VgFaceWest
+  type: State
+  key: Left
+  mod1: Control
 - function: VgZoneHead
   type: State
   key: NumpadNum8

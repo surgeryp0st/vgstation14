@@ -93,4 +93,74 @@ public sealed class VgBuckleTest
 
         await pair.CleanReturnAsync();
     }
+
+    /// <summary>
+    ///     vg13 relayface() (a chair turns with its sitter's face keys), the anaemic's collapse on getting up, and a
+    ///     chair wrenched apart dropping who's in it.
+    /// </summary>
+    [Test]
+    public async Task ChairsTurnAndDrop()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        var timing = server.ResolveDependency<Robust.Shared.Timing.IGameTiming>();
+        var buckleSys = entMan.System<VgBuckleSystem>();
+        var tile = entMan.System<VgTileMovementSystem>();
+        var interaction = entMan.System<Content.Shared.Interaction.SharedInteractionSystem>();
+        EntityUid sitter = default, chair = default, stander = default, dropped = default, wrenched = default;
+
+        await server.WaitPost(() =>
+        {
+            var plating = new Tile(tileDefs["Plating"].TileId);
+            var mapSys = entMan.System<SharedMapSystem>();
+            for (var x = 0; x < 10; x++)
+            for (var y = 0; y < 6; y++)
+            {
+                mapSys.SetTile(map.Grid, map.Grid.Comp, new Vector2i(x, y), plating);
+            }
+
+            var gravity = entMan.EnsureComponent<Content.Shared.Gravity.GravityComponent>(map.Grid);
+            gravity.Inherent = true;
+            gravity.Enabled = true;
+
+            chair = entMan.SpawnEntity("VgChair", At(map.Grid, 2, 1));
+            sitter = entMan.SpawnEntity("MobHuman", At(map.Grid, 2, 1));
+            stander = entMan.SpawnEntity("MobHuman", At(map.Grid, 5, 1));
+            wrenched = entMan.SpawnEntity("VgChair", At(map.Grid, 2, 4));
+            dropped = entMan.SpawnEntity("MobHuman", At(map.Grid, 2, 4));
+            buckleSys.AltClick((chair, entMan.GetComponent<StrapComponent>(chair)), sitter);
+            buckleSys.AltClick((wrenched, entMan.GetComponent<StrapComponent>(wrenched)), dropped);
+            Assert.That(entMan.GetComponent<BuckleComponent>(sitter).BuckledTo, Is.EqualTo(chair));
+            Assert.That(entMan.GetComponent<BuckleComponent>(dropped).BuckledTo, Is.EqualTo(wrenched));
+
+            // The sitter's face key turns the chair.
+            Assert.That(tile.DirectionFace(sitter, Direction.East));
+            Assert.That(entMan.GetComponent<TransformComponent>(chair).LocalRotation.GetDir(), Is.EqualTo(Direction.East), "the chair turns to face the way its sitter does");
+
+            // Someone standing turns themself, and waits a move delay for it.
+            Assert.That(tile.DirectionFace(stander, Direction.West));
+            Assert.That(entMan.GetComponent<TransformComponent>(stander).LocalRotation.GetDir(), Is.EqualTo(Direction.West));
+            Assert.That(tile.DirectionFace(stander, Direction.North), Is.False, "facing costs a move delay");
+
+            // An anaemic who gets themself up too fast collapses.
+            var handicaps = entMan.EnsureComponent<Content.Shared._VG.Preferences.VgHandicapsComponent>(sitter);
+            handicaps.Disabilities = Content.Shared._VG.Preferences.VgDisability.Anemia;
+            handicaps.LastAnemia = timing.CurTime - TimeSpan.FromSeconds(31);
+            interaction.InteractHand(sitter, chair);
+            Assert.That(entMan.GetComponent<BuckleComponent>(sitter).Buckled, Is.False);
+            Assert.That(entMan.GetComponent<Content.Shared._VG.Status.VgStatusComponent>(sitter).SleepingUntil, Is.GreaterThan(timing.CurTime), "an anaemic collapses on standing up too fast");
+            Assert.That(handicaps.LastAnemia, Is.EqualTo(timing.CurTime));
+
+            // A chair taken apart drops who's in it.
+            var deconstructed = new VgDeconstructedEvent(stander);
+            entMan.EventBus.RaiseLocalEvent(wrenched, ref deconstructed);
+            Assert.That(entMan.GetComponent<BuckleComponent>(dropped).Buckled, Is.False, "wrenching a chair apart drops its sitter");
+            Assert.That(entMan.HasComponent<Content.Shared.Stunnable.StunnedComponent>(dropped), "stunned");
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

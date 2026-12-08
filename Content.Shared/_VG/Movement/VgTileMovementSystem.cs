@@ -510,6 +510,43 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         return true;
     }
 
+    /// <summary>
+    ///     vg13 /mob/proc/directionface() (northface, southface, eastface, westface): what the mob is buckled to may
+    ///     take it (relayface(): a chair turns); otherwise a mob that could step (canface()) turns to face that way,
+    ///     which costs it a move delay on top of what it's waiting out. Server-side.
+    /// </summary>
+    public bool DirectionFace(EntityUid uid, Direction dir)
+    {
+        if (_net.IsClient)
+            return false;
+
+        if (TryComp<Content.Shared.Buckle.Components.BuckleComponent>(uid, out var buckle) && buckle.BuckledTo is { } strap)
+        {
+            var relay = new VgRelayFaceEvent(uid, dir);
+            RaiseLocalEvent(strap, ref relay);
+            if (relay.Handled)
+                return true;
+        }
+
+        // vg13 canface(): canmove, not in the middle of a step, the move delay over, and not dead.
+        if (!TryComp<VgTileMoverComponent>(uid, out var tile) || !CanMove(uid) || _mobState.IsDead(uid) ||
+            _timing.CurTime < tile.NextMove)
+        {
+            return false;
+        }
+
+        Face(uid, Transform(uid), dir);
+        // vg13: delayNextMove(movement_delay(), additive = 1).
+        var running = !TryComp<InputMoverComponent>(uid, out var mover) || mover.Sprinting;
+        if (Delay(uid, running) is { } delay)
+        {
+            tile.NextMove = _timing.CurTime + delay;
+            Dirty(uid, tile);
+        }
+
+        return true;
+    }
+
     private void Face(EntityUid uid, TransformComponent xform, Direction dir)
     {
         if (!HasComp<VgTileMoverComponent>(uid) || !MovesHere(uid))
@@ -861,6 +898,13 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         // No pushing prisoners, or people holding prisoners (whoever's leading them can still swap past their own).
         if (TryComp<PullableComponent>(other, out var pullable) && pullable.Puller is { } puller && puller != uid &&
             Restrained(other) && !Restrained(puller) && !_mobState.IsIncapacitated(puller))
+        {
+            _vgPopup.Self(uid, Loc.GetString("vg-move-restrained", ("target", other)), uid, PopupType.Small);
+            return;
+        }
+
+        // vg13: tmob.pinned.len, someone pinned to a wall by what's stuck in them.
+        if (HasComp<VgPinnedComponent>(other))
         {
             _vgPopup.Self(uid, Loc.GetString("vg-move-restrained", ("target", other)), uid, PopupType.Small);
             return;

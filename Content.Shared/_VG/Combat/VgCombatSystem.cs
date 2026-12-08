@@ -102,6 +102,7 @@ public sealed partial class VgCombatSystem : EntitySystem
         SubscribeAllEvent<VgSetIntentEvent>(OnSetIntentEvent);
         SubscribeAllEvent<VgSetZoneEvent>(OnSetZoneEvent);
         SubscribeAllEvent<VgToggleAttackTypeEvent>((ev, args) => ToggleAttackType(args.SenderSession.AttachedEntity, ev.Type));
+        SubscribeAllEvent<VgSetThrowModeEvent>((ev, args) => SetThrowMode(args.SenderSession.AttachedEntity, ev.On));
 
         var binds = CommandBinds.Builder;
         foreach (var (function, intent) in VgKeyFunctions.Intents)
@@ -118,6 +119,8 @@ public sealed partial class VgCombatSystem : EntitySystem
         // vg13 a-kick / a-bite: toggle the special attack.
         binds.Bind(VgKeyFunctions.VgKick, InputCmdHandler.FromDelegate(s => ToggleAttackType(s?.AttachedEntity, VgAttackType.Kick), handle: false, outsidePrediction: false));
         binds.Bind(VgKeyFunctions.VgBite, InputCmdHandler.FromDelegate(s => ToggleAttackType(s?.AttachedEntity, VgAttackType.Bite), handle: false, outsidePrediction: false));
+        // vg13 toggle-throw-mode.
+        binds.Bind(VgKeyFunctions.VgThrowMode, InputCmdHandler.FromDelegate(s => SetThrowMode(s?.AttachedEntity, null), handle: false, outsidePrediction: false));
         binds.Register<VgCombatSystem>();
     }
 

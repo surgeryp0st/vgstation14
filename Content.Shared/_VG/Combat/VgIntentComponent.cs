@@ -87,6 +87,23 @@ public sealed partial class VgIntentComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool TargetCanClick;
+
+    /// <summary>
+    ///     vg13 in_throw_mode: the next click throws what's in the active hand, and a thrown item that hits this mob is
+    ///     caught in an empty active hand.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool ThrowMode;
+}
+
+/// <summary>
+///     Sent by the HUD throw button and by a click in throw mode: vg13 toggle_throw_mode() (no value),
+///     throw_mode_on() or throw_mode_off(). Predicted.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class VgSetThrowModeEvent(bool? on) : EntityEventArgs
+{
+    public readonly bool? On = on;
 }
 
 /// <summary>

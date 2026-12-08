@@ -220,6 +220,9 @@ public abstract partial class SharedVgBodySystem
         RemComp<VgInLimbComponent>(item);
         _cavityContainers.TryRemoveFromContainer(item, force: true);
         _status.AdjustShockStage(ent, 10);
+        // vg13: pinned -= selection, and with nothing left pinning them, anchored = 0.
+        var yanked = new Content.Shared._VG.Movement.VgYankedOutEvent(item);
+        RaiseLocalEvent(ent, ref yanked);
 
         if (CreatePredictedRandom(ent, 11).NextDouble() < 0.1)
         {

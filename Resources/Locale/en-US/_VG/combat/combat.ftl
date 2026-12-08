@@ -99,3 +99,18 @@ vg-throw-windoor-hit = <span class='warning'>The glass door was hit by {THE($ite
 # vg13 snacks/pie throw_impact(), explosive_pie throw_impact()
 vg-pie-splats = <span class='warning'>{CAPITALIZE(THE($pie))} splats in {THE($target)}'s face!</span>
 vg-pie-explodes = <span class='warning'>{CAPITALIZE(THE($pie))} explodes in {THE($target)}'s face!</span>
+
+# vg13 throw mode, catching (/mob/living/carbon/hitby()) and the momentum-transfer code in /mob/living/hitby()
+ui-options-function-vg-throw-mode = Toggle throw mode
+ui-options-function-vg-face-north = Face north
+ui-options-function-vg-face-south = Face south
+ui-options-function-vg-face-east = Face east
+ui-options-function-vg-face-west = Face west
+vg-throw-no-hands = <span class='warning'>You have no hands with which to throw.</span>
+vg-throw-catch = <span class='warning'>{CAPITALIZE(THE($user))} catches {THE($item)}!</span>
+vg-throw-catch-wow = <span class='warning'>{CAPITALIZE(THE($user))} catches {THE($item)}. Wow!</span>
+vg-throw-catch-fail = <span class='warning'>You fail to catch {THE($item)}!</span>
+vg-throw-staggers = <span class='warning'>{CAPITALIZE(THE($target))} staggers under the impact!</span>
+vg-throw-staggers-self = <span class='warning'>You stagger under the impact!</span>
+vg-throw-pinned = <span class='warning'>{CAPITALIZE(THE($target))} is pinned to the wall by {THE($item)}!</span>
+vg-throw-pinned-self = <span class='warning'>You are pinned to the wall by {THE($item)}!</span>

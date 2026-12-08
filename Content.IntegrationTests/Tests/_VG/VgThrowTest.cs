@@ -201,6 +201,91 @@ public sealed class VgThrowTest
     /// <summary>
     ///     vg13 throw_item(): a throw from the hand goes at the turf clicked, as far as the item's throw_range.
     /// </summary>
+    /// <summary>
+    ///     vg13 /mob/living/carbon/hitby() and the momentum code in /mob/living/hitby(): throw mode catches, a hit at
+    ///     EMBED_THROWING_SPEED staggers, a pointed thing pins to a wall, and sport drink makes a stronger arm.
+    /// </summary>
+    [Test]
+    public async Task CatchingStaggerAndPins()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        await server.WaitPost(() => server.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.TileThrows, true));
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        var combat = entMan.System<Content.Shared._VG.Combat.VgCombatSystem>();
+        var hands = entMan.System<Content.Shared.Hands.EntitySystems.SharedHandsSystem>();
+        var tile = entMan.System<VgTileMovementSystem>();
+        EntityUid thrower = default, catcher = default, pieCatcher = default, crowbar = default, pie = default, staggered = default, pinned = default, spear = default;
+
+        await server.WaitPost(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            var throwing = entMan.System<ThrowingSystem>();
+            thrower = entMan.SpawnEntity("MobHuman", At(map.Grid, 1, 1));
+
+            catcher = entMan.SpawnEntity("MobHuman", At(map.Grid, 4, 1));
+            combat.SetThrowMode(catcher, true);
+            Assert.That(combat.InThrowMode(catcher), "throw mode goes on");
+            crowbar = entMan.SpawnEntity("Crowbar", At(map.Grid, 1, 1));
+            Assert.That(throwing.TryThrow(crowbar, new Vector2(6, 0), user: thrower));
+
+            pieCatcher = entMan.SpawnEntity("MobHuman", At(map.Grid, 4, 3));
+            combat.SetThrowMode(pieCatcher, true);
+            pie = entMan.SpawnEntity("VgFoodPie", At(map.Grid, 1, 3));
+            Assert.That(throwing.TryThrow(pie, new Vector2(6, 0), user: thrower));
+
+            // Hit at vg13's EMBED_THROWING_SPEED: staggers a tile the way the thing was going.
+            staggered = entMan.SpawnEntity("MobHuman", At(map.Grid, 4, 5));
+            var rock = entMan.SpawnEntity("Crowbar", At(map.Grid, 4, 5));
+            var hit = new VgThrowImpactEvent(rock, staggered, thrower, 20f, Direction.East);
+            entMan.EventBus.RaiseLocalEvent(staggered, ref hit);
+            Assert.That(hit.Caught, Is.False);
+
+            // Pinned to the wall two tiles on by what's stuck in them.
+            entMan.SpawnEntity("WallSolid", At(map.Grid, 12, 7));
+            pinned = entMan.SpawnEntity("MobHuman", At(map.Grid, 10, 7));
+            spear = entMan.SpawnEntity("Crowbar", At(map.Grid, 10, 7));
+            entMan.System<Content.Server._VG.Combat.VgPinSystem>().TryPin(pinned, spear, Direction.East);
+
+            // vg13 get_strength(): a sportiness of 5 is a level of strength, half again the throw.
+            Assert.That(tile.ThrowMult(thrower), Is.EqualTo(1f));
+            var blood = entMan.GetComponent<Content.Shared.Body.Components.BloodstreamComponent>(thrower);
+            var solutions = entMan.System<Content.Shared.Chemistry.EntitySystems.SharedSolutionContainerSystem>();
+            Assert.That(solutions.ResolveSolution(thrower, blood.BloodSolutionName, ref blood.BloodSolution, out _));
+            solutions.TryAddReagent(blood.BloodSolution!.Value, "sportdrink", FixedPoint2.New(5), out _);
+            Assert.That(tile.ThrowMult(thrower), Is.EqualTo(1.5f), "sport drink in the blood throws further");
+        });
+
+        await server.WaitRunTicks(60);
+        await server.WaitAssertion(() =>
+        {
+            Assert.Multiple(() =>
+            {
+                Assert.That(hands.IsHolding(catcher, crowbar), "someone in throw mode catches what's thrown at them");
+                Assert.That(combat.InThrowMode(catcher), Is.False, "and throw mode goes off");
+                Assert.That(entMan.HasComponent<ThrownItemComponent>(crowbar), Is.False);
+                var damageable = entMan.System<Content.Shared.Damage.Systems.DamageableSystem>();
+                Assert.That(damageable.GetTotalDamage(catcher), Is.EqualTo(damageable.GetTotalDamage(pieCatcher)), "a caught thing doesn't hurt");
+
+                Assert.That(hands.IsHolding(pieCatcher, pie), "a caught pie is a pie in the hand");
+                Assert.That(entMan.HasComponent<Content.Shared._VG.Kitchen.VgPiedComponent>(pieCatcher), Is.False, "not one in the face");
+
+                Assert.That(Pos(entMan, staggered), Is.EqualTo(new Vector2(5.5f, 5.5f)), "a hit at speed 20 staggers a tile on");
+
+                Assert.That(Pos(entMan, pinned), Is.EqualTo(new Vector2(11.5f, 7.5f)), "pinned against the wall");
+                Assert.That(entMan.HasComponent<VgPinnedComponent>(pinned));
+                Assert.That(entMan.System<Content.Shared.ActionBlocker.ActionBlockerSystem>().CanMove(pinned), Is.False, "and going nowhere");
+                var yanked = new VgYankedOutEvent(spear);
+                entMan.EventBus.RaiseLocalEvent(pinned, ref yanked);
+                Assert.That(entMan.HasComponent<VgPinnedComponent>(pinned), Is.False, "until it's ripped out");
+            });
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
     [Test]
     public async Task HandThrowsUseItemRange()
     {

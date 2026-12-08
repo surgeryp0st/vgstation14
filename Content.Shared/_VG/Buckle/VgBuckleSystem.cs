@@ -43,6 +43,11 @@ public sealed partial class VgBuckleSystem : EntitySystem
     [Dependency] private SharedCuffableSystem _cuffable = default!;
     [Dependency] private PullingSystem _pulling = default!;
     [Dependency] private ActionBlockerSystem _blocker = default!;
+    [Dependency] private Content.Shared._VG.Status.VgStatusSystem _status = default!;
+    [Dependency] private Robust.Shared.Timing.IGameTiming _timing = default!;
+
+    /// <summary>vg13: an anaemic collapses getting up at most once in 30 SECONDS.</summary>
+    private static readonly TimeSpan AnemiaCooldown = TimeSpan.FromSeconds(30);
 
     /// <summary>vg13 sound/misc/buckle_click.ogg and buckle_unclick.ogg, at volume 50.</summary>
     private static readonly SoundSpecifier ClickSound = new SoundPathSpecifier("/Audio/_VG/Effects/buckle_click.ogg",
@@ -56,6 +61,8 @@ public sealed partial class VgBuckleSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<VgBedComponent, GetVerbsEvent<AlternativeVerb>>(OnAltVerbs);
+        SubscribeLocalEvent<VgBedComponent, VgRelayFaceEvent>(OnRelayFace);
+        SubscribeLocalEvent<VgBedComponent, VgDeconstructedEvent>(OnDeconstructed);
     }
 
     /// <summary>
@@ -151,9 +158,59 @@ public sealed partial class VgBuckleSystem : EntitySystem
                 VgChatFormat.Wrap("vg-buckle-unbuckled", ("target", Identity.Entity(mob, EntityManager))),
                 Loc.GetString("vg-buckle-unbuckled-self", ("strap", strap.Owner)),
                 null, PopupType.Small);
+
+            // vg13: an anaemic human who gets themselves up falls asleep on the spot.
+            if (HasComp<Content.Shared._VG.Body.VgBodyComponent>(mob) &&
+                TryComp<Content.Shared._VG.Preferences.VgHandicapsComponent>(mob, out var handicaps) &&
+                handicaps.Has(Content.Shared._VG.Preferences.VgDisability.Anemia) &&
+                _timing.CurTime - handicaps.LastAnemia > AnemiaCooldown)
+            {
+                _status.AddSleeping(mob, 2);
+                _popup.Visible(mob,
+                    VgChatFormat.Wrap("vg-buckle-anemia", ("target", Identity.Entity(mob, EntityManager))),
+                    Loc.GetString("vg-buckle-anemia-self"), null, PopupType.MediumCaution);
+                handicaps.LastAnemia = _timing.CurTime;
+            }
         }
 
         return true;
+    }
+
+    /// <summary>
+    ///     vg13 /obj/structure/bed/chair/relayface(): a chair that turns while fastened down (all but pews) turns the
+    ///     way whoever sits in it faces, unless they're incapacitated.
+    /// </summary>
+    private void OnRelayFace(Entity<VgBedComponent> ent, ref VgRelayFaceEvent args)
+    {
+        if (!ent.Comp.Chair || !ent.Comp.RotatesAnchored || _mobState.IsIncapacitated(args.User) ||
+            HasComp<StunnedComponent>(args.User) || HasComp<KnockedDownComponent>(args.User))
+        {
+            return;
+        }
+
+        _transform.SetLocalRotation(ent, args.Dir.ToAngle());
+        args.Handled = true;
+    }
+
+    /// <summary>
+    ///     vg13 /obj/structure/bed/chair/attackby() with a wrench: everyone in the chair slips out of it, stunned.
+    /// </summary>
+    private void OnDeconstructed(Entity<VgBedComponent> ent, ref VgDeconstructedEvent args)
+    {
+        if (!ent.Comp.Chair || !TryComp<StrapComponent>(ent, out var strap))
+            return;
+
+        var buckled = strap.BuckledEntities;
+        foreach (var mob in new List<EntityUid>(buckled))
+        {
+            if (!HasComp<MobStateComponent>(mob) || !TryComp<BuckleComponent>(mob, out var buckle))
+                continue;
+
+            var message = VgChatFormat.Wrap("vg-buckle-slips", ("target", Identity.Entity(mob, EntityManager)));
+            _popup.Visible(ent, message, message, null, PopupType.MediumCaution);
+            _buckle.Unbuckle((mob, buckle), null);
+            _status.Stun(mob, 2);
+        }
     }
 
     /// <summary>
@@ -335,4 +392,7 @@ public sealed partial class VgBedComponent : Component
 
     /// <summary>vg13 buckle_range.</summary>
     [DataField] public int BuckleRange = 1;
+
+    /// <summary>vg13 rotates_anchored: a chair turns with whoever sits in it (pews don't).</summary>
+    [DataField] public bool RotatesAnchored = true;
 }
