@@ -1,0 +1,196 @@
+"""Which of vg13's guns gen_vg_guns.py ports, and what the DM can't say about them.
+
+BALLISTIC rows: (vg13 path under /obj/item/weapon/gun, entity id, options). Options:
+    icon        vg13 update_icon() as VgFirearm fields: state (default: the type's icon_state), magStates, noMag,
+                empty, emptyMag, ammoStep
+    sprite      the state the item starts with, when it isn't the type's icon_state
+    held        in-hand state, when it isn't item_state or the icon state
+    pump        pump or bolt action: the sound of working it
+    basic       fires this projectile with no ammo to load (path under /obj/item/projectile)
+    unloaded    spawns empty
+    name, desc  override
+    components  more components
+
+Left for later batches: the portal gun, gravity well gun, hookshot and whips, bows, the constructable guns (blast
+cannon, railgun, flamethrower, revialver, laser musket), the lawgiver, the Russian and roulette revolvers, the clown
+launchers, the bee guns, and the lockbox, cyborg and admin variants.
+"""
+
+BALLISTIC = [
+    # Revolvers. The ones that keep their spent casings (CHAMBERSPENT) are SS14 revolvers.
+    ('projectile/revolver', 'VgGunRevolver', {}),
+    ('projectile/detective', 'VgGunDetective', {}),
+    ('projectile/mateba', 'VgGunMateba', {}),
+    ('projectile/colt', 'VgGunColt', {}),
+    ('projectile/nagant', 'VgGunNagant', {}),
+    # Pistols.
+    ('projectile/pistol', 'VgGunStechkin', {'icon': {'empty': '-e'}}),
+    ('projectile/pistol/NT22', 'VgGunNT22', {'icon': {'empty': '-e'}}),
+    ('projectile/NTUSP', 'VgGunNTUSP', {'icon': {'state': 'secguncomp', 'empty': '-e'}}),
+    ('projectile/NTUSP/fancy', 'VgGunNTUSPFancy', {'sprite': 'secguncompfancy', 'icon': {'state': 'secguncompfancy', 'empty': '-e'}}),
+    ('projectile/glock', 'VgGunGlock', {'icon': {'empty': '-e'}}),
+    ('projectile/glock/fancy', 'VgGunGlockFancy', {'icon': {'empty': '-e'}}),
+    ('projectile/luger', 'VgGunLuger', {'icon': {'noMag': 'empty'}}),
+    ('projectile/beretta', 'VgGunBeretta', {'icon': {'empty': '-e'}}),
+    ('projectile/automag', 'VgGunAutomag', {'icon': {'empty': '-e'}}),
+    ('projectile/automag/prestige', 'VgGunAutomagPrestige', {'icon': {'empty': '-e'}}),
+    ('projectile/deagle', 'VgGunDeagle', {}),
+    ('projectile/deagle/gold', 'VgGunDeagleGold', {}),
+    ('projectile/deagle/camo', 'VgGunDeagleCamo', {}),
+    ('projectile/gyropistol', 'VgGunGyropistol', {'icon': {'magStates': {0: 'loaded'}}}),
+    ('projectile/silenced', 'VgGunSilenced', {}),
+    # Automatics.
+    ('projectile/automatic', 'VgGunSaber', {'icon': {'magStates': {0: '-{max}'}, 'empty': '-e'}}),
+    ('projectile/automatic/c20r', 'VgGunC20r', {'icon': {'magStates': {0: '-'}, 'ammoStep': 4}}),
+    ('projectile/automatic/l6_saw', 'VgGunL6Saw',
+     {'icon': {'state': 'l6closed', 'magStates': {0: ''}, 'ammoStep': 25, 'noMag': '-empty'}}),
+    ('projectile/automatic/microuzi', 'VgGunMicroUzi', {'icon': {'noMag': '-e'}}),
+    ('projectile/automatic/uzi', 'VgGunUzi',
+     {'icon': {'magStates': {16: '-S-', 24: '-ext-'}, 'ammoStep': 4, 'emptyMag': 'e', 'empty': '-e'}}),
+    ('projectile/automatic/vector', 'VgGunVector', {'icon': {'magStates': {10: '-S', 20: '-L'}, 'empty': '-e'}}),
+    ('projectile/automatic/xcom', 'VgGunAssaultRifle', {'icon': {'magStates': {0: '-{max}'}, 'empty': '-e'}}),
+    # Shotguns.
+    ('projectile/shotgun/pump', 'VgGunShotgun', {'pump': 'sound/weapons/shotgunpump.ogg'}),
+    ('projectile/shotgun/pump/combat', 'VgGunCombatShotgun', {'pump': 'sound/weapons/shotgunpump.ogg'}),
+    ('projectile/shotgun/pump/combat/shorty', 'VgGunCombatShorty', {'pump': 'sound/weapons/shotgunpump.ogg'}),
+    ('projectile/shotgun/pump/combat/pistol', 'VgGunShotgunPistol', {'pump': 'sound/weapons/shotgunpump.ogg'}),
+    ('projectile/shotgun/doublebarrel', 'VgGunDoubleBarrel', {}),
+    ('projectile/shotgun/doublebarrel/sawnoff', 'VgGunSawnOff', {}),
+    ('projectile/shotgun/nt12', 'VgGunNT12',
+     {'icon': {'magStates': {4: '-mag-4', 20: '-drum-20'}, 'noMag': '-m', 'empty': '-e'}}),
+    # Rifles.
+    ('projectile/mosin', 'VgGunMosin', {'pump': 'sound/weapons/mosinreload.ogg'}),
+    ('projectile/mosin/obrez', 'VgGunObrez', {'pump': 'sound/weapons/mosinreload.ogg'}),
+    ('projectile/hecate', 'VgGunHecate', {}),
+    ('projectile/hecate/hunting', 'VgGunHuntingRifle', {}),
+    # Launchers and the rest.
+    ('projectile/flare', 'VgGunFlare', {}),
+    ('projectile/flare/syndicate', 'VgGunFlareSyndicate', {}),
+    ('projectile/rocketlauncher', 'VgGunRocketLauncher', {}),
+    ('projectile/rocketlauncher/nanotrasen', 'VgGunRocketLauncherNT', {}),
+    ('gatling', 'VgGunGatling', {'basic': 'bullet/gatling', 'sprite': 'minigun', 'held': 'minigun0'}),
+]
+
+def mode(name, proj, cost, sound, state=None, switch=None):
+    return {'name': name, 'proj': proj, 'cost': cost, 'sound': f'sound/weapons/{sound}.ogg', 'state': state,
+            'switch': f'sound/weapons/egun_toggle_{switch}.ogg' if switch else None}
+
+
+# ENERGY rows: (vg13 path under /obj/item/weapon/gun, entity id, options). The cell, the cost of a shot, the projectile,
+# self-recharging and the charge states ("[state][charge]" where the sheet has them) come from the DM. Options:
+#     modes       vg13 attack_self(): the firing modes in order, the first being the one it starts in
+#     quarters    the charge shows in quarters (the nuclear gun's overlays, composited onto the gun here)
+#     sprite, held, name, desc, components    as above
+# Left for later: the gatling laser (bursts, two hands), the Righteous Bison (pumped up by hand), the energy shotgun,
+# laser tag, the temperature gun, the kinetic accelerators, Mr. Laser (a bullet that creeps and bounces), the staffs and
+# wands, and the toys.
+ENERGY = [
+    ('energy/gun', 'VgGunEnergy', {'modes': [
+        mode('stun', 'energy/electrode', 100, 'Taser', 'energystun', 'taser'),
+        mode('kill', 'beam', 100, 'Laser', 'energykill', 'laser')]}),
+    ('energy/gun/nuclear', 'VgGunNuclear', {'quarters': True, 'held': 'nucgunstun100', 'modes': [
+        mode('stun', 'energy/electrode', 100, 'Taser', 'nucgunstun', 'taser'),
+        mode('kill', 'beam', 100, 'Laser', 'nucgunkill', 'laser')]}),
+    ('energy/taser', 'VgGunTaser', {}),
+    ('energy/stunrevolver', 'VgGunStunRevolver', {}),
+    ('energy/crossbow', 'VgGunCrossbow', {}),
+    ('energy/crossbow/largecrossbow', 'VgGunCrossbowLarge', {}),
+    ('energy/decloner', 'VgGunDecloner', {}),
+    ('energy/radgun', 'VgGunRadgun', {}),
+    # Lasers.
+    ('energy/laser', 'VgGunLaser', {}),
+    ('energy/laser/practice', 'VgGunLaserPractice', {}),
+    ('energy/laser/retro', 'VgGunLaserRetro', {}),
+    ('energy/laser/captain', 'VgGunLaserCaptain', {}),
+    ('energy/laser/cannon', 'VgGunLaserCannon', {}),
+    ('energy/laser/pistol', 'VgGunLaserPistol', {}),
+    ('energy/laser/pistol/NT22L', 'VgGunNT22L', {}),
+    ('energy/laser/rifle', 'VgGunLaserRifle', {}),
+    ('energy/laser/rifle/syndie', 'VgGunLaserRifleSyndicate', {}),
+    ('energy/laser/LaserAK', 'VgGunLaserAK', {}),
+    ('energy/laser/blaster', 'VgGunBlaster', {}),
+    ('energy/laser/liberator', 'VgGunLiberator', {}),
+    ('energy/xray', 'VgGunXray', {}),
+    # Plasma.
+    ('energy/plasma/pistol', 'VgGunPlasmaPistol', {}),
+    ('energy/plasma/light', 'VgGunPlasmaRifle', {}),
+    ('energy/plasma/rifle', 'VgGunPlasmaCannon', {}),
+    ('energy/plasma/MP40k', 'VgGunPlasmaMP40k', {}),
+    # Pulse.
+    ('energy/pulse_rifle', 'VgGunPulseRifle', {'modes': [
+        mode('DESTROY', 'beam/pulse', 200, 'pulse'),
+        mode('stun', 'energy/electrode', 100, 'Taser'),
+        mode('kill', 'beam', 100, 'Laser')]}),
+    ('energy/pulse_rifle/destroyer', 'VgGunPulseDestroyer', {}),
+    ('energy/pulse_rifle/M1911', 'VgGunPulseM1911', {}),
+    # Ion.
+    ('energy/ionrifle', 'VgGunIonRifle', {}),
+    ('energy/ionrifle/ioncarbine', 'VgGunIonCarbine', {}),
+    ('energy/ionrifle/ioncarbine/ionpistol', 'VgGunIonPistol', {}),
+    # The greys' disintegrators.
+    ('energy/smalldisintegrator', 'VgGunDisintegrator', {'modes': [
+        mode('scorch', 'beam/scorchray', 100, 'ray1', 'disintegratorscorch', 'taser'),
+        mode('microwave', 'energy/microwaveray', 100, 'ray2', 'disintegratormicrowave', 'laser')]}),
+    ('energy/heavydisintegrator', 'VgGunDisintegratorHeavy', {'modes': [
+        mode('immolate', 'beam/scorchray/immolationray', 50, 'ray1', 'heavydisintegratorimmolate', 'taser'),
+        mode('scramble', 'energy/scramblerray', 50, 'ray2', 'heavydisintegratorscramble', 'laser')]}),
+    ('energy/advdisintegrator', 'VgGunDisintegratorAdvanced', {}),
+]
+
+# Projectile types vg13 defines only by a proc: they inherit everything else.
+PROC_ONLY_PROJECTILES = ['ion/small']
+
+# Rounds not ported: their projectiles do things that aren't.
+SKIP_CASINGS = {
+    'energy/kinetic', 'invisible', 'a12mm/bounce', 'c380auto/pepperball',
+    'rocket_rpg/cluwne', 'rocket_rpg/cow', 'rocket_rpg/goblin', 'rocket_rpg/mouse', 'rocket_rpg/pie', 'rocket_rpg/pizza',
+    'rocket_rpg/nikita',
+    'shotgun/concussiveblast', 'shotgun/dragonsbreath', 'shotgun/duckshot', 'shotgun/fakebeanbag', 'shotgun/fanshot',
+    'shotgun/fanshot/super', 'shotgun/fanshot/super/syndie', 'shotgun/pepperball', 'shotgun/frag',
+}
+
+CASINGS = {
+    # The rocket is the round: nothing is left to eject.
+    'rocket_rpg': {'deleteOnSpawn': True, 'size': 'Normal'},
+    'rocket_rpg/blank': {'deleteOnSpawn': True, 'size': 'Normal'},
+    'rocket_rpg/emp': {'deleteOnSpawn': True, 'size': 'Normal'},
+    'rocket_rpg/stun': {'deleteOnSpawn': True, 'size': 'Normal'},
+    'rocket_rpg/lowyield': {'deleteOnSpawn': True, 'size': 'Normal'},
+    'rocket_rpg/extreme': {'deleteOnSpawn': True, 'size': 'Normal'},
+}
+
+SKIP_STORAGE = {
+    'magazine/lawgiver', 'magazine/lawgiver/demolition', 'magazine/lawgiver/honkgiver',
+    'magazine/lawgiver/honkgiver/ultimate', 'magazine/invisible', 'speedloader/energy', 'speedloader/c38/cyborg',
+    'speedloader/shotgun/loaded',
+}
+
+STORAGE = {
+    # vg13 never sets its ammo type: it takes any 12 gauge shell and starts empty.
+    'speedloader/shotgun': {'caliber': 'GAUGE12', 'empty': True},
+}
+
+# Projectiles, by path under /obj/item/projectile. parent: the SS14 entity it's built on; state: the picture when the
+# type's own icon_state isn't one; spread: a shell that throws several projectiles; components: more components.
+PROJECTILES = {
+    'bullet/buckshot': {'spread': {'proto': 'bullet/pellet', 'count': 9, 'angle': 20}},
+    'bullet/hecate': {'state': 'hecate'},
+    'bullet/gatling': {'state': 'minigun'},
+    'flare': {'unshaded': True, 'components': [{'type': 'IgniteOnCollide', 'fireStacks': 1},
+                                               {'type': 'PointLight', 'radius': 4, 'energy': 3, 'color': '#ff6633'}]},
+    'rocket': {'components': [{'type': 'VgExplodeOnHit', 'devastation': 1, 'heavy': 3, 'light': 5}]},
+    'rocket/lowyield': {'components': [{'type': 'VgExplodeOnHit', 'devastation': -1, 'heavy': 0, 'light': 3}]},
+    'rocket/lowyield/extreme': {'components': [{'type': 'VgExplodeOnHit', 'devastation': 7, 'heavy': 14, 'light': 28}]},
+    'rocket/blank/emp': {'components': [{'type': 'VgExplodeOnHit', 'empHeavy': 3, 'empLight': 5}]},
+    # vg13 empulse(heavy, light) where it lands.
+    'ion': {'components': [{'type': 'VgExplodeOnHit', 'empHeavy': 1, 'empLight': 1}]},
+    'ion/small': {'components': [{'type': 'VgExplodeOnHit', 'empHeavy': 0, 'empLight': 1}]},
+    'beam/lightlaser': {'parent': 'RedLightLaser'},
+    'beam/weaklaser': {'parent': 'RedLightLaser'},
+    'beam/weakerlaser': {'parent': 'RedLightLaser'},
+    'beam/practice': {'parent': 'RedLaserPractice'},
+    'beam/captain': {'parent': 'RedMediumLaser'},
+    'beam/heavylaser': {'parent': 'RedHeavyLaser'},
+    'beam/xray': {'parent': 'XrayLaser'},
+    'beam/pulse': {'parent': 'Pulse'},
+}

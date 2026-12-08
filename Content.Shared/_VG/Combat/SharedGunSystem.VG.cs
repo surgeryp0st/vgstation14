@@ -153,6 +153,7 @@ public abstract partial class SharedGunSystem
     private void VgOnGunShot(Entity<GunComponent> gun, ref GunShotEvent args)
     {
         _vgCombat.DelayNextAttack(args.User, VgDelayUser);
+        VgFirearmShot(gun, args.User);
 
         // vg13 attack(): "X fires the gun point blank at Y!"
         if (gun.Comp.Target is { } target && target != args.User && HasComp<MobStateComponent>(target) &&

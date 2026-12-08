@@ -116,6 +116,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         SubscribeLocalEvent<GunComponent, HandSelectedEvent>(OnGunSelected);
         SubscribeLocalEvent<GunComponent, MapInitEvent>(OnMapInit);
         VgInitialize(); // VG: vg13 gun firing
+        VgFirearmInitialize(); // VG: vg13's own guns
     }
 
     private void OnMapInit(Entity<GunComponent> gun, ref MapInitEvent args)

@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/projectiles.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/projectiles_experimental.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "bullet"
+    },
+    {
+      "name": "bbshell"
+    },
+    {
+      "name": "bolter"
+    },
+    {
+      "name": "buckshot"
+    },
+    {
+      "name": "hecate"
+    },
+    {
+      "name": "flareround",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "rpground",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "rpground_blank",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "minigun"
+    },
+    {
+      "name": "spark",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "cbbolt"
+    },
+    {
+      "name": "declone"
+    },
+    {
+      "name": "rad"
+    },
+    {
+      "name": "plasma1"
+    },
+    {
+      "name": "plasma2"
+    },
+    {
+      "name": "plasma3"
+    },
+    {
+      "name": "ion",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "microwaveray",
+      "delays": [
+        [
+          0.075,
+          0.075
+        ]
+      ]
+    },
+    {
+      "name": "scramblerray",
+      "delays": [
+        [
+          0.075,
+          0.075
+        ]
+      ]
+    },
+    {
+      "name": "rpground_emp",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "rpground_extreme",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "rpground_lowyield",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "rpground_stun",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "rsshell"
+    },
+    {
+      "name": "sshell"
+    }
+  ]
+}

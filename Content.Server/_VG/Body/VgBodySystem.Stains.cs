@@ -29,13 +29,15 @@ public sealed partial class VgBodySystem
         }
 
         var blood = BloodColor(ent);
-        if (_hands.GetActiveItem(origin) is { } weapon)
+        // Whoever fired a shot may be gone by the time it lands.
+        var attacker = Exists(origin);
+        if (attacker && _hands.GetActiveItem(origin) is { } weapon)
             Stain(weapon, blood);
 
         if (!Random.Prob(0.33f))
             return;
 
-        if (Transform(origin).Coordinates.TryDistance(EntityManager, Transform(ent).Coordinates, out var distance) &&
+        if (attacker && Transform(origin).Coordinates.TryDistance(EntityManager, Transform(ent).Coordinates, out var distance) &&
             distance <= 1.5f)
         {
             StainBody(origin, blood);

@@ -33,6 +33,9 @@ public partial class SharedGunSystem
 
     private void OnRevolverUse(Entity<RevolverAmmoProviderComponent> ent, ref UseInHandEvent args)
     {
+        if (VgFirearmUse(ent, args)) // VG: vg13's revolvers empty the cylinder
+            return;
+
         if (args.Handled)
             return;
 

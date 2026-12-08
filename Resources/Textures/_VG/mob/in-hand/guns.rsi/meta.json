@@ -1,0 +1,451 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/in-hand/left/guninhands_left.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/in-hand/left/guns.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/in-hand/left/guns_experimental.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/in-hand/left/items_lefthand.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/in-hand/right/guninhands_right.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/in-hand/right/guns.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/in-hand/right/guns_experimental.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/in-hand/right/items_righthand.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "gun-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "gun-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "NT22-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "NT22-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "deagle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "deagle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "deagleg-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "deagleg-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "gyropistol-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "gyropistol-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "silenced_pistol-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "silenced_pistol-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "saber-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "saber-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "c20r-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "c20r-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "l6closedmag-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "l6closedmag-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "micro-uzi-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "micro-uzi-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "mini-uzi-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "mini-uzi-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "vector-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "vector-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "xcomassaultrifle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "xcomassaultrifle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "shotgun-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "shotgun-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cshotgun-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "cshotgun-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "scshotgun-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "scshotgun-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "sawnshotgun-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "sawnshotgun-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "nt12-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "nt12-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "mosinlarge-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "mosinlarge-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "obrezlarge-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "obrezlarge-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "hecate-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "hecate-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "hunting-rifle-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "hunting-rifle-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "flaregun-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "flaregun-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "rpg-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "rpg-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "rpg_nt-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "rpg_nt-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "minigun0-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "minigun0-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "energystun100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "energystun100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "nucgunstun100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "nucgunstun100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "taser100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "taser100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "stunrevolver100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "stunrevolver100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "crossbow-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "crossbow-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "decloner100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "decloner100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "radgun100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "radgun100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "laser-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "laser-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "retro100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "retro100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "caplaser100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "caplaser100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "lasercannon100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "lasercannon100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "xcomlaserpistol-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "xcomlaserpistol-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "NT22L-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "NT22L-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "xcomlasergun100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "xcomlasergun100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "exaltlasergun-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "exaltlasergun-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "LaserAK100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "LaserAK100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "xray100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "xray100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "alienpistol100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "alienpistol100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "lightalienrifle100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "lightalienrifle100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "alienrifle100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "alienrifle100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "PlasMP100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "PlasMP100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "pulse100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "pulse100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "m1911-p100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "m1911-p100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "ionrifle100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "ionrifle100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "ioncarbine100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "ioncarbine100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "ionpistol100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "ionpistol100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "disintegratorscorch100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "disintegratorscorch100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "heavydisintegratorimmolate100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "heavydisintegratorimmolate100-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "advdisintegrator100-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "advdisintegrator100-inhand-right",
+      "directions": 4
+    }
+  ]
+}

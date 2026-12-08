@@ -1,0 +1,2313 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/ammo.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "357-0"
+    },
+    {
+      "name": "357-1"
+    },
+    {
+      "name": "357-2"
+    },
+    {
+      "name": "357-3"
+    },
+    {
+      "name": "357-4"
+    },
+    {
+      "name": "357-5"
+    },
+    {
+      "name": "357-6"
+    },
+    {
+      "name": "357-7"
+    },
+    {
+      "name": "357"
+    },
+    {
+      "name": "rcd"
+    },
+    {
+      "name": "speedloader_empty"
+    },
+    {
+      "name": "T38-0"
+    },
+    {
+      "name": "gshell"
+    },
+    {
+      "name": "bsshell"
+    },
+    {
+      "name": "bshell"
+    },
+    {
+      "name": "sbshell"
+    },
+    {
+      "name": "cbshell"
+    },
+    {
+      "name": "pbshell"
+    },
+    {
+      "name": "dsshell"
+    },
+    {
+      "name": "blshell"
+    },
+    {
+      "name": "rsshell"
+    },
+    {
+      "name": "stunshell"
+    },
+    {
+      "name": "bdbshell"
+    },
+    {
+      "name": "fragshell"
+    },
+    {
+      "name": "emptyshell"
+    },
+    {
+      "name": "flareshell"
+    },
+    {
+      "name": "flareshell-empty"
+    },
+    {
+      "name": "T38-1"
+    },
+    {
+      "name": "T38-2"
+    },
+    {
+      "name": "T38-3"
+    },
+    {
+      "name": "T38-4"
+    },
+    {
+      "name": "T38-5"
+    },
+    {
+      "name": "T38-6"
+    },
+    {
+      "name": "T38-7"
+    },
+    {
+      "name": "T38"
+    },
+    {
+      "name": "45"
+    },
+    {
+      "name": "45-0"
+    },
+    {
+      "name": "45-1"
+    },
+    {
+      "name": "45-2"
+    },
+    {
+      "name": "45-3"
+    },
+    {
+      "name": "45-4"
+    },
+    {
+      "name": "45-5"
+    },
+    {
+      "name": "45-6"
+    },
+    {
+      "name": "45-7"
+    },
+    {
+      "name": "45-8"
+    },
+    {
+      "name": "45R"
+    },
+    {
+      "name": "45R-0"
+    },
+    {
+      "name": "45R-1"
+    },
+    {
+      "name": "45R-2"
+    },
+    {
+      "name": "45R-3"
+    },
+    {
+      "name": "45R-4"
+    },
+    {
+      "name": "45R-5"
+    },
+    {
+      "name": "45R-6"
+    },
+    {
+      "name": "45R-7"
+    },
+    {
+      "name": "45R-8"
+    },
+    {
+      "name": "45P"
+    },
+    {
+      "name": "45P-0"
+    },
+    {
+      "name": "45P-1"
+    },
+    {
+      "name": "45P-2"
+    },
+    {
+      "name": "45P-3"
+    },
+    {
+      "name": "45P-4"
+    },
+    {
+      "name": "45P-5"
+    },
+    {
+      "name": "45P-6"
+    },
+    {
+      "name": "45P-7"
+    },
+    {
+      "name": "45P-8"
+    },
+    {
+      "name": "45-overlay"
+    },
+    {
+      "name": "45R-overlay"
+    },
+    {
+      "name": "45P-overlay"
+    },
+    {
+      "name": "9mm"
+    },
+    {
+      "name": "9mmred"
+    },
+    {
+      "name": "9mmwhite"
+    },
+    {
+      "name": "9mmblue"
+    },
+    {
+      "name": "7.63x25m-9"
+    },
+    {
+      "name": "7.63x25m-0"
+    },
+    {
+      "name": "5.56"
+    },
+    {
+      "name": "9x19p-8"
+    },
+    {
+      "name": "9x19p"
+    },
+    {
+      "name": "9x19p-0"
+    },
+    {
+      "name": "s-casing",
+      "directions": 4
+    },
+    {
+      "name": "s-r-casing",
+      "directions": 4
+    },
+    {
+      "name": "s-r-casing-live",
+      "directions": 8
+    },
+    {
+      "name": "s-p-casing",
+      "directions": 4
+    },
+    {
+      "name": "s-p-casing-live",
+      "directions": 8
+    },
+    {
+      "name": "s-casing-live",
+      "directions": 8
+    },
+    {
+      "name": "5.56s-30"
+    },
+    {
+      "name": "5.56s-0"
+    },
+    {
+      "name": "418-0"
+    },
+    {
+      "name": "418-1"
+    },
+    {
+      "name": "418-2"
+    },
+    {
+      "name": "418-3"
+    },
+    {
+      "name": "418-4"
+    },
+    {
+      "name": "418-5"
+    },
+    {
+      "name": "418-6"
+    },
+    {
+      "name": "418-7"
+    },
+    {
+      "name": "418"
+    },
+    {
+      "name": "666-0"
+    },
+    {
+      "name": "666-1"
+    },
+    {
+      "name": "666-2"
+    },
+    {
+      "name": "666-3"
+    },
+    {
+      "name": "666-4"
+    },
+    {
+      "name": "666-5"
+    },
+    {
+      "name": "666-6"
+    },
+    {
+      "name": "666-7"
+    },
+    {
+      "name": "666"
+    },
+    {
+      "name": "MagSpear"
+    },
+    {
+      "name": "MagSpear_2"
+    },
+    {
+      "name": "12mm-20"
+    },
+    {
+      "name": "12mm-18"
+    },
+    {
+      "name": "12mm-16"
+    },
+    {
+      "name": "12mm-14"
+    },
+    {
+      "name": "12mm-12"
+    },
+    {
+      "name": "12mm-10"
+    },
+    {
+      "name": "12mm-8"
+    },
+    {
+      "name": "12mm-6"
+    },
+    {
+      "name": "12mm-4"
+    },
+    {
+      "name": "12mm-2"
+    },
+    {
+      "name": "12mm-0"
+    },
+    {
+      "name": "12mm"
+    },
+    {
+      "name": "50ae-7"
+    },
+    {
+      "name": "50ae-6"
+    },
+    {
+      "name": "50ae-5"
+    },
+    {
+      "name": "50ae-4"
+    },
+    {
+      "name": "50ae-3"
+    },
+    {
+      "name": "50ae-2"
+    },
+    {
+      "name": "50ae-1"
+    },
+    {
+      "name": "50ae-0"
+    },
+    {
+      "name": "50ae"
+    },
+    {
+      "name": "75-0"
+    },
+    {
+      "name": "75"
+    },
+    {
+      "name": "75-8"
+    },
+    {
+      "name": "a762-50"
+    },
+    {
+      "name": "a762-40"
+    },
+    {
+      "name": "a762-30"
+    },
+    {
+      "name": "a762-20"
+    },
+    {
+      "name": "a762-10"
+    },
+    {
+      "name": "a762-0"
+    },
+    {
+      "name": "a762"
+    },
+    {
+      "name": "38-0"
+    },
+    {
+      "name": "38-1"
+    },
+    {
+      "name": "38-2"
+    },
+    {
+      "name": "38-3"
+    },
+    {
+      "name": "38-4"
+    },
+    {
+      "name": "38-5"
+    },
+    {
+      "name": "38-6"
+    },
+    {
+      "name": "38"
+    },
+    {
+      "name": "darts-5"
+    },
+    {
+      "name": "darts-4"
+    },
+    {
+      "name": "darts-3"
+    },
+    {
+      "name": "darts-2"
+    },
+    {
+      "name": "darts-1"
+    },
+    {
+      "name": "darts-0"
+    },
+    {
+      "name": "rpground"
+    },
+    {
+      "name": "rpground_blank"
+    },
+    {
+      "name": "rpground_lowyield"
+    },
+    {
+      "name": "rpground_emp"
+    },
+    {
+      "name": "rpground_stun"
+    },
+    {
+      "name": "rpground_extreme"
+    },
+    {
+      "name": "rpgroundOLD"
+    },
+    {
+      "name": "rpground_pizza"
+    },
+    {
+      "name": "rpground_pie"
+    },
+    {
+      "name": "rpground_mouse"
+    },
+    {
+      "name": "rpground_cow"
+    },
+    {
+      "name": "rpground_clowngoblin"
+    },
+    {
+      "name": "b38"
+    },
+    {
+      "name": "b38-0"
+    },
+    {
+      "name": "b38-1"
+    },
+    {
+      "name": "b38-2"
+    },
+    {
+      "name": "b38-3"
+    },
+    {
+      "name": "b38-4"
+    },
+    {
+      "name": "b38-5"
+    },
+    {
+      "name": "b38-6"
+    },
+    {
+      "name": "bnagant"
+    },
+    {
+      "name": "bnagant-0"
+    },
+    {
+      "name": "bnagant-1"
+    },
+    {
+      "name": "bnagant-2"
+    },
+    {
+      "name": "bnagant-3"
+    },
+    {
+      "name": "bnagant-4"
+    },
+    {
+      "name": "bnagant-5"
+    },
+    {
+      "name": "bnagant-6"
+    },
+    {
+      "name": "bnagant-7"
+    },
+    {
+      "name": "s357"
+    },
+    {
+      "name": "s357-0"
+    },
+    {
+      "name": "s357-1"
+    },
+    {
+      "name": "s357-2"
+    },
+    {
+      "name": "s357-3"
+    },
+    {
+      "name": "s357-4"
+    },
+    {
+      "name": "s357-5"
+    },
+    {
+      "name": "s357-6"
+    },
+    {
+      "name": "s357-7"
+    },
+    {
+      "name": "flarebox"
+    },
+    {
+      "name": "flarebox-0"
+    },
+    {
+      "name": "flarebox-1"
+    },
+    {
+      "name": "flarebox-2"
+    },
+    {
+      "name": "flarebox-3"
+    },
+    {
+      "name": "flarebox-4"
+    },
+    {
+      "name": "flarebox-5"
+    },
+    {
+      "name": "flarebox-6"
+    },
+    {
+      "name": "flarebox-7"
+    },
+    {
+      "name": "smg9mm-18"
+    },
+    {
+      "name": "smg9mm-15"
+    },
+    {
+      "name": "smg9mm-12"
+    },
+    {
+      "name": "smg9mm-9"
+    },
+    {
+      "name": "smg9mm-6"
+    },
+    {
+      "name": "smg9mm-3"
+    },
+    {
+      "name": "smg9mm-0"
+    },
+    {
+      "name": "smg9mm"
+    },
+    {
+      "name": "uzi45_ext-24"
+    },
+    {
+      "name": "uzi45_ext-20"
+    },
+    {
+      "name": "uzi45_ext-16"
+    },
+    {
+      "name": "uzi45_ext-12"
+    },
+    {
+      "name": "uzi45_ext-8"
+    },
+    {
+      "name": "uzi45_ext-4"
+    },
+    {
+      "name": "uzi45_ext-0"
+    },
+    {
+      "name": "uzi45_ext"
+    },
+    {
+      "name": "gatling-casing",
+      "directions": 4
+    },
+    {
+      "name": "gatling-casing-old",
+      "directions": 4
+    },
+    {
+      "name": "batling-casing",
+      "directions": 4
+    },
+    {
+      "name": "stickybomb"
+    },
+    {
+      "name": "stickybomb-live"
+    },
+    {
+      "name": "stickybomb_flick",
+      "delays": [
+        [
+          0.05,
+          0.05,
+          0.05,
+          0.05
+        ]
+      ]
+    },
+    {
+      "name": "nikita"
+    },
+    {
+      "name": "osipr-magfull"
+    },
+    {
+      "name": "osipr-mag"
+    },
+    {
+      "name": "osipr-core"
+    },
+    {
+      "name": "l-casing",
+      "directions": 4
+    },
+    {
+      "name": "l-casing-live",
+      "directions": 4
+    },
+    {
+      "name": "50BMG"
+    },
+    {
+      "name": "50BMG-8"
+    },
+    {
+      "name": "50BMG-7"
+    },
+    {
+      "name": "50BMG-6"
+    },
+    {
+      "name": "50BMG-5"
+    },
+    {
+      "name": "50BMG-4"
+    },
+    {
+      "name": "50BMG-3"
+    },
+    {
+      "name": "50BMG-2"
+    },
+    {
+      "name": "50BMG-1"
+    },
+    {
+      "name": "50BMG-0"
+    },
+    {
+      "name": "762x55-casing",
+      "directions": 4
+    },
+    {
+      "name": "762x55-casing-live",
+      "directions": 4
+    },
+    {
+      "name": "c762x55"
+    },
+    {
+      "name": "c762x55-5"
+    },
+    {
+      "name": "c762x55-4"
+    },
+    {
+      "name": "c762x55-3"
+    },
+    {
+      "name": "c762x55-2"
+    },
+    {
+      "name": "c762x55-1"
+    },
+    {
+      "name": "c762x55-0"
+    },
+    {
+      "name": "b762x55"
+    },
+    {
+      "name": "b762x55-8"
+    },
+    {
+      "name": "b762x55-7"
+    },
+    {
+      "name": "b762x55-6"
+    },
+    {
+      "name": "b762x55-5"
+    },
+    {
+      "name": "b762x55-4"
+    },
+    {
+      "name": "b762x55-3"
+    },
+    {
+      "name": "b762x55-2"
+    },
+    {
+      "name": "b762x55-1"
+    },
+    {
+      "name": "b762x55-0"
+    },
+    {
+      "name": "lawgiver"
+    },
+    {
+      "name": "honkgiver"
+    },
+    {
+      "name": "lawgiver-stun-1"
+    },
+    {
+      "name": "lawgiver-stun-2"
+    },
+    {
+      "name": "lawgiver-stun-3"
+    },
+    {
+      "name": "lawgiver-stun-4"
+    },
+    {
+      "name": "lawgiver-stun-5"
+    },
+    {
+      "name": "lawgiver-laser-1"
+    },
+    {
+      "name": "lawgiver-laser-2"
+    },
+    {
+      "name": "lawgiver-laser-3"
+    },
+    {
+      "name": "lawgiver-laser-4"
+    },
+    {
+      "name": "lawgiver-laser-5"
+    },
+    {
+      "name": "lawgiver-rapid-1"
+    },
+    {
+      "name": "lawgiver-rapid-2"
+    },
+    {
+      "name": "lawgiver-rapid-3"
+    },
+    {
+      "name": "lawgiver-rapid-4"
+    },
+    {
+      "name": "lawgiver-rapid-5"
+    },
+    {
+      "name": "lawgiver-flare-1"
+    },
+    {
+      "name": "lawgiver-flare-2"
+    },
+    {
+      "name": "lawgiver-flare-3"
+    },
+    {
+      "name": "lawgiver-flare-4"
+    },
+    {
+      "name": "lawgiver-flare-5"
+    },
+    {
+      "name": "lawgiver-ricochet-1"
+    },
+    {
+      "name": "lawgiver-ricochet-2"
+    },
+    {
+      "name": "lawgiver-ricochet-3"
+    },
+    {
+      "name": "lawgiver-ricochet-4"
+    },
+    {
+      "name": "lawgiver-ricochet-5"
+    },
+    {
+      "name": "m380AUTO"
+    },
+    {
+      "name": "m380AUTO-10"
+    },
+    {
+      "name": "m380AUTO-8"
+    },
+    {
+      "name": "m380AUTO-0"
+    },
+    {
+      "name": "m380AUTO-2"
+    },
+    {
+      "name": "m380AUTO-4"
+    },
+    {
+      "name": "m380AUTO-6"
+    },
+    {
+      "name": "m380AUTO-P-8"
+    },
+    {
+      "name": "m380AUTO-P"
+    },
+    {
+      "name": "m380AUTO-P-10"
+    },
+    {
+      "name": "m380AUTO-P-0"
+    },
+    {
+      "name": "m380AUTO-P-2"
+    },
+    {
+      "name": "m380AUTO-P-4"
+    },
+    {
+      "name": "m380AUTO-P-6"
+    },
+    {
+      "name": "m380AUTO-R"
+    },
+    {
+      "name": "m380AUTO-R-0"
+    },
+    {
+      "name": "m380AUTO-R-2"
+    },
+    {
+      "name": "m380AUTO-R-4"
+    },
+    {
+      "name": "m380AUTO-R-6"
+    },
+    {
+      "name": "m380AUTO-R-8"
+    },
+    {
+      "name": "m380AUTO-R-10"
+    },
+    {
+      "name": "m380AUTO-PP"
+    },
+    {
+      "name": "m380AUTO-PP-0"
+    },
+    {
+      "name": "m380AUTO-PP-2"
+    },
+    {
+      "name": "m380AUTO-PP-4"
+    },
+    {
+      "name": "m380AUTO-PP-6"
+    },
+    {
+      "name": "m380AUTO-PP-8"
+    },
+    {
+      "name": "m380AUTO-PP-10"
+    },
+    {
+      "name": "m380AUTO-overlay"
+    },
+    {
+      "name": "m380AUTO-P-overlay"
+    },
+    {
+      "name": "m380AUTO-PP-overlay"
+    },
+    {
+      "name": "m380AUTO-R-overlay"
+    },
+    {
+      "name": "uzi45-0"
+    },
+    {
+      "name": "uzi45"
+    },
+    {
+      "name": "uzi45-20"
+    },
+    {
+      "name": "uzi45-16"
+    },
+    {
+      "name": "uzi45-12"
+    },
+    {
+      "name": "uzi45-8"
+    },
+    {
+      "name": "uzi45-4"
+    },
+    {
+      "name": "shotgun_speedloader"
+    },
+    {
+      "name": "nt12-mag"
+    },
+    {
+      "name": "nt12-mag-4"
+    },
+    {
+      "name": "nt12-mag-0"
+    },
+    {
+      "name": "nt12-drum"
+    },
+    {
+      "name": "nt12-drum-20"
+    },
+    {
+      "name": "nt12-drum-0"
+    },
+    {
+      "name": "automag-mag-7"
+    },
+    {
+      "name": "automag-mag-0"
+    },
+    {
+      "name": "automag-mag"
+    },
+    {
+      "name": "m380AUTO-E-0"
+    },
+    {
+      "name": "m380AUTO-E"
+    },
+    {
+      "name": "m380AUTO-E-20"
+    },
+    {
+      "name": "m380AUTO-E-18"
+    },
+    {
+      "name": "m380AUTO-E-16"
+    },
+    {
+      "name": "m380AUTO-E-14"
+    },
+    {
+      "name": "m380AUTO-E-12"
+    },
+    {
+      "name": "m380AUTO-E-10"
+    },
+    {
+      "name": "m380AUTO-E-8"
+    },
+    {
+      "name": "m380AUTO-E-6"
+    },
+    {
+      "name": "m380AUTO-E-4"
+    },
+    {
+      "name": "m380AUTO-E-2"
+    },
+    {
+      "name": "m380AUTO-E-overlay"
+    },
+    {
+      "name": "energy_speedloader",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          2.0
+        ]
+      ]
+    },
+    {
+      "name": "22LR"
+    },
+    {
+      "name": "22LR-10"
+    },
+    {
+      "name": "22LR-9"
+    },
+    {
+      "name": "22LR-8"
+    },
+    {
+      "name": "22LR-7"
+    },
+    {
+      "name": "22LR-6"
+    },
+    {
+      "name": "22LR-5"
+    },
+    {
+      "name": "22LR-4"
+    },
+    {
+      "name": "22LR-3"
+    },
+    {
+      "name": "22LR-2"
+    },
+    {
+      "name": "22LR-1"
+    },
+    {
+      "name": "22LR-0"
+    },
+    {
+      "name": "p22-casing-live"
+    },
+    {
+      "name": "p22-casing"
+    },
+    {
+      "name": "ammofruit"
+    },
+    {
+      "name": "ammofruit_plasma"
+    },
+    {
+      "name": "ammofruit_glass"
+    },
+    {
+      "name": "fsshell"
+    },
+    {
+      "name": "s-casing-live-spent",
+      "directions": 4
+    },
+    {
+      "name": "9x19p_n-0"
+    },
+    {
+      "name": "9x19p_n-1"
+    },
+    {
+      "name": "9x19p_n-2"
+    },
+    {
+      "name": "9x19p_n-3"
+    },
+    {
+      "name": "9x19p_n-4"
+    },
+    {
+      "name": "9x19p_n-5"
+    },
+    {
+      "name": "9x19p_n-6"
+    },
+    {
+      "name": "9x19p_n-7"
+    },
+    {
+      "name": "9x19p_n-8"
+    },
+    {
+      "name": "p22-casing-live-spent"
+    },
+    {
+      "name": "22LR_n-0"
+    },
+    {
+      "name": "22LR_n-1"
+    },
+    {
+      "name": "22LR_n-2"
+    },
+    {
+      "name": "22LR_n-3"
+    },
+    {
+      "name": "22LR_n-4"
+    },
+    {
+      "name": "22LR_n-5"
+    },
+    {
+      "name": "22LR_n-6"
+    },
+    {
+      "name": "22LR_n-7"
+    },
+    {
+      "name": "22LR_n-8"
+    },
+    {
+      "name": "22LR_n-9"
+    },
+    {
+      "name": "22LR_n-10"
+    },
+    {
+      "name": "45_n-0"
+    },
+    {
+      "name": "45_n-1"
+    },
+    {
+      "name": "45_n-2"
+    },
+    {
+      "name": "45_n-3"
+    },
+    {
+      "name": "45_n-4"
+    },
+    {
+      "name": "45_n-5"
+    },
+    {
+      "name": "45_n-6"
+    },
+    {
+      "name": "45_n-7"
+    },
+    {
+      "name": "45_n-8"
+    },
+    {
+      "name": "m380AUTO_n-0"
+    },
+    {
+      "name": "m380AUTO_n-1"
+    },
+    {
+      "name": "m380AUTO_n-2"
+    },
+    {
+      "name": "m380AUTO_n-3"
+    },
+    {
+      "name": "m380AUTO_n-4"
+    },
+    {
+      "name": "m380AUTO_n-5"
+    },
+    {
+      "name": "m380AUTO_n-6"
+    },
+    {
+      "name": "m380AUTO_n-7"
+    },
+    {
+      "name": "m380AUTO_n-8"
+    },
+    {
+      "name": "m380AUTO_n-9"
+    },
+    {
+      "name": "m380AUTO_n-10"
+    },
+    {
+      "name": "automag-mag_n-0"
+    },
+    {
+      "name": "automag-mag_n-1"
+    },
+    {
+      "name": "automag-mag_n-2"
+    },
+    {
+      "name": "automag-mag_n-3"
+    },
+    {
+      "name": "automag-mag_n-4"
+    },
+    {
+      "name": "automag-mag_n-5"
+    },
+    {
+      "name": "automag-mag_n-6"
+    },
+    {
+      "name": "automag-mag_n-7"
+    },
+    {
+      "name": "50ae_n-0"
+    },
+    {
+      "name": "50ae_n-1"
+    },
+    {
+      "name": "50ae_n-2"
+    },
+    {
+      "name": "50ae_n-3"
+    },
+    {
+      "name": "50ae_n-4"
+    },
+    {
+      "name": "50ae_n-5"
+    },
+    {
+      "name": "50ae_n-6"
+    },
+    {
+      "name": "50ae_n-7"
+    },
+    {
+      "name": "75_n-0"
+    },
+    {
+      "name": "75_n-1"
+    },
+    {
+      "name": "75_n-2"
+    },
+    {
+      "name": "75_n-3"
+    },
+    {
+      "name": "75_n-4"
+    },
+    {
+      "name": "75_n-5"
+    },
+    {
+      "name": "75_n-6"
+    },
+    {
+      "name": "75_n-7"
+    },
+    {
+      "name": "75_n-8"
+    },
+    {
+      "name": "smg9mm_n-0"
+    },
+    {
+      "name": "smg9mm_n-1"
+    },
+    {
+      "name": "smg9mm_n-2"
+    },
+    {
+      "name": "smg9mm_n-3"
+    },
+    {
+      "name": "smg9mm_n-4"
+    },
+    {
+      "name": "smg9mm_n-5"
+    },
+    {
+      "name": "smg9mm_n-6"
+    },
+    {
+      "name": "smg9mm_n-7"
+    },
+    {
+      "name": "smg9mm_n-8"
+    },
+    {
+      "name": "smg9mm_n-9"
+    },
+    {
+      "name": "smg9mm_n-10"
+    },
+    {
+      "name": "smg9mm_n-11"
+    },
+    {
+      "name": "smg9mm_n-12"
+    },
+    {
+      "name": "smg9mm_n-13"
+    },
+    {
+      "name": "smg9mm_n-14"
+    },
+    {
+      "name": "smg9mm_n-15"
+    },
+    {
+      "name": "smg9mm_n-16"
+    },
+    {
+      "name": "smg9mm_n-17"
+    },
+    {
+      "name": "smg9mm_n-18"
+    },
+    {
+      "name": "12mm_n-0"
+    },
+    {
+      "name": "12mm_n-1"
+    },
+    {
+      "name": "12mm_n-2"
+    },
+    {
+      "name": "12mm_n-3"
+    },
+    {
+      "name": "12mm_n-4"
+    },
+    {
+      "name": "12mm_n-5"
+    },
+    {
+      "name": "12mm_n-6"
+    },
+    {
+      "name": "12mm_n-7"
+    },
+    {
+      "name": "12mm_n-8"
+    },
+    {
+      "name": "12mm_n-9"
+    },
+    {
+      "name": "12mm_n-10"
+    },
+    {
+      "name": "12mm_n-11"
+    },
+    {
+      "name": "12mm_n-12"
+    },
+    {
+      "name": "12mm_n-13"
+    },
+    {
+      "name": "12mm_n-14"
+    },
+    {
+      "name": "12mm_n-15"
+    },
+    {
+      "name": "12mm_n-16"
+    },
+    {
+      "name": "12mm_n-17"
+    },
+    {
+      "name": "12mm_n-18"
+    },
+    {
+      "name": "12mm_n-19"
+    },
+    {
+      "name": "12mm_n-20"
+    },
+    {
+      "name": "a762_n-0"
+    },
+    {
+      "name": "a762_n-1"
+    },
+    {
+      "name": "a762_n-2"
+    },
+    {
+      "name": "a762_n-3"
+    },
+    {
+      "name": "a762_n-4"
+    },
+    {
+      "name": "a762_n-5"
+    },
+    {
+      "name": "a762_n-6"
+    },
+    {
+      "name": "a762_n-7"
+    },
+    {
+      "name": "a762_n-8"
+    },
+    {
+      "name": "a762_n-9"
+    },
+    {
+      "name": "a762_n-10"
+    },
+    {
+      "name": "a762_n-11"
+    },
+    {
+      "name": "a762_n-12"
+    },
+    {
+      "name": "a762_n-13"
+    },
+    {
+      "name": "a762_n-14"
+    },
+    {
+      "name": "a762_n-15"
+    },
+    {
+      "name": "a762_n-16"
+    },
+    {
+      "name": "a762_n-17"
+    },
+    {
+      "name": "a762_n-18"
+    },
+    {
+      "name": "a762_n-19"
+    },
+    {
+      "name": "a762_n-20"
+    },
+    {
+      "name": "a762_n-21"
+    },
+    {
+      "name": "a762_n-22"
+    },
+    {
+      "name": "a762_n-23"
+    },
+    {
+      "name": "a762_n-24"
+    },
+    {
+      "name": "a762_n-25"
+    },
+    {
+      "name": "a762_n-26"
+    },
+    {
+      "name": "a762_n-27"
+    },
+    {
+      "name": "a762_n-28"
+    },
+    {
+      "name": "a762_n-29"
+    },
+    {
+      "name": "a762_n-30"
+    },
+    {
+      "name": "a762_n-31"
+    },
+    {
+      "name": "a762_n-32"
+    },
+    {
+      "name": "a762_n-33"
+    },
+    {
+      "name": "a762_n-34"
+    },
+    {
+      "name": "a762_n-35"
+    },
+    {
+      "name": "a762_n-36"
+    },
+    {
+      "name": "a762_n-37"
+    },
+    {
+      "name": "a762_n-38"
+    },
+    {
+      "name": "a762_n-39"
+    },
+    {
+      "name": "a762_n-40"
+    },
+    {
+      "name": "a762_n-41"
+    },
+    {
+      "name": "a762_n-42"
+    },
+    {
+      "name": "a762_n-43"
+    },
+    {
+      "name": "a762_n-44"
+    },
+    {
+      "name": "a762_n-45"
+    },
+    {
+      "name": "a762_n-46"
+    },
+    {
+      "name": "a762_n-47"
+    },
+    {
+      "name": "a762_n-48"
+    },
+    {
+      "name": "a762_n-49"
+    },
+    {
+      "name": "a762_n-50"
+    },
+    {
+      "name": "uzi45_n-0"
+    },
+    {
+      "name": "uzi45_n-1"
+    },
+    {
+      "name": "uzi45_n-2"
+    },
+    {
+      "name": "uzi45_n-3"
+    },
+    {
+      "name": "uzi45_n-4"
+    },
+    {
+      "name": "uzi45_n-5"
+    },
+    {
+      "name": "uzi45_n-6"
+    },
+    {
+      "name": "uzi45_n-7"
+    },
+    {
+      "name": "uzi45_n-8"
+    },
+    {
+      "name": "uzi45_n-9"
+    },
+    {
+      "name": "uzi45_n-10"
+    },
+    {
+      "name": "uzi45_n-11"
+    },
+    {
+      "name": "uzi45_n-12"
+    },
+    {
+      "name": "uzi45_n-13"
+    },
+    {
+      "name": "uzi45_n-14"
+    },
+    {
+      "name": "uzi45_n-15"
+    },
+    {
+      "name": "uzi45_n-16"
+    },
+    {
+      "name": "uzi45_n-17"
+    },
+    {
+      "name": "uzi45_n-18"
+    },
+    {
+      "name": "uzi45_n-19"
+    },
+    {
+      "name": "uzi45_n-20"
+    },
+    {
+      "name": "bshell-spent"
+    },
+    {
+      "name": "gshell-spent"
+    },
+    {
+      "name": "bsshell-spent"
+    },
+    {
+      "name": "nt12-mag_n-0"
+    },
+    {
+      "name": "nt12-mag_n-1"
+    },
+    {
+      "name": "nt12-mag_n-2"
+    },
+    {
+      "name": "nt12-mag_n-3"
+    },
+    {
+      "name": "nt12-mag_n-4"
+    },
+    {
+      "name": "762x55-casing-live-spent",
+      "directions": 4
+    },
+    {
+      "name": "l-casing-live-spent",
+      "directions": 4
+    },
+    {
+      "name": "flareshell-spent"
+    },
+    {
+      "name": "rpground-spent"
+    },
+    {
+      "name": "rpground_blank-spent"
+    },
+    {
+      "name": "50BMG_n-0"
+    },
+    {
+      "name": "50BMG_n-1"
+    },
+    {
+      "name": "50BMG_n-2"
+    },
+    {
+      "name": "50BMG_n-3"
+    },
+    {
+      "name": "50BMG_n-4"
+    },
+    {
+      "name": "50BMG_n-5"
+    },
+    {
+      "name": "50BMG_n-6"
+    },
+    {
+      "name": "50BMG_n-7"
+    },
+    {
+      "name": "50BMG_n-8"
+    },
+    {
+      "name": "357_n-0"
+    },
+    {
+      "name": "357_n-1"
+    },
+    {
+      "name": "357_n-2"
+    },
+    {
+      "name": "357_n-3"
+    },
+    {
+      "name": "357_n-4"
+    },
+    {
+      "name": "357_n-5"
+    },
+    {
+      "name": "357_n-6"
+    },
+    {
+      "name": "357_n-7"
+    },
+    {
+      "name": "418_n-0"
+    },
+    {
+      "name": "418_n-1"
+    },
+    {
+      "name": "418_n-2"
+    },
+    {
+      "name": "418_n-3"
+    },
+    {
+      "name": "418_n-4"
+    },
+    {
+      "name": "418_n-5"
+    },
+    {
+      "name": "418_n-6"
+    },
+    {
+      "name": "418_n-7"
+    },
+    {
+      "name": "666_n-0"
+    },
+    {
+      "name": "666_n-1"
+    },
+    {
+      "name": "666_n-2"
+    },
+    {
+      "name": "666_n-3"
+    },
+    {
+      "name": "666_n-4"
+    },
+    {
+      "name": "s-p-casing-live-spent",
+      "directions": 4
+    },
+    {
+      "name": "s-r-casing-live-spent",
+      "directions": 4
+    },
+    {
+      "name": "b762x55_n-0"
+    },
+    {
+      "name": "b762x55_n-1"
+    },
+    {
+      "name": "b762x55_n-2"
+    },
+    {
+      "name": "b762x55_n-3"
+    },
+    {
+      "name": "b762x55_n-4"
+    },
+    {
+      "name": "b762x55_n-5"
+    },
+    {
+      "name": "b762x55_n-6"
+    },
+    {
+      "name": "b762x55_n-7"
+    },
+    {
+      "name": "b762x55_n-8"
+    },
+    {
+      "name": "b38_n-0"
+    },
+    {
+      "name": "b38_n-1"
+    },
+    {
+      "name": "b38_n-2"
+    },
+    {
+      "name": "b38_n-3"
+    },
+    {
+      "name": "b38_n-4"
+    },
+    {
+      "name": "b38_n-5"
+    },
+    {
+      "name": "b38_n-6"
+    },
+    {
+      "name": "bnagant_n-0"
+    },
+    {
+      "name": "bnagant_n-1"
+    },
+    {
+      "name": "bnagant_n-2"
+    },
+    {
+      "name": "bnagant_n-3"
+    },
+    {
+      "name": "bnagant_n-4"
+    },
+    {
+      "name": "bnagant_n-5"
+    },
+    {
+      "name": "bnagant_n-6"
+    },
+    {
+      "name": "bnagant_n-7"
+    },
+    {
+      "name": "flarebox_n-0"
+    },
+    {
+      "name": "flarebox_n-1"
+    },
+    {
+      "name": "flarebox_n-2"
+    },
+    {
+      "name": "flarebox_n-3"
+    },
+    {
+      "name": "flarebox_n-4"
+    },
+    {
+      "name": "flarebox_n-5"
+    },
+    {
+      "name": "flarebox_n-6"
+    },
+    {
+      "name": "flarebox_n-7"
+    },
+    {
+      "name": "nt12-drum_n-0"
+    },
+    {
+      "name": "nt12-drum_n-1"
+    },
+    {
+      "name": "nt12-drum_n-2"
+    },
+    {
+      "name": "nt12-drum_n-3"
+    },
+    {
+      "name": "nt12-drum_n-4"
+    },
+    {
+      "name": "nt12-drum_n-5"
+    },
+    {
+      "name": "nt12-drum_n-6"
+    },
+    {
+      "name": "nt12-drum_n-7"
+    },
+    {
+      "name": "nt12-drum_n-8"
+    },
+    {
+      "name": "nt12-drum_n-9"
+    },
+    {
+      "name": "nt12-drum_n-10"
+    },
+    {
+      "name": "nt12-drum_n-11"
+    },
+    {
+      "name": "nt12-drum_n-12"
+    },
+    {
+      "name": "nt12-drum_n-13"
+    },
+    {
+      "name": "nt12-drum_n-14"
+    },
+    {
+      "name": "nt12-drum_n-15"
+    },
+    {
+      "name": "nt12-drum_n-16"
+    },
+    {
+      "name": "nt12-drum_n-17"
+    },
+    {
+      "name": "nt12-drum_n-18"
+    },
+    {
+      "name": "nt12-drum_n-19"
+    },
+    {
+      "name": "nt12-drum_n-20"
+    },
+    {
+      "name": "45P_n-0"
+    },
+    {
+      "name": "45P_n-1"
+    },
+    {
+      "name": "45P_n-2"
+    },
+    {
+      "name": "45P_n-3"
+    },
+    {
+      "name": "45P_n-4"
+    },
+    {
+      "name": "45P_n-5"
+    },
+    {
+      "name": "45P_n-6"
+    },
+    {
+      "name": "45P_n-7"
+    },
+    {
+      "name": "45P_n-8"
+    },
+    {
+      "name": "45R_n-0"
+    },
+    {
+      "name": "45R_n-1"
+    },
+    {
+      "name": "45R_n-2"
+    },
+    {
+      "name": "45R_n-3"
+    },
+    {
+      "name": "45R_n-4"
+    },
+    {
+      "name": "45R_n-5"
+    },
+    {
+      "name": "45R_n-6"
+    },
+    {
+      "name": "45R_n-7"
+    },
+    {
+      "name": "45R_n-8"
+    },
+    {
+      "name": "m380AUTO-E_n-0"
+    },
+    {
+      "name": "m380AUTO-E_n-1"
+    },
+    {
+      "name": "m380AUTO-E_n-2"
+    },
+    {
+      "name": "m380AUTO-E_n-3"
+    },
+    {
+      "name": "m380AUTO-E_n-4"
+    },
+    {
+      "name": "m380AUTO-E_n-5"
+    },
+    {
+      "name": "m380AUTO-E_n-6"
+    },
+    {
+      "name": "m380AUTO-E_n-7"
+    },
+    {
+      "name": "m380AUTO-E_n-8"
+    },
+    {
+      "name": "m380AUTO-E_n-9"
+    },
+    {
+      "name": "m380AUTO-E_n-10"
+    },
+    {
+      "name": "m380AUTO-E_n-11"
+    },
+    {
+      "name": "m380AUTO-E_n-12"
+    },
+    {
+      "name": "m380AUTO-E_n-13"
+    },
+    {
+      "name": "m380AUTO-E_n-14"
+    },
+    {
+      "name": "m380AUTO-E_n-15"
+    },
+    {
+      "name": "m380AUTO-E_n-16"
+    },
+    {
+      "name": "m380AUTO-E_n-17"
+    },
+    {
+      "name": "m380AUTO-E_n-18"
+    },
+    {
+      "name": "m380AUTO-E_n-19"
+    },
+    {
+      "name": "m380AUTO-E_n-20"
+    },
+    {
+      "name": "m380AUTO-P_n-0"
+    },
+    {
+      "name": "m380AUTO-P_n-1"
+    },
+    {
+      "name": "m380AUTO-P_n-2"
+    },
+    {
+      "name": "m380AUTO-P_n-3"
+    },
+    {
+      "name": "m380AUTO-P_n-4"
+    },
+    {
+      "name": "m380AUTO-P_n-5"
+    },
+    {
+      "name": "m380AUTO-P_n-6"
+    },
+    {
+      "name": "m380AUTO-P_n-7"
+    },
+    {
+      "name": "m380AUTO-P_n-8"
+    },
+    {
+      "name": "m380AUTO-P_n-9"
+    },
+    {
+      "name": "m380AUTO-P_n-10"
+    },
+    {
+      "name": "m380AUTO-R_n-0"
+    },
+    {
+      "name": "m380AUTO-R_n-1"
+    },
+    {
+      "name": "m380AUTO-R_n-2"
+    },
+    {
+      "name": "m380AUTO-R_n-3"
+    },
+    {
+      "name": "m380AUTO-R_n-4"
+    },
+    {
+      "name": "m380AUTO-R_n-5"
+    },
+    {
+      "name": "m380AUTO-R_n-6"
+    },
+    {
+      "name": "m380AUTO-R_n-7"
+    },
+    {
+      "name": "m380AUTO-R_n-8"
+    },
+    {
+      "name": "m380AUTO-R_n-9"
+    },
+    {
+      "name": "m380AUTO-R_n-10"
+    },
+    {
+      "name": "uzi45_ext_n-0"
+    },
+    {
+      "name": "uzi45_ext_n-1"
+    },
+    {
+      "name": "uzi45_ext_n-2"
+    },
+    {
+      "name": "uzi45_ext_n-3"
+    },
+    {
+      "name": "uzi45_ext_n-4"
+    },
+    {
+      "name": "uzi45_ext_n-5"
+    },
+    {
+      "name": "uzi45_ext_n-6"
+    },
+    {
+      "name": "uzi45_ext_n-7"
+    },
+    {
+      "name": "uzi45_ext_n-8"
+    },
+    {
+      "name": "uzi45_ext_n-9"
+    },
+    {
+      "name": "uzi45_ext_n-10"
+    },
+    {
+      "name": "uzi45_ext_n-11"
+    },
+    {
+      "name": "uzi45_ext_n-12"
+    },
+    {
+      "name": "uzi45_ext_n-13"
+    },
+    {
+      "name": "uzi45_ext_n-14"
+    },
+    {
+      "name": "uzi45_ext_n-15"
+    },
+    {
+      "name": "uzi45_ext_n-16"
+    },
+    {
+      "name": "uzi45_ext_n-17"
+    },
+    {
+      "name": "uzi45_ext_n-18"
+    },
+    {
+      "name": "uzi45_ext_n-19"
+    },
+    {
+      "name": "uzi45_ext_n-20"
+    },
+    {
+      "name": "uzi45_ext_n-21"
+    },
+    {
+      "name": "uzi45_ext_n-22"
+    },
+    {
+      "name": "uzi45_ext_n-23"
+    },
+    {
+      "name": "uzi45_ext_n-24"
+    },
+    {
+      "name": "s357_n-0"
+    },
+    {
+      "name": "s357_n-1"
+    },
+    {
+      "name": "s357_n-2"
+    },
+    {
+      "name": "s357_n-3"
+    },
+    {
+      "name": "s357_n-4"
+    },
+    {
+      "name": "s357_n-5"
+    },
+    {
+      "name": "s357_n-6"
+    },
+    {
+      "name": "s357_n-7"
+    },
+    {
+      "name": "c762x55_n-0"
+    },
+    {
+      "name": "c762x55_n-1"
+    },
+    {
+      "name": "c762x55_n-2"
+    },
+    {
+      "name": "c762x55_n-3"
+    },
+    {
+      "name": "c762x55_n-4"
+    },
+    {
+      "name": "c762x55_n-5"
+    },
+    {
+      "name": "38_n-0"
+    },
+    {
+      "name": "38_n-1"
+    },
+    {
+      "name": "38_n-2"
+    },
+    {
+      "name": "38_n-3"
+    },
+    {
+      "name": "38_n-4"
+    },
+    {
+      "name": "38_n-5"
+    },
+    {
+      "name": "38_n-6"
+    },
+    {
+      "name": "rpground_emp-spent"
+    },
+    {
+      "name": "rpground_extreme-spent"
+    },
+    {
+      "name": "rpground_lowyield-spent"
+    },
+    {
+      "name": "rpground_stun-spent"
+    },
+    {
+      "name": "blshell-spent"
+    },
+    {
+      "name": "rsshell-spent"
+    },
+    {
+      "name": "stunshell-spent"
+    },
+    {
+      "name": "sbshell-spent"
+    }
+  ]
+}

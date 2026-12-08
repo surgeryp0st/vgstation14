@@ -1,0 +1,346 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/gun_experimental.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "ricochet"
+    },
+    {
+      "name": "ricochet100"
+    },
+    {
+      "name": "ricochet75"
+    },
+    {
+      "name": "ricochet50"
+    },
+    {
+      "name": "ricochet25"
+    },
+    {
+      "name": "ricochet0",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "bison"
+    },
+    {
+      "name": "bison100",
+      "delays": [
+        [
+          2.4,
+          0.05,
+          0.05,
+          0.05,
+          2.4,
+          0.05,
+          0.05,
+          0.05
+        ]
+      ]
+    },
+    {
+      "name": "bison50"
+    },
+    {
+      "name": "bison0"
+    },
+    {
+      "name": "polarstar"
+    },
+    {
+      "name": "spur"
+    },
+    {
+      "name": "spur_old"
+    },
+    {
+      "name": "stickybomb"
+    },
+    {
+      "name": "nikita"
+    },
+    {
+      "name": "osipr"
+    },
+    {
+      "name": "osipr100"
+    },
+    {
+      "name": "osipr90"
+    },
+    {
+      "name": "osipr80"
+    },
+    {
+      "name": "osipr70"
+    },
+    {
+      "name": "osipr60"
+    },
+    {
+      "name": "osipr50"
+    },
+    {
+      "name": "osipr40"
+    },
+    {
+      "name": "osipr30"
+    },
+    {
+      "name": "osipr20"
+    },
+    {
+      "name": "osipr10"
+    },
+    {
+      "name": "osipr00",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "osipr-empty",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "hecate"
+    },
+    {
+      "name": "gravitywell"
+    },
+    {
+      "name": "gravitywell0"
+    },
+    {
+      "name": "hookshot"
+    },
+    {
+      "name": "hookshot0"
+    },
+    {
+      "name": "hookshot_old"
+    },
+    {
+      "name": "portalgun0"
+    },
+    {
+      "name": "portalgun1"
+    },
+    {
+      "name": "minigun"
+    },
+    {
+      "name": "minigun100"
+    },
+    {
+      "name": "minigun75"
+    },
+    {
+      "name": "minigun50"
+    },
+    {
+      "name": "minigun25"
+    },
+    {
+      "name": "minigun0"
+    },
+    {
+      "name": "beegun"
+    },
+    {
+      "name": "beegun100"
+    },
+    {
+      "name": "beegun75"
+    },
+    {
+      "name": "beegun50"
+    },
+    {
+      "name": "beegun25"
+    },
+    {
+      "name": "beegun0"
+    },
+    {
+      "name": "chillgun"
+    },
+    {
+      "name": "chillgun100"
+    },
+    {
+      "name": "chillgun75"
+    },
+    {
+      "name": "chillgun50"
+    },
+    {
+      "name": "chillgun25"
+    },
+    {
+      "name": "chillgun0"
+    },
+    {
+      "name": "hornetgun"
+    },
+    {
+      "name": "hornetgun100"
+    },
+    {
+      "name": "hornetgun75"
+    },
+    {
+      "name": "hornetgun50"
+    },
+    {
+      "name": "hornetgun25"
+    },
+    {
+      "name": "hornetgun0"
+    },
+    {
+      "name": "batlinggun"
+    },
+    {
+      "name": "batlinggun100"
+    },
+    {
+      "name": "batlinggun80"
+    },
+    {
+      "name": "batlinggun60"
+    },
+    {
+      "name": "batlinggun40"
+    },
+    {
+      "name": "batlinggun20"
+    },
+    {
+      "name": "batlinggun0"
+    },
+    {
+      "name": "teslacannon"
+    },
+    {
+      "name": "teslacannon_strong"
+    },
+    {
+      "name": "teslacannon_ready",
+      "delays": [
+        [
+          0.15,
+          0.15,
+          0.15
+        ]
+      ]
+    },
+    {
+      "name": "teslacannon_strong_ready",
+      "delays": [
+        [
+          0.15,
+          0.15,
+          0.15
+        ]
+      ]
+    },
+    {
+      "name": "teslacannon_charging",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "teslacannon_wrenched"
+    },
+    {
+      "name": "teslacannon_powerup",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "teslacannon_strong_wrenched"
+    },
+    {
+      "name": "minigun_laser"
+    },
+    {
+      "name": "minigun_laser100"
+    },
+    {
+      "name": "minigun_laser75"
+    },
+    {
+      "name": "minigun_laser50"
+    },
+    {
+      "name": "minigun_laser25"
+    },
+    {
+      "name": "minigun_laser0"
+    },
+    {
+      "name": "ss_visceratorgun"
+    },
+    {
+      "name": "ss_visceratorgun100"
+    },
+    {
+      "name": "ss_visceratorgun75"
+    },
+    {
+      "name": "ss_visceratorgun50"
+    },
+    {
+      "name": "ss_visceratorgun25"
+    },
+    {
+      "name": "ss_visceratorgun0"
+    }
+  ]
+}

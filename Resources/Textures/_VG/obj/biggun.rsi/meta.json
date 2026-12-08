@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/biggun.dmi",
+  "size": {
+    "x": 42,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "secguncomp-s"
+    },
+    {
+      "name": "secguncomp-s-e"
+    },
+    {
+      "name": "secguncomp-e"
+    },
+    {
+      "name": "secguncomp"
+    },
+    {
+      "name": "secguncompfancy-s"
+    },
+    {
+      "name": "secguncompfancy-s-e"
+    },
+    {
+      "name": "secguncompfancy-e"
+    },
+    {
+      "name": "secguncompfancy"
+    },
+    {
+      "name": "secglock"
+    },
+    {
+      "name": "secglock-m"
+    },
+    {
+      "name": "secglock-e"
+    },
+    {
+      "name": "secglock-e-m"
+    },
+    {
+      "name": "secglock-s"
+    },
+    {
+      "name": "secglock-s-m"
+    },
+    {
+      "name": "secglock-e-s"
+    },
+    {
+      "name": "secglock-e-s-m"
+    },
+    {
+      "name": "secglockfancy"
+    },
+    {
+      "name": "secglockfancy-m"
+    },
+    {
+      "name": "secglockfancy-e"
+    },
+    {
+      "name": "secglockfancy-e-m"
+    },
+    {
+      "name": "secglockfancy-s"
+    },
+    {
+      "name": "secglockfancy-s-m"
+    },
+    {
+      "name": "secglockfancy-e-s"
+    },
+    {
+      "name": "secglockfancy-e-s-m"
+    },
+    {
+      "name": "secglock-c"
+    },
+    {
+      "name": "secglock-m-c"
+    },
+    {
+      "name": "secglock-e-c"
+    },
+    {
+      "name": "secglock-e-m-c"
+    },
+    {
+      "name": "secglock-s-c"
+    },
+    {
+      "name": "secglock-s-m-c"
+    },
+    {
+      "name": "secglock-e-s-c"
+    },
+    {
+      "name": "secglock-e-s-m-c"
+    },
+    {
+      "name": "hunting-rifle"
+    },
+    {
+      "name": "hf_scope"
+    },
+    {
+      "name": "mosinlarge"
+    },
+    {
+      "name": "obrezlarge"
+    }
+  ]
+}

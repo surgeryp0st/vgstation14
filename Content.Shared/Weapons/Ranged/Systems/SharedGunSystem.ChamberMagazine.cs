@@ -61,6 +61,9 @@ public abstract partial class SharedGunSystem
     /// </summary>
     private void OnChamberUse(EntityUid uid, ChamberMagazineAmmoProviderComponent component, UseInHandEvent args)
     {
+        if (VgFirearmUse(uid, args)) // VG: vg13's guns take the magazine out
+            return;
+
         if (args.Handled)
             return;
 

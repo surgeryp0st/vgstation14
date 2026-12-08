@@ -226,7 +226,8 @@ public sealed partial class VgCombatSystem : EntitySystem
     /// </summary>
     public bool PointBlank(EntityUid shooter, EntityUid target)
     {
-        return shooter != target && _interaction.InRangeUnobstructed(shooter, target);
+        // The shooter may be gone by the time the shot lands.
+        return shooter != target && Exists(shooter) && _interaction.InRangeUnobstructed(shooter, target);
     }
 
     /// <summary>

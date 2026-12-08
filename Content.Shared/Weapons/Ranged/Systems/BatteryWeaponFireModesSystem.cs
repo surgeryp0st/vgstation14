@@ -120,7 +120,7 @@ public sealed partial class BatteryWeaponFireModesSystem : EntitySystem
             if (TryComp<AppearanceComponent>(ent, out var appearance))
                 _appearanceSystem.SetData(ent, BatteryWeaponFireModeVisuals.State, prototype.ID, appearance);
 
-            if (user != null)
+            if (user != null && !HasComp<Content.Shared._VG.Guns.VgFirearmComponent>(ent)) // VG: vg13's guns say it their way
                 _popupSystem.PopupEntity(Loc.GetString("gun-set-fire-mode-popup", ("mode", prototype.Name)), ent, user.Value);
         }
 
@@ -133,5 +133,7 @@ public sealed partial class BatteryWeaponFireModesSystem : EntitySystem
 
             _gun.UpdateShots((ent, batteryAmmoProviderComponent));
         }
+
+        _gun.VgFireModeChanged(ent, fireMode.Prototype, user); // VG: vg13's guns change sound with the mode
     }
 }

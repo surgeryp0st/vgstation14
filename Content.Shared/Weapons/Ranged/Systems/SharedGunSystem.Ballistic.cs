@@ -49,6 +49,9 @@ public abstract partial class SharedGunSystem
 
     private void OnBallisticUse(Entity<BallisticAmmoProviderComponent> ent, ref UseInHandEvent args)
     {
+        if (HasComp<GunComponent>(ent) && VgFirearmUse(ent, args)) // VG: vg13's guns unload a shell or pump
+            return;
+
         if (args.Handled)
             return;
 

@@ -1,0 +1,2173 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/gun.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "revolver"
+    },
+    {
+      "name": "detective"
+    },
+    {
+      "name": "nagant"
+    },
+    {
+      "name": "nagant-silencer"
+    },
+    {
+      "name": "taser"
+    },
+    {
+      "name": "taser0"
+    },
+    {
+      "name": "taser25"
+    },
+    {
+      "name": "taser50"
+    },
+    {
+      "name": "taser75"
+    },
+    {
+      "name": "taser100"
+    },
+    {
+      "name": "retro"
+    },
+    {
+      "name": "retro0"
+    },
+    {
+      "name": "retro25"
+    },
+    {
+      "name": "retro50"
+    },
+    {
+      "name": "retro75"
+    },
+    {
+      "name": "retro100"
+    },
+    {
+      "name": "crossbow"
+    },
+    {
+      "name": "syringegun"
+    },
+    {
+      "name": "rapidsyringegun"
+    },
+    {
+      "name": "energystun0"
+    },
+    {
+      "name": "energystun25"
+    },
+    {
+      "name": "energystun50"
+    },
+    {
+      "name": "energystun75"
+    },
+    {
+      "name": "energystun100"
+    },
+    {
+      "name": "energykill0"
+    },
+    {
+      "name": "energykill25"
+    },
+    {
+      "name": "energykill50"
+    },
+    {
+      "name": "energykill75"
+    },
+    {
+      "name": "energykill100"
+    },
+    {
+      "name": "nucgun"
+    },
+    {
+      "name": "nucgun-clean",
+      "delays": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "nucgun-light",
+      "delays": [
+        [
+          0.7,
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "name": "nucgun-med",
+      "delays": [
+        [
+          0.4,
+          0.4,
+          0.4
+        ]
+      ]
+    },
+    {
+      "name": "nucgun-crit",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "nucgun-stun0"
+    },
+    {
+      "name": "nucgun-stun1"
+    },
+    {
+      "name": "nucgun-stun2"
+    },
+    {
+      "name": "nucgun-stun3"
+    },
+    {
+      "name": "nucgun-stun4"
+    },
+    {
+      "name": "nucgun-stun5"
+    },
+    {
+      "name": "nucgun-kill0"
+    },
+    {
+      "name": "nucgun-kill1"
+    },
+    {
+      "name": "nucgun-kill2"
+    },
+    {
+      "name": "nucgun-kill3"
+    },
+    {
+      "name": "nucgun-kill4"
+    },
+    {
+      "name": "nucgun-kill5"
+    },
+    {
+      "name": "xray"
+    },
+    {
+      "name": "xray100"
+    },
+    {
+      "name": "xray75"
+    },
+    {
+      "name": "xray50"
+    },
+    {
+      "name": "xray25"
+    },
+    {
+      "name": "xray0"
+    },
+    {
+      "name": "caplaser"
+    },
+    {
+      "name": "energy25"
+    },
+    {
+      "name": "energy50"
+    },
+    {
+      "name": "energy75"
+    },
+    {
+      "name": "energy100"
+    },
+    {
+      "name": "energy0",
+      "delays": [
+        [
+          0.3,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "energy"
+    },
+    {
+      "name": "energykill"
+    },
+    {
+      "name": "energystun"
+    },
+    {
+      "name": "nenergy-g",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "nenergy-f",
+      "delays": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "nenergy-c",
+      "delays": [
+        [
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "caplaser100"
+    },
+    {
+      "name": "caplaser75"
+    },
+    {
+      "name": "caplaser50"
+    },
+    {
+      "name": "caplaser25"
+    },
+    {
+      "name": "caplaser0",
+      "delays": [
+        [
+          0.4,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "shotgun"
+    },
+    {
+      "name": "cshotgun"
+    },
+    {
+      "name": "scshotgun"
+    },
+    {
+      "name": "dshotgun"
+    },
+    {
+      "name": "sawnshotgun"
+    },
+    {
+      "name": "supershotgun"
+    },
+    {
+      "name": "superdupershotgun"
+    },
+    {
+      "name": "freezegun"
+    },
+    {
+      "name": "freezegun100"
+    },
+    {
+      "name": "freezegun75"
+    },
+    {
+      "name": "freezegun50"
+    },
+    {
+      "name": "freezegun25"
+    },
+    {
+      "name": "freezegun0"
+    },
+    {
+      "name": "mateba"
+    },
+    {
+      "name": "nucgunold"
+    },
+    {
+      "name": "nucgunold-stun"
+    },
+    {
+      "name": "nucgunold-kill"
+    },
+    {
+      "name": "nucgunold-100"
+    },
+    {
+      "name": "nucgunold-75"
+    },
+    {
+      "name": "nucgunold-50"
+    },
+    {
+      "name": "nucgunold-25"
+    },
+    {
+      "name": "nucgunold-0",
+      "delays": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "nucgunold-whee",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "nucgunold-clean",
+      "delays": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "nucgunold-light",
+      "delays": [
+        [
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "name": "nucgunold-medium",
+      "delays": [
+        [
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4
+        ]
+      ]
+    },
+    {
+      "name": "nucgunold-crit",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "p08"
+    },
+    {
+      "name": "p08empty"
+    },
+    {
+      "name": "saber"
+    },
+    {
+      "name": "m1911-p"
+    },
+    {
+      "name": "m1911-p0",
+      "delays": [
+        [
+          0.1,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "m1911-p25"
+    },
+    {
+      "name": "m1911-p50"
+    },
+    {
+      "name": "m1911-p75"
+    },
+    {
+      "name": "m1911-p100"
+    },
+    {
+      "name": "mini-uzi"
+    },
+    {
+      "name": "silenced_pistol"
+    },
+    {
+      "name": "chemsprayer"
+    },
+    {
+      "name": "stunrevolver"
+    },
+    {
+      "name": "stunrevolver0"
+    },
+    {
+      "name": "stunrevolver25"
+    },
+    {
+      "name": "stunrevolver50"
+    },
+    {
+      "name": "stunrevolver75"
+    },
+    {
+      "name": "stunrevolver100"
+    },
+    {
+      "name": "decloner",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "decloner100",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "decloner75",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "decloner50",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "decloner25",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "decloner0",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "lasercannon"
+    },
+    {
+      "name": "lasercannon0",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "lasercannon25"
+    },
+    {
+      "name": "lasercannon50"
+    },
+    {
+      "name": "lasercannon75"
+    },
+    {
+      "name": "lasercannon100"
+    },
+    {
+      "name": "deagleg"
+    },
+    {
+      "name": "deaglecamo"
+    },
+    {
+      "name": "deagle"
+    },
+    {
+      "name": "ionrifle"
+    },
+    {
+      "name": "ionrifle100"
+    },
+    {
+      "name": "ionrifle75"
+    },
+    {
+      "name": "ionrifle50"
+    },
+    {
+      "name": "ionrifle25"
+    },
+    {
+      "name": "ionrifle0",
+      "delays": [
+        [
+          0.3,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "ioncarbine"
+    },
+    {
+      "name": "ioncarbine100"
+    },
+    {
+      "name": "ioncarbine75"
+    },
+    {
+      "name": "ioncarbine50"
+    },
+    {
+      "name": "ioncarbine25"
+    },
+    {
+      "name": "ioncarbine0",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "pulse",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.2,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "pulse100"
+    },
+    {
+      "name": "pulse75"
+    },
+    {
+      "name": "pulse50"
+    },
+    {
+      "name": "pulse25"
+    },
+    {
+      "name": "pulse0",
+      "delays": [
+        [
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "c20r"
+    },
+    {
+      "name": "c20r-20"
+    },
+    {
+      "name": "c20r-16"
+    },
+    {
+      "name": "c20r-12"
+    },
+    {
+      "name": "c20r-8"
+    },
+    {
+      "name": "c20r-4"
+    },
+    {
+      "name": "c20r-0"
+    },
+    {
+      "name": "laser"
+    },
+    {
+      "name": "laser0",
+      "delays": [
+        [
+          0.4,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "laser25"
+    },
+    {
+      "name": "laser50"
+    },
+    {
+      "name": "laser75"
+    },
+    {
+      "name": "laser100"
+    },
+    {
+      "name": "laseradmin",
+      "delays": [
+        [
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07
+        ]
+      ]
+    },
+    {
+      "name": "laseradmin100",
+      "delays": [
+        [
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07,
+          0.07
+        ]
+      ]
+    },
+    {
+      "name": "riotgun"
+    },
+    {
+      "name": "fireworkslauncher",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "bluetag0"
+    },
+    {
+      "name": "bluetag25"
+    },
+    {
+      "name": "bluetag50"
+    },
+    {
+      "name": "bluetag75"
+    },
+    {
+      "name": "bluetag100"
+    },
+    {
+      "name": "redtag"
+    },
+    {
+      "name": "redtag0"
+    },
+    {
+      "name": "redtag25"
+    },
+    {
+      "name": "redtag50"
+    },
+    {
+      "name": "redtag75"
+    },
+    {
+      "name": "redtag100"
+    },
+    {
+      "name": "bluetag"
+    },
+    {
+      "name": "gyropistol"
+    },
+    {
+      "name": "gyropistolloaded"
+    },
+    {
+      "name": "l6closed100"
+    },
+    {
+      "name": "l6closed75"
+    },
+    {
+      "name": "l6closed50"
+    },
+    {
+      "name": "l6closed25"
+    },
+    {
+      "name": "l6closed0"
+    },
+    {
+      "name": "l6closed-empty"
+    },
+    {
+      "name": "l6open100"
+    },
+    {
+      "name": "l6open75"
+    },
+    {
+      "name": "l6open50"
+    },
+    {
+      "name": "l6open25"
+    },
+    {
+      "name": "l6open0"
+    },
+    {
+      "name": "l6open-empty"
+    },
+    {
+      "name": "pistol"
+    },
+    {
+      "name": "pistol-e"
+    },
+    {
+      "name": "pistol-silencer"
+    },
+    {
+      "name": "pistol-silencer-e"
+    },
+    {
+      "name": "c05r"
+    },
+    {
+      "name": "c05r-e"
+    },
+    {
+      "name": "pneumatic"
+    },
+    {
+      "name": "pneumatic-tank"
+    },
+    {
+      "name": "dartgun-5"
+    },
+    {
+      "name": "dartgun-4"
+    },
+    {
+      "name": "dartgun-3"
+    },
+    {
+      "name": "dartgun-2"
+    },
+    {
+      "name": "dartgun-1"
+    },
+    {
+      "name": "dartgun-0"
+    },
+    {
+      "name": "dartgun-empty"
+    },
+    {
+      "name": "c20r-0-e"
+    },
+    {
+      "name": "c20r-e"
+    },
+    {
+      "name": "deagle-e"
+    },
+    {
+      "name": "deaglecamo-e"
+    },
+    {
+      "name": "deagleg-e"
+    },
+    {
+      "name": "detective_gold"
+    },
+    {
+      "name": "detective_leopard"
+    },
+    {
+      "name": "detective_panther"
+    },
+    {
+      "name": "detective_peacemaker"
+    },
+    {
+      "name": "kineticgun"
+    },
+    {
+      "name": "kineticgun100"
+    },
+    {
+      "name": "kineticgun80"
+    },
+    {
+      "name": "kineticgun60"
+    },
+    {
+      "name": "kineticgun40"
+    },
+    {
+      "name": "kineticgun20"
+    },
+    {
+      "name": "kineticgun0"
+    },
+    {
+      "name": "mini-uzi-S-16"
+    },
+    {
+      "name": "mini-uzi-S-12"
+    },
+    {
+      "name": "mini-uzi-S-8"
+    },
+    {
+      "name": "mini-uzi-S-4"
+    },
+    {
+      "name": "mini-uzi-S-0"
+    },
+    {
+      "name": "mini-uzi-S-e"
+    },
+    {
+      "name": "mini-uzi-e"
+    },
+    {
+      "name": "saber-18"
+    },
+    {
+      "name": "saber-18-e"
+    },
+    {
+      "name": "saber-e"
+    },
+    {
+      "name": "tommygun"
+    },
+    {
+      "name": "tommygun-50"
+    },
+    {
+      "name": "tommygun-50-e"
+    },
+    {
+      "name": "tommygun-e"
+    },
+    {
+      "name": "radgun"
+    },
+    {
+      "name": "radgun100"
+    },
+    {
+      "name": "radgun75"
+    },
+    {
+      "name": "radgun50"
+    },
+    {
+      "name": "radgun25"
+    },
+    {
+      "name": "radgun0"
+    },
+    {
+      "name": "xcomlasergun-old"
+    },
+    {
+      "name": "xcomlaserpistol"
+    },
+    {
+      "name": "xcomlaserpistol0"
+    },
+    {
+      "name": "xcomlaserpistol100"
+    },
+    {
+      "name": "xcomlaserpistol75"
+    },
+    {
+      "name": "xcomlaserpistol50"
+    },
+    {
+      "name": "xcomlaserpistol25"
+    },
+    {
+      "name": "flaregun"
+    },
+    {
+      "name": "xcomlasergun",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "xcomlasergun0"
+    },
+    {
+      "name": "xcomlasergun100",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "xcomlasergun75"
+    },
+    {
+      "name": "xcomlasergun50"
+    },
+    {
+      "name": "xcomlasergun25"
+    },
+    {
+      "name": "rpgUNUSED"
+    },
+    {
+      "name": "rpg_ntUNUSED"
+    },
+    {
+      "name": "rpg_nt"
+    },
+    {
+      "name": "rpg"
+    },
+    {
+      "name": "rpg_rocket"
+    },
+    {
+      "name": "rpg_blank"
+    },
+    {
+      "name": "rpg_lowyield"
+    },
+    {
+      "name": "rpg_emp"
+    },
+    {
+      "name": "rpg_stun"
+    },
+    {
+      "name": "rpg_extreme"
+    },
+    {
+      "name": "rpg_clown"
+    },
+    {
+      "name": "rpg_mouse"
+    },
+    {
+      "name": "rpg_pizza"
+    },
+    {
+      "name": "rpg_goblin"
+    },
+    {
+      "name": "rpg_cow"
+    },
+    {
+      "name": "rpg_pie"
+    },
+    {
+      "name": "PlasMP",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "PlasMP100",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "PlasMP75",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "PlasMP50",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "PlasMP25",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "PlasMP0",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "xcomassaultrifle"
+    },
+    {
+      "name": "xcomassaultrifle-e"
+    },
+    {
+      "name": "xcomassaultrifle-20-e"
+    },
+    {
+      "name": "xcomassaultrifle-20"
+    },
+    {
+      "name": "alienpistol",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "alienpistol100",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "lightalienrifle"
+    },
+    {
+      "name": "lightalienrifle100"
+    },
+    {
+      "name": "alienrifle"
+    },
+    {
+      "name": "alienrifle100"
+    },
+    {
+      "name": "alienpistol0"
+    },
+    {
+      "name": "alienrifle0"
+    },
+    {
+      "name": "lightalienrifle0"
+    },
+    {
+      "name": "alienpistol75",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "lightalienrifle75"
+    },
+    {
+      "name": "alienrifle75"
+    },
+    {
+      "name": "alienpistol50",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "lightalienrifle50"
+    },
+    {
+      "name": "alienrifle50"
+    },
+    {
+      "name": "alienpistol25",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "lightalienrifle25"
+    },
+    {
+      "name": "alienrifle25"
+    },
+    {
+      "name": "megabuster"
+    },
+    {
+      "name": "protobuster"
+    },
+    {
+      "name": "mmlbuster"
+    },
+    {
+      "name": "mosin"
+    },
+    {
+      "name": "obrez"
+    },
+    {
+      "name": "lawgiver"
+    },
+    {
+      "name": "lawgiver1"
+    },
+    {
+      "name": "lawgiver2"
+    },
+    {
+      "name": "lawgiver3"
+    },
+    {
+      "name": "lawgiver4"
+    },
+    {
+      "name": "lawgiver5"
+    },
+    {
+      "name": "lawgiverDNAgood"
+    },
+    {
+      "name": "lawgiverDNAbad"
+    },
+    {
+      "name": "lawgiverMag"
+    },
+    {
+      "name": "honkgiver"
+    },
+    {
+      "name": "honkgiver1"
+    },
+    {
+      "name": "honkgiver3"
+    },
+    {
+      "name": "honkgiver4"
+    },
+    {
+      "name": "honkgiver5"
+    },
+    {
+      "name": "honkgiverDNAgood"
+    },
+    {
+      "name": "honkgiverDNAbad"
+    },
+    {
+      "name": "honkgiver2"
+    },
+    {
+      "name": "honkgiverMag"
+    },
+    {
+      "name": "blaster"
+    },
+    {
+      "name": "blunderbuss"
+    },
+    {
+      "name": "cannon",
+      "directions": 4
+    },
+    {
+      "name": "railgun"
+    },
+    {
+      "name": "hivehand"
+    },
+    {
+      "name": "revialver0"
+    },
+    {
+      "name": "revialver1"
+    },
+    {
+      "name": "blastcannon_empty"
+    },
+    {
+      "name": "subspacetunneler"
+    },
+    {
+      "name": "roulette_revolver",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "mahoguny"
+    },
+    {
+      "name": "siren"
+    },
+    {
+      "name": "meteorgun"
+    },
+    {
+      "name": "handgun"
+    },
+    {
+      "name": "rainbow_laser"
+    },
+    {
+      "name": "rainbow_laser100"
+    },
+    {
+      "name": "rainbow_laser75"
+    },
+    {
+      "name": "rainbow_laser50"
+    },
+    {
+      "name": "rainbow_laser25"
+    },
+    {
+      "name": "rainbow_laser0"
+    },
+    {
+      "name": "colt"
+    },
+    {
+      "name": "colt_cocked"
+    },
+    {
+      "name": "banannon"
+    },
+    {
+      "name": "banannon_9"
+    },
+    {
+      "name": "banannon_8"
+    },
+    {
+      "name": "banannon_7"
+    },
+    {
+      "name": "banannon_6"
+    },
+    {
+      "name": "banannon_5"
+    },
+    {
+      "name": "banannon_4"
+    },
+    {
+      "name": "banannon_3"
+    },
+    {
+      "name": "banannon_2"
+    },
+    {
+      "name": "banannon_1"
+    },
+    {
+      "name": "banannon_empty"
+    },
+    {
+      "name": "super_soaker"
+    },
+    {
+      "name": "squirt_gun"
+    },
+    {
+      "name": "volley_gun"
+    },
+    {
+      "name": "dshotgunbroke"
+    },
+    {
+      "name": "sawnshotgunbroke"
+    },
+    {
+      "name": "literallybroken"
+    },
+    {
+      "name": "ionpistol"
+    },
+    {
+      "name": "ionpistol100"
+    },
+    {
+      "name": "ionpistol75"
+    },
+    {
+      "name": "ionpistol50"
+    },
+    {
+      "name": "ionpistol25"
+    },
+    {
+      "name": "ionpistol0",
+      "delays": [
+        [
+          0.3,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "laser_smart0",
+      "delays": [
+        [
+          0.4,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "laser_smart25"
+    },
+    {
+      "name": "laser_smart50"
+    },
+    {
+      "name": "laser_smart75"
+    },
+    {
+      "name": "laser_smart100"
+    },
+    {
+      "name": "laser_smart"
+    },
+    {
+      "name": "combustion_cannon"
+    },
+    {
+      "name": "combustion_cannon0"
+    },
+    {
+      "name": "combustion_cannon25"
+    },
+    {
+      "name": "combustion_cannon50"
+    },
+    {
+      "name": "combustion_cannon75"
+    },
+    {
+      "name": "combustion_cannon100"
+    },
+    {
+      "name": "LaserAK",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "LaserAK100",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "LaserAK75",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "LaserAK50",
+      "delays": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "LaserAK25",
+      "delays": [
+        [
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4
+        ]
+      ]
+    },
+    {
+      "name": "LaserAK0",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "vector-L"
+    },
+    {
+      "name": "vector-L-e"
+    },
+    {
+      "name": "vector-S"
+    },
+    {
+      "name": "vector-S-e"
+    },
+    {
+      "name": "vector"
+    },
+    {
+      "name": "vector-e"
+    },
+    {
+      "name": "vector_assembly"
+    },
+    {
+      "name": "vector_receiver"
+    },
+    {
+      "name": "nt12"
+    },
+    {
+      "name": "nt12-mag"
+    },
+    {
+      "name": "nt12-m"
+    },
+    {
+      "name": "nt12-m-e"
+    },
+    {
+      "name": "nt12-mag-4"
+    },
+    {
+      "name": "nt12-mag-4-e"
+    },
+    {
+      "name": "nt12-drum"
+    },
+    {
+      "name": "nt12-drum-20"
+    },
+    {
+      "name": "nt12-drum-20-e"
+    },
+    {
+      "name": "automag"
+    },
+    {
+      "name": "automag-e"
+    },
+    {
+      "name": "automag-prestige"
+    },
+    {
+      "name": "automag-prestige-e"
+    },
+    {
+      "name": "mini-uzi-ext-24"
+    },
+    {
+      "name": "mini-uzi-ext-20"
+    },
+    {
+      "name": "mini-uzi-ext-16"
+    },
+    {
+      "name": "mini-uzi-ext-12"
+    },
+    {
+      "name": "mini-uzi-ext-8"
+    },
+    {
+      "name": "mini-uzi-ext-4"
+    },
+    {
+      "name": "mini-uzi-ext-0"
+    },
+    {
+      "name": "mini-uzi-ext-e"
+    },
+    {
+      "name": "micro-uzi"
+    },
+    {
+      "name": "micro-uzi-e"
+    },
+    {
+      "name": "micro-uzi-silencer"
+    },
+    {
+      "name": "micro-uzi-silencer-e"
+    },
+    {
+      "name": "syndie_mgl"
+    },
+    {
+      "name": "caduceus"
+    },
+    {
+      "name": "energystun0c"
+    },
+    {
+      "name": "energystun25c"
+    },
+    {
+      "name": "energystun50c"
+    },
+    {
+      "name": "energystun75c"
+    },
+    {
+      "name": "energystun100c"
+    },
+    {
+      "name": "energykill0c"
+    },
+    {
+      "name": "energykill25c"
+    },
+    {
+      "name": "energykill50c"
+    },
+    {
+      "name": "energykill75c"
+    },
+    {
+      "name": "energykill100c"
+    },
+    {
+      "name": "shotgunc"
+    },
+    {
+      "name": "eshotgun0"
+    },
+    {
+      "name": "eshotgun25"
+    },
+    {
+      "name": "eshotgun50"
+    },
+    {
+      "name": "eshotgun75"
+    },
+    {
+      "name": "eshotgun100"
+    },
+    {
+      "name": "eshotgun"
+    },
+    {
+      "name": "eshotgun-pumped"
+    },
+    {
+      "name": "lolly_lobber"
+    },
+    {
+      "name": "secglock"
+    },
+    {
+      "name": "secglock-e"
+    },
+    {
+      "name": "secglockfancy"
+    },
+    {
+      "name": "secglockfancy-e"
+    },
+    {
+      "name": "secglockflame"
+    },
+    {
+      "name": "secglockflame-e"
+    },
+    {
+      "name": "secglock-e-c"
+    },
+    {
+      "name": "secglock-c"
+    },
+    {
+      "name": "NT22"
+    },
+    {
+      "name": "NT22-e"
+    },
+    {
+      "name": "NT22L"
+    },
+    {
+      "name": "NT22L100"
+    },
+    {
+      "name": "NT22L75"
+    },
+    {
+      "name": "NT22L50"
+    },
+    {
+      "name": "NT22L25"
+    },
+    {
+      "name": "NT22L0"
+    },
+    {
+      "name": "lasmusket-lens"
+    },
+    {
+      "name": "lasmusket-cell"
+    },
+    {
+      "name": "lasmusket-wood-lens"
+    },
+    {
+      "name": "lasmusket-wood-glass"
+    },
+    {
+      "name": "lasmusket-wood-plasma"
+    },
+    {
+      "name": "lasmusket-glass"
+    },
+    {
+      "name": "lasmusket-plasma"
+    },
+    {
+      "name": "lasmusket-e"
+    },
+    {
+      "name": "lasmusket-crap"
+    },
+    {
+      "name": "lasmusket-hc"
+    },
+    {
+      "name": "lasmusket-super"
+    },
+    {
+      "name": "lasmusket-hyper"
+    },
+    {
+      "name": "lasmusket-ultra"
+    },
+    {
+      "name": "lasmusket-crank0"
+    },
+    {
+      "name": "lasmusket-crank1"
+    },
+    {
+      "name": "mauser"
+    },
+    {
+      "name": "disintegratorscorch"
+    },
+    {
+      "name": "disintegratorscorch100"
+    },
+    {
+      "name": "disintegratorscorch0",
+      "delays": [
+        [
+          0.4,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "disintegratorscorch25"
+    },
+    {
+      "name": "disintegratorscorch50"
+    },
+    {
+      "name": "disintegratorscorch75"
+    },
+    {
+      "name": "disintegratormicrowave"
+    },
+    {
+      "name": "disintegratormicrowave100"
+    },
+    {
+      "name": "disintegratormicrowave0",
+      "delays": [
+        [
+          0.4,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "disintegratormicrowave25"
+    },
+    {
+      "name": "disintegratormicrowave50"
+    },
+    {
+      "name": "disintegratormicrowave75"
+    },
+    {
+      "name": "heavydisintegratorimmolate"
+    },
+    {
+      "name": "heavydisintegratorimmolate100"
+    },
+    {
+      "name": "heavydisintegratorimmolate0",
+      "delays": [
+        [
+          0.4,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "heavydisintegratorimmolate25"
+    },
+    {
+      "name": "heavydisintegratorimmolate50"
+    },
+    {
+      "name": "heavydisintegratorimmolate75"
+    },
+    {
+      "name": "heavydisintegratorscramble"
+    },
+    {
+      "name": "heavydisintegratorscramble100"
+    },
+    {
+      "name": "heavydisintegratorscramble0",
+      "delays": [
+        [
+          0.4,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "heavydisintegratorscramble25"
+    },
+    {
+      "name": "heavydisintegratorscramble50"
+    },
+    {
+      "name": "heavydisintegratorscramble75"
+    },
+    {
+      "name": "advdisintegrator"
+    },
+    {
+      "name": "advdisintegrator100"
+    },
+    {
+      "name": "advdisintegrator75"
+    },
+    {
+      "name": "advdisintegrator50"
+    },
+    {
+      "name": "advdisintegrator25"
+    },
+    {
+      "name": "advdisintegrator0",
+      "delays": [
+        [
+          0.4,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "lasercarbine"
+    },
+    {
+      "name": "lasercarbine_6",
+      "delays": [
+        [
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "lasercarbine_5",
+      "delays": [
+        [
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "lasercarbine_4",
+      "delays": [
+        [
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "lasercarbine_3",
+      "delays": [
+        [
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "lasercarbine_2",
+      "delays": [
+        [
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "lasercarbine_1",
+      "delays": [
+        [
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "lasercarbine_0",
+      "delays": [
+        [
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "exaltlasergun",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "exaltlasergun100",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "exaltlasergun75"
+    },
+    {
+      "name": "exaltlasergun50"
+    },
+    {
+      "name": "exaltlasergun25"
+    },
+    {
+      "name": "exaltlasergun0",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "kineticshotgun"
+    },
+    {
+      "name": "kineticshotgun100"
+    },
+    {
+      "name": "kineticshotgun50"
+    },
+    {
+      "name": "kineticshotgun0"
+    },
+    {
+      "name": "kineticshotgunc"
+    },
+    {
+      "name": "kineticshotgun100c"
+    },
+    {
+      "name": "kineticshotgun50c"
+    },
+    {
+      "name": "kineticshotgun0c"
+    },
+    {
+      "name": "mooninite"
+    },
+    {
+      "name": "mooninite100"
+    },
+    {
+      "name": "mooninite75"
+    },
+    {
+      "name": "mooninite50"
+    },
+    {
+      "name": "mooninite25"
+    },
+    {
+      "name": "mooninite0"
+    },
+    {
+      "name": "nucgunstun0"
+    },
+    {
+      "name": "nucgunstun1"
+    },
+    {
+      "name": "nucgunstun2"
+    },
+    {
+      "name": "nucgunstun3"
+    },
+    {
+      "name": "nucgunstun4"
+    },
+    {
+      "name": "nucgunstun5"
+    },
+    {
+      "name": "nucgunkill0"
+    },
+    {
+      "name": "nucgunkill1"
+    },
+    {
+      "name": "nucgunkill2"
+    },
+    {
+      "name": "nucgunkill3"
+    },
+    {
+      "name": "nucgunkill4"
+    },
+    {
+      "name": "nucgunkill5"
+    }
+  ]
+}

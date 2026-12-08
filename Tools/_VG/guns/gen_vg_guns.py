@@ -1,0 +1,850 @@
+#!/usr/bin/env python3
+"""vg13's guns, magazines, ammo and projectiles as items, on SS14's gun components.
+
+    python Tools/_VG/guns/gen_vg_guns.py ../vgstation13
+
+Reads vg13's types (code/modules/projectiles) and writes:
+
+    Resources/Prototypes/_VG/Entities/Objects/Weapons/Guns/{projectiles,ammo,guns}.yml
+    Resources/Prototypes/_VG/Weapons/vg_guns.yml          vgProjectile / vgGun rows for the new entities
+    Resources/Prototypes/_VG/tags_guns.yml                calibre and magazine tags
+    Resources/Textures/_VG/obj/{gun,biggun,gun_experimental,gun_temperature,ammo,projectiles}.rsi
+    Resources/Textures/_VG/mob/in-hand/guns.rsi
+    Resources/Audio/_VG/weapons/guns/                     fire sounds
+
+Which guns are ported, their ids and their icon rules are the tables in guns_table.py; ammo and projectiles follow
+from what the guns and magazines use. Names, descriptions, damage, capacities, calibres and sounds come from the DM.
+"""
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+import yaml
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
+sys.path.insert(0, os.path.join(HERE, '..'))
+sys.path.insert(0, os.path.join(HERE, '..', 'items'))
+sys.path.insert(0, HERE)
+import dm_types  # noqa: E402
+import dmi2rsi  # noqa: E402
+import guns_table as table  # noqa: E402
+
+VG = sys.argv[1].replace('\\', '/').rstrip('/')
+RES = os.path.join(ROOT, 'Resources')
+TEX = os.path.join(RES, 'Textures', '_VG')
+PROTO = os.path.join(RES, 'Prototypes', '_VG')
+AUDIO = os.path.join(RES, 'Audio', '_VG', 'weapons', 'guns')
+COMMIT = subprocess.run(['git', '-C', VG, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+
+GUN = '/obj/item/weapon/gun'
+CASING = '/obj/item/ammo_casing'
+STORAGE = '/obj/item/ammo_storage'
+PROJ = '/obj/item/projectile'
+CELL = '/obj/item/weapon/cell'
+T = {p: dm_types.read_types(VG + '/code', p) for p in (GUN, CASING, STORAGE, PROJ, CELL)}
+for rel in table.PROC_ONLY_PROJECTILES:
+    T[PROJ].setdefault(f'{PROJ}/{rel}', {})
+
+
+def var(prefix, path, key, default=None):
+    v = dm_types.var(T[prefix], path, key, stop='/obj/item')
+    return default if v is None else v
+
+
+def num(value, default=0.0):
+    """A DM number; "2 SECONDS" is deciseconds."""
+    if value is None:
+        return default
+    m = re.match(r'^\s*(-?[\d.]+)\s*(SECONDS)?', str(value))
+    if not m:
+        return default
+    return float(m.group(1)) * (10 if m.group(2) else 1)
+
+
+def camel(s):
+    return ''.join(p[:1].upper() + p[1:] for p in re.split(r'[/_\-. ]', s) if p)
+
+
+def clean(text):
+    text = re.sub(r'\\(improper|proper|the|a|an)\s*', '', text or '')
+    text = text.replace('\\"', '"').replace("\\'", "'").replace('\\n', ' ')
+    return re.sub(r'\s+', ' ', text).strip()
+
+
+def path_of(value):
+    """A type path var, written as a path or as a string."""
+    if not value or value == 'null':
+        return None
+    return value.strip('"\' ')
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Sprites
+
+class Sheet:
+    cache = {}
+
+    def __init__(self, rel):
+        self.rel = rel
+        im = Image.open(f'{VG}/{rel}')
+        self.w, self.h, states = dmi2rsi.parse_description(im.info['Description'])
+        self.im = im.convert('RGBA')
+        self.cols = self.im.width // self.w
+        self.states = {}
+        i = 0
+        for s in states:
+            self.states.setdefault(s.name, (i, s))
+            i += s.dirs * s.frames
+
+    @classmethod
+    def get(cls, rel):
+        if rel not in cls.cache:
+            cls.cache[rel] = Sheet(rel)
+        return cls.cache[rel]
+
+    def has(self, name):
+        return name in self.states
+
+    def frame(self, name, d=0, f=0):
+        i, s = self.states[name]
+        k = i + f * s.dirs + d
+        x, y = (k % self.cols) * self.w, (k // self.cols) * self.h
+        return self.im.crop((x, y, x + self.w, y + self.h))
+
+    def info(self, name):
+        return self.states[name][1]
+
+
+class Rsi:
+    """An RSI written state by state; states already in it (from a whole-sheet conversion) are kept."""
+    all = {}
+
+    def __init__(self, rel, size=(32, 32)):
+        self.dir = os.path.join(TEX, rel)
+        self.rel = '_VG/' + rel
+        self.size = size
+        self.states = {}
+        self.sources = set()
+        Rsi.all[rel] = self
+
+    def convert(self, sheet_rel):
+        """The whole vg13 sheet, under its own state names."""
+        if os.path.isdir(self.dir):
+            shutil.rmtree(self.dir)
+        dmi2rsi.convert(f'{VG}/{sheet_rel}', self.dir, quiet=True)
+        meta = json.load(open(os.path.join(self.dir, 'meta.json'), encoding='utf-8'))
+        self.size = (meta['size']['x'], meta['size']['y'])
+        self.states = {s['name']: s for s in meta['states']}
+        self.sources.add(sheet_rel)
+
+    def has(self, name):
+        return name in self.states
+
+    def add(self, name, images, delays=None, source=None):
+        """images: one list of frames per direction."""
+        flat = [img for d in images for img in d]
+        cols = math.ceil(math.sqrt(len(flat)))
+        rows = math.ceil(len(flat) / cols)
+        w, h = self.size
+        out = Image.new('RGBA', (cols * w, rows * h))
+        for i, img in enumerate(flat):
+            out.paste(img, ((i % cols) * w, (i // cols) * h))
+        os.makedirs(self.dir, exist_ok=True)
+        out.save(os.path.join(self.dir, name + '.png'), optimize=True)
+        meta = {'name': name}
+        if len(images) != 1:
+            meta['directions'] = len(images)
+        if len(images[0]) > 1:
+            delays = delays or [1.0] * len(images[0])
+            meta['delays'] = [[round(d / 10, 3) for d in delays] for _ in images]
+        self.states[name] = meta
+        if source:
+            self.sources.add(source)
+
+    def copy(self, name, sheet, state, dirs=None):
+        """A vg13 state under another name; dirs: only its first `dirs` directions."""
+        s = sheet.info(state)
+        n = dirs or s.dirs
+        frames = [[sheet.frame(state, d, f) for f in range(s.frames)] for d in range(n)]
+        delays = s.delays if s.frames > 1 else None
+        self.add(name, frames, delays, sheet.rel)
+
+    def write(self):
+        sources = '; '.join(f'Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/{COMMIT}/{s}'
+                            for s in sorted(self.sources))
+        meta = {'version': 1, 'license': 'CC-BY-SA-3.0', 'copyright': sources,
+                'size': {'x': self.size[0], 'y': self.size[1]}, 'states': list(self.states.values())}
+        with open(os.path.join(self.dir, 'meta.json'), 'w', newline='\n') as f:
+            json.dump(meta, f, indent=2)
+            f.write('\n')
+
+
+gun_rsi = {}
+
+
+def gun_sheet(sheet_rel):
+    """The RSI of a vg13 gun sheet (icons/obj/x.dmi -> _VG/obj/x.rsi), converted whole on first use."""
+    if sheet_rel not in gun_rsi:
+        gun_rsi[sheet_rel] = Rsi(sheet_rel[len('icons/'):-len('.dmi')] + '.rsi')
+        gun_rsi[sheet_rel].convert(sheet_rel)
+    return gun_rsi[sheet_rel]
+
+
+ammo_rsi = Rsi('obj/ammo.rsi')
+ammo_rsi.convert('icons/obj/ammo.dmi')
+AMMO = Sheet.get('icons/obj/ammo.dmi')
+
+proj_rsi = Rsi('obj/projectiles.rsi')
+if os.path.isdir(proj_rsi.dir):
+    shutil.rmtree(proj_rsi.dir)
+held_rsi = Rsi('mob/in-hand/guns.rsi')
+if os.path.isdir(held_rsi.dir):
+    shutil.rmtree(held_rsi.dir)
+
+HELD_SHEETS = ['guninhands_left.dmi:guninhands_right.dmi', 'guns.dmi:guns.dmi', 'guns_experimental.dmi:guns_experimental.dmi',
+               'temperature_gun.dmi:temperature_gun.dmi', 'items_lefthand.dmi:items_righthand.dmi']
+
+
+def held(path, candidates):
+    """The in-hand prefix for a gun: the first of the candidate states one of vg13's in-hand sheets has."""
+    sheets = list(HELD_SHEETS)
+    own = var(GUN, path, 'inhand_states')
+    m = re.search(r"in-hand/left/([\w.]+)'.*in-hand/right/([\w.]+)'", own or '')
+    if m:
+        sheets.insert(0, f'{m.group(1)}:{m.group(2)}')
+    for state in candidates:
+        if not state:
+            continue
+        for pair in sheets:
+            left, right = pair.split(':')
+            ls, rs = Sheet.get(f'icons/mob/in-hand/left/{left}'), Sheet.get(f'icons/mob/in-hand/right/{right}')
+            if ls.has(state) and rs.has(state):
+                prefix = re.sub(r'[^\w\-]', '_', state)
+                if not held_rsi.has(f'{prefix}-inhand-left'):
+                    held_rsi.copy(f'{prefix}-inhand-left', ls, state)
+                    held_rsi.copy(f'{prefix}-inhand-right', rs, state)
+                return prefix
+    return None
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# YAML
+
+class Tagged:
+    def __init__(self, tag, value=None):
+        self.tag, self.value = tag, value or {}
+
+
+class Flow(list):
+    pass
+
+
+yaml.SafeDumper.ignore_aliases = lambda self, data: True
+yaml.SafeDumper.add_representer(Tagged, lambda d, t: d.represent_mapping(t.tag, t.value))
+yaml.SafeDumper.add_representer(Flow, lambda d, l: d.represent_sequence('tag:yaml.org,2002:seq', l, flow_style=True))
+
+
+def dump(entities, header):
+    out = header.rstrip('\n') + '\n'
+    for e in entities:
+        comment = e.pop('#', None)
+        out += '\n'
+        if comment:
+            out += f'# {comment}\n'
+        out += yaml.safe_dump([e], sort_keys=False, width=10000, default_flow_style=False, allow_unicode=True)
+    return out
+
+
+def write(rel, text):
+    path = os.path.join(PROTO, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, 'w', encoding='utf-8', newline='\n').write(text)
+
+
+def comp(kind, **fields):
+    return {'type': kind, **fields}
+
+
+SIZES = {'W_CLASS_TINY': 'Tiny', 'W_CLASS_SMALL': 'Small', 'W_CLASS_MEDIUM': 'Normal', 'W_CLASS_LARGE': 'Large',
+         'W_CLASS_HUGE': 'Huge', 'W_CLASS_GIANT': 'Ginormous', '5': 'Huge'}
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Sounds
+
+# The defaults VgFirearmComponent names.
+sounds = {'sound/weapons/magdrop_1.ogg', 'sound/weapons/shotgunpump.ogg'}
+
+
+def sound(value, volume=None):
+    """A vg13 sound path as an SS14 sound specifier, copying the file."""
+    rel = path_of(value)
+    if not rel:
+        return None
+    name = os.path.basename(rel)
+    sounds.add(rel)
+    spec = {'path': f'/Audio/_VG/weapons/guns/{name}'}
+    if volume is not None:
+        spec['params'] = {'volume': volume}
+    return spec
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Projectiles
+
+DAMAGE_TYPES = {'BRUTE': ('Brute', 'Piercing'), 'BURN': ('Burn', 'Heat'), 'TOX': ('Toxin', 'Poison'),
+                'OXY': ('Oxygen', 'Asphyxiation'), 'CLONE': ('Clone', 'Cellular')}
+ARMOR = {'bullet': 'Bullet', 'laser': 'Laser', 'energy': 'Energy', 'bomb': 'Bomb', 'bio': 'Bio', 'rad': 'Rad', 'melee': 'Melee'}
+EFFECTS = ['stun', 'weaken', 'paralyze', 'agony', 'stutter', 'eyeblur', 'jittery']
+PROJ_SHEETS = ['icons/obj/projectiles.dmi', 'icons/obj/projectiles_experimental.dmi']
+
+projectiles = {}   # vg path -> entity id
+proj_entities = []
+vg_rows = []
+
+
+def proj_sprite(state):
+    """vg13's projectile art, facing south as SS14's bullets do: the directional state's first direction, or the
+    "_pixel" picture (drawn pointing north-west) turned."""
+    if not state or state == 'null':
+        return None
+    name = re.sub(r'[^\w\-]', '_', state)
+    if proj_rsi.has(name):
+        return name
+    for rel in PROJ_SHEETS:
+        sheet = Sheet.get(rel)
+        if sheet.has(state):
+            proj_rsi.copy(name, sheet, state, dirs=1)
+            return name
+        if sheet.has(state + '_pixel'):
+            s = sheet.info(state + '_pixel')
+            frames = [sheet.frame(state + '_pixel', 0, f).rotate(135, resample=Image.NEAREST) for f in range(s.frames)]
+            proj_rsi.add(name, [frames], s.delays if s.frames > 1 else None, rel)
+            return name
+    return None
+
+
+def proj_id(path):
+    return 'VgProjectile' + camel(path[len(PROJ) + 1:] or 'projectile')
+
+
+def projectile(path):
+    """The entity for a vg13 projectile, made on first use."""
+    path = path_of(path)
+    if path is None:
+        return None
+    if path in projectiles:
+        return projectiles[path]
+    if path not in T[PROJ]:
+        print('no such projectile:', path)
+        return None
+    pid = projectiles[path] = proj_id(path)
+    v = lambda k, d=None: var(PROJ, path, k, d)
+    opts = table.PROJECTILES.get(path[len(PROJ) + 1:], {})
+    nodamage = v('nodamage') in ('1', 'TRUE')
+    damage = 0 if nodamage else num(v('damage'))
+    vg_type, ss14_type = DAMAGE_TYPES.get(v('damage_type', 'BRUTE'), DAMAGE_TYPES['BRUTE'])
+    flag = ARMOR.get(str(v('flag', 'bullet')).strip('"'), 'Bullet')
+    beam = path.startswith(PROJ + '/beam')
+
+    row = {'type': 'vgProjectile', 'id': pid}
+    if damage:
+        row['damage'] = damage
+        row['damageType'] = vg_type
+    row['armor'] = flag
+    if path.startswith((PROJ + '/bullet', PROJ + '/rocket')) and v('embed', '1') == '1' and damage and vg_type == 'Brute':
+        row['embed'] = True
+    for effect in EFFECTS:
+        n = num(v(effect))
+        if n:
+            row[effect] = n
+    vg_rows.append((path, row))
+
+    name = clean(v('name', 'projectile'))
+    if beam:
+        e = {'#': path, 'type': 'entity', 'parent': opts.get('parent', 'RedLaser'), 'id': pid, 'name': name,
+             'categories': Flow(['HideSpawnMenu']),
+             'components': [comp('HitscanBasicDamage', damage={'types': {ss14_type: damage}})]}
+        proj_entities.append(e)
+        return pid
+
+    state = proj_sprite(opts.get('state', v('icon_state')))
+    comps = []
+    if state:
+        layer = {'state': state}
+        if flag != 'Bullet' or opts.get('unshaded'):
+            layer['shader'] = 'unshaded'
+        comps.append(comp('Sprite', sprite=proj_rsi.rel, layers=[layer]))
+    else:
+        comps.append(comp('Sprite', visible=False))
+    projectile_comp = comp('Projectile', damage={'types': {ss14_type: damage}})
+    if flag != 'Bullet':
+        projectile_comp['impactEffect'] = 'BulletImpactEffectOrangeDisabler' if flag == 'Energy' else 'BulletImpactEffect'
+    comps.append(projectile_comp)
+    # vg13 kill_count / travel_range: tiles before it dies, at its speed.
+    speed = 10 / max(num(v('projectile_speed'), 1), 0.1)
+    reach = num(v('travel_range')) or (0 if v('kill_count', 'INFINITY') == 'INFINITY' else num(v('kill_count')))
+    if reach:
+        comps.append(comp('TimedDespawn', lifetime=round(max(reach / speed, 0.05), 3)))
+    spread = opts.get('spread')
+    if spread:
+        comps.append(comp('ProjectileSpread', proto=projectile(PROJ + '/' + spread['proto']), count=spread['count'],
+                          spread=spread['angle']))
+    comps += opts.get('components', [])
+    e = {'#': path, 'type': 'entity', 'parent': opts.get('parent', 'VgBaseProjectile'), 'id': pid, 'name': name,
+         'categories': Flow(['HideSpawnMenu']), 'components': comps}
+    proj_entities.append(e)
+    return pid
+
+
+def proj_speed(path):
+    """Tiles a second for a vg13 projectile (its projectile_speed is the delay between tiles, in deciseconds)."""
+    path = path_of(path)
+    if path is None or path not in T[PROJ]:
+        return 20
+    return round(10 / max(num(var(PROJ, path, 'projectile_speed'), 1), 0.1), 2)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Casings
+
+tags = set()
+casings = {}       # vg path -> entity id
+ammo_entities = []
+
+
+def caliber_tag(caliber):
+    tag = 'VgCaliber' + camel(caliber.lower())
+    tags.add(tag)
+    return tag
+
+
+def casing(path):
+    path = path_of(path)
+    if path is None:
+        return None
+    if path in casings:
+        return casings[path]
+    rel = path[len(CASING) + 1:]
+    if path not in T[CASING] or not path.startswith(CASING + '/') or rel in table.SKIP_CASINGS or             not var(CASING, path, 'caliber'):
+        return None
+    cid = casings[path] = 'VgCasing' + camel(rel)
+    v = lambda k, d=None: var(CASING, path, k, d)
+    opts = table.CASINGS.get(rel, {})
+    icon = v('icon_state')
+    # Live and spent pictures: "x-live" and "x" for bullets, an overlay for shells, nothing for rockets.
+    live = icon
+    if AMMO.has(icon + '-live'):
+        live, spent = icon + '-live', icon
+    elif AMMO.has(icon.replace('-live', '')) and icon.endswith('-live'):
+        spent = icon.replace('-live', '')
+    elif path.startswith(CASING + '/shotgun'):
+        spent = None
+        base = AMMO.frame(icon).copy()
+        base.alpha_composite(AMMO.frame('flareshell-empty' if icon == 'flareshell' else 'emptyshell'))
+        ammo_rsi.add(f'{icon}-spent', [[base]], source=AMMO.rel)
+    else:
+        spent = icon
+    if spent is not None and not ammo_rsi.has(f'{live}-spent'):
+        ammo_rsi.copy(f'{live}-spent', AMMO, spent)
+
+    proj = projectile(v('projectile_type'))
+    cartridge = comp('CartridgeAmmo', proto=proj)
+    if opts.get('deleteOnSpawn'):
+        cartridge['deleteOnSpawn'] = True
+    comps = [
+        comp('Tag', tags=['Cartridge', caliber_tag(v('caliber'))]),
+        cartridge,
+        comp('Sprite', sprite=ammo_rsi.rel, layers=[{'state': live, 'map': ['enum.AmmoVisualLayers.Base']}]),
+        comp('SpentAmmoVisuals', state=live),
+    ]
+    if opts.get('size'):
+        comps.append(comp('Item', size=opts['size']))
+    e = {'#': path, 'type': 'entity', 'parent': 'VgBaseCasing', 'id': cid, 'name': clean(v('name')),
+         'description': clean(v('desc')), 'components': comps}
+    ammo_entities.append(e)
+    return cid
+
+
+def casing_caliber(path):
+    return var(CASING, path_of(path), 'caliber')
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Boxes, magazines, speed loaders
+
+storages = {}      # vg path -> entity id
+
+
+def magazine_tag(path):
+    tag = 'VgMagazine' + camel(path[len(STORAGE + '/magazine') + 1:])
+    tags.add(tag)
+    return tag
+
+
+def storage(path):
+    path = path_of(path)
+    if path is None:
+        return None
+    if path in storages:
+        return storages[path]
+    rel = path[len(STORAGE) + 1:]
+    if path not in T[STORAGE] or not path.startswith(STORAGE + '/') or rel in table.SKIP_STORAGE or rel in ('box', 'magazine', 'speedloader'):
+        return None
+    v = lambda k, d=None: var(STORAGE, path, k, d)
+    empty = rel.endswith('/empty')
+    full_path = path[:-len('/empty')] if empty else path
+    ammo_type = path_of(v('ammo_type'))
+    opts = table.STORAGE.get(rel, {})
+    caliber = opts.get('caliber') or (casing_caliber(ammo_type) if ammo_type in T[CASING] else None)
+    round_id = None if opts.get('empty') else casing(ammo_type)
+    if caliber is None or (round_id is None and not opts.get('empty')):
+        return None
+    sid = storages[path] = 'VgAmmo' + camel(rel)
+    capacity = int(num(v('max_ammo'), 7))
+    icon = v('icon_state')
+    kind = rel.split('/')[0]
+
+    provider = comp('BallisticAmmoProvider', mayTransfer=True, whitelist={'tags': [caliber_tag(caliber)]}, capacity=capacity)
+    if not empty and round_id:
+        provider['proto'] = round_id
+    provider['soundInsert'] = sound('sound/items/Deconstruct.ogg')
+    item_tags = []
+    if kind == 'magazine':
+        # A gun takes its magazine type and that type's subtypes.
+        p = full_path
+        while p != STORAGE + '/magazine':
+            item_tags.append(magazine_tag(p))
+            p = p.rsplit('/', 1)[0]
+    comps = []
+    if item_tags:
+        comps.append(comp('Tag', tags=item_tags))
+    comps.append(provider)
+    if kind == 'speedloader':
+        comps.append(comp('SpeedLoader'))
+
+    # vg13 update_icon(): "[icon_state]-[rounds, rounded down to sprite_modulo]", never 0 while any are left.
+    modulo = int(num(v('sprite_modulo'), 1)) or capacity
+    if v('multiple_sprites') in ('1', 'TRUE') and AMMO.has(f'{icon}-0'):
+        steps = []
+        for count in range(0, capacity + 1):
+            shown = count - count % modulo
+            if shown == 0 and count:
+                shown = modulo
+            while not AMMO.has(f'{icon}-{shown}') and shown > 0:
+                shown -= modulo
+            steps.append(shown)
+        # One state per count, so SS14's magazine visuals (count out of capacity, in steps) land on vg13's picture.
+        for count, shown in enumerate(steps):
+            name = f'{icon}_n-{count}'
+            if not ammo_rsi.has(name):
+                ammo_rsi.copy(name, AMMO, f'{icon}-{shown}')
+        comps.append(comp('Sprite', sprite=ammo_rsi.rel,
+                          layers=[{'state': f'{icon}_n-{0 if empty else capacity}', 'map': ['enum.GunVisualLayers.Mag']}]))
+        comps.append(comp('MagazineVisuals', magState=f'{icon}_n', steps=capacity + 1, zeroVisible=True))
+        comps.append(comp('Appearance'))
+    else:
+        comps.append(comp('Sprite', sprite=ammo_rsi.rel, state=icon))
+    comps.append(comp('Item', size=opts.get('size', 'Small' if kind == 'box' else 'Tiny')))
+    e = {'#': path, 'type': 'entity', 'parent': 'VgBaseAmmoStorage', 'id': sid, 'name': clean(v('name')),
+         'description': clean(v('desc')), 'components': comps}
+    if empty:
+        e['suffix'] = 'Empty'
+    ammo_entities.append(e)
+    return sid
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Guns
+
+gun_entities = []
+gun_ids = {}
+
+
+def calibers(path):
+    """The calibres a gun takes: list(POINT357 = 1, POINT38 = 0) keeps the ones set to 1."""
+    value = var(GUN, path, 'caliber') or ''
+    found = re.findall(r'(\w+)\s*=\s*(\d)', value)
+    if found:
+        return [c for c, on in found if on == '1']
+    return [value] if re.fullmatch(r'\w+', value) and value != 'null' else []
+
+
+def firearm(icon, **more):
+    fields = {}
+    if icon:
+        for key in ('state', 'magStates', 'noMag', 'empty', 'emptyMag', 'ammoStep'):
+            if key in icon:
+                fields[key] = icon[key]
+    fields.update({k: v for k, v in more.items() if v not in (None, False)})
+    return comp('VgFirearm', **fields)
+
+
+def gun_common(path, gid, row):
+    v = lambda k, d=None: var(GUN, path, k, d)
+    sheet_rel = path_of(v('icon'))
+    rsi = gun_sheet(sheet_rel)
+    icon = dict(row.get('icon') or {})
+    base = icon.get('state') or v('icon_state')
+    state = row.get('sprite') or v('icon_state')
+    if row.get('charged') and rsi.has(row['charged']):
+        state = row['charged']
+    if not rsi.has(state):
+        print(f'{path}: no state {state} in {sheet_rel}')
+    if icon:
+        icon['state'] = base
+    prefix = held(path, [row.get('held'), v('item_state'), state, base, 'gun'])
+    item = comp('Item', size=SIZES.get(v('w_class'), 'Normal'))
+    if prefix:
+        item['sprite'] = held_rsi.rel
+        item['heldPrefix'] = prefix
+    silenced = v('silenced') in ('1', 'TRUE')
+    fire = sound(row.get('sound') or v('fire_sound'), -10 if silenced else None)
+    # One shot a click for every gun (VgMapInit), and vg13 has no delay drawing one.
+    gun = comp('Gun', fireRate=2.5, selectedMode='SemiAuto', availableModes=['SemiAuto'], resetOnHandSelected=False)
+    if fire:
+        gun['soundGunshot'] = fire
+    gun['soundEmpty'] = sound('sound/weapons/empty.ogg')
+    comps = [comp('Sprite', sprite=rsi.rel, state=state), item, gun]
+    slots = v('slot_flags', 'SLOT_BELT')
+    if 'SLOT_BACK' in slots or 'SLOT_BELT' in slots:
+        comps.append(comp('Clothing', quickEquip=False,
+                          slots=['Back' if 'SLOT_BACK' in slots else 'Belt', 'suitStorage']))
+    delay = num(v('fire_delay'), 2)
+    if delay > 4:
+        vg_rows.append((path, {'type': 'vgGun', 'id': gid, 'fireDelay': delay / 10}))
+    e = {'#': path, 'type': 'entity', 'parent': 'VgBaseGun', 'id': gid, 'name': clean(row.get('name') or v('name')),
+         'description': clean(row.get('desc') or v('desc')), 'components': comps}
+    return e, comps, gun, icon
+
+
+def ballistic_gun(rel, gid, row):
+    path = f'{GUN}/{rel}'
+    v = lambda k, d=None: var(GUN, path, k, d)
+    e, comps, gun, icon = gun_common(path, gid, row)
+    flags = v('gun_flags', 'EMPTYCASINGS')
+    ammo_type = path_of(v('ammo_type'))
+    cals = [caliber_tag(c) for c in calibers(path)]
+    capacity = int(num(v('max_shells'), 7))
+    mag_type = path_of(v('mag_type'))
+    magazine = v('load_method') in ('2', 'MAGAZINE') and mag_type
+    gun['projectileSpeed'] = proj_speed(var(CASING, ammo_type, 'projectile_type')) if ammo_type in T[CASING] else 20
+    reload_sound = sound(v('reloadsound', 'sound/items/Deconstruct.ogg'))
+
+    if row.get('basic'):
+        # No reloading: the gun makes its own projectiles (the gatling gun).
+        gun['projectileSpeed'] = proj_speed(PROJ + '/' + row['basic'])
+        comps.append(comp('BasicEntityAmmoProvider', proto=projectile(PROJ + '/' + row['basic']), capacity=capacity,
+                          count=capacity))
+        comps.append(firearm(icon))
+    elif magazine:
+        start = storage(mag_type)
+        if start is None:
+            raise SystemExit(f'{path}: magazine {mag_type} not ported')
+        slot = {'name': 'Magazine', 'startingItem': start, 'priority': 2, 'insertSound': reload_sound,
+                'ejectSound': sound('sound/weapons/magdrop_1.ogg'), 'whitelist': {'tags': [magazine_tag(mag_type)]}}
+        restricted = re.findall(r'/obj/item/ammo_storage/magazine/[\w/]+', v('mag_type_restricted', ''))
+        if restricted:
+            slot['blacklist'] = {'tags': [magazine_tag(r) for r in restricted]}
+        if row.get('noMagazine'):
+            del slot['startingItem']
+        comps.append(comp('ChamberMagazineAmmoProvider', boltClosed=None))
+        comps.append(comp('ItemSlots', slots={
+            'gun_magazine': slot,
+            'gun_chamber': {'name': 'Chamber', 'priority': 1, 'insertSound': reload_sound, 'whitelist': {'tags': cals}},
+        }))
+        comps.append(comp('ContainerContainer', containers={'gun_magazine': Tagged('!type:ContainerSlot'),
+                                                            'gun_chamber': Tagged('!type:ContainerSlot')}))
+        comps.append(firearm(icon, autoMagDrop='AUTOMAGDROP' in flags))
+        comps.append(comp('Appearance'))
+    elif 'CHAMBERSPENT' in flags:
+        # Spent casings stay in the cylinder until it's emptied.
+        round_id = casing(ammo_type)
+        comps.append(comp('RevolverAmmoProvider', whitelist={'tags': cals}, proto=round_id, capacity=capacity,
+                          chambers=Flow([True] * capacity), ammoSlots=Flow([None] * capacity), soundInsert=reload_sound,
+                          soundEject=sound(v('casingsound', 'sound/weapons/casing_drop.ogg'))))
+        comps.append(comp('ContainerContainer', containers={'revolver-ammo': Tagged('!type:Container')}))
+        comps.append(firearm(icon))
+    else:
+        provider = comp('BallisticAmmoProvider', whitelist={'tags': cals}, capacity=capacity, soundInsert=reload_sound)
+        round_id = casing(ammo_type)
+        if round_id and not row.get('unloaded'):
+            provider['proto'] = round_id
+        comps.append(provider)
+        comps.append(comp('ContainerContainer', containers={'ballistic-ammo': Tagged('!type:Container')}))
+        pump = row.get('pump')
+        comps.append(firearm(icon, pump=bool(pump), pumpSound=sound(pump) if pump else None))
+    comps += row.get('components', [])
+    gun_entities.append(e)
+    gun_ids[path] = gid
+
+
+for rel, gid, row in table.BALLISTIC:
+    ballistic_gun(rel, gid, row)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Energy guns
+
+# vg13 processes objects every two seconds.
+PROCESS = 2.0
+
+
+def nuclear_states(rsi, sheet):
+    """The nuclear gun's charge and mode are overlays on one picture: composite them into states of their own."""
+    for kind in ('stun', 'kill'):
+        for charge in range(6):
+            img = sheet.frame('nucgun').copy()
+            img.alpha_composite(sheet.frame(f'nucgun-{kind}{charge}'))
+            img.alpha_composite(sheet.frame('nucgun-clean'))
+            rsi.add(f'nucgun{kind}{charge}', [[img]], source=sheet.rel)
+
+
+def energy_gun(rel, gid, row):
+    path = f'{GUN}/{rel}'
+    v = lambda k, d=None: var(GUN, path, k, d)
+    sheet_rel = path_of(v('icon'))
+    rsi = gun_sheet(sheet_rel)
+    modes = row.get('modes')
+    quarters = row.get('quarters')
+    if quarters and not rsi.has('nucgunstun5'):
+        nuclear_states(rsi, Sheet.get(sheet_rel))
+    # vg13 update_icon(): "[modifystate or initial(icon_state)][charge]", where the sheet has those.
+    prefix = modes[0]['state'] if modes and modes[0]['state'] else path_of(v('modifystate')) or v('icon_state')
+    full = f'{prefix}5' if quarters else f'{prefix}100'
+    charged = rsi.has(full) and v('charge_states', '1') in ('1', 'TRUE')
+    row = dict(row)
+    if charged:
+        row['charged'] = full
+        row.setdefault('held', full)
+    e, comps, gun, _ = gun_common(path, gid, row)
+
+    cell = path_of(v('cell_type')) or CELL
+    capacity = num(var(CELL, cell, 'maxcharge'), 1000)
+    if not modes:
+        modes = [{'name': None, 'proj': path_of(v('projectile_type'))[len(PROJ) + 1:], 'cost': num(v('charge_cost'), 100),
+                  'sound': None, 'state': None, 'switch': None}]
+    protos = [projectile(f"{PROJ}/{m['proj']}".rstrip('/')) for m in modes]
+    shots = [p for m, p in zip(modes, protos) if not f"{PROJ}/{m['proj']}".startswith(PROJ + '/beam')]
+    gun['projectileSpeed'] = proj_speed(f"{PROJ}/{[m for m in modes if not m['proj'].startswith('beam')][0]['proj']}") if shots else 20
+
+    comps.append(comp('Battery', maxCharge=capacity, startingCharge=capacity))
+    comps.append(comp('BatteryAmmoProvider', proto=protos[0], fireCost=modes[0]['cost']))
+    if len(modes) > 1:
+        comps.append(comp('BatteryWeaponFireModes', fireModes=[{'proto': p, 'fireCost': m['cost']} for m, p in zip(modes, protos)]))
+    # vg13 recharge_time: a shot's worth of charge (times recharge_mult) every that many process ticks; the infinite
+    # cell never runs down.
+    recharge = num(v('recharge_time'))
+    if cell.endswith('/infinite'):
+        comps.append(comp('BatterySelfRecharger', autoRechargeRate=capacity))
+    elif recharge:
+        rate = num(v('charge_cost'), 100) * num(v('recharge_mult'), 1) / (recharge * PROCESS)
+        comps.append(comp('BatterySelfRecharger', autoRechargeRate=round(rate, 2)))
+
+    firearm_fields = {'showRounds': False}
+    if charged:
+        firearm_fields.update(state=prefix, chargeStep=int(num(v('icon_charge_multiple'), 25)))
+        if quarters:
+            firearm_fields['chargeQuarters'] = True
+    if len(modes) > 1:
+        by_proto = {}
+        for m, p in zip(modes, protos):
+            fields = {'name': m['name']}
+            if m['state'] and charged:
+                fields['state'] = m['state']
+            if m['sound']:
+                fields['sound'] = sound(m['sound'])
+            if m['switch']:
+                fields['switchSound'] = sound(m['switch'])
+            by_proto[p] = fields
+        firearm_fields['modes'] = by_proto
+        if any(m['switch'] for m in modes):
+            firearm_fields['modeEmptySound'] = sound('sound/weapons/egun_toggle_noammo.ogg')
+    comps.append(comp('VgFirearm', **firearm_fields))
+    comps.append(comp('Appearance'))
+    comps += row.get('components', [])
+    gun_entities.append(e)
+    gun_ids[path] = gid
+
+
+for rel, gid, row in table.ENERGY:
+    energy_gun(rel, gid, row)
+
+# Ammo nothing above asked for: every other box, magazine, speed loader and round vg13 has.
+for path in sorted(T[STORAGE]):
+    storage(path)
+for path in sorted(T[CASING]):
+    if path != CASING:
+        casing(path)
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Output
+
+BASES = [
+    {'type': 'entity', 'abstract': True, 'parent': 'BaseBullet', 'id': 'VgBaseProjectile', 'components': [
+        comp('Projectile', impactEffect='BulletImpactEffect', damage={'types': {'Piercing': 0}},
+             soundHit={'path': '/Audio/Weapons/Guns/Hits/bullet_hit.ogg'}),
+    ]},
+]
+write('Entities/Objects/Weapons/Guns/projectiles.yml', dump(BASES + proj_entities, f'''\
+# Generated by Tools/_VG/guns/gen_vg_guns.py from vgstation13's projectiles (code/modules/projectiles/projectile). Do not edit.
+# What a shot does to a vg13 body is its vgProjectile row (Resources/Prototypes/_VG/Weapons/vg_guns.yml); the damage
+# here is for everything else.'''))
+
+AMMO_BASES = [
+    {'type': 'entity', 'abstract': True, 'parent': 'BaseCartridge', 'id': 'VgBaseCasing', 'components': [
+        comp('CartridgeAmmo', soundEject=sound('sound/weapons/casing_drop.ogg')),
+        comp('Appearance'),
+    ]},
+    {'type': 'entity', 'abstract': True, 'parent': 'BaseItem', 'id': 'VgBaseAmmoStorage', 'components': [
+        comp('ContainerContainer', containers={'ballistic-ammo': Tagged('!type:Container')}),
+    ]},
+]
+write('Entities/Objects/Weapons/Guns/ammo.yml', dump(AMMO_BASES + ammo_entities, '''\
+# Generated by Tools/_VG/guns/gen_vg_guns.py from vgstation13's ammunition (code/modules/projectiles/ammunition). Do not edit.'''))
+
+GUN_BASES = [
+    {'type': 'entity', 'abstract': True, 'parent': 'BaseItem', 'id': 'VgBaseGun', 'components': [
+        comp('AmmoCounter'),
+        comp('StaticPrice', price=500),
+    ]},
+]
+write('Entities/Objects/Weapons/Guns/guns.yml', dump(GUN_BASES + gun_entities, '''\
+# Generated by Tools/_VG/guns/gen_vg_guns.py from vgstation13's guns (code/modules/projectiles/guns). Do not edit.'''))
+
+lines = ['# Generated by Tools/_VG/guns/gen_vg_guns.py: vg13 stats for the guns and projectiles ported from it. Do not edit.', '']
+for path, row in vg_rows:
+    lines.append(f'# {path}')
+    lines += yaml.safe_dump([row], sort_keys=False, default_flow_style=False).rstrip('\n').split('\n')
+    lines.append('')
+write('Weapons/vg_guns.yml', '\n'.join(lines))
+
+lines = ['# Generated by Tools/_VG/guns/gen_vg_guns.py: vg13 calibres and magazine types. Do not edit.', '']
+for tag in sorted(tags):
+    lines += ['- type: Tag', f'  id: {tag}', '']
+write('tags_guns.yml', '\n'.join(lines))
+
+for rsi in Rsi.all.values():
+    rsi.write()
+
+os.makedirs(AUDIO, exist_ok=True)
+by_dir = {}
+for rel in sorted(sounds):
+    src = f'{VG}/{rel}'
+    if not os.path.exists(src):
+        print('no such sound:', rel)
+        continue
+    shutil.copyfile(src, os.path.join(AUDIO, os.path.basename(rel)))
+    by_dir.setdefault(os.path.dirname(rel), []).append(os.path.basename(rel))
+with open(os.path.join(AUDIO, 'attributions.yml'), 'w', encoding='utf-8', newline='\n') as f:
+    for d in sorted(by_dir):
+        f.write(f'- files: {json.dumps(by_dir[d])}\n  license: "CC-BY-SA-3.0"\n  copyright: "Taken from vgstation13"\n'
+                f'  source: "https://github.com/vgstation-coders/vgstation13/tree/{COMMIT}/{d}"\n\n')
+
+print(f'{len(gun_entities)} guns, {len(storages)} boxes and magazines, {len(casings)} rounds, {len(projectiles)} projectiles,'
+      f' {len(sounds)} sounds')
