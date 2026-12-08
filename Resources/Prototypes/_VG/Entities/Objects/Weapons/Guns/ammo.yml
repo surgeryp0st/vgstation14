@@ -2982,3 +2982,16 @@
       - enum.AmmoVisualLayers.Base
   - type: SpentAmmoVisuals
     state: sbshell
+
+# /obj/item/ammo_casing_gatling
+- type: entity
+  parent: BaseItem
+  id: VgCasingGatling
+  name: large bullet casing
+  description: An oversized bullet casing.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/ammo.rsi
+    state: gatling-casing
+  - type: Item
+    size: Tiny

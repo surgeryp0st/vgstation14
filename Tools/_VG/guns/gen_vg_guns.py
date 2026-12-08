@@ -207,6 +207,11 @@ held_rsi = Rsi('mob/in-hand/guns.rsi')
 if os.path.isdir(held_rsi.dir):
     shutil.rmtree(held_rsi.dir)
 
+# vg13's 64x64 in-hands (the wielded Hecate).
+held64_rsi = Rsi('mob/in-hand/guns64.rsi', size=(64, 64))
+if os.path.isdir(held64_rsi.dir):
+    shutil.rmtree(held64_rsi.dir)
+
 HELD_SHEETS = ['guninhands_left.dmi:guninhands_right.dmi', 'guns.dmi:guns.dmi', 'guns_experimental.dmi:guns_experimental.dmi',
                'temperature_gun.dmi:temperature_gun.dmi', 'items_lefthand.dmi:items_righthand.dmi']
 
@@ -612,15 +617,48 @@ def gun_common(path, gid, row):
     silenced = v('silenced') in ('1', 'TRUE')
     fire = sound(row.get('sound') or v('fire_sound'), -10 if silenced else None)
     # One shot a click for every gun (VgMapInit), and vg13 has no delay drawing one.
-    gun = comp('Gun', fireRate=2.5, selectedMode='SemiAuto', availableModes=['SemiAuto'], resetOnHandSelected=False)
+    # vg13 delayNextAttack(delay_user): 4 deciseconds between pulls unless the gun says otherwise.
+    gun = comp('Gun', fireRate=round(10 / num(v('delay_user'), 4), 2), selectedMode='SemiAuto', availableModes=['SemiAuto'],
+               resetOnHandSelected=False)
     if fire:
         gun['soundGunshot'] = fire
-    gun['soundEmpty'] = sound('sound/weapons/empty.ogg')
+    gun['soundEmpty'] = sound(v('empty_sound', 'sound/weapons/empty.ogg'))
     comps = [comp('Sprite', sprite=rsi.rel, state=state), item, gun]
     slots = v('slot_flags', 'SLOT_BELT')
     if 'SLOT_BACK' in slots or 'SLOT_BELT' in slots:
         comps.append(comp('Clothing', quickEquip=False,
                           slots=['Back' if 'SLOT_BACK' in slots else 'Belt', 'suitStorage']))
+    wield = row.get('wield')
+    if wield is not None:
+        # vg13 wield(): TWOHANDABLE guns, and the Hecate, which wields itself.
+        wielded = held(path, [wield.get('held')]) if wield.get('held') else prefix
+        vg_wield = comp('VgWield', requiredToFire=True)
+        if wield.get('held64'):
+            for side in ('left', 'right'):
+                sheet = Sheet.get(f'icons/mob/in-hand/{side}/guns_64x64.dmi')
+                held64_rsi.copy(f'{wield["held64"]}-wielded-inhand-{side}', sheet, wield['held64'])
+            wielded = wield['held64'] + '-wielded'
+            vg_wield['wieldedSprite'] = held64_rsi.rel
+        if wield.get('zoom'):
+            vg_wield['zoom'] = wield['zoom']
+            if wield.get('scope'):
+                vg_wield['zoomNeedsScope'] = True
+        wieldable = comp('Wieldable', wieldSound=None, unwieldSound=None, useDelayOnWield=False,
+                         wieldedInhandPrefix=wielded)
+        if wield.get('keepOnUse'):
+            wieldable['unwieldOnUse'] = False
+        comps += [wieldable, vg_wield]
+        if wield.get('slowdown'):
+            slow = comp('VgHeldSlowdown', slowdown=wield['slowdown'][0], wielded=wield['slowdown'][1])
+            if wield.get('keepWhenDropped'):
+                slow['keepWhenDropped'] = True
+            comps.append(slow)
+    if row.get('burst'):
+        burst = dict(row['burst'])
+        for key in ('endSound', 'altGunshot', 'altEndSound'):
+            if burst.get(key):
+                burst[key] = sound(burst[key])
+        comps.append(comp('VgBurstFire', **burst))
     delay = num(v('fire_delay'), 2)
     if delay > 4:
         vg_rows.append((path, {'type': 'vgGun', 'id': gid, 'fireDelay': delay / 10}))
@@ -630,6 +668,13 @@ def gun_common(path, gid, row):
 
 
 roulette_firearms = []
+
+# vg13 type paths to the ids they have here (Tools/_VG/items/items.yml), for what a gun starts with.
+ITEM_IDS = {}
+for line in open(os.path.join(HERE, '..', 'items', 'items.yml'), encoding='utf-8'):
+    m = re.match(r'(/obj/[\w/]+): (\w+)', line)
+    if m:
+        ITEM_IDS[m.group(1)] = m.group(2)
 
 
 def ballistic_gun(rel, gid, row):
@@ -670,7 +715,8 @@ def ballistic_gun(rel, gid, row):
         gun['projectileSpeed'] = proj_speed(PROJ + '/' + row['basic'])
         comps.append(comp('BasicEntityAmmoProvider', proto=projectile(PROJ + '/' + row['basic']), capacity=capacity,
                           count=capacity))
-        comps.append(firearm(icon))
+        comps.append(firearm(icon, percentStep=row.get('percentStep')))
+        comps.append(comp('Appearance'))
     elif magazine:
         start = storage(mag_type)
         if start is None:
@@ -763,8 +809,26 @@ def energy_gun(rel, gid, row):
     gun['projectileSpeed'] = proj_speed(f"{PROJ}/{[m for m in modes if not m['proj'].startswith('beam')][0]['proj']}") if shots else 20
 
     # vg13's Righteous Bison starts flat and is pumped up by hand.
-    comps.append(comp('Battery', maxCharge=capacity, startingCharge=0 if row.get('handPump') else capacity))
-    comps.append(comp('BatteryAmmoProvider', proto=protos[0], fireCost=modes[0]['cost']))
+    detachable = v('detachable_cell') in ('1', 'TRUE')
+    if detachable:
+        # vg13 detachable_cell: the cell is an item in a slot. Cells here hold 0.72 J a vg13 unit.
+        slot = {'name': 'power-cell-slot-component-slot-name-default', 'startingItem': ITEM_IDS[cell],
+                'whitelist': {'components': ['PowerCell']}, 'disableEject': True}
+        if path_of(v('reload_sound')):
+            slot['insertSound'] = sound(v('reload_sound'))
+        if path_of(v('unload_sound')):
+            slot['ejectSound'] = sound(v('unload_sound'))
+        comps.append(comp('PowerCellSlot', cellSlotId='cell_slot', fitsInCharger=False))
+        comps.append(comp('ItemSlots', slots={'cell_slot': slot}))
+        comps.append(comp('ContainerContainer', containers={'cell_slot': Tagged('!type:ContainerSlot')}))
+        comps.append(comp('BatteryAmmoProvider', proto=protos[0], fireCost=round(modes[0]['cost'] * 0.72, 2)))
+    else:
+        comps.append(comp('Battery', maxCharge=capacity, startingCharge=0 if row.get('handPump') else capacity))
+        comps.append(comp('BatteryAmmoProvider', proto=protos[0], fireCost=modes[0]['cost']))
+    if v('rechargeable') in ('0', 'FALSE'):
+        reason = v('non_rechargeable_reason', '')
+        comps.append(comp('VgNoRecharge', reason='vg-gun-no-recharge-reactor' if 'reactor' in reason else
+                          'vg-gun-no-recharge-magic' if 'magical' in reason else 'vg-gun-no-recharge-port'))
     if len(modes) > 1:
         comps.append(comp('BatteryWeaponFireModes', fireModes=[{'proto': p, 'fireCost': m['cost']} for m, p in zip(modes, protos)]))
     # vg13 recharge_time: a shot's worth of charge (times recharge_mult) every that many process ticks; the infinite
@@ -784,11 +848,10 @@ def energy_gun(rel, gid, row):
         firearm_fields.update(pump=True, pumpSound=sound(row['pump']))
     if row.get('modeAlt'):
         firearm_fields['modeAltClick'] = True
-    if row.get('burst'):
-        burst = dict(row['burst'])
-        if burst.get('endSound'):
-            burst['endSound'] = sound(burst['endSound'])
-        comps.append(comp('VgBurstFire', **burst))
+    if row.get('powerMeter'):
+        firearm_fields['powerMeter'] = True
+    if detachable:
+        firearm_fields['detachableCell'] = True
     if charged:
         firearm_fields.update(state=prefix, chargeStep=row.get('chargeStep') or int(num(v('icon_charge_multiple'), 25)))
         if quarters:
@@ -842,6 +905,11 @@ write('Entities/Objects/Weapons/Guns/projectiles.yml', dump(BASES + proj_entitie
 # Generated by Tools/_VG/guns/gen_vg_guns.py from vgstation13's projectiles (code/modules/projectiles/projectile). Do not edit.
 # What a shot does to a vg13 body is its vgProjectile row (Resources/Prototypes/_VG/Weapons/vg_guns.yml); the damage
 # here is for everything else.'''))
+
+ammo_entities.append({'#': '/obj/item/ammo_casing_gatling', 'type': 'entity', 'parent': 'BaseItem', 'id': 'VgCasingGatling',
+                      'name': 'large bullet casing', 'description': 'An oversized bullet casing.', 'components': [
+                          comp('Sprite', sprite=ammo_rsi.rel, state='gatling-casing'),
+                          comp('Item', size='Tiny')]})
 
 AMMO_BASES = [
     {'type': 'entity', 'abstract': True, 'parent': 'BaseCartridge', 'id': 'VgBaseCasing', 'components': [

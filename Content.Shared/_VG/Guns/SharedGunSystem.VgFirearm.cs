@@ -112,6 +112,16 @@ public abstract partial class SharedGunSystem
         if (args.Cancelled)
             return;
 
+        // vg13 afterattack() on the gatling guns and the Hecate.
+        if (TryComp<Content.Shared._VG.Wield.VgWieldComponent>(gun, out var wield) && wield.RequiredToFire &&
+            !(TryComp<Content.Shared.Wieldable.Components.WieldableComponent>(gun, out var wieldable) && wieldable.Wielded))
+        {
+            args.Cancelled = true;
+            if (_netManager.IsServer)
+                PopupSystem.PopupEntity(Loc.GetString("vg-gun-must-wield", ("gun", gun.Owner)), args.User, args.User);
+            return;
+        }
+
         // vg13 choose_projectile(): the Roulette Revolver's next shot is anyone's guess.
         if (gun.Comp.Roulette.Count > 0 && _netManager.IsServer && TryComp<BasicEntityAmmoProviderComponent>(gun, out var basic))
         {
@@ -127,8 +137,35 @@ public abstract partial class SharedGunSystem
             Audio.PlayPvs(gunComp.SoundEmpty, gun);
     }
 
+    /// <summary>
+    ///     For shots that don't come through the trigger (a burst's).
+    /// </summary>
+    public void VgFirearmRefreshIcon(EntityUid uid)
+    {
+        if (TryComp<VgFirearmComponent>(uid, out var vg))
+            VgFirearmUpdateIcon((uid, vg));
+    }
+
+    /// <summary>
+    ///     vg13 guns that pick their fire sound when made.
+    /// </summary>
+    public void VgSetGunshotSound(Entity<GunComponent> gun, Robust.Shared.Audio.SoundSpecifier sound)
+    {
+        gun.Comp.SoundGunshot = sound;
+        Dirty(gun);
+        RefreshModifiers((gun.Owner, gun.Comp));
+    }
+
     private void VgFirearmExamined(Entity<VgFirearmComponent> gun, ref ExaminedEvent args)
     {
+        // vg13 gatling laser examine().
+        if (gun.Comp.PowerMeter)
+        {
+            var (charge, max) = _battery.GetCharge(gun.Owner);
+            if (max > 0)
+                args.PushMarkup(Loc.GetString("vg-gun-power-meter", ("percent", MathF.Round(charge / max * 100, 2))));
+        }
+
         // SS14's magazine guns say it themselves.
         if (!gun.Comp.ShowRounds || HasComp<ChamberMagazineAmmoProviderComponent>(gun) ||
             HasComp<BatteryAmmoProviderComponent>(gun))
@@ -412,6 +449,13 @@ public abstract partial class SharedGunSystem
             {
                 state += magazine != null && gun.Comp.EmptyMag != null ? gun.Comp.EmptyMag : gun.Comp.Empty;
             }
+        }
+        else if (gun.Comp.PercentStep > 0)
+        {
+            // vg13 Ceiling(current_shells / max_shells * 100, step)
+            var step = gun.Comp.PercentStep;
+            var percent = ammo.Capacity > 0 ? 100f * ammo.Count / ammo.Capacity : 0;
+            state += ((int) MathF.Ceiling(percent / step) * step).ToString();
         }
         else if (!chambered)
         {

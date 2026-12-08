@@ -83,6 +83,27 @@ public sealed partial class VgMovementSystem : EntitySystem
         SubscribeLocalEvent<VgMovementComponent, VgLifeTickEvent>(OnLifeTick);
         SubscribeLocalEvent<VgMovementComponent, DidEquipEvent>((uid, _, _) => _speed.RefreshMovementSpeedModifiers(uid));
         SubscribeLocalEvent<VgMovementComponent, DidUnequipEvent>((uid, _, _) => _speed.RefreshMovementSpeedModifiers(uid));
+        SubscribeLocalEvent<VgMovementComponent, Content.Shared.Hands.DidEquipHandEvent>((uid, _, _) => _speed.RefreshMovementSpeedModifiers(uid));
+        SubscribeLocalEvent<VgMovementComponent, Content.Shared.Hands.DidUnequipHandEvent>((uid, _, _) => _speed.RefreshMovementSpeedModifiers(uid));
+        SubscribeLocalEvent<VgHeldSlowdownComponent, Content.Shared.Wieldable.ItemWieldedEvent>(OnHeldWielded);
+        SubscribeLocalEvent<VgHeldSlowdownComponent, Content.Shared.Wieldable.ItemUnwieldedEvent>(OnHeldUnwielded);
+    }
+
+    private void OnHeldWielded(Entity<VgHeldSlowdownComponent> ent, ref Content.Shared.Wieldable.ItemWieldedEvent args)
+    {
+        ent.Comp.Current = ent.Comp.Wielded;
+        Dirty(ent);
+        _speed.RefreshMovementSpeedModifiers(args.User);
+    }
+
+    private void OnHeldUnwielded(Entity<VgHeldSlowdownComponent> ent, ref Content.Shared.Wieldable.ItemUnwieldedEvent args)
+    {
+        // Forced: dropped, or the off hand let go.
+        if (!args.Force || !ent.Comp.KeepWhenDropped)
+            ent.Comp.Current = null;
+
+        Dirty(ent);
+        _speed.RefreshMovementSpeedModifiers(args.User);
     }
 
     /// <summary>
@@ -223,6 +244,13 @@ public sealed partial class VgMovementSystem : EntitySystem
 
             // Heavy things on your back count for half.
             multiplier *= slot == "back" ? MathF.Max(1, clothing.Slowdown / 2) : clothing.Slowdown;
+        }
+
+        // vg13 SLOWDOWN_WHEN_CARRIED: heavy things in your hands.
+        foreach (var held in _hands.EnumerateHeld(ent.Owner))
+        {
+            if (TryComp<VgHeldSlowdownComponent>(held, out var heavy))
+                multiplier *= heavy.Current ?? heavy.Slowdown;
         }
 
         return multiplier;

@@ -29,13 +29,12 @@ public sealed class VgFirearmVisualizerSystem : VisualizerSystem<VgFirearmCompon
             }
 
             AppearanceSystem.TryGetData<int>(uid, AmmoVisuals.AmmoCount, out var shots, args.Component);
-            if (!AppearanceSystem.TryGetData<int>(uid, AmmoVisuals.AmmoMax, out var capacity, args.Component) || capacity <= 0)
-                return;
-
-            var ratio = Math.Clamp(100f * shots / capacity, 0, 100);
+            // vg13: with no power cell, the gun looks as if it had an empty one.
+            AppearanceSystem.TryGetData<int>(uid, AmmoVisuals.AmmoMax, out var capacity, args.Component);
+            var ratio = capacity > 0 ? Math.Clamp(100f * shots / capacity, 0, 100) : 0;
             if (component.ChargeQuarters)
             {
-                state = prefix + (shots >= capacity ? 5 : shots <= 0 ? 0 : (int) MathF.Ceiling(ratio / 25));
+                state = prefix + (capacity <= 0 ? 0 : shots >= capacity ? 5 : shots <= 0 ? 0 : (int) MathF.Ceiling(ratio / 25));
             }
             else
             {

@@ -2093,6 +2093,19 @@
     slots:
     - Back
     - suitStorage
+  - type: Wieldable
+    wieldSound: null
+    unwieldSound: null
+    useDelayOnWield: false
+    wieldedInhandPrefix: hecate-wielded
+  - type: VgWield
+    requiredToFire: true
+    wieldedSprite: _VG/mob/in-hand/guns64.rsi
+    zoom: 2
+  - type: VgHeldSlowdown
+    slowdown: 2
+    wielded: 10
+    keepWhenDropped: true
   - type: BallisticAmmoProvider
     whitelist:
       tags:
@@ -2136,6 +2149,16 @@
     slots:
     - Back
     - suitStorage
+  - type: Wieldable
+    wieldSound: null
+    unwieldSound: null
+    useDelayOnWield: false
+    wieldedInhandPrefix: hunting-rifle
+    unwieldOnUse: false
+  - type: VgWield
+    requiredToFire: true
+    zoom: 1.5
+    zoomNeedsScope: true
   - type: BallisticAmmoProvider
     whitelist:
       tags:
@@ -2486,11 +2509,28 @@
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
     projectileSpeed: 20.0
+  - type: Wieldable
+    wieldSound: null
+    unwieldSound: null
+    useDelayOnWield: false
+    wieldedInhandPrefix: minigun1
+  - type: VgWield
+    requiredToFire: true
+  - type: VgHeldSlowdown
+    slowdown: 1.4
+    wielded: 8
+  - type: VgBurstFire
+    shots: 4
+    interval: 0.1
+    casing: VgCasingGatling
   - type: BasicEntityAmmoProvider
     proto: VgProjectileBulletGatling
     capacity: 200
     count: 200
   - type: VgFirearm
+    state: minigun
+    percentStep: 25
+  - type: Appearance
 
 # /obj/item/weapon/gun/energy/gun
 - type: entity
@@ -2593,6 +2633,8 @@
   - type: BatteryAmmoProvider
     proto: VgProjectileEnergyElectrode
     fireCost: 100
+  - type: VgNoRecharge
+    reason: vg-gun-no-recharge-reactor
   - type: BatteryWeaponFireModes
     fireModes:
     - proto: VgProjectileEnergyElectrode
@@ -2747,6 +2789,8 @@
   - type: BatteryAmmoProvider
     proto: VgProjectileEnergyBolt
     fireCost: 100.0
+  - type: VgNoRecharge
+    reason: vg-gun-no-recharge-reactor
   - type: BatterySelfRecharger
     autoRechargeRate: 12.5
   - type: VgFirearm
@@ -2791,6 +2835,8 @@
   - type: BatteryAmmoProvider
     proto: VgProjectileEnergyBoltLarge
     fireCost: 100.0
+  - type: VgNoRecharge
+    reason: vg-gun-no-recharge-reactor
   - type: BatterySelfRecharger
     autoRechargeRate: 12.5
   - type: VgFirearm
@@ -4056,7 +4102,7 @@
     sprite: _VG/mob/in-hand/guns.rsi
     heldPrefix: minigun_laser0
   - type: Gun
-    fireRate: 2.5
+    fireRate: 5.0
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
@@ -4064,25 +4110,59 @@
     soundGunshot:
       path: /Audio/_VG/weapons/guns/gatling_energy.ogg
     soundEmpty:
-      path: /Audio/_VG/weapons/guns/empty.ogg
+      path: /Audio/_VG/weapons/guns/gatling_empty.ogg
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
     slots:
     - Belt
     - suitStorage
-  - type: Battery
-    maxCharge: 10000.0
-    startingCharge: 10000.0
-  - type: BatteryAmmoProvider
-    proto: VgProjectileBeamWeaklaser
-    fireCost: 100.0
+  - type: Wieldable
+    wieldSound: null
+    unwieldSound: null
+    useDelayOnWield: false
+    wieldedInhandPrefix: minigun_laser1
+  - type: VgWield
+    requiredToFire: true
+  - type: VgHeldSlowdown
+    slowdown: 1.4
+    wielded: 8
   - type: VgBurstFire
     shots: 10
     endSound:
       path: /Audio/_VG/weapons/guns/gatling_energy_end.ogg
+    altGunshot:
+      path: /Audio/_VG/weapons/guns/gatling_energy_alt.ogg
+    altEndSound:
+      path: /Audio/_VG/weapons/guns/gatling_energy_alt_end.ogg
+  - type: PowerCellSlot
+    cellSlotId: cell_slot
+    fitsInCharger: false
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellHigh
+        whitelist:
+          components:
+          - PowerCell
+        disableEject: true
+        insertSound:
+          path: /Audio/_VG/weapons/guns/gatling_reload.ogg
+        ejectSound:
+          path: /Audio/_VG/weapons/guns/gatling_unload.ogg
+  - type: ContainerContainer
+    containers:
+      cell_slot: !type:ContainerSlot {}
+  - type: BatteryAmmoProvider
+    proto: VgProjectileBeamWeaklaser
+    fireCost: 72.0
+  - type: VgNoRecharge
+    reason: vg-gun-no-recharge-port
   - type: VgFirearm
     showRounds: false
+    powerMeter: true
+    detachableCell: true
     state: minigun_laser
     chargeStep: 25
   - type: Appearance
@@ -4102,7 +4182,7 @@
     sprite: _VG/mob/in-hand/guns.rsi
     heldPrefix: minigun_laser0
   - type: Gun
-    fireRate: 2.5
+    fireRate: 5.0
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
@@ -4110,25 +4190,42 @@
     soundGunshot:
       path: /Audio/_VG/weapons/guns/gatling_energy.ogg
     soundEmpty:
-      path: /Audio/_VG/weapons/guns/empty.ogg
+      path: /Audio/_VG/weapons/guns/gatling_empty.ogg
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
     slots:
     - Belt
     - suitStorage
+  - type: Wieldable
+    wieldSound: null
+    unwieldSound: null
+    useDelayOnWield: false
+    wieldedInhandPrefix: minigun_laser1
+  - type: VgWield
+    requiredToFire: true
+  - type: VgHeldSlowdown
+    slowdown: 1.4
+    wielded: 8
+  - type: VgBurstFire
+    shots: 10
+    endSound:
+      path: /Audio/_VG/weapons/guns/gatling_energy_end.ogg
+    altGunshot:
+      path: /Audio/_VG/weapons/guns/gatling_energy_alt.ogg
+    altEndSound:
+      path: /Audio/_VG/weapons/guns/gatling_energy_alt_end.ogg
   - type: Battery
     maxCharge: 10000.0
     startingCharge: 10000.0
   - type: BatteryAmmoProvider
     proto: VgProjectileBeamWeakerlaser
     fireCost: 100.0
-  - type: VgBurstFire
-    shots: 10
-    endSound:
-      path: /Audio/_VG/weapons/guns/gatling_energy_end.ogg
+  - type: VgNoRecharge
+    reason: vg-gun-no-recharge-port
   - type: VgFirearm
     showRounds: false
+    powerMeter: true
     state: minigun_laser
     chargeStep: 25
   - type: Appearance

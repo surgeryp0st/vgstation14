@@ -18,6 +18,24 @@ public sealed partial class VgFirearmComponent : Component
     public string? State;
 
     /// <summary>
+    ///     vg13's gatling gun update_icon(): the suffix is the rounds left as a percentage, rounded up to this step.
+    /// </summary>
+    [DataField]
+    public int PercentStep;
+
+    /// <summary>
+    ///     vg13 detachable_cell: the power cell in the gun's cell slot can be swapped and taken out.
+    /// </summary>
+    [DataField]
+    public bool DetachableCell;
+
+    /// <summary>
+    ///     vg13 energy gun examine(): "The power meter reads N%."
+    /// </summary>
+    [DataField]
+    public bool PowerMeter;
+
+    /// <summary>
     ///     Suffix for a loaded magazine, by the magazine's capacity (0: any magazine). "{max}" is that capacity.
     /// </summary>
     [DataField]

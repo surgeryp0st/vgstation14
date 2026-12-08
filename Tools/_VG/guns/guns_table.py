@@ -61,8 +61,10 @@ BALLISTIC = [
     # Rifles.
     ('projectile/mosin', 'VgGunMosin', {'pump': 'sound/weapons/mosinreload.ogg'}),
     ('projectile/mosin/obrez', 'VgGunObrez', {'pump': 'sound/weapons/mosinreload.ogg'}),
-    ('projectile/hecate', 'VgGunHecate', {}),
-    ('projectile/hecate/hunting', 'VgGunHuntingRifle', {}),
+    # The Hecate: wielded to fire, which doubles the view (its scope) and slows to a crawl (attack_self()).
+    ('projectile/hecate', 'VgGunHecate', {'wield': {'held64': 'hecate', 'zoom': 2, 'slowdown': [2, 10],
+                                                    'keepWhenDropped': True}}),
+    ('projectile/hecate/hunting', 'VgGunHuntingRifle', {'wield': {'zoom': 1.5, 'scope': True, 'keepOnUse': True}}),
     # Launchers and the rest.
     ('projectile/flare', 'VgGunFlare', {}),
     ('projectile/flare/syndicate', 'VgGunFlareSyndicate', {}),
@@ -71,7 +73,12 @@ BALLISTIC = [
     # The oddities that are still plain guns.
     ('projectile/russian', 'VgGunRussianRevolver', {'revolver': 1}),
     ('projectile/roulette_revolver', 'VgGunRouletteRevolver', {'roulette': True, 'sound': 'sound/weapons/Gunshot.ogg'}),
-    ('gatling', 'VgGunGatling', {'basic': 'bullet/gatling', 'sprite': 'minigun', 'held': 'minigun0'}),
+    ('gatling', 'VgGunGatling', {'basic': 'bullet/gatling', 'sprite': 'minigun', 'held': 'minigun0',
+                                    # MINIGUN_SLOWDOWN_NONWIELDED, MINIGUN_SLOWDOWN_WIELDED
+                                    'wield': {'held': 'minigun1', 'slowdown': [1.4, 8]},
+                                    # Fire(): rounds_per_burst, sleep(1) apart; a casing thrown out for each.
+                                    'burst': {'shots': 4, 'interval': 0.1, 'casing': 'VgCasingGatling'},
+                                    'icon': {'state': 'minigun'}, 'percentStep': 25}),
 ]
 
 def mode(name, proj, cost, sound, state=None, switch=None):
@@ -138,10 +145,16 @@ ENERGY = [
         mode('scramble', 'energy/scramblerray', 50, 'ray2', 'heavydisintegratorscramble', 'laser')]}),
     ('energy/advdisintegrator', 'VgGunDisintegratorAdvanced', {}),
     # Worked by hand.
-    ('energy/gatling', 'VgGunGatlingLaser', {'held': 'minigun_laser0', 'burst': {
-        'shots': 10, 'endSound': 'sound/weapons/gatling_energy_end.ogg'}}),
-    ('energy/gatling/rusty', 'VgGunGatlingLaserRusty', {'held': 'minigun_laser0', 'burst': {
-        'shots': 10, 'endSound': 'sound/weapons/gatling_energy_end.ogg'}}),
+    ('energy/gatling', 'VgGunGatlingLaser', {'held': 'minigun_laser0',
+                                             'wield': {'held': 'minigun_laser1', 'slowdown': [1.4, 8]}, 'burst': {
+        'shots': 10, 'endSound': 'sound/weapons/gatling_energy_end.ogg',
+        'altGunshot': 'sound/weapons/gatling_energy_alt.ogg', 'altEndSound': 'sound/weapons/gatling_energy_alt_end.ogg'},
+        'powerMeter': True}),
+    ('energy/gatling/rusty', 'VgGunGatlingLaserRusty', {'held': 'minigun_laser0',
+                                                        'wield': {'held': 'minigun_laser1', 'slowdown': [1.4, 8]}, 'burst': {
+        'shots': 10, 'endSound': 'sound/weapons/gatling_energy_end.ogg',
+        'altGunshot': 'sound/weapons/gatling_energy_alt.ogg', 'altEndSound': 'sound/weapons/gatling_energy_alt_end.ogg'},
+        'powerMeter': True}),
     # vg13 update_icon(): empty, something, full.
     ('energy/bison', 'VgGunBison', {'handPump': 200, 'chargeStep': 50}),
     ('energy/shotgun', 'VgGunEnergyShotgun', {'pump': 'sound/weapons/shotgunpump.ogg', 'modeAlt': True, 'modes': [

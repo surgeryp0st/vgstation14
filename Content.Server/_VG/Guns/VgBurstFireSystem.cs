@@ -21,10 +21,39 @@ public sealed class VgBurstFireSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private GunSystem _gun = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private Content.Shared.Throwing.ThrowingSystem _throwing = default!;
 
     public override void Initialize()
     {
         SubscribeLocalEvent<VgBurstFireComponent, GunShotEvent>(OnShot);
+        SubscribeLocalEvent<VgBurstFireComponent, MapInitEvent>(OnMapInit);
+    }
+
+    private void OnMapInit(Entity<VgBurstFireComponent> ent, ref MapInitEvent args)
+    {
+        // vg13 New(): prob(50) of the other pair of sounds.
+        if (ent.Comp.AltGunshot == null || !_random.Prob(0.5f) || !TryComp<GunComponent>(ent, out var gun))
+            return;
+
+        _gun.VgSetGunshotSound((ent.Owner, gun), ent.Comp.AltGunshot);
+        ent.Comp.EndSound = ent.Comp.AltEndSound ?? ent.Comp.EndSound;
+    }
+
+    /// <summary>
+    ///     vg13 gatling process_chambered(): the casing drops on the gun's tile and is thrown a tile or two off to the
+    ///     side of or behind whoever holds the gun.
+    /// </summary>
+    private void EjectCasing(Entity<VgBurstFireComponent> ent, EntityUid user)
+    {
+        if (ent.Comp.Casing is not { } proto)
+            return;
+
+        var casing = Spawn(proto, _transform.GetMapCoordinates(ent.Owner));
+        var facing = Transform(user).LocalRotation.GetCardinalDir().ToAngle();
+        var turn = _random.Pick(new[] { -45, -90, -90, -135, -135 });
+        var direction = (facing - Angle.FromDegrees(turn)).ToWorldVec();
+        _throwing.TryThrow(casing, direction * _random.Next(1, 3), Content.Shared._VG.Movement.VgTileMovementSystem.DefaultThrowSpeed,
+            user, recoil: false, playSound: false);
     }
 
     private void OnShot(Entity<VgBurstFireComponent> ent, ref GunShotEvent args)
@@ -33,6 +62,7 @@ public sealed class VgBurstFireSystem : EntitySystem
         if (ent.Comp.Remaining > 0 || !TryComp<GunComponent>(ent, out var gun) || gun.ShootCoordinates is not { } target)
             return;
 
+        EjectCasing(ent, args.User);
         ent.Comp.Remaining = ent.Comp.Shots - 1;
         ent.Comp.Next = _timing.CurTime + ent.Comp.Interval;
         ent.Comp.User = args.User;
@@ -49,7 +79,9 @@ public sealed class VgBurstFireSystem : EntitySystem
             {
                 burst.Next += burst.Interval;
                 burst.Remaining--;
-                if (!Fire((uid, gun), burst))
+                if (Fire((uid, gun), burst))
+                    EjectCasing((uid, burst), burst.User);
+                else
                     burst.Remaining = 0;
             }
 
@@ -79,6 +111,7 @@ public sealed class VgBurstFireSystem : EntitySystem
         var offset = new Vector2(_random.Next(-burst.Scatter, burst.Scatter + 1), _random.Next(-burst.Scatter, burst.Scatter + 1));
         _gun.Shoot(gun, take.Ammo, from, burst.Target.Offset(offset), out _, user);
         _audio.PlayPvs(gun.Comp.SoundGunshotModified, gun);
+        _gun.VgFirearmRefreshIcon(gun);
         return true;
     }
 }

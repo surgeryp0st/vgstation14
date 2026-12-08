@@ -1,11 +1,12 @@
 using Robust.Shared.Audio;
 using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._VG.Guns;
 
 /// <summary>
-///     vg13's gatling laser (guns/energy/minigun.dm Fire()): one pull of the trigger is a burst, the beams after the
-///     first going at random tiles around the target while the charge lasts.
+///     vg13's gatling laser and gatling gun (minigun.dm Fire()): one pull of the trigger is a burst, the shots after
+///     the first going at random tiles around the target while the charge or the belt lasts.
 /// </summary>
 [RegisterComponent]
 public sealed partial class VgBurstFireComponent : Component
@@ -33,6 +34,22 @@ public sealed partial class VgBurstFireComponent : Component
     /// </summary>
     [DataField]
     public SoundSpecifier? EndSound;
+
+    /// <summary>
+    ///     vg13 New(): half of the gatling lasers sound different. The other fire sound, and the end sound with it.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier? AltGunshot;
+
+    [DataField]
+    public SoundSpecifier? AltEndSound;
+
+    /// <summary>
+    ///     vg13's gatling gun (process_chambered()): every round fired leaves one of these at the gun's feet, thrown
+    ///     off to the side of its holder.
+    /// </summary>
+    [DataField]
+    public EntProtoId? Casing;
 
     public int Remaining;
     public TimeSpan Next;

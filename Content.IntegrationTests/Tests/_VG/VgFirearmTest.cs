@@ -334,16 +334,17 @@ public sealed class VgFirearmTest
 
         // Gatling laser: one pull, ten beams.
         await Take("VgGunGatlingLaser");
-        var before = 0f;
+        var before = 0;
         await server.WaitAssertion(() =>
         {
-            before = battery.GetCharge(gun).Charge;
+            before = Rounds(entMan, gun);
+            interaction.UseInHandInteraction(human, gun);
             Assert.That(Shoot(entMan, human, gun), "the gatling laser fires");
         });
         await server.WaitRunTicks(60);
         await server.WaitAssertion(() =>
         {
-            Assert.That(before - battery.GetCharge(gun).Charge, Is.EqualTo(1000).Within(0.01), "ten beams' charge");
+            Assert.That(before - Rounds(entMan, gun), Is.EqualTo(10), "ten beams' charge");
             entMan.DeleteEntity(gun);
             entMan.DeleteEntity(human);
         });
@@ -388,7 +389,8 @@ public sealed class VgFirearmTest
             await server.WaitAssertion(() =>
             {
                 loaded = Rounds(entMan, gun) > 0;
-                if (entMan.GetComponent<VgFirearmComponent>(gun).Pump)
+                // Pumped, or wielded, first.
+                if (entMan.GetComponent<VgFirearmComponent>(gun).Pump || entMan.HasComponent<Content.Shared._VG.Wield.VgWieldComponent>(gun))
                     entMan.System<SharedInteractionSystem>().UseInHandInteraction(human, gun);
             });
             await server.WaitRunTicks(40);
@@ -410,6 +412,131 @@ failed.Add(id);
         }
 
         Assert.That(failed, Is.Empty, "guns that spawn loaded but don't fire");
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    ///     vg13's two-handed guns: the gatling guns and the Hecate only fire wielded, wielding needs the other hand
+    ///     empty, weighs their holder down and (the Hecate) doubles the view; the gatling gun fires four rounds a pull
+    ///     and throws a casing out for each; the gatling laser's cell comes out and it doesn't fit a recharger.
+    /// </summary>
+    [Test]
+    public async Task WieldedGuns()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var interaction = entMan.System<SharedInteractionSystem>();
+        var hands = entMan.System<SharedHandsSystem>();
+        var movement = entMan.System<Content.Shared._VG.Movement.VgMovementSystem>();
+        EntityUid human = default, gun = default, other = default;
+
+        bool Wielded() => entMan.GetComponent<Content.Shared.Wieldable.Components.WieldableComponent>(gun).Wielded;
+        float Multiplier() => movement.TallyMultiplier((human, entMan.GetComponent<Content.Shared._VG.Body.VgBodyComponent>(human)));
+
+        await server.WaitAssertion(() =>
+        {
+            human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            gun = entMan.SpawnEntity("VgGunGatling", map.GridCoords);
+            other = entMan.SpawnEntity("VgGunGlock", map.GridCoords);
+        });
+        await server.WaitRunTicks(5);
+        float bare = 0;
+        await server.WaitAssertion(() =>
+        {
+            bare = Multiplier();
+            Assert.That(hands.TryPickupAnyHand(human, gun), "picked up");
+            Assert.That(hands.TryPickupAnyHand(human, other), "other hand full");
+            Assert.That(Multiplier(), Is.EqualTo(bare * 1.4f).Within(0.001), "carried: MINIGUN_SLOWDOWN_NONWIELDED");
+            Assert.That(State(entMan, gun), Is.EqualTo("minigun100"));
+
+            interaction.UseInHandInteraction(human, gun);
+            Assert.That(Wielded(), Is.False, "no empty hand: not wielded, and nothing dropped");
+            Assert.That(hands.IsHolding(human, other), "the other hand keeps what it holds");
+            Assert.That(Shoot(entMan, human, gun), Is.False, "unwielded: no shot");
+            Assert.That(Rounds(entMan, gun), Is.EqualTo(200));
+        });
+        await server.WaitRunTicks(40);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(hands.TryDrop(human, other), "dropped the pistol");
+            interaction.UseInHandInteraction(human, gun);
+            Assert.That(Wielded(), "wielded by use in hand");
+            Assert.That(Multiplier(), Is.EqualTo(bare * 8f).Within(0.001), "MINIGUN_SLOWDOWN_WIELDED");
+            Assert.That(entMan.GetComponent<Content.Shared.Item.ItemComponent>(gun).HeldPrefix, Is.EqualTo("minigun1"));
+            Assert.That(Shoot(entMan, human, gun), "wielded: it fires");
+        });
+        await server.WaitRunTicks(60);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Rounds(entMan, gun), Is.EqualTo(196), "four rounds a pull");
+            Assert.That(State(entMan, gun), Is.EqualTo("minigun100"), "196 of 200 rounds up to 100");
+            var casings = 0;
+            var query = entMan.AllEntityQueryEnumerator<MetaDataComponent>();
+            while (query.MoveNext(out _, out var meta))
+            {
+                if (meta.EntityPrototype?.ID == "VgCasingGatling")
+                    casings++;
+            }
+
+            Assert.That(casings, Is.EqualTo(4), "a casing for each");
+
+            interaction.UseInHandInteraction(human, gun);
+            Assert.That(Wielded(), Is.False, "use in hand lets go again");
+            Assert.That(Multiplier(), Is.EqualTo(bare * 1.4f).Within(0.001));
+            entMan.DeleteEntity(gun);
+
+            // The Hecate: twice the view while wielded.
+            gun = entMan.SpawnEntity("VgGunHecate", map.GridCoords);
+            Assert.That(hands.TryPickupAnyHand(human, gun), "picked up");
+        });
+        await server.WaitRunTicks(5);
+        await server.WaitAssertion(() =>
+        {
+            var eye = entMan.EnsureComponent<Content.Shared.Movement.Components.ContentEyeComponent>(human);
+            Assert.That(Multiplier(), Is.EqualTo(bare * 2f).Within(0.001));
+            interaction.UseInHandInteraction(human, gun);
+            Assert.That(Wielded());
+            Assert.That(eye.TargetZoom.X, Is.EqualTo(2f).Within(0.001), "scope");
+            Assert.That(Multiplier(), Is.EqualTo(bare * 10f).Within(0.001));
+            Assert.That(hands.TryDrop(human, gun), "dropped");
+            Assert.That(Wielded(), Is.False);
+            Assert.That(eye.TargetZoom.X, Is.EqualTo(1f).Within(0.001), "view back");
+            entMan.DeleteEntity(gun);
+
+            // The gatling laser: its cell comes out, and it won't go in a recharger.
+            gun = entMan.SpawnEntity("VgGunGatlingLaser", map.GridCoords);
+            Assert.That(hands.TryPickupAnyHand(human, gun), "picked up");
+        });
+        await server.WaitRunTicks(5);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Rounds(entMan, gun), Is.EqualTo(100), "a high-capacity cell: 100 beams");
+            interaction.UseInHandInteraction(human, gun);
+            Assert.That(Wielded());
+            Assert.That(Shoot(entMan, human, gun), "it fires");
+        });
+        await server.WaitRunTicks(60);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Rounds(entMan, gun), Is.EqualTo(90), "ten beams a pull");
+            var slots = entMan.System<ItemSlotsSystem>();
+            Assert.That(slots.TryGetSlot(gun, "cell_slot", out var slot));
+            var verbs = entMan.System<Content.Shared.Verbs.SharedVerbSystem>().GetLocalVerbs(gun, human, typeof(Content.Shared.Verbs.Verb));
+            var detach = verbs.FirstOrDefault(v => v.Text == "Detach cell");
+            Assert.That(detach, Is.Not.Null, "Detach cell verb");
+            detach!.Act!.Invoke();
+            Assert.That(slot!.HasItem, Is.False, "the cell is out");
+            Assert.That(Rounds(entMan, gun), Is.EqualTo(0));
+
+            var charger = entMan.SpawnEntity("WeaponCapacitorRecharger", map.GridCoords);
+            Assert.That(slots.TryGetSlot(charger, "charger_slot", out var chargerSlot));
+            Assert.That(slots.CanInsert(charger, chargerSlot!, gun, human), Is.False, "too huge for a recharger");
+            var laser = entMan.SpawnEntity("VgGunLaser", map.GridCoords);
+            Assert.That(slots.CanInsert(charger, chargerSlot!, laser, human), "a laser gun fits");
+        });
 
         await pair.CleanReturnAsync();
     }

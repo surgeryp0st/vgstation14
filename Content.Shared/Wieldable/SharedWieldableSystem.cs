@@ -115,6 +115,9 @@ public abstract partial class SharedWieldableSystem : EntitySystem
         if (_hands.GetHandCount(args.User) > 2)
             return;
 
+        if (HasComp<Content.Shared._VG.Wield.VgWieldComponent>(uid)) // VG: vg13 keeps it wielded
+            return;
+
         TryUnwield((uid, component), args.User);
     }
 
@@ -265,6 +268,18 @@ public abstract partial class SharedWieldableSystem : EntitySystem
             return false;
         }
 
+        // VG: vg13 wield() wants a human and an empty hand, and says nothing when there's none.
+        var vg = HasComp<Content.Shared._VG.Wield.VgWieldComponent>(wieldable);
+        if (vg && !HasComp<Content.Shared._VG.Body.VgBodyComponent>(user))
+        {
+            if (!quiet)
+                _popup.PopupClient(Loc.GetString("vg-wield-too-heavy", ("item", wieldable.Owner)), user, user);
+            return false;
+        }
+
+        if (vg && _hands.CountFreeHands((user, hands)) < wieldable.Comp.FreeHandsRequired)
+            return false;
+
         if (_hands.CountFreeableHands((user, hands), except: wieldable.Owner) < wieldable.Comp.FreeHandsRequired)
         {
             if (!quiet)
@@ -338,9 +353,12 @@ public abstract partial class SharedWieldableSystem : EntitySystem
             return false;
         }
 
+        if (!HasComp<Content.Shared._VG.Wield.VgWieldComponent>(wieldable)) // VG: vg13 says nothing
+        {
         var selfMessage = Loc.GetString("wieldable-component-successful-wield", ("item", wieldable.Owner));
         var othersMessage = Loc.GetString("wieldable-component-successful-wield-other", ("user", Identity.Entity(user, EntityManager)), ("item", wieldable.Owner));
         _popup.PopupEntity(selfMessage, othersMessage, user, user);
+        }
 
         var ev = new ItemWieldedEvent(user);
         RaiseLocalEvent(wieldable.Owner, ref ev);
@@ -410,7 +428,7 @@ public abstract partial class SharedWieldableSystem : EntitySystem
         var user = args.User;
         _virtualItem.DeleteInHandsMatching(user, uid);
 
-        if (!args.Force) // don't play sound/popup if this was a forced unwield
+        if (!args.Force && !HasComp<Content.Shared._VG.Wield.VgWieldComponent>(uid)) // don't play sound/popup if this was a forced unwield; VG: nor for vg13's
         {
             if (component.UnwieldSound != null)
                 _audio.PlayPredicted(component.UnwieldSound, uid, user);
