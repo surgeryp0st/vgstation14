@@ -152,6 +152,7 @@
   parent: Sink
   id: VgSink
   components:
+  - type: VgSink
   - type: Sprite
     sprite: _VG/obj/watercloset.rsi
     drawdepth: WallMountedItems # drawn onto the wall by its pixel offset, so over it

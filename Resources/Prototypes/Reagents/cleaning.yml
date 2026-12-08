@@ -115,7 +115,6 @@
     Acidic:
       methods: [ Touch ]
       effects:
-      - !type:VgGlueTouch # VG: vg13 reaction_mob() and reaction_obj()
       # pva glue? no, antibiotic glue for sealing wounds
       - !type:ModifyBleed
         amount: -1.5

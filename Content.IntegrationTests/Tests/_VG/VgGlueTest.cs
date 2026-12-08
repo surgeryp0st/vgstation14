@@ -77,14 +77,72 @@ public sealed class VgGlueTest
             glue.GlueAct(wrench, TimeSpan.FromSeconds(0.5), VgGlueState.Temp);
             Assert.That(glue.State(wrench), Is.EqualTo(VgGlueState.Temp));
 
+            var other0 = entMan.SpawnEntity("MobHuman", At(7, 4));
+
             // Water washes temporary glue off, not superglue.
             washed = entMan.SpawnEntity("Screwdriver", At(5, 3));
             glue.GlueAct(washed, TimeSpan.FromMinutes(3), VgGlueState.Temp);
             var stays = entMan.SpawnEntity("Screwdriver", At(5, 3));
             glue.GlueAct(stays, TimeSpan.Zero, VgGlueState.Perma);
+            var reactive = entMan.System<Content.Shared.Chemistry.ReactiveSystem>();
+            var water = new Content.Shared.Chemistry.Reagent.ReagentQuantity("Water", 5);
+            var glueReagent = new Content.Shared.Chemistry.Reagent.ReagentQuantity("SpaceGlue", 5);
             glue.CleanTile(map.Grid, new Vector2i(5, 3));
+            Assert.That(glue.State(washed), Is.EqualTo(VgGlueState.Temp), "water on the floor only takes the floor's glue");
+            reactive.ReactionEntity(washed, Content.Shared.Chemistry.ReactionMethod.Touch, water);
+            reactive.ReactionEntity(stays, Content.Shared.Chemistry.ReactionMethod.Touch, water);
             Assert.That(glue.State(washed), Is.EqualTo(VgGlueState.None));
             Assert.That(glue.State(stays), Is.EqualTo(VgGlueState.Perma));
+
+            // The reagent glues any item, Reactive or not; bleach on the floor cleans what lies there; a spray
+            // reaches what lies on the tiles it crosses; soap cleans it.
+            Assert.That(entMan.HasComponent<Content.Shared.Chemistry.Reaction.ReactiveComponent>(washed), Is.False);
+            reactive.ReactionEntity(washed, Content.Shared.Chemistry.ReactionMethod.Touch, glueReagent);
+            Assert.That(glue.State(washed), Is.EqualTo(VgGlueState.Temp));
+            glue.CleanTile(map.Grid, new Vector2i(5, 3), true);
+            Assert.That(glue.State(washed), Is.EqualTo(VgGlueState.None));
+            var puff = new Content.Shared.Chemistry.Components.Solution("SpaceGlue", 5);
+            glue.VaporTile(map.Grid, new Vector2i(5, 3), puff);
+            Assert.That(glue.State(washed), Is.EqualTo(VgGlueState.Temp));
+            glue.VaporTile(map.Grid, new Vector2i(5, 3), new Content.Shared.Chemistry.Components.Solution("SpaceCleaner", 5));
+            Assert.That(glue.State(washed), Is.EqualTo(VgGlueState.None));
+            Assert.That(glue.State(stays), Is.EqualTo(VgGlueState.Perma));
+
+            // vg13's types: a belt, a pack and a headset aren't clothing (they stick to the hand); shoes are.
+            foreach (var (id, clothing) in new[]
+                     {
+                         ("ClothingBeltUtility", false), ("ClothingBackpack", false), ("ClothingHeadsetGrey", false),
+                         ("ClothingShoesColorBlack", true), ("ClothingHeadHelmetBasic", true),
+                     })
+            {
+                var thing = entMan.SpawnEntity(id, At(5, 5));
+                Assert.That(glue.IsClothing(thing), Is.EqualTo(clothing), id);
+                entMan.DeleteEntity(thing);
+            }
+
+            // Glue splashed on someone: what they hold, and the clothes they wear. Water on them takes it off again.
+            var splashed = entMan.SpawnEntity("MobHuman", At(7, 5));
+            var heldItem = entMan.SpawnEntity("Wrench", At(7, 5));
+            var belt = entMan.SpawnEntity("ClothingBeltUtility", At(7, 5));
+            var hat = entMan.SpawnEntity("ClothingHeadHelmetBasic", At(7, 5));
+            Assert.That(hands.TryPickupAnyHand(splashed, heldItem));
+            Assert.That(inventory.TryEquip(splashed, belt, "belt", silent: true, force: true));
+            Assert.That(inventory.TryEquip(splashed, hat, "head", silent: true, force: true));
+            reactive.ReactionEntity(splashed, Content.Shared.Chemistry.ReactionMethod.Touch, glueReagent);
+            Assert.That(glue.State(heldItem), Is.EqualTo(VgGlueState.Temp));
+            Assert.That(glue.State(hat), Is.EqualTo(VgGlueState.Temp));
+            Assert.That(glue.State(belt), Is.EqualTo(VgGlueState.None), "a belt isn't clothing in vg13");
+            Assert.That(inventory.TryUnequip(splashed, "head", silent: true), Is.False);
+            reactive.ReactionEntity(splashed, Content.Shared.Chemistry.ReactionMethod.Touch, water);
+            Assert.That(glue.State(heldItem), Is.EqualTo(VgGlueState.None));
+            Assert.That(glue.State(hat), Is.EqualTo(VgGlueState.None));
+
+            // Soap.
+            var soap = entMan.SpawnEntity("Soap", At(3, 3));
+            glue.GlueAct(heldItem, TimeSpan.FromMinutes(3), VgGlueState.Temp);
+            Assert.That(hands.TryPickupAnyHand(other0, soap));
+            interaction.InteractUsing(other0, soap, splashed, At(7, 5));
+            Assert.That(glue.State(heldItem), Is.EqualTo(VgGlueState.None), "soap on someone cleans what they hold");
 
             // Glued clothing can't be taken off, though it can be dropped from a hand.
             Assert.That(inventory.TryGetSlotEntity(user, "shoes", out var shoes) || inventory.TryGetSlotEntity(user, "jumpsuit", out shoes),
@@ -121,6 +179,28 @@ public sealed class VgGlueTest
             Assert.That(glue.State(wrench), Is.EqualTo(VgGlueState.None), "temporary glue wears off");
             Assert.That(glue.State(crowbar), Is.EqualTo(VgGlueState.Perma));
             Assert.That(hands.IsHolding(user, crowbar));
+        });
+
+        // vg13's sink: four seconds under the tap washes the glue off an item, even one stuck to the hand.
+        EntityUid washer = default, stuck = default;
+        await server.WaitAssertion(() =>
+        {
+            var sink = entMan.SpawnEntity("VgSink", At(9, 1));
+            washer = entMan.SpawnEntity("MobHuman", At(9, 2));
+            stuck = entMan.SpawnEntity("Wrench", At(9, 2));
+            glue.GlueAct(stuck, TimeSpan.FromMinutes(3), VgGlueState.Temp);
+            Assert.That(hands.TryPickupAnyHand(washer, stuck));
+            Assert.That(hands.TryDrop(washer, stuck), Is.False);
+            interaction.InteractUsing(washer, stuck, sink, At(9, 1));
+            Assert.That(entMan.GetComponent<Content.Shared._VG.Machines.VgSinkComponent>(sink).Busy, "the wash started");
+            Assert.That(glue.State(stuck), Is.EqualTo(VgGlueState.Temp), "washing takes a while");
+        });
+
+        await server.WaitRunTicks(300);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(glue.State(stuck), Is.EqualTo(VgGlueState.None), "washed at the sink");
+            Assert.That(hands.TryDrop(washer, stuck));
         });
 
         await pair.CleanReturnAsync();

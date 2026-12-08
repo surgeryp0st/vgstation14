@@ -3,6 +3,7 @@ using Content.Shared._VG.Combat;
 using Content.Shared._VG.Popups;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Chemistry;
+using Content.Shared.Chemistry.Components;
 using Content.Shared.Clothing.Components;
 using Content.Shared.EntityEffects;
 using Content.Shared.Examine;
@@ -16,6 +17,7 @@ using Content.Shared.Inventory.VirtualItem;
 using Content.Shared.Item;
 using Content.Shared.Popups;
 using Content.Shared.Stacks;
+using Content.Shared.Tag;
 using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
 using Robust.Shared.Network;
@@ -42,6 +44,24 @@ public sealed class VgGlueSystem : EntitySystem
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private MetaDataSystem _meta = default!;
     [Dependency] private Content.Shared._VG.Clothing.VgClothingSystem _clothing = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private TagSystem _tag = default!;
+
+    /// <summary>vg13 /datum/reagent/glue (SS14's space glue), and its glue_duration.</summary>
+    public const string GlueReagent = "SpaceGlue";
+    public static readonly TimeSpan GlueReagentDuration = TimeSpan.FromMinutes(1);
+
+    private static readonly ProtoId<TagPrototype> SoapTag = "Soap";
+
+    /// <summary>
+    ///     vg13 reagents whose reaction_obj() and reaction_mob() call clean_act(): water and holy water
+    ///     (CLEANLINESS_WATER), space cleaner, bleach.
+    /// </summary>
+    public static bool Cleans(string reagent)
+    {
+        return reagent is "Water" or "Holywater" or "SpaceCleaner" or "Bleach";
+    }
 
     public override void Initialize()
     {
@@ -53,6 +73,13 @@ public sealed class VgGlueSystem : EntitySystem
         SubscribeLocalEvent<VgGluedComponent, ExaminedEvent>(OnGluedExamined);
         SubscribeLocalEvent<VgGluedComponent, UnstrapAttemptEvent>(OnUnstrapAttempt);
         SubscribeLocalEvent<VgGluedComponent, ReactionEntityEvent>(OnGluedReaction);
+        SubscribeLocalEvent<VgGluedComponent, InteractUsingEvent>(OnGluedInteractUsing);
+        // vg13 reaction_obj() and reaction_mob() reach every object and carbon, whatever SS14 makes Reactive.
+        SubscribeLocalEvent<ItemComponent, ReactionEntityEvent>(OnItemReaction);
+        SubscribeLocalEvent<VgBedComponent, ReactionEntityEvent>(OnBedReaction);
+        SubscribeLocalEvent<HandsComponent, ReactionEntityEvent>(OnMobReaction);
+        SubscribeLocalEvent<HandsComponent, InteractUsingEvent>(OnMobInteractUsing);
+        SubscribeLocalEvent<PrototypesReloadedEventArgs>(_ => _vgType.Clear());
 
         SubscribeLocalEvent<VgGlueBottleComponent, AfterInteractEvent>(OnBottleAfterInteract);
         SubscribeLocalEvent<VgGlueBottleComponent, ExaminedEvent>(OnBottleExamined);
@@ -117,20 +144,162 @@ public sealed class VgGlueSystem : EntitySystem
     /// <summary>vg13 /obj/clean_act(): water or anything stronger takes temporary glue off.</summary>
     private void OnGluedReaction(Entity<VgGluedComponent> ent, ref ReactionEntityEvent args)
     {
-        if (args.Method == ReactionMethod.Touch && args.Reagent.ID is "Water" or "SpaceCleaner" or "Bleach")
+        if (args.Method == ReactionMethod.Touch && Cleans(args.Reagent.ID))
             Unglue(ent);
     }
 
-    /// <summary>vg13 clean_act() on what lies on a tile that's washed.</summary>
-    public void CleanTile(EntityUid grid, Vector2i tile)
+    /// <summary>
+    ///     vg13 /mob/living/carbon/human/clean_act(): what the mob holds and the clothes it wears are cleaned with it.
+    ///     Returns whether any glue came off. Server only.
+    /// </summary>
+    public bool CleanMob(EntityUid mob)
     {
-        var lookup = EntityManager.System<EntityLookupSystem>();
-        foreach (var uid in lookup.GetLocalEntitiesIntersecting(grid, tile, 0f))
+        var any = false;
+        if (TryComp<HandsComponent>(mob, out var hands))
+        {
+            foreach (var held in new List<EntityUid>(_hands.EnumerateHeld((mob, hands))))
+            {
+                any |= Unglue(held);
+            }
+        }
+
+        if (!_inventory.TryGetContainerSlotEnumerator(mob, out var slots))
+            return any;
+
+        while (slots.NextItem(out var worn))
+        {
+            if (IsClothing(worn))
+                any |= Unglue(worn);
+        }
+
+        return any;
+    }
+
+    /// <summary>
+    ///     A liquid reaching a tile. vg13 water's reaction_turf() takes the glue off the floor, and bleach's cleans
+    ///     everything lying there too (<paramref name="objects"/>).
+    /// </summary>
+    public void CleanTile(EntityUid grid, Vector2i tile, bool objects = false)
+    {
+        foreach (var uid in _lookup.GetLocalEntitiesIntersecting(grid, tile, 0f))
         {
             if (HasComp<VgGlueDecalComponent>(uid))
                 QueueDel(uid);
-            else
+            else if (objects)
                 Unglue(uid);
+        }
+    }
+
+    /// <summary>
+    ///     vg13 chemical puffs (sprays, extinguishers) react with every atom on the turfs they cross; SS14's vapor
+    ///     only with what it bumps into. This is the glue and the cleaning for the items and beds lying on the tile.
+    /// </summary>
+    public void VaporTile(EntityUid grid, Vector2i tile, Solution solution)
+    {
+        if (_net.IsClient)
+            return;
+
+        foreach (var uid in _lookup.GetLocalEntitiesIntersecting(grid, tile, 0f))
+        {
+            if (!HasComp<ItemComponent>(uid) && !HasComp<VgBedComponent>(uid))
+                continue;
+
+            foreach (var reagent in solution.Contents)
+            {
+                if (reagent.Quantity <= 0)
+                    continue;
+
+                if (reagent.Reagent.Prototype == GlueReagent)
+                    GlueObject(uid);
+                else if (Cleans(reagent.Reagent.Prototype))
+                    Unglue(uid);
+            }
+        }
+    }
+
+    /// <summary>
+    ///     vg13 soap afterattack(): "You clean the X." and clean_act(CLEANLINESS_SPACECLEANER). The rest of what soap
+    ///     does to a thing is SS14's.
+    /// </summary>
+    private void OnGluedInteractUsing(Entity<VgGluedComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled || ent.Comp.State != VgGlueState.Temp || !_tag.HasTag(args.Used, SoapTag))
+            return;
+
+        args.Handled = true;
+        if (_net.IsClient)
+            return;
+
+        _popup.Self(args.User, Loc.GetString("vg-soap-clean", ("target", ent.Owner)), null, PopupType.Small);
+        Unglue(ent);
+    }
+
+    /// <summary>vg13 soap on someone: clean_act() on them, so on what they hold and wear.</summary>
+    private void OnMobInteractUsing(Entity<HandsComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled || _net.IsClient || !_tag.HasTag(args.Used, SoapTag) || !CleanMob(ent))
+            return;
+
+        args.Handled = true;
+        _popup.Self(args.User, Loc.GetString("vg-soap-clean", ("target", ent.Owner)), null, PopupType.Small);
+    }
+
+    #endregion
+
+    #region The reagent
+
+    /// <summary>vg13 /datum/reagent/glue/reaction_obj().</summary>
+    private void GlueObject(EntityUid uid)
+    {
+        // vg13 abstract items: grabs, off-hands.
+        if (HasComp<VgGrabItemComponent>(uid) || HasComp<VirtualItemComponent>(uid))
+            return;
+
+        GlueAct(uid, GlueReagentDuration, VgGlueState.Temp);
+    }
+
+    private void OnItemReaction(Entity<ItemComponent> ent, ref ReactionEntityEvent args)
+    {
+        if (args.Method == ReactionMethod.Touch && args.Reagent.ID == GlueReagent)
+            GlueObject(ent);
+    }
+
+    private void OnBedReaction(Entity<VgBedComponent> ent, ref ReactionEntityEvent args)
+    {
+        if (args.Method == ReactionMethod.Touch && args.Reagent.ID == GlueReagent)
+            GlueObject(ent);
+    }
+
+    /// <summary>
+    ///     vg13 /datum/reagent/glue/reaction_mob(): what a carbon holds, and the clothes it wears, are glued. Water and
+    ///     the cleaners on a mob: /mob/living/carbon/human/clean_act().
+    /// </summary>
+    private void OnMobReaction(Entity<HandsComponent> ent, ref ReactionEntityEvent args)
+    {
+        if (args.Method != ReactionMethod.Touch || _net.IsClient)
+            return;
+
+        if (Cleans(args.Reagent.ID))
+        {
+            CleanMob(ent);
+            return;
+        }
+
+        if (args.Reagent.ID != GlueReagent)
+            return;
+
+        foreach (var held in new List<EntityUid>(_hands.EnumerateHeld((ent, ent.Comp))))
+        {
+            GlueObject(held);
+        }
+
+        if (!_inventory.TryGetContainerSlotEnumerator(ent.Owner, out var slots))
+            return;
+
+        while (slots.NextItem(out var worn))
+        {
+            if (IsClothing(worn))
+                GlueObject(worn);
         }
     }
 
@@ -138,20 +307,57 @@ public sealed class VgGlueSystem : EntitySystem
 
     #region cant_drop and canremove
 
-    /// <summary>SS14's tools, belts, packs, IDs and headsets go in clothing slots too; these are the slots clothes go in.</summary>
+    /// <summary>
+    ///     For SS14 things vg13 has no type for: SS14's tools, belts, packs, IDs and headsets go in clothing slots too;
+    ///     these are the slots clothes go in.
+    /// </summary>
     private const SlotFlags Worn = SlotFlags.HEAD | SlotFlags.EYES | SlotFlags.MASK | SlotFlags.OUTERCLOTHING |
                                    SlotFlags.INNERCLOTHING | SlotFlags.NECK | SlotFlags.GLOVES | SlotFlags.FEET | SlotFlags.LEGS;
 
+    private readonly Dictionary<string, bool?> _vgType = new();
+
     /// <summary>
-    ///     vg13 /obj/item/clothing: something worn as clothes. For the ears, what vg13 has clothing numbers for
-    ///     (earmuffs, not a headset, which is a radio).
+    ///     Whether an entity prototype is vg13 /obj/item/clothing (true) or another vg13 item (false) by the vg13 type
+    ///     it or the nearest of its parents was ported from (the vgItemTypes table); null for what vg13 doesn't have.
+    /// </summary>
+    private bool? VgType(string id)
+    {
+        if (_vgType.TryGetValue(id, out var known))
+            return known;
+
+        bool? result = null;
+        if (_proto.TryIndex<VgItemTypesPrototype>("Default", out var types))
+        {
+            foreach (var proto in _proto.EnumerateParents<EntityPrototype>(id, true))
+            {
+                if (types.Clothing.Contains(proto.ID))
+                    result = true;
+                else if (types.Other.Contains(proto.ID))
+                    result = false;
+                else
+                    continue;
+                break;
+            }
+        }
+
+        _vgType[id] = result;
+        return result;
+    }
+
+    /// <summary>
+    ///     vg13 /obj/item/clothing, by vg13's type: a belt, a backpack, an ID and a headset are worn but aren't
+    ///     clothing (a storage item, a card, a radio), and a bucket or a pan on the head isn't either. Things vg13
+    ///     doesn't have are clothing when they have vg13 clothing numbers, or go where clothes go.
     /// </summary>
     public bool IsClothing(EntityUid item)
     {
+        if (MetaData(item).EntityPrototype is { } proto && VgType(proto.ID) is { } known)
+            return known;
+
         if (!TryComp<ClothingComponent>(item, out var clothing))
             return false;
 
-        return (clothing.Slots & Worn) != 0 || (clothing.Slots & SlotFlags.EARS) != 0 && _clothing.Get(item) != null;
+        return _clothing.Get(item) != null || (clothing.Slots & Worn) != 0;
     }
 
     /// <summary>vg13 cant_drop: a glued item that isn't clothing, in a hand.</summary>
@@ -337,36 +543,6 @@ public sealed class VgGlueSystem : EntitySystem
     }
 
     #endregion
-
-    /// <summary>
-    ///     vg13 /datum/reagent/glue reaction_mob() and reaction_obj(): what a carbon holds and wears, or the object
-    ///     itself, is glued for the reagent's minute.
-    /// </summary>
-    public void Splash(EntityUid target, TimeSpan duration)
-    {
-        if (TryComp<HandsComponent>(target, out var hands))
-        {
-            foreach (var held in _hands.EnumerateHeld((target, hands)))
-            {
-                if (!HasComp<VgGrabItemComponent>(held) && !HasComp<VirtualItemComponent>(held))
-                    GlueAct(held, duration, VgGlueState.Temp);
-            }
-
-            if (!_inventory.TryGetContainerSlotEnumerator(target, out var slots))
-                return;
-
-            while (slots.NextItem(out var worn))
-            {
-                if (IsClothing(worn))
-                    GlueAct(worn, duration, VgGlueState.Temp);
-            }
-
-            return;
-        }
-
-        if (HasComp<ItemComponent>(target) || HasComp<VgBedComponent>(target))
-            GlueAct(target, duration, VgGlueState.Temp);
-    }
 }
 
 /// <summary>vg13 GLUE_STATE_NONE, GLUE_STATE_TEMP and GLUE_STATE_PERMA.</summary>
@@ -438,23 +614,18 @@ public enum VgGlueBottleVisuals : byte
 public sealed partial class VgGlueDecalComponent : Component;
 
 /// <summary>
-///     vg13 glue reaction_mob() and reaction_obj().
+///     Which ported entities are vg13 /obj/item/clothing and which are other vg13 items (generated by
+///     Tools/_VG/items/gen_item_types.py from the item table).
 /// </summary>
-public sealed partial class VgGlueTouch : EntityEffectBase<VgGlueTouch>
+[Prototype]
+public sealed partial class VgItemTypesPrototype : IPrototype
 {
-    /// <summary>vg13 glue_duration: a minute.</summary>
+    [IdDataField]
+    public string ID { get; private set; } = default!;
+
     [DataField]
-    public TimeSpan Duration = TimeSpan.FromMinutes(1);
+    public HashSet<EntProtoId> Clothing = new();
 
-    public override string? EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) => null;
-}
-
-public sealed class VgGlueTouchSystem : EntityEffectSystem<TransformComponent, VgGlueTouch>
-{
-    [Dependency] private VgGlueSystem _glue = default!;
-
-    protected override void Effect(Entity<TransformComponent> entity, ref EntityEffectEvent<VgGlueTouch> args)
-    {
-        _glue.Splash(entity.Owner, args.Effect.Duration);
-    }
+    [DataField]
+    public HashSet<EntProtoId> Other = new();
 }

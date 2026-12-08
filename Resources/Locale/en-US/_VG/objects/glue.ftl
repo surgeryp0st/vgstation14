@@ -6,7 +6,7 @@ vg-glue-stack = [color=red]There's not enough glue in {THE($bottle)} to cover th
 vg-glue-already = [color=red]It already has glue on it![/color]
 vg-glue-applied = [color=#6685f5]You put some glue on {THE($target)}.[/color]
 vg-glue-label = [color=#6685f5]The label reads:[/color]
-    [color=blue]1) Apply glue to the surface of an object
+    {"[color=blue]"}1) Apply glue to the surface of an object
     2) Apply object to human flesh[/color]
 vg-glue-uses = [color=#6685f5]It looks like it has about {$uses} use(s) left.[/color]
 vg-glue-uses-empty = [color=#6685f5]It looks empty.[/color]

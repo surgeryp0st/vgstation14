@@ -142,7 +142,7 @@ public sealed partial class VgShowerSystem : EntitySystem
         }
     }
 
-    private void Clean(EntityUid uid)
+    public void Clean(EntityUid uid)
     {
         if (!TryComp<ForensicsComponent>(uid, out var forensics))
             return;

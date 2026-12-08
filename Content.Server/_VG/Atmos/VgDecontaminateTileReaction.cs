@@ -29,6 +29,9 @@ public sealed partial class VgDecontaminateTileReaction : ITileReaction
             entityManager.RemoveComponent<VgContaminatedComponent>(uid);
         }
 
+        // vg13 bleach reaction_turf(): clean_act() on everything on the turf, so temporary glue comes off it all.
+        entityManager.System<Content.Shared._VG.Glue.VgGlueSystem>().CleanTile(tile.GridUid, tile.GridIndices, true);
+
         return FixedPoint2.Zero;
     }
 }
