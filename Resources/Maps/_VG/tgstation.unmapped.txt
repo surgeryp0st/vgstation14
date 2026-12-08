@@ -157,7 +157,6 @@
 1	/obj/item/clothing/glasses/simonglasses
 1	/obj/machinery/computer/atmoscontrol/gas_chamber
 1	/obj/item/clothing/head/helmet/tactical/sec
-1	/obj/structure/mopbucket
 1	/obj/item/robot_parts/l_arm
 1	/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled/random
 1	/obj/item/stack/sheet/wood/bigstack

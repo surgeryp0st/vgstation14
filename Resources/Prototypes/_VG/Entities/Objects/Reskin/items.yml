@@ -1474,6 +1474,57 @@
   - type: Item
     sprite: _VG/obj/reskin/mop.rsi
 
+# vg13 /obj/item/weapon/storage/belt/janitor
+- type: entity
+  parent: SS14ClothingBeltJanitor
+  id: VgBeltJanitor
+  name: "janibelt"
+  description: "A belt used to hold most janitorial supplies."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/beltjanitor.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/beltjanitor.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/beltjanitor.rsi
+  - type: Storage
+    whitelist:
+      tags:
+      - Grenade
+      - CleanerGrenade
+      - LightReplacer
+      - Flashlight
+      - Spray
+      - Soap
+      - JanicartKeys
+      - WetFloorSign
+      - Mop
+      - TrashBag
+
+# vg13 /obj/item/device/lightreplacer
+- type: entity
+  parent: SS14LightReplacer
+  id: VgLightReplacer
+  name: "light replacer"
+  description: "A device to automatically replace lights. Holds two boxes for supply and waste. Slotted to only accept light boxes."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/lightreplacer.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/lightreplacer.rsi
+
+# vg13 /obj/item/key/janicart
+- type: entity
+  parent: SS14VehicleKeyJanicart
+  id: VgKeyJanicart
+  name: "janicart key"
+  description: "A keyring with a small steel key, and a pink fob reading \"Pussy Wagon\"."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/keyjanicart.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/keyjanicart.rsi
+
 # vg13 /obj/item/weapon/lighter/random
 - type: entity
   parent: SS14CheapLighter

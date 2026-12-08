@@ -151,6 +151,15 @@
 - { vg: /obj/item/weapon/soap/nanotrasen, id: VgSoapNanotrasen, ss14: SoapNT, all: false, map: false, states: { nt-1: ":soapnt", nt-2: ":soapnt", nt-3: ":soapnt" } }
 - { vg: /obj/item/weapon/soap/deluxe, id: VgSoapDeluxe, ss14: SoapDeluxe, all: false, map: false, states: { deluxe-1: ":soapdeluxe", deluxe-2: ":soapdeluxe", deluxe-3: ":soapdeluxe" } }
 - { vg: /obj/item/weapon/mop, id: VgMop, ss14: MopItem }
+- vg: /obj/item/weapon/storage/belt/janitor
+  id: VgBeltJanitor
+  ss14: ClothingBeltJanitor
+  components:  # vg13 can_only_hold (gloves have no tag to go by)
+  - type: Storage
+    whitelist:
+      tags: [ Grenade, CleanerGrenade, LightReplacer, Flashlight, Spray, Soap, JanicartKeys, WetFloorSign, Mop, TrashBag ]
+- { vg: /obj/item/device/lightreplacer, id: VgLightReplacer, ss14: LightReplacer, icon: lightreplacer0 }
+- { vg: /obj/item/key/janicart, id: VgKeyJanicart, ss14: VehicleKeyJanicart, all: false }
 - vg: /obj/item/weapon/lighter/random
   id: VgLighter
   ss14: CheapLighter

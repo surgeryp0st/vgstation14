@@ -326,6 +326,9 @@ atoms:
   # Station fixtures: vg13 icons where Resources/Prototypes/_VG/Entities/Structures/station_objects.yml has them,
   # SS14's own otherwise.
   /obj/structure/reagent_dispensers/watertank: {proto: VgWaterTank}
+  /obj/structure/mopbucket: {proto: VgMopBucket}
+  /obj/structure/bed/chair/vehicle/janicart: {proto: VgJanicart}
+  /obj/structure/bed/chair/vehicle/janicart/upgraded: {proto: VgJanicartUpgraded}
   /obj/structure/reagent_dispensers/fueltank: {proto: VgFuelTank}
   /obj/structure/reagent_dispensers/silicate: {proto: VgSilicateTank}
   /obj/structure/girder: {proto: VgGirder}

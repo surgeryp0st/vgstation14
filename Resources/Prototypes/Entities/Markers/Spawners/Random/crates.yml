@@ -89,8 +89,8 @@
     - id: CrateHydroponicsSeedsMedicinal
       weight: 0.5
     - id: CrateJanitorialSupplies
-    - id: JanitorialTrolley
-      weight: 0.2
+    # VG: SS14-only janitor gear, off the station: - id: JanitorialTrolley
+    #   weight: 0.2
 
 - type: entityTable
   id: LowValueEngineeringCrateTable

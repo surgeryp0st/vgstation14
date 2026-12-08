@@ -81,12 +81,12 @@
   category: cargoproduct-category-name-janitorial
   group: market
 
-- type: cargoProduct
-  id: JanitorialJanitorialTrolley
-  icon:
-    sprite: Objects/Specific/Janitorial/janitorial_cart.rsi
-    state: icon-cart
-  product: JanitorialTrolley
-  cost: 300
-  category: cargoproduct-category-name-janitorial
-  group: market
+# VG: SS14-only janitor gear, off the station: - type: cargoProduct
+# VG: SS14-only janitor gear, off the station:   id: JanitorialJanitorialTrolley
+# VG: SS14-only janitor gear, off the station:   icon:
+# VG: SS14-only janitor gear, off the station:     sprite: Objects/Specific/Janitorial/janitorial_cart.rsi
+# VG: SS14-only janitor gear, off the station:     state: icon-cart
+# VG: SS14-only janitor gear, off the station:   product: JanitorialTrolley
+# VG: SS14-only janitor gear, off the station:   cost: 300
+# VG: SS14-only janitor gear, off the station:   category: cargoproduct-category-name-janitorial
+# VG: SS14-only janitor gear, off the station:   group: market

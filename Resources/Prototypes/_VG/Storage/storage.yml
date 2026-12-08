@@ -69,6 +69,13 @@
   maxCombinedWClass: 21
   storageSlots: 14
 
+- type: vgStorage
+  id: VgBeltJanitor
+  wClass: 4
+  fitsMaxWClass: 5
+  maxCombinedWClass: 35
+  storageSlots: 14
+
 # toolbox.dm
 - type: vgStorage
   id: ToolboxBase

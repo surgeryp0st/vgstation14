@@ -233,7 +233,6 @@
 1	/obj/machinery/account_database
 1	/obj/machinery/pdapainter
 1	/obj/item/weapon/reagent_containers/food/snacks/bustanuts
-1	/obj/structure/mopbucket
 1	/obj/machinery/vending/cart
 1	/obj/item/weapon/book/manual/detective
 1	/obj/item/weapon/aiModule/freeform/core

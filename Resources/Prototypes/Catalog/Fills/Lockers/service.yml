@@ -91,7 +91,7 @@
       amount: 3
     - id: LightReplacerFilled
     - id: BoxLightMixed
-    - id: Holoprojector
+    # VG: SS14-only janitor gear, off the station: - id: Holoprojector
     - id: WireBrush
     - !type:AllSelector
       rolls: 2

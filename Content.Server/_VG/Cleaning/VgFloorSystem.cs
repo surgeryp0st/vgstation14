@@ -208,7 +208,7 @@ public sealed partial class VgFloorSystem : EntitySystem
         return _onTile;
     }
 
-    private EntityCoordinates Center(TileRef tile)
+    public EntityCoordinates Center(TileRef tile)
     {
         return _map.GridTileToLocal(tile.GridUid, Comp<MapGridComponent>(tile.GridUid), tile.GridIndices);
     }

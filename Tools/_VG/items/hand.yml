@@ -2,6 +2,10 @@
 # null: no counterpart, left out). vg13 messenger bags are SS14 duffel bags. Merged over the name matches by build_items.py into items.yml.
 
 # Corrections to name matches
+/obj/item/weapon/storage/belt/janitor: ClothingBeltJanitor
+/obj/item/device/lightreplacer: LightReplacer
+/obj/item/key/janicart: VehicleKeyJanicart
+/obj/item/mecha_parts/janicart_upgrade: VgJanicartUpgrade
 /obj/item/weapon/storage/toolbox/emergency: VgToolboxEmergency
 /obj/item/weapon/storage/toolbox/mechanical: VgToolboxMechanical
 /obj/item/weapon/storage/toolbox/electrical: VgToolboxElectrical

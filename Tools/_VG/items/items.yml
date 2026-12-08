@@ -390,6 +390,7 @@
 /obj/item/device/gps/secure/command: HandheldGPSBasic
 /obj/item/device/healthanalyzer: VgHealthAnalyzer
 /obj/item/device/instrument/violin: ViolinInstrument
+/obj/item/device/lightreplacer: LightReplacer
 /obj/item/device/lightreplacer/loaded/mixed: LightReplacerFilled
 /obj/item/device/measuring_tape: null
 /obj/item/device/mining_scanner: null
@@ -552,6 +553,8 @@
 /obj/item/weapon/cartridge/syndifake: VgCartridgeSyndifake
 /obj/item/weapon/cartridge/trader: VgCartridgeTrader
 /obj/item/weapon/caution: WetFloorSign
+/obj/item/key/janicart: VehicleKeyJanicart
+/obj/item/mecha_parts/janicart_upgrade: VgJanicartUpgrade
 /obj/item/weapon/cell: PowerCellMedium
 /obj/item/weapon/cell/crap: PowerCellSmall
 /obj/item/weapon/cell/high: PowerCellHigh
@@ -818,7 +821,7 @@
 /obj/item/weapon/storage/belt/archaeology: null
 /obj/item/weapon/storage/belt/botanist: ClothingBeltPlant
 /obj/item/weapon/storage/belt/champion: ClothingBeltChampion
-/obj/item/weapon/storage/belt/janitor: ClothingBeltJanitorFilled
+/obj/item/weapon/storage/belt/janitor: ClothingBeltJanitor
 /obj/item/weapon/storage/belt/medical: ClothingBeltMedical
 /obj/item/weapon/storage/belt/mining: ClothingBeltSalvageWebbing
 /obj/item/weapon/storage/belt/utility: ClothingBeltUtilityFilled

@@ -1,6 +1,7 @@
 - type: entity
   parent: BaseItem
   id: Holoprojector
+  categories: [ HideSpawnMenu ] # VG: SS14-only janitor gear, off the station
   name: holographic sign projector
   description: A handy-dandy holographic projector that displays a janitorial sign.
   components:
@@ -28,6 +29,7 @@
 - type: entity
   parent: Holoprojector
   id: HoloprojectorEmpty
+  categories: [ HideSpawnMenu ] # VG: SS14-only janitor gear, off the station
   suffix: Empty
   components:
   - type: ItemSlots

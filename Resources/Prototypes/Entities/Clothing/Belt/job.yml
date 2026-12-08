@@ -115,7 +115,8 @@
 
 - type: entity
   parent: ClothingBeltStorageBase
-  id: ClothingBeltJanitor
+  id: SS14ClothingBeltJanitor # VG: dormant; ClothingBeltJanitor is vg13's VgBeltJanitor
+  categories: [ HideSpawnMenu ] # VG
   name: janibelt
   description: A belt used to hold most janitorial supplies.
   components:
@@ -491,4 +492,10 @@
 - type: entity
   parent: VgBeltMedical
   id: ClothingBeltMedical
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBeltJanitor
+  id: ClothingBeltJanitor
   categories: [ HideSpawnMenu ]

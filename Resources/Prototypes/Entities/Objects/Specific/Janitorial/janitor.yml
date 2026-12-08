@@ -106,7 +106,8 @@
 
 - type: entity
   name: wet floor sign
-  id: WetFloorSign
+  id: SS14WetFloorSign # VG: dormant; WetFloorSign is vg13's VgCaution
+  categories: [ HideSpawnMenu ] # VG
   parent: ClothingOuterBase
   description: Caution! Wet Floor!
   components:
@@ -131,7 +132,7 @@
 
 - type: entity
   suffix: Explosive
-  parent: WetFloorSign
+  parent: SS14WetFloorSign
   id: WetFloorSignMineExplosive
   components:
   - type: StepTrigger
@@ -400,4 +401,10 @@
 - type: entity
   parent: VgMop
   id: MopItem
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgCaution
+  id: WetFloorSign
   categories: [ HideSpawnMenu ]

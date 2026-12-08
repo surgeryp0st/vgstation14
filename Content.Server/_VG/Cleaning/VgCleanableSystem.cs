@@ -101,6 +101,14 @@ public sealed class VgCleanableSystem : EntitySystem
             return;
         }
 
+        // vg13 mop_act() on a mop bucket or janicart: wets the mop.
+        if (args.Target is { } source && TryComp<VgMopRefillComponent>(source, out var refill))
+        {
+            args.Handled = true;
+            EntityManager.System<VgJanitorSystem>().WetMop(args.User, ent, (source, refill));
+            return;
+        }
+
         if (args.Target is { } target && !HasComp<VgCleanableComponent>(target))
             return;
 

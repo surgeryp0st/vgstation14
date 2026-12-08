@@ -85,7 +85,6 @@
 3	/obj/machinery/atm
 3	/obj/machinery/door/firedoor
 2	/obj/effect/landmark/xtra_cleanergrenades 
-2	/obj/structure/mopbucket
 2	/obj/machinery/computer/stacking_unit
 2	/obj/machinery/mineral/stacking_machine
 2	/obj/machinery/computer/smelting
