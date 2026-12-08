@@ -39,7 +39,6 @@
 /obj/item/device/pcmc/paramed: VgPcmcParamed
 /obj/item/weapon/book/manual/virology_guide: null
 /obj/item/weapon/nullrod: null
-/obj/item/weapon/thurible: null
 /obj/item/weapon/rcl/pre_loaded/yellow: null
 /obj/item/weapon/lighter/zippo: FlippoLighter
 /obj/item/weapon/storage/bag/bookbag: VgBookbag

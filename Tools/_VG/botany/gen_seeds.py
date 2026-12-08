@@ -311,6 +311,9 @@ def main():
         if plantname in by_name and own and 'plantname' in own.vars:
             comps += ['  - type: VgGrown', f'    seed: {seed_id(plantname)}']
             comps += GROWN_FIELDS.get(path, [])
+            frag = own.vars.get('fragrance')
+            if frag:  # vg13 fragrance: the incense this blends into an incense oil container (VgIncenseSystem)
+                comps.append(f'    fragrance: {unq(defs.get(frag, frag))}')
             dmi = seed_dmi[plantname]
             state = unq(resolve(seeds, by_name[plantname], 'plant_icon_state') or '"produce"')
             from gen_food import dmi_states

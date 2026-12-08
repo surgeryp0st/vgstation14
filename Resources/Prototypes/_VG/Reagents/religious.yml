@@ -1,0 +1,296 @@
+# vg13 religious reagents (vgstation13 code/modules/reagents/reagents/reagents_religious.dm): holy salts and the
+# incenses an incense stick breathes into the people around it (VgIncenseSystem).
+# Not ported: holy salts blessing what they touch, burning brain worms and eroding constructs and shades (none of
+# these are in the port), the occult blood test's flames for a living cultist's blood (no blood cult), holy incense
+# hurting cultists and vampires, leafy incense drawing animals to its stick.
+
+- type: reagent
+  id: holysalts
+  name: reagent-name-vg-holysalts
+  group: Foods
+  desc: reagent-desc-vg-holysalts
+  physicalDesc: reagent-physical-desc-crystalline
+  flavor: salty
+  color: "#C1CCD7"
+  tileReactions:
+  - !type:VgMessTileReaction # vg13 reaction_turf(): 10 units on a floor with nothing solid on it
+    mess: VgHolySalt
+    minVolume: 10
+    notUnderDense: true
+
+- type: vgPlantReagent
+  id: holysalts
+  nutrition: 5
+  watering: -5
+  pests: -10
+  weeds: -20
+  toxins: 8
+  health: -2
+
+- type: reaction
+  id: VgHolySalts
+  reactants:
+    TableSalt:
+      amount: 1
+    Holywater:
+      amount: 5
+      catalyst: true
+  products:
+    holysalts: 1
+
+# vg13 occult_blood_test: holy salts on blood turn back to plain salt.
+- type: reaction
+  id: VgOccultBloodTest
+  reactants:
+    holysalts:
+      amount: 5
+    Blood:
+      amount: 5
+      catalyst: true
+  products:
+    TableSalt: 5
+  sound:
+    path: /Audio/_VG/Effects/occult_blood_test.ogg
+
+- type: reagent
+  id: harebells
+  name: reagent-name-vg-incense-harebells
+  group: Narcotics
+  desc: reagent-desc-vg-incense-harebells
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#E0D3D3"
+
+- type: vgReagent
+  id: harebells
+
+- type: reagent
+  id: poppies
+  name: reagent-name-vg-incense-poppies
+  group: Narcotics
+  desc: reagent-desc-vg-incense-poppies
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#E0D3D3"
+
+- type: vgReagent
+  id: poppies
+  metabolism: 0.15
+  painResistance: 60
+  effects:
+  - !type:VgSpeedShockRecovery
+  - !type:VgStatusEffect
+    kind: Druggy
+    ticks: 5
+  - !type:VgStatusEffect
+    kind: Dizzy
+    ticks: 2
+    add: true
+  - !type:VgEmote
+    chance: 5
+    lines: [ vg-emote-stare, vg-emote-giggle ]
+  - !type:VgMessage
+    chance: 5
+    messages: [ vg-incense-poppies-peace, vg-incense-poppies-awesome, vg-incense-poppies-high ]
+  - !type:VgGroup
+    chance: 2
+    effects:
+    - !type:VgMessage
+      messages: [ vg-incense-poppies-doze ]
+    - !type:VgStatusEffect
+      kind: Sleep
+      ticks: 1
+      add: true
+
+- type: reagent
+  id: sunflowers
+  name: reagent-name-vg-incense-sunflowers
+  group: Narcotics
+  desc: reagent-desc-vg-incense-sunflowers
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#E0D3D3"
+
+- type: vgReagent
+  id: sunflowers
+
+- type: reagent
+  id: mustardplant
+  name: reagent-name-vg-incense-mustardplant
+  group: Narcotics
+  desc: reagent-desc-vg-incense-mustardplant
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#E0D3D3"
+
+- type: vgReagent
+  id: mustardplant
+
+- type: reagent
+  id: moonflowers
+  name: reagent-name-vg-incense-moonflowers
+  group: Narcotics
+  desc: reagent-desc-vg-incense-moonflowers
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#E0D3D3"
+
+- type: vgReagent
+  id: moonflowers
+  metabolism: 0.15
+  effects:
+  - !type:VgStatusEffect
+    kind: Hallucination
+    ticks: 10
+    below: 22
+
+- type: reagent
+  id: novaflowers
+  name: reagent-name-vg-incense-novaflowers
+  group: Narcotics
+  desc: reagent-desc-vg-incense-novaflowers
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#E0D3D3"
+
+- type: vgReagent
+  id: novaflowers
+  metabolism: 0.15
+  nutrimentFactor: -1 # -5 * REAGENTS_METABOLISM
+  effects:
+  - !type:VgAddReagent
+    reagent: hyperzine
+    amount: 0.5
+    below: 2
+
+- type: reagent
+  id: bananas
+  name: reagent-name-vg-incense-bananas
+  group: Narcotics
+  desc: reagent-desc-vg-incense-bananas
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#E0D3D3"
+
+- type: vgReagent
+  id: bananas
+  effects:
+  - !type:VgMessage
+    chance: 5
+    messages: [ vg-incense-bananas-giggle, vg-incense-bananas-clumsy, vg-incense-bananas-honk ]
+    warning: true
+
+- type: reagent
+  id: roses
+  name: reagent-name-vg-incense-roses
+  group: Narcotics
+  desc: reagent-desc-vg-incense-roses
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#E0D3D3"
+
+- type: vgReagent
+  id: roses
+  effects:
+  - !type:VgMessage
+    chance: 5
+    messages: [ vg-incense-roses-cute, vg-incense-roses-tuxedos, vg-incense-roses-dresses ]
+    warning: true
+
+- type: reagent
+  id: leafy
+  name: reagent-name-vg-incense-leafy
+  group: Narcotics
+  desc: reagent-desc-vg-incense-leafy
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#E0D3D3"
+
+- type: vgReagent
+  id: leafy
+
+- type: reagent
+  id: helmets
+  name: reagent-name-vg-incense-helmets
+  group: Narcotics
+  desc: reagent-desc-vg-incense-helmets
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#E0D3D3"
+
+- type: vgReagent
+  id: helmets
+  effects:
+  - !type:VgStatusEffect
+    kind: Slur
+    ticks: 10
+    below: 22
+  - !type:VgStatusEffect
+    kind: Blur
+    ticks: 10
+    below: 22
+
+- type: reagent
+  id: vaporsacs
+  name: reagent-name-vg-incense-vaporsacs
+  group: Narcotics
+  desc: reagent-desc-vg-incense-vaporsacs
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#E0D3D3"
+
+- type: vgReagent
+  id: vaporsacs
+
+- type: reagent
+  id: grasses
+  name: reagent-name-vg-incense-grasses
+  group: Narcotics
+  desc: reagent-desc-vg-incense-grasses
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#E0D3D3"
+
+- type: vgReagent
+  id: grasses
+  metabolism: 0.25
+  effects:
+  - !type:VgEmote
+    chance: 5
+    lines: [ vg-emote-dry-heaves, vg-emote-coughs, vg-emote-splutters ]
+
+- type: reagent
+  id: vales
+  name: reagent-name-vg-incense-vales
+  group: Narcotics
+  desc: reagent-desc-vg-incense-vales
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#E0D3D3"
+
+- type: vgReagent
+  id: vales
+  metabolism: 0.15
+  sport: 5 # SPORTINESS_SPORTS_DRINK
+
+- type: reagent
+  id: cornoils
+  name: reagent-name-vg-incense-cornoils
+  group: Narcotics
+  desc: reagent-desc-vg-incense-cornoils
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#E0D3D3"
+
+- type: vgReagent
+  id: cornoils
+  effects:
+  - !type:VgGroup
+    chance: 5
+    effects:
+    - !type:VgMessage
+      messages: [ vg-incense-cornoils-fuller, vg-incense-cornoils-snackish ]
+      warning: true
+    - !type:VgAddReagent
+      reagent: Nutriment
+      amount: 2

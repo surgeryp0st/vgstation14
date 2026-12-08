@@ -1,0 +1,583 @@
+# vg13 incense (vgstation13 code/game/objects/items/incense.dm), VgIncenseSystem. Sprites: Tools/_VG/smokables/gen_incense.py.
+# Not ported: the smoke animation around a burning stick, a fire lighting the sticks in a box, the thurible smiting
+# vampires and hitting undead harder, the chaplain choosing a religion and its incense (the chaplain gets the thurible).
+
+- type: vgFragrance
+  id: harebells
+  adjective: vg-fragrance-harebells
+  color: "#ffffff"
+
+- type: vgFragrance
+  id: poppies
+  adjective: vg-fragrance-poppies
+  color: "#660000"
+
+- type: vgFragrance
+  id: roses
+  adjective: vg-fragrance-roses
+  color: "#660531"
+
+- type: vgFragrance
+  id: sunflowers
+  adjective: vg-fragrance-sunflowers
+  color: "#ffff99"
+
+- type: vgFragrance
+  id: moonflowers
+  adjective: vg-fragrance-moonflowers
+  color: "#6f20b5"
+
+- type: vgFragrance
+  id: novaflowers
+  adjective: vg-fragrance-novaflowers
+  color: "#ffa500"
+
+- type: vgFragrance
+  id: bananas
+  adjective: vg-fragrance-bananas
+  color: "#ffff00"
+
+- type: vgFragrance
+  id: leafy
+  adjective: vg-fragrance-leafy
+  color: "#33cc33"
+
+- type: vgFragrance
+  id: helmets
+  adjective: vg-fragrance-helmets
+  color: "#b35900"
+
+- type: vgFragrance
+  id: vaporsacs
+  adjective: vg-fragrance-vaporsacs
+  color: "#3399ff"
+
+- type: vgFragrance
+  id: grasses
+  adjective: vg-fragrance-grasses
+  color: "#333333"
+
+- type: vgFragrance
+  id: vales
+  adjective: vg-fragrance-vales
+  color: "#ffccff"
+
+- type: vgFragrance
+  id: cornoils
+  adjective: vg-fragrance-cornoils
+  color: "#361b11"
+
+# vg13 mustardplant incense has no stick of its own, so it smells of nothing.
+- type: vgFragrance
+  id: mustardplant
+
+# vg13 /obj/item/incense_stick: unscented.
+- type: entity
+  parent: BaseItem
+  id: VgIncenseStick
+  name: stick of incense
+  description: Made of an aromatic material that releases fragrant smoke when burned. Usually soothing.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/incense.rsi
+    layers:
+    - state: incensestick_0
+      map: [ base ]
+  - type: Item
+    size: Tiny
+    sprite: _VG/obj/incense.rsi
+    heldPrefix: incensestick
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgIncenseVisuals.State:
+        base:
+          incensestick_0: { state: incensestick_0 }
+          incensestick_0_lit: { state: incensestick_0_lit }
+          incensestick_1: { state: incensestick_1 }
+          incensestick_1_lit: { state: incensestick_1_lit }
+          incensestick_2: { state: incensestick_2 }
+          incensestick_2_lit: { state: incensestick_2_lit }
+          incensestick_3: { state: incensestick_3 }
+          incensestick_3_lit: { state: incensestick_3_lit }
+          incensestick_4: { state: incensestick_4 }
+          incensestick_4_lit: { state: incensestick_4_lit }
+      enum.VgIncenseVisuals.Fragrance:
+        base:
+          "": { color: "#ffffff" }
+          harebells: { color: "#ffffff" }
+          poppies: { color: "#660000" }
+          roses: { color: "#660531" }
+          sunflowers: { color: "#ffff99" }
+          moonflowers: { color: "#6f20b5" }
+          novaflowers: { color: "#ffa500" }
+          bananas: { color: "#ffff00" }
+          leafy: { color: "#33cc33" }
+          helmets: { color: "#b35900" }
+          vaporsacs: { color: "#3399ff" }
+          grasses: { color: "#333333" }
+          vales: { color: "#ffccff" }
+          cornoils: { color: "#361b11" }
+          mustardplant: { color: "#ffffff" }
+  - type: PointLight
+    enabled: false
+    netsync: false
+    radius: 1
+    color: "#FAA019" # vg13 LIGHT_COLOR_FIRE
+  - type: VgIncenseStick
+  - type: Tag
+    tags:
+    - Trash
+
+- type: entity
+  parent: VgIncenseStick
+  id: VgIncenseStickHarebells
+  suffix: harebells
+  components:
+  - type: VgIncenseStick
+    fragrance: harebells
+
+- type: entity
+  parent: VgIncenseStick
+  id: VgIncenseStickPoppies
+  suffix: poppies
+  components:
+  - type: VgIncenseStick
+    fragrance: poppies
+
+- type: entity
+  parent: VgIncenseStick
+  id: VgIncenseStickRoses
+  suffix: roses
+  components:
+  - type: VgIncenseStick
+    fragrance: roses
+
+- type: entity
+  parent: VgIncenseStick
+  id: VgIncenseStickSunflowers
+  suffix: sunflowers
+  components:
+  - type: VgIncenseStick
+    fragrance: sunflowers
+
+- type: entity
+  parent: VgIncenseStick
+  id: VgIncenseStickMoonflowers
+  suffix: moonflowers
+  components:
+  - type: VgIncenseStick
+    fragrance: moonflowers
+
+- type: entity
+  parent: VgIncenseStick
+  id: VgIncenseStickNovaflowers
+  suffix: novaflowers
+  components:
+  - type: VgIncenseStick
+    fragrance: novaflowers
+
+- type: entity
+  parent: VgIncenseStick
+  id: VgIncenseStickBanana
+  suffix: bananas
+  components:
+  - type: VgIncenseStick
+    fragrance: bananas
+
+- type: entity
+  parent: VgIncenseStick
+  id: VgIncenseStickLeafy
+  suffix: leafy
+  components:
+  - type: VgIncenseStick
+    fragrance: leafy
+
+- type: entity
+  parent: VgIncenseStick
+  id: VgIncenseStickBooze
+  suffix: helmets
+  components:
+  - type: VgIncenseStick
+    fragrance: helmets
+
+- type: entity
+  parent: VgIncenseStick
+  id: VgIncenseStickVapor
+  suffix: vaporsacs
+  components:
+  - type: VgIncenseStick
+    fragrance: vaporsacs
+
+- type: entity
+  parent: VgIncenseStick
+  id: VgIncenseStickDense
+  suffix: grasses
+  components:
+  - type: VgIncenseStick
+    fragrance: grasses
+
+- type: entity
+  parent: VgIncenseStick
+  id: VgIncenseStickVale
+  suffix: vales
+  components:
+  - type: VgIncenseStick
+    fragrance: vales
+
+- type: entity
+  parent: VgIncenseStick
+  id: VgIncenseStickCornoil
+  suffix: cornoils
+  components:
+  - type: VgIncenseStick
+    fragrance: cornoils
+
+# vg13 /obj/item/weapon/storage/fancy/incensebox: 14 sticks.
+- type: entity
+  parent: BaseStorageItem
+  id: VgIncenseBoxEmpty
+  name: box of incense
+  suffix: empty
+  description: A wooden box used to store aromatic incense sticks.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/incense.rsi
+    layers:
+    - state: incensebox_0
+      map: [ base ]
+  - type: Item
+    size: Small
+    sprite: _VG/obj/incense.rsi
+    heldPrefix: incensebox
+  - type: Storage
+    grid:
+    - 0,0,6,1
+    whitelist:
+      components:
+      - VgIncenseStick
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgIncenseVisuals.State:
+        base:
+          incensebox_0: { state: incensebox_0 }
+          incensebox_1: { state: incensebox_1 }
+          incensebox_2: { state: incensebox_2 }
+          incensebox_3: { state: incensebox_3 }
+          incensebox_4: { state: incensebox_4 }
+  - type: VgIncenseBox
+
+- type: entity
+  parent: VgIncenseBoxEmpty
+  id: VgIncenseBoxHarebells
+  suffix: harebells
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: VgIncenseStickHarebells
+        amount: 14
+
+- type: entity
+  parent: VgIncenseBoxEmpty
+  id: VgIncenseBoxPoppies
+  suffix: poppies
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: VgIncenseStickPoppies
+        amount: 14
+
+- type: entity
+  parent: VgIncenseBoxEmpty
+  id: VgIncenseBoxSunflowers
+  suffix: sunflowers
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: VgIncenseStickSunflowers
+        amount: 14
+
+- type: entity
+  parent: VgIncenseBoxEmpty
+  id: VgIncenseBoxMoonflowers
+  suffix: moonflowers
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: VgIncenseStickMoonflowers
+        amount: 14
+
+- type: entity
+  parent: VgIncenseBoxEmpty
+  id: VgIncenseBoxNovaflowers
+  suffix: novaflowers
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: VgIncenseStickNovaflowers
+        amount: 14
+
+- type: entity
+  parent: VgIncenseBoxEmpty
+  id: VgIncenseBoxBanana
+  suffix: bananas
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: VgIncenseStickBanana
+        amount: 14
+
+- type: entity
+  parent: VgIncenseBoxEmpty
+  id: VgIncenseBoxLeafy
+  suffix: leafy
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: VgIncenseStickLeafy
+        amount: 14
+
+- type: entity
+  parent: VgIncenseBoxEmpty
+  id: VgIncenseBoxBooze
+  suffix: helmets
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: VgIncenseStickBooze
+        amount: 14
+
+- type: entity
+  parent: VgIncenseBoxEmpty
+  id: VgIncenseBoxVapor
+  suffix: vaporsacs
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: VgIncenseStickVapor
+        amount: 14
+
+- type: entity
+  parent: VgIncenseBoxEmpty
+  id: VgIncenseBoxDense
+  suffix: grasses
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: VgIncenseStickDense
+        amount: 14
+
+- type: entity
+  parent: VgIncenseBoxEmpty
+  id: VgIncenseBoxVale
+  suffix: vales
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: VgIncenseStickVale
+        amount: 14
+
+- type: entity
+  parent: VgIncenseBoxEmpty
+  id: VgIncenseBoxCornoil
+  suffix: cornoils
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: VgIncenseStickCornoil
+        amount: 14
+
+# vg13 /obj/item/weapon/storage/fancy/incensebox: 14 unscented sticks.
+- type: entity
+  parent: VgIncenseBoxEmpty
+  id: VgIncenseBox
+  suffix: unscented
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: VgIncenseStick
+        amount: 14
+
+# vg13 incensebox/variety: one of each.
+- type: entity
+  parent: VgIncenseBoxEmpty
+  id: VgIncenseBoxVariety
+  suffix: variety
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: VgIncenseStickHarebells
+        - id: VgIncenseStickPoppies
+        - id: VgIncenseStickSunflowers
+        - id: VgIncenseStickNovaflowers
+        - id: VgIncenseStickMoonflowers
+        - id: VgIncenseStickDense
+        - id: VgIncenseStickVapor
+        - id: VgIncenseStickBooze
+        - id: VgIncenseStickBanana
+        - id: VgIncenseStickLeafy
+        - id: VgIncenseStickVale
+        - id: VgIncenseStickCornoil
+
+# vg13 /obj/item/incense_oilbox.
+- type: entity
+  parent: BaseItem
+  id: VgIncenseOilbox
+  name: incense oil container
+  suffix: unscented
+  description: Filled with a blend of aromatic flowers, allows the initiate to alter the composition of incense sticks. Other flowers may be blended in this box to replace the fragrance.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/incense.rsi
+    state: incenseoilbox
+  - type: Item
+    size: Normal
+    sprite: _VG/obj/incense.rsi
+    heldPrefix: incenseoilbox
+  - type: VgIncenseOilbox
+
+- type: entity
+  parent: VgIncenseOilbox
+  id: VgIncenseOilboxHarebells
+  suffix: harebells
+  components:
+  - type: VgIncenseOilbox
+    fragrance: harebells
+
+- type: entity
+  parent: VgIncenseOilbox
+  id: VgIncenseOilboxPoppies
+  suffix: poppies
+  components:
+  - type: VgIncenseOilbox
+    fragrance: poppies
+
+- type: entity
+  parent: VgIncenseOilbox
+  id: VgIncenseOilboxSunflowers
+  suffix: sunflowers
+  components:
+  - type: VgIncenseOilbox
+    fragrance: sunflowers
+
+- type: entity
+  parent: VgIncenseOilbox
+  id: VgIncenseOilboxMoonflowers
+  suffix: moonflowers
+  components:
+  - type: VgIncenseOilbox
+    fragrance: moonflowers
+
+- type: entity
+  parent: VgIncenseOilbox
+  id: VgIncenseOilboxNovaflowers
+  suffix: novaflowers
+  components:
+  - type: VgIncenseOilbox
+    fragrance: novaflowers
+
+- type: entity
+  parent: VgIncenseOilbox
+  id: VgIncenseOilboxBanana
+  suffix: bananas
+  components:
+  - type: VgIncenseOilbox
+    fragrance: bananas
+
+- type: entity
+  parent: VgIncenseOilbox
+  id: VgIncenseOilboxLeafy
+  suffix: leafy
+  components:
+  - type: VgIncenseOilbox
+    fragrance: leafy
+
+- type: entity
+  parent: VgIncenseOilbox
+  id: VgIncenseOilboxBooze
+  suffix: helmets
+  components:
+  - type: VgIncenseOilbox
+    fragrance: helmets
+
+- type: entity
+  parent: VgIncenseOilbox
+  id: VgIncenseOilboxVapor
+  suffix: vaporsacs
+  components:
+  - type: VgIncenseOilbox
+    fragrance: vaporsacs
+
+- type: entity
+  parent: VgIncenseOilbox
+  id: VgIncenseOilboxDense
+  suffix: grasses
+  components:
+  - type: VgIncenseOilbox
+    fragrance: grasses
+
+- type: entity
+  parent: VgIncenseOilbox
+  id: VgIncenseOilboxVale
+  suffix: vales
+  components:
+  - type: VgIncenseOilbox
+    fragrance: vales
+
+- type: entity
+  parent: VgIncenseOilbox
+  id: VgIncenseOilboxCornoil
+  suffix: cornoils
+  components:
+  - type: VgIncenseOilbox
+    fragrance: cornoils
+
+# vg13 /obj/item/weapon/thurible: force 10, a toolbox hit.
+- type: entity
+  parent: BaseItem
+  id: VgThurible
+  name: thurible
+  description: A silver vessel made for burning incense, suspended by chains. Used by some chaplains during worship service.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/incense.rsi
+    layers:
+    - state: thurible
+      map: [ base ]
+  - type: Item
+    size: Normal
+    sprite: _VG/obj/incense.rsi
+    heldPrefix: thurible
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgIncenseVisuals.State:
+        base:
+          thurible: { state: thurible }
+          thurible_lit: { state: thurible_lit }
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 10
+    soundHit:
+      collection: MetalThud
+  - type: ContainerContainer
+    containers:
+      incense: !type:ContainerSlot
+  - type: VgThurible

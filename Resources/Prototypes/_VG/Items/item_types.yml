@@ -578,6 +578,7 @@
   - VgCoinSilver
   - VgCondimentEnzyme
   - VgCondimentFlour
+  - VgCondimentHolysalts
   - VgCondimentPeppermill
   - VgCondimentSaltshaker
   - VgCondimentSugar
@@ -706,6 +707,48 @@
   - VgHealthAnalyzer
   - VgHemostat
   - VgHypospray
+  - VgIncenseBox
+  - VgIncenseBoxBanana
+  - VgIncenseBoxBooze
+  - VgIncenseBoxCornoil
+  - VgIncenseBoxDense
+  - VgIncenseBoxEmpty
+  - VgIncenseBoxHarebells
+  - VgIncenseBoxLeafy
+  - VgIncenseBoxMoonflowers
+  - VgIncenseBoxNovaflowers
+  - VgIncenseBoxPoppies
+  - VgIncenseBoxSunflowers
+  - VgIncenseBoxVale
+  - VgIncenseBoxVapor
+  - VgIncenseBoxVariety
+  - VgIncenseOilbox
+  - VgIncenseOilboxBanana
+  - VgIncenseOilboxBooze
+  - VgIncenseOilboxCornoil
+  - VgIncenseOilboxDense
+  - VgIncenseOilboxHarebells
+  - VgIncenseOilboxLeafy
+  - VgIncenseOilboxMoonflowers
+  - VgIncenseOilboxNovaflowers
+  - VgIncenseOilboxPoppies
+  - VgIncenseOilboxSunflowers
+  - VgIncenseOilboxVale
+  - VgIncenseOilboxVapor
+  - VgIncenseStick
+  - VgIncenseStickBanana
+  - VgIncenseStickBooze
+  - VgIncenseStickCornoil
+  - VgIncenseStickDense
+  - VgIncenseStickHarebells
+  - VgIncenseStickLeafy
+  - VgIncenseStickMoonflowers
+  - VgIncenseStickNovaflowers
+  - VgIncenseStickPoppies
+  - VgIncenseStickRoses
+  - VgIncenseStickSunflowers
+  - VgIncenseStickVale
+  - VgIncenseStickVapor
   - VgJanicartUpgrade
   - VgLargeBeaker
   - VgLightBulb
@@ -771,6 +814,7 @@
   - VgSprayBottle
   - VgSprayCleaner
   - VgSurgicalDrill
+  - VgThurible
   - VgToolboxElectrical
   - VgToolboxEmergency
   - VgToolboxMechanical

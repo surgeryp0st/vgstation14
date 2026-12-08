@@ -56,6 +56,7 @@
   components:
   - type: VgGrown
     seed: VgSeedNovaflowers
+    fragrance: novaflowers
   - type: Sprite
     sprite: _VG/obj/hydroponics/novaflower.rsi
     state: produce
@@ -68,6 +69,7 @@
   components:
   - type: VgGrown
     seed: VgSeedSunflowers
+    fragrance: sunflowers
   - type: Sprite
     sprite: _VG/obj/hydroponics/sunflower.rsi
     state: produce
@@ -221,6 +223,7 @@
   components:
   - type: VgGrown
     seed: VgSeedBanana
+    fragrance: bananas
   - type: Sprite
     sprite: _VG/obj/hydroponics/banana.rsi
     state: produce
@@ -319,6 +322,7 @@
   components:
   - type: VgGrown
     seed: VgSeedCabbage
+    fragrance: leafy
   - type: Sprite
     sprite: _VG/obj/hydroponics/cabbage.rsi
     state: produce
@@ -445,6 +449,7 @@
   components:
   - type: VgGrown
     seed: VgSeedCorn
+    fragrance: cornoils
   - type: Sprite
     sprite: _VG/obj/hydroponics/corn.rsi
     state: produce
@@ -459,6 +464,7 @@
   components:
   - type: VgGrown
     seed: VgSeedDandelions
+    fragrance: leafy
   - type: Sprite
     sprite: _VG/obj/hydroponics/dandelions.rsi
     state: produce
@@ -597,6 +603,7 @@
   components:
   - type: VgGrown
     seed: VgSeedGrass
+    fragrance: grasses
   - type: Sprite
     sprite: _VG/obj/hydroponics/grass.rsi
     state: produce
@@ -625,6 +632,7 @@
   components:
   - type: VgGrown
     seed: VgSeedHarebells
+    fragrance: harebells
   - type: Sprite
     sprite: _VG/obj/hydroponics/harebell.rsi
     state: produce
@@ -749,6 +757,7 @@
   components:
   - type: VgGrown
     seed: VgSeedMoonflowers
+    fragrance: moonflowers
   - type: Sprite
     sprite: _VG/obj/hydroponics/moonflower.rsi
     state: produce
@@ -851,6 +860,7 @@
   components:
   - type: VgGrown
     seed: VgSeedPlumphelmet
+    fragrance: helmets
   - type: Sprite
     sprite: _VG/obj/hydroponics/plump.rsi
     state: produce
@@ -1042,6 +1052,7 @@
   components:
   - type: VgGrown
     seed: VgSeedPoppies
+    fragrance: poppies
   - type: Sprite
     sprite: _VG/obj/hydroponics/poppy.rsi
     state: produce
@@ -1126,6 +1137,7 @@
   components:
   - type: VgGrown
     seed: VgSeedRoses
+    fragrance: roses
   - type: Sprite
     sprite: _VG/obj/hydroponics/rose.rsi
     state: produce
@@ -1246,6 +1258,7 @@
   components:
   - type: VgGrown
     seed: VgSeedVale
+    fragrance: vales
   - type: Sprite
     sprite: _VG/obj/hydroponics/vale.rsi
     state: produce
@@ -1258,6 +1271,7 @@
   components:
   - type: VgGrown
     seed: VgSeedVaporsac
+    fragrance: vaporsacs
   - type: Sprite
     sprite: _VG/obj/hydroponics/vaporsac.rsi
     state: produce

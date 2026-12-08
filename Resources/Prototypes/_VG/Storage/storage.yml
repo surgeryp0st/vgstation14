@@ -143,3 +143,11 @@
   fitsMaxWClass: 1
   maxCombinedWClass: 21
   storageSlots: 21
+
+# incense.dm incensebox: 14 sticks of incense.
+- type: vgStorage
+  id: VgIncenseBoxEmpty
+  wClass: 2
+  fitsMaxWClass: 1
+  maxCombinedWClass: 14
+  storageSlots: 14

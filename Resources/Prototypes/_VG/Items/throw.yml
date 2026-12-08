@@ -1601,6 +1601,71 @@
   speed: 5
 
 - type: vgThrow
+  id: VgIncenseOilbox
+  speed: 1
+  range: 5
+
+- type: vgThrow
+  id: VgIncenseOilboxBanana
+  speed: 1
+  range: 5
+
+- type: vgThrow
+  id: VgIncenseOilboxBooze
+  speed: 1
+  range: 5
+
+- type: vgThrow
+  id: VgIncenseOilboxCornoil
+  speed: 1
+  range: 5
+
+- type: vgThrow
+  id: VgIncenseOilboxDense
+  speed: 1
+  range: 5
+
+- type: vgThrow
+  id: VgIncenseOilboxHarebells
+  speed: 1
+  range: 5
+
+- type: vgThrow
+  id: VgIncenseOilboxLeafy
+  speed: 1
+  range: 5
+
+- type: vgThrow
+  id: VgIncenseOilboxMoonflowers
+  speed: 1
+  range: 5
+
+- type: vgThrow
+  id: VgIncenseOilboxNovaflowers
+  speed: 1
+  range: 5
+
+- type: vgThrow
+  id: VgIncenseOilboxPoppies
+  speed: 1
+  range: 5
+
+- type: vgThrow
+  id: VgIncenseOilboxSunflowers
+  speed: 1
+  range: 5
+
+- type: vgThrow
+  id: VgIncenseOilboxVale
+  speed: 1
+  range: 5
+
+- type: vgThrow
+  id: VgIncenseOilboxVapor
+  speed: 1
+  range: 5
+
+- type: vgThrow
   id: VgLightBulb
   force: 5
 
@@ -1766,6 +1831,10 @@
   id: VgSprayCleaner
   force: 3
   range: 10
+
+- type: vgThrow
+  id: VgThurible
+  force: 10
 
 - type: vgThrow
   id: VgToolboxElectrical

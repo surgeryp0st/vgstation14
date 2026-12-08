@@ -445,6 +445,7 @@
     sprite: _VG/obj/reskin/maskgas.rsi
   - type: Clothing
     sprite: _VG/obj/reskin/maskgas.rsi
+  - type: VgBlocksGasSmoke
 
 # vg13 /obj/item/clothing/mask/muzzle
 - type: entity
@@ -2904,6 +2905,7 @@
     sprite: _VG/obj/reskin/masksurgical.rsi
   - type: Clothing
     sprite: _VG/obj/reskin/masksurgical.rsi
+  - type: VgBlocksGasSmoke
 
 # vg13 /obj/item/clothing/mask/gas/mime
 - type: entity
@@ -2918,6 +2920,7 @@
     sprite: _VG/obj/reskin/maskgasmime.rsi
   - type: Clothing
     sprite: _VG/obj/reskin/maskgasmime.rsi
+  - type: VgBlocksGasSmoke
 
 # vg13 /obj/item/clothing/shoes/jackboots
 - type: entity

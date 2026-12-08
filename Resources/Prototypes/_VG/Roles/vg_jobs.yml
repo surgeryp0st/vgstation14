@@ -325,6 +325,7 @@
       shoes: ClothingShoesBootsLaceup
       back: ClothingBackpack
     bag: [ BoxSurvival ]
+    hands: [ VgThurible ]
     pda: ChaplainPDA
 
 # Chief Engineer (/datum/job/chief_engineer, /datum/outfit/chief_engineer)

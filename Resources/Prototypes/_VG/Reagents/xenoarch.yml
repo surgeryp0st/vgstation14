@@ -1,0 +1,75 @@
+# vg13 xenoarchaeology chemicals (vgstation13 code/modules/reagents/reagents/reagents_xenoarch.dm and
+# code/modules/research/xenoarchaeology/chemistry.dm). Tungsten is in medicine_more.yml, chemical waste in food_more.yml.
+# Not ported: the analysis liquid carrying the ground rock's find data (xenoarchaeology isn't ported, so ground rock has
+# no source), the solution tray, sodium polyacrylate soaking up water and lube, the sludge recipe's cooling.
+
+- type: reagent
+  id: lithiumsodiumtungstate
+  name: reagent-name-vg-lithiumsodiumtungstate
+  group: Elements
+  desc: reagent-desc-vg-lithiumsodiumtungstate
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#C0C0C0"
+
+- type: reagent
+  id: ground_rock
+  name: reagent-name-vg-ground-rock
+  group: Elements
+  desc: reagent-desc-vg-ground-rock
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: chalky
+  color: "#A0522D"
+
+- type: reagent
+  id: analysis_sample
+  name: reagent-name-vg-analysis-sample
+  group: Elements
+  desc: reagent-desc-vg-analysis-sample
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: chalky
+  color: "#F5FFFA"
+
+- type: reaction
+  id: VgLithiumSodiumTungstate
+  reactants:
+    Lithium:
+      amount: 1
+    Sodium:
+      amount: 2
+    tungsten:
+      amount: 1
+    Oxygen:
+      amount: 4
+  products:
+    lithiumsodiumtungstate: 8
+
+- type: reaction
+  id: VgAnalysisSample
+  reactants:
+    ground_rock:
+      amount: 1
+    lithiumsodiumtungstate:
+      amount: 2
+  products:
+    analysis_sample: 2
+    chemicalwaste: 1
+
+# vg13 sludge: lube burnt at 3500 K.
+- type: reaction
+  id: VgSludge
+  minTemp: 3500
+  reactants:
+    SpaceLube:
+      amount: 1
+  products:
+    chemicalwaste: 0.2
+
+# vg13 degrease: "Turns out it really WAS an engine degreaser."
+- type: reaction
+  id: VgDegrease
+  reactants:
+    chemicalwaste:
+      amount: 1
+    Ethanol:
+      amount: 1

@@ -1,5 +1,5 @@
 # vg13 condiment on_reagent_change() "special types" (condiment.dm): how a condiment bottle or packet looks with this
-# reagent as its main one. The id is the reagent id; discount, holysalts and methamphetamine wait for their reagents.
+# reagent as its main one. The id is the reagent id; discount and methamphetamine wait for their reagents.
 
 - type: vgCondiment
   id: Ketchup

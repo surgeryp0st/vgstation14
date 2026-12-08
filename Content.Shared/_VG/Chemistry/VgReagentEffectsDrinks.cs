@@ -38,8 +38,17 @@ public sealed partial class VgAddReagent : VgReagentEffect
     [DataField(required: true)]
     public float Amount;
 
+    /// <summary>
+    ///     Only while the body holds less than this much of it (hyperactivity incense: <c>if (amount &lt; 2)</c>).
+    /// </summary>
+    [DataField]
+    public float? Below;
+
     public override void Apply(VgReagentArgs args)
     {
+        if (Below is { } below && (args.Quantity?.Invoke(Reagent) ?? 0) >= below)
+            return;
+
         args.AddReagent?.Invoke(Reagent, Amount);
     }
 }

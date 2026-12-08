@@ -244,8 +244,8 @@
       VgCigPackLuckyStrike: 10
       VgCigPack: 10
       VgCigPackSpaceports: 10
-      Matchbox: 10
-      CheapLighter: 4
+      VgMatchbox: 10
+      VgLighter: 4
     contrabandInventory:
       FlippoLighter: 4
       VgCigPackShoalSticks: 10
@@ -260,9 +260,10 @@
     VgCigPackLuckyStrike: 20
     VgCigPack: 10
     VgCigPackSpaceports: 10
-    Matchbox: 15
-    CheapLighter: 10
+    VgMatchbox: 15
+    VgLighter: 10
   premium:
+    VgMatchboxStrikeAnywhere: 10
     CigarGold: 2
     VgClothingMaskHolopipe: 1
     VgCigPackLuckyStrikeDeluxe: 5
@@ -952,6 +953,8 @@
       VgClothingHeadVamphunter: 2
       VgClothingSuitVamphunter: 2
       VgFoodEucharist: 7
+      VgIncenseBoxHarebells: 3
+      VgIncenseOilboxHarebells: 2
     contrabandInventory:
       VgClothingSuitClockworkRobes: 2
       VgClothingShoesClockworkBoots: 2
@@ -970,6 +973,7 @@
     VgClothingSuitInquisitor: 2
     VgClothingUnderInquisitor: 2
     VgClothingShoesJackbootsInquisitor: 2
+    VgThurible: 1
   ads:
   - vg-vend-chapel-ad-1
   slogans: VgVendChapelSlogans
@@ -1243,7 +1247,7 @@
       Lantern: 6
       HydroponicsToolHatchet: 6
       Shovel: 6
-      CheapLighter: 6
+      VgLighter: 6
       PowerCellHigh: 4
     contrabandInventory:
       VgClothingMaskBalaclavaSkimask: 2

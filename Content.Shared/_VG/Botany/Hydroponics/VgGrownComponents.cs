@@ -14,6 +14,10 @@ public sealed partial class VgGrownComponent : Component
     [DataField]
     public ProtoId<VgSeedPrototype>? Seed;
 
+    /// <summary>vg13 fragrance: the incense reagent this blends into an incense oil container.</summary>
+    [DataField]
+    public string? Fragrance;
+
     /// <summary>The line it was harvested from, when that isn't <see cref="Seed"/> as it was at roundstart.</summary>
     [ViewVariables]
     public VgSeedData? Data;

@@ -331,9 +331,38 @@ public sealed partial class VgStatusEffect : VgReagentEffect
     [DataField]
     public bool AtLeast;
 
+    /// <summary>
+    ///     vg13 <c>if (M.hallucination &lt; x) M.hallucination += y</c> (the incenses): only while the status is under
+    ///     this many ticks, and then <see cref="Ticks"/> are added. Hallucination, slurring and blur.
+    /// </summary>
+    [DataField]
+    public float? Below;
+
     public override void Apply(VgReagentArgs args)
     {
         var status = args.System<VgStatusSystem>();
+        if (Below is { } below)
+        {
+            var comp = args.EntityManager.GetComponentOrNull<VgStatusComponent>(args.Target);
+            if (comp == null)
+                return;
+
+            switch (Kind)
+            {
+                case VgStatusKind.Hallucination when status.GetHallucination(args.Target) < below:
+                    status.AddHallucination(args.Target, Ticks);
+                    break;
+                case VgStatusKind.Slur when comp.Slurring < below:
+                    status.AddSlurring(args.Target, Ticks);
+                    break;
+                case VgStatusKind.Blur when comp.EyeBlurry < below:
+                    status.AdjustBlur(args.Target, Ticks);
+                    break;
+            }
+
+            return;
+        }
+
         switch (Kind)
         {
             case VgStatusKind.Jitter:

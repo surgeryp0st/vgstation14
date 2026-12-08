@@ -514,14 +514,18 @@
       royaljelly: 5
       chefspecial: 1
 
-# vg13 condiment/holysalts: 10 at a time. Its reagent isn't ported yet, so it starts empty.
+# vg13 condiment/holysalts: 50 holy salts, poured 10 at a time.
 - type: entity
   parent: VgCondimentBase
   id: VgCondimentHolysalts
   name: holy salts
   description: Blessed salts have been used for centuries as a sacramental. Pouring it on the floor in large enough quantity will offer protection from sources of evil and mend boundaries.
-  categories: [ HideSpawnMenu ]
   components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: holysalts
+        Quantity: 50
   - type: Sprite
     state: holysalts
   - type: SolutionTransfer

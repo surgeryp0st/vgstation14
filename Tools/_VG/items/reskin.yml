@@ -40,7 +40,7 @@
 - { vg: /obj/item/clothing/head/that, id: VgHeadThat, ss14: ClothingHeadHatTophat }
 - { vg: /obj/item/clothing/mask/breath, id: VgMaskBreath, ss14: ClothingMaskBreath }
 - { vg: /obj/item/clothing/mask/breath/medical, id: VgMaskBreathMedical, ss14: ClothingMaskBreathMedical }
-- { vg: /obj/item/clothing/mask/gas, id: VgMaskGas, ss14: ClothingMaskGas }
+- { vg: /obj/item/clothing/mask/gas, id: VgMaskGas, ss14: ClothingMaskGas, components: [ { type: VgBlocksGasSmoke } ] }
 - { vg: /obj/item/clothing/mask/muzzle, id: VgMaskMuzzle, ss14: ClothingMaskMuzzle }
 - { vg: /obj/item/clothing/shoes/galoshes, id: VgShoesGaloshes, ss14: ClothingShoesGaloshes }
 - { vg: /obj/item/clothing/suit/armor/bulletproof, id: VgSuitArmorBulletproof, ss14: ClothingOuterArmorBulletproof }
@@ -366,8 +366,8 @@
 - { vg: /obj/item/clothing/head/beret, id: VgHeadBeret, ss14: ClothingHeadHatBeret }
 - { vg: /obj/item/clothing/head/jesterhat, id: VgHeadJesterhat, ss14: ClothingHeadHatJester }
 - { vg: /obj/item/clothing/head/nursehat, id: VgHeadNursehat, ss14: ClothingHeadNurseHat }
-- { vg: /obj/item/clothing/mask/surgical, id: VgMaskSurgical, ss14: ClothingMaskSterile }
-- { vg: /obj/item/clothing/mask/gas/mime, id: VgMaskGasMime, ss14: ClothingMaskMime }
+- { vg: /obj/item/clothing/mask/surgical, id: VgMaskSurgical, ss14: ClothingMaskSterile, components: [ { type: VgBlocksGasSmoke } ] }
+- { vg: /obj/item/clothing/mask/gas/mime, id: VgMaskGasMime, ss14: ClothingMaskMime, components: [ { type: VgBlocksGasSmoke } ] }
 - { vg: /obj/item/clothing/shoes/jackboots, id: VgShoesJackboots, ss14: ClothingShoesBootsJack, components: [ { type: VgFootprints, tracks: VgFootprintsBoots } ] }
 - { vg: /obj/item/clothing/shoes/laceup, id: VgShoesLaceup, ss14: ClothingShoesBootsLaceup }
 - { vg: /obj/item/clothing/shoes/leather, id: VgShoesLeather, ss14: ClothingShoesLeather }
