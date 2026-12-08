@@ -1,5 +1,5 @@
 # The last of vg13's medicines (vgstation13 code/modules/reagents/reagents/reagents_medical.dm), and tungsten for
-# piccolyn's recipe and vg13's chem dispenser. Not ported: ryetalyn (genetics), tomato soup, nanofloxacin, vaccines
+# piccolyn's recipe and vg13's chem dispenser. Not ported: tomato soup, nanofloxacin, vaccines
 # and virus food (virology), nanobots, simpolinol (vg13's randomized reagents), mahkoexpitol (clears whatever
 # container it's added to; no SS14 hook for that), adminordrazine's disease cure (sterilizine is in medicine.yml).
 

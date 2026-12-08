@@ -1,0 +1,60 @@
+# vg13 reagents that act on genes (vgstation13 reagents_medical.dm ryetalyn and comnanobots, reagents_drug.dm squash),
+# VgGeneticReagentsSystem. Squash itself is in plant_more.yml.
+# Not ported: the mutation toxins (slime extracts), regenerate calcium (fission), the admin log for a nanobot hulk.
+
+- type: reagent
+  id: ryetalyn
+  name: reagent-name-vg-ryetalyn
+  group: Medicine
+  desc: reagent-desc-vg-ryetalyn
+  physicalDesc: reagent-physical-desc-crystalline
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: vgReagent
+  id: ryetalyn
+  overdoseAmount: 30 # REAGENTS_OVERDOSE
+  effects:
+  - !type:VgGeneticReagent
+    kind: Ryetalyn
+
+- type: reagent
+  id: comnanobots
+  name: reagent-name-vg-comnanobots
+  group: Medicine
+  desc: reagent-desc-vg-comnanobots
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#343F42"
+
+- type: vgReagent
+  id: comnanobots
+  metabolism: 0.01
+  effects:
+  - !type:VgGeneticReagent
+    kind: CombatNanobots
+
+- type: reaction
+  id: VgRyetalyn
+  reactants:
+    Arithrazine:
+      amount: 1
+    Carbon:
+      amount: 1
+  products:
+    ryetalyn: 2
+
+- type: reaction
+  id: VgComNanobots
+  reactants:
+    nanobots:
+      amount: 1
+    UnstableMutagen:
+      amount: 5
+    silicate:
+      amount: 5
+    Iron:
+      amount: 10
+  products:
+    comnanobots: 2.5
+

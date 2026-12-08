@@ -322,7 +322,11 @@ public sealed partial class VgMetabolismSystem : EntitySystem
             foreach (var id in ent.Comp.Ticks.Keys.ToArray())
             {
                 if (!_present.Contains(id))
+                {
                     ent.Comp.Ticks.Remove(id);
+                    var left = new VgReagentLeftBodyEvent(id);
+                    RaiseLocalEvent(ent, ref left);
+                }
             }
         }
 
