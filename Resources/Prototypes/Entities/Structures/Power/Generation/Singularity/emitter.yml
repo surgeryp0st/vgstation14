@@ -62,14 +62,14 @@
     prototype: EmitterBolt
   - type: AutoShootGun
   - type: PowerConsumer
-    voltage: Medium
+    voltage: High # VG: vg13 has one kind of power cable (VgCable, SS14's HV network)
     drawRate: 5
   - type: NodeContainer
     examinable: true
     nodes:
       input:
         !type:CableDeviceNode
-        nodeGroupID: MVPower
+        nodeGroupID: HVPower # VG: vg13 has one kind of power cable (VgCable, SS14's HV network)
   - type: Electrified
     onHandInteract: false
     onInteractUsing: false

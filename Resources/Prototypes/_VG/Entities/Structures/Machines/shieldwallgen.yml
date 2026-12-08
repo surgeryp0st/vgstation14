@@ -40,14 +40,14 @@
   - type: AccessReader
     access: [["Command"]]
   - type: PowerConsumer
-    voltage: Medium
+    voltage: High # vg13's one cable is SS14's HV network
     drawRate: 0
   - type: NodeContainer
     examinable: true
     nodes:
       input:
         !type:CableDeviceNode
-        nodeGroupID: MVPower
+        nodeGroupID: HVPower # vg13's one cable is SS14's HV network
   - type: VgShieldWallGen
   - type: Damageable
     damageContainer: StructuralInorganic
