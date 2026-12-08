@@ -68,12 +68,14 @@ public sealed class VgLightCapOverlay : Overlay
         var handle = args.WorldHandle;
         var scale = res.Scale;
 
-        // The buffer's texture runs from the top left of what the viewport shows to its bottom right.
-        var topLeft = bounds.TopLeft;
-        var across = bounds.TopRight - topLeft;
-        var down = bounds.BottomLeft - topLeft;
+        // The buffer's texture runs from the bottom left of what the viewport shows to its top right (a render
+        // target's first row is the bottom of the screen). Taken the other way up, the tile corners slide against
+        // the floor whenever the view moves up or down.
+        var bottomLeft = bounds.BottomLeft;
+        var across = bounds.TopRight - bounds.TopLeft;
+        var up = bounds.TopLeft - bottomLeft;
         var worldToTile = WorldToTile(args.MapId, eye.Position.Position, bounds);
-        var uvToTile = new Matrix3x2(across.X, across.Y, down.X, down.Y, topLeft.X, topLeft.Y) * worldToTile;
+        var uvToTile = new Matrix3x2(across.X, across.Y, up.X, up.Y, bottomLeft.X, bottomLeft.Y) * worldToTile;
         if (!Matrix3x2.Invert(uvToTile, out var tileToUv))
             return;
 
