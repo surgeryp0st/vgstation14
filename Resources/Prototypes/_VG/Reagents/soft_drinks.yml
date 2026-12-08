@@ -1284,6 +1284,7 @@
 
 - type: vgReagent
   id: Grenadine
+  sport: 1.5 # vg13 sport
   # /datum/reagent/drink/grenadine
   metabolism: 0.4
   nutrimentFactor: 0.5

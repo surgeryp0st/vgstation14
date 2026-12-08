@@ -55,7 +55,7 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
     private VgScreenButton? _pull;
 
     /// <summary>vg13 in_throw_mode: the next click throws what's in the active hand there.</summary>
-    private bool _throwMode;
+    private bool ThrowMode => EntityManager.TryGetComponent<VgIntentComponent>(_player.LocalEntity, out var intent) && intent.ThrowMode;
 
     private VgIntent? _shownIntent;
     private string? _shownZone;
@@ -71,16 +71,16 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
     public void OnStateExited(GameplayState state)
     {
         CommandBinds.Unregister<VgCombatUIController>();
-        _throwMode = false;
         Detach();
     }
 
     /// <summary>vg13 ClickOn() in throw mode: throw the held item at the clicked spot, then throw mode goes off.</summary>
     private bool ThrowModeClick(in PointerInputCmdHandler.PointerInputCmdArgs args)
     {
-        if (!_throwMode || args.State != BoundKeyState.Down || !_timing.IsFirstTimePredicted)
+        if (!ThrowMode || args.State != BoundKeyState.Down || !_timing.IsFirstTimePredicted)
             return false;
-        _throwMode = false;
+        // vg13 throw_item(): throw mode goes off whether or not there was anything to throw.
+        EntityManager.RaisePredictiveEvent(new VgSetThrowModeEvent(false));
         PressKey(ContentKeyFunctions.ThrowItemInHand, args.Coordinates);
         return true;
     }
@@ -149,7 +149,7 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
         _drop.OnClicked += _ => PressKey(ContentKeyFunctions.Drop);
         _throw = Add("EAST-1:44,SOUTH+1:7", new Vector2(0.5f, 1), new UIBox2(16, 0, 32, 32));
         _throw.ToolTip = Loc.GetString("vg-hud-throw");
-        _throw.OnClicked += _ => _throwMode = !_throwMode;
+        _throw.OnClicked += _ => EntityManager.RaisePredictiveEvent(new VgSetThrowModeEvent(null));
 
         // ui_pull_resist: the pull icon (shown while pulling; a click lets go) on the left half, resist on the right.
         _pull = Add("EAST-2:26,SOUTH+1:7", new Vector2(0.5f, 1), new UIBox2(0, 0, 16, 32));
@@ -229,7 +229,7 @@ public sealed partial class VgCombatUIController : UIController, IOnStateEntered
         _move.ToolTip = Loc.GetString(walking ? "vg-hud-walking" : "vg-hud-running");
         _drop!.Layers = new[] { Icon(VgHudUIController.ScreenRsi, "act_drop") };
         _resist!.Layers = new[] { Icon(VgHudUIController.ScreenRsi, "act_resist") };
-        _throw!.Layers = new[] { Icon(VgHudUIController.ScreenRsi, _throwMode ? "act_throw_on" : "act_throw_off") };
+        _throw!.Layers = new[] { Icon(VgHudUIController.ScreenRsi, ThrowMode ? "act_throw_on" : "act_throw_off") };
         var pulling = EntityManager.TryGetComponent<PullerComponent>(_player.LocalEntity, out var puller) && puller.Pulling != null;
         _pull!.Layers = new[] { Icon(VgHudUIController.ScreenRsi, pulling ? "pull1" : "pull0") };
         _pull.Shown = pulling;

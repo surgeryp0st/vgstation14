@@ -878,6 +878,7 @@
 
 - type: vgReagent
   id: pomegranatesyrup
+  sport: 1.5 # vg13 sport
   # /datum/reagent/drink/pomegranatesyrup
   metabolism: 0.4
   nutrimentFactor: 0.5
@@ -1171,6 +1172,7 @@
 
 - type: vgReagent
   id: quantum
+  sport: 5 # vg13 sport
   # /datum/reagent/drink/cold/quantum
   metabolism: 0.4
   nutrimentFactor: 0.1

@@ -369,7 +369,8 @@ public abstract partial class SharedBuckleSystem
         else if (user != null)
             _adminLogger.Add(LogType.Action, LogImpact.Low, $"{ToPrettyString(user):player} buckled {ToPrettyString(buckle)} to {ToPrettyString(strap)}");
 
-        _audio.PlayPredicted(strap.Comp.BuckleSound, strap, user);
+        if (!EntityManager.System<Content.Shared._VG.Buckle.VgBuckleSystem>().PlaySound(strap, true)) // VG: vg13's click, to everyone
+            _audio.PlayPredicted(strap.Comp.BuckleSound, strap, user);
 
         SetBuckledTo(buckle, strap!);
         Appearance.SetData(strap, StrapVisuals.State, true);
@@ -447,6 +448,10 @@ public abstract partial class SharedBuckleSystem
         if (buckle.Comp.BuckledTo is not { } strap)
             return;
 
+        // VG: vg13 unlock_atom(): nobody comes off a glued bed or chair, short of it being destroyed.
+        if (HasComp<Content.Shared._VG.Glue.VgGluedComponent>(strap) && !TerminatingOrDeleted(strap) && !TerminatingOrDeleted(buckle))
+            return;
+
         if (!TryComp(strap, out StrapComponent? strapComp))
         {
             Log.Error($"Encountered buckle {ToPrettyString(buckle.Owner)} with invalid strap entity {ToPrettyString(strap)}");
@@ -464,7 +469,8 @@ public abstract partial class SharedBuckleSystem
         else if (user != null)
             _adminLogger.Add(LogType.Action, LogImpact.Low, $"{ToPrettyString(user):user} unbuckled {ToPrettyString(buckle):target} from {ToPrettyString(strap):strap}");
 
-        _audio.PlayPredicted(strap.Comp.UnbuckleSound, strap, user);
+        if (!EntityManager.System<Content.Shared._VG.Buckle.VgBuckleSystem>().PlaySound(strap, false)) // VG
+            _audio.PlayPredicted(strap.Comp.UnbuckleSound, strap, user);
 
         SetBuckledTo(buckle, null);
 

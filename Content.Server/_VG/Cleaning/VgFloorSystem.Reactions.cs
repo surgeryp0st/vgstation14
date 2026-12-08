@@ -23,8 +23,6 @@ namespace Content.Server._VG.Cleaning;
 /// </summary>
 public sealed partial class VgFloorSystem
 {
-    [Dependency] private MovementSpeedModifierSystem _speed = default!;
-    [Dependency] private VgMovementSystem _vgMovement = default!;
     [Dependency] private Content.Server._VG.Botany.Hydroponics.VgGrownSystem _grown = default!;
     [Dependency] private SharedPointLightSystem _lights = default!;
 
@@ -32,11 +30,6 @@ public sealed partial class VgFloorSystem
     public static readonly EntProtoId Gel = "VgPolyacrylateGel";
     public static readonly EntProtoId FruitSmudge = "VgFruitSmudge";
     public const string FuelSolution = "fuel";
-
-    /// <summary>
-    ///     Mobs whose speed counts something on their tile (vg13 adjust_slowdown()), to set right once they step off.
-    /// </summary>
-    private readonly HashSet<EntityUid> _slowedByTile = new();
 
     private static readonly TimeSpan FuelInterval = TimeSpan.FromSeconds(1);
     private TimeSpan _nextFuel;
@@ -259,24 +252,4 @@ public sealed partial class VgFloorSystem
     }
 
     #endregion
-
-    /// <summary>
-    ///     vg13 movement_tally_multiplier() looks at the turf every step: a mob stepping onto or off something that
-    ///     slows it down (glue) gets its speed worked out again.
-    /// </summary>
-    private void RefreshTileSlowdown(EntityUid mob)
-    {
-        if (!HasComp<VgMovementComponent>(mob))
-            return;
-
-        var slowed = _vgMovement.TileSlowdown(mob) != 1f;
-        if (!slowed && !_slowedByTile.Contains(mob))
-            return;
-
-        if (slowed)
-            _slowedByTile.Add(mob);
-        else
-            _slowedByTile.Remove(mob);
-        _speed.RefreshMovementSpeedModifiers(mob);
-    }
 }

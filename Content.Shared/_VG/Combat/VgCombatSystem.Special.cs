@@ -68,6 +68,34 @@ public sealed partial class VgCombatSystem
         Dirty(uid.Value, comp);
     }
 
+    /// <summary>vg13 in_throw_mode.</summary>
+    public bool InThrowMode(EntityUid uid)
+    {
+        return TryComp<VgIntentComponent>(uid, out var comp) && comp.ThrowMode;
+    }
+
+    /// <summary>
+    ///     vg13 throw_mode_on() and throw_mode_off(), or toggle_throw_mode() with no value: throw mode needs hands.
+    /// </summary>
+    public void SetThrowMode(EntityUid? uid, bool? on)
+    {
+        if (!TryComp<VgIntentComponent>(uid, out var comp))
+            return;
+
+        var value = on ?? !comp.ThrowMode;
+        if (value == comp.ThrowMode)
+            return;
+
+        if (value && _hands.GetHandCount(uid.Value) == 0)
+        {
+            _vgPopup.Self(uid.Value, Loc.GetString("vg-throw-no-hands"), uid.Value, Content.Shared.Popups.PopupType.SmallCaution);
+            return;
+        }
+
+        comp.ThrowMode = value;
+        Dirty(uid.Value, comp);
+    }
+
     private void ResetAttackType(EntityUid uid, VgIntentComponent comp)
     {
         if (comp.AttackType == VgAttackType.Normal)
@@ -292,10 +320,38 @@ public sealed partial class VgCombatSystem
     /// </summary>
     private bool TryKickObject(EntityUid user, EntityUid target, VgIntentComponent comp)
     {
-        if (comp.Intent != VgIntent.Harm || comp.AttackType != VgAttackType.Kick || HasComp<PacifiedComponent>(user) ||
-            !CanKick(user, target))
-        {
+        if (comp.Intent != VgIntent.Harm || comp.AttackType == VgAttackType.Normal || HasComp<PacifiedComponent>(user))
             return false;
+
+        // vg13 /obj/bite_act(): a toggled bite on something breakable.
+        if (comp.AttackType == VgAttackType.Bite)
+        {
+            if (!CanBite(user) || !TryComp<Content.Shared._VG.Objects.VgBreakableComponent>(target, out var bitten) || !bitten.Unarmed)
+                return false;
+
+            // The server's: the client only knows the click is taken.
+            if (_net.IsClient)
+                return true;
+
+            var bite = new Content.Shared._VG.Objects.VgBiteObjectEvent(user);
+            RaiseLocalEvent(target, ref bite);
+            if (!bite.Handled)
+                return false;
+
+            DelayNextAttack(user, BiteDelay);
+            AttackAnimation(user, target, user);
+            return true;
+        }
+
+        if (comp.AttackType != VgAttackType.Kick || !CanKick(user, target))
+            return false;
+
+        // vg13 /obj/item/kick_act() and /obj/kick_act(): items are kicked around, breakable objects kicked in. The
+        // server does it; the client only knows the click is taken (and doesn't pick the item up instead).
+        if (_net.IsClient && (HasComp<Content.Shared.Item.ItemComponent>(target) ||
+                              HasComp<Content.Shared._VG.Objects.VgBreakableComponent>(target)))
+        {
+            return true;
         }
 
         var ev = new VgKickObjectEvent(user);

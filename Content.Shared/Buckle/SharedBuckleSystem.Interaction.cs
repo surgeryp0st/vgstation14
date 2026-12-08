@@ -38,12 +38,28 @@ public abstract partial class SharedBuckleSystem
 
     private void OnCanDropTarget(EntityUid uid, StrapComponent component, ref CanDropTargetEvent args)
     {
+        // VG: vg13 MouseDropTo(): any mob may be dragged onto a bed or chair; buckle_mob() decides (on the server).
+        if (EntityManager.System<Content.Shared._VG.Buckle.VgBuckleSystem>().Handles(uid, args.User))
+        {
+            args.CanDrop = HasComp<BuckleComponent>(args.Dragged);
+            args.Handled = true;
+            return;
+        }
+
         args.CanDrop = StrapCanDragDropOn(uid, args.User, uid, args.Dragged, component);
         args.Handled = true;
     }
 
     private void OnStrapDragDropTarget(EntityUid uid, StrapComponent component, ref DragDropTargetEvent args)
     {
+        // VG: vg13 buckle_mob()/buckle_chair().
+        if (EntityManager.System<Content.Shared._VG.Buckle.VgBuckleSystem>().Handles(uid, args.User))
+        {
+            EntityManager.System<Content.Shared._VG.Buckle.VgBuckleSystem>().MouseDrop((uid, component), args.Dragged, args.User);
+            args.Handled = true;
+            return;
+        }
+
         if (!StrapCanDragDropOn(uid, args.User, uid, args.Dragged, component))
             return;
 
@@ -98,6 +114,13 @@ public abstract partial class SharedBuckleSystem
         if (!component.Enabled)
             return;
 
+        // VG: vg13 attack_hand() on a bed or chair only lets out whoever is in it.
+        if (EntityManager.System<Content.Shared._VG.Buckle.VgBuckleSystem>().Handles(uid, args.User))
+        {
+            args.Handled = EntityManager.System<Content.Shared._VG.Buckle.VgBuckleSystem>().AttackHand((uid, component), args.User);
+            return;
+        }
+
         if (!TryComp(args.User, out BuckleComponent? buckle))
             return;
 
@@ -131,6 +154,10 @@ public abstract partial class SharedBuckleSystem
         if (args.Handled)
             return;
 
+        // VG: vg13 has no unbuckling by clicking on the one buckled in: that's a click on them.
+        if (EntityManager.System<Content.Shared._VG.Buckle.VgBuckleSystem>().HandlesBuckled(ent, args.User))
+            return;
+
         if (ent.Comp.BuckledTo != null)
             args.Handled = TryUnbuckle(ent!, args.User, popup: true);
 
@@ -141,6 +168,18 @@ public abstract partial class SharedBuckleSystem
     {
         if (args.Hands == null || !args.CanAccess || !args.CanInteract || !component.Enabled)
             return;
+
+        // VG: vg13's one verb, Buckle In/Out.
+        if (EntityManager.System<Content.Shared._VG.Buckle.VgBuckleSystem>().Handles(uid, args.User))
+        {
+            var vgUser = args.User;
+            args.Verbs.Add(new InteractionVerb
+            {
+                Text = Loc.GetString("vg-buckle-verb-in-out"),
+                Act = () => EntityManager.System<Content.Shared._VG.Buckle.VgBuckleSystem>().BuckleInOut((uid, component), vgUser),
+            });
+            return;
+        }
 
         // Note that for whatever bloody reason, buckle component has its own interaction range. Additionally, this
         // range can be set per-component, so we have to check a modified InRangeUnobstructed for every verb.
@@ -218,6 +257,10 @@ public abstract partial class SharedBuckleSystem
             return;
 
         if (!CanUnbuckle((uid, component), args.User, false))
+            return;
+
+        // VG: no such verb on the one buckled in.
+        if (EntityManager.System<Content.Shared._VG.Buckle.VgBuckleSystem>().HandlesBuckled((uid, component), args.User))
             return;
 
         InteractionVerb verb = new()

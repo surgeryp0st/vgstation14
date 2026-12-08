@@ -45,6 +45,7 @@
 
 - type: vgReagent
   id: Sugar
+  sport: 1.5 # vg13 sport
   nutrimentFactor: 0.5
 
 - type: vgReagent

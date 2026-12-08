@@ -23,6 +23,8 @@ public sealed partial class VgDouseTileReaction : ITileReaction
             return FixedPoint2.Zero;
 
         entityManager.System<VgFireSystem>().Douse(tile.GridUid, tile.GridIndices);
+        // vg13 water reaction_turf(): the glue on the floor is washed away.
+        entityManager.System<Content.Shared._VG.Glue.VgGlueSystem>().CleanTile(tile.GridUid, tile.GridIndices);
         return FixedPoint2.Zero;
     }
 }

@@ -62,6 +62,7 @@ public sealed partial class VgCombatSystem : EntitySystem
     [Dependency] private VgGrabSystem _grab = default!;
     [Dependency] private SharedVgBodySystem _body = default!;
     [Dependency] private StandingStateSystem _standing = default!;
+    [Dependency] private VgShieldSystem _shield = default!;
 
     private static readonly SoundSpecifier MissSound = new SoundPathSpecifier("/Audio/Weapons/punchmiss.ogg");
     private static readonly SoundSpecifier ThudSound = new SoundPathSpecifier("/Audio/Effects/thudswoosh.ogg");
@@ -102,6 +103,7 @@ public sealed partial class VgCombatSystem : EntitySystem
         SubscribeAllEvent<VgSetIntentEvent>(OnSetIntentEvent);
         SubscribeAllEvent<VgSetZoneEvent>(OnSetZoneEvent);
         SubscribeAllEvent<VgToggleAttackTypeEvent>((ev, args) => ToggleAttackType(args.SenderSession.AttachedEntity, ev.Type));
+        SubscribeAllEvent<VgSetThrowModeEvent>((ev, args) => SetThrowMode(args.SenderSession.AttachedEntity, ev.On));
 
         var binds = CommandBinds.Builder;
         foreach (var (function, intent) in VgKeyFunctions.Intents)
@@ -118,6 +120,8 @@ public sealed partial class VgCombatSystem : EntitySystem
         // vg13 a-kick / a-bite: toggle the special attack.
         binds.Bind(VgKeyFunctions.VgKick, InputCmdHandler.FromDelegate(s => ToggleAttackType(s?.AttachedEntity, VgAttackType.Kick), handle: false, outsidePrediction: false));
         binds.Bind(VgKeyFunctions.VgBite, InputCmdHandler.FromDelegate(s => ToggleAttackType(s?.AttachedEntity, VgAttackType.Bite), handle: false, outsidePrediction: false));
+        // vg13 toggle-throw-mode.
+        binds.Bind(VgKeyFunctions.VgThrowMode, InputCmdHandler.FromDelegate(s => SetThrowMode(s?.AttachedEntity, null), handle: false, outsidePrediction: false));
         binds.Register<VgCombatSystem>();
     }
 
@@ -323,6 +327,14 @@ public sealed partial class VgCombatSystem : EntitySystem
         if (TrySpecialAttack(user, target, comp))
             return true;
 
+        // vg13 /mob/living/carbon/human/attack_hand(): (M != src) && check_shields(0, M), whatever the intent.
+        if (HasComp<VgBodyComponent>(target) && _shield.CheckShields(target, 0, user))
+        {
+            Visible(user, target, Loc.GetString("vg-shield-touch",
+                ("user", Identity.Entity(user, EntityManager)), ("target", Identity.Entity(target, EntityManager))));
+            return true;
+        }
+
         switch (comp.Intent)
         {
             case VgIntent.Disarm:
@@ -445,6 +457,10 @@ public sealed partial class VgCombatSystem : EntitySystem
     /// </summary>
     public bool TryAimMelee(EntityUid user, EntityUid target, EntityUid weapon, ref DamageSpecifier damage)
     {
+        // vg13 /mob/living/carbon/attack_animal(): check_shields(0, M) before an animal's attack lands.
+        if (!HasComp<VgIntentComponent>(user) && user != target && HasComp<MobStateComponent>(target) && _shield.CheckShields(target, 0, user))
+            return false;
+
         if (!TryComp<VgIntentComponent>(user, out var comp) || !HasComp<MobStateComponent>(target))
             return true;
 
@@ -453,8 +469,9 @@ public sealed partial class VgCombatSystem : EntitySystem
         if (weapon == user)
             return Punch(user, target, comp, random, ref damage);
 
+        // vg13 carbon/attacked_by() for carbons that aren't human: no zones, but shields all the same.
         if (!TryComp<VgBodyComponent>(target, out var body))
-            return true;
+            return user == target || !_shield.CheckShields(target, damage.GetTotal().Float(), weapon);
 
         // vg13 carbon/attacked_by(). You can't miss yourself.
         var zone = target == user ? VgLimbs.CheckZone(comp.Zone) : ZoneWithMissChance(comp.Zone, target, random);
@@ -491,6 +508,10 @@ public sealed partial class VgCombatSystem : EntitySystem
         // vg13 attacked_by(): a hulk hits twice as hard with anything.
         if (VgMutations.Has(EntityManager, user, VgMutations.Hulk))
             damage *= 2;
+
+        // vg13 attacked_by(): (user != src) && check_shields(power, I).
+        if (user != target && _shield.CheckShields(target, damage.GetTotal().Float(), weapon))
+            return false;
 
         if (body.Limbs.TryGetValue(zone, out var limb))
         {

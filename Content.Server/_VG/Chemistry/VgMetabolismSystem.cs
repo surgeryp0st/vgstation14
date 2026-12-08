@@ -94,6 +94,43 @@ public sealed partial class VgMetabolismSystem : EntitySystem
         SubscribeLocalEvent<TemperatureComponent, VgMoveBodyTemperatureEvent>(OnMoveTemperature);
         SubscribeLocalEvent<VgMetabolismComponent, VgEmoteEvent>(OnEmote);
         SubscribeLocalEvent<VgMetabolismComponent, VgModifyRadiationEvent>(OnModifyRadiation);
+        SubscribeLocalEvent<VgMetabolismComponent, Content.Shared._VG.Movement.VgGetSportinessEvent>(OnGetSportiness);
+    }
+
+    /// <summary>
+    ///     vg13 reagents.has_reagent(): whether any of it is in the mob's blood.
+    /// </summary>
+    public bool HasReagent(EntityUid uid, ProtoId<Content.Shared.Chemistry.Reagent.ReagentPrototype> reagent)
+    {
+        return TryComp<BloodstreamComponent>(uid, out var bloodstream) &&
+               _solutions.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals) &&
+               chemicals.GetTotalPrototypeQuantity(reagent) > FixedPoint2.Zero;
+    }
+
+    /// <summary>
+    ///     vg13 /datum/reagents/proc/get_sportiness(): every reagent's sport, multiplied together.
+    /// </summary>
+    public float GetSportiness(EntityUid uid)
+    {
+        var sportiness = 1f;
+        if (!TryComp<BloodstreamComponent>(uid, out var bloodstream) ||
+            !_solutions.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemicals))
+        {
+            return sportiness;
+        }
+
+        foreach (var quantity in chemicals.Contents)
+        {
+            if (_proto.TryIndex<VgReagentPrototype>(quantity.Reagent.Prototype, out var vg))
+                sportiness *= vg.Sport;
+        }
+
+        return sportiness;
+    }
+
+    private void OnGetSportiness(Entity<VgMetabolismComponent> ent, ref Content.Shared._VG.Movement.VgGetSportinessEvent args)
+    {
+        args.Sportiness *= GetSportiness(ent);
     }
 
     private void OnEmote(Entity<VgMetabolismComponent> ent, ref VgEmoteEvent args)

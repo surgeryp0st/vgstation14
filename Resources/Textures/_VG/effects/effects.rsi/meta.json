@@ -17,9 +17,6 @@
       "name": "greenglow"
     },
     {
-      "name": "glue"
-    },
-    {
       "name": "shieldwall",
       "directions": 8,
       "delays": [

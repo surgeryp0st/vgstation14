@@ -444,8 +444,6 @@
   tileReactions: # VG: vg13 water puts out fires and what burns on the tile, cooling the air only a little
   - !type:VgDouseTileReaction { }
   - !type:VgWetTileReaction { } # VG: and 3 units wet the floor for 80 seconds (vg13 has no puddles)
-  - !type:VgCleanTileReaction # VG: and washes away glue
-    only: [ VgGlue ]
   reactiveEffects: # VG: and burning people it touches
     Extinguish:
       methods: [ Touch ]

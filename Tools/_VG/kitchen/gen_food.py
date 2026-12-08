@@ -268,6 +268,11 @@ def main():
         plate_icon = (vg_food.strip(f.var('plate_icon')) or '').strip()
         if plate_icon and plate_icon != 'fullycustom':
             comps += ['  - type: VgPlateIcon', f'    state: {yaml_str(plate_icon)}']
+        if path == SNACKS + '/pie' or path.startswith(SNACKS + '/pie/'):
+            # snacks/pie throw_impact(): splats in a face, a smudge where it lands.
+            comps += ['  - type: VgPie']
+        if path == SNACKS + '/explosive_pie':
+            comps += ['  - type: VgPie', '    explosive: true']
         if path == SNACKS + '/icecream' or path.startswith(SNACKS + '/icecream/'):
             comps += ['  - type: VgIcecream']
         if path == SNACKS + '/chococoin':

@@ -479,9 +479,9 @@
   id: VgYouToolInventory
   categories:
   - name: vg-vend-category-products
-    icon: { entity: CableApcStack }
+    icon: { entity: VgCableCoilRandom }
     startingInventory:
-      CableApcStack: 10
+      VgCableCoilRandom: 10
       Crowbar: 5
       Welder: 3
       Wirecutter: 5
@@ -891,6 +891,7 @@
       ClothingHeadHatPwig: 3
       VgClothingHeadSyndieFootballHelmet: 5
       VgClothingSuitSyndieFootball: 5
+      VgGlueTemp: 1
 
 - type: vgVending
   id: VendingMachineTheater

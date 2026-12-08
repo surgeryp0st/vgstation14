@@ -33,6 +33,10 @@ public sealed partial class DamageOtherOnHitSystem : SharedDamageOtherOnHitSyste
         if (TerminatingOrDeleted(args.Target))
             return;
 
+        // VG: a vg13 throw does vg13's throwforce (VgThrowHitSystem) in place of this.
+        if (EntityManager.System<Content.Server._VG.Combat.VgThrowHitSystem>().ReplacesThrownDamage(uid))
+            return;
+
         var dmg = _damageable.ChangeDamage(args.Target, component.Damage * _damageable.UniversalThrownDamageModifier, component.IgnoreResistances, origin: args.Component.Thrower);
 
         // Log damage only for mobs. Useful for when people throw spears at each other, but also avoids log-spam when explosions send glass shards flying.

@@ -5731,6 +5731,8 @@
         Quantity: 3
   - type: Edible
     transferAmount: 5
+  - type: VgPie
+    explosive: true
   - type: VgFood
     flags: [Sweet]
 
@@ -11213,6 +11215,7 @@
     transferAmount: 3
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Sweet]
 
@@ -11241,6 +11244,7 @@
     transferAmount: 3
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Sweet]
 
@@ -11265,6 +11269,7 @@
     transferAmount: 3
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Sweet]
 
@@ -11293,6 +11298,7 @@
     transferAmount: 3
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Meat]
 
@@ -11317,6 +11323,7 @@
     transferAmount: 3
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Sweet]
 
@@ -11345,6 +11352,7 @@
     transferAmount: 3
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Sweet]
 
@@ -11369,6 +11377,7 @@
     transferAmount: 3
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Sweet]
 
@@ -11395,6 +11404,7 @@
     transferAmount: 3
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Sweet]
 
@@ -11427,6 +11437,7 @@
     transferAmount: 3
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Meat]
 
@@ -11451,6 +11462,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 3
+  - type: VgPie
   - type: VgFood
     flags: [Sweet]
 
@@ -11475,6 +11487,7 @@
         Quantity: 5
   - type: Edible
     transferAmount: 3
+  - type: VgPie
   - type: VgFood
     flags: [Sweet]
 
@@ -11503,6 +11516,7 @@
     transferAmount: 3
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Sweet]
 
@@ -11527,6 +11541,7 @@
     transferAmount: 3
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Meat]
 
@@ -11553,6 +11568,7 @@
     transferAmount: 2
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Meat]
 
@@ -11577,6 +11593,7 @@
     transferAmount: 3
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Meat, Sweet]
 
@@ -11601,6 +11618,7 @@
     transferAmount: 2
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Sweet]
     fillingColor: "#462B20"
@@ -11628,6 +11646,7 @@
     transferAmount: 10
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Sweet]
 
@@ -11652,6 +11671,7 @@
     transferAmount: 3
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Sweet]
 
@@ -11676,6 +11696,7 @@
     transferAmount: 3
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Sweet]
 
@@ -11702,6 +11723,7 @@
     transferAmount: 2
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Sweet]
 
@@ -11728,6 +11750,7 @@
     transferAmount: 3
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Sweet]
 
@@ -11752,6 +11775,7 @@
     transferAmount: 2
     trash:
     - VgTrashPietin
+  - type: VgPie
   - type: VgFood
     flags: [Meat]
 

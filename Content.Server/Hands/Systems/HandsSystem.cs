@@ -174,10 +174,16 @@ namespace Content.Server.Hands.Systems
             if (ev.Cancelled)
                 return true;
 
+            // VG: vg13 glue: "It's stuck to your hand!"
+            if (EntityManager.System<Content.Shared._VG.Glue.VgGlueSystem>().StuckThrow(player, throwEnt.Value))
+                return false;
+
             // This can grief the above event so we raise it afterwards
             if (IsHolding((player, hands), throwEnt, out _) && !TryDrop(player, throwEnt.Value))
                 return false;
 
+            // VG: vg13 throw_item() throws at the turf clicked, with the item's own range and speed.
+            EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().HandThrow(player, ev.ItemUid, _transformSystem.ToMapCoordinates(coordinates));
             _throwingSystem.TryThrow(ev.ItemUid, ev.Direction, ev.ThrowSpeed, ev.PlayerUid, compensateFriction: !HasComp<LandAtCursorComponent>(ev.ItemUid));
 
             return true;

@@ -116,6 +116,8 @@ namespace Content.Server.Chemistry.EntitySystems
                     // In this instance, we check individually for each reagent's TileReaction
                     // This is not doing chemical reactions!
                     var contents = solution.Solution;
+                    // VG: vg13 puffs react with everything on the turfs they cross
+                    EntityManager.System<Content.Shared._VG.Glue.VgGlueSystem>().VaporTile(xform.GridUid.Value, tile.GridIndices, contents);
                     foreach (var reagentQuantity in contents.Contents.ToArray())
                     {
                         // Check if the reagent is empty

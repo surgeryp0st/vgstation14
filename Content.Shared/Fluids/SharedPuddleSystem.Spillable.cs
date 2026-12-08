@@ -154,13 +154,13 @@ public abstract partial class SharedPuddleSystem
         // First update the hit count so anything that is not reactive wont count towards the total!
         foreach (var hit in args.HitEntities)
         {
-            if (!_reactiveQuery.HasComp(hit))
+            if (!_reactiveQuery.HasComp(hit) && !VgSplashable(hit)) // VG
                 hitCount -= 1;
         }
 
         foreach (var hit in args.HitEntities)
         {
-            if (!_reactiveQuery.HasComp(hit))
+            if (!_reactiveQuery.HasComp(hit) && !VgSplashable(hit)) // VG
                 continue;
 
             var splitSolution = _solutionContainerSystem.SplitSolution(soln.Value, totalSplit / hitCount);

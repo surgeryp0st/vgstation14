@@ -124,14 +124,15 @@
 - { vg: /obj/item/device/multitool, id: VgMultitool, ss14: Multitool, drop: [ red-unlit, yellow-unlit ], states: { green-unlit: "-" } }
 - { vg: /obj/item/device/t_scanner, id: VgTScanner, ss14: TRayScanner, states: { tray-on: ":t-ray1" } }
 - { vg: /obj/item/device/analyzer, id: VgAnalyzer, ss14: GasAnalyzer, states: { working: ":atmos" } }
-- { vg: /obj/item/device/flash, id: VgFlash, ss14: Flash, states: { burnt: ":flashburnt", flashing: "~:flash2" } }
+- { vg: /obj/item/device/flash, id: VgFlash, ss14: Flash, states: { burnt: ":flashburnt", flashing: "~:flash2" }, components: [ { type: VgIgnoreBlocking } ] }
 - vg: /obj/item/device/flashlight
   id: VgFlashlight
   ss14: FlashlightLantern
   states: { flashlight-overlay: "~:flashlight-on", flashlight-on: ":flashlight-on", inhand-left-light: "-", inhand-right-light: "-" }
-- { vg: /obj/item/device/flashlight/lamp, id: VgFlashlightLamp, ss14: LampGold, states: { lampgreen-on: "~:lamp-on" } }
-- { vg: /obj/item/device/flashlight/lamp/green, id: VgFlashlightLampGreen, ss14: Lamp, states: { lamp-on: "~:lampgreen-on" } }
-- { vg: /obj/item/device/flashlight/lantern, id: VgFlashlightLantern, ss14: Lantern, states: { lantern-on: "~:lantern-on" } }
+  components: [ { type: VgBreakable, health: 30, damageArmor: 10, damageResist: 10, fragments: [ LightBulbBroken, CableApcStack1 ], damagedExamineText: vg-breakable-examine-dented, takeHitText: [ vg-breakable-word-denting ], takeHitText2: [ vg-breakable-word-dents ], breaksText: vg-breakable-word-breaks-apart, glancedSound: { path: /Audio/_VG/Items/metal_impact.ogg }, breaksSound: { path: /Audio/_VG/Effects/Glassbr1.ogg } } ]
+- { vg: /obj/item/device/flashlight/lamp, id: VgFlashlightLamp, ss14: LampGold, states: { lampgreen-on: "~:lamp-on" }, components: [ { type: VgBreakable, health: 30, damageArmor: 10, damageResist: 10, fragments: [ LightBulbBroken, CableApcStack1 ], damagedExamineText: vg-breakable-examine-dented, takeHitText: [ vg-breakable-word-denting ], takeHitText2: [ vg-breakable-word-dents ], breaksText: vg-breakable-word-breaks-apart, glancedSound: { path: /Audio/_VG/Items/metal_impact.ogg }, breaksSound: { path: /Audio/_VG/Effects/Glassbr1.ogg } } ] }
+- { vg: /obj/item/device/flashlight/lamp/green, id: VgFlashlightLampGreen, ss14: Lamp, states: { lamp-on: "~:lampgreen-on" }, components: [ { type: VgBreakable, health: 30, damageArmor: 10, damageResist: 10, fragments: [ LightBulbBroken, CableApcStack1 ], damagedExamineText: vg-breakable-examine-dented, takeHitText: [ vg-breakable-word-denting ], takeHitText2: [ vg-breakable-word-dents ], breaksText: vg-breakable-word-breaks-apart, glancedSound: { path: /Audio/_VG/Items/metal_impact.ogg }, breaksSound: { path: /Audio/_VG/Effects/Glassbr1.ogg } } ] }
+- { vg: /obj/item/device/flashlight/lantern, id: VgFlashlightLantern, ss14: Lantern, states: { lantern-on: "~:lantern-on" }, components: [ { type: VgBreakable, health: 30, damageArmor: 10, damageResist: 10, fragments: [ LightBulbBroken, CableApcStack1 ], damagedExamineText: vg-breakable-examine-dented, takeHitText: [ vg-breakable-word-denting ], takeHitText2: [ vg-breakable-word-dents ], breaksText: vg-breakable-word-breaks-apart, glancedSound: { path: /Audio/_VG/Items/metal_impact.ogg }, breaksSound: { path: /Audio/_VG/Effects/Glassbr1.ogg } } ] }
 - { vg: /obj/item/weapon/extinguisher, id: VgExtinguisher, ss14: FireExtinguisher, states: { fire_extinguisher_open: ":fire_extinguisher1" } }
 - { vg: /obj/item/device/radio, id: VgRadio, ss14: RadioHandheld, states: { walkietalkie-on: "-", walkietalkie-active: "-" } }
 - { vg: /obj/item/device/gps/planetary, id: VgGpsPlanetary, ss14: HandheldGPSBasic, states: { active: "-" } }
@@ -144,7 +145,7 @@
 - { vg: /obj/item/weapon/cell, id: VgCell, ss14: PowerCellMedium, all: false, states: { o1: ":cell-o1", o2: ":cell-o2" } }
 - { vg: /obj/item/weapon/cell/crap, id: VgCellCrap, ss14: PowerCellSmall, all: false, states: { o1: ":cell-o1", o2: ":cell-o2" } }
 - { vg: /obj/item/weapon/cell/high, id: VgCellHigh, ss14: PowerCellHigh, all: false, states: { o1: ":cell-o1", o2: ":cell-o2" } }
-- { vg: /obj/item/weapon/shield/riot, id: VgShieldRiot, ss14: RiotShield, all: false }
+- { vg: /obj/item/weapon/shield/riot, id: VgShieldRiot, ss14: RiotShield, all: false, components: [ { type: VgShield, batonBash: true } ] }
 - { vg: /obj/item/weapon/handcuffs, id: VgHandcuffs, ss14: Handcuffs }
 # The syndicate and homemade soaps still follow Soap and pick their own states of its sheet, fill levels and in-hands included.
 - { vg: /obj/item/weapon/soap, id: VgSoap, ss14: Soap, all: false, keep: "(gibs|syndie|nt|deluxe)-.*", states: { soap-1: ":soap", soap-2: ":soap", soap-3: ":soap" } }
@@ -540,6 +541,7 @@
   id: VgFlashlightPen
   base: VgFlashlight
   states: { flashlight-overlay: "~:penlight-on", flashlight-on: ":penlight-on" }
+  components: [ { type: VgBreakable, health: 10, damageArmor: 10, damageResist: 10, fragments: [ LightBulbBroken, CableApcStack1 ], damagedExamineText: vg-breakable-examine-dented, takeHitText: [ vg-breakable-word-denting ], takeHitText2: [ vg-breakable-word-dents ], breaksText: vg-breakable-word-breaks-apart, glancedSound: { path: /Audio/_VG/Items/metal_impact.ogg }, breaksSound: { path: /Audio/_VG/Effects/Glassbr1.ogg } } ]
 - { vg: /obj/item/weapon/storage/bag/bookbag, id: VgBookbag, ss14: BooksBag }
 - { vg: /obj/item/weapon/storage/belt/slim, id: VgBeltSlim, base: VgBeltUtility }
 - { vg: /obj/item/device/pcmc/paramed, id: VgPcmcParamed, ss14: HandheldCrewMonitor, states: { screen: "~:pcmcon" } }

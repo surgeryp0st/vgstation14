@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/messiness.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "pied",
+      "directions": 4
+    },
+    {
+      "name": "voxpied",
+      "directions": 4
+    },
+    {
+      "name": "insectpied",
+      "directions": 4
+    },
+    {
+      "name": "greypied",
+      "directions": 4
+    },
+    {
+      "name": "pied-2",
+      "directions": 4
+    },
+    {
+      "name": "voxpied-2",
+      "directions": 4
+    },
+    {
+      "name": "insectpied-2",
+      "directions": 4
+    },
+    {
+      "name": "greypied-2",
+      "directions": 4
+    }
+  ]
+}

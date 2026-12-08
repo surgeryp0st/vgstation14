@@ -1,6 +1,6 @@
 # vg13 reagents its plants and recipes use that the port still lacked (vgstation13 reagents_paint.dm, reagents_drink.dm,
 # reagents_drug.dm, reagents_ethanol.dm).
-# Not ported: flax oil as a paint pigment, sportiness (sport drink, pomegranate juice), squash shrinking non-dwarves
+# Not ported: flax oil as a paint pigment, sportiness on the treadmill, squash shrinking non-dwarves
 # into dwarves and breaking every bone when it wears off (dwarfism is genetics), the bottle of stout.
 
 - type: reagent
@@ -28,6 +28,7 @@
 
 - type: vgReagent
   id: pomegranatejuice
+  sport: 1.5 # vg13 sport
   # /datum/reagent/drink/pomegranatejuice
   metabolism: 0.4
   nutrimentFactor: 0.5 # 2.5 * REAGENTS_METABOLISM
@@ -43,6 +44,7 @@
 
 - type: vgReagent
   id: sportdrink
+  sport: 5 # vg13 sport
   # /datum/reagent/drink/sportdrink
   metabolism: 0.01
   nutrimentFactor: 0.1 # the drink base's 0.5 * REAGENTS_METABOLISM

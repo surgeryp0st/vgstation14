@@ -22,6 +22,23 @@ public static class VgKeyFunctions
     // vg13 resist (B in hotkey mode, and the HUD's resist button).
     public static readonly BoundKeyFunction VgResist = "VgResist";
 
+    /// <summary>vg13 toggle-throw-mode (End).</summary>
+    public static readonly BoundKeyFunction VgThrowMode = "VgThrowMode";
+
+    // vg13 northface, southface, eastface and westface (Ctrl + an arrow key).
+    public static readonly BoundKeyFunction VgFaceNorth = "VgFaceNorth";
+    public static readonly BoundKeyFunction VgFaceSouth = "VgFaceSouth";
+    public static readonly BoundKeyFunction VgFaceEast = "VgFaceEast";
+    public static readonly BoundKeyFunction VgFaceWest = "VgFaceWest";
+
+    public static readonly (BoundKeyFunction Function, Robust.Shared.Maths.Direction Dir)[] Faces =
+    {
+        (VgFaceNorth, Robust.Shared.Maths.Direction.North),
+        (VgFaceSouth, Robust.Shared.Maths.Direction.South),
+        (VgFaceEast, Robust.Shared.Maths.Direction.East),
+        (VgFaceWest, Robust.Shared.Maths.Direction.West),
+    };
+
     public static readonly BoundKeyFunction VgZoneHead = "VgZoneHead";
     public static readonly BoundKeyFunction VgZoneEyes = "VgZoneEyes";
     public static readonly BoundKeyFunction VgZoneMouth = "VgZoneMouth";

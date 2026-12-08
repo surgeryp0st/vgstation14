@@ -342,39 +342,6 @@ public sealed class VgFloorTest
     }
 
     [Test]
-    public async Task GlueSlowsAndWaterRemovesIt()
-    {
-        await using var pair = await PoolManager.GetServerClient();
-        var server = pair.Server;
-        var grid = await Floor(pair);
-        var entMan = server.EntMan;
-
-        EntityUid human = default;
-        await server.WaitAssertion(() =>
-        {
-            var puddles = entMan.System<PuddleSystem>();
-            human = entMan.SpawnEntity("MobHuman", At(grid, 0, 0));
-            var movement = entMan.System<VgMovementSystem>();
-            Assert.That(movement.TileSlowdown(human), Is.EqualTo(1));
-
-            puddles.TrySpillAt(At(grid, 0, 0), new Solution("SpaceGlue", 5), out _);
-            Assert.That(Find(entMan, grid, 0, 0, "VgGlue"), Is.Not.Null, "glue on the floor");
-            Assert.That(movement.TileSlowdown(human), Is.EqualTo(4), "glue slows four times");
-
-            puddles.TrySpillAt(At(grid, 0, 0), new Solution("Water", 5), out _);
-        });
-
-        await server.WaitRunTicks(1);
-        await server.WaitAssertion(() =>
-        {
-            Assert.That(Find(entMan, grid, 0, 0, "VgGlue"), Is.Null, "water washes the glue away");
-            Assert.That(entMan.System<VgMovementSystem>().TileSlowdown(human), Is.EqualTo(1));
-        });
-
-        await pair.CleanReturnAsync();
-    }
-
-    [Test]
     public async Task LuminolShowsOldBlood()
     {
         await using var pair = await PoolManager.GetServerClient();

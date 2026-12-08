@@ -141,7 +141,7 @@ public sealed partial class VgShowerSystem : EntitySystem
         }
     }
 
-    private void Clean(EntityUid uid)
+    public void Clean(EntityUid uid)
     {
         // vg13 clean_blood(): bloody clothes, hands, shoes and feet.
         RemComp<Content.Shared._VG.Body.VgBloodStainedComponent>(uid);

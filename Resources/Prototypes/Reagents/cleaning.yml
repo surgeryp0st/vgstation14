@@ -33,7 +33,6 @@
     cleanCost: 0.01
   - !type:VgDecontaminateTileReaction {} # VG: vg13 bleach washes plasma out of things on the floor
   - !type:VgCleanTileReaction {} # VG: and cleans away gibs and other mess
-  - !type:VgCleanBloodTileReaction { } # VG: vg13 bleach washes the blood off everything on the floor
 
 - type: reagent
   id: SpaceCleaner
@@ -50,8 +49,7 @@
       cleanCost: 0.1
     - !type:CleanDecalsReaction
       cleanCost: 0.1
-    - !type:VgCleanTileReaction # VG: vg13 space cleaner cleans away gibs and other mess (1 unit)
-      minVolume: 1
+    - !type:VgCleanTileReaction {} # VG: vg13 space cleaner cleans away gibs and other mess
 
 - type: reagent
   id: SoapReagent
@@ -97,9 +95,7 @@
   boilingPoint: 290.0 # Glycerin
   meltingPoint: 18.2
   tileReactions:
-  - !type:VgWetTileReaction # VG: vg13 lube lubes the floor (1 unit, 80 seconds) instead of leaving a puddle
-    kind: Lube
-    minVolume: 1
+  - !type:SpillTileReaction
   friction: 0.05
 
 - type: reagent
@@ -112,9 +108,9 @@
   boilingPoint: 250.0
   meltingPoint: 380.0
   tileReactions:
-  - !type:VgMessTileReaction # VG: vg13 glue leaves sticky glue on the floor
-    mess: VgGlue
-  viscosity: 0.5
+  - !type:SpillTileReaction
+  - !type:VgGlueTileReaction # VG: vg13's glue on the floor ("The floor is sticky!") in place of SS14's sticky puddle
+  viscosity: 0 # VG
   reactiveEffects:
     Acidic:
       methods: [ Touch ]

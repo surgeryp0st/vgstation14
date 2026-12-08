@@ -163,6 +163,10 @@ public sealed partial class VgArmorSystem : EntitySystem
         if (vgShot != null)
             damage = projectiles.Damage(vgShot, human: true);
 
+        // vg13 bullet_act(): check_shields(P.damage, P), and the shot is stopped there.
+        if (EntityManager.System<Content.Shared._VG.Combat.VgShieldSystem>().CheckShields(target, damage.GetTotal().Float(), shot))
+            return null;
+
         var dict = damage.DamageDict;
         var burn = dict.GetValueOrDefault(VgDamageTranslation.Burn).Float();
         var brute = dict.GetValueOrDefault(VgDamageTranslation.Brute).Float();

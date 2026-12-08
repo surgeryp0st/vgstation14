@@ -419,7 +419,31 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (speed <= 0.01f)
             return null;
 
-        return Quantize(TimeSpan.FromSeconds(1 / speed));
+        return Quantize(TimeSpan.FromSeconds(1 / speed * TurfSlowdown(uid)));
+    }
+
+    private readonly HashSet<EntityUid> _slowing = new();
+
+    /// <summary>
+    ///     vg13 /turf/proc/adjust_slowdown(): the slowdown_modifier of everything on the turf the mob stands on,
+    ///     multiplied together (glue on the floor is 4).
+    /// </summary>
+    public float TurfSlowdown(EntityUid uid)
+    {
+        var xform = Transform(uid);
+        if (xform.GridUid is not { } gridUid || xform.ParentUid != gridUid || !TryComp<MapGridComponent>(gridUid, out var grid))
+            return 1f;
+
+        _slowing.Clear();
+        _lookup.GetLocalEntitiesIntersecting(gridUid, _map.LocalToTile(gridUid, grid, xform.Coordinates), _slowing, gridComp: grid);
+        var mult = 1f;
+        foreach (var other in _slowing)
+        {
+            if (TryComp<VgSlowdownModifierComponent>(other, out var slow))
+                mult *= slow.Modifier;
+        }
+
+        return mult;
     }
 
     /// <summary>
@@ -507,6 +531,43 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (!fromPull)
             CheckPulled(uid, (gridUid, grid), to);
         PullAfter(uid, (gridUid, grid), from, glide);
+        return true;
+    }
+
+    /// <summary>
+    ///     vg13 /mob/proc/directionface() (northface, southface, eastface, westface): what the mob is buckled to may
+    ///     take it (relayface(): a chair turns); otherwise a mob that could step (canface()) turns to face that way,
+    ///     which costs it a move delay on top of what it's waiting out. Server-side.
+    /// </summary>
+    public bool DirectionFace(EntityUid uid, Direction dir)
+    {
+        if (_net.IsClient)
+            return false;
+
+        if (TryComp<Content.Shared.Buckle.Components.BuckleComponent>(uid, out var buckle) && buckle.BuckledTo is { } strap)
+        {
+            var relay = new VgRelayFaceEvent(uid, dir);
+            RaiseLocalEvent(strap, ref relay);
+            if (relay.Handled)
+                return true;
+        }
+
+        // vg13 canface(): canmove, not in the middle of a step, the move delay over, and not dead.
+        if (!TryComp<VgTileMoverComponent>(uid, out var tile) || !CanMove(uid) || _mobState.IsDead(uid) ||
+            _timing.CurTime < tile.NextMove)
+        {
+            return false;
+        }
+
+        Face(uid, Transform(uid), dir);
+        // vg13: delayNextMove(movement_delay(), additive = 1).
+        var running = !TryComp<InputMoverComponent>(uid, out var mover) || mover.Sprinting;
+        if (Delay(uid, running) is { } delay)
+        {
+            tile.NextMove = _timing.CurTime + delay;
+            Dirty(uid, tile);
+        }
+
         return true;
     }
 
@@ -620,7 +681,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     ///     don't hold it. Of several, a border object is bumped first, as vg13's perform_bump() picks.
     /// </summary>
     public EntityUid? Blocker(EntityUid mover, Entity<MapGridComponent> grid, Vector2i from, Vector2i to, EntityUid? ignore = null,
-        EntityUid? ignore2 = null)
+        EntityUid? ignore2 = null, bool moverDense = true)
     {
         if (!TryComp<PhysicsComponent>(mover, out var moverBody) || !TryComp<FixturesComponent>(mover, out var moverFixtures))
             return null;
@@ -643,7 +704,10 @@ public sealed partial class VgTileMovementSystem : EntitySystem
 
             // vg13 mobs are dense standing up and not lying down. SS14 mobs only push each other softly, so this
             // isn't in their fixtures. Ghosts are incorporeal, as vg13 observers are: mobs don't stop them.
-            if (!ghost && HasComp<VgTileMoverComponent>(other) && !_standing.IsDown(other) &&
+            // vg13 /mob/Cross(): something that isn't dense itself (a thrown item) isn't stopped by them. An office
+            // chair moves by tiles too but isn't dense (vg13 /obj/structure/bed/chair/office): walked through, not
+            // pushed along.
+            if (!ghost && moverDense && DenseMover(other) && !_standing.IsDown(other) &&
                 _map.LocalToTile(grid, grid.Comp, Transform(other).Coordinates) == to)
             {
                 blocker ??= other;
@@ -659,6 +723,14 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         }
 
         return blocker;
+    }
+
+    /// <summary>
+    ///     vg13 density of something that moves by tiles: mobs and vehicles are dense, office chairs aren't.
+    /// </summary>
+    private bool DenseMover(EntityUid uid)
+    {
+        return HasComp<VgTileMoverComponent>(uid) && !HasComp<VgOfficeChairComponent>(uid);
     }
 
     /// <summary>
@@ -850,6 +922,13 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         // No pushing prisoners, or people holding prisoners (whoever's leading them can still swap past their own).
         if (TryComp<PullableComponent>(other, out var pullable) && pullable.Puller is { } puller && puller != uid &&
             Restrained(other) && !Restrained(puller) && !_mobState.IsIncapacitated(puller))
+        {
+            _vgPopup.Self(uid, Loc.GetString("vg-move-restrained", ("target", other)), uid, PopupType.Small);
+            return;
+        }
+
+        // vg13: tmob.pinned.len, someone pinned to a wall by what's stuck in them.
+        if (HasComp<VgPinnedComponent>(other))
         {
             _vgPopup.Self(uid, Loc.GetString("vg-move-restrained", ("target", other)), uid, PopupType.Small);
             return;

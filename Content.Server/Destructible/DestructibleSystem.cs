@@ -76,6 +76,10 @@ public sealed partial class DestructibleSystem : SharedDestructibleSystem
     {
         var (uid, comp) = entity;
 
+        // VG: vg13's breakable objects break vg13's way (VgBreakableSystem).
+        if (HasComp<Content.Shared._VG.Objects.VgBreakableComponent>(uid))
+            return;
+
         comp.IsBroken = false;
 
         foreach (var threshold in comp.Thresholds)

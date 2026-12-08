@@ -1200,6 +1200,7 @@
     sprite: _VG/obj/reskin/flash.rsi
   - type: Item
     sprite: _VG/obj/reskin/flash.rsi
+  - type: VgIgnoreBlocking
 
 # vg13 /obj/item/device/flashlight
 - type: entity
@@ -1214,6 +1215,23 @@
     sprite: _VG/obj/reskin/flashlight.rsi
   - type: Clothing
     sprite: _VG/obj/reskin/flashlight.rsi
+  - type: VgBreakable
+    health: 30
+    damageArmor: 10
+    damageResist: 10
+    fragments:
+    - LightBulbBroken
+    - CableApcStack1
+    damagedExamineText: vg-breakable-examine-dented
+    takeHitText:
+    - vg-breakable-word-denting
+    takeHitText2:
+    - vg-breakable-word-dents
+    breaksText: vg-breakable-word-breaks-apart
+    glancedSound:
+      path: /Audio/_VG/Items/metal_impact.ogg
+    breaksSound:
+      path: /Audio/_VG/Effects/Glassbr1.ogg
 
 # vg13 /obj/item/device/flashlight/lamp
 - type: entity
@@ -1226,6 +1244,23 @@
     sprite: _VG/obj/reskin/flashlightlamp.rsi
   - type: Item
     sprite: _VG/obj/reskin/flashlightlamp.rsi
+  - type: VgBreakable
+    health: 30
+    damageArmor: 10
+    damageResist: 10
+    fragments:
+    - LightBulbBroken
+    - CableApcStack1
+    damagedExamineText: vg-breakable-examine-dented
+    takeHitText:
+    - vg-breakable-word-denting
+    takeHitText2:
+    - vg-breakable-word-dents
+    breaksText: vg-breakable-word-breaks-apart
+    glancedSound:
+      path: /Audio/_VG/Items/metal_impact.ogg
+    breaksSound:
+      path: /Audio/_VG/Effects/Glassbr1.ogg
 
 # vg13 /obj/item/device/flashlight/lamp/green
 - type: entity
@@ -1238,6 +1273,23 @@
     sprite: _VG/obj/reskin/flashlightlampgreen.rsi
   - type: Item
     sprite: _VG/obj/reskin/flashlightlampgreen.rsi
+  - type: VgBreakable
+    health: 30
+    damageArmor: 10
+    damageResist: 10
+    fragments:
+    - LightBulbBroken
+    - CableApcStack1
+    damagedExamineText: vg-breakable-examine-dented
+    takeHitText:
+    - vg-breakable-word-denting
+    takeHitText2:
+    - vg-breakable-word-dents
+    breaksText: vg-breakable-word-breaks-apart
+    glancedSound:
+      path: /Audio/_VG/Items/metal_impact.ogg
+    breaksSound:
+      path: /Audio/_VG/Effects/Glassbr1.ogg
 
 # vg13 /obj/item/device/flashlight/lantern
 - type: entity
@@ -1252,6 +1304,23 @@
     sprite: _VG/obj/reskin/flashlightlantern.rsi
   - type: Clothing
     sprite: _VG/obj/reskin/flashlightlantern.rsi
+  - type: VgBreakable
+    health: 30
+    damageArmor: 10
+    damageResist: 10
+    fragments:
+    - LightBulbBroken
+    - CableApcStack1
+    damagedExamineText: vg-breakable-examine-dented
+    takeHitText:
+    - vg-breakable-word-denting
+    takeHitText2:
+    - vg-breakable-word-dents
+    breaksText: vg-breakable-word-breaks-apart
+    glancedSound:
+      path: /Audio/_VG/Items/metal_impact.ogg
+    breaksSound:
+      path: /Audio/_VG/Effects/Glassbr1.ogg
 
 # vg13 /obj/item/weapon/extinguisher
 - type: entity
@@ -1413,6 +1482,8 @@
     sprite: _VG/obj/reskin/shieldriot.rsi
   - type: Item
     sprite: _VG/obj/reskin/shieldriot.rsi
+  - type: VgShield
+    batonBash: true
 
 # vg13 /obj/item/weapon/handcuffs
 - type: entity
@@ -4141,6 +4212,23 @@
     sprite: _VG/obj/reskin/flashlightpen.rsi
   - type: Clothing
     sprite: _VG/obj/reskin/flashlightpen.rsi
+  - type: VgBreakable
+    health: 10
+    damageArmor: 10
+    damageResist: 10
+    fragments:
+    - LightBulbBroken
+    - CableApcStack1
+    damagedExamineText: vg-breakable-examine-dented
+    takeHitText:
+    - vg-breakable-word-denting
+    takeHitText2:
+    - vg-breakable-word-dents
+    breaksText: vg-breakable-word-breaks-apart
+    glancedSound:
+      path: /Audio/_VG/Items/metal_impact.ogg
+    breaksSound:
+      path: /Audio/_VG/Effects/Glassbr1.ogg
 
 # vg13 /obj/item/weapon/storage/bag/bookbag
 - type: entity

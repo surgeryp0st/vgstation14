@@ -90,3 +90,36 @@ vg-resist-roll = [color=red][bold]{CAPITALIZE(THE($user))} rolls on the floor, t
 vg-resist-roll-self = You stop, drop, and roll!
 vg-resist-roll-done = [color=red][bold]{CAPITALIZE(THE($user))} has successfully extinguished {REFLEXIVE($user)}![/bold][/color]
 vg-resist-roll-done-self = You extinguish yourself.
+
+# vg13 throw_item(), /obj/structure/window/hitby(), /obj/machinery/door/window/hitby()
+vg-throw-thrown = <span class='warning'>{CAPITALIZE(THE($user))} has thrown {THE($item)}.</span>
+vg-throw-slams = <span class='danger'>{CAPITALIZE(THE($item))} slams into {THE($target)}.</span>
+vg-throw-windoor-hit = <span class='warning'>The glass door was hit by {THE($item)}.</span>
+
+# vg13 snacks/pie throw_impact(), explosive_pie throw_impact()
+vg-pie-splats = <span class='warning'>{CAPITALIZE(THE($pie))} splats in {THE($target)}'s face!</span>
+vg-pie-explodes = <span class='warning'>{CAPITALIZE(THE($pie))} explodes in {THE($target)}'s face!</span>
+
+# vg13 throw mode, catching (/mob/living/carbon/hitby()) and the momentum-transfer code in /mob/living/hitby()
+ui-options-function-vg-throw-mode = Toggle throw mode
+ui-options-function-vg-face-north = Face north
+ui-options-function-vg-face-south = Face south
+ui-options-function-vg-face-east = Face east
+ui-options-function-vg-face-west = Face west
+vg-throw-no-hands = <span class='warning'>You have no hands with which to throw.</span>
+vg-throw-catch = <span class='warning'>{CAPITALIZE(THE($user))} catches {THE($item)}!</span>
+vg-throw-catch-wow = <span class='warning'>{CAPITALIZE(THE($user))} catches {THE($item)}. Wow!</span>
+vg-throw-catch-fail = <span class='warning'>You fail to catch {THE($item)}!</span>
+vg-throw-staggers = <span class='warning'>{CAPITALIZE(THE($target))} staggers under the impact!</span>
+vg-throw-staggers-self = <span class='warning'>You stagger under the impact!</span>
+vg-throw-pinned = <span class='warning'>{CAPITALIZE(THE($target))} is pinned to the wall by {THE($item)}!</span>
+vg-throw-pinned-self = <span class='warning'>You are pinned to the wall by {THE($item)}!</span>
+
+## vg13 shields (check_shields(), on_block(), shields.dm)
+vg-shield-blocks = [color=orange]{CAPITALIZE(THE($user))} blocks {THE($blocked)} with {THE($shield)}![/color]
+vg-shield-touch = [color=orange]{CAPITALIZE(THE($user))} attempts to touch {THE($target)}![/color]
+vg-shield-bash = [color=red]{CAPITALIZE(THE($user))} bashes {THE($shield)} with {THE($item)}![/color]
+vg-shield-buckler-breaks = [color=red][bold]{CAPITALIZE(THE($shield))} breaks apart![/bold][/color]
+vg-shield-energy-clumsy = [color=red]You beat yourself in the head with {THE($shield)}.[/color]
+vg-shield-energy-on = [color=blue]{CAPITALIZE(THE($shield))} is now active.[/color]
+vg-shield-energy-off = [color=blue]{CAPITALIZE(THE($shield))} can now be concealed.[/color]

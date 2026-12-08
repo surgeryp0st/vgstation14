@@ -382,6 +382,13 @@ public sealed partial class InjectorSystem : EntitySystem
         if (!ProtoMan.Resolve(injector.Comp.ActiveModeProtoId, out var activeMode))
             return false;
 
+        // VG: vg13's hypospray asks check_shields(0, src) before it injects anyone.
+        if (HasComp<Content.Shared._VG.Combat.VgShieldCheckedComponent>(injector) &&
+            EntityManager.System<Content.Shared._VG.Combat.VgShieldSystem>().CheckShields(target, 0, injector))
+        {
+            return false;
+        }
+
         var isOpenOrIgnored = injector.Comp.IgnoreClosed || !_openable.IsClosed(target);
 
         LocId msg = target == user ? "injector-component-cannot-transfer-message-self" : "injector-component-cannot-transfer-message";

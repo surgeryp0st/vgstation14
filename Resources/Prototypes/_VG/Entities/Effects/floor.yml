@@ -258,21 +258,6 @@
     sprite: _VG/effects/effects.rsi
     state: holysalt
 
-# vg13 /obj/effect/decal/cleanable/glue: sticky floor, four times as slow to walk over (slowdown_modifier). Water
-# washes it away.
-- type: entity
-  parent: VgBaseMess
-  id: VgGlue
-  name: glue
-  description: The floor is sticky!
-  components:
-  - type: Sprite
-    sprite: _VG/effects/effects.rsi
-    state: glue
-    color: "#FFFFCC"
-  - type: VgSlowdownModifier
-    modifier: 4
-
 # vg13 /obj/effect/decal/cleanable/liquid_fuel: welding fuel on the floor. It burns in a fire (VgFireSystem burns the
 # fuel in its solution), runs into the tiles next to it, and gets on feet like blood, in fuel brown.
 - type: entity
