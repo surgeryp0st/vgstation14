@@ -8,6 +8,45 @@
   },
   "states": [
     {
+      "name": "smashed_egg1"
+    },
+    {
+      "name": "smashed_egg2"
+    },
+    {
+      "name": "smashed_egg3"
+    },
+    {
+      "name": "smashed_egg4"
+    },
+    {
+      "name": "tomato_floor1"
+    },
+    {
+      "name": "tomato_floor2"
+    },
+    {
+      "name": "tomato_floor3"
+    },
+    {
+      "name": "smashed_pie"
+    },
+    {
+      "name": "clay_fragments"
+    },
+    {
+      "name": "fruit_smudge1"
+    },
+    {
+      "name": "fruit_smudge2"
+    },
+    {
+      "name": "fruit_smudge3"
+    },
+    {
+      "name": "smashed_butter"
+    },
+    {
       "name": "smashed_spaghetti"
     }
   ]

@@ -29,6 +29,8 @@ namespace Content.Shared._VG.Movement;
 public sealed partial class VgMovementSystem : EntitySystem
 {
     [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private ItemToggleSystem _toggle = default!;
@@ -246,11 +248,37 @@ public sealed partial class VgMovementSystem : EntitySystem
             multiplier *= slot == "back" ? MathF.Max(1, clothing.Slowdown / 2) : clothing.Slowdown;
         }
 
+        // vg13 turf adjust_slowdown(): what's on the floor you stand on (glue).
+        multiplier *= TileSlowdown(ent);
+
         // vg13 SLOWDOWN_WHEN_CARRIED: heavy things in your hands.
         foreach (var held in _hands.EnumerateHeld(ent.Owner))
         {
             if (TryComp<VgHeldSlowdownComponent>(held, out var heavy))
                 multiplier *= heavy.Current ?? heavy.Slowdown;
+        }
+
+        return multiplier;
+    }
+
+    private readonly HashSet<Entity<VgSlowdownModifierComponent>> _slowdowns = new();
+
+    /// <summary>
+    ///     vg13 turf adjust_slowdown(): the product of the slowdown modifiers of what's on <paramref name="uid"/>'s tile.
+    /// </summary>
+    public float TileSlowdown(EntityUid uid)
+    {
+        var xform = Transform(uid);
+        if (xform.GridUid is not { } grid || !TryComp<Robust.Shared.Map.Components.MapGridComponent>(grid, out var gridComp))
+            return 1f;
+
+        var tile = _map.TileIndicesFor(grid, gridComp, xform.Coordinates);
+        _slowdowns.Clear();
+        _lookup.GetLocalEntitiesIntersecting(grid, tile, _slowdowns, -0.1f, gridComp: gridComp);
+        var multiplier = 1f;
+        foreach (var slowdown in _slowdowns)
+        {
+            multiplier *= slowdown.Comp.Modifier;
         }
 
         return multiplier;

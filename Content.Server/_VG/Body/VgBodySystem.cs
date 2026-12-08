@@ -24,6 +24,7 @@ public sealed partial class VgBodySystem : SharedVgBodySystem
     [Dependency] private VgStatusSystem _status = default!;
     [Dependency] private Content.Shared._VG.Species.VgSpeciesSystem _species = default!;
     [Dependency] private Content.Server._VG.Cleaning.VgFloorSystem _vgFloor = default!;
+    [Dependency] private Content.Server._VG.Disease.VgDiseaseSystem _disease = default!;
     [Dependency] private EntityQuery<Content.Shared.Mobs.Components.MobStateComponent> _mobStateQuery = default!;
 
     /// <summary>
@@ -150,8 +151,18 @@ public sealed partial class VgBodySystem : SharedVgBodySystem
         if (_species.Get(uid)?.NoBlood == true)
             return;
 
-        var dna = TryComp<Content.Shared.Forensics.Components.DnaComponent>(uid, out var mobDna) && mobDna.DNA is { } strand ? new[] { strand } : null;
-        _vgFloor.BloodSplatter(Transform(uid).Coordinates, BloodColor(uid), dna, large: false);
+        if (_vgFloor.BloodSplatter(Transform(uid).Coordinates, BloodColor(uid), BloodDna(uid), large: false) is { } drop)
+            _disease.BloodMess(drop, uid);
+    }
+
+    /// <summary>
+    ///     vg13 blood_DNA of a mob's blood: its DNA, if it has any.
+    /// </summary>
+    public string[] BloodDna(EntityUid uid)
+    {
+        return TryComp<Content.Shared.Forensics.Components.DnaComponent>(uid, out var mobDna) && mobDna.DNA is { } strand
+            ? new[] { strand }
+            : Array.Empty<string>();
     }
 
     protected override void RemoveBlood(EntityUid uid, float amount)

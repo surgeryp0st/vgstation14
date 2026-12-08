@@ -83,6 +83,8 @@
   color: "#FFFFFF"
 
 # Mixing it blows up and leaves nothing, so it only exists where it's put.
+  tileReactions:
+  - !type:VgLuminolTileReaction { } # vg13 luminol shows where blood once was
 - type: reagent
   id: nitroglycerin
   name: reagent-name-vg-nitroglycerin

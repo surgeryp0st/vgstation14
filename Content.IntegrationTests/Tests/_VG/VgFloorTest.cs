@@ -5,6 +5,7 @@ using Content.Server._VG.Cleaning;
 using Content.Server.Fluids.EntitySystems;
 using Content.Shared._VG.Body;
 using Content.Shared._VG.Cleaning;
+using Content.Shared._VG.Disease;
 using Content.Shared._VG.Movement;
 using Content.Shared._VG.Slip;
 using Content.Shared.Chemistry.Components;
@@ -275,6 +276,201 @@ public sealed class VgFloorTest
             Assert.That(entMan.GetComponent<VgCleanableComponent>(vomit.Value).Amount, Is.Zero);
             Assert.That(entMan.System<SharedSolutionContainerSystem>().TryGetSolution(vomit.Value, VgFloorSystem.DryingSolution, out _, out var left));
             Assert.That(left!.Volume.Float(), Is.Zero);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task ReagentsLeaveTheirMesses()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var grid = await Floor(pair);
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var puddles = entMan.System<PuddleSystem>();
+            var floor = entMan.System<VgFloorSystem>();
+            var solutions = entMan.System<SharedSolutionContainerSystem>();
+
+            // Carbon: dirt.
+            puddles.TrySpillAt(At(grid, 0, 0), new Solution("Carbon", 5), out _);
+            Assert.That(Find(entMan, grid, 0, 0, "VgDirt"), Is.Not.Null, "carbon leaves dirt");
+
+            // Salt and pepper: 10 units or more.
+            puddles.TrySpillAt(At(grid, 1, 0), new Solution("TableSalt", 5), out _);
+            Assert.That(Find(entMan, grid, 1, 0, "VgSalt"), Is.Null, "5 units of salt isn't enough");
+            puddles.TrySpillAt(At(grid, 1, 0), new Solution("TableSalt", 10), out _);
+            Assert.That(Find(entMan, grid, 1, 0, "VgSalt"), Is.Not.Null, "10 is");
+            puddles.TrySpillAt(At(grid, 2, 0), new Solution("Blackpepper", 10), out _);
+            Assert.That(Find(entMan, grid, 2, 0, "VgPepper"), Is.Not.Null);
+
+            // Welding fuel: liquid fuel holding it.
+            puddles.TrySpillAt(At(grid, 0, 4), new Solution("WeldingFuel", 2), out _);
+            var fuel = Find(entMan, grid, 0, 4, "VgLiquidFuel");
+            Assert.That(fuel, Is.Not.Null, "fuel on the floor");
+            // vg13 Spread(): a quarter flows onto each open neighbour, so it's spread out but none is lost.
+            var total = 0f;
+            for (var x = -3; x < 7; x++)
+            {
+                for (var y = -3; y < 8; y++)
+                {
+                    if (Find(entMan, grid, x, y, "VgLiquidFuel") is { } f &&
+                        solutions.TryGetSolution(f, VgFloorSystem.FuelSolution, out _, out var fuelSoln))
+                        total += fuelSoln.GetTotalPrototypeQuantity("WeldingFuel").Float();
+                }
+            }
+
+            Assert.That(total, Is.EqualTo(2).Within(0.01f));
+
+            // Sodium polyacrylate dries a wet floor and leaves gel.
+            puddles.TrySpillAt(At(grid, 3, 0), new Solution("Water", 5), out _);
+            Assert.That(floor.FindWet(Tile(entMan, grid, 3, 0)), Is.Not.Null);
+            puddles.TrySpillAt(At(grid, 3, 0), new Solution("SodiumPolyacrylate", 5), out _);
+        });
+
+        await server.WaitRunTicks(1);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.System<VgFloorSystem>().FindWet(Tile(entMan, grid, 3, 0)), Is.Null, "polyacrylate dries the floor");
+            Assert.That(Find(entMan, grid, 3, 0, "VgPolyacrylateGel"), Is.Not.Null, "and leaves gel");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task GlueSlowsAndWaterRemovesIt()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var grid = await Floor(pair);
+        var entMan = server.EntMan;
+
+        EntityUid human = default;
+        await server.WaitAssertion(() =>
+        {
+            var puddles = entMan.System<PuddleSystem>();
+            human = entMan.SpawnEntity("MobHuman", At(grid, 0, 0));
+            var movement = entMan.System<VgMovementSystem>();
+            Assert.That(movement.TileSlowdown(human), Is.EqualTo(1));
+
+            puddles.TrySpillAt(At(grid, 0, 0), new Solution("SpaceGlue", 5), out _);
+            Assert.That(Find(entMan, grid, 0, 0, "VgGlue"), Is.Not.Null, "glue on the floor");
+            Assert.That(movement.TileSlowdown(human), Is.EqualTo(4), "glue slows four times");
+
+            puddles.TrySpillAt(At(grid, 0, 0), new Solution("Water", 5), out _);
+        });
+
+        await server.WaitRunTicks(1);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Find(entMan, grid, 0, 0, "VgGlue"), Is.Null, "water washes the glue away");
+            Assert.That(entMan.System<VgMovementSystem>().TileSlowdown(human), Is.EqualTo(1));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task LuminolShowsOldBlood()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var grid = await Floor(pair);
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var puddles = entMan.System<PuddleSystem>();
+            puddles.TrySpillAt(At(grid, 0, 0), new Solution("Blood", 5), out _);
+            puddles.TrySpillAt(At(grid, 0, 0), new Solution("SpaceCleaner", 5), out _);
+        });
+
+        await server.WaitRunTicks(1);
+        await server.WaitAssertion(() =>
+        {
+            var puddles = entMan.System<PuddleSystem>();
+            Assert.That(Find(entMan, grid, 0, 0, "VgBloodSplatter"), Is.Null, "cleaned");
+            Assert.That(entMan.System<VgFloorSystem>().HadBlood(Tile(entMan, grid, 0, 0)), "but it had blood");
+
+            puddles.TrySpillAt(At(grid, 0, 0), new Solution("luminol", 5), out _);
+            puddles.TrySpillAt(At(grid, 1, 0), new Solution("luminol", 5), out _);
+            Assert.That(Find(entMan, grid, 0, 0, "VgBlueGlow"), Is.Not.Null, "luminol shows where the blood was");
+            Assert.That(Find(entMan, grid, 1, 0, "VgBlueGlow"), Is.Null, "and nowhere else");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task BloodSpraysAndCarriesPathogens()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var grid = await Floor(pair);
+        var entMan = server.EntMan;
+
+        EntityUid human = default;
+        string key = string.Empty;
+        await server.WaitAssertion(() =>
+        {
+            var floor = entMan.System<VgFloorSystem>();
+            var disease = entMan.System<Content.Server._VG.Disease.VgDiseaseSystem>();
+
+            // Spilled infected blood: the splatter carries its blood-borne strain.
+            var strain = Content.Server._VG.Disease.VgDisease.OfForm(VgPathogenForm.Virus);
+            strain.UniqueId = 4242;
+            strain.Spread = VgSpread.Blood;
+            key = strain.Key;
+            var blood = new Solution("Blood", 5);
+            disease.TagBlood(blood, r => r.Prototype == "Blood", [strain]);
+            Assert.That(entMan.System<PuddleSystem>().TrySpillAt(At(grid, 0, 4), blood, out var splatter));
+            Assert.That(disease.Contamination(splatter).ContainsKey(key), "the splatter carries the strain");
+
+            // A shot's spray: blood flies three tiles east.
+            human = entMan.SpawnEntity("MobHuman", At(grid, 0, 0));
+            floor.SprayBlood(human, Direction.East, 3, Color.Red, ["EEEE"]);
+            Assert.That(OnTile(entMan, grid, 0, 0).Any(e =>
+                entMan.GetComponent<MetaDataComponent>(e).EntityPrototype?.ID == "VgHitSplatter"), "the splatter flies");
+        });
+
+        await server.WaitRunTicks(60);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Find(entMan, grid, 1, 0, "VgBloodSplatter"), Is.Not.Null, "blood along the way");
+            Assert.That(Find(entMan, grid, 2, 0, "VgBloodSplatter"), Is.Not.Null);
+            Assert.That(Find(entMan, grid, 5, 0, "VgBloodSplatter"), Is.Null, "not past its reach");
+            Assert.That(entMan.GetComponent<VgCleanableComponent>(Find(entMan, grid, 1, 0, "VgBloodSplatter")!.Value).Dna,
+                Does.Contain("EEEE"));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task MopSplashesMobs()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var grid = await Floor(pair);
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var solutions = entMan.System<SharedSolutionContainerSystem>();
+            var user = entMan.SpawnEntity("MobHuman", At(grid, 0, 0));
+            var target = entMan.SpawnEntity("MobHuman", At(grid, 1, 0));
+            var mop = entMan.SpawnEntity("MopItem", At(grid, 0, 0));
+            var absorbent = entMan.GetComponent<AbsorbentComponent>(mop);
+            Assert.That(solutions.TryGetSolution(mop, absorbent.SolutionName, out var soln));
+            solutions.TryAddSolution(soln!.Value, new Solution("Water", 5));
+
+            // vg13 mop afterattack() on a mob: all of its contents on them.
+            entMan.System<VgCleanableSystem>().SplashMob(user, (mop, absorbent), target);
+            Assert.That(soln.Value.Comp.Solution.Volume.Float(), Is.Zero, "the mop is emptied over them");
         });
 
         await pair.CleanReturnAsync();

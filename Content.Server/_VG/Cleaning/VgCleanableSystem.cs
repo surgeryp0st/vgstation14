@@ -1,3 +1,6 @@
+using Content.Shared.Popups;
+using Content.Shared.Chemistry;
+using Content.Shared.Chemistry.Reaction;
 using System.Linq;
 using Content.Shared._VG.Chat;
 using Content.Shared._VG.Cleaning;
@@ -25,6 +28,8 @@ namespace Content.Server._VG.Cleaning;
 public sealed class VgCleanableSystem : EntitySystem
 {
     [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private Content.Shared._VG.Combat.VgCombatSystem _combat = default!;
+    [Dependency] private Content.Shared.Chemistry.ReactiveSystem _reactive = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
@@ -86,11 +91,40 @@ public sealed class VgCleanableSystem : EntitySystem
     /// </summary>
     private void OnMopFloor(Entity<AbsorbentComponent> ent, ref VgMopEvent args)
     {
-        if (args.Handled || args.Target is { } target && !HasComp<VgCleanableComponent>(target))
+        if (args.Handled)
+            return;
+
+        // vg13 mop afterattack() on a mob: slap slap slap, it gets the mop's contents (the hit itself goes on).
+        if (args.Target is { } mob && HasComp<Content.Shared.Mobs.Components.MobStateComponent>(mob))
+        {
+            SplashMob(args.User, ent, mob);
+            return;
+        }
+
+        if (args.Target is { } target && !HasComp<VgCleanableComponent>(target))
             return;
 
         args.Handled = true;
         Mop(args.User, ent, args.ClickLocation);
+    }
+
+    /// <summary>
+    ///     vg13 mop afterattack() on a mob: with a unit or more in it, the mob gets all of it (touch), aimed at the
+    ///     user's zone on a human.
+    /// </summary>
+    public void SplashMob(EntityUid user, Entity<AbsorbentComponent> mop, EntityUid target)
+    {
+        if (!_solutions.TryGetSolution(mop.Owner, mop.Comp.SolutionName, out var soln, out var solution) || solution.Volume < 1)
+            return;
+
+        var message = HasComp<Content.Shared._VG.Body.VgBodyComponent>(target)
+            ? Loc.GetString("vg-mop-splash-human", ("user", VgHtml.Escape(Name(user))), ("target", VgHtml.Escape(Name(target))),
+                ("zone", Loc.GetString($"vg-limb-{_combat.GetZone(user).Replace('_', '-')}")))
+            : Loc.GetString("vg-mop-splash", ("user", VgHtml.Escape(Name(user))), ("target", VgHtml.Escape(Name(target))));
+        _vgPopup.Visible(target, VgHtml.ToMarkup(message), null, null, PopupType.MediumCaution);
+
+        var splash = _solutions.SplitSolution(soln.Value, solution.Volume);
+        _reactive.DoEntityReaction(target, splash, ReactionMethod.Touch);
     }
 
     /// <summary>

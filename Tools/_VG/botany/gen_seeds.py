@@ -75,6 +75,10 @@ EXTRA_PACKET = {
     SEEDS + '/avocadoseed/whole': (['    state: pit', '    keepName: true'],
                                    ['  - type: Sprite', '    sprite: _VG/obj/hydroponics/avocado.rsi', '    state: pit']),
 }
+# vg13 splat_type -> the mess (Resources/Prototypes/_VG/Entities/Effects/floor.yml); fruit_smudge is the default.
+SPLATS = {'/obj/effect/decal/cleanable/tomato_smudge': 'VgTomatoSmudge',
+          '/obj/effect/decal/cleanable/blood/splatter': 'VgBloodSplatter',
+          '/obj/effect/decal/cleanable/blood/oil': 'VgOil'}
 DEFAULTS = {'seed_noun': '"seeds"', 'large': '1', 'plant_dmi': "'icons/obj/hydroponics/apple.dmi'"}
 
 
@@ -208,6 +212,12 @@ def main():
         colour = unq(resolve(seeds, path, 'biolum_colour') or '')
         if re.match(r'^#[0-9A-Fa-f]{6}$', colour):
             lines.append(f'  biolumColour: "{colour}"')
+        splat = (resolve(seeds, path, 'splat_type') or '').rstrip('/')
+        if splat and splat != '/obj/effect/decal/cleanable/fruit_smudge':
+            if splat not in SPLATS:
+                print(f'  {name}: splat_type {splat} unmapped')
+            else:
+                lines.append(f'  splatType: {SPLATS[splat]}')
 
         prods = []
         for p, _ in vg_recipes.parse_list(resolve(seeds, path, 'products') or ''):

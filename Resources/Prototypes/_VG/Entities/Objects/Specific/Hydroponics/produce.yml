@@ -132,7 +132,6 @@
   components:
   - type: VgGrown
     seed: VgSeedAmbrosiadeus
-    blunt: VgBluntDeus
   - type: Sprite
     sprite: _VG/obj/hydroponics/ambrosiadeus.rsi
     state: produce
@@ -403,23 +402,7 @@
     seed: VgSeedClover
   - type: Sprite
     sprite: _VG/obj/hydroponics/clover.rsi
-    layers:
-    - state: clover3
-      map: [ "enum.VgCloverVisuals.Leaves" ]
-  - type: VgClover
-  - type: Appearance
-  - type: GenericVisualizer
-    visuals:
-      enum.VgCloverVisuals.Leaves:
-        enum.VgCloverVisuals.Leaves:
-          "0": { state: clover0 }
-          "1": { state: clover1 }
-          "2": { state: clover2 }
-          "3": { state: clover3 }
-          "4": { state: clover4 }
-          "5": { state: clover5 }
-          "6": { state: clover6 }
-          "7": { state: clover7 }
+    state: clover0
   - type: VgFood
     fillingColor: "#247E0A"
 

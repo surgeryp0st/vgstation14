@@ -136,3 +136,20 @@ public sealed partial class VgDryingComponent : Component
     [ViewVariables]
     public TimeSpan DriesAt;
 }
+
+/// <summary>
+///     vg13 /obj/effect/decal/cleanable/liquid_fuel: fuel on the floor, in its <c>fuel</c> solution, which a fire on
+///     the tile burns (VgFireSystem) and which runs into the tiles next to it when spilled.
+/// </summary>
+[RegisterComponent]
+public sealed partial class VgLiquidFuelComponent : Component;
+
+/// <summary>
+///     vg13 turf had_blood, on a grid: the tiles blood was ever splashed on, which luminol shows.
+/// </summary>
+[RegisterComponent]
+public sealed partial class VgFloorHistoryComponent : Component
+{
+    [DataField]
+    public HashSet<Vector2i> HadBlood = new();
+}

@@ -8,6 +8,18 @@
   },
   "states": [
     {
+      "name": "fuel"
+    },
+    {
+      "name": "pepper"
+    },
+    {
+      "name": "greenglow"
+    },
+    {
+      "name": "glue"
+    },
+    {
       "name": "shieldwall",
       "directions": 8,
       "delays": [
@@ -62,6 +74,9 @@
       ]
     },
     {
+      "name": "dirt"
+    },
+    {
       "name": "flour"
     },
     {
@@ -69,6 +84,12 @@
     },
     {
       "name": "pathogen_contact"
+    },
+    {
+      "name": "salt"
+    },
+    {
+      "name": "holysalt"
     }
   ]
 }

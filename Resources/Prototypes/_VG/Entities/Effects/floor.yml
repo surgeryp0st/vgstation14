@@ -199,6 +199,195 @@
     sprite: _VG/effects/effects.rsi
     state: flour
 
+# vg13 /obj/effect/decal/cleanable/dirt: carbon on the floor.
+- type: entity
+  parent: VgBaseMess
+  id: VgDirt
+  name: dirt
+  description: Someone should clean that up.
+  components:
+  - type: Sprite
+    sprite: _VG/effects/effects.rsi
+    state: dirt
+
+# vg13 /obj/effect/decal/cleanable/greenglow: radium or uranium on the floor, glowing.
+- type: entity
+  parent: VgBaseMess
+  id: VgGreenGlow
+  name: glowing goo
+  description: Jeez. I hope that's not for lunch.
+  components:
+  - type: Sprite
+    sprite: _VG/effects/effects.rsi
+    state: greenglow
+  - type: PointLight
+    radius: 2
+    energy: 1
+    color: "#61F09A"
+
+# vg13 /obj/effect/decal/cleanable/pepper.
+- type: entity
+  parent: VgBaseMess
+  id: VgPepper
+  name: black pepper
+  description: "*AAAACHOOO*"
+  components:
+  - type: Sprite
+    sprite: _VG/effects/effects.rsi
+    state: pepper
+
+# vg13 /obj/effect/decal/cleanable/salt.
+- type: entity
+  parent: VgBaseMess
+  id: VgSalt
+  name: salt
+  description: Guaranteed to ward off ghouls, ghosts, geists, and low blood pressure.
+  components:
+  - type: Sprite
+    sprite: _VG/effects/effects.rsi
+    state: salt
+
+# vg13 /obj/effect/decal/cleanable/salt/holy.
+- type: entity
+  parent: VgSalt
+  id: VgHolySalt
+  name: holy salts
+  description: Blessed salts have been used for centuries as a sacramental.
+  components:
+  - type: Sprite
+    sprite: _VG/effects/effects.rsi
+    state: holysalt
+
+# vg13 /obj/effect/decal/cleanable/glue: sticky floor, four times as slow to walk over (slowdown_modifier). Water
+# washes it away.
+- type: entity
+  parent: VgBaseMess
+  id: VgGlue
+  name: glue
+  description: The floor is sticky!
+  components:
+  - type: Sprite
+    sprite: _VG/effects/effects.rsi
+    state: glue
+    color: "#FFFFCC"
+  - type: VgSlowdownModifier
+    modifier: 4
+
+# vg13 /obj/effect/decal/cleanable/liquid_fuel: welding fuel on the floor. It burns in a fire (VgFireSystem burns the
+# fuel in its solution), runs into the tiles next to it, and gets on feet like blood, in fuel brown.
+- type: entity
+  parent: VgBaseMess
+  id: VgLiquidFuel
+  name: liquid fuel
+  description: Someone should clean that up.
+  components:
+  - type: Sprite
+    sprite: _VG/effects/effects.rsi
+    state: fuel
+  - type: VgCleanable
+    color: "#6D5757"
+  - type: VgLiquidFuel
+  - type: Solution
+    id: fuel
+    solution:
+      maxVol: 1000
+      canReact: false
+
+# vg13 /obj/effect/decal/cleanable/molten_item left by sodium polyacrylate soaking up a wet floor.
+- type: entity
+  parent: VgMoltenItem
+  id: VgPolyacrylateGel
+  description: A bit of gel left over from sodium polyacrylate absorbing liquid.
+  categories: [ HideSpawnMenu ]
+
+# vg13 /obj/effect/decal/cleanable/blood/oil: blood_splatter's look in black motor oil (blue tomatoes, robots).
+- type: entity
+  parent: VgBlood
+  id: VgOil
+  name: motor oil
+  description: It's black and greasy. Looks like Beepsky made another mess.
+  components:
+  - type: VgCleanable
+    amount: 5
+    color: "#030303"
+    colorLayer: color
+    absorbs: [ VgBlood, VgBloodDrip ]
+
+# vg13 /obj/effect/decal/cleanable/tomato_smudge: a squashed tomato.
+- type: entity
+  parent: VgBaseMess
+  id: VgTomatoSmudge
+  name: tomato smudge
+  description: It's red.
+  components:
+  - type: Sprite
+    sprite: _VG/effects/tomatodecal.rsi
+    layers:
+    - state: tomato_floor1
+      map: [ "color" ]
+  - type: RandomSprite
+    available:
+    - color: { tomato_floor1: "", tomato_floor2: "", tomato_floor3: "" }
+  - type: VgCleanable
+    color: "#FFFFFF"
+
+# vg13 /obj/effect/decal/cleanable/fruit_smudge: other squashed produce, in its filling colour and named after it
+# ("<seed> smudge").
+- type: entity
+  parent: VgTomatoSmudge
+  id: VgFruitSmudge
+  name: smudge
+  description: Some kind of fruit smear.
+  components:
+  - type: Sprite
+    layers:
+    - state: fruit_smudge1
+      map: [ "color" ]
+  - type: RandomSprite
+    available:
+    - color: { fruit_smudge1: "", fruit_smudge2: "", fruit_smudge3: "" }
+
+# vg13 /obj/effect/decal/cleanable/blueglow: luminol on a floor that once had blood on it.
+- type: entity
+  parent: VgBaseMess
+  id: VgBlueGlow
+  name: glowing luminol
+  description: A smear of activated luminol.
+  components:
+  - type: Sprite
+    sprite: _VG/effects/blood.rsi
+    layers:
+    - state: mfloor1
+      map: [ "color" ]
+  - type: RandomSprite
+    available:
+    - color: { mfloor1: "", mfloor2: "", mfloor3: "", mfloor4: "", mfloor5: "", mfloor6: "", mfloor7: "" }
+  - type: VgCleanable
+    color: "#7DE1E1"
+  - type: PointLight
+    radius: 2
+    energy: 1
+    color: "#6496FA"
+
+# vg13 /obj/effect/decal/cleanable/blood/hitsplatter: blood flying from a hard hit (VgFloorSystem.SprayBlood moves it),
+# gone within three seconds.
+- type: entity
+  id: VgHitSplatter
+  name: blood splatter
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _VG/effects/blood.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: hitsplatter1
+      map: [ "color" ]
+  - type: RandomSprite
+    available:
+    - color: { hitsplatter1: "", hitsplatter2: "", hitsplatter3: "" }
+  - type: TimedDespawn
+    lifetime: 3
+
 # vg13 /obj/effect/decal/cleanable/blood/tracks/footprints: one per tile and kind, a mark for each way they came in
 # and went out (VgTracks, drawn by the client's VgTracksVisualsSystem).
 - type: entity

@@ -115,6 +115,11 @@
         - !type:BreathingCondition
         - !type:InternalsCondition
           inverted: true
+  tileReactions:
+  - !type:VgMessTileReaction # VG: vg13 pepper on the floor (10 units, not under anything solid)
+    mess: VgPepper
+    minVolume: 10
+    notUnderDense: true
 
 - type: reagent
   id: Vinegar

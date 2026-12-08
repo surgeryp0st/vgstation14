@@ -167,6 +167,7 @@ public sealed partial class VgFloorSystem
     private void OnStepped(Entity<VgTileMoverComponent> ent, ref VgSteppedEvent args)
     {
         var mob = ent.Owner;
+        RefreshTileSlowdown(mob);
         if (!HasComp<VgBodyComponent>(mob) || !OnFoot(mob))
             return;
 

@@ -6,6 +6,7 @@ using Content.Shared._VG.Clothing;
 using Content.Shared._VG.Disease;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Fluids;
 using Content.Shared.Fluids.Components;
@@ -240,6 +241,37 @@ public sealed partial class VgDiseaseSystem
                 continue;
             var comp = EnsureComp<VgPathogenContaminatedComponent>(thing);
             comp.Diseases.TryAdd(d.Key, d.Copy());
+        }
+    }
+
+    /// <summary>
+    ///     vg13 blood_splatter() from a mob: its blood-borne pathogens onto the blood it left.
+    /// </summary>
+    public void BloodMess(EntityUid mess, EntityUid mob)
+    {
+        foreach (var d in Diseases(mob).Values.ToList())
+        {
+            if ((d.Spread & VgSpread.Blood) == 0)
+                continue;
+            var comp = EnsureComp<VgPathogenContaminatedComponent>(mess);
+            comp.Diseases.TryAdd(d.Key, d.Copy());
+        }
+    }
+
+    /// <summary>
+    ///     vg13 blood_splatter() from spilled blood: the pathogens in its data["virus2"] onto the splatter.
+    /// </summary>
+    public void BloodMess(EntityUid mess, IEnumerable<ReagentData>? data)
+    {
+        if (data?.OfType<VgPathogenData>().FirstOrDefault() is not { Strains.Count: > 0 } tag)
+            return;
+
+        foreach (var key in tag.Strains)
+        {
+            if (Strain(key) is not { } d)
+                continue;
+            var comp = EnsureComp<VgPathogenContaminatedComponent>(mess);
+            comp.Diseases.TryAdd(d.Key, d);
         }
     }
 

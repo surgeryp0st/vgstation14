@@ -25,6 +25,7 @@ namespace Content.Server._VG.Cleaning;
 public sealed partial class VgFloorSystem : EntitySystem
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private Content.Server._VG.Disease.VgDiseaseSystem _disease = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -61,6 +62,7 @@ public sealed partial class VgFloorSystem : EntitySystem
     {
         base.Initialize();
         InitializeTracks();
+        InitializeReactions();
         SubscribeLocalEvent<VgDryingComponent, MapInitEvent>(OnDryingInit, after: [typeof(RandomSpriteSystem)]);
         SubscribeLocalEvent<VgCleanableComponent, MapInitEvent>(OnMessInit, after: [typeof(RandomSpriteSystem)]);
     }
@@ -84,6 +86,8 @@ public sealed partial class VgFloorSystem : EntitySystem
         base.Update(frameTime);
 
         var now = _timing.CurTime;
+        UpdateFuel(now);
+        UpdateSprays(now);
         if (now < _nextDry)
             return;
         _nextDry = now + DryInterval;
