@@ -34,8 +34,6 @@ public sealed class VgUtensilSystem : EntitySystem
     [Dependency] private VgIngestionSystem _vgIngestion = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
 
-    private static readonly SoundSpecifier EatSound = new SoundCollectionSpecifier("eating");
-    private static readonly SoundSpecifier DrinkSound = new SoundPathSpecifier("/Audio/Items/drink.ogg");
 
     public override void Initialize()
     {
@@ -221,7 +219,7 @@ public sealed class VgUtensilSystem : EntitySystem
     /// <summary>vg13 feed_to(): the sound, and what's on it into the mob.</summary>
     private void Feed(Entity<VgUtensilComponent> ent, EntityUid target)
     {
-        _audio.PlayPvs(ent.Comp.Liquid ? DrinkSound : EatSound, target, AudioParams.Default.WithVolume(-6f));
+        _audio.PlayPvs(ent.Comp.Liquid ? VgEatingSystem.DrinkSound : VgEatingSystem.EatSound, target, AudioParams.Default.WithVolume(-3f).WithVariation(0.2f));
         if (_solutions.TryGetSolution(ent.Owner, ent.Comp.Solution, out var soln, out var solution) && solution.Volume > 0)
         {
             var taken = _solutions.SplitSolution(soln.Value, solution.Volume);

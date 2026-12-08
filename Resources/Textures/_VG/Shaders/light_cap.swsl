@@ -1,12 +1,54 @@
-// vg13 lighting_corner.dm update_overlays(): where the light on a spot adds up to more than full, it is scaled back
-// to full, keeping its colour. Reads the light buffer and writes the scale; light_cap_apply.swsl multiplies it in.
+// vg13's lighting (lighting_corner.dm, lighting_overlay.dm). Light is worked out at the corners of tiles and blended
+// across each tile between its four corners, so it has no soft blur and no shadow edges that cut across a tile; and
+// where the light on a corner adds up to more than full, it is scaled back to full, keeping its colour.
+// Dark is never quite black either (light_planes.dm): vg13 adds a faint light to everything a mob sees, and a little
+// more to the tile it stands on while that tile has no light.
+// Reads the engine's light buffer and writes vg13's; light_cap_apply.swsl copies it back.
 light_mode unshaded;
 blend_mode none;
 
+// Between the light buffer's texture coordinates and tile coordinates of the grid in view.
+uniform highp mat3 uvToTile;
+uniform highp mat3 tileToUv;
+// Where the eye is, in tile coordinates.
+uniform highp vec2 selfTile;
+
+// vg13's dark plane (alpha 10 of 255, added) and self vision (HUMAN_TARGET_ALPHA, 20 more on the mob's own tile), as
+// linear light: BYOND adds them to what it multiplies the screen by, in display colour.
+const highp float DARK_PLANE = 0.00304;
+const highp float SELF_VISION = 0.00994;
+// LIGHTING_SOFT_THRESHOLD: light under this is none.
+const highp float NO_LIGHT = 0.005;
+
+// vg13 lights a corner from every turf around it that the light can see, so a corner takes the most light found a
+// little way into each of its four tiles.
+highp vec3 corner(highp vec2 at)
+{
+    highp vec3 light = zTexture((tileToUv * vec3(at + vec2(-0.25, -0.25), 1.0)).xy).rgb;
+    light = max(light, zTexture((tileToUv * vec3(at + vec2(0.25, -0.25), 1.0)).xy).rgb);
+    light = max(light, zTexture((tileToUv * vec3(at + vec2(-0.25, 0.25), 1.0)).xy).rgb);
+    light = max(light, zTexture((tileToUv * vec3(at + vec2(0.25, 0.25), 1.0)).xy).rgb);
+    highp float most = max(light.r, max(light.g, light.b));
+    return light / max(1.0, most);
+}
+
 void fragment()
 {
-    highp vec3 light = zTexture(UV).rgb;
-    highp float most = max(light.r, max(light.g, light.b));
-    highp float scale = 1.0 / max(1.0, most);
-    COLOR = vec4(scale, scale, scale, 1.0);
+    highp vec2 tile = (uvToTile * vec3(UV, 1.0)).xy;
+    highp vec2 origin = floor(tile);
+    highp vec2 within = tile - origin;
+    highp vec3 bottom = mix(corner(origin), corner(origin + vec2(1.0, 0.0)), within.x);
+    highp vec3 top = mix(corner(origin + vec2(0.0, 1.0)), corner(origin + vec2(1.0, 1.0)), within.x);
+    highp vec3 light = mix(bottom, top, within.y) + vec3(DARK_PLANE);
+
+    if (abs(tile.x - selfTile.x) < 0.5 && abs(tile.y - selfTile.y) < 0.5)
+    {
+        // vg13 get_lumcount(): the light on a turf is that of its four corners, averaged.
+        highp vec2 own = floor(selfTile);
+        highp vec3 around = (corner(own) + corner(own + vec2(1.0, 0.0)) + corner(own + vec2(0.0, 1.0)) + corner(own + vec2(1.0, 1.0))) * 0.25;
+        if (max(around.r, max(around.g, around.b)) < NO_LIGHT)
+            light += vec3(SELF_VISION);
+    }
+
+    COLOR = vec4(min(light, vec3(1.0)), 1.0);
 }

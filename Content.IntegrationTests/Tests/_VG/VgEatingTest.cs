@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Server._VG.Disease;
@@ -65,6 +66,8 @@ public sealed class VgEatingTest : InteractionTest
         await RunTicks(5);
         Assert.That(Volume(slice), Is.EqualTo(start - bite).Within(0.01), "one bite, at once");
         Assert.That(InBody(SPlayer, "Nutriment"), Is.GreaterThan(0), "the bread went into the body");
+        Assert.That(SEntMan.EntityQuery<Robust.Shared.Audio.Components.AudioComponent>().Select(x => x.FileName).Any(file => file.EndsWith("eatfood.ogg")),
+            "a bite is heard: vg13's eatfood.ogg");
 
         // Nothing repeats on its own.
         await RunSeconds(3);

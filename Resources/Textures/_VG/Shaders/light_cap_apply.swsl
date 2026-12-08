@@ -1,6 +1,6 @@
-// Multiplies the light buffer by the scale light_cap.swsl worked out.
+// Puts the light light_cap.swsl worked out in place of the engine's light buffer.
 light_mode unshaded;
-blend_mode multiply;
+blend_mode none;
 
 void fragment()
 {

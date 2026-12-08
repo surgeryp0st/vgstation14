@@ -33,7 +33,6 @@ namespace Content.Shared._VG.Nutrition;
 public sealed class VgEatingSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ISharedAdminLogManager _adminLog = default!;
     [Dependency] private FlavorProfileSystem _flavors = default!;
     [Dependency] private ForensicsSystem _forensics = default!;
@@ -47,6 +46,9 @@ public sealed class VgEatingSystem : EntitySystem
     [Dependency] private VgPopupSystem _popup = default!;
 
     private static readonly ProtoId<ReagentPrototype> Nutriment = "Nutriment";
+
+    public static readonly SoundSpecifier EatSound = new SoundPathSpecifier("/Audio/_VG/Items/eatfood.ogg");
+    public static readonly SoundSpecifier DrinkSound = new SoundPathSpecifier("/Audio/_VG/Items/drink.ogg");
 
     /// <summary>vg13 do_mob()'s default delay.</summary>
     private static readonly TimeSpan FeedTime = TimeSpan.FromSeconds(3);
@@ -291,8 +293,9 @@ public sealed class VgEatingSystem : EntitySystem
         // vg13 pills go down without a sound.
         if (kind != VgEdibleKind.Other)
         {
-            var sound = food.Comp.UseSound ?? _proto.Index(food.Comp.Edible).UseSound;
-            _audio.PlayPvs(sound, eater, AudioParams.Default.WithVolume(-6f).WithVariation(0.2f));
+            // vg13's eatfood.ogg and drink.ogg, unless the thing has a sound of its own. SS14's are too soft to hear.
+            var sound = food.Comp.UseSound ?? (kind == VgEdibleKind.Drink ? DrinkSound : EatSound);
+            _audio.PlayPvs(sound, eater, AudioParams.Default.WithVolume(-3f).WithVariation(0.2f));
         }
 
         var split = _solutions.SplitSolution(solution, amount);
