@@ -129,9 +129,10 @@
   id: VgFlashlight
   ss14: FlashlightLantern
   states: { flashlight-overlay: "~:flashlight-on", flashlight-on: ":flashlight-on", inhand-left-light: "-", inhand-right-light: "-" }
-- { vg: /obj/item/device/flashlight/lamp, id: VgFlashlightLamp, ss14: LampGold, states: { lampgreen-on: "~:lamp-on" } }
-- { vg: /obj/item/device/flashlight/lamp/green, id: VgFlashlightLampGreen, ss14: Lamp, states: { lamp-on: "~:lampgreen-on" } }
-- { vg: /obj/item/device/flashlight/lantern, id: VgFlashlightLantern, ss14: Lantern, states: { lantern-on: "~:lantern-on" } }
+  components: [ { type: VgBreakable, health: 30, damageArmor: 10, damageResist: 10, fragments: [ LightBulbBroken, CableApcStack1 ], damagedExamineText: vg-breakable-examine-dented, takeHitText: [ vg-breakable-word-denting ], takeHitText2: [ vg-breakable-word-dents ], breaksText: vg-breakable-word-breaks-apart, glancedSound: { path: /Audio/_VG/Items/metal_impact.ogg }, breaksSound: { path: /Audio/_VG/Effects/Glassbr1.ogg } } ]
+- { vg: /obj/item/device/flashlight/lamp, id: VgFlashlightLamp, ss14: LampGold, states: { lampgreen-on: "~:lamp-on" }, components: [ { type: VgBreakable, health: 30, damageArmor: 10, damageResist: 10, fragments: [ LightBulbBroken, CableApcStack1 ], damagedExamineText: vg-breakable-examine-dented, takeHitText: [ vg-breakable-word-denting ], takeHitText2: [ vg-breakable-word-dents ], breaksText: vg-breakable-word-breaks-apart, glancedSound: { path: /Audio/_VG/Items/metal_impact.ogg }, breaksSound: { path: /Audio/_VG/Effects/Glassbr1.ogg } } ] }
+- { vg: /obj/item/device/flashlight/lamp/green, id: VgFlashlightLampGreen, ss14: Lamp, states: { lamp-on: "~:lampgreen-on" }, components: [ { type: VgBreakable, health: 30, damageArmor: 10, damageResist: 10, fragments: [ LightBulbBroken, CableApcStack1 ], damagedExamineText: vg-breakable-examine-dented, takeHitText: [ vg-breakable-word-denting ], takeHitText2: [ vg-breakable-word-dents ], breaksText: vg-breakable-word-breaks-apart, glancedSound: { path: /Audio/_VG/Items/metal_impact.ogg }, breaksSound: { path: /Audio/_VG/Effects/Glassbr1.ogg } } ] }
+- { vg: /obj/item/device/flashlight/lantern, id: VgFlashlightLantern, ss14: Lantern, states: { lantern-on: "~:lantern-on" }, components: [ { type: VgBreakable, health: 30, damageArmor: 10, damageResist: 10, fragments: [ LightBulbBroken, CableApcStack1 ], damagedExamineText: vg-breakable-examine-dented, takeHitText: [ vg-breakable-word-denting ], takeHitText2: [ vg-breakable-word-dents ], breaksText: vg-breakable-word-breaks-apart, glancedSound: { path: /Audio/_VG/Items/metal_impact.ogg }, breaksSound: { path: /Audio/_VG/Effects/Glassbr1.ogg } } ] }
 - { vg: /obj/item/weapon/extinguisher, id: VgExtinguisher, ss14: FireExtinguisher, states: { fire_extinguisher_open: ":fire_extinguisher1" } }
 - { vg: /obj/item/device/radio, id: VgRadio, ss14: RadioHandheld, states: { walkietalkie-on: "-", walkietalkie-active: "-" } }
 - { vg: /obj/item/device/gps/planetary, id: VgGpsPlanetary, ss14: HandheldGPSBasic, states: { active: "-" } }
@@ -530,6 +531,7 @@
   id: VgFlashlightPen
   base: VgFlashlight
   states: { flashlight-overlay: "~:penlight-on", flashlight-on: ":penlight-on" }
+  components: [ { type: VgBreakable, health: 10, damageArmor: 10, damageResist: 10, fragments: [ LightBulbBroken, CableApcStack1 ], damagedExamineText: vg-breakable-examine-dented, takeHitText: [ vg-breakable-word-denting ], takeHitText2: [ vg-breakable-word-dents ], breaksText: vg-breakable-word-breaks-apart, glancedSound: { path: /Audio/_VG/Items/metal_impact.ogg }, breaksSound: { path: /Audio/_VG/Effects/Glassbr1.ogg } } ]
 - { vg: /obj/item/weapon/storage/bag/bookbag, id: VgBookbag, ss14: BooksBag }
 - { vg: /obj/item/weapon/storage/belt/slim, id: VgBeltSlim, base: VgBeltUtility }
 - { vg: /obj/item/device/pcmc/paramed, id: VgPcmcParamed, ss14: HandheldCrewMonitor, states: { screen: "~:pcmcon" } }

@@ -21,7 +21,8 @@
 
 - type: entity
   parent: BaseSqueezeBottle
-  id: DrinkSpaceGlue
+  id: SS14DrinkSpaceGlue # VG: dormant; DrinkSpaceGlue is vg13's VgGlueTemp
+  categories: [ HideSpawnMenu ] # VG
   name: space glue tube
   description: High performance glue intended for maintenance of extremely complex mechanical equipment. DON'T DRINK!
   components:
@@ -154,3 +155,9 @@
     weightedRandomId: RandomFillMopwata
   - type: Sprite
     sprite: Objects/Consumable/Drinks/mopwata.rsi
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGlueTemp
+  id: DrinkSpaceGlue
+  categories: [ HideSpawnMenu ]

@@ -769,6 +769,8 @@
 /obj/item/weapon/reagent_containers/syringe/giant: VgGiantSyringe
 /obj/item/weapon/reagent_containers/syringe/giant/chloral: VgGiantSyringeChloral
 /obj/item/weapon/shard: ShardGlass
+/obj/item/weapon/glue: VgGlue
+/obj/item/weapon/glue/temp_glue: VgGlueTemp
 /obj/item/weapon/shield/energy: VgShieldEnergy
 /obj/item/weapon/shield/riot: RiotShield
 /obj/item/weapon/shield/riot/buckler: VgShieldBuckler

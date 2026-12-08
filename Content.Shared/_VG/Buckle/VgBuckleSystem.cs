@@ -143,7 +143,20 @@ public sealed partial class VgBuckleSystem : EntitySystem
 
         _buckle.Unbuckle((mob, buckle), user);
         if (buckle.BuckledTo != null)
+        {
+            // vg13: unlock_atom() failed (glue): delayNextAttack(8) and a struggle in vain.
+            if (_net.IsServer && HasComp<Content.Shared._VG.Glue.VgGluedComponent>(strap))
+            {
+                EntityManager.System<Content.Shared._VG.Combat.VgCombatSystem>().DelayNextAttack(user, TimeSpan.FromSeconds(0.8));
+                var struggle = mob != user
+                    ? Loc.GetString("vg-glue-struggle-other", ("user", Identity.Entity(user, EntityManager)),
+                        ("target", Identity.Entity(mob, EntityManager)), ("strap", strap.Owner))
+                    : Loc.GetString("vg-glue-struggle", ("user", Identity.Entity(user, EntityManager)), ("strap", strap.Owner));
+                _popup.Visible(mob, struggle, struggle, null, PopupType.SmallCaution);
+            }
+
             return false;
+        }
 
         if (mob != user)
         {

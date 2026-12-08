@@ -95,6 +95,25 @@ public sealed partial class VgTileMovementSystem
         return mult;
     }
 
+    private (EntityUid Item, float Range, float Speed)? _throwAt;
+
+    /// <summary>
+    ///     vg13 throw_at(get_edge_target_turf(loc, dir), range, speed): sent off the way <paramref name="dir"/> points,
+    ///     that many tiles at that speed. Server only.
+    /// </summary>
+    public bool ThrowAt(EntityUid uid, Vector2 dir, float range, float speed, EntityUid? thrower = null)
+    {
+        if (_net.IsClient || dir.LengthSquared() < 0.0001f || range < 1 || TerminatingOrDeleted(uid))
+            return false;
+
+        var step = new Vector2(Math.Sign(dir.X), Math.Sign(dir.Y));
+        _throwAt = (uid, range, speed);
+        var thrown = EntityManager.System<ThrowingSystem>().TryThrow(uid, step * range, user: thrower, pushbackRatio: 0, recoil: false,
+            playSound: false);
+        _throwAt = null;
+        return thrown;
+    }
+
     /// <summary>
     ///     The VG hook in TryThrow: takes the throw over. Returns whether it did (SS14 then gives no impulse).
     /// </summary>
@@ -132,6 +151,13 @@ public sealed partial class VgTileMovementSystem
         var flySpeed = stats?.Speed ?? DefaultThrowSpeed;
 
         // vg13 throw_item(): at the turf clicked, as far and as fast as the thing goes, times the thrower's strength.
+        // vg13 throw_at(target, range, speed) from code.
+        if (_throwAt is { } at && at.Item == uid)
+        {
+            range = at.Range;
+            flySpeed = at.Speed;
+        }
+
         if (_handThrow is { } hand)
         {
             _handThrow = null;
@@ -539,6 +565,12 @@ public sealed partial class VgTileMovementSystem
         if (hitEv.Caught)
             return;
 
+        // vg13 /obj/throw_impact(): what the thing thrown makes of it (breakables break).
+        var impacted = new Content.Shared._VG.Objects.VgThrownImpactedEvent(hit, hitEv.Speed);
+        RaiseLocalEvent(ent, ref impacted);
+        if (TerminatingOrDeleted(ent))
+            return;
+
         EntityManager.System<ThrownItemSystem>().ThrowCollideInteraction(ent.Comp2, ent, hit);
         // Eggs splat, bottles smash: SS14's high-speed impact, at the speed it was thrown.
         if (!TerminatingOrDeleted(ent) && TryComp<Content.Shared.Damage.Components.DamageOnHighSpeedImpactComponent>(ent, out var impact))
@@ -655,6 +687,15 @@ public sealed partial class VgTileMovementSystem
     private void EndThrow(Entity<VgThrownComponent, ThrownItemComponent?> ent)
     {
         RemCompDeferred<VgThrownComponent>(ent);
+        // vg13 throw_at(): at the end of its flight an object has a throw_impact() with the turf it comes down on.
+        if (_net.IsServer && !HasComp<Content.Shared.Mobs.Components.MobStateComponent>(ent))
+        {
+            var impacted = new Content.Shared._VG.Objects.VgThrownImpactedEvent(null, ent.Comp1.VgSpeed);
+            RaiseLocalEvent(ent, ref impacted);
+            if (TerminatingOrDeleted(ent))
+                return;
+        }
+
         if (ent.Comp2 == null)
             return;
 

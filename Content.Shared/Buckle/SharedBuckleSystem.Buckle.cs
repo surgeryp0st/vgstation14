@@ -448,6 +448,10 @@ public abstract partial class SharedBuckleSystem
         if (buckle.Comp.BuckledTo is not { } strap)
             return;
 
+        // VG: vg13 unlock_atom(): nobody comes off a glued bed or chair, short of it being destroyed.
+        if (HasComp<Content.Shared._VG.Glue.VgGluedComponent>(strap) && !TerminatingOrDeleted(strap) && !TerminatingOrDeleted(buckle))
+            return;
+
         if (!TryComp(strap, out StrapComponent? strapComp))
         {
             Log.Error($"Encountered buckle {ToPrettyString(buckle.Owner)} with invalid strap entity {ToPrettyString(strap)}");

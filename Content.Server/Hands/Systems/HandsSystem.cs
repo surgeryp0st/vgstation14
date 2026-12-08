@@ -174,6 +174,10 @@ namespace Content.Server.Hands.Systems
             if (ev.Cancelled)
                 return true;
 
+            // VG: vg13 glue: "It's stuck to your hand!"
+            if (EntityManager.System<Content.Shared._VG.Glue.VgGlueSystem>().StuckThrow(player, throwEnt.Value))
+                return false;
+
             // This can grief the above event so we raise it afterwards
             if (IsHolding((player, hands), throwEnt, out _) && !TryDrop(player, throwEnt.Value))
                 return false;

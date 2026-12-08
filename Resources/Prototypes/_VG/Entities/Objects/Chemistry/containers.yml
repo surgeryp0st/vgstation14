@@ -8,6 +8,17 @@
   name: beaker
   description: A beaker. Can hold up to 50 units.
   components:
+  # vg13 breakability: 3 health, BREAKARMOR_FLIMSY, a shard.
+  - type: VgBreakable
+    health: 3
+    damageArmor: 2
+    fragments: [ ShardGlass ]
+    damagedExamineText: vg-breakable-examine-cracked
+    takeHitText: [ vg-breakable-word-cracking, vg-breakable-word-chipping ]
+    takeHitText2: [ vg-breakable-word-cracks, vg-breakable-word-chips ]
+    breaksText: vg-breakable-word-shatters
+    breaksSound:
+      path: /Audio/_VG/Effects/Glassbr3.ogg
   - type: Sprite
     sprite: _VG/obj/containers/beaker.rsi
     layers:
@@ -17,6 +28,7 @@
       visible: false
   - type: Item
     sprite: _VG/obj/containers/beaker.rsi
+    size: Tiny # vg13 W_CLASS_TINY
   - type: Solution
     solution:
       maxVol: 50
@@ -33,6 +45,17 @@
   name: large beaker
   description: A large beaker. Can hold up to 100 units.
   components:
+  # vg13 breakability: 3 health, BREAKARMOR_FLIMSY, a shard.
+  - type: VgBreakable
+    health: 3
+    damageArmor: 2
+    fragments: [ ShardGlass ]
+    damagedExamineText: vg-breakable-examine-cracked
+    takeHitText: [ vg-breakable-word-cracking, vg-breakable-word-chipping ]
+    takeHitText2: [ vg-breakable-word-cracks, vg-breakable-word-chips ]
+    breaksText: vg-breakable-word-shatters
+    breaksSound:
+      path: /Audio/_VG/Effects/Glassbr3.ogg
   - type: Sprite
     sprite: _VG/obj/containers/beakerlarge.rsi
     layers:
@@ -42,6 +65,7 @@
       visible: false
   - type: Item
     sprite: _VG/obj/containers/beakerlarge.rsi
+    size: Tiny # vg13 W_CLASS_TINY
   - type: Solution
     solution:
       maxVol: 100

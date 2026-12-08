@@ -1,0 +1,69 @@
+# vg13 glue (code/game/objects/items/weapons/clown_items.dm): see VgGlueSystem. Not ported: the infinite bottle (an
+# admin's), the butt a permanently glued chair rips off when it's taken apart, glued coffins.
+
+# vg13 /obj/item/weapon/glue: one use, for good. Its icon never changes (vg13 starts it on glue0, which is also what
+# update_icon() gives an empty one).
+- type: entity
+  parent: BaseItem
+  id: VgGlue
+  name: bottle of superglue
+  description: A small plastic bottle full of superglue.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/glue.rsi
+    state: glue0
+  - type: Item
+    size: Tiny
+  - type: VgGlueBottle
+
+# vg13 /obj/item/weapon/glue/temp_glue: four uses, three minutes each.
+- type: entity
+  parent: BaseItem
+  id: VgGlueTemp
+  name: bottle of school glue
+  description: An ordinary bottle of glue. Stickiness lasts for 3 minutes. Non-toxic.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/glue.rsi
+    layers:
+    - state: glue_safe
+      map: [ "bottle" ]
+  - type: Item
+    size: Tiny
+  - type: VgGlueBottle
+    uses: 4
+    duration: 180
+    state: Temp
+    label: false
+    showUses: true
+    emptyName: vg-glue-temp-empty-name
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgGlueBottleVisuals.Empty:
+        bottle:
+          True: { state: glue_safe0 }
+          False: { state: glue_safe }
+
+# vg13 /obj/effect/decal/cleanable/glue: slowdown_modifier 4; washed away by anything that cleans.
+- type: entity
+  id: VgGlueDecal
+  name: glue
+  description: The floor is sticky!
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: VgCleanable
+  - type: VgGlueDecal
+  - type: VgSlowdownModifier
+    modifier: 4
+  - type: Sprite
+    sprite: _VG/obj/glue.rsi
+    state: decal
+    color: "#FFFFCC"
+    drawdepth: FloorObjects
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+    canCollide: false

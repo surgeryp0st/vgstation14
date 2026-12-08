@@ -419,7 +419,31 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (speed <= 0.01f)
             return null;
 
-        return Quantize(TimeSpan.FromSeconds(1 / speed));
+        return Quantize(TimeSpan.FromSeconds(1 / speed * TurfSlowdown(uid)));
+    }
+
+    private readonly HashSet<EntityUid> _slowing = new();
+
+    /// <summary>
+    ///     vg13 /turf/proc/adjust_slowdown(): the slowdown_modifier of everything on the turf the mob stands on,
+    ///     multiplied together (glue on the floor is 4).
+    /// </summary>
+    public float TurfSlowdown(EntityUid uid)
+    {
+        var xform = Transform(uid);
+        if (xform.GridUid is not { } gridUid || xform.ParentUid != gridUid || !TryComp<MapGridComponent>(gridUid, out var grid))
+            return 1f;
+
+        _slowing.Clear();
+        _lookup.GetLocalEntitiesIntersecting(gridUid, _map.LocalToTile(gridUid, grid, xform.Coordinates), _slowing, gridComp: grid);
+        var mult = 1f;
+        foreach (var other in _slowing)
+        {
+            if (TryComp<VgSlowdownModifierComponent>(other, out var slow))
+                mult *= slow.Modifier;
+        }
+
+        return mult;
     }
 
     /// <summary>

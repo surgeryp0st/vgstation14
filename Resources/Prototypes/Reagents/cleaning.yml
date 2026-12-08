@@ -109,11 +109,13 @@
   meltingPoint: 380.0
   tileReactions:
   - !type:SpillTileReaction
-  viscosity: 0.5
+  - !type:VgGlueTileReaction # VG: vg13's glue on the floor ("The floor is sticky!") in place of SS14's sticky puddle
+  viscosity: 0 # VG
   reactiveEffects:
     Acidic:
       methods: [ Touch ]
       effects:
+      - !type:VgGlueTouch # VG: vg13 reaction_mob() and reaction_obj()
       # pva glue? no, antibiotic glue for sealing wounds
       - !type:ModifyBleed
         amount: -1.5

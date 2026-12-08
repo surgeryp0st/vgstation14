@@ -1,6 +1,16 @@
 namespace Content.Shared._VG.Movement;
 
 /// <summary>
+///     vg13 /atom/var/slowdown_modifier: multiplies the movement delay of mobs on its turf (adjust_slowdown()).
+/// </summary>
+[RegisterComponent, Robust.Shared.GameStates.NetworkedComponent]
+public sealed partial class VgSlowdownModifierComponent : Component
+{
+    [DataField]
+    public float Modifier = 1f;
+}
+
+/// <summary>
 ///     vg13 /mob/living's pinned list: pointed things stuck in the mob that hold it against a wall. While there is one
 ///     the mob is anchored: it can't move, be pulled or be pushed past. Server-only.
 /// </summary>
