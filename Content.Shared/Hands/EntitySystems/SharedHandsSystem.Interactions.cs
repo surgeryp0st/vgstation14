@@ -170,6 +170,12 @@ public abstract partial class SharedHandsSystem : EntitySystem
         if (!TryGetHeldItem((uid, handsComp), handName, out var entity))
             return false;
 
+        // VG: vg13 attack_hand() on what the other hand holds (the L6's magazine with its cover open).
+        var vgClicked = new Content.Shared._VG.Guns.VgHeldItemClickedEvent(uid);
+        RaiseLocalEvent(entity.Value, ref vgClicked);
+        if (vgClicked.Handled)
+            return true;
+
         if (!CanDropHeld(uid, handName, checkActionBlocker))
             return false;
 

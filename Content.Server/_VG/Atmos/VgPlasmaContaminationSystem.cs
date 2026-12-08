@@ -118,7 +118,7 @@ public sealed partial class VgPlasmaContaminationSystem : EntitySystem
     ///     vg13 human contaminate(): an unsealed suit lets plasma into the clothes under it, and an open helmet now and
     ///     then too.
     /// </summary>
-    private void Contaminate(EntityUid uid)
+    public void Contaminate(EntityUid uid)
     {
         if (!SuitProtected(uid))
             SuitContamination(uid);

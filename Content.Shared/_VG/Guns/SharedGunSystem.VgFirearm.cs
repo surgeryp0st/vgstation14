@@ -58,6 +58,18 @@ public abstract partial class SharedGunSystem
         if (user == null || !firearm.Modes.TryGetValue(projectile, out var mode))
             return;
 
+        // vg13's energy shotgun AltClick(): a toggle only its holder hears.
+        if (firearm.ModeAltClick)
+        {
+            if (_netManager.IsServer)
+            {
+                PopupSystem.PopupEntity(Loc.GetString("vg-gun-toggle-flick", ("mode", mode.Name ?? string.Empty)), uid, user.Value);
+                Audio.PlayEntity(mode.SwitchSound, user.Value, uid);
+            }
+
+            return;
+        }
+
         if (mode.Name != null)
             PopupSystem.PopupClient(Loc.GetString("vg-gun-mode-set", ("gun", uid), ("mode", mode.Name)), uid, user.Value);
 
@@ -65,8 +77,81 @@ public abstract partial class SharedGunSystem
         Audio.PlayPredicted(charged ? mode.SwitchSound : firearm.ModeEmptySound ?? mode.SwitchSound, uid, user.Value);
     }
 
+    /// <summary>
+    ///     vg13's L6 cover: the magazine only moves with it open.
+    /// </summary>
+    private void VgFirearmSetCover(Entity<VgFirearmComponent> gun, bool open)
+    {
+        gun.Comp.CoverOpen = open;
+        _slots.SetLock(gun.Owner, MagazineSlot, !open);
+    }
+
+    /// <summary>
+    ///     vg13 L6 attack_hand() with the cover open: the magazine comes out. And its attackby() with it closed.
+    /// </summary>
+    public bool VgFirearmCoverInteract(Entity<VgFirearmComponent> gun, EntityUid user, EntityUid? used)
+    {
+        if (!gun.Comp.Cover || !_slots.TryGetSlot(gun.Owner, MagazineSlot, out var slot))
+            return false;
+
+        if (used != null)
+        {
+            if (gun.Comp.CoverOpen || slot.Whitelist == null || _whitelistSystem.IsWhitelistFail(slot.Whitelist, used.Value))
+                return false;
+
+            PopupSystem.PopupClient(Loc.GetString("vg-gun-cover-closed-mag", ("gun", gun.Owner)), gun, user);
+            return true;
+        }
+
+        if (!gun.Comp.CoverOpen || !slot.HasItem)
+            return false;
+
+        if (_netManager.IsServer && _slots.TryEjectToHands(gun.Owner, slot, user))
+        {
+            PopupSystem.PopupEntity(Loc.GetString("vg-gun-cover-remove-mag", ("gun", gun.Owner)), user, user);
+            VgFirearmUpdateIcon(gun);
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    ///     vg13 pump guns' current_shell: the fired casing stays in the gun until the next pump throws it out.
+    /// </summary>
+    protected bool VgFirearmKeepCasing(EntityUid gun, EntityUid casing)
+    {
+        if (!TryComp<VgFirearmComponent>(gun, out var vg) || !vg.Pump || !HasComp<BallisticAmmoProviderComponent>(gun))
+            return false;
+
+        var chamber = Containers.EnsureContainer<ContainerSlot>(gun, VgSpentChamber);
+        return Containers.Insert(casing, chamber);
+    }
+
+    public const string VgSpentChamber = "vg_spent_chamber";
+
+    /// <summary>
+    ///     vg13 pump() and the gatling gun: a casing goes a tile or two off to the side of or behind the holder.
+    /// </summary>
+    public void VgThrowCasing(EntityUid casing, EntityUid user)
+    {
+        TransformSystem.SetCoordinates(casing, Transform(user).Coordinates.Offset(Random.NextVector2(EjectOffset)));
+        TransformSystem.SetLocalRotation(casing, Random.NextAngle());
+        var facing = Transform(user).LocalRotation.GetCardinalDir().ToAngle();
+        var turns = new[] { -45, -90, -90, -135, -135 };
+        var turn = turns[Random.Next(turns.Length)];
+        var direction = (facing - Angle.FromDegrees(turn)).ToWorldVec();
+        ThrowingSystem.TryThrow(casing, direction * Random.Next(1, 3), Content.Shared._VG.Movement.VgTileMovementSystem.DefaultThrowSpeed,
+            user, recoil: false, playSound: false);
+
+        if (TryComp<CartridgeAmmoComponent>(casing, out var cartridge))
+            Audio.PlayPvs(cartridge.EjectSound, casing);
+    }
+
     private void VgFirearmMapInit(Entity<VgFirearmComponent> gun, ref MapInitEvent args)
     {
+        if (gun.Comp.Cover)
+            VgFirearmSetCover(gun, gun.Comp.CoverOpen);
+
         VgFirearmChamber(gun);
         VgFirearmUpdateIcon(gun);
     }
@@ -122,6 +207,15 @@ public abstract partial class SharedGunSystem
             return;
         }
 
+        // vg13 L6 can_discharge()
+        if (gun.Comp.CoverOpen)
+        {
+            args.Cancelled = true;
+            if (_netManager.IsServer)
+                PopupSystem.PopupEntity(Loc.GetString("vg-gun-cover-open", ("gun", gun.Owner)), args.User, args.User);
+            return;
+        }
+
         // vg13 choose_projectile(): the Roulette Revolver's next shot is anyone's guess.
         if (gun.Comp.Roulette.Count > 0 && _netManager.IsServer && TryComp<BasicEntityAmmoProviderComponent>(gun, out var basic))
         {
@@ -166,6 +260,14 @@ public abstract partial class SharedGunSystem
                 args.PushMarkup(Loc.GetString("vg-gun-power-meter", ("percent", MathF.Round(charge / max * 100, 2))));
         }
 
+        // vg13's energy shotgun examine(), for whoever holds it.
+        if (gun.Comp.ModeAltClick && TryComp<BatteryAmmoProviderComponent>(gun, out var provider) &&
+            gun.Comp.Modes.TryGetValue(provider.Prototype, out var current) && current.Name != null &&
+            Transform(gun).ParentUid == args.Examiner)
+        {
+            args.PushMarkup(Loc.GetString("vg-gun-toggle-examine", ("mode", current.Name)));
+        }
+
         // SS14's magazine guns say it themselves.
         if (!gun.Comp.ShowRounds || HasComp<ChamberMagazineAmmoProviderComponent>(gun) ||
             HasComp<BatteryAmmoProviderComponent>(gun))
@@ -192,7 +294,13 @@ public abstract partial class SharedGunSystem
             return true;
 
         var user = args.User;
-        if (TryComp<ChamberMagazineAmmoProviderComponent>(uid, out _))
+        if (vg.Cover)
+        {
+            // vg13 L6 attack_self(): the cover, not the magazine.
+            VgFirearmSetCover((uid, vg), !vg.CoverOpen);
+            PopupSystem.PopupEntity(Loc.GetString(vg.CoverOpen ? "vg-gun-cover-opened" : "vg-gun-cover-closed", ("gun", uid)), user, user);
+        }
+        else if (TryComp<ChamberMagazineAmmoProviderComponent>(uid, out _))
         {
             if (GetMagazineEntity(uid) is { } magazine && _slots.TryGetSlot(uid, MagazineSlot, out var slot))
             {
@@ -208,7 +316,7 @@ public abstract partial class SharedGunSystem
             }
             else
             {
-                PopupSystem.PopupEntity(Loc.GetString("vg-gun-nothing-loaded", ("gun", uid)), user, user);
+                VgFirearmNothingLoaded(uid, user);
             }
         }
         else if (TryComp<RevolverAmmoProviderComponent>(uid, out var revolver))
@@ -216,7 +324,7 @@ public abstract partial class SharedGunSystem
             // vg13's Russian revolver: attack_self() spins the cylinder.
             if (vg.SpinOnUse)
             {
-                SpinRevolver((uid, revolver), user);
+                VgRussianSpin((uid, revolver), user, false);
                 return true;
             }
 
@@ -236,21 +344,59 @@ public abstract partial class SharedGunSystem
             }
             else
             {
-                PopupSystem.PopupEntity(Loc.GetString("vg-gun-nothing-loaded", ("gun", uid)), user, user);
+                VgFirearmNothingLoaded(uid, user);
             }
         }
         else if (TryComp<BallisticAmmoProviderComponent>(uid, out var ballistic))
         {
-            if (vg.Pump)
+            // vg13's hunting rifle attack_self(): wielded and out of rounds, it is let go of instead of pumped.
+            if (vg.Pump && GetBallisticShots(ballistic) == 0 &&
+                TryComp<Content.Shared.Wieldable.Components.WieldableComponent>(uid, out var wieldable) &&
+                wieldable is { Wielded: true, UnwieldOnUse: false })
+            {
+                EntityManager.System<Content.Shared.Wieldable.SharedWieldableSystem>().TryUnwield((uid, wieldable), user);
+            }
+            else if (vg.Pump)
                 VgFirearmPump((uid, vg), (uid, ballistic), user);
             else if (VgFirearmTakeRound(uid, user) is { } round)
                 PopupSystem.PopupEntity(Loc.GetString("vg-gun-unload", ("round", round), ("gun", uid)), user, user);
             else
-                PopupSystem.PopupEntity(Loc.GetString("vg-gun-nothing-loaded", ("gun", uid)), user, user);
+                VgFirearmNothingLoaded(uid, user);
         }
 
         VgFirearmUpdateIcon((uid, vg));
         return true;
+    }
+
+    /// <summary>
+    ///     vg13 RemoveMag(), from the "Remove Ammo / Magazine" verb: the magazine comes out into the user's hands,
+    ///     whatever the L6's cover is doing.
+    /// </summary>
+    public bool VgFirearmRemoveMag(Entity<VgFirearmComponent> gun, EntityUid user)
+    {
+        if (!_netManager.IsServer || GetMagazineEntity(gun) is not { } magazine || !_slots.TryGetSlot(gun.Owner, MagazineSlot, out var slot))
+            return false;
+
+        var locked = slot.Locked;
+        _slots.SetLock(gun.Owner, MagazineSlot, false);
+        var out_ = _slots.TryEjectToHands(gun.Owner, slot, user);
+        _slots.SetLock(gun.Owner, MagazineSlot, locked);
+        if (!out_)
+            return false;
+
+        PopupSystem.PopupEntity(Loc.GetString("vg-gun-pull-magazine", ("magazine", magazine), ("gun", gun.Owner)), user, user);
+        VgFirearmUpdateIcon(gun);
+        return true;
+    }
+
+    /// <summary>
+    ///     vg13 attack_self() with nothing left to unload: a silencer on the gun is unscrewed. (vg13's "Nothing
+    ///     loaded" is only for a gun used without being in hand.)
+    /// </summary>
+    private void VgFirearmNothingLoaded(EntityUid uid, EntityUid user)
+    {
+        var ev = new VgGunRemoveAttachEvent(user);
+        RaiseLocalEvent(uid, ref ev);
     }
 
     /// <summary>
@@ -299,7 +445,101 @@ public abstract partial class SharedGunSystem
 
         gun.Comp.NextPump = Timing.CurTime + VgPumpDelay;
         gun.Comp.Pumped = true;
+        Appearance.SetData(gun, VgFirearmVisuals.Pumped, true);
         Audio.PlayPvs(gun.Comp.PumpSound, gun);
+    }
+
+    /// <summary>
+    ///     A round fired without the gun's Shoot() (a gun in the mouth): spent, and out of the gun as it would be.
+    /// </summary>
+    public void VgSpendCartridge(EntityUid gun, Entity<CartridgeAmmoComponent> round)
+    {
+        SetCartridgeSpent(round, round.Comp, true);
+        if (round.Comp.DeleteOnSpawn)
+            Del(round);
+        else if (!Containers.IsEntityInContainer(round) && !VgFirearmKeepCasing(gun, round))
+            EjectCartridge(round);
+    }
+
+    /// <summary>
+    ///     vg13's Russian revolver Spin(): the cylinder is shuffled, and everyone sees it spun.
+    ///     vg13 also rerolls by the spinner's luck; mobs have no luck here yet.
+    /// </summary>
+    private void VgRussianSpin(Entity<RevolverAmmoProviderComponent> ent, EntityUid user, bool loaded)
+    {
+        var name = Content.Shared.IdentityManagement.Identity.Entity(user, EntityManager);
+        EntityManager.System<Content.Shared._VG.Popups.VgPopupSystem>().Visible(user,
+            Loc.GetString(loaded ? "vg-gun-roulette-load" : "vg-gun-roulette-spin", ("user", name)),
+            Loc.GetString(loaded ? "vg-gun-roulette-load-self" : "vg-gun-roulette-spin-self"), null);
+        Audio.PlayPvs(ent.Comp.SoundSpin, user);
+
+        var count = new GetAmmoCountEvent();
+        RaiseLocalEvent(ent, ref count);
+        if (count.Count <= 0)
+            return;
+
+        // shuffle(loaded)
+        for (var i = ent.Comp.Capacity - 1; i > 0; i--)
+        {
+            var j = Random.Next(i + 1);
+            (ent.Comp.Chambers[i], ent.Comp.Chambers[j]) = (ent.Comp.Chambers[j], ent.Comp.Chambers[i]);
+            (ent.Comp.AmmoSlots[i], ent.Comp.AmmoSlots[j]) = (ent.Comp.AmmoSlots[j], ent.Comp.AmmoSlots[i]);
+        }
+
+        Dirty(ent);
+        UpdateAmmoCount(ent);
+    }
+
+    /// <summary>
+    ///     vg13's Russian revolver attackby(): a round, or one round out of a box, goes in and the cylinder is spun;
+    ///     anything else used on it just spins it. True if this is that revolver.
+    /// </summary>
+    public bool VgRussianInteract(Entity<VgFirearmComponent> gun, EntityUid user, EntityUid used)
+    {
+        if (!gun.Comp.SpinOnUse || !TryComp<RevolverAmmoProviderComponent>(gun, out var revolver))
+            return false;
+
+        if (!_netManager.IsServer)
+            return true;
+
+        Entity<RevolverAmmoProviderComponent> ent = (gun.Owner, revolver);
+        var loaded = false;
+        EntityUid? round = null;
+        var fromBox = false;
+        if (HasComp<CartridgeAmmoComponent>(used))
+        {
+            round = used;
+        }
+        else if (TryComp<BallisticAmmoProviderComponent>(used, out var box) && !HasComp<GunComponent>(used))
+        {
+            fromBox = true;
+        }
+
+        if (round != null || fromBox)
+        {
+            if (GetRevolverCount(revolver) >= revolver.Capacity)
+            {
+                PopupSystem.PopupEntity(Loc.GetString("vg-gun-roulette-full"), user, user);
+                return true;
+            }
+
+            if (fromBox)
+            {
+                var take = new TakeAmmoEvent(1, new List<(EntityUid? Entity, IShootable Shootable)>(), Transform(user).Coordinates, user);
+                RaiseLocalEvent(used, take);
+                UpdateAmmoCount(used);
+                round = take.Ammo.Count > 0 ? take.Ammo[0].Entity : null;
+            }
+
+            if (round != null && _whitelistSystem.IsWhitelistPass(revolver.Whitelist, round.Value))
+                loaded = TryRevolverInsert(ent, round.Value, null);
+            else if (round != null && fromBox)
+                TransformSystem.SetCoordinates(round.Value, Transform(user).Coordinates);
+        }
+
+        VgRussianSpin(ent, user, loaded);
+        VgFirearmUpdateIcon(gun);
+        return true;
     }
 
     /// <summary>
@@ -361,8 +601,8 @@ public abstract partial class SharedGunSystem
     }
 
     /// <summary>
-    ///     vg13 pump(): the chambered shell is thrown out and the next one chambered. Here the chambered shell is
-    ///     still the first in the tube, and a fired one has left already.
+    ///     vg13 pump(): the chambered shell is thrown out and the next one chambered. Here an unfired chambered shell
+    ///     is still the first in the tube; a fired one waits in <see cref="VgSpentChamber"/>.
     /// </summary>
     private void VgFirearmPump(Entity<VgFirearmComponent> gun, Entity<BallisticAmmoProviderComponent> ballistic, EntityUid user)
     {
@@ -372,8 +612,17 @@ public abstract partial class SharedGunSystem
         gun.Comp.NextPump = Timing.CurTime + VgPumpDelay;
         Audio.PlayPvs(gun.Comp.PumpSound, user);
 
-        if (gun.Comp.Pumped && VgFirearmTakeRound(gun, user) is { } live)
-            EjectCartridge(live);
+        // The shell in the chamber, fired or not, is thrown out.
+        if (Containers.TryGetContainer(gun, VgSpentChamber, out var chamber) && chamber.ContainedEntities.Count > 0)
+        {
+            var spent = chamber.ContainedEntities[0];
+            Containers.Remove(spent, chamber);
+            VgThrowCasing(spent, user);
+        }
+        else if (gun.Comp.Pumped && VgFirearmTakeRound(gun, user) is { } live)
+        {
+            VgThrowCasing(live, user);
+        }
 
         gun.Comp.Pumped = GetBallisticShots(ballistic.Comp) > 0;
     }
@@ -387,6 +636,8 @@ public abstract partial class SharedGunSystem
             return;
 
         vg.Pumped = false;
+        if (vg.PumpedOverlay != null && _netManager.IsServer)
+            Appearance.SetData(uid, VgFirearmVisuals.Pumped, false);
 
         // vg13: "X fires a [projectile] from their Roulette Revolver!"
         if (vg.Roulette.Count > 0 && _netManager.IsServer && TryComp<BasicEntityAmmoProviderComponent>(uid, out var basic) &&
@@ -401,8 +652,22 @@ public abstract partial class SharedGunSystem
         {
             var count = new GetAmmoCountEvent();
             RaiseLocalEvent(magazine, ref count);
-            if (count.Count == 0 && _slots.TryEjectToHands(uid, slot, user, true))
-                Audio.PlayPvs(vg.MagDropSound, user);
+            if (count.Count == 0)
+            {
+                // vg13: spawn(automagdrop_delay_time), then only the same magazine, and only still in hand.
+                Robust.Shared.Timing.Timer.Spawn(vg.AutoMagDropDelay, () =>
+                {
+                    if (Deleted(uid) || Deleted(user) || Transform(uid).ParentUid != user || GetMagazineEntity(uid) != magazine ||
+                        !_slots.TryGetSlot(uid, MagazineSlot, out var now))
+                    {
+                        return;
+                    }
+
+                    if (_slots.TryEjectToHands(uid, now, user, true))
+                        Audio.PlayPvs(vg.MagDropSound, user);
+                    VgFirearmUpdateIcon((uid, vg));
+                });
+            }
         }
 
         VgFirearmUpdateIcon((uid, vg));
@@ -416,6 +681,13 @@ public abstract partial class SharedGunSystem
     {
         if (!_netManager.IsServer || gun.Comp.State is not { } state || gun.Comp.ChargeStep > 0)
             return;
+
+        if (gun.Comp.CoverOpen && gun.Comp.CoverOpenState != null)
+            state = gun.Comp.CoverOpenState;
+
+        // vg13: "[initial(icon_state)][silenced ? "-silencer" : ""]..."
+        if (TryComp<VgGunPartsComponent>(gun, out var parts) && parts is { HasSilencer: true, SilencerSuffix: not null })
+            state += parts.SilencerSuffix;
 
         var ammo = new GetAmmoCountEvent();
         RaiseLocalEvent(gun, ref ammo);

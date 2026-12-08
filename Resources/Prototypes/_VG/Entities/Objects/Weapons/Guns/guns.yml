@@ -33,6 +33,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.25
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -80,6 +81,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.75
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -127,6 +129,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.75
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -174,6 +177,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.75
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -221,6 +225,7 @@
       path: /Audio/_VG/weapons/guns/nagant.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.75
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -243,6 +248,12 @@
     containers:
       revolver-ammo: !type:Container {}
   - type: VgFirearm
+    state: nagant
+  - type: VgGunParts
+    sprite: _VG/obj/gun_part.rsi
+    silencerFits: true
+    silencerSuffix: -silencer
+  - type: Appearance
 
 # /obj/item/weapon/gun/projectile/pistol
 - type: entity
@@ -268,6 +279,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.25
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -305,7 +317,13 @@
     state: pistol
     empty: -e
     autoMagDrop: true
+    magDropSound:
+      path: /Audio/_VG/weapons/guns/magdrop_1.ogg
   - type: Appearance
+  - type: VgGunParts
+    sprite: _VG/obj/gun_part.rsi
+    silencerFits: true
+    silencerSuffix: -silencer
 
 # /obj/item/weapon/gun/projectile/pistol/NT22
 - type: entity
@@ -331,6 +349,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.25
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -368,7 +387,14 @@
     state: NT22
     empty: -e
     autoMagDrop: true
+    magDropSound:
+      path: /Audio/_VG/weapons/guns/magdrop_1.ogg
   - type: Appearance
+  - type: VgGunParts
+    sprite: _VG/obj/gun_part.rsi
+    silencerFits: true
+    silencerOffset: 19,8
+    silencerHeldPrefix: NT22-silencer
 
 # /obj/item/weapon/gun/projectile/NTUSP
 - type: entity
@@ -394,6 +420,7 @@
       path: /Audio/_VG/weapons/guns/semiauto.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.5
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -431,6 +458,10 @@
     state: secguncomp
     empty: -e
   - type: Appearance
+  - type: VgGunParts
+    sprite: _VG/obj/gun_part.rsi
+    silencerFits: true
+    silencerSuffix: -s
 
 # /obj/item/weapon/gun/projectile/NTUSP/fancy
 - type: entity
@@ -456,6 +487,7 @@
       path: /Audio/_VG/weapons/guns/semiauto.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.5
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -493,6 +525,10 @@
     state: secguncompfancy
     empty: -e
   - type: Appearance
+  - type: VgGunParts
+    sprite: _VG/obj/gun_part.rsi
+    silencerFits: true
+    silencerSuffix: -s
 
 # /obj/item/weapon/gun/projectile/glock
 - type: entity
@@ -518,6 +554,7 @@
       path: /Audio/_VG/weapons/guns/semiauto.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.25
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -558,6 +595,11 @@
     state: secglock
     empty: -e
   - type: Appearance
+  - type: VgGunParts
+    sprite: _VG/obj/gun_part.rsi
+    silencerFits: true
+    silencerOffset: 24,5
+    magOverlays: true
 
 # /obj/item/weapon/gun/projectile/glock/fancy
 - type: entity
@@ -583,6 +625,7 @@
       path: /Audio/_VG/weapons/guns/semiauto.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.25
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -623,6 +666,11 @@
     state: secglockfancy
     empty: -e
   - type: Appearance
+  - type: VgGunParts
+    sprite: _VG/obj/gun_part.rsi
+    silencerFits: true
+    silencerOffset: 24,5
+    magOverlays: true
 
 # /obj/item/weapon/gun/projectile/luger
 - type: entity
@@ -648,6 +696,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.25
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -685,6 +734,8 @@
     state: p08
     noMag: empty
     autoMagDrop: true
+    magDropSound:
+      path: /Audio/_VG/weapons/guns/magdrop_1.ogg
   - type: Appearance
 
 # /obj/item/weapon/gun/projectile/beretta
@@ -711,6 +762,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.25
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -748,6 +800,8 @@
     state: beretta
     empty: -e
     autoMagDrop: true
+    magDropSound:
+      path: /Audio/_VG/weapons/guns/magdrop_1.ogg
   - type: Appearance
 
 # /obj/item/weapon/gun/projectile/automag
@@ -774,6 +828,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.75
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -811,6 +866,8 @@
     state: automag
     empty: -e
     autoMagDrop: true
+    magDropSound:
+      path: /Audio/_VG/weapons/guns/magdrop_1.ogg
   - type: Appearance
 
 # /obj/item/weapon/gun/projectile/automag/prestige
@@ -837,6 +894,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.75
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -874,6 +932,8 @@
     state: automag-prestige
     empty: -e
     autoMagDrop: true
+    magDropSound:
+      path: /Audio/_VG/weapons/guns/magdrop_1.ogg
   - type: Appearance
 
 # /obj/item/weapon/gun/projectile/deagle
@@ -900,6 +960,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.75
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -935,6 +996,8 @@
       gun_chamber: !type:ContainerSlot {}
   - type: VgFirearm
     autoMagDrop: true
+    magDropSound:
+      path: /Audio/_VG/weapons/guns/magdrop_1.ogg
   - type: Appearance
 
 # /obj/item/weapon/gun/projectile/deagle/gold
@@ -961,6 +1024,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.75
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -996,6 +1060,8 @@
       gun_chamber: !type:ContainerSlot {}
   - type: VgFirearm
     autoMagDrop: true
+    magDropSound:
+      path: /Audio/_VG/weapons/guns/magdrop_1.ogg
   - type: Appearance
 
 # /obj/item/weapon/gun/projectile/deagle/camo
@@ -1022,6 +1088,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.75
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -1057,6 +1124,8 @@
       gun_chamber: !type:ContainerSlot {}
   - type: VgFirearm
     autoMagDrop: true
+    magDropSound:
+      path: /Audio/_VG/weapons/guns/magdrop_1.ogg
   - type: Appearance
 
 # /obj/item/weapon/gun/projectile/gyropistol
@@ -1083,6 +1152,7 @@
       path: /Audio/_VG/weapons/guns/elecfire.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 1.0
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -1121,6 +1191,8 @@
     magStates:
       0: loaded
     autoMagDrop: true
+    magDropSound:
+      path: /Audio/_VG/weapons/guns/magdrop_1.ogg
   - type: Appearance
 
 # /obj/item/weapon/gun/projectile/silenced
@@ -1146,10 +1218,14 @@
     soundGunshot:
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
       params:
-        volume: -10
+        volume: -14.0
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.25
     projectileSpeed: 20.0
+  - type: VgGunParts
+    silenced: true
+    sprite: _VG/obj/gun_part.rsi
   - type: Clothing
     quickEquip: false
     slots:
@@ -1209,6 +1285,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.25
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -1273,6 +1350,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot_c20.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.5
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -1312,6 +1390,9 @@
       0: '-'
     ammoStep: 4
     autoMagDrop: true
+    autoMagDropDelay: '0.0'
+    magDropSound:
+      path: /Audio/_VG/weapons/guns/smg_empty_alarm.ogg
   - type: Appearance
 
 # /obj/item/weapon/gun/projectile/automatic/l6_saw
@@ -1338,6 +1419,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot_smg.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.5
     projectileSpeed: 20.0
   - type: ChamberMagazineAmmoProvider
     boltClosed: null
@@ -1372,6 +1454,8 @@
       0: ''
     noMag: -empty
     ammoStep: 25
+    cover: true
+    coverOpenState: l6open
   - type: Appearance
 
 # /obj/item/weapon/gun/projectile/automatic/microuzi
@@ -1398,6 +1482,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.25
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -1435,6 +1520,10 @@
     state: micro-uzi
     noMag: -e
   - type: Appearance
+  - type: VgGunParts
+    sprite: _VG/obj/gun_part.rsi
+    silencerFits: true
+    silencerOffset: 20,8
 
 # /obj/item/weapon/gun/projectile/automatic/uzi
 - type: entity
@@ -1460,6 +1549,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.5
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -1527,6 +1617,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot_c20.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -1592,6 +1683,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot_c20.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.5
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -1631,6 +1723,8 @@
       0: -{max}
     empty: -e
     autoMagDrop: true
+    magDropSound:
+      path: /Audio/_VG/weapons/guns/magdrop_1.ogg
   - type: Appearance
 
 # /obj/item/weapon/gun/projectile/shotgun/pump
@@ -1657,6 +1751,7 @@
       path: /Audio/_VG/weapons/guns/shotgun.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 1.0
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -1704,6 +1799,7 @@
       path: /Audio/_VG/weapons/guns/shotgun.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 1.0
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -1751,6 +1847,7 @@
       path: /Audio/_VG/weapons/guns/shotgun.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 1.0
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -1798,6 +1895,7 @@
       path: /Audio/_VG/weapons/guns/shotgun.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 1.0
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -1845,6 +1943,7 @@
       path: /Audio/_VG/weapons/guns/shotgun_small.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 1.0
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -1889,6 +1988,7 @@
       path: /Audio/_VG/weapons/guns/shotgun_small.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 1.0
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -1933,6 +2033,7 @@
       path: /Audio/_VG/weapons/guns/shotgun_nt12.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 1.0
     projectileSpeed: 20.0
   - type: ChamberMagazineAmmoProvider
     boltClosed: null
@@ -1995,6 +2096,7 @@
       path: /Audio/_VG/weapons/guns/mosin.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 1.0
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -2041,6 +2143,7 @@
       path: /Audio/_VG/weapons/guns/obrez.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 1.0
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -2087,6 +2190,7 @@
       path: /Audio/_VG/weapons/guns/hecate_fire.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 4.0
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -2143,6 +2247,7 @@
       path: /Audio/_VG/weapons/guns/hunting_fire.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.5
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -2171,6 +2276,15 @@
     containers:
       ballistic-ammo: !type:Container {}
   - type: VgFirearm
+    pump: true
+    pumpSound:
+      path: /Audio/_VG/weapons/guns/hunting_slide.ogg
+  - type: VgGunParts
+    sprite: _VG/obj/gun_part.rsi
+    scopeFits: true
+    scopeOverlay: hf_scope
+    wieldAction: true
+  - type: Appearance
 
 # /obj/item/weapon/gun/projectile/flare
 - type: entity
@@ -2196,6 +2310,7 @@
       path: /Audio/_VG/weapons/guns/shotgun.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.25
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -2239,6 +2354,7 @@
       path: /Audio/_VG/weapons/guns/shotgun.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.75
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -2283,6 +2399,7 @@
       path: /Audio/_VG/weapons/guns/rocket.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.25
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -2326,6 +2443,7 @@
       path: /Audio/_VG/weapons/guns/rocket.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.25
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -2369,6 +2487,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.75
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -2420,6 +2539,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.25
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -2508,6 +2628,7 @@
       path: /Audio/_VG/weapons/guns/gatling_fire.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.25
     projectileSpeed: 20.0
   - type: Wieldable
     wieldSound: null
@@ -2556,6 +2677,7 @@
       path: /Audio/_VG/weapons/guns/Taser.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -2621,6 +2743,7 @@
       path: /Audio/_VG/weapons/guns/Taser.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -2691,6 +2814,7 @@
       path: /Audio/_VG/weapons/guns/Taser.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -2733,6 +2857,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -2774,10 +2899,13 @@
     soundGunshot:
       path: /Audio/_VG/weapons/guns/ebow.ogg
       params:
-        volume: -10
+        volume: -14.0
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 10.0
+  - type: VgGunParts
+    silenced: true
   - type: Clothing
     quickEquip: false
     slots:
@@ -2820,10 +2948,13 @@
     soundGunshot:
       path: /Audio/_VG/weapons/guns/ebow.ogg
       params:
-        volume: -10
+        volume: -14.0
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 10.0
+  - type: VgGunParts
+    silenced: true
   - type: Clothing
     quickEquip: false
     slots:
@@ -2867,6 +2998,7 @@
       path: /Audio/_VG/weapons/guns/pulse3.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -2909,6 +3041,7 @@
       path: /Audio/_VG/weapons/guns/radgun.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -2953,6 +3086,7 @@
       path: /Audio/_VG/weapons/guns/Laser.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -2995,6 +3129,7 @@
       path: /Audio/_VG/weapons/guns/Laser.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -3037,6 +3172,7 @@
       path: /Audio/_VG/weapons/guns/Laser.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -3079,6 +3215,7 @@
       path: /Audio/_VG/weapons/guns/Laser.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -3123,6 +3260,7 @@
       path: /Audio/_VG/weapons/guns/lasercannonfire.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -3165,6 +3303,7 @@
       path: /Audio/_VG/weapons/guns/Laser.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -3207,6 +3346,7 @@
       path: /Audio/_VG/weapons/guns/Laser.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -3249,6 +3389,7 @@
       path: /Audio/_VG/weapons/guns/Laser.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -3291,6 +3432,7 @@
       path: /Audio/_VG/weapons/guns/laserriflefire.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -3333,6 +3475,7 @@
       path: /Audio/_VG/weapons/guns/Laser.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -3375,6 +3518,7 @@
       path: /Audio/_VG/weapons/guns/blaster-storm.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -3415,6 +3559,7 @@
       path: /Audio/_VG/weapons/guns/Laser.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -3455,6 +3600,7 @@
       path: /Audio/_VG/weapons/guns/laser3.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -3497,6 +3643,7 @@
       path: /Audio/_VG/weapons/guns/elecfire.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -3539,6 +3686,7 @@
       path: /Audio/_VG/weapons/guns/elecfire.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -3581,6 +3729,7 @@
       path: /Audio/_VG/weapons/guns/elecfire.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 10.0
   - type: Battery
     maxCharge: 1000.0
@@ -3618,6 +3767,7 @@
       path: /Audio/_VG/weapons/guns/elecfire.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -3660,6 +3810,7 @@
       path: /Audio/_VG/weapons/guns/pulse.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -3723,6 +3874,7 @@
       path: /Audio/_VG/weapons/guns/pulse.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -3767,6 +3919,7 @@
       path: /Audio/_VG/weapons/guns/pulse.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -3811,6 +3964,7 @@
       path: /Audio/_VG/weapons/guns/ion.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -3853,6 +4007,7 @@
       path: /Audio/_VG/weapons/guns/ion.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -3895,6 +4050,7 @@
       path: /Audio/_VG/weapons/guns/ion.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -3937,6 +4093,7 @@
       path: /Audio/_VG/weapons/guns/ray1.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -4002,6 +4159,7 @@
       path: /Audio/_VG/weapons/guns/ray1.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 10.0
   - type: Clothing
     quickEquip: false
@@ -4067,6 +4225,7 @@
       path: /Audio/_VG/weapons/guns/ray1.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -4111,6 +4270,7 @@
       path: /Audio/_VG/weapons/guns/gatling_energy.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/gatling_empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -4191,6 +4351,7 @@
       path: /Audio/_VG/weapons/guns/gatling_energy.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/gatling_empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -4254,6 +4415,7 @@
       path: /Audio/_VG/weapons/guns/bison_fire.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20
   - type: Clothing
     quickEquip: false
@@ -4301,6 +4463,7 @@
       path: /Audio/_VG/weapons/guns/Gunshot_smg.ogg
     soundEmpty:
       path: /Audio/_VG/weapons/guns/empty.ogg
+    cameraRecoilScalar: 0.0
     projectileSpeed: 20.0
   - type: Clothing
     quickEquip: false
@@ -4325,6 +4488,7 @@
     pumpSound:
       path: /Audio/_VG/weapons/guns/shotgunpump.ogg
     modeAltClick: true
+    pumpedOverlay: eshotgun-pumped
     state: eshotgun
     chargeStep: 25
     modes:
@@ -4332,8 +4496,84 @@
         name: HUNTER
         sound:
           path: /Audio/_VG/weapons/guns/Gunshot_smg.ogg
+        switchSound:
+          path: /Audio/_VG/weapons/guns/click.ogg
+          params:
+            pitch: 0.68
+            volume: -6
       VgProjectileEnergyElectrodeScatter:
         name: SWEEPER
         sound:
           path: /Audio/_VG/weapons/guns/Gunshot_smg.ogg
+        switchSound:
+          path: /Audio/_VG/weapons/guns/click.ogg
+          params:
+            pitch: 1.25
+            volume: -6
+    modeEmptySound:
+      path: /Audio/_VG/weapons/guns/egun_toggle_noammo.ogg
   - type: Appearance
+
+# /obj/item/gun_part/silencer
+- type: entity
+  parent: BaseItem
+  id: VgGunPartSilencer
+  name: silencer
+  description: Suppresses the muzzle report of the weapon, making it harder to detect visibly and audibly.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/gun_part.rsi
+    state: silencer
+  - type: Item
+    size: Small
+  - type: VgGunPart
+    kind: Silencer
+    volumeMult: 5.0
+    mountedState: silencer_mounted
+
+# /obj/item/gun_part/silencer/loudencer
+- type: entity
+  parent: BaseItem
+  id: VgGunPartLoudencer
+  name: loudencer
+  description: Enhances the muzzle report of the weapon, making it harder to hear anything other than gunshots.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/gun_part.rsi
+    state: loudencer
+  - type: Item
+    size: Small
+  - type: VgGunPart
+    kind: Silencer
+    volumeMult: 0.2
+    mountedState: loudencer_mounted
+
+# /obj/item/gun_part/scope
+- type: entity
+  parent: BaseItem
+  id: VgGunPartScope
+  name: telescopic sight
+  description: In the close quarters of a space station, a telescopic sight may be more cumbersome than useful. Ideal for exploring alien worlds.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/gun_part.rsi
+    state: scope
+  - type: Item
+    size: Small
+  - type: VgGunPart
+    kind: Scope
+
+# /obj/item/gun_part/universal_magwell_expansion_kit
+- type: entity
+  parent: BaseItem
+  id: VgGunPartMagwellKit
+  name: universal magwell expansion kit
+  description: A strange kit that seems to fit into most weapons that have special magwell limitations. Expended upon use.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/gun_part.rsi
+    state: magwellkit
+  - type: Item
+    size: Small
+  - type: VgGunPart
+    kind: MagwellKit

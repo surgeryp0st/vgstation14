@@ -42,6 +42,37 @@ public sealed partial class VgProjectilePrototype : IPrototype
     [DataField] public float Stutter;
     [DataField] public float Eyeblur;
     [DataField] public float Jittery;
+
+    /// <summary>
+    ///     vg13 irradiate: radiation the shot gives, cut by the target's radiation armor.
+    /// </summary>
+    [DataField] public float Irradiate;
+
+    /// <summary>
+    ///     vg13 plasma bolts' knockdown_chance, in percent: the bolt knocks its target off their feet.
+    /// </summary>
+    [DataField] public float KnockdownChance;
+
+    /// <summary>
+    ///     vg13 plasma bolts: the target's clothes are contaminated with plasma (contaminate()).
+    /// </summary>
+    [DataField] public bool Contaminate;
+
+    /// <summary>
+    ///     vg13's radiation bolt (energy/rad on_hit()): a new name, every identity block scrambled, each structural
+    ///     block with 5%, and 50 to 250 radiation.
+    /// </summary>
+    [DataField] public bool RadScramble;
+
+    /// <summary>
+    ///     vg13's scrambler ray: blurred eyes, brain damage, whatever is in the active hand dropped, and vomit.
+    /// </summary>
+    [DataField] public bool ScramblerRay;
+
+    /// <summary>
+    ///     vg13's humane laser: the damage it does to a human, in place of <see cref="Damage"/>.
+    /// </summary>
+    [DataField] public float? HumanDamage;
 }
 
 /// <summary>
@@ -58,4 +89,16 @@ public sealed partial class VgGunPrototype : IPrototype
     /// </summary>
     [DataField]
     public float FireDelay = 0.2f;
+
+    /// <summary>
+    ///     vg13's hunting rifle (bullet_hitting()): its rounds neither stun nor knock down a human...
+    /// </summary>
+    [DataField]
+    public bool NoStunOnHumans;
+
+    /// <summary>
+    ///     ...and do this many times their damage to an animal.
+    /// </summary>
+    [DataField]
+    public float AnimalDamage = 1;
 }

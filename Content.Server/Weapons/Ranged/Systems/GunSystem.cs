@@ -131,7 +131,8 @@ public sealed partial class GunSystem : SharedGunSystem
                     }
 
                     // Something like ballistic might want to leave it in the container still
-                    if (!cartridge.DeleteOnSpawn && !Containers.IsEntityInContainer(ent!.Value))
+                    if (!cartridge.DeleteOnSpawn && !Containers.IsEntityInContainer(ent!.Value) &&
+                        !VgFirearmKeepCasing(gun, ent.Value)) // VG: vg13 pump guns keep it until the next pump
                         EjectCartridge(ent.Value, angle);
 
                     Dirty(ent!.Value, cartridge);

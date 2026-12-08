@@ -161,7 +161,7 @@ public sealed partial class VgArmorSystem : EntitySystem
         var projectiles = EntityManager.System<Content.Shared._VG.Combat.VgProjectileSystem>();
         var vgShot = projectiles.GetProjectile(source ?? shot);
         if (vgShot != null)
-            damage = projectiles.Damage(vgShot);
+            damage = projectiles.Damage(vgShot, human: true);
 
         var dict = damage.DamageDict;
         var burn = dict.GetValueOrDefault(VgDamageTranslation.Burn).Float();
@@ -190,11 +190,26 @@ public sealed partial class VgArmorSystem : EntitySystem
             var hitMessage = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-armor-projectile-hit",
                 ("projectile", shot), ("target", Identity.Entity(target, EntityManager)),
                 ("limb", Robust.Shared.Utility.FormattedMessage.EscapeText(Loc.GetString(hitLimb.Name))));
-            _popup.Visible(target, hitMessage, hitMessage, null, PopupType.SmallCaution);
+            // vg13: a silenced gun's shot (in_chamber.silenced) only tells the one it hit.
+            if (TryComp<Content.Shared.Projectiles.ProjectileComponent>(shot, out var fired) && fired.Weapon is { } firedFrom &&
+                TryComp<Content.Shared._VG.Guns.VgGunPartsComponent>(firedFrom, out var gunParts) && gunParts.SilencedShots)
+            {
+                _popup.Self(target, Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-armor-projectile-hit-silenced", ("projectile", shot),
+                    ("limb", Robust.Shared.Utility.FormattedMessage.EscapeText(Loc.GetString(hitLimb.Name)))), null, PopupType.SmallCaution);
+            }
+            else
+            {
+                _popup.Visible(target, hitMessage, hitMessage, null, PopupType.SmallCaution);
+            }
         }
 
         if (vgShot != null)
-            projectiles.ApplyEffects(target, vgShot);
+        {
+            // vg13 bullet_hitting(): what the gun it came from does to its rounds.
+            var noStun = TryComp<Content.Shared.Projectiles.ProjectileComponent>(shot, out var flying) && flying.Weapon is { } weapon &&
+                         projectiles.GetGun(weapon) is { NoStunOnHumans: true };
+            projectiles.ApplyEffects(target, vgShot, noStun);
+        }
 
         // vg13 apply_damage(): a bullet that embeds leaves shrapnel in the limb it hit (75%, brute only).
         if (vgShot is { Embed: true, DamageType: "Brute" } && hitLimb != null && random.Prob(75))

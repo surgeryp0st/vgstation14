@@ -396,6 +396,10 @@ public sealed class VgFirearmTest
             await server.WaitRunTicks(40);
             await server.WaitAssertion(() =>
             {
+                // The hunting rifle is wielded, then pumped.
+                if (entMan.GetComponent<VgFirearmComponent>(gun) is { Pump: true, Pumped: false })
+                    entMan.System<SharedInteractionSystem>().UseInHandInteraction(human, gun);
+
                 if (loaded && !Shoot(entMan, human, gun))
                 {
 failed.Add(id);

@@ -72,7 +72,17 @@ public sealed partial class VgRadiationSystem : EntitySystem
     /// </summary>
     private void OnIrradiated(Entity<VgRadiationComponent> ent, ref OnIrradiatedEvent args)
     {
-        var rads = args.TotalRads;
+        Irradiate((ent.Owner, ent.Comp), args.TotalRads);
+    }
+
+    /// <summary>
+    ///     vg13 <c>apply_radiation(rads, RAD_EXTERNAL)</c>.
+    /// </summary>
+    public void Irradiate(Entity<VgRadiationComponent?> ent, float rads)
+    {
+        if (!Resolve(ent, ref ent.Comp, false))
+            return;
+
         if (TryComp<VgBodyComponent>(ent, out var body))
         {
             var (armor, absorb) = _armor.GetAverageArmor((ent, body), VgArmorType.Rad);

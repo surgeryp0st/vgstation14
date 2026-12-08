@@ -21,7 +21,6 @@ public sealed class VgBurstFireSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private GunSystem _gun = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private Content.Shared.Throwing.ThrowingSystem _throwing = default!;
 
     public override void Initialize()
     {
@@ -48,12 +47,7 @@ public sealed class VgBurstFireSystem : EntitySystem
         if (ent.Comp.Casing is not { } proto)
             return;
 
-        var casing = Spawn(proto, _transform.GetMapCoordinates(ent.Owner));
-        var facing = Transform(user).LocalRotation.GetCardinalDir().ToAngle();
-        var turn = _random.Pick(new[] { -45, -90, -90, -135, -135 });
-        var direction = (facing - Angle.FromDegrees(turn)).ToWorldVec();
-        _throwing.TryThrow(casing, direction * _random.Next(1, 3), Content.Shared._VG.Movement.VgTileMovementSystem.DefaultThrowSpeed,
-            user, recoil: false, playSound: false);
+        _gun.VgThrowCasing(Spawn(proto, _transform.GetMapCoordinates(ent.Owner)), user);
     }
 
     private void OnShot(Entity<VgBurstFireComponent> ent, ref GunShotEvent args)

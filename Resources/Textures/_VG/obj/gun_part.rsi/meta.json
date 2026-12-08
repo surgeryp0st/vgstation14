@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/gun_part.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "silencer"
+    },
+    {
+      "name": "silencer_mounted"
+    },
+    {
+      "name": "scope"
+    },
+    {
+      "name": "fullautokit"
+    },
+    {
+      "name": "magwellkit"
+    },
+    {
+      "name": "auto_attach"
+    },
+    {
+      "name": "loudencer"
+    },
+    {
+      "name": "loudencer_mounted"
+    },
+    {
+      "name": "m380AUTO"
+    },
+    {
+      "name": "m380AUTO-P"
+    },
+    {
+      "name": "m380AUTO-R"
+    },
+    {
+      "name": "m380AUTO-E"
+    }
+  ]
+}

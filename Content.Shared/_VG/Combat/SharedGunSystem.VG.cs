@@ -139,6 +139,18 @@ public abstract partial class SharedGunSystem
             return;
         }
 
+        // vg13 attack() on yourself: the gun in your mouth, or Russian roulette.
+        if (args.Used.Comp.Target == ent.Owner && _netManager.IsServer)
+        {
+            var self = new Content.Shared._VG.Guns.VgGunSelfShotAttemptEvent(ent.Owner);
+            RaiseLocalEvent(args.Used, ref self);
+            if (self.Handled)
+            {
+                args.Cancel();
+                return;
+            }
+        }
+
         // vg13 gun mode: aim rather than shoot.
         if (args.Used.Comp.ShootCoordinates is { } where && aim.TryAim(ent, args.Used, args.Used.Comp.Target, where))
         {
@@ -154,6 +166,15 @@ public abstract partial class SharedGunSystem
     {
         _vgCombat.DelayNextAttack(args.User, VgDelayUser);
         VgFirearmShot(gun, args.User);
+
+        // vg13 play_firesound(): "X fires the gun!", unless it is silenced. A reflex shot says so itself.
+        if (_netManager.IsServer && !EntityManager.System<VgAimSystem>().ReflexShot &&
+            !(TryComp<Content.Shared._VG.Guns.VgGunPartsComponent>(gun, out var parts) && parts.Quiet))
+        {
+            EntityManager.System<Content.Shared._VG.Popups.VgPopupSystem>().Visible(args.User,
+                Loc.GetString("vg-gun-fires", ("user", Identity.Entity(args.User, EntityManager)), ("gun", gun.Owner)),
+                Loc.GetString("vg-gun-fires-self", ("gun", gun.Owner)), null);
+        }
 
         // vg13 attack(): "X fires the gun point blank at Y!"
         if (gun.Comp.Target is { } target && target != args.User && HasComp<MobStateComponent>(target) &&

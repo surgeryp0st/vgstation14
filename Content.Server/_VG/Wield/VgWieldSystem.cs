@@ -28,7 +28,8 @@ public sealed class VgWieldSystem : EntitySystem
 
     private void OnWielded(Entity<VgWieldComponent> ent, ref ItemWieldedEvent args)
     {
-        UpdateView(ent, args.User);
+        // vg13 handing(): a telescopic sight is off again after every wield (scope_toggled = 0).
+        UpdateView(ent, args.User, !ent.Comp.ZoomNeedsScope);
     }
 
     private void OnUnwielded(Entity<VgWieldComponent> ent, ref ItemUnwieldedEvent args)

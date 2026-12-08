@@ -636,6 +636,10 @@
 /obj/item/ammo_storage/speedloader/c38: VgAmmoSpeedloaderC38
 /obj/item/ammo_storage/speedloader/c38/empty: VgAmmoSpeedloaderC38Empty
 /obj/item/ammo_storage/speedloader/shotgun: VgAmmoSpeedloaderShotgun
+/obj/item/gun_part/scope: VgGunPartScope
+/obj/item/gun_part/silencer: VgGunPartSilencer
+/obj/item/gun_part/silencer/loudencer: VgGunPartLoudencer
+/obj/item/gun_part/universal_magwell_expansion_kit: VgGunPartMagwellKit
 /obj/item/weapon/gun/energy/advdisintegrator: VgGunDisintegratorAdvanced
 /obj/item/weapon/gun/energy/bison: VgGunBison
 /obj/item/weapon/gun/energy/crossbow: VgGunCrossbow

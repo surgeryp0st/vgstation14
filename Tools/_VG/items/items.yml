@@ -433,6 +433,10 @@
 /obj/item/device/taperecorder: null
 /obj/item/firefoam_popper: null
 /obj/item/folding_chair: ChairFolding
+/obj/item/gun_part/scope: VgGunPartScope
+/obj/item/gun_part/silencer: VgGunPartSilencer
+/obj/item/gun_part/silencer/loudencer: VgGunPartLoudencer
+/obj/item/gun_part/universal_magwell_expansion_kit: VgGunPartMagwellKit
 /obj/item/mounted/poster/cargo: null
 /obj/item/mulebot_laser: null
 /obj/item/pipe_planner: null

@@ -1,0 +1,10 @@
+# vg13 gun.dm attack(): one of these after a gun in the mouth goes off.
+- type: soundCollection
+  id: VgGunSuicide
+  files:
+  - /Audio/_VG/Misc/suicide/suicide1.ogg
+  - /Audio/_VG/Misc/suicide/suicide2.ogg
+  - /Audio/_VG/Misc/suicide/suicide3.ogg
+  - /Audio/_VG/Misc/suicide/suicide4.ogg
+  - /Audio/_VG/Misc/suicide/suicide5.ogg
+  - /Audio/_VG/Misc/suicide/suicide6.ogg

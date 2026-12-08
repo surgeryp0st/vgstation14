@@ -47,7 +47,8 @@ CASING = '/obj/item/ammo_casing'
 STORAGE = '/obj/item/ammo_storage'
 PROJ = '/obj/item/projectile'
 CELL = '/obj/item/weapon/cell'
-T = {p: dm_types.read_types(VG + '/code', p) for p in (GUN, CASING, STORAGE, PROJ, CELL)}
+PART = '/obj/item/gun_part'
+T = {p: dm_types.read_types(VG + '/code', p) for p in (GUN, CASING, STORAGE, PROJ, CELL, PART)}
 for rel in table.PROC_ONLY_PROJECTILES:
     T[PROJ].setdefault(f'{PROJ}/{rel}', {})
 
@@ -199,6 +200,18 @@ def gun_sheet(sheet_rel):
 ammo_rsi = Rsi('obj/ammo.rsi')
 ammo_rsi.convert('icons/obj/ammo.dmi')
 AMMO = Sheet.get('icons/obj/ammo.dmi')
+
+# vg13's gun parts, mounted silencers and the magazines MAG_OVERLAYS guns show.
+part_rsi = Rsi('obj/gun_part.rsi')
+part_rsi.convert('icons/obj/gun_part.dmi')
+PARTS = Sheet.get('icons/obj/gun_part.dmi')
+
+# vg13's heat ray, drawn from the firer to where it stops.
+ray_rsi = Rsi('obj/lightning.rsi')
+if os.path.isdir(ray_rsi.dir):
+    shutil.rmtree(ray_rsi.dir)
+for ray_state in ('heatray', 'heatraystart', 'heatrayend'):
+    ray_rsi.copy(ray_state, Sheet.get('icons/obj/lightning.dmi'), ray_state)
 
 proj_rsi = Rsi('obj/projectiles.rsi')
 if os.path.isdir(proj_rsi.dir):
@@ -368,13 +381,23 @@ def projectile(path):
         n = num(v(effect))
         if n:
             row[effect] = n
+    # on_hit(): what the DM's procs do.
+    if num(v('irradiate')):
+        row['irradiate'] = num(v('irradiate'))
+    if path.startswith(PROJ + '/energy/plasma'):
+        row['contaminate'] = True
+        if num(v('knockdown_chance')):
+            row['knockdownChance'] = num(v('knockdown_chance'))
+    for key in ('radScramble', 'scramblerRay', 'humanDamage'):
+        if key in opts:
+            row[key] = opts[key]
     vg_rows.append((path, row))
 
     name = clean(v('name', 'projectile'))
     if beam:
         e = {'#': path, 'type': 'entity', 'parent': opts.get('parent', 'RedLaser'), 'id': pid, 'name': name,
              'categories': Flow(['HideSpawnMenu']),
-             'components': [comp('HitscanBasicDamage', damage={'types': {ss14_type: damage}})]}
+             'components': [comp('HitscanBasicDamage', damage={'types': {ss14_type: damage}})] + opts.get('components', [])}
         proj_entities.append(e)
         return pid
 
@@ -562,6 +585,10 @@ def storage(path):
     else:
         comps.append(comp('Sprite', sprite=ammo_rsi.rel, state=icon))
     comps.append(comp('Item', size=opts.get('size', 'Small' if kind == 'box' else 'Tiny')))
+    # vg13 mag_overlay(): the magazine's own state out of gun_part.dmi, moved by its magoffsetx/y.
+    if v('magoffsetx') is not None and PARTS.has(icon):
+        comps.append(comp('VgGunMagOverlay', state=icon,
+                          offset=f"{int(num(v('magoffsetx')))},{int(num(v('magoffsety')))}"))
     e = {'#': path, 'type': 'entity', 'parent': 'VgBaseAmmoStorage', 'id': sid, 'name': clean(v('name')),
          'description': clean(v('desc')), 'components': comps}
     if empty:
@@ -615,7 +642,9 @@ def gun_common(path, gid, row):
         item['sprite'] = held_rsi.rel
         item['heldPrefix'] = prefix
     silenced = v('silenced') in ('1', 'TRUE')
-    fire = sound(row.get('sound') or v('fire_sound'), -10 if silenced else None)
+    # vg13 fire_volume, out of the 50 a gunshot is played at otherwise.
+    volume = num(v('fire_volume'), 50)
+    fire = sound(row.get('sound') or v('fire_sound'), round(20 * math.log10(volume / 50), 1) if volume not in (0, 50) else None)
     # One shot a click for every gun (VgMapInit), and vg13 has no delay drawing one.
     # vg13 delayNextAttack(delay_user): 4 deciseconds between pulls unless the gun says otherwise.
     gun = comp('Gun', fireRate=round(10 / num(v('delay_user'), 4), 2), selectedMode='SemiAuto', availableModes=['SemiAuto'],
@@ -624,6 +653,9 @@ def gun_common(path, gid, row):
         gun['soundGunshot'] = fire
     gun['soundEmpty'] = sound(v('empty_sound', 'sound/weapons/empty.ogg'))
     comps = [comp('Sprite', sprite=rsi.rel, state=state), item, gun]
+    if silenced:
+        # vg13 silenced = 1: nobody is told it fired.
+        comps.append(comp('VgGunParts', silenced=True))
     slots = v('slot_flags', 'SLOT_BELT')
     if 'SLOT_BACK' in slots or 'SLOT_BELT' in slots:
         comps.append(comp('Clothing', quickEquip=False,
@@ -659,9 +691,14 @@ def gun_common(path, gid, row):
             if burst.get(key):
                 burst[key] = sound(burst[key])
         comps.append(comp('VgBurstFire', **burst))
+    # vg13 directional_recoil(): 4 pixels of kick a point; SS14 kicks half a tile at a scalar of 1.
+    gun['cameraRecoilScalar'] = num(v('recoil'), 0) / 4
     delay = num(v('fire_delay'), 2)
+    vg_gun = dict(row.get('vgGun') or {})
     if delay > 4:
-        vg_rows.append((path, {'type': 'vgGun', 'id': gid, 'fireDelay': delay / 10}))
+        vg_gun['fireDelay'] = delay / 10
+    if vg_gun:
+        vg_rows.append((path, {'type': 'vgGun', 'id': gid, **vg_gun}))
     e = {'#': path, 'type': 'entity', 'parent': 'VgBaseGun', 'id': gid, 'name': clean(row.get('name') or v('name')),
          'description': clean(row.get('desc') or v('desc')), 'components': comps}
     return e, comps, gun, icon
@@ -735,7 +772,12 @@ def ballistic_gun(rel, gid, row):
         }))
         comps.append(comp('ContainerContainer', containers={'gun_magazine': Tagged('!type:ContainerSlot'),
                                                             'gun_chamber': Tagged('!type:ContainerSlot')}))
-        comps.append(firearm(icon, autoMagDrop='AUTOMAGDROP' in flags))
+        drop = 'AUTOMAGDROP' in flags
+        # vg13 automagdrop_delay_time, in deciseconds (half a second unless the gun says otherwise).
+        delay = num(v('automagdrop_delay_time'), 5) / 10
+        comps.append(firearm(icon, autoMagDrop=drop, autoMagDropDelay=str(delay) if drop and delay != 0.5 else None,
+                             magDropSound=sound(v('mag_drop_sound')) if drop and path_of(v('mag_drop_sound')) else None,
+                             cover=row.get('cover') is not None, coverOpenState=row.get('cover')))
         comps.append(comp('Appearance'))
     elif 'CHAMBERSPENT' in flags:
         # Spent casings stay in the cylinder until it's emptied.
@@ -754,9 +796,50 @@ def ballistic_gun(rel, gid, row):
         comps.append(comp('ContainerContainer', containers={'ballistic-ammo': Tagged('!type:Container')}))
         pump = row.get('pump')
         comps.append(firearm(icon, pump=bool(pump), pumpSound=sound(pump) if pump else None))
+    gun_parts(path, row, comps, flags, restricted=bool(magazine and re.findall(
+        r'/obj/item/ammo_storage/magazine/[\w/]+', v('mag_type_restricted', ''))))
     comps += row.get('components', [])
     gun_entities.append(e)
     gun_ids[path] = gid
+
+
+def gun_parts(path, row, comps, flags, restricted):
+    """vg13 attackby(): what can be put on the gun (SILENCECOMP, SCOPED, a restricted magwell) and MAG_OVERLAYS."""
+    v = lambda k, d=None: var(GUN, path, k, d)
+    parts = next((c for c in comps if c['type'] == 'VgGunParts'), None) or {}
+    rsi = gun_sheet(path_of(v('icon')))
+    if 'SILENCECOMP' in flags:
+        parts['silencerFits'] = True
+        offset = re.findall(r'\d+', v('silencer_offset') or '')
+        if len(offset) == 2:
+            parts['silencerOffset'] = ','.join(offset)
+        suffix = row.get('silencer')
+        if suffix:
+            base = (row.get('icon') or {}).get('state') or v('icon_state')
+            if not rsi.has(base + suffix):
+                print(f'{path}: no state {base + suffix}')
+            parts['silencerSuffix'] = suffix
+        # NT22 update_icon(): item_state "[icon_state]-silencer"
+        prefix = held(path, [v('icon_state') + '-silencer']) if row.get('silencerHeld') else None
+        if prefix:
+            parts['silencerHeldPrefix'] = prefix
+    if 'SCOPED' in flags:
+        parts['scopeFits'] = True
+        parts['scopeOverlay'] = row['scope']
+        if not rsi.has(row['scope']):
+            print(f'{path}: no state {row["scope"]}')
+    if 'toggle_wielding' in (v('actions_types') or ''):
+        parts['wieldAction'] = True
+    if 'MAG_OVERLAYS' in flags:
+        parts['magOverlays'] = True
+    if not parts and not restricted:
+        return
+    if 'type' not in parts:
+        comps.append(comp('VgGunParts', sprite=part_rsi.rel, **parts))
+    else:
+        parts['sprite'] = part_rsi.rel
+    if not any(c['type'] == 'Appearance' for c in comps):
+        comps.append(comp('Appearance'))
 
 
 for rel, gid, row in table.BALLISTIC:
@@ -848,6 +931,8 @@ def energy_gun(rel, gid, row):
         firearm_fields.update(pump=True, pumpSound=sound(row['pump']))
     if row.get('modeAlt'):
         firearm_fields['modeAltClick'] = True
+    if row.get('pumpedOverlay'):
+        firearm_fields['pumpedOverlay'] = row['pumpedOverlay']
     if row.get('powerMeter'):
         firearm_fields['powerMeter'] = True
     if detachable:
@@ -866,6 +951,8 @@ def energy_gun(rel, gid, row):
                 fields['sound'] = sound(m['sound'])
             if m['switch']:
                 fields['switchSound'] = sound(m['switch'])
+                if m.get('switchPitch'):
+                    fields['switchSound']['params'] = {'pitch': m['switchPitch'], 'volume': -6}
             by_proto[p] = fields
         firearm_fields['modes'] = by_proto
         if any(m['switch'] for m in modes):
@@ -929,6 +1016,21 @@ GUN_BASES = [
         comp('StaticPrice', price=500),
     ]},
 ]
+part_ids = {}
+for rel, pid, fields in table.PARTS:
+    path = f'{PART}/{rel}'
+    v = lambda k, d=None: var(PART, path, k, d)
+    state = v('icon_state')
+    part = {'type': 'VgGunPart', **fields}
+    if fields['kind'] == 'Silencer':
+        part['volumeMult'] = num(v('volume_mult'), 5)
+        part['mountedState'] = state + '_mounted'
+    gun_entities.append({'#': path, 'type': 'entity', 'parent': 'BaseItem', 'id': pid, 'name': clean(v('name')),
+                         'description': clean(v('desc')), 'components': [
+                             comp('Sprite', sprite=part_rsi.rel, state=state),
+                             comp('Item', size=SIZES.get(v('w_class'), 'Small')), part]})
+    part_ids[path] = pid
+
 write('Entities/Objects/Weapons/Guns/guns.yml', dump(GUN_BASES + gun_entities, '''\
 # Generated by Tools/_VG/guns/gen_vg_guns.py from vgstation13's guns (code/modules/projectiles/guns). Do not edit.'''))
 
@@ -978,7 +1080,7 @@ with open(os.path.join(AUDIO, 'attributions.yml'), 'w', encoding='utf-8', newlin
 
 # The vg13 item table the map, locker and outfit tools read (Tools/_VG/items): every type ported here, and the
 # subtypes that only differ in ways the port doesn't have (table.SAME_AS).
-ported = {**gun_ids, **storages, **casings, **table.ITEMS}
+ported = {**gun_ids, **storages, **casings, **part_ids, **table.ITEMS}
 for rel, same in table.SAME_AS.items():
     ported[f'/obj/item/{rel}'] = ported[f'/obj/item/{same}']
 ITEMS = os.path.join(HERE, '..', 'items')

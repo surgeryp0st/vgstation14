@@ -16,6 +16,19 @@ public sealed class VgFirearmVisualizerSystem : VisualizerSystem<VgFirearmCompon
         if (args.Sprite is not { } sprite)
             return;
 
+        // vg13's energy shotgun: the pumped overlay.
+        if (component.PumpedOverlay is { } overlay && args.Sprite.BaseRSI is { } baseRsi && baseRsi.TryGetState(overlay, out _))
+        {
+            if (!SpriteSystem.LayerMapTryGet((uid, args.Sprite), VgFirearmVisuals.Pumped, out var layer, false))
+            {
+                layer = SpriteSystem.AddRsiLayer((uid, args.Sprite), overlay);
+                SpriteSystem.LayerMapSet((uid, args.Sprite), VgFirearmVisuals.Pumped, layer);
+            }
+
+            AppearanceSystem.TryGetData<bool>(uid, VgFirearmVisuals.Pumped, out var pumped, args.Component);
+            SpriteSystem.LayerSetVisible((uid, args.Sprite), layer, pumped);
+        }
+
         string? state;
         if (component.ChargeStep > 0)
         {

@@ -24,6 +24,12 @@ public sealed partial class VgFirearmComponent : Component
     public int PercentStep;
 
     /// <summary>
+    ///     vg13's energy shotgun update_icon(): this state is laid over the gun while it's pumped.
+    /// </summary>
+    [DataField]
+    public string? PumpedOverlay;
+
+    /// <summary>
     ///     vg13 detachable_cell: the power cell in the gun's cell slot can be swapped and taken out.
     /// </summary>
     [DataField]
@@ -95,6 +101,29 @@ public sealed partial class VgFirearmComponent : Component
     /// </summary>
     [DataField]
     public bool AutoMagDrop;
+
+    /// <summary>
+    ///     vg13 automagdrop_delay_time: how long after the last shot the emptied magazine drops, if it's still the
+    ///     one in the gun and the gun is still in the shooter's hands.
+    /// </summary>
+    [DataField]
+    public TimeSpan AutoMagDropDelay = TimeSpan.FromSeconds(0.5);
+
+    /// <summary>
+    ///     vg13's L6 SAW: use in hand opens and closes the cover. Closed, the magazine neither goes in nor comes
+    ///     out; open, the gun doesn't fire.
+    /// </summary>
+    [DataField]
+    public bool Cover;
+
+    [DataField]
+    public bool CoverOpen;
+
+    /// <summary>
+    ///     The icon state with the cover open, in place of <see cref="State"/>.
+    /// </summary>
+    [DataField]
+    public string? CoverOpenState;
 
     [DataField]
     public SoundSpecifier? MagDropSound = new SoundPathSpecifier("/Audio/_VG/weapons/guns/magdrop_1.ogg");
@@ -197,4 +226,5 @@ public sealed partial class VgFireMode
 public enum VgFirearmVisuals : byte
 {
     State,
+    Pumped,
 }

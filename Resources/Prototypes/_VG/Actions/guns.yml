@@ -1,0 +1,23 @@
+# vg13 item actions on guns (guns/projectile/sniper.dm).
+
+# /datum/action/item_action/toggle_scope
+- type: entity
+  parent: BaseAction
+  id: VgActionToggleScope
+  name: Toggle Scope
+  components:
+  - type: Action
+    itemIconStyle: BigItem
+  - type: InstantAction
+    event: !type:VgToggleScopeActionEvent
+
+# /datum/action/item_action/toggle_wielding
+- type: entity
+  parent: BaseAction
+  id: VgActionToggleWielding
+  name: Wield/Unwield
+  components:
+  - type: Action
+    itemIconStyle: BigItem
+  - type: InstantAction
+    event: !type:VgToggleWieldActionEvent

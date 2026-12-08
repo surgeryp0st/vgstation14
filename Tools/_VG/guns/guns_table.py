@@ -6,6 +6,9 @@ BALLISTIC rows: (vg13 path under /obj/item/weapon/gun, entity id, options). Opti
     sprite      the state the item starts with, when it isn't the type's icon_state
     held        in-hand state, when it isn't item_state or the icon state
     pump        pump or bolt action: the sound of working it
+    silencer    the suffix a mounted silencer adds to the icon state (SILENCECOMP guns whose update_icon() has one)
+    silencerHeld  the in-hand state changes with a silencer on (NT22)
+    scope       the state laid over the gun with a telescopic sight on (SCOPED guns)
     basic       fires this projectile with no ammo to load (path under /obj/item/projectile)
     unloaded    spawns empty
     name, desc  override
@@ -16,18 +19,29 @@ cannon, railgun, flamethrower, revialver, laser musket), the lawgiver, the clown
 launchers, the bee guns, and the lockbox, cyborg and admin variants.
 """
 
+# vg13's gun parts (guns/gun_parts.dm): (path under /obj/item/gun_part, entity id, VgGunPart fields). The glock's
+# full-auto kit isn't here: every gun fires one shot a click.
+PARTS = [
+    ('silencer', 'VgGunPartSilencer', {'kind': 'Silencer'}),
+    ('silencer/loudencer', 'VgGunPartLoudencer', {'kind': 'Silencer'}),
+    ('scope', 'VgGunPartScope', {'kind': 'Scope'}),
+    ('universal_magwell_expansion_kit', 'VgGunPartMagwellKit', {'kind': 'MagwellKit'}),
+]
+
 BALLISTIC = [
     # Revolvers. The ones that keep their spent casings (CHAMBERSPENT) are SS14 revolvers.
     ('projectile/revolver', 'VgGunRevolver', {}),
     ('projectile/detective', 'VgGunDetective', {}),
     ('projectile/mateba', 'VgGunMateba', {}),
     ('projectile/colt', 'VgGunColt', {}),
-    ('projectile/nagant', 'VgGunNagant', {}),
+    # update_icon(): "[initial(icon_state)][silenced ? "-silencer" : ""]"
+    ('projectile/nagant', 'VgGunNagant', {'icon': {'state': 'nagant'}, 'silencer': '-silencer'}),
     # Pistols.
-    ('projectile/pistol', 'VgGunStechkin', {'icon': {'empty': '-e'}}),
-    ('projectile/pistol/NT22', 'VgGunNT22', {'icon': {'empty': '-e'}}),
-    ('projectile/NTUSP', 'VgGunNTUSP', {'icon': {'state': 'secguncomp', 'empty': '-e'}}),
-    ('projectile/NTUSP/fancy', 'VgGunNTUSPFancy', {'sprite': 'secguncompfancy', 'icon': {'state': 'secguncompfancy', 'empty': '-e'}}),
+    ('projectile/pistol', 'VgGunStechkin', {'icon': {'empty': '-e'}, 'silencer': '-silencer'}),
+    ('projectile/pistol/NT22', 'VgGunNT22', {'icon': {'empty': '-e'}, 'silencerHeld': True}),
+    ('projectile/NTUSP', 'VgGunNTUSP', {'icon': {'state': 'secguncomp', 'empty': '-e'}, 'silencer': '-s'}),
+    ('projectile/NTUSP/fancy', 'VgGunNTUSPFancy', {'sprite': 'secguncompfancy', 'icon': {'state': 'secguncompfancy', 'empty': '-e'},
+                                                   'silencer': '-s'}),
     ('projectile/glock', 'VgGunGlock', {'icon': {'empty': '-e'}}),
     ('projectile/glock/fancy', 'VgGunGlockFancy', {'icon': {'empty': '-e'}}),
     ('projectile/luger', 'VgGunLuger', {'icon': {'noMag': 'empty'}}),
@@ -43,7 +57,9 @@ BALLISTIC = [
     ('projectile/automatic', 'VgGunSaber', {'icon': {'magStates': {0: '-{max}'}, 'empty': '-e'}}),
     ('projectile/automatic/c20r', 'VgGunC20r', {'icon': {'magStates': {0: '-'}, 'ammoStep': 4}}),
     ('projectile/automatic/l6_saw', 'VgGunL6Saw',
-     {'icon': {'state': 'l6closed', 'magStates': {0: ''}, 'ammoStep': 25, 'noMag': '-empty'}}),
+     {'icon': {'state': 'l6closed', 'magStates': {0: ''}, 'ammoStep': 25, 'noMag': '-empty'},
+      # attack_self() opens and closes the cover: "l6open..." states.
+      'cover': 'l6open'}),
     ('projectile/automatic/microuzi', 'VgGunMicroUzi', {'icon': {'noMag': '-e'}}),
     ('projectile/automatic/uzi', 'VgGunUzi',
      {'icon': {'magStates': {16: '-S-', 24: '-ext-'}, 'ammoStep': 4, 'emptyMag': 'e', 'empty': '-e'}}),
@@ -64,7 +80,12 @@ BALLISTIC = [
     # The Hecate: wielded to fire, which doubles the view (its scope) and slows to a crawl (attack_self()).
     ('projectile/hecate', 'VgGunHecate', {'wield': {'held64': 'hecate', 'zoom': 2, 'slowdown': [2, 10],
                                                     'keepWhenDropped': True}}),
-    ('projectile/hecate/hunting', 'VgGunHuntingRifle', {'wield': {'zoom': 1.5, 'scope': True, 'keepOnUse': True}}),
+    ('projectile/hecate/hunting', 'VgGunHuntingRifle', {'wield': {'zoom': 1.5, 'scope': True, 'keepOnUse': True},
+                                                        'pump': 'sound/weapons/hunting_slide.ogg',
+                                                        # AttachOverlays()
+                                                        'scope': 'hf_scope',
+                                                        # bullet_hitting()
+                                                        'vgGun': {'noStunOnHumans': True, 'animalDamage': 6}}),
     # Launchers and the rest.
     ('projectile/flare', 'VgGunFlare', {}),
     ('projectile/flare/syndicate', 'VgGunFlareSyndicate', {}),
@@ -157,9 +178,12 @@ ENERGY = [
         'powerMeter': True}),
     # vg13 update_icon(): empty, something, full.
     ('energy/bison', 'VgGunBison', {'handPump': 200, 'chargeStep': 50}),
-    ('energy/shotgun', 'VgGunEnergyShotgun', {'pump': 'sound/weapons/shotgunpump.ogg', 'modeAlt': True, 'modes': [
-        mode('HUNTER', 'energy/electrode/fast', 100, 'Gunshot_smg'),
-        mode('SWEEPER', 'energy/electrode/scatter', 100, 'Gunshot_smg')]}),
+    # AltClick(): sound/misc/click.ogg (44.1 kHz) played at 30000 or 55000 Hz, to the holder alone.
+    ('energy/shotgun', 'VgGunEnergyShotgun', {
+        'pump': 'sound/weapons/shotgunpump.ogg', 'modeAlt': True, 'pumpedOverlay': 'eshotgun-pumped', 'modes': [
+            dict(mode('HUNTER', 'energy/electrode/fast', 100, 'Gunshot_smg'), switch='sound/misc/click.ogg', switchPitch=0.68),
+            dict(mode('SWEEPER', 'energy/electrode/scatter', 100, 'Gunshot_smg'), switch='sound/misc/click.ogg',
+                 switchPitch=1.25)]}),
 ]
 
 # Types that stand in for another in the item table the map, locker and outfit tools read (paths under /obj/item):
@@ -224,7 +248,19 @@ PROJECTILES = {
     # vg13 empulse(heavy, light) where it lands.
     'ion': {'components': [{'type': 'VgExplodeOnHit', 'empHeavy': 1, 'empLight': 1}]},
     'ion/small': {'components': [{'type': 'VgExplodeOnHit', 'empHeavy': 0, 'empLight': 1}]},
+    # The heat ray: through every mob on its line (kill_count: 100 tiles), drawn with vg13's ray.
+    'beam/bison': {'components': [
+        {'type': 'VgHitscanPierce'},
+        {'type': 'HitscanBasicRaycast', 'maxDistance': 100},
+        {'type': 'HitscanBasicVisuals',
+         'muzzleFlash': {'sprite': '_VG/obj/lightning.rsi', 'state': 'heatraystart'},
+         'travelFlash': {'sprite': '_VG/obj/lightning.rsi', 'state': 'heatray'},
+         'impactFlash': {'sprite': '_VG/obj/lightning.rsi', 'state': 'heatrayend'}}]},
     'beam/lightlaser': {'parent': 'RedLightLaser'},
+    # on_hit() and to_bump() overrides.
+    'energy/rad': {'radScramble': True},
+    'energy/scramblerray': {'scramblerRay': True},
+    'beam/humanelaser': {'humanDamage': 10},
     'beam/weaklaser': {'parent': 'RedLightLaser'},
     'beam/weakerlaser': {'parent': 'RedLightLaser'},
     'beam/practice': {'parent': 'RedLaserPractice'},

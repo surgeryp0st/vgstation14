@@ -37,6 +37,9 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
         var ray = new CollisionRay(mapCords.Position, args.ShotDirection, (int) ent.Comp.CollisionMask);
         var rayCastResults = _physics.IntersectRay(mapCords.MapId, ray, ent.Comp.MaxDistance, shooter, false);
 
+        if (VgPierce(ent, ref args, rayCastResults, shooter)) // VG: vg13's heat ray goes through people
+            return;
+
         var target = args.Target;
         // If you are in a container, use the raycast result
         // Otherwise:

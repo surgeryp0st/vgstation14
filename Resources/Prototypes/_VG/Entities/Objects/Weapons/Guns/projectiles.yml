@@ -723,6 +723,19 @@
     damage:
       types:
         Heat: 15.0
+  - type: VgHitscanPierce
+  - type: HitscanBasicRaycast
+    maxDistance: 100
+  - type: HitscanBasicVisuals
+    muzzleFlash:
+      sprite: _VG/obj/lightning.rsi
+      state: heatraystart
+    travelFlash:
+      sprite: _VG/obj/lightning.rsi
+      state: heatray
+    impactFlash:
+      sprite: _VG/obj/lightning.rsi
+      state: heatrayend
 
 # /obj/item/projectile/energy/electrode/fast
 - type: entity

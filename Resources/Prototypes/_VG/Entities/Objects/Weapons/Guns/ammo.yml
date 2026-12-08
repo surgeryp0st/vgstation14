@@ -304,6 +304,9 @@
   - type: Appearance
   - type: Item
     size: Tiny
+  - type: VgGunMagOverlay
+    state: m380AUTO
+    offset: 11,11
 
 # /obj/item/ammo_storage/magazine/beretta
 - type: entity
@@ -2166,6 +2169,9 @@
   - type: Appearance
   - type: Item
     size: Tiny
+  - type: VgGunMagOverlay
+    state: m380AUTO
+    offset: 11,11
   suffix: Empty
 
 # /obj/item/ammo_storage/magazine/m380auto/extended
@@ -2201,6 +2207,9 @@
   - type: Appearance
   - type: Item
     size: Tiny
+  - type: VgGunMagOverlay
+    state: m380AUTO-E
+    offset: 11,11
 
 # /obj/item/ammo_storage/magazine/m380auto/extended/empty
 - type: entity
@@ -2234,6 +2243,9 @@
   - type: Appearance
   - type: Item
     size: Tiny
+  - type: VgGunMagOverlay
+    state: m380AUTO-E
+    offset: 11,11
   suffix: Empty
 
 # /obj/item/ammo_storage/magazine/m380auto/practice
@@ -2269,6 +2281,9 @@
   - type: Appearance
   - type: Item
     size: Tiny
+  - type: VgGunMagOverlay
+    state: m380AUTO-P
+    offset: 11,11
 
 # /obj/item/ammo_storage/magazine/m380auto/practice/empty
 - type: entity
@@ -2302,6 +2317,9 @@
   - type: Appearance
   - type: Item
     size: Tiny
+  - type: VgGunMagOverlay
+    state: m380AUTO-P
+    offset: 11,11
   suffix: Empty
 
 # /obj/item/ammo_storage/magazine/m380auto/rubber
@@ -2337,6 +2355,9 @@
   - type: Appearance
   - type: Item
     size: Tiny
+  - type: VgGunMagOverlay
+    state: m380AUTO-R
+    offset: 11,11
 
 # /obj/item/ammo_storage/magazine/m380auto/rubber/empty
 - type: entity
@@ -2370,6 +2391,9 @@
   - type: Appearance
   - type: Item
     size: Tiny
+  - type: VgGunMagOverlay
+    state: m380AUTO-R
+    offset: 11,11
   suffix: Empty
 
 # /obj/item/ammo_storage/magazine/mc9mm/empty

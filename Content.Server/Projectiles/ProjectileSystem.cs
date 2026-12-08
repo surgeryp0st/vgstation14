@@ -62,6 +62,13 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
 
         // VG: vg13 shots hit the shooter's selected zone, can narrowly miss, and check bullet/laser armor.
         var vgDamage = _vgArmor.AimShot(uid, target, component.Shooter, ev.Damage);
+        // VG: vg13 bullet_hitting(): the hunting rifle's rounds do six times their damage to animals.
+        if (vgDamage != null && component.Weapon is { } vgWeapon && !HasComp<Content.Shared._VG.Body.VgBodyComponent>(target) &&
+            HasComp<Content.Shared.Mobs.Components.MobStateComponent>(target) &&
+            EntityManager.System<Content.Shared._VG.Combat.VgProjectileSystem>().GetGun(vgWeapon) is { AnimalDamage: not 1 } vgGun)
+        {
+            vgDamage *= vgGun.AnimalDamage;
+        }
         DamageSpecifier damage = new(); // VG
         if (vgDamage != null && _damageableSystem.TryChangeDamage((target, damageableComponent), vgDamage, out damage, component.IgnoreResistances, origin: component.Shooter))
         {

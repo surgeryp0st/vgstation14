@@ -41,10 +41,12 @@ public sealed partial class VgProjectileSystem : EntitySystem
     /// <summary>
     ///     The shot's vg13 damage, as a specifier.
     /// </summary>
-    public DamageSpecifier Damage(VgProjectilePrototype shot)
+    public DamageSpecifier Damage(VgProjectilePrototype shot, bool human = false)
     {
         var damage = new DamageSpecifier();
-        if (shot.Damage > 0 && _proto.TryIndex<DamageTypePrototype>(shot.DamageType, out var type))
+        if (human && shot.HumanDamage is { } humane && _proto.TryIndex<DamageTypePrototype>(shot.DamageType, out var humaneType))
+            damage.DamageDict[humaneType.ID] = humane;
+        else if (shot.Damage > 0 && _proto.TryIndex<DamageTypePrototype>(shot.DamageType, out var type))
             damage.DamageDict[type.ID] = shot.Damage;
         return damage;
     }
@@ -52,11 +54,11 @@ public sealed partial class VgProjectileSystem : EntitySystem
     /// <summary>
     ///     vg13 apply_effects(): the shot's stun, weaken, paralysis, agony, stutter, eye blur and jitter.
     /// </summary>
-    public void ApplyEffects(EntityUid target, VgProjectilePrototype shot)
+    public void ApplyEffects(EntityUid target, VgProjectilePrototype shot, bool noStun = false)
     {
-        if (shot.Stun > 0)
+        if (shot.Stun > 0 && !noStun)
             _status.Stun(target, shot.Stun);
-        if (shot.Weaken > 0)
+        if (shot.Weaken > 0 && !noStun)
             _status.Knockdown(target, shot.Weaken);
         if (shot.Paralyze > 0)
             _status.Paralyse(target, shot.Paralyze);
@@ -68,5 +70,17 @@ public sealed partial class VgProjectileSystem : EntitySystem
             _status.AdjustBlur(target, shot.Eyeblur);
         if (shot.Jittery > 0)
             _status.Jitter(target, shot.Jittery);
+        if (shot.Irradiate > 0)
+            EntityManager.System<Content.Shared._VG.Radiation.VgRadiationSystem>().Irradiate(target, shot.Irradiate);
+
+        // What only the server can do (contamination, DNA, vomit).
+        var ev = new VgShotEffectsEvent(shot);
+        RaiseLocalEvent(target, ref ev);
     }
 }
+
+/// <summary>
+///     Raised on a mob a vg13 shot's effects were applied to (vg13 on_hit()).
+/// </summary>
+[ByRefEvent]
+public readonly record struct VgShotEffectsEvent(VgProjectilePrototype Shot);

@@ -24,6 +24,14 @@
       "directions": 4
     },
     {
+      "name": "NT22-silencer-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "NT22-silencer-inhand-right",
+      "directions": 4
+    },
+    {
       "name": "deagle-inhand-left",
       "directions": 4
     },

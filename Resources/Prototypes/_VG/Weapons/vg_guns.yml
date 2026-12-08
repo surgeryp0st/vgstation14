@@ -120,6 +120,12 @@
   weaken: 5.0
   stutter: 5.0
 
+# /obj/item/weapon/gun/projectile/hecate/hunting
+- type: vgGun
+  id: VgGunHuntingRifle
+  noStunOnHumans: true
+  animalDamage: 6
+
 # /obj/item/weapon/gun/projectile/flare
 - type: vgGun
   id: VgGunFlare
@@ -220,6 +226,7 @@
   damage: 12.0
   damageType: Clone
   armor: Energy
+  irradiate: 40.0
 
 # /obj/item/projectile/energy/rad
 - type: vgProjectile
@@ -229,6 +236,7 @@
   armor: Energy
   weaken: 10.0
   stutter: 10.0
+  radScramble: true
 
 # /obj/item/projectile/beam/practice
 - type: vgProjectile
@@ -288,6 +296,7 @@
   damageType: Burn
   armor: Laser
   eyeblur: 4.0
+  humanDamage: 10
 
 # /obj/item/projectile/beam/xray
 - type: vgProjectile
@@ -303,6 +312,8 @@
   damage: 25.0
   damageType: Burn
   armor: Energy
+  irradiate: 12.0
+  contaminate: true
 
 # /obj/item/projectile/energy/plasma/light
 - type: vgProjectile
@@ -310,6 +321,9 @@
   damage: 35.0
   damageType: Burn
   armor: Energy
+  irradiate: 20.0
+  contaminate: true
+  knockdownChance: 30.0
 
 # /obj/item/projectile/energy/plasma/rifle
 - type: vgProjectile
@@ -317,6 +331,9 @@
   damage: 50.0
   damageType: Burn
   armor: Energy
+  irradiate: 35.0
+  contaminate: true
+  knockdownChance: 50.0
 
 # /obj/item/projectile/energy/plasma/MP40k
 - type: vgProjectile
@@ -325,6 +342,9 @@
   damageType: Burn
   armor: Energy
   eyeblur: 4.0
+  irradiate: 25.0
+  contaminate: true
+  knockdownChance: 40.0
 
 # /obj/item/projectile/beam/pulse
 - type: vgProjectile
@@ -381,6 +401,7 @@
 - type: vgProjectile
   id: VgProjectileEnergyScramblerray
   armor: Energy
+  scramblerRay: true
 
 # /obj/item/weapon/gun/energy/advdisintegrator
 - type: vgGun
