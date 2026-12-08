@@ -26,11 +26,6 @@ public sealed partial class VgIngestionSystem : EntitySystem
     /// </summary>
     private const float SteamTemp = T0C + 50;
 
-    public bool Applies(EntityUid target)
-    {
-        return HasComp<VgNutritionComponent>(target);
-    }
-
     /// <summary>
     ///     A vg13 body eats what a human stomach does: anything but food that needs a special stomach.
     /// </summary>
@@ -51,6 +46,18 @@ public sealed partial class VgIngestionSystem : EntitySystem
             return FixedPoint2.Zero;
 
         return solution.AvailableVolume;
+    }
+
+    /// <summary>
+    ///     vg13 <c>reagents.get_reagent_amount()</c> on the mob.
+    /// </summary>
+    public float ReagentAmount(EntityUid target, string reagent)
+    {
+        if (!TryComp<BloodstreamComponent>(target, out var bloodstream)
+            || !_solutions.ResolveSolution(target, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var solution))
+            return 0;
+
+        return solution.GetTotalPrototypeQuantity(reagent).Float();
     }
 
     /// <summary>
