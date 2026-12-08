@@ -28,6 +28,17 @@ public sealed partial class VgSmokeTimeComponent : Component
     public bool RequiresOxygen = true;
 
     /// <summary>
+    ///     vg13 /cigarette/pipe: gives the smoker nothing, goes out leaving ash rather than a butt, and is put out or
+    ///     refilled in hand instead of taking drags.
+    /// </summary>
+    [DataField]
+    public bool Pipe;
+
+    /// <summary>vg13 initial(smoketime), what a refill brings a pipe back to; taken from <see cref="Time"/>.</summary>
+    [ViewVariables]
+    public int MaxTime;
+
+    /// <summary>
     ///     vg13 dragon: who is taking a drag from it in hand right now. While set, process() gives them a unit a tick
     ///     as if it were in their mouth.
     /// </summary>

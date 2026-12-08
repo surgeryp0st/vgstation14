@@ -21,7 +21,7 @@
 
 - type: entity
   id: SmokingPipeFilledTobacco
-  parent: SmokingPipe
+  parent: SS14SmokingPipe # VG: SS14's bowl pipe; SmokingPipe is vg13's
   name: pipe
   suffix: Tobacco
   description: Just like grandpappy used to smoke.
@@ -44,7 +44,7 @@
 
 - type: entity
   id: SmokingPipeFilledCannabis
-  parent: SmokingPipe
+  parent: SS14SmokingPipe # VG: SS14's bowl pipe; SmokingPipe is vg13's
   name: pipe
   suffix: Cannabis
   description: Just like grandpappy used to smoke.
@@ -67,7 +67,7 @@
 
 - type: entity
   id: SmokingPipeFilledCannabisRainbow
-  parent: SmokingPipe
+  parent: SS14SmokingPipe # VG: SS14's bowl pipe; SmokingPipe is vg13's
   name: pipe
   suffix: Rainbow Cannabis
   description: Just like grandpappy used to smoke.

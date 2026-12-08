@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""vg13's lighters, matches and matchboxes (code/game/objects/items/weapons/cigs_lighters.dm, storage/fancy.dm).
+"""vg13's lighters, matches, matchboxes and pipes (code/game/objects/items/weapons/cigs_lighters.dm, storage/fancy.dm).
 
     python3 Tools/_VG/smokables/gen_lighters.py [../vgstation13]
 
 Builds Resources/Textures/_VG/obj/lighters/*.rsi out of vg13's items.dmi, cigarettes.dmi and the cigs_lighters
 in-hand sheets, in the layout VgLighterSystem's visuals want: lighters.rsi holds every lighter as a variant (`<v>`/`<v>-on` for the
 item unlit and lit, `<v>-inhand-*`/`<v>-on-inhand-*` held) and the additive flame glows (`light`, `zippo-light`);
-match.rsi and matchbox.rsi hold the match's states and the box's fill levels. The prototypes (Resources/Prototypes/_VG/Entities/Objects/
+match.rsi and matchbox.rsi hold the match's states and the box's fill levels; clothing/cigs/pipe.rsi and cobpipe.rsi
+are the pipes in the cigarettes' layout (gen_cigs.py), their burnt states the unlit ones (a pipe goes out, it isn't used
+up). The prototypes (Resources/Prototypes/_VG/Entities/Objects/
 Tools/lighters.yml) are written by hand.
 """
 import os
@@ -51,6 +53,16 @@ def main():
         (CIGS, 'matchbox_almostempty', 'matchbox_almostempty'), (CIGS, 'matchbox_e', 'matchbox_e'),
         (LEFT, 'matchbox', 'inhand-left'), (RIGHT, 'matchbox', 'inhand-right'),
     ])
+    for rsi in ('pipe', 'cobpipe'):
+        gen_cigs.assemble(os.path.join(gen_cigs.TEX, 'clothing', 'cigs', rsi + '.rsi'), [
+            (gen_cigs.ICON, rsi + 'off', 'unlit-icon'), (gen_cigs.ICON, rsi + 'on', 'lit-icon'),
+            (gen_cigs.ICON, rsi + 'off', 'burnt-icon'),
+            (gen_cigs.WORN, rsi + 'off', 'unlit-equipped-MASK'), (gen_cigs.WORN, rsi + 'on', 'lit-equipped-MASK'),
+            (gen_cigs.WORN, rsi + 'off', 'burnt-equipped-MASK'),
+            (LEFT, rsi + 'off', 'unlit-inhand-left'), (LEFT, rsi + 'on', 'lit-inhand-left'),
+            (RIGHT, rsi + 'off', 'unlit-inhand-right'), (RIGHT, rsi + 'on', 'lit-inhand-right'),
+            (LEFT, rsi + 'off', 'burnt-inhand-left'), (RIGHT, rsi + 'off', 'burnt-inhand-right'),
+        ])
 
 
 if __name__ == '__main__':

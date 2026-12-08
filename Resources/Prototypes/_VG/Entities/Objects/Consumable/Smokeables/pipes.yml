@@ -1,0 +1,49 @@
+# vg13 cigs_lighters.dm /obj/item/clothing/mask/cigarette/pipe: burns its smoketime (no chemicals reach the smoker: its
+# process() never passes them on), then goes out leaving ash; used in hand it's put out, or refilled once smoked.
+# VgSmokeTime with pipe: true (VgBluntSystem). Sprites from Tools/_VG/smokables/gen_lighters.py.
+- type: entity
+  parent: BaseCigar
+  id: VgPipe
+  name: smoking pipe
+  description: A pipe, for smoking. Probably made of meershaum or something.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/cigs/pipe.rsi
+    state: unlit-icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/cigs/pipe.rsi
+    slots: [ mask ]
+    equippedPrefix: unlit
+  - type: Item
+    size: Tiny
+    sprite: _VG/obj/clothing/cigs/pipe.rsi
+    heldPrefix: unlit
+  - type: Tag
+    tags: []
+  - type: Solution
+    solution:
+      maxVol: 20
+      reagents: []
+  - type: VgSmokeTime
+    time: 200
+    pipe: true
+  - type: BurnStateVisuals
+    unlitIcon: unlit-icon # a pipe goes back to unlit
+
+# vg13 /obj/item/clothing/mask/cigarette/pipe/cobpipe
+- type: entity
+  parent: VgPipe
+  id: VgCobPipe
+  name: corn cob pipe
+  description: A nicotine delivery system popularized by folksy backwoodsmen and kept popular in the modern age and beyond by space hipsters.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/cigs/cobpipe.rsi
+    state: unlit-icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/cigs/cobpipe.rsi
+  - type: Item
+    sprite: _VG/obj/clothing/cigs/cobpipe.rsi
+  - type: VgSmokeTime
+    time: 400
+    pipe: true

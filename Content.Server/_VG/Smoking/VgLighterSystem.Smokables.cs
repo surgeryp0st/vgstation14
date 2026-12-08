@@ -49,13 +49,16 @@ public sealed partial class VgLighterSystem
             LightWith((ent, smokable), args.User, args.Used);
     }
 
-    /// <summary>vg13 /lighter/attack() and /match/attack(), which come before surgery's.</summary>
+    /// <summary>vg13 attack() of lighters, matches, cigarettes and packets, which come before surgery's.</summary>
     private void OnMobInteractUsing(Entity<InventoryComponent> ent, ref InteractUsingEvent args)
     {
-        if (args.Handled || !HasComp<VgLighterComponent>(args.Used) && !HasComp<VgMatchComponent>(args.Used))
+        if (args.Handled)
             return;
 
-        args.Handled = TryLightMouth(args.Used, args.User, ent);
+        if (HasComp<VgLighterComponent>(args.Used) || HasComp<VgMatchComponent>(args.Used))
+            args.Handled = TryLightMouth(args.Used, args.User, ent);
+        else
+            args.Handled = TryCigaretteOnMob(args.Used, args.User, ent);
     }
 
     /// <summary>vg13 attackby(): the line for what lit it.</summary>
@@ -93,7 +96,9 @@ public sealed partial class VgLighterSystem
     /// </summary>
     public bool Light(Entity<SmokableComponent> cig, EntityUid user, string flavour)
     {
-        if (_solutions.TryGetSolution(cig.Owner, cig.Comp.Solution, out _, out var solution))
+        // vg13 /pipe/light() skips the wet and explosive checks.
+        var pipe = TryComp<VgSmokeTimeComponent>(cig, out var time) && time.Pipe;
+        if (!pipe && _solutions.TryGetSolution(cig.Owner, cig.Comp.Solution, out _, out var solution))
         {
             if (solution.GetTotalPrototypeQuantity("Water") > 0)
             {
@@ -138,7 +143,7 @@ public sealed partial class VgLighterSystem
 
         var message = TryComp<VgLighterComponent>(tool, out var lighter)
             ? lighter.Zippo ? "vg-smoke-light-for-zippo" : "vg-smoke-light-for-lighter"
-            : "vg-smoke-light-for-match";
+            : HasComp<VgMatchComponent>(tool) ? "vg-smoke-light-for-match" : "vg-smoke-light-for-cig";
         Light(cig, user, Loc.GetString(message, ("user", user), ("target", target), ("item", mask.Value), ("tool", tool)));
         return true;
     }

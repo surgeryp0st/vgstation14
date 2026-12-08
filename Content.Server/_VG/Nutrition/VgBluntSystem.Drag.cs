@@ -40,7 +40,16 @@ public sealed partial class VgBluntSystem
 
     private void OnUseInHand(Entity<VgSmokeTimeComponent> ent, ref UseInHandEvent args)
     {
-        if (args.Handled || !TryComp<SmokableComponent>(ent, out var smokable) || smokable.State != SmokableState.Lit)
+        if (args.Handled || !TryComp<SmokableComponent>(ent, out var smokable))
+            return;
+
+        if (ent.Comp.Pipe)
+        {
+            args.Handled = UsePipe((ent, ent.Comp, smokable), args.User);
+            return;
+        }
+
+        if (smokable.State != SmokableState.Lit)
             return;
 
         var user = args.User;
@@ -88,6 +97,27 @@ public sealed partial class VgBluntSystem
             return;
 
         Inhale(soln.Value, user.Value);
+    }
+
+    /// <summary>vg13 /pipe/attack_self(): a lit pipe is put out; a smoked one is refilled ("Later meaning never").</summary>
+    private bool UsePipe(Entity<VgSmokeTimeComponent, SmokableComponent> ent, EntityUid user)
+    {
+        var item = ("item", ent.Owner);
+        if (ent.Comp2.State == SmokableState.Lit)
+        {
+            _smoking.SetSmokableState(ent, SmokableState.Unlit, ent.Comp2);
+            _vgPopup.Visible(user, Loc.GetString("vg-pipe-put-out-others", ("user", user), item),
+                Loc.GetString("vg-pipe-put-out-self", item), null);
+            return true;
+        }
+
+        if (ent.Comp1.Time >= ent.Comp1.MaxTime)
+            return false;
+
+        ent.Comp1.Time = ent.Comp1.MaxTime;
+        _vgPopup.Visible(user, Loc.GetString("vg-pipe-refill-others", ("user", user), item),
+            Loc.GetString("vg-pipe-refill-self", item), null);
+        return true;
     }
 
     /// <summary>vg13: "[user] calmly drops and treads on the [name], putting it out."</summary>

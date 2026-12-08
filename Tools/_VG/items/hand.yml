@@ -492,7 +492,8 @@
 /obj/item/device/deskbell_assembly: EmptyDeskBell
 /obj/item/device/instrument/violin: ViolinInstrument
 /obj/item/clothing/under/suit_jacket/really_black: ClothingUniformJumpsuitLawyerBlack
-/obj/item/clothing/mask/cigarette/pipe: SmokingPipe
+/obj/item/clothing/mask/cigarette/pipe: VgPipe
+/obj/item/clothing/mask/cigarette/pipe/cobpipe: VgCobPipe
 /obj/item/clothing/mask/cigarette/cigar: Cigar
 /obj/item/target: TargetHuman
 /obj/item/target/syndicate: TargetSyndicate

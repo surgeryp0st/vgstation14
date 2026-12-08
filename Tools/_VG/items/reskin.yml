@@ -275,11 +275,6 @@
   ss14: ClothingShoesBootsMag
   states: { icon-on: ":magboots1", on-equipped-FEET: "icons/mob/feet.dmi:magboots1" }
   components: [ { type: VgFootprints, tracks: VgFootprintsMagboots } ]
-- vg: /obj/item/clothing/mask/cigarette/pipe
-  id: VgPipe
-  ss14: SmokingPipe
-  icon: pipeoff
-  states: { lit-icon: ":pipeon", burnt-icon: ":pipeoff", lit-equipped-MASK: "icons/mob/mask.dmi:pipeon", unlit-equipped-MASK: "icons/mob/mask.dmi:pipeoff" }
 
 # SS14 tints a grey sprite for these; vg13's has its colour.
 - vg: /obj/item/clothing/shoes/brown

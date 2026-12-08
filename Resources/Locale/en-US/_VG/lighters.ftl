@@ -42,3 +42,24 @@ vg-smoke-light-generic = <span class='notice'>{CAPITALIZE(THE($user))} lights {P
 vg-smoke-light-for-lighter = <span class='notice'>{CAPITALIZE(THE($user))} holds {POSS-ADJ($user)} {$tool} out for {THE($target)} and lights {THE($item)}.</span>
 vg-smoke-light-for-zippo = <span class='rose'>{CAPITALIZE(THE($user))} whips {POSS-ADJ($user)} {$tool} out and holds it for {THE($target)}. Their arm is as steady as the unflickering flame they light {THE($item)} with.</span>
 vg-smoke-light-for-match = <span class='notice'>{CAPITALIZE(THE($user))} holds {THE($tool)} out for {THE($target)}, and lights {POSS-ADJ($target)} {$item}.</span>
+vg-smoke-light-for-cig = <span class='notice'>{CAPITALIZE(THE($user))} holds {POSS-ADJ($user)} {$tool} out for {THE($target)}, and lights {THE($item)}.</span>
+vg-smoke-light-burning-self = <span class='notice'>{CAPITALIZE(THE($user))} uses {POSS-ADJ($user)} burning body to light {THE($item)}. Smooth.</span>
+vg-smoke-light-burning-other = <span class='notice'>{CAPITALIZE(THE($user))} uses the flames on {THE($target)} to light {THE($item)}. How rude.</span>
+vg-smoke-dip = <span class='notice'>You dip {THE($item)} into {THE($container)}.</span>
+vg-smoke-dip-empty = <span class='warning'>{CAPITALIZE(THE($container))} is empty.</span>
+vg-smoke-dip-acid = <span class='warning'>Half of {THE($item)} dissolves with a nasty fizzle as you dip it into {THE($container)}.</span>
+vg-smoke-dip-water = <span class='warning'>{CAPITALIZE(THE($item))} fizzles as you dip it into {THE($container)}.</span>
+
+# vg13 fancy.dm /cigarettes/attack() and pass()
+vg-cigpack-empty = <span class='notice'>There are no cigarettes left in the pack.</span>
+vg-cigpack-no-space = <span class='notice'>There's no space for a cigarette.</span>
+vg-cigpack-take = <span class='notice'>You take a cigarette out of the pack.</span>
+vg-cigpack-try-pass = <span class='notice'>You try to pass {THE($target)} a cigarette.</span>
+vg-cigpack-not-gonna-work = <span class='warning'>That's not gonna work.</span>
+vg-cigpack-pass-prompt = {CAPITALIZE(THE($user))} wants to pass you {INDEFINITE($item)} {$item}?
+vg-cigpack-stay-still = <span class='warning'>You need to stay still while passing a smoke.</span>
+vg-cigpack-moved-away = <span class='warning'>{CAPITALIZE(THE($user))} moved away.</span>
+vg-cigpack-keep-in-hand = <span class='warning'>You need to keep {THE($pack)} in your hand.</span>
+vg-cigpack-put-away = <span class='warning'>{CAPITALIZE(THE($user))} has put {THE($pack)} away!</span>
+vg-cigpack-passed = <span class='notice'>{CAPITALIZE(THE($user))} passed {THE($item)} to {THE($target)}.</span>
+vg-cigpack-refused = <span class='warning'>{CAPITALIZE(THE($user))} tried to pass {THE($item)} to {THE($target)} but {SUBJECT($target)} didn't want it.</span>

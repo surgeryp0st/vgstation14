@@ -89,6 +89,7 @@ public sealed partial class VgLighterSystem : EntitySystem
         SubscribeLocalEvent<VgMatchboxComponent, EntRemovedFromContainerMessage>((uid, comp, args) => UpdateMatchbox((uid, comp), args.Container));
 
         InitializeSmokables();
+        InitializeCigarettes();
     }
 
     public override void Update(float frameTime)
@@ -123,7 +124,7 @@ public sealed partial class VgLighterSystem : EntitySystem
     }
 
     /// <summary>vg13 try_hotspot_expose(source_temperature, SMALL_FLAME).</summary>
-    private void Expose(EntityUid uid)
+    public void Expose(EntityUid uid)
     {
         var xform = Transform(uid);
         if (_transform.GetGrid((uid, xform)) is not { } grid)

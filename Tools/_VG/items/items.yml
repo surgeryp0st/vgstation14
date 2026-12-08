@@ -200,7 +200,8 @@
 /obj/item/clothing/mask/breath/vox: ClothingMaskBreath
 /obj/item/clothing/mask/cigarette: Cigarette
 /obj/item/clothing/mask/cigarette/cigar: Cigar
-/obj/item/clothing/mask/cigarette/pipe: SmokingPipe
+/obj/item/clothing/mask/cigarette/pipe: VgPipe
+/obj/item/clothing/mask/cigarette/pipe/cobpipe: VgCobPipe
 /obj/item/clothing/mask/gas: ClothingMaskGas
 /obj/item/clothing/mask/gas/clown_hat: ClothingMaskClown
 /obj/item/clothing/mask/gas/syndicate: ClothingMaskGasSyndicate

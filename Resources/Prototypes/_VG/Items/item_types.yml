@@ -167,13 +167,14 @@
   - ClothingUniformJumpsuitSec
   - ClothingUniformJumpsuitVirology
   - ClothingUniformJumpsuitWarden
-  - SmokingPipe
   - UniformScrubsColorBlue
   - UniformScrubsColorGreen
   - UniformScrubsColorPurple
   - UniformShortsRed
   - VgClothingEyesScienceGoggles
+  - VgCobPipe
   - VgGlassesSunglassesBig
+  - VgPipe
   - VgPlasmamanHelmetPrisoner
   - VgPlasmamanSuitPrisoner
   - VgSuitArmorVestSecurity

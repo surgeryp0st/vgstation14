@@ -2542,20 +2542,6 @@
   - type: VgFootprints
     tracks: VgFootprintsMagboots
 
-# vg13 /obj/item/clothing/mask/cigarette/pipe
-- type: entity
-  parent: SS14SmokingPipe
-  id: VgPipe
-  name: "smoking pipe"
-  description: "A pipe, for smoking. Probably made of meershaum or something."
-  components:
-  - type: Sprite
-    sprite: _VG/obj/reskin/pipe.rsi
-  - type: Item
-    sprite: _VG/obj/reskin/pipe.rsi
-  - type: Clothing
-    sprite: _VG/obj/reskin/pipe.rsi
-
 # vg13 /obj/item/clothing/shoes/brown
 - type: entity
   parent: SS14ClothingShoesColorBrown

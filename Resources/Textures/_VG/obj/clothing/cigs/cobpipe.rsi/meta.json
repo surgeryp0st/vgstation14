@@ -1,12 +1,30 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/clothing/masks.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/mask.dmi; lit-equipped-MASK-vulpkanin, lit-inhand-left, lit-inhand-right, unlit-equipped-MASK-vulpkanin, unlit-inhand-left, unlit-inhand-right: Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/bfc9c6ba8126ee8c41564d68c4bfb9ce37faa8f8 | vulpkanin version taken from Paradise station at https://github.com/ParadiseSS13/Paradise/commit/f0fa4e1fd809482fbc104a310aa34cebf7df157d",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/(icons/obj/clothing/masks.dmi, icons/mob/mask.dmi, icons/mob/in-hand/left/cigs_lighters.dmi, icons/mob/in-hand/right/cigs_lighters.dmi)",
   "size": {
     "x": 32,
     "y": 32
   },
   "states": [
+    {
+      "name": "lit-icon",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "unlit-icon"
+    },
     {
       "name": "burnt-icon"
     },
@@ -57,65 +75,12 @@
       ]
     },
     {
-      "name": "lit-equipped-MASK-vulpkanin",
-      "directions": 4,
-      "delays": [
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ],
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ],
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ],
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ]
-      ]
+      "name": "unlit-equipped-MASK",
+      "directions": 4
     },
     {
-      "name": "lit-icon",
-      "delays": [
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ]
-      ]
+      "name": "burnt-equipped-MASK",
+      "directions": 4
     },
     {
       "name": "lit-inhand-left",
@@ -164,6 +129,14 @@
       ]
     },
     {
+      "name": "unlit-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "burnt-inhand-left",
+      "directions": 4
+    },
+    {
       "name": "lit-inhand-right",
       "directions": 4,
       "delays": [
@@ -210,22 +183,11 @@
       ]
     },
     {
-      "name": "unlit-equipped-MASK",
-      "directions": 4
-    },
-    {
-      "name": "unlit-equipped-MASK-vulpkanin",
-      "directions": 4
-    },
-    {
-      "name": "unlit-icon"
-    },
-    {
-      "name": "unlit-inhand-left",
-      "directions": 4
-    },
-    {
       "name": "unlit-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "burnt-inhand-right",
       "directions": 4
     }
   ]

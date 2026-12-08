@@ -53,6 +53,8 @@ public sealed partial class VgBluntSystem : EntitySystem
     [Dependency] private SharedStackSystem _stack = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TagSystem _tags = default!;
+    [Dependency] private Content.Server._VG.Smoking.VgLighterSystem _lighter = default!;
+    [Dependency] private SmokingSystem _smoking = default!;
 
     private static readonly ProtoId<TagPrototype> RollingPaper = "RollingPaper";
     private static readonly ProtoId<DamageTypePrototype> Burn = "Burn";
@@ -75,6 +77,7 @@ public sealed partial class VgBluntSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<VgGrownComponent, InteractUsingEvent>(OnGrownInteractUsing);
         InitializeDrag();
+        SubscribeLocalEvent<VgSmokeTimeComponent, ComponentInit>((_, comp, _) => comp.MaxTime = comp.Time);
     }
 
     /// <summary>vg13 grown attackby(): rolling paper (any paper) round the produce makes a blunt in its place.</summary>
@@ -152,6 +155,19 @@ public sealed partial class VgBluntSystem : EntitySystem
         if (time.Time == 5 && holder != null && HasComp<HandsComponent>(holder))
             _popup.PopupEntity(Loc.GetString("vg-smoke-about-to-go-out", ("item", uid)), holder.Value, holder.Value);
 
+        // vg13 /pipe/process(): no oxygen check and nothing for the smoker; out of tobacco it goes out, leaving ash.
+        if (time.Pipe)
+        {
+            if (time.Time <= 0)
+            {
+                time.Time = 0;
+                PipeGoesOut(ent, holder);
+                return;
+            }
+            _lighter.Expose(uid);
+            return;
+        }
+
         // vg13: it goes out with under 5 mol of oxygen on its tile, unless the smoker's internals hold some.
         var starved = time.RequiresOxygen && !HasOxygen(uid, holder);
         if (time.Time <= 0 || starved)
@@ -159,6 +175,9 @@ public sealed partial class VgBluntSystem : EntitySystem
             BurnOut(ent, holder, starved && time.Time > 0);
             return;
         }
+
+        // vg13: if(location && lit == 1) try_hotspot_expose(source_temperature, SMALL_FLAME).
+        _lighter.Expose(uid);
 
         if (!_solutions.TryGetSolution(uid, smokable.Solution, out var soln, out var solution) || solution.Volume <= 0)
             return;
@@ -189,6 +208,18 @@ public sealed partial class VgBluntSystem : EntitySystem
             _reactive.DoEntityReaction(smoker, inhaled, ReactionMethod.Ingestion);
         _bloodstream.TryAddToBloodstream((smoker, bloodstream), inhaled);
         return true;
+    }
+
+    /// <summary>vg13 /pipe/process(): "Your pipe goes out, and you empty the ash."</summary>
+    private void PipeGoesOut(Entity<VgSmokeTimeComponent, SmokableComponent> ent, EntityUid? holder)
+    {
+        Spawn("Ash", _transform.GetMapCoordinates(ent));
+        _smoking.SetSmokableState(ent, Shared.Smoking.SmokableState.Unlit, ent.Comp2);
+        if (holder != null && HasComp<HandsComponent>(holder))
+        {
+            _vgPopup.Visible(holder.Value, Loc.GetString("vg-pipe-goes-out-others", ("user", holder.Value), ("item", ent.Owner)),
+                Loc.GetString("vg-pipe-goes-out-self", ("item", ent.Owner)), null);
+        }
     }
 
     /// <summary>vg13: a butt on the floor; a blunt singes the lips or fingers holding it as it goes out.</summary>
