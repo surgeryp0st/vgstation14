@@ -97,3 +97,8 @@
   license: "CC-BY-SA-3.0"
   copyright: "Taken from vgstation13, mixed down to mono"
   source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/effects"
+
+- files: ["splat_pie1.ogg", "splat_pie2.ogg", "Glasshit.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13, mixed down to mono"
+  source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/effects"

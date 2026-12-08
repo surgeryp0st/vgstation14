@@ -1,0 +1,28 @@
+# vg13 /obj/effect/decal/cleanable/pie_smudge: what a thrown pie leaves where it comes down.
+- type: entity
+  id: VgPieSmudge
+  name: smashed pie
+  description: It's pie cream from a cream pie.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: VgCleanable
+  - type: Sprite
+    sprite: _VG/effects/pie_smudge.rsi
+    state: smashed_pie
+    drawdepth: FloorObjects
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Tag
+    tags:
+    - Trash
+  - type: SpaceGarbage
+
+- type: soundCollection
+  id: VgPieSplat
+  files:
+  - /Audio/_VG/Effects/splat_pie1.ogg
+  - /Audio/_VG/Effects/splat_pie2.ogg

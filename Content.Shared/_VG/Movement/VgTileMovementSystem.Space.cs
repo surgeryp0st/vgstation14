@@ -298,7 +298,7 @@ public sealed partial class VgTileMovementSystem
     /// <summary>
     ///     Something solid on the open-space square ahead (a floating mob standing up, anything hard).
     /// </summary>
-    private EntityUid? SpaceBlocker(EntityUid mover, MapId mapId, Vector2 from, Vector2 to, EntityUid? ignore)
+    private EntityUid? SpaceBlocker(EntityUid mover, MapId mapId, Vector2 from, Vector2 to, EntityUid? ignore, bool moverDense = true)
     {
         if (!TryComp<PhysicsComponent>(mover, out var moverBody) || !TryComp<FixturesComponent>(mover, out var moverFixtures))
             return null;
@@ -311,7 +311,7 @@ public sealed partial class VgTileMovementSystem
             if (other == mover || other == ignore)
                 continue;
 
-            if (HasComp<VgTileMoverComponent>(other) && !_standing.IsDown(other))
+            if (moverDense && DenseMover(other) && !_standing.IsDown(other))
                 return other;
 
             if (Blocks((mover, moverBody, moverFixtures), other, from, to, edge) != null)

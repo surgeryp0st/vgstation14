@@ -178,6 +178,8 @@ namespace Content.Server.Hands.Systems
             if (IsHolding((player, hands), throwEnt, out _) && !TryDrop(player, throwEnt.Value))
                 return false;
 
+            // VG: vg13 throw_item() throws at the turf clicked, with the item's own range and speed.
+            EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().HandThrow(player, ev.ItemUid, _transformSystem.ToMapCoordinates(coordinates));
             _throwingSystem.TryThrow(ev.ItemUid, ev.Direction, ev.ThrowSpeed, ev.PlayerUid, compensateFriction: !HasComp<LandAtCursorComponent>(ev.ItemUid));
 
             return true;

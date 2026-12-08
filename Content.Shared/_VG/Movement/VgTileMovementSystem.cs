@@ -620,7 +620,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     ///     don't hold it. Of several, a border object is bumped first, as vg13's perform_bump() picks.
     /// </summary>
     public EntityUid? Blocker(EntityUid mover, Entity<MapGridComponent> grid, Vector2i from, Vector2i to, EntityUid? ignore = null,
-        EntityUid? ignore2 = null)
+        EntityUid? ignore2 = null, bool moverDense = true)
     {
         if (!TryComp<PhysicsComponent>(mover, out var moverBody) || !TryComp<FixturesComponent>(mover, out var moverFixtures))
             return null;
@@ -643,7 +643,10 @@ public sealed partial class VgTileMovementSystem : EntitySystem
 
             // vg13 mobs are dense standing up and not lying down. SS14 mobs only push each other softly, so this
             // isn't in their fixtures. Ghosts are incorporeal, as vg13 observers are: mobs don't stop them.
-            if (!ghost && HasComp<VgTileMoverComponent>(other) && !_standing.IsDown(other) &&
+            // vg13 /mob/Cross(): something that isn't dense itself (a thrown item) isn't stopped by them. An office
+            // chair moves by tiles too but isn't dense (vg13 /obj/structure/bed/chair/office): walked through, not
+            // pushed along.
+            if (!ghost && moverDense && DenseMover(other) && !_standing.IsDown(other) &&
                 _map.LocalToTile(grid, grid.Comp, Transform(other).Coordinates) == to)
             {
                 blocker ??= other;
@@ -659,6 +662,14 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         }
 
         return blocker;
+    }
+
+    /// <summary>
+    ///     vg13 density of something that moves by tiles: mobs and vehicles are dense, office chairs aren't.
+    /// </summary>
+    private bool DenseMover(EntityUid uid)
+    {
+        return HasComp<VgTileMoverComponent>(uid) && !HasComp<VgOfficeChairComponent>(uid);
     }
 
     /// <summary>

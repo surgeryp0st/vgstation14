@@ -1,6 +1,8 @@
 using System.Numerics;
 using Content.Shared._VG.Movement;
 using Content.Shared._VG.Status;
+using System.Collections.Generic;
+using Content.Shared.FixedPoint;
 using Content.Shared.Throwing;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -66,8 +68,7 @@ public sealed class VgThrowTest
             // Turned in the hand before it's thrown: vg13 draws an item one way, and nothing spins in flight.
             entMan.System<SharedTransformSystem>().SetLocalRotation(landing, Angle.FromDegrees(70));
             Assert.That(throwing.TryThrow(landing, new Vector2(4.2f, 0.1f), user: thrower));
-            // On a slant, past a wall corner: diagonal steps, round the corner.
-            entMan.SpawnEntity("WallSolid", At(map.Grid, 10, 0));
+            // On a slant: vg13's line, a cardinal step at a time.
             slanted = entMan.SpawnEntity("Crowbar", At(map.Grid, 9, 0));
             Assert.That(throwing.TryThrow(slanted, new Vector2(3, 3), user: thrower));
             Assert.That(throwing.TryThrow(atWall, new Vector2(8, 0), user: thrower));
@@ -85,11 +86,147 @@ public sealed class VgThrowTest
                 Assert.That(entMan.HasComponent<ThrownItemComponent>(landing), Is.False, "and the throw is over");
                 Assert.That(entMan.GetComponent<TransformComponent>(landing).LocalRotation.Theta, Is.EqualTo(0).Within(0.001), "upright, not spun");
                 Assert.That(entMan.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(landing).AngularVelocity, Is.EqualTo(0f), "and not spinning");
-                Assert.That(Pos(entMan, atWall), Is.EqualTo(new Vector2(5.5f, 3.5f)), "stops in front of the wall");
-                Assert.That(Pos(entMan, atMob), Is.EqualTo(new Vector2(4.5f, 5.5f)), "stops at the person standing in the way");
+                Assert.That(Pos(entMan, atWall), Is.EqualTo(new Vector2(4.5f, 3.5f)), "stops at the wall and bounces back a tile");
+                Assert.That(Pos(entMan, atMob), Is.EqualTo(new Vector2(5.5f, 5.5f)), "lands under the person standing in the way");
                 Assert.That(Pos(entMan, overLying), Is.EqualTo(new Vector2(7.5f, 7.5f)), "flies over someone lying down");
-                Assert.That(Pos(entMan, slanted), Is.EqualTo(new Vector2(12.5f, 3.5f)), "a slanted throw lands where it was aimed, past the corner");
+                Assert.That(Pos(entMan, slanted), Is.EqualTo(new Vector2(12.5f, 3.5f)), "a slanted throw lands where it was aimed");
             });
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    ///     vg13 hitby(): a thrown ID opens the airlock it has access to and is denied by one it hasn't, a thrown pie
+    ///     splats in the face it hits and is a smudge where it lands, and a throw never ends up past a wall.
+    /// </summary>
+    [Test]
+    public async Task ThrownThingsHit()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        await server.WaitPost(() => server.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.TileThrows, true));
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        EntityUid thrower = default, victim = default, pie = default, goodDoor = default, badDoor = default, hurt = default;
+        var walled = new List<EntityUid>();
+        FixedPoint2 before = default;
+
+        await server.WaitPost(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            var power = entMan.System<Content.Shared.Power.EntitySystems.SharedPowerReceiverSystem>();
+            var throwing = entMan.System<ThrowingSystem>();
+            var hands = entMan.System<Content.Server.Hands.Systems.HandsSystem>();
+            thrower = entMan.SpawnEntity("MobHuman", At(map.Grid, 1, 1));
+
+            goodDoor = entMan.SpawnEntity("AirlockEngineeringLocked", At(map.Grid, 5, 1));
+            badDoor = entMan.SpawnEntity("AirlockEngineeringLocked", At(map.Grid, 5, 3));
+            power.SetNeedsPower(goodDoor, false);
+            power.SetNeedsPower(badDoor, false);
+            var good = entMan.SpawnEntity("CEIDCard", At(map.Grid, 1, 1));
+            var bad = entMan.SpawnEntity("PassengerIDCard", At(map.Grid, 1, 3));
+            Assert.That(throwing.TryThrow(good, new Vector2(6, 0), user: thrower));
+            Assert.That(throwing.TryThrow(bad, new Vector2(6, 0), user: thrower));
+
+            victim = entMan.SpawnEntity("MobHuman", At(map.Grid, 4, 5));
+            pie = entMan.SpawnEntity("VgFoodPie", At(map.Grid, 1, 5));
+            Assert.That(throwing.TryThrow(pie, new Vector2(6, 0), user: thrower));
+
+            // vg13 throwforce: a toolbox is 10, at throw_speed 1 that's 10 * 1/5 brute.
+            hurt = entMan.SpawnEntity("MobHuman", At(map.Grid, 4, 7));
+            before = entMan.System<Content.Shared.Damage.Systems.DamageableSystem>().GetTotalDamage(hurt);
+            var toolbox = entMan.SpawnEntity("VgToolboxMechanical", At(map.Grid, 1, 7));
+            Assert.That(throwing.TryThrow(toolbox, new Vector2(6, 0), user: thrower));
+
+            // A wall of walls at x = 12, and things thrown at it from every tile and slant nearby.
+            for (var y = 0; y < 8; y++)
+            {
+                entMan.SpawnEntity("WallSolid", At(map.Grid, 12, y));
+            }
+
+            for (var y = 0; y < 8; y++)
+            for (var dy = -5; dy <= 5; dy++)
+            {
+                // Off the floor there's no gravity and no wall: keep to throws that stay on it.
+                if (y + dy < 0 || y + dy > 7)
+                    continue;
+
+                var item = entMan.SpawnEntity("Crowbar", At(map.Grid, 8 + y % 4, y));
+                walled.Add(item);
+                Assert.That(throwing.TryThrow(item, new Vector2(7, dy + 0.3f), user: thrower));
+            }
+        });
+
+        await server.WaitRunTicks(60);
+        await server.WaitAssertion(() =>
+        {
+            Assert.Multiple(() =>
+            {
+                var good = entMan.GetComponent<Content.Shared.Doors.Components.DoorComponent>(goodDoor).State;
+                var bad = entMan.GetComponent<Content.Shared.Doors.Components.DoorComponent>(badDoor).State;
+                Assert.That(good, Is.EqualTo(Content.Shared.Doors.Components.DoorState.Opening).Or.EqualTo(Content.Shared.Doors.Components.DoorState.Open),
+                    "an ID with access opens the airlock it's thrown at");
+                Assert.That(bad, Is.EqualTo(Content.Shared.Doors.Components.DoorState.Closed).Or.EqualTo(Content.Shared.Doors.Components.DoorState.Denying),
+                    "one without doesn't");
+
+                Assert.That(entMan.HasComponent<Content.Shared._VG.Kitchen.VgPiedComponent>(victim), "the pie splats in the face it hits");
+                Assert.That(entMan.Deleted(pie), "and is gone");
+                var smudges = 0;
+                var query = entMan.AllEntityQueryEnumerator<MetaDataComponent, TransformComponent>();
+                while (query.MoveNext(out _, out var meta, out var xform))
+                {
+                    if (meta.EntityPrototype?.ID == "VgPieSmudge" && xform.LocalPosition == new Vector2(4.5f, 5.5f))
+                        smudges++;
+                }
+                Assert.That(smudges, Is.EqualTo(1), "leaving a smudge under them");
+
+                // The map is a vacuum, which hurts too: the thrower takes that and nothing else.
+                var damageable = entMan.System<Content.Shared.Damage.Systems.DamageableSystem>();
+                var taken = damageable.GetTotalDamage(hurt) - before - damageable.GetTotalDamage(thrower);
+                Assert.That(taken.Float(), Is.EqualTo(2f).Within(0.01f), "throwforce times a fifth of the throw speed");
+
+                foreach (var item in walled)
+                {
+                    Assert.That(Pos(entMan, item).X, Is.LessThan(12f), "nothing gets past the wall");
+                    Assert.That(entMan.HasComponent<ThrownItemComponent>(item), Is.False);
+                }
+            });
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    ///     vg13 throw_item(): a throw from the hand goes at the turf clicked, as far as the item's throw_range.
+    /// </summary>
+    [Test]
+    public async Task HandThrowsUseItemRange()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        await server.WaitPost(() => server.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.TileThrows, true));
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        EntityUid thrower = default, toolbox = default;
+
+        await server.WaitPost(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            thrower = entMan.SpawnEntity("MobHuman", At(map.Grid, 1, 1));
+            toolbox = entMan.SpawnEntity("AirTankFilled", At(map.Grid, 1, 1));
+            var hands = entMan.System<Content.Server.Hands.Systems.HandsSystem>();
+            Assert.That(hands.TryPickupAnyHand(thrower, toolbox));
+            Assert.That(hands.ThrowHeldItem(thrower, At(map.Grid, 14, 1)));
+        });
+
+        await server.WaitRunTicks(90);
+        await server.WaitAssertion(() =>
+        {
+            var range = entMan.System<VgTileMovementSystem>().ThrowStats(toolbox)!.Range;
+            Assert.That(Pos(entMan, toolbox), Is.EqualTo(new Vector2(1.5f + range, 1.5f)), "an air tank goes its throw_range (4) and no further");
         });
 
         await pair.CleanReturnAsync();

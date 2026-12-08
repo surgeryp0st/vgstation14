@@ -1,4 +1,6 @@
 using System.Numerics;
+using Content.Shared.Popups;
+using Robust.Shared.Prototypes;
 using Content.Shared.Throwing;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -7,12 +9,14 @@ using Robust.Shared.Physics.Components;
 namespace Content.Shared._VG.Movement;
 
 /// <summary>
-///     vg13 throw_at() (code/game/atoms_movable.dm): a thrown thing goes tile by tile along a line to the tile clicked,
-///     <see cref="VgThrownComponent.Speed"/> tiles a decisecond, up to its range. It hits the first standing mob or
-///     solid thing in its way and stops there; lying mobs it flies over (vg13 hit_check()/PreImpact()). Short of
-///     anything, it lands on the clicked tile or at the end of its range, unless there's no gravity, where it flies on
-///     until it hits something. Hits and landings go through SS14's thrown item events, so damage and the rest work as
-///     before. Called from a <c>// VG</c> hook in <c>ThrowingSystem.TryThrow</c>; flight is server-side, gliding on clients.
+///     vg13 throw_at() (code/game/atoms_movable.dm): a thrown thing goes a tile at a time, in cardinal steps along
+///     vg13's line to the turf clicked, <see cref="VgThrownComponent.Speed"/> tiles a decisecond, up to its range. A
+///     step that's blocked is a bump (to_bump(): throw_impact() on what blocked it) and the throw ends where it is;
+///     an item isn't dense, so it flies onto a mob's tile and hits everyone standing there (hit_check(), PreImpact()),
+///     landing on that tile; lying mobs it flies over. Hitting a wall it bounces back a tile; something loose it hits
+///     is shoved a tile on. Short of anything it lands level with the turf clicked or at the end of its range, unless
+///     there's no gravity, where it flies on until it hits something. Hits and landings go through SS14's thrown item
+///     events. Called from a <c>// VG</c> hook in <c>ThrowingSystem.TryThrow</c>; flight is server-side.
 /// </summary>
 public sealed partial class VgTileMovementSystem
 {
@@ -23,6 +27,67 @@ public sealed partial class VgTileMovementSystem
     public const int DefaultThrowRange = 7;
 
     private static readonly TimeSpan Decisecond = TimeSpan.FromSeconds(0.1);
+
+    /// <summary>vg13 throw_impact() on a dense turf: spawn(2) step(src, turn(dir, 180)).</summary>
+    private static readonly TimeSpan BounceDelay = TimeSpan.FromSeconds(0.2);
+
+    private readonly Dictionary<string, VgThrowPrototype?> _throwStats = new();
+    private readonly List<EntityUid> _hitList = new();
+    private readonly HashSet<EntityUid> _hitSet = new();
+
+    /// <summary>A throw from the hand about to start: vg13 throw_item()'s target, range and speed.</summary>
+    private (EntityUid Item, EntityUid Thrower, MapCoordinates Target)? _handThrow;
+
+    /// <summary>
+    ///     vg13's throwforce, throw_speed and throw_range of a thing: its own <c>vgThrow</c> row or the nearest
+    ///     parent's; null for vg13's defaults (1, 2 and 7).
+    /// </summary>
+    public VgThrowPrototype? ThrowStats(EntityUid uid)
+    {
+        if (MetaData(uid).EntityPrototype is not { } entityProto)
+            return null;
+
+        if (_throwStats.TryGetValue(entityProto.ID, out var cached))
+            return cached;
+
+        VgThrowPrototype? found = null;
+        foreach (var parent in _proto.EnumerateParents<Robust.Shared.Prototypes.EntityPrototype>(entityProto.ID, includeSelf: true))
+        {
+            if (_proto.TryIndex(parent.ID, out found))
+                break;
+
+            // A dormant SS14 item (SS14<id>, under the vg13 item that took its place) keeps the row of its old id.
+            const string dormant = Content.Shared._VG.Clothing.VgClothingSystem.DormantPrefix;
+            if (parent.ID.StartsWith(dormant) && _proto.TryIndex(parent.ID[dormant.Length..], out found))
+                break;
+        }
+
+        _throwStats[entityProto.ID] = found;
+        return found;
+    }
+
+    /// <summary>
+    ///     The VG hook in HandsSystem.ThrowHeldItem: the next throw of <paramref name="item"/> is vg13's throw_item()
+    ///     at the turf clicked, not SS14's throw clamped to the hands' range.
+    /// </summary>
+    public void HandThrow(EntityUid thrower, EntityUid item, MapCoordinates target)
+    {
+        _handThrow = _enabled && _tileThrows ? (item, thrower, target) : null;
+    }
+
+    /// <summary>
+    ///     vg13 throw_item()'s throw_mult: the species' (1 for all that are in) plus half for each level of
+    ///     get_strength() over 1 (hulk, the strong gene).
+    /// </summary>
+    public float ThrowMult(EntityUid thrower)
+    {
+        var mult = 1f;
+        if (Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, thrower, Content.Shared._VG.Genetics.VgMutations.Hulk))
+            mult += 0.5f;
+        if (Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, thrower, Content.Shared._VG.Genetics.VgMutations.Strong))
+            mult += 0.5f;
+        return mult;
+    }
 
     /// <summary>
     ///     The VG hook in TryThrow: takes the throw over. Returns whether it did (SS14 then gives no impulse).
@@ -55,16 +120,43 @@ public sealed partial class VgTileMovementSystem
         var start = _transform.GetWorldPosition(xform);
         var startTile = FrameTile(frame, start);
         var targetTile = FrameTile(frame, start + direction);
+        // vg13 throw_at(): with no speed given, the thing's own throw_speed.
+        var stats = ThrowStats(uid);
+        float range = DefaultThrowRange;
+        var flySpeed = stats?.Speed ?? DefaultThrowSpeed;
+
+        // vg13 throw_item(): at the turf clicked, as far and as fast as the thing goes, times the thrower's strength.
+        if (_handThrow is { } hand)
+        {
+            _handThrow = null;
+            if (hand.Item == uid)
+            {
+                var mult = ThrowMult(hand.Thrower);
+                range = (stats?.Range ?? DefaultThrowRange) * mult;
+                flySpeed = (stats?.Speed ?? DefaultThrowSpeed) * mult;
+                if (hand.Target.MapId == xform.MapID)
+                    targetTile = FrameTile(frame, hand.Target.Position);
+
+                var message = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-throw-thrown",
+                    ("user", Content.Shared.IdentityManagement.Identity.Entity(hand.Thrower, EntityManager)), ("item", uid));
+                _vgPopup.Visible(hand.Thrower, message, message, null, PopupType.SmallCaution);
+            }
+        }
 
         var comp = EnsureComp<VgThrownComponent>(uid);
         comp.Thrower = thrower;
+        // vg13: usr a hulk makes it a really strong throw (throwing = 2), which goes on through the mobs it hits.
+        comp.Strong = thrower != null &&
+                      Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, thrower.Value, Content.Shared._VG.Genetics.VgMutations.Hulk);
+        comp.Drift = false;
         comp.FrameOrigin = frame.Origin;
         comp.FrameRotation = frame.Rotation;
         comp.Tile = startTile;
         comp.Target = targetTile;
-        comp.Speed = DefaultThrowSpeed;
+        comp.Speed = flySpeed;
+        comp.VgSpeed = flySpeed;
         comp.ImpactSpeed = speed;
-        comp.Range = DefaultThrowRange;
+        comp.Range = range;
         comp.Travelled = 0;
         comp.NextStep = _timing.CurTime;
 
@@ -74,7 +166,7 @@ public sealed partial class VgTileMovementSystem
         comp.Dx = targetTile.X > startTile.X ? 1 : -1;
         comp.Dy = targetTile.Y > startTile.Y ? 1 : -1;
         comp.XMajor = comp.DistX > comp.DistY;
-        comp.Error = comp.XMajor ? comp.DistX / 2f : comp.DistY / 2f;
+        comp.Error = comp.XMajor ? comp.DistX / 2f - comp.DistY : comp.DistY / 2f - comp.DistX;
         return true;
     }
 
@@ -172,7 +264,7 @@ public sealed partial class VgTileMovementSystem
             comp.Tile = startTile;
             comp.Target = targetTile;
             comp.Speed = 0.2f;
-            comp.Range = int.MaxValue;
+            comp.Range = float.MaxValue;
             comp.Travelled = 0;
             comp.NextStep = now + DriftDelay;
             comp.DistX = Math.Abs(targetTile.X - startTile.X);
@@ -215,6 +307,7 @@ public sealed partial class VgTileMovementSystem
         DriftObjects();
 
         var now = _timing.CurTime;
+        UpdateBounces(now);
         var query = EntityQueryEnumerator<VgThrownComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var comp, out var xform))
         {
@@ -269,14 +362,41 @@ public sealed partial class VgTileMovementSystem
             return false;
         }
 
-        // vg13's line (Bresenham), but taking the minor axis together with the major one as a diagonal step rather
-        // than as a step of its own: vg13 zigzags, which gliding shows as a staircase.
-        var step = comp.XMajor ? new Vector2i(comp.Dx, 0) : new Vector2i(0, comp.Dy);
-        comp.Error -= comp.XMajor ? comp.DistY : comp.DistX;
-        if (comp.Error < 0)
+        Vector2i step;
+        if (comp.Drift)
         {
-            step += comp.XMajor ? new Vector2i(0, comp.Dy) : new Vector2i(comp.Dx, 0);
-            comp.Error += comp.XMajor ? comp.DistX : comp.DistY;
+            // A drift (vg13 process_inertia(): step(src, inertia_dir)) may go diagonally.
+            step = comp.XMajor ? new Vector2i(comp.Dx, 0) : new Vector2i(0, comp.Dy);
+            comp.Error -= comp.XMajor ? comp.DistY : comp.DistX;
+            if (comp.Error < 0)
+            {
+                step += comp.XMajor ? new Vector2i(0, comp.Dy) : new Vector2i(comp.Dx, 0);
+                comp.Error += comp.XMajor ? comp.DistX : comp.DistY;
+            }
+        }
+        else if (comp.XMajor)
+        {
+            // vg13's modified Bresenham: one cardinal step at a time, the short axis whenever the error runs out.
+            if (comp.Error < 0)
+            {
+                step = new Vector2i(0, comp.Dy);
+                comp.Error += comp.DistX;
+            }
+            else
+            {
+                step = new Vector2i(comp.Dx, 0);
+                comp.Error -= comp.DistY;
+            }
+        }
+        else if (comp.Error < 0)
+        {
+            step = new Vector2i(comp.Dx, 0);
+            comp.Error += comp.DistY;
+        }
+        else
+        {
+            step = new Vector2i(0, comp.Dy);
+            comp.Error -= comp.DistX;
         }
 
         var frame = (comp.FrameOrigin, comp.FrameRotation);
@@ -284,20 +404,22 @@ public sealed partial class VgTileMovementSystem
         var next = comp.Tile + step;
         var target = FromFrame(frame, new Vector2(next.X + 0.5f, next.Y + 0.5f));
 
-        // What's in the way is hit, and the throw stops there. A diagonal step gets through if either way round its
-        // corner is clear (as vg13's two steps would).
+        // vg13 Move(): what's dense in the way stops it there (to_bump()). An item isn't dense itself, so mobs don't
+        // stop it: it flies onto their tile.
+        var dense = !HasComp<Content.Shared.Item.ItemComponent>(ent);
         EntityUid? hit;
         if (step.X != 0 && step.Y != 0)
         {
+            // A drift's diagonal step gets through if either way round its corner is clear.
             var viaX = FromFrame(frame, new Vector2(comp.Tile.X + step.X + 0.5f, comp.Tile.Y + 0.5f));
             var viaY = FromFrame(frame, new Vector2(comp.Tile.X + 0.5f, comp.Tile.Y + step.Y + 0.5f));
-            hit = ThrowBlocker(ent, xform, fromWorld, viaX, comp.Thrower) ?? ThrowBlocker(ent, xform, viaX, target, comp.Thrower);
-            if (hit != null && (ThrowBlocker(ent, xform, fromWorld, viaY, comp.Thrower) ?? ThrowBlocker(ent, xform, viaY, target, comp.Thrower)) == null)
+            hit = ThrowBlocker(ent, xform, fromWorld, viaX, comp.Thrower, dense) ?? ThrowBlocker(ent, xform, viaX, target, comp.Thrower, dense);
+            if (hit != null && (ThrowBlocker(ent, xform, fromWorld, viaY, comp.Thrower, dense) ?? ThrowBlocker(ent, xform, viaY, target, comp.Thrower, dense)) == null)
                 hit = null;
         }
         else
         {
-            hit = ThrowBlocker(ent, xform, fromWorld, target, comp.Thrower);
+            hit = ThrowBlocker(ent, xform, fromWorld, target, comp.Thrower, dense);
         }
 
         // vg13 disposal Cross(): a thrown item coming into a disposal unit's tile lands in it or bounces off the rim,
@@ -308,12 +430,7 @@ public sealed partial class VgTileMovementSystem
         if (hit != null)
         {
             if (ent.Comp2 != null)
-            {
-                EntityManager.System<ThrownItemSystem>().ThrowCollideInteraction(ent.Comp2, ent, hit.Value);
-                // Eggs splat, bottles smash: SS14's high-speed impact, at the speed it was thrown.
-                if (TryComp<Content.Shared.Damage.Components.DamageOnHighSpeedImpactComponent>(ent, out var impact))
-                    EntityManager.System<Content.Shared.Damage.Systems.DamageOnHighSpeedImpactSystem>().VgImpact((ent, impact), comp.ImpactSpeed);
-            }
+                ThrowImpact((ent, comp, ent.Comp2), hit.Value, step, bumped: true);
             EndThrow(ent);
             return false;
         }
@@ -330,23 +447,147 @@ public sealed partial class VgTileMovementSystem
 
         comp.Tile = next;
         comp.Travelled++;
+
+        // vg13 hit_check(): everyone standing on the tile it came onto is hit, and an ordinary throw ends there.
+        if (ent.Comp2 != null && HitCheck((ent, comp, ent.Comp2), xform, step))
+        {
+            EndThrow(ent);
+            return false;
+        }
+
         return true;
     }
 
     /// <summary>
-    ///     vg13 PreImpact(): the first standing mob or solid thing on the tile ahead (lying mobs and the thrower aren't).
+    ///     vg13 hit_check(): throw_impact() on each thing on the thrown thing's tile that PreImpact() says it hits (a
+    ///     mob that isn't lying down). Returns whether the throw ends (a hulk's goes on).
     /// </summary>
-    private EntityUid? ThrowBlocker(EntityUid uid, TransformComponent xform, Vector2 from, Vector2 to, EntityUid? thrower)
+    private bool HitCheck(Entity<VgThrownComponent, ThrownItemComponent> ent, TransformComponent xform, Vector2i step)
+    {
+        _hitSet.Clear();
+        _hitList.Clear();
+        var here = _transform.GetWorldPosition(xform);
+        if (xform.GridUid is { } gridUid && xform.ParentUid == gridUid && TryComp<MapGridComponent>(gridUid, out var grid))
+        {
+            var tile = _map.LocalToTile(gridUid, grid, xform.Coordinates);
+            _lookup.GetLocalEntitiesIntersecting(gridUid, tile, _hitSet, gridComp: grid);
+            foreach (var other in _hitSet)
+            {
+                var otherXform = Transform(other);
+                if (otherXform.ParentUid == gridUid && _map.LocalToTile(gridUid, grid, otherXform.Coordinates) == tile)
+                    _hitList.Add(other);
+            }
+        }
+        else
+        {
+            _lookup.GetEntitiesInRange(xform.MapID, here, 0.45f, _hitSet);
+            _hitList.AddRange(_hitSet);
+        }
+
+        var stopped = false;
+        foreach (var other in _hitList)
+        {
+            if (other == ent.Owner || TerminatingOrDeleted(other) || TerminatingOrDeleted(ent))
+                continue;
+
+            // vg13 /mob/living/PreImpact(): lying down, it flies over.
+            if (!HasComp<Content.Shared.Mobs.Components.MobStateComponent>(other) || _standing.IsDown(other))
+                continue;
+
+            ThrowImpact(ent, other, step, bumped: false);
+            if (!ent.Comp1.Strong)
+                stopped = true;
+        }
+
+        return stopped || TerminatingOrDeleted(ent) || !HasComp<ThrownItemComponent>(ent);
+    }
+
+    /// <summary>
+    ///     vg13 throw_impact(hit_atom): a mob or an object is hitby() it (SS14's thrown-hit events carry that), a loose
+    ///     object is shoved a step the way it was going, and off a wall it bounces back a tile two deciseconds on.
+    /// </summary>
+    private void ThrowImpact(Entity<VgThrownComponent, ThrownItemComponent> ent, EntityUid hit, Vector2i step, bool bumped)
+    {
+        var comp = ent.Comp1;
+        var dir = new Vector2(step.X, step.Y).GetDir();
+
+        // vg13 to_bump() passes no speed, so hitby() falls back to its own 5.
+        var hitEv = new VgThrowImpactEvent(ent, hit, comp.Thrower, bumped ? 5f : comp.VgSpeed, dir);
+        RaiseLocalEvent(hit, ref hitEv);
+
+        EntityManager.System<ThrownItemSystem>().ThrowCollideInteraction(ent.Comp2, ent, hit);
+        // Eggs splat, bottles smash: SS14's high-speed impact, at the speed it was thrown.
+        if (!TerminatingOrDeleted(ent) && TryComp<Content.Shared.Damage.Components.DamageOnHighSpeedImpactComponent>(ent, out var impact))
+            EntityManager.System<Content.Shared.Damage.Systems.DamageOnHighSpeedImpactSystem>().VgImpact((ent.Owner, impact), comp.ImpactSpeed);
+
+        if (TerminatingOrDeleted(hit) || HasComp<Content.Shared.Mobs.Components.MobStateComponent>(hit))
+            return;
+
+        var hitXform = Transform(hit);
+        if (IsWall(hit))
+        {
+            // vg13: a dense turf. Mechs don't bounce off walls; nothing else is exempt.
+            if (!TerminatingOrDeleted(ent))
+            {
+                var bounce = EnsureComp<VgThrowBounceComponent>(ent);
+                bounce.At = _timing.CurTime + BounceDelay;
+                bounce.Dir = dir.GetOpposite();
+            }
+
+            return;
+        }
+
+        // vg13: if(!O.anchored) step(O, src.dir), at once.
+        if (!hitXform.Anchored && !(TryComp<PhysicsComponent>(hit, out var hitBody) && hitBody.BodyType == Robust.Shared.Physics.BodyType.Static) &&
+            hitXform.ParentUid == hitXform.GridUid)
+        {
+            EnsureComp<VgGlideComponent>(hit);
+            StepCardinal(hit, dir, TimeSpan.Zero);
+        }
+    }
+
+    /// <summary>A vg13 wall turf: SS14's walls carry a Wall component (server-side).</summary>
+    private bool IsWall(EntityUid uid)
+    {
+        return EntityManager.ComponentFactory.TryGetRegistration("Wall", out var wall) && HasComp(uid, wall.Type);
+    }
+
+    /// <summary>
+    ///     vg13 throw_impact() on a dense turf: two deciseconds on, the thing steps back the way it came, if it's
+    ///     still lying on a turf.
+    /// </summary>
+    private void UpdateBounces(TimeSpan now)
+    {
+        var query = EntityQueryEnumerator<VgThrowBounceComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var bounce, out var xform))
+        {
+            if (now < bounce.At)
+                continue;
+
+            RemCompDeferred<VgThrowBounceComponent>(uid);
+            if (xform.Anchored || xform.GridUid is not { } grid || xform.ParentUid != grid || HasComp<VgThrownComponent>(uid))
+                continue;
+
+            EnsureComp<VgGlideComponent>(uid);
+            StepCardinal(uid, bounce.Dir, Decisecond);
+        }
+    }
+
+    /// <summary>
+    ///     vg13 Move() for the thrown thing: the first solid thing in the way of the step, if any. Mobs standing there
+    ///     only stop something dense (another mob, a crate), as vg13's /mob/Cross().
+    /// </summary>
+    private EntityUid? ThrowBlocker(EntityUid uid, TransformComponent xform, Vector2 from, Vector2 to, EntityUid? thrower, bool dense)
     {
         if (xform.MapUid is { } mapUid && _map.TryFindGridAt(mapUid, to, out var gridUid, out var grid) &&
             _map.TryGetTileRef(gridUid, grid, _map.WorldToTile(gridUid, grid, to), out var tileRef) && !tileRef.Tile.IsEmpty)
         {
             var gridTo = tileRef.GridIndices;
             var gridFrom = _map.WorldToTile(gridUid, grid, from);
-            return Blocker(uid, (gridUid, grid), gridFrom, gridTo, thrower);
+            return Blocker(uid, (gridUid, grid), gridFrom, gridTo, thrower, moverDense: dense);
         }
 
-        return SpaceBlocker(uid, xform.MapID, from, to, thrower);
+        return SpaceBlocker(uid, xform.MapID, from, to, thrower, dense);
     }
 
     /// <summary>
@@ -425,7 +666,48 @@ public sealed partial class VgThrownComponent : Component
     ///     The speed SS14 would have thrown it at, for its high-speed impact damage when it hits something.
     /// </summary>
     [ViewVariables] public float ImpactSpeed;
-    [ViewVariables] public int Range;
+
+    /// <summary>
+    ///     vg13 throw_at()'s speed (the thing's throw_speed times the thrower's throw_mult), which hitby() scales
+    ///     throwforce by.
+    /// </summary>
+    [ViewVariables] public float VgSpeed = 2;
+
+    /// <summary>
+    ///     vg13 throwing = 2: a really strong throw (a hulk's), which doesn't stop at the mobs it hits.
+    /// </summary>
+    [ViewVariables] public bool Strong;
+    [ViewVariables] public float Range;
     [ViewVariables] public int Travelled;
     [ViewVariables] public TimeSpan NextStep;
+}
+
+/// <summary>
+///     vg13 throw_impact() on a wall: the thrown thing steps back a tile shortly after. Server-only.
+/// </summary>
+[RegisterComponent]
+public sealed partial class VgThrowBounceComponent : Component
+{
+    [ViewVariables] public TimeSpan At;
+    [ViewVariables] public Direction Dir;
+}
+
+/// <summary>
+///     vg13 hitby(AM, speed, dir): raised on what a vg13 throw hit, before SS14's thrown-hit events. Server-only.
+/// </summary>
+/// <param name="Speed">throw_at()'s speed for something flown into, hitby()'s default 5 for a bump.</param>
+[ByRefEvent]
+public readonly record struct VgThrowImpactEvent(EntityUid Thrown, EntityUid Target, EntityUid? Thrower, float Speed, Direction Dir);
+
+/// <summary>
+///     vg13's throw numbers of an item (throwforce, throw_speed, throw_range), named after its entity prototype.
+///     Generated by Tools/_VG/items/gen_throw.py.
+/// </summary>
+[Robust.Shared.Prototypes.Prototype("vgThrow")]
+public sealed partial class VgThrowPrototype : Robust.Shared.Prototypes.IPrototype
+{
+    [IdDataField] public string ID { get; private set; } = default!;
+    [DataField] public float Force = 1;
+    [DataField] public float Speed = 2;
+    [DataField] public float Range = 7;
 }

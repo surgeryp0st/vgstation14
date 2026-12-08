@@ -90,3 +90,12 @@ vg-resist-roll = [color=red][bold]{CAPITALIZE(THE($user))} rolls on the floor, t
 vg-resist-roll-self = You stop, drop, and roll!
 vg-resist-roll-done = [color=red][bold]{CAPITALIZE(THE($user))} has successfully extinguished {REFLEXIVE($user)}![/bold][/color]
 vg-resist-roll-done-self = You extinguish yourself.
+
+# vg13 throw_item(), /obj/structure/window/hitby(), /obj/machinery/door/window/hitby()
+vg-throw-thrown = <span class='warning'>{CAPITALIZE(THE($user))} has thrown {THE($item)}.</span>
+vg-throw-slams = <span class='danger'>{CAPITALIZE(THE($item))} slams into {THE($target)}.</span>
+vg-throw-windoor-hit = <span class='warning'>The glass door was hit by {THE($item)}.</span>
+
+# vg13 snacks/pie throw_impact(), explosive_pie throw_impact()
+vg-pie-splats = <span class='warning'>{CAPITALIZE(THE($pie))} splats in {THE($target)}'s face!</span>
+vg-pie-explodes = <span class='warning'>{CAPITALIZE(THE($pie))} explodes in {THE($target)}'s face!</span>
