@@ -187,6 +187,12 @@ public sealed class VgCCVars
         CVarDef.Create("vg.byond_lighting", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
+    ///     vg13 ROUNDSTART_LIGHTS_ON (set in config-example): desk lamps are lit when the round starts.
+    /// </summary>
+    public static readonly CVarDef<bool> RoundstartLightsOn =
+        CVarDef.Create("vg.roundstart_lights_on", true, CVar.SERVERONLY);
+
+    /// <summary>
     ///     vg13 world.view (15x15): how many tiles out BYOND's view reaches (more while zoomed out, as vg13's scopes
     ///     widen it). 0 for as far as the screen goes.
     /// </summary>
