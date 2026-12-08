@@ -513,5 +513,5 @@
         - id: Wirecutter
         - id: TRayScanner
         - id: Crowbar
-        - id: CableApcStack
+        - id: VgCableCoilRandomToolbox
           amount: 2

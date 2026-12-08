@@ -1,15 +1,25 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+using Content.Server.Administration.Logs;
+using Content.Server.Electrocution;
 using Content.Server.NodeContainer.EntitySystems;
 using Content.Server.NodeContainer.NodeGroups;
 using Content.Server.Popups;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Power;
+using Content.Shared.Database;
 using Content.Shared.Interaction;
 using Content.Shared.Maps;
 using Content.Shared.NodeContainer;
 using Content.Shared.Stacks;
+using Content.Shared.Tools;
+using Content.Shared.Tools.Components;
 using Content.Shared.Tools.Systems;
+using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
+using Robust.Shared.Timing;
 
 namespace Content.Server._VG.Power;
 
@@ -17,7 +27,8 @@ namespace Content.Server._VG.Power;
 ///     vg13's cable laying (cable_coil/turf_place and cable_join, cable/cut). Server-side: it puts things on the map.
 ///     Clicking bare plating lays a piece from the turf's knot towards where you stand (on your own turf, the way
 ///     you face). Clicking a cable whose end points at you lays the piece that meets it on your turf; clicking a
-///     stub that doesn't turns it into a cable running on towards you.
+///     stub that doesn't turns it into a cable running on towards you. The cable takes the coil's colour and the
+///     pieces cut from it keep it. A live cable may shock whoever lays onto it, joins it or cuts it (cable/shock).
 /// </summary>
 public sealed class VgCableCoilSystem : EntitySystem
 {
@@ -28,12 +39,104 @@ public sealed class VgCableCoilSystem : EntitySystem
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private NodeGroupSystem _nodeGroup = default!;
 
-    private const string CutPiece = "CableApcStack1";
+    [Dependency] private SharedToolSystem _tool = default!;
+    [Dependency] private ElectrocutionSystem _electrocution = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+
+    private static readonly EntProtoId Coil = "VgCableCoil";
+    private static readonly ProtoId<ToolQualityPrototype> Cutting = "Cutting";
+
+    /// <summary>The new cable's network exists a moment after it is laid; the shock waits for it.</summary>
+    private static readonly TimeSpan ShockDelay = TimeSpan.FromSeconds(0.3);
+
+    private readonly List<(EntityUid Cable, EntityUid User, TimeSpan At)> _laid = new();
 
     public override void Initialize()
     {
+        SubscribeLocalEvent<VgCableCoilComponent, MapInitEvent>(OnCoilInit);
+        SubscribeLocalEvent<VgCableCoilComponent, StackSplitEvent>(OnSplit);
         SubscribeLocalEvent<VgCableCoilComponent, AfterInteractEvent>(OnAfterInteract, before: [typeof(CableSystem)]);
-        SubscribeLocalEvent<VgCableComponent, CableCuttingFinishedEvent>(OnCut, after: [typeof(CableSystem)]);
+        SubscribeLocalEvent<VgCableComponent, InteractUsingEvent>(OnCableInteractUsing, before: [typeof(CableSystem)]);
+    }
+
+    private void OnCoilInit(Entity<VgCableCoilComponent> coil, ref MapInitEvent args)
+    {
+        if (coil.Comp.RandomColors is { Count: > 0 } colors)
+            SetColor(coil, _random.Pick(colors));
+    }
+
+    // A piece taken off a coil is the coil's colour.
+    private void OnSplit(Entity<VgCableCoilComponent> coil, ref StackSplitEvent args)
+    {
+        if (TryComp<VgCableCoilComponent>(args.NewId, out var piece))
+            SetColor((args.NewId, piece), coil.Comp.Color);
+    }
+
+    public void SetColor(Entity<VgCableCoilComponent> coil, Color color)
+    {
+        coil.Comp.Color = color;
+        Dirty(coil);
+    }
+
+    public override void Update(float frameTime)
+    {
+        for (var i = _laid.Count - 1; i >= 0; i--)
+        {
+            var (cable, user, at) = _laid[i];
+            if (at > _timing.CurTime)
+                continue;
+            _laid.RemoveAt(i);
+            if (Deleted(cable) || Deleted(user) || !TryComp<VgCableComponent>(cable, out var comp))
+                continue;
+
+            // vg13: if(C.shock(user, 50)) if(prob(50)) the piece is lost and a length of coil is left there.
+            if (!Shock(cable, user, 0.5f) || !_random.Prob(0.5f))
+                continue;
+            SpawnCoil(Transform(cable).Coordinates, 1, comp.Color);
+            QueueDel(cable);
+        }
+    }
+
+    /// <summary>vg13 cable/shock(): a cable on a powered network shocks the user, prb times in a hundred.</summary>
+    public bool Shock(EntityUid cable, EntityUid user, float prob, float siemens = 1f)
+    {
+        return _random.Prob(prob) && _electrocution.TryDoElectrifiedAct(cable, user, siemens);
+    }
+
+    /// <summary>A coil of that many lengths in that colour.</summary>
+    public EntityUid SpawnCoil(EntityCoordinates coords, int amount, Color color)
+    {
+        var uid = SpawnAtPosition(Coil, coords);
+        _stack.SetCount(uid, amount);
+        if (TryComp<VgCableCoilComponent>(uid, out var coil))
+            SetColor((uid, coil), color);
+        return uid;
+    }
+
+    // vg13 cable/attackby(): anything that cuts, cuts it at once, unless it shocks you first.
+    private void OnCableInteractUsing(Entity<VgCableComponent> cable, ref InteractUsingEvent args)
+    {
+        if (args.Handled || !TryComp<ToolComponent>(args.Used, out var tool) || !_tool.HasQuality(args.Used, Cutting, tool))
+            return;
+        args.Handled = true;
+
+        _tool.PlayToolSound(args.Used, tool, null);
+        if (Shock(cable, args.User, 0.5f))
+            return;
+        Cut(cable, args.User);
+    }
+
+    /// <summary>vg13 cut(): a cable between two edges is two lengths, a stub one, in the cable's colour.</summary>
+    public void Cut(Entity<VgCableComponent> cable, EntityUid user)
+    {
+        var coords = Transform(cable).Coordinates;
+        SpawnCoil(coords, cable.Comp.D1 != 0 ? 2 : 1, cable.Comp.Color);
+        _popup.PopupEntity(Loc.GetString("vg-cable-cut-self"), user, user);
+        _popup.PopupEntity(Loc.GetString("vg-cable-cut-others", ("user", user)), user, Filter.PvsExcept(user), true);
+        _adminLogger.Add(LogType.CableCut, LogImpact.High, $"The {ToPrettyString(cable)} at {coords} was cut by {ToPrettyString(user)}.");
+        QueueDel(cable);
     }
 
     private void OnAfterInteract(Entity<VgCableCoilComponent> coil, ref AfterInteractEvent args)
@@ -89,12 +192,15 @@ public sealed class VgCableCoilSystem : EntitySystem
             }
         }
 
+        var color = coil.Comp.Color;
         if (!_stack.TryUse(coil.Owner, 1))
             return null;
 
         var uid = SpawnAtPosition(coil.Comp.Cable, _map.GridTileToLocal(grid, grid, tile));
         var cable = EnsureComp<VgCableComponent>(uid);
+        cable.Color = color;
         SetEnds((uid, cable), 0, dirn);
+        _laid.Add((uid, user, _timing.CurTime + ShockDelay));
         return uid;
     }
 
@@ -147,6 +253,7 @@ public sealed class VgCableCoilSystem : EntitySystem
         if (!_stack.TryUse(coil.Owner, 1))
             return;
         SetEnds(cable, d1, d2);
+        _laid.Add((cable, user, _timing.CurTime + ShockDelay));
     }
 
     /// <summary>Changes a cable's ends and has the power networks around it worked out again.</summary>
@@ -164,14 +271,6 @@ public sealed class VgCableCoilSystem : EntitySystem
                 _nodeGroup.QueueRemakeGroup(group);
             _nodeGroup.QueueReflood(node);
         }
-    }
-
-    // vg13 cut(): a cable between two edges is two pieces long, a stub one. SS14's cutting drops the first.
-    private void OnCut(Entity<VgCableComponent> cable, ref CableCuttingFinishedEvent args)
-    {
-        if (args.Cancelled || cable.Comp.D1 == 0 || !EntityManager.IsQueuedForDeletion(cable))
-            return;
-        SpawnAtPosition(CutPiece, Transform(cable).Coordinates);
     }
 
     private bool UserTile(EntityUid user, Entity<MapGridComponent> grid, out Vector2i tile)

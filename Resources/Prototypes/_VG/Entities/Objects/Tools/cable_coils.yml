@@ -1,0 +1,97 @@
+# vg13's coloured cable coils (stacks/cable.dm): the coil's colour is its cable's. The plain coil is VgCableCoil
+# (Tools/_VG/items/reskin.yml).
+
+# vg13 /obj/item/stack/cable_coil/yellow
+- type: entity
+  parent: VgCableCoil
+  id: VgCableCoilYellow
+  suffix: Yellow
+  components:
+  - type: Sprite
+    color: "#FFED00"
+  - type: VgCableCoil
+    color: "#FFED00"
+
+# vg13 /obj/item/stack/cable_coil/blue
+- type: entity
+  parent: VgCableCoil
+  id: VgCableCoilBlue
+  suffix: Blue
+  components:
+  - type: Sprite
+    color: "#005C84"
+  - type: VgCableCoil
+    color: "#005C84"
+
+# vg13 /obj/item/stack/cable_coil/green
+- type: entity
+  parent: VgCableCoil
+  id: VgCableCoilGreen
+  suffix: Green
+  components:
+  - type: Sprite
+    color: "#0B8400"
+  - type: VgCableCoil
+    color: "#0B8400"
+
+# vg13 /obj/item/stack/cable_coil/pink
+- type: entity
+  parent: VgCableCoil
+  id: VgCableCoilPink
+  suffix: Pink
+  components:
+  - type: Sprite
+    color: "#CA00B6"
+  - type: VgCableCoil
+    color: "#CA00B6"
+
+# vg13 /obj/item/stack/cable_coil/orange
+- type: entity
+  parent: VgCableCoil
+  id: VgCableCoilOrange
+  suffix: Orange
+  components:
+  - type: Sprite
+    color: "#CA6900"
+  - type: VgCableCoil
+    color: "#CA6900"
+
+# vg13 /obj/item/stack/cable_coil/cyan
+- type: entity
+  parent: VgCableCoil
+  id: VgCableCoilCyan
+  suffix: Cyan
+  components:
+  - type: Sprite
+    color: "#00B5CA"
+  - type: VgCableCoil
+    color: "#00B5CA"
+
+# vg13 /obj/item/stack/cable_coil/white
+- type: entity
+  parent: VgCableCoil
+  id: VgCableCoilWhite
+  suffix: White
+  components:
+  - type: Sprite
+    color: "#D0D0D0"
+  - type: VgCableCoil
+    color: "#D0D0D0"
+
+# vg13 /obj/item/stack/cable_coil/random
+- type: entity
+  parent: VgCableCoil
+  id: VgCableCoilRandom
+  suffix: Random colour
+  components:
+  - type: VgCableCoil
+    randomColors: [ "#FF0000", "#FFED00", "#0B8400", "#005C84", "#CA00B6" ]
+
+# vg13 /obj/item/stack/cable_coil/random/toolbox
+- type: entity
+  parent: VgCableCoil
+  id: VgCableCoilRandomToolbox
+  suffix: Random colour
+  components:
+  - type: VgCableCoil
+    randomColors: [ "#FF0000", "#FFED00", "#0B8400", "#005C84", "#CA00B6", "#CA6900", "#00B5CA", "#D0D0D0" ]

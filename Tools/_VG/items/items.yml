@@ -442,7 +442,16 @@
 /obj/item/pipe_planner: null
 /obj/item/seeds: VgSeedsPoppyseed
 /obj/item/stack/cable_coil: CableApcStack
-/obj/item/stack/cable_coil/random: CableApcStack
+/obj/item/stack/cable_coil/blue: VgCableCoilBlue
+/obj/item/stack/cable_coil/cyan: VgCableCoilCyan
+/obj/item/stack/cable_coil/green: VgCableCoilGreen
+/obj/item/stack/cable_coil/orange: VgCableCoilOrange
+/obj/item/stack/cable_coil/pink: VgCableCoilPink
+/obj/item/stack/cable_coil/random: VgCableCoilRandom
+/obj/item/stack/cable_coil/random/etoolbox: VgCableCoilRandomToolbox
+/obj/item/stack/cable_coil/random/toolbox: VgCableCoilRandomToolbox
+/obj/item/stack/cable_coil/white: VgCableCoilWhite
+/obj/item/stack/cable_coil/yellow: VgCableCoilYellow
 /obj/item/stack/medical/bruise_pack: VgBruisePack
 /obj/item/stack/medical/ointment: Ointment1
 /obj/item/stack/ore/iron: SteelOre

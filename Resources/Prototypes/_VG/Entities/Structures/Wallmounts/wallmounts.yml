@@ -442,3 +442,13 @@
           collection: MetalGlassBreak
       - !type:ChangeConstructionNodeBehavior
         node: broken
+
+# The APC as it comes off the frame (the APC construction graph): panel open.
+- type: entity
+  parent: VgAPC
+  id: VgAPCConstructed
+  suffix: Open
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WiresPanel
+    open: true

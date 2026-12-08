@@ -102,7 +102,7 @@ CONTENTS = {
     '/obj/item/weapon/reagent_containers/syringe/antitoxin': 'VgSyringeAntiToxin',
     '/obj/item/weapon/reagent_containers/syringe/inaprovaline': 'SyringeInaprovaline',
     '/obj/item/tool/crowbar/red': 'CrowbarRed',
-    '/obj/item/stack/cable_coil/random/etoolbox': 'CableApcStack',
+    '/obj/item/stack/cable_coil/random/etoolbox': 'VgCableCoilRandomToolbox',
     '/obj/item/weapon/extinguisher/mini': 'FireExtinguisherMini',
 }
 

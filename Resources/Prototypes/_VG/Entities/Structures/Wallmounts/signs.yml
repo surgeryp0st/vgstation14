@@ -208,6 +208,8 @@
   - type: Sprite
     sprite: _VG/obj/decals.rsi
     state: "direction_carg"
+    snapCardinals: false
+    noRot: true
 
 - type: entity
   id: VgSignDirectionsChap
@@ -218,6 +220,8 @@
   - type: Sprite
     sprite: _VG/obj/decals.rsi
     state: "direction_chap"
+    snapCardinals: false
+    noRot: true
 
 - type: entity
   id: VgSignDirectionsEngineering
@@ -228,6 +232,8 @@
   - type: Sprite
     sprite: _VG/obj/decals.rsi
     state: "direction_eng"
+    snapCardinals: false
+    noRot: true
 
 - type: entity
   id: VgSignDirectionsEvac
@@ -238,6 +244,8 @@
   - type: Sprite
     sprite: _VG/obj/decals.rsi
     state: "direction_evac"
+    snapCardinals: false
+    noRot: true
 
 - type: entity
   id: VgSignDirectionsMedical
@@ -248,6 +256,8 @@
   - type: Sprite
     sprite: _VG/obj/decals.rsi
     state: "direction_med"
+    snapCardinals: false
+    noRot: true
 
 - type: entity
   id: VgSignDirectionsPodbay
@@ -258,6 +268,8 @@
   - type: Sprite
     sprite: _VG/obj/decals.rsi
     state: "direction_pod"
+    snapCardinals: false
+    noRot: true
 
 - type: entity
   id: VgSignDirectionsScience
@@ -268,6 +280,8 @@
   - type: Sprite
     sprite: _VG/obj/decals.rsi
     state: "direction_sci"
+    snapCardinals: false
+    noRot: true
 
 - type: entity
   id: VgSignDirectionsSecurity
@@ -278,6 +292,8 @@
   - type: Sprite
     sprite: _VG/obj/decals.rsi
     state: "direction_sec"
+    snapCardinals: false
+    noRot: true
 
 - type: entity
   id: VgSignDirectionsTrader
@@ -288,6 +304,8 @@
   - type: Sprite
     sprite: _VG/obj/decals.rsi
     state: "direction_trad"
+    snapCardinals: false
+    noRot: true
 
 - type: entity
   id: VgSignDoubleMapLeft
@@ -438,6 +456,8 @@
   - type: Sprite
     sprite: _VG/obj/decals.rsi
     state: "parking"
+    snapCardinals: false
+    noRot: true
 
 - type: entity
   id: VgSignParkingVoxtrade
@@ -768,6 +788,8 @@
   - type: Sprite
     sprite: _VG/obj/decals.rsi
     state: "taxi"
+    snapCardinals: false
+    noRot: true
 
 - type: entity
   id: VgSignVacuum

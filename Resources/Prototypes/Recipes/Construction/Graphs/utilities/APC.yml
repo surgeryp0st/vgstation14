@@ -32,7 +32,7 @@
               doAfter: 2
 
     - node: apc
-      entity: APCConstructed
+      entity: VgAPCConstructed # VG: vg13's APC, which charges from vg13 wire
       edges:
         - to: apcFrame
           completed:
