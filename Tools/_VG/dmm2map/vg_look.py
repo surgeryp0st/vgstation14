@@ -19,7 +19,7 @@ REPO_URL = "https://github.com/vgstation-coders/vgstation13"
 
 
 class Looks:
-    def __init__(self, vg13, prefixes=("/turf", "/obj/effect/decal", "/obj/structure/sign")):
+    def __init__(self, vg13, prefixes=("/turf", "/obj/effect/decal", "/obj/structure/sign", "/obj/structure/cable")):
         self.vg13 = vg13
         self.types = {}
         for p in prefixes:

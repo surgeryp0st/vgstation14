@@ -8,6 +8,18 @@
   },
   "states": [
     {
+      "name": "psiphon_0"
+    },
+    {
+      "name": "psiphon_1",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
       "name": "sheater0"
     },
     {

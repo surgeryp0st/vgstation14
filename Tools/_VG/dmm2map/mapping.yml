@@ -232,7 +232,8 @@ atoms:
   /obj/machinery/firealarm: {proto: VgFireAlarm, rot: dir}
   /obj/machinery/power/apc: {proto: VgAPC, rot: dir, apc: true}
   /obj/machinery/power/solar/panel: {proto: SolarPanel}
-  /obj/structure/cable: {cable: true}
+  # vg13's wires as they are: VgCable with the wire's own ends and colour.
+  /obj/structure/cable: {cable: VgCable}
 
   # Pipes: the shape and rotation come from the vg13 dir; colours are vg13's pipe colours.
   /obj/machinery/atmospherics/pipe/simple: {pipe: simple, color: "#B4B4B4"}
@@ -275,7 +276,7 @@ atoms:
   /obj/machinery/atmospherics/unary/vent: {proto: GasPassiveVent, rot: dir}
   /obj/machinery/atmospherics/unary/cold_sink/freezer: {proto: GasThermoMachineFreezer, rot: dir}
 
-  # SMES: handled in wire_smes (substation, HV side, terminal), not placed directly.
+  # SMES and their terminals: placed by wire_smes.
   /obj/machinery/power/battery/smes: {proto: SMESBasic, smes: true}
   /obj/machinery/power/terminal: {proto: CableTerminal, terminal: true, rot: dir}
   # Pressure tanks (new _VG entities); coldroom ones start at 90 K.

@@ -468,14 +468,12 @@ def cable_neighbours(cable, cable_dirs):
         yield from on((x, y), d, skip=cable)  # same tile, same end (end 0 joins the node cables)
 
 
-def wire_smes(smes_tiles, terminals, cables, cable_dirs, apc_tiles, placed):
-    """Fits vg13's SMES wiring onto SS14's voltage tiers.
+def wire_smes(smes_tiles, terminals, cable_dirs, placed):
+    """vg13's SMES wiring, kept as it is: an SMES where vg13 has one and its terminal on the turf beside it, facing it.
+    The wires under the terminal charge the SMES and the knot under the SMES is its output, in both games.
 
-    vg13: one network on each side of an SMES (the terminal side charges it, the cable under it is the output). SS14's
-    SMES and generators are HV and APCs are MV. For each SMES the side with more APCs is the station: it stays MV and gets
-    a substation next to the SMES (or next to its terminal when the terminal side is the station), and the other side
-    becomes HV. Returns (HV cables as (x, y, index), substation tiles, a summary).
-    """
+    An SMES whose two sides are one network (a bypass) gets no terminal: SS14's power solver cannot run a battery on
+    the network it charges from, so that one only gives out what it starts with. Returns a summary."""
     step = {1: (0, 1), 2: (0, -1), 4: (1, 0), 8: (-1, 0)}  # BYOND dir -> grid step (y grows north)
 
     def flood(starts):
@@ -491,48 +489,24 @@ def wire_smes(smes_tiles, terminals, cables, cable_dirs, apc_tiles, placed):
     def at(tile):
         return [(tile[0], tile[1], i) for i in range(len(cable_dirs.get(tile, [])))]
 
-    def apcs_in(comp):
-        return len({(x, y) for x, y, _ in comp} & apc_tiles)
-
-    substations, hv, notes, anchors = set(), set(), [], []
     paired = looped = 0
     for sx, sy in sorted(smes_tiles):
+        placed["SMESBasic"].append((sx, sy, 0.0))
         term = next(((tx, ty, d) for tx, ty, d in terminals
                      if (tx + step.get(d, (0, 0))[0], ty + step.get(d, (0, 0))[1]) == (sx, sy)), None)
         if term is None:
             continue
-        paired += 1
-        placed["SMESBasic"].append((sx, sy, 0.0))
-        placed["CableTerminal"].append((term[0], term[1], DIR_ROT.get(term[2], 0.0)))
         tt = (term[0], term[1])
         t_side = flood(at(tt))
         out_starts = {nb for c in at((sx, sy)) for nb in cable_neighbours(c, cable_dirs)
                       if (nb[0], nb[1]) not in smes_tiles and (nb[0], nb[1]) != tt}
-        o_side = flood(sorted(out_starts))
-        if t_side & o_side:
-            looped += 1  # both sides are one network (a bypass), so there is nothing to bridge
+        if t_side & flood(sorted(out_starts)):
+            looped += 1
             continue
-        terminal_is_station = (apcs_in(t_side), len(t_side)) > (apcs_in(o_side), len(o_side))
-        if terminal_is_station:
-            station, gen, anchor = t_side, o_side, tt
-            hv |= set(at(tt))
-        else:
-            station, gen, anchor = o_side, t_side, (sx, sy)
-        hv |= gen
-        stations = {(x, y) for x, y, _ in station}
-        next_to = [(anchor[0] + dx, anchor[1] + dy) for dx, dy in step.values()]
-        cands = [c for c in next_to if c in stations and c in cables and c != tt and c not in smes_tiles
-                 and not (terminal_is_station is False and c in {(x, y) for x, y, _ in gen})]
-        if cands:
-            substations.add(cands[0])
-            anchors.append(anchor)
-    for sub in substations:
-        placed["SubstationBasic"].append((sub[0], sub[1], 0.0))
-    # A substation tile's own cable is on the station side.
-    hv = {c for c in hv if (c[0], c[1]) not in substations}
-    summary = (f"{paired} SMES with a terminal, {len(substations)} substations, {looped} bypassed (both sides one network), "
-               f"{len(hv)} generator-side cables of {sum(len(v) for v in cable_dirs.values())}")
-    return hv, substations, anchors, summary
+        paired += 1
+        placed["CableTerminal"].append((term[0], term[1], DIR_ROT.get(term[2], 0.0)))
+    return (f"{len(smes_tiles)} SMES, {paired} with a terminal, {looped} bypassed (both sides one network, no terminal); "
+            f"{sum(len(v) for v in cable_dirs.values())} cables")
 
 
 AREA_VARS = ("requires_power", "name", "holomap_color", "holomap_marker", "holomap_filter", "holomap_draw_override")
@@ -619,79 +593,6 @@ def area_map_lines(vg13, areas, origin, size):
     runs.append(f"{last}*{n}")
     out.append("      tiles: " + json.dumps(" ".join(runs)))
     return out
-
-
-LV_REACH = 2  # tiles: SS14 cables power receivers within 3 (ExtensionCable ranges); a tile of margin.
-
-
-def route_lv(apc_tiles, areas, tiles, walls, placed, powered):
-    """SS14 LV ("apc extension") cable for each APC: a tree from the APC that comes within LV_REACH of every machine
-    and light in its area that takes power, growing each time by the cheapest path to the nearest one still out of
-    reach. It keeps to the area's floor where it can (walls cost 3, other areas 4) and never crosses space."""
-    import heapq
-    by_area = collections.defaultdict(list)
-    for t in sorted(apc_tiles):
-        if t in areas:
-            by_area[areas[t]].append(t)
-    consumers = collections.defaultdict(set)
-    for proto, entries in placed.items():
-        if proto not in powered:
-            continue
-        for e in entries:
-            t = (e[0], e[1])
-            if areas.get(t) in by_area and t not in apc_tiles:
-                consumers[areas[t]].add(t)
-    reach = [(dx, dy) for dx in range(-LV_REACH, LV_REACH + 1) for dy in range(-LV_REACH, LV_REACH + 1)
-             if dx * dx + dy * dy <= LV_REACH * LV_REACH]
-
-    lv, unreachable, cut_off = set(), 0, []
-    for area, apcs in by_area.items():
-        tree = set(apcs)
-        # cover: cable tile -> machines a cable there powers.
-        cover = collections.defaultdict(set)
-        for (tx, ty) in consumers[area]:
-            for dx, dy in reach:
-                cover[(tx + dx, ty + dy)].add((tx, ty))
-        left = set(consumers[area])
-        for t in tree:
-            left -= cover.get(t, set())
-        while left:
-            dist, prev, heap, goal = {}, {}, [], None
-            for t in tree:
-                dist[t] = 0
-                heap.append((0, t))
-            heapq.heapify(heap)
-            while heap:
-                d, t = heapq.heappop(heap)
-                if d > dist[t]:
-                    continue
-                if cover.get(t, set()) & left:
-                    goal = t
-                    break
-                x, y = t
-                for nb in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-                    if tiles.get(nb, 0) == 0:
-                        continue
-                    step = 3 if nb in walls else 1 if areas.get(nb) == area else 4
-                    if d + step < dist.get(nb, 1 << 30):
-                        dist[nb] = d + step
-                        prev[nb] = t
-                        heapq.heappush(heap, (d + step, nb))
-            if goal is None:
-                unreachable += len(left)
-                cut_off.append(f"{area.rsplit('/', 1)[-1]} ({len(left)})")
-                break
-            t = goal
-            while t not in tree:
-                tree.add(t)
-                left -= cover.get(t, set())
-                t = prev[t]
-            left -= cover.get(goal, set())
-        lv |= tree
-    n = sum(len(c) for c in consumers.values())
-    print(f"LV: {len(lv)} cable tiles for {n} powered machines in {len(by_area)} APC areas, {unreachable} out of reach"
-          + (f": {', '.join(cut_off)}" if cut_off else ""))
-    return lv
 
 
 def convert(src, dst, z, margin, rules, rig_power=False, station=None):
@@ -848,9 +749,15 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                     placed[disposal_proto(rule["disposal"], a)].append((gx, gy, DIR_ROT.get(dir_of(a), 0.0)))
                     continue
                 if rule.get("cable"):
-                    cable_dirs[(gx, gy)].append((int(a.vars.get("d1", "0") or 0), int(a.vars.get("d2", "0") or 0)))
-                    # SS14 cables join their neighbours on their own, so vg13's d1/d2 geometry is not kept; one MV cable
-                    # per tile that has any.
+                    # vg13's wire with its own two ends (the icon_state is "d1-d2") and colour.
+                    m = re.fullmatch(r"(\d+)-(\d+)", looks.var(a, "icon_state", "0-1") or "")
+                    d1, d2 = (int(m[1]), int(m[2])) if m else (0, 1)
+                    cable_dirs[(gx, gy)].append((d1, d2))
+                    color = looks.var(a, "color", "#FF0000") or "#FF0000"
+                    extra = ["    - type: VgCable", f"      d1: {d1}", f"      d2: {d2}"]
+                    if color.upper() != "#FF0000" and re.fullmatch(r"#[0-9a-fA-F]{6}", color):
+                        extra.append(f"      color: '{color.upper()}'")
+                    placed[rule["cable"]].append((gx, gy, 0.0, extra))
                     cables.add((gx, gy))
                     continue
                 if "pipe" in rule:
@@ -959,30 +866,19 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                 placed[other] = [e for e in placed[other] if (e[0], e[1]) != (dx, dy)]
         placed[proto].append((dx, dy, rot))
     print(f"{len(docks)} docks")
-    hv, substations, anchors, grid_summary = wire_smes(smes_tiles, terminals, cables, cable_dirs, apc_tiles, placed)
+    # vg13's power as it is (the decision in docs/_VG/port-decisions.md): its one kind of cable with its own ends,
+    # SMES and terminals where the map has them, and no cable from an APC to its machines (an APC powers its area).
+    print(wire_smes(smes_tiles, terminals, cable_dirs, placed))
     if rig_power:
-        # Development: a debug generator on each SMES that feeds a substation, so the station has power without the
-        # engine. It sits on the HV cable the substation takes from.
-        placed["DebugGenerator"] = [(x, y, 0.0) for x, y in anchors]
-        print(f"rigged power: {len(anchors)} debug generators")
-    hv_tiles = {(x, y) for x, y, _ in hv}
-    # A tile whose cables are all on the generator side is HV only; one that also has a station cable keeps both.
-    all_hv = {t for t in hv_tiles if all((t[0], t[1], i) in hv for i in range(len(cable_dirs[t])))}
-    cables -= all_hv
-    cables -= smes_tiles
-    placed["CableHV"] = [(gx, gy, 0.0) for gx, gy in sorted(hv_tiles | smes_tiles | substations)]
-    # A substation tile carries both voltages.
-    cables |= substations
-    # An APC always sits on the MV side.
-    cables |= {t for t in apc_tiles if t in hv_tiles}
-    placed["CableMV"] = [(gx, gy, 0.0) for gx, gy in sorted(cables)]
-    print(grid_summary + f"; {sum(1 for t in apc_tiles if t in hv_tiles)} of {len(apc_tiles)} APCs sit on the generator side")
-    # SS14's machines take power from LV cable near them (the decision in docs/_VG/port-decisions.md: SS14's cables,
-    # with real LV runs from each APC to the machines of its area).
+        # Development: a debug generator on each SMES, on the knot it gives out through, so the station has power
+        # without the engine.
+        placed["DebugGenerator"] = [(x, y, 0.0) for x, y in sorted(smes_tiles)]
+        print(f"rigged power: {len(smes_tiles)} debug generators")
     apc_areas = {areas[t] for t in apc_tiles if t in areas}
     powered = load_prototypes()[3]
-    lv = route_lv(apc_tiles, areas, tiles, walls, placed, powered)
-    placed["CableApcExtension"] = [(gx, gy, 0.0) for gx, gy in sorted(lv)]
+    in_area = sum(1 for proto in placed if proto in powered for e in placed[proto]
+                  if areas.get((e[0], e[1])) in apc_areas)
+    print(f"{in_area} of {sum(len(placed[p]) for p in placed if p in powered)} powered machines are in an area with an APC")
     # vg13 areas that need no power (shuttles, pods): their machines need none either.
     requires = unpowered_areas(os.path.join(os.path.dirname(os.path.abspath(src)), ".."))
     free = 0

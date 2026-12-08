@@ -47,6 +47,8 @@ namespace Content.Server.Power.Nodes
             {
                 if (node is CableNode)
                     yield return node;
+                else if (node is Content.Server._VG.Power.VgCableNode vgCable && vgCable.Knot(entMan)) // VG: a vg13 wire's knot
+                    yield return node;
             }
         }
     }

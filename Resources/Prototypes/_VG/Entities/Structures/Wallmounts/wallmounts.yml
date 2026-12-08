@@ -11,6 +11,17 @@
   - type: WallMount
     arc: 6.2831855
     directionalVisibility: false
+  # vg13 has one kind of power cable: the APC charges from the wire under it (VgCable).
+  - type: NodeContainer
+    nodes:
+      input:
+        !type:CableDeviceNode
+        nodeGroupID: HVPower
+      output:
+        !type:CableDeviceNode
+        nodeGroupID: Apc
+  - type: BatteryCharger
+    voltage: High
   - type: Sprite
     sprite: _VG/obj/apc.rsi
     noRot: true

@@ -115,6 +115,14 @@ namespace Content.Server.Power.EntitySystems
 
         private IEnumerable<Entity<ExtensionCableReceiverComponent>> FindAvailableReceivers(EntityUid owner, float range)
         {
+            // VG: on a grid with vg13 areas an APC powers its area.
+            if (VgOnAreaGrid(owner, out var vgArea))
+            {
+                foreach (var vgReceiver in VgAreaReceivers(owner, vgArea))
+                    yield return vgReceiver;
+                yield break;
+            }
+
             var xform = Transform(owner);
             var coordinates = xform.Coordinates;
 
@@ -238,6 +246,13 @@ namespace Content.Server.Power.EntitySystems
             {
                 foundProvider = null;
                 return false;
+            }
+
+            // VG: on a grid with vg13 areas a machine takes power from its area's APC.
+            if (VgOnAreaGrid(owner, out var vgArea))
+            {
+                foundProvider = VgAreaProvider(owner, vgArea);
+                return foundProvider != null;
             }
 
             var coordinates = xform.Coordinates;
