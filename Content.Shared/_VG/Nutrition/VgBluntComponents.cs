@@ -1,4 +1,6 @@
+using Content.Shared.DoAfter;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared._VG.Nutrition;
 
@@ -24,7 +26,22 @@ public sealed partial class VgSmokeTimeComponent : Component
     /// <summary>vg13 requires_oxygen: it goes out where there's too little oxygen (bidis don't).</summary>
     [DataField]
     public bool RequiresOxygen = true;
+
+    /// <summary>
+    ///     vg13 dragon: who is taking a drag from it in hand right now. While set, process() gives them a unit a tick
+    ///     as if it were in their mouth.
+    /// </summary>
+    [ViewVariables]
+    public EntityUid? Dragger;
+
+    /// <summary>The current drag has given its unit (vg13's 2 s drag spans one 2 s process() tick).</summary>
+    [ViewVariables]
+    public bool DragGiven;
 }
+
+/// <summary>vg13 cigarette attack_self(): the 2 s do_after of taking a drag.</summary>
+[Serializable, NetSerializable]
+public sealed partial class VgSmokeDragDoAfterEvent : SimpleDoAfterEvent;
 
 /// <summary>vg13 /blunt/rolled: a blunt rolled from produce (VgBluntSystem).</summary>
 [RegisterComponent]

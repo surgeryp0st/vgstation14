@@ -70,6 +70,15 @@ EXTRA_COMPONENTS = {
     GROWN + '/avocado/cut': ['  - type: VgAvocado', '    cut: true', '  - type: Sprite', '    state: cut'],
     GROWN + '/avocado/cut/pitted': ['  - type: VgAvocado', '    pit: false', '  - type: Sprite', '    state: pitted'],
 }
+# More VgGrown fields: the blunt vg13's rolling paper makes of it (VgBluntSystem).
+GROWN_FIELDS = {
+    GROWN + '/ambrosiavulgaris/deus': ['    blunt: VgBluntDeus'],
+}
+# vg13 clovers pick 0 to 7 leaves (VgCloverSystem), each with its own look.
+CLOVER_LOOK = ['    layers:', '    - state: clover3', '      map: [ "enum.VgCloverVisuals.Leaves" ]',
+               '  - type: VgClover', '  - type: Appearance', '  - type: GenericVisualizer', '    visuals:',
+               '      enum.VgCloverVisuals.Leaves:', '        enum.VgCloverVisuals.Leaves:'] +               [f'          "{i}": {{ state: clover{i} }}' for i in range(8)]
+SPRITE_OVERRIDE = {GROWN + '/clover': CLOVER_LOOK}
 # Packets with their own name and look: (extra VgSeedPacket fields, extra components).
 EXTRA_PACKET = {
     SEEDS + '/avocadoseed/whole': (['    state: pit', '    keepName: true'],
@@ -301,6 +310,7 @@ def main():
         comps = []
         if plantname in by_name and own and 'plantname' in own.vars:
             comps += ['  - type: VgGrown', f'    seed: {seed_id(plantname)}']
+            comps += GROWN_FIELDS.get(path, [])
             dmi = seed_dmi[plantname]
             state = unq(resolve(seeds, by_name[plantname], 'plant_icon_state') or '"produce"')
             from gen_food import dmi_states
@@ -308,7 +318,8 @@ def main():
             if state not in have:
                 # clover picks clover0-7 at random in vg13; take the first.
                 state = 'produce' if 'produce' in have else next((h for h in sorted(have) if re.fullmatch(re.escape(state) + r'\d+', h)), state)
-            comps += ['  - type: Sprite', f'    sprite: _VG/{plant_rsi(dmi)}', f'    state: {yaml_str(state)}']
+            comps += ['  - type: Sprite', f'    sprite: _VG/{plant_rsi(dmi)}']
+            comps += SPRITE_OVERRIDE.get(path, [f'    state: {yaml_str(state)}'])
         elif own and 'plantname' in own.vars and plantname not in by_name and path not in EXTRA_PRODUCE:
             print(f'  {path}: plantname {plantname} has no seed')
         if edible and own:

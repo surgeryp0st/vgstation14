@@ -103,11 +103,11 @@ public sealed class VgSmartFridgeTest : InteractionTest
         var fridge = await Fridge("VgMinifridge");
         // vg13: 11 times its two basic matter bins' ratings.
         Assert.That(fridge.Comp.MaxContained, Is.EqualTo(22));
-        await Server.WaitPost(() => fridge.Comp.Total = 21);
-        // A beaker is w_class 2: too large to fit.
+        await Server.WaitPost(() => fridge.Comp.Total = 22);
+        // Full: even a beaker (vg13 W_CLASS_TINY, 1) doesn't fit.
         await InteractUsing("Beaker");
         Assert.That(Contents(fridge), Is.Empty);
-        Assert.That(fridge.Comp.Total, Is.EqualTo(21));
+        Assert.That(fridge.Comp.Total, Is.EqualTo(22));
     }
 
     [Test]

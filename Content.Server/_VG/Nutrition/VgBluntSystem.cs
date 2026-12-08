@@ -10,6 +10,7 @@ using Content.Shared._VG.Damage;
 using Content.Shared._VG.Nutrition;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry;
+using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
@@ -35,7 +36,7 @@ namespace Content.Server._VG.Nutrition;
 ///     blunt holding what it held, which burns for vg13's smoketime (<see cref="VgSmokeTimeComponent"/>, vg13
 ///     cigarette process()). SS14's smoking system lights them and puts them out.
 /// </summary>
-public sealed class VgBluntSystem : EntitySystem
+public sealed partial class VgBluntSystem : EntitySystem
 {
     [Dependency] private AtmosphereSystem _atmos = default!;
     [Dependency] private BloodstreamSystem _bloodstream = default!;
@@ -73,6 +74,7 @@ public sealed class VgBluntSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<VgGrownComponent, InteractUsingEvent>(OnGrownInteractUsing);
+        InitializeDrag();
     }
 
     /// <summary>vg13 grown attackby(): rolling paper (any paper) round the produce makes a blunt in its place.</summary>
@@ -161,20 +163,32 @@ public sealed class VgBluntSystem : EntitySystem
         if (!_solutions.TryGetSolution(uid, smokable.Solution, out var soln, out var solution) || solution.Volume <= 0)
             return;
 
-        // In the mouth, a unit a tick goes into the smoker; anywhere else some just burns away.
-        if (holder != null && _inventory.TryGetSlotEntity(holder.Value, "mask", out var mask) && mask == uid
-            && TryComp<BloodstreamComponent>(holder, out var bloodstream))
+        // In the mouth, a unit a tick goes into the smoker (a drag in hand gives one); anywhere else some just burns away.
+        var dragging = holder != null && time.Dragger == holder && !time.DragGiven;
+        if (holder != null && (dragging || _inventory.TryGetSlotEntity(holder.Value, "mask", out var mask) && mask == uid)
+            && Inhale(soln.Value, holder.Value))
         {
-            var inhaled = _solutions.SplitSolution(soln.Value, FixedPoint2.New(1));
-            // "So it's not an instarape in case of acid": a 25% chance of touching the mouth too.
-            if (_random.Prob(0.25f))
-                _reactive.DoEntityReaction(holder.Value, inhaled, ReactionMethod.Ingestion);
-            _bloodstream.TryAddToBloodstream((holder.Value, bloodstream), inhaled);
+            if (dragging)
+                time.DragGiven = true;
         }
         else
         {
             _solutions.SplitSolution(soln.Value, Metabolism);
         }
+    }
+
+    /// <summary>vg13 process(): reagents.trans_to(M, 1), with a 25% chance of it touching the mouth too.</summary>
+    private bool Inhale(Entity<SolutionComponent> soln, EntityUid smoker)
+    {
+        if (!TryComp<BloodstreamComponent>(smoker, out var bloodstream))
+            return false;
+
+        var inhaled = _solutions.SplitSolution(soln, FixedPoint2.New(1));
+        // "So it's not an instarape in case of acid".
+        if (_random.Prob(0.25f))
+            _reactive.DoEntityReaction(smoker, inhaled, ReactionMethod.Ingestion);
+        _bloodstream.TryAddToBloodstream((smoker, bloodstream), inhaled);
+        return true;
     }
 
     /// <summary>vg13: a butt on the floor; a blunt singes the lips or fingers holding it as it goes out.</summary>
