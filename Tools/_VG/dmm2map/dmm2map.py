@@ -285,6 +285,7 @@ ACCESS_LEVELS = None
 # req_access that vg13's code, not the map, gives a mapped type.
 CODE_ACCESS = {
     "/obj/machinery/door/window/brigdoor": ["access_brig"],
+    "/obj/machinery/door_control/mapped/box_armoury": ["access_security"],
 }
 
 
@@ -641,6 +642,7 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None, area=None
     belts = collections.defaultdict(list)  # vg13 conveyor id_tag -> uid keys of its belts
     conveyor_keys = []
     switches = []  # (x, y, id_tag, convdir, extra)
+    run_doors = []  # (proto, index in placed[proto]): turned to lie along their run once everything is placed
 
     vg13 = os.path.dirname(os.path.dirname(os.path.abspath(src)))
     looks = vg_look.Looks(vg13)
@@ -868,7 +870,23 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None, area=None
                 if "area_tag" in rule:
                     # `area_tag: Component` tags it with its vg13 area, for things vg13 links by area (morgue signs).
                     extra += ["    - type: " + rule["area_tag"], f"      idTag: {json.dumps(tile_area)}"]
+                if rule.get("rot") == "run":
+                    run_doors.append((proto, len(placed[proto])))
                 placed[proto].append((gx, gy, rot, extra) if extra else (gx, gy, rot))
+
+    # `rot: run`: a blast door's halves meet across the run it closes (walls, windows, grilles and doors on either side),
+    # so one in a north-south run is turned a quarter.
+    solid = set(walls)
+    for proto, entries in placed.items():
+        if any(k in proto for k in ("Grille", "Window", "BlastDoor", "Shutters", "Airlock", "Windoor")):
+            solid.update((e[0], e[1]) for e in entries)
+    for proto, i in run_doors:
+        e = placed[proto][i]
+        x, y = e[0], e[1]
+        ns = ((x, y + 1) in solid) + ((x, y - 1) in solid)
+        ew = ((x + 1, y) in solid) + ((x - 1, y) in solid)
+        if ns > ew:
+            placed[proto][i] = (x, y, math.pi / 2, *e[3:])
 
     for gx, gy, tag, convdir, extra in switches:
         placed["TwoWayLever"].append((gx, gy, 0.0, extra + (switch_links(belts[tag], convdir) if belts[tag] else [])))

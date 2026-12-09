@@ -52931,26 +52931,36 @@ entities:
     - type: Transform
       pos: 98.5,120.5
       parent: 1
+    - type: VgIdTag
+      idTag: "freesuits"
   - uid: 7181
     components:
     - type: Transform
       pos: 98.5,116.5
       parent: 1
+    - type: VgIdTag
+      idTag: "freesuits"
   - uid: 7182
     components:
     - type: Transform
       pos: 100.5,111.5
       parent: 1
+    - type: VgIdTag
+      idTag: "freesuits"
   - uid: 7183
     components:
     - type: Transform
       pos: 146.5,76.5
       parent: 1
+    - type: VgIdTag
+      idTag: "medsuits"
   - uid: 7184
     components:
     - type: Transform
       pos: 148.5,76.5
       parent: 1
+    - type: VgIdTag
+      idTag: "medsuits"
 - proto: SignalControlledValve
   entities:
   - uid: 7185
@@ -63346,6 +63356,7 @@ entities:
   - uid: 8743
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 3.5,90.5
       parent: 1
     - type: VgIdTag
@@ -63353,6 +63364,7 @@ entities:
   - uid: 8744
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 3.5,89.5
       parent: 1
     - type: VgIdTag
@@ -63360,6 +63372,7 @@ entities:
   - uid: 8745
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 3.5,88.5
       parent: 1
     - type: VgIdTag
@@ -63381,6 +63394,7 @@ entities:
   - uid: 8748
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 48.5,91.5
       parent: 1
     - type: VgIdTag
@@ -63388,6 +63402,7 @@ entities:
   - uid: 8749
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 66.5,87.5
       parent: 1
     - type: VgIdTag
@@ -63395,6 +63410,7 @@ entities:
   - uid: 8750
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 66.5,83.5
       parent: 1
     - type: VgIdTag
@@ -63402,6 +63418,7 @@ entities:
   - uid: 8751
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 68.5,87.5
       parent: 1
     - type: VgIdTag
@@ -63409,6 +63426,7 @@ entities:
   - uid: 8752
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 68.5,83.5
       parent: 1
     - type: VgIdTag
@@ -63430,6 +63448,7 @@ entities:
   - uid: 8755
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 81.5,55.5
       parent: 1
     - type: VgIdTag
@@ -63437,6 +63456,7 @@ entities:
   - uid: 8756
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 81.5,54.5
       parent: 1
     - type: VgIdTag
@@ -63444,6 +63464,7 @@ entities:
   - uid: 8757
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 81.5,53.5
       parent: 1
     - type: VgIdTag
@@ -63521,6 +63542,7 @@ entities:
   - uid: 8768
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 141.5,67.5
       parent: 1
     - type: VgIdTag
@@ -63528,6 +63550,7 @@ entities:
   - uid: 8769
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 141.5,66.5
       parent: 1
     - type: VgIdTag
@@ -63535,6 +63558,7 @@ entities:
   - uid: 8770
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 141.5,65.5
       parent: 1
     - type: VgIdTag
@@ -63549,6 +63573,7 @@ entities:
   - uid: 8772
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 185.5,115.5
       parent: 1
     - type: VgIdTag
@@ -63570,6 +63595,7 @@ entities:
   - uid: 8775
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 190.5,72.5
       parent: 1
     - type: VgIdTag
@@ -63577,6 +63603,7 @@ entities:
   - uid: 8776
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 190.5,71.5
       parent: 1
     - type: VgIdTag
@@ -63586,6 +63613,7 @@ entities:
   - uid: 8777
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 48.5,90.5
       parent: 1
     - type: VgIdTag
@@ -63705,6 +63733,7 @@ entities:
   - uid: 8794
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 88.5,156.5
       parent: 1
     - type: VgIdTag
@@ -63712,6 +63741,7 @@ entities:
   - uid: 8795
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 90.5,160.5
       parent: 1
     - type: VgIdTag
@@ -63719,6 +63749,7 @@ entities:
   - uid: 8796
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 92.5,171.5
       parent: 1
     - type: VgIdTag
@@ -63726,6 +63757,7 @@ entities:
   - uid: 8797
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 92.5,170.5
       parent: 1
     - type: VgIdTag
@@ -63733,6 +63765,7 @@ entities:
   - uid: 8798
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 92.5,169.5
       parent: 1
     - type: VgIdTag
@@ -63740,6 +63773,7 @@ entities:
   - uid: 8799
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 92.5,168.5
       parent: 1
     - type: VgIdTag
@@ -63761,6 +63795,7 @@ entities:
   - uid: 8802
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 93.5,157.5
       parent: 1
     - type: VgIdTag
@@ -63768,6 +63803,7 @@ entities:
   - uid: 8803
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 93.5,156.5
       parent: 1
     - type: VgIdTag
@@ -63775,6 +63811,7 @@ entities:
   - uid: 8804
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 93.5,155.5
       parent: 1
     - type: VgIdTag
@@ -63831,6 +63868,7 @@ entities:
   - uid: 8812
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 96.5,175.5
       parent: 1
     - type: VgIdTag
@@ -63838,6 +63876,7 @@ entities:
   - uid: 8813
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 96.5,174.5
       parent: 1
     - type: VgIdTag
@@ -63873,6 +63912,7 @@ entities:
   - uid: 8818
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 96.5,98.5
       parent: 1
     - type: VgIdTag
@@ -63880,6 +63920,7 @@ entities:
   - uid: 8819
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 96.5,97.5
       parent: 1
     - type: VgIdTag
@@ -63887,6 +63928,7 @@ entities:
   - uid: 8820
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 96.5,96.5
       parent: 1
     - type: VgIdTag
@@ -64020,6 +64062,7 @@ entities:
   - uid: 8839
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 101.5,140.5
       parent: 1
     - type: VgIdTag
@@ -64027,6 +64070,7 @@ entities:
   - uid: 8840
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 101.5,139.5
       parent: 1
     - type: VgIdTag
@@ -64034,6 +64078,7 @@ entities:
   - uid: 8841
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 101.5,138.5
       parent: 1
     - type: VgIdTag
@@ -64041,6 +64086,7 @@ entities:
   - uid: 8842
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 101.5,136.5
       parent: 1
     - type: VgIdTag
@@ -64048,6 +64094,7 @@ entities:
   - uid: 8843
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 101.5,135.5
       parent: 1
     - type: VgIdTag
@@ -64055,6 +64102,7 @@ entities:
   - uid: 8844
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 101.5,134.5
       parent: 1
     - type: VgIdTag
@@ -64076,6 +64124,7 @@ entities:
   - uid: 8847
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 104.5,175.5
       parent: 1
     - type: VgIdTag
@@ -64083,6 +64132,7 @@ entities:
   - uid: 8848
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 104.5,174.5
       parent: 1
     - type: VgIdTag
@@ -64090,6 +64140,7 @@ entities:
   - uid: 8849
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 104.5,140.5
       parent: 1
     - type: VgIdTag
@@ -64097,6 +64148,7 @@ entities:
   - uid: 8850
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 104.5,139.5
       parent: 1
     - type: VgIdTag
@@ -64104,6 +64156,7 @@ entities:
   - uid: 8851
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 104.5,138.5
       parent: 1
     - type: VgIdTag
@@ -64111,6 +64164,7 @@ entities:
   - uid: 8852
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 104.5,136.5
       parent: 1
     - type: VgIdTag
@@ -64118,6 +64172,7 @@ entities:
   - uid: 8853
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 104.5,135.5
       parent: 1
     - type: VgIdTag
@@ -64125,6 +64180,7 @@ entities:
   - uid: 8854
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 104.5,134.5
       parent: 1
     - type: VgIdTag
@@ -64223,6 +64279,7 @@ entities:
   - uid: 8868
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 107.5,40.5
       parent: 1
     - type: VgIdTag
@@ -64244,6 +64301,7 @@ entities:
   - uid: 8871
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 108.5,128.5
       parent: 1
     - type: VgIdTag
@@ -64251,6 +64309,7 @@ entities:
   - uid: 8872
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 108.5,127.5
       parent: 1
     - type: VgIdTag
@@ -64258,6 +64317,7 @@ entities:
   - uid: 8873
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 108.5,126.5
       parent: 1
     - type: VgIdTag
@@ -64265,6 +64325,7 @@ entities:
   - uid: 8874
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 108.5,125.5
       parent: 1
     - type: VgIdTag
@@ -64272,6 +64333,7 @@ entities:
   - uid: 8875
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 108.5,124.5
       parent: 1
     - type: VgIdTag
@@ -64384,6 +64446,7 @@ entities:
   - uid: 8891
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 112.5,140.5
       parent: 1
     - type: VgIdTag
@@ -64391,6 +64454,7 @@ entities:
   - uid: 8892
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 112.5,139.5
       parent: 1
     - type: VgIdTag
@@ -64398,6 +64462,7 @@ entities:
   - uid: 8893
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 112.5,138.5
       parent: 1
     - type: VgIdTag
@@ -64405,6 +64470,7 @@ entities:
   - uid: 8894
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 112.5,136.5
       parent: 1
     - type: VgIdTag
@@ -64412,6 +64478,7 @@ entities:
   - uid: 8895
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 112.5,135.5
       parent: 1
     - type: VgIdTag
@@ -64419,6 +64486,7 @@ entities:
   - uid: 8896
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 112.5,134.5
       parent: 1
     - type: VgIdTag
@@ -64454,6 +64522,7 @@ entities:
   - uid: 8901
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 113.5,40.5
       parent: 1
     - type: VgIdTag
@@ -64482,6 +64551,7 @@ entities:
   - uid: 8905
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 115.5,140.5
       parent: 1
     - type: VgIdTag
@@ -64489,6 +64559,7 @@ entities:
   - uid: 8906
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 115.5,139.5
       parent: 1
     - type: VgIdTag
@@ -64496,6 +64567,7 @@ entities:
   - uid: 8907
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 115.5,138.5
       parent: 1
     - type: VgIdTag
@@ -64503,6 +64575,7 @@ entities:
   - uid: 8908
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 115.5,136.5
       parent: 1
     - type: VgIdTag
@@ -64510,6 +64583,7 @@ entities:
   - uid: 8909
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 115.5,135.5
       parent: 1
     - type: VgIdTag
@@ -64517,6 +64591,7 @@ entities:
   - uid: 8910
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 115.5,134.5
       parent: 1
     - type: VgIdTag
@@ -64531,6 +64606,7 @@ entities:
   - uid: 8912
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 115.5,63.5
       parent: 1
     - type: VgIdTag
@@ -64538,6 +64614,7 @@ entities:
   - uid: 8913
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 115.5,62.5
       parent: 1
     - type: VgIdTag
@@ -64545,6 +64622,7 @@ entities:
   - uid: 8914
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 115.5,61.5
       parent: 1
     - type: VgIdTag
@@ -64608,6 +64686,7 @@ entities:
   - uid: 8923
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 118.5,139.5
       parent: 1
     - type: VgIdTag
@@ -64615,6 +64694,7 @@ entities:
   - uid: 8924
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 118.5,131.5
       parent: 1
     - type: VgIdTag
@@ -64650,6 +64730,7 @@ entities:
   - uid: 8929
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 119.5,66.5
       parent: 1
     - type: VgIdTag
@@ -64657,6 +64738,7 @@ entities:
   - uid: 8930
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 119.5,65.5
       parent: 1
     - type: VgIdTag
@@ -64713,6 +64795,7 @@ entities:
   - uid: 8938
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 121.5,58.5
       parent: 1
     - type: VgIdTag
@@ -64720,6 +64803,7 @@ entities:
   - uid: 8939
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 121.5,57.5
       parent: 1
     - type: VgIdTag
@@ -64727,6 +64811,7 @@ entities:
   - uid: 8940
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 121.5,56.5
       parent: 1
     - type: VgIdTag
@@ -64734,6 +64819,7 @@ entities:
   - uid: 8941
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 121.5,55.5
       parent: 1
     - type: VgIdTag
@@ -64832,6 +64918,7 @@ entities:
   - uid: 8955
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 130.5,154.5
       parent: 1
     - type: VgIdTag
@@ -64839,6 +64926,7 @@ entities:
   - uid: 8956
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 130.5,153.5
       parent: 1
     - type: VgIdTag
@@ -64846,6 +64934,7 @@ entities:
   - uid: 8957
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 130.5,151.5
       parent: 1
     - type: VgIdTag
@@ -64853,6 +64942,7 @@ entities:
   - uid: 8958
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 130.5,150.5
       parent: 1
     - type: VgIdTag
@@ -64874,6 +64964,7 @@ entities:
   - uid: 8961
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 149.5,72.5
       parent: 1
     - type: VgIdTag
@@ -64881,6 +64972,7 @@ entities:
   - uid: 8962
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 149.5,68.5
       parent: 1
     - type: VgIdTag
@@ -64888,6 +64980,7 @@ entities:
   - uid: 8963
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 153.5,78.5
       parent: 1
     - type: VgIdTag
@@ -64895,6 +64988,7 @@ entities:
   - uid: 8964
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 153.5,77.5
       parent: 1
     - type: VgIdTag
@@ -64902,6 +64996,7 @@ entities:
   - uid: 8965
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 153.5,75.5
       parent: 1
     - type: VgIdTag
@@ -64909,6 +65004,7 @@ entities:
   - uid: 8966
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 165.5,71.5
       parent: 1
     - type: VgIdTag
@@ -64916,6 +65012,7 @@ entities:
   - uid: 8967
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 166.5,83.5
       parent: 1
     - type: VgIdTag
@@ -64972,6 +65069,7 @@ entities:
   - uid: 8975
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 175.5,58.5
       parent: 1
     - type: VgIdTag
@@ -64979,6 +65077,7 @@ entities:
   - uid: 8976
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 175.5,57.5
       parent: 1
     - type: VgIdTag
@@ -64986,6 +65085,7 @@ entities:
   - uid: 8977
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 175.5,56.5
       parent: 1
     - type: VgIdTag
@@ -64993,6 +65093,7 @@ entities:
   - uid: 8978
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 175.5,54.5
       parent: 1
     - type: VgIdTag
@@ -65000,6 +65101,7 @@ entities:
   - uid: 8979
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 175.5,53.5
       parent: 1
     - type: VgIdTag
@@ -65007,6 +65109,7 @@ entities:
   - uid: 8980
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 175.5,52.5
       parent: 1
     - type: VgIdTag
@@ -65014,6 +65117,7 @@ entities:
   - uid: 8981
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 175.5,50.5
       parent: 1
     - type: VgIdTag
@@ -65021,6 +65125,7 @@ entities:
   - uid: 8982
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 175.5,49.5
       parent: 1
     - type: VgIdTag
@@ -65028,6 +65133,7 @@ entities:
   - uid: 8983
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 175.5,48.5
       parent: 1
     - type: VgIdTag
@@ -65126,6 +65232,7 @@ entities:
   - uid: 8997
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 183.5,94.5
       parent: 1
     - type: VgIdTag
@@ -65133,6 +65240,7 @@ entities:
   - uid: 8998
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 183.5,93.5
       parent: 1
     - type: VgIdTag
@@ -65182,6 +65290,7 @@ entities:
   - uid: 9005
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 187.5,48.5
       parent: 1
     - type: VgIdTag
@@ -65189,6 +65298,7 @@ entities:
   - uid: 9006
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 187.5,47.5
       parent: 1
     - type: VgIdTag
@@ -65196,6 +65306,7 @@ entities:
   - uid: 9007
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 190.5,84.5
       parent: 1
     - type: VgIdTag
@@ -65203,6 +65314,7 @@ entities:
   - uid: 9008
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 190.5,83.5
       parent: 1
     - type: VgIdTag
@@ -65210,6 +65322,7 @@ entities:
   - uid: 9009
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 192.5,73.5
       parent: 1
     - type: VgIdTag
@@ -65217,6 +65330,7 @@ entities:
   - uid: 9010
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 192.5,72.5
       parent: 1
     - type: VgIdTag
@@ -65224,6 +65338,7 @@ entities:
   - uid: 9011
     components:
     - type: Transform
+      rot: 1.5707963267948966 rad
       pos: 192.5,71.5
       parent: 1
     - type: VgIdTag
@@ -103588,6 +103703,10 @@ entities:
     - type: Transform
       pos: 4.5,90.5
       parent: 1
+    - type: VgDoorControl
+      idTag: "exploration"
+    - type: ApcPowerReceiver
+      needsPower: false
   - uid: 13774
     components:
     - type: Transform
@@ -103595,6 +103714,12 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -25,4
+    - type: MetaData
+      name: "Disposal Vent Control"
+    - type: VgDoorControl
+      idTag: "Incinerator Vent"
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 13775
     components:
     - type: Transform
@@ -103602,6 +103727,12 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -25,4
+    - type: MetaData
+      name: "Disposal Vent Control"
+    - type: VgDoorControl
+      idTag: "Disposal Exit"
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 13776
     components:
     - type: Transform
@@ -103609,6 +103740,10 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -24,0
+    - type: MetaData
+      name: "Privacy Shutters"
+    - type: VgDoorControl
+      idTag: "ghettobarshutter"
   - uid: 13777
     components:
     - type: Transform
@@ -103616,6 +103751,10 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-5
+    - type: MetaData
+      name: "Loading Doors"
+    - type: VgDoorControl
+      idTag: "QMLoaddoor"
   - uid: 13778
     components:
     - type: Transform
@@ -103623,6 +103762,10 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,5
+    - type: MetaData
+      name: "Loading Doors"
+    - type: VgDoorControl
+      idTag: "QMLoaddoor2"
   - uid: 13779
     components:
     - type: Transform
@@ -103630,6 +103773,12 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -1,24
+    - type: MetaData
+      name: "Warehouse Door Control"
+    - type: VgDoorControl
+      idTag: "qm_warehouse"
+    - type: AccessReader
+      access: [["Cargo"]]
   - uid: 13780
     components:
     - type: Transform
@@ -103637,6 +103786,12 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -1,-24
+    - type: MetaData
+      name: "Warehouse Door Control"
+    - type: VgDoorControl
+      idTag: "qm_warehouse"
+    - type: AccessReader
+      access: [["Cargo"]]
   - uid: 13781
     components:
     - type: Transform
@@ -103644,6 +103799,10 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
+    - type: MetaData
+      name: "Privacy Shutters"
+    - type: VgDoorControl
+      idTag: "warehouseshutter"
   - uid: 13782
     components:
     - type: Transform
@@ -103651,6 +103810,10 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -7,32
+    - type: MetaData
+      name: "Burn Chamber Vent"
+    - type: VgDoorControl
+      idTag: "Burn Chamber Vent"
   - uid: 13783
     components:
     - type: Transform
@@ -103658,6 +103821,12 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-24
+    - type: MetaData
+      name: "Incinerator Vent Control"
+    - type: VgDoorControl
+      idTag: "disvent"
+    - type: AccessReader
+      access: [["Maintenance"]]
   - uid: 13784
     components:
     - type: Transform
@@ -103665,6 +103834,10 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -28,0
+    - type: MetaData
+      name: "Art Shutters Control"
+    - type: VgDoorControl
+      idTag: "art1"
   - uid: 13785
     components:
     - type: Transform
@@ -103672,6 +103845,12 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -28,-6
+    - type: MetaData
+      name: "Engineering Secure Storage"
+    - type: VgDoorControl
+      idTag: "Secure Storage"
+    - type: AccessReader
+      access: [["Engineering"]]
   - uid: 13786
     components:
     - type: Transform
@@ -103679,6 +103858,10 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
+    - type: MetaData
+      name: "Civillian suit lock"
+    - type: VgDoorControl
+      idTag: "freesuits"
   - uid: 13787
     components:
     - type: Transform
@@ -103686,6 +103869,10 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,24
+    - type: MetaData
+      name: "Security Shutters"
+    - type: VgDoorControl
+      idTag: "heads_meeting"
   - uid: 13788
     components:
     - type: Transform
@@ -103693,6 +103880,10 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -23,0
+    - type: MetaData
+      name: "Civillian suit lock"
+    - type: VgDoorControl
+      idTag: "freesuits"
   - uid: 13789
     components:
     - type: Transform
@@ -103700,6 +103891,12 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 25,0
+    - type: MetaData
+      name: "Shutters Control"
+    - type: VgDoorControl
+      idTag: "Singularity"
+    - type: AccessReader
+      access: [["VgEngineMajor"]]
   - uid: 13790
     components:
     - type: Transform
@@ -103707,6 +103904,12 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-25
+    - type: MetaData
+      name: "Armory Shutter Control"
+    - type: VgDoorControl
+      idTag: "Armoury Entrance"
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 13791
     components:
     - type: Transform
@@ -103714,6 +103917,12 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,24
+    - type: MetaData
+      name: "Armory Shutter Control"
+    - type: VgDoorControl
+      idTag: "Armoury Entrance"
+    - type: AccessReader
+      access: [["Armory"]]
   - uid: 13792
     components:
     - type: Transform
@@ -103721,6 +103930,12 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 5,-26
+    - type: MetaData
+      name: "Brig Lockdown"
+    - type: VgDoorControl
+      idTag: "Secure Gate"
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 13793
     components:
     - type: Transform
@@ -103728,6 +103943,12 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -5,-26
+    - type: MetaData
+      name: "Prison Wing Lockdown"
+    - type: VgDoorControl
+      idTag: "Prison Gate"
+    - type: AccessReader
+      access: [["Brig"]]
   - uid: 13794
     components:
     - type: Transform
@@ -103735,6 +103956,10 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-25
+    - type: MetaData
+      name: "Privacy Shutters"
+    - type: VgDoorControl
+      idTag: "lawyer_blast"
   - uid: 13795
     components:
     - type: Transform
@@ -103742,6 +103967,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -10,-25
+    - type: MetaData
+      name: "Brig West Cells"
+    - type: VgDoorControl
+      idTag: "BrigWest"
+      normalDoorControl: true
+      range: 8
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 13796
     components:
     - type: Transform
@@ -103749,6 +103982,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 10,-25
+    - type: MetaData
+      name: "Brig East Cells"
+    - type: VgDoorControl
+      idTag: "BrigEast"
+      normalDoorControl: true
+      range: 8
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 13797
     components:
     - type: Transform
@@ -103756,6 +103997,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-25
+    - type: MetaData
+      name: "Security Access"
+    - type: VgDoorControl
+      idTag: "BrigFoyer"
+      normalDoorControl: true
+      range: 3
+    - type: AccessReader
+      access: [["VgSecDoors"]]
   - uid: 13798
     components:
     - type: Transform
@@ -103763,345 +104012,627 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -25,0
+    - type: MetaData
+      name: "Shutters Control"
+    - type: VgDoorControl
+      idTag: "Singularity"
+    - type: AccessReader
+      access: [["VgEngineMajor"]]
   - uid: 13799
-    components:
-    - type: Transform
-      pos: 110.5,158.5
-      parent: 1
-    - type: VgPixelOffset
-      pixels: 24,0
-  - uid: 13800
     components:
     - type: Transform
       pos: 110.5,153.5
       parent: 1
     - type: VgPixelOffset
       pixels: 24,24
-  - uid: 13801
+    - type: MetaData
+      name: "Armoury Shutter Control"
+    - type: VgDoorControl
+      idTag: "Armoury Desk"
+    - type: AccessReader
+      access: [["Armory"]]
+  - uid: 13800
     components:
     - type: Transform
       pos: 110.5,151.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-25
-  - uid: 13802
+    - type: MetaData
+      name: "Armory Shutter Control"
+    - type: VgDoorControl
+      idTag: "Armoury Entrance"
+    - type: AccessReader
+      access: [["Armory"]]
+  - uid: 13801
     components:
     - type: Transform
       pos: 110.5,96.5
       parent: 1
     - type: VgPixelOffset
       pixels: 27,27
-  - uid: 13803
+    - type: MetaData
+      name: "AI Chamber Door Control"
+    - type: VgDoorControl
+      idTag: "AI Door"
+    - type: AccessReader
+      access: [["VgAiUpload"]]
+  - uid: 13802
     components:
     - type: Transform
       pos: 110.5,49.5
       parent: 1
     - type: VgPixelOffset
       pixels: 10,32
-  - uid: 13804
+    - type: MetaData
+      name: "Atmospherics Lockdown"
+    - type: VgDoorControl
+      idTag: "atmos"
+    - type: AccessReader
+      access: [["Atmospherics"]]
+  - uid: 13803
     components:
     - type: Transform
       pos: 110.5,49.5
       parent: 1
     - type: VgPixelOffset
       pixels: -10,32
-  - uid: 13805
+    - type: MetaData
+      name: "Engineering Lockdown"
+    - type: VgDoorControl
+      idTag: "Engineering"
+    - type: AccessReader
+      access: [["VgEngineMajor"]]
+  - uid: 13804
     components:
     - type: Transform
       pos: 110.5,49.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,32
-  - uid: 13806
+    - type: MetaData
+      name: "Engineering Secure Storage"
+    - type: VgDoorControl
+      idTag: "Secure Storage"
+    - type: AccessReader
+      access: [["Engineering"]]
+  - uid: 13805
     components:
     - type: Transform
       pos: 111.5,102.5
       parent: 1
     - type: VgPixelOffset
       pixels: -1,-24
-  - uid: 13807
+    - type: MetaData
+      name: "Bridge Blast Door Control"
+    - type: VgDoorControl
+      idTag: "bridge blast"
+    - type: AccessReader
+      access: [["Command"]]
+  - uid: 13806
     components:
     - type: Transform
       pos: 112.5,39.5
       parent: 1
     - type: VgPixelOffset
       pixels: 25,0
-  - uid: 13808
+    - type: MetaData
+      name: "Shutters Control"
+    - type: VgDoorControl
+      idTag: "Singularity"
+    - type: AccessReader
+      access: [["VgEngineMajor"]]
+  - uid: 13807
     components:
     - type: Transform
       pos: 114.5,39.5
       parent: 1
     - type: VgPixelOffset
       pixels: -25,0
-  - uid: 13809
+    - type: MetaData
+      name: "Shutters Control"
+    - type: VgDoorControl
+      idTag: "Singularity"
+    - type: AccessReader
+      access: [["VgEngineMajor"]]
+  - uid: 13808
     components:
     - type: Transform
       pos: 117.5,124.5
       parent: 1
     - type: VgPixelOffset
       pixels: 25,0
-  - uid: 13810
+    - type: MetaData
+      name: "Dorm 3 Door Bolt Control"
+    - type: VgDoorControl
+      idTag: "Dorm3"
+      normalDoorControl: true
+      specialFunctions: 4
+  - uid: 13809
     components:
     - type: Transform
       pos: 117.5,121.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,24
-  - uid: 13811
+    - type: MetaData
+      name: "Dorm 2 Door Bolt Control"
+    - type: VgDoorControl
+      idTag: "Dorm2"
+      normalDoorControl: true
+      specialFunctions: 4
+  - uid: 13810
     components:
     - type: Transform
       pos: 117.5,117.5
       parent: 1
     - type: VgPixelOffset
       pixels: 25,0
-  - uid: 13812
+    - type: MetaData
+      name: "Dorm 1 Door Bolt Control"
+    - type: VgDoorControl
+      idTag: "Dorm1"
+      normalDoorControl: true
+      specialFunctions: 4
+  - uid: 13811
     components:
     - type: Transform
       pos: 118.5,142.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-23
-  - uid: 13813
+    - type: MetaData
+      name: "Courtroom Shutters"
+    - type: VgDoorControl
+      idTag: "courtroompriv"
+  - uid: 13812
     components:
     - type: Transform
       pos: 118.5,63.5
       parent: 1
     - type: VgPixelOffset
       pixels: 24,4
-  - uid: 13814
+    - type: MetaData
+      name: "Atmospherics Lockdown"
+    - type: VgDoorControl
+      idTag: "atmos"
+    - type: AccessReader
+      access: [["Atmospherics"]]
+  - uid: 13813
     components:
     - type: Transform
       pos: 121.5,92.5
       parent: 1
     - type: VgPixelOffset
       pixels: 26,-26
-  - uid: 13815
+    - type: MetaData
+      name: "Teleporter Shutter Control"
+    - type: VgDoorControl
+      idTag: "teleshutter"
+    - type: AccessReader
+      access: [["Command"]]
+  - uid: 13814
     components:
     - type: Transform
       pos: 124.5,161.5
       parent: 1
     - type: VgPixelOffset
       pixels: 25,0
-  - uid: 13816
+    - type: MetaData
+      name: "Brig Toilet Bolts"
+    - type: VgDoorControl
+      idTag: "brig_toilet"
+      normalDoorControl: true
+      specialFunctions: 4
+  - uid: 13815
     components:
     - type: Transform
       pos: 125.5,114.5
       parent: 1
     - type: VgPixelOffset
       pixels: 25,0
-  - uid: 13817
+    - type: MetaData
+      name: "Door Bolt Control"
+    - type: VgDoorControl
+      idTag: "Unit1"
+      normalDoorControl: true
+      specialFunctions: 4
+  - uid: 13816
     components:
     - type: Transform
       pos: 127.5,125.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-25
-  - uid: 13818
+    - type: MetaData
+      name: "Door Bolt Control"
+    - type: VgDoorControl
+      idTag: "Dorm6"
+      normalDoorControl: true
+      specialFunctions: 4
+  - uid: 13817
     components:
     - type: Transform
       pos: 127.5,114.5
       parent: 1
     - type: VgPixelOffset
       pixels: 25,0
-  - uid: 13819
+    - type: MetaData
+      name: "Door Bolt Control"
+    - type: VgDoorControl
+      idTag: "Unit2"
+      normalDoorControl: true
+      specialFunctions: 4
+  - uid: 13818
     components:
     - type: Transform
       pos: 128.5,153.5
       parent: 1
     - type: VgPixelOffset
       pixels: -28,7
-  - uid: 13820
+    - type: MetaData
+      name: "Prison Wing Lockdown"
+    - type: VgDoorControl
+      idTag: "Prison Gate"
+    - type: AccessReader
+      access: [["Brig"]]
+  - uid: 13819
     components:
     - type: Transform
       pos: 128.5,153.5
       parent: 1
     - type: VgPixelOffset
       pixels: -28,-3
-  - uid: 13821
+    - type: MetaData
+      name: "Brig Lockdown"
+    - type: VgDoorControl
+      idTag: "Secure Gate"
+    - type: AccessReader
+      access: [["Brig"]]
+  - uid: 13820
     components:
     - type: Transform
       pos: 129.5,154.5
       parent: 1
     - type: VgPixelOffset
       pixels: 7,26
-  - uid: 13822
+    - type: MetaData
+      name: "Office Shutters"
+    - type: VgDoorControl
+      idTag: "HoSOffice"
+    - type: AccessReader
+      access: [["Brig"]]
+  - uid: 13821
     components:
     - type: Transform
       pos: 132.5,78.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,25
-  - uid: 13823
+    - type: MetaData
+      name: "Privacy Shutters"
+    - type: VgDoorControl
+      idTag: "medpriv4"
+  - uid: 13822
     components:
     - type: Transform
       pos: 132.5,48.5
       parent: 1
-  - uid: 13824
+    - type: MetaData
+      name: "EMERGENCY VENT"
+    - type: VgDoorControl
+      idTag: "air_vent"
+    - type: AccessReader
+      access: [["Atmospherics"]]
+  - uid: 13823
     components:
     - type: Transform
       pos: 135.5,88.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,26
-  - uid: 13825
+    - type: MetaData
+      name: "Medbay Exit Button"
+    - type: VgDoorControl
+      idTag: "MedbayFoyerL"
+      normalDoorControl: true
+      range: 3
+  - uid: 13824
     components:
     - type: Transform
       pos: 135.5,68.5
       parent: 1
     - type: VgPixelOffset
       pixels: 25,0
-  - uid: 13826
+    - type: MetaData
+      name: "EMERGENCY VENT"
+    - type: VgDoorControl
+      idTag: "mixing_vent"
+    - type: AccessReader
+      access: [["Atmospherics"]]
+  - uid: 13825
     components:
     - type: Transform
       pos: 139.5,90.5
       parent: 1
     - type: VgPixelOffset
       pixels: -32,6
-  - uid: 13827
+    - type: MetaData
+      name: "Medbay Doors Control"
+    - type: VgDoorControl
+      idTag: "MedbayFoyerL"
+      normalDoorControl: true
+      range: 3
+    - type: AccessReader
+      access: [["Medical"]]
+  - uid: 13826
     components:
     - type: Transform
       pos: 143.5,101.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-30
-  - uid: 13828
+    - type: MetaData
+      name: "Kitchen Shutters Control"
+    - type: VgDoorControl
+      idTag: "kitchen"
+    - type: AccessReader
+      access: [["Kitchen"]]
+  - uid: 13827
     components:
     - type: Transform
       pos: 143.5,90.5
       parent: 1
     - type: VgPixelOffset
       pixels: 32,-6
-  - uid: 13829
+    - type: MetaData
+      name: "Medbay Doors Control"
+    - type: VgDoorControl
+      idTag: "MedbayFoyerR"
+      normalDoorControl: true
+      range: 4
+  - uid: 13828
     components:
     - type: Transform
       pos: 146.5,77.5
       parent: 1
     - type: VgPixelOffset
       pixels: -24,-24
-  - uid: 13830
+    - type: MetaData
+      name: "Medical EVA Control"
+    - type: VgDoorControl
+      idTag: "medsuits"
+  - uid: 13829
     components:
     - type: Transform
       pos: 147.5,88.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,26
-  - uid: 13831
+    - type: MetaData
+      name: "Medbay Exit Button"
+    - type: VgDoorControl
+      idTag: "MedbayFoyerR"
+      normalDoorControl: true
+      range: 3
+  - uid: 13830
     components:
     - type: Transform
       pos: 148.5,72.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,25
-  - uid: 13832
+    - type: MetaData
+      name: "Privacy Shutters"
+    - type: VgDoorControl
+      idTag: "medpriv4"
+  - uid: 13831
     components:
     - type: Transform
       pos: 148.5,68.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-25
-  - uid: 13833
+    - type: MetaData
+      name: "Privacy Shutters"
+    - type: VgDoorControl
+      idTag: "medpriv1"
+  - uid: 13832
     components:
     - type: Transform
       pos: 150.5,101.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-30
-  - uid: 13834
+    - type: MetaData
+      name: "Kitchen Shutters Control"
+    - type: VgDoorControl
+      idTag: "kitchen2"
+    - type: AccessReader
+      access: [["Kitchen"]]
+  - uid: 13833
     components:
     - type: Transform
       pos: 154.5,88.5
       parent: 1
     - type: VgPixelOffset
       pixels: -24,-8
-  - uid: 13835
+    - type: MetaData
+      name: "Genetics Exit Button"
+    - type: VgDoorControl
+      idTag: "GeneticsDoor"
+      normalDoorControl: true
+      range: 3
+  - uid: 13834
     components:
     - type: Transform
       pos: 155.5,75.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-25
-  - uid: 13836
+    - type: MetaData
+      name: "Privacy Shutters"
+    - type: VgDoorControl
+      idTag: "oncpriv"
+  - uid: 13835
     components:
     - type: Transform
       pos: 167.5,71.5
       parent: 1
     - type: VgPixelOffset
       pixels: 6,35
-  - uid: 13837
+    - type: MetaData
+      name: "Test Chamber Blast Doors"
+    - type: VgDoorControl
+      idTag: "misclab"
+    - type: AccessReader
+      access: [["Research"]]
+  - uid: 13836
     components:
     - type: Transform
       pos: 168.5,93.5
       parent: 1
     - type: VgPixelOffset
       pixels: 6,24
-  - uid: 13838
+    - type: MetaData
+      name: "Mech Bay Door Control"
+    - type: VgDoorControl
+      idTag: "Skynet_launch"
+  - uid: 13837
     components:
     - type: Transform
       pos: 176.5,56.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,4
-  - uid: 13839
+    - type: MetaData
+      name: "Containment Blast Doors"
+    - type: VgDoorControl
+      idTag: "xenobio3"
+    - type: AccessReader
+      access: [["VgXenobiology"]]
+  - uid: 13838
     components:
     - type: Transform
       pos: 176.5,52.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,4
-  - uid: 13840
+    - type: MetaData
+      name: "Containment Blast Doors"
+    - type: VgDoorControl
+      idTag: "xenobio2"
+    - type: AccessReader
+      access: [["VgXenobiology"]]
+  - uid: 13839
     components:
     - type: Transform
       pos: 176.5,48.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,4
-  - uid: 13841
+    - type: MetaData
+      name: "Containment Blast Doors"
+    - type: VgDoorControl
+      idTag: "xenobio1"
+    - type: AccessReader
+      access: [["VgXenobiology"]]
+  - uid: 13840
     components:
     - type: Transform
       pos: 178.5,46.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,4
-  - uid: 13842
+    - type: MetaData
+      name: "Containment Blast Doors"
+    - type: VgDoorControl
+      idTag: "xenobio4"
+    - type: AccessReader
+      access: [["VgXenobiology"]]
+  - uid: 13841
     components:
     - type: Transform
       pos: 182.5,46.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,4
-  - uid: 13843
+    - type: MetaData
+      name: "Containment Blast Doors"
+    - type: VgDoorControl
+      idTag: "xenobio5"
+    - type: AccessReader
+      access: [["VgXenobiology"]]
+  - uid: 13842
     components:
     - type: Transform
       pos: 184.5,80.5
       parent: 1
     - type: VgPixelOffset
       pixels: 5,5
-  - uid: 13844
+    - type: MetaData
+      name: "Mech Bay Door Control"
+    - type: VgDoorControl
+      idTag: "Skynet_launch"
+    - type: AccessReader
+      access: [["Research"]]
+  - uid: 13843
     components:
     - type: Transform
       pos: 184.5,80.5
       parent: 1
     - type: VgPixelOffset
       pixels: -5,5
-  - uid: 13845
+    - type: MetaData
+      name: "Biohazard Shutter Control"
+    - type: VgDoorControl
+      idTag: "Biohazard"
+    - type: AccessReader
+      access: [["Research"]]
+  - uid: 13844
     components:
     - type: Transform
       pos: 186.5,70.5
       parent: 1
-  - uid: 13846
+    - type: MetaData
+      name: "BORER EMERGENCY VENT"
+    - type: VgDoorControl
+      idTag: "borer"
+  - uid: 13845
     components:
     - type: Transform
       pos: 186.5,46.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,4
-  - uid: 13847
+    - type: MetaData
+      name: "Containment Blast Doors"
+    - type: VgDoorControl
+      idTag: "xenobio6"
+    - type: AccessReader
+      access: [["VgXenobiology"]]
+  - uid: 13846
     components:
     - type: Transform
       pos: 186.5,46.5
       parent: 1
     - type: VgPixelOffset
       pixels: 24,4
+    - type: MetaData
+      name: "Containment Release Switch"
+    - type: VgDoorControl
+      idTag: "xenobioout6"
+- proto: VgDoorControlArmoury
+  entities:
+  - uid: 13847
+    components:
+    - type: Transform
+      pos: 110.5,158.5
+      parent: 1
+    - type: VgPixelOffset
+      pixels: 24,0
+    - type: AccessReader
+      access: [["Security"]]
 - proto: VgDoorTimer
   entities:
   - uid: 13848
@@ -126069,43 +126600,59 @@ entities:
     - type: Transform
       pos: 79.5,93.5
       parent: 1
+    - type: VgIdTag
+      idTag: "qm_warehouse"
   - uid: 17703
     components:
     - type: Transform
       pos: 80.5,93.5
       parent: 1
+    - type: VgIdTag
+      idTag: "qm_warehouse"
   - uid: 17704
     components:
     - type: Transform
       pos: 108.5,155.5
       parent: 1
+    - type: VgIdTag
+      idTag: "Armoury Entrance"
   - uid: 17705
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 111.5,153.5
       parent: 1
+    - type: VgIdTag
+      idTag: "Armoury Desk"
   - uid: 17706
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 111.5,151.5
       parent: 1
+    - type: VgIdTag
+      idTag: "Armoury Entrance"
   - uid: 17707
     components:
     - type: Transform
       pos: 123.5,91.5
       parent: 1
+    - type: VgIdTag
+      idTag: "teleshutter"
   - uid: 17708
     components:
     - type: Transform
       pos: 169.5,94.5
       parent: 1
+    - type: VgIdTag
+      idTag: "Skynet_launch"
   - uid: 17709
     components:
     - type: Transform
       pos: 170.5,94.5
       parent: 1
+    - type: VgIdTag
+      idTag: "Skynet_launch"
 - proto: VgShuttersOpen
   entities:
   - uid: 17710
@@ -126113,81 +126660,111 @@ entities:
     - type: Transform
       pos: 87.5,129.5
       parent: 1
+    - type: VgIdTag
+      idTag: "art1"
   - uid: 17711
     components:
     - type: Transform
       pos: 88.5,129.5
       parent: 1
+    - type: VgIdTag
+      idTag: "art1"
   - uid: 17712
     components:
     - type: Transform
       pos: 90.5,129.5
       parent: 1
+    - type: VgIdTag
+      idTag: "art1"
   - uid: 17713
     components:
     - type: Transform
       pos: 91.5,129.5
       parent: 1
+    - type: VgIdTag
+      idTag: "art1"
   - uid: 17714
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 142.5,105.5
       parent: 1
+    - type: VgIdTag
+      idTag: "kitchen"
   - uid: 17715
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 142.5,104.5
       parent: 1
+    - type: VgIdTag
+      idTag: "kitchen"
   - uid: 17716
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 142.5,103.5
       parent: 1
+    - type: VgIdTag
+      idTag: "kitchen"
   - uid: 17717
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 142.5,102.5
       parent: 1
+    - type: VgIdTag
+      idTag: "kitchen"
   - uid: 17718
     components:
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 142.5,101.5
       parent: 1
+    - type: VgIdTag
+      idTag: "kitchen"
   - uid: 17719
     components:
     - type: Transform
       pos: 145.5,100.5
       parent: 1
+    - type: VgIdTag
+      idTag: "kitchen2"
   - uid: 17720
     components:
     - type: Transform
       pos: 146.5,100.5
       parent: 1
+    - type: VgIdTag
+      idTag: "kitchen2"
   - uid: 17721
     components:
     - type: Transform
       pos: 147.5,100.5
       parent: 1
+    - type: VgIdTag
+      idTag: "kitchen2"
   - uid: 17722
     components:
     - type: Transform
       pos: 148.5,100.5
       parent: 1
+    - type: VgIdTag
+      idTag: "kitchen2"
   - uid: 17723
     components:
     - type: Transform
       pos: 149.5,100.5
       parent: 1
+    - type: VgIdTag
+      idTag: "kitchen2"
   - uid: 17724
     components:
     - type: Transform
       pos: 152.5,104.5
       parent: 1
+    - type: VgIdTag
+      idTag: "kitchen"
 - proto: VgShuttleDiagonalWallSmooth
   entities:
   - uid: 17725

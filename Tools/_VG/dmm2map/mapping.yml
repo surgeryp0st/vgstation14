@@ -202,12 +202,13 @@ atoms:
   /obj/machinery/door/table/reinforced: {proto: VgTableDoorReinforced, rot: dir, access: true}
   /obj/machinery/door/window/brigdoor: {proto: VgWindoorSecure, id_tag: VgIdTag, rot: dir, states: {right: VgWindoorRight, left: VgWindoor, rightsecure: VgWindoorSecureRight}}
   # Blast doors and shutters mapped with density = 0 start open.
-  /obj/machinery/door/poddoor: {proto: VgBlastDoor, open: VgBlastDoorOpen, id_tag: VgIdTag}
-  /obj/machinery/door/poddoor/shutters: {proto: VgShutters, open: VgShuttersOpen, rot: dir}
+  # vg13 blast doors have one look; here they turn to lie along their run of walls, windows and doors (`rot: run`).
+  /obj/machinery/door/poddoor: {proto: VgBlastDoor, open: VgBlastDoorOpen, id_tag: VgIdTag, rot: run}
+  /obj/machinery/door/poddoor/shutters: {proto: VgShutters, open: VgShuttersOpen, id_tag: VgIdTag, rot: dir}
   # preopen types start open by their type's density, which the map doesn't repeat.
-  /obj/machinery/door/poddoor/preopen: {proto: VgBlastDoorOpen, open: VgBlastDoorOpen, id_tag: VgIdTag}
-  /obj/machinery/door/poddoor/shutters/preopen: {proto: VgShuttersOpen, open: VgShuttersOpen, rot: dir}
-  /obj/machinery/door/poddoor/glass: {proto: ShuttersWindow, open: ShuttersWindowOpen}
+  /obj/machinery/door/poddoor/preopen: {proto: VgBlastDoorOpen, open: VgBlastDoorOpen, id_tag: VgIdTag, rot: run}
+  /obj/machinery/door/poddoor/shutters/preopen: {proto: VgShuttersOpen, open: VgShuttersOpen, id_tag: VgIdTag, rot: dir}
+  /obj/machinery/door/poddoor/glass: {proto: ShuttersWindow, open: ShuttersWindowOpen, id_tag: VgIdTag}
 
   # vg13 light fixtures: the dir is the wall they hang on.
   /obj/machinery/light: {proto: VgLightFixture, rot: dir}
@@ -337,7 +338,9 @@ atoms:
   /obj/machinery/newscaster: {drop: true}
   /obj/machinery/status_display: {proto: VgStatusDisplay}
   /obj/machinery/light_switch: {proto: VgLightSwitch}
-  /obj/machinery/door_control: {proto: VgDoorControl}
+  # Buttons find the blast doors, shutters or airlocks with their id_tag (VgDoorControlSystem).
+  /obj/machinery/door_control: {proto: VgDoorControl, name: true, access: true, fields: {VgDoorControl: {idTag: id_tag, normalDoorControl: "?normaldoorcontrol", specialFunctions: specialfunctions, range: range}}}
+  /obj/machinery/door_control/mapped/box_armoury: {proto: VgDoorControlArmoury, access: true}
   /obj/machinery/hologram/holopad: {drop: true}
   /obj/item/device/radio/intercom: {proto: VgIntercom, rot: dir, wall: true}
   # Station fixtures: vg13 icons where Resources/Prototypes/_VG/Entities/Structures/station_objects.yml has them,

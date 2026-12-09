@@ -4,6 +4,9 @@
   parent: BlastDoor
   id: VgBlastDoor
   components:
+  # dmm2map turns a blast door in a north-south run a quarter (SS14's blast door can't be turned).
+  - type: Transform
+    noRot: false
   - type: Sprite
     sprite: _VG/obj/doors/blastdoor.rsi
     layers:
@@ -13,6 +16,8 @@
       sprite: Structures/Doors/Airlocks/Effects/airlock-effects.rsi
       map: ["enum.WeldableLayers.BaseWelded"]
   - type: Door
+    # vg13 open_layer BELOW_TABLE_LAYER: an open blast door is drawn under the windows, grilles and tables over it.
+    openDrawDepth: HighFloorObjects
     openingAnimationTime: 0.6
     closingAnimationTime: 0.6
     openSound:
@@ -26,6 +31,7 @@
   suffix: Open
   components:
   - type: Door
+    openDrawDepth: HighFloorObjects
     state: Open
     openingAnimationTime: 0.6
     closingAnimationTime: 0.6
