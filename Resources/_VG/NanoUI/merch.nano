@@ -1,0 +1,20 @@
+<!-- vg13's merch computer (tgui/packages/tgui/interfaces/Merch.tsx, code/game/machinery/computer/store.dm): Central
+     Command's store by category; Buy charges the ID card you hold or wear. Data: VgMerchSystem.OnData. -->
+<row label="PIN (if your account asks):"><input local="pin" placeholder="PIN" width="90"/></row>
+{{for c in categories}}
+  <section title="{{c.name}}">
+    {{for i in c.items}}
+      <hbox gap="6" valign="center">
+        <sprite proto="{{i.proto}}"/>
+        <vbox gap="1">
+          <hbox gap="6" valign="center">
+            <b>{{i.name}}</b>
+            <button act="buy" arg-item="{{i.id}}" arg-pin="{{local.pin ?? ''}}" icon="cart" enabled="{{!dispensing && i.stock != 0}}">{{'$' + i.cost}}</button>
+            {{if i.stock > 0}}<i>{{i.stock}} left</i>{{else if i.stock == 0}}<bad>Sold out</bad>{{/if}}
+          </hbox>
+          <flow>{{i.desc}}</flow>
+        </vbox>
+      </hbox>
+    {{/for}}
+  </section>
+{{/for}}

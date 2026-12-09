@@ -28,7 +28,7 @@ public sealed class VgVendomatPackSystem : EntitySystem
     [Dependency] private StackSystem _stack = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
-    private static readonly SoundSpecifier Hiss = new SoundPathSpecifier("/Audio/_VG/machines/hiss.ogg");
+    private static readonly SoundSpecifier Hiss = new SoundPathSpecifier("/Audio/_VG/Machines/hiss.ogg");
 
     public override void Initialize()
     {

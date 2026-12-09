@@ -151,7 +151,6 @@
 1	/obj/structure/reagent_dispensers/corn_oil_tank
 1	/obj/effect/decal/cleanable/crayon/fuckyou fuckyou
 1	/obj/machinery/sewing_machine
-1	/obj/machinery/computer/merch
 1	/obj/structure/mannequin/wood
 1	/obj/item/weapon/reagent_containers/food/drinks/coffee
 1	/obj/item/device/destTagger
