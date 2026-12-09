@@ -1392,7 +1392,13 @@
       VgPenMulti: 3
       VgPaintingBrush: 2
       VgPaintRoller: 2
+      VgPalette: 2
       VgBottleAcetone: 3
+      VgCanvas: 3
+      VgCanvasLandscape: 3
+      VgCanvasPortrait: 3
+      VgCanvasLarge: 3
+      VgEasel: 2
     contrabandInventory:
       VgPipe: 2
       VgFoodOmelette: 3
@@ -1405,7 +1411,13 @@
     VgPenMulti: 20
     VgPaintingBrush: 10
     VgPaintRoller: 20
+    VgPalette: 10
     VgBottleAcetone: 30
+    VgCanvas: 10
+    VgCanvasLandscape: 10
+    VgCanvasPortrait: 10
+    VgCanvasLarge: 10
+    VgEasel: 20
     VgPipe: 40
   ads:
   - vg-vend-art-ad-1

@@ -1011,3 +1011,13 @@
 /obj/item/weapon/reagent_containers/glass/metal_bucket/paint: VgPaintBucket
 /obj/item/weapon/reagent_containers/glass/metal_bucket: VgMetalBucket
 /obj/item/weapon/storage/toolbox/paint: VgToolboxPaint
+/obj/item/mounted/frame/painting/custom: VgCanvas
+/obj/item/mounted/frame/painting/custom/landscape: VgCanvasLandscape
+/obj/item/mounted/frame/painting/custom/portrait: VgCanvasPortrait
+/obj/item/mounted/frame/painting/custom/large: VgCanvasLarge
+/obj/structure/painting/custom: VgCanvas
+/obj/structure/painting/custom/landscape: VgCanvasLandscape
+/obj/structure/painting/custom/portrait: VgCanvasPortrait
+/obj/structure/painting/custom/large: VgCanvasLarge
+/obj/structure/easel: VgEasel
+/obj/item/palette: VgPalette

@@ -484,6 +484,7 @@ public sealed partial class VgPaintSystem : EntitySystem
 
         tool.Color = pigment.WithAlpha(VgPaint.MixAlpha(solution.Contents) / 255f);
         tool.Light = VgPaint.MaxLight(solution);
+        tool.Components = VgPaint.PigmentNames(solution, _proto);
         tool.Dna.Clear();
         foreach (var (reagent, _) in solution.Contents)
         {
@@ -511,6 +512,7 @@ public sealed partial class VgPaintSystem : EntitySystem
     {
         ent.Comp.Color = null;
         ent.Comp.Light = VgPaintLight.None;
+        ent.Comp.Components.Clear();
         ent.Comp.Dna.Clear();
         Dirty(ent);
     }

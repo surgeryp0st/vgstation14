@@ -4,7 +4,8 @@
     python3 Tools/_VG/painting/gen_paint.py [../vgstation13]
 
 Writes:
-  Resources/Textures/_VG/obj/painting_items.rsi  the buckets, brush and roller, painter's toolbox and acetone bottle,
+  Resources/Textures/_VG/obj/painting_items.rsi  the buckets, brush and roller, palette, canvas frames, painter's toolbox and
+      acetone bottle,
       their paint overlays, in-hand and worn
       states (`<state>-inhand-left`, `<state>-equipped-HELMET`) and the roller's mode icons (`radial-<mode>`).
   Resources/Textures/_VG/turf/paint.rsi  what paint looks like on each floor and wall the port has: `f-<look>` is a
@@ -56,14 +57,20 @@ def items():
     parts = [(ITEMS, s, s) for s in ['paint_bucket', 'paint_cover', 'nano_bucket', 'nano_cover', 'paint_inside',
                                      'paint_pigments', 'paint_spots1', 'paint_spots2', 'paint_spots3', 'paint_spots4',
                                      'painting_brush', 'painting_brush_overlay', 'painting_brush_glint', 'paint_roller',
-                                     'paint_roller_overlay']]
+                                     'paint_roller_overlay', 'palette', 'frame', 'frame_landscape', 'frame_portrait',
+                                     'frame_large']]
+    parts += [(ITEMS, f'palette-color{i}', f'palette-color{i}') for i in range(1, 13)]
     for held in ('paint_bucket', 'nano_bucket', 'paint_pigments', 'painting_brush', 'brush_pigments', 'paint_roller',
-                 'paint_roller_pigments', 'toolbox_paint'):
+                 'paint_roller_pigments', 'toolbox_paint', 'palette', 'palette-color1', 'palette-color2',
+                 'palette-color3', 'palette-color4'):
         parts += [(LEFT, held, held + '-inhand-left'), (RIGHT, held, held + '-inhand-right')]
     for worn in ('paint_bucket', 'nano_bucket', 'paint_pigments'):
         parts.append((HEAD, worn, worn + '-equipped-HELMET'))
     parts += [(RADIAL, m, 'radial-' + m) for m in MODES]
     parts.append((STORAGE, 'toolbox_paint', 'toolbox_paint'))
+    # A canvas in hand (vg13 /obj/item/mounted/frame/painting's item_state).
+    parts += [('icons/mob/in-hand/left/misc_tools.dmi', 'painting', 'painting-inhand-left'),
+              ('icons/mob/in-hand/right/misc_tools.dmi', 'painting', 'painting-inhand-right')]
     parts.append(('icons/obj/chemical.dmi', 'acetonebottle', 'acetonebottle'))
     out = os.path.join(TEX, 'obj', 'painting_items.rsi')
     gen_cigs.assemble(out, parts, keep_existing=True)  # the easel is already there

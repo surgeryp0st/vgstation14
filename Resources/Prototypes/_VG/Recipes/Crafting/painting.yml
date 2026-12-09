@@ -1,4 +1,5 @@
-# vg13 stack_recipes.dm: a metal bucket from three metal sheets (3 seconds), a painting brush from a plank.
+# vg13 stack_recipes.dm: a metal bucket from three metal sheets (3 seconds); from planks (1.5 seconds) a painting
+# brush (1), the canvases (2, 3, 3, 5) and a palette (3).
 
 - type: constructionGraph
   id: VgMetalBucket
@@ -41,5 +42,115 @@
   graph: VgPaintingBrush
   startNode: start
   targetNode: brush
+  category: construction-category-misc
+  objectType: Item
+
+- type: constructionGraph
+  id: VgCanvas
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: item
+      steps:
+      - material: WoodPlank
+        amount: 2
+        doAfter: 1.5
+  - node: item
+    entity: VgCanvas
+
+- type: construction
+  id: VgCanvas
+  graph: VgCanvas
+  startNode: start
+  targetNode: item
+  category: construction-category-misc
+  objectType: Item
+
+- type: constructionGraph
+  id: VgCanvasPortrait
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: item
+      steps:
+      - material: WoodPlank
+        amount: 3
+        doAfter: 1.5
+  - node: item
+    entity: VgCanvasPortrait
+
+- type: construction
+  id: VgCanvasPortrait
+  graph: VgCanvasPortrait
+  startNode: start
+  targetNode: item
+  category: construction-category-misc
+  objectType: Item
+
+- type: constructionGraph
+  id: VgCanvasLandscape
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: item
+      steps:
+      - material: WoodPlank
+        amount: 3
+        doAfter: 1.5
+  - node: item
+    entity: VgCanvasLandscape
+
+- type: construction
+  id: VgCanvasLandscape
+  graph: VgCanvasLandscape
+  startNode: start
+  targetNode: item
+  category: construction-category-misc
+  objectType: Item
+
+- type: constructionGraph
+  id: VgCanvasLarge
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: item
+      steps:
+      - material: WoodPlank
+        amount: 5
+        doAfter: 1.5
+  - node: item
+    entity: VgCanvasLarge
+
+- type: construction
+  id: VgCanvasLarge
+  graph: VgCanvasLarge
+  startNode: start
+  targetNode: item
+  category: construction-category-misc
+  objectType: Item
+
+- type: constructionGraph
+  id: VgPalette
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: item
+      steps:
+      - material: WoodPlank
+        amount: 3
+        doAfter: 1.5
+  - node: item
+    entity: VgPalette
+
+- type: construction
+  id: VgPalette
+  graph: VgPalette
+  startNode: start
+  targetNode: item
   category: construction-category-misc
   objectType: Item

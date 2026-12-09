@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/painting_items.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/in-hand/left/arts_n_crafts.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/in-hand/right/arts_n_crafts.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/head.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/paint_radial.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/storage/storage.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/chemical.dmi",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/painting_items.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/in-hand/left/arts_n_crafts.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/in-hand/right/arts_n_crafts.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/head.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/paint_radial.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/storage/storage.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/in-hand/left/misc_tools.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/in-hand/right/misc_tools.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/chemical.dmi",
   "size": {
     "x": 32,
     "y": 32
@@ -62,6 +62,57 @@
       "name": "paint_roller_overlay"
     },
     {
+      "name": "palette"
+    },
+    {
+      "name": "palette-color1"
+    },
+    {
+      "name": "palette-color2"
+    },
+    {
+      "name": "palette-color3"
+    },
+    {
+      "name": "palette-color4"
+    },
+    {
+      "name": "palette-color5"
+    },
+    {
+      "name": "palette-color6"
+    },
+    {
+      "name": "palette-color7"
+    },
+    {
+      "name": "palette-color8"
+    },
+    {
+      "name": "palette-color9"
+    },
+    {
+      "name": "palette-color10"
+    },
+    {
+      "name": "palette-color11"
+    },
+    {
+      "name": "palette-color12"
+    },
+    {
+      "name": "frame"
+    },
+    {
+      "name": "frame_landscape"
+    },
+    {
+      "name": "frame_portrait"
+    },
+    {
+      "name": "frame_large"
+    },
+    {
       "name": "paint_bucket-inhand-left",
       "directions": 4
     },
@@ -87,6 +138,26 @@
     },
     {
       "name": "paint_roller_pigments-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "palette-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "palette-color1-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "palette-color2-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "palette-color3-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "palette-color4-inhand-left",
       "directions": 4
     },
     {
@@ -119,6 +190,26 @@
     },
     {
       "name": "paint_roller_pigments-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "palette-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "palette-color1-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "palette-color2-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "palette-color3-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "palette-color4-inhand-right",
       "directions": 4
     },
     {
@@ -163,6 +254,14 @@
     },
     {
       "name": "toolbox_paint"
+    },
+    {
+      "name": "painting-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "painting-inhand-right",
+      "directions": 4
     },
     {
       "name": "acetonebottle"

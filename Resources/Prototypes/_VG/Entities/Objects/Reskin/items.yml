@@ -1770,6 +1770,8 @@
     sprite: _VG/obj/reskin/pen.rsi
   - type: Item
     sprite: _VG/obj/reskin/pen.rsi
+  - type: VgPaintUtensil
+    color: '#000000'
 
 # vg13 /obj/item/weapon/pen/blue
 - type: entity
@@ -1782,6 +1784,8 @@
     sprite: _VG/obj/reskin/penblue.rsi
   - type: Item
     sprite: _VG/obj/reskin/penblue.rsi
+  - type: VgPaintUtensil
+    color: '#0000FF'
 
 # vg13 /obj/item/weapon/pen/red
 - type: entity
@@ -1794,6 +1798,8 @@
     sprite: _VG/obj/reskin/penred.rsi
   - type: Item
     sprite: _VG/obj/reskin/penred.rsi
+  - type: VgPaintUtensil
+    color: '#FF0000'
 
 # vg13 /obj/item/weapon/pen/multi
 - type: entity
@@ -1818,6 +1824,8 @@
     sprite: _VG/obj/reskin/penfountain.rsi
   - type: Item
     sprite: _VG/obj/reskin/penfountain.rsi
+  - type: VgPaintUtensil
+    color: '#000000'
 
 # vg13 /obj/item/weapon/pen/fountain/cap
 - type: entity

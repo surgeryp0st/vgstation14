@@ -1,5 +1,5 @@
-# vg13 /obj/structure/easel (painting/easel.dm): a dense wooden stand; a wrench takes it apart into three planks.
-# Not ported: custom canvases to paint and rest on it (vg13's painting editor), burning.
+# vg13 /obj/structure/easel (painting/easel.dm): a dense wooden stand a canvas rests on (VgCanvasSystem); a wrench
+# takes it apart into three planks. Not ported: burning.
 - type: entity
   parent: BaseStructure
   id: VgEasel
@@ -18,8 +18,10 @@
     # vg13 update_icon() with no canvas: the rest at 10-2 px up, the holder at 24.
     - state: easel_rest
       offset: 0,0.25
+      map: [ "rest" ]
     - state: easel_holder
       offset: 0,0.75
+      map: [ "holder" ]
   - type: Icon
     sprite: _VG/obj/painting_items.rsi
     state: easel
@@ -45,6 +47,7 @@
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
+  - type: VgEasel
   - type: VgWrenchDismantle
     stack: WoodPlank
     amount: 3

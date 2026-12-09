@@ -180,11 +180,11 @@
 # Paperwork
 - { vg: /obj/item/weapon/paper, id: VgPaper, ss14: Paper, keep: "paper_stamp-.*", same: true, states: { paper_words: "~:paper_words", paper_stamp-centcom: ":paper_stamp-cent" } }
 - { vg: /obj/item/weapon/paper_bin, id: VgPaperBin, ss14: PaperBin, states: { paper_bin1: ":paper_bin_+:paper_bin_blank" } }
-- { vg: /obj/item/weapon/pen, id: VgPen, ss14: Pen }
-- { vg: /obj/item/weapon/pen/blue, id: VgPenBlue, base: VgPen }
-- { vg: /obj/item/weapon/pen/red, id: VgPenRed, base: VgPen }
+- { vg: /obj/item/weapon/pen, id: VgPen, ss14: Pen, components: [ { type: VgPaintUtensil, color: '#000000' } ] }
+- { vg: /obj/item/weapon/pen/blue, id: VgPenBlue, base: VgPen, components: [ { type: VgPaintUtensil, color: '#0000FF' } ] }
+- { vg: /obj/item/weapon/pen/red, id: VgPenRed, base: VgPen, components: [ { type: VgPaintUtensil, color: '#FF0000' } ] }
 - { vg: /obj/item/weapon/pen/multi, id: VgPenMulti, base: VgPen }
-- { vg: /obj/item/weapon/pen/fountain, id: VgPenFountain, ss14: LuxuryPen }
+- { vg: /obj/item/weapon/pen/fountain, id: VgPenFountain, ss14: LuxuryPen, components: [ { type: VgPaintUtensil, color: '#000000' } ] }
 - { vg: /obj/item/weapon/pen/fountain/cap, id: VgPenFountainCap, ss14: PenCap }
 - { vg: /obj/item/weapon/folder, id: VgFolder, ss14: BoxFolderGreyEmpty, layers: [ { state: icon } ] }
 - { vg: /obj/item/weapon/folder/black, id: VgFolderBlack, ss14: BoxFolderBlackEmpty, layers: [ { state: icon } ] }

@@ -506,6 +506,10 @@
   - VgCableCoilRandomToolbox
   - VgCableCoilWhite
   - VgCableCoilYellow
+  - VgCanvas
+  - VgCanvasLandscape
+  - VgCanvasLarge
+  - VgCanvasPortrait
   - VgCartridge
   - VgCartridgeAtmos
   - VgCartridgeCamera
@@ -593,6 +597,7 @@
   - VgDrinkSodaCansCola
   - VgDrinkingGlass
   - VgDropper
+  - VgEasel
   - VgFirstAid
   - VgFirstAidEmpty
   - VgFirstAidFire
@@ -806,6 +811,7 @@
   - VgPaintBucketYellow
   - VgPaintRoller
   - VgPaintingBrush
+  - VgPalette
   - VgPda
   - VgPdaCaptain
   - VgPdaGeneticist

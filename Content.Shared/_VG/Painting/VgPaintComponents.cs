@@ -94,6 +94,10 @@ public sealed partial class VgPaintToolComponent : Component
     [DataField]
     public HashSet<string> Dna = new();
 
+    /// <summary>vg13 painting_brush component: the names of the pigments on it, for the paintings it makes.</summary>
+    [DataField, AutoNetworkedField]
+    public List<string> Components = new();
+
     /// <summary>
     ///     A roller (vg13 /obj/item/paint_roller) paints floors in strokes; a brush (painting_brush) paints people and
     ///     writes on floors.

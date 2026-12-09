@@ -1,0 +1,830 @@
+using System.Numerics;
+using System.Linq;
+using Content.Shared._VG.Cosmetics;
+using Content.Shared._VG.Painting;
+using Content.Shared._VG.Popups;
+using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Crayon;
+using Content.Shared.DoAfter;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Interaction;
+using Content.Shared.Interaction.Events;
+using Content.Shared.Nutrition.EntitySystems;
+using Content.Shared.Stacks;
+using Content.Shared.Storage;
+using Content.Shared.Tag;
+using Content.Shared.Tools.Systems;
+using Robust.Server.GameObjects;
+using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
+using Robust.Shared.Timing;
+
+namespace Content.Server._VG.Painting;
+
+/// <summary>
+///     vg13 custom paintings (paintings_custom.dm, easel.dm, palette.dm, custom_painting_datum.dm): canvases painted on
+///     in a painting window with a brush, pen, crayon or hair dye, hung on walls or put on easels; palettes that keep
+///     colours to mix on the brush.
+/// </summary>
+public sealed class VgCanvasSystem : EntitySystem
+{
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private MetaDataSystem _meta = default!;
+    [Dependency] private OpenableSystem _openable = default!;
+    [Dependency] private PointLightSystem _light = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedMapSystem _maps = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private SharedStackSystem _stack = default!;
+    [Dependency] private SharedToolSystem _tool = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private TagSystem _tags = default!;
+    [Dependency] private VgPopupSystem _popup = default!;
+
+    private static readonly ProtoId<TagPrototype> SoapTag = "Soap";
+    private static readonly ProtoId<TagPrototype> WindowTag = "Window";
+    private static readonly SoundSpecifier HangSound = new SoundPathSpecifier("/Audio/_VG/Items/deconstruct.ogg", AudioParams.Default.WithVolume(-6));
+    private static readonly SoundSpecifier TakeSound = new SoundPathSpecifier("/Audio/_VG/Hallucination/thudswoosh.ogg", AudioParams.Default.WithVolume(-6));
+    private static readonly SoundSpecifier ShatterSound = new SoundCollectionSpecifier("GlassBreak");
+
+    /// <summary>vg13 crayons' shadeColour, by mainColour.</summary>
+    private static readonly Dictionary<string, Color> CrayonShades = new()
+    {
+        ["#DA0000"] = Color.FromHex("#810C0C"),
+        ["#FF9300"] = Color.FromHex("#A55403"),
+        ["#FFF200"] = Color.FromHex("#886422"),
+        ["#A8E61D"] = Color.FromHex("#61840F"),
+        ["#00B7EF"] = Color.FromHex("#0082A8"),
+        ["#DA00FF"] = Color.FromHex("#810CFF"),
+        ["#222222"] = Color.FromHex("#000000"),
+        ["#FFFFFF"] = Color.FromHex("#000000"),
+    };
+
+    /// <summary>A painter's work waiting on the three seconds it takes to put it down.</summary>
+    private readonly Dictionary<(EntityUid Canvas, EntityUid User), VgCanvasSubmitMessage> _pending = new();
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<VgCanvasComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<VgCanvasComponent, InteractUsingEvent>(OnInteractUsing);
+        SubscribeLocalEvent<VgCanvasComponent, AfterInteractEvent>(OnCanvasAfterInteract);
+        SubscribeLocalEvent<VgCanvasComponent, InteractHandEvent>(OnInteractHand);
+        SubscribeLocalEvent<VgCanvasComponent, VgCanvasWorkDoAfterEvent>(OnWork);
+        SubscribeLocalEvent<VgCanvasComponent, VgCanvasSubmitDoAfterEvent>(OnSubmitDone);
+        SubscribeLocalEvent<VgCanvasComponent, ComponentShutdown>(OnCanvasShutdown);
+        Subs.BuiEvents<VgCanvasComponent>(VgCanvasUiKey.Key, subs =>
+        {
+            subs.Event<VgCanvasSubmitMessage>(OnSubmit);
+            subs.Event<VgCanvasPickColorMessage>(OnPickColor);
+        });
+
+        SubscribeLocalEvent<VgEaselComponent, InteractUsingEvent>(OnEaselInteractUsing);
+        SubscribeLocalEvent<VgEaselComponent, EntityTerminatingEvent>(OnEaselTerminating);
+
+        SubscribeLocalEvent<VgPaletteComponent, InteractUsingEvent>(OnPaletteInteractUsing);
+        SubscribeLocalEvent<VgPaletteComponent, UseInHandEvent>(OnPaletteUseInHand);
+        SubscribeLocalEvent<VgPaletteComponent, VgPaletteWashDoAfterEvent>(OnPaletteWashed);
+        Subs.BuiEvents<VgPaletteComponent>(VgPaletteUiKey.Key, subs =>
+        {
+            subs.Event<VgPaletteApplyMessage>(OnPaletteApply);
+            subs.Event<VgPaletteDuplicateMessage>(OnPaletteDuplicate);
+            subs.Event<VgPaletteDeleteMessage>(OnPaletteDelete);
+            subs.Event<VgPaletteWashMessage>(OnPaletteWash);
+        });
+    }
+
+    #region Canvas
+
+    private void OnMapInit(Entity<VgCanvasComponent> ent, ref MapInitEvent args)
+    {
+        if (ent.Comp.Bitmap.Count != ent.Comp.Width * ent.Comp.Height || ent.Comp.Nanomap.Count != ent.Comp.Bitmap.Count)
+            VgCanvas.Blank(ent.Comp);
+        UpdateCanvas(ent);
+    }
+
+    /// <summary>vg13 update_painting(): the name and plaque, the glow.</summary>
+    public void UpdateCanvas(Entity<VgCanvasComponent> ent)
+    {
+        var canvas = ent.Comp;
+        string name, desc;
+        if (VgCanvas.IsBlank(canvas))
+        {
+            name = Loc.GetString(canvas.BaseName);
+            desc = Loc.GetString(canvas.BaseDesc);
+        }
+        else
+        {
+            var materials = VgCanvas.Materials(canvas.Components);
+            name = canvas.Title != string.Empty ? canvas.Title : Loc.GetString("vg-canvas-untitled");
+            if (canvas.Author != string.Empty)
+                name += ", " + (materials != string.Empty ? materials + " " : string.Empty) + Loc.GetString("vg-canvas-by", ("author", canvas.Author));
+            else if (materials != string.Empty)
+                name += ", " + materials;
+            desc = canvas.Description != string.Empty
+                ? Loc.GetString("vg-canvas-plaque", ("text", canvas.Description))
+                : Loc.GetString("vg-canvas-meaning");
+        }
+
+        if (canvas.Glass)
+            desc += "\n" + Loc.GetString("vg-canvas-glass");
+
+        _meta.SetEntityName(ent, name);
+        _meta.SetEntityDescription(ent, desc);
+
+        // vg13 luminosity = 2 * has_nano_paint, on the wall.
+        if (canvas.Hung)
+        {
+            if (VgCanvas.Glows(canvas))
+            {
+                var light = _light.EnsureLight(ent);
+                _light.SetRadius(ent, 2f, light);
+                _light.SetEnergy(ent, 0.6f, light);
+                _light.SetEnabled(ent, true, light);
+            }
+            else if (TryComp<PointLightComponent>(ent, out var light))
+            {
+                _light.SetEnabled(ent, false, light);
+            }
+        }
+
+        Dirty(ent);
+    }
+
+    /// <summary>The same painting on another canvas (vg13 set_painting_data() between item and structure).</summary>
+    private void CopyCanvas(VgCanvasComponent from, Entity<VgCanvasComponent> to)
+    {
+        var c = to.Comp;
+        c.Width = from.Width;
+        c.Height = from.Height;
+        c.OffsetX = from.OffsetX;
+        c.OffsetY = from.OffsetY;
+        c.BaseColor = from.BaseColor;
+        c.Bitmap = new List<Color>(from.Bitmap);
+        c.Nanomap = new List<Color>(from.Nanomap);
+        c.Title = from.Title;
+        c.Author = from.Author;
+        c.Description = from.Description;
+        c.Components = new List<string>(from.Components);
+        c.Framed = from.Framed;
+        c.Glass = from.Glass;
+        c.Base = from.Base;
+        c.Frame = from.Frame;
+        c.BaseName = from.BaseName;
+        c.BaseDesc = from.BaseDesc;
+        UpdateCanvas(to);
+    }
+
+    private Entity<VgCanvasComponent> Convert(Entity<VgCanvasComponent> ent, Robust.Shared.Map.EntityCoordinates coords)
+    {
+        var other = Spawn(ent.Comp.Other, coords);
+        var comp = EnsureComp<VgCanvasComponent>(other);
+        CopyCanvas(ent.Comp, (other, comp));
+        QueueDel(ent);
+        return (other, comp);
+    }
+
+    /// <summary>vg13 mounted frame do_build(): hung on the wall next to the user, drawn on it.</summary>
+    private void OnCanvasAfterInteract(Entity<VgCanvasComponent> ent, ref AfterInteractEvent args)
+    {
+        if (args.Handled || !args.CanReach || ent.Comp.Hung || args.Target is not { } wall || !Mountable(wall))
+            return;
+
+        var user = args.User;
+        var userXform = Transform(user);
+        if (userXform.GridUid is not { } grid || !TryComp(grid, out MapGridComponent? gridComp))
+            return;
+
+        var tile = _maps.TileIndicesFor(grid, gridComp, userXform.Coordinates);
+        var delta = _maps.TileIndicesFor(grid, gridComp, Transform(wall).Coordinates) - tile;
+        if (Math.Abs(delta.X) + Math.Abs(delta.Y) != 1)
+            return;
+
+        args.Handled = true;
+        _popup.Self(user, Loc.GetString("vg-canvas-hang", ("canvas", ent.Owner), ("wall", wall)), null);
+        var hung = Convert(ent, _maps.GridTileToLocal(grid, gridComp, tile));
+        hung.Comp.HangOffset = new Vector2(delta.X, delta.Y);
+        Dirty(hung);
+        _audio.PlayPvs(HangSound, hung);
+    }
+
+    private bool Mountable(EntityUid uid) =>
+        EntityManager.ComponentFactory.TryGetRegistration("Wall", out var wall) && HasComp(uid, wall.Type)
+        || _tags.HasTag(uid, WindowTag);
+
+    /// <summary>vg13 /obj/structure/painting attack_hand(): taken off the wall or the easel.</summary>
+    private void OnInteractHand(Entity<VgCanvasComponent> ent, ref InteractHandEvent args)
+    {
+        if (args.Handled || !ent.Comp.Hung)
+            return;
+
+        args.Handled = true;
+        var user = args.User;
+        _popup.Self(user, Loc.GetString("vg-canvas-take", ("canvas", ent.Owner)), null);
+        _audio.PlayPvs(TakeSound, ent);
+        var item = Convert(ent, Transform(ent).Coordinates);
+        _hands.TryPickupAnyHand(user, item);
+    }
+
+    private void OnCanvasShutdown(Entity<VgCanvasComponent> ent, ref ComponentShutdown args)
+    {
+        if (ent.Comp.Easel is { } easel && TryComp<VgEaselComponent>(easel, out var comp) && comp.Canvas == ent.Owner)
+        {
+            comp.Canvas = null;
+            Dirty(easel, comp);
+        }
+    }
+
+    private void OnInteractUsing(Entity<VgCanvasComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        var user = args.User;
+        var used = args.Used;
+        var canvas = ent.Comp;
+
+        // Painting.
+        if (Utensil(user, used) is { Palette.Count: > 0 } utensil)
+        {
+            args.Handled = true;
+            if (canvas.Glass)
+            {
+                _popup.Self(user, Loc.GetString("vg-canvas-glass-stops-paint", ("canvas", ent.Owner)), null);
+                return;
+            }
+
+            if (!_ui.TryOpenUi(ent.Owner, VgCanvasUiKey.Key, user))
+                return;
+            _ui.ServerSendUiMessage(ent.Owner, VgCanvasUiKey.Key, new VgCanvasUtensilMessage(utensil), user);
+            return;
+        }
+
+        // Pouring.
+        if (_solutions.TryGetDrainableSolution(used, out _, out var solution) && !_openable.IsClosed(used))
+        {
+            if (canvas.Glass || solution.Volume <= 0)
+                return;
+
+            args.Handled = true;
+            _popup.Self(user, Loc.GetString(canvas.Hung ? "vg-canvas-splash" : "vg-canvas-pour", ("container", used), ("canvas", ent.Owner)), null);
+            StartWork(ent, user, used, VgCanvasWork.Pour, TimeSpan.FromSeconds(1));
+            return;
+        }
+
+        // Covering with a roller.
+        if (TryComp<VgPaintToolComponent>(used, out var roller) && roller.Roller)
+        {
+            if (canvas.Glass)
+                return;
+
+            args.Handled = true;
+            if (roller.Color == null)
+            {
+                if (!canvas.Hung)
+                {
+                    _popup.Self(user, Loc.GetString("vg-canvas-roller-empty"), null);
+                    return;
+                }
+
+                _popup.Self(user, Loc.GetString("vg-canvas-roller-smear"), null);
+            }
+            else
+            {
+                _popup.Self(user, Loc.GetString("vg-canvas-roller-cover", ("canvas", ent.Owner), ("roller", used)), null);
+            }
+
+            StartWork(ent, user, used, VgCanvasWork.Roll, TimeSpan.FromSeconds(1));
+            return;
+        }
+
+        // Cleaning.
+        if (_tags.HasTag(used, SoapTag))
+        {
+            args.Handled = true;
+            if (canvas.Glass)
+            {
+                _popup.Self(user, Loc.GetString("vg-canvas-glass-stops-clean", ("canvas", ent.Owner)), null);
+                return;
+            }
+
+            _popup.Self(user, Loc.GetString("vg-canvas-clean-start", ("canvas", ent.Owner)), null);
+            StartWork(ent, user, used, VgCanvasWork.Soap, TimeSpan.FromSeconds(2));
+            return;
+        }
+
+        if (!TryComp<StackComponent>(used, out var stack))
+        {
+            // Unframing.
+            if (canvas.Framed && _tool.HasQuality(used, "Prying"))
+            {
+                args.Handled = true;
+                _popup.Self(user, Loc.GetString("vg-canvas-unframe-start", ("canvas", ent.Owner)), null);
+                StartWork(ent, user, used, VgCanvasWork.Unframe, TimeSpan.FromSeconds(0.6));
+                return;
+            }
+
+            // Taking the glass off.
+            if (canvas.Glass && _tool.HasQuality(used, "Screwing"))
+            {
+                args.Handled = true;
+                canvas.Glass = false;
+                Spawn("SheetGlass1", Transform(user).Coordinates);
+                _popup.Self(user, Loc.GetString("vg-canvas-unglass", ("canvas", ent.Owner)), null);
+                UpdateCanvas(ent);
+            }
+
+            return;
+        }
+
+        // Framing.
+        if (stack.StackTypeId == "WoodPlank" && !canvas.Framed)
+        {
+            args.Handled = true;
+            if (!_stack.TryUse((used, stack), 1))
+                return;
+            canvas.Framed = true;
+            _popup.Self(user, Loc.GetString("vg-canvas-frame", ("canvas", ent.Owner)), null);
+            UpdateCanvas(ent);
+            return;
+        }
+
+        // Covering with glass.
+        if (stack.StackTypeId == "Glass" && !canvas.Glass)
+        {
+            args.Handled = true;
+            if (!canvas.Framed)
+            {
+                _popup.Self(user, Loc.GetString("vg-canvas-glass-needs-frame", ("canvas", ent.Owner)), null);
+                return;
+            }
+
+            if (!_stack.TryUse((used, stack), 1))
+                return;
+            canvas.Glass = true;
+            _popup.Self(user, Loc.GetString("vg-canvas-glass-on", ("canvas", ent.Owner)), null);
+            UpdateCanvas(ent);
+        }
+    }
+
+    private void StartWork(Entity<VgCanvasComponent> ent, EntityUid user, EntityUid used, VgCanvasWork work, TimeSpan delay)
+    {
+        _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, delay, new VgCanvasWorkDoAfterEvent(work), ent, ent, used)
+        {
+            BreakOnMove = true,
+            NeedHand = true,
+        });
+    }
+
+    private void OnWork(Entity<VgCanvasComponent> ent, ref VgCanvasWorkDoAfterEvent args)
+    {
+        if (args.Handled || args.Cancelled || args.Used is not { } used)
+            return;
+
+        args.Handled = true;
+        var user = args.User;
+        var canvas = ent.Comp;
+        var area = canvas.Width * canvas.Height;
+        var random = new System.Random(_random.Next());
+        switch (args.Work)
+        {
+            case VgCanvasWork.Pour:
+            {
+                if (!_solutions.TryGetDrainableSolution(used, out var soln, out var solution))
+                    return;
+
+                var cleaning = VgPaint.CleaningPercent(solution);
+                if (cleaning > 1)
+                {
+                    // Acetone or bleach.
+                    VgCanvas.Blank(canvas);
+                    _popup.Self(user, Loc.GetString("vg-canvas-wash", ("canvas", ent.Owner)), null);
+                }
+                else if (cleaning >= VgPaint.CleanerThreshold)
+                {
+                    // Water, or diluted cleaners.
+                    if (canvas.Hung)
+                    {
+                        VgCanvas.Smear(canvas, area / 2, 1, random);
+                        VgCanvas.Smear(canvas, area / 2, 2, random);
+                    }
+                    else
+                    {
+                        VgCanvas.Smear(canvas, area / 2, 3, random);
+                    }
+
+                    _popup.Self(user, Loc.GetString("vg-canvas-smear", ("canvas", ent.Owner)), null);
+                }
+                else
+                {
+                    if (VgPaint.PigmentColor(solution, _proto) is not { } color)
+                    {
+                        _popup.Self(user, Loc.GetString("vg-canvas-no-pigments", ("container", used)), null);
+                        return;
+                    }
+
+                    canvas.Components = VgPaint.PigmentNames(solution, _proto);
+                    VgCanvas.BucketFill(canvas, color.WithAlpha(1f), VgPaint.MaxLight(solution));
+                }
+
+                _audio.PlayPvs(VgPaintSystem.SloshSound, ent);
+                _solutions.SplitSolution(soln.Value, 5);
+                break;
+            }
+            case VgCanvasWork.Roll:
+            {
+                if (!TryComp<VgPaintToolComponent>(used, out var roller))
+                    return;
+
+                if (roller.Color is { } color)
+                {
+                    VgCanvas.BucketFill(canvas, color, roller.Light);
+                }
+                else
+                {
+                    VgCanvas.Smear(canvas, area / 2, 1, random);
+                    _audio.PlayPvs(VgPaintSystem.MopSound, ent);
+                }
+
+                break;
+            }
+            case VgCanvasWork.Soap:
+                VgCanvas.Blank(canvas);
+                break;
+            case VgCanvasWork.Unframe:
+            {
+                if (!canvas.Framed)
+                    return;
+
+                var coords = Transform(user).Coordinates;
+                if (canvas.Glass)
+                {
+                    canvas.Glass = false;
+                    if (canvas.Hung)
+                    {
+                        // vg13: the glass pops out and breaks.
+                        _popup.Self(user, Loc.GetString("vg-canvas-glass-breaks", ("canvas", ent.Owner)), null);
+                        _audio.PlayPvs(ShatterSound, ent);
+                        Spawn("ShardGlass", coords);
+                    }
+                    else
+                    {
+                        _popup.Self(user, Loc.GetString("vg-canvas-glass-pops", ("canvas", ent.Owner)), null);
+                        Spawn("SheetGlass1", coords);
+                    }
+                }
+
+                canvas.Framed = false;
+                Spawn("MaterialWoodPlank1", coords);
+                _popup.Self(user, Loc.GetString("vg-canvas-unframe", ("canvas", ent.Owner)), null);
+                break;
+            }
+        }
+
+        UpdateCanvas(ent);
+    }
+
+    #endregion
+
+    #region Painting window
+
+    /// <summary>vg13 /datum/painting_utensil: what <paramref name="user"/> can paint with holding <paramref name="item"/>.</summary>
+    public VgPaintUtensil? Utensil(EntityUid user, EntityUid item)
+    {
+        var utensil = new VgPaintUtensil();
+
+        if (TryComp<VgPaintUtensilComponent>(item, out var pen))
+        {
+            utensil.MaxStrength = VgCanvas.PencilStrength;
+            utensil.Palette.Add(new VgPaletteColor(pen.Color, VgPaintLight.None, new List<string>()));
+            utensil.BaseColor = pen.Color;
+            utensil.Components = new List<string> { pen.Component };
+        }
+        else if (TryComp<CrayonComponent>(item, out var crayon))
+        {
+            utensil.MaxStrength = VgCanvas.PencilStrength;
+            utensil.Components = new List<string> { "crayon" };
+            // Every crayon in a box held in the other hand.
+            foreach (var held in _hands.EnumerateHeld(user))
+            {
+                if (!TryComp<StorageComponent>(held, out var box))
+                    continue;
+                foreach (var inBox in box.Container.ContainedEntities)
+                {
+                    if (TryComp<CrayonComponent>(inBox, out var boxed))
+                        AddCrayon(utensil, boxed.Color);
+                }
+            }
+
+            AddCrayon(utensil, crayon.Color);
+            utensil.BaseColor = crayon.Color;
+        }
+        else if (TryComp<VgHairDyeComponent>(item, out var dye))
+        {
+            utensil.MaxStrength = VgCanvas.PencilStrength;
+            utensil.Palette.Add(new VgPaletteColor(dye.Color, VgPaintLight.None, new List<string>()));
+            utensil.BaseColor = dye.Color;
+            utensil.Components = new List<string> { "hair dye" };
+        }
+        else if (TryComp<VgPaintToolComponent>(item, out var brush) && !brush.Roller)
+        {
+            utensil.Components = new List<string>(brush.Components);
+            // A palette held in the other hand lends its colours.
+            foreach (var held in _hands.EnumerateHeld(user))
+            {
+                if (TryComp<VgPaletteComponent>(held, out var palette))
+                    utensil.Palette.AddRange(palette.Colors);
+            }
+
+            if (brush.Color is { } color)
+            {
+                if (!utensil.Palette.Any(p => VgCanvas.SameRgba(p.Color, color)))
+                    utensil.Palette.Add(new VgPaletteColor(color, brush.Light, new List<string>(brush.Components)));
+                utensil.BaseColor = color;
+                utensil.Light = brush.Light;
+            }
+        }
+        else
+        {
+            return null;
+        }
+
+        return utensil;
+    }
+
+    private static void AddCrayon(VgPaintUtensil utensil, Color main)
+    {
+        var shade = CrayonShades.TryGetValue(main.ToHexNoAlpha().ToUpperInvariant(), out var known)
+            ? known
+            : Color.InterpolateBetween(main, Color.Black, 0.4f);
+        utensil.Palette.Add(new VgPaletteColor(main, VgPaintLight.None, new List<string>()));
+        utensil.Palette.Add(new VgPaletteColor(shade, VgPaintLight.None, new List<string>()));
+    }
+
+    /// <summary>vg13 Topic() save: three seconds' work, holding something to paint with.</summary>
+    private void OnSubmit(Entity<VgCanvasComponent> ent, ref VgCanvasSubmitMessage args)
+    {
+        var user = args.Actor;
+        var size = ent.Comp.Width * ent.Comp.Height;
+        if (args.Bitmap.Count != size || args.Nanomap.Count != size || ent.Comp.Glass)
+            return;
+
+        if (_hands.GetActiveItem(user) is not { } held || Utensil(user, held) is not { Palette.Count: > 0 })
+        {
+            _popup.Self(user, Loc.GetString("vg-canvas-need-utensil"), null);
+            return;
+        }
+
+        _pending[(ent.Owner, user)] = args;
+        _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, TimeSpan.FromSeconds(3), new VgCanvasSubmitDoAfterEvent(), ent, ent, held)
+        {
+            BreakOnMove = true,
+            NeedHand = true,
+        });
+    }
+
+    private void OnSubmitDone(Entity<VgCanvasComponent> ent, ref VgCanvasSubmitDoAfterEvent args)
+    {
+        if (!_pending.Remove((ent.Owner, args.User), out var work) || args.Handled || args.Cancelled)
+            return;
+
+        args.Handled = true;
+        Paint(ent, args.User, work.Bitmap, work.Nanomap, work.Title, work.Author, work.Description);
+        _audio.PlayPvs(VgPaintSystem.MopSound, args.User);
+    }
+
+    /// <summary>The painter's work goes on the canvas, sanitized.</summary>
+    public void Paint(Entity<VgCanvasComponent> ent, EntityUid user, List<Color> bitmap, List<Color> nanomap, string title,
+        string author, string description)
+    {
+        var canvas = ent.Comp;
+        if (bitmap.Count != canvas.Width * canvas.Height || nanomap.Count != bitmap.Count)
+            return;
+
+        if (_hands.GetActiveItem(user) is { } held && Utensil(user, held) is { } utensil)
+        {
+            foreach (var component in utensil.Components)
+            {
+                if (!canvas.Components.Contains(component))
+                    canvas.Components.Add(component);
+            }
+        }
+
+        canvas.Bitmap = bitmap.Select(c => c.WithAlpha(1f)).ToList();
+        canvas.Nanomap = nanomap.Select(c => c.WithAlpha(1f)).ToList();
+        canvas.Title = Clip(title, VgCanvas.MaxName);
+        canvas.Author = Clip(author, VgCanvas.MaxName);
+        canvas.Description = Clip(description, VgCanvas.MaxDescription);
+        UpdateCanvas(ent);
+    }
+
+    private static string Clip(string text, int length)
+    {
+        text = text.Trim().Replace("\n", " ");
+        return text.Length > length ? text[..length] : text;
+    }
+
+    /// <summary>vg13 Topic() newcolor: the colour picked in the window goes on the brush.</summary>
+    private void OnPickColor(Entity<VgCanvasComponent> ent, ref VgCanvasPickColorMessage args)
+    {
+        var user = args.Actor;
+        if (_hands.GetActiveItem(user) is not { } held || !TryComp<VgPaintToolComponent>(held, out var brush) || brush.Roller)
+            return;
+
+        brush.Color = args.Color;
+        brush.Light = args.Light;
+        var picked = args.Color;
+        var fromPalette = _hands.EnumerateHeld(user)
+            .Select(h => CompOrNull<VgPaletteComponent>(h))
+            .SelectMany(p => p?.Colors ?? new List<VgPaletteColor>())
+            .FirstOrDefault(c => VgCanvas.SameRgba(c.Color, picked));
+        if (fromPalette.Components != null)
+            brush.Components = new List<string>(fromPalette.Components);
+        Dirty(held, brush);
+    }
+
+    #endregion
+
+    #region Easel
+
+    /// <summary>vg13 easel attackby(): a canvas rests on it.</summary>
+    private void OnEaselInteractUsing(Entity<VgEaselComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled || ent.Comp.Canvas != null || !TryComp<VgCanvasComponent>(args.Used, out var item) || item.Hung)
+            return;
+
+        args.Handled = true;
+        var user = args.User;
+        if (!_hands.TryDrop(user, args.Used, checkActionBlocker: false))
+            return;
+
+        var canvas = Convert((args.Used, item), Transform(ent).Coordinates);
+        canvas.Comp.Easel = ent.Owner;
+        Dirty(canvas);
+        ent.Comp.Canvas = canvas.Owner;
+        Dirty(ent);
+        _popup.Self(user, Loc.GetString("vg-easel-attach", ("canvas", canvas.Owner), ("easel", ent.Owner)), null);
+        _audio.PlayPvs(HangSound, ent);
+    }
+
+    /// <summary>vg13 easel Destroy() and wrenching: the canvas comes off as an item.</summary>
+    private void OnEaselTerminating(Entity<VgEaselComponent> ent, ref EntityTerminatingEvent args)
+    {
+        if (ent.Comp.Canvas is not { } canvas || TerminatingOrDeleted(canvas) || !TryComp<VgCanvasComponent>(canvas, out var comp))
+            return;
+
+        comp.Easel = null;
+        Convert((canvas, comp), Transform(ent).Coordinates);
+    }
+
+    #endregion
+
+    #region Palette
+
+    /// <summary>vg13 palette attackby(): a utensil's colour goes on the palette.</summary>
+    private void OnPaletteInteractUsing(Entity<VgPaletteComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled || Utensil(args.User, args.Used) is not { BaseColor: { } color } utensil)
+            return;
+
+        args.Handled = true;
+        ent.Comp.Colors.Add(new VgPaletteColor(color, utensil.Light, new List<string>(utensil.Components)));
+        Dirty(ent);
+        _popup.Self(args.User, Loc.GetString("vg-palette-add", ("palette", ent.Owner)), null);
+    }
+
+    private void OnPaletteUseInHand(Entity<VgPaletteComponent> ent, ref UseInHandEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        args.Handled = _ui.TryOpenUi(ent.Owner, VgPaletteUiKey.Key, args.User);
+    }
+
+    private Entity<VgPaintToolComponent>? HeldBrush(EntityUid user)
+    {
+        foreach (var held in _hands.EnumerateHeld(user))
+        {
+            if (TryComp<VgPaintToolComponent>(held, out var tool) && !tool.Roller)
+                return (held, tool);
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    ///     vg13 palette Topic() apply: the colour on a clean brush, or mixed with the brush's (RYB, or additive when
+    ///     nano paint is in it), both taking the mix.
+    /// </summary>
+    private void OnPaletteApply(Entity<VgPaletteComponent> ent, ref VgPaletteApplyMessage args)
+    {
+        var user = args.Actor;
+        if (args.Index < 0 || args.Index >= ent.Comp.Colors.Count)
+            return;
+        if (HeldBrush(user) is not { } brush)
+        {
+            _popup.Self(user, Loc.GetString("vg-palette-need-brush", ("palette", ent.Owner)), null);
+            return;
+        }
+
+        var entry = ent.Comp.Colors[args.Index];
+        if (brush.Comp.Color is not { } brushColor)
+        {
+            brush.Comp.Color = entry.Color;
+            brush.Comp.Light = entry.Light;
+            brush.Comp.Components = new List<string>(entry.Components);
+            _popup.Self(user, Loc.GetString("vg-palette-apply", ("brush", brush.Owner)), null);
+        }
+        else
+        {
+            var strength = Math.Clamp(args.Strength, 0f, 1f);
+            foreach (var component in entry.Components)
+            {
+                if (!brush.Comp.Components.Contains(component))
+                    brush.Comp.Components.Add(component);
+            }
+
+            Color mixed;
+            VgPaintLight light;
+            if (entry.Light == VgPaintLight.Full || brush.Comp.Light == VgPaintLight.Full)
+            {
+                mixed = VgPaint.AddRgb(entry.Color, brushColor, strength);
+                light = VgPaintLight.Full;
+            }
+            else
+            {
+                mixed = Content.Shared._VG.Cleaning.VgRyb.Blend(brushColor, entry.Color, strength);
+                light = entry.Light == VgPaintLight.Limited && brush.Comp.Light == VgPaintLight.Limited
+                    ? VgPaintLight.Limited
+                    : VgPaintLight.None;
+            }
+
+            // vg13 keeps the palette colour's own light unless nano paint got in it.
+            entry = new VgPaletteColor(mixed, light == VgPaintLight.Full ? light : entry.Light, new List<string>(brush.Comp.Components));
+            ent.Comp.Colors[args.Index] = entry;
+            brush.Comp.Color = mixed;
+            brush.Comp.Light = light;
+            _popup.Self(user, Loc.GetString("vg-palette-mix"), null);
+        }
+
+        Dirty(brush);
+        Dirty(ent);
+    }
+
+    private void OnPaletteDuplicate(Entity<VgPaletteComponent> ent, ref VgPaletteDuplicateMessage args)
+    {
+        if (args.Index < 0 || args.Index >= ent.Comp.Colors.Count)
+            return;
+
+        var entry = ent.Comp.Colors[args.Index];
+        ent.Comp.Colors.Add(entry with { Components = new List<string>(entry.Components) });
+        Dirty(ent);
+    }
+
+    private void OnPaletteDelete(Entity<VgPaletteComponent> ent, ref VgPaletteDeleteMessage args)
+    {
+        if (args.Index < 0 || args.Index >= ent.Comp.Colors.Count)
+            return;
+
+        ent.Comp.Colors.RemoveAt(args.Index);
+        Dirty(ent);
+    }
+
+    /// <summary>vg13 palette Topic() wash_pencil: a second to clean the brush.</summary>
+    private void OnPaletteWash(Entity<VgPaletteComponent> ent, ref VgPaletteWashMessage args)
+    {
+        var user = args.Actor;
+        if (HeldBrush(user) is not { } brush)
+            return;
+
+        _popup.Self(user, Loc.GetString("vg-palette-wash-start", ("brush", brush.Owner)), null);
+        _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, TimeSpan.FromSeconds(1), new VgPaletteWashDoAfterEvent(), ent, ent, brush)
+        {
+            BreakOnMove = true,
+        });
+    }
+
+    private void OnPaletteWashed(Entity<VgPaletteComponent> ent, ref VgPaletteWashDoAfterEvent args)
+    {
+        if (args.Handled || args.Cancelled || args.Used is not { } used || !TryComp<VgPaintToolComponent>(used, out var brush))
+            return;
+
+        args.Handled = true;
+        brush.Color = null;
+        brush.Light = VgPaintLight.None;
+        brush.Components.Clear();
+        Dirty(used, brush);
+        _popup.Self(args.User, Loc.GetString("vg-palette-wash-done", ("brush", used)), null);
+    }
+
+    #endregion
+}

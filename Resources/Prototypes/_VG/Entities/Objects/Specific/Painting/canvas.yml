@@ -1,0 +1,283 @@
+# vg13 custom paintings (paintings_custom.dm): a canvas is an item (/obj/item/mounted/frame/painting/custom) until it's
+# hung on a wall or rests on an easel, when it's a structure (/obj/structure/painting/custom) with the same painting.
+# See VgCanvasSystem.
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: VgCanvasItemBase
+  components:
+  - type: Sprite
+    sprite: _VG/obj/paintings.rsi
+    state: item
+  - type: Item
+    sprite: _VG/obj/painting_items.rsi
+    heldPrefix: painting
+    size: Normal
+  - type: UserInterface
+    interfaces:
+      enum.VgCanvasUiKey.Key:
+        type: VgCanvasBoundUserInterface
+
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: VgCanvasHungBase
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: WallMount
+    arc: 6.2831855
+    directionalVisibility: false
+  - type: Sprite
+    sprite: _VG/obj/paintings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    layers:
+    - state: blank
+      map: [ "base" ]
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+        mask:
+        - MachineMask
+  - type: UserInterface
+    interfaces:
+      enum.VgCanvasUiKey.Key:
+        type: VgCanvasBoundUserInterface
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# vg13 /obj/item/mounted/frame/painting/custom
+- type: entity
+  parent: VgCanvasItemBase
+  id: VgCanvas
+  name: small canvas
+  description: What to draw?
+  components:
+  - type: Construction
+    graph: VgCanvas
+    node: item
+  - type: VgCanvas
+    width: 14
+    height: 14
+    offsetX: 9
+    offsetY: 10
+    base: blank
+    frame: frame
+    baseName: vg-canvas-small
+    baseDesc: vg-canvas-desc
+    other: VgCanvasHung
+  - type: PhysicalComposition
+    materialComposition:
+      Wood: 200
+
+# vg13 /obj/structure/painting/custom
+- type: entity
+  parent: VgCanvasHungBase
+  id: VgCanvasHung
+  name: small canvas
+  description: What to draw?
+  suffix: hung
+  components:
+  - type: Sprite
+    layers:
+    - state: blank
+      map: [ "base" ]
+  - type: VgCanvas
+    width: 14
+    height: 14
+    offsetX: 9
+    offsetY: 10
+    base: blank
+    frame: frame
+    baseName: vg-canvas-small
+    baseDesc: vg-canvas-desc
+    other: VgCanvas
+    hung: true
+
+# vg13 /obj/item/mounted/frame/painting/custom/landscape
+- type: entity
+  parent: VgCanvasItemBase
+  id: VgCanvasLandscape
+  name: landscape canvas
+  description: What to draw?
+  components:
+  - type: Construction
+    graph: VgCanvasLandscape
+    node: item
+  - type: VgCanvas
+    width: 24
+    height: 14
+    offsetX: 4
+    offsetY: 10
+    base: blank_landscape
+    frame: frame_landscape
+    baseName: vg-canvas-landscape
+    baseDesc: vg-canvas-desc
+    other: VgCanvasLandscapeHung
+  - type: PhysicalComposition
+    materialComposition:
+      Wood: 300
+
+# vg13 /obj/structure/painting/custom/landscape
+- type: entity
+  parent: VgCanvasHungBase
+  id: VgCanvasLandscapeHung
+  name: landscape canvas
+  description: What to draw?
+  suffix: hung
+  components:
+  - type: Sprite
+    layers:
+    - state: blank_landscape
+      map: [ "base" ]
+  - type: VgCanvas
+    width: 24
+    height: 14
+    offsetX: 4
+    offsetY: 10
+    base: blank_landscape
+    frame: frame_landscape
+    baseName: vg-canvas-landscape
+    baseDesc: vg-canvas-desc
+    other: VgCanvasLandscape
+    hung: true
+
+# vg13 /obj/item/mounted/frame/painting/custom/portrait
+- type: entity
+  parent: VgCanvasItemBase
+  id: VgCanvasPortrait
+  name: portrait canvas
+  description: What to draw?
+  components:
+  - type: Construction
+    graph: VgCanvasPortrait
+    node: item
+  - type: VgCanvas
+    width: 14
+    height: 24
+    offsetX: 9
+    offsetY: 4
+    base: blank_portrait
+    frame: frame_portrait
+    baseName: vg-canvas-portrait
+    baseDesc: vg-canvas-desc
+    other: VgCanvasPortraitHung
+  - type: PhysicalComposition
+    materialComposition:
+      Wood: 300
+
+# vg13 /obj/structure/painting/custom/portrait
+- type: entity
+  parent: VgCanvasHungBase
+  id: VgCanvasPortraitHung
+  name: portrait canvas
+  description: What to draw?
+  suffix: hung
+  components:
+  - type: Sprite
+    layers:
+    - state: blank_portrait
+      map: [ "base" ]
+  - type: VgCanvas
+    width: 14
+    height: 24
+    offsetX: 9
+    offsetY: 4
+    base: blank_portrait
+    frame: frame_portrait
+    baseName: vg-canvas-portrait
+    baseDesc: vg-canvas-desc
+    other: VgCanvasPortrait
+    hung: true
+
+# vg13 /obj/item/mounted/frame/painting/custom/large
+- type: entity
+  parent: VgCanvasItemBase
+  id: VgCanvasLarge
+  name: large canvas
+  description: The larger the canvas, the more overwhelming it is to put pen to paper and get started.
+  components:
+  - type: Construction
+    graph: VgCanvasLarge
+    node: item
+  - type: VgCanvas
+    width: 24
+    height: 24
+    offsetX: 4
+    offsetY: 4
+    base: blank_large
+    frame: frame_large
+    baseName: vg-canvas-large
+    baseDesc: vg-canvas-large-desc
+    other: VgCanvasLargeHung
+  - type: PhysicalComposition
+    materialComposition:
+      Wood: 500
+
+# vg13 /obj/structure/painting/custom/large
+- type: entity
+  parent: VgCanvasHungBase
+  id: VgCanvasLargeHung
+  name: large canvas
+  description: The larger the canvas, the more overwhelming it is to put pen to paper and get started.
+  suffix: hung
+  components:
+  - type: Sprite
+    layers:
+    - state: blank_large
+      map: [ "base" ]
+  - type: VgCanvas
+    width: 24
+    height: 24
+    offsetX: 4
+    offsetY: 4
+    base: blank_large
+    frame: frame_large
+    baseName: vg-canvas-large
+    baseDesc: vg-canvas-large-desc
+    other: VgCanvasLarge
+    hung: true
+
+# vg13 /obj/item/palette
+- type: entity
+  parent: BaseItem
+  id: VgPalette
+  name: palette
+  description: A palette on which to store colours. Let out your inner Picasso.
+  components:
+  - type: Construction
+    graph: VgPalette
+    node: item
+  - type: Sprite
+    sprite: _VG/obj/painting_items.rsi
+    state: palette
+  - type: Item
+    sprite: _VG/obj/painting_items.rsi
+    heldPrefix: palette
+    size: Small
+  - type: VgPalette
+  - type: UserInterface
+    interfaces:
+      enum.VgPaletteUiKey.Key:
+        type: VgPaletteBoundUserInterface
+  - type: PhysicalComposition
+    materialComposition:
+      Wood: 245

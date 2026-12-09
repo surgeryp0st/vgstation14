@@ -357,6 +357,26 @@ public static class VgPaint
     /// <summary>
     ///     A reagent's vg13 alpha: flax oil's own, else 255 unless <see cref="Alphas"/> says otherwise.
     /// </summary>
+    /// <summary>vg13 get_pigment_names(): what a painting made with this is made of.</summary>
+    public static List<string> PigmentNames(Solution solution, IPrototypeManager protoMan)
+    {
+        var names = new List<string>();
+        foreach (var (reagent, _) in solution.Contents)
+        {
+            var id = reagent.Prototype.Id;
+            if (id == Acrylic)
+                names.Add("acrylic");
+            else if (id == NanoPaint)
+                names.Add("nano");
+            else if (id == FlaxOil)
+                names.Add("oil");
+            else if (Pigments.Contains(id) && protoMan.TryIndex<ReagentPrototype>(id, out var proto))
+                names.Add(proto.LocalizedName.ToLowerInvariant());
+        }
+
+        return names;
+    }
+
     public static float ReagentAlpha(ReagentId reagent)
     {
         if (reagent.Prototype == FlaxOil)
