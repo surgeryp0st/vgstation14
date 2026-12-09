@@ -214,4 +214,47 @@ public sealed class VgPaintTest
 
         await pair.CleanReturnAsync();
     }
+    /// <summary>
+    ///     With the player's "strokes face where you click" option, a corner stroke goes in the clicked quarter and an
+    ///     edge stroke on the nearest edge.
+    /// </summary>
+    [Test]
+    public async Task StrokesFaceTheClick()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
+        var server = pair.Server;
+        var grid = await Floor(pair);
+        var entMan = server.EntMan;
+
+        await pair.Client.WaitPost(() => pair.Client.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.PaintStrokeByClick, true));
+        await pair.RunTicksSync(10);
+
+        await server.WaitAssertion(() =>
+        {
+            var paint = entMan.System<VgPaintSystem>();
+            var floor = entMan.System<VgFloorSystem>();
+            var interaction = entMan.System<SharedInteractionSystem>();
+            var user = entMan.SpawnEntity("MobHuman", At(grid, 1, 1));
+            server.PlayerMan.SetAttachedEntity(pair.Player!, user);
+            var roller = entMan.SpawnEntity("VgPaintRoller", At(grid, 1, 1));
+            Assert.That(entMan.System<SharedHandsSystem>().TryPickupAnyHand(user, roller));
+            var tool = entMan.GetComponent<VgPaintToolComponent>(roller);
+            tool.Color = Color.FromHex("#FF0000");
+
+            // The top left of the tile east of the painter: a corner stroke facing west (vg13's top left corner).
+            tool.Stroke = "border_corner";
+            interaction.InteractDoAfter(user, roller, null, new EntityCoordinates(grid, 2.2f, 1.8f), canReach: true);
+            Assert.That(floor.TryFloor(At(grid, 2, 1), out var tile));
+            var coat = paint.FloorPaint(tile!.Value, false);
+            Assert.That(coat!.Value.Comp.Layers[^1].Dir, Is.EqualTo(Direction.West));
+
+            // Near the top edge of another tile: an edge stroke facing north.
+            tool.Stroke = "border_half";
+            interaction.InteractDoAfter(user, roller, null, new EntityCoordinates(grid, 1.5f, 2.9f), canReach: true);
+            Assert.That(floor.TryFloor(At(grid, 1, 2), out var above));
+            Assert.That(paint.FloorPaint(above!.Value, false)!.Value.Comp.Layers[^1].Dir, Is.EqualTo(Direction.North));
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

@@ -63,3 +63,6 @@ vg-palette-window-apply = Apply
 vg-palette-window-duplicate = Duplicate
 vg-palette-window-delete = Delete
 vg-palette-window-wash = Wash the brush
+
+# Options
+vg-ui-options-paint-stroke-by-click = Paint roller strokes face the part of the tile you click

@@ -131,6 +131,13 @@ public sealed class VgCCVars
         CVarDef.Create("vg.stumble", false, CVar.ARCHIVE | CVar.CLIENT | CVar.REPLICATED);
 
     /// <summary>
+    ///     A paint roller's stroke on a floor faces the part of the tile you click (its corner or nearest edge) instead of
+    ///     vg13's rule (your facing on the tile, else the way from the tile to you). Off by default, as in vg13.
+    /// </summary>
+    public static readonly CVarDef<bool> PaintStrokeByClick =
+        CVarDef.Create("vg.paint_stroke_by_click", false, CVar.ARCHIVE | CVar.CLIENT | CVar.REPLICATED);
+
+    /// <summary>
     ///     Whether SS14's floating popups show at all. Off by default: vg13 floats only speech (runechat), so popups
     ///     are only in chat (<see cref="PopupsToChat"/>).
     /// </summary>

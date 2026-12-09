@@ -1,7 +1,9 @@
 using System.Linq;
+using System.Numerics;
 using Content.Server._VG.Body;
 using Content.Server._VG.Cleaning;
 using Content.Shared._VG.Body;
+using Content.Shared._VG.CCVar;
 using Content.Shared._VG.Chemistry;
 using Content.Shared._VG.Cleaning;
 using Content.Shared._VG.Combat;
@@ -25,6 +27,8 @@ using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Throwing;
 using Content.Shared.Verbs;
 using Robust.Server.GameObjects;
+using Robust.Server.Player;
+using Robust.Shared.Configuration;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
@@ -59,6 +63,8 @@ public sealed partial class VgPaintSystem : EntitySystem
     [Dependency] private VgBodySystem _body = default!;
     [Dependency] private VgFloorSystem _floor = default!;
     [Dependency] private VgPopupSystem _popup = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private INetConfigurationManager _netConfig = default!;
 
     public static readonly EntProtoId Coat = "VgPaintCoat";
     public const string WetPaint = "wet paint";
@@ -436,8 +442,37 @@ public sealed partial class VgPaintSystem : EntitySystem
             return;
         }
 
-        StrokeFloor(floor.Value, color, Facing(user, args.ClickLocation), tool.Stroke, tool.Light == VgPaintLight.Full, tool.Dna);
+        var dir = ByClick(user) ? ClickDirection(floor.Value, args.ClickLocation, tool.Stroke) : Facing(user, args.ClickLocation);
+        StrokeFloor(floor.Value, color, dir, tool.Stroke, tool.Light == VgPaintLight.Full, tool.Dna);
         _audio.PlayPvs(MopSound, _floor.Center(floor.Value));
+    }
+
+    /// <summary>The player's "strokes face where you click" option (<see cref="VgCCVars.PaintStrokeByClick"/>).</summary>
+    private bool ByClick(EntityUid user)
+    {
+        return _player.TryGetSessionByEntity(user, out var session) && _netConfig.GetClientCVar(session.Channel, VgCCVars.PaintStrokeByClick);
+    }
+
+    /// <summary>The corner strokes (vg13 masks facing south cover the bottom left, north the top right, east the bottom
+    ///     right, west the top left).</summary>
+    private static readonly HashSet<string> CornerStrokes = new() { "border_corner", "border_concave", "border_convex" };
+
+    /// <summary>
+    ///     The stroke facing the part of the tile clicked: a corner stroke its quadrant, the others the nearest edge.
+    /// </summary>
+    private Direction ClickDirection(TileRef tile, EntityCoordinates click, string stroke)
+    {
+        var local = _transform.WithEntityId(click, tile.GridUid).Position - (tile.GridIndices + new Vector2(0.5f, 0.5f));
+        if (CornerStrokes.Contains(stroke))
+        {
+            return local.X < 0
+                ? local.Y < 0 ? Direction.South : Direction.West
+                : local.Y < 0 ? Direction.East : Direction.North;
+        }
+
+        return Math.Abs(local.X) > Math.Abs(local.Y)
+            ? local.X > 0 ? Direction.East : Direction.West
+            : local.Y > 0 ? Direction.North : Direction.South;
     }
 
     /// <summary>

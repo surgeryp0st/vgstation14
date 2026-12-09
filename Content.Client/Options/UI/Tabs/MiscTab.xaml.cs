@@ -70,6 +70,7 @@ public sealed partial class MiscTab : Control
         });
         Control.AddOptionCheckBox(Content.Shared._VG.CCVar.VgCCVars.Stumble, VgStumbleCheckBox); // VG
         Control.AddOptionCheckBox(Content.Shared._VG.CCVar.VgCCVars.StepPrediction, VgStepPredictionCheckBox); // VG
+        Control.AddOptionCheckBox(Content.Shared._VG.CCVar.VgCCVars.PaintStrokeByClick, VgPaintStrokeByClickCheckBox); // VG
         Control.AddOptionCheckBox(CCVars.OpaqueStorageWindow, OpaqueStorageWindowCheckBox);
         Control.AddOptionCheckBox(CCVars.ChatEnableFancyBubbles, FancySpeechBubblesCheckBox);
         Control.AddOptionCheckBox(CCVars.ChatFancyNameBackground, FancyNameBackgroundsCheckBox);
