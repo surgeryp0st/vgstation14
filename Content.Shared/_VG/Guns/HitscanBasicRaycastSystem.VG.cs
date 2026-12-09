@@ -10,6 +10,20 @@ namespace Content.Shared.Weapons.Hitscan.Systems;
 public sealed partial class HitscanBasicRaycastSystem
 {
     /// <summary>
+    ///     VG: a vg13 gun's ray meets only what is on vg13's tiles for the shot (<see cref="VgShotPathSystem"/>), so a
+    ///     diagonal ray isn't stopped by walls that only touch a corner of its line.
+    /// </summary>
+    private IEnumerable<RayCastResults> VgOnPath(EntityUid gun, Robust.Shared.Map.MapCoordinates from,
+        System.Numerics.Vector2 direction, IEnumerable<RayCastResults> results)
+    {
+        var paths = EntityManager.System<VgShotPathSystem>();
+        if (!HasComp<Content.Shared._VG.Combat.VgGunComponent>(gun) || paths.Make(from, direction) is not { } path)
+            return results;
+
+        return results.Where(r => paths.Meets(path, r.HitEntity)).ToList();
+    }
+
+    /// <summary>
     ///     VG: vg13's heat ray (<see cref="VgHitscanPierceComponent"/>). Every mob on the line is hit in turn, and the
     ///     ray is drawn as far as the first thing that stops it. True if this was such a shot.
     /// </summary>

@@ -36,6 +36,7 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
         var mapCords = _transform.ToMapCoordinates(args.FromCoordinates);
         var ray = new CollisionRay(mapCords.Position, args.ShotDirection, (int) ent.Comp.CollisionMask);
         var rayCastResults = _physics.IntersectRay(mapCords.MapId, ray, ent.Comp.MaxDistance, shooter, false);
+        rayCastResults = VgOnPath(args.Gun, mapCords, args.ShotDirection, rayCastResults); // VG: vg13's tile path, not corners
 
         if (VgPierce(ent, ref args, rayCastResults, shooter)) // VG: vg13's heat ray goes through people
             return;
