@@ -376,4 +376,59 @@ public sealed class VgThrowTest
 
         await pair.CleanReturnAsync();
     }
+    /// <summary>
+    ///     Physics throws (vg.tile_throws off, the default): SS14 flies the thing, vg13's hitby() is what it does to what
+    ///     it hits, and nothing flies faster than vg.max_physics_speed or ends up past a wall, a mob included.
+    /// </summary>
+    [Test]
+    public async Task PhysicsThrowsHitAsVg13()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        await server.WaitPost(() => server.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.TileThrows, false));
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        EntityUid thrower = default, target = default, toolbox = default, flung = default, crowbar = default;
+
+        await server.WaitPost(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            thrower = entMan.SpawnEntity("MobHuman", At(map.Grid, 1, 1));
+            target = entMan.SpawnEntity("MobHuman", At(map.Grid, 4, 1));
+            for (var y = 3; y < 8; y++)
+                entMan.SpawnEntity("WallSolid", At(map.Grid, 6, y));
+
+            var throwing = entMan.System<ThrowingSystem>();
+            toolbox = entMan.SpawnEntity("ToolboxMechanicalFilled", At(map.Grid, 1, 1));
+            Assert.That(throwing.TryThrow(toolbox, new Vector2(5, 0), user: thrower));
+            var comp = entMan.GetComponent<VgThrownComponent>(toolbox);
+            Assert.That(comp.Physics, "a physics throw marked for vg13's hits");
+
+            // Flung hard at a wall: a mob and an item.
+            flung = entMan.SpawnEntity("MobHuman", At(map.Grid, 3, 5));
+            crowbar = entMan.SpawnEntity("Crowbar", At(map.Grid, 3, 4));
+            Assert.That(throwing.TryThrow(flung, new Vector2(10, 0), baseThrowSpeed: 60f, user: null));
+            Assert.That(throwing.TryThrow(crowbar, new Vector2(10, 0), baseThrowSpeed: 60f, user: null));
+        });
+
+        await server.WaitRunTicks(2);
+        await server.WaitAssertion(() =>
+        {
+            var body = entMan.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(crowbar);
+            Assert.That(body.LinearVelocity.Length(), Is.LessThanOrEqualTo(15.01f), "capped");
+        });
+
+        await server.WaitRunTicks(90);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.System<Content.Shared.Damage.Systems.DamageableSystem>().GetTotalDamage(target), Is.GreaterThan(FixedPoint2.Zero), "the toolbox hit as vg13's hitby()");
+            Assert.That(entMan.HasComponent<VgThrownComponent>(toolbox), Is.False, "the throw is over");
+            Assert.That(Pos(entMan, toolbox).X, Is.LessThan(5.5f), "it came down at the mob it hit");
+            Assert.That(Pos(entMan, flung).X, Is.LessThan(6f), "the mob didn't go through the wall");
+            Assert.That(Pos(entMan, crowbar).X, Is.LessThan(6f), "nor did the crowbar");
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

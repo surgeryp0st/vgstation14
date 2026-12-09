@@ -74,7 +74,7 @@ public sealed partial class VgTileMovementSystem
     {
         // vg13 throw_item(): throw_mode_off().
         _combat.SetThrowMode(thrower, false);
-        _handThrow = _enabled && _tileThrows ? (item, thrower, target) : null;
+        _handThrow = (item, thrower, target);
     }
 
     /// <summary>
@@ -139,7 +139,13 @@ public sealed partial class VgTileMovementSystem
     /// </summary>
     public bool TryStartTileThrow(EntityUid uid, Vector2 direction, EntityUid? thrower, ThrownItemComponent thrown, float speed)
     {
-        if (!_enabled || !_tileThrows || direction.LengthSquared() < 0.0001f)
+        if (!_tileThrows || !_enabled)
+        {
+            StartPhysicsThrow(uid, thrower, speed);
+            return false;
+        }
+
+        if (direction.LengthSquared() < 0.0001f)
             return false;
 
         var xform = Transform(uid);
@@ -220,6 +226,105 @@ public sealed partial class VgTileMovementSystem
         comp.XMajor = comp.DistX > comp.DistY;
         comp.Error = comp.XMajor ? comp.DistX / 2f - comp.DistY : comp.DistY / 2f - comp.DistX;
         return true;
+    }
+
+    /// <summary>
+    ///     A throw SS14's physics flies (<c>vg.tile_throws</c> off): marked as a vg13 throw so that what it hits gets vg13's
+    ///     hitby() (<see cref="PhysicsHit"/>), with vg13's throw speed (the thing's throw_speed times the thrower's
+    ///     throw_mult) for the damage, and the "X has thrown Y." of a throw from the hand. Server only.
+    /// </summary>
+    private void StartPhysicsThrow(EntityUid uid, EntityUid? thrower, float speed)
+    {
+        var hand = _handThrow;
+        _handThrow = null;
+        if (_net.IsClient)
+            return;
+
+        var stats = ThrowStats(uid);
+        var vgSpeed = stats?.Speed ?? DefaultThrowSpeed;
+        if (_throwAt is { } at && at.Item == uid)
+            vgSpeed = at.Speed;
+
+        if (hand is { } h && h.Item == uid)
+        {
+            vgSpeed *= ThrowMult(h.Thrower);
+            var message = Content.Shared._VG.Chat.VgChatFormat.Wrap("vg-throw-thrown",
+                ("user", Content.Shared.IdentityManagement.Identity.Entity(h.Thrower, EntityManager)), ("item", uid));
+            _vgPopup.Visible(h.Thrower, message, message, null, PopupType.SmallCaution);
+        }
+
+        var comp = EnsureComp<VgThrownComponent>(uid);
+        comp.Physics = true;
+        comp.Drift = false;
+        comp.Thrower = thrower;
+        comp.Strong = thrower != null &&
+                      Content.Shared._VG.Genetics.VgMutations.Has(EntityManager, thrower.Value, Content.Shared._VG.Genetics.VgMutations.Hulk);
+        comp.Speed = vgSpeed;
+        comp.VgSpeed = vgSpeed;
+        comp.ImpactSpeed = speed;
+        comp.Hit.Clear();
+    }
+
+    /// <summary>
+    ///     The VG hook in ThrownItemSystem's collision: a physics-flown vg13 throw touching something is vg13's
+    ///     throw_impact() on it (hitby(), caught, the thing's own impact, SS14's thrown-hit events); physics does the
+    ///     bouncing. A lying mob is flown over and a shield may stop it, as in <see cref="HitCheck"/>; an ordinary throw
+    ///     drops at the first mob it hits, a hulk's goes on. Returns whether it took the collision over.
+    /// </summary>
+    public bool PhysicsHit(EntityUid uid, ThrownItemComponent thrown, EntityUid other)
+    {
+        if (!TryComp<VgThrownComponent>(uid, out var comp) || !comp.Physics)
+            return false;
+
+        // Only the server decides what a throw hit.
+        if (_net.IsClient || TerminatingOrDeleted(other) || !comp.Hit.Add(other))
+            return true;
+
+        var mob = HasComp<Content.Shared.Mobs.Components.MobStateComponent>(other);
+        if (mob && _standing.IsDown(other))
+            return true;
+
+        if (mob && !HasComp<Content.Shared.Mobs.Components.MobStateComponent>(uid) &&
+            EntityManager.System<Content.Shared._VG.Combat.VgShieldSystem>().CheckShields(other, (ThrowStats(uid)?.Force ?? 1f) * (comp.VgSpeed / 5f), uid))
+        {
+            StopPhysicsThrow(uid, thrown);
+            return true;
+        }
+
+        var body = CompOrNull<PhysicsComponent>(uid);
+        var dir = body != null && body.LinearVelocity.LengthSquared() > 0.0001f ? body.LinearVelocity.GetDir() : Direction.Invalid;
+        var hitEv = new VgThrowImpactEvent(uid, other, comp.Thrower, comp.VgSpeed, dir);
+        RaiseLocalEvent(other, ref hitEv);
+        if (hitEv.Caught || TerminatingOrDeleted(uid))
+            return true;
+
+        var impacted = new Content.Shared._VG.Objects.VgThrownImpactedEvent(other, hitEv.Speed);
+        RaiseLocalEvent(uid, ref impacted);
+        if (TerminatingOrDeleted(uid))
+            return true;
+
+        EntityManager.System<ThrownItemSystem>().ThrowCollideInteraction(thrown, uid, other);
+
+        // vg13 hit_check(): an ordinary throw ends at the mob it hits and comes down there.
+        if (mob && !comp.Strong && !TerminatingOrDeleted(uid) && HasComp<ThrownItemComponent>(uid))
+            StopPhysicsThrow(uid, thrown);
+        return true;
+    }
+
+    /// <summary>A physics throw comes down where it is: no more velocity, SS14's landing, the end of the throw.</summary>
+    private void StopPhysicsThrow(EntityUid uid, ThrownItemComponent thrown)
+    {
+        RemComp<VgThrownComponent>(uid);
+        var thrownSystem = EntityManager.System<ThrownItemSystem>();
+        if (TryComp<PhysicsComponent>(uid, out var physics))
+        {
+            _physics.SetLinearVelocity(uid, Vector2.Zero, body: physics);
+            _physics.SetAngularVelocity(uid, 0f, body: physics);
+            thrownSystem.LandComponent(uid, thrown, physics, thrown.PlayLandSound);
+        }
+
+        if (!TerminatingOrDeleted(uid) && HasComp<ThrownItemComponent>(uid))
+            thrownSystem.StopThrow(uid, thrown);
     }
 
     /// <summary>
@@ -367,6 +472,14 @@ public sealed partial class VgTileMovementSystem
             if (!xform.ParentUid.IsValid() || xform.MapUid == null)
             {
                 RemCompDeferred<VgThrownComponent>(uid);
+                continue;
+            }
+
+            // A physics throw is SS14's to fly: it's done when SS14's throw is.
+            if (comp.Physics)
+            {
+                if (!HasComp<ThrownItemComponent>(uid))
+                    RemCompDeferred<VgThrownComponent>(uid);
                 continue;
             }
 
@@ -758,6 +871,14 @@ public sealed partial class VgThrownComponent : Component
     ///     A drift rather than a throw: no thrown-item state, nothing hit for damage, and it only stops at something.
     /// </summary>
     [ViewVariables] public bool Drift;
+
+    /// <summary>
+    ///     Flown by SS14's physics (<c>vg.tile_throws</c> off) rather than tile by tile: only vg13's hits apply.
+    /// </summary>
+    [ViewVariables] public bool Physics;
+
+    /// <summary>What a physics throw has hit already, each only once.</summary>
+    [ViewVariables] public HashSet<EntityUid> Hit = new();
 
     /// <summary>
     ///     The speed SS14 would have thrown it at, for its high-speed impact damage when it hits something.

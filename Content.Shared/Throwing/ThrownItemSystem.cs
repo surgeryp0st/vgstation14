@@ -67,6 +67,10 @@ namespace Content.Shared.Throwing
             if (args.OtherEntity == component.Thrower)
                 return;
 
+            // VG: a physics-flown vg13 throw hits as vg13's throw_impact().
+            if (EntityManager.System<Content.Shared._VG.Movement.VgTileMovementSystem>().PhysicsHit(uid, component, args.OtherEntity))
+                return;
+
             ThrowCollideInteraction(component, args.OurEntity, args.OtherEntity);
         }
 

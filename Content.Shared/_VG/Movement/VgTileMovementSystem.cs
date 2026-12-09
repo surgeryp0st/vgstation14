@@ -1,3 +1,4 @@
+using Content.Shared.Throwing;
 using System.Linq;
 using System.Numerics;
 using Content.Shared._VG.CCVar;
@@ -143,13 +144,18 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     private void OnPreventCollide(Entity<VgTileMoverComponent> ent, ref PreventCollideEvent args)
     {
         if (_densityCheck || args.Cancelled || !args.OurFixture.Hard || !args.OtherFixture.Hard ||
-            args.OtherBody.BodyType != BodyType.Static || !Handles(ent))
+            args.OtherBody.BodyType != BodyType.Static || !Handles(ent) ||
+            // Flying under physics (thrown, blown by airflow or an explosion): walls and windows stop it.
+            HasComp<ThrownItemComponent>(ent) || args.OurBody.LinearVelocity.LengthSquared() > PhysicsFlightSpeed * PhysicsFlightSpeed)
         {
             return;
         }
 
         args.Cancelled = true;
     }
+
+    /// <summary>Faster than this, a tile mover is being moved by physics, not stepping (steps have no velocity).</summary>
+    private const float PhysicsFlightSpeed = 0.5f;
 
     private void OnMobTargetCollide(Entity<VgTileMoverComponent> ent, ref AttemptMobTargetCollideEvent args)
     {

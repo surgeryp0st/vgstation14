@@ -146,11 +146,19 @@ public sealed class VgCCVars
 
     /// <summary>
     ///     vg13 tile throws (a line tile by tile, landing on a tile, flying on in zero-g) and zero-g drift of loose
-    ///     objects. Off: SS14's physics throwing. On by default since 2026-12-06 (the user: physics throws from airflow and
-    ///     explosions sent things through walls and across the map).
+    ///     objects. Off: SS14's physics throwing, which still hits with vg13's hitby() (catching, pies, doors). Off by default
+    ///     since 2026-12-08 (the user: physics throws, as in SS14, capped by <see cref="MaxPhysicsSpeed"/> so nothing goes
+    ///     through walls).
     /// </summary>
     public static readonly CVarDef<bool> TileThrows =
-        CVarDef.Create("vg.tile_throws", true, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("vg.tile_throws", false, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    ///     The fastest anything loose (thrown, blown by airflow or an explosion) moves under SS14's physics, in tiles a
+    ///     second, so it can't skip past a wall or a window between two ticks. Shot projectiles are exempt.
+    /// </summary>
+    public static readonly CVarDef<float> MaxPhysicsSpeed =
+        CVarDef.Create("vg.max_physics_speed", 15f, CVar.SERVER);
 
     /// <summary>
     ///     Which version of vg's network timing (VgNetTimingSystem) this client has had applied, so a config saved with
