@@ -15,3 +15,38 @@ vg-hud-storage-size-3 = normal-sized
 vg-hud-storage-size-4 = bulky
 vg-hud-storage-size-5 = huge
 vg-hud-rest = Rest
+
+# vg13 status indicators (hud/human.dm) and screen alerts (hud/screen_alarms.dm)
+vg-hud-internals = Internals
+vg-hud-health = Health
+vg-alert-buckled-name = Buckled
+vg-alert-buckled-desc = You've been buckled to something and can't move. Click on this alert to unbuckle.
+vg-alert-breath-name = Suffocating
+vg-alert-breath-desc = Find some good air before you pass out!
+vg-alert-tox-name = Toxins
+vg-alert-tox-desc = Your body is exposed to either environmental toxins or radiation poisoning.
+vg-alert-fire-name = On Fire
+vg-alert-fire-desc = Your body is on fire. Click on this alert to stop, drop and roll.
+vg-alert-hot-name = Too Hot
+vg-alert-hot-desc = You're flaming hot!
+vg-alert-cold-name = Too Cold
+vg-alert-cold-desc = You're freezing cold!
+vg-alert-low-pressure-name = Low Pressure
+vg-alert-low-pressure-desc = The air around you is hazardously thin.
+vg-alert-high-pressure-name = High Pressure
+vg-alert-high-pressure-desc = The air around you is hazardously thick.
+vg-alert-hungry-name = Hungry
+vg-alert-hungry-desc = Some food would be good right about now.
+vg-alert-starving-name = Starving
+vg-alert-starving-desc = You're severely malnourished. The hunger pains make moving around a chore.
+vg-alert-sleep-name = Sleeping
+vg-alert-sleep-desc = You're fast asleep.
+
+# vg13 spell masters (hud/spell_screen_objects.dm) and action buttons (hud/action_button.dm)
+vg-spell-master-spells = Spells
+vg-spell-master-genetic = Mutant Powers
+vg-spell-master-racial = Racial Abilities
+vg-spell-master-alien = Alien Abilities
+vg-spell-master-tooltip = Click to show or hide them.
+vg-action-buttons-hide = Hide Buttons
+vg-action-buttons-show = Show Buttons

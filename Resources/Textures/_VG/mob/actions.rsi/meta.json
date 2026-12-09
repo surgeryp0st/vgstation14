@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/actions.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "default"
+    },
+    {
+      "name": "show"
+    },
+    {
+      "name": "hide"
+    },
+    {
+      "name": "bg_default"
+    },
+    {
+      "name": "bg_default_on"
+    },
+    {
+      "name": "bg_mime"
+    },
+    {
+      "name": "bg_spell"
+    },
+    {
+      "name": "bg_alien"
+    },
+    {
+      "name": "bg_pod"
+    }
+  ]
+}

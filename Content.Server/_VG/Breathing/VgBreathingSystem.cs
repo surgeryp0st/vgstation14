@@ -7,6 +7,7 @@ using Content.Shared._VG.Life;
 using Content.Shared._VG.Popups;
 using Content.Shared._VG.Status;
 using Content.Shared._VG.Temperature;
+using Content.Shared.Alert;
 using Content.Shared.Atmos;
 using Content.Shared.Chat;
 using Content.Shared.Damage;
@@ -33,6 +34,7 @@ public sealed partial class VgBreathingSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private AtmosphereSystem _atmos = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private InventorySystem _inventory = default!;
@@ -77,6 +79,32 @@ public sealed partial class VgBreathingSystem : EntitySystem
     }
 
     private void OnLifeTick(Entity<VgBreathingComponent> ent, ref VgLifeTickEvent args)
+    {
+        // vg13 oxygen_alert and toxins_alert: set again by each breath, off while not breathing.
+        _oxygenAlert = _toxinsAlert = false;
+        Breathe(ent, ref args);
+        ShowAlert(ent, ent.Comp.BreathGas == Gas.Nitrogen ? LowNitrogenAlert : LowOxygenAlert, _oxygenAlert);
+        if (!_oxygenAlert)
+            _alerts.ClearAlert(ent.Owner, ent.Comp.BreathGas == Gas.Nitrogen ? LowOxygenAlert : LowNitrogenAlert);
+        ShowAlert(ent, ToxinsAlert, _toxinsAlert);
+    }
+
+    private void ShowAlert(EntityUid uid, ProtoId<AlertPrototype> alert, bool on)
+    {
+        if (on)
+            _alerts.ShowAlert(uid, alert);
+        else
+            _alerts.ClearAlert(uid, alert);
+    }
+
+    private bool _oxygenAlert;
+    private bool _toxinsAlert;
+
+    private static readonly ProtoId<AlertPrototype> LowOxygenAlert = "LowOxygen";
+    private static readonly ProtoId<AlertPrototype> LowNitrogenAlert = "LowNitrogen";
+    private static readonly ProtoId<AlertPrototype> ToxinsAlert = "Toxins";
+
+    private void Breathe(Entity<VgBreathingComponent> ent, ref VgLifeTickEvent args)
     {
         if (_mobState.IsDead(ent))
             return;
@@ -162,6 +190,8 @@ public sealed partial class VgBreathingSystem : EntitySystem
         // TODO VG: inaprovaline and preslomite stop suffocation damage, once vg13 chemistry is in.
         if (breath == null || breath.TotalMoles <= 0 || !hasLungs)
         {
+            // vg13 suffocate().
+            _oxygenAlert = true;
             Damage(ent, Oxygen, Health(ent) >= 0 ? MaxOxyLoss : CritMaxOxyLoss);
             return;
         }
@@ -178,6 +208,8 @@ public sealed partial class VgBreathingSystem : EntitySystem
             Emote(ent, "Gasp");
 
         var ratio = breathPressure > 0 ? MathF.Min(1, breathPressure / comp.MinPressure) : 0;
+        // vg13 lungs: too little of it and the alert comes up.
+        _oxygenAlert = ratio < 1;
         var moles = breath.GetMoles(comp.BreathGas);
         var used = 0f;
         if (ratio <= 0)
@@ -231,7 +263,10 @@ public sealed partial class VgBreathingSystem : EntitySystem
                 toxicRatio = toxicPressure > toxic.MaxPressureMask ? toxicPressure / toxic.MaxPressureMask * toxic.Multiplier : 0;
 
             if (toxicRatio > 0)
+            {
+                _toxinsAlert = true;
                 Damage(ent, Toxin, Math.Clamp(toxicRatio, MinToxicDamage, MaxToxicDamage));
+            }
         }
 
         // Sleeping gas.

@@ -8,7 +8,262 @@
   },
   "states": [
     {
+      "name": "const_spell_base"
+    },
+    {
+      "name": "const_spell_ready"
+    },
+    {
+      "name": "wiz_spell_base"
+    },
+    {
+      "name": "wiz_spell_ready"
+    },
+    {
+      "name": "genetic_spell_base"
+    },
+    {
+      "name": "genetic_spell_ready"
+    },
+    {
+      "name": "changeling_spell_ready"
+    },
+    {
+      "name": "changeling_spell_base"
+    },
+    {
+      "name": "grey_spell_base"
+    },
+    {
+      "name": "malf_spell_base"
+    },
+    {
+      "name": "malf_spell_ready"
+    },
+    {
+      "name": "grey_spell_ready"
+    },
+    {
+      "name": "purge0"
+    },
+    {
+      "name": "purge1"
+    },
+    {
+      "name": "silence"
+    },
+    {
+      "name": "master_open"
+    },
+    {
+      "name": "master_closed"
+    },
+    {
+      "name": "ling-open"
+    },
+    {
+      "name": "ling-closed"
+    },
+    {
+      "name": "lesserform"
+    },
+    {
+      "name": "evolve"
+    },
+    {
+      "name": "absorbdna"
+    },
+    {
+      "name": "changespecies"
+    },
+    {
+      "name": "transform"
+    },
+    {
+      "name": "unfatsting"
+    },
+    {
+      "name": "fatsting"
+    },
+    {
+      "name": "paralysis"
+    },
+    {
+      "name": "hallucinatesting"
+    },
+    {
+      "name": "extractdna"
+    },
+    {
+      "name": "transformsting"
+    },
+    {
+      "name": "mutesting"
+    },
+    {
+      "name": "deafsting"
+    },
+    {
+      "name": "blindsting"
+    },
+    {
+      "name": "hivemind"
+    },
+    {
+      "name": "horrorform"
+    },
+    {
+      "name": "armblade"
+    },
+    {
+      "name": "rapidregen"
+    },
+    {
+      "name": "regenstasis"
+    },
+    {
+      "name": "mimicvoice"
+    },
+    {
+      "name": "unstun"
+    },
+    {
+      "name": "const_wall"
+    },
+    {
+      "name": "psi_brainshock_omega"
+    },
+    {
+      "name": "psi_shield_beta"
+    },
+    {
+      "name": "const_floor"
+    },
+    {
+      "name": "const_shift"
+    },
+    {
+      "name": "const_pylon"
+    },
+    {
+      "name": "const_rune"
+    },
+    {
+      "name": "const_knock"
+    },
+    {
+      "name": "const_stone"
+    },
+    {
+      "name": "const_shell"
+    },
+    {
+      "name": "const_juggwall"
+    },
+    {
+      "name": "const_harvest"
+    },
+    {
+      "name": "starman_warp"
+    },
+    {
+      "name": "psi_lifeup_alpha"
+    },
+    {
+      "name": "psi_starstorm_omega"
+    },
+    {
+      "name": "wiz_butt"
+    },
+    {
+      "name": "wiz_horse"
+    },
+    {
+      "name": "wiz_mime"
+    },
+    {
+      "name": "wiz_tech_old"
+    },
+    {
+      "name": "wiz_jaunt_old"
+    },
+    {
+      "name": "wiz_charge"
+    },
+    {
+      "name": "wiz_smoke_old"
+    },
+    {
+      "name": "wiz_carp"
+    },
+    {
+      "name": "wiz_ed"
+    },
+    {
+      "name": "wiz_creature"
+    },
+    {
+      "name": "wiz_disint_old"
+    },
+    {
+      "name": "boo"
+    },
+    {
+      "name": "mime_wall"
+    },
+    {
+      "name": "mime_oath"
+    },
+    {
+      "name": "wiz_fireball"
+    },
+    {
+      "name": "wiz_blink"
+    },
+    {
+      "name": "wiz_jaunt"
+    },
+    {
+      "name": "wiz_mobile"
+    },
+    {
+      "name": "wiz_statue"
+    },
+    {
+      "name": "wiz_shield"
+    },
+    {
+      "name": "artificer"
+    },
+    {
+      "name": "wiz_mm"
+    },
+    {
+      "name": "wiz_knock"
+    },
+    {
+      "name": "wiz_tech"
+    },
+    {
+      "name": "wiz_disint"
+    },
+    {
+      "name": "wiz_smoke"
+    },
+    {
+      "name": "wiz_blind"
+    },
+    {
+      "name": "wiz_mindswap"
+    },
+    {
       "name": "wiz_hulk"
+    },
+    {
+      "name": "wiz_disorient"
+    },
+    {
+      "name": "wiz_tele"
     },
     {
       "name": "gen_eat"
@@ -35,7 +290,680 @@
       "name": "gen_leap"
     },
     {
+      "name": "genetics_open",
+      "delays": [
+        [
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.04
+        ]
+      ]
+    },
+    {
+      "name": "genetics_closed"
+    },
+    {
+      "name": "wiz_shoes"
+    },
+    {
+      "name": "wiz_clown"
+    },
+    {
       "name": "wiz_sleepold"
+    },
+    {
+      "name": "wiz_zap"
+    },
+    {
+      "name": "wiz_timestop"
+    },
+    {
+      "name": "wiz_robesummon"
+    },
+    {
+      "name": "wrap"
+    },
+    {
+      "name": "snowmobile"
+    },
+    {
+      "name": "gingerbreadman"
+    },
+    {
+      "name": "channeled",
+      "delays": [
+        [
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01
+        ]
+      ]
+    },
+    {
+      "name": "group_jaunt"
+    },
+    {
+      "name": "alien_whisper"
+    },
+    {
+      "name": "alien_resin"
+    },
+    {
+      "name": "alien_neurotoxin"
+    },
+    {
+      "name": "alien_weeds"
+    },
+    {
+      "name": "alien_transfer"
+    },
+    {
+      "name": "alien_egg"
+    },
+    {
+      "name": "alien_acid"
+    },
+    {
+      "name": "alien_regurgitate"
+    },
+    {
+      "name": "alien_evolve"
+    },
+    {
+      "name": "alien_spell_ready"
+    },
+    {
+      "name": "alien_closed"
+    },
+    {
+      "name": "alien_open"
+    },
+    {
+      "name": "alien_spell_base"
+    },
+    {
+      "name": "alien_hide"
+    },
+    {
+      "name": "wiz_firering"
+    },
+    {
+      "name": "wiz_reflect_pain"
+    },
+    {
+      "name": "wiz_summon_golem"
+    },
+    {
+      "name": "wiz_bound"
+    },
+    {
+      "name": "wiz_unbind"
+    },
+    {
+      "name": "fortify"
+    },
+    {
+      "name": "unshunt"
+    },
+    {
+      "name": "systemtakeover"
+    },
+    {
+      "name": "blackout"
+    },
+    {
+      "name": "fakemessage",
+      "delays": [
+        [
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "radiation"
+    },
+    {
+      "name": "malf_closed"
+    },
+    {
+      "name": "malf_open"
+    },
+    {
+      "name": "camera_reactivate"
+    },
+    {
+      "name": "camera_upgrade"
+    },
+    {
+      "name": "autoborger"
+    },
+    {
+      "name": "rcd_disable"
+    },
+    {
+      "name": "overload"
+    },
+    {
+      "name": "choose_module"
+    },
+    {
+      "name": "racial_spell_base"
+    },
+    {
+      "name": "racial_spell_ready"
+    },
+    {
+      "name": "racial_dark"
+    },
+    {
+      "name": "wiz_noclothes"
+    },
+    {
+      "name": "time_spell_base"
+    },
+    {
+      "name": "time_spell_ready"
+    },
+    {
+      "name": "time_open",
+      "delays": [
+        [
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.04
+        ]
+      ]
+    },
+    {
+      "name": "time_closed"
+    },
+    {
+      "name": "time_stop"
+    },
+    {
+      "name": "time_future"
+    },
+    {
+      "name": "time_past"
+    },
+    {
+      "name": "wiz_firebreath"
+    },
+    {
+      "name": "wiz_snakes"
+    },
+    {
+      "name": "wiz_push"
+    },
+    {
+      "name": "racial_regen_limbs"
+    },
+    {
+      "name": "wiz_feint"
+    },
+    {
+      "name": "stationmap"
+    },
+    {
+      "name": "wiz_parrotmorph"
+    },
+    {
+      "name": "wiz_spare"
+    },
+    {
+      "name": "wiz_bmutate"
+    },
+    {
+      "name": "wiz_fist"
+    },
+    {
+      "name": "wiz_doppelganger"
+    },
+    {
+      "name": "wiz_reindeer"
+    },
+    {
+      "name": "wiz_elf"
+    },
+    {
+      "name": "wiz_arctam"
+    },
+    {
+      "name": "vampire_bats"
+    },
+    {
+      "name": "vampire_rejuv"
+    },
+    {
+      "name": "vampire_disaese"
+    },
+    {
+      "name": "vampire_glare"
+    },
+    {
+      "name": "vampire_screech"
+    },
+    {
+      "name": "vampire_enthrall"
+    },
+    {
+      "name": "vampire_cloak"
+    },
+    {
+      "name": "vampire_hypno"
+    },
+    {
+      "name": "vamp_spell_ready"
+    },
+    {
+      "name": "vamp_spell_base"
+    },
+    {
+      "name": "cult_closed"
+    },
+    {
+      "name": "cult_open"
+    },
+    {
+      "name": "cult_spell_ready"
+    },
+    {
+      "name": "cult_spell_base"
+    },
+    {
+      "name": "cult_word"
+    },
+    {
+      "name": "cult_erase"
+    },
+    {
+      "name": "cult_blooddagger"
+    },
+    {
+      "name": "cult_pocket_full"
+    },
+    {
+      "name": "cult_pocket_empty"
+    },
+    {
+      "name": "souldblade_move"
+    },
+    {
+      "name": "soulblade_spin"
+    },
+    {
+      "name": "soulblade_perforate"
+    },
+    {
+      "name": "soulblade_mend"
+    },
+    {
+      "name": "soulblade_harm"
+    },
+    {
+      "name": "soulblade_calm"
+    },
+    {
+      "name": "const_juggwall2"
+    },
+    {
+      "name": "const_juggdash"
+    },
+    {
+      "name": "pitbull"
+    },
+    {
+      "name": "const_phase_old"
+    },
+    {
+      "name": "const_entrance"
+    },
+    {
+      "name": "const_exit"
+    },
+    {
+      "name": "const_warp"
+    },
+    {
+      "name": "const_phase"
+    },
+    {
+      "name": "const_hex"
+    },
+    {
+      "name": "const_struct"
+    },
+    {
+      "name": "const_shell_alt"
+    },
+    {
+      "name": "const_door"
+    },
+    {
+      "name": "astral_return"
+    },
+    {
+      "name": "astral_toggle"
+    },
+    {
+      "name": "vamp_shapeshift"
+    },
+    {
+      "name": "vamp_menace"
+    },
+    {
+      "name": "vamp_mistform"
+    },
+    {
+      "name": "vamp_cheatdeath"
+    },
+    {
+      "name": "vamp_cheatdeath2"
+    },
+    {
+      "name": "vamp_coat"
+    },
+    {
+      "name": "vamp_blink"
+    },
+    {
+      "name": "bucket"
+    },
+    {
+      "name": "pie"
+    },
+    {
+      "name": "pumpkin"
+    },
+    {
+      "name": "sparks",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "soap"
+    },
+    {
+      "name": "blood"
+    },
+    {
+      "name": "color_change",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "coin"
+    },
+    {
+      "name": "extinguisher"
+    },
+    {
+      "name": "wiz_retard"
+    },
+    {
+      "name": "ice_barrage"
+    },
+    {
+      "name": "rambler-vow"
+    },
+    {
+      "name": "mech_dash"
+    },
+    {
+      "name": "wiz_pacify"
+    },
+    {
+      "name": "wiz_heal"
+    },
+    {
+      "name": "wiz_fuckup",
+      "directions": 4
+    },
+    {
+      "name": "wiz_stAlch_old"
+    },
+    {
+      "name": "wiz_stAlch"
+    },
+    {
+      "name": "wardrobe_main"
+    },
+    {
+      "name": "wardrobe_recall"
+    },
+    {
+      "name": "wardrobe_summon"
+    },
+    {
+      "name": "wiz_snack"
+    },
+    {
+      "name": "wiz_hangman"
+    },
+    {
+      "name": "spider_closed"
+    },
+    {
+      "name": "spider_open"
+    },
+    {
+      "name": "spider_spell_base"
+    },
+    {
+      "name": "spider_spell_ready"
+    },
+    {
+      "name": "spider_web"
+    },
+    {
+      "name": "spider_cocoon"
+    },
+    {
+      "name": "spider_eggs"
+    },
+    {
+      "name": "spider_queen"
+    },
+    {
+      "name": "spiderling_evolution"
+    },
+    {
+      "name": "transfer_reagents"
+    },
+    {
+      "name": "card_trick"
+    },
+    {
+      "name": "invoke_emotion"
+    },
+    {
+      "name": "pulsedemon_spell_base"
+    },
+    {
+      "name": "pulsedemon_spell_ready"
+    },
+    {
+      "name": "pd_cableleave"
+    },
+    {
+      "name": "pd_cablehop"
+    },
+    {
+      "name": "pd_open"
+    },
+    {
+      "name": "pd_closed"
+    },
+    {
+      "name": "pd_hijack"
+    },
+    {
+      "name": "pd_drain"
+    },
+    {
+      "name": "pd_emag"
+    },
+    {
+      "name": "pd_toggle"
+    },
+    {
+      "name": "split"
+    },
+    {
+      "name": "grue_eat"
+    },
+    {
+      "name": "grue_moult"
+    },
+    {
+      "name": "grue_egg"
+    },
+    {
+      "name": "grue_vent"
+    },
+    {
+      "name": "grue_hide"
+    },
+    {
+      "name": "grue_spell_base"
+    },
+    {
+      "name": "grue_spell_ready"
+    },
+    {
+      "name": "grue_open"
+    },
+    {
+      "name": "grue_closed"
+    },
+    {
+      "name": "grue_drainlight"
+    },
+    {
+      "name": "grue_blink"
+    },
+    {
+      "name": "wiz_punch"
+    },
+    {
+      "name": "amogusflash_flasher"
+    },
+    {
+      "name": "amogusflash_piercer"
+    },
+    {
+      "name": "decay",
+      "delays": [
+        [
+          0.6,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "spawn_spores"
+    },
+    {
+      "name": "norwood"
     }
   ]
 }

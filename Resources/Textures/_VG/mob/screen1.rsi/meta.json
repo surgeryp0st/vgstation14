@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/screen1.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "internal-oxy-0"
+    },
+    {
+      "name": "internal-oxy-1"
+    },
+    {
+      "name": "internal-nitro-0"
+    },
+    {
+      "name": "internal-nitro-1"
+    },
+    {
+      "name": "internal-plasma-0"
+    },
+    {
+      "name": "internal-plasma-1"
+    }
+  ]
+}

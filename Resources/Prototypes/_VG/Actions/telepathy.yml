@@ -12,6 +12,9 @@
     sprite: _VG/mob/screen_spells.rsi
     layers:
     - state: gen_project
+  - type: VgSpell
+    master: Genetic
+    base: genetic
   - type: InstantAction
     event: !type:OpenUiActionEvent
       key: enum.VgTelepathyUiKey.Key

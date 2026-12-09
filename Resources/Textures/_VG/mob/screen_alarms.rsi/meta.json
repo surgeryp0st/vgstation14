@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/screen_alarms.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "default"
+    },
+    {
+      "name": "template"
+    },
+    {
+      "name": "paralysis"
+    },
+    {
+      "name": "embeddedobject"
+    },
+    {
+      "name": "blind"
+    },
+    {
+      "name": "weaken"
+    },
+    {
+      "name": "stun"
+    },
+    {
+      "name": "drunk"
+    },
+    {
+      "name": "drunk2"
+    },
+    {
+      "name": "weightless"
+    },
+    {
+      "name": "asleep"
+    },
+    {
+      "name": "silicon_template"
+    },
+    {
+      "name": "hacked"
+    },
+    {
+      "name": "hacking",
+      "delays": [
+        [
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "newlaw"
+    },
+    {
+      "name": "locked"
+    },
+    {
+      "name": "silicon_fire"
+    },
+    {
+      "name": "temp-2"
+    },
+    {
+      "name": "temp-1"
+    },
+    {
+      "name": "temp0"
+    },
+    {
+      "name": "temp1"
+    },
+    {
+      "name": "temp2"
+    },
+    {
+      "name": "pressure-2"
+    },
+    {
+      "name": "pressure-1"
+    },
+    {
+      "name": "pressure0"
+    },
+    {
+      "name": "pressure1"
+    },
+    {
+      "name": "pressure2"
+    },
+    {
+      "name": "charge"
+    },
+    {
+      "name": "charge0"
+    },
+    {
+      "name": "charge1",
+      "delays": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "charge2"
+    },
+    {
+      "name": "charge3"
+    },
+    {
+      "name": "charge4"
+    },
+    {
+      "name": "text"
+    },
+    {
+      "name": "carbon_burn1",
+      "delays": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "carbon_burn2"
+    },
+    {
+      "name": "carbon_tox",
+      "delays": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "carbon_temp_numb"
+    },
+    {
+      "name": "carbon_temp-4",
+      "delays": [
+        [
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "carbon_temp-3"
+    },
+    {
+      "name": "carbon_temp-2"
+    },
+    {
+      "name": "carbon_temp2"
+    },
+    {
+      "name": "carbon_temp3"
+    },
+    {
+      "name": "carbon_temp4",
+      "delays": [
+        [
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "nutrition0"
+    },
+    {
+      "name": "nutrition3"
+    },
+    {
+      "name": "nutrition4"
+    },
+    {
+      "name": "nutrition5",
+      "delays": [
+        [
+          1.2,
+          1.2
+        ]
+      ]
+    },
+    {
+      "name": "carbon_oxy",
+      "delays": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "carbon_pressure-2",
+      "delays": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "carbon_pressure-1"
+    },
+    {
+      "name": "carbon_pressure1"
+    },
+    {
+      "name": "carbon_pressure2",
+      "delays": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "alien_burn"
+    },
+    {
+      "name": "alien_oxy"
+    },
+    {
+      "name": "alien_tox"
+    },
+    {
+      "name": "corgi_burn"
+    },
+    {
+      "name": "corgi_freeze"
+    },
+    {
+      "name": "corgi_oxy",
+      "delays": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "corgi_tox"
+    },
+    {
+      "name": "construct_burn",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "emph_outline",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "spider_burn",
+      "directions": 4
+    },
+    {
+      "name": "module_reset"
+    },
+    {
+      "name": "carbon_nitro",
+      "delays": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "carbon_plasma",
+      "delays": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    }
+  ]
+}

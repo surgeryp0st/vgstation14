@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/23f25f386f7a6c75b1a604029848d798e8b7ec06/icons/mob/screen1_Midnight.dmi",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/23f25f386f7a6c75b1a604029848d798e8b7ec06/icons/mob/screen1_Midnight.dmi. Health and template states taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/screen1_Midnight.dmi",
   "size": {
     "x": 32,
     "y": 32
@@ -77,6 +77,51 @@
     },
     {
       "name": "act_rest_off"
+    },
+    {
+      "name": "health104"
+    },
+    {
+      "name": "health0"
+    },
+    {
+      "name": "health1"
+    },
+    {
+      "name": "health2"
+    },
+    {
+      "name": "health3"
+    },
+    {
+      "name": "health4"
+    },
+    {
+      "name": "health5",
+      "delays": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "health6",
+      "delays": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "health7"
+    },
+    {
+      "name": "health_numb"
+    },
+    {
+      "name": "template"
     }
   ]
 }

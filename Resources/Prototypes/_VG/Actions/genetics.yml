@@ -9,6 +9,9 @@
     itemIconStyle: NoItem
   - type: Sprite
     sprite: _VG/mob/screen_spells.rsi
+  - type: VgSpell
+    master: Genetic
+    base: genetic
 
 - type: entity
   parent: VgBaseGeneticAction
