@@ -1,6 +1,7 @@
 - type: entity
   name: ore bag
-  id: OreBag
+  id: SS14OreBag # VG: dormant; OreBag is vg13's VgBagOre
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseStorageItem
   description: A robust bag for salvage specialists and miners alike to carry large amounts of ore. Magnetises any nearby ores when attached to a belt.
   components:
@@ -39,3 +40,9 @@
     - type: Storage
       grid:
       - 0,0,9,5
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBagOre
+  id: OreBag
+  categories: [ HideSpawnMenu ]

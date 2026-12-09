@@ -16,7 +16,8 @@
 
 - type: entity
   parent: BaseDice
-  id: PercentileDie
+  id: SS14PercentileDie # VG: dormant; PercentileDie is vg13's VgDiceD00
+  categories: [ HideSpawnMenu ] # VG
   name: percentile die
   description: A die with ten sides. Works better for d100 rolls than a golf ball.
   components:
@@ -43,7 +44,8 @@
 
 - type: entity
   parent: BaseDice
-  id: d12Dice
+  id: SS14d12Dice # VG: dormant; d12Dice is vg13's VgDiceD12
+  categories: [ HideSpawnMenu ] # VG
   name: d12
   description: A die with twelve sides. There's an air of neglect about it.
   components:
@@ -55,7 +57,8 @@
 
 - type: entity
   parent: BaseDice
-  id: d10Dice
+  id: SS14d10Dice # VG: dormant; d10Dice is vg13's VgDiceD10
+  categories: [ HideSpawnMenu ] # VG
   name: d10
   description: A die with ten sides. Useful for percentages.
   components:
@@ -68,7 +71,8 @@
 
 - type: entity
   parent: BaseDice
-  id: d8Dice
+  id: SS14d8Dice # VG: dormant; d8Dice is vg13's VgDiceD8
+  categories: [ HideSpawnMenu ] # VG
   name: d8
   description: A die with eight sides. It feels... lucky.
   components:
@@ -102,7 +106,8 @@
 
 - type: entity
   parent: BaseDice
-  id: d4Dice
+  id: SS14d4Dice # VG: dormant; d4Dice is vg13's VgDiceD4
+  categories: [ HideSpawnMenu ] # VG
   name: d4
   description: A die with four sides. The nerd's caltrop.
   components:
@@ -222,4 +227,30 @@
 - type: entity
   parent: VgDiceBag
   id: DiceBag
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgDiceD00
+  id: PercentileDie
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgDiceD12
+  id: d12Dice
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgDiceD10
+  id: d10Dice
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgDiceD8
+  id: d8Dice
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgDiceD4
+  id: d4Dice
   categories: [ HideSpawnMenu ]

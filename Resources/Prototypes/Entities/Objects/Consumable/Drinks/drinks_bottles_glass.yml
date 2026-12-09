@@ -130,7 +130,8 @@
 
 - type: entity
   parent: [DrinkVisualsOpenable, DrinkBottleGlassBaseFull]
-  id: DrinkBottleOfNothingFull
+  id: SS14DrinkBottleOfNothingFull # VG: dormant; DrinkBottleOfNothingFull is vg13's VgBottleOfNothing
+  categories: [ HideSpawnMenu ] # VG
   name: bottle of nothing
   description: A bottle filled with nothing.
   components:
@@ -644,4 +645,10 @@
 - type: entity
   parent: VgDrinkBottleWhiskey
   id: DrinkWhiskeyBottleFull
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgBottleOfNothing
+  id: DrinkBottleOfNothingFull
   categories: [ HideSpawnMenu ]

@@ -92,7 +92,7 @@ def spawn_list(code_dir):
 # Contents the tables don't name, or name too loosely (exact vg13 type -> prototype; None: not ported, left out).
 CONTENTS = {
     '/obj/item/weapon/grenade/flashbang': 'GrenadeFlashBang',
-    '/obj/item/weapon/card/id': 'PassengerIDCard',
+    '/obj/item/weapon/card/id': 'VgCardId',
     '/obj/item/inflatable/door': 'InflatableDoorStack1',
     '/obj/item/inflatable/wall': 'InflatableWallStack1',
     '/obj/item/device/assembly/mousetrap': 'Mousetrap',

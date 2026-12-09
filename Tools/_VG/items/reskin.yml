@@ -225,7 +225,7 @@
 # Odds and ends
 - { vg: /obj/item/weapon/dice, id: VgDice, ss14: d6Dice }
 - { vg: /obj/item/weapon/dice/d20, id: VgDiceD20, ss14: d20Dice }
-- { vg: /obj/item/weapon/storage/pill_bottle/dice, id: VgDiceBag, ss14: DiceBag }
+- { vg: /obj/item/weapon/storage/pill_bottle/dice, id: VgDiceBag, ss14: DiceBag, fill: [ VgDiceD4, VgDice, VgDiceD8, VgDiceD10, VgDiceD00, VgDiceD12, VgDiceD20 ] }
 - { vg: /obj/item/toy/plushie/carp, id: VgPlushieCarp, ss14: PlushieCarp }
 - { vg: /obj/item/weapon/bikehorn, id: VgBikehorn, ss14: BikeHorn }
 - { vg: /obj/item/weapon/bikehorn/rubberducky, id: VgRubberDucky, ss14: ToyRubberDuck }
@@ -376,8 +376,8 @@
 - { vg: /obj/item/clothing/shoes/jestershoes, id: VgShoesJestershoes, ss14: ClothingShoesJester }
 - { vg: /obj/item/clothing/suit/apron, id: VgSuitApron, ss14: ClothingOuterApron }
 - { vg: /obj/item/clothing/suit/chef, id: VgSuitChef, ss14: ClothingOuterApronChef }
-- { vg: /obj/item/clothing/suit/storage/det_suit, id: VgSuitStorageDetSuit, ss14: ClothingOuterCoatDetective }
-- { vg: /obj/item/clothing/suit/storage/det_suit/noir, id: VgSuitStorageDetSuitNoir, ss14: ClothingOuterCoatDetectiveLoadoutGrey }
+- { vg: /obj/item/clothing/suit/storage/det_suit, id: VgSuitStorageDetSuit, ss14: ClothingOuterCoatDetective, fill: [] }
+- { vg: /obj/item/clothing/suit/storage/det_suit/noir, id: VgSuitStorageDetSuitNoir, ss14: ClothingOuterCoatDetectiveLoadoutGrey, fill: [] }
 - vg: /obj/item/clothing/suit/storage/labcoat
   id: VgSuitStorageLabcoat
   ss14: ClothingOuterCoatLab
@@ -523,3 +523,51 @@
 - { vg: /obj/item/weapon/storage/bag/bookbag, id: VgBookbag, ss14: BooksBag }
 - { vg: /obj/item/weapon/storage/belt/slim, id: VgBeltSlim, base: VgBeltUtility }
 - { vg: /obj/item/device/pcmc/paramed, id: VgPcmcParamed, ss14: HandheldCrewMonitor, states: { screen: "~:pcmcon" } }
+
+# Job items still on SS14's look (vg13 job outfits, Tools/_VG/jobs)
+- vg: /obj/item/weapon/storage/box/survival
+  id: VgBoxSurvival
+  ss14: BoxSurvival
+  layers: [ { state: icon } ]
+  fill: [ ClothingMaskBreath, EmergencyOxygenTankFilled, VgBandaid ]
+- vg: /obj/item/weapon/storage/box/survival/vox
+  id: VgBoxSurvivalVox
+  ss14: BoxSurvivalNitrogen
+  layers: [ { state: icon } ]
+  fill: [ VgMaskBreathVox, EmergencyNitrogenTankFilled, VgBandaid ]
+- vg: /obj/item/weapon/storage/box/survival/engineer
+  id: VgBoxSurvivalEngineer
+  ss14: BoxSurvivalEngineering
+  layers: [ { state: icon } ]
+  fill: [ ClothingMaskBreath, ExtendedEmergencyOxygenTankFilled, VgBandaid ]
+- vg: /obj/item/weapon/storage/box/survival/engineer/vox
+  id: VgBoxSurvivalEngineerVox
+  ss14: BoxSurvivalEngineeringNitrogen
+  layers: [ { state: icon } ]
+  fill: [ VgMaskBreathVox, ExtendedEmergencyNitrogenTankFilled, VgBandaid ]
+- { vg: /obj/item/clothing/mask/breath/vox, id: VgMaskBreathVox, base: VgMaskBreath }
+- { vg: /obj/item/weapon/tank/emergency_nitrogen, id: VgTankEmergencyNitrogen, ss14: EmergencyNitrogenTank, states: { storage: ":emergency_nitrogen", integrity-unshaded-0: "-", integrity-unshaded-1: "-", integrity-unshaded-2: "-", integrity-unshaded-3: "-", integrity-unshaded-4: "-", mask: "-" } }
+- { vg: /obj/item/weapon/tank/emergency_nitrogen/engi, id: VgTankEmergencyNitrogenEngi, ss14: ExtendedEmergencyNitrogenTank, states: { storage: ":emergency_engi", integrity-unshaded-0: "-", integrity-unshaded-1: "-", integrity-unshaded-2: "-", integrity-unshaded-3: "-", integrity-unshaded-4: "-", mask: "-" } }
+- { vg: /obj/item/device/radio/headset/headset_medsec, id: VgHeadsetMedsec, ss14: ClothingHeadsetBrigmedic, states: { icon_alt: ":med_headset" } }
+- vg: /obj/item/weapon/storage/fancy/crayons
+  id: VgCrayonBox
+  ss14: CrayonBox
+  states: { red_box: ":red", orange_box: ":orange", yellow_box: ":yellow", green_box: ":green", blue_box: ":blue", purple_box: ":purple", black_box: ":black", white_box: "-" }
+  fill: [ CrayonRed, CrayonOrange, CrayonYellow, CrayonGreen, CrayonBlue, CrayonPurple, CrayonBlack ]
+- { vg: /obj/item/toy/crayon/red, id: VgCrayonRed, ss14: CrayonRed }
+- { vg: /obj/item/toy/crayon/orange, id: VgCrayonOrange, ss14: CrayonOrange }
+- { vg: /obj/item/toy/crayon/yellow, id: VgCrayonYellow, ss14: CrayonYellow }
+- { vg: /obj/item/toy/crayon/green, id: VgCrayonGreen, ss14: CrayonGreen }
+- { vg: /obj/item/toy/crayon/blue, id: VgCrayonBlue, ss14: CrayonBlue }
+- { vg: /obj/item/toy/crayon/purple, id: VgCrayonPurple, ss14: CrayonPurple }
+- { vg: /obj/item/toy/crayon/black, id: VgCrayonBlack, ss14: CrayonBlack }
+- { vg: /obj/item/weapon/storage/bag/ore, id: VgBagOre, ss14: OreBag, states: { equipped-BELT: "icons/mob/belt.dmi:satchel" } }
+- { vg: /obj/item/weapon/reagent_containers/food/drinks/bottle/bottleofnothing, id: VgBottleOfNothing, ss14: DrinkBottleOfNothingFull }
+- { vg: /obj/item/weapon/dice/d4, id: VgDiceD4, ss14: d4Dice }
+- { vg: /obj/item/weapon/dice/d8, id: VgDiceD8, ss14: d8Dice }
+- { vg: /obj/item/weapon/dice/d10, id: VgDiceD10, ss14: d10Dice }
+- { vg: /obj/item/weapon/dice/d00, id: VgDiceD00, ss14: PercentileDie }
+- { vg: /obj/item/weapon/dice/d12, id: VgDiceD12, ss14: d12Dice }
+- { vg: /obj/item/weapon/storage/belt/utility/full, id: VgBeltUtilityFull, base: VgBeltUtility, fill: [ Screwdriver, Wrench, Welder, Crowbar, Wirecutter, CableApcStack ] }
+- { vg: /obj/item/weapon/storage/belt/utility/complete, id: VgBeltUtilityComplete, base: VgBeltUtility, fill: [ Screwdriver, Wrench, Welder, Crowbar, Wirecutter, Multitool, CableApcStack ] }
+- { vg: /obj/item/weapon/storage/belt/utility/atmostech, id: VgBeltUtilityAtmostech, base: VgBeltUtility, fill: [ Screwdriver, Wrench, Welder, Crowbar, Wirecutter, TRayScanner ] }

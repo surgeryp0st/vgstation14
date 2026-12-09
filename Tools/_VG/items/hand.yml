@@ -63,7 +63,7 @@
 /obj/item/stack/sheet/metal: SheetSteel
 /obj/item/stack/sheet/plasteel: SheetPlasteel
 /obj/item/stack/package_wrap: null
-/obj/item/weapon/storage/belt/utility: ClothingBeltUtilityFilled
+/obj/item/weapon/storage/belt/utility: ClothingBeltUtility
 /obj/item/weapon/storage/belt/utility/chief/full: ClothingBeltChiefEngineerFilled
 /obj/item/weapon/extinguisher/foam: FireExtinguisher
 /obj/item/device/mining_scanner: OreProcessorMachineCircuitboard
@@ -136,7 +136,7 @@
 /obj/item/clothing/glasses/scanner/material: null
 /obj/item/clothing/glasses/scanner/dual/chiefengineer: ClothingEyesGlassesMeson
 /obj/item/clothing/glasses/welding: null
-/obj/item/clothing/mask/breath/vox: ClothingMaskBreath
+/obj/item/clothing/mask/breath/vox: VgMaskBreathVox
 /obj/item/clothing/mask/gas/syndicate: ClothingMaskGasSyndicate
 /obj/item/clothing/mask/bandana/red: ClothingMaskBandRed
 /obj/item/clothing/mask/luchador: null
@@ -872,3 +872,5 @@
 /obj/item/stack/sheet/wood: MaterialWoodPlank1
 /obj/item/stack/tile/carpet: FloorCarpetItemRed
 /obj/item/stack/tile/arcade: FloorTileItemArcadeBlue
+/obj/item/weapon/storage/evidencebag: VgEvidenceBag
+/obj/item/weapon/storage/box/evidence: VgBoxEvidence

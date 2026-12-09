@@ -20,6 +20,7 @@ A row:
       color: "#rrggbb"                            # the Sprite's tint
       item: { ... } / clothing: { ... }           # more fields for the Item / Clothing component (untinted visuals)
       components: [ ... ]                         # more components
+      fill: [ id, ... ]                           # what it holds, in place of SS14's fill
       all: false                                  # don't carry the SS14 sheet's unnamed states
       keep: "regex"                               # SS14 states to carry anyway (picked by name at run time)
       same: true                                  # a carried state vg13's sheet has under the same name is vg13's
@@ -425,6 +426,10 @@ def main():
             lines += ['  - type: Clothing', f'    sprite: {rel}'] + more('clothing')
         elif 'Clothing' in c:
             report.append(f'{vid}: worn sprite stays {clothing["sprite"]}')
+        if 'fill' in row:
+            # vg13's contents in place of SS14's (an entity table needs a tag YAML rows can't carry).
+            lines += ['  - type: EntityTableContainerFill', '    containers:', '      storagebase: !type:AllSelector',
+                      '        children:' + ('' if row['fill'] else ' []')] + [f'        - id: {i}' for i in row['fill']]
         for extra in row.get('components') or []:
             dumped = yaml.safe_dump([extra], default_flow_style=False, sort_keys=False).splitlines()
             lines += ['  ' + l for l in dumped]

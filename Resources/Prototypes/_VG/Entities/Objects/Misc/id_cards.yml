@@ -1,0 +1,177 @@
+# vg13 ID cards (code/game/objects/items/weapons/cards_ids.dm): the job's card is its outfit's id_type
+# (Tools/_VG/jobs; VgJobSystem puts it in place of the one in SS14's PDA).
+
+# vg13 /obj/item/weapon/card/id
+- type: entity
+  parent: IDCardStandard
+  id: VgCardId
+  name: identification card
+  description: A card used to provide ID and determine access across the station.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/card.rsi
+    layers:
+    - state: id
+  - type: Clothing
+    sprite: _VG/obj/card.rsi
+  - type: Item
+    sprite: _VG/obj/card.rsi
+    heldPrefix: null
+
+# vg13 /obj/item/weapon/card/id/silver
+- type: entity
+  parent: VgCardId
+  id: VgCardIdSilver
+  name: identification card
+  components:
+  - type: Sprite
+    sprite: _VG/obj/card.rsi
+    layers:
+    - state: silver
+  - type: Item
+    heldPrefix: silver
+
+# vg13 /obj/item/weapon/card/id/gold
+- type: entity
+  parent: VgCardId
+  id: VgCardIdGold
+  name: identification card
+  components:
+  - type: Sprite
+    sprite: _VG/obj/card.rsi
+    layers:
+    - state: gold
+  - type: Item
+    heldPrefix: gold
+
+# vg13 /obj/item/weapon/card/id/centcom
+- type: entity
+  parent: VgCardId
+  id: VgCardIdCentcom
+  name: CentCom ID
+  components:
+  - type: Sprite
+    sprite: _VG/obj/card.rsi
+    layers:
+    - state: centcom
+
+# vg13 /obj/item/weapon/card/id/medical
+- type: entity
+  parent: VgCardId
+  id: VgCardIdMedical
+  name: Medical ID
+  components:
+  - type: Sprite
+    sprite: _VG/obj/card.rsi
+    layers:
+    - state: medical
+
+# vg13 /obj/item/weapon/card/id/security
+- type: entity
+  parent: VgCardId
+  id: VgCardIdSecurity
+  name: Security ID
+  components:
+  - type: Sprite
+    sprite: _VG/obj/card.rsi
+    layers:
+    - state: security
+
+# vg13 /obj/item/weapon/card/id/research
+- type: entity
+  parent: VgCardId
+  id: VgCardIdResearch
+  name: Research ID
+  components:
+  - type: Sprite
+    sprite: _VG/obj/card.rsi
+    layers:
+    - state: research
+
+# vg13 /obj/item/weapon/card/id/supply
+- type: entity
+  parent: VgCardId
+  id: VgCardIdSupply
+  name: Supply ID
+  components:
+  - type: Sprite
+    sprite: _VG/obj/card.rsi
+    layers:
+    - state: cargo
+
+# vg13 /obj/item/weapon/card/id/engineering
+- type: entity
+  parent: VgCardId
+  id: VgCardIdEngineering
+  name: Engineering ID
+  components:
+  - type: Sprite
+    sprite: _VG/obj/card.rsi
+    layers:
+    - state: engineering
+
+# vg13 /obj/item/weapon/card/id/hos
+- type: entity
+  parent: VgCardId
+  id: VgCardIdHos
+  name: Head of Security ID
+  components:
+  - type: Sprite
+    sprite: _VG/obj/card.rsi
+    layers:
+    - state: HoS
+
+# vg13 /obj/item/weapon/card/id/cmo
+- type: entity
+  parent: VgCardId
+  id: VgCardIdCmo
+  name: Chief Medical Officer ID
+  components:
+  - type: Sprite
+    sprite: _VG/obj/card.rsi
+    layers:
+    - state: CMO
+
+# vg13 /obj/item/weapon/card/id/rd
+- type: entity
+  parent: VgCardId
+  id: VgCardIdRd
+  name: Research Director ID
+  components:
+  - type: Sprite
+    sprite: _VG/obj/card.rsi
+    layers:
+    - state: RD
+
+# vg13 /obj/item/weapon/card/id/ce
+- type: entity
+  parent: VgCardId
+  id: VgCardIdCe
+  name: Chief Engineer ID
+  components:
+  - type: Sprite
+    sprite: _VG/obj/card.rsi
+    layers:
+    - state: CE
+
+# vg13 /obj/item/weapon/card/id/clown
+- type: entity
+  parent: VgCardId
+  id: VgCardIdClown
+  name: Pink ID
+  components:
+  - type: Sprite
+    sprite: _VG/obj/card.rsi
+    layers:
+    - state: clown
+
+# vg13 /obj/item/weapon/card/id/mime
+- type: entity
+  parent: VgCardId
+  id: VgCardIdMime
+  name: Black and White ID
+  components:
+  - type: Sprite
+    sprite: _VG/obj/card.rsi
+    layers:
+    - state: mime

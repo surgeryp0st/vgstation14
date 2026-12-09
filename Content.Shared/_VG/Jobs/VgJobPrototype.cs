@@ -94,6 +94,10 @@ public sealed partial class VgJobOutfit
     [DataField]
     public List<EntProtoId> Implants = new();
 
+    /// <summary>vg13 <c>id_type</c>: the card worn in the ID slot, in place of the one in the PDA.</summary>
+    [DataField]
+    public EntProtoId? Id;
+
     /// <summary>The job's PDA. It comes with the job's ID inside, which is worn in the ID slot as in vg13.</summary>
     [DataField]
     public EntProtoId? Pda;

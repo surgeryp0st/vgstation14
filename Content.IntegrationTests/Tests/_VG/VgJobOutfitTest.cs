@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+using System.Collections.Generic;
 using System.Linq;
 using Content.Shared._VG.Jobs;
 using Content.Shared.Access.Components;
@@ -66,6 +67,12 @@ public sealed class VgJobOutfitTest
                         {
                             Assert.That(inventory.TryGetSlotEntity(mob, "id", out var id) && entMan.HasComponent<IdCardComponent>(id),
                                 Is.True, $"{what}: no ID worn");
+                            // vg13 id_type: the department's card, named for its owner.
+                            if (outfit.Id is { } card && id != null)
+                            {
+                                Assert.That(entMan.GetComponent<MetaDataComponent>(id.Value).EntityPrototype?.ID, Is.EqualTo(card.Id), $"{what}: ID card");
+                                Assert.That(entMan.GetComponent<IdCardComponent>(id.Value).FullName, Is.Not.Null.And.Not.Empty, $"{what}: ID owner");
+                            }
                             Assert.That(inventory.TryGetSlotEntity(mob, outfit.PdaSlot, out var pda) && entMan.HasComponent<PdaComponent>(pda),
                                 Is.True, $"{what}: no PDA in {outfit.PdaSlot}");
                         }
@@ -74,6 +81,37 @@ public sealed class VgJobOutfitTest
                     }
                 }
             });
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>vg13's job items hold what vg13's do: the survival box, the detective's evidence bags.</summary>
+    [Test]
+    public async Task JobItemsHoldVg13Contents()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            List<string?> Contents(string prototype)
+            {
+                var box = entMan.SpawnEntity(prototype, map.GridCoords);
+                var found = entMan.GetComponent<Content.Shared.Storage.StorageComponent>(box).Container.ContainedEntities
+                    .Select(e => entMan.GetComponent<MetaDataComponent>(e).EntityPrototype?.ID).ToList();
+                entMan.DeleteEntity(box);
+                return found;
+            }
+
+            Assert.That(Contents("BoxSurvival"), Is.EquivalentTo(new[] { "ClothingMaskBreath", "EmergencyOxygenTankFilled", "VgBandaid" }));
+            Assert.That(Contents("BoxSurvivalNitrogen"), Is.EquivalentTo(new[] { "VgMaskBreathVox", "EmergencyNitrogenTankFilled", "VgBandaid" }));
+            Assert.That(Contents("VgBoxEvidence"), Is.EqualTo(Enumerable.Repeat("VgEvidenceBag", 6)));
+            Assert.That(Contents("VgBeltUtilityFull"), Has.Count.EqualTo(6));
+            Assert.That(Contents("ClothingOuterCoatDetective"), Is.Empty, "vg13's detective coat starts empty");
+            Assert.That(Contents("VgDiceBag"), Has.Count.EqualTo(7));
         });
 
         await pair.CleanReturnAsync();

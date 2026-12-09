@@ -14,13 +14,10 @@
 /obj/item/weapon/reagent_containers/food/snacks/grown/banana: VgProduceBanana
 /obj/item/weapon/reagent_containers/hypospray/autoinjector/biofoam_injector: VgBiofoamInjector
 /obj/item/weapon/storage/backpack/clown: ClothingBackpackClown
-/obj/item/weapon/storage/belt/utility/full: ClothingBeltUtilityFilled
-/obj/item/weapon/storage/belt/utility/complete: ClothingBeltUtilityFilled
-/obj/item/weapon/storage/belt/utility/atmostech: ClothingBeltUtilityFilled
 /obj/item/weapon/storage/briefcase/centcomm: VgBriefcase
 /obj/item/weapon/storage/briefcase/orderly: VgBriefcase
 /obj/item/weapon/storage/pill_bottle/dice/with_die: VgDiceBag
-/obj/item/weapon/storage/box/evidence: BoxForensicPad
+/obj/item/weapon/storage/box/evidence: VgBoxEvidence
 # vg13's IAA headset hears security, the brig medic's medical and security, the research botanist's science and service.
 /obj/item/device/radio/headset/headset_iaa: ClothingHeadsetSecurity
 /obj/item/device/radio/headset/headset_medsec: ClothingHeadsetBrigmedic
@@ -46,3 +43,19 @@
 /obj/item/weapon/storage/bag/xenobio: null
 /obj/item/weapon/storage/belt/slim: VgBeltSlim
 /obj/item/weapon/storage/fancy/beer_box: null
+# vg13 ID cards (id_type)
+/obj/item/weapon/card/id: VgCardId
+/obj/item/weapon/card/id/silver: VgCardIdSilver
+/obj/item/weapon/card/id/gold: VgCardIdGold
+/obj/item/weapon/card/id/centcom: VgCardIdCentcom
+/obj/item/weapon/card/id/medical: VgCardIdMedical
+/obj/item/weapon/card/id/security: VgCardIdSecurity
+/obj/item/weapon/card/id/research: VgCardIdResearch
+/obj/item/weapon/card/id/supply: VgCardIdSupply
+/obj/item/weapon/card/id/engineering: VgCardIdEngineering
+/obj/item/weapon/card/id/hos: VgCardIdHos
+/obj/item/weapon/card/id/cmo: VgCardIdCmo
+/obj/item/weapon/card/id/rd: VgCardIdRd
+/obj/item/weapon/card/id/ce: VgCardIdCe
+/obj/item/weapon/card/id/clown: VgCardIdClown
+/obj/item/weapon/card/id/mime: VgCardIdMime

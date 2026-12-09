@@ -139,7 +139,8 @@
 
 - type: entity
   parent: Crayon
-  id: CrayonBlack
+  id: SS14CrayonBlack # VG: dormant; CrayonBlack is vg13's VgCrayonBlack
+  categories: [ HideSpawnMenu ] # VG
   name: black crayon
   components:
   - type: Sprite
@@ -158,7 +159,8 @@
 
 - type: entity
   parent: Crayon
-  id: CrayonRed
+  id: SS14CrayonRed # VG: dormant; CrayonRed is vg13's VgCrayonRed
+  categories: [ HideSpawnMenu ] # VG
   name: red crayon
   components:
   - type: Sprite
@@ -177,7 +179,8 @@
 
 - type: entity
   parent: Crayon
-  id: CrayonOrange
+  id: SS14CrayonOrange # VG: dormant; CrayonOrange is vg13's VgCrayonOrange
+  categories: [ HideSpawnMenu ] # VG
   name: orange crayon
   components:
   - type: Sprite
@@ -196,7 +199,8 @@
 
 - type: entity
   parent: Crayon
-  id: CrayonYellow
+  id: SS14CrayonYellow # VG: dormant; CrayonYellow is vg13's VgCrayonYellow
+  categories: [ HideSpawnMenu ] # VG
   name: yellow crayon
   components:
   - type: Sprite
@@ -215,7 +219,8 @@
 
 - type: entity
   parent: Crayon
-  id: CrayonGreen
+  id: SS14CrayonGreen # VG: dormant; CrayonGreen is vg13's VgCrayonGreen
+  categories: [ HideSpawnMenu ] # VG
   name: green crayon
   components:
   - type: Sprite
@@ -234,7 +239,8 @@
 
 - type: entity
   parent: Crayon
-  id: CrayonBlue
+  id: SS14CrayonBlue # VG: dormant; CrayonBlue is vg13's VgCrayonBlue
+  categories: [ HideSpawnMenu ] # VG
   name: blue crayon
   components:
   - type: Sprite
@@ -253,7 +259,8 @@
 
 - type: entity
   parent: Crayon
-  id: CrayonPurple
+  id: SS14CrayonPurple # VG: dormant; CrayonPurple is vg13's VgCrayonPurple
+  categories: [ HideSpawnMenu ] # VG
   name: purple crayon
   components:
   - type: Sprite
@@ -327,7 +334,8 @@
 
 - type: entity
   parent: CrayonBoxEmpty
-  id: CrayonBox
+  id: SS14CrayonBox # VG: dormant; CrayonBox is vg13's VgCrayonBox
+  categories: [ HideSpawnMenu ] # VG
   suffix: Filled
   components:
   - type: EntityTableContainerFill
@@ -352,4 +360,45 @@
 - type: entity
   parent: VgCrayonRainbow
   id: CrayonRainbow
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgCrayonBlack
+  id: CrayonBlack
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCrayonRed
+  id: CrayonRed
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCrayonOrange
+  id: CrayonOrange
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCrayonYellow
+  id: CrayonYellow
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCrayonGreen
+  id: CrayonGreen
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCrayonBlue
+  id: CrayonBlue
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCrayonPurple
+  id: CrayonPurple
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCrayonBox
+  id: CrayonBox
   categories: [ HideSpawnMenu ]

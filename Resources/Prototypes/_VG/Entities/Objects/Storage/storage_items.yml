@@ -161,7 +161,7 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: PassengerIDCard
+        - id: VgCardId
           amount: 7
 
 # vg13 /obj/item/weapon/storage/box/inflatables

@@ -83,10 +83,17 @@ public sealed partial class VgJobSystem : EntitySystem
 
             // SS14's PDAs come with the job's ID inside; vg13 wears the ID and carries the PDA.
             if (TryComp<PdaComponent>(pda, out var pdaComp) &&
-                _itemSlots.TryEject(pda, pdaComp.IdSlot, null, out var id) &&
-                !_inventory.TryEquip(mob, id.Value, "id", silent: true, force: true))
+                _itemSlots.TryEject(pda, pdaComp.IdSlot, null, out var id))
             {
-                Collect(mob, id.Value);
+                // vg13 id_type: the department's card in place of SS14's.
+                if (outfit.Id is { } card)
+                {
+                    Del(id.Value);
+                    id = Spawn(card, coordinates);
+                }
+
+                if (!_inventory.TryEquip(mob, id.Value, "id", silent: true, force: true))
+                    Collect(mob, id.Value);
             }
 
             if (!_inventory.TryEquip(mob, pda, outfit.PdaSlot, silent: true, force: true))

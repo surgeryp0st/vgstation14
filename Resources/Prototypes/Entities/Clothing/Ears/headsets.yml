@@ -252,7 +252,8 @@
 
 - type: entity
   parent: [ClothingHeadset, BaseSecurityContraband]
-  id: ClothingHeadsetBrigmedic
+  id: SS14ClothingHeadsetBrigmedic # VG: dormant; ClothingHeadsetBrigmedic is vg13's VgHeadsetMedsec
+  categories: [ HideSpawnMenu ] # VG
   name: brigmedic headset
   description: A headset that helps to hear the death cries.
   components:
@@ -389,4 +390,10 @@
 - type: entity
   parent: VgHeadsetSec
   id: ClothingHeadsetSecurity
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgHeadsetMedsec
+  id: ClothingHeadsetBrigmedic
   categories: [ HideSpawnMenu ]

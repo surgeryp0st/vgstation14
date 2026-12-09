@@ -40,7 +40,8 @@ class Items:
         self.table = yaml.safe_load(open(os.path.join(HERE, "..", "items", "items.yml"), encoding="utf-8"))
         # Re-skinned items (Tools/_VG/items/reskin.yml): the SS14 id carries vg13's item.
         for row in yaml.safe_load(open(os.path.join(HERE, "..", "items", "reskin.yml"), encoding="utf-8")):
-            self.table.setdefault(row["vg"], row.get("ss14") or row["id"])
+            # The row is vg13's item, so it wins over a null or an older guess in items.yml.
+            self.table[row["vg"]] = row.get("ss14") or row["id"]
         # vg13-only clothing made by gen_clothing.py, under the id it gives it.
         for line in open(os.path.join(HERE, "clothing.txt"), encoding="utf-8"):
             path = line.strip()
@@ -122,6 +123,9 @@ def outfit_of(title, base_title, outfit, row, items, name, has):
         out["hands"] = hands
     if implants:
         out["implants"] = implants
+    # vg13 id_type: the department's card, in place of the one in SS14's PDA.
+    if outfit.get("id_type") and items.get(outfit["id_type"], name):
+        out["id"] = items.get(outfit["id_type"], name)
     out["pda"] = row["pda"]
     slot = vg_outfits.SLOTS.get(outfit.get("pda_slot"), "belt")
     if slot in equipment:

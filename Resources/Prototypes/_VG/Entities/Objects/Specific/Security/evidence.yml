@@ -1,0 +1,39 @@
+# vg13 code/modules/detectivework/evidence.dm
+
+# vg13 /obj/item/weapon/storage/evidencebag: holds one thing up to normal size.
+- type: entity
+  parent: BaseStorageItem
+  id: VgEvidenceBag
+  name: evidence bag
+  description: An empty evidence bag.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/storage/evidence.rsi
+    state: evidenceobj
+  - type: Item
+    size: Tiny
+    sprite: _VG/obj/storage/evidence.rsi
+  # What fits is vg13's (vgStorage VgEvidenceBag: one thing up to medium); SS14's size only stops it nesting in boxes.
+  - type: Storage
+    maxItemSize: Tiny
+    grid:
+    - 0,0,1,1
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+
+# vg13 /obj/item/weapon/storage/box/evidence: six evidence bags.
+- type: entity
+  parent: BoxCardboard
+  id: VgBoxEvidence
+  name: evidence bag box
+  description: A box containing evidence bags.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/storage/evidencebox.rsi
+    layers:
+    - state: evidencebox
+  - type: StorageFill
+    contents:
+    - id: VgEvidenceBag
+      amount: 6

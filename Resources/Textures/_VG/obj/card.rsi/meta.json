@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb: icons/obj/card.dmi, icons/mob/in-hand/left/items_lefthand.dmi, icons/mob/in-hand/right/items_righthand.dmi, icons/mob/ids.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "id"
+    },
+    {
+      "name": "gold"
+    },
+    {
+      "name": "silver"
+    },
+    {
+      "name": "centcom"
+    },
+    {
+      "name": "HoS"
+    },
+    {
+      "name": "CMO"
+    },
+    {
+      "name": "RD"
+    },
+    {
+      "name": "CE"
+    },
+    {
+      "name": "security"
+    },
+    {
+      "name": "medical"
+    },
+    {
+      "name": "research"
+    },
+    {
+      "name": "engineering"
+    },
+    {
+      "name": "cargo"
+    },
+    {
+      "name": "clown"
+    },
+    {
+      "name": "mime"
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "gold-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "gold-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "silver-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "silver-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "equipped-IDCARD",
+      "directions": 4
+    }
+  ]
+}

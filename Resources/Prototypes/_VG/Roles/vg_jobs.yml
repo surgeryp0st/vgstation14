@@ -15,6 +15,7 @@
       shoes: ClothingShoesColorBrown
       back: ClothingBackpackCaptain
     bag: [ BoxSurvival, VgBoxIds, VgGunEnergy ]
+    id: VgCardIdGold
     pda: CaptainPDA
     pdaSlot: pocket1
 
@@ -30,6 +31,7 @@
       shoes: ClothingShoesColorBrown
       back: ClothingBackpack
     bag: [ BoxSurvival, VgBoxIds ]
+    id: VgCardIdSilver
     pda: HoPPDA
     pdaSlot: pocket1
 
@@ -46,6 +48,7 @@
       shoes: ClothingShoesColorBlack
       back: ClothingBackpack
     bag: [ BoxSurvival, VgDrinkShaker ]
+    id: VgCardId
     pda: BartenderPDA
 
 # Chef (/datum/job/chef, /datum/outfit/chef)
@@ -63,6 +66,7 @@
       shoes: ClothingShoesColorBlack
       back: ClothingBackpack
     bag: [ BoxSurvival ]
+    id: VgCardId
     pda: ChefPDA
 
 # Botanist (/datum/job/hydro, /datum/outfit/hydro)
@@ -80,6 +84,7 @@
       shoes: ClothingShoesColorBlack
       back: ClothingBackpack
     bag: [ BoxSurvival, PlantAnalyzer ]
+    id: VgCardId
     pda: BotanistPDA
   titleOutfits:
     hydroponicist:
@@ -91,6 +96,7 @@
         shoes: ClothingShoesColorBlack
         back: ClothingBackpack
       bag: [ BoxSurvival, PlantAnalyzer ]
+      id: VgCardId
       pda: BotanistPDA
     beekeeper:
       equipment:
@@ -101,6 +107,7 @@
         shoes: ClothingShoesColorBlack
         back: ClothingBackpack
       bag: [ BoxSurvival, PlantAnalyzer, VgQueenBeePacket ]
+      id: VgCardId
       pda: BotanistPDA
     gardener:
       equipment:
@@ -111,6 +118,7 @@
         shoes: ClothingShoesColorBlack
         back: ClothingBackpack
       bag: [ BoxSurvival, PlantAnalyzer ]
+      id: VgCardId
       pda: BotanistPDA
 
 # Quartermaster (/datum/job/qm, /datum/outfit/qm)
@@ -126,7 +134,8 @@
       shoes: ClothingShoesColorBrown
       back: ClothingBackpack
     bag: [ BoxSurvival ]
-    hands: [ BoxFolderClipboard ]
+    hands: [ BoxFolderClipboardEmpty ]
+    id: VgCardIdSupply
     pda: QuartermasterPDA
 
 # Cargo Technician (/datum/job/cargo_tech, /datum/outfit/cargo_tech)
@@ -142,6 +151,7 @@
       shoes: ClothingShoesColorBlack
       back: ClothingBackpack
     bag: [ BoxSurvival, VgBeltSlim ]
+    id: VgCardIdSupply
     pda: CargoPDA
   titleOutfits:
     mailman:
@@ -152,6 +162,7 @@
         shoes: ClothingShoesColorBrown
         back: ClothingBackpack
       bag: [ BoxSurvival, VgBeltSlim ]
+      id: VgCardIdSupply
       pda: CargoPDA
 
 # Shaft Miner (/datum/job/mining, /datum/outfit/mining)
@@ -166,6 +177,7 @@
       shoes: ClothingShoesColorBlack
       back: ClothingBackpack
     bag: [ BoxSurvivalEngineering, Crowbar, OreBag ]
+    id: VgCardIdSupply
     pda: SalvagePDA
 
 # Clown (/datum/job/clown, /datum/outfit/clown)
@@ -182,6 +194,7 @@
       shoes: ClothingShoesClown
       back: ClothingBackpackClown
     bag: [ BoxSurvival, VgProduceBanana, BikeHorn, RubberStampClown, CrayonRainbow, CrayonBox ]
+    id: VgCardIdClown
     pda: ClownPDA
   namePick: clown
   randomName: VgNamesClown
@@ -195,6 +208,7 @@
         shoes: ClothingShoesJester
         back: ClothingBackpackClown
       bag: [ BoxSurvival, VgProduceBanana, BikeHorn, RubberStampClown, CrayonRainbow, CrayonBox ]
+      id: VgCardIdClown
       pda: ClownPDA
 
 # Mime (/datum/job/mime, /datum/outfit/mime)
@@ -214,6 +228,7 @@
       pocket1: CrayonMime
       back: ClothingBackpack
     bag: [ BoxSurvival, DrinkBottleOfNothingFull, RubberStampMime ]
+    id: VgCardIdMime
     pda: MimePDA
   namePick: mime
   spells: [ VgActionMimeOathbreak ]
@@ -230,6 +245,7 @@
       shoes: ClothingShoesColorBlack
       back: ClothingBackpack
     bag: [ BoxSurvival ]
+    id: VgCardId
     pda: JanitorPDA
 
 # Librarian (/datum/job/librarian, /datum/outfit/librarian)
@@ -246,6 +262,7 @@
       belt: VgBookbag
       back: ClothingBackpack
     bag: [ BoxSurvival ]
+    id: VgCardId
     pda: LibrarianPDA
     pdaSlot: pocket1
   titleOutfits:
@@ -257,6 +274,7 @@
         belt: VgBookbag
         back: ClothingBackpack
       bag: [ BoxSurvival, VgDiceBag ]
+      id: VgCardId
       pda: LibrarianPDA
       pdaSlot: pocket1
     curator:
@@ -268,6 +286,7 @@
         belt: VgBookbag
         back: ClothingBackpack
       bag: [ BoxSurvival, CrayonBox ]
+      id: VgCardId
       pda: LibrarianPDA
       pdaSlot: pocket1
 
@@ -288,6 +307,7 @@
     bag: [ BoxSurvival ]
     hands: [ VgBriefcase ]
     implants: [ MindShieldImplant ]
+    id: VgCardIdCentcom
     pda: LawyerPDA
   titleOutfits:
     lawyer:
@@ -301,6 +321,7 @@
       bag: [ BoxSurvival ]
       hands: [ VgBriefcase ]
       implants: [ MindShieldImplant ]
+      id: VgCardIdCentcom
       pda: LawyerPDA
     bridge-officer:
       equipment:
@@ -315,6 +336,7 @@
       bag: [ BoxSurvival ]
       hands: [ VgBriefcase ]
       implants: [ MindShieldImplant ]
+      id: VgCardIdCentcom
       pda: LawyerPDA
 
 # Chaplain (/datum/job/chaplain, /datum/outfit/chaplain)
@@ -330,6 +352,7 @@
       back: ClothingBackpack
     bag: [ BoxSurvival ]
     hands: [ VgThurible ]
+    id: VgCardId
     pda: ChaplainPDA
 
 # Chief Engineer (/datum/job/chief_engineer, /datum/outfit/chief_engineer)
@@ -344,9 +367,10 @@
       ears: ClothingHeadsetCE
       gloves: ClothingHandsGlovesColorBlack
       shoes: ClothingShoesBootsWork
-      belt: ClothingBeltUtilityFilled
+      belt: VgBeltUtilityComplete
       back: ClothingBackpackEngineering
     bag: [ BoxSurvivalEngineering ]
+    id: VgCardIdCe
     pda: CEPDA
     pdaSlot: pocket1
 
@@ -363,9 +387,10 @@
       ears: ClothingHeadsetEngineering
       gloves: ClothingHandsGlovesColorBlack
       shoes: ClothingShoesBootsWork
-      belt: ClothingBeltUtilityFilled
+      belt: VgBeltUtilityFull
       back: ClothingBackpackEngineering
     bag: [ BoxSurvivalEngineering ]
+    id: VgCardIdEngineering
     pda: EngineerPDA
     pdaSlot: pocket1
   titleOutfits:
@@ -376,9 +401,10 @@
         ears: ClothingHeadsetEngineering
         gloves: ClothingHandsGlovesColorBlack
         shoes: ClothingShoesBootsWork
-        belt: ClothingBeltUtilityFilled
+        belt: VgBeltUtilityFull
         back: ClothingBackpackEngineering
       bag: [ BoxSurvivalEngineering ]
+      id: VgCardIdEngineering
       pda: EngineerPDA
       pdaSlot: pocket1
     engine-technician:
@@ -388,9 +414,10 @@
         ears: ClothingHeadsetEngineering
         gloves: ClothingHandsGlovesColorBlack
         shoes: ClothingShoesBootsWork
-        belt: ClothingBeltUtilityFilled
+        belt: VgBeltUtilityFull
         back: ClothingBackpackEngineering
       bag: [ BoxSurvivalEngineering ]
+      id: VgCardIdEngineering
       pda: EngineerPDA
       pdaSlot: pocket1
     electrician:
@@ -400,10 +427,11 @@
         ears: ClothingHeadsetEngineering
         gloves: ClothingHandsGlovesColorBlack
         shoes: ClothingShoesBootsWork
-        belt: ClothingBeltUtilityFilled
+        belt: VgBeltUtilityFull
         back: ClothingBackpackEngineering
       bag: [ BoxSurvivalEngineering ]
       hands: [ VgToolboxElectrical ]
+      id: VgCardIdEngineering
       pda: EngineerPDA
       pdaSlot: pocket1
 
@@ -420,9 +448,10 @@
       ears: ClothingHeadsetEngineering
       gloves: ClothingHandsGlovesColorBlack
       shoes: ClothingShoesBootsWork
-      belt: ClothingBeltUtilityFilled
+      belt: VgBeltUtilityAtmostech
       back: ClothingBackpack
     bag: [ BoxSurvivalEngineering ]
+    id: VgCardIdEngineering
     pda: AtmosPDA
     pdaSlot: pocket1
   titleOutfits:
@@ -433,9 +462,10 @@
         ears: ClothingHeadsetEngineering
         gloves: ClothingHandsGlovesColorBlack
         shoes: ClothingShoesBootsWork
-        belt: ClothingBeltUtilityFilled
+        belt: VgBeltUtilityAtmostech
         back: ClothingBackpack
       bag: [ BoxSurvivalEngineering ]
+      id: VgCardIdEngineering
       pda: AtmosPDA
       pdaSlot: pocket1
 
@@ -450,9 +480,10 @@
       jumpsuit: VgClothingUnderRankMechanic
       ears: ClothingHeadsetScience
       shoes: ClothingShoesBootsWork
-      belt: ClothingBeltUtilityFilled
+      belt: VgBeltUtilityComplete
       back: ClothingBackpackEngineering
     bag: [ BoxSurvivalEngineering ]
+    id: VgCardIdEngineering
     pda: VgMechanicPDA
     pdaSlot: pocket1
 
@@ -472,6 +503,7 @@
       back: ClothingBackpackMedical
     bag: [ BoxSurvival ]
     hands: [ VgFirstAid ]
+    id: VgCardIdCmo
     pda: CMOPDA
 
 # Medical Doctor (/datum/job/doctor, /datum/outfit/doctor)
@@ -491,6 +523,7 @@
       back: ClothingBackpackMedical
     bag: [ BoxSurvival ]
     hands: [ VgFirstAid ]
+    id: VgCardIdMedical
     pda: MedicalPDA
   titleOutfits:
     emergency-physician:
@@ -504,6 +537,7 @@
         back: ClothingBackpackMedical
       bag: [ BoxSurvival ]
       hands: [ VgFirstAid ]
+      id: VgCardIdMedical
       pda: MedicalPDA
     surgeon:
       equipment:
@@ -517,6 +551,7 @@
         back: ClothingBackpackMedical
       bag: [ BoxSurvival ]
       hands: [ VgFirstAid ]
+      id: VgCardIdMedical
       pda: MedicalPDA
 
 # Chemist (/datum/job/chemist, /datum/outfit/chemist)
@@ -534,6 +569,7 @@
       shoes: ClothingShoesColorWhite
       back: ClothingBackpackMedical
     bag: [ BoxSurvival ]
+    id: VgCardIdMedical
     pda: ChemistryPDA
   titleOutfits:
     pharmacist:
@@ -545,6 +581,7 @@
         shoes: ClothingShoesColorWhite
         back: ClothingBackpackMedical
       bag: [ BoxSurvival ]
+      id: VgCardIdMedical
       pda: ChemistryPDA
 
 # Geneticist (/datum/job/geneticist, /datum/outfit/geneticist)
@@ -562,6 +599,7 @@
       shoes: ClothingShoesColorWhite
       back: ClothingBackpackMedical
     bag: [ BoxSurvival ]
+    id: VgCardIdMedical
     pda: VgGeneticistPDA
 
 # Virologist (/datum/job/virologist, /datum/outfit/virologist)
@@ -581,6 +619,7 @@
       shoes: ClothingShoesColorWhite
       back: ClothingBackpackMedical
     bag: [ BoxSurvival ]
+    id: VgCardIdMedical
     pda: VgVirologistPDA
 
 # Paramedic (/datum/job/paramedic, /datum/outfit/paramedic)
@@ -603,6 +642,7 @@
       back: ClothingBackpackMedical
     bag: [ BoxSurvivalEngineering, VgHealthAnalyzer ]
     hands: [ VgPcmcParamed ]
+    id: VgCardIdMedical
     pda: ParamedicPDA
   titleOutfits:
     brig-medic:
@@ -619,6 +659,7 @@
         back: ClothingBackpackMedical
       bag: [ BoxSurvivalEngineering, VgHealthAnalyzer ]
       implants: [ MindShieldImplant ]
+      id: VgCardIdMedical
       pda: ParamedicPDA
 
 # Orderly (/datum/job/orderly, /datum/outfit/orderly)
@@ -637,6 +678,7 @@
       back: ClothingBackpackMedical
     bag: [ BoxSurvival ]
     hands: [ VgBriefcase ]
+    id: VgCardIdMedical
     pda: VgOrderlyPDA
 
 # Research Director (/datum/job/rd, /datum/outfit/rd)
@@ -652,7 +694,8 @@
       shoes: ClothingShoesColorBrown
       back: ClothingBackpack
     bag: [ BoxSurvival ]
-    hands: [ BoxFolderClipboard ]
+    hands: [ BoxFolderClipboardEmpty ]
+    id: VgCardIdRd
     pda: RnDPDA
 
 # Scientist (/datum/job/scientist, /datum/outfit/scientist)
@@ -669,6 +712,7 @@
       shoes: ClothingShoesColorWhite
       back: ClothingBackpack
     bag: [ BoxSurvival ]
+    id: VgCardIdResearch
     pda: SciencePDA
   titleOutfits:
     plasma-researcher:
@@ -679,6 +723,7 @@
         shoes: ClothingShoesColorWhite
         back: ClothingBackpack
       bag: [ BoxSurvival ]
+      id: VgCardIdResearch
       pda: SciencePDA
     research-botanist:
       equipment:
@@ -689,6 +734,7 @@
         shoes: ClothingShoesColorWhite
         back: ClothingBackpack
       bag: [ BoxSurvival ]
+      id: VgCardIdResearch
       pda: SciencePDA
 
 # Xenoarchaeologist (/datum/job/xenoarchaeologist, /datum/outfit/xenoarchaeologist)
@@ -705,6 +751,7 @@
       shoes: ClothingShoesColorWhite
       back: ClothingBackpack
     bag: [ BoxSurvival ]
+    id: VgCardIdResearch
     pda: VgXenoarchaeologistPDA
   titleOutfits:
     anomalist:
@@ -715,6 +762,7 @@
         shoes: ClothingShoesColorWhite
         back: ClothingBackpack
       bag: [ BoxSurvival ]
+      id: VgCardIdResearch
       pda: VgXenoarchaeologistPDA
 
 # Xenobiologist (/datum/job/xenobiologist, /datum/outfit/xenobiologist)
@@ -730,6 +778,7 @@
       shoes: ClothingShoesColorWhite
       back: ClothingBackpack
     bag: [ BoxSurvival ]
+    id: VgCardIdResearch
     pda: VgXenobiologistPDA
 
 # Roboticist (/datum/job/roboticist, /datum/outfit/roboticist)
@@ -744,9 +793,10 @@
       outerClothing: ClothingOuterCoatLab
       ears: ClothingHeadsetScience
       shoes: ClothingShoesColorBlack
-      belt: ClothingBeltUtilityFilled
+      belt: VgBeltUtilityComplete
       back: ClothingBackpack
     bag: [ BoxSurvival ]
+    id: VgCardIdResearch
     pda: VgRoboticistPDA
     pdaSlot: pocket1
   titleOutfits:
@@ -756,9 +806,10 @@
         outerClothing: ClothingOuterCoatLab
         ears: ClothingHeadsetScience
         shoes: ClothingShoesColorBlack
-        belt: ClothingBeltUtilityFilled
+        belt: VgBeltUtilityComplete
         back: ClothingBackpack
       bag: [ BoxSurvival ]
+      id: VgCardIdResearch
       pda: VgRoboticistPDA
       pdaSlot: pocket1
     mechatronic-engineer:
@@ -767,9 +818,10 @@
         outerClothing: ClothingOuterCoatLab
         ears: ClothingHeadsetScience
         shoes: ClothingShoesColorBlack
-        belt: ClothingBeltUtilityFilled
+        belt: VgBeltUtilityComplete
         back: ClothingBackpack
       bag: [ BoxSurvival ]
+      id: VgCardIdResearch
       pda: VgRoboticistPDA
       pdaSlot: pocket1
 
@@ -789,6 +841,7 @@
       shoes: ClothingShoesBootsJack
       back: ClothingBackpackSecurity
     bag: [ BoxSurvival, Handcuffs ]
+    id: VgCardIdHos
     pda: HoSPDA
 
 # Warden (/datum/job/warden, /datum/outfit/warden)
@@ -806,6 +859,7 @@
       pocket1: Flash
       back: ClothingBackpackSecurity
     bag: [ BoxSurvival, Handcuffs, VgGunTaser ]
+    id: VgCardIdSecurity
     pda: WardenPDA
 
 # Detective (/datum/job/detective, /datum/outfit/detective)
@@ -825,7 +879,8 @@
       shoes: ClothingShoesColorBrown
       pocket1: FlippoLighter
       back: ClothingBackpack
-    bag: [ BoxSurvival, BoxForensicPad, ForensicScanner ]
+    bag: [ BoxSurvival, VgBoxEvidence, ForensicScanner ]
+    id: VgCardIdSecurity
     pda: DetectivePDA
     pdaSlot: pocket2
   titleOutfits:
@@ -839,7 +894,8 @@
         shoes: ClothingShoesColorBrown
         pocket1: FlippoLighter
         back: ClothingBackpack
-      bag: [ BoxSurvival, BoxForensicPad, ForensicScanner ]
+      bag: [ BoxSurvival, VgBoxEvidence, ForensicScanner ]
+      id: VgCardIdSecurity
       pda: DetectivePDA
       pdaSlot: pocket2
     gumshoe:
@@ -853,7 +909,8 @@
         shoes: ClothingShoesBootsLaceup
         pocket1: FlippoLighter
         back: ClothingBackpack
-      bag: [ BoxSurvival, BoxForensicPad, ForensicScanner ]
+      bag: [ BoxSurvival, VgBoxEvidence, ForensicScanner ]
+      id: VgCardIdSecurity
       pda: DetectivePDA
       pdaSlot: pocket2
     private-eye:
@@ -867,7 +924,8 @@
         shoes: ClothingShoesBootsLaceup
         pocket1: FlippoLighter
         back: ClothingBackpack
-      bag: [ BoxSurvival, BoxForensicPad, ForensicScanner ]
+      bag: [ BoxSurvival, VgBoxEvidence, ForensicScanner ]
+      id: VgCardIdSecurity
       pda: DetectivePDA
       pdaSlot: pocket2
 
@@ -888,6 +946,7 @@
       pocket1: Flash
       back: ClothingBackpackSecurity
     bag: [ BoxSurvival, Handcuffs ]
+    id: VgCardIdSecurity
     pda: SecurityPDA
 
 # Assistant (/datum/job/assistant, /datum/outfit/assistant)
@@ -901,6 +960,7 @@
       shoes: ClothingShoesColorBlack
       back: ClothingBackpack
     bag: [ BoxSurvival ]
+    id: VgCardId
     pda: PassengerPDA
   titleOutfits:
     technical-assistant:
@@ -910,6 +970,7 @@
         shoes: ClothingShoesColorBlack
         back: ClothingBackpack
       bag: [ BoxSurvival ]
+      id: VgCardId
       pda: PassengerPDA
     medical-intern:
       equipment:
@@ -918,6 +979,7 @@
         shoes: ClothingShoesColorBlack
         back: ClothingBackpack
       bag: [ BoxSurvival ]
+      id: VgCardId
       pda: PassengerPDA
     research-assistant:
       equipment:
@@ -926,6 +988,7 @@
         shoes: ClothingShoesColorBlack
         back: ClothingBackpack
       bag: [ BoxSurvival ]
+      id: VgCardId
       pda: PassengerPDA
     security-cadet:
       equipment:
@@ -934,4 +997,5 @@
         shoes: ClothingShoesColorBlack
         back: ClothingBackpack
       bag: [ BoxSurvival ]
+      id: VgCardId
       pda: PassengerPDA

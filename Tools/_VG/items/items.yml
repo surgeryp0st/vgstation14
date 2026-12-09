@@ -220,7 +220,7 @@
 /obj/item/clothing/mask/bandana/red: ClothingMaskBandRed
 /obj/item/clothing/mask/breath: ClothingMaskBreath
 /obj/item/clothing/mask/breath/medical: ClothingMaskBreathMedical
-/obj/item/clothing/mask/breath/vox: ClothingMaskBreath
+/obj/item/clothing/mask/breath/vox: VgMaskBreathVox
 /obj/item/clothing/mask/cigarette: Cigarette
 /obj/item/clothing/mask/cigarette/cigar: Cigar
 /obj/item/clothing/mask/cigarette/pipe: VgPipe
@@ -272,7 +272,7 @@
 /obj/item/clothing/suit/armor/hos/sundowner: ClothingOuterCoatHoSTrench
 /obj/item/clothing/suit/armor/riot: ClothingOuterArmorRiot
 /obj/item/clothing/suit/armor/vest: ClothingOuterArmorBasic
-/obj/item/clothing/suit/armor/vest/security: ClothingOuterArmorBasic
+/obj/item/clothing/suit/armor/vest/security: VgSuitArmorVestSecurity
 /obj/item/clothing/suit/armor/vest/warden: ClothingOuterCoatWarden
 /obj/item/clothing/suit/armor/vest/wardenshort: ClothingOuterCoatWarden
 /obj/item/clothing/suit/bio_suit: ClothingOuterBioGeneral
@@ -719,8 +719,8 @@
 /obj/item/weapon/folder/black: BoxFolderBlack
 /obj/item/weapon/folder/blue: BoxFolderBlue
 /obj/item/weapon/folder/green: BoxFolderGreen
-/obj/item/weapon/folder/orange: BoxFolderYellow
-/obj/item/weapon/folder/purple: BoxFolderBlue
+/obj/item/weapon/folder/orange: VgFolderOrange
+/obj/item/weapon/folder/purple: VgFolderPurple
 /obj/item/weapon/folder/red: BoxFolderRed
 /obj/item/weapon/folder/white: BoxFolderWhite
 /obj/item/weapon/folder/yellow: BoxFolderYellow
@@ -864,7 +864,7 @@
 /obj/item/weapon/pen/blue: VgPenBlue
 /obj/item/weapon/pen/fountain: LuxuryPen
 /obj/item/weapon/pen/fountain/cap: PenCap
-/obj/item/weapon/pen/multi: Pen
+/obj/item/weapon/pen/multi: VgPenMulti
 /obj/item/weapon/pen/red: VgPenRed
 /obj/item/weapon/phone: PhoneInstrument
 /obj/item/weapon/pickaxe: Pickaxe
@@ -1045,8 +1045,11 @@
 /obj/item/weapon/storage/belt/janitor: ClothingBeltJanitor
 /obj/item/weapon/storage/belt/medical: ClothingBeltMedical
 /obj/item/weapon/storage/belt/mining: ClothingBeltSalvageWebbing
-/obj/item/weapon/storage/belt/utility: ClothingBeltUtilityFilled
+/obj/item/weapon/storage/belt/utility: ClothingBeltUtility
+/obj/item/weapon/storage/belt/utility/atmostech: VgBeltUtilityAtmostech
 /obj/item/weapon/storage/belt/utility/chief/full: ClothingBeltChiefEngineerFilled
+/obj/item/weapon/storage/belt/utility/complete: VgBeltUtilityComplete
+/obj/item/weapon/storage/belt/utility/full: VgBeltUtilityFull
 /obj/item/weapon/storage/bible: Bible
 /obj/item/weapon/storage/box: VgBox
 /obj/item/weapon/storage/box/beakers: VgBoxBeakers
@@ -1058,6 +1061,7 @@
 /obj/item/weapon/storage/box/dartshells: VgBoxDartShells
 /obj/item/weapon/storage/box/donkpockets: VgBoxDonkpockets
 /obj/item/weapon/storage/box/emps: null
+/obj/item/weapon/storage/box/evidence: VgBoxEvidence
 /obj/item/weapon/storage/box/excavation: null
 /obj/item/weapon/storage/box/flashbangs: VgBoxFlashbangs
 /obj/item/weapon/storage/box/gloves: VgBoxGloves
@@ -1084,6 +1088,7 @@
 /obj/item/weapon/storage/box/teargas: null
 /obj/item/weapon/storage/box/trackimp: VgBoxTrackingImplants
 /obj/item/weapon/storage/briefcase: BriefcaseBrown
+/obj/item/weapon/storage/evidencebag: VgEvidenceBag
 /obj/item/weapon/storage/fancy/cigarettes: VgCigPack
 /obj/item/weapon/storage/fancy/cigarettes/dromedaryco: VgCigPackDromedaryCo
 /obj/item/weapon/storage/fancy/crayons: CrayonBox

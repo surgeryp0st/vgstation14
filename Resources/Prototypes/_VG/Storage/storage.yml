@@ -151,3 +151,10 @@
   fitsMaxWClass: 1
   maxCombinedWClass: 14
   storageSlots: 14
+
+# evidence.dm: an evidence bag holds one thing.
+- type: vgStorage
+  id: VgEvidenceBag
+  wClass: 1
+  fitsMaxWClass: 3
+  storageSlots: 1

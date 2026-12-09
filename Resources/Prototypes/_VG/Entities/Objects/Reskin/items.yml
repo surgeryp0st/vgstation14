@@ -2274,6 +2274,17 @@
     sprite: _VG/obj/reskin/dicebag.rsi
   - type: Item
     sprite: _VG/obj/reskin/dicebag.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: VgDiceD4
+        - id: VgDice
+        - id: VgDiceD8
+        - id: VgDiceD10
+        - id: VgDiceD00
+        - id: VgDiceD12
+        - id: VgDiceD20
 
 # vg13 /obj/item/toy/plushie/carp
 - type: entity
@@ -3061,6 +3072,10 @@
     sprite: _VG/obj/reskin/suitstoragedetsuit.rsi
   - type: Clothing
     sprite: _VG/obj/reskin/suitstoragedetsuit.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children: []
 
 # vg13 /obj/item/clothing/suit/storage/det_suit/noir
 - type: entity
@@ -3073,6 +3088,10 @@
     sprite: _VG/obj/reskin/suitstoragedetsuitnoir.rsi
   - type: Clothing
     sprite: _VG/obj/reskin/suitstoragedetsuitnoir.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children: []
 
 # vg13 /obj/item/clothing/suit/storage/labcoat
 - type: entity
@@ -4215,3 +4234,408 @@
     sprite: _VG/obj/reskin/pcmcparamed.rsi
   - type: Item
     sprite: _VG/obj/reskin/pcmcparamed.rsi
+
+# vg13 /obj/item/weapon/storage/box/survival
+- type: entity
+  parent: SS14BoxSurvival
+  id: VgBoxSurvival
+  name: "survival equipment box"
+  description: "Makes braving the hazards of space a little bit easier."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/boxsurvival.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/reskin/boxsurvival.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskBreath
+        - id: EmergencyOxygenTankFilled
+        - id: VgBandaid
+
+# vg13 /obj/item/weapon/storage/box/survival/vox
+- type: entity
+  parent: SS14BoxSurvivalNitrogen
+  id: VgBoxSurvivalVox
+  name: "survival equipment box"
+  description: "Makes braving the hazards of space a little bit easier."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/boxsurvivalvox.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/reskin/boxsurvivalvox.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: VgMaskBreathVox
+        - id: EmergencyNitrogenTankFilled
+        - id: VgBandaid
+
+# vg13 /obj/item/weapon/storage/box/survival/engineer
+- type: entity
+  parent: SS14BoxSurvivalEngineering
+  id: VgBoxSurvivalEngineer
+  name: "survival equipment box"
+  description: "Makes braving the hazards of space a little bit easier."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/boxsurvivalengineer.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/reskin/boxsurvivalengineer.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskBreath
+        - id: ExtendedEmergencyOxygenTankFilled
+        - id: VgBandaid
+
+# vg13 /obj/item/weapon/storage/box/survival/engineer/vox
+- type: entity
+  parent: SS14BoxSurvivalEngineeringNitrogen
+  id: VgBoxSurvivalEngineerVox
+  name: "survival equipment box"
+  description: "Makes braving the hazards of space a little bit easier."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/boxsurvivalengineervox.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _VG/obj/reskin/boxsurvivalengineervox.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: VgMaskBreathVox
+        - id: ExtendedEmergencyNitrogenTankFilled
+        - id: VgBandaid
+
+# vg13 /obj/item/clothing/mask/breath/vox
+- type: entity
+  parent: VgMaskBreath
+  id: VgMaskBreathVox
+  name: "vox breath mask"
+  description: "A weirdly-shaped breath mask."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/maskbreathvox.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/maskbreathvox.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/maskbreathvox.rsi
+
+# vg13 /obj/item/weapon/tank/emergency_nitrogen
+- type: entity
+  parent: SS14EmergencyNitrogenTank
+  id: VgTankEmergencyNitrogen
+  name: "emergency nitrogen tank"
+  description: "Used for emergencies. Not useful unless you only breathe nitrogen."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/tankemergencynitrogen.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/tankemergencynitrogen.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/tankemergencynitrogen.rsi
+
+# vg13 /obj/item/weapon/tank/emergency_nitrogen/engi
+- type: entity
+  parent: SS14ExtendedEmergencyNitrogenTank
+  id: VgTankEmergencyNitrogenEngi
+  name: "extended-capacity emergency nitrogen tank"
+  description: "Used for emergencies. Not useful unless you only breathe nitrogen."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/tankemergencynitrogenengi.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/tankemergencynitrogenengi.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/tankemergencynitrogenengi.rsi
+
+# vg13 /obj/item/device/radio/headset/headset_medsec
+- type: entity
+  parent: SS14ClothingHeadsetBrigmedic
+  id: VgHeadsetMedsec
+  name: "medical security radio headset"
+  description: "A headset used to annoy the security crew and gossip with the medical crew. To access the medical channel, use :m. For security, use :s."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/headsetmedsec.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/headsetmedsec.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/headsetmedsec.rsi
+
+# vg13 /obj/item/weapon/storage/fancy/crayons
+- type: entity
+  parent: SS14CrayonBox
+  id: VgCrayonBox
+  name: "box of crayons"
+  description: "A box of crayons for all your rune drawing needs."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/crayonbox.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/crayonbox.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: CrayonRed
+        - id: CrayonOrange
+        - id: CrayonYellow
+        - id: CrayonGreen
+        - id: CrayonBlue
+        - id: CrayonPurple
+        - id: CrayonBlack
+
+# vg13 /obj/item/toy/crayon/red
+- type: entity
+  parent: SS14CrayonRed
+  id: VgCrayonRed
+  name: "crayon"
+  description: "A colourful crayon. Looks tasty. Mmmm..."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/crayonred.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/crayonred.rsi
+
+# vg13 /obj/item/toy/crayon/orange
+- type: entity
+  parent: SS14CrayonOrange
+  id: VgCrayonOrange
+  name: "crayon"
+  description: "A colourful crayon. Looks tasty. Mmmm..."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/crayonorange.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/crayonorange.rsi
+
+# vg13 /obj/item/toy/crayon/yellow
+- type: entity
+  parent: SS14CrayonYellow
+  id: VgCrayonYellow
+  name: "crayon"
+  description: "A colourful crayon. Looks tasty. Mmmm..."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/crayonyellow.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/crayonyellow.rsi
+
+# vg13 /obj/item/toy/crayon/green
+- type: entity
+  parent: SS14CrayonGreen
+  id: VgCrayonGreen
+  name: "crayon"
+  description: "A colourful crayon. Looks tasty. Mmmm..."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/crayongreen.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/crayongreen.rsi
+
+# vg13 /obj/item/toy/crayon/blue
+- type: entity
+  parent: SS14CrayonBlue
+  id: VgCrayonBlue
+  name: "crayon"
+  description: "A colourful crayon. Looks tasty. Mmmm..."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/crayonblue.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/crayonblue.rsi
+
+# vg13 /obj/item/toy/crayon/purple
+- type: entity
+  parent: SS14CrayonPurple
+  id: VgCrayonPurple
+  name: "crayon"
+  description: "A colourful crayon. Looks tasty. Mmmm..."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/crayonpurple.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/crayonpurple.rsi
+
+# vg13 /obj/item/toy/crayon/black
+- type: entity
+  parent: SS14CrayonBlack
+  id: VgCrayonBlack
+  name: "crayon"
+  description: "A colourful crayon. Looks tasty. Mmmm..."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/crayonblack.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/crayonblack.rsi
+
+# vg13 /obj/item/weapon/storage/bag/ore
+- type: entity
+  parent: SS14OreBag
+  id: VgBagOre
+  name: "Mining Satchel"
+  description: "This little bugger can be used to store and transport ores."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/bagore.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/bagore.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/bagore.rsi
+
+# vg13 /obj/item/weapon/reagent_containers/food/drinks/bottle/bottleofnothing
+- type: entity
+  parent: SS14DrinkBottleOfNothingFull
+  id: VgBottleOfNothing
+  name: "Bottle of Nothing"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/bottleofnothing.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/bottleofnothing.rsi
+
+# vg13 /obj/item/weapon/dice/d4
+- type: entity
+  parent: SS14d4Dice
+  id: VgDiceD4
+  name: "d4"
+  description: "A die with four sides. The nerd's caltrop."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/diced4.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/diced4.rsi
+
+# vg13 /obj/item/weapon/dice/d8
+- type: entity
+  parent: SS14d8Dice
+  id: VgDiceD8
+  name: "d8"
+  description: "A die with eight sides. It feels... lucky."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/diced8.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/diced8.rsi
+
+# vg13 /obj/item/weapon/dice/d10
+- type: entity
+  parent: SS14d10Dice
+  id: VgDiceD10
+  name: "d10"
+  description: "A die with ten sides. Useful for percentages."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/diced10.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/diced10.rsi
+
+# vg13 /obj/item/weapon/dice/d00
+- type: entity
+  parent: SS14PercentileDie
+  id: VgDiceD00
+  name: "d00"
+  description: "A die with ten sides. Works better for d100 rolls than a golfball."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/diced00.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/diced00.rsi
+
+# vg13 /obj/item/weapon/dice/d12
+- type: entity
+  parent: SS14d12Dice
+  id: VgDiceD12
+  name: "d12"
+  description: "A die with twelve sides. There's an air of neglect about it."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/diced12.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/diced12.rsi
+
+# vg13 /obj/item/weapon/storage/belt/utility/full
+- type: entity
+  parent: VgBeltUtility
+  id: VgBeltUtilityFull
+  name: "tool-belt"
+  description: "It has a tag that rates it for compatibility with standard tools, device analyzers, flashlights, cables, engineering tape, small fire extinguishers, compressed matter cartridges, light replacers, and fuel cans."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/beltutilityfull.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/beltutilityfull.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/beltutilityfull.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Screwdriver
+        - id: Wrench
+        - id: Welder
+        - id: Crowbar
+        - id: Wirecutter
+        - id: CableApcStack
+
+# vg13 /obj/item/weapon/storage/belt/utility/complete
+- type: entity
+  parent: VgBeltUtility
+  id: VgBeltUtilityComplete
+  name: "tool-belt"
+  description: "It has a tag that rates it for compatibility with standard tools, device analyzers, flashlights, cables, engineering tape, small fire extinguishers, compressed matter cartridges, light replacers, and fuel cans."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/beltutilitycomplete.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/beltutilitycomplete.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/beltutilitycomplete.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Screwdriver
+        - id: Wrench
+        - id: Welder
+        - id: Crowbar
+        - id: Wirecutter
+        - id: Multitool
+        - id: CableApcStack
+
+# vg13 /obj/item/weapon/storage/belt/utility/atmostech
+- type: entity
+  parent: VgBeltUtility
+  id: VgBeltUtilityAtmostech
+  name: "tool-belt"
+  description: "It has a tag that rates it for compatibility with standard tools, device analyzers, flashlights, cables, engineering tape, small fire extinguishers, compressed matter cartridges, light replacers, and fuel cans."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/beltutilityatmostech.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/beltutilityatmostech.rsi
+  - type: Clothing
+    sprite: _VG/obj/reskin/beltutilityatmostech.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Screwdriver
+        - id: Wrench
+        - id: Welder
+        - id: Crowbar
+        - id: Wirecutter
+        - id: TRayScanner

@@ -134,7 +134,8 @@
 
 - type: entity
   parent: SS14EmergencyOxygenTank
-  id: EmergencyNitrogenTank
+  id: SS14EmergencyNitrogenTank # VG: dormant; EmergencyNitrogenTank is vg13's VgTankEmergencyNitrogen
+  categories: [ HideSpawnMenu ] # VG
   name: emergency nitrogen tank
   description: An easily portable tank for emergencies. Contains very little nitrogen, rated for survival use only. It can hold 0.66 L of gas.
   components:
@@ -171,7 +172,8 @@
 
 - type: entity
   parent: SS14ExtendedEmergencyOxygenTank
-  id: ExtendedEmergencyNitrogenTank
+  id: SS14ExtendedEmergencyNitrogenTank # VG: dormant; ExtendedEmergencyNitrogenTank is vg13's VgTankEmergencyNitrogenEngi
+  categories: [ HideSpawnMenu ] # VG
   name: extended-capacity emergency nitrogen tank
   description: An emergency tank with extended capacity. Technically rated for prolonged use. It can hold 1.5 L of gas.
   components:
@@ -311,4 +313,15 @@
 - type: entity
   parent: VgTankPlasma
   id: PlasmaTank
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgTankEmergencyNitrogen
+  id: EmergencyNitrogenTank
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgTankEmergencyNitrogenEngi
+  id: ExtendedEmergencyNitrogenTank
   categories: [ HideSpawnMenu ]
