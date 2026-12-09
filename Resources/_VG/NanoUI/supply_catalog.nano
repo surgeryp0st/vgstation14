@@ -1,0 +1,77 @@
+<!-- vg13's supply catalogue (nano/templates/supply_console.tmpl and order_console.tmpl), included by both consoles.
+     Categories, search and sorting are client-side (local.group, local.search, local.sort); picking a pack shows its
+     information panel with the order form (vg13 asked for the number of crates and the reason in prompts).
+     Data: VgSupplySystem.OnConsoleData. -->
+<define name="packrow" params="p">
+  <hbox gap="4" valign="center">
+    <button local="pack" value="{{p.id}}" selected="{{local.pack === p.id}}" width="330">{{p.name}}</button>
+    <b>${{p.cost}}</b>
+    {{if p.access}}{{if p.hasAccess}}<good><i>locked</i></good>{{else}}<bad><i>locked</i></bad>{{/if}}{{/if}}
+  </hbox>
+</define>
+
+<define name="packlist" params="items">
+  {{for p in items}}<packrow p="{{p}}"/>{{empty}}<i>No crates.</i>{{/for}}
+</define>
+
+<define name="sortedpacks" params="f">
+  <packlist items="{{local.sort == 'na' ? sortby(f, 'name') : local.sort == 'nd' ? reverse(sortby(f, 'name')) : local.sort == 'ca' ? sortby(f, 'cost') : local.sort == 'cd' ? reverse(sortby(f, 'cost')) : f}}"/>
+</define>
+
+<hbox gap="6">
+  <vbox gap="2" width="170">
+    <b>Categories</b>
+    <panel>
+      {{for g in groups}}
+        <button local="group" value="{{g}}" selected="{{!local.search && (local.group ?? groups[0]) == g}}" width="150">{{g}}</button>
+      {{/for}}
+    </panel>
+  </vbox>
+  <vbox gap="2">
+    <hbox gap="4" valign="center">
+      <b>Supply Crates</b>
+      <select local="sort" value="{{local.sort ?? 'default'}}" options="{{[{value: 'default', text: 'Sort: Default'}, {value: 'na', text: 'Sort: Alphabetical, Ascending'}, {value: 'nd', text: 'Sort: Alphabetical, Descending'}, {value: 'ca', text: 'Sort: Cost, Ascending'}, {value: 'cd', text: 'Sort: Cost, Descending'}]}}"/>
+      <input local="search" placeholder="Search" width="140"/>
+    </hbox>
+    <panel>
+      <scroll height="240">
+        {{if local.search}}
+          <sortedpacks f="{{search(packs, 'name', local.search)}}"/>
+        {{else}}
+          <sortedpacks f="{{where(packs, 'group', local.group ?? groups[0])}}"/>
+        {{/if}}
+      </scroll>
+    </panel>
+  </vbox>
+</hbox>
+
+<panel>
+  {{for p in packs}}{{if p.id === local.pack}}
+    <hbox gap="6">
+      <sprite proto="{{p.container}}" scale="1.5"/>
+      {{if p.icon}}<sprite proto="{{p.icon}}" scale="1.5"/>{{/if}}
+      <vbox gap="2">
+        <b><u>{{p.name}}</u></b>
+        {{if p.access}}<i>Access Required: {{p.access}}</i>{{/if}}
+        <flow>{{p.desc}}</flow>
+      </vbox>
+    </hbox>
+    <i>Contents:</i> {{for c in p.contents}}{{c}}{{if c !== p.contents[p.contents.length - 1]}}, {{/if}}{{/for}}
+    {{if p.missing.length}}<br/><average><i>Not in this shipment (not ported yet): {{for m in p.missing}}{{m}} {{/for}}</i></average>{{/if}}
+    <divider/>
+    {{if hasAccount}}
+      <row label="Crates:" labelwidth="110"><number local="count" value="{{local.count ?? 1}}" min="1" max="20" step="1" round="1"/></row>
+      <row label="Reason:" labelwidth="110"><input local="reason" placeholder="Why do you want this crate, and where or to whom?" width="420"/></row>
+      {{if needPin}}<row label="PIN:" labelwidth="110"><input local="opin" placeholder="Account PIN" width="120"/></row>{{/if}}
+      <row label="Total:" labelwidth="110"><b>${{p.cost * (local.count ?? 1)}}</b></row>
+      <button act="doorder" arg-pack="{{p.id}}" arg-count="{{local.count ?? 1}}" arg-reason="{{local.reason ?? ''}}" arg-pin="{{local.opin ?? ''}}" icon="cart" enabled="{{(local.reason ?? '') != ''}}">Order</button>
+    {{else}}
+      <bad>{{accountError}}</bad>
+    {{/if}}
+  {{/if}}{{/for}}
+  {{if !local.pack}}
+    <b><u>Information Panel</u></b><br/>
+    {{if approves}}<i>Approval required: {{restriction_text}}</i><br/>{{/if}}
+    Welcome to the supply ordering console!
+  {{/if}}
+</panel>

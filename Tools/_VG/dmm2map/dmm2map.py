@@ -377,10 +377,12 @@ def atmosphere_lines(tiles, vacuum=(), size=4):
     return out
 
 
-def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False, vacuum=(), grid_extra=(), decals=()):
+def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False, vacuum=(), grid_extra=(), decals=(),
+              grid_only=False):
     """Writes an SS14 map: tilemap {name: id}, tiles {(x, y): id}, placed {proto: [(x, y, rot)]}.
 
-    inherent_gravity gives the grid gravity without a gravity generator."""
+    inherent_gravity gives the grid gravity without a gravity generator. grid_only writes a lone grid (a shuttle, loaded
+    with MapLoaderSystem.TryLoadGrid) instead of a map holding it."""
     out = ["meta:", "  format: 6", "  postmapinit: false", "tilemap:"]
     for name, i in sorted(tilemap.items(), key=lambda kv: kv[1]):
         out.append(f"  {i}: {name}")
@@ -388,7 +390,7 @@ def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False,
     grid_uid, map_uid = 1, 2
     out += ["entities:", '- proto: ""', "  entities:", f"  - uid: {grid_uid}", "    components:", "    - type: MetaData",
             f"      name: {os.path.splitext(os.path.basename(dst))[0]}",
-            "    - type: Transform", f"      parent: {map_uid}", "    - type: MapGrid", "      chunks:"]
+            "    - type: Transform", f"      parent: {'invalid' if grid_only else map_uid}", "    - type: MapGrid", "      chunks:"]
     chunks = collections.defaultdict(dict)
     for (gx, gy), t in tiles.items():
         chunks[(gx // CHUNK, gy // CHUNK)][(gx % CHUNK, gy % CHUNK)] = t
@@ -408,10 +410,11 @@ def write_map(dst, tilemap, tiles, placed, station=None, inherent_gravity=False,
             "      fixtures: {}", "    - type: Gravity", "      enabled: true", *(["      inherent: true"] if inherent_gravity else []), "    - type: DecalGrid", *decal_lines(decals), "    - type: OccluderTree",
             "    - type: Shuttle", "    - type: RadiationGridResistance", "    - type: GridAtmosphere", "      version: 2", *atmosphere_lines(tiles, vacuum),
             "    - type: GasTileOverlay", "    - type: SpreaderGrid", "    - type: GridPathfinding", "    - type: NavMap",
-            *(["    - type: BecomesStation", f"      id: {station}"] if station else []), *grid_extra,
-            f"  - uid: {map_uid}", "    components:", "    - type: MetaData", "    - type: Transform", "    - type: Map",
-            "      mapPaused: True", "    - type: GridTree",
-            "    - type: Broadphase", "    - type: OccluderTree", "    - type: LoadedMap"]
+            *(["    - type: BecomesStation", f"      id: {station}"] if station else []), *grid_extra]
+    if not grid_only:
+        out += [f"  - uid: {map_uid}", "    components:", "    - type: MetaData", "    - type: Transform", "    - type: Map",
+                "      mapPaused: True", "    - type: GridTree",
+                "    - type: Broadphase", "    - type: OccluderTree", "    - type: LoadedMap"]
 
     # The engine refuses to start a noRot entity with a rotation.
     no_rotation = load_prototypes()[2]
@@ -598,11 +601,15 @@ def area_map_lines(vg13, areas, origin, size):
     return out
 
 
-def convert(src, dst, z, margin, rules, rig_power=False, station=None):
+def convert(src, dst, z, margin, rules, rig_power=False, station=None, area=None):
     defs, cells = dmm.parse(src)
     level = {(x, y): k for (x, y, zz), k in cells.items() if zz == z}
+    if area:
+        # One area cut out as a grid of its own: a shuttle (--area /area/shuttle/supply --z 2).
+        level = {p: k for p, k in level.items() if any(a.path == area for a in defs[k])}
+        margin = 0
     if not level:
-        sys.exit(f"no cells on z={z}")
+        sys.exit(f"no cells on z={z}" + (f" in {area}" if area else ""))
 
     # Crop to everything that is not plain space.
     def interesting(key):
@@ -792,6 +799,9 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
                     # Mapped open (density = 0): the open variant.
                     proto = rule["open"]
                 extra = (device_state(rule, a) or []) + pixel_offset(a, rule)
+                if rule.get("iconstate") and a.vars.get("icon_state"):
+                    # `iconstate: true`: the map's icon_state is the sprite's state (a shuttle window's piece).
+                    extra += ["    - type: Sprite", "      state: " + json.dumps(a.vars["icon_state"].strip().strip('"'))]
                 if rule.get("paint") and a.vars.get("icon_state"):
                     # `paint: true`: a painting's picture is its icon_state.
                     extra += ["    - type: VgPainting", "      paint: " + json.dumps(a.vars["icon_state"].strip().strip('"'))]
@@ -907,8 +917,8 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None):
     # vg13's areas, for the grid to know them by (holomap, "Current Location").
     vg13 = os.path.join(os.path.dirname(os.path.abspath(src)), "..")
     area_lines = area_map_lines(vg13, areas, (x0, y0), (x1 - x0 + 1, y1 - y0 + 1))
-    entities = write_map(dst, tilemap, tiles, placed, station=station, inherent_gravity=station is not None,
-                         vacuum=vacuum, grid_extra=area_lines, decals=decals)
+    entities = write_map(dst, tilemap, tiles, placed, station=station, inherent_gravity=station is not None or bool(area),
+                         vacuum=vacuum, grid_extra=area_lines, decals=decals, grid_only=bool(area))
 
     # SS14 splits a grid into pieces that touch only at corners; report them, since cables and pipes do not cross.
     todo = {t for t, i in tiles.items() if i != 0}
@@ -950,6 +960,7 @@ def main():
     ap.add_argument("--rig-power", action="store_true",
                     help="development: a debug generator on each SMES, so the station is powered without the engine")
     ap.add_argument("--station", help="make the grid this station (the gameMap's station id), with inherent gravity")
+    ap.add_argument("--area", help="convert only this vg13 area, as a lone grid (a shuttle), e.g. /area/shuttle/supply")
     args = ap.parse_args()
 
     rules = Rules(args.mapping)
@@ -971,7 +982,7 @@ def main():
         ACCESS_LEVELS = vg_access.load(vg13)
     else:
         print("no code/modules/jobs/access.dm beside the map: doors get no access", file=sys.stderr)
-    convert(args.src, args.dst, args.z, args.margin, rules, args.rig_power, args.station)
+    convert(args.src, args.dst, args.z, args.margin, rules, args.rig_power, args.station, args.area)
 
 
 if __name__ == "__main__":

@@ -312,6 +312,15 @@ Decided 2026-12-05 (the user): machine windows use a vg NanoUI, not SS14's XAML 
 
 Decided 2026-12-05 (the user): machine windows move to NanoUI, starting from vg13's UI rather than SS14's ("it has no soul"). Order: **vending machines first, then check in** before the next batch. Vending comes after **vg13's economy is ported** (accounts, ID payment, cash, coins), so vending works like vg13 from the start. SS14-only machines with no vg13 counterpart (salvage, radar, station map, news, holopad...) are **decided per machine later**.
 
+## Departments
+
+| Area | Decision | Status |
+|---|---|---|
+| Order | Decided 2026-12-08 (the user: finish the departments before the antagonists, "theres a lot of content missing still"). Cargo first, then science (with robotics), security and mining. | In progress |
+| Cargo | Decided 2026-12-08: **vg13's supply system replaces SS14's cargo**: vg13's supply shuttle and points, its supply packs, the supply and order/request consoles with the approval flow. SS14's cargo ordering and bounties go. | Done 2026-12-08: `VgSupplySystem` (Content.Server/_VG/Cargo). 147 packs generated from vg13's supply_packs.dm (`Tools/_VG/cargo/gen_supply_packs.py`; unported contents listed per pack in `missing`, 23 vending-machine packs dropped until vendomats are ported). The shuttle is vg13's, converted from z2 (`dmm2map --area`, `Resources/Maps/_VG/Shuttles/supply.yml`), kept on its own map and teleported to the station's `VgSupplyDock` (2 minutes each way, as vg13); it won't move with a player, the disk or a nuke aboard. Orders are paid by the orderer (a fifth to Cargo as Order Tax) or by Cargo when requisitioning; recycled crates and stamped manifests pay $5. The supply console (approves, calls the shuttle, permissions: approval level 0–3, requisitioning, printing) and the public order console are vg NanoUI (`supply_console.nano`, `order_console.nano`, shared `supply_catalog.nano`); SS14's cargo computers are aliases of them. vg13's large crates (animals, MULE, toilets) pry open with a crowbar. SS14's trade outpost no longer spawns (`VgNanotrasenStation`). Later: CentComm orders, cargo forwarding, vending-machine packs. |
+| Research | Decided 2026-12-08: **vg13's R&D replaces SS14's tech tree**: tech levels raised by the destructive analyzer, the R&D console, protolathe and circuit imprinter designs unlocked by level, research servers. | Planned |
+| Mining | Decided 2026-12-08: **vg13's mining**: the asteroid with ore turfs, vg13's mining tools, ore processing, stacking and redemption, the mining vendor. SS14's salvage expeditions and random wrecks may come back later (the user: "maybe expeds and random wrecks we can implement later"). | Planned |
+
 ## Economy
 
 Decided 2026-12-05 (the user): port **vg13's economy** before vending machines.

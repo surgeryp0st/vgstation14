@@ -1,0 +1,122 @@
+# vg13's large crates (code/game/objects/structures/crates_lockers/largecrate.dm): wooden crates the supply shuttle
+# brings big things in. A crowbar pries one open (VgLargeCrateSystem): wood, what was inside, and the animals some
+# let out.
+
+- type: entity
+  parent: BaseStructureDynamic
+  id: VgLargeCrate
+  name: large crate
+  description: A hefty wooden crate.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/storage/largecrate.rsi
+    state: densecrate
+    noRot: true
+  - type: Icon
+    sprite: _VG/obj/storage/largecrate.rsi
+    state: densecrate
+  - type: VgLargeCrate
+  - type: ContainerContainer
+    containers:
+      vg_largecrate: !type:Container
+  - type: Pullable
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: WoodMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:EmptyContainersBehaviour
+        containers: [ vg_largecrate ]
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: VgLargeCrate
+  id: VgLargeCrateMule
+  components:
+  - type: Sprite
+    state: mulecrate
+  - type: Icon
+    state: mulecrate
+
+- type: entity
+  parent: VgLargeCrate
+  id: VgLargeCrateLisa
+  components:
+  - type: Sprite
+    state: lisacrate
+  - type: Icon
+    state: lisacrate
+  - type: VgLargeCrate
+    spawn: [ MobCorgiLisa ]
+
+- type: entity
+  parent: VgLargeCrateLisa
+  id: VgLargeCrateCow
+  name: cow crate
+  components:
+  - type: VgLargeCrate
+    spawn: [ MobCow ]
+
+- type: entity
+  parent: VgLargeCrateLisa
+  id: VgLargeCrateChocolatecow
+  name: chocolate cow crate
+  components:
+  - type: VgLargeCrate
+    spawn: [ MobCow ]
+
+- type: entity
+  parent: VgLargeCrateLisa
+  id: VgLargeCrateGoat
+  name: goat crate
+  components:
+  - type: VgLargeCrate
+    spawn: [ MobGoat ]
+
+- type: entity
+  parent: VgLargeCrateLisa
+  id: VgLargeCrateChick
+  name: chicken crate
+  components:
+  - type: VgLargeCrate
+    spawn: [ MobChicken, MobChicken, MobChicken, MobChicken, MobChicken ]
+
+- type: entity
+  parent: VgLargeCrate
+  id: VgLargeCrateHissing
+  components:
+  - type: VgLargeCrate
+    spawn: [ MobLizard, MobLizard, MobLizard ]
+
+- type: entity
+  parent: VgLargeCrateLisa
+  id: VgLargeCrateCat
+  components:
+  - type: VgLargeCrate
+    spawn: [ MobCat ]
+
+- type: entity
+  parent: VgLargeCrateLisa
+  id: VgLargeCrateSnails
+  components:
+  - type: VgLargeCrate
+    spawn: [ MobSnail, MobSnail, MobSnail ]
+
+- type: entity
+  parent: VgLargeCrate
+  id: VgLargeCratePorcelain
+  components:
+  - type: VgLargeCrate
+    spawn: [ ToiletEmpty, VgSink ]
+
+- type: entity
+  parent: VgLargeCrate
+  id: VgLargeCrateShowers
+  components:
+  - type: VgLargeCrate
+    spawn: [ VgShower, VgShower ]

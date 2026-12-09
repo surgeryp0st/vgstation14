@@ -1,0 +1,314 @@
+# vg13 supply pack contents and crates with no port entity (count = packs)
+13	/obj/structure/closet/crate/flatpack/configurable/fission_exterior	configurable flatpack (fission reactor casing part)
+6	/obj/item/mounted/poster/cargo	
+6	/obj/item/weapon/toy/xmas_cracker	xmas cracker
+5	/obj/structure/closet/crate/flatpack/configurable/fission_interior	configurable flatpack (fission reactor internal assembly)
+5	/obj/item/weapon/storage/lunchbox/plastic/nt	Nanotrasen lunchbox
+5	/obj/item/airbag	personal airbag
+4	/obj/item/clothing/glasses/contacts	contact lenses
+4	/obj/item/mounted/poster	rolled-up poster
+3	/obj/machinery/cart/cargo	cargo cart
+3	/obj/item/device/telepad_beacon	telepad kit
+3	/obj/item/clothing/shoes/secshoes	security shoes
+3	/obj/item/weapon/circuitboard/fishtank	Circuit Board (Fishtank Filter)
+3	/obj/item/weapon/reagent_containers/blood/empty	empty bloodpack
+3	/obj/item/device/rigframe	Hardsuit frame
+3	/obj/item/clothing/suit/armor/plate_carrier	tactical plate carrier
+3	/obj/item/clothing/head/helmet/visor	visor helmet
+3	/obj/item/clothing/accessory/rad_patch	dosimeter
+3	/obj/item/mounted/frame/newscaster	Unhinged Newscaster
+3	/obj/structure/vendomatpack/snack	Getmore Chocolate Corp recharge pack
+2	/obj/item/clothing/head/collectable/slime	collectable slime cap!
+2	/obj/item/weapon/storage/bag/money	money bag
+2	/obj/item/clothing/head/beret	beret
+2	/obj/item/clothing/under/skelesuit	skeleton suit
+2	/obj/item/clothing/under/sl_suit/armored	armored amish suit
+2	/obj/item/weapon/nanitecontacts	nanite contacts
+2	/obj/machinery/prism	Prism
+2	/obj/structure/closet/crate/flatpack/starscreen_capacitor	
+2	/obj/item/weapon/storage/fancy/beer_box	beer box
+2	/obj/item/device/instrument/guitar	guitar
+2	/obj/structure/piano/xylophone	xylophone
+2	/obj/item/device/instrument/drum	drum
+2	/obj/item/fish_eggs/catfish	catfish eggs
+2	/obj/item/fish_eggs/salmon	salmon eggs
+2	/obj/item/fish_eggs/shrimp	shrimp eggs
+2	/obj/item/fish_eggs/lobster	lobster eggs
+2	/obj/item/fish_eggs/goldfish	goldfish eggs
+2	/obj/item/fish_eggs/clownfish	clownfish eggs
+2	/obj/item/fish_eggs/feederfish	feeder fish eggs
+2	/obj/item/fish_eggs/electric_eel	electric eel eggs
+2	/obj/item/fish_eggs/shark	shark eggs
+2	/obj/item/fish_eggs/glofish	glofish eggs
+2	/obj/item/weapon/circuitboard/fishwall	Circuit Board (Large Fishtank Filter)
+2	/obj/item/weapon/circuitboard/conduction_plate	Circuit Board (Conduction Plate)
+2	/obj/item/weapon/grenade/chem_grenade/antiweed	weedkiller grenade
+2	/obj/item/weapon/circuitboard/hydroponics	Circuit Board (Hydroponics Tray)
+2	/obj/item/critter_cage	small cage
+2	/obj/item/slime_extract/grey	grey slime extract
+2	/obj/item/weapon/melee/baton/stunprobe	
+2	/obj/item/clothing/head/helmet/tactical/sec	tactical helmet
+2	/obj/item/clothing/suit/armor/mothership	
+2	/obj/item/clothing/under/grey/grey_soldier	
+2	/obj/item/clothing/head/helmet/mothership	
+2	/obj/item/clothing/suit/armor/mothership/explorer	
+2	/obj/item/clothing/under/grey/grey_scout	
+2	/obj/item/clothing/head/helmet/mothership_explorer	
+2	/obj/item/weapon/armor_plate	ceramic armor plate
+2	/obj/item/weapon/armor_plate/bullet_resistant	plasteel armor plate
+2	/obj/item/weapon/armor_plate/laser_resistant	ablated ceramite armor plate
+2	/obj/item/voucher/free_item/glockammo	ammo voucher
+2	/obj/machinery/bot/floorbot	Floorbot
+2	/obj/machinery/bot/medbot	Medibot
+2	/obj/structure/vendomatpack/discount	Discount Dan's recharge pack
+2	/obj/structure/vendomatpack/groans	Groans Soda recharge pack
+2	/obj/structure/vendomatpack/security	SecTech recharge pack
+2	/obj/structure/vendomatpack/medical	NanoMed recharge pack
+2	/obj/structure/vendomatpack/barbervend	Barbervend recharge pack
+2	/obj/structure/vendomatpack/makeup	Shuo-Cai Cosmetics recharge pack
+2	/obj/structure/vendomatpack/offlicence	Offworld Off-Licence recharge pack
+2	/obj/structure/vendomatpack/circus	Circus of Values recharge pack
+2	/obj/structure/vendomatpack/sovietsoda	BODA recharge pack
+2	/obj/structure/vendomatpack/mining	Dwarven Mining Equipment recharge pack
+2	/obj/structure/vendomatpack/games	Al's Fun And Games recharge pack
+2	/obj/structure/vendomatpack/team_security	Team Security recharge pack
+2	/obj/structure/vendomatpack/telecomms	Telecommunications Supplies recharge pack
+2	/obj/structure/vendomatpack/zamsnax	Zam Snax recharge pack
+2	/obj/structure/vendomatpack/lotto	Lotto Ticket recharge pack
+2	/obj/structure/vendomatpack/meat	Meat Fridge recharge pack
+2	/obj/structure/vendomatpack/artsupply	Le Patron des Arts recharge pack
+1	/obj/item/clothing/head/collectable/chef	collectable chef's hat
+1	/obj/item/clothing/head/collectable/paper	collectable paper hat
+1	/obj/item/clothing/head/collectable/tophat	collectable top hat
+1	/obj/item/clothing/head/collectable/captain	collectable captain's hat
+1	/obj/item/clothing/head/collectable/beret	collectable beret
+1	/obj/item/clothing/head/collectable/welding	collectable welding helmet
+1	/obj/item/clothing/head/collectable/flatcap	collectable flat cap
+1	/obj/item/clothing/head/collectable/pirate	collectable pirate hat
+1	/obj/item/clothing/head/kitty/collectable	collectable kitty ears
+1	/obj/item/clothing/head/collectable/rabbitears	collectable rabbit ears
+1	/obj/item/clothing/head/collectable/wizard	collectable wizard's hat
+1	/obj/item/clothing/head/collectable/hardhat	collectable hard hat
+1	/obj/item/clothing/head/collectable/HoS	collectable HoS hat
+1	/obj/item/clothing/head/collectable/thunderdome	collectable Thunderdome helmet
+1	/obj/item/clothing/head/collectable/swat	collectable SWAT helmet
+1	/obj/item/clothing/head/collectable/police	collectable police officer's hat
+1	/obj/item/clothing/head/collectable/xenom	collectable xenomorph helmet!
+1	/obj/item/clothing/head/collectable/petehat	ultra rare Pete's hat!
+1	/obj/machinery/bot/mulebot	MULEbot
+1	/obj/structure/bed/chair/vehicle/tractor	tractor
+1	/obj/item/weapon/rcs	rapid-crate-sender (RCS)
+1	/obj/item/weapon/circuitboard/autoprocessor/wrapping	Circuit Board (Wrapping Machine)
+1	/obj/item/weapon/circuitboard/autoprocessor/clothing	Circuit Board (Clothing Machine)
+1	/obj/item/weapon/circuitboard/sorting_machine/item	Circuit Design (Item Sorting Machine)
+1	/obj/item/weapon/circuitboard/crate_opener	Circuit Board (Crate Opener)
+1	/obj/item/weapon/circuitboard/crate_closer	Circuit Board (Crate Closer)
+1	/obj/item/clothing/head/snake	snake head
+1	/obj/item/clothing/head/franken_bolt	neck bolts
+1	/obj/item/clothing/head/alien_antenna	alien antennae
+1	/obj/item/clothing/suit/bedsheet_ghost	Bedsheet Ghost
+1	/obj/item/toy/chainsaw	plastic chainsaw
+1	/obj/item/clothing/suit/reaper_robes	grim robes
+1	/obj/item/toy/scythe	plastic scythe
+1	/obj/item/clothing/suit/storage/draculacoat_fake	Vampire Costume
+1	/obj/item/clothing/mask/vamp_fangs	false fangs
+1	/obj/item/clothing/head/devil_horns	devil horns
+1	/obj/item/toy/pitchfork	plastic pitchfork
+1	/obj/item/weapon/staff	wizards staff
+1	/obj/item/mann_co_key	golden key
+1	/obj/item/clothing/head/dunce_cap	dunce cap
+1	/obj/item/clothing/head/headband	head band
+1	/obj/item/clothing/head/naziofficer	Officer Cap
+1	/obj/item/clothing/head/panzer	Panzer Cap
+1	/obj/item/clothing/glasses/kaminaglasses	Kamina's glasses
+1	/obj/item/clothing/glasses/regular	prescription glasses
+1	/obj/item/clothing/glasses/regular/hipster	prescription glasses
+1	/obj/item/clothing/glasses/regular/cosmetic	cosmetic glasses
+1	/obj/item/clothing/glasses/simonglasses	Simon's glasses
+1	/obj/item/clothing/suit/storage/lawyer/purpjacket	Purple Suit Jacket
+1	/obj/item/clothing/under/dress	dress
+1	/obj/item/clothing/under/dress/dress_fire	flame dress
+1	/obj/item/clothing/under/dress/dress_green	green dress
+1	/obj/item/clothing/under/dress/dress_orange	orange dress
+1	/obj/item/clothing/under/dress/dress_pink	pink dress
+1	/obj/item/clothing/under/dress/dress_yellow	yellow dress
+1	/obj/item/clothing/under/dress/dress_saloon	saloon girl dress
+1	/obj/item/clothing/under/wedding/bride_orange	orange wedding dress
+1	/obj/item/clothing/under/wedding/bride_purple	purple wedding dress
+1	/obj/item/clothing/under/wedding/bride_blue	blue wedding dress
+1	/obj/item/clothing/under/wedding/bride_red	red wedding dress
+1	/obj/item/clothing/under/keyholesweater	keyhole sweater
+1	/obj/item/clothing/under/casualhoodie/skirt	
+1	/obj/item/clothing/under/tian	tian dress
+1	/obj/item/clothing/under/matsuda	disheveled jumpsuit
+1	/obj/item/clothing/suit/armor/knight	plate armour
+1	/obj/item/clothing/suit/armor/knight/red	
+1	/obj/item/clothing/suit/armor/knight/yellow	
+1	/obj/item/clothing/suit/armor/knight/blue	
+1	/obj/item/clothing/head/helmet/knight	medieval helmet
+1	/obj/item/clothing/head/helmet/knight/red	
+1	/obj/item/clothing/head/helmet/knight/yellow	
+1	/obj/item/clothing/head/helmet/knight/blue	
+1	/obj/item/clothing/suit/space	Space suit
+1	/obj/item/clothing/head/helmet/space	Space helmet
+1	/obj/item/clothing/suit/space/vox/civ	vox assistant pressure suit
+1	/obj/item/clothing/head/helmet/space/vox/civ	vox assistant pressure helmet
+1	/obj/item/weapon/tank/emergency_plasma/engi	extended-capacity emergency plasma tank
+1	/obj/item/clothing/suit/space/grey	explorer pressure suit
+1	/obj/item/clothing/head/helmet/space/grey	explorer pressure helmet
+1	/obj/item/clothing/head/helmet/neorussian	neo-Russian helmet
+1	/obj/item/clothing/accessory/storage/neorussian	neo-Russian webbing
+1	/obj/item/clothing/gloves/neorussian	neo-Russian gloves
+1	/obj/item/clothing/gloves/neorussian/fingerless	neo-Russian fingerless gloves
+1	/obj/item/clothing/under/neorussian	neo-Russian uniform
+1	/obj/item/weapon/disk/shuttle_coords/disk_jockey	Russian propaganda station destination disk
+1	/obj/item/clothing/head/beret/headofsecurity	formal Head of Security beret
+1	/obj/item/clothing/head/beret/warden	formal warden beret
+1	/obj/item/clothing/head/beret/officer	formal security officer beret
+1	/obj/item/knitting_needles	knitting needles
+1	/obj/item/weapon/tracker_electronics	tracker electronics
+1	/obj/structure/particle_accelerator/fuel_chamber	EM Acceleration Chamber
+1	/obj/machinery/particle_accelerator/control_box	Particle Accelerator Control Computer
+1	/obj/structure/particle_accelerator/particle_emitter/center	
+1	/obj/structure/particle_accelerator/particle_emitter/left	
+1	/obj/structure/particle_accelerator/particle_emitter/right	
+1	/obj/structure/particle_accelerator/power_box	Particle Focusing EM Lens
+1	/obj/structure/particle_accelerator/end_cap	Alpha Particle Generation Array
+1	/obj/machinery/power/am_control_unit	antimatter control unit
+1	/obj/item/weapon/module/rust_fuel_compressor	Internal circuitry (R-UST Mk. 7 fuel compressor)
+1	/obj/item/weapon/module/rust_fuel_port	Internal circuitry (R-UST Mk. 7 fuel port)
+1	/obj/machinery/power/rust_fuel_injector	R-UST fuel injector
+1	/obj/machinery/power/rust_core	R-UST Mk 7 Tokamak core
+1	/obj/item/weapon/circuitboard/rust_gyrotron_control	Circuit board (R-UST Mk. 7 gyrotron controller)
+1	/obj/item/weapon/circuitboard/rust_fuel_control	Circuit board (R-UST Mk. 7 fuel controller)
+1	/obj/item/weapon/circuitboard/rust_core_monitor	Circuit board (R-UST Mk. 7 core monitor)
+1	/obj/item/weapon/circuitboard/rust_core_control	Circuit board (R-UST Mk. 7 core controller)
+1	/obj/machinery/power/gyrotron	gyrotron
+1	/obj/structure/closet/crate/flatpack/starscreen_generator	
+1	/obj/structure/closet/crate/flatpack/starscreen_ex_generator	
+1	/obj/machinery/power/generator	thermoelectric generator
+1	/obj/machinery/atmospherics/binary/circulator	circulator
+1	/obj/machinery/power/supermatter/shard	
+1	/obj/machinery/power/battery/portable	portable power storage unit
+1	/obj/item/weapon/circuitboard/battery_port	Circuit Board (SMES Port)
+1	/obj/structure/shuttle/engine/propulsion/DIY	shuttle engine
+1	/obj/structure/shuttle/engine/heater/DIY	shuttle engine pre-igniter
+1	/obj/item/shuttle_license	shuttle verification license
+1	/obj/item/weapon/book/manual/ship_building	Dummies guide to Interstellar Flight
+1	/obj/item/weapon/tank/cryotheum	cryotheum tank
+1	/obj/machinery/cryotheum_resonator	bluespace cryotheum resonator
+1	/obj/item/bluespace_crystal/artificial	artificial bluespace crystal
+1	/obj/item/weapon/fuelrod/small/starter	
+1	/obj/item/weapon/book/manual/engineering_fissionreactor_guide	Fission Reactor User's Guide
+1	/obj/structure/closet/crate/flatpack/fission_controller	flatpack (fission reactor controller)
+1	/obj/item/weapon/fuelrod/large	large fuel reservoir
+1	/obj/item/weapon/fuelrod/randomized	
+1	/obj/item/weapon/circuitboard/gas_extraction	Circuit board (Gas Extraction Console)
+1	/obj/item/weapon/circuitboard/gas_extractor	Circuit board (Gas Extractor)
+1	/obj/machinery/atmospherics/miner/surface	surface gas receiver
+1	/obj/item/weapon/storage/lunchbox/plastic/nt/random	Collectible lunchbox
+1	/obj/structure/closet/crate/flatpack/brewer	
+1	/obj/item/weapon/reagent_containers/glass/kettle/red	
+1	/obj/structure/reagent_dispensers/brewerybeerkeg	
+1	/obj/structure/reagent_dispensers/brewerybeerkeg/contraband	
+1	/obj/structure/closet/crate/flatpack/soda_dispenser	
+1	/obj/structure/closet/crate/flatpack/booze_dispenser	
+1	/obj/item/weapon/reagent_containers/food/drinks/discount_shaker	Discount Shaker
+1	/obj/item/clothing/head/christmas/santahat/red	red santa hat
+1	/obj/item/clothing/head/christmas/santahat/green	green santa hat
+1	/obj/item/clothing/head/christmas/santahat/blue	blue santa hat
+1	/obj/item/clothing/suit/jumper/christmas/red	
+1	/obj/item/clothing/suit/jumper/christmas/green	
+1	/obj/item/clothing/suit/jumper/christmas/blue	
+1	/obj/item/clothing/under/onesie	green christmas onesie
+1	/obj/item/clothing/under/onesie/blue	blue christmas onesie
+1	/obj/item/clothing/under/onesie/red	red christmas onesie
+1	/obj/item/clothing/under/onesie/pink	pink christmas onesie
+1	/obj/item/clothing/under/onesie/white	white christmas onesie
+1	/obj/item/clothing/under/onesie/grey	grey christmas onesie
+1	/obj/item/clothing/under/onesie/black	black christmas onesie
+1	/obj/item/clothing/under/onesie/redgreen	striped red and green christmas onesie
+1	/obj/item/clothing/under/onesie/bluenavy	striped blue and navy christmas onesie
+1	/obj/item/clothing/under/wintercasualwear	winter casualwear
+1	/obj/structure/piano/random	
+1	/obj/structure/piano/minimoog	space minimoog
+1	/obj/structure/piano	space piano
+1	/obj/structure/synthesized_instrument/synthesizer	The Synthesizer 3.0
+1	/obj/item/device/plugin/sleeper/dan	Discount Dan's Discount Nutrition Injectors
+1	/obj/item/weapon/fishtools/fish_egg_scoop	fish egg scoop
+1	/obj/item/weapon/fishtools/fish_net	fish net
+1	/obj/item/weapon/fishtools/fish_food	fish food can
+1	/obj/item/weapon/fishtools/fish_tank_brush	aquarium brush
+1	/obj/item/weapon/circuitboard/egg_incubator	Circuit Board (Egg Incubator)
+1	/obj/item/weapon/storage/bag/chem	Pill Collector
+1	/obj/item/weapon/reagent_containers/blood/APlus	
+1	/obj/item/weapon/reagent_containers/blood/AMinus	
+1	/obj/item/weapon/reagent_containers/blood/BPlus	
+1	/obj/item/weapon/reagent_containers/blood/BMinus	
+1	/obj/item/weapon/reagent_containers/blood/OPlus	
+1	/obj/item/weapon/reagent_containers/blood/OMinus	
+1	/obj/machinery/bot/bloodbot	Doctor Acula
+1	/obj/structure/bed/chair/vehicle/wheelchair	wheelchair
+1	/obj/structure/bed/chair/vehicle/wheelchair/motorized	motorized wheelchair
+1	/obj/item/device/plugin/sleeper/ntbasic	Nanotrasen Simple Sleeper Upgrade Module
+1	/obj/item/weapon/circuitboard/destructive_analyzer	Circuit board (Destructive Analyzer)
+1	/obj/item/weapon/disk/tech_disk/nanotrasen	Technology Disk (Nanotrasen 1)
+1	/obj/item/weapon/book/manual/robotics_cyborgs	Cyborgs for Dummies
+1	/obj/item/weapon/storage/toolbox/robotics	robotics toolbox
+1	/obj/item/robot_parts/robot_component/armour	armour plating
+1	/obj/item/robot_parts/robot_component/actuator	actuator
+1	/obj/item/robot_parts/robot_component/radio	radio
+1	/obj/item/robot_parts/robot_component/binary_communication_device	binary communication device
+1	/obj/item/robot_parts/robot_component/camera	camera
+1	/obj/item/robot_parts/robot_component/diagnosis_unit	diagnosis unit
+1	/obj/item/borg/upgrade/restart	cyborg emergency restart board
+1	/obj/machinery/suspension_gen	suspension field generator
+1	/obj/item/weapon/storage/belt/archaeology	excavation gear-belt
+1	/obj/item/device/depth_scanner	depth analysis scanner
+1	/obj/item/device/core_sampler	core sampler
+1	/obj/item/device/measuring_tape	measuring tape
+1	/obj/item/device/rigparts/ayy_worker	Laborer rig parts kit
+1	/obj/item/device/rigparts/ayy_researcher	Researcher rig parts kit
+1	/obj/structure/bed/chair/vehicle/secway	secway
+1	/obj/item/weapon/gun/projectile/flamethrower/full	
+1	/obj/item/device/rigparts/ayy_soldier	Soldier rig parts kit
+1	/obj/item/weapon/storage/lockbox/loyalty	lockbox (loyalty implants)
+1	/obj/item/weapon/storage/lockbox/exile	lockbox (exile implants)
+1	/obj/item/weapon/storage/lockbox/tracking	lockbox (tracking implants)
+1	/obj/item/weapon/storage/lockbox/chem	lockbox (chemical implants)
+1	/obj/item/weapon/storage/lockbox/holy	lockbox (holy implants)
+1	/obj/item/clothing/suit/armor/laserproof	Ablative Armor Vest
+1	/obj/machinery/detector	Mr. V.A.L.I.D. Portable Threat Detector
+1	/obj/machinery/disposal/compactor/unplugged	
+1	/obj/item/weapon/paper_pack	paper pack
+1	/obj/item/weapon/stamp	rubber stamp
+1	/obj/structure/clock/unanchored	
+1	/obj/item/anvil	anvil
+1	/obj/item/clothing/suit/leather_apron	leather apron
+1	/obj/structure/reagent_dispensers/sacid	Sulphuric Acid Dispenser
+1	/obj/structure/bed/chair/vehicle/tractor/fire	fire tractor
+1	/obj/structure/block	marble block
+1	/obj/item/weapon/storage/pill_bottle/zoom	Zoom pills
+1	/obj/item/weapon/storage/pill_bottle/speedcrank	Elderly Thyroid Medication
+1	/obj/item/weapon/storage/pill_bottle/happy	Happy pills
+1	/obj/item/weapon/storage/bag/wiz_cards/frog	
+1	/obj/machinery/floodlight	emergency floodlight
+1	/obj/structure/vendomatpack/cola	Robust Softdrinks recharge pack
+1	/obj/structure/vendomatpack/coffee	Hot Drinks machine recharge pack
+1	/obj/structure/vendomatpack/cigarette	Cigarette machine recharge pack
+1	/obj/structure/vendomatpack/boozeomat	Booze-O-Mat recharge pack
+1	/obj/structure/vendomatpack/dinnerware	Dinnerware recharge pack
+1	/obj/structure/vendomatpack/autodrobe	AutoDrobe recharge pack
+1	/obj/structure/vendomatpack/hydronutrients	NutriMax recharge pack
+1	/obj/structure/vendomatpack/hydroseeds	MegaSeed Servitor recharge pack
+1	/obj/structure/vendomatpack/tool	YouTool recharge pack
+1	/obj/structure/vendomatpack/building	Habitat Depot recharge pack
+1	/obj/structure/vendomatpack/assist	Vendomat recharge pack
+1	/obj/structure/vendomatpack/engivend	Engi-Vend recharge pack
+1	/obj/structure/vendomatpack/hatdispenser	Hatlord 9000 recharge pack
+1	/obj/structure/vendomatpack/suitdispenser	Suitlord 9000 recharge pack
+1	/obj/structure/vendomatpack/shoedispenser	Shoelord 9000 recharge pack
+1	/obj/structure/vendomatpack/nazivend	Nazivend recharge pack
+1	/obj/structure/vendomatpack/sovietvend	KomradeVendtink recharge pack
+1	/obj/structure/vendomatpack/magivend	MagiVend recharge pack
+1	/obj/item/voucher/free_item/meat	free meat voucher

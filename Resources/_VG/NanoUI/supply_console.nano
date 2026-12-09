@@ -1,0 +1,91 @@
+<!-- vg13's supply shuttle console (nano/templates/supply_console.tmpl, code/game/machinery/computer/cargo.dm
+     /obj/machinery/computer/supplycomp). Data: VgSupplySystem.OnConsoleData. -->
+<hbox gap="4" valign="center">
+  {{if hacked}}<bad><b>ACCESS OVERRIDDEN</b></bad>{{/if}}
+  {{if restriction == 3}}<input local="cpin" placeholder="Cargo PIN" width="110"/>{{/if}}
+  <button act="permissions" arg-pin="{{local.cpin ?? ''}}" icon="key" selected="{{show_permissions}}">Permissions</button>
+  {{if !moving && !at_station}}
+    <button act="send" arg-pin="{{local.cpin ?? ''}}" icon="circle-triangle-e" enabled="{{!shuttle_bad_status}}">Call Shuttle</button>
+  {{else if !moving && at_station}}
+    <button act="send" arg-pin="{{local.cpin ?? ''}}" icon="circle-triangle-w" enabled="{{!shuttle_bad_status}}">Return Shuttle</button>
+  {{else if moving}}
+    <button icon="clock" enabled="false">{{'TTA: ' + supply_shuttle_timer}}</button>
+  {{/if}}
+</hbox>
+<row label="Account Name:">
+  {{if authorized_name != ''}}{{name_of_source_account}} as {{authorized_name}}{{else}}{{name_of_source_account}}{{/if}}
+</row>
+<row label="Account Funds:">{{money}}</row>
+
+{{if show_permissions}}
+  <section title="Permissions Panel">
+    <panel>
+      <row label="Order Approval:" labelwidth="170">
+        <button act="access_restriction" arg-value="0" arg-pin="{{local.cpin ?? ''}}" selected="{{restriction == 0}}">Auto-Approve</button>
+        <button act="access_restriction" arg-value="1" arg-pin="{{local.cpin ?? ''}}" selected="{{restriction == 1}}">Needs Approval</button>
+        <button act="access_restriction" arg-value="2" arg-pin="{{local.cpin ?? ''}}" selected="{{restriction == 2}}">Needs Physical ID</button>
+        <button act="access_restriction" arg-value="3" arg-pin="{{local.cpin ?? ''}}" selected="{{restriction == 3}}">Needs PIN</button>
+      </row>
+      <row label="Cargo Requisitioning:" labelwidth="170">
+        <toggle act="requisition_status" on="{{requisition}}" ontext="On" offtext="Off"/>
+      </row>
+      <row label="Print CC Requests:" labelwidth="170">
+        <toggle act="access_ccrequests" on="{{printccrequests}}" ontext="On" offtext="Off"/>
+      </row>
+      <row label="Print Individual Orders:" labelwidth="170">
+        <toggle act="access_ordermanifests" on="{{printordermanifests}}" ontext="On" offtext="Off"/>
+      </row>
+      <row label="Print Shuttle Manifest:" labelwidth="170">
+        <toggle act="access_shuttlemanifests" on="{{printshuttlemanifests}}" ontext="On" offtext="Off"/>
+      </row>
+    </panel>
+  </section>
+{{else}}
+  <include template="supply_catalog"/>
+{{/if}}
+
+<tabs local="screen">
+  <tab id="main" title="Main">
+    <section title="Supply Orders">
+      <panel>
+        <b>Requests</b>
+        {{for r in requests}}
+          <vbox gap="1">
+            <flow>#{{r.ordernum}} - {{r.supply_type}} for {{r.orderedby}}{{if r.authorized_name != ''}} (DEBIT AS: {{r.authorized_name}}){{/if}}</flow>
+            <i>{{r.comment}}</i>
+            <hbox gap="4">
+              <button act="confirmorder" arg-confirmorder="{{r.ordernum}}" arg-pin="{{local.cpin ?? ''}}" color="green">APPROVE</button>
+              <button act="rreq" arg-rreq="{{r.ordernum}}" arg-pin="{{local.cpin ?? ''}}" color="red">REJECT</button>
+            </hbox>
+          </vbox>
+        {{empty}}
+          <i>No active requests.</i>
+        {{/for}}
+        <divider/>
+        <b>Orders</b>
+        {{for o in orders}}
+          <flow>#{{o.ordernum}} - {{o.supply_type}} for {{o.orderedby}}{{if o.authorized_name != ''}} (DEBIT AS: {{o.authorized_name}}){{/if}}</flow>
+        {{empty}}
+          <i>No confirmed orders.</i>
+        {{/for}}
+      </panel>
+    </section>
+  </tab>
+  <tab id="centcomm" title="Central Command Requests">
+    <section title="Centcomm Requests">
+      <panel>
+        {{for o in (centcomm_orders ?? [])}}
+          <vbox gap="1">
+            <hbox gap="4"><button act="printreq" arg-printreq="{{o.id}}" icon="document">{{'#' + o.id}}</button> for {{o.name}}: worth {{o.worth}} to {{o.to}}</hbox>
+            <flow>Requested: {{o.requested}}</flow>
+            {{if o.extra}}<i>{{o.extra}}</i>{{/if}}
+            {{if o.fulfilled}}<flow>Fulfilled: {{o.fulfilled}}</flow>{{/if}}
+          </vbox>
+          <divider/>
+        {{empty}}
+          <i>No active requests.</i>
+        {{/for}}
+      </panel>
+    </section>
+  </tab>
+</tabs>

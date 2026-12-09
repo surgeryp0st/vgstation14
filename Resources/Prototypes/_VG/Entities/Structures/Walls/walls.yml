@@ -231,3 +231,26 @@
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: PlasteelStaticMod
+
+# vg13 /obj/structure/shuttle/window (code/game/objects/structures/shuttle_engines.dm): a pane of the CentCom
+# shuttles' hull; the map's icon_state picks its piece of icons/obj/podwindows.dmi.
+- type: entity
+  parent: VgShuttleStructureBase
+  id: VgShuttleWindow
+  name: shuttle window
+  components:
+  - type: Sprite
+    sprite: _VG/obj/podwindows.rsi
+    state: "1"
+  - type: Airtight
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 1000
+        mask:
+        - FullTileMask
+        layer:
+        - GlassLayer

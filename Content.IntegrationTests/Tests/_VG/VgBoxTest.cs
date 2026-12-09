@@ -70,7 +70,13 @@ public sealed class VgBoxTest
             var roofs = entMan.System<Content.Shared.Light.EntitySystems.SharedRoofSystem>();
             var mapSys = entMan.System<SharedMapSystem>();
             var areaQuery = entMan.EntityQueryEnumerator<Content.Server._VG.Areas.VgAreaMapComponent, Robust.Shared.Map.Components.MapGridComponent>();
-            Assert.That(areaQuery.MoveNext(out var box, out var areaMap, out var boxGrid));
+            EntityUid box;
+            Content.Server._VG.Areas.VgAreaMapComponent areaMap;
+            Robust.Shared.Map.Components.MapGridComponent boxGrid;
+            do
+            {
+                Assert.That(areaQuery.MoveNext(out box, out areaMap!, out boxGrid!));
+            } while (entMan.HasComponent<Content.Shared._VG.Cargo.VgSupplyShuttleComponent>(box)); // the supply shuttle has areas too
             Assert.That(entMan.HasComponent<ImplicitRoofComponent>(box), Is.False);
             var roof = entMan.GetComponent<RoofComponent>(box);
             var open = 0;

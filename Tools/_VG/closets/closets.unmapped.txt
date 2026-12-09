@@ -1,6 +1,5 @@
 # vg13 items in closets on the map with no SS14 counterpart in items.yml (count = closets on the map)
 7	/obj/item/weapon/paper/demotion_key	Human Resources: Demotion Fax Key
-7	/obj/item/device/mining_scanner	mining scanner
 6	/obj/item/clothing/glasses/scanner/material	optical material scanner
 6	/obj/item/device/pager	station alerts pager
 6	/obj/item/weapon/bee_net	bug net

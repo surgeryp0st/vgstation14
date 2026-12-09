@@ -846,7 +846,7 @@
     color: "#e6e227"
 
 - type: entity
-  id: SS14ComputerCargoOrders # VG: dormant; ComputerCargoOrders is vg13's VgComputerCargoOrders
+  id: SS14ComputerCargoOrders # VG: dormant; ComputerCargoOrders is vg13's VgSupplyConsole
   categories: [ HideSpawnMenu ] # VG
   parent: BaseComputerAiAccess
   name: cargo request computer
@@ -890,7 +890,7 @@
 
 # Request console variants.
 - type: entity
-  id: SS14ComputerCargoOrdersEngineering # VG: dormant; ComputerCargoOrdersEngineering is vg13's VgComputerCargoOrdersEngineering
+  id: SS14ComputerCargoOrdersEngineering # VG: dormant; ComputerCargoOrdersEngineering is vg13's VgOrderConsole
   categories: [ HideSpawnMenu ] # VG
   parent: SS14ComputerCargoOrders
   name: engineering request computer
@@ -915,7 +915,7 @@
   - type: AmbientMusicMarkerEngineering
 
 - type: entity
-  id: SS14ComputerCargoOrdersMedical # VG: dormant; ComputerCargoOrdersMedical is vg13's VgComputerCargoOrdersMedical
+  id: SS14ComputerCargoOrdersMedical # VG: dormant; ComputerCargoOrdersMedical is vg13's VgOrderConsole
   categories: [ HideSpawnMenu ] # VG
   parent: SS14ComputerCargoOrders
   name: medical request computer
@@ -940,7 +940,7 @@
   - type: AmbientMusicMarkerMedical
 
 - type: entity
-  id: SS14ComputerCargoOrdersScience # VG: dormant; ComputerCargoOrdersScience is vg13's VgComputerCargoOrdersScience
+  id: SS14ComputerCargoOrdersScience # VG: dormant; ComputerCargoOrdersScience is vg13's VgOrderConsole
   categories: [ HideSpawnMenu ] # VG
   parent: SS14ComputerCargoOrders
   name: science request computer
@@ -964,7 +964,7 @@
     access: [["Research"]]
 
 - type: entity
-  id: SS14ComputerCargoOrdersSecurity # VG: dormant; ComputerCargoOrdersSecurity is vg13's VgComputerCargoOrdersSecurity
+  id: SS14ComputerCargoOrdersSecurity # VG: dormant; ComputerCargoOrdersSecurity is vg13's VgOrderConsole
   categories: [ HideSpawnMenu ] # VG
   parent: SS14ComputerCargoOrders
   name: security request computer
@@ -988,7 +988,7 @@
     access: [["Security"]]
 
 - type: entity
-  id: SS14ComputerCargoOrdersService # VG: dormant; ComputerCargoOrdersService is vg13's VgComputerCargoOrdersService
+  id: SS14ComputerCargoOrdersService # VG: dormant; ComputerCargoOrdersService is vg13's VgOrderConsole
   categories: [ HideSpawnMenu ] # VG
   parent: SS14ComputerCargoOrders
   name: service request computer
@@ -1609,32 +1609,32 @@
   categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: VgComputerCargoOrders
+  parent: VgSupplyConsole
   id: ComputerCargoOrders
   categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: VgComputerCargoOrdersEngineering
+  parent: VgOrderConsole
   id: ComputerCargoOrdersEngineering
   categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: VgComputerCargoOrdersMedical
+  parent: VgOrderConsole
   id: ComputerCargoOrdersMedical
   categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: VgComputerCargoOrdersScience
+  parent: VgOrderConsole
   id: ComputerCargoOrdersScience
   categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: VgComputerCargoOrdersSecurity
+  parent: VgOrderConsole
   id: ComputerCargoOrdersSecurity
   categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: VgComputerCargoOrdersService
+  parent: VgOrderConsole
   id: ComputerCargoOrdersService
   categories: [ HideSpawnMenu ]
 

@@ -1,0 +1,30 @@
+<!-- vg13's public supply ordering console (nano/templates/order_console.tmpl, code/game/machinery/computer/cargo.dm
+     /obj/machinery/computer/ordercomp): orders only; the requests and orders listed are the user's own.
+     Data: VgSupplySystem.OnConsoleData. -->
+<row label="Account Name:">
+  {{if authorized_name != ''}}{{name_of_source_account}} as {{authorized_name}}{{else}}{{name_of_source_account}}{{/if}}
+</row>
+<row label="Account Funds:">{{money}}</row>
+
+<include template="supply_catalog"/>
+
+<section title="Supply Orders">
+  <panel>
+    <b>Requests</b>
+    {{for r in requests}}
+      <hbox gap="4" valign="center">
+        <flow>#{{r.ordernum}} - {{r.supply_type}}</flow>
+        <button act="rreq" arg-rreq="{{r.ordernum}}" color="red">Remove</button>
+      </hbox>
+    {{empty}}
+      <i>No active requests.</i>
+    {{/for}}
+    <divider/>
+    <b>Orders</b>
+    {{for o in orders}}
+      <flow>#{{o.ordernum}} - {{o.supply_type}} for {{o.orderedby}}</flow>
+    {{empty}}
+      <i>No confirmed orders.</i>
+    {{/for}}
+  </panel>
+</section>

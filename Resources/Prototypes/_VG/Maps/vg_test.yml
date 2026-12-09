@@ -6,7 +6,7 @@
   minPlayers: 0
   stations:
     VgTest:
-      stationProto: StandardNanotrasenStation
+      stationProto: VgNanotrasenStation
       components:
         - type: StationNameSetup
           mapNameTemplate: "vg Test"

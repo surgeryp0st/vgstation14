@@ -100,6 +100,9 @@ atoms:
       Cyborg: SpawnPointBorg
   # The escape shuttle's dock on the station: SS14's emergency shuttle docks to this airlock.
   /obj/docking_port/destination/escape/shuttle/station: {dock: AirlockExternalGlassShuttleEmergencyLocked}
+  # The supply shuttle docks here, and its own port says where it docks from (VgSupplySystem).
+  /obj/docking_port/destination/supply/station: {proto: VgSupplyDock, rot: dir}
+  /obj/docking_port/shuttle: {proto: VgShuttlePort, rot: dir}
   /obj/effect/landmark:
     names:
       JoinLate: SpawnPointLatejoin
@@ -116,6 +119,7 @@ atoms:
   /obj/structure/grille: {proto: VgGrille}
   # vg13 shuttle fittings. The nozzles and diagonal corner walls stand on space; `under` gives them a clear tile.
   /obj/machinery/door/unpowered/shuttle: {proto: VgShuttleDoor}
+  /obj/structure/shuttle/window: {proto: VgShuttleWindow, iconstate: true}
   /obj/structure/shuttle/engine/heater: {proto: VgShuttleEngineHeater, rot: dir}
   /obj/structure/shuttle/engine/propulsion: {proto: VgShuttleEnginePropulsion, rot: dir, under: VgSpaceUnder}
   /obj/structure/shuttle/engine/propulsion/left: {proto: VgShuttleEnginePropulsionLeft, rot: dir, under: VgSpaceUnder}
@@ -521,7 +525,8 @@ atoms:
   /obj/item/weapon/book/manual/hydroponics_beekeeping: {proto: VgBookHydroponicsBeekeeping}
   /obj/item/weapon/book/manual/hydroponics_pod_people: {proto: VgBookHydroponicsPodPeople}
   /obj/item/weapon/book/manual/chef_recipes: {proto: VgBookChefRecipes}
-  /obj/machinery/computer/supplycomp: {proto: ComputerCargoOrders}
+  /obj/machinery/computer/supplycomp: {proto: VgSupplyConsole}
+  /obj/machinery/computer/ordercomp: {proto: VgOrderConsole}
   /obj/machinery/r_n_d/fabricator/mechanic_fab/autolathe: {proto: Autolathe}
   /obj/machinery/media/jukebox/bar: {proto: Jukebox}
   /obj/structure/painting: {proto: VgPainting, paint: true}

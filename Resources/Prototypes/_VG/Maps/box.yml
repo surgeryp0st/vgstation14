@@ -8,7 +8,7 @@
   minPlayers: 0
   stations:
     VgBox:
-      stationProto: StandardNanotrasenStation
+      stationProto: VgNanotrasenStation
       components:
         - type: StationNameSetup
           mapNameTemplate: "Box Station"

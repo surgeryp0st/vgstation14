@@ -102,6 +102,68 @@
 
 - type: entity
   parent: ClosetSteelBase
+  id: VgClosetAyy
+  name: "closet"
+  description: "It's a basic storage unit."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/closet.rsi
+    state: closed
+  - type: Sprite
+    sprite: _VG/obj/closet.rsi
+    noRot: true
+    layers:
+    - state: closed
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: closed
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: welded
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/closet_labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: closed
+    stateBaseOpen: open
+    stateDoorClosed: closed
+    stateDoorOpen: open
+
+- type: entity
+  parent: ClosetSteelBase
+  id: VgClosetBasic
+  name: "closet"
+  description: "It's a basic storage unit."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/closet.rsi
+    state: closed
+  - type: Sprite
+    sprite: _VG/obj/closet.rsi
+    noRot: true
+    layers:
+    - state: closed
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: closed
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: welded
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/closet_labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: closed
+    stateBaseOpen: open
+    stateDoorClosed: closed
+    stateDoorOpen: open
+
+- type: entity
+  parent: ClosetSteelBase
   id: VgClosetBombcloset
   name: "EOD closet"
   description: "It's a storage unit for explosion-protective suits."
@@ -243,6 +305,102 @@
 - type: entity
   parent: CrateGenericSteel
   id: VgCrate
+  name: "crate"
+  description: "A rectangular steel crate."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/storage/storage.rsi
+    state: crate
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    noRot: true
+    layers:
+    - state: crate
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: crate
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: welded
+      sprite: Structures/Storage/Crates/generic.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: crate
+    stateBaseOpen: crateopen
+    stateDoorClosed: crate
+    stateDoorOpen: crateopen
+
+- type: entity
+  parent: CrateGenericSteel
+  id: VgCrateAyy
+  name: "crate"
+  description: "A rectangular steel crate."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/storage/storage.rsi
+    state: crate
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    noRot: true
+    layers:
+    - state: crate
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: crate
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: welded
+      sprite: Structures/Storage/Crates/generic.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: crate
+    stateBaseOpen: crateopen
+    stateDoorClosed: crate
+    stateDoorOpen: crateopen
+
+- type: entity
+  parent: CrateGenericSteel
+  id: VgCrateAyy3
+  name: "crate"
+  description: "A rectangular steel crate."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/storage/storage.rsi
+    state: crate
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    noRot: true
+    layers:
+    - state: crate
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: crate
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: welded
+      sprite: Structures/Storage/Crates/generic.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: crate
+    stateBaseOpen: crateopen
+    stateDoorClosed: crate
+    stateDoorOpen: crateopen
+
+- type: entity
+  parent: CrateGenericSteel
+  id: VgCrateBasic
   name: "crate"
   description: "A rectangular steel crate."
   components:
@@ -497,8 +655,407 @@
     stateDoorOpen: medicalcrateopen
 
 - type: entity
+  parent: CrateGenericSteel
+  id: VgCrateRadiation
+  name: "Radioactive gear crate"
+  description: "A crate with a radiation sign on it."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/storage/storage.rsi
+    state: radiation
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    noRot: true
+    layers:
+    - state: radiation
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: radiation
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: welded
+      sprite: Structures/Storage/Crates/generic.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: radiation
+    stateBaseOpen: radiationopen
+    stateDoorClosed: radiation
+    stateDoorOpen: radiationopen
+
+- type: entity
+  parent: CrateGenericSteel
+  id: VgCrateSci
+  name: "science crate"
+  description: "A science crate."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/storage/storage.rsi
+    state: scicrate
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    noRot: true
+    layers:
+    - state: scicrate
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: scicrate
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: welded
+      sprite: Structures/Storage/Crates/generic.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: scicrate
+    stateBaseOpen: scicrateopen
+    stateDoorClosed: scicrate
+    stateDoorOpen: scicrateopen
+
+- type: entity
+  parent: CrateBaseSecure
+  id: VgCrateSecureAyyGeneral
+  name: "Secure crate"
+  description: "A secure crate."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/storage/storage.rsi
+    state: securecrater
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    noRot: true
+    layers:
+    - state: securecrate
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: securecrate
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: securecrater
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      sprite: Structures/Storage/Crates/generic.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: securecrate
+    stateBaseOpen: securecrateopen
+    stateDoorClosed: securecrate
+    stateDoorOpen: securecrateopen
+  - type: LockVisuals
+    stateLocked: securecrater
+    stateUnlocked: securecrateg
+
+- type: entity
+  parent: CrateBaseSecure
+  id: VgCrateSecureAyyMdf
+  name: "Secure crate"
+  description: "A secure crate."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/storage/storage.rsi
+    state: securecrater
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    noRot: true
+    layers:
+    - state: securecrate
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: securecrate
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: securecrater
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      sprite: Structures/Storage/Crates/generic.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: securecrate
+    stateBaseOpen: securecrateopen
+    stateDoorClosed: securecrate
+    stateDoorOpen: securecrateopen
+  - type: LockVisuals
+    stateLocked: securecrater
+    stateUnlocked: securecrateg
+
+- type: entity
+  parent: CrateBaseSecure
+  id: VgCrateSecureBasic
+  name: "Secure crate"
+  description: "A secure crate."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/storage/storage.rsi
+    state: securecrater
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    noRot: true
+    layers:
+    - state: securecrate
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: securecrate
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: securecrater
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      sprite: Structures/Storage/Crates/generic.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: securecrate
+    stateBaseOpen: securecrateopen
+    stateDoorClosed: securecrate
+    stateDoorOpen: securecrateopen
+  - type: LockVisuals
+    stateLocked: securecrater
+    stateUnlocked: securecrateg
+
+- type: entity
+  parent: CrateBaseSecure
+  id: VgCrateSecureEngisec
+  name: "secure engineering crate"
+  description: "A secure engineering crate."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/storage/storage.rsi
+    state: securecrater
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    noRot: true
+    layers:
+    - state: engisecurecrate
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: engisecurecrate
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: securecrater
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      sprite: Structures/Storage/Crates/generic.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: engisecurecrate
+    stateBaseOpen: engisecurecrateopen
+    stateDoorClosed: engisecurecrate
+    stateDoorOpen: engisecurecrateopen
+  - type: LockVisuals
+    stateLocked: securecrater
+    stateUnlocked: securecrateg
+
+- type: entity
+  parent: CrateBaseSecure
+  id: VgCrateSecureGear
+  name: "Gear crate"
+  description: "A secure gear crate."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/storage/storage.rsi
+    state: securecrater
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    noRot: true
+    layers:
+    - state: secgearcrate
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: secgearcrate
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: securecrater
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      sprite: Structures/Storage/Crates/generic.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: secgearcrate
+    stateBaseOpen: secgearcrateopen
+    stateDoorClosed: secgearcrate
+    stateDoorOpen: secgearcrateopen
+  - type: LockVisuals
+    stateLocked: securecrater
+    stateUnlocked: securecrateg
+
+- type: entity
+  parent: CrateBaseSecure
+  id: VgCrateSecureHydrosec
+  name: "secure hydroponics crate"
+  description: "A crate with a lock on it, painted in the scheme of the station's botanists."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/storage/storage.rsi
+    state: securecrater
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    noRot: true
+    layers:
+    - state: hydrosecurecrate
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: hydrosecurecrate
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: securecrater
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      sprite: Structures/Storage/Crates/generic.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: hydrosecurecrate
+    stateBaseOpen: hydrosecurecrateopen
+    stateDoorClosed: hydrosecurecrate
+    stateDoorOpen: hydrosecurecrateopen
+  - type: LockVisuals
+    stateLocked: securecrater
+    stateUnlocked: securecrateg
+
+- type: entity
+  parent: CrateBaseSecure
+  id: VgCrateSecureLarge
+  name: "large crate"
+  description: "A hefty metal crate with an electronic locking system."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/storage/storage.rsi
+    state: largemetalr
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    noRot: true
+    layers:
+    - state: largemetal
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: largemetal
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: largemetalr
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      sprite: Structures/Storage/Crates/generic.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: largemetal
+    stateBaseOpen: largemetalopen
+    stateDoorClosed: largemetal
+    stateDoorOpen: largemetalopen
+  - type: LockVisuals
+    stateLocked: largemetalr
+    stateUnlocked: largemetalg
+
+- type: entity
+  parent: CrateBaseSecure
+  id: VgCrateSecureLargeReinforced
+  name: "large crate"
+  description: "A hefty, reinforced metal crate with an electronic locking system."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/storage/storage.rsi
+    state: largemetalr
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    noRot: true
+    layers:
+    - state: largermetal
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: largermetal
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: largemetalr
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      sprite: Structures/Storage/Crates/generic.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: largermetal
+    stateBaseOpen: largermetalopen
+    stateDoorClosed: largermetal
+    stateDoorOpen: largermetalopen
+  - type: LockVisuals
+    stateLocked: largemetalr
+    stateUnlocked: largemetalg
+
+- type: entity
   parent: CrateBaseSecure
   id: VgCrateSecureLargeReinforcedShard
+  name: "supermatter shard crate"
+  description: "A hefty, reinforced metal crate with an electronic locking system."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/storage/storage.rsi
+    state: largemetalr
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    noRot: true
+    layers:
+    - state: largermetal
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: largermetal
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: largemetalr
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      sprite: Structures/Storage/Crates/generic.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: largermetal
+    stateBaseOpen: largermetalopen
+    stateDoorClosed: largermetal
+    stateDoorOpen: largermetalopen
+  - type: LockVisuals
+    stateLocked: largemetalr
+    stateUnlocked: largemetalg
+  - type: AccessReader
+    access: [["Engineering"]]
+
+- type: entity
+  parent: CrateBaseSecure
+  id: VgCrateSecureLargeReinforcedShardEmpty
   name: "supermatter shard crate"
   description: "A hefty, reinforced metal crate with an electronic locking system."
   components:
@@ -729,6 +1286,154 @@
     stateUnlocked: securecrateg
   - type: AccessReader
     access: [["VgSalvageCaptain"]]
+
+- type: entity
+  parent: CrateBaseSecure
+  id: VgCrateSecureMedsec
+  name: "secure medical crate"
+  description: "A secure medical crate."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/storage/storage.rsi
+    state: securecrater
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    noRot: true
+    layers:
+    - state: medicalsecurecrate
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: medicalsecurecrate
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: securecrater
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      sprite: Structures/Storage/Crates/generic.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: medicalsecurecrate
+    stateBaseOpen: medicalsecurecrateopen
+    stateDoorClosed: medicalsecurecrate
+    stateDoorOpen: medicalsecurecrateopen
+  - type: LockVisuals
+    stateLocked: securecrater
+    stateUnlocked: securecrateg
+
+- type: entity
+  parent: CrateBaseSecure
+  id: VgCrateSecurePlasma
+  name: "Plasma crate"
+  description: "A secure plasma crate."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/storage/storage.rsi
+    state: securecrater
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    noRot: true
+    layers:
+    - state: plasmacrate
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: plasmacrate
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: securecrater
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      sprite: Structures/Storage/Crates/generic.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: plasmacrate
+    stateBaseOpen: plasmacrateopen
+    stateDoorClosed: plasmacrate
+    stateDoorOpen: plasmacrateopen
+  - type: LockVisuals
+    stateLocked: securecrater
+    stateUnlocked: securecrateg
+
+- type: entity
+  parent: CrateBaseSecure
+  id: VgCrateSecureScisec
+  name: "secure science crate"
+  description: "A secure science crate."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/storage/storage.rsi
+    state: securecrater
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    noRot: true
+    layers:
+    - state: scisecurecrate
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: scisecurecrate
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: securecrater
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      sprite: Structures/Storage/Crates/generic.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: scisecurecrate
+    stateBaseOpen: scisecurecrateopen
+    stateDoorClosed: scisecurecrate
+    stateDoorOpen: scisecurecrateopen
+  - type: LockVisuals
+    stateLocked: securecrater
+    stateUnlocked: securecrateg
+
+- type: entity
+  parent: CrateBaseSecure
+  id: VgCrateSecureWeapon
+  name: "Weapons crate"
+  description: "A secure weapons crate."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/storage/storage.rsi
+    state: securecrater
+  - type: Sprite
+    sprite: _VG/obj/storage/storage.rsi
+    noRot: true
+    layers:
+    - state: weaponcrate
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: weaponcrate
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: securecrater
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      sprite: Structures/Storage/Crates/generic.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: weaponcrate
+    stateBaseOpen: weaponcrateopen
+    stateDoorClosed: weaponcrate
+    stateDoorOpen: weaponcrateopen
+  - type: LockVisuals
+    stateLocked: securecrater
+    stateUnlocked: securecrateg
 
 - type: entity
   parent: CrateBaseSecure
@@ -1252,11 +1957,11 @@
         - id: WetFloorSign
           amount: 6
         - id: TrashBag
-        - id: LightReplacerFilled
+        - id: VgLightReplacerLoadedMixed
         - id: ClothingOuterApron
         - id: ClothingHandsGlovesColorBlack
         - id: ClothingHeadHatPurplesoft
-        - id: BoxLighttube
+        - id: VgBoxLightsHe
           amount: 2
         - id: ClothingBeltJanitor
 
@@ -1883,6 +2588,78 @@
         - id: AirTankFilled
         - id: ClothingMaskGas
         - id: Flash
+
+- type: entity
+  parent: LockerBase
+  id: VgSecureClosetAyy
+  name: "secure locker"
+  description: "It's a high-security card-locked storage unit."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/closet.rsi
+    state: secure1
+  - type: Sprite
+    sprite: _VG/obj/closet.rsi
+    noRot: true
+    layers:
+    - state: secure
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: secure
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: secure1
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/closet_labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: secure
+    stateBaseOpen: secureopen
+    stateDoorClosed: secure
+    stateDoorOpen: secureopen
+  - type: LockVisuals
+    stateLocked: secure1
+    stateUnlocked: secure
+
+- type: entity
+  parent: LockerBase
+  id: VgSecureClosetAyy2
+  name: "secure locker"
+  description: "It's a high-security card-locked storage unit."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/closet.rsi
+    state: secure1
+  - type: Sprite
+    sprite: _VG/obj/closet.rsi
+    noRot: true
+    layers:
+    - state: secure
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: secure
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: secure1
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/closet_labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: secure
+    stateBaseOpen: secureopen
+    stateDoorClosed: secure
+    stateDoorOpen: secureopen
+  - type: LockVisuals
+    stateLocked: secure1
+    stateUnlocked: secure
 
 - type: entity
   parent: LockerBase
@@ -3363,6 +4140,7 @@
         - id: ClothingUniformJumpsuitSalvageSpecialist
         - id: ClothingHandsGlovesColorBlack
         - id: ClothingShoesColorBlack
+        - id: OreProcessorMachineCircuitboard
         - id: OreBag
         - id: Lantern
         - id: Shovel
@@ -3659,9 +4437,47 @@
           - id: ClothingBackpackSecurity
           - id: ClothingBackpackSatchelSecurity
           - id: ClothingBackpackDuffelSecurity
-        - id: VgSuitArmorVestSecurity
+        - id: ClothingOuterArmorBasic
         - id: ClothingHeadHelmetBasic
         - id: BoxSurvivalSecurity
+
+- type: entity
+  parent: LockerBase
+  id: VgSecureClosetSecurityEmpty
+  name: "Security Officer's Locker"
+  description: "It's a high-security card-locked storage unit."
+  components:
+  - type: VgTakeContents
+  - type: Icon
+    sprite: _VG/obj/closet.rsi
+    state: sec1
+  - type: Sprite
+    sprite: _VG/obj/closet.rsi
+    noRot: true
+    layers:
+    - state: sec
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: sec
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: sec1
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      sprite: Structures/Storage/closet_labels.rsi
+      visible: false
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: sec
+    stateBaseOpen: secopen
+    stateDoorClosed: sec
+    stateDoorOpen: secopen
+  - type: LockVisuals
+    stateLocked: sec1
+    stateUnlocked: sec
+  - type: AccessReader
+    access: [["Security"]]
 
 - type: entity
   parent: LockerBase
@@ -3972,11 +4788,11 @@
           prob: 0.7
         - id: ClothingBeltUtilityFilled
           prob: 0.2
-        - id: CableApcStack
+        - id: VgCableCoilRandom
           prob: 0.3
-        - id: CableApcStack
+        - id: VgCableCoilRandom
           prob: 0.3
-        - id: CableApcStack
+        - id: VgCableCoilRandom
           prob: 0.3
         - id: Multitool
           prob: 0.2

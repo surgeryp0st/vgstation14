@@ -1,7 +1,7 @@
 """Generates vg13 closets and crates: Resources/Prototypes/_VG/Entities/Structures/Storage/closets.yml, their icons
 (Resources/Textures/_VG/obj/closet.rsi, storage/storage.rsi) and Tools/_VG/closets/rules.yml (converter rules).
 
-Every closet or crate type on the given map becomes an SS14 closet, locker or crate (by vg13 kind) with vg13's icons:
+Every closet or crate type on the given map, or that a supply pack comes in, becomes an SS14 closet, locker or crate (by vg13 kind) with vg13's icons:
 icon_closed/icon_opened swap with the door; a secure closet's icon_locked, or a secure crate's redlight/greenlight,
 is the lock layer. Its contents are what vg13's atoms_to_spawn() returns, each item translated through
 Tools/_VG/items/items.yml; items without an SS14 counterpart are left out and listed in closets.unmapped.txt.
@@ -67,6 +67,12 @@ def main():
 
     text = open(dmm, encoding='utf-8', errors='replace').read()
     on_map = collections.Counter(re.findall(r'(/obj/structure/closet[\w/]*)', text))
+    # The supply shuttle's crates (vg13's supply packs' containertype), which no map has.
+    sys.path.insert(0, os.path.join(HERE, '..', 'cargo'))
+    import vg_supply
+    for pack in vg_supply.packs(vg_dir):
+        if pack['container'].startswith('/obj/structure/closet') and pack['container'] not in on_map:
+            on_map[pack['container']] = 0
 
     def translate(path):
         # The nearest translated type up the tree, so a subtype nobody listed falls back to its parent.

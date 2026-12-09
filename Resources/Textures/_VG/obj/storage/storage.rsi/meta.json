@@ -20,10 +20,34 @@
       "name": "medicalcrateopen"
     },
     {
+      "name": "medicalsecurecrate"
+    },
+    {
+      "name": "medicalsecurecrateopen"
+    },
+    {
+      "name": "radiation"
+    },
+    {
+      "name": "radiationopen"
+    },
+    {
+      "name": "secgearcrate"
+    },
+    {
+      "name": "secgearcrateopen"
+    },
+    {
       "name": "o2crate"
     },
     {
       "name": "o2crateopen"
+    },
+    {
+      "name": "securecrate"
+    },
+    {
+      "name": "securecrateopen"
     },
     {
       "name": "rustysecurecrate"
@@ -38,6 +62,12 @@
       "name": "hydrocrateopen"
     },
     {
+      "name": "hydrosecurecrate"
+    },
+    {
+      "name": "hydrosecurecrateopen"
+    },
+    {
       "name": "freezer"
     },
     {
@@ -50,16 +80,46 @@
       "name": "weaponcrateopen"
     },
     {
+      "name": "plasmacrate"
+    },
+    {
+      "name": "plasmacrateopen"
+    },
+    {
+      "name": "scicrate"
+    },
+    {
+      "name": "scicrateopen"
+    },
+    {
+      "name": "scisecurecrate"
+    },
+    {
+      "name": "scisecurecrateopen"
+    },
+    {
       "name": "engicrate"
     },
     {
       "name": "engicrateopen"
     },
     {
+      "name": "engisecurecrate"
+    },
+    {
+      "name": "engisecurecrateopen"
+    },
+    {
       "name": "surgeryfreezer"
     },
     {
       "name": "surgeryfreezeropen"
+    },
+    {
+      "name": "largemetal"
+    },
+    {
+      "name": "largemetalopen"
     },
     {
       "name": "largermetal"

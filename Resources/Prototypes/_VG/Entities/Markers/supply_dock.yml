@@ -1,0 +1,22 @@
+# vg13's docking ports (code/modules/shuttles/docking_port.dm), for the supply shuttle (VgSupplySystem): the station's
+# dock faces out to where the shuttle comes, and the shuttle's own port faces out of it. dmm2map places both.
+
+- type: entity
+  parent: MarkerBase
+  id: VgSupplyDock
+  name: supply shuttle dock
+  components:
+  - type: VgSupplyDock
+  - type: Sprite
+    sprite: Markers/cross.rsi
+    state: green
+
+- type: entity
+  parent: MarkerBase
+  id: VgShuttlePort
+  name: shuttle docking port
+  components:
+  - type: VgShuttlePort
+  - type: Sprite
+    sprite: Markers/cross.rsi
+    state: blue

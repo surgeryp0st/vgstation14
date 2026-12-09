@@ -6,7 +6,6 @@
 10	/obj/item/weapon/storage/box/labels
 9	/obj/machinery/atm
 9	/obj/machinery/turret
-8	/obj/docking_port/shuttle
 8	/obj/item/device/taperecorder
 6	/obj/item/beacon
 6	/obj/item/weapon/book/manual/security_antag_guide
@@ -19,7 +18,6 @@
 4	/obj/machinery/podcomputer
 4	/obj/effect/landmark/start Mobile MMI
 4	/obj/machinery/atmospherics/pipe/layer_adapter/scrubbers/hidden
-4	/obj/item/weapon/stock_parts/micro_laser/high
 4	/obj/machinery/shieldgen
 4	/obj/machinery/vending
 4	/obj/item/weapon/grenade/chem_grenade
@@ -34,8 +32,6 @@
 3	/obj/effect/landmark/grinchstart 
 3	/obj/item/weapon/stock_parts/subspace/ansible
 3	/obj/item/weapon/stock_parts/subspace/crystal
-3	/obj/item/weapon/stock_parts/micro_laser
-3	/obj/item/weapon/stock_parts/capacitor
 3	/obj/item/weapon/stock_parts/subspace/analyzer
 3	/obj/item/weapon/stock_parts/subspace/treatment
 3	/obj/item/weapon/stock_parts/subspace/amplifier
@@ -52,10 +48,8 @@
 3	/obj/machinery/computer/operating
 3	/obj/machinery/computer/slot_machine
 3	/obj/item/weapon/reagent_containers/food/snacks/grown/harebell
-3	/obj/item/weapon/stock_parts/console_screen
 2	/obj/docking_port/destination/ert/station
 2	/obj/item/device/silicate_sprayer
-2	/obj/item/clothing/under/suit_jacket/female
 2	/obj/item/inflatable/shelter
 2	/obj/machinery/bot/mulebot
 2	/obj/item/weapon/barricade_kit
@@ -102,8 +96,6 @@
 2	/obj/machinery/r_n_d/fabricator/mech
 2	/obj/item/device/robotanalyzer
 2	/obj/machinery/constructable_frame/machine_frame
-2	/obj/item/weapon/stock_parts/matter_bin
-2	/obj/item/weapon/stock_parts/scanning_module
 1	/obj/machinery/computer/shuttle_control/exploration
 1	/obj/item/weapon/storage/lockbox/diskettebox
 1	/obj/item/mounted/frame/soundsystem
@@ -123,7 +115,6 @@
 1	/obj/machinery/r_n_d/fabricator/pod
 1	/obj/docking_port/destination/elite_syndie/in_station
 1	/obj/item/clothing/under/rank/mailman
-1	/obj/item/clothing/head/mailman
 1	/obj/item/pod_parts/armor/civ
 1	/obj/item/toy/gasha/fingerbox
 1	/obj/machinery/gateway/center
@@ -139,7 +130,6 @@
 1	/obj/item/toy/gasha/shard
 1	/obj/machinery/sorting_machine/recycling
 1	/obj/item/weapon/table_parts/wood
-1	/obj/docking_port/destination/supply/station
 1	/obj/item/clothing/head/christmas/santahat/red
 1	/obj/item/clothing/gloves/knuckles
 1	/obj/item/weapon/pocket_mirror/comb
@@ -156,11 +146,8 @@
 1	/obj/machinery/computer/atmoscontrol/gas_chamber
 1	/obj/item/clothing/head/helmet/tactical/sec
 1	/obj/item/robot_parts/l_arm
-1	/obj/item/stack/sheet/wood/bigstack
 1	/obj/machinery/vending/sale
 1	/obj/effect/landmark/xtra_cleanergrenades 
-1	/obj/machinery/computer/ordercomp
-1	/obj/item/device/mining_scanner
 1	/obj/item/weapon/storage/pill_bottle/happy
 1	/obj/machinery/computer/forensic_scanning
 1	/obj/machinery/vending/art
@@ -348,7 +335,6 @@
 1	/obj/item/weapon/reagent_containers/food/drinks/flagmug/britcup
 1	/obj/item/weapon/reagent_containers/blood/chemo
 1	/obj/item/clothing/under/owl
-1	/obj/item/stack/sheet/wood
 1	/obj/machinery/bookbinder
 1	/obj/docking_port/destination/salvage/south
 1	/obj/item/weapon/reagent_containers/glass/kettle/full
@@ -365,9 +351,7 @@
 1	/obj/machinery/computer/telescience
 1	/obj/item/toy/gasha/alium
 1	/obj/machinery/crema_switch
-1	/obj/item/clothing/suit/storage/lawyer/bluejacket
 1	/obj/item/clothing/accessory/tie/blue
-1	/obj/item/clothing/head/flatcap
 1	/obj/machinery/computer/rdconsole/robotics
 1	/obj/machinery/suit_modifier
 1	/obj/item/device/silicate_sprayer/empty
@@ -375,11 +359,9 @@
 1	/obj/item/toy/gasha/mime
 1	/obj/item/weapon/stamp/chaplain
 1	/obj/structure/cult_legacy/tome
-1	/obj/item/clothing/under/suit_jacket/red
 1	/obj/machinery/computer/library/checkout
 1	/obj/machinery/libraryscanner
 1	/obj/machinery/computer/library/checkout/remote_gallery
-1	/obj/item/weapon/reagent_containers/food/drinks/bottle/holywater
 1	/obj/item/weapon/nullrod
 1	/obj/item/toy/gasha/minibutt
 1	/obj/machinery/media/jukebox/holyjuke
@@ -390,7 +372,6 @@
 1	/obj/item/toy/gasha/borertoy
 1	/obj/machinery/computer/robotics
 1	/obj/machinery/computer/mecha
-1	/obj/item/weapon/reagent_containers/food/snacks/borer_egg
 1	/obj/item/weapon/lazarus_injector
 1	/obj/machinery/monkey_recycler
 1	/obj/item/weapon/circuitboard/aicore
@@ -400,7 +381,6 @@
 1	/obj/item/alien_embryo
 1	/obj/structure/clock
 1	/obj/effect/alien/resin/membrane
-1	/obj/item/device/assembly/infra
 1	/obj/structure/hanging_lantern
 1	/obj/structure/curtain/black
 1	/obj/item/device/assembly/light_tile_control
