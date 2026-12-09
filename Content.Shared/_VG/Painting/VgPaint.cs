@@ -139,7 +139,7 @@ public static class VgPaint
 
     public static ReagentId With(string reagent, Color color)
     {
-        return new ReagentId(reagent, [new VgPaintData { Color = color }]);
+        return new ReagentId(reagent, new List<ReagentData> { new VgPaintData { Color = color } });
     }
 
     /// <summary>
