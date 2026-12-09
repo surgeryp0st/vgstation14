@@ -145,6 +145,13 @@ def main():
             (WORN, base + 'off', 'burnt-equipped-MASK'), (LEFT, base + 'off', 'burnt-inhand-left'),
             (RIGHT, base + 'off', 'burnt-inhand-right'),
         ])
+    # The blunts (sprites from gen_armor): vg13's in-hand states, lit with smoke.
+    for rsi, base in (('blunt', 'blunt'), ('godblunt', 'dblunt')):
+        assemble(os.path.join(TEX, 'clothing', rsi + '.rsi'), [
+            (LEFT, base + 'off', 'unlit-inhand-left'), (LEFT, base + 'on', 'lit-inhand-left'),
+            (RIGHT, base + 'off', 'unlit-inhand-right'), (RIGHT, base + 'on', 'lit-inhand-right'),
+            (LEFT, base + 'off', 'burnt-inhand-left'), (RIGHT, base + 'off', 'burnt-inhand-right'),
+        ], keep_existing=True)
     # The packets: their icons by count, then their in-hand states under SS14's names.
     dmi2rsi.convert(os.path.join(VG, 'icons/obj/cigarettes.dmi'), os.path.join(TEX, 'cigarettes.rsi'),
                     [f'{p[1]}{n}' for p in PACKS for n in ('', 0, 1, 2, 3, 4, 5, 6)], quiet=True)

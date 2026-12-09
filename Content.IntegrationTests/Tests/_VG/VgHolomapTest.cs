@@ -53,7 +53,7 @@ public sealed class VgHolomapTest
             var xformSys = entMan.System<SharedTransformSystem>();
 
             // A wall station map knows where it is.
-            var maps = entMan.EntityQuery<VgStationMapComponent, TransformComponent>(true).ToList();
+            var maps = entMan.EntityQuery<VgStationMapComponent, TransformComponent>(true).Where(m => !m.Item1.Strategic).ToList();
             Assert.That(maps, Is.Not.Empty);
             var map = maps[0].Item1.Owner;
             var mapXform = maps[0].Item2;
@@ -165,9 +165,29 @@ public sealed class VgHolomapTest
         });
         await pair.RunTicksSync(5);
 
+        // The bridge's strategic holomap: anyone next to it, as many at once; stepping away takes it down.
+        EntityUid first = default, second = default;
         await server.WaitAssertion(() =>
         {
             Assert.That(entMan.HasComponent<VgHolomapWatcherComponent>(watcher), Is.False);
+
+            var table = entMan.EntityQuery<VgStationMapComponent>(true).Single(m => m.Strategic).Owner;
+            var at = entMan.GetComponent<TransformComponent>(table).Coordinates;
+            first = entMan.SpawnEntity("MobHuman", at.Offset(new System.Numerics.Vector2(1, 0)));
+            second = entMan.SpawnEntity("MobHuman", at.Offset(new System.Numerics.Vector2(0, 1)));
+            var interact = entMan.System<SharedInteractionSystem>();
+            interact.InteractHand(first, table);
+            interact.InteractHand(second, table);
+            Assert.That(entMan.HasComponent<VgHolomapWatcherComponent>(first));
+            Assert.That(entMan.HasComponent<VgHolomapWatcherComponent>(second));
+            entMan.System<SharedTransformSystem>().SetCoordinates(second, at.Offset(new System.Numerics.Vector2(0, 3)));
+        });
+        await pair.RunTicksSync(5);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.HasComponent<VgHolomapWatcherComponent>(first), "still next to it");
+            Assert.That(entMan.HasComponent<VgHolomapWatcherComponent>(second), Is.False, "walked away");
         });
 
         await pair.CleanReturnAsync();

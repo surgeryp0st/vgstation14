@@ -150,13 +150,22 @@ public sealed partial class VgGlideSystem : EntitySystem
 
         // The eye itself glides (after the engine put it on the mob's tile this frame), not just its offset: the
         // field of view is cast from the eye's position, so it slides with the mob instead of stepping a tile.
-        if (localGliding &&
-            TryComp<EyeComponent>(local, out var eyeComp) &&
-            eyeComp.Eye is { } eye &&
-            (eyeComp.Target == null || eyeComp.Target == local) &&
-            TryComp<VgGlideComponent>(local, out var localGlide))
+        // A driver's eye follows the vehicle (SS14's VehicleSystem targets it), so it glides with the vehicle.
+        if (TryComp<EyeComponent>(local, out var eyeComp) && eyeComp.Eye is { } eye)
         {
-            eye.Position = new MapCoordinates(eye.Position.Position + localGlide.EyeOffset, eye.Position.MapId);
+            var offset = Vector2.Zero;
+            if (eyeComp.Target == null || eyeComp.Target == local)
+            {
+                if (localGliding && TryComp<VgGlideComponent>(local, out var localGlide))
+                    offset = localGlide.EyeOffset;
+            }
+            else if (TryComp<VgGlideComponent>(eyeComp.Target, out var targetGlide))
+            {
+                offset = targetGlide.WorldOffset;
+            }
+
+            if (offset != Vector2.Zero)
+                eye.Position = new MapCoordinates(eye.Position.Position + offset, eye.Position.MapId);
         }
     }
 

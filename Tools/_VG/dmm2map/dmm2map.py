@@ -334,6 +334,9 @@ def pixel_offset(atom, rule):
         px, py = int(atom.vars.get("pixel_x", dx)), int(atom.vars.get("pixel_y", dy))
     except ValueError:
         return []
+    # `shift: [x, y]` is added to whatever the map says: BYOND draws a wide icon from its tile's corner, SS14 centres it.
+    sx, sy = rule.get("shift", (0, 0))
+    px, py = px + sx, py + sy
     if not px and not py:
         return []
     return ["    - type: VgPixelOffset", f"      pixels: {px},{py}"]

@@ -558,9 +558,16 @@
     sprite: _VG/obj/storage/items/toolbox.rsi
     layers:
     - state: icon
+      map: [ base ]
   - type: Item
     sprite: _VG/obj/storage/items/toolbox.rsi
     heldPrefix: null
+  - type: GenericVisualizer
+    visuals:
+      enum.StorageVisuals.Open:
+        base:
+          True: { state: icon }
+          False: { state: icon }
 
 # vg13 /obj/item/weapon/storage/toolbox/emergency
 - type: entity
@@ -573,6 +580,7 @@
     sprite: _VG/obj/storage/items/toolboxemergency.rsi
     layers:
     - state: icon
+      map: [ base ]
   - type: Item
     sprite: _VG/obj/storage/items/toolboxemergency.rsi
     heldPrefix: null
@@ -596,6 +604,7 @@
     sprite: _VG/obj/storage/items/toolboxmechanical.rsi
     layers:
     - state: icon
+      map: [ base ]
   - type: Item
     sprite: _VG/obj/storage/items/toolboxmechanical.rsi
     heldPrefix: null
@@ -621,6 +630,7 @@
     sprite: _VG/obj/storage/items/toolboxelectrical.rsi
     layers:
     - state: icon
+      map: [ base ]
   - type: Item
     sprite: _VG/obj/storage/items/toolboxelectrical.rsi
     heldPrefix: null

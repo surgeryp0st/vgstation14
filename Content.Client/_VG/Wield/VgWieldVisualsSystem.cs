@@ -21,8 +21,11 @@ public sealed class VgWieldVisualsSystem : EntitySystem
 
     private void OnGetVisuals(Entity<VgWieldComponent> ent, ref GetInhandVisualsEvent args)
     {
+        // Goes by the held prefix rather than Wielded: the item's state (and this event) can come in before the
+        // wieldable's, and the wielded prefix has no state in the item's own in-hand sheet.
         if (ent.Comp.WieldedSprite is not { } sprite || !TryComp<WieldableComponent>(ent, out var wieldable) ||
-            !wieldable.Wielded || !TryComp<ItemComponent>(ent, out var item))
+            !TryComp<ItemComponent>(ent, out var item) || item.HeldPrefix == null ||
+            item.HeldPrefix != wieldable.WieldedInhandPrefix)
         {
             return;
         }

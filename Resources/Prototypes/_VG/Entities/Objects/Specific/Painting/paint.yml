@@ -24,6 +24,8 @@
   name: metal bucket
   description: Can be used to store and carry reagents.
   components:
+  - type: VgSplash
+    controlled: true
   - type: Construction
     graph: VgMetalBucket
     node: bucket
@@ -350,6 +352,13 @@
     sprite: _VG/obj/painting_items.rsi
     layers:
     - state: toolbox_paint
+      map: [ base ]
+  - type: GenericVisualizer
+    visuals:
+      enum.StorageVisuals.Open:
+        base:
+          True: { state: toolbox_paint }
+          False: { state: toolbox_paint }
   - type: Item
     sprite: _VG/obj/painting_items.rsi
     heldPrefix: toolbox_paint

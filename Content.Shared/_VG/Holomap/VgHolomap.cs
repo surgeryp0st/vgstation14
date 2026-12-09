@@ -37,6 +37,13 @@ public sealed partial class VgStationMapComponent : Component
 {
     /// <summary>vg13 watching_mob.</summary>
     public EntityUid? Watcher;
+
+    /// <summary>
+    ///     vg13 /obj/machinery/station_map/strategic: a table anyone next to it can watch, as many at once, with no
+    ///     "you are here".
+    /// </summary>
+    [DataField]
+    public bool Strategic;
 }
 
 /// <summary>A holomap_markers.dmi icon on the map, its bottom left corner at this pixel from the map's bottom left.</summary>

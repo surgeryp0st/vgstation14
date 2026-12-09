@@ -60,7 +60,6 @@
 2	/obj/machinery/bot/mulebot
 2	/obj/item/weapon/barricade_kit
 2	/obj/machinery/atmospherics/unary/cap/heat
-2	/obj/item/weapon/reagent_containers/glass/metal_bucket/paint
 2	/obj/item/device/rcd/tile_painter
 2	/obj/item/weapon/chisel
 2	/obj/machinery/atmospherics/trinary/tvalve/digital/mirrored
@@ -157,10 +156,8 @@
 1	/obj/machinery/computer/atmoscontrol/gas_chamber
 1	/obj/item/clothing/head/helmet/tactical/sec
 1	/obj/item/robot_parts/l_arm
-1	/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled/random
 1	/obj/item/stack/sheet/wood/bigstack
 1	/obj/machinery/vending/sale
-1	/obj/item/paint_roller
 1	/obj/effect/landmark/xtra_cleanergrenades 
 1	/obj/machinery/computer/ordercomp
 1	/obj/item/device/mining_scanner
@@ -169,12 +166,9 @@
 1	/obj/machinery/vending/art
 1	/obj/structure/reagent_dispensers/corn_oil_tank
 1	/obj/effect/decal/cleanable/crayon/fuckyou fuckyou
-1	/obj/item/mounted/frame/painting/custom/landscape
-1	/obj/item/painting_brush
 1	/obj/machinery/sewing_machine
 1	/obj/machinery/computer/merch
 1	/obj/structure/mannequin/wood
-1	/obj/item/weapon/storage/toolbox/paint
 1	/obj/item/weapon/reagent_containers/food/drinks/coffee
 1	/obj/item/device/destTagger
 1	/obj/item/weapon/book/manual/mailing_guide

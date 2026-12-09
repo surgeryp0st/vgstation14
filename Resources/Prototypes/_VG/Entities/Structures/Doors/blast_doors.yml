@@ -1,0 +1,43 @@
+# vg13 /obj/machinery/door/poddoor (doors/poddoor.dm, icons/obj/doors/rapid_pdoor.dmi): SS14's blast door with vg13's
+# icons (pdoor1 shut, pdoor0 open, the pdoorc0/pdoorc1 flicks), sound and 0.6 s animation.
+- type: entity
+  parent: BlastDoor
+  id: VgBlastDoor
+  components:
+  - type: Sprite
+    sprite: _VG/obj/doors/blastdoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+    - state: welded
+      sprite: Structures/Doors/Airlocks/Effects/airlock-effects.rsi
+      map: ["enum.WeldableLayers.BaseWelded"]
+  - type: Door
+    openingAnimationTime: 0.6
+    closingAnimationTime: 0.6
+    openSound:
+      path: /Audio/_VG/Machines/poddoor.ogg
+    closeSound:
+      path: /Audio/_VG/Machines/poddoor.ogg
+
+- type: entity
+  parent: VgBlastDoor
+  id: VgBlastDoorOpen
+  suffix: Open
+  components:
+  - type: Door
+    state: Open
+    openingAnimationTime: 0.6
+    closingAnimationTime: 0.6
+    openSound:
+      path: /Audio/_VG/Machines/poddoor.ogg
+    closeSound:
+      path: /Audio/_VG/Machines/poddoor.ogg
+  - type: Occluder
+    enabled: false
+  - type: Physics
+    canCollide: false
+  - type: Airtight
+    airBlocked: false
+  - type: RadiationBlocker
+    enabled: false

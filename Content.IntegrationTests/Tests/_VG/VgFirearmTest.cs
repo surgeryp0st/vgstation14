@@ -544,4 +544,48 @@ failed.Add(id);
 
         await pair.CleanReturnAsync();
     }
+    /// <summary>
+    ///     The wielded Hecate is drawn from vg13's 64x64 in-hand sheet on every client.
+    /// </summary>
+    [Test]
+    public async Task WieldedHecateSprite()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        EntityUid human = default, gun = default;
+
+        await server.WaitAssertion(() =>
+        {
+            human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            gun = entMan.SpawnEntity("VgGunHecate", map.GridCoords);
+            Assert.That(entMan.System<SharedHandsSystem>().TryPickupAnyHand(human, gun), "picked up");
+            entMan.System<SharedInteractionSystem>().UseInHandInteraction(human, gun);
+            Assert.That(entMan.GetComponent<Content.Shared.Wieldable.Components.WieldableComponent>(gun).Wielded);
+        });
+        await pair.RunTicksSync(10);
+
+        await pair.Client.WaitAssertion(() =>
+        {
+            var clientEnt = pair.Client.EntMan;
+            var uid = pair.ToClientUid(human);
+            var sprites = clientEnt.System<Robust.Client.GameObjects.SpriteSystem>();
+            var sprite = clientEnt.GetComponent<Robust.Client.GameObjects.SpriteComponent>(uid);
+            var found = false;
+            foreach (var side in new[] { "left", "right" })
+            {
+                if (!sprites.LayerMapTryGet((uid, sprite), $"hecate-wielded-inhand-{side}", out var layer, false))
+                    continue;
+                found = true;
+                Assert.That(sprite[layer].Visible);
+                Assert.That(((Robust.Client.GameObjects.SpriteComponent.Layer) sprite[layer]).ActualRsi?.Path.ToString(),
+                    Does.EndWith("guns64.rsi"));
+            }
+
+            Assert.That(found, "a wielded in-hand layer");
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

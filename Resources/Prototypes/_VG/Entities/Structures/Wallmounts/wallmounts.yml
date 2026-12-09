@@ -452,3 +452,46 @@
   components:
   - type: WiresPanel
     open: true
+
+# vg13 /obj/machinery/station_map/strategic: the command holomap table, 64x64 and dense, on the floor. Anyone next to it
+# can bring up the holomap (VgHolomapSystem), with no "you are here"; its top shows the small map of the grid.
+- type: entity
+  parent: VgStationMap
+  id: VgStrategicStationMap
+  name: strategic station holomap
+  components:
+  - type: VgStationMap
+    strategic: true
+  - type: Sprite
+    sprite: _VG/obj/stationobjs_64x64.rsi
+    noRot: true
+    offset: 0, 0
+    drawdepth: Objects
+    layers:
+    - state: station_map
+    # vg13 update_icon(): small_station_map 16 px across and 21 up from the table's corner.
+    - map: [ "enum.VgStationMapLayers.Small" ]
+      shader: unshaded
+      offset: 0, 0.15625
+  - type: Icon
+    sprite: _VG/obj/stationobjs_64x64.rsi
+    state: station_map
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.VgStationMapLayers.Small:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer

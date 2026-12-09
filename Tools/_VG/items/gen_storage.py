@@ -128,6 +128,9 @@ COMPONENTS = {
     # vg13 can_only_hold tubes and bulbs; the tag is what the light replacer takes as a supply or waste box.
     'box/lights': ['  - type: Storage', '    whitelist:', '      components:', '      - LightBulb',
                    '  - type: Tag', '    tags:', '    - BoxCardboard', '    - VgLightBox'],
+    # vg13 toolboxes have no open sprite; SS14's ToolboxBase swaps to icon-open when opened.
+    'toolbox': ['  - type: GenericVisualizer', '    visuals:', '      enum.StorageVisuals.Open:', '        base:',
+                '          True: { state: icon }', '          False: { state: icon }'],
 }
 
 DESC = {
@@ -199,7 +202,8 @@ def main():
         out += ['', f'# vg13 {path}', '- type: entity', f'  parent: {parent}', f'  id: {pid}',
                 f'  name: {yaml.safe_dump(clean(v("name")), default_style=chr(34), width=10000).strip()}',
                 f'  description: {yaml.safe_dump(DESC.get(sub) or clean(v("desc")), default_style=chr(34), width=10000).strip()}',
-                '  components:', '  - type: Sprite', f'    sprite: {sprite}', '    layers:', '    - state: icon',
+                '  components:', '  - type: Sprite', f'    sprite: {sprite}', '    layers:', '    - state: icon'] + (
+                ['      map: [ base ]'] if sub.startswith('toolbox') else []) + [
                 '  - type: Item', f'    sprite: {sprite}', '    heldPrefix: null']
         out += COMPONENTS.get(sub, [])
         if items == [] and parent != 'SS14BoxCardboard' and not fill:

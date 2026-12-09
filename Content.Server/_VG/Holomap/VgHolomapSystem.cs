@@ -134,6 +134,12 @@ public sealed class VgHolomapSystem : EntitySystem
         args.Handled = true;
         var user = args.User;
 
+        if (ent.Comp.Strategic)
+        {
+            ActivateStrategic(ent, user);
+            return;
+        }
+
         if (ent.Comp.Watcher is { } watcher && Exists(watcher) && CompOrNull<VgHolomapWatcherComponent>(watcher)?.Source == ent.Owner)
         {
             if (watcher != user)
@@ -161,6 +167,36 @@ public sealed class VgHolomapSystem : EntitySystem
                 ? "<span class='warning'>The holomap failed to initialize. This area of space cannot be mapped.</span>"
                 : "<span class='notice'>A hologram of the station appears before your eyes.</span>",
             ChatChannel.Notifications);
+    }
+
+    /// <summary>vg13 /obj/machinery/station_map/strategic/attack_hand(): toggles the map for whoever uses it.</summary>
+    private void ActivateStrategic(Entity<VgStationMapComponent> ent, EntityUid user)
+    {
+        if (IsWatching(user, ent))
+        {
+            Hide(user);
+            return;
+        }
+
+        if (!_power.IsPowered(ent.Owner) || !Transform(ent).Anchored || !_areas.TryGetTile(ent, out var grid, out _))
+            return;
+
+        var picture = PictureOf(grid);
+        if (picture == null)
+        {
+            _chat.ToOne(user, "<span class='notice'>It doesn't seem to be working.</span>", ChatChannel.Notifications);
+            return;
+        }
+
+        Show(user, ent, grid, picture, null, null);
+        _chat.ToOne(user, "<span class='notice'>A hologram of the station appears before your eyes.</span>", ChatChannel.Notifications);
+    }
+
+    /// <summary>vg13 strategic checkPosition(): within a tile of the table.</summary>
+    private bool NearStrategic(EntityUid watcher, EntityUid source)
+    {
+        return _areas.TryGetTile(watcher, out var grid, out var tile) && _areas.TryGetTile(source, out var mapGrid, out var mapTile)
+            && grid == mapGrid && Math.Max(Math.Abs(tile.X - mapTile.X), Math.Abs(tile.Y - mapTile.Y)) <= 1;
     }
 
     /// <summary>vg13 get_assignment(): the job on the ID the mob carries.</summary>
@@ -268,6 +304,13 @@ public sealed class VgHolomapSystem : EntitySystem
             if (TerminatingOrDeleted(source))
             {
                 RemCompDeferred<VgHolomapWatcherComponent>(uid);
+                continue;
+            }
+
+            if (TryComp<VgStationMapComponent>(source, out var stationMap) && stationMap.Strategic)
+            {
+                if (!_power.IsPowered(source) || !Transform(source).Anchored || !NearStrategic(uid, source))
+                    RemCompDeferred<VgHolomapWatcherComponent>(uid);
                 continue;
             }
 
