@@ -15,7 +15,7 @@
 </define>
 
 <define name="sortedpacks" params="f">
-  <packlist items="{{local.sort == 'na' ? sortby(f, 'name') : local.sort == 'nd' ? reverse(sortby(f, 'name')) : local.sort == 'ca' ? sortby(f, 'cost') : local.sort == 'cd' ? reverse(sortby(f, 'cost')) : f}}"/>
+  <packlist items="{{local.sort == 'Alphabetical, Ascending' ? sortby(f, 'name') : local.sort == 'Alphabetical, Descending' ? reverse(sortby(f, 'name')) : local.sort == 'Cost, Ascending' ? sortby(f, 'cost') : local.sort == 'Cost, Descending' ? reverse(sortby(f, 'cost')) : f}}"/>
 </define>
 
 <hbox gap="6">
@@ -30,7 +30,7 @@
   <vbox gap="2">
     <hbox gap="4" valign="center">
       <b>Supply Crates</b>
-      <select local="sort" value="{{local.sort ?? 'default'}}" options="{{[{value: 'default', text: 'Sort: Default'}, {value: 'na', text: 'Sort: Alphabetical, Ascending'}, {value: 'nd', text: 'Sort: Alphabetical, Descending'}, {value: 'ca', text: 'Sort: Cost, Ascending'}, {value: 'cd', text: 'Sort: Cost, Descending'}]}}"/>
+      <button choose="sort" value="Default" prompt="What sort method do you want to use?" options="{{['Default', 'Alphabetical, Ascending', 'Alphabetical, Descending', 'Cost, Ascending', 'Cost, Descending']}}" icon="refresh">{{'Sort: ' + (local.sort ?? 'Default')}}</button>
       <input local="search" placeholder="Search" width="140"/>
     </hbox>
     <panel>
