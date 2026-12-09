@@ -416,7 +416,7 @@ public sealed class VgThrowTest
         await server.WaitAssertion(() =>
         {
             var body = entMan.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(crowbar);
-            Assert.That(body.LinearVelocity.Length(), Is.LessThanOrEqualTo(15.01f), "capped");
+            Assert.That(body.LinearVelocity.Length(), Is.LessThanOrEqualTo(30.01f), "capped");
         });
 
         await server.WaitRunTicks(90);
@@ -427,6 +427,54 @@ public sealed class VgThrowTest
             Assert.That(Pos(entMan, toolbox).X, Is.LessThan(5.5f), "it came down at the mob it hit");
             Assert.That(Pos(entMan, flung).X, Is.LessThan(6f), "the mob didn't go through the wall");
             Assert.That(Pos(entMan, crowbar).X, Is.LessThan(6f), "nor did the crowbar");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+    /// <summary>
+    ///     At the speed cap nothing gets past even a thin directional window, and a mob flung into a wall above SS14's
+    ///     high-speed impact threshold still takes its damage.
+    /// </summary>
+    [Test]
+    public async Task FastThrowsStayOutsideAndHurt()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        await server.WaitPost(() => server.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.TileThrows, false));
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        var flung = new List<EntityUid>();
+        EntityUid slammed = default, control = default;
+
+        await server.WaitPost(() =>
+        {
+            Floor(entMan, map.Grid, tileDefs);
+            var throwing = entMan.System<ThrowingSystem>();
+            for (var y = 0; y < 4; y++)
+            {
+                var window = entMan.SpawnEntity("VgWindowReinforcedDirectional", At(map.Grid, 10, y));
+                entMan.System<SharedTransformSystem>().SetLocalRotation(window, Angle.FromDegrees(90));
+                var thing = entMan.SpawnEntity(y % 2 == 0 ? "Crowbar" : "MobHuman", At(map.Grid, 2, y));
+                Assert.That(throwing.TryThrow(thing, new Vector2(20, 0), baseThrowSpeed: 90f, compensateFriction: false));
+                flung.Add(thing);
+            }
+
+            entMan.SpawnEntity("WallSolid", At(map.Grid, 8, 6));
+            slammed = entMan.SpawnEntity("MobHuman", At(map.Grid, 2, 6));
+            control = entMan.SpawnEntity("MobHuman", At(map.Grid, 2, 7));
+            Assert.That(throwing.TryThrow(slammed, new Vector2(20, 0), baseThrowSpeed: 28f, compensateFriction: false));
+        });
+
+        await server.WaitRunTicks(120);
+        await server.WaitAssertion(() =>
+        {
+            foreach (var thing in flung)
+                Assert.That(Pos(entMan, thing).X, Is.LessThan(11f), $"{entMan.ToPrettyString(thing)} stayed this side of the window");
+            Assert.That(Pos(entMan, slammed).X, Is.LessThan(8f));
+            Assert.That(entMan.System<Content.Shared.Damage.Systems.DamageableSystem>().GetTotalDamage(slammed),
+                Is.GreaterThan(entMan.System<Content.Shared.Damage.Systems.DamageableSystem>().GetTotalDamage(control)),
+                "slammed into the wall at more than 20 tiles a second");
         });
 
         await pair.CleanReturnAsync();

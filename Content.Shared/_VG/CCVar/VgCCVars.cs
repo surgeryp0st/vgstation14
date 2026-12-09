@@ -155,10 +155,12 @@ public sealed class VgCCVars
 
     /// <summary>
     ///     The fastest anything loose (thrown, blown by airflow or an explosion) moves under SS14's physics, in tiles a
-    ///     second, so it can't skip past a wall or a window between two ticks. Shot projectiles are exempt.
+    ///     second, so it can't skip past a wall or a window between two ticks. Shot projectiles are exempt. Measured at 60
+    ///     ticks a second: full walls, windows and grilles hold at 90; a thin directional window lets a crowbar through at
+    ///     40. 30 is above SS14's 20 for high-speed impact damage.
     /// </summary>
     public static readonly CVarDef<float> MaxPhysicsSpeed =
-        CVarDef.Create("vg.max_physics_speed", 15f, CVar.SERVER);
+        CVarDef.Create("vg.max_physics_speed", 30f, CVar.SERVER);
 
     /// <summary>
     ///     Which version of vg's network timing (VgNetTimingSystem) this client has had applied, so a config saved with
