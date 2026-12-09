@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/painting_items.dmi",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/painting_items.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/in-hand/left/arts_n_crafts.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/in-hand/right/arts_n_crafts.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mob/head.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/paint_radial.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/storage/storage.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/chemical.dmi",
   "size": {
     "x": 32,
     "y": 32
@@ -15,6 +15,157 @@
     },
     {
       "name": "easel_rest"
+    },
+    {
+      "name": "paint_bucket"
+    },
+    {
+      "name": "paint_cover"
+    },
+    {
+      "name": "nano_bucket"
+    },
+    {
+      "name": "nano_cover"
+    },
+    {
+      "name": "paint_inside"
+    },
+    {
+      "name": "paint_pigments"
+    },
+    {
+      "name": "paint_spots1"
+    },
+    {
+      "name": "paint_spots2"
+    },
+    {
+      "name": "paint_spots3"
+    },
+    {
+      "name": "paint_spots4"
+    },
+    {
+      "name": "painting_brush"
+    },
+    {
+      "name": "painting_brush_overlay"
+    },
+    {
+      "name": "painting_brush_glint"
+    },
+    {
+      "name": "paint_roller"
+    },
+    {
+      "name": "paint_roller_overlay"
+    },
+    {
+      "name": "paint_bucket-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "nano_bucket-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "paint_pigments-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "painting_brush-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "brush_pigments-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "paint_roller-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "paint_roller_pigments-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "toolbox_paint-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "paint_bucket-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "nano_bucket-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "paint_pigments-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "painting_brush-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "brush_pigments-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "paint_roller-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "paint_roller_pigments-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "toolbox_paint-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "paint_bucket-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "nano_bucket-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "paint_pigments-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "radial-border_roller"
+    },
+    {
+      "name": "radial-border_half"
+    },
+    {
+      "name": "radial-border_quarter"
+    },
+    {
+      "name": "radial-border_trim"
+    },
+    {
+      "name": "radial-border_arrow"
+    },
+    {
+      "name": "radial-border_concave"
+    },
+    {
+      "name": "radial-border_convex"
+    },
+    {
+      "name": "radial-border_corner"
+    },
+    {
+      "name": "toolbox_paint"
+    },
+    {
+      "name": "acetonebottle"
     }
   ]
 }

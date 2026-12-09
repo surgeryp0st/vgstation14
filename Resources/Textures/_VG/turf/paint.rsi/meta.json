@@ -1,0 +1,869 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/turf/paint_overlays_floors.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/turf/paint_overlays_walls.dmi; Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/turf/paint_masks.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "f-"
+    },
+    {
+      "name": "f-Horizon1"
+    },
+    {
+      "name": "f-Horizon2"
+    },
+    {
+      "name": "f-Horizon3"
+    },
+    {
+      "name": "f-Horizon4"
+    },
+    {
+      "name": "f-Horizon5"
+    },
+    {
+      "name": "f-Horizon6"
+    },
+    {
+      "name": "f-Horizon7"
+    },
+    {
+      "name": "f-Horizon8"
+    },
+    {
+      "name": "f-L1"
+    },
+    {
+      "name": "f-L10"
+    },
+    {
+      "name": "f-L11"
+    },
+    {
+      "name": "f-L12"
+    },
+    {
+      "name": "f-L13"
+    },
+    {
+      "name": "f-L14"
+    },
+    {
+      "name": "f-L15"
+    },
+    {
+      "name": "f-L16"
+    },
+    {
+      "name": "f-L2"
+    },
+    {
+      "name": "f-L3"
+    },
+    {
+      "name": "f-L4"
+    },
+    {
+      "name": "f-L5"
+    },
+    {
+      "name": "f-L6"
+    },
+    {
+      "name": "f-L7"
+    },
+    {
+      "name": "f-L8"
+    },
+    {
+      "name": "f-L9"
+    },
+    {
+      "name": "f-acoustic"
+    },
+    {
+      "name": "f-alien_tile1"
+    },
+    {
+      "name": "f-alien_tile_fancy"
+    },
+    {
+      "name": "f-arcade"
+    },
+    {
+      "name": "f-asteroid"
+    },
+    {
+      "name": "f-asteroidfloor"
+    },
+    {
+      "name": "f-asteroidplating"
+    },
+    {
+      "name": "f-asteroidwarning-1"
+    },
+    {
+      "name": "f-asteroidwarning"
+    },
+    {
+      "name": "f-asteroidwarning-3"
+    },
+    {
+      "name": "f-asteroidwarning-4"
+    },
+    {
+      "name": "f-asteroidwarning-5"
+    },
+    {
+      "name": "f-asteroidwarning-6"
+    },
+    {
+      "name": "f-asteroidwarning-8"
+    },
+    {
+      "name": "f-asteroidwarning-9"
+    },
+    {
+      "name": "f-asteroidwarning-10"
+    },
+    {
+      "name": "f-bananium"
+    },
+    {
+      "name": "f-bananium_broken"
+    },
+    {
+      "name": "f-bcircuit"
+    },
+    {
+      "name": "f-brass"
+    },
+    {
+      "name": "f-breathingfloor_2"
+    },
+    {
+      "name": "f-carpet"
+    },
+    {
+      "name": "f-carpet-8"
+    },
+    {
+      "name": "f-carpet1-0"
+    },
+    {
+      "name": "f-carpet10-0"
+    },
+    {
+      "name": "f-carpet10-8"
+    },
+    {
+      "name": "f-carpet11-0"
+    },
+    {
+      "name": "f-carpet11-12"
+    },
+    {
+      "name": "f-carpet11-4"
+    },
+    {
+      "name": "f-carpet11-8"
+    },
+    {
+      "name": "f-carpet12-0"
+    },
+    {
+      "name": "f-carpet13-1"
+    },
+    {
+      "name": "f-carpet13-4"
+    },
+    {
+      "name": "f-carpet13-5"
+    },
+    {
+      "name": "f-carpet14-10"
+    },
+    {
+      "name": "f-carpet14-2"
+    },
+    {
+      "name": "f-carpet14-8"
+    },
+    {
+      "name": "f-carpet15-11"
+    },
+    {
+      "name": "f-carpet15-13"
+    },
+    {
+      "name": "f-carpet15-14"
+    },
+    {
+      "name": "f-carpet15-15"
+    },
+    {
+      "name": "f-carpet15-7"
+    },
+    {
+      "name": "f-carpet2-0"
+    },
+    {
+      "name": "f-carpet3-0"
+    },
+    {
+      "name": "f-carpet4-0"
+    },
+    {
+      "name": "f-carpet5-0"
+    },
+    {
+      "name": "f-carpet5-1"
+    },
+    {
+      "name": "f-carpet6-0"
+    },
+    {
+      "name": "f-carpet6-2"
+    },
+    {
+      "name": "f-carpet7-1"
+    },
+    {
+      "name": "f-carpet7-2"
+    },
+    {
+      "name": "f-carpet7-3"
+    },
+    {
+      "name": "f-carpet8-0"
+    },
+    {
+      "name": "f-carpet9-0"
+    },
+    {
+      "name": "f-carpet9-4"
+    },
+    {
+      "name": "f-carpetside-1"
+    },
+    {
+      "name": "f-carpetside"
+    },
+    {
+      "name": "f-carpetside-4"
+    },
+    {
+      "name": "f-carpetside-5"
+    },
+    {
+      "name": "f-carpetside-6"
+    },
+    {
+      "name": "f-carpetside-8"
+    },
+    {
+      "name": "f-carpetside-9"
+    },
+    {
+      "name": "f-carpetside-10"
+    },
+    {
+      "name": "f-carpetsymbol"
+    },
+    {
+      "name": "f-carpetsymbol-6"
+    },
+    {
+      "name": "f-carpetsymbol-9"
+    },
+    {
+      "name": "f-carpetsymbol-10"
+    },
+    {
+      "name": "f-cavefl_1"
+    },
+    {
+      "name": "f-chapel"
+    },
+    {
+      "name": "f-concrete"
+    },
+    {
+      "name": "f-cult"
+    },
+    {
+      "name": "f-cult-narsie"
+    },
+    {
+      "name": "f-cultdamage2"
+    },
+    {
+      "name": "f-cultdamage3"
+    },
+    {
+      "name": "f-cultdamage4"
+    },
+    {
+      "name": "f-cultdamage5"
+    },
+    {
+      "name": "f-cultdamage6"
+    },
+    {
+      "name": "f-dark loading-1"
+    },
+    {
+      "name": "f-dark loading"
+    },
+    {
+      "name": "f-dark loading-8"
+    },
+    {
+      "name": "f-deck"
+    },
+    {
+      "name": "f-derelict1"
+    },
+    {
+      "name": "f-derelict10"
+    },
+    {
+      "name": "f-derelict11"
+    },
+    {
+      "name": "f-derelict12"
+    },
+    {
+      "name": "f-derelict13"
+    },
+    {
+      "name": "f-derelict14"
+    },
+    {
+      "name": "f-derelict15"
+    },
+    {
+      "name": "f-derelict16"
+    },
+    {
+      "name": "f-derelict2"
+    },
+    {
+      "name": "f-derelict3"
+    },
+    {
+      "name": "f-derelict4"
+    },
+    {
+      "name": "f-derelict5"
+    },
+    {
+      "name": "f-derelict6"
+    },
+    {
+      "name": "f-derelict7"
+    },
+    {
+      "name": "f-derelict8"
+    },
+    {
+      "name": "f-derelict9"
+    },
+    {
+      "name": "f-diamond"
+    },
+    {
+      "name": "f-engine"
+    },
+    {
+      "name": "f-engineold"
+    },
+    {
+      "name": "f-floor"
+    },
+    {
+      "name": "f-floor-shuttle1"
+    },
+    {
+      "name": "f-floor-shuttle2"
+    },
+    {
+      "name": "f-foamedmetal"
+    },
+    {
+      "name": "f-grass1"
+    },
+    {
+      "name": "f-grimy"
+    },
+    {
+      "name": "f-ice"
+    },
+    {
+      "name": "f-ironsand1"
+    },
+    {
+      "name": "f-ironsand11"
+    },
+    {
+      "name": "f-ironsand14"
+    },
+    {
+      "name": "f-ironsand3"
+    },
+    {
+      "name": "f-ironsand4"
+    },
+    {
+      "name": "f-ironsand6"
+    },
+    {
+      "name": "f-ironsand8"
+    },
+    {
+      "name": "f-ironsand9"
+    },
+    {
+      "name": "f-loadingarea-1"
+    },
+    {
+      "name": "f-loadingarea"
+    },
+    {
+      "name": "f-loadingarea-4"
+    },
+    {
+      "name": "f-loadingarea-8"
+    },
+    {
+      "name": "f-permafrost_full"
+    },
+    {
+      "name": "f-plaque"
+    },
+    {
+      "name": "f-plasma"
+    },
+    {
+      "name": "f-plastic"
+    },
+    {
+      "name": "f-plating"
+    },
+    {
+      "name": "f-rampbottom-1"
+    },
+    {
+      "name": "f-rampbottom"
+    },
+    {
+      "name": "f-rampbottom-4"
+    },
+    {
+      "name": "f-rampbottom-8"
+    },
+    {
+      "name": "f-ramptop-1"
+    },
+    {
+      "name": "f-ramptop"
+    },
+    {
+      "name": "f-ramptop-4"
+    },
+    {
+      "name": "f-ramptop-8"
+    },
+    {
+      "name": "f-rockvault"
+    },
+    {
+      "name": "f-shagcarpet-dark"
+    },
+    {
+      "name": "f-silver"
+    },
+    {
+      "name": "f-silver_broken"
+    },
+    {
+      "name": "f-snow"
+    },
+    {
+      "name": "f-solarpanel"
+    },
+    {
+      "name": "f-stage_stairs-1"
+    },
+    {
+      "name": "f-stage_stairs"
+    },
+    {
+      "name": "f-stage_stairs-4"
+    },
+    {
+      "name": "f-stage_stairs-8"
+    },
+    {
+      "name": "f-tatami-green-1mat-hori"
+    },
+    {
+      "name": "f-tatami-green-2mat-hori"
+    },
+    {
+      "name": "f-tatami-green-2mat-verti"
+    },
+    {
+      "name": "f-tatami-green-spiral"
+    },
+    {
+      "name": "f-tile-slime"
+    },
+    {
+      "name": "f-uranium_broken"
+    },
+    {
+      "name": "f-warning-1"
+    },
+    {
+      "name": "f-warning"
+    },
+    {
+      "name": "f-warning-4"
+    },
+    {
+      "name": "f-warning-5"
+    },
+    {
+      "name": "f-warning-6"
+    },
+    {
+      "name": "f-warning-8"
+    },
+    {
+      "name": "f-warning-9"
+    },
+    {
+      "name": "f-warning-10"
+    },
+    {
+      "name": "f-warningcorner-1"
+    },
+    {
+      "name": "f-warningcorner"
+    },
+    {
+      "name": "f-warningcorner-4"
+    },
+    {
+      "name": "f-warningcorner-8"
+    },
+    {
+      "name": "f-warningcorner-10"
+    },
+    {
+      "name": "f-warnplate-1"
+    },
+    {
+      "name": "f-warnplate"
+    },
+    {
+      "name": "f-warnplate-4"
+    },
+    {
+      "name": "f-warnplate-5"
+    },
+    {
+      "name": "f-warnplate-6"
+    },
+    {
+      "name": "f-warnplate-8"
+    },
+    {
+      "name": "f-warnplate-9"
+    },
+    {
+      "name": "f-warnplate-10"
+    },
+    {
+      "name": "f-warnplatecorner-1"
+    },
+    {
+      "name": "f-wood"
+    },
+    {
+      "name": "f-wood-broken"
+    },
+    {
+      "name": "f-wood-broken2"
+    },
+    {
+      "name": "f-wood-broken3"
+    },
+    {
+      "name": "f-wood-broken4"
+    },
+    {
+      "name": "f-wood-broken5"
+    },
+    {
+      "name": "f-wood-broken6"
+    },
+    {
+      "name": "f-wood-broken7"
+    },
+    {
+      "name": "f-wood_12"
+    },
+    {
+      "name": "f-wood_26"
+    },
+    {
+      "name": "f-yellowcornersiding-1"
+    },
+    {
+      "name": "f-yellowcornersiding"
+    },
+    {
+      "name": "f-yellowcornersiding-4"
+    },
+    {
+      "name": "f-yellowcornersiding-8"
+    },
+    {
+      "name": "f-yellowsiding-1"
+    },
+    {
+      "name": "f-yellowsiding"
+    },
+    {
+      "name": "f-yellowsiding-4"
+    },
+    {
+      "name": "f-yellowsiding-5"
+    },
+    {
+      "name": "f-yellowsiding-6"
+    },
+    {
+      "name": "f-yellowsiding-8"
+    },
+    {
+      "name": "f-yellowsiding-9"
+    },
+    {
+      "name": "f-yellowsiding-10"
+    },
+    {
+      "name": "w-diagonalWall"
+    },
+    {
+      "name": "w-diagonalWallS"
+    },
+    {
+      "name": "w-metal0"
+    },
+    {
+      "name": "w-metal1"
+    },
+    {
+      "name": "w-metal10"
+    },
+    {
+      "name": "w-metal11"
+    },
+    {
+      "name": "w-metal12"
+    },
+    {
+      "name": "w-metal13"
+    },
+    {
+      "name": "w-metal14"
+    },
+    {
+      "name": "w-metal15"
+    },
+    {
+      "name": "w-metal2"
+    },
+    {
+      "name": "w-metal3"
+    },
+    {
+      "name": "w-metal4"
+    },
+    {
+      "name": "w-metal5"
+    },
+    {
+      "name": "w-metal6"
+    },
+    {
+      "name": "w-metal7"
+    },
+    {
+      "name": "w-metal8"
+    },
+    {
+      "name": "w-metal9"
+    },
+    {
+      "name": "w-riveted"
+    },
+    {
+      "name": "w-rwall0"
+    },
+    {
+      "name": "w-rwall1"
+    },
+    {
+      "name": "w-rwall10"
+    },
+    {
+      "name": "w-rwall11"
+    },
+    {
+      "name": "w-rwall12"
+    },
+    {
+      "name": "w-rwall13"
+    },
+    {
+      "name": "w-rwall14"
+    },
+    {
+      "name": "w-rwall15"
+    },
+    {
+      "name": "w-rwall2"
+    },
+    {
+      "name": "w-rwall3"
+    },
+    {
+      "name": "w-rwall4"
+    },
+    {
+      "name": "w-rwall5"
+    },
+    {
+      "name": "w-rwall6"
+    },
+    {
+      "name": "w-rwall7"
+    },
+    {
+      "name": "w-rwall8"
+    },
+    {
+      "name": "w-rwall9"
+    },
+    {
+      "name": "w-swall0"
+    },
+    {
+      "name": "w-swall1"
+    },
+    {
+      "name": "w-swall10"
+    },
+    {
+      "name": "w-swall11"
+    },
+    {
+      "name": "w-swall12"
+    },
+    {
+      "name": "w-swall13"
+    },
+    {
+      "name": "w-swall14"
+    },
+    {
+      "name": "w-swall15"
+    },
+    {
+      "name": "w-swall2"
+    },
+    {
+      "name": "w-swall3"
+    },
+    {
+      "name": "w-swall4"
+    },
+    {
+      "name": "w-swall5"
+    },
+    {
+      "name": "w-swall6"
+    },
+    {
+      "name": "w-swall7"
+    },
+    {
+      "name": "w-swall8"
+    },
+    {
+      "name": "w-swall9"
+    },
+    {
+      "name": "w-wall"
+    },
+    {
+      "name": "mask-border_roller",
+      "directions": 4
+    },
+    {
+      "name": "mask-border_roller_progress",
+      "directions": 4
+    },
+    {
+      "name": "mask-border_splatter",
+      "directions": 4
+    },
+    {
+      "name": "mask-border_half",
+      "directions": 4
+    },
+    {
+      "name": "mask-border_quarter",
+      "directions": 4
+    },
+    {
+      "name": "mask-border_trim",
+      "directions": 4
+    },
+    {
+      "name": "mask-border_arrow",
+      "directions": 4
+    },
+    {
+      "name": "mask-border_concave",
+      "directions": 4
+    },
+    {
+      "name": "mask-border_convex",
+      "directions": 4
+    },
+    {
+      "name": "mask-border_corner",
+      "directions": 4
+    },
+    {
+      "name": "mask-wall_side",
+      "directions": 4
+    },
+    {
+      "name": "mask-wall_splatter",
+      "directions": 4
+    },
+    {
+      "name": "mask-splatter"
+    }
+  ]
+}

@@ -7,6 +7,8 @@
   color: "#AF14B7"
   boilingPoint: 55.5
   meltingPoint: -50.0
+  tileReactions: # VG: vg13 acetone takes paint off the floor
+  - !type:VgRemovePaintTileReaction # VG
 
 - type: reagent
   id: Phenol

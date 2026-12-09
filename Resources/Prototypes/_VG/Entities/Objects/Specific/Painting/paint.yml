@@ -1,0 +1,389 @@
+# vg13 code/modules/painting/: metal and paint buckets (paint_bucket.dm), the painting brush and paint roller
+# (painting_brush.dm), the painter's toolbox (storage/toolbox.dm), the acetone bottle (glass/bottle.dm), and the paint
+# on a floor (paint_overlay.dm). VgPaintSystem and the client's VgPaintVisualsSystem do the rest.
+
+# vg13 /datum/paint_overlay: the paint on a floor tile, drawn in the floor's shape; not clickable.
+- type: entity
+  id: VgPaintCoat
+  name: paint
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    drawdepth: FloorTiles
+  - type: VgPainted
+    floor: true
+
+# vg13 /obj/item/weapon/reagent_containers/glass/metal_bucket
+- type: entity
+  parent: [ BaseItem, DrinkBase ]
+  id: VgMetalBucket
+  name: metal bucket
+  description: Can be used to store and carry reagents.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/painting_items.rsi
+    layers:
+    - state: paint_bucket
+      map: [ "base" ]
+    - state: paint_pigments
+      map: [ "enum.VgPaintBucketLayers.Pigments" ]
+      visible: false
+    - state: paint_inside
+      map: [ "enum.VgPaintBucketLayers.Inside" ]
+      visible: false
+  - type: Item
+    sprite: _VG/obj/painting_items.rsi
+    heldPrefix: paint_bucket
+    size: Normal
+  - type: Clothing
+    sprite: _VG/obj/painting_items.rsi
+    slots:
+    - HEAD
+    quickEquip: false
+    clothingVisuals:
+      head:
+      - state: paint_bucket-equipped-HELMET
+  - type: SpillWhenWorn
+    solution: drink
+  - type: Solution
+    solution:
+      maxVol: 150
+  - type: SolutionTransfer
+    transferAmount: 10
+    minTransferAmount: 10
+    maxTransferAmount: 150
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-metal
+  - type: Tag
+    tags:
+    - Bucket
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 200
+
+# vg13 metal_bucket/paint
+- type: entity
+  parent: VgMetalBucket
+  id: VgPaintBucket
+  name: paint bucket
+  description: A bucket for storing acrylic paint.
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-paint
+
+# vg13 metal_bucket/nanopaint
+- type: entity
+  parent: VgMetalBucket
+  id: VgNanoPaintBucket
+  name: nano-paint bucket
+  description: A bucket for storing paint composed of luminous nanomachines.
+  components:
+  - type: Sprite
+    layers:
+    - state: nano_bucket
+      map: [ "base" ]
+    - state: paint_pigments
+      map: [ "enum.VgPaintBucketLayers.Pigments" ]
+      visible: false
+    - state: paint_inside
+      map: [ "enum.VgPaintBucketLayers.Inside" ]
+      visible: false
+  - type: Item
+    heldPrefix: nano_bucket
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: nano_bucket-equipped-HELMET
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-nano
+    lid: nano_cover
+
+# vg13 metal_bucket/paint/filled/random
+- type: entity
+  parent: VgPaintBucket
+  id: VgPaintBucketRandom
+  suffix: random colour
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-paint
+    randomFill: true
+# vg13 metal_bucket/paint/filled/red
+- type: entity
+  parent: VgPaintBucket
+  id: VgPaintBucketRed
+  suffix: red
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-paint
+    fill: "#D52127"
+# vg13 metal_bucket/paint/filled/yellow
+- type: entity
+  parent: VgPaintBucket
+  id: VgPaintBucketYellow
+  suffix: yellow
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-paint
+    fill: "#FCED23"
+# vg13 metal_bucket/paint/filled/blue
+- type: entity
+  parent: VgPaintBucket
+  id: VgPaintBucketBlue
+  suffix: blue
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-paint
+    fill: "#2357BC"
+# vg13 metal_bucket/paint/filled/orange
+- type: entity
+  parent: VgPaintBucket
+  id: VgPaintBucketOrange
+  suffix: orange
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-paint
+    fill: "#F6851E"
+# vg13 metal_bucket/paint/filled/green
+- type: entity
+  parent: VgPaintBucket
+  id: VgPaintBucketGreen
+  suffix: green
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-paint
+    fill: "#07B151"
+# vg13 metal_bucket/paint/filled/violet
+- type: entity
+  parent: VgPaintBucket
+  id: VgPaintBucketViolet
+  suffix: violet
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-paint
+    fill: "#733B97"
+# vg13 metal_bucket/paint/filled/vermilion
+- type: entity
+  parent: VgPaintBucket
+  id: VgPaintBucketVermilion
+  suffix: vermilion
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-paint
+    fill: "#F36621"
+# vg13 metal_bucket/paint/filled/amber
+- type: entity
+  parent: VgPaintBucket
+  id: VgPaintBucketAmber
+  suffix: amber
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-paint
+    fill: "#FBB40F"
+# vg13 metal_bucket/paint/filled/magenta
+- type: entity
+  parent: VgPaintBucket
+  id: VgPaintBucketMagenta
+  suffix: magenta
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-paint
+    fill: "#AF3A94"
+# vg13 metal_bucket/paint/filled/indigo
+- type: entity
+  parent: VgPaintBucket
+  id: VgPaintBucketIndigo
+  suffix: indigo
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-paint
+    fill: "#4C489B"
+# vg13 metal_bucket/paint/filled/turquoise
+- type: entity
+  parent: VgPaintBucket
+  id: VgPaintBucketTurquoise
+  suffix: turquoise
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-paint
+    fill: "#2FBBB3"
+# vg13 metal_bucket/paint/filled/chartreuse
+- type: entity
+  parent: VgPaintBucket
+  id: VgPaintBucketChartreuse
+  suffix: chartreuse
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-paint
+    fill: "#8CC640"
+# vg13 metal_bucket/paint/filled/black
+- type: entity
+  parent: VgPaintBucket
+  id: VgPaintBucketBlack
+  suffix: black
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-paint
+    fill: "#111111"
+# vg13 metal_bucket/paint/filled/white
+- type: entity
+  parent: VgPaintBucket
+  id: VgPaintBucketWhite
+  suffix: white
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-paint
+    fill: "#FFFFFF"
+# vg13 metal_bucket/nanopaint/filled/red
+- type: entity
+  parent: VgNanoPaintBucket
+  id: VgNanoPaintBucketRed
+  suffix: red
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-nano
+    lid: nano_cover
+    fill: "#FF0000"
+    fillReagent: nanopaint
+# vg13 metal_bucket/nanopaint/filled/green
+- type: entity
+  parent: VgNanoPaintBucket
+  id: VgNanoPaintBucketGreen
+  suffix: green
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-nano
+    lid: nano_cover
+    fill: "#00FF00"
+    fillReagent: nanopaint
+# vg13 metal_bucket/nanopaint/filled/blue
+- type: entity
+  parent: VgNanoPaintBucket
+  id: VgNanoPaintBucketBlue
+  suffix: blue
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-nano
+    lid: nano_cover
+    fill: "#0000FF"
+    fillReagent: nanopaint
+# vg13 metal_bucket/nanopaint/filled/vantablack
+- type: entity
+  parent: VgNanoPaintBucket
+  id: VgNanoPaintBucketVantablack
+  suffix: vantablack
+  components:
+  - type: VgPaintBucket
+    nameBase: vg-paint-bucket-nano
+    lid: nano_cover
+    fill: "#000000"
+    fillReagent: nanopaint
+# vg13 /obj/item/painting_brush
+- type: entity
+  parent: BaseItem
+  id: VgPaintingBrush
+  name: painting brush
+  description: Horse hair on a stick, with a space age twist. Paint won't dry or run out on this.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/painting_items.rsi
+    layers:
+    - state: painting_brush
+    - state: painting_brush_overlay
+      map: [ "enum.VgPaintToolLayers.Paint" ]
+      visible: false
+    - state: painting_brush_glint
+      map: [ "enum.VgPaintToolLayers.Glint" ]
+      visible: false
+  - type: Item
+    sprite: _VG/obj/painting_items.rsi
+    heldPrefix: painting_brush
+    size: Tiny
+  - type: VgPaintTool
+  - type: PhysicalComposition
+    materialComposition:
+      Wood: 23
+
+# vg13 /obj/item/paint_roller
+- type: entity
+  parent: BaseItem
+  id: VgPaintRoller
+  name: paint roller
+  description: Used to cover floors in paint more efficiently than by just dumping buckets on them.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/painting_items.rsi
+    layers:
+    - state: paint_roller
+    - state: paint_roller_overlay
+      map: [ "enum.VgPaintToolLayers.Paint" ]
+      visible: false
+  - type: Item
+    sprite: _VG/obj/painting_items.rsi
+    heldPrefix: paint_roller
+    size: Tiny
+  - type: VgPaintTool
+    roller: true
+    overlay: paint_roller_overlay
+    inhandOverlay: paint_roller_pigments
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 50
+
+# vg13 /obj/item/weapon/storage/toolbox/paint
+- type: entity
+  parent: VgToolbox
+  id: VgToolboxPaint
+  name: painter's toolbox
+  description: Contains an assortment of paints for the artistic spacefarer.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/painting_items.rsi
+    layers:
+    - state: toolbox_paint
+  - type: Item
+    sprite: _VG/obj/painting_items.rsi
+    heldPrefix: toolbox_paint
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,13,3
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: VgPaintBucketRed
+        - id: VgPaintBucketVermilion
+        - id: VgPaintBucketOrange
+        - id: VgPaintBucketAmber
+        - id: VgPaintBucketYellow
+        - id: VgPaintBucketChartreuse
+        - id: VgPaintBucketGreen
+        - id: VgPaintBucketTurquoise
+        - id: VgPaintBucketBlue
+        - id: VgPaintBucketIndigo
+        - id: VgPaintBucketViolet
+        - id: VgPaintBucketMagenta
+        - id: VgPaintBucketBlack
+        - id: VgPaintBucketWhite
+
+# vg13 /obj/item/weapon/reagent_containers/glass/bottle/acetone
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: VgBottleAcetone
+  name: acetone bottle
+  description: The Dip. The enemy of all things made of paint.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/painting_items.rsi
+    layers:
+    - state: acetonebottle
+  - type: Solution
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Acetone
+        Quantity: 100

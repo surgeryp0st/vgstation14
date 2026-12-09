@@ -15,4 +15,10 @@ public sealed partial class VgBloodStainedComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public Color Color = Color.FromHex("#A10808");
+
+    /// <summary>
+    ///     vg13 blood_DNA "wet paint": it's paint, which acetone takes off.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool Paint;
 }

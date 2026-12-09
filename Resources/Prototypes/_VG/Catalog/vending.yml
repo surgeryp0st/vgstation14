@@ -1379,3 +1379,40 @@
   values:
     prefix: vg-vend-team-security-slogan-
     count: 3
+
+# vg13 /obj/machinery/vending/art (Le Patron des Arts), on VgVendingMachineArt.
+- type: vendingMachineInventory
+  id: VgArtVendInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgToolboxPaint }
+    startingInventory:
+      VgToolboxPaint: 2
+      CrayonBox: 2
+      VgPenMulti: 3
+      VgPaintingBrush: 2
+      VgPaintRoller: 2
+      VgBottleAcetone: 3
+    contrabandInventory:
+      VgPipe: 2
+      VgFoodOmelette: 3
+
+- type: vgVending
+  id: VgVendingMachineArt
+  prices:
+    VgToolboxPaint: 40
+    CrayonBox: 10
+    VgPenMulti: 20
+    VgPaintingBrush: 10
+    VgPaintRoller: 20
+    VgBottleAcetone: 30
+    VgPipe: 40
+  ads:
+  - vg-vend-art-ad-1
+  slogans: VgVendArtSlogans
+
+- type: localizedDataset
+  id: VgVendArtSlogans
+  values:
+    prefix: vg-vend-art-slogan-
+    count: 4

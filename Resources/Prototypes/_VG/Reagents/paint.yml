@@ -1,0 +1,63 @@
+# vg13 reagents_paint.dm: acrylic and nano paint. Each unit carries its colour (VgPaintData): acrylic mixes in the RYB
+# colour space, nano paint adds its light and takes in acrylic and flax oil (VgPaint). On a floor, a coat of paint;
+# on people and things, wet paint (VgPaintSystem). Flax oil is in plant_more.yml, acetone is SS14's.
+
+- type: reagent
+  id: acrylic
+  name: reagent-name-vg-acrylic
+  group: Toxins
+  desc: reagent-desc-vg-acrylic
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#FFFFFF"
+  tileReactions:
+  - !type:VgPaintTileReaction
+
+- type: vgReagent
+  id: acrylic
+  # /datum/reagent/paint
+  effects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 0.3
+    flat: true
+
+- type: reagent
+  id: nanopaint
+  name: reagent-name-vg-nanopaint
+  group: Toxins
+  desc: reagent-desc-vg-nanopaint
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: bitter
+  color: "#FFFFFF"
+  tileReactions:
+  - !type:VgPaintTileReaction
+
+- type: vgReagent
+  id: nanopaint
+  # /datum/reagent/paint/nanopaint: paint's 0.3 and its own 0.2
+  effects:
+  - !type:VgAdjustDamage
+    type: Toxin
+    amount: 0.5
+    flat: true
+
+- type: vgReagent
+  id: Acetone
+  # /datum/reagent/acetone/on_mob_life(): takes 2 units of every pigment out a tick; giggles and stares, then after 50
+  # ticks twitches, drools and moans and hurts the brain.
+  effects:
+  - !type:VgRemoveReagents
+    reagents: [ acrylic, nanopaint, flax_oil, Radium, Blood, pomegranatejuice, pomegranatesyrup, Grenadine, blackcolor, Ketchup, Mayo, Mustard, anthracene, colorful_reagent, zeaxanthin ]
+    amount: 4
+  - !type:VgEmote
+    maxTick: 49
+    chance: 5
+    lines: [ vg-emote-stare, vg-emote-giggle ]
+  - !type:VgEmote
+    minTick: 50
+    chance: 5
+    lines: [ vg-emote-twitch-s, vg-emote-drool, vg-emote-moan ]
+  - !type:VgAdjustBrainLoss
+    minTick: 50
+    amount: 2

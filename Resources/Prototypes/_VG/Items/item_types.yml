@@ -467,6 +467,7 @@
   - VgBeakerSulphuric
   - VgBoneGel
   - VgBoneSetter
+  - VgBottleAcetone
   - VgBottleAntiToxin
   - VgBottleInaprovaline
   - VgBox
@@ -781,6 +782,30 @@
   - VgMatchbox
   - VgMatchboxEmpty
   - VgMatchboxStrikeAnywhere
+  - VgMetalBucket
+  - VgNanoPaintBucket
+  - VgNanoPaintBucketBlue
+  - VgNanoPaintBucketGreen
+  - VgNanoPaintBucketRed
+  - VgNanoPaintBucketVantablack
+  - VgPaintBucket
+  - VgPaintBucketAmber
+  - VgPaintBucketBlack
+  - VgPaintBucketBlue
+  - VgPaintBucketChartreuse
+  - VgPaintBucketGreen
+  - VgPaintBucketIndigo
+  - VgPaintBucketMagenta
+  - VgPaintBucketOrange
+  - VgPaintBucketRandom
+  - VgPaintBucketRed
+  - VgPaintBucketTurquoise
+  - VgPaintBucketVermilion
+  - VgPaintBucketViolet
+  - VgPaintBucketWhite
+  - VgPaintBucketYellow
+  - VgPaintRoller
+  - VgPaintingBrush
   - VgPda
   - VgPdaCaptain
   - VgPdaGeneticist
@@ -818,6 +843,7 @@
   - VgToolboxElectrical
   - VgToolboxEmergency
   - VgToolboxMechanical
+  - VgToolboxPaint
   - VgZippo
   - ViolinInstrument
   - WeaponShotgunKammerer

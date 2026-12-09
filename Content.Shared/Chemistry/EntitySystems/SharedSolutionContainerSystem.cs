@@ -400,6 +400,8 @@ public abstract partial class SharedSolutionContainerSystem : EntitySystem
     /// <param name="mixerComponent"></param>
     public void UpdateChemicals(Entity<SolutionComponent> solution, bool needsReactionsProcessing = true, ReactionMixerComponent? mixerComponent = null)
     {
+        Content.Shared._VG.Painting.VgPaint.SpecialBehaviours(solution.Comp.Solution); // VG: vg13 special_behaviour()
+
         // Process reactions
         if (needsReactionsProcessing && solution.Comp.Solution.CanReact)
             ChemicalReactionSystem.FullyReactSolution(solution, mixerComponent);

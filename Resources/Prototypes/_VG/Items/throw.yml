@@ -1852,6 +1852,11 @@
   speed: 1
 
 - type: vgThrow
+  id: VgToolboxPaint
+  force: 10
+  speed: 1
+
+- type: vgThrow
   id: VgZippo
   force: 4
 

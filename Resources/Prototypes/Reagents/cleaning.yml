@@ -33,6 +33,7 @@
     cleanCost: 0.01
   - !type:VgDecontaminateTileReaction {} # VG: vg13 bleach washes plasma out of things on the floor
   - !type:VgCleanTileReaction {} # VG: and cleans away gibs and other mess
+  - !type:VgRemovePaintTileReaction {} # VG: and the paint (turf clean_act(CLEANLINESS_BLEACH))
   - !type:VgCleanBloodTileReaction { } # VG: vg13 bleach washes the blood off everything on the floor
 
 - type: reagent

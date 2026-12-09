@@ -981,3 +981,33 @@
 /obj/item/weapon/storage/fancy/incensebox/cornoil: VgIncenseBoxCornoil
 /obj/item/weapon/thurible: VgThurible
 /obj/item/weapon/reagent_containers/food/condiment/holysalts: VgCondimentHolysalts
+
+# vg13 paint (painting.dm, paint.dm)
+/obj/item/paint_roller: VgPaintRoller
+/obj/item/painting_brush: VgPaintingBrush
+/obj/item/weapon/reagent_containers/glass/bottle/acetone: VgBottleAcetone
+/obj/item/weapon/reagent_containers/glass/metal_bucket/nanopaint/filled/blue: VgNanoPaintBucketBlue
+/obj/item/weapon/reagent_containers/glass/metal_bucket/nanopaint/filled/green: VgNanoPaintBucketGreen
+/obj/item/weapon/reagent_containers/glass/metal_bucket/nanopaint/filled/red: VgNanoPaintBucketRed
+/obj/item/weapon/reagent_containers/glass/metal_bucket/nanopaint/filled/vantablack: VgNanoPaintBucketVantablack
+/obj/item/weapon/reagent_containers/glass/metal_bucket/nanopaint/filled: VgNanoPaintBucket
+/obj/item/weapon/reagent_containers/glass/metal_bucket/nanopaint: VgNanoPaintBucket
+/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled/amber: VgPaintBucketAmber
+/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled/black: VgPaintBucketBlack
+/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled/blue: VgPaintBucketBlue
+/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled/chartreuse: VgPaintBucketChartreuse
+/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled/green: VgPaintBucketGreen
+/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled/indigo: VgPaintBucketIndigo
+/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled/magenta: VgPaintBucketMagenta
+/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled/orange: VgPaintBucketOrange
+/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled/random: VgPaintBucketRandom
+/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled/red: VgPaintBucketRed
+/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled/turquoise: VgPaintBucketTurquoise
+/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled/vermilion: VgPaintBucketVermilion
+/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled/violet: VgPaintBucketViolet
+/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled/white: VgPaintBucketWhite
+/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled/yellow: VgPaintBucketYellow
+/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled: VgPaintBucketWhite
+/obj/item/weapon/reagent_containers/glass/metal_bucket/paint: VgPaintBucket
+/obj/item/weapon/reagent_containers/glass/metal_bucket: VgMetalBucket
+/obj/item/weapon/storage/toolbox/paint: VgToolboxPaint

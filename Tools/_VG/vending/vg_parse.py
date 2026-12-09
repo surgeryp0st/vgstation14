@@ -68,7 +68,7 @@ def blocks(path):
         if cur:
             vm = VAR_RE.match(line)
             if vm:
-                name, val = vm.group(1), vm.group(2)
+                name, val = vm.group(1), re.sub(r'^list\s+\(', 'list(', vm.group(2))  # vg13 writes `list (` too
                 if val.strip().startswith('list(') and val.count('(') > val.count(')'):
                     depth = val.count('(') - val.count(')')
                     while depth > 0 and i + 1 < len(lines):

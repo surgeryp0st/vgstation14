@@ -301,3 +301,28 @@
     radius: 1.5
     energy: 3.0
     color: "#b53c3c"
+
+# vg13 /obj/machinery/vending/art
+- type: entity
+  parent: VendingMachine
+  id: VgVendingMachineArt
+  name: Le Patron des Arts
+  description: "A vendor for art supplies. Pas sans mon béret !"
+  components:
+  - type: VendingMachine
+    pack: VgArtVendInventory
+    initialStockQuality: 1
+  - type: Sprite
+    sprite: _VG/obj/vending/art.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - texture: Structures/Machines/VendingMachines/maintenance_panel.png
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#c8a45a"

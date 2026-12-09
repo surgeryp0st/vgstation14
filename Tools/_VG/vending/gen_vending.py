@@ -70,6 +70,7 @@ MACHINES = {
     'sovietvend': ('VgVendingMachineSoviet', 'VgKomradeVendtinkInventory'),
     'syndicatesuits': ('VgVendingMachineSyndicateSuits', 'VgSyndicateSuitsInventory'),
     'team_security': ('VgVendingMachineTeamSecurity', 'VgTeamSecurityInventory'),
+    'art': ('VgVendingMachineArt', 'VgArtVendInventory'),
 }
 
 # vg13 machines with no SS14 machine to stand on: a new entity with vg13's sprite.
@@ -87,6 +88,7 @@ NEW_MACHINES = {
     'sovietvend': ('soviet', '#b53c3c'),
     'syndicatesuits': ('syndicatesuits', '#b53c3c'),
     'team_security': ('teamsec', '#b53c3c'),
+    'art': ('art', '#c8a45a'),
 }
 
 # Stock items the name match got wrong or couldn't decide.

@@ -1,6 +1,6 @@
 # vg13 reagents its plants and recipes use that the port still lacked (vgstation13 reagents_paint.dm, reagents_drink.dm,
 # reagents_drug.dm, reagents_ethanol.dm).
-# Not ported: flax oil as a paint pigment, sportiness on the treadmill, the bottle of stout. Squash makes dwarves
+# Not ported: sportiness on the treadmill, the bottle of stout. Squash makes dwarves
 # through VgGeneticReagentsSystem.
 
 - type: reagent
@@ -11,6 +11,8 @@
   physicalDesc: reagent-physical-desc-oily
   flavor: oily
   color: "#E6C530"
+  tileReactions:
+  - !type:VgPaintTileReaction # a see-through coat; it takes the colour of what it's mixed with (VgPaint)
 
 - type: vgReagent
   id: flax_oil

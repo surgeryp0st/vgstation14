@@ -214,6 +214,8 @@ namespace Content.Shared.Chemistry.Components
         void ISerializationHooks.AfterDeserialization()
         {
             Content.Shared._VG.Chemistry.VgReagentTranslation.Translate(Contents); // VG: vg13 reagents replace SS14's
+            for (var i = 0; i < Contents.Count; i++) // VG: paint without colour data is white
+                Contents[i] = new ReagentQuantity(Content.Shared._VG.Painting.VgPaint.Normalize(Contents[i].Reagent), Contents[i].Quantity);
 
             Volume = FixedPoint2.Zero;
             foreach (var reagent in Contents)
@@ -386,6 +388,7 @@ namespace Content.Shared.Chemistry.Components
                 return;
             }
 
+            id = Content.Shared._VG.Painting.VgPaint.Normalize(id); // VG: vg13 paint colours
             Volume += quantity;
             _heatCapacityDirty |= dirtyHeatCap;
             for (var i = 0; i < Contents.Count; i++)
@@ -394,7 +397,7 @@ namespace Content.Shared.Chemistry.Components
                 if (reagent != id)
                     continue;
 
-                Contents[i] = new ReagentQuantity(id, existingQuantity + quantity);
+                Contents[i] = new ReagentQuantity(Content.Shared._VG.Painting.VgPaint.Merge(reagent, existingQuantity, id, quantity), existingQuantity + quantity); // VG: paint colours mix
                 ValidateSolution();
                 return;
             }
@@ -872,6 +875,7 @@ namespace Content.Shared.Chemistry.Components
             for (var i = 0; i < otherSolution.Contents.Count; i++)
             {
                 var (otherReagent, otherQuantity) = otherSolution.Contents[i];
+                otherReagent = Content.Shared._VG.Painting.VgPaint.Normalize(otherReagent); // VG: vg13 paint colours
 
                 var found = false;
                 for (var j = 0; j < Contents.Count; j++)
@@ -880,7 +884,7 @@ namespace Content.Shared.Chemistry.Components
                     if (reagent == otherReagent)
                     {
                         found = true;
-                        Contents[j] = new ReagentQuantity(reagent, quantity + otherQuantity);
+                        Contents[j] = new ReagentQuantity(Content.Shared._VG.Painting.VgPaint.Merge(reagent, quantity, otherReagent, otherQuantity), quantity + otherQuantity); // VG: paint colours mix
                         break;
                     }
                 }
@@ -926,15 +930,16 @@ namespace Content.Shared.Chemistry.Components
                     continue;
                 }
 
+                var color = Content.Shared._VG.Painting.VgPaint.ColorOf(reagent)?.WithAlpha(proto.SubstanceColor.A) ?? proto.SubstanceColor; // VG: paint's own colour
                 if (first)
                 {
                     first = false;
-                    mixColor = proto.SubstanceColor;
+                    mixColor = color; // VG
                     continue;
                 }
 
                 var interpolateValue = quantity.Float() / runningTotalQuantity.Float();
-                mixColor = Color.InterpolateBetween(mixColor, proto.SubstanceColor, interpolateValue);
+                mixColor = Color.InterpolateBetween(mixColor, color, interpolateValue); // VG
             }
             return mixColor;
         }
@@ -969,15 +974,16 @@ namespace Content.Shared.Chemistry.Components
                     continue;
                 }
 
+                var color = Content.Shared._VG.Painting.VgPaint.ColorOf(reagent)?.WithAlpha(proto.SubstanceColor.A) ?? proto.SubstanceColor; // VG: paint's own colour
                 if (first)
                 {
                     first = false;
-                    mixColor = proto.SubstanceColor;
+                    mixColor = color; // VG
                     continue;
                 }
 
                 var interpolateValue = quantity.Float() / runningTotalQuantity.Float();
-                mixColor = Color.InterpolateBetween(mixColor, proto.SubstanceColor, interpolateValue);
+                mixColor = Color.InterpolateBetween(mixColor, color, interpolateValue); // VG
             }
             return mixColor;
         }

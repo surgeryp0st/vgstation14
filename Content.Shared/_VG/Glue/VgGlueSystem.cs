@@ -260,6 +260,10 @@ public sealed class VgGlueSystem : EntitySystem
 
     private void OnItemReaction(Entity<ItemComponent> ent, ref ReactionEntityEvent args)
     {
+        // vg13 reaction_obj() of the other reagents (paint, acetone).
+        var ev = new VgItemReactionEvent(args.Method, args.ReagentQuantity, args.Reagent);
+        RaiseLocalEvent(ent, ref ev);
+
         if (args.Method == ReactionMethod.Touch && args.Reagent.ID == GlueReagent)
             GlueObject(ent);
     }
@@ -629,3 +633,10 @@ public sealed partial class VgItemTypesPrototype : IPrototype
     [DataField]
     public HashSet<EntProtoId> Other = new();
 }
+
+/// <summary>
+///     vg13 reaction_obj() on an item, for systems other than glue's (which holds the item subscription to
+///     <see cref="ReactionEntityEvent"/>).
+/// </summary>
+[ByRefEvent]
+public readonly record struct VgItemReactionEvent(ReactionMethod Method, Content.Shared.Chemistry.Reagent.ReagentQuantity ReagentQuantity, Content.Shared.Chemistry.Reagent.ReagentPrototype Reagent);

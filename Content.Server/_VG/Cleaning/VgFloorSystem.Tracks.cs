@@ -25,6 +25,7 @@ public sealed partial class VgFloorSystem
     [Dependency] private SharedBuckleSystem _buckle = default!;
     [Dependency] private StandingStateSystem _standing = default!;
     [Dependency] private VgSpeciesSystem _species = default!;
+    [Dependency] private Content.Server._VG.Painting.VgPaintSystem _paint = default!;
 
     public static readonly EntProtoId Blood = "VgBlood";
     public static readonly EntProtoId Splatter = "VgBloodSplatter";
@@ -195,6 +196,9 @@ public sealed partial class VgFloorSystem
             AddBloodToFeet(mob, mess.Amount, mess.Color, mess.Dna);
             mess.Amount--;
         }
+
+        // vg13 turf Entered(): paint_overlay.add_paint_to_feet().
+        _paint.Stepped(mob, tile.Value);
     }
 
     #endregion

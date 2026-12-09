@@ -1,0 +1,45 @@
+# vg13 stack_recipes.dm: a metal bucket from three metal sheets (3 seconds), a painting brush from a plank.
+
+- type: constructionGraph
+  id: VgMetalBucket
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: bucket
+      steps:
+      - material: Steel
+        amount: 3
+        doAfter: 3
+  - node: bucket
+    entity: VgMetalBucket
+
+- type: construction
+  id: VgMetalBucket
+  graph: VgMetalBucket
+  startNode: start
+  targetNode: bucket
+  category: construction-category-tools
+  objectType: Item
+
+- type: constructionGraph
+  id: VgPaintingBrush
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: brush
+      steps:
+      - material: WoodPlank
+        amount: 1
+        doAfter: 1.5
+  - node: brush
+    entity: VgPaintingBrush
+
+- type: construction
+  id: VgPaintingBrush
+  graph: VgPaintingBrush
+  startNode: start
+  targetNode: brush
+  category: construction-category-misc
+  objectType: Item

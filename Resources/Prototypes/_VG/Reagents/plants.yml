@@ -324,6 +324,9 @@
   physicalDesc: reagent-physical-desc-vibrant
   flavor: sweet
   color: "#C8A5DC"
+  tileReactions:
+  - !type:VgPaintTileReaction # vg13 reaction_turf(): a coat of a random colour
+    randomColor: true
   reactiveEffects:
     Acidic:
       methods: [ Touch ]
