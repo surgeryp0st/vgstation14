@@ -64,10 +64,12 @@ public sealed class VgRestTackleTest : InteractionTest
     {
         await AddAtmosphere();
         await SpawnTarget("WallSolid");
+        // A pooled test map may have hurt the mob in vacuum before the air was added.
+        var before = Damage(SPlayer);
         await Tackle();
         Assert.Multiple(() =>
         {
-            Assert.That(Damage(SPlayer), Is.InRange(5f, 15f));
+            Assert.That(Damage(SPlayer) - before, Is.InRange(5f, 15f));
             Assert.That(Down(SPlayer));
             Assert.That(SEntMan.GetComponent<VgIntentComponent>(SPlayer).ThrowMode, Is.False);
             Assert.That(SEntMan.HasComponent<VgTacklingComponent>(SPlayer), Is.False);
@@ -88,11 +90,13 @@ public sealed class VgRestTackleTest : InteractionTest
             Assert.That(tackles.TackleDefense(STarget!.Value, SPlayer), Is.EqualTo(110f));
             Assert.That(tackles.TackleRange(SPlayer), Is.EqualTo(2f));
         });
+        // A pooled test map may have hurt the mob in vacuum before the air was added.
+        var before = Damage(SPlayer);
         await Tackle();
         Assert.Multiple(() =>
         {
             // A mob is tackled, not bumped into: no 5-15 brute to the tackler.
-            Assert.That(Damage(SPlayer), Is.Zero);
+            Assert.That(Damage(SPlayer), Is.EqualTo(before));
             Assert.That(SEntMan.HasComponent<VgTacklingComponent>(SPlayer), Is.False);
         });
     }

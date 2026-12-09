@@ -90,6 +90,7 @@ namespace Content.Server.Atmos.EntitySystems
                 UpdateAdjacentTiles(ent, tile, activate: true);
                 UpdateTileAir(ent, tile, volume);
                 InvalidateVisuals(ent, tile);
+                VgZasTileChanged(uid, tile); // VG: vg13 ZAS zones follow the tile
 
                 if (number++ < InvalidCoordinatesLagCheckIterations)
                     continue;
@@ -577,6 +578,8 @@ namespace Content.Server.Atmos.EntitySystems
                 num--;
             if (!Superconduction)
                 num--;
+            if (VgZasEnabled) // VG: ZAS runs instead of LINDA, excited groups, space wind and superconduction
+                num = 5 + (DeltaPressureDamage ? 1 : 0);
             return num * AtmosTime;
         }
 
@@ -709,11 +712,22 @@ namespace Content.Server.Atmos.EntitySystems
                     // Next state depends on whether monstermos equalization is enabled or not.
                     // Note: We do this here instead of on the tile equalization step to prevent ending it early.
                     //       Therefore, a change to this CVar might only be applied after that step is over.
-                    atmosphere.State = MonstermosEqualization
+                    atmosphere.State = MonstermosEqualization || VgZasEnabled // VG: ZAS runs in the TileEqualize step
                         ? AtmosphereProcessingState.TileEqualize
                         : AtmosphereProcessingState.ActiveTiles;
                     return AtmosphereProcessingCompletionState.Continue;
                 case AtmosphereProcessingState.TileEqualize:
+                    // VG: vg13 ZAS in place of Monstermos, LINDA, excited groups and space wind.
+                    if (VgZasEnabled)
+                    {
+                        VgProcessZas(ent);
+                        atmosphere.ProcessingPaused = false;
+                        atmosphere.State = DeltaPressureDamage
+                            ? AtmosphereProcessingState.DeltaPressure
+                            : AtmosphereProcessingState.Hotspots;
+                        return AtmosphereProcessingCompletionState.Continue;
+                    }
+
                     if (!ProcessTileEqualize(ent))
                     {
                         atmosphere.ProcessingPaused = true;
@@ -777,7 +791,7 @@ namespace Content.Server.Atmos.EntitySystems
                     // Next state depends on whether superconduction is enabled or not.
                     // Note: We do this here instead of on the tile equalization step to prevent ending it early.
                     //       Therefore, a change to this CVar might only be applied after that step is over.
-                    atmosphere.State = Superconduction
+                    atmosphere.State = Superconduction && !VgZasEnabled // VG
                         ? AtmosphereProcessingState.Superconductivity
                         : AtmosphereProcessingState.PipeNet;
                     return AtmosphereProcessingCompletionState.Continue;

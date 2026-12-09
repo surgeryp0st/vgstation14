@@ -54,6 +54,13 @@ public sealed class VgCCVars
         CVarDef.Create("vg.airflow_lightest_pressure", 20f, CVar.SERVER);
 
     /// <summary>
+    ///     vg13 ZAS in place of SS14's tile-by-tile atmos (LINDA, Monstermos, excited groups, space wind): rooms are
+    ///     zones with one mixture, sharing air through doors and breaches every 2 s. Off: SS14's atmos.
+    /// </summary>
+    public static readonly CVarDef<bool> Zas =
+        CVarDef.Create("vg.zas", true, CVar.SERVERONLY);
+
+    /// <summary>
     ///     vg13 ZAS CLOTH_CONTAMINATION: plasma in the air gets into the clothes of people not sealed against it.
     /// </summary>
     public static readonly CVarDef<bool> PlasmaClothContamination =

@@ -33,9 +33,25 @@ public sealed class VgShowerTest
             var plating = new Tile(server.ResolveDependency<ITileDefinitionManager>()["Plating"].TileId);
             for (var x = -1; x <= 1; x++)
             for (var y = -1; y <= 1; y++)
+            {
                 mapSys.SetTile(map.Grid, map.Grid.Comp, new Vector2i(x, y), plating);
+                // A sealed stall: out in space the body would freeze faster than the water warms it (vg13 space is 2.7 K).
+                if (x != 0 || y != 0)
+                    entMan.SpawnEntity("WallSolid", new EntityCoordinates(map.Grid, x + 0.5f, y + 0.5f));
+            }
             shower = entMan.SpawnEntity("VgShower", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
             human = entMan.SpawnEntity("MobHuman", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+        });
+        await pair.RunTicksSync(5);
+
+        await server.WaitPost(() =>
+        {
+            var air = entMan.System<Content.Server.Atmos.EntitySystems.AtmosphereSystem>()
+                .GetTileMixture(map.Grid.Owner, null, Vector2i.Zero, true)!;
+            air.Clear();
+            air.AdjustMoles(Content.Shared.Atmos.Gas.Oxygen, Content.Shared.Atmos.Atmospherics.OxygenMolesStandard);
+            air.AdjustMoles(Content.Shared.Atmos.Gas.Nitrogen, Content.Shared.Atmos.Atmospherics.NitrogenMolesStandard);
+            air.Temperature = Content.Shared.Atmos.Atmospherics.T20C;
         });
         await pair.RunTicksSync(5);
 

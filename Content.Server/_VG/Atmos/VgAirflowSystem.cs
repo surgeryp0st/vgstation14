@@ -118,16 +118,72 @@ public sealed partial class VgAirflowSystem : EntitySystem
         if (!Movable(uid, differential, isMob, physics) || airflow.LastAirflow != TimeSpan.Zero && now < airflow.LastAirflow + Delay)
             return;
 
-        // vg13 GotoAirflowDest(differential / 10): fly toward the low side, faster the closer it is.
         var from = _transform.GetWorldPosition(uid);
         var to = target.IsValid(EntityManager) ? _transform.ToMapCoordinates(target).Position : from + direction * 2;
-        var distance = (to - from).Length();
+        Launch(uid, airflow, isMob, differential / 10, to - from, direction);
+    }
+
+    /// <summary>
+    ///     vg13 connection_edge flow() for one thing in a ZAS zone: knocked over above the stun pressure, and blown
+    ///     toward a random connection of the edge within <paramref name="range"/> tiles (away from it, faster, when
+    ///     <paramref name="differential"/> is negative: the low side).
+    /// </summary>
+    public void Flow(EntityUid uid, float differential, IReadOnlyList<(EntityUid Grid, Vector2i Tile)> connecting, int range,
+        PhysicsComponent physics)
+    {
+        var airflow = EnsureComp<VgAirflowComponent>(uid);
+        airflow.MaxDifferential = MathF.Max(airflow.MaxDifferential, MathF.Abs(differential));
+        var now = _timing.CurTime;
+        var isMob = HasComp<MobStateComponent>(uid);
+
+        if (isMob && differential > StunPressure)
+            Stun((uid, airflow), differential);
+
+        if (!Movable(uid, differential, isMob, physics) || airflow.LastAirflow != TimeSpan.Zero && now < airflow.LastAirflow + Delay)
+            return;
+
+        // vg13 picks a connecting turf within view to fly toward.
+        var from = _transform.GetWorldPosition(uid);
+        var close = new List<Vector2>();
+        foreach (var (grid, tile) in connecting)
+        {
+            if (TerminatingOrDeleted(grid) || !TryComp<MapGridComponent>(grid, out var gridComp))
+                continue;
+
+            var position = _transform.ToMapCoordinates(_map.GridTileToLocal(grid, gridComp, tile)).Position;
+            var offset = position - from;
+            if (MathF.Max(MathF.Abs(offset.X), MathF.Abs(offset.Y)) < range)
+                close.Add(offset);
+        }
+
+        if (close.Count == 0)
+            return;
+
+        Launch(uid, airflow, isMob, differential / 10, _random.Pick(close), Vector2.Zero);
+    }
+
+    /// <summary>
+    ///     vg13 GotoAirflowDest(n): fly toward <paramref name="offset"/> (away, at double, for negative n), faster the
+    ///     closer it is.
+    /// </summary>
+    private void Launch(EntityUid uid, VgAirflowComponent airflow, bool isMob, float n, Vector2 offset, Vector2 fallback)
+    {
+        var distance = offset.Length();
+        if (distance < 0.5f && fallback == Vector2.Zero)
+            return;
+
         var falloff = 9 - distance;
         if (falloff < 1)
             return;
 
-        var speed = Math.Clamp(differential / 10 * (9 / falloff), 1, 9);
-        var flight = (to - from).LengthSquared() > 0.01f ? (to - from).Normalized() : direction;
+        if (n < 0)
+        {
+            n *= -2;
+            offset = -offset;
+        }
+
+        var speed = Math.Clamp(n * (9 / falloff), 1, 9);
+        var flight = offset.LengthSquared() > 0.01f ? offset.Normalized() : fallback;
         if (flight == Vector2.Zero)
             return;
 
@@ -135,7 +191,7 @@ public sealed partial class VgAirflowSystem : EntitySystem
         // vg13 steps every max(1, 10 - (speed + 3)) deciseconds, or every tick above speed 7.
         var throwSpeed = speed > 7 ? 20 : 10 / MathF.Max(1, 10 - (speed + 3));
 
-        airflow.LastAirflow = now;
+        airflow.LastAirflow = _timing.CurTime;
         airflow.Speed = speed;
         if (isMob)
             _popup.Self(uid, Loc.GetString("vg-airflow-sucked"), null);

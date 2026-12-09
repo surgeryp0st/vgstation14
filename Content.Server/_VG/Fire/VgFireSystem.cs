@@ -650,6 +650,14 @@ public sealed partial class VgFireSystem : EntitySystem
             if (_sharedTiles.Contains((grid, tile)))
                 continue;
 
+            // Under ZAS the room is a zone: what the fire did is shared with it now.
+            if (_atmos.VgZasEnabled)
+            {
+                _sharedTiles.Add((grid, tile));
+                _atmos.VgSpreadZone(grid, tile);
+                continue;
+            }
+
             _atmos.VgShareZone(grid, tile, _zone);
             foreach (var zoneTile in _zone)
             {

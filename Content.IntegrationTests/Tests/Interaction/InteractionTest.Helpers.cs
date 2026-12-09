@@ -1625,6 +1625,32 @@ public abstract partial class InteractionTest
             moles[(int)Gas.Oxygen] = 21.824779f;
             moles[(int)Gas.Nitrogen] = 82.10312f;
             atmosSystem.SetMapAtmosphere(target, false, new GasMixture(moles, Atmospherics.T20C));
+
+            // VG: the grid's own tiles get the air too. vg13 ZAS fills a vacuum grid from the map's air over a
+            // minute, with airflow blowing everyone about; SS14's atmos did it at once. Tiles just laid are made
+            // first, with airflow off meanwhile.
+            if (target == MapData.MapUid)
+            {
+                var gridEnt = MapData.Grid.Owner;
+                if (SEntMan.TryGetComponent<Content.Shared.Atmos.Components.GridAtmosphereComponent>(gridEnt, out var gridAtmos))
+                {
+                    var wind = Server.CfgMan.GetCVar(Content.Shared.CCVar.CCVars.SpaceWind);
+                    Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.SpaceWind, false);
+                    atmosSystem.RunProcessingFull((gridEnt, gridAtmos, SEntMan.GetComponent<Content.Shared.Atmos.Components.GasTileOverlayComponent>(gridEnt),
+                        MapData.Grid.Comp, SEntMan.GetComponent<TransformComponent>(gridEnt)), target, atmosSystem.AtmosTickRate);
+                    Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.SpaceWind, wind);
+                }
+
+                foreach (var air in atmosSystem.GetAllMixtures(gridEnt, true))
+                {
+                    if (air.Immutable)
+                        continue;
+                    air.Clear();
+                    air.AdjustMoles(Gas.Oxygen, moles[(int) Gas.Oxygen]);
+                    air.AdjustMoles(Gas.Nitrogen, moles[(int) Gas.Nitrogen]);
+                    air.Temperature = Atmospherics.T20C;
+                }
+            }
         });
     }
 

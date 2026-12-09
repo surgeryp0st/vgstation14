@@ -20,6 +20,20 @@ public sealed class RoomSpacingTest : AtmosTest
 
     private readonly ProtoId<ContentTileDefinition> _latticeDefinition = new("Lattice");
 
+    // VG: these check SS14's atmos, which empties a spaced room at once; vg13 ZAS drains it over a minute
+    // (VgZasTest), so they run with ZAS off.
+    public override async Task Setup()
+    {
+        await base.Setup();
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.Zas, false));
+    }
+
+    [TearDown]
+    public async Task VgZasBackOn()
+    {
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.Zas, true));
+    }
+
     /// <summary>
     /// Checks that deleting an outer wall spaces the room.
     /// </summary>
