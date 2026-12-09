@@ -50,3 +50,5 @@ vg-spell-master-alien = Alien Abilities
 vg-spell-master-tooltip = Click to show or hide them.
 vg-action-buttons-hide = Hide Buttons
 vg-action-buttons-show = Show Buttons
+vg-alert-name-pick-name = Pick a name
+vg-alert-name-pick-desc = Click here to change your name.

@@ -1,0 +1,9 @@
+# vg13 /obj/abstract/screen/alert/name_pick (hud/screen_alarms.dm): click to change your name.
+- type: alert
+  id: VgNamePick
+  icons:
+  - sprite: /Textures/_VG/mob/screen_alarms.rsi
+    state: text
+  name: vg-alert-name-pick-name
+  description: vg-alert-name-pick-desc
+  clickEvent: !type:VgNamePickAlertEvent

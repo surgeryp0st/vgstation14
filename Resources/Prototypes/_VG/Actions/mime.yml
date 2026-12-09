@@ -1,0 +1,37 @@
+# vg13's mime spells (/spell/aoe_turf/conjure/forcewall/mime, /spell/targeted/oathbreak), in the Spells menu.
+
+# SS14's invisible wall as vg13's spell (MimePowers gives it).
+- type: entity
+  parent: ActionMimeInvisibleWall
+  id: VgActionMimeWall
+  name: Invisible wall
+  description: Create an invisible wall on your location.
+  components:
+  - type: Action
+    priority: -1
+    useDelay: 30
+  - type: Sprite
+    sprite: _VG/mob/screen_spells.rsi
+    layers:
+    - state: mime_wall
+  - type: VgSpell
+    base: grey
+
+- type: entity
+  parent: BaseAction
+  id: VgActionMimeOathbreak
+  name: Break Oath of Silence
+  description: Break your oath of silence.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    checkCanInteract: false
+    useDelay: 1
+  - type: Sprite
+    sprite: _VG/mob/screen_spells.rsi
+    layers:
+    - state: mime_oath
+  - type: VgSpell
+    base: const
+  - type: InstantAction
+    event: !type:VgMimeOathbreakActionEvent

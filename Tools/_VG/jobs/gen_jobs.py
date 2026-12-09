@@ -175,6 +175,10 @@ def main():
                 if wanted:
                     proto[field] = wanted
         proto["outfit"] = own
+        # What the job's post_equip() does that the tables say (jobs.yml): mob_rename_self(), a name from a list, add_spell().
+        for field in ("namePick", "randomName", "spells"):
+            if field in row:
+                proto[field] = row[field]
         different = {}
         for title in alts:
             theirs = outfit_of(title, base, outfit, row, items, name, has)

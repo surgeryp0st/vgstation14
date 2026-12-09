@@ -40,6 +40,20 @@ public sealed partial class VgJobPrototype : IPrototype
     [DataField]
     public List<ProtoId<AccessLevelPrototype>> MinimalAccess = new();
 
+    /// <summary>
+    ///     vg13 post_equip()'s <c>mob_rename_self(H, role)</c>: the "Pick a name" alert, with the role it names.
+    /// </summary>
+    [DataField]
+    public string? NamePick;
+
+    /// <summary>vg13 clown post_equip(): a name from this list on spawning (<c>pick(clown_names)</c>).</summary>
+    [DataField]
+    public ProtoId<Content.Shared.Dataset.DatasetPrototype>? RandomName;
+
+    /// <summary>vg13 post_equip()'s <c>add_spell()</c>: actions given on spawning.</summary>
+    [DataField]
+    public List<EntProtoId> Spells = new();
+
     public static string TitleName(string title) => Loc.GetString($"vg-job-title-{title}");
 
     /// <summary>

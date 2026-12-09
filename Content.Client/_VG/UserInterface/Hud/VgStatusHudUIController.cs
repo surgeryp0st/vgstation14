@@ -59,7 +59,7 @@ public sealed class VgStatusHudUIController : UIController
     private static readonly HashSet<string> Hidden = new()
     {
         "Internals", "HumanHealth", "HumanCrit", "HumanDead", "Walking", "Pulled", "Pulling", "Knockdown", "Stamina",
-        "Thirsty", "Parched", "Bleed", "Handcuffed", "Ensnared", "Stun",
+        "Thirsty", "Parched", "Bleed", "Handcuffed", "Ensnared", "Stun", "VowOfSilence", "VowBroken",
     };
 
     /// <summary>
@@ -372,6 +372,9 @@ public sealed class VgStatusHudUIController : UIController
             case "Weightless":
                 state = "weightless";
                 break;
+            case "VgNamePick":
+                state = "text";
+                break;
             case "VgAsleep":
                 state = "asleep";
                 name = "sleep";
@@ -391,11 +394,14 @@ public sealed class VgStatusHudUIController : UIController
         if (type.Id == "Buckled")
         {
             button.Background = Icon(VgHudUIController.ScreenRsi, "template");
+            button.Overlay.Texture = null;
             button.Icon.SetEntity(master);
             return;
         }
 
         button.Icon.SetEntity(null);
+        // vg13 emph: a flashy outline on alerts that want clicking.
+        button.Overlay.Texture = type.Id == "VgNamePick" ? Icon(AlarmsRsi, "emph_outline") : null;
         if (state != null)
         {
             button.Background = Icon(AlarmsRsi, state);

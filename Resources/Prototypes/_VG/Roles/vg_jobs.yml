@@ -183,6 +183,8 @@
       back: ClothingBackpackClown
     bag: [ BoxSurvival, VgProduceBanana, BikeHorn, RubberStampClown, CrayonRainbow, CrayonBox ]
     pda: ClownPDA
+  namePick: clown
+  randomName: VgNamesClown
   titleOutfits:
     jester:
       equipment:
@@ -213,6 +215,8 @@
       back: ClothingBackpack
     bag: [ BoxSurvival, DrinkBottleOfNothingFull, RubberStampMime ]
     pda: MimePDA
+  namePick: mime
+  spells: [ VgActionMimeOathbreak ]
 
 # Janitor (/datum/job/janitor, /datum/outfit/janitor)
 - type: vgJob

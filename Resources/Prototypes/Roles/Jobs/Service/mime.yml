@@ -15,6 +15,7 @@
     components:
     - type: MimePowers
       preventWriting: true
+      invisibleWallAction: VgActionMimeWall # VG: vg13's spell, in the Spells menu
     - type: FrenchAccent
 
 - type: startingGear

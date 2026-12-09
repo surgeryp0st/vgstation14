@@ -9,8 +9,8 @@ hydro: { job: Botanist, pda: BotanistPDA }
 qm: { job: Quartermaster, pda: QuartermasterPDA, hands: [ /obj/item/weapon/storage/bag/clipboard ] }
 cargo_tech: { job: CargoTechnician, pda: CargoPDA }
 mining: { job: SalvageSpecialist, pda: SalvagePDA }
-clown: { job: Clown, pda: ClownPDA }
-mime: { job: Mime, pda: MimePDA }
+clown: { job: Clown, pda: ClownPDA, randomName: VgNamesClown, namePick: clown }
+mime: { job: Mime, pda: MimePDA, namePick: mime, spells: [ VgActionMimeOathbreak ] }
 janitor: { job: Janitor, pda: JanitorPDA }
 librarian: { job: Librarian, pda: LibrarianPDA }
 iaa: { job: Lawyer, pda: LawyerPDA, hands: [ /obj/item/weapon/storage/briefcase/centcomm ] }
