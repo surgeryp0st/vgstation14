@@ -1,6 +1,8 @@
 using System.Numerics;
 using System.Linq;
+using Content.Server._VG.NanoUI;
 using Content.Shared._VG.Cosmetics;
+using Content.Shared._VG.NanoUI;
 using Content.Shared._VG.Painting;
 using Content.Shared._VG.Popups;
 using Content.Shared.Chemistry.EntitySystems;
@@ -47,6 +49,7 @@ public sealed class VgCanvasSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private TagSystem _tags = default!;
+    [Dependency] private VgNanoUiSystem _nano = default!;
     [Dependency] private VgPopupSystem _popup = default!;
 
     private static readonly ProtoId<TagPrototype> SoapTag = "Soap";
@@ -69,7 +72,9 @@ public sealed class VgCanvasSystem : EntitySystem
     };
 
     /// <summary>A painter's work waiting on the three seconds it takes to put it down.</summary>
-    private readonly Dictionary<(EntityUid Canvas, EntityUid User), VgCanvasSubmitMessage> _pending = new();
+    private readonly Dictionary<(EntityUid Canvas, EntityUid User), PendingWork> _pending = new();
+
+    private sealed record PendingWork(List<Color> Bitmap, List<Color> Nanomap, string Title, string Author, string Description);
 
     public override void Initialize()
     {
@@ -82,11 +87,8 @@ public sealed class VgCanvasSystem : EntitySystem
         SubscribeLocalEvent<VgCanvasComponent, VgCanvasWorkDoAfterEvent>(OnWork);
         SubscribeLocalEvent<VgCanvasComponent, VgCanvasSubmitDoAfterEvent>(OnSubmitDone);
         SubscribeLocalEvent<VgCanvasComponent, ComponentShutdown>(OnCanvasShutdown);
-        Subs.BuiEvents<VgCanvasComponent>(VgCanvasUiKey.Key, subs =>
-        {
-            subs.Event<VgCanvasSubmitMessage>(OnSubmit);
-            subs.Event<VgCanvasPickColorMessage>(OnPickColor);
-        });
+        SubscribeLocalEvent<VgCanvasComponent, VgNanoDataEvent>(OnNanoData);
+        SubscribeLocalEvent<VgCanvasComponent, VgNanoActionEvent>(OnNanoAction);
 
         SubscribeLocalEvent<VgEaselComponent, InteractUsingEvent>(OnEaselInteractUsing);
         SubscribeLocalEvent<VgEaselComponent, EntityTerminatingEvent>(OnEaselTerminating);
@@ -94,13 +96,8 @@ public sealed class VgCanvasSystem : EntitySystem
         SubscribeLocalEvent<VgPaletteComponent, InteractUsingEvent>(OnPaletteInteractUsing);
         SubscribeLocalEvent<VgPaletteComponent, UseInHandEvent>(OnPaletteUseInHand);
         SubscribeLocalEvent<VgPaletteComponent, VgPaletteWashDoAfterEvent>(OnPaletteWashed);
-        Subs.BuiEvents<VgPaletteComponent>(VgPaletteUiKey.Key, subs =>
-        {
-            subs.Event<VgPaletteApplyMessage>(OnPaletteApply);
-            subs.Event<VgPaletteDuplicateMessage>(OnPaletteDuplicate);
-            subs.Event<VgPaletteDeleteMessage>(OnPaletteDelete);
-            subs.Event<VgPaletteWashMessage>(OnPaletteWash);
-        });
+        SubscribeLocalEvent<VgPaletteComponent, VgNanoDataEvent>(OnPaletteNanoData);
+        SubscribeLocalEvent<VgPaletteComponent, VgNanoActionEvent>(OnPaletteNanoAction);
     }
 
     #region Canvas
@@ -263,9 +260,8 @@ public sealed class VgCanvasSystem : EntitySystem
                 return;
             }
 
-            if (!_ui.TryOpenUi(ent.Owner, VgCanvasUiKey.Key, user))
-                return;
-            _ui.ServerSendUiMessage(ent.Owner, VgCanvasUiKey.Key, new VgCanvasUtensilMessage(utensil), user);
+            // What's in the hand is read each time the window's data is made (OnNanoData).
+            _nano.Open(ent.Owner, user);
             return;
         }
 
@@ -570,12 +566,117 @@ public sealed class VgCanvasSystem : EntitySystem
         utensil.Palette.Add(new VgPaletteColor(shade, VgPaintLight.None, new List<string>()));
     }
 
-    /// <summary>vg13 Topic() save: three seconds' work, holding something to paint with.</summary>
-    private void OnSubmit(Entity<VgCanvasComponent> ent, ref VgCanvasSubmitMessage args)
+    /// <summary>vg13 border colours of a paint's light in the palettes (nano_palette).</summary>
+    private static string LightBorder(VgPaintLight light) => light switch
     {
-        var user = args.Actor;
+        VgPaintLight.Full => "#FFFFFF",
+        VgPaintLight.Limited => "#999999",
+        _ => "#161616",
+    };
+
+    /// <summary>vg13 custom_painting_datum interact(): the canvas, and what the painter's hand holds to paint with.</summary>
+    private void OnNanoData(Entity<VgCanvasComponent> ent, ref VgNanoDataEvent args)
+    {
+        var canvas = ent.Comp;
+        var utensil = _hands.GetActiveItem(args.Actor) is { } held ? Utensil(args.Actor, held) : null;
+        var palette = new List<Dictionary<string, object>>();
+        var pick = 0;
+        if (utensil != null)
+        {
+            for (var i = 0; i < utensil.Palette.Count; i++)
+            {
+                var entry = utensil.Palette[i];
+                palette.Add(new Dictionary<string, object>
+                {
+                    ["color"] = entry.Color.ToHexNoAlpha(),
+                    ["border"] = LightBorder(entry.Light),
+                    ["light"] = (int) entry.Light,
+                    ["text"] = entry.Color.ToHexNoAlpha() + entry.Light switch
+                    {
+                        VgPaintLight.Full => " " + Loc.GetString("vg-canvas-window-nano"),
+                        VgPaintLight.Limited => " " + Loc.GetString("vg-canvas-window-nano-limited"),
+                        _ => string.Empty,
+                    },
+                });
+            }
+
+            if (utensil.BaseColor is { } baseColor)
+            {
+                var found = utensil.Palette.FindIndex(p => VgCanvas.SameRgba(p.Color, baseColor));
+                pick = Math.Max(0, found);
+                // The brush's own light, as vg13's initCanvas() sets it.
+                if (found >= 0)
+                    palette[found]["light"] = (int) utensil.Light;
+            }
+        }
+
+        var bitmap = canvas.Bitmap.Select(c => c.ToHexNoAlpha()).ToList();
+        var nanomap = canvas.Nanomap.Select(c => c.ToHexNoAlpha()).ToList();
+        var version = 17;
+        foreach (var hex in bitmap.Concat(nanomap))
+        {
+            foreach (var ch in hex)
+                version = unchecked(version * 31 + ch);
+        }
+
+        args.Data = new Dictionary<string, object>
+        {
+            ["width"] = canvas.Width,
+            ["height"] = canvas.Height,
+            ["bitmap"] = bitmap,
+            ["nanomap"] = nanomap,
+            ["version"] = version.ToString(),
+            ["title"] = canvas.Title,
+            ["author"] = canvas.Author,
+            ["description"] = canvas.Description,
+            ["palette"] = palette,
+            ["pick"] = pick,
+            ["minStrength"] = utensil?.MinStrength ?? 0f,
+            ["maxStrength"] = utensil?.MaxStrength ?? 1f,
+            ["canPaint"] = palette.Count > 0 && !canvas.Glass,
+        };
+    }
+
+    private void OnNanoAction(Entity<VgCanvasComponent> ent, ref VgNanoActionEvent args)
+    {
+        switch (args.Action)
+        {
+            case "save":
+                if (args.TryGetString("bitmap", out var bitmap) && args.TryGetString("nanomap", out var nanomap))
+                {
+                    args.TryGetString("title", out var title);
+                    args.TryGetString("author", out var author);
+                    args.TryGetString("description", out var description);
+                    Submit(ent, args.Actor, ParseColors(bitmap), ParseColors(nanomap), title ?? string.Empty, author ?? string.Empty,
+                        description ?? string.Empty);
+                }
+                break;
+            case "newcolor" when args.TryGetInt("index", out var index):
+                PickColor(args.Actor, index);
+                break;
+        }
+    }
+
+    private static List<Color> ParseColors(string text)
+    {
+        var list = new List<Color>();
+        foreach (var part in text.Split(','))
+        {
+            // A bad pixel makes the whole thing the wrong length, and it's refused.
+            if (!Color.TryFromHex(part.Trim(), out var color))
+                return new List<Color>();
+            list.Add(color);
+        }
+
+        return list;
+    }
+
+    /// <summary>vg13 Topic() save: three seconds' work, holding something to paint with.</summary>
+    public void Submit(Entity<VgCanvasComponent> ent, EntityUid user, List<Color> bitmap, List<Color> nanomap, string title, string author,
+        string description)
+    {
         var size = ent.Comp.Width * ent.Comp.Height;
-        if (args.Bitmap.Count != size || args.Nanomap.Count != size || ent.Comp.Glass)
+        if (bitmap.Count != size || nanomap.Count != size || ent.Comp.Glass)
             return;
 
         if (_hands.GetActiveItem(user) is not { } held || Utensil(user, held) is not { Palette.Count: > 0 })
@@ -584,7 +685,7 @@ public sealed class VgCanvasSystem : EntitySystem
             return;
         }
 
-        _pending[(ent.Owner, user)] = args;
+        _pending[(ent.Owner, user)] = new PendingWork(bitmap, nanomap, title, author, description);
         _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, TimeSpan.FromSeconds(3), new VgCanvasSubmitDoAfterEvent(), ent, ent, held)
         {
             BreakOnMove = true,
@@ -634,21 +735,19 @@ public sealed class VgCanvasSystem : EntitySystem
     }
 
     /// <summary>vg13 Topic() newcolor: the colour picked in the window goes on the brush.</summary>
-    private void OnPickColor(Entity<VgCanvasComponent> ent, ref VgCanvasPickColorMessage args)
+    private void PickColor(EntityUid user, int index)
     {
-        var user = args.Actor;
-        if (_hands.GetActiveItem(user) is not { } held || !TryComp<VgPaintToolComponent>(held, out var brush) || brush.Roller)
+        if (_hands.GetActiveItem(user) is not { } held || !TryComp<VgPaintToolComponent>(held, out var brush) || brush.Roller ||
+            Utensil(user, held) is not { } utensil || index < 0 || index >= utensil.Palette.Count)
+        {
             return;
+        }
 
-        brush.Color = args.Color;
-        brush.Light = args.Light;
-        var picked = args.Color;
-        var fromPalette = _hands.EnumerateHeld(user)
-            .Select(h => CompOrNull<VgPaletteComponent>(h))
-            .SelectMany(p => p?.Colors ?? new List<VgPaletteColor>())
-            .FirstOrDefault(c => VgCanvas.SameRgba(c.Color, picked));
-        if (fromPalette.Components != null)
-            brush.Components = new List<string>(fromPalette.Components);
+        var entry = utensil.Palette[index];
+        brush.Color = entry.Color;
+        brush.Light = entry.Light;
+        if (entry.Components.Count > 0)
+            brush.Components = new List<string>(entry.Components);
         Dirty(held, brush);
     }
 
@@ -707,7 +806,7 @@ public sealed class VgCanvasSystem : EntitySystem
         if (args.Handled)
             return;
 
-        args.Handled = _ui.TryOpenUi(ent.Owner, VgPaletteUiKey.Key, args.User);
+        args.Handled = _nano.Open(ent.Owner, args.User);
     }
 
     private Entity<VgPaintToolComponent>? HeldBrush(EntityUid user)
@@ -721,14 +820,57 @@ public sealed class VgCanvasSystem : EntitySystem
         return null;
     }
 
+    /// <summary>vg13 palette ui_interact(): each colour with its light as a border.</summary>
+    private void OnPaletteNanoData(Entity<VgPaletteComponent> ent, ref VgNanoDataEvent args)
+    {
+        var colours = new List<Dictionary<string, object>>();
+        for (var i = 0; i < ent.Comp.Colors.Count; i++)
+        {
+            var entry = ent.Comp.Colors[i];
+            colours.Add(new Dictionary<string, object>
+            {
+                ["tag"] = i,
+                ["base_color"] = entry.Color.ToHexNoAlpha(),
+                ["nano_paint"] = LightBorder(entry.Light),
+            });
+        }
+
+        args.Data = new Dictionary<string, object> { ["paint_colours"] = colours };
+    }
+
+    /// <summary>vg13 palette Topic().</summary>
+    private void OnPaletteNanoAction(Entity<VgPaletteComponent> ent, ref VgNanoActionEvent args)
+    {
+        if (args.Action == "wash_pencil")
+        {
+            PaletteWash(ent, args.Actor);
+            return;
+        }
+
+        if (args.Action != "colour" || !args.TryGetInt("colour", out var index) || !args.TryGetString("act", out var act))
+            return;
+
+        switch (act)
+        {
+            case "apply":
+                PaletteApply(ent, args.Actor, index, args.TryGetFloat("strength", out var strength) ? strength : 0.5f);
+                break;
+            case "duplicate":
+                PaletteDuplicate(ent, index);
+                break;
+            case "delete":
+                PaletteDelete(ent, index);
+                break;
+        }
+    }
+
     /// <summary>
     ///     vg13 palette Topic() apply: the colour on a clean brush, or mixed with the brush's (RYB, or additive when
     ///     nano paint is in it), both taking the mix.
     /// </summary>
-    private void OnPaletteApply(Entity<VgPaletteComponent> ent, ref VgPaletteApplyMessage args)
+    public void PaletteApply(Entity<VgPaletteComponent> ent, EntityUid user, int index, float strengthArg)
     {
-        var user = args.Actor;
-        if (args.Index < 0 || args.Index >= ent.Comp.Colors.Count)
+        if (index < 0 || index >= ent.Comp.Colors.Count)
             return;
         if (HeldBrush(user) is not { } brush)
         {
@@ -736,7 +878,7 @@ public sealed class VgCanvasSystem : EntitySystem
             return;
         }
 
-        var entry = ent.Comp.Colors[args.Index];
+        var entry = ent.Comp.Colors[index];
         if (brush.Comp.Color is not { } brushColor)
         {
             brush.Comp.Color = entry.Color;
@@ -746,7 +888,7 @@ public sealed class VgCanvasSystem : EntitySystem
         }
         else
         {
-            var strength = Math.Clamp(args.Strength, 0f, 1f);
+            var strength = Math.Clamp(strengthArg, 0f, 1f);
             foreach (var component in entry.Components)
             {
                 if (!brush.Comp.Components.Contains(component))
@@ -770,7 +912,7 @@ public sealed class VgCanvasSystem : EntitySystem
 
             // vg13 keeps the palette colour's own light unless nano paint got in it.
             entry = new VgPaletteColor(mixed, light == VgPaintLight.Full ? light : entry.Light, new List<string>(brush.Comp.Components));
-            ent.Comp.Colors[args.Index] = entry;
+            ent.Comp.Colors[index] = entry;
             brush.Comp.Color = mixed;
             brush.Comp.Light = light;
             _popup.Self(user, Loc.GetString("vg-palette-mix"), null);
@@ -780,29 +922,28 @@ public sealed class VgCanvasSystem : EntitySystem
         Dirty(ent);
     }
 
-    private void OnPaletteDuplicate(Entity<VgPaletteComponent> ent, ref VgPaletteDuplicateMessage args)
+    private void PaletteDuplicate(Entity<VgPaletteComponent> ent, int index)
     {
-        if (args.Index < 0 || args.Index >= ent.Comp.Colors.Count)
+        if (index < 0 || index >= ent.Comp.Colors.Count)
             return;
 
-        var entry = ent.Comp.Colors[args.Index];
+        var entry = ent.Comp.Colors[index];
         ent.Comp.Colors.Add(entry with { Components = new List<string>(entry.Components) });
         Dirty(ent);
     }
 
-    private void OnPaletteDelete(Entity<VgPaletteComponent> ent, ref VgPaletteDeleteMessage args)
+    private void PaletteDelete(Entity<VgPaletteComponent> ent, int index)
     {
-        if (args.Index < 0 || args.Index >= ent.Comp.Colors.Count)
+        if (index < 0 || index >= ent.Comp.Colors.Count)
             return;
 
-        ent.Comp.Colors.RemoveAt(args.Index);
+        ent.Comp.Colors.RemoveAt(index);
         Dirty(ent);
     }
 
     /// <summary>vg13 palette Topic() wash_pencil: a second to clean the brush.</summary>
-    private void OnPaletteWash(Entity<VgPaletteComponent> ent, ref VgPaletteWashMessage args)
+    private void PaletteWash(Entity<VgPaletteComponent> ent, EntityUid user)
     {
-        var user = args.Actor;
         if (HeldBrush(user) is not { } brush)
             return;
 

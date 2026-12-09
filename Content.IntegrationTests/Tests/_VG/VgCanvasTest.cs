@@ -196,12 +196,12 @@ public sealed class VgCanvasTest
 
             Assert.That(hands.TryPickupAnyHand(user, palette));
             tool.Color = null;
-            entMan.EventBus.RaiseLocalEvent(palette, new VgPaletteApplyMessage(0, 0.5f) { Actor = user, UiKey = VgPaletteUiKey.Key });
+            entMan.System<VgCanvasSystem>().PaletteApply((palette, entMan.GetComponent<VgPaletteComponent>(palette)), user, 0, 0.5f);
             Assert.That(tool.Color?.ToHexNoAlpha(), Is.EqualTo("#FF0000"));
 
             // With paint on the brush, applying mixes: yellow on the brush and red on the palette, both orange.
             tool.Color = Color.FromHex("#FFFF00");
-            entMan.EventBus.RaiseLocalEvent(palette, new VgPaletteApplyMessage(0, 0.5f) { Actor = user, UiKey = VgPaletteUiKey.Key });
+            entMan.System<VgCanvasSystem>().PaletteApply((palette, entMan.GetComponent<VgPaletteComponent>(palette)), user, 0, 0.5f);
             Assert.That(tool.Color?.ToHexNoAlpha(), Is.EqualTo("#FFBF80"));
             Assert.That(colors[0].Color.ToHexNoAlpha(), Is.EqualTo("#FFBF80"));
 
@@ -216,6 +216,100 @@ public sealed class VgCanvasTest
             var penUtensil = entMan.System<VgCanvasSystem>().Utensil(user, pen);
             Assert.That(penUtensil!.MaxStrength, Is.EqualTo(VgCanvas.PencilStrength));
             Assert.That(penUtensil.Palette.Single().Color.ToHexNoAlpha(), Is.EqualTo("#0000FF"));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+    /// <summary>
+    ///     The painting window is a NanoUI: it opens with the brush's colour (not black), paints it, paints a template's
+    ///     region, and saves to the canvas; the palette's window draws too.
+    /// </summary>
+    [Test]
+    public async Task PaintingWindowPaintsTheBrushColour()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
+        var server = pair.Server;
+        var client = pair.Client;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        EntityUid user = default, canvas = default, palette = default;
+        var cols = 0;
+
+        await server.WaitPost(() =>
+        {
+            var air = new Content.Shared.Atmos.GasMixture(Content.Shared.Atmos.Atmospherics.CellVolume) { Temperature = Content.Shared.Atmos.Atmospherics.T20C };
+            air.AdjustMoles(Content.Shared.Atmos.Gas.Oxygen, 21.824779f);
+            air.AdjustMoles(Content.Shared.Atmos.Gas.Nitrogen, 82.10312f);
+            entMan.System<Content.Server.Atmos.EntitySystems.AtmosphereSystem>().SetMapAtmosphere(map.MapUid, false, air);
+
+            user = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            server.PlayerMan.SetAttachedEntity(pair.Player!, user);
+            canvas = entMan.SpawnEntity("VgCanvas", map.GridCoords);
+            cols = entMan.GetComponent<VgCanvasComponent>(canvas).Width;
+            var brush = entMan.SpawnEntity("VgPaintingBrush", map.GridCoords);
+            entMan.GetComponent<VgPaintToolComponent>(brush).Color = Color.FromHex("#FF0000");
+            Assert.That(entMan.System<SharedHandsSystem>().TryPickupAnyHand(user, brush));
+            entMan.System<SharedInteractionSystem>().InteractUsing(user, brush, canvas, map.GridCoords);
+            palette = entMan.SpawnEntity("VgPalette", map.GridCoords);
+        });
+
+        await pair.RunTicksSync(20);
+
+        await client.WaitAssertion(() =>
+        {
+            var cCanvas = client.EntMan.GetEntity(entMan.GetNetEntity(canvas));
+            Assert.That(client.EntMan.System<SharedUserInterfaceSystem>().TryGetOpenUi(cCanvas, Content.Shared._VG.NanoUI.VgNanoUiKey.Key,
+                out Content.Client._VG.NanoUI.VgNanoBoundUserInterface? bui), "the painting window opened");
+            var view = bui!.Window!.View;
+            Assert.That(view.Errors, Is.Empty);
+            var painting = (Content.Client._VG.NanoUI.VgNanoPainting) view.Named["canvas"];
+            Assert.That(painting.Paint.ToHexNoAlpha(), Is.EqualTo("#FF0000"), "paints the brush's colour");
+            Assert.That(painting.Disabled, Is.False);
+
+            // vg13's Import and Template tabs draw, and a template's region is painted over.
+            view.SetLocal("tab", Content.Shared._VG.NanoUI.VgNanoValue.Of("import"));
+            Assert.That(view.Errors, Is.Empty);
+            var template = Content.Client._VG.NanoUI.VgPaintingTemplate.Parse(
+                "{\"w\":2,\"rgn\":[{\"clr\":\"#ff0000\",\"txt\":\"A\"},{\"clr\":\"#00ff00\",\"txt\":\"B\"}],\"bmp\":[1,0,1,1]}",
+                painting.CanvasWidth, painting.CanvasHeight, out var error);
+            Assert.That(template, Is.Not.Null, error);
+            painting.Template = template;
+            view.SetLocal("tab", Content.Shared._VG.NanoUI.VgNanoValue.Of("template"));
+            Assert.That(view.Errors, Is.Empty);
+            painting.PaintRegion(1);
+            Assert.That(Content.Client._VG.NanoUI.VgPaintingTemplate.Parse("nonsense", 2, 2, out _), Is.Null);
+
+            var args = new Dictionary<string, string> { ["title"] = "Red", ["author"] = "Bob", ["description"] = "" };
+            painting.AddArgs(args);
+            bui.SendMessage(new Content.Shared._VG.NanoUI.VgNanoActionMessage("save", args));
+        });
+
+        // Three seconds' work.
+        await pair.RunTicksSync((int) (server.Timing.TickRate * 4));
+
+        await server.WaitAssertion(() =>
+        {
+            var comp = entMan.GetComponent<VgCanvasComponent>(canvas);
+            Assert.Multiple(() =>
+            {
+                Assert.That(comp.Bitmap[0].ToHexNoAlpha(), Is.EqualTo("#FF0000"));
+                Assert.That(comp.Bitmap[1].ToHexNoAlpha(), Is.Not.EqualTo("#FF0000"), "not in the region");
+                Assert.That(comp.Bitmap[cols + 1].ToHexNoAlpha(), Is.EqualTo("#FF0000"));
+                Assert.That(comp.Title, Is.EqualTo("Red"));
+            });
+
+            entMan.System<SharedUserInterfaceSystem>().CloseUi(canvas, Content.Shared._VG.NanoUI.VgNanoUiKey.Key, user);
+            entMan.System<SharedUserInterfaceSystem>().OpenUi(palette, Content.Shared._VG.NanoUI.VgNanoUiKey.Key, user);
+        });
+
+        await pair.RunTicksSync(20);
+
+        await client.WaitAssertion(() =>
+        {
+            var cPalette = client.EntMan.GetEntity(entMan.GetNetEntity(palette));
+            Assert.That(client.EntMan.System<SharedUserInterfaceSystem>().TryGetOpenUi(cPalette, Content.Shared._VG.NanoUI.VgNanoUiKey.Key,
+                out Content.Client._VG.NanoUI.VgNanoBoundUserInterface? bui), "the palette window opened");
+            Assert.That(bui!.Window!.View.Errors, Is.Empty);
         });
 
         await pair.CleanReturnAsync();

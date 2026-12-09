@@ -1,0 +1,51 @@
+<!-- vg13's painting window (code/modules/html_interface/paintTool/canvas.tmpl, canvas.js, paintTool.js). Data: VgCanvasSystem.OnNanoData. -->
+<hbox gap="12">
+  <vbox gap="4">
+    <painting id="canvas" cols="{{width}}" rows="{{height}}" bitmap="{{bitmap}}" nanomap="{{nanomap}}" version="{{version}}"
+      color="{{(palette[local.pick ?? pick] ?? palette[pick]).color}}" light="{{(palette[local.pick ?? pick] ?? palette[pick]).light}}"
+      strength="{{local.strength ?? maxStrength}}" grid="{{local.grid}}" enabled="{{canPaint}}"/>
+    <row label="Opacity:" labelwidth="70">
+      <number local="strength" value="{{maxStrength}}" min="{{minStrength}}" max="{{maxStrength}}" step="0.05" round="2"/>
+    </row>
+    <button local="grid" value="{{!local.grid}}" selected="{{local.grid}}" icon="pencil">Toggle grid</button>
+    <hbox gap="6" valign="center">
+      <button swatch="{{(palette[local.pick ?? pick] ?? palette[pick]).color}}" border="{{(palette[local.pick ?? pick] ?? palette[pick]).border}}" size="32"
+        tooltip="{{(palette[local.pick ?? pick] ?? palette[pick]).text}}"/>
+      <flow>
+        {{for p, i in palette}}
+          <button swatch="{{p.color}}" border="{{p.border}}" size="20" local="pick" value="{{i}}" act="newcolor" arg-index="{{i}}"
+            selected="{{i == (local.pick ?? pick)}}" tooltip="{{p.text}}"/>
+        {{/for}}
+      </flow>
+    </hbox>
+    {{if !canPaint}}<notice>You need something to paint with in your hand.</notice>{{/if}}
+  </vbox>
+  <vbox width="280">
+    <tabs local="tab">
+      <tab id="info" title="Info">
+        <row label="Size:" labelwidth="60">{{width}}x{{height}}</row>
+        <space size="4"/>
+        <b>Title:</b><br/>
+        <input local="title" value="{{title}}" width="260"/>
+        ({{len(local.title ?? title)}}/52)
+        <space size="4"/>
+        <b>Author:</b><br/>
+        <input local="author" value="{{author}}" width="260"/>
+        ({{len(local.author ?? author)}}/52)
+        <space size="4"/>
+        <b>Description:</b><br/>
+        <textarea local="description" value="{{description}}" height="110"/>
+        ({{len(local.description ?? description)}}/1024)
+        <space size="8"/>
+        <button act="save" include="canvas" icon="disk" enabled="{{canPaint}}"
+          arg-title="{{local.title ?? title}}" arg-author="{{local.author ?? author}}" arg-description="{{local.description ?? description}}">Save changes</button>
+      </tab>
+      <tab id="import" title="Import">
+        <paintingtools for="canvas" panel="import" tablocal="tab"/>
+      </tab>
+      <tab id="template" title="Template">
+        <paintingtools for="canvas" panel="template"/>
+      </tab>
+    </tabs>
+  </vbox>
+</hbox>

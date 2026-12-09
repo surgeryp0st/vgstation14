@@ -55,6 +55,9 @@ public sealed class VgNanoButton : ContainerButton
 
     public readonly BoxContainer Content = new() { Orientation = BoxContainer.LayoutOrientation.Horizontal };
     public readonly TextureRect Icon = new() { Visible = false, Stretch = TextureRect.StretchMode.KeepCentered };
+
+    /// <summary>A square of colour (<c>swatch="#hex"</c>, framed in <c>border</c>): a paint colour to pick.</summary>
+    public readonly PanelContainer Swatch = new() { Visible = false, MinSize = new Vector2(16, 16), VerticalAlignment = VAlignment.Center };
     public readonly Label Label = new() { VAlign = Label.VAlignMode.Center };
 
     /// <summary>The tag this button was drawn from (its action and arguments).</summary>
@@ -86,6 +89,7 @@ public sealed class VgNanoButton : ContainerButton
         Icon.MinSize = new Vector2(18, 18);
         Icon.Margin = new Thickness(-2, 0, 2, 0);
         Theme = _theme;
+        Content.AddChild(Swatch);
         Content.AddChild(Icon);
         Content.AddChild(Label);
         AddChild(Content);

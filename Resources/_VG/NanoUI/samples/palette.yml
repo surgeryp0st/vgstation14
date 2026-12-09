@@ -1,0 +1,5 @@
+# Sample data for palette.nano: vgnano_preview palette palette
+paint_colours:
+- {tag: 0, base_color: "#FF0000", nano_paint: "#161616"}
+- {tag: 1, base_color: "#FFBF80", nano_paint: "#999999"}
+- {tag: 2, base_color: "#00FF88", nano_paint: "#FFFFFF"}

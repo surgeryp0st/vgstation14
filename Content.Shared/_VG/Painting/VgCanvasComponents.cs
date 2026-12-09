@@ -164,67 +164,6 @@ public sealed class VgPaintUtensil
 }
 
 [Serializable, NetSerializable]
-public enum VgCanvasUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
-public enum VgPaletteUiKey : byte
-{
-    Key,
-}
-
-/// <summary>The server tells the painter what they're painting with (vg13 canvas_init_inputs).</summary>
-[Serializable, NetSerializable]
-public sealed class VgCanvasUtensilMessage(VgPaintUtensil utensil) : BoundUserInterfaceMessage
-{
-    public readonly VgPaintUtensil Utensil = utensil;
-}
-
-/// <summary>vg13 Topic(): the painter saves their work.</summary>
-[Serializable, NetSerializable]
-public sealed class VgCanvasSubmitMessage(List<Color> bitmap, List<Color> nanomap, string title, string author, string description)
-    : BoundUserInterfaceMessage
-{
-    public readonly List<Color> Bitmap = bitmap;
-    public readonly List<Color> Nanomap = nanomap;
-    public readonly string Title = title;
-    public readonly string Author = author;
-    public readonly string Description = description;
-}
-
-/// <summary>vg13 Topic() newcolor: picking a colour in the painting window puts it on the brush.</summary>
-[Serializable, NetSerializable]
-public sealed class VgCanvasPickColorMessage(Color color, VgPaintLight light) : BoundUserInterfaceMessage
-{
-    public readonly Color Color = color;
-    public readonly VgPaintLight Light = light;
-}
-
-[Serializable, NetSerializable]
-public sealed class VgPaletteApplyMessage(int index, float strength) : BoundUserInterfaceMessage
-{
-    public readonly int Index = index;
-    public readonly float Strength = strength;
-}
-
-[Serializable, NetSerializable]
-public sealed class VgPaletteDuplicateMessage(int index) : BoundUserInterfaceMessage
-{
-    public readonly int Index = index;
-}
-
-[Serializable, NetSerializable]
-public sealed class VgPaletteDeleteMessage(int index) : BoundUserInterfaceMessage
-{
-    public readonly int Index = index;
-}
-
-[Serializable, NetSerializable]
-public sealed class VgPaletteWashMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
 public sealed partial class VgCanvasSubmitDoAfterEvent : SimpleDoAfterEvent;
 
 /// <summary>Pouring a container over a canvas, covering it with a roller, cleaning it with soap, unframing it.</summary>

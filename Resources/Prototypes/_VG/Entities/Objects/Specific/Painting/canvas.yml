@@ -14,10 +14,16 @@
     sprite: _VG/obj/painting_items.rsi
     heldPrefix: painting
     size: Normal
+  - type: VgNanoUi
+    template: canvas
+    width: 900
+    height: 640
   - type: UserInterface
     interfaces:
-      enum.VgCanvasUiKey.Key:
-        type: VgCanvasBoundUserInterface
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
 
 - type: entity
   abstract: true
@@ -49,10 +55,16 @@
         hard: false
         mask:
         - MachineMask
+  - type: VgNanoUi
+    template: canvas
+    width: 900
+    height: 640
   - type: UserInterface
     interfaces:
-      enum.VgCanvasUiKey.Key:
-        type: VgCanvasBoundUserInterface
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: Wood
@@ -274,10 +286,16 @@
     heldPrefix: palette
     size: Small
   - type: VgPalette
+  - type: VgNanoUi
+    template: palette
+    width: 580
+    height: 410
   - type: UserInterface
     interfaces:
-      enum.VgPaletteUiKey.Key:
-        type: VgPaletteBoundUserInterface
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
   - type: PhysicalComposition
     materialComposition:
       Wood: 245

@@ -66,3 +66,29 @@ vg-palette-window-wash = Wash the brush
 
 # Options
 vg-ui-options-paint-stroke-by-click = Paint roller strokes face the part of the tile you click
+
+# The painting window's Import and Template tabs (vg13 canvas.tmpl)
+vg-painting-help = Help
+vg-painting-import = Import
+vg-painting-import-button = Import template
+vg-painting-export = Export
+vg-painting-export-button = Export painting as template
+vg-painting-import-help = Templates split a painting into regions of one colour and say which region each pixel belongs to, so that the Template tab can paint a whole region at once. A template is written like {"{"}"w":2,"h":2,"rgn":[{"{"}"clr":"#ff0000","txt":"A"{"}"},{"{"}"clr":"#0000ff","txt":""{"}"}],"bmp":[1,0,1,1]{"}"}: "rgn" lists the regions, each with a colour hint ("clr") and some text ("txt"); "bmp" gives each pixel's region by its place in that list, counting from 0. The optional "w" and "h" are the template's width and height (a width keeps its shape on a canvas of another size), and "ox" and "oy" its starting offset. You can also export your painting as a template, though it may come out with dozens of regions and no descriptions.
+vg-painting-template-help = Import a template on the Import tab and its regions are listed here. X and Y move the template over the canvas; at (0, 0) its top left corner is the canvas's. Paint Over paints a region with the colour and opacity you have selected: each comes with a colour hint to match, and hopefully some text saying what it is (the info button). Move a region to Done to get it out of the way, and back if it needs touching up.
+vg-painting-template-none = No template imported yet: use the Import tab.
+vg-painting-template-info = Info
+vg-painting-template-size = Size: {$w}x{$h}
+vg-painting-template-pending = In Progress
+vg-painting-template-done = Done
+vg-painting-template-paint-over = Paint Over
+vg-painting-template-gibberish = That's gibberish, not a template.
+vg-painting-template-unparsable = The template could not be read: {$error}
+vg-painting-template-no-rgn = The template has no "rgn".
+vg-painting-template-empty-rgn = The template's "rgn" is empty or not a list.
+vg-painting-template-no-bmp = The template has no "bmp".
+vg-painting-template-empty-bmp = The template's "bmp" is empty or not a list.
+vg-painting-template-lint-width = Note: the template's bitmap ({$pixels}px) doesn't match the canvas's width ({$width}px), so it will likely be deformed.
+vg-painting-template-lint-size = Note: the template's bitmap ({$pixels}px) doesn't match the canvas's size ({$width}x{$height} = {$size}px).
+vg-painting-template-lint-own-width = Note: the template's bitmap ({$pixels}px) doesn't match its own width ({$width}px), so it will likely be deformed.
+vg-painting-template-lint-own-size = Note: the template's bitmap ({$pixels}px) doesn't match its own size ({$width}x{$height} = {$size}px); the height may be wrong.
+vg-painting-template-lint-fit = Note: the template ({$w}x{$h}) won't fit the canvas ({$width}x{$height}).

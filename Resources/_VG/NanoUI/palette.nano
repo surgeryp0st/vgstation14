@@ -1,0 +1,19 @@
+<!-- vg13's palette (nano/templates/palette.tmpl, code/modules/painting/palette.dm). Data: VgCanvasSystem.OnPaletteNanoData. -->
+<h3>Palette</h3>
+<row label="Mixing:" labelwidth="70" tooltip="Mixing onto a brush that has paint on it: toward 0 the palette's colour, toward 1 the brush's.">
+  <number local="mix" value="0.5" min="0" max="1" step="0.05" round="2"/>
+</row>
+{{for c in paint_colours}}
+  <row wide>
+    <hbox gap="2" valign="center">
+      <button swatch="{{c.base_color}}" border="{{c.nano_paint}}" size="18"/>
+      <button act="colour" arg-colour="{{c.tag}}" arg-act="apply" arg-strength="{{local.mix ?? 0.5}}">Apply</button>
+      <button act="colour" arg-colour="{{c.tag}}" arg-act="duplicate">Duplicate</button>
+      <button act="colour" arg-colour="{{c.tag}}" arg-act="delete">Delete</button>
+    </hbox>
+  </row>
+{{empty}}
+  No colours in palette yet.
+{{/for}}
+<h3>---</h3>
+<button act="wash_pencil">Wash pencil</button>

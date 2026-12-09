@@ -333,6 +333,8 @@ public sealed class VgNanoRenderer(VgNanoView view)
             "canvas" => Canvas(node, old),
             "img" => Img(node, old),
             "photo" => Photo(node, old),
+            "painting" => Painting(node, old),
+            "paintingtools" => PaintingTools(node, old),
             _ => Unknown(node, style, old),
         };
 
@@ -565,6 +567,19 @@ public sealed class VgNanoRenderer(VgNanoView view)
         var texture = icon.Length > 0 ? VgNanoStyle.RsiState(VgNanoStyle.IconRsi, icon) : null;
         button.Icon.Texture = texture;
         button.Icon.Visible = texture != null;
+        var swatch = node.Has("swatch") ? VgNanoPainting.Hex(node.AttrText("swatch")) : null;
+        button.Swatch.Visible = swatch != null;
+        if (swatch != null)
+        {
+            var size = (float) node.AttrNumber("size", 16);
+            button.Swatch.MinSize = button.Swatch.SetSize = new Vector2(size, size);
+            button.Swatch.PanelOverride = new StyleBoxFlat
+            {
+                BackgroundColor = swatch.Value.WithAlpha(1f),
+                BorderColor = VgNanoPainting.Hex(node.AttrText("border")) ?? Color.Black,
+                BorderThickness = new Thickness(node.Has("border") ? 2 : 1),
+            };
+        }
         button.Label.Text = view.Confirming == button ? Loc.GetString("vg-nano-confirm") : text;
         button.Label.Visible = button.Label.Text.Length > 0;
         button.Selected = node.AttrFlag("selected");
@@ -624,9 +639,19 @@ public sealed class VgNanoRenderer(VgNanoView view)
                 var bar = Reuse(old, "number:bar", () =>
                 {
                     var b = new VgNanoNumber();
-                    b.OnValueSet += (n, v) => view.SendNumber(n.Node, v);
+                    b.OnValueSet += (n, v) =>
+                    {
+                        // local= keeps it client-side, like a local input.
+                        if (n.Node?.Has("local") == true)
+                            view.SetLocal(n.Node.AttrText("local"), VgNanoValue.Of(Math.Clamp(v, n.Min, n.Max)));
+                        else
+                            view.SendNumber(n.Node, v);
+                    };
                     return b;
                 });
+                var localNumber = node.Has("local");
+                if (localNumber && view.Locals.TryGetValue(node.AttrText("local"), out var lv))
+                    value = lv.AsNumber();
                 bar.Node = node;
                 bar.Min = min;
                 bar.Max = max;
@@ -634,7 +659,7 @@ public sealed class VgNanoRenderer(VgNanoView view)
                 bar.Places = node.Has("round") ? places : Math.Max(0, (int) -Math.Floor(Math.Log10(bar.Step) + 1e-9));
                 bar.Unit = unit;
                 bar.Fill = VgNanoStyle.NamedColor(node.AttrText("color")) ?? VgNanoStyle.Link;
-                bar.Disabled = !enabled || !view.Interactive;
+                bar.Disabled = !enabled || !localNumber && !view.Interactive;
                 bar.ToolTip = node.Has("tooltip") ? node.AttrText("tooltip") : Loc.GetString("vg-nano-number-tooltip");
                 bar.SetServerValue(value);
                 bar.UpdateLabel();
@@ -781,6 +806,22 @@ public sealed class VgNanoRenderer(VgNanoView view)
         photo.Tint = node.AttrFlag("tint");
         photo.Show(new NetEntity((int) node.AttrNumber("id", 0)), (int) node.AttrNumber("size", 3));
         return photo;
+    }
+
+    /// <summary>A canvas to paint on (vg13's paintTool.js); see <see cref="VgNanoPainting"/>.</summary>
+    private Control Painting(NanoNode node, Control? old)
+    {
+        var painting = Reuse(old, "painting", () => new VgNanoPainting(view));
+        painting.Apply(node);
+        return painting;
+    }
+
+    /// <summary>vg13's Import and Template tabs for a <c>&lt;painting&gt;</c>; see <see cref="VgNanoPaintingTools"/>.</summary>
+    private Control PaintingTools(NanoNode node, Control? old)
+    {
+        var tools = Reuse(old, "paintingtools:" + node.AttrText("panel"), () => new VgNanoPaintingTools(view, node.AttrText("panel")));
+        tools.Apply(node);
+        return tools;
     }
 
     private Control Canvas(NanoNode node, Control? old)

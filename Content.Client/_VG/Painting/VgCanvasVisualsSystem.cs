@@ -163,8 +163,6 @@ public sealed class VgCanvasVisualsSystem : EntitySystem
     {
         UpdatePalette(ent);
         _item.VisualsChanged(ent);
-        if (_ui.TryGetOpenUi<VgPaletteBoundUserInterface>(ent.Owner, VgPaletteUiKey.Key, out var bui))
-            bui.Refresh();
     }
 
     /// <summary>vg13 palette update_icon(): a dab of each colour, twelve places round the palette.</summary>

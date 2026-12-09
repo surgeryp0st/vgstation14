@@ -52,6 +52,9 @@ public sealed partial class VgNanoView : BoxContainer
     /// <summary>Client-side state (<c>local.x</c>), kept across updates.</summary>
     public readonly Dictionary<string, VgNanoValue> Locals = new();
 
+    /// <summary>Controls with an <c>id</c> that other tags refer to (a <c>&lt;painting&gt;</c>).</summary>
+    public readonly Dictionary<string, Control> Named = new();
+
     /// <summary>A preview: nothing is sent and only client-side inputs work.</summary>
     public bool Preview;
 
@@ -267,6 +270,10 @@ public sealed partial class VgNanoView : BoxContainer
             }
         }
 
+        // include="id": a control's own arguments go with it (a painting's pixels with its save button).
+        if (node.Has("include") && Named.TryGetValue(node.AttrText("include"), out var included) && included is IVgNanoArgs source)
+            source.AddArgs(args);
+
         OnAction?.Invoke(act, args);
         return true;
     }
@@ -297,4 +304,10 @@ public sealed partial class VgNanoView : BoxContainer
             Render();
         }
     }
+}
+
+/// <summary>A control whose state goes with an action that names it in <c>include</c>.</summary>
+public interface IVgNanoArgs
+{
+    void AddArgs(Dictionary<string, string> args);
 }
