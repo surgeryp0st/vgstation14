@@ -209,6 +209,12 @@ public sealed partial class VgNanoView : BoxContainer
         if (node == null)
             return;
 
+        if (node.Has("choose"))
+        {
+            Choose(node);
+            return;
+        }
+
         if (node.Has("local"))
         {
             // With an act too, the action goes out and the state changes with it (a pick from a list that closes it).
@@ -304,10 +310,35 @@ public sealed partial class VgNanoView : BoxContainer
             Render();
         }
     }
+
+    /// <summary>
+    ///     A button with <c>choose="local"</c> asks, as vg13's <c>input() as anything in list</c> does, which of its
+    ///     <c>options</c> (strings, or maps of value and text) to set that local to; <c>prompt</c> is the question.
+    /// </summary>
+    private void Choose(NanoNode node)
+    {
+        var values = new List<VgNanoValue>();
+        var texts = new List<string>();
+        var options = node.Attr("options");
+        foreach (var item in options.Kind == VgNanoKind.List ? options.Items! : new List<VgNanoValue>())
+        {
+            var map = item.Kind == VgNanoKind.Map;
+            var value = map ? item.Get("value") : item;
+            values.Add(value);
+            texts.Add(map && !item.Get("text").IsNull ? item.Get("text").AsText() : value.AsText());
+        }
+
+        var local = node.AttrText("choose");
+        var current = Locals.TryGetValue(local, out var now) ? now.AsText() : node.AttrText("value");
+        var window = new VgInputListWindow(Title, node.AttrText("prompt"), texts, values.FindIndex(v => v.AsText() == current),
+            index => SetLocal(local, values[index]));
+        window.OpenCentered();
+    }
 }
 
 /// <summary>A control whose state goes with an action that names it in <c>include</c>.</summary>
 public interface IVgNanoArgs
 {
     void AddArgs(Dictionary<string, string> args);
+
 }
