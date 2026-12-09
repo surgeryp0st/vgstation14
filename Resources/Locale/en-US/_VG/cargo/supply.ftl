@@ -46,3 +46,12 @@ vg-weigher-print = {CAPITALIZE(THE($machine))} prints out the weighed {$paper}.
 vg-weigher-has-manifest = There is a manifest currently inserted.
 vg-weigher-slot = There is a slot available for a manifest to be inserted.
 vg-supply-printed-request = Printed request #{$id}.
+
+# vg13's merch computer (code/game/machinery/computer/store.dm).
+vg-merch-busy = Currently processing another transaction.
+vg-merch-fail-checkout = You fail to check out the {$item}.
+vg-merch-done = Transaction complete! Enjoy your {$item}.
+vg-merch-cant-charge = Unable to charge your account.
+vg-merch-sold-out = That item is sold out.
+vg-merch-unavailable = That item is not available to you.
+vg-merch-need-pin = Your account needs its PIN: type it in above the store.

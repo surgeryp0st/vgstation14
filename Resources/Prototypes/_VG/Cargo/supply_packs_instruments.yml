@@ -1,0 +1,196 @@
+# SS14's instrument crates and instruments, kept as supply packs (the user, 2026-12-08: the only SS14 crates to keep).
+# Hand-written; prices are SS14's divided by 100. A crate pack is SS14's own crate, which fills itself; a big instrument
+# comes in one of vg13's large crates.
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentVariety
+  name: "Variety instrument collection"
+  description: "Get your sad station movin' and groovin' with this catch-all variety pack! Contains seven different instruments."
+  group: "Hospitality"
+  cost: 20
+  container: CrateFunInstrumentsVariety
+  containerName: "variety instrument collection"
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentBrass
+  name: "Brass instrument ensemble crate"
+  description: "Bring some jazz to the station with the brass ensemble. Contains a variety of brass instruments for the whole station to play."
+  group: "Hospitality"
+  cost: 10
+  container: CrateFunInstrumentsBrass
+  containerName: "brass instrument ensemble crate"
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentString
+  name: "String instrument ensemble crate"
+  description: "Pluck or pick, slap or shred! Play a smooth melody or melt peoples' faces with this package of stringed instruments."
+  group: "Hospitality"
+  cost: 20
+  container: CrateFunInstrumentsString
+  containerName: "string instrument ensemble crate"
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentWoodwind
+  name: "Woodwind instrument ensemble crate"
+  description: "If atmos is good at their job, use air to play music with these woodwind instruments! Real wood not guaranteed with every item."
+  group: "Hospitality"
+  cost: 20
+  container: CrateFunInstrumentsWoodwind
+  containerName: "woodwind instrument ensemble crate"
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentKeyedPercussion
+  name: "Keyed/percussion instrument ensemble crate"
+  description: "Hit some keys with some sticks or your hands, with this Keyed and Percussion instrument ensemble crate."
+  group: "Hospitality"
+  cost: 20
+  container: CrateFunInstrumentsKeyedPercussion
+  containerName: "keyed/percussion instrument ensemble crate"
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentSpecial
+  name: "Special instrument collector's crate"
+  description: "Create some noise with this special collection of arguably-instruments! Centcomm is not responsible for any trauma caused by the contents."
+  group: "Hospitality"
+  cost: 22
+  container: CrateFunInstrumentsSpecial
+  containerName: "special instrument collector's crate"
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentRandom
+  name: "Random instrument collection"
+  description: "A box containing several randomly curated instruments, hand picked by Centcomm's top musicians!"
+  group: "Hospitality"
+  cost: 20
+  container: CrateFunInstrumentsRandom
+  containerName: "random instrument collection"
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentChurchOrgan
+  name: "Church organ"
+  description: "This thing really blows!"
+  group: "Hospitality"
+  cost: 8
+  container: VgLargeCrate
+  containerName: "church organ crate"
+  contains: [ ChurchOrganInstrument ]
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentPiano
+  name: "Piano"
+  description: "Play Needles Piano Now."
+  group: "Hospitality"
+  cost: 8
+  container: VgLargeCrate
+  containerName: "piano crate"
+  contains: [ PianoInstrument ]
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentUprightPiano
+  name: "Upright piano"
+  description: "I said Piannie!"
+  group: "Hospitality"
+  cost: 8
+  container: VgLargeCrate
+  containerName: "upright piano crate"
+  contains: [ UprightPianoInstrument ]
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentVibraphone
+  name: "Vibraphone"
+  description: "Good vibes all around."
+  group: "Hospitality"
+  cost: 8
+  container: VgLargeCrate
+  containerName: "vibraphone crate"
+  contains: [ VibraphoneInstrument ]
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentMarimba
+  name: "Marimba"
+  description: "A marimba."
+  group: "Hospitality"
+  cost: 8
+  container: VgLargeCrate
+  containerName: "marimba crate"
+  contains: [ MarimbaInstrument ]
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentTuba
+  name: "Tuba"
+  description: "The big daddy of the brass family. Standing next to its majesty makes you feel insecure."
+  group: "Hospitality"
+  cost: 8
+  container: VgLargeCrate
+  containerName: "tuba crate"
+  contains: [ TubaInstrument ]
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentHarp
+  name: "Harp"
+  description: "Plucking at the strings cuts your fingers, but at least the music is pretty."
+  group: "Hospitality"
+  cost: 8
+  container: VgLargeCrate
+  containerName: "harp crate"
+  contains: [ HarpInstrument ]
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentTimpani
+  name: "Timpani"
+  description: "It goes BOOM BOOM BOOM BOOM!"
+  group: "Hospitality"
+  cost: 8
+  container: VgLargeCrate
+  containerName: "timpani crate"
+  contains: [ TimpaniInstrument ]
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentTaiko
+  name: "Taiko"
+  description: "A large drum. Looking at it fills you with the urge to slap it."
+  group: "Hospitality"
+  cost: 8
+  container: VgLargeCrate
+  containerName: "taiko crate"
+  contains: [ TaikoInstrument ]
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentContrabass
+  name: "Contrabass"
+  description: "Perfect for laying down a nice jazzy beat."
+  group: "Hospitality"
+  cost: 8
+  container: VgLargeCrate
+  containerName: "contrabass crate"
+  contains: [ ContrabassInstrument ]
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentMinimoog
+  name: "Minimoog"
+  description: "This is a minimoog, like a space piano, but more spacey!"
+  group: "Hospitality"
+  cost: 8
+  container: VgLargeCrate
+  containerName: "minimoog crate"
+  contains: [ MinimoogInstrument ]
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentTomDrums
+  name: "Tom drums"
+  description: "Where'd the rest of the kit go?"
+  group: "Hospitality"
+  cost: 8
+  container: VgLargeCrate
+  containerName: "tom drums crate"
+  contains: [ TomDrumsInstrument ]
+
+- type: vgSupplyPack
+  id: VgSupplyInstrumentBigDrums
+  name: "Drum kit"
+  description: "Ba dum tss!"
+  group: "Hospitality"
+  cost: 15
+  container: VgLargeCrate
+  containerName: "drum kit crate"
+  contains: [ BigDrumsInstrument ]

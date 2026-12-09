@@ -570,6 +570,7 @@ atoms:
   /obj/machinery/computer/supplycomp: {proto: VgSupplyConsole}
   /obj/machinery/crate_weigher: {proto: VgCrateWeigher}
   /obj/machinery/computer/ordercomp: {proto: VgOrderConsole}
+  /obj/machinery/computer/merch: {proto: VgMerchComputer}
   /obj/machinery/r_n_d/fabricator/mechanic_fab/autolathe: {proto: Autolathe}
   /obj/machinery/media/jukebox/bar: {proto: Jukebox}
   /obj/structure/painting: {proto: VgPainting, paint: true}

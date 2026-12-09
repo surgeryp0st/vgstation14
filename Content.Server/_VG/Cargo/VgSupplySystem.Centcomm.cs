@@ -72,8 +72,8 @@ public sealed partial class VgSupplySystem
 
     public static readonly TimeSpan OrderDelayMin = TimeSpan.FromMinutes(20);
     public static readonly TimeSpan OrderDelayMax = TimeSpan.FromMinutes(40);
-    private static readonly SoundSpecifier TwoBeep = new SoundPathSpecifier("/Audio/_VG/machines/twobeep.ogg");
-    private static readonly SoundSpecifier Info = new SoundPathSpecifier("/Audio/_VG/machines/info.ogg");
+    private static readonly SoundSpecifier TwoBeep = new SoundPathSpecifier("/Audio/_VG/Machines/twobeep.ogg");
+    private static readonly SoundSpecifier Info = new SoundPathSpecifier("/Audio/_VG/Machines/info.ogg");
 
     /// <summary>vg13's current_centcomm_order_id.</summary>
     public int CentcommOrderId = 124901;

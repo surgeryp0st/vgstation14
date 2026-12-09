@@ -1,0 +1,85 @@
+# Central Command's store, sold on the merch computer (vg13's /datum/storeitem, code/modules/store/items.dm), with
+# vg13's names, descriptions, prices and categories. Left out until the port has them: the fast-food menus, lunchboxes,
+# DIY soda, canned bread, gift wrap, the collectable switchtool, the boombox, the lockable diskette boxes, loot boxes,
+# une cards, the ROGANbot, the black and colourful face masks, the robotics labcoat and suit, the wallet, the mounted
+# poster and painting, the critter cage, Zam's biscuits and dinners, and the Valentine's chocolate bar.
+
+- type: vgStoreItem
+  id: VgStorePen
+  name: Pen
+  description: Just a simple pen.
+  entity: Pen
+  cost: 2
+  category: Tools
+
+- type: vgStoreItem
+  id: VgStoreSoap
+  name: Soap
+  description: Guarranted for at least 20 scrubbings.
+  entity: Soap
+  cost: 30
+  category: Tools
+
+- type: vgStoreItem
+  id: VgStoreDisketteBox
+  name: Diskette Box
+  description: A box for storing data disks. Comes with a few useless blank disks.
+  entity: VgBoxDataDisks
+  cost: 20
+  category: Electronics
+
+- type: vgStoreItem
+  id: VgStoreCameraCartridge
+  name: PDA Camera Cartridge
+  description: All the fun of an old camera, now on a tiny cartridge inside your microcomputer! Printer not included.
+  entity: VgCartridgeCamera
+  cost: 60
+  category: Electronics
+
+- type: vgStoreItem
+  id: VgStoreSnapPops
+  name: Snap-Pops
+  description: "Ten-thousand-year-old chinese fireworks: IN SPACE!"
+  entity: SnapPopBox
+  cost: 10
+  category: Toys
+
+- type: vgStoreItem
+  id: VgStoreCrayons
+  name: Crayons
+  description: Let security know how they're doing by scrawling lovenotes all over their hallways.
+  entity: CrayonBox
+  cost: 15
+  category: Toys
+
+- type: vgStoreItem
+  id: VgStoreBeachBall
+  name: Beach Ball
+  description: Summer up your office with this cheap vinyl beachball made by prisoners!
+  entity: BeachBall
+  cost: 5
+  category: Toys
+
+- type: vgStoreItem
+  id: VgStoreFaceMask
+  name: Face Mask
+  description: Protects you from both contracting or spreading airborne diseases, at the cost of looking like a virologist.
+  entity: ClothingMaskSterile
+  cost: 5
+  category: Clothing
+
+- type: vgStoreItem
+  id: VgStoreWristwatch
+  name: Wristwatch
+  description: A wristwatch with a red leather strap.
+  entity: Wristwatch
+  cost: 50
+  category: Clothing
+
+- type: vgStoreItem
+  id: VgStorePhotoAlbum
+  name: Photo Album
+  description: Clearly all your photos of the clown's shenanigans deserve this investment.
+  entity: VgPhotoAlbum
+  cost: 30
+  category: Luxury

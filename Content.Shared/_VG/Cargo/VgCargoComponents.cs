@@ -102,10 +102,10 @@ public sealed partial class VgCrateWeigherComponent : Component
     public TimeSpan PrintDelay = TimeSpan.FromSeconds(1);
 
     [DataField]
-    public SoundSpecifier Spring = new SoundPathSpecifier("/Audio/_VG/effects/spring.ogg");
+    public SoundSpecifier Spring = new SoundPathSpecifier("/Audio/_VG/Effects/spring.ogg");
 
     [DataField]
-    public SoundSpecifier Chime = new SoundPathSpecifier("/Audio/_VG/machines/chime.ogg");
+    public SoundSpecifier Chime = new SoundPathSpecifier("/Audio/_VG/Machines/chime.ogg");
 
     public EntityUid? Crate;
     public TimeSpan? PrintAt;

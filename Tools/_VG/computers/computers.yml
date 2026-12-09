@@ -26,6 +26,7 @@ ComputerCargoOrdersMedical: {state: request, existing: VgOrderConsole}
 ComputerCargoOrdersScience: {state: request, existing: VgOrderConsole}
 ComputerCargoOrdersSecurity: {state: request, existing: VgOrderConsole}
 ComputerCargoOrdersService: {state: request, existing: VgOrderConsole}
+VgMerchComputer: {state: store, existing: VgMerchComputer}
 ComputerSurveillanceCameraMonitor: {state: cameras, path: /obj/machinery/computer/security}
 ComputerRoboticsControl: {state: robot, path: /obj/machinery/computer/robotics}
 StationAiUploadComputer: {state: upload, path: /obj/machinery/computer/aiupload}

@@ -166,6 +166,7 @@ public sealed class VgSupplyTest
     /// <summary>Both consoles' windows draw on the client with no template errors, the catalogue open on a pack.</summary>
     [TestCase("VgSupplyConsole")]
     [TestCase("VgOrderConsole")]
+    [TestCase("VgMerchComputer")]
     public async Task ConsoleWindowDraws(string proto)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
@@ -395,6 +396,67 @@ public sealed class VgSupplyTest
             packs.Refill((machine, comp), pack, packComp);
             Assert.That(vending.GetAllInventory(machine, comp).Sum(e => e.Amount), Is.EqualTo(full));
             Assert.That(entMan.Deleted(pack) || entMan.IsQueuedForDeletion(pack));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>Every store item exists, and the merch computer beams what it sells onto its tile.</summary>
+    [Test]
+    public async Task MerchComputerSells()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var entMan = server.EntMan;
+            var merch = entMan.System<VgMerchSystem>();
+            var items = server.ProtoMan.EnumeratePrototypes<VgStoreItemPrototype>().ToList();
+            Assert.That(items, Has.Count.GreaterThan(5));
+            var computer = entMan.SpawnEntity("VgMerchComputer", map.GridCoords);
+            foreach (var item in items)
+            {
+                Assert.That(server.ProtoMan.HasIndex<EntityPrototype>(item.Entity), item.ID);
+                Assert.That(VgStoreItemPrototype.Categories, Does.Contain(item.Category), item.ID);
+                var thing = merch.Deliver(computer, item);
+                Assert.That(entMan.GetComponent<MetaDataComponent>(thing).EntityPrototype!.ID, Is.EqualTo(item.Entity.Id));
+                entMan.DeleteEntity(thing);
+            }
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>The instrument packs SS14 kept make crates that hold instruments.</summary>
+    [Test]
+    public async Task InstrumentPacksHoldInstruments()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var crates = new System.Collections.Generic.List<EntityUid>();
+
+        await server.WaitAssertion(() =>
+        {
+            var supply = server.EntMan.System<VgSupplySystem>();
+            foreach (var pack in server.ProtoMan.EnumeratePrototypes<VgSupplyPackPrototype>().Where(p => p.ID.StartsWith("VgSupplyInstrument")))
+                crates.Add(supply.SpawnOrder(new VgSupplyOrder { Number = 1, Pack = pack.ID, OrderedBy = "Tester" }, map.GridCoords)!.Value);
+            Assert.That(crates, Has.Count.EqualTo(20));
+        });
+        await server.WaitRunTicks(2);
+        await server.WaitAssertion(() =>
+        {
+            var entMan = server.EntMan;
+            foreach (var crate in crates)
+            {
+                var inside = entMan.TryGetComponent<EntityStorageComponent>(crate, out var storage)
+                    ? storage.Contents.ContainedEntities
+                    : entMan.System<SharedContainerSystem>().GetContainer(crate, VgLargeCrateComponent.ContainerId).ContainedEntities;
+                Assert.That(inside.Any(e => entMan.HasComponent<Content.Server.Instruments.InstrumentComponent>(e)),
+                    entMan.GetComponent<MetaDataComponent>(crate).EntityName);
+            }
         });
 
         await pair.CleanReturnAsync();
