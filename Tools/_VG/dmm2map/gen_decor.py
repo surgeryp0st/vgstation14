@@ -187,11 +187,12 @@ def write_posters(looks):
         out += ["- type: entity", f"  id: {pid}", "  parent: VgPosterBase", f"  name: {json.dumps(name)}",
                 *([f"  description: {json.dumps(desc)}"] if desc else []), "  components:", "  - type: Sprite",
                 f"    state: {json.dumps(state)}", ""]
-    out += ["# A poster on a vg13 map: one of the ordinary designs, picked when the round starts.",
+    out += ["# A poster on a vg13 map: one of the ordinary designs, picked when the round starts (VgRandomPosterSystem keeps",
+            "# where the map draws it on the wall).",
             "- type: entity", "  parent: MarkerBase", "  id: VgPosterRandom", "  name: random vg13 poster",
             "  components:", "  - type: Sprite", "    layers:", "    - state: red",
             f"    - sprite: _VG/{rsi_path(icon)}", f"      state: {json.dumps(wanted['/datum/poster/special/goldstar'])}",
-            "  - type: RandomSpawner", "    offset: 0", "    prototypes:", *[f"    - {p}" for p in ordinary], ""]
+            "  - type: VgRandomPoster", "    prototypes:", *[f"    - {p}" for p in ordinary], ""]
     with open(POSTERS, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(out))
     return manifest

@@ -51,6 +51,7 @@ public sealed partial class VgLightFixtureSystem : EntitySystem
     [Dependency] private SharedLightBulbSystem _bulbs = default!;
     [Dependency] private SharedMapSystem _maps = default!;
     [Dependency] private SharedPoweredLightSystem _fixtures = default!;
+    [Dependency] private Content.Server._VG.WallMount.VgLightSwitchSystem _switches = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TagSystem _tags = default!;
     [Dependency] private Content.Shared.Tools.Systems.SharedToolSystem _tools = default!;
@@ -160,6 +161,7 @@ public sealed partial class VgLightFixtureSystem : EntitySystem
     /// <summary>vg13 New(): with map.broken_lights, prob(break_chance) of a broken light, quietly.</summary>
     private void OnMapInit(Entity<VgLightFixtureComponent> ent, ref MapInitEvent args)
     {
+        _switches.LightPutUp(ent);
         if (!_cfg.GetCVar(VgCCVars.BrokenLights) || ent.Comp.BreakChance <= 0
             || _fixtures.GetBulb(ent) is not { } bulb || !_random.Prob(ent.Comp.BreakChance / 100f))
             return;

@@ -4,6 +4,9 @@
   parent: ShuttersNormal
   id: VgShutters
   components:
+  # vg13 open_layer BELOW_TABLE_LAYER: an open shutter is drawn under the windows, grilles and tables over it.
+  - type: Door
+    openDrawDepth: HighFloorObjects
   - type: Sprite
     sprite: _VG/obj/doors/shutters.rsi
     layers:
@@ -17,6 +20,8 @@
   parent: ShuttersNormalOpen
   id: VgShuttersOpen
   components:
+  - type: Door
+    openDrawDepth: HighFloorObjects
   - type: Sprite
     sprite: _VG/obj/doors/shutters.rsi
     layers:

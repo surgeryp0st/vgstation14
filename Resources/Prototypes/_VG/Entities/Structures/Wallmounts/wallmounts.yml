@@ -131,9 +131,9 @@
       map: ["enum.WiresVisualLayers.MaintenancePanel"]
       visible: false
 
-# vg13 light switch: turns the area's lights on and off. Here it switches the lights on its APC's network.
+# vg13 light switch (lightswitch.dm): turns every light of its area on and off (VgLightSwitchSystem).
 - type: entity
-  parent: ApcNetSwitch
+  parent: BaseStructure
   id: VgLightSwitch
   name: light switch
   description: It turns lights on and off. What are you, simple?
@@ -147,26 +147,46 @@
     directionalVisibility: false
   - type: Sprite
     sprite: _VG/obj/light_switch.rsi
+    drawdepth: WallMountedItems
     noRot: true
-    offset: 0, 0
     layers:
-    - map: [ "shaded" ]
-      state: light0
-    - map: [ "unshaded" ]
-      state: light0
-      visible: false
+    - state: light1
+      map: ["enum.VgLightSwitchVisuals.State"]
+  - type: Icon
+    sprite: _VG/obj/light_switch.rsi
+    state: light1
+  - type: Appearance
   - type: GenericVisualizer
     visuals:
-      enum.SwitchVisuals.Visuals:
-        shaded:
-          True: { state: light1 }
-          False: { state: light0 }
+      enum.VgLightSwitchVisuals.State:
+        enum.VgLightSwitchVisuals.State:
+          On: { state: light1 }
+          Off: { state: light0 }
+          Unpowered: { state: light-p }
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+        mask:
+        - MachineMask
+  - type: ApcPowerReceiver
+    powerLoad: 2
+  - type: ExtensionCableReceiver
+  - type: VgPowerChannel
+    channel: Lighting
+  - type: VgLightSwitch
 
-# vg13 door_control: a button that opens and closes the blast doors and airlocks it's linked to.
+# vg13 door_control (door_control.dm): opens and shuts the blast doors and shutters with its id_tag, or works the airlocks
+# with its id_tag nearby (VgDoorControlSystem).
 - type: entity
-  parent: SignalButton
+  parent: BaseStructure
   id: VgDoorControl
-  name: remote door control
+  name: remote door-control
   description: A remote control-switch for a door.
   placement:
     mode: SnapgridCenter
@@ -178,10 +198,53 @@
     directionalVisibility: false
   - type: Sprite
     sprite: _VG/obj/door_control.rsi
+    drawdepth: WallMountedItems
     noRot: true
-    offset: 0, 0
     layers:
     - state: doorctrl0
+      map: ["enum.VgDoorControlVisuals.State"]
+  - type: Icon
+    sprite: _VG/obj/door_control.rsi
+    state: doorctrl0
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgDoorControlVisuals.State:
+        enum.VgDoorControlVisuals.State:
+          Idle: { state: doorctrl0 }
+          Pressed: { state: doorctrl1 }
+          Denied: { state: doorctrl-denied }
+          Unpowered: { state: doorctrl-p }
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+        mask:
+        - MachineMask
+  - type: ApcPowerReceiver
+    powerLoad: 2
+  - type: ExtensionCableReceiver
+  - type: VgPowerChannel
+    channel: Environment
+  - type: AccessReader
+  - type: VgDoorControl
+
+# vg13 /obj/machinery/door_control/mapped/box_armoury: opens and shuts the armoury's windoors nearby.
+- type: entity
+  parent: VgDoorControl
+  id: VgDoorControlArmoury
+  name: windoor control
+  description: Open or close the windoors in the armoury.
+  components:
+  - type: VgDoorControl
+    idTag: IDTagBoxArmoury
+    range: 6
+    windoors: true
 
 - type: entity
   parent: ExtinguisherCabinetFilled

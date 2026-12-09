@@ -470,7 +470,8 @@
   - type: Sprite
     state: "vgposter7"
 
-# A poster on a vg13 map: one of the ordinary designs, picked when the round starts.
+# A poster on a vg13 map: one of the ordinary designs, picked when the round starts (VgRandomPosterSystem keeps
+# where the map draws it on the wall).
 - type: entity
   parent: MarkerBase
   id: VgPosterRandom
@@ -481,8 +482,7 @@
     - state: red
     - sprite: _VG/obj/posters.rsi
       state: "goldstar"
-  - type: RandomSpawner
-    offset: 0
+  - type: VgRandomPoster
     prototypes:
     - VgPosterBsposter1
     - VgPosterBsposter10
