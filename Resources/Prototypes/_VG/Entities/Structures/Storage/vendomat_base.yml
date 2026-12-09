@@ -1,0 +1,65 @@
+# vg13's vending machine recharge packs (code/game/machinery/vending_packs.dm): the generated packs
+# (vendomat_packs.yml, Tools/_VG/cargo/gen_vendomat_packs.py) are children of VgVendomatPack. Dragged onto their machine
+# they refill it (VgVendomatPackSystem).
+
+- type: entity
+  parent: BaseStructureDynamic
+  id: VgVendomatPack
+  name: Vending machine recharge pack
+  description: Drag it on a vending machine to replenish its products.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/vending_pack.rsi
+    state: generic
+    noRot: true
+  - type: Icon
+    sprite: _VG/obj/vending_pack.rsi
+    state: generic
+  - type: VgVendomatPack
+    target: VendingMachineVendomat
+  - type: Pullable
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: WoodMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 100
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+
+# vg13's /obj/structure/stackopacks: the packs a supply order brings, held in a coil that wirecutters or a blade remove.
+- type: entity
+  parent: VgLargeCrate
+  id: VgStackOPacks
+  name: stack of recharge packs
+  description: A bunch of hefty carboard boxes.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/storage/stackopack.rsi
+    state: stackopack
+  - type: Icon
+    sprite: _VG/obj/storage/stackopack.rsi
+    state: stackopack
+  - type: VgLargeCrate
+    wood: null
+    qualities: [ Cutting, Slicing ]
+    needTool: vg-stackopacks-need-cutter
+    openOthers: null
+    openSelf: vg-stackopacks-open
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: WoodMod

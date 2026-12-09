@@ -22,3 +22,27 @@ vg-supply-one-of = One of: {$items}
 vg-largecrate-need-crowbar = You need a crowbar to pry this open!
 vg-largecrate-pry-others = {$user} pries {$crate} open.
 vg-largecrate-pry-self = You pry open {$crate}.
+
+vg-stackopacks-need-cutter = You need some wirecutters to remove the coil first!
+vg-stackopacks-open = You remove the protective coil.
+
+# vg13's recharge packs (code/game/machinery/vending.dm MouseDropTo).
+vg-vendomat-anchor = You need to anchor the vending machine before you can refill it.
+vg-vendomat-wrong = This recharge pack isn't meant for this kind of vending machines.
+vg-vendomat-start = You start refilling the vending machine with the recharge pack's materials.
+vg-vendomat-done = You finish refilling the vending machine.
+
+# vg13's Central Command orders (code/datums/centcomm_orders).
+vg-centcomm-new = New Central Command request available!
+vg-centcomm-fulfilled = Central Command request fulfilled!
+
+# vg13's cargo forwarding (code/datums/cargo_forwarding.dm).
+vg-forward-done = {$name} forwarded successfully!
+vg-forward-failed = {$name} forwarded unsuccessfully! {$reason}. Reward docked.
+vg-forward-unfinished = Some forwarded crates aren't ready: crate or stamped, weighed manifest missing from the shuttle. Send it anyway?
+vg-weigher-add = You add {THE($paper)} to {THE($machine)}.
+vg-weigher-remove = You remove {THE($paper)} from {THE($machine)}.
+vg-weigher-print = {CAPITALIZE(THE($machine))} prints out the weighed {$paper}.
+vg-weigher-has-manifest = There is a manifest currently inserted.
+vg-weigher-slot = There is a slot available for a manifest to be inserted.
+vg-supply-printed-request = Printed request #{$id}.

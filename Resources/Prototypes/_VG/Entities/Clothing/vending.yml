@@ -155,21 +155,6 @@
   - type: Item
     sprite: _VG/obj/clothing/gloves/sonicman.rsi
 
-# vg13 /obj/item/clothing/gloves/white
-- type: entity
-  parent: ClothingHandsBase
-  id: VgClothingGlovesWhite
-  name: "white gloves"
-  description: "These look pretty fancy."
-  components:
-  - type: Sprite
-    sprite: _VG/obj/clothing/gloves/white.rsi
-    state: icon
-  - type: Clothing
-    sprite: _VG/obj/clothing/gloves/white.rsi
-  - type: Item
-    sprite: _VG/obj/clothing/gloves/white.rsi
-
 # vg13 /obj/item/clothing/head/amyhead
 - type: entity
   parent: ClothingHeadBase
@@ -460,19 +445,6 @@
       HeadTop: HEAD
       HeadSide: HEAD
 
-# vg13 /obj/item/clothing/head/beaverhat
-- type: entity
-  parent: ClothingHeadBase
-  id: VgClothingHeadBeaverhat
-  name: "beaver hat"
-  description: "Like a top hat, but made of beavers."
-  components:
-  - type: Sprite
-    sprite: _VG/obj/clothing/head/beaverhat.rsi
-    state: icon
-  - type: Clothing
-    sprite: _VG/obj/clothing/head/beaverhat.rsi
-
 # vg13 /obj/item/clothing/head/beret
 - type: entity
   parent: ClothingHeadBase
@@ -667,19 +639,6 @@
     state: icon
   - type: Clothing
     sprite: _VG/obj/clothing/head/fedora.rsi
-
-# vg13 /obj/item/clothing/head/fez
-- type: entity
-  parent: ClothingHeadBase
-  id: VgClothingHeadFez
-  name: "fez"
-  description: "Put it on your monkey, make lots of cash money."
-  components:
-  - type: Sprite
-    sprite: _VG/obj/clothing/head/fez.rsi
-    state: icon
-  - type: Clothing
-    sprite: _VG/obj/clothing/head/fez.rsi
 
 # vg13 /obj/item/clothing/head/flatcap
 - type: entity
@@ -1110,6 +1069,19 @@
   - type: Clothing
     sprite: _VG/obj/clothing/head/mitre.rsi
 
+# vg13 /obj/item/clothing/head/naziofficer
+- type: entity
+  parent: ClothingHeadBase
+  id: VgClothingHeadNaziofficer
+  name: "Officer Cap"
+  description: "Ein Hut von Offizieren in der Nazi-Partei getragen."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/head/naziofficer.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/head/naziofficer.rsi
+
 # vg13 /obj/item/clothing/head/nt_football_helmet
 - type: entity
   parent: ClothingHeadBase
@@ -1140,6 +1112,19 @@
       Hair: HEAD
       HeadTop: HEAD
       HeadSide: HEAD
+
+# vg13 /obj/item/clothing/head/panzer
+- type: entity
+  parent: ClothingHeadBase
+  id: VgClothingHeadPanzer
+  name: "Panzer Cap"
+  description: "Ein Hut passen nur f\u00fcr die gr\u00f6\u00dften Tanks."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/head/panzer.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/head/panzer.rsi
 
 # vg13 /obj/item/clothing/head/pharaoh
 - type: entity
@@ -1406,6 +1391,19 @@
     state: icon
   - type: Clothing
     sprite: _VG/obj/clothing/head/squatter_hat.rsi
+
+# vg13 /obj/item/clothing/head/stalhelm
+- type: entity
+  parent: ClothingHeadBase
+  id: VgClothingHeadStalhelm
+  name: "Stalhelm"
+  description: "Ein Helm, um die Nazi-Interesse an fremden Raumstationen zu sichern."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/head/stalhelm.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/head/stalhelm.rsi
 
 # vg13 /obj/item/clothing/head/syndie_football_helmet
 - type: entity
@@ -2631,6 +2629,19 @@
   - type: Clothing
     sprite: _VG/obj/clothing/suit/nun.rsi
 
+# vg13 /obj/item/clothing/suit/officercoat
+- type: entity
+  parent: ClothingOuterBase
+  id: VgClothingSuitOfficercoat
+  name: "Officer's Coat"
+  description: "Ein Mantel gemacht, um die Juden zu bestrafen."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/suit/officercoat.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/suit/officercoat.rsi
+
 # vg13 /obj/item/clothing/suit/pirate
 - type: entity
   parent: ClothingOuterBase
@@ -2697,6 +2708,19 @@
     sprite: _VG/obj/clothing/suit/shadowsuit.rsi
   - type: Item
     sprite: _VG/obj/clothing/suit/shadowsuit.rsi
+
+# vg13 /obj/item/clothing/suit/soldiercoat
+- type: entity
+  parent: ClothingOuterBase
+  id: VgClothingSuitSoldiercoat
+  name: "Soldier's Coat"
+  description: "Und das hei\u00dft: Erika."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/suit/soldiercoat.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/suit/soldiercoat.rsi
 
 # vg13 /obj/item/clothing/suit/sonicsuit
 - type: entity
@@ -2842,19 +2866,6 @@
     state: icon
   - type: Clothing
     sprite: _VG/obj/clothing/suit/storage_syndicateexec.rsi
-
-# vg13 /obj/item/clothing/suit/storage/wintercoat
-- type: entity
-  parent: ClothingOuterStorageBase
-  id: VgClothingSuitStorageWintercoat
-  name: "winter coat"
-  description: "A heavy jacket made from 'synthetic' animal furs."
-  components:
-  - type: Sprite
-    sprite: _VG/obj/clothing/suit/storage_wintercoat.rsi
-    state: icon
-  - type: Clothing
-    sprite: _VG/obj/clothing/suit/storage_wintercoat.rsi
 
 # vg13 /obj/item/clothing/suit/storage/wintercoat/druid
 - type: entity
@@ -3620,18 +3631,6 @@
   - type: Clothing
     sprite: _VG/obj/clothing/under/color_grey_tech.rsi
 
-# vg13 /obj/item/clothing/under/color/red
-- type: entity
-  parent: ClothingUniformBase
-  id: VgClothingUnderColorRed
-  name: "red jumpsuit"
-  components:
-  - type: Sprite
-    sprite: _VG/obj/clothing/under/color_red.rsi
-    state: icon
-  - type: Clothing
-    sprite: _VG/obj/clothing/under/color_red.rsi
-
 # vg13 /obj/item/clothing/under/darkblue
 - type: entity
   parent: ClothingUniformBase
@@ -3955,6 +3954,19 @@
     state: icon
   - type: Clothing
     sprite: _VG/obj/clothing/under/mega.rsi
+
+# vg13 /obj/item/clothing/under/officeruniform
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderOfficeruniform
+  name: "officer's uniform"
+  description: "Bestraft die Juden fur ihre Verbrechen."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/officeruniform.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/officeruniform.rsi
 
 # vg13 /obj/item/clothing/under/owl
 - type: entity
@@ -4532,6 +4544,19 @@
   - type: Clothing
     sprite: _VG/obj/clothing/under/sl_suit.rsi
 
+# vg13 /obj/item/clothing/under/soldieruniform
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderSoldieruniform
+  name: "soldier's uniform"
+  description: "Bestraft die Verbundeten fur ihren Widerstand."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/soldieruniform.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/soldieruniform.rsi
+
 # vg13 /obj/item/clothing/under/sonicman
 - type: entity
   parent: ClothingUniformBase
@@ -4725,6 +4750,19 @@
     sprite: _VG/obj/clothing/under/team_security_dark.rsi
   - type: Item
     sprite: _VG/obj/clothing/under/team_security_dark.rsi
+
+# vg13 /obj/item/clothing/under/varsity
+- type: entity
+  parent: ClothingUniformBase
+  id: VgClothingUnderVarsity
+  name: "varsity jacket"
+  description: "A jacket that belongs to either a high school student or an ancient German tyrant."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/clothing/under/varsity.rsi
+    state: icon
+  - type: Clothing
+    sprite: _VG/obj/clothing/under/varsity.rsi
 
 # vg13 /obj/item/clothing/under/waiter
 - type: entity

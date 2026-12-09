@@ -71,6 +71,13 @@ MACHINES = {
     'syndicatesuits': ('VgVendingMachineSyndicateSuits', 'VgSyndicateSuitsInventory'),
     'team_security': ('VgVendingMachineTeamSecurity', 'VgTeamSecurityInventory'),
     'art': ('VgVendingMachineArt', 'VgArtVendInventory'),
+    'makeup': ('VgVendingMachineMakeup', 'VgSapphireCosmeticsInventory'),
+    'circus': ('VgVendingMachineCircus', 'VgCircusOfValuesInventory'),
+    'telecomms': ('VgVendingMachineTelecomms', 'VgTelecommsPartsInventory'),
+    'lotto': ('VgVendingMachineLotto', 'VgLottoTicketsInventory'),
+    'meat': ('VgVendingMachineMeat', 'VgMeatFridgeInventory'),
+    'building': ('VgVendingMachineHabitat', 'VgHabitatDepotInventory'),
+    'nazivend': ('VgVendingMachineNazi', 'VgNazivendInventory'),
 }
 
 # vg13 machines with no SS14 machine to stand on: a new entity with vg13's sprite.
@@ -89,6 +96,13 @@ NEW_MACHINES = {
     'syndicatesuits': ('syndicatesuits', '#b53c3c'),
     'team_security': ('teamsec', '#b53c3c'),
     'art': ('art', '#c8a45a'),
+    'makeup': ('makeup', '#d97fbf'),
+    'circus': ('circus', '#d9d93f'),
+    'telecomms': ('telecomms', '#3f7fd9'),
+    'lotto': ('Lotto', '#d9b03f'),
+    'meat': ('meat', '#d94f4f'),
+    'building': ('building', '#c8a45a'),
+    'nazivend': ('nazi', '#b53c3c'),
 }
 
 # Stock items the name match got wrong or couldn't decide.
@@ -326,6 +340,9 @@ def main():
             missing.append(path)
             return None
         if items.get(path) and path not in VG_DRINKS and not path.startswith(DRINKS + '/bottle/'):
+            # items.yml also names the clothing this generator makes: keep making it.
+            if items[path].startswith('VgClothing'):
+                clothing.want(path) or clothing.want_box(path, quiet)
             return items[path]
         for prefix, base in ((SNACKS, 'VgFood'), ('/obj/item/trash', 'VgTrash')):
             if path.startswith(prefix + '/') and base + camel(path[len(prefix):]) in ids:
@@ -369,8 +386,8 @@ def main():
 
         protos.append(f'\n# vg13 /obj/machinery/vending/{vg_id} ({m["name"]}), on {machine}.\n')
         protos.append(f'- type: vendingMachineInventory\n  id: {inventory}\n  categories:\n'
-                      f'  - name: vg-vend-category-products\n    icon: {{ entity: {next(iter(products))} }}\n'
-                      '    startingInventory:\n')
+                      f'  - name: vg-vend-category-products\n    icon: {{ entity: {next(iter(products or premium or contraband or {machine: 0}))} }}\n'
+                      '    startingInventory:' + ('\n' if products else ' {}\n'))
         protos += [f'      {e}: {n}\n' for e, n in products.items()]
         if contraband:
             protos.append('    contrabandInventory:\n')

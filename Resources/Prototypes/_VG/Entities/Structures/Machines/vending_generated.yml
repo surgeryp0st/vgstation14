@@ -326,3 +326,178 @@
     radius: 1.5
     energy: 3.0
     color: "#c8a45a"
+
+# vg13 /obj/machinery/vending/makeup
+- type: entity
+  parent: VendingMachine
+  id: VgVendingMachineMakeup
+  name: Sapphire Cosmetics
+  description: A vending machine full of cosmetics and beauty products.
+  components:
+  - type: VendingMachine
+    pack: VgSapphireCosmeticsInventory
+    initialStockQuality: 1
+  - type: Sprite
+    sprite: _VG/obj/vending/makeup.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#d97fbf"
+
+# vg13 /obj/machinery/vending/circus
+- type: entity
+  parent: VendingMachine
+  id: VgVendingMachineCircus
+  name: Circus of Values
+  description: The Circus of Values Vending Machine offers a variety of items for sale. Most Vending Machines have items at the bottom that will only become available if you successfully hack the machine.
+  components:
+  - type: VendingMachine
+    pack: VgCircusOfValuesInventory
+    initialStockQuality: 1
+  - type: Sprite
+    sprite: _VG/obj/vending/circus.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#d9d93f"
+
+# vg13 /obj/machinery/vending/telecomms
+- type: entity
+  parent: VendingMachine
+  id: VgVendingMachineTelecomms
+  name: Telecommunications Parts Vendor
+  description: A vending machine containing telecommunications parts.
+  components:
+  - type: VendingMachine
+    pack: VgTelecommsPartsInventory
+    initialStockQuality: 1
+  - type: Sprite
+    sprite: _VG/obj/vending/telecomms.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#3f7fd9"
+
+# vg13 /obj/machinery/vending/lotto
+- type: entity
+  parent: VendingMachine
+  id: VgVendingMachineLotto
+  name: Lotto Tickets
+  description: Table-mounted vending machine which dispenses scratch-off lottery tickets. Winners can be cashed here.
+  components:
+  - type: VendingMachine
+    pack: VgLottoTicketsInventory
+    initialStockQuality: 1
+  - type: Sprite
+    sprite: _VG/obj/vending/lotto.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - texture: Structures/Machines/VendingMachines/maintenance_panel.png
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#d9b03f"
+
+# vg13 /obj/machinery/vending/meat
+- type: entity
+  parent: VendingMachine
+  id: VgVendingMachineMeat
+  name: Meat Fridge
+  description: "A vending machine that dispenses meat, brought to you by Discount Dan. Dear LORD."
+  components:
+  - type: VendingMachine
+    pack: VgMeatFridgeInventory
+    initialStockQuality: 1
+  - type: Sprite
+    sprite: _VG/obj/vending/meat.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#d94f4f"
+
+# vg13 /obj/machinery/vending/building
+- type: entity
+  parent: VendingMachine
+  id: VgVendingMachineHabitat
+  name: Habitat Depot
+  description: "Habitat, sweet habitat. All you need for remodeling."
+  components:
+  - type: VendingMachine
+    pack: VgHabitatDepotInventory
+    initialStockQuality: 1
+  - type: Sprite
+    sprite: _VG/obj/vending/building.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#c8a45a"
+
+# vg13 /obj/machinery/vending/nazivend
+- type: entity
+  parent: VendingMachine
+  id: VgVendingMachineNazi
+  name: Nazivend
+  description: "A vending machine containing Nazi German supplies. A label reads: \"Remember the gorrilions lost.\""
+  components:
+  - type: VendingMachine
+    pack: VgNazivendInventory
+    initialStockQuality: 1
+  - type: Sprite
+    sprite: _VG/obj/vending/nazivend.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#b53c3c"

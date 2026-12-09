@@ -111,6 +111,7 @@ public sealed partial class VgSupplySystem : EntitySystem
     /// <summary>What the shuttle was built with: never sold.</summary>
     private readonly HashSet<EntityUid> _fittings = new();
     private bool _wantShuttle;
+    private TimeSpan _nextWeigherCheck;
 
     public override void Initialize()
     {
@@ -119,6 +120,7 @@ public sealed partial class VgSupplySystem : EntitySystem
         SubscribeLocalEvent<VgSupplyDockComponent, MapInitEvent>(OnDockInit);
         InitializeConsoles();
         InitializeLargeCrates();
+        InitializeWeigher();
     }
 
     private void OnCleanup(RoundRestartCleanupEvent ev)
@@ -134,6 +136,8 @@ public sealed partial class VgSupplySystem : EntitySystem
         _fittings.Clear();
         _wantShuttle = false;
         OrderNumber = 0;
+        ResetCentcomm();
+        ResetForwarding();
     }
 
     private void OnDockInit(Entity<VgSupplyDockComponent> ent, ref MapInitEvent args)
@@ -150,6 +154,15 @@ public sealed partial class VgSupplySystem : EntitySystem
         {
             _wantShuttle = false;
             EnsureShuttle();
+            StartCentcommOrders();
+        }
+
+        UpdateCentcomm();
+        UpdateForwarding();
+        if (_timing.CurTime >= _nextWeigherCheck)
+        {
+            _nextWeigherCheck = _timing.CurTime + TimeSpan.FromSeconds(0.25);
+            UpdateWeighers();
         }
 
         if (Moving == 1 && _timing.CurTime >= Eta)
@@ -296,6 +309,8 @@ public sealed partial class VgSupplySystem : EntitySystem
     public IEnumerable<EntityUid> Contents(EntityUid shuttle, bool deep = false)
     {
         var list = new List<EntityUid>();
+        if (TerminatingOrDeleted(shuttle))
+            return list;
         var children = Transform(shuttle).ChildEnumerator;
         while (children.MoveNext(out var child))
         {
@@ -390,13 +405,24 @@ public sealed partial class VgSupplySystem : EntitySystem
         if (Shuttle is not { } shuttle)
             return;
 
+        // vg13: forwards are checked first, and their crates and manifests go on, neither sold nor recycled.
+        SettleForwards(shuttle);
+
         var cargo = _economy.GetDepartment("Cargo");
         var recycled = 0;
         foreach (var uid in Contents(shuttle))
         {
+            if (EntityManager.IsQueuedForDeletion(uid))
+                continue;
             var xform = Transform(uid);
             if (xform.Anchored || _fittings.Contains(uid))
                 continue;
+
+            if (_forwarded.Contains(uid))
+            {
+                QueueDel(uid);
+                continue;
+            }
 
             if (IsCrate(uid))
             {
@@ -419,16 +445,20 @@ public sealed partial class VgSupplySystem : EntitySystem
                         }
 
                         SellObject(inner, true);
+                        SellObjToOrders(inner, true);
                     }
                 }
             }
             else
             {
                 SellObject(uid, false);
+                SellObjToOrders(uid, false);
             }
 
             QueueDel(uid);
         }
+
+        PayCentcommOrders();
 
         if (recycled > 0 && cargo != null)
         {
@@ -473,7 +503,7 @@ public sealed partial class VgSupplySystem : EntitySystem
     /// <summary>vg13's <c>buy()</c>: a crate on a clear tile of the shuttle for each confirmed order, with its manifest.</summary>
     public void Buy()
     {
-        if (Shopping.Count == 0 || EnsureShuttle() is not { } shuttle)
+        if (EnsureShuttle() is not { } shuttle)
             return;
 
         var clear = ClearTiles(shuttle);
@@ -488,6 +518,8 @@ public sealed partial class VgSupplySystem : EntitySystem
             SpawnOrder(order, at, count);
             Shopping.Remove(order);
         }
+
+        BuyForwards(shuttle, clear);
     }
 
     /// <summary>The crate for one order, filled, named and locked as vg13's buy() does.</summary>

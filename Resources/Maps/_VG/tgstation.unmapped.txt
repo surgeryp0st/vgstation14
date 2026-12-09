@@ -134,9 +134,7 @@
 1	/obj/item/clothing/gloves/knuckles
 1	/obj/item/weapon/pocket_mirror/comb
 1	/obj/item/clothing/suit/kaminacape
-1	/obj/machinery/vending/makeup
 1	/obj/docking_port/destination/mining/station
-1	/obj/machinery/crate_weigher
 1	/obj/item/toy/gasha/goliath
 1	/obj/item/weapon/book/manual/detective
 1	/obj/item/clothing/shoes/simonshoes
@@ -150,7 +148,6 @@
 1	/obj/effect/landmark/xtra_cleanergrenades 
 1	/obj/item/weapon/storage/pill_bottle/happy
 1	/obj/machinery/computer/forensic_scanning
-1	/obj/machinery/vending/art
 1	/obj/structure/reagent_dispensers/corn_oil_tank
 1	/obj/effect/decal/cleanable/crayon/fuckyou fuckyou
 1	/obj/machinery/sewing_machine
@@ -306,7 +303,6 @@
 1	/obj/structure/piano
 1	/obj/machinery/bioprinter
 1	/obj/machinery/claw_machine
-1	/obj/machinery/vending/lotto
 1	/obj/machinery/bioprinter/prosthetics
 1	/obj/item/toy/gasha/plasman
 1	/obj/item/weapon/book/manual/barman_recipes

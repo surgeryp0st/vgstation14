@@ -17,7 +17,6 @@
 3	/obj/item/clothing/head/helmet/visor	visor helmet
 3	/obj/item/clothing/accessory/rad_patch	dosimeter
 3	/obj/item/mounted/frame/newscaster	Unhinged Newscaster
-3	/obj/structure/vendomatpack/snack	Getmore Chocolate Corp recharge pack
 2	/obj/item/clothing/head/collectable/slime	collectable slime cap!
 2	/obj/item/weapon/storage/bag/money	money bag
 2	/obj/item/clothing/head/beret	beret
@@ -60,23 +59,6 @@
 2	/obj/item/voucher/free_item/glockammo	ammo voucher
 2	/obj/machinery/bot/floorbot	Floorbot
 2	/obj/machinery/bot/medbot	Medibot
-2	/obj/structure/vendomatpack/discount	Discount Dan's recharge pack
-2	/obj/structure/vendomatpack/groans	Groans Soda recharge pack
-2	/obj/structure/vendomatpack/security	SecTech recharge pack
-2	/obj/structure/vendomatpack/medical	NanoMed recharge pack
-2	/obj/structure/vendomatpack/barbervend	Barbervend recharge pack
-2	/obj/structure/vendomatpack/makeup	Shuo-Cai Cosmetics recharge pack
-2	/obj/structure/vendomatpack/offlicence	Offworld Off-Licence recharge pack
-2	/obj/structure/vendomatpack/circus	Circus of Values recharge pack
-2	/obj/structure/vendomatpack/sovietsoda	BODA recharge pack
-2	/obj/structure/vendomatpack/mining	Dwarven Mining Equipment recharge pack
-2	/obj/structure/vendomatpack/games	Al's Fun And Games recharge pack
-2	/obj/structure/vendomatpack/team_security	Team Security recharge pack
-2	/obj/structure/vendomatpack/telecomms	Telecommunications Supplies recharge pack
-2	/obj/structure/vendomatpack/zamsnax	Zam Snax recharge pack
-2	/obj/structure/vendomatpack/lotto	Lotto Ticket recharge pack
-2	/obj/structure/vendomatpack/meat	Meat Fridge recharge pack
-2	/obj/structure/vendomatpack/artsupply	Le Patron des Arts recharge pack
 1	/obj/item/clothing/head/collectable/chef	collectable chef's hat
 1	/obj/item/clothing/head/collectable/paper	collectable paper hat
 1	/obj/item/clothing/head/collectable/tophat	collectable top hat
@@ -293,22 +275,4 @@
 1	/obj/item/weapon/storage/pill_bottle/happy	Happy pills
 1	/obj/item/weapon/storage/bag/wiz_cards/frog	
 1	/obj/machinery/floodlight	emergency floodlight
-1	/obj/structure/vendomatpack/cola	Robust Softdrinks recharge pack
-1	/obj/structure/vendomatpack/coffee	Hot Drinks machine recharge pack
-1	/obj/structure/vendomatpack/cigarette	Cigarette machine recharge pack
-1	/obj/structure/vendomatpack/boozeomat	Booze-O-Mat recharge pack
-1	/obj/structure/vendomatpack/dinnerware	Dinnerware recharge pack
-1	/obj/structure/vendomatpack/autodrobe	AutoDrobe recharge pack
-1	/obj/structure/vendomatpack/hydronutrients	NutriMax recharge pack
-1	/obj/structure/vendomatpack/hydroseeds	MegaSeed Servitor recharge pack
-1	/obj/structure/vendomatpack/tool	YouTool recharge pack
-1	/obj/structure/vendomatpack/building	Habitat Depot recharge pack
-1	/obj/structure/vendomatpack/assist	Vendomat recharge pack
-1	/obj/structure/vendomatpack/engivend	Engi-Vend recharge pack
-1	/obj/structure/vendomatpack/hatdispenser	Hatlord 9000 recharge pack
-1	/obj/structure/vendomatpack/suitdispenser	Suitlord 9000 recharge pack
-1	/obj/structure/vendomatpack/shoedispenser	Shoelord 9000 recharge pack
-1	/obj/structure/vendomatpack/nazivend	Nazivend recharge pack
-1	/obj/structure/vendomatpack/sovietvend	KomradeVendtink recharge pack
-1	/obj/structure/vendomatpack/magivend	MagiVend recharge pack
 1	/obj/item/voucher/free_item/meat	free meat voucher

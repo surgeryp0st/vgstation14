@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/vending_pack.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "generic"
+    },
+    {
+      "name": "emptypack"
+    },
+    {
+      "name": "vendomat"
+    },
+    {
+      "name": "cigs"
+    },
+    {
+      "name": "coffee"
+    },
+    {
+      "name": "nutri"
+    },
+    {
+      "name": "seeds"
+    },
+    {
+      "name": "snack"
+    },
+    {
+      "name": "med"
+    },
+    {
+      "name": "sec"
+    },
+    {
+      "name": "boozeomat"
+    },
+    {
+      "name": "Cola_Machine"
+    },
+    {
+      "name": "dinnerware"
+    },
+    {
+      "name": "sovietsoda"
+    },
+    {
+      "name": "tool"
+    },
+    {
+      "name": "engivend"
+    },
+    {
+      "name": "theater"
+    },
+    {
+      "name": "hats"
+    },
+    {
+      "name": "suits"
+    },
+    {
+      "name": "shoes"
+    },
+    {
+      "name": "discount"
+    },
+    {
+      "name": "groans"
+    },
+    {
+      "name": "MagiVend"
+    },
+    {
+      "name": "nazi"
+    },
+    {
+      "name": "soviet"
+    },
+    {
+      "name": "nuka"
+    },
+    {
+      "name": "mining"
+    },
+    {
+      "name": "chapel"
+    },
+    {
+      "name": "sale"
+    },
+    {
+      "name": "barber"
+    },
+    {
+      "name": "makeup"
+    },
+    {
+      "name": "offlicence"
+    },
+    {
+      "name": "building"
+    },
+    {
+      "name": "circus"
+    },
+    {
+      "name": "games"
+    },
+    {
+      "name": "team_security"
+    },
+    {
+      "name": "telecomms"
+    },
+    {
+      "name": "ZAMsnax"
+    },
+    {
+      "name": "syndicatesuits"
+    },
+    {
+      "name": "meat"
+    }
+  ]
+}

@@ -911,7 +911,7 @@
     VgClothingSuitWizrobeMagicianFake: 3
     VgClothingHeadThatMagic: 3
     VgClothingSuitKimono: 3
-    VgClothingGlovesWhite: 3
+    VgGlovesWhite: 3
     VgClothingBoxLola: 5
     VgClothingUnderClownsuit: 3
     VgClothingMaskGasOni: 3
@@ -1040,10 +1040,10 @@
     icon: { entity: ClothingHeadHatBowlerHat }
     startingInventory:
       ClothingHeadHatBowlerHat: 10
-      VgClothingHeadBeaverhat: 10
+      ClothingHeadHatBeaverHat: 10
       VgClothingHeadBoaterhat: 10
       VgClothingHeadFedora: 10
-      VgClothingHeadFez: 10
+      ClothingHeadHatFez: 10
       VgClothingHeadSoftBlack: 10
       VgClothingHeadSoftBlue: 10
       VgClothingHeadSoftGreen: 10
@@ -1138,7 +1138,7 @@
       ClothingUniformJumpsuitColorGreen: 10
       ClothingUniformJumpsuitColorGrey: 10
       ClothingUniformJumpsuitColorPink: 10
-      VgClothingUnderColorRed: 10
+      ClothingUniformJumpsuitColorRed: 10
       ClothingUniformJumpsuitColorWhite: 10
       ClothingUniformJumpsuitColorYellow: 10
       VgClothingUnderLightblue: 10
@@ -1216,7 +1216,7 @@
       VgClothingUnderRankBarber: 4
       VgClothingHeadBarber: 4
       ClothingShoesColorWhite: 4
-      VgClothingGlovesWhite: 4
+      VgGlovesWhite: 4
 
 - type: vgVending
   id: VgVendingMachineBarber
@@ -1238,7 +1238,7 @@
     icon: { entity: VgClothingShoesWinterboots }
     startingInventory:
       VgClothingShoesWinterboots: 10
-      VgClothingSuitStorageWintercoat: 10
+      ClothingOuterWinterCoat: 10
       ClothingHeadHatUshanka: 10
       VgClothingMaskScarfBlue: 6
       VgClothingMaskScarfRed: 6
@@ -1389,7 +1389,7 @@
     startingInventory:
       VgToolboxPaint: 2
       CrayonBox: 2
-      VgPenMulti: 3
+      Pen: 3
       VgPaintingBrush: 2
       VgPaintRoller: 2
       VgPalette: 2
@@ -1408,7 +1408,7 @@
   prices:
     VgToolboxPaint: 40
     CrayonBox: 10
-    VgPenMulti: 20
+    Pen: 20
     VgPaintingBrush: 10
     VgPaintRoller: 20
     VgPalette: 10
@@ -1428,3 +1428,155 @@
   values:
     prefix: vg-vend-art-slogan-
     count: 4
+
+# vg13 /obj/machinery/vending/makeup (Sapphire Cosmetics), on VgVendingMachineMakeup.
+- type: vendingMachineInventory
+  id: VgSapphireCosmeticsInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: ClothingHeadHatFlowerWreath }
+    startingInventory: {}
+
+- type: vgVending
+  id: VgVendingMachineMakeup
+  premium:
+    ClothingHeadHatFlowerWreath: 3
+  ads:
+  - vg-vend-makeup-ad-1
+  slogans: VgVendMakeupSlogans
+
+- type: localizedDataset
+  id: VgVendMakeupSlogans
+  values:
+    prefix: vg-vend-makeup-slogan-
+    count: 3
+
+# vg13 /obj/machinery/vending/circus (Circus of Values), on VgVendingMachineCircus.
+- type: vendingMachineInventory
+  id: VgCircusOfValuesInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgVendingMachineCircus }
+    startingInventory: {}
+
+- type: vgVending
+  id: VgVendingMachineCircus
+  slogans: VgVendCircusSlogans
+
+- type: localizedDataset
+  id: VgVendCircusSlogans
+  values:
+    prefix: vg-vend-circus-slogan-
+    count: 5
+
+# vg13 /obj/machinery/vending/telecomms (Telecommunications Parts Vendor), on VgVendingMachineTelecomms.
+- type: vendingMachineInventory
+  id: VgTelecommsPartsInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgManipulator }
+    startingInventory:
+      VgManipulator: 10
+      VgMicroLaser: 5
+
+- type: vgVending
+  id: VgVendingMachineTelecomms
+
+# vg13 /obj/machinery/vending/lotto (Lotto Tickets), on VgVendingMachineLotto.
+- type: vendingMachineInventory
+  id: VgLottoTicketsInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgVendingMachineLotto }
+    startingInventory: {}
+
+- type: vgVending
+  id: VgVendingMachineLotto
+  ads:
+  - vg-vend-lotto-ad-1
+  - vg-vend-lotto-ad-2
+  - vg-vend-lotto-ad-3
+  - vg-vend-lotto-ad-4
+  slogans: VgVendLottoSlogans
+
+- type: localizedDataset
+  id: VgVendLottoSlogans
+  values:
+    prefix: vg-vend-lotto-slogan-
+    count: 3
+
+# vg13 /obj/machinery/vending/meat (Meat Fridge), on VgVendingMachineMeat.
+- type: vendingMachineInventory
+  id: VgMeatFridgeInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgFoodSausageDan }
+    startingInventory: {}
+
+- type: vgVending
+  id: VgVendingMachineMeat
+  prices:
+    VgFoodMeatAnimalDan: 10
+    VgFoodSausageDan: 15
+    VgFoodMeatHuman: 15
+    VgFoodMeatCarpmeatImitation: 15
+  premium:
+    VgFoodSausageDan: 3
+  ads:
+  - vg-vend-meat-ad-1
+  slogans: VgVendMeatSlogans
+
+- type: localizedDataset
+  id: VgVendMeatSlogans
+  values:
+    prefix: vg-vend-meat-slogan-
+    count: 4
+
+# vg13 /obj/machinery/vending/building (Habitat Depot), on VgVendingMachineHabitat.
+- type: vendingMachineInventory
+  id: VgHabitatDepotInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgBoxLightsMixed }
+    startingInventory:
+      VgBoxLightsMixed: 4
+    contrabandInventory:
+      VgBoxLightsHe: 2
+
+- type: vgVending
+  id: VgVendingMachineHabitat
+  prices:
+    VgBoxLightsMixed: 5
+    VgBoxLightsHe: 20
+
+# vg13 /obj/machinery/vending/nazivend (Nazivend), on VgVendingMachineNazi.
+- type: vendingMachineInventory
+  id: VgNazivendInventory
+  categories:
+  - name: vg-vend-category-products
+    icon: { entity: VgClothingHeadStalhelm }
+    startingInventory:
+      VgClothingHeadStalhelm: 20
+      VgClothingHeadPanzer: 20
+      VgClothingSuitSoldiercoat: 20
+      VgClothingUnderSoldieruniform: 20
+      ClothingShoesBootsJackFilled: 20
+    contrabandInventory:
+      VgClothingHeadNaziofficer: 10
+      VgClothingSuitOfficercoat: 10
+      VgClothingUnderOfficeruniform: 10
+
+- type: vgVending
+  id: VgVendingMachineNazi
+  premium:
+    VgClothingUnderVarsity: 1
+  ads:
+  - vg-vend-nazivend-ad-1
+  - vg-vend-nazivend-ad-2
+  slogans: VgVendNazivendSlogans
+
+- type: localizedDataset
+  id: VgVendNazivendSlogans
+  values:
+    prefix: vg-vend-nazivend-slogan-
+    count: 5

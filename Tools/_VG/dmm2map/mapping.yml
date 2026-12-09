@@ -471,6 +471,48 @@ atoms:
   /obj/machinery/cell_charger: {proto: PowerCellRecharger}
   /obj/machinery/microwave: {proto: KitchenMicrowave}
   /obj/machinery/reagentgrinder: {proto: KitchenReagentGrinder}
+  # BEGIN vendomat packs (Tools/_VG/cargo/gen_vendomat_packs.py)
+  /obj/structure/stackopacks: {proto: VgStackOPacks}
+  /obj/structure/vendomatpack/boozeomat: {proto: VgVendomatPackBoozeomat}
+  /obj/structure/vendomatpack/assist: {proto: VgVendomatPackAssist}
+  /obj/structure/vendomatpack/coffee: {proto: VgVendomatPackCoffee}
+  /obj/structure/vendomatpack/snack: {proto: VgVendomatPackSnack}
+  /obj/structure/vendomatpack/cola: {proto: VgVendomatPackCola}
+  /obj/structure/vendomatpack/cigarette: {proto: VgVendomatPackCigarette}
+  /obj/structure/vendomatpack/medical: {proto: VgVendomatPackMedical}
+  /obj/structure/vendomatpack/security: {proto: VgVendomatPackSecurity}
+  /obj/structure/vendomatpack/hydronutrients: {proto: VgVendomatPackHydronutrients}
+  /obj/structure/vendomatpack/hydroseeds: {proto: VgVendomatPackHydroseeds}
+  /obj/structure/vendomatpack/dinnerware: {proto: VgVendomatPackDinnerware}
+  /obj/structure/vendomatpack/sovietsoda: {proto: VgVendomatPackSovietsoda}
+  /obj/structure/vendomatpack/tool: {proto: VgVendomatPackTool}
+  /obj/structure/vendomatpack/engivend: {proto: VgVendomatPackEngivend}
+  /obj/structure/vendomatpack/building: {proto: VgVendomatPackBuilding}
+  /obj/structure/vendomatpack/autodrobe: {proto: VgVendomatPackAutodrobe}
+  /obj/structure/vendomatpack/hatdispenser: {proto: VgVendomatPackHatdispenser}
+  /obj/structure/vendomatpack/suitdispenser: {proto: VgVendomatPackSuitdispenser}
+  /obj/structure/vendomatpack/shoedispenser: {proto: VgVendomatPackShoedispenser}
+  /obj/structure/vendomatpack/discount: {proto: VgVendomatPackDiscount}
+  /obj/structure/vendomatpack/groans: {proto: VgVendomatPackGroans}
+  /obj/structure/vendomatpack/magivend: {proto: VgVendomatPackMagivend}
+  /obj/structure/vendomatpack/nazivend: {proto: VgVendomatPackNazivend}
+  /obj/structure/vendomatpack/sovietvend: {proto: VgVendomatPackSovietvend}
+  /obj/structure/vendomatpack/nuka: {proto: VgVendomatPackNuka}
+  /obj/structure/vendomatpack/chapelvend: {proto: VgVendomatPackChapelvend}
+  /obj/structure/vendomatpack/barbervend: {proto: VgVendomatPackBarbervend}
+  /obj/structure/vendomatpack/makeup: {proto: VgVendomatPackMakeup}
+  /obj/structure/vendomatpack/offlicence: {proto: VgVendomatPackOfflicence}
+  /obj/structure/vendomatpack/circus: {proto: VgVendomatPackCircus}
+  /obj/structure/vendomatpack/mining: {proto: VgVendomatPackMining}
+  /obj/structure/vendomatpack/games: {proto: VgVendomatPackGames}
+  /obj/structure/vendomatpack/team_security: {proto: VgVendomatPackTeamSecurity}
+  /obj/structure/vendomatpack/telecomms: {proto: VgVendomatPackTelecomms}
+  /obj/structure/vendomatpack/zamsnax: {proto: VgVendomatPackZamsnax}
+  /obj/structure/vendomatpack/lotto: {proto: VgVendomatPackLotto}
+  /obj/structure/vendomatpack/syndicatesuits: {proto: VgVendomatPackSyndicatesuits}
+  /obj/structure/vendomatpack/meat: {proto: VgVendomatPackMeat}
+  /obj/structure/vendomatpack/artsupply: {proto: VgVendomatPackArtsupply}
+  # END vendomat packs
   /obj/machinery/vending/coffee: {proto: VendingMachineCoffee}
   /obj/machinery/vending/snack: {proto: VendingMachineSnack}
   /obj/machinery/vending/cola: {proto: VendingMachineCola}
@@ -526,6 +568,7 @@ atoms:
   /obj/item/weapon/book/manual/hydroponics_pod_people: {proto: VgBookHydroponicsPodPeople}
   /obj/item/weapon/book/manual/chef_recipes: {proto: VgBookChefRecipes}
   /obj/machinery/computer/supplycomp: {proto: VgSupplyConsole}
+  /obj/machinery/crate_weigher: {proto: VgCrateWeigher}
   /obj/machinery/computer/ordercomp: {proto: VgOrderConsole}
   /obj/machinery/r_n_d/fabricator/mechanic_fab/autolathe: {proto: Autolathe}
   /obj/machinery/media/jukebox/bar: {proto: Jukebox}
@@ -620,6 +663,14 @@ atoms:
   /obj/machinery/vending/magivend: {proto: VendingMachineMagivend}
   /obj/machinery/vending/robotics: {proto: VendingMachineRobotics}
   /obj/machinery/vending/voxseeds: {proto: VgVendingMachineVoxSeeds}
+  /obj/machinery/vending/makeup: {proto: VgVendingMachineMakeup}
+  /obj/machinery/vending/circus: {proto: VgVendingMachineCircus}
+  /obj/machinery/vending/telecomms: {proto: VgVendingMachineTelecomms}
+  /obj/machinery/vending/lotto: {proto: VgVendingMachineLotto}
+  /obj/machinery/vending/meat: {proto: VgVendingMachineMeat}
+  /obj/machinery/vending/building: {proto: VgVendingMachineHabitat}
+  /obj/machinery/vending/nazivend: {proto: VgVendingMachineNazi}
+  /obj/machinery/vending/art: {proto: VgVendingMachineArt}
   /obj/machinery/r_n_d/fabricator/circuit_imprinter: {proto: CircuitImprinter}
   /obj/machinery/r_n_d/fabricator/protolathe: {proto: Protolathe}
   /obj/machinery/faxmachine: {proto: FaxMachineBase}

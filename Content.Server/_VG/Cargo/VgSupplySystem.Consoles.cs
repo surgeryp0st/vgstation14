@@ -2,6 +2,7 @@
 using System.Linq;
 using Content.Server._VG.Economy;
 using Content.Shared._VG.Cargo;
+using Content.Shared.Paper;
 using Content.Shared._VG.Chat;
 using Content.Shared._VG.NanoUI;
 using Content.Shared._VG.Popups;
@@ -201,6 +202,37 @@ public sealed partial class VgSupplySystem
             ["restriction"] = Restriction,
             ["requisition"] = Requisition,
             ["printccrequests"] = ent.Comp.PrintRequests,
+            ["centcomm_orders"] = CentcommOrders.Select(o => (object) new Dictionary<string, object>
+            {
+                ["id"] = o.Id,
+                ["requested"] = RequestsText(o),
+                ["extra"] = o.Requirements,
+                ["fulfilled"] = FulfilledText(o),
+                ["name"] = o.Proto.Orderer,
+                ["worth"] = o.Proto.PerUnit ? WorthText(o) : $"{o.Worth}$",
+                ["to"] = AccountName(o),
+            }).ToList(),
+            ["forwarding"] = ForwardingOn,
+            ["forwards"] = Forwards.Select(f =>
+            {
+                var left = f.Deadline - _timing.CurTime;
+                if (left < TimeSpan.Zero)
+                    left = TimeSpan.Zero;
+                var stamped = f.Manifest is { } m && TryComp<PaperComponent>(m, out var paper) && paper.StampedBy.Count > 0;
+                return (object) new Dictionary<string, object>
+                {
+                    ["name"] = f.Name,
+                    ["origin_station_name"] = f.OriginStation,
+                    ["origin_sender_name"] = f.Sender,
+                    ["worth"] = $"{f.Worth}$",
+                    ["mm"] = (int) left.TotalMinutes,
+                    ["ss"] = left.Seconds,
+                    ["weighed"] = f.Weighed ? "Yes" : "No",
+                    ["stamped"] = stamped ? "Yes" : "No",
+                };
+            }).ToList(),
+            ["are_forwards"] = Forwards.Count,
+            ["forwards_unready"] = AtStation && UnfinishedForwards(),
             ["printordermanifests"] = ent.Comp.PrintOrderManifests,
             ["printshuttlemanifests"] = ent.Comp.PrintShuttleManifests,
             ["restriction_text"] = Restriction switch
@@ -248,9 +280,31 @@ public sealed partial class VgSupplySystem
 
         switch (args.Action)
         {
+            case "forward":
+                ForwardingOn = !ForwardingOn;
+                UpdateConsoles();
+                break;
+            case "printreq" when args.TryGetInt("printreq", out var reqId):
+            {
+                if (!CheckRestriction(user, ent, pin) || _timing.CurTime < ent.Comp.NextPrint)
+                    break;
+                var request = CentcommOrders.FirstOrDefault(o => o.Id == reqId);
+                if (request == null)
+                    break;
+                PrintCentcommForm(request, ent);
+                ent.Comp.NextPrint = _timing.CurTime + TimeSpan.FromSeconds(1);
+                ConsoleSay(ent, Loc.GetString("vg-supply-printed-request", ("id", request.Id)), null);
+                break;
+            }
             case "send":
                 if (!CheckRestriction(user, ent, pin))
                     break;
+                // vg13's check_forwards() warning.
+                if (AtStation && Moving == 0 && UnfinishedForwards() && !(args.TryGetBool("confirm", out var sure) && sure))
+                {
+                    _popup.Self(user, Loc.GetString("vg-forward-unfinished"), null);
+                    break;
+                }
                 if (!CallOrReturn(ent, out var sendError) && sendError != null)
                     _popup.Self(user, Loc.GetString(sendError), null);
                 break;
@@ -422,7 +476,7 @@ public sealed partial class VgSupplySystem
         if (args.Handled)
             return;
         args.Handled = true;
-        _popup.Self(args.User, Loc.GetString("vg-largecrate-need-crowbar"), null);
+        _popup.Self(args.User, Loc.GetString(ent.Comp.NeedTool), null);
     }
 
     /// <summary>vg13's largecrate attackby(): a crowbar pries it open.</summary>
@@ -431,9 +485,10 @@ public sealed partial class VgSupplySystem
         if (args.Handled)
             return;
         args.Handled = true;
-        if (!_tool.HasQuality(args.Used, "Prying"))
+        var used = args.Used;
+        if (!ent.Comp.Qualities.Any(q => _tool.HasQuality(used, q)))
         {
-            _popup.Self(args.User, Loc.GetString("vg-largecrate-need-crowbar"), null);
+            _popup.Self(args.User, Loc.GetString(ent.Comp.NeedTool), null);
             return;
         }
 
@@ -443,7 +498,8 @@ public sealed partial class VgSupplySystem
     public void PryOpen(Entity<VgLargeCrateComponent> ent, EntityUid? user)
     {
         var coords = _transform.GetMoverCoordinates(ent);
-        Spawn(ent.Comp.Wood, coords);
+        if (ent.Comp.Wood is { } wood)
+            Spawn(wood, coords);
         if (_container.TryGetContainer(ent, VgLargeCrateComponent.ContainerId, out var container))
             _container.EmptyContainer(container, destination: coords);
         foreach (var spawn in ent.Comp.Spawn)
@@ -452,9 +508,13 @@ public sealed partial class VgSupplySystem
         if (user != null)
         {
             var name = VgHtml.Escape(Name(ent));
-            _popup.Visible(user.Value,
-                VgHtml.ToMarkup(Loc.GetString("vg-largecrate-pry-others", ("user", VgHtml.Escape(Identity.Name(user.Value, EntityManager))), ("crate", name))),
-                VgHtml.ToMarkup(Loc.GetString("vg-largecrate-pry-self", ("crate", name))), null);
+            var self = VgHtml.ToMarkup(Loc.GetString(ent.Comp.OpenSelf, ("crate", name)));
+            if (ent.Comp.OpenOthers is { } others)
+                _popup.Visible(user.Value,
+                    VgHtml.ToMarkup(Loc.GetString(others, ("user", VgHtml.Escape(Identity.Name(user.Value, EntityManager))), ("crate", name))),
+                    self, null);
+            else
+                _popup.Self(user.Value, self, null);
         }
 
         QueueDel(ent);

@@ -1,0 +1,70 @@
+# vg13's crate weigher (code/datums/cargo_forwarding.dm): holds a shipping manifest, and a crate pushed onto it gets
+# its weight printed on the manifest, which cargo forwarding needs. Wrench it down where the crates go by.
+
+- type: entity
+  parent: [ BaseMachinePowered, BaseMachine, ConstructibleMachine ]
+  id: VgCrateWeigher
+  name: crate weigher
+  description: Weighs crates, and adds relevant info to a shipping manifest.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/machines/crate_weigher.rsi
+    drawdepth: FloorObjects # below the crates
+    layers:
+    - state: up
+      map: [ "enum.VgCrateWeigherVisuals.Down" ]
+  - type: Icon
+    sprite: _VG/obj/machines/crate_weigher.rsi
+    state: up
+  - type: Physics
+    bodyType: Static
+    canCollide: false # vg13: not dense
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgCrateWeigherVisuals.Down:
+        enum.VgCrateWeigherVisuals.Down:
+          True: { state: down }
+          False: { state: up }
+  - type: ApcPowerReceiver
+    powerLoad: 50
+  - type: VgCrateWeigher
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      vg_weigher_manifest: !type:ContainerSlot
+  - type: Machine
+    board: VgCrateWeigherMachineCircuitboard
+  - type: Damageable
+    damageModifierSet: SteelMod
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MachineFrameDestroyed:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgCrateWeigherMachineCircuitboard
+  name: crate weigher machine board
+  description: A circuit board used to run a crate weighing machine.
+  components:
+  - type: Sprite
+    state: supply
+  - type: MachineBoard
+    prototype: VgCrateWeigher
+    tagRequirements:
+      VgManipulator:
+        amount: 1
+        defaultPrototype: VgManipulator
+      VgMicroLaser:
+        amount: 1
+        defaultPrototype: VgMicroLaser

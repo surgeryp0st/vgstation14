@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared._VG.Cargo;
 
@@ -67,6 +69,51 @@ public sealed partial class VgLargeCrateComponent : Component
     [DataField]
     public List<EntProtoId> Spawn = new();
 
+    /// <summary>Left where it stood (a large crate's plank; nothing for a stack of packs' coil).</summary>
     [DataField]
-    public EntProtoId Wood = "MaterialWoodPlank1";
+    public EntProtoId? Wood = "MaterialWoodPlank1";
+
+    /// <summary>Tools that open it: a crowbar for a large crate, wirecutters or a blade for a stack of packs.</summary>
+    [DataField]
+    public List<string> Qualities = new() { "Prying" };
+
+    [DataField]
+    public LocId NeedTool = "vg-largecrate-need-crowbar";
+
+    /// <summary>What others see when it's opened; none for a quiet one.</summary>
+    [DataField]
+    public LocId? OpenOthers = "vg-largecrate-pry-others";
+
+    [DataField]
+    public LocId OpenSelf = "vg-largecrate-pry-self";
+}
+
+/// <summary>
+///     vg13's <c>/obj/machinery/crate_weigher</c>: a crate on it is weighed onto the manifest it holds, which a cargo
+///     forward needs (VgSupplySystem.Weigher.cs).
+/// </summary>
+[RegisterComponent]
+public sealed partial class VgCrateWeigherComponent : Component
+{
+    public const string ManifestSlot = "vg_weigher_manifest";
+
+    /// <summary>vg13's print_delay: one second over the micro-laser's rating.</summary>
+    [DataField]
+    public TimeSpan PrintDelay = TimeSpan.FromSeconds(1);
+
+    [DataField]
+    public SoundSpecifier Spring = new SoundPathSpecifier("/Audio/_VG/effects/spring.ogg");
+
+    [DataField]
+    public SoundSpecifier Chime = new SoundPathSpecifier("/Audio/_VG/machines/chime.ogg");
+
+    public EntityUid? Crate;
+    public TimeSpan? PrintAt;
+    public TimeSpan NextSound;
+}
+
+[Serializable, NetSerializable]
+public enum VgCrateWeigherVisuals : byte
+{
+    Down,
 }

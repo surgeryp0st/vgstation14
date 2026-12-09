@@ -1,0 +1,361 @@
+# vg13's Central Command orders (code/datums/centcomm_orders/*.dm), with vg13's amounts and prices. VgSupplySystem
+# posts them on the supply console, and pays the department when the supply shuttle ships what they ask for.
+# Left out until the port has the thing asked for: portable power storage units, tech and design disks, the long range
+# AI upload, supermatter, telestation and R-UST boards, mechs, robot chassis, TTV bombs, slime extracts, anomaly
+# containers, crystals and alien skeletons, phazon, linen jumpsuits, customizable
+# bottles, the poutine citadel and the pop-out cake.
+
+# --- Cargo (orders_cargo.dm) ---
+
+- type: vgCentcommOrder
+  id: VgOrderPlasma
+  orderer: Nanotrasen
+  hidden: true # posted at round start, never at random
+  silent: true
+  perUnit: true
+  infinite: true
+  entities: [ SheetPlasma ]
+  unitPrice: 2 # VALUE_PLASMA * 2
+
+- type: vgCentcommOrder
+  id: VgOrderDiamonds
+  department: Cargo
+  orderer: Nanotrasen Industries Inc.
+  perUnit: true
+  entities: [ MaterialDiamond ]
+  min: 8
+  max: 12
+  unitPrice: 150
+
+- type: vgCentcommOrder
+  id: VgOrderUranium
+  department: Cargo
+  orderer: Nanotrasen Industries Inc.
+  perUnit: true
+  entities: [ SheetUranium ]
+  min: 40
+  max: 60
+  unitPrice: 18
+
+- type: vgCentcommOrder
+  id: VgOrderGold
+  department: Cargo
+  orderer: Nanotrasen Industries Inc.
+  perUnit: true
+  entities: [ IngotGold ]
+  min: 40
+  max: 60
+  unitPrice: 18
+
+- type: vgCentcommOrder
+  id: VgOrderSilver
+  department: Cargo
+  orderer: Nanotrasen Industries Inc.
+  perUnit: true
+  entities: [ IngotSilver ]
+  min: 40
+  max: 60
+  unitPrice: 18
+
+- type: vgCentcommOrder
+  id: VgOrderClown
+  department: Cargo
+  orderer: Nanotrasen Industries Inc.
+  perUnit: true
+  entities: [ MaterialBananium ]
+  min: 8
+  max: 12
+  unitPrice: 60
+
+# --- Engineering (orders_engineering.dm) ---
+
+- type: vgCentcommOrder
+  id: VgOrderColdCanister
+  department: Engineering
+  mustBeInCrate: false
+  entities: [ GasCanister ]
+  itemName: Cold Plasma Canister
+  requirements: Filled with over 1000 kPa of plasma below 2K.
+  check: ColdPlasma
+  worth: 1300
+
+# --- Medical (orders_medical.dm) ---
+
+- type: vgCentcommOrder
+  id: VgOrderKidneys
+  department: Medical
+  entities: [ OrganHumanKidneys ]
+  min: 1
+  max: 2
+  itemName: human kidneys
+  requirements: The organs needs to be fresh, use a medical crate or a freezer.
+  check: FreshOrgan
+  worthEach: 200
+
+- type: vgCentcommOrder
+  id: VgOrderHeart
+  department: Medical
+  entities: [ OrganHumanHeart ]
+  itemName: human heart
+  requirements: The organ needs to be fresh, use a medical crate or a freezer.
+  check: FreshOrgan
+  worth: 400
+
+- type: vgCentcommOrder
+  id: VgOrderVaccine
+  department: Medical
+  tags: [ CentrifugeCompatible ]
+  itemName: Vial of Vaccine
+  requirements: Must contain {antigen} antibodies.
+  check: Vaccine
+  # The worth comes with the antigen: 200 blood, 400 common, 800 rare, 1600 alien.
+
+- type: vgCentcommOrder
+  id: VgOrderHarmfulDisease
+  department: Medical
+  tags: [ CentrifugeCompatible ]
+  itemName: Vial of Infected Blood
+  requirements: Must contain a dangerous disease with a combined Effect Danger level of at least 13, and a Strength of at least 80.
+  check: HarmfulDisease
+  worth: 600
+
+- type: vgCentcommOrder
+  id: VgOrderBeneficialDisease
+  department: Medical
+  tags: [ CentrifugeCompatible ]
+  itemName: Vial of Infected Blood
+  requirements: Must contain a beneficial disease with a combined Effect Danger level of at most 2.
+  check: BeneficialDisease
+  worth: 1000
+
+- type: vgCentcommOrder
+  id: VgOrderGnaDisk
+  department: Medical
+  entities: [ VgGnaDisk ]
+  min: 2
+  max: 5
+  itemName: GNA Disks
+  requirements: Each must contain a different Stage {stage} symptom.
+  check: GnaDisk
+  worthEach: 300
+
+- type: vgCentcommOrder
+  id: VgOrderCleanSe
+  department: Medical
+  entities: [ VgDnaInjector ]
+  min: 1
+  max: 5
+  itemName: Clean SE Injector
+  check: CleanSe
+  worthEach: 100
+
+- type: vgCentcommOrder
+  id: VgOrderXray
+  department: Medical
+  entities: [ VgDnaInjector ]
+  min: 1
+  max: 3
+  itemName: X-Ray SE Block Injector
+  check: SeBlock
+  gene: XRAY
+  worthEach: 200
+
+- type: vgCentcommOrder
+  id: VgOrderHulk
+  department: Medical
+  entities: [ VgDnaInjector ]
+  min: 1
+  max: 3
+  itemName: Hulk SE Block Injector
+  check: SeBlock
+  gene: HULK
+  worthEach: 300
+
+- type: vgCentcommOrder
+  id: VgOrderTelepathy
+  department: Medical
+  entities: [ VgDnaInjector ]
+  min: 1
+  max: 3
+  itemName: Telepathy SE Block Injector
+  check: SeBlock
+  gene: TELEPATHY
+  worthEach: 300
+
+- type: vgCentcommOrder
+  id: VgOrderRemoteView
+  department: Medical
+  entities: [ VgDnaInjector ]
+  min: 1
+  max: 3
+  itemName: Remote View SE Block Injector
+  check: SeBlock
+  gene: REMOTEVIEW
+  worthEach: 300
+
+# --- Science (orders_science.dm) ---
+
+- type: vgCentcommOrder
+  id: VgOrderNuclearGun
+  department: Science
+  entities: [ VgGunNuclear ]
+  min: 1
+  max: 5
+  worthEach: 750
+
+- type: vgCentcommOrder
+  id: VgOrderLaserCannon
+  department: Science
+  entities: [ VgGunLaserCannon ]
+  min: 1
+  max: 5
+  worthEach: 500
+
+- type: vgCentcommOrder
+  id: VgOrderAssaultRifle
+  department: Science
+  entities: [ VgGunAssaultRifle ]
+  min: 1
+  max: 5
+  worthEach: 500
+
+# --- Civilian (orders_service.dm) ---
+
+# vg13's food order: one of these dishes, some with a sauce.
+- type: vgCentcommOrder
+  id: VgOrderFoodPie
+  department: Civilian
+  group: food
+  orderer: Clown Federation
+  entities: [ VgFoodPie ]
+  min: 3
+  max: 12
+  worthEach: 30
+
+- type: vgCentcommOrder
+  id: VgOrderFoodRamen
+  department: Civilian
+  group: food
+  entities: [ VgFoodSweetsundaeramen ]
+  min: 1
+  max: 3
+  worthEach: 200
+  check: Reagent
+  reagents: [ Sugar, caramel, honey, royaljelly, cinnamon, CocoaPowder ]
+  reagentChance: 0.6
+  reagentBonus: 100
+  requirements: With some {reagent} as well. Don't forget the sauce or the dish won't be accepted.
+
+- type: vgCentcommOrder
+  id: VgOrderFoodBurger
+  department: Civilian
+  group: food
+  entities: [ VgFoodSuperbiteburger ]
+  min: 1
+  max: 3
+  worthEach: 300
+  check: Reagent
+  reagents: [ Mayo, Ketchup, Mustard, CapsaicinOil, Soysauce, Vinegar ]
+  reagentChance: 0.6
+  reagentBonus: 100
+  requirements: With some {reagent} as well. Don't forget the sauce or the dish won't be accepted.
+
+- type: vgCentcommOrder
+  id: VgOrderFoodTurkey
+  department: Civilian
+  group: food
+  entities: [ VgFoodSliceableTurkey ]
+  min: 1
+  max: 2
+  worthEach: 400
+  check: Reagent
+  reagents: [ Mayo, Ketchup, Mustard, CapsaicinOil, Soysauce, Vinegar ]
+  reagentChance: 0.6
+  reagentBonus: 100
+  requirements: With some {reagent} as well. Don't forget the sauce or the dish won't be accepted.
+
+- type: vgCentcommOrder
+  id: VgOrderFoodKipper
+  department: Civilian
+  group: food
+  entities: [ VgFoodBleachkipper ]
+  min: 2
+  max: 5
+  worthEach: 300
+
+- type: vgCentcommOrder
+  id: VgOrderFoodHam
+  department: Civilian
+  group: food
+  entities: [ VgFoodPotentham ]
+  min: 1
+  max: 2
+  worthEach: 1000
+
+- type: vgCentcommOrder
+  id: VgOrderFoodRoast
+  department: Civilian
+  group: food
+  entities: [ VgFoodSundayroast ]
+  min: 1
+  max: 2
+  worthEach: 700
+  check: Reagent
+  reagents: [ Mayo, Ketchup, Mustard, CapsaicinOil, Soysauce, Vinegar ]
+  reagentChance: 0.6
+  reagentBonus: 100
+  requirements: With some {reagent} as well. Don't forget the sauce or the dish won't be accepted.
+
+- type: vgCentcommOrder
+  id: VgOrderNovaflower
+  department: Civilian
+  entities: [ VgGrownNovaflower ]
+  min: 3
+  max: 8
+  worthEach: 70
+
+- type: vgCentcommOrder
+  id: VgOrderPotato
+  department: Civilian
+  perUnit: true
+  entities: [ VgProducePotato ]
+  min: 50
+  max: 200
+  unitPrice: 5
+
+# vg13's honeycomb order: half the time a fruit flavour at 20 each, otherwise something stronger at 60.
+- type: vgCentcommOrder
+  id: VgOrderHoneycombFruit
+  department: Civilian
+  group: honeycomb
+  perUnit: true
+  entities: [ VgFoodHoneycomb ]
+  min: 4
+  max: 20
+  unitPrice: 20
+  itemName: "{reagent}-flavored Honeycombs"
+  check: Reagent
+  reagents: [ JuiceApple, JuiceGrape, JuiceBanana ]
+  requirements: The flavor has to be natural, and not injected into the honeycomb.
+
+- type: vgCentcommOrder
+  id: VgOrderHoneycombStrong
+  department: Civilian
+  group: honeycomb
+  perUnit: true
+  entities: [ VgFoodHoneycomb ]
+  min: 4
+  max: 20
+  unitPrice: 60
+  itemName: "{reagent}-flavored Honeycombs"
+  check: Reagent
+  reagents: [ Blood, psilocybin, cocaine ]
+  requirements: The flavor has to be natural, and not injected into the honeycomb.
+
+- type: vgCentcommOrder
+  id: VgOrderSalmon
+  department: Civilian
+  entities: [ VgFoodSalmonmeat ]
+  min: 3
+  max: 8
+  worthEach: 130

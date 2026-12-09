@@ -3,9 +3,16 @@
 <hbox gap="4" valign="center">
   {{if hacked}}<bad><b>ACCESS OVERRIDDEN</b></bad>{{/if}}
   {{if restriction == 3}}<input local="cpin" placeholder="Cargo PIN" width="110"/>{{/if}}
+  {{if !forwarding}}
+    <button act="forward" icon="circle-triangle-e">Enable Crate Forwarding</button>
+  {{else}}
+    <button act="forward" icon="circle-triangle-w">Disable Crate Forwarding</button>
+  {{/if}}
   <button act="permissions" arg-pin="{{local.cpin ?? ''}}" icon="key" selected="{{show_permissions}}">Permissions</button>
   {{if !moving && !at_station}}
     <button act="send" arg-pin="{{local.cpin ?? ''}}" icon="circle-triangle-e" enabled="{{!shuttle_bad_status}}">Call Shuttle</button>
+  {{else if !moving && at_station && forwards_unready}}
+    <button act="send" arg-pin="{{local.cpin ?? ''}}" arg-confirm="true" icon="alert" enabled="{{!shuttle_bad_status}}">Return Shuttle Anyway</button>
   {{else if !moving && at_station}}
     <button act="send" arg-pin="{{local.cpin ?? ''}}" icon="circle-triangle-w" enabled="{{!shuttle_bad_status}}">Return Shuttle</button>
   {{else if moving}}
@@ -84,6 +91,26 @@
           <divider/>
         {{empty}}
           <i>No active requests.</i>
+        {{/for}}
+      </panel>
+    </section>
+  </tab>
+  <tab id="forward" title="{{are_forwards > 0 ? 'Cargo Crates to Forward (' + are_forwards + ')' : 'Cargo Crates to Forward'}}">
+    <section title="Cargo Crates to Forward">
+      {{if forwards_unready}}<bad>There are crate forwards that are not present, stamped, and weighed.</bad>{{/if}}
+      <panel>
+        {{for f in (forwards ?? [])}}
+          <vbox gap="1">
+            <b>{{f.name}}</b>
+            <flow>From {{f.origin_station_name}}, belonging to {{f.origin_sender_name}}.</flow>
+            <flow>Worth {{f.worth}} on forwarding.</flow>
+            <flow>WEIGHED: {{f.weighed}}</flow>
+            <flow>STAMPED: {{f.stamped}}</flow>
+            <flow>{{f.mm}} minutes and {{f.ss}} seconds remaining.</flow>
+          </vbox>
+          <divider/>
+        {{empty}}
+          <i>No active forwards.</i>
         {{/for}}
       </panel>
     </section>

@@ -1596,3 +1596,260 @@
   container: VgCrateBasic
   containerName: "religious stuff crate"
   contains: [ VgDrinkBottleHolywater, Bible, VgIncenseBoxHarebells, VgThurible ]
+
+- type: vgSupplyPack
+  id: VgSupplySnackmachines
+  name: "Snacks n Cigs stack of packs"
+  description: "The official NT-approved vending machine pack set. Contains the following supplies: three Getmore Chocolate refills, one Robust Softdrinks refill, one Hot Drinks refill, and one Cigarette machine refill."
+  group: "Vending Machine packs"
+  cost: 30
+  container: VgStackOPacks
+  containerName: "Snacks n Cigs stack of packs"
+  contains: [ VgVendomatPackSnack, VgVendomatPackSnack, VgVendomatPackSnack, VgVendomatPackCola, VgVendomatPackCoffee, VgVendomatPackCigarette ]
+  icon: VendingMachineSnack
+
+- type: vgSupplyPack
+  id: VgSupplySnackmachinesalt
+  name: "Groans n Dan stack of packs"
+  description: "Only the best from Discount Dan. Two packs each of the classic Discount Dan Vending Machine and the best Groans Soda to wash it down with."
+  group: "Vending Machine packs"
+  cost: 20
+  container: VgStackOPacks
+  containerName: "Groans n Dan stack of packs"
+  contains: [ VgVendomatPackDiscount, VgVendomatPackDiscount, VgVendomatPackGroans, VgVendomatPackGroans ]
+  icon: VendingMachineDiscount
+
+- type: vgSupplyPack
+  id: VgSupplyHospitalitymachines
+  name: "Theatre, Bar, Kitchen stack of packs"
+  description: "A set of three packs. Includes one Booze-O-Mat, one Dinnerware machine, and one Autodrobe."
+  group: "Vending Machine packs"
+  cost: 15
+  container: VgStackOPacks
+  containerName: "Theatre, Bar, Kitchen stack of packs"
+  contains: [ VgVendomatPackBoozeomat, VgVendomatPackDinnerware, VgVendomatPackAutodrobe ]
+  icon: VendingMachineBooze
+
+- type: vgSupplyPack
+  id: VgSupplySecuritymachines
+  name: "Security stack of packs"
+  description: "Two SecTech packs. For when you've got so many clowns, but only so many donuts to go around."
+  group: "Vending Machine packs"
+  cost: 10
+  container: VgStackOPacks
+  containerName: "security stack of packs"
+  contains: [ VgVendomatPackSecurity, VgVendomatPackSecurity ]
+  icon: VendingMachineSec
+
+- type: vgSupplyPack
+  id: VgSupplyMedbaymachines
+  name: "Medical stack of packs"
+  description: "Two NanoMed refill packs. An excellent deal for saving lives."
+  group: "Vending Machine packs"
+  cost: 10
+  container: VgStackOPacks
+  containerName: "medical stack of packs"
+  contains: [ VgVendomatPackMedical, VgVendomatPackMedical ]
+  icon: VendingMachineMedical
+
+- type: vgSupplyPack
+  id: VgSupplyBotanymachines
+  name: "Hydroponics stack of packs"
+  description: "A NutriMax and a MegaSeed pack. The best in selection for a new hydroponics expert."
+  group: "Vending Machine packs"
+  cost: 10
+  container: VgStackOPacks
+  containerName: "hydroponics stack of packs"
+  contains: [ VgVendomatPackHydronutrients, VgVendomatPackHydroseeds ]
+  icon: VendingMachineNutri
+
+- type: vgSupplyPack
+  id: VgSupplyToolsmachines
+  name: "Tools n Engineering stack of packs"
+  description: "A variety of engineering vending machines for your constructive use. One YouTool, one Habitat Depot, one StockPro, and one EngiVend."
+  group: "Vending Machine packs"
+  cost: 20
+  container: VgStackOPacks
+  containerName: "Tools n Engineering stack of packs"
+  contains: [ VgVendomatPackTool, VgVendomatPackBuilding, VgVendomatPackAssist, VgVendomatPackEngivend ]
+  icon: VendingMachineYouTool
+
+- type: vgSupplyPack
+  id: VgSupplyClothesmachines
+  name: "Clothing stack of packs"
+  description: "The standard for all dorms. Includes a Hatlord 9000, Suitlord 9000, and Shoelord 9000 refill pack."
+  group: "Vending Machine packs"
+  cost: 15
+  container: VgStackOPacks
+  containerName: "clothing stack of packs"
+  contains: [ VgVendomatPackHatdispenser, VgVendomatPackSuitdispenser, VgVendomatPackShoedispenser ]
+  icon: VgVendingMachineHatlord
+
+- type: vgSupplyPack
+  id: VgSupplyBarbermachines
+  name: "Barber packs"
+  description: "Two packs of BarberVend. Great for restyling the whole crew!"
+  group: "Vending Machine packs"
+  cost: 15
+  container: VgStackOPacks
+  containerName: "Barber stack of packs"
+  contains: [ VgVendomatPackBarbervend, VgVendomatPackBarbervend ]
+  icon: VgVendingMachineBarber
+
+- type: vgSupplyPack
+  id: VgSupplyMakeupmachines
+  name: "Cosmetics packs"
+  description: "Sapphire Cosmetics. For when the crew is just that bored. Contains two packs."
+  group: "Vending Machine packs"
+  cost: 15
+  container: VgStackOPacks
+  containerName: "Cosmetics stack of packs"
+  contains: [ VgVendomatPackMakeup, VgVendomatPackMakeup ]
+  icon: VgVendingMachineMakeup
+
+- type: vgSupplyPack
+  id: VgSupplyOfflicencemachines
+  name: "Off-Licence packs"
+  description: "Need to drown your sorrows and finances? Offworld Off-Licence is just for you. Contains two packs."
+  group: "Vending Machine packs"
+  cost: 15
+  container: VgStackOPacks
+  containerName: "Off-Licence stack of packs"
+  contains: [ VgVendomatPackOfflicence, VgVendomatPackOfflicence ]
+  icon: VgVendingMachineOffLicence
+
+- type: vgSupplyPack
+  id: VgSupplyCircus
+  name: "Toy packs"
+  description: "Honk. Honk."
+  group: "Vending Machine packs"
+  cost: 15
+  container: VgStackOPacks
+  containerName: "Toy stack of packs"
+  contains: [ VgVendomatPackCircus, VgVendomatPackCircus ]
+  icon: VgVendingMachineCircus
+
+- type: vgSupplyPack
+  id: VgSupplySovietmachines
+  name: "Old and Forgotten stack of packs"
+  description: "For when Space Capitalism has failed you for the last time."
+  group: "Vending Machine packs"
+  cost: 20
+  container: VgStackOPacks
+  containerName: "Old and Forgotten stack of packs"
+  contains: [ VgVendomatPackNazivend, VgVendomatPackSovietvend ]
+  hidden: true
+  icon: VgVendingMachineSoviet
+
+- type: vgSupplyPack
+  id: VgSupplySovietsodamachines
+  name: "Russian Beverage stack of packs"
+  description: "BODA for all your needing. Comrade Dan not strong enough quench great thirst."
+  group: "Vending Machine packs"
+  cost: 10
+  container: VgStackOPacks
+  containerName: "Russian Beverage stack of packs"
+  contains: [ VgVendomatPackSovietsoda, VgVendomatPackSovietsoda ]
+  contraband: true
+  icon: VendingMachineSovietSoda
+
+- type: vgSupplyPack
+  id: VgSupplyMagimachines
+  name: "Strange and Bright stack of packs"
+  description: "A surplus magical machine. Likely obtained from the Wizard Federation."
+  group: "Vending Machine packs"
+  cost: 80
+  container: VgStackOPacks
+  containerName: "Strange and Bright stack of packs"
+  contains: [ VgVendomatPackMagivend ]
+  hidden: true
+  icon: VendingMachineMagivend
+
+- type: vgSupplyPack
+  id: VgSupplyMiningmachines
+  name: "Dwarven Mining Equipment stack of packs"
+  description: "Did ya lose ya vendin' machines to a singularity, sonny? Don't'cha worry, got two more right here for dem miners of yers."
+  group: "Vending Machine packs"
+  cost: 10
+  container: VgStackOPacks
+  containerName: "Mining stack of packs"
+  contains: [ VgVendomatPackMining, VgVendomatPackMining ]
+  icon: VendingMachineSalvage
+
+- type: vgSupplyPack
+  id: VgSupplyGamesmachines
+  name: "Al's Fun And Games stack of packs"
+  description: "Oh, what fun! Two packs of fun toy-and-game-filled joy."
+  group: "Vending Machine Packs"
+  cost: 10
+  container: VgStackOPacks
+  containerName: "Al's Fun And Games stack of packs"
+  contains: [ VgVendomatPackGames, VgVendomatPackGames ]
+  icon: VendingMachineGames
+
+- type: vgSupplyPack
+  id: VgSupplyTeamsecurity
+  name: "Team Security stack of packs"
+  description: "Support your local Team today. Contains two packs. Both for the same team."
+  group: "Vending Machine packs"
+  cost: 10
+  container: VgStackOPacks
+  containerName: "Team Security stack of packs"
+  contains: [ VgVendomatPackTeamSecurity, VgVendomatPackTeamSecurity ]
+  icon: VgVendingMachineTeamSecurity
+
+- type: vgSupplyPack
+  id: VgSupplyTelecomms
+  name: "Telecommunications Parts stack of packs"
+  description: "Two packs of Telecommunication Parts refills. Great for making two extra telecomms on your station."
+  group: "Vending Machine packs"
+  cost: 50
+  container: VgStackOPacks
+  containerName: "Telecommunications Parts stack of packs"
+  contains: [ VgVendomatPackTelecomms, VgVendomatPackTelecomms ]
+  icon: VgVendingMachineTelecomms
+
+- type: vgSupplyPack
+  id: VgSupplyZamsnax
+  name: "Zam Snax stack of packs"
+  description: "Zamm... For the hungriest of Greys. Two packs."
+  group: "Vending Machine packs"
+  cost: 25
+  container: VgStackOPacks
+  containerName: "Zam Snax stack of packs"
+  contains: [ VgVendomatPackZamsnax, VgVendomatPackZamsnax ]
+  icon: VgVendingMachineZamSnax
+
+- type: vgSupplyPack
+  id: VgSupplyLotto
+  name: "Lotto Ticket stack of packs"
+  description: "Feeling lucky, punk? Two packs, a winner in every one."
+  group: "Vending Machine packs"
+  cost: 20
+  container: VgStackOPacks
+  containerName: "Lotto Ticket stack of packs"
+  contains: [ VgVendomatPackLotto, VgVendomatPackLotto ]
+  icon: VgVendingMachineLotto
+
+- type: vgSupplyPack
+  id: VgSupplyMeat
+  name: "Meat Fridge stack of packs"
+  description: "The latest from Discount Dan, the Meat Fridge. Includes two packs and a bonus voucher for a free slab of meat!"
+  group: "Vending Machine packs"
+  cost: 20
+  container: VgStackOPacks
+  containerName: "Meat Fridge stack of packs"
+  contains: [ VgVendomatPackMeat, VgVendomatPackMeat ]
+  icon: VgVendingMachineMeat
+  missing: [ "free meat voucher" ]
+
+- type: vgSupplyPack
+  id: VgSupplyArt
+  name: "Art Supply stack of packs"
+  description: "Fournitures d'arts plastiques pour des créations du plus bel effet."
+  group: "Vending Machine packs"
+  cost: 20
+  container: VgStackOPacks
+  containerName: "Le Patron des Arts stack of packs"
+  contains: [ VgVendomatPackArtsupply, VgVendomatPackArtsupply ]
+  icon: VgVendingMachineArt

@@ -203,4 +203,201 @@ public sealed class VgSupplyTest
 
         await pair.CleanReturnAsync();
     }
+
+    /// <summary>Every Central Command order makes a posting whose wanted things exist.</summary>
+    [Test]
+    public async Task EveryCentcommOrderCreates()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+
+        await server.WaitAssertion(() =>
+        {
+            var supply = server.EntMan.System<VgSupplySystem>();
+            var protos = server.ProtoMan.EnumeratePrototypes<VgCentcommOrderPrototype>().ToList();
+            Assert.That(protos, Has.Count.GreaterThan(20));
+            foreach (var proto in protos)
+            {
+                Assert.That(proto.Entities.Count + proto.Tags.Count, Is.GreaterThan(0), proto.ID);
+                foreach (var ent in proto.Entities)
+                    Assert.That(server.ProtoMan.HasIndex<EntityPrototype>(ent) || server.ProtoMan.HasMapping<EntityPrototype>(ent), $"{proto.ID}: {ent}");
+                foreach (var reagent in proto.Reagents)
+                    Assert.That(server.ProtoMan.HasIndex<Content.Shared.Chemistry.Reagent.ReagentPrototype>(reagent), $"{proto.ID}: {reagent}");
+                if (proto.Gene != null)
+                    Assert.That(server.EntMan.System<Content.Server._VG.Genetics.VgGeneticsSystem>().GetBlock(proto.Gene), Is.GreaterThan(0), proto.ID);
+
+                var order = supply.CreateCentcommOrder(proto.ID);
+                Assert.That(order.Worth, Is.GreaterThan(0), proto.ID);
+                Assert.That(order.Requested, Is.GreaterThan(0), proto.ID);
+                Assert.That(order.ItemName, Does.Not.Contain("{"), proto.ID);
+                Assert.That(order.Requirements, Does.Not.Contain("{"), proto.ID);
+            }
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    ///     An order is filled by what the shuttle takes back in a crate: the department is paid, Cargo gets a tenth,
+    ///     and the order is gone. Loose items don't count for orders that want a crate.
+    /// </summary>
+    [Test]
+    public async Task CentcommOrderPaysWhenShipped()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var entMan = server.EntMan;
+            var supply = entMan.System<VgSupplySystem>();
+            var eco = entMan.System<VgEconomySystem>();
+            eco.EnsureSetup();
+            supply.CentcommOrders.Clear();
+            supply.Forwards.Clear();
+            supply.ForwardingOn = false;
+            var civilian = eco.GetDepartment("Civilian")!;
+            var cargo = eco.GetDepartment("Cargo")!;
+
+            var order = supply.CreateCentcommOrder("VgOrderSalmon");
+            order.Requested = 2;
+            order.Worth = 260;
+            supply.AddCentcommOrder(order);
+
+            var shuttle = supply.EnsureShuttle()!.Value;
+            var at = new EntityCoordinates(shuttle, Vector2.Zero);
+            var crate = entMan.SpawnEntity("VgCrate", at);
+            var storage = entMan.System<Content.Shared.Storage.EntitySystems.SharedEntityStorageSystem>();
+            storage.Insert(entMan.SpawnEntity("VgFoodSalmonmeat", at), crate);
+            entMan.SpawnEntity("VgFoodSalmonmeat", at); // loose: not counted
+
+            var civStart = civilian.Money;
+            var cargoStart = cargo.Money;
+            supply.Sell();
+            Assert.That(order.Fulfilled, Is.EqualTo(1));
+            Assert.That(supply.CentcommOrders, Does.Contain(order), "half filled");
+            Assert.That(civilian.Money, Is.EqualTo(civStart));
+
+            crate = entMan.SpawnEntity("VgCrate", at);
+            storage.Insert(entMan.SpawnEntity("VgFoodSalmonmeat", at), crate);
+            supply.Sell();
+            Assert.That(supply.CentcommOrders, Does.Not.Contain(order));
+            Assert.That(civilian.Money, Is.EqualTo(civStart + 260));
+            Assert.That(cargo.Money, Is.EqualTo(cargoStart + 26 + 2 * VgSupplySystem.CreditsPerCrate),
+                string.Join("; ", cargo.Log.TakeLast(6).Select(l => l.ToString())));
+
+            // Per-unit orders pay for what comes, and the standing plasma order never ends.
+            var plasma = supply.CreateCentcommOrder("VgOrderPlasma");
+            supply.AddCentcommOrder(plasma);
+            crate = entMan.SpawnEntity("VgCrate", at);
+            var sheets = entMan.SpawnEntity("SheetPlasma", at);
+            entMan.System<Content.Server.Stack.StackSystem>().SetCount(sheets, 10);
+            storage.Insert(sheets, crate);
+            var stationStart = eco.Station!.Money;
+            supply.Sell();
+            Assert.That(eco.Station.Money, Is.EqualTo(stationStart + 20));
+            Assert.That(supply.CentcommOrders, Does.Contain(plasma));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    ///     Forwarding: a weighed crate with its stamped manifest goes back untouched and pays; one never weighed docks
+    ///     half its worth; the shuttle brings forwards when forwarding is on.
+    /// </summary>
+    [Test]
+    public async Task CargoForwarding()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var entMan = server.EntMan;
+            var supply = entMan.System<VgSupplySystem>();
+            var eco = entMan.System<VgEconomySystem>();
+            var paperSys = entMan.System<PaperSystem>();
+            eco.EnsureSetup();
+            supply.CentcommOrders.Clear();
+            supply.Forwards.Clear();
+            supply.ForwardingOn = false;
+            var cargo = eco.GetDepartment("Cargo")!;
+            var shuttle = supply.EnsureShuttle()!.Value;
+            var at = new EntityCoordinates(shuttle, Vector2.Zero);
+
+            var good = new VgCargoForward { Name = "Good", Contains = { "VgFoodSalmonmeat", "VgFoodSalmonmeat" }, Worth = 100 };
+            var bad = new VgCargoForward { Name = "Bad", Contains = { "VgFoodSalmonmeat" }, Worth = 60 };
+            supply.SpawnForward(good, at, 2);
+            supply.SpawnForward(bad, at, 2);
+            Assert.That(supply.Forwards, Has.Count.EqualTo(2));
+            Assert.That(entMan.GetComponent<EntityStorageComponent>(good.Crate!.Value).Contents.ContainedEntities, Has.Count.EqualTo(2));
+
+            // The weigher prints the weight onto the manifest.
+            var weigher = entMan.SpawnEntity("VgCrateWeigher", map.GridCoords);
+            supply.Weigh(weigher, entMan.GetComponent<VgCrateWeigherComponent>(weigher), good.Crate.Value, good.Manifest!.Value);
+            Assert.That(good.Weighed);
+            var paper = entMan.GetComponent<PaperComponent>(good.Manifest.Value);
+            Assert.That(paper.Content, Does.Contain("Total object weight: 10kg"));
+            entMan.System<SharedTransformSystem>().SetCoordinates(good.Manifest.Value, at);
+            foreach (var manifest in new[] { good.Manifest.Value, bad.Manifest!.Value })
+            {
+                paperSys.TryStamp((manifest, entMan.GetComponent<PaperComponent>(manifest)),
+                    new StampDisplayInfo { StampedName = "Quartermaster", StampedColor = Color.Brown }, "paper_stamp-qm");
+            }
+
+            Assert.That(supply.UnfinishedForwards(), Is.True, "the bad one isn't weighed");
+            var start = cargo.Money;
+            supply.Sell();
+            Assert.That(supply.Forwards, Is.Empty);
+            Assert.That(cargo.Money, Is.EqualTo(start + 100 - 30), "forwards are neither sold nor recycled");
+
+            supply.ForwardingOn = true;
+            supply.ForwardAmountOverride = 3;
+            supply.Buy();
+            Assert.That(supply.Forwards, Is.Not.Empty);
+            Assert.That(supply.Forwards.All(f => f.Crate != null && f.Manifest != null));
+            supply.Forwards.Clear();
+            supply.ForwardingOn = false;
+            supply.ForwardAmountOverride = null;
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>A recharge pack refills its machine, leaves cardboard, and only fits its own machine.</summary>
+    [Test]
+    public async Task VendomatPackRefills()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var entMan = server.EntMan;
+            var packs = entMan.System<VgVendomatPackSystem>();
+            var vending = entMan.System<Content.Shared.VendingMachines.SharedVendingMachineSystem>();
+            var machine = entMan.SpawnEntity("VendingMachineBooze", map.GridCoords);
+            var comp = entMan.GetComponent<Content.Shared.VendingMachines.Components.VendingMachineComponent>(machine);
+            var full = vending.GetAllInventory(machine, comp).Sum(e => e.Amount);
+            Assert.That(full, Is.GreaterThan(0));
+            foreach (var entry in comp.Inventory.Values)
+                entry.Amount = 0;
+
+            var pack = entMan.SpawnEntity("VgVendomatPackBoozeomat", map.GridCoords);
+            var packComp = entMan.GetComponent<VgVendomatPackComponent>(pack);
+            Assert.That(packs.Fits(packComp, machine));
+            Assert.That(packs.Fits(entMan.GetComponent<VgVendomatPackComponent>(entMan.SpawnEntity("VgVendomatPackCoffee", map.GridCoords)), machine), Is.False);
+
+            packs.Refill((machine, comp), pack, packComp);
+            Assert.That(vending.GetAllInventory(machine, comp).Sum(e => e.Amount), Is.EqualTo(full));
+            Assert.That(entMan.Deleted(pack) || entMan.IsQueuedForDeletion(pack));
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }
+

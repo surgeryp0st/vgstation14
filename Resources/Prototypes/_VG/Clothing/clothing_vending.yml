@@ -60,11 +60,6 @@
   coverage: [ Hands ]
 
 - type: vgClothing
-  id: VgClothingGlovesWhite
-  # /obj/item/clothing/gloves/white
-  coverage: [ Hands ]
-
-- type: vgClothing
   id: VgClothingHeadAmyhead
   # /obj/item/clothing/head/amyhead
   coverage: [ Beard ]
@@ -170,11 +165,6 @@
   coverage: [ Ears, Head ]
 
 - type: vgClothing
-  id: VgClothingHeadBeaverhat
-  # /obj/item/clothing/head/beaverhat
-  coverage: [ Head ]
-
-- type: vgClothing
   id: VgClothingHeadBeret
   # /obj/item/clothing/head/beret
   coverage: [ Head ]
@@ -239,11 +229,6 @@
 - type: vgClothing
   id: VgClothingHeadFedora
   # /obj/item/clothing/head/fedora
-  coverage: [ Head ]
-
-- type: vgClothing
-  id: VgClothingHeadFez
-  # /obj/item/clothing/head/fez
   coverage: [ Head ]
 
 - type: vgClothing
@@ -445,6 +430,11 @@
   coverage: [ Head ]
 
 - type: vgClothing
+  id: VgClothingHeadNaziofficer
+  # /obj/item/clothing/head/naziofficer
+  coverage: [ Head ]
+
+- type: vgClothing
   id: VgClothingHeadNtFootballHelmet
   # /obj/item/clothing/head/nt_football_helmet
   coverage: [ Head ]
@@ -453,6 +443,11 @@
   id: VgClothingHeadNunHood
   # /obj/item/clothing/head/nun_hood
   coverage: [ Ears, Head ]
+
+- type: vgClothing
+  id: VgClothingHeadPanzer
+  # /obj/item/clothing/head/panzer
+  coverage: [ Head ]
 
 - type: vgClothing
   id: VgClothingHeadPharaoh
@@ -547,6 +542,11 @@
 - type: vgClothing
   id: VgClothingHeadSquatterHat
   # /obj/item/clothing/head/squatter_hat
+  coverage: [ Head ]
+
+- type: vgClothing
+  id: VgClothingHeadStalhelm
+  # /obj/item/clothing/head/stalhelm
   coverage: [ Head ]
 
 - type: vgClothing
@@ -1099,6 +1099,12 @@
   heatConductivity: 0.4
 
 - type: vgClothing
+  id: VgClothingSuitOfficercoat
+  # /obj/item/clothing/suit/officercoat
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
   id: VgClothingSuitPirate
   # /obj/item/clothing/suit/pirate
   coverage: [ Arms, FullTorso, Legs ]
@@ -1126,6 +1132,12 @@
   id: VgClothingSuitShadowsuit
   # /obj/item/clothing/suit/shadowsuit
   coverage: [ Arms, Feet, FullTorso, Hands, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingSuitSoldiercoat
+  # /obj/item/clothing/suit/soldiercoat
+  coverage: [ Arms, FullTorso, Legs ]
   heatConductivity: 0.4
 
 - type: vgClothing
@@ -1195,12 +1207,6 @@
   armor: { melee: 50, bullet: 10, laser: 25, energy: 10 }
   coverage: [ Arms, FullTorso, Legs ]
   heatConductivity: 0.4
-
-- type: vgClothing
-  id: VgClothingSuitStorageWintercoat
-  # /obj/item/clothing/suit/storage/wintercoat
-  coverage: [ Arms, LowerTorso, UpperTorso ]
-  heatConductivity: 0
 
 - type: vgClothing
   id: VgClothingSuitStorageWintercoatDruid
@@ -1551,12 +1557,6 @@
   heatConductivity: 0.4
 
 - type: vgClothing
-  id: VgClothingUnderColorRed
-  # /obj/item/clothing/under/color/red
-  coverage: [ Arms, FullTorso, Legs ]
-  heatConductivity: 0.4
-
-- type: vgClothing
   id: VgClothingUnderDarkblue
   # /obj/item/clothing/under/darkblue
   coverage: [ Arms, FullTorso, Legs ]
@@ -1705,6 +1705,12 @@
   id: VgClothingUnderMega
   # /obj/item/clothing/under/mega
   coverage: [  ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderOfficeruniform
+  # /obj/item/clothing/under/officeruniform
+  coverage: [ Arms, FullTorso, Legs ]
   heatConductivity: 0.4
 
 - type: vgClothing
@@ -1985,6 +1991,12 @@
   heatConductivity: 0.4
 
 - type: vgClothing
+  id: VgClothingUnderSoldieruniform
+  # /obj/item/clothing/under/soldieruniform
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
   id: VgClothingUnderSonicman
   # /obj/item/clothing/under/sonicman
   coverage: [ Arms, FullTorso, Legs ]
@@ -2068,6 +2080,12 @@
 - type: vgClothing
   id: VgClothingUnderTeamSecurityDark
   # /obj/item/clothing/under/team_security/dark
+  coverage: [ Arms, FullTorso, Legs ]
+  heatConductivity: 0.4
+
+- type: vgClothing
+  id: VgClothingUnderVarsity
+  # /obj/item/clothing/under/varsity
   coverage: [ Arms, FullTorso, Legs ]
   heatConductivity: 0.4
 
