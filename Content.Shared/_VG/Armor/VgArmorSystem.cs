@@ -148,6 +148,11 @@ public sealed partial class VgArmorSystem : EntitySystem
     }
 
     /// <summary>
+    ///     Whether the last <see cref="AimShot"/> narrowly missed (vg13 PROJECTILE_COLLISION_MISS: the shot flies on).
+    /// </summary>
+    public bool ShotMissed { get; private set; }
+
+    /// <summary>
     ///     vg13 bullet_act(): a projectile or hitscan shot hits the shooter's selected zone, with vg13's miss chance.
     ///     Returns null if it narrowly missed. The category is laser for burn damage and bullet otherwise. A shot with vg13
     ///     stats (<see cref="Content.Shared._VG.Combat.VgProjectilePrototype"/>, looked up on <paramref name="source"/>,
@@ -155,6 +160,7 @@ public sealed partial class VgArmorSystem : EntitySystem
     /// </summary>
     public DamageSpecifier? AimShot(EntityUid shot, EntityUid target, EntityUid? shooter, DamageSpecifier damage, EntityUid? source = null)
     {
+        ShotMissed = false;
         if (!TryComp<VgBodyComponent>(target, out var body))
             return damage;
 
@@ -183,6 +189,7 @@ public sealed partial class VgArmorSystem : EntitySystem
 
         if (hit == null)
         {
+            ShotMissed = true;
             var message = Loc.GetString("vg-armor-projectile-miss", ("projectile", shot), ("target", Identity.Entity(target, EntityManager)));
             _popup.Visible(target, message, message, null, PopupType.Small);
             return null;

@@ -1,0 +1,29 @@
+# vg13 projectile to_bump(): the impact drawn for three deciseconds on the tile a shot hit, half a tile toward where the
+# shot came from (VgBulletSystem puts it there). default_mob for a mob, default_solid for anything else.
+- type: entity
+  id: VgProjectileImpactSolid
+  name: impact
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _VG/obj/projectiles_impacts.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: default_solid
+  - type: TimedDespawn
+    lifetime: 0.3
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  parent: VgProjectileImpactSolid
+  id: VgProjectileImpactMob
+  components:
+  - type: Sprite
+    sprite: _VG/obj/projectiles_impacts.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: default_mob

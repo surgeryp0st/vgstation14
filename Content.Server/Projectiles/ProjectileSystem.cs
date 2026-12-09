@@ -37,7 +37,16 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
             || component.ProjectileSpent || component is { Weapon: null, OnlyCollideWhenShot: true })
             return;
 
-        var target = args.OtherEntity;
+        VgCollide(uid, component, args.OtherEntity, args.OurBody.LinearVelocity); // VG: also called by vg13 tile flight
+    }
+
+    /// <summary>
+    ///     VG: SS14's projectile hit, split out of <see cref="OnStartCollide"/> so vg13's tile flight
+    ///     (<c>VgBulletSystem</c>) can hit what is on its tiles. A vg13 bullet (<paramref name="vg"/>) leaves out
+    ///     SS14's red flash, impact sound, camera kick and impact effect: it has vg13's own.
+    /// </summary>
+    public void VgCollide(EntityUid uid, ProjectileComponent component, EntityUid target, System.Numerics.Vector2 velocity, bool vg = false)
+    {
         // it's here so this check is only done once before possible hit
         var attemptEv = new ProjectileReflectAttemptEvent(uid, component, false);
         RaiseLocalEvent(target, ref attemptEv);
@@ -72,7 +81,7 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
         DamageSpecifier damage = new(); // VG
         if (vgDamage != null && _damageableSystem.TryChangeDamage((target, damageableComponent), vgDamage, out damage, component.IgnoreResistances, origin: component.Shooter))
         {
-            if (!Deleted(target))
+            if (!Deleted(target) && !vg) // VG
             {
                 _color.RaiseEffect(Color.Red, new List<EntityUid> { target }, Filter.Pvs(target, entityManager: EntityManager));
             }
@@ -90,21 +99,21 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
         }
         else
         {
-            component.ProjectileSpent = true;
+            component.ProjectileSpent = !(vg && _vgArmor.ShotMissed); // VG: a vg13 shot that narrowly missed flies on
         }
 
-        if (!Deleted(target))
+        if (!Deleted(target) && !vg) // VG
         {
             _guns.PlayImpactSound(target, damage, component.SoundHit, component.ForceSound);
 
-            if (!args.OurBody.LinearVelocity.IsLengthZero())
-                _sharedCameraRecoil.KickCamera(target, args.OurBody.LinearVelocity.Normalized());
+            if (!velocity.IsLengthZero()) // VG: velocity
+                _sharedCameraRecoil.KickCamera(target, velocity.Normalized()); // VG: velocity
         }
 
         if (component.DeleteOnCollide && component.ProjectileSpent)
             QueueDel(uid);
 
-        if (component.ImpactEffect != null && TryComp(uid, out TransformComponent? xform))
+        if (component.ImpactEffect != null && !vg && TryComp(uid, out TransformComponent? xform)) // VG
         {
             RaiseNetworkEvent(new ImpactEffectEvent(component.ImpactEffect, GetNetCoordinates(xform.Coordinates)), Filter.Pvs(xform.Coordinates, entityMan: EntityManager));
         }
