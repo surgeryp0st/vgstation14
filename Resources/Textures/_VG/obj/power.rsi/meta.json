@@ -43,6 +43,84 @@
           0.1
         ]
       ]
+    },
+    {
+      "name": "teg",
+      "directions": 4
+    },
+    {
+      "name": "teg-op1",
+      "directions": 4
+    },
+    {
+      "name": "teg-op2",
+      "directions": 4
+    },
+    {
+      "name": "teg-op3",
+      "directions": 4
+    },
+    {
+      "name": "teg-op4",
+      "directions": 4
+    },
+    {
+      "name": "teg-op5",
+      "directions": 4
+    },
+    {
+      "name": "teg-op6",
+      "directions": 4
+    },
+    {
+      "name": "teg-op7",
+      "directions": 4
+    },
+    {
+      "name": "teg-op8",
+      "directions": 4
+    },
+    {
+      "name": "teg-op9",
+      "directions": 4
+    },
+    {
+      "name": "teg-op10",
+      "directions": 4
+    },
+    {
+      "name": "teg-op11",
+      "directions": 4
+    },
+    {
+      "name": "teg_mid",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
     }
   ]
 }

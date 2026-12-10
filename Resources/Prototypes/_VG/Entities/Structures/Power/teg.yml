@@ -1,0 +1,152 @@
+# vg13's thermoelectric generator (code/modules/power/generator.dm) and its circulators
+# (code/game/machinery/ATMOSPHERICS/components/binary_devices/circulator.dm), run by VgTegSystem.
+
+- type: entity
+  parent: StructureHealthMachineStrong
+  id: VgTeg
+  name: thermoelectric generator
+  description: It's a high efficiency thermoelectric generator.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: false
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 400
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Sprite
+    sprite: _VG/obj/power.rsi
+    layers:
+    - state: teg
+    - state: teg_mid
+      shader: unshaded
+      visible: false
+      map: ["mid"]
+    - state: teg-op1
+      shader: unshaded
+      visible: false
+      map: ["level"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgTegVisuals.Operable:
+        mid:
+          True: { visible: true }
+          False: { visible: false }
+      enum.VgTegVisuals.Level:
+        level:
+          0: { visible: false }
+          1: { visible: true, state: teg-op1 }
+          2: { visible: true, state: teg-op2 }
+          3: { visible: true, state: teg-op3 }
+          4: { visible: true, state: teg-op4 }
+          5: { visible: true, state: teg-op5 }
+          6: { visible: true, state: teg-op6 }
+          7: { visible: true, state: teg-op7 }
+          8: { visible: true, state: teg-op8 }
+          9: { visible: true, state: teg-op9 }
+          10: { visible: true, state: teg-op10 }
+          11: { visible: true, state: teg-op11 }
+  - type: VgTeg
+  - type: VgWrenchable
+  - type: PowerSupplier
+    voltage: High
+    supplyRate: 0
+    supplyRampRate: 100000000
+    supplyRampTolerance: 10000000000
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      output:
+        !type:CableDeviceNode
+        nodeGroupID: HVPower
+  - type: UserInterface
+    interfaces:
+      enum.VgTegUiKey.Key:
+        type: VgTegBoundUserInterface
+  - type: Rotatable
+  - type: Pullable
+  - type: Damageable
+    damageModifierSet: PlasteelStaticMod
+
+- type: entity
+  parent: StructureHealthMachineStrong
+  id: VgCirculator
+  name: circulator
+  description: A gas circulator turbine and heat exchanger.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: false
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 400
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Sprite
+    sprite: _VG/obj/pipes.rsi
+    layers:
+    - state: circ-p
+      map: ["base"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgCirculatorVisuals.State:
+        base:
+          0: { state: circ-p }
+          1: { state: circ-off }
+          2: { state: circ-slow }
+          3: { state: circ-run }
+  - type: VgCirculator
+  - type: VgWrenchable
+  # Inlet behind, outlet the way it faces; 200 L each, as a vg13 binary device.
+  - type: NodeContainer
+    nodes:
+      inlet:
+        !type:PipeNode
+        nodeGroupID: Pipe
+        pipeDirection: North
+        volume: 200
+      outlet:
+        !type:PipeNode
+        nodeGroupID: Pipe
+        pipeDirection: South
+        volume: 200
+  # vg13 OPENCONTAINER, 100 units: lube in it helps the generator.
+  - type: SolutionContainerManager
+    solutions:
+      circulator:
+        maxVol: 100
+  - type: RefillableSolution
+    solution: circulator
+  - type: DrainableSolution
+    solution: circulator
+  - type: ExaminableSolution
+    solution: circulator
+  - type: Rotatable
+  - type: Pullable
+  - type: Damageable
+    damageModifierSet: PlasteelStaticMod

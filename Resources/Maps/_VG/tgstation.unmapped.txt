@@ -68,7 +68,6 @@
 2	/obj/item/weapon/circuitboard/telecomms/bus
 2	/obj/machinery/prism
 2	/obj/structure/reagent_dispensers/water_cooler
-2	/obj/machinery/atmospherics/binary/circulator
 2	/obj/item/device/aicard
 2	/obj/item/weapon/aiModule/reset
 2	/obj/item/toy/gasha/comdom
@@ -185,7 +184,6 @@
 1	/obj/machinery/telecomms/relay/preset/station
 1	/obj/machinery/telecomms/receiver/preset_left
 1	/obj/machinery/computer/telecomms/server
-1	/obj/machinery/power/generator
 1	/obj/machinery/account_database
 1	/obj/machinery/pdapainter
 1	/obj/machinery/telecomms/server/presets/security

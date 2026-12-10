@@ -545,6 +545,8 @@ SingularityGenerator: VgSingularityGenerator
 RadiationCollector: VgRadCollector
 RadiationCollectorNoTank: VgRadCollector
 RadiationCollectorFullTank: VgRadCollector
+TegCenter: VgTeg
+TegCirculator: VgCirculator
 ParticleAcceleratorEndCap: VgParticleAcceleratorEndCap
 ParticleAcceleratorEndCapUnfinished: VgParticleAcceleratorEndCap
 ParticleAcceleratorFuelChamber: VgParticleAcceleratorFuelChamber

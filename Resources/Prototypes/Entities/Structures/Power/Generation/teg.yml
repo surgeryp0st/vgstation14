@@ -1,5 +1,6 @@
 - type: entity
-  id: TegCenter
+  id: SS14TegCenter # VG: dormant; TegCenter is vg13's VgTeg
+  categories: [ HideSpawnMenu ] # VG
   name: thermo-electric generator
   description: A high efficiency generator that uses energy transfer between hot and cold gases to produce electricity.
   parent: [ BaseMachinePowered, BaseMachineDestructible ]
@@ -107,7 +108,8 @@
       - Teg
 
 - type: entity
-  id: TegCirculator
+  id: SS14TegCirculator # VG: dormant; TegCirculator is vg13's VgCirculator
+  categories: [ HideSpawnMenu ] # VG
   name: circulator
   description: Passes gas through the thermo-electric generator to exchange heat. Has an inlet and outlet port.
   parent: [ BaseMachine, BaseMachineDestructible ]
@@ -193,3 +195,14 @@
         arrowType: BlueDirectionalArrowIndicator
       - offset: 0, 0
         arrowType: BlueDirectionalArrowIndicator
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgTeg
+  id: TegCenter
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCirculator
+  id: TegCirculator
+  categories: [ HideSpawnMenu ]
