@@ -6,7 +6,7 @@ namespace Content.Shared._VG.Vending;
 /// <summary>
 /// vg13's vending machine extras on top of SS14's <c>VendingMachineComponent</c> (which keeps the stock, ejecting,
 /// contraband wire and emag): prices, the coin slot and its premium stock, the ad line, and vg13's pay screen.
-/// The window is the NanoUI template <c>vending</c>.
+/// The window is the VGUI template <c>vending</c>.
 /// </summary>
 [RegisterComponent]
 public sealed partial class VgVendingComponent : Component

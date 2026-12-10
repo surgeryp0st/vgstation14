@@ -31,7 +31,7 @@ public sealed class VgSmartFridgeTest : InteractionTest
     /// <summary>
     ///     A playtest bug: the window shut as soon as it opened. Box maps its fridges into counter gaps, on the tile of a
     ///     glass firelock, and a shut firelock failed SS14's UI range check (the click itself ignores what's on the
-    ///     target's tile). A NanoUI window only checks the distance there and keeps vg13's view rules.
+    ///     target's tile). A VGUI window only checks the distance there and keeps vg13's view rules.
     /// </summary>
     [TestCase("SmartFridge", null)]
     [TestCase("VgSmartFridge", null)]
@@ -52,12 +52,12 @@ public sealed class VgSmartFridgeTest : InteractionTest
         }
         await Interact();
         await RunTicks(60);
-        Assert.That(IsUiOpen(Content.Shared._VG.NanoUI.VgNanoUiKey.Key), "the window is still open");
+        Assert.That(IsUiOpen(Content.Shared._VG.VGUI.VgUiKey.Key), "the window is still open");
         await Client.WaitAssertion(() =>
         {
             var ui = CEntMan.System<Robust.Client.GameObjects.UserInterfaceSystem>();
-            Assert.That(ui.TryGetOpenUi<Content.Client._VG.NanoUI.VgNanoBoundUserInterface>(ToClient(STarget!.Value),
-                Content.Shared._VG.NanoUI.VgNanoUiKey.Key, out var bui), "the client has it open");
+            Assert.That(ui.TryGetOpenUi<Content.Client._VG.VGUI.VgUiBoundUserInterface>(ToClient(STarget!.Value),
+                Content.Shared._VG.VGUI.VgUiKey.Key, out var bui), "the client has it open");
             Assert.That(bui!.Window?.IsOpen, Is.True, "with its window up");
         });
     }

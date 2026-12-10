@@ -1,4 +1,4 @@
-# vg13's ATM (code/game/machinery/ATM.dm), with a NanoUI window (Resources/_VG/NanoUI/atm.nano).
+# vg13's ATM (code/game/machinery/ATM.dm), with a VGUI window (Resources/_VG/VGUI/atm.vgui).
 - type: entity
   parent: BaseWallmountMachine
   id: VgAtm
@@ -32,18 +32,18 @@
   - type: ContainerContainer
     containers:
       atm_card: !type:ContainerSlot
-  - type: VgNanoUi
+  - type: VgUi
     template: atm
     title: Automatic Teller Machine
     width: 550
     height: 650
   - type: ActivatableUI
-    key: enum.VgNanoUiKey.Key
+    key: enum.VgUiKey.Key
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
-      enum.VgNanoUiKey.Key:
-        type: VgNanoBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
         interactionRange: 4.5
         requireInputValidation: false
   - type: Damageable

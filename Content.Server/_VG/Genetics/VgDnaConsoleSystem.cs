@@ -1,8 +1,8 @@
 using System.Linq;
 using Content.Server._VG.Medical;
-using Content.Server._VG.NanoUI;
+using Content.Server._VG.VGUI;
 using Content.Server.Administration;
-using Content.Shared._VG.NanoUI;
+using Content.Shared._VG.VGUI;
 using Content.Shared.ActionBlocker;
 using Robust.Shared.Player;
 using Content.Shared._VG.Chat;
@@ -27,7 +27,7 @@ namespace Content.Server._VG.Genetics;
 ///     vg13 /obj/machinery/computer/scan_consolenew: the DNA modifier access console. Radiation pulses at the
 ///     occupant's identity and structural enzyme blocks, three transfer buffers, injectors, data disks and block
 ///     labels. Everything happens on the server; the window is vg13's NanoUI template
-///     (Resources/_VG/NanoUI/dna_modifier.nano).
+///     (Resources/_VG/VGUI/dna_modifier.vgui).
 /// </summary>
 public sealed class VgDnaConsoleSystem : EntitySystem
 {
@@ -42,7 +42,7 @@ public sealed class VgDnaConsoleSystem : EntitySystem
     [Dependency] private SharedPowerReceiverSystem _power = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private SharedVgChatLineSystem _chatLines = default!;
-    [Dependency] private VgNanoUiSystem _nano = default!;
+    [Dependency] private VgUiSystem _nano = default!;
     [Dependency] private QuickDialogSystem _dialog = default!;
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
@@ -62,8 +62,8 @@ public sealed class VgDnaConsoleSystem : EntitySystem
 
         SubscribeLocalEvent<VgDnaConsoleComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<VgDnaConsoleComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<VgDnaConsoleComponent, VgNanoDataEvent>(OnNanoData);
-        SubscribeLocalEvent<VgDnaConsoleComponent, VgNanoActionEvent>(OnNanoAction);
+        SubscribeLocalEvent<VgDnaConsoleComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgDnaConsoleComponent, VgUiActionEvent>(OnVgUiAction);
         SubscribeLocalEvent<VgDnaConsoleComponent, EntityTerminatingEvent>(OnTerminating);
         SubscribeLocalEvent<VgDataDiskComponent, MapInitEvent>(OnDiskMapInit);
     }
@@ -694,7 +694,7 @@ public sealed class VgDnaConsoleSystem : EntitySystem
     }
 
     /// <summary>vg13 ui_interact()'s data, with vg13's field names.</summary>
-    private void OnNanoData(Entity<VgDnaConsoleComponent> ent, ref VgNanoDataEvent args)
+    private void OnVgUiData(Entity<VgDnaConsoleComponent> ent, ref VgUiDataEvent args)
     {
         var comp = ent.Comp;
         EnsureLabels(comp.Labels);
@@ -765,7 +765,7 @@ public sealed class VgDnaConsoleSystem : EntitySystem
     }
 
     /// <summary>vg13 Topic(): the template's links, turned into console actions.</summary>
-    private void OnNanoAction(Entity<VgDnaConsoleComponent> ent, ref VgNanoActionEvent args)
+    private void OnVgUiAction(Entity<VgDnaConsoleComponent> ent, ref VgUiActionEvent args)
     {
         var user = args.Actor;
         args.TryGetInt("value", out var value);

@@ -1,9 +1,9 @@
 using System.Linq;
-using Content.Server._VG.NanoUI;
+using Content.Server._VG.VGUI;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Stack;
 using Content.Shared._VG.Botany.Hydroponics;
-using Content.Shared._VG.NanoUI;
+using Content.Shared._VG.VGUI;
 using Content.Shared._VG.Popups;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Containers.ItemSlots;
@@ -36,7 +36,7 @@ public sealed class VgBiogeneratorSystem : EntitySystem
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private StackSystem _stack = default!;
-    [Dependency] private VgNanoUiSystem _nano = default!;
+    [Dependency] private VgUiSystem _nano = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
 
     private const string Nutriment = "Nutriment";
@@ -59,8 +59,8 @@ public sealed class VgBiogeneratorSystem : EntitySystem
         SubscribeLocalEvent<VgBiogeneratorComponent, EntInsertedIntoContainerMessage>((uid, comp, _) => Changed((uid, comp)));
         SubscribeLocalEvent<VgBiogeneratorComponent, EntRemovedFromContainerMessage>((uid, comp, _) => Changed((uid, comp)));
 
-        SubscribeLocalEvent<VgBiogeneratorComponent, VgNanoDataEvent>(OnNanoData);
-        SubscribeLocalEvent<VgBiogeneratorComponent, VgNanoActionEvent>(OnNanoAction);
+        SubscribeLocalEvent<VgBiogeneratorComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgBiogeneratorComponent, VgUiActionEvent>(OnVgUiAction);
     }
 
     private Container Contents(Entity<VgBiogeneratorComponent> ent) => _container.EnsureContainer<Container>(ent, ent.Comp.Container);
@@ -207,7 +207,7 @@ public sealed class VgBiogeneratorSystem : EntitySystem
     }
 
     /// <summary>vg13 Topic() "action" and "create".</summary>
-    private void OnNanoAction(Entity<VgBiogeneratorComponent> ent, ref VgNanoActionEvent args)
+    private void OnVgUiAction(Entity<VgBiogeneratorComponent> ent, ref VgUiActionEvent args)
     {
         switch (args.Action)
         {
@@ -235,7 +235,7 @@ public sealed class VgBiogeneratorSystem : EntitySystem
     }
 
     /// <summary>vg13 interact(): the status, biomass and recipe list by category (biogen_recipe Render()).</summary>
-    private void OnNanoData(Entity<VgBiogeneratorComponent> ent, ref VgNanoDataEvent args)
+    private void OnVgUiData(Entity<VgBiogeneratorComponent> ent, ref VgUiDataEvent args)
     {
         var comp = ent.Comp;
         var categories = new List<object>();

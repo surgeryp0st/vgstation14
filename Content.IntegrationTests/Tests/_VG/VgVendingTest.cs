@@ -1,6 +1,6 @@
 using System.Linq;
 using Content.Server._VG.Economy;
-using Content.Server._VG.NanoUI;
+using Content.Server._VG.VGUI;
 using Content.Server._VG.Vending;
 using Content.Shared._VG.Economy;
 using Content.Shared._VG.Vending;
@@ -52,7 +52,7 @@ public sealed class VgVendingTest
             stock["DrinkGrapeCan"].Amount = 5;
             vg.Prices["DrinkGrapeCan"] = 15;
 
-            Assert.DoesNotThrow(() => entMan.System<VgNanoUiSystem>().GetData(machine, user), "the window has data");
+            Assert.DoesNotThrow(() => entMan.System<VgUiSystem>().GetData(machine, user), "the window has data");
 
             Assert.That(entMan.System<Content.Server.VendingMachines.VendingMachineSystem>().VgCanVend((machine, null, null)), "the machine can vend");
             // Free: vends at once.
@@ -68,7 +68,7 @@ public sealed class VgVendingTest
             // Priced: the pay screen, then $20 in chips pays $15 and gives $5 change.
             vending.TrySelect((machine, vg), user, "DrinkGrapeCan", VgVendSource.Regular);
             Assert.That(vg.Selected, Is.EqualTo("DrinkGrapeCan"));
-            Assert.DoesNotThrow(() => entMan.System<VgNanoUiSystem>().GetData(machine, user), "the pay screen has data");
+            Assert.DoesNotThrow(() => entMan.System<VgUiSystem>().GetData(machine, user), "the pay screen has data");
             var chips = entMan.SpawnEntity("VgSpaceCash10", map.GridCoords);
             entMan.System<SharedStackSystem>().SetCount(chips, 2);
             var vendorBefore = eco.Vendor!.Money;

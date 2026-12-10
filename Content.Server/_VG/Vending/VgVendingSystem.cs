@@ -1,7 +1,7 @@
 using System.Linq;
 using Content.Server._VG.Chat;
 using Content.Server._VG.Economy;
-using Content.Server._VG.NanoUI;
+using Content.Server._VG.VGUI;
 using Content.Server.Hands.Systems;
 using Content.Server.VendingMachines;
 using Content.Server.VendingMachines.Components;
@@ -12,7 +12,7 @@ using Content.Shared.Random.Helpers;
 using Content.Server.Vocalization.Systems;
 using Content.Shared._VG.Chat;
 using Content.Shared._VG.Economy;
-using Content.Shared._VG.NanoUI;
+using Content.Shared._VG.VGUI;
 using Content.Shared._VG.Popups;
 using Content.Shared._VG.Vending;
 using Content.Shared.Access.Components;
@@ -37,7 +37,7 @@ using Robust.Shared.Random;
 namespace Content.Server._VG.Vending;
 
 /// <summary>
-/// vg13's vending machines (<c>code/game/machinery/vending.dm</c>) on top of SS14's: the NanoUI window laid out
+/// vg13's vending machines (<c>code/game/machinery/vending.dm</c>) on top of SS14's: the VGUI window laid out
 /// like vg13's, prices paid in cash (with change) or by card through vg13's charge_flow (PIN and wallet prompts
 /// in the window), the coin slot and premium stock, and the speaker switch. Money goes to the vendor account.
 /// SS14's VendingMachineSystem still keeps the stock and does the ejecting, contraband wire, emag and restocking.
@@ -49,7 +49,7 @@ public sealed partial class VgVendingSystem : EntitySystem
     [Dependency] private VgCashSystem _cash = default!;
     [Dependency] private VgChatLineSystem _chat = default!;
     [Dependency] private VgPopupSystem _popup = default!;
-    [Dependency] private VgNanoUiSystem _nano = default!;
+    [Dependency] private VgUiSystem _nano = default!;
     [Dependency] private EmagSystem _emag = default!;
     [Dependency] private HandsSystem _hands = default!;
     [Dependency] private InventorySystem _inventory = default!;
@@ -79,8 +79,8 @@ public sealed partial class VgVendingSystem : EntitySystem
         SubscribeLocalEvent<VgVendingComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<VgVendingComponent, AfterActivatableUIOpenEvent>(OnOpened);
         SubscribeLocalEvent<VgVendingComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<VgVendingComponent, VgNanoDataEvent>(OnData);
-        SubscribeLocalEvent<VgVendingComponent, VgNanoActionEvent>(OnAction);
+        SubscribeLocalEvent<VgVendingComponent, VgUiDataEvent>(OnData);
+        SubscribeLocalEvent<VgVendingComponent, VgUiActionEvent>(OnAction);
         SubscribeLocalEvent<VgVendingComponent, TryVocalizeEvent>(OnTryVocalize);
     }
 
@@ -207,7 +207,7 @@ public sealed partial class VgVendingSystem : EntitySystem
         bool HasSpeaker,
         bool Silenced);
 
-    private void OnData(Entity<VgVendingComponent> ent, ref VgNanoDataEvent args)
+    private void OnData(Entity<VgVendingComponent> ent, ref VgUiDataEvent args)
     {
         if (!TryComp<VendingMachineComponent>(ent, out var vend))
             return;
@@ -280,7 +280,7 @@ public sealed partial class VgVendingSystem : EntitySystem
     public int PriceOf(Entity<VgVendingComponent> ent, string id) =>
         ent.Comp.Prices.TryGetValue(id, out var price) ? price : ent.Comp.DefaultPrice;
 
-    private void OnAction(Entity<VgVendingComponent> ent, ref VgNanoActionEvent args)
+    private void OnAction(Entity<VgVendingComponent> ent, ref VgUiActionEvent args)
     {
         var user = args.Actor;
         switch (args.Action)

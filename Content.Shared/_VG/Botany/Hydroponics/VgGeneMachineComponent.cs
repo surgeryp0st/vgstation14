@@ -28,7 +28,7 @@ public enum VgGeneGunMode : byte
 ///     vg13 /obj/machinery/botany (seed_machines.dm): a machine taking one seed packet and one flora disk. The
 ///     centrifuge scans a packet (destroying it) into its buffer and copies a gene group from it onto a blank disk;
 ///     the bioballistic delivery system applies a disk's genes to a packet. Each task takes vg13's action_time.
-///     Server-side; the window is NanoUI's botany_isolator / botany_editor.
+///     Server-side; the window is VGUI's botany_isolator / botany_editor.
 /// </summary>
 [RegisterComponent]
 public sealed partial class VgGeneMachineComponent : Component

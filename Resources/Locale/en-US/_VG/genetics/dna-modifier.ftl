@@ -32,7 +32,7 @@ vg-dna-injector-trying = <span class='danger'>{ $user } is trying to inject { $t
 vg-dna-injector-injected = <span class='danger'>{ $target } has been injected with { $injector } by { $user }.</span>
 vg-dna-injector-didnt-work = <span class='warning'>Apparently, the DNA injector didn't work...</span>
 
-## The console's input() prompts (the window is Resources/_VG/NanoUI/dna_modifier.nano).
+## The console's input() prompts (the window is Resources/_VG/VGUI/dna_modifier.vgui).
 
 vg-dna-console-edit-label-title = Edit Label
 vg-dna-console-new-label = New Label:

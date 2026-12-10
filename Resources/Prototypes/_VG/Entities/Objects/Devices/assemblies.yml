@@ -21,8 +21,8 @@
       Steel: 100
   - type: UserInterface
     interfaces:
-      enum.VgNanoUiKey.Key:
-        type: VgNanoBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
         interactionRange: 4.5
         requireInputValidation: false
 
@@ -45,7 +45,7 @@
         base:
           True: { state: signaller_autosignal }
           False: { state: signaller }
-  - type: VgNanoUi
+  - type: VgUi
     template: signaler
     title: Remote Signaling Device
     width: 320
@@ -68,7 +68,7 @@
   - type: VgAssembly
     secured: false
   - type: VgAssemblyTimer
-  - type: VgNanoUi
+  - type: VgUi
     template: assembly_timer
     title: Timing Unit
     width: 340
@@ -108,7 +108,7 @@
         scanning:
           True: { visible: true }
           False: { visible: false }
-  - type: VgNanoUi
+  - type: VgUi
     template: prox_sensor
     title: Proximity Sensor
     width: 340
@@ -177,7 +177,7 @@
         on:
           True: { visible: true }
           False: { visible: false }
-  - type: VgNanoUi
+  - type: VgUi
     template: infrared
     title: Infrared Laser
     width: 320

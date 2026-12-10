@@ -1,0 +1,42 @@
+# A debug console for trying VGUI templates in game (docs/_VG/vgui.md): it shows a sample
+# data file and actions with a value change it. Set VgUi's template and VgUiDemo's sample to
+# try another template.
+- type: entity
+  parent: BaseStructure
+  id: VgUiDemo
+  name: VGUI test console
+  description: Shows a VGUI template with sample data.
+  categories: [ DoNotMap ]
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/computers.rsi
+    layers:
+    - state: computer
+    - state: generic_keyboard
+    - state: generic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: VgUi
+    template: vgui_demo
+    title: VGUI Demo
+    width: 520
+    height: 560
+  - type: VgUiDemo
+    sample: vgui_demo
+  - type: ActivatableUI
+    key: enum.VgUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false

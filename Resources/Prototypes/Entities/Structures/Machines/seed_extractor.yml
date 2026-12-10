@@ -57,15 +57,15 @@
     containers:
     - vg_seed_storage
   - type: ActivatableUI
-    key: enum.VgNanoUiKey.Key
+    key: enum.VgUiKey.Key
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
-      enum.VgNanoUiKey.Key:
-        type: VgNanoBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
         interactionRange: 4.5
         requireInputValidation: false
-  - type: VgNanoUi # VG: vg13's seed table, in NanoUI
+  - type: VgUi # VG: vg13's seed table, in VGUI
     template: seed_storage
     title: Seed Storage
     width: 1000

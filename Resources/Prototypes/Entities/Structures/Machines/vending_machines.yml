@@ -54,7 +54,7 @@
   - type: Repairable
     doAfterDelay: 8
   - type: ActivatableUI
-    key: enum.VgNanoUiKey.Key # VG: vg13's vending window (NanoUI), was enum.VendingMachineUiKey.Key
+    key: enum.VgUiKey.Key # VG: vg13's vending window (VGUI), was enum.VendingMachineUiKey.Key
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
@@ -63,13 +63,13 @@
         requireInputValidation: false
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
-      enum.VgNanoUiKey.Key: # VG
-        type: VgNanoBoundUserInterface
+      enum.VgUiKey.Key: # VG
+        type: VgUiBoundUserInterface
         interactionRange: 4.5
         requireInputValidation: false
   # VG: vg13 prices, payment and coin slot (Content.Server/_VG/Vending/VgVendingSystem.cs)
   - type: VgVending
-  - type: VgNanoUi
+  - type: VgUi
     template: vending # the window title is the machine's name
     width: 440
     height: 520
@@ -165,7 +165,7 @@
   - type: Repairable
     doAfterDelay: 8
   - type: ActivatableUI
-    key: enum.VgNanoUiKey.Key # VG: vg13's vending window (NanoUI), was enum.VendingMachineUiKey.Key
+    key: enum.VgUiKey.Key # VG: vg13's vending window (VGUI), was enum.VendingMachineUiKey.Key
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
@@ -173,13 +173,13 @@
         type: VendingMachineBoundUserInterface
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
-      enum.VgNanoUiKey.Key: # VG
-        type: VgNanoBoundUserInterface
+      enum.VgUiKey.Key: # VG
+        type: VgUiBoundUserInterface
         interactionRange: 4.5
         requireInputValidation: false
   # VG: vg13 prices, payment and coin slot (Content.Server/_VG/Vending/VgVendingSystem.cs)
   - type: VgVending
-  - type: VgNanoUi
+  - type: VgUi
     template: vending # the window title is the machine's name
     width: 440
     height: 520

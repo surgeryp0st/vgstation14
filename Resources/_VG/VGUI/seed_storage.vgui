@@ -1,0 +1,46 @@
+<!-- vg13's seed extractor storage (code/modules/hydroponics/seed_extractor.dm interact()). Data: VgSeedStorageSystem.OnVgUiData.
+     Click a column to sort by it, again to reverse; the sort is kept in the window. -->
+<define name="sorthead" params="field label">
+  <button local="sort" value="{{field}}" selected="{{(local.sort ?? 'name') == field}}" tooltip="Click to sort by this column. Click again to reverse.">{{label}}</button>
+</define>
+
+<b>Stored seeds:</b>
+{{if piles.length == 0}}
+  <br/><bad>No seeds in storage!</bad>
+{{else}}
+  <hbox gap="4" valign="center">
+    Sort:
+    <button local="desc" value="{{!local.desc}}" icon="{{local.desc ? 'triangle-1-s' : 'triangle-1-n'}}">{{local.desc ? 'Descending' : 'Ascending'}}</button>
+  </hbox>
+  <space size="4"/>
+  <scroll height="420">
+    <columns count="10">
+      <sorthead field="name" label="Name"/>
+      <sorthead field="lifespan" label="Lifespan"/>
+      <sorthead field="endurance" label="Endurance"/>
+      <sorthead field="maturation" label="Maturation"/>
+      <sorthead field="production" label="Production"/>
+      <sorthead field="yield" label="Yield"/>
+      <sorthead field="potency" label="Potency"/>
+      <sorthead field="count" label="Stock"/>
+      <b tooltip="Mouse over a pile's notes for what they mean.">Notes</b>
+      <b>Dispense</b>
+      {{for p in local.desc ? reverse(sortby(piles, local.sort ?? 'name')) : sortby(piles, local.sort ?? 'name')}}
+        <hbox>{{p.name}}</hbox>
+        <hbox>{{p.lifespan}}</hbox>
+        <hbox>{{p.endurance}}</hbox>
+        <hbox>{{p.maturation}}</hbox>
+        <hbox>{{p.production}}</hbox>
+        <hbox>{{p.yield}}</hbox>
+        <hbox>{{p.potency}}</hbox>
+        <hbox>{{p.count}}</hbox>
+        <hbox tooltip="{{p.tooltip}}">{{p.notes}}</hbox>
+        <hbox gap="2">
+          <button act="amt" arg-key="{{p.key}}" arg-amount="1">1</button>
+          <button act="amt" arg-key="{{p.key}}" arg-amount="5" enabled="{{p.count >= 5}}">5</button>
+          <button act="amt" arg-key="{{p.key}}" arg-amount="0">All</button>
+        </hbox>
+      {{/for}}
+    </columns>
+  </scroll>
+{{/if}}

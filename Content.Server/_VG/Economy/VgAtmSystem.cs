@@ -1,11 +1,11 @@
 using System.Linq;
 using Content.Server._VG.Chat;
-using Content.Server._VG.NanoUI;
+using Content.Server._VG.VGUI;
 using Content.Server.Hands.Systems;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Chat;
 using Content.Shared._VG.Economy;
-using Content.Shared._VG.NanoUI;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Access.Components;
 using Content.Shared.Chat;
 using Content.Shared.Containers.ItemSlots;
@@ -27,7 +27,7 @@ using Robust.Shared.Timing;
 namespace Content.Server._VG.Economy;
 
 /// <summary>
-/// vg13's ATM (<c>code/game/machinery/ATM.dm</c>) with a NanoUI window: log in with the worn ID (security level
+/// vg13's ATM (<c>code/game/machinery/ATM.dm</c>) with a VGUI window: log in with the worn ID (security level
 /// zero) or an account number and PIN, withdraw, deposit cash, move money between the bank and the inserted ID's
 /// virtual wallet, transfer to other accounts, read the log, change the security level and print a statement.
 /// </summary>
@@ -36,7 +36,7 @@ public sealed partial class VgAtmSystem : EntitySystem
     [Dependency] private VgEconomySystem _economy = default!;
     [Dependency] private VgCashSystem _cash = default!;
     [Dependency] private VgChatLineSystem _chat = default!;
-    [Dependency] private VgNanoUiSystem _nano = default!;
+    [Dependency] private VgUiSystem _nano = default!;
     [Dependency] private ItemSlotsSystem _slots = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private HandsSystem _hands = default!;
@@ -65,8 +65,8 @@ public sealed partial class VgAtmSystem : EntitySystem
         SubscribeLocalEvent<VgAtmComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<VgAtmComponent, EntInsertedIntoContainerMessage>(OnCardInserted);
         SubscribeLocalEvent<VgAtmComponent, EntRemovedFromContainerMessage>(OnCardRemoved);
-        SubscribeLocalEvent<VgAtmComponent, VgNanoDataEvent>(OnData);
-        SubscribeLocalEvent<VgAtmComponent, VgNanoActionEvent>(OnAction);
+        SubscribeLocalEvent<VgAtmComponent, VgUiDataEvent>(OnData);
+        SubscribeLocalEvent<VgAtmComponent, VgUiActionEvent>(OnAction);
     }
 
     public override void Update(float frameTime)
@@ -172,7 +172,7 @@ public sealed partial class VgAtmSystem : EntitySystem
         int WageRatio,
         List<AtmLogLine> Log);
 
-    private void OnData(Entity<VgAtmComponent> ent, ref VgNanoDataEvent args)
+    private void OnData(Entity<VgAtmComponent> ent, ref VgUiDataEvent args)
     {
         var card = GetCard(ent);
         var account = GetAccount(ent);
@@ -197,7 +197,7 @@ public sealed partial class VgAtmSystem : EntitySystem
                 : account.Log.Select(t => new AtmLogLine(t.Date, t.Time, t.Target, t.Purpose, t.Amount, t.SourceTerminal)).ToList());
     }
 
-    private void OnAction(Entity<VgAtmComponent> ent, ref VgNanoActionEvent args)
+    private void OnAction(Entity<VgAtmComponent> ent, ref VgUiActionEvent args)
     {
         var user = args.Actor;
         var account = GetAccount(ent);
@@ -279,7 +279,7 @@ public sealed partial class VgAtmSystem : EntitySystem
     }
 
     /// <summary>vg13's attempt_auth.</summary>
-    private void AttemptLogin(Entity<VgAtmComponent> ent, EntityUid user, VgNanoActionEvent args)
+    private void AttemptLogin(Entity<VgAtmComponent> ent, EntityUid user, VgUiActionEvent args)
     {
         var card = GetCard(ent);
         var cardNumber = card != null && TryComp<VgIdAccountComponent>(card, out var id) ? id.AccountNumber : 0;
@@ -419,7 +419,7 @@ public sealed partial class VgAtmSystem : EntitySystem
     }
 
     /// <summary>vg13's transfer, through charge_to_account.</summary>
-    private void Transfer(Entity<VgAtmComponent> ent, EntityUid user, VgMoneyAccount account, int amount, VgNanoActionEvent args)
+    private void Transfer(Entity<VgAtmComponent> ent, EntityUid user, VgMoneyAccount account, int amount, VgUiActionEvent args)
     {
         if (amount > account.Money)
         {
@@ -508,7 +508,7 @@ public sealed partial class VgAtmSystem : EntitySystem
         return HasComp<IdCardComponent>(worn);
     }
 
-    private bool TryAmount(EntityUid user, VgNanoActionEvent args, out int amount)
+    private bool TryAmount(EntityUid user, VgUiActionEvent args, out int amount)
     {
         if (args.TryGetInt("value", out amount) && amount > 0)
             return true;

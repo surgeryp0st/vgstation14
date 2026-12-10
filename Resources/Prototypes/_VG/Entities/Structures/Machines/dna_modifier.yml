@@ -124,18 +124,18 @@
     containers:
       vg-dna-console-disk: !type:ContainerSlot
       board: !type:Container
-  - type: VgNanoUi
+  - type: VgUi
     template: dna_modifier
     title: DNA Modifier Console
     width: 660
     height: 700
   - type: ActivatableUI
-    key: enum.VgNanoUiKey.Key
+    key: enum.VgUiKey.Key
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
-      enum.VgNanoUiKey.Key:
-        type: VgNanoBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
         interactionRange: 4.5
         requireInputValidation: false
   - type: Computer

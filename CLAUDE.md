@@ -8,10 +8,10 @@ vgstation14: a remake of vgstation13 (BYOND/DM) on Space Station 14's Robust Too
 
 ## Environment
 
-The .NET 10 SDK (see `global.json`) is installed in `~/.dotnet` and is not on PATH by default:
+The .NET 10 SDK (see `global.json`) is the system one (`/usr/bin/dotnet`); `~/.dotnet` only has .NET 8, so don't put it on PATH. Build with:
 
 ```
-export PATH=$HOME/.dotnet:$PATH DOTNET_ROOT=$HOME/.dotnet MSBUILDDISABLENODEREUSE=1
+export MSBUILDDISABLENODEREUSE=1
 ```
 
 `MSBUILDDISABLENODEREUSE=1` stops idle MSBuild worker nodes from piling up between builds and eating RAM; run `dotnet build-server shutdown` after a batch of builds.
@@ -44,6 +44,7 @@ export PATH=$HOME/.dotnet:$PATH DOTNET_ROOT=$HOME/.dotnet MSBUILDDISABLENODEREUS
 - `_VG` code is AGPLv3 (`LICENSE-AGPLv3.txt`). Upstream SS14 files stay MIT.
 - We keep merging upstream SS14, so keep edits to upstream files minimal and mark each one with a `// VG` comment (`# VG:` in YAML). Partial classes and serialization hooks in `_VG` files are preferred over editing upstream files.
 - Copied vg13 assets are CC-BY-SA-3.0. RSI `meta.json` and audio `attributions.yml` must credit vgstation13 at the reference commit.
+- Every window is a VGUI template (`Resources/_VG/VGUI/*.vgui`, `docs/_VG/vgui.md`) in the style of the vg13 UI it comes from (`nano`, `browser` or `tgui`), not an SS14 XAML window.
 - vg13 gameplay numbers default to the values in `../vgstation13/config-example/game_options.txt`. Configurable ones are CVars in `Content.Shared/_VG/CCVar/VgCCVars.cs` (`vg.*`).
 
 ### Damage model (`Content.Shared/_VG/Damage/`)

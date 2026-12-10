@@ -1,10 +1,10 @@
 using System.Linq;
 using Content.Server._VG.Botany.Hydroponics;
-using Content.Server._VG.NanoUI;
+using Content.Server._VG.VGUI;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Botany.Hydroponics;
 using Content.Shared._VG.Botany.SeedStorage;
-using Content.Shared._VG.NanoUI;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
@@ -25,7 +25,7 @@ public sealed partial class VgSeedStorageSystem : SharedVgSeedStorageSystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private VgGrownSystem _grown = default!;
-    [Dependency] private VgNanoUiSystem _nano = default!;
+    [Dependency] private VgUiSystem _nano = default!;
 
     public override void Initialize()
     {
@@ -39,8 +39,8 @@ public sealed partial class VgSeedStorageSystem : SharedVgSeedStorageSystem
         SubscribeLocalEvent<VgSeedStorageComponent, GetDumpableVerbEvent>(OnGetDumpableVerb);
         SubscribeLocalEvent<VgSeedStorageComponent, DumpEvent>(OnDump);
 
-        SubscribeLocalEvent<VgSeedStorageComponent, VgNanoDataEvent>(OnNanoData);
-        SubscribeLocalEvent<VgSeedStorageComponent, VgNanoActionEvent>(OnNanoAction);
+        SubscribeLocalEvent<VgSeedStorageComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgSeedStorageComponent, VgUiActionEvent>(OnVgUiAction);
     }
 
     private void OnInit(Entity<VgSeedStorageComponent> ent, ref ComponentInit args)
@@ -282,7 +282,7 @@ public sealed partial class VgSeedStorageSystem : SharedVgSeedStorageSystem
     }
 
     /// <summary>vg13 interact(): the stored seeds table.</summary>
-    private void OnNanoData(Entity<VgSeedStorageComponent> ent, ref VgNanoDataEvent args)
+    private void OnVgUiData(Entity<VgSeedStorageComponent> ent, ref VgUiDataEvent args)
     {
         args.Data = new
         {
@@ -303,7 +303,7 @@ public sealed partial class VgSeedStorageSystem : SharedVgSeedStorageSystem
         };
     }
 
-    private void OnNanoAction(Entity<VgSeedStorageComponent> ent, ref VgNanoActionEvent args)
+    private void OnVgUiAction(Entity<VgSeedStorageComponent> ent, ref VgUiActionEvent args)
     {
         if (args.Action == "amt" && args.TryGetString("key", out var key) && args.TryGetInt("amount", out var amount))
             OnDispense(ent, key, amount);

@@ -1,0 +1,21 @@
+<!-- vg13's proximity sensor (code/modules/assembly/proximity.dm interact()). Data: VgProxSensorSystem.OnVgUiData. -->
+<b>Proximity Sensor</b>
+<row label="Arming timer:" labelwidth="110"><button act="time" selected="{{timing}}" icon="clock">{{timing ? 'Arming' : 'Not Arming'}}</button></row>
+<row label="Time:" labelwidth="110">
+  <hbox gap="2" valign="center">
+    <button act="tp" arg-d="-30">-</button><button act="tp" arg-d="-1">-</button>
+    <b>{{time}}</b>
+    <button act="tp" arg-d="1">+</button><button act="tp" arg-d="30">+</button>
+  </hbox>
+</row>
+<row label="Range:" labelwidth="110">
+  <hbox gap="2" valign="center">
+    <button act="range" arg-d="-1" enabled="{{range > 1}}">-</button>
+    <b>{{range}}</b>
+    <button act="range" arg-d="1" enabled="{{range < 5}}">+</button>
+  </hbox>
+</row>
+<row label="Sensor:" labelwidth="110"><button act="scanning" selected="{{scanning}}" color="{{scanning ? 'red' : ''}}">{{scanning ? 'Armed' : 'Unarmed'}}</button></row>
+<i>Movement sensor active when armed!</i>
+<row label="After countdown:" labelwidth="110"><button act="default">Reset time to {{defaultTime}}</button></row>
+<row label="Mode:" labelwidth="110"><button act="mode">{{constant ? 'Constant pulsing' : 'Pulse on entry and exit'}}</button></row>

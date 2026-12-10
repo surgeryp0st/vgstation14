@@ -1,0 +1,28 @@
+<!-- vg13's smartfridge (code/game/machinery/kitchen/smartfridge.dm interact()). Data: VgSmartFridgeSystem.OnVgUiData.
+     The image switch (on, large, off) is kept in the window. -->
+{{if empty}}
+  <bad>No products loaded.</bad>
+{{else}}
+  <hbox gap="4" valign="center">
+    <flow>Select an item: ({{fullness}}% full)</flow>
+    <button local="images" value="{{(local.images ?? 'on') == 'on' ? 'large' : (local.images == 'large' ? 'off' : 'on')}}">Images: {{local.images ?? 'on'}}</button>
+  </hbox>
+  {{for shelf, s in shelves}}
+    {{if s > 0}}<divider/>{{/if}}
+    {{for p in shelf}}
+      <hbox gap="4" valign="center">
+        {{if (local.images ?? 'on') != 'off' && p.icon}}
+          <sprite proto="{{p.icon}}" size="{{local.images == 'large' ? 48 : 32}}"/>
+        {{/if}}
+        <flow><color value="#6c9bd6"><b>{{p.name}}</b>: {{p.amount}}</color></flow>
+        <button act="vend" arg-pile="{{p.name}}" arg-amount="1">Vend</button>
+        {{if p.amount > 5}}<button act="vend" arg-pile="{{p.name}}" arg-amount="5">x5</button>{{/if}}
+        {{if p.amount > 10}}<button act="vend" arg-pile="{{p.name}}" arg-amount="10">x10</button>{{/if}}
+        {{if p.amount > 25}}<button act="vend" arg-pile="{{p.name}}" arg-amount="25">x25</button>{{/if}}
+        {{if p.amount > 1}}<button act="vend" arg-pile="{{p.name}}" arg-amount="{{p.amount}}">All</button>{{/if}}
+        <button act="shelf" arg-pile="{{p.name}}" arg-up="1" enabled="{{p.shelf > 1}}" tooltip="Move up a shelf">∧</button>
+        <button act="shelf" arg-pile="{{p.name}}" arg-up="0" enabled="{{p.shelf < 4}}" tooltip="Move down a shelf">∨</button>
+      </hbox>
+    {{/for}}
+  {{/for}}
+{{/if}}

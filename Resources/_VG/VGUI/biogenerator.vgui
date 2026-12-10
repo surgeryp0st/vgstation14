@@ -1,0 +1,48 @@
+<!-- vg13's biogenerator (code/game/machinery/biogenerator.dm interact() and biogen_recipe Render()).
+     Data: VgBiogeneratorSystem.OnVgUiData. -->
+{{if processing}}
+  <bad>Biogenerator is processing! Please wait...</bad>
+{{else}}
+  <row label="Biomass:" labelwidth="80"><b>{{points}}</b> points</row>
+  <divider/>
+  {{if menu == 'NoPoints'}}
+    You do not have biomass to create products.<br/>Please, put growns into reactor and activate it.
+    <button act="menu" icon="arrowreturn-1-w">Return to menu</button>
+  {{else if menu == 'Complete'}}
+    Operation complete.
+    <button act="menu" icon="arrowreturn-1-w">Return to menu</button>
+  {{else if menu == 'Void'}}
+    <bad>Error: No growns inside.</bad><br/>Please, put growns into reactor.
+    <button act="menu" icon="arrowreturn-1-w">Return to menu</button>
+  {{else if !hasBeaker}}
+    <bad>No beaker inside. Please insert a beaker.</bad>
+  {{else}}
+    <hbox gap="4">
+      <button act="activate" icon="power">Activate Biogenerator!</button>
+      <button act="detach" icon="eject">Detach Container</button>
+      {{if hasProduce}}<button act="eject" icon="eject">Eject Produce</button>{{/if}}
+    </hbox>
+    <space size="4"/>
+    <input local="search" placeholder="Search"/>
+    {{for cat in categories}}
+      {{if len(search(cat.recipes, 'name', local.search ?? '')) > 0}}
+        <section title="{{cat.name}}">
+          {{for r in search(cat.recipes, 'name', local.search ?? '')}}
+            <hbox gap="4" valign="center">
+              {{if r.proto}}
+                <sprite proto="{{r.proto}}"/>
+              {{else}}
+                <hbox width="32" align="center"><color value="{{r.color ?? '#ffffff'}}"><b>■</b></color></hbox>
+              {{/if}}
+              <flow>{{r.name}} <color value="#6080ff">({{r.cost}} biomass)</color></flow>
+              <button act="create" arg-recipe="{{r.id}}" arg-amount="1" enabled="{{points >= r.cost}}">Make</button>
+              {{for a in r.amounts}}
+                <button act="create" arg-recipe="{{r.id}}" arg-amount="{{a.n}}" enabled="{{points >= a.cost}}" tooltip="{{a.cost}} biomass">{{a.label}}</button>
+              {{/for}}
+            </hbox>
+          {{/for}}
+        </section>
+      {{/if}}
+    {{/for}}
+  {{/if}}
+{{/if}}

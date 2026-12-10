@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
-using Content.Client._VG.NanoUI;
+using Content.Client._VG.VGUI;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Shared._VG.Botany.Hydroponics;
-using Content.Shared._VG.NanoUI;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Examine;
 using Content.Shared.Storage;
 using Robust.Client.GameObjects;
@@ -17,7 +17,7 @@ namespace Content.IntegrationTests.Tests._VG.Botany;
 
 /// <summary>
 ///     Botany fixes from a playtest (2026-12-06): vg13 bag gathering, vg13 clovers, vg13 reagent examine, and the
-///     NanoUI sprites on product lines.
+///     VGUI sprites on product lines.
 /// </summary>
 public sealed class VgBotanyPlaytestFixesTest : InteractionTest
 {
@@ -169,13 +169,13 @@ public sealed class VgBotanyPlaytestFixesTest : InteractionTest
         await SpawnTarget("VendingMachineNutri");
         await Server.WaitAssertion(() =>
         {
-            var data = SEntMan.System<Content.Server._VG.NanoUI.VgNanoUiSystem>().GetData(STarget!.Value, SPlayer);
+            var data = SEntMan.System<Content.Server._VG.VGUI.VgUiSystem>().GetData(STarget!.Value, SPlayer);
             var products = data.Fields!["categories"].Items!.SelectMany(c => c.Fields!["products"].Items!).ToList();
             Assert.That(products, Is.Not.Empty);
             foreach (var product in products)
             {
                 var proto = product.Fields!["proto"];
-                Assert.That(proto.Kind, Is.EqualTo(VgNanoKind.Text), "the prototype is sent as text");
+                Assert.That(proto.Kind, Is.EqualTo(VgUiKind.Text), "the prototype is sent as text");
                 Assert.That(proto.Text, Is.EqualTo(product.Fields["id"].Text));
             }
             var names = products.Select(p => p.Fields!["name"].Text).ToList();
@@ -185,18 +185,18 @@ public sealed class VgBotanyPlaytestFixesTest : InteractionTest
         });
     }
 
-    /// <summary>A NanoUI &lt;sprite proto&gt; on a product line draws the item: it holds a spawned entity with a sprite.</summary>
+    /// <summary>A VGUI &lt;sprite proto&gt; on a product line draws the item: it holds a spawned entity with a sprite.</summary>
     [Test]
     public async Task NanoProductSpritesHaveEntities()
     {
-        VgNanoWindow window = default!;
+        VgUiWindow window = default!;
         await Client.WaitPost(() =>
         {
-            // The vending window with its sample data (what vgnano_preview vending shows).
+            // The vending window with its sample data (what vgui_preview vending shows).
             var res = Client.ResolveDependency<Robust.Shared.ContentPack.IResourceManager>();
-            using var reader = new System.IO.StreamReader(res.ContentFileRead(VgNanoTemplateSystem.Root / "samples" / "vending.yml"));
-            var data = VgNanoYaml.Parse(reader.ReadToEnd());
-            window = new VgNanoWindow();
+            using var reader = new System.IO.StreamReader(res.ContentFileRead(VgUiTemplateSystem.Root / "samples" / "vending.yml"));
+            var data = VgUiYaml.Parse(reader.ReadToEnd());
+            window = new VgUiWindow();
             window.OpenCentered();
             window.ShowPreview("vending", data);
         });
@@ -232,17 +232,17 @@ public sealed class VgBotanyPlaytestFixesTest : InteractionTest
         await InteractUsing("VgSeedsAppleseed");
         await InteractUsing("AmbrosiaDeusSeeds");
 
-        VgNanoValue data = default!;
+        VgUiValue data = default!;
         await Server.WaitAssertion(() =>
         {
-            data = SEntMan.System<Content.Server._VG.NanoUI.VgNanoUiSystem>().GetData(extractor, SPlayer);
+            data = SEntMan.System<Content.Server._VG.VGUI.VgUiSystem>().GetData(extractor, SPlayer);
             Assert.That(data.Fields!["piles"].Items, Has.Count.EqualTo(2), "two piles stored");
         });
 
-        VgNanoWindow window = default!;
+        VgUiWindow window = default!;
         await Client.WaitPost(() =>
         {
-            window = new VgNanoWindow();
+            window = new VgUiWindow();
             window.OpenCentered();
             window.ShowPreview("seed_storage", data);
         });

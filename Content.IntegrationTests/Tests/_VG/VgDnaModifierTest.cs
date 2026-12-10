@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
-using Content.Client._VG.NanoUI;
-using Content.Server._VG.NanoUI;
-using Content.Shared._VG.NanoUI;
+using Content.Client._VG.VGUI;
+using Content.Server._VG.VGUI;
+using Content.Shared._VG.VGUI;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Content.Server._VG.Genetics;
@@ -192,7 +192,7 @@ public sealed class VgDnaModifierTest
         await pair.CleanReturnAsync();
     }
 
-    /// <summary>The console window is vg13's dna_modifier.tmpl in NanoUI: every menu draws, with the blocks as links.</summary>
+    /// <summary>The console window is vg13's dna_modifier.tmpl in VGUI: every menu draws, with the blocks as links.</summary>
     [Test]
     public async Task ConsoleWindowDrawsEveryMenu()
     {
@@ -229,19 +229,19 @@ public sealed class VgDnaModifierTest
                      (3, "Rejuvenators", 5),
                  })
         {
-            VgNanoValue data = default!;
+            VgUiValue data = default!;
             await server.WaitAssertion(() =>
             {
                 var consoles = entMan.System<VgDnaConsoleSystem>();
                 Entity<VgDnaConsoleComponent> ent = (console, entMan.GetComponent<VgDnaConsoleComponent>(console));
                 consoles.Handle(ent, user, new VgDnaConsoleMessage(VgDnaConsoleAction.SelectMenu, menu));
-                data = entMan.System<VgNanoUiSystem>().GetData(console, user);
+                data = entMan.System<VgUiSystem>().GetData(console, user);
             });
 
-            VgNanoWindow window = default!;
+            VgUiWindow window = default!;
             await client.WaitPost(() =>
             {
-                window = new VgNanoWindow();
+                window = new VgUiWindow();
                 window.OpenCentered();
                 window.ShowPreview("dna_modifier", data);
             });
@@ -253,7 +253,7 @@ public sealed class VgDnaModifierTest
                 var joined = System.Text.RegularExpressions.Regex.Replace(string.Join(" ", texts), @"\s+", " ");
                 Assert.That(joined, Does.Contain(heading));
                 Assert.That(joined, Does.Contain("=>"), "the occupant's status line");
-                Assert.That(Descendants(window).OfType<VgNanoButton>().Count(b => b.Visible), Is.GreaterThanOrEqualTo(minButtons));
+                Assert.That(Descendants(window).OfType<VgUiButton>().Count(b => b.Visible), Is.GreaterThanOrEqualTo(minButtons));
                 window.Close();
             });
         }

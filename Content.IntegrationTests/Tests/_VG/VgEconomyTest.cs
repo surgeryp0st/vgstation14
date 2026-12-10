@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using Content.Server._VG.Economy;
-using Content.Server._VG.NanoUI;
+using Content.Server._VG.VGUI;
 using Content.Shared._VG.Economy;
-using Content.Shared._VG.NanoUI;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Access.Systems;
 using Robust.Server.Player;
@@ -197,7 +197,7 @@ public sealed class VgEconomyTest
             var eco = entMan.System<VgEconomySystem>();
             var cash = entMan.System<VgCashSystem>();
             var hands = entMan.System<SharedHandsSystem>();
-            var nano = entMan.System<VgNanoUiSystem>();
+            var nano = entMan.System<VgUiSystem>();
             eco.EnsureSetup();
 
             var user = entMan.SpawnEntity("MobHuman", map.GridCoords);
@@ -210,7 +210,7 @@ public sealed class VgEconomyTest
 
             void Act(string action, params (string, string)[] args)
             {
-                var ev = new VgNanoActionEvent(user, action, args.ToDictionary(a => a.Item1, a => a.Item2));
+                var ev = new VgUiActionEvent(user, action, args.ToDictionary(a => a.Item1, a => a.Item2));
                 entMan.EventBus.RaiseLocalEvent(atm, ref ev);
             }
 

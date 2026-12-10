@@ -1,6 +1,6 @@
-using Content.Server._VG.NanoUI;
+using Content.Server._VG.VGUI;
 using Content.Shared._VG.Assemblies;
-using Content.Shared._VG.NanoUI;
+using Content.Shared._VG.VGUI;
 using Content.Shared._VG.Popups;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
@@ -25,7 +25,7 @@ public sealed class VgSignalerSystem : EntitySystem
     [Dependency] private AppearanceSystem _appearance = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private VgAssemblySystem _assembly = default!;
-    [Dependency] private VgNanoUiSystem _nano = default!;
+    [Dependency] private VgUiSystem _nano = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
 
     public const int MinFrequency = 1201;
@@ -46,8 +46,8 @@ public sealed class VgSignalerSystem : EntitySystem
         SubscribeLocalEvent<VgSignalerComponent, UseInHandEvent>(OnUseInHand);
         SubscribeLocalEvent<VgSignalerComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<VgSignalerComponent, VgAssemblyActivateEvent>(OnActivate);
-        SubscribeLocalEvent<VgSignalerComponent, VgNanoDataEvent>(OnNanoData);
-        SubscribeLocalEvent<VgSignalerComponent, VgNanoActionEvent>(OnNanoAction);
+        SubscribeLocalEvent<VgSignalerComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgSignalerComponent, VgUiActionEvent>(OnVgUiAction);
         SubscribeLocalEvent<VgSignalerComponent, GetVerbsEvent<AlternativeVerb>>(OnAltVerbs);
         SubscribeLocalEvent<VgSignalerComponent, GetVerbsEvent<Verb>>(OnVerbs);
     }
@@ -146,7 +146,7 @@ public sealed class VgSignalerSystem : EntitySystem
         }
     }
 
-    private void OnNanoData(Entity<VgSignalerComponent> ent, ref VgNanoDataEvent args)
+    private void OnVgUiData(Entity<VgSignalerComponent> ent, ref VgUiDataEvent args)
     {
         var silent = TryComp(ent, out VgAssemblyComponent? asm) && asm.Silent;
         args.Data = new
@@ -159,7 +159,7 @@ public sealed class VgSignalerSystem : EntitySystem
     }
 
     /// <summary>vg13 Topic().</summary>
-    private void OnNanoAction(Entity<VgSignalerComponent> ent, ref VgNanoActionEvent args)
+    private void OnVgUiAction(Entity<VgSignalerComponent> ent, ref VgUiActionEvent args)
     {
         switch (args.Action)
         {

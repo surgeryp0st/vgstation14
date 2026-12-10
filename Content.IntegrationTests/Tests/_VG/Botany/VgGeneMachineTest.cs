@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using System.Linq;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Server._VG.Botany.Hydroponics;
-using Content.Server._VG.NanoUI;
+using Content.Server._VG.VGUI;
 using Content.Shared._VG.Botany.Hydroponics;
-using Content.Shared._VG.NanoUI;
+using Content.Shared._VG.VGUI;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 
@@ -26,13 +26,13 @@ public sealed class VgGeneMachineTest : InteractionTest
     private IReadOnlyList<EntityUid> Contained(EntityUid machine, string container) =>
         SEntMan.System<SharedContainerSystem>().GetContainer(machine, container).ContainedEntities;
 
-    /// <summary>A click in the NanoUI window, as VgNanoUiSystem passes it on.</summary>
+    /// <summary>A click in the VGUI window, as VgUiSystem passes it on.</summary>
     private async Task Send(EntityUid machine, string action, params (string Key, string Value)[] args)
     {
         await Server.WaitPost(() =>
         {
-            Assert.DoesNotThrow(() => SEntMan.System<VgNanoUiSystem>().GetData(machine, SPlayer), "the window has data");
-            var ev = new VgNanoActionEvent(SPlayer, action, args.ToDictionary(a => a.Key, a => a.Value));
+            Assert.DoesNotThrow(() => SEntMan.System<VgUiSystem>().GetData(machine, SPlayer), "the window has data");
+            var ev = new VgUiActionEvent(SPlayer, action, args.ToDictionary(a => a.Key, a => a.Value));
             SEntMan.EventBus.RaiseLocalEvent(machine, ref ev);
         });
         await RunTicks(1);

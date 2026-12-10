@@ -1,0 +1,34 @@
+# Sample data for atm.vgui: vgui_preview atm atm
+machineId: Box Station ATM #0001
+card: John Doe's ID Card (Assistant)
+hasCard: true
+cardIsId: true
+lockedDown: false
+loggedIn: true
+owner: John Doe
+accountNumber: 123456
+balance: 1234
+disabled: false
+security: 0
+screen: 0
+wallet: 150
+wageRatio: 50
+log:
+- date: 5 December, 2570
+  time: "12:00"
+  target: John Doe
+  purpose: Account creation
+  amount: 120
+  terminal: Nanotrasen Payroll Server
+- date: 5 December, 2570
+  time: "12:15"
+  target: John Doe
+  purpose: Quarter-Hourly Salary
+  amount: 10
+  terminal: Nanotrasen Payroll Server
+- date: 5 December, 2570
+  time: "12:20"
+  target: Robust Softdrinks
+  purpose: Purchase of Space Cola
+  amount: -10
+  terminal: Robust Softdrinks

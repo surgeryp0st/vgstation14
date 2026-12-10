@@ -1,9 +1,9 @@
 using System.Linq;
-using Content.Server._VG.NanoUI;
+using Content.Server._VG.VGUI;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Botany.Hydroponics;
 using Content.Shared._VG.Chat;
-using Content.Shared._VG.NanoUI;
+using Content.Shared._VG.VGUI;
 using Content.Shared._VG.Popups;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
@@ -28,7 +28,7 @@ public sealed class VgGeneMachineSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedTransformSystem _xform = default!;
-    [Dependency] private VgNanoUiSystem _nano = default!;
+    [Dependency] private VgUiSystem _nano = default!;
     [Dependency] private VgGrownSystem _grown = default!;
     [Dependency] private VgHydroTraySystem _tray = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
@@ -39,8 +39,8 @@ public sealed class VgGeneMachineSystem : EntitySystem
         SubscribeLocalEvent<VgGeneMachineComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<VgGeneMachineComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<VgGeneMachineComponent, Content.Shared._VG.Movement.VgConveyorActEvent>(OnConveyorAct);
-        SubscribeLocalEvent<VgGeneMachineComponent, VgNanoDataEvent>(OnNanoData);
-        SubscribeLocalEvent<VgGeneMachineComponent, VgNanoActionEvent>(OnNanoAction);
+        SubscribeLocalEvent<VgGeneMachineComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgGeneMachineComponent, VgUiActionEvent>(OnVgUiAction);
 
         SubscribeLocalEvent<VgFloraDiskComponent, ExaminedEvent>(OnDiskExamined);
         SubscribeLocalEvent<VgFloraDiskComponent, GetVerbsEvent<Verb>>(OnDiskVerbs);
@@ -341,7 +341,7 @@ public sealed class VgGeneMachineSystem : EntitySystem
     public void UpdateUi(Entity<VgGeneMachineComponent> ent) => _nano.Update(ent);
 
     /// <summary>vg13 ui_interact(): botany_isolator.tmpl's and botany_editor.tmpl's data.</summary>
-    private void OnNanoData(Entity<VgGeneMachineComponent> ent, ref VgNanoDataEvent args)
+    private void OnVgUiData(Entity<VgGeneMachineComponent> ent, ref VgUiDataEvent args)
     {
         var comp = ent.Comp;
         var disk = Disk(ent) is { } d && TryComp<VgFloraDiskComponent>(d, out var dc) ? dc : null;
@@ -367,7 +367,7 @@ public sealed class VgGeneMachineSystem : EntitySystem
     }
 
     /// <summary>vg13 Topic().</summary>
-    private void OnNanoAction(Entity<VgGeneMachineComponent> ent, ref VgNanoActionEvent args)
+    private void OnVgUiAction(Entity<VgGeneMachineComponent> ent, ref VgUiActionEvent args)
     {
         switch (args.Action)
         {

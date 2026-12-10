@@ -1,6 +1,6 @@
-using Content.Server._VG.NanoUI;
+using Content.Server._VG.VGUI;
 using Content.Shared._VG.Assemblies;
-using Content.Shared._VG.NanoUI;
+using Content.Shared._VG.VGUI;
 using Content.Shared._VG.Popups;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Mobs.Components;
@@ -22,7 +22,7 @@ public sealed class VgProxSensorSystem : EntitySystem
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private VgAssemblySystem _assembly = default!;
-    [Dependency] private VgNanoUiSystem _nano = default!;
+    [Dependency] private VgUiSystem _nano = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
 
     private static readonly TimeSpan Second = TimeSpan.FromSeconds(1);
@@ -39,8 +39,8 @@ public sealed class VgProxSensorSystem : EntitySystem
         SubscribeLocalEvent<VgProxSensorComponent, VgAssemblyActivateEvent>(OnActivate);
         SubscribeLocalEvent<VgProxSensorComponent, VgAssemblySecuredEvent>(OnSecured);
         SubscribeLocalEvent<VgProxSensorComponent, MoveEvent>(OnMove);
-        SubscribeLocalEvent<VgProxSensorComponent, VgNanoDataEvent>(OnNanoData);
-        SubscribeLocalEvent<VgProxSensorComponent, VgNanoActionEvent>(OnNanoAction);
+        SubscribeLocalEvent<VgProxSensorComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgProxSensorComponent, VgUiActionEvent>(OnVgUiAction);
     }
 
     private void OnUseInHand(Entity<VgProxSensorComponent> ent, ref UseInHandEvent args)
@@ -184,7 +184,7 @@ public sealed class VgProxSensorSystem : EntitySystem
         return false;
     }
 
-    private void OnNanoData(Entity<VgProxSensorComponent> ent, ref VgNanoDataEvent args)
+    private void OnVgUiData(Entity<VgProxSensorComponent> ent, ref VgUiDataEvent args)
     {
         var s = ent.Comp;
         args.Data = new
@@ -199,7 +199,7 @@ public sealed class VgProxSensorSystem : EntitySystem
     }
 
     /// <summary>vg13 Topic().</summary>
-    private void OnNanoAction(Entity<VgProxSensorComponent> ent, ref VgNanoActionEvent args)
+    private void OnVgUiAction(Entity<VgProxSensorComponent> ent, ref VgUiActionEvent args)
     {
         var s = ent.Comp;
         switch (args.Action)

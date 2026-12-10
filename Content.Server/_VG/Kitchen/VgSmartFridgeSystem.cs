@@ -1,9 +1,9 @@
 using System.Linq;
 using Content.Server._VG.Chemistry.Machines;
-using Content.Server._VG.NanoUI;
+using Content.Server._VG.VGUI;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Kitchen.SmartFridge;
-using Content.Shared._VG.NanoUI;
+using Content.Shared._VG.VGUI;
 using Content.Shared._VG.Popups;
 using Content.Shared.Access.Systems;
 using Content.Shared.Emag.Systems;
@@ -44,7 +44,7 @@ public sealed class VgSmartFridgeSystem : EntitySystem
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
-    [Dependency] private VgNanoUiSystem _nano = default!;
+    [Dependency] private VgUiSystem _nano = default!;
 
     public override void Initialize()
     {
@@ -53,8 +53,8 @@ public sealed class VgSmartFridgeSystem : EntitySystem
         SubscribeLocalEvent<VgSmartFridgeComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<VgSmartFridgeComponent, Content.Shared._VG.Movement.VgConveyorActEvent>(OnConveyorAct);
         SubscribeLocalEvent<VgSmartFridgeComponent, ActivatableUIOpenAttemptEvent>(OnOpenAttempt);
-        SubscribeLocalEvent<VgSmartFridgeComponent, VgNanoDataEvent>(OnNanoData);
-        SubscribeLocalEvent<VgSmartFridgeComponent, VgNanoActionEvent>(OnNanoAction);
+        SubscribeLocalEvent<VgSmartFridgeComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgSmartFridgeComponent, VgUiActionEvent>(OnVgUiAction);
         SubscribeLocalEvent<VgSmartFridgeComponent, GotEmaggedEvent>(OnEmagged);
         SubscribeLocalEvent<VgSmartFridgeComponent, EmpPulseEvent>(OnEmp);
         SubscribeLocalEvent<VgSmartFridgeComponent, PowerChangedEvent>((uid, comp, _) => UpdateVisuals((uid, comp)));
@@ -357,7 +357,7 @@ public sealed class VgSmartFridgeSystem : EntitySystem
     }
 
     /// <summary>vg13 interact(): fullness, then the piles shelf by shelf.</summary>
-    private void OnNanoData(Entity<VgSmartFridgeComponent> ent, ref VgNanoDataEvent args)
+    private void OnVgUiData(Entity<VgSmartFridgeComponent> ent, ref VgUiDataEvent args)
     {
         args.Data = new
         {
@@ -371,7 +371,7 @@ public sealed class VgSmartFridgeSystem : EntitySystem
     }
 
     /// <summary>vg13 Topic(): "amount" vends, "shelf" moves a pile up or down.</summary>
-    private void OnNanoAction(Entity<VgSmartFridgeComponent> ent, ref VgNanoActionEvent args)
+    private void OnVgUiAction(Entity<VgSmartFridgeComponent> ent, ref VgUiActionEvent args)
     {
         if (!CanUse(ent, args.Actor) || !args.TryGetString("pile", out var pile))
             return;
@@ -447,7 +447,7 @@ public sealed class VgSmartFridgeSystem : EntitySystem
     {
         ent.Comp.Broken = true;
         Dirty(ent);
-        _ui.CloseUi(ent.Owner, VgNanoUiKey.Key);
+        _ui.CloseUi(ent.Owner, VgUiKey.Key);
         UpdateVisuals(ent);
     }
 

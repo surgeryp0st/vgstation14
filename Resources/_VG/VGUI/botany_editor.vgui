@@ -1,0 +1,34 @@
+<!-- vg13's bioballistic delivery system (nano/templates/botany_editor.tmpl). Data: VgGeneMachineSystem.OnVgUiData. -->
+{{if activity}}
+  <notice>Scanning...</notice>
+{{else}}
+  <section title="Buffered Genetic Data">
+    {{if disk}}
+      <row label="Source:">{{sourceName}}</row>
+      <row label="Locus:">{{locus}}</row>
+      <button act="eject_disk" icon="circle-arrow-e">Eject Disk</button>
+    {{else}}
+      <notice>No disk loaded.</notice>
+    {{/if}}
+  </section>
+  <section title="Loaded Material">
+    {{if loaded}}
+      <row label="Target:">{{loaded}}</row>
+      <hbox gap="4">
+        <button act="apply_gene" icon="gear">Apply Gene Mods</button>
+        <button act="eject_packet" icon="circle-arrow-e">Eject Target</button>
+      </hbox>
+      <space size="4"/>
+      <row label="Payload Delivery Method:" labelwidth="180">
+        <button act="toggle_mode" icon="{{splice ? 'shuffle' : 'arrowstop-1-s'}}">{{splice ? 'SPLICE' : 'PURGE'}}</button>
+      </row>
+      {{if splice}}
+        <row label="Multi-Splice:" labelwidth="180">
+          <number act="splice_amount" value="{{timesToSplice}}" min="1" max="10" step="1" mode="buttons" steps="1"/>
+        </row>
+      {{/if}}
+    {{else}}
+      <notice>No target seed packet loaded</notice>
+    {{/if}}
+  </section>
+{{/if}}

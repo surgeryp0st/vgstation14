@@ -1,6 +1,6 @@
-using Content.Server._VG.NanoUI;
+using Content.Server._VG.VGUI;
 using Content.Shared._VG.Assemblies;
-using Content.Shared._VG.NanoUI;
+using Content.Shared._VG.VGUI;
 using Content.Shared._VG.Popups;
 using Content.Shared.Interaction.Events;
 using Robust.Server.Audio;
@@ -20,7 +20,7 @@ public sealed class VgAssemblyTimerSystem : EntitySystem
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private AppearanceSystem _appearance = default!;
     [Dependency] private VgAssemblySystem _assembly = default!;
-    [Dependency] private VgNanoUiSystem _nano = default!;
+    [Dependency] private VgUiSystem _nano = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
 
     public const int MaxTime = 600;
@@ -36,8 +36,8 @@ public sealed class VgAssemblyTimerSystem : EntitySystem
         SubscribeLocalEvent<VgAssemblyTimerComponent, UseInHandEvent>(OnUseInHand);
         SubscribeLocalEvent<VgAssemblyTimerComponent, VgAssemblyActivateEvent>(OnActivate);
         SubscribeLocalEvent<VgAssemblyTimerComponent, VgAssemblySecuredEvent>(OnSecured);
-        SubscribeLocalEvent<VgAssemblyTimerComponent, VgNanoDataEvent>(OnNanoData);
-        SubscribeLocalEvent<VgAssemblyTimerComponent, VgNanoActionEvent>(OnNanoAction);
+        SubscribeLocalEvent<VgAssemblyTimerComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgAssemblyTimerComponent, VgUiActionEvent>(OnVgUiAction);
     }
 
     /// <summary>vg13 interact(): only a secured timer opens its menu.</summary>
@@ -154,7 +154,7 @@ public sealed class VgAssemblyTimerSystem : EntitySystem
         _assembly.StartCooldown(asm);
     }
 
-    private void OnNanoData(Entity<VgAssemblyTimerComponent> ent, ref VgNanoDataEvent args)
+    private void OnVgUiData(Entity<VgAssemblyTimerComponent> ent, ref VgUiDataEvent args)
     {
         var t = ent.Comp;
         args.Data = new
@@ -174,7 +174,7 @@ public sealed class VgAssemblyTimerSystem : EntitySystem
     }
 
     /// <summary>vg13 Topic().</summary>
-    private void OnNanoAction(Entity<VgAssemblyTimerComponent> ent, ref VgNanoActionEvent args)
+    private void OnVgUiAction(Entity<VgAssemblyTimerComponent> ent, ref VgUiActionEvent args)
     {
         if (!TryComp(ent, out VgAssemblyComponent? asm))
             return;

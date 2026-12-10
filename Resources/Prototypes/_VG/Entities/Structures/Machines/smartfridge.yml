@@ -51,15 +51,15 @@
     containers:
     - smart_fridge_inventory
   - type: ActivatableUI
-    key: enum.VgNanoUiKey.Key
+    key: enum.VgUiKey.Key
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
-      enum.VgNanoUiKey.Key:
-        type: VgNanoBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
         interactionRange: 4.5
         requireInputValidation: false
-  - type: VgNanoUi
+  - type: VgUi
     template: smartfridge
     width: 450
     height: 500

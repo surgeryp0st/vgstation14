@@ -3,7 +3,7 @@ using System.Linq;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Server.VendingMachines;
-using Content.Shared._VG.NanoUI; // VG
+using Content.Shared._VG.VGUI; // VG
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
@@ -91,11 +91,11 @@ public sealed class VendingInteractionTest : InteractionTest
         await SpawnTarget(VendingMachineProtoId);
 
         // Should start with no BUI open
-        Assert.That(IsUiOpen(VgNanoUiKey.Key) /* VG: vg13 window */, Is.False, "BUI was open unexpectedly.");
+        Assert.That(IsUiOpen(VgUiKey.Key) /* VG: vg13 window */, Is.False, "BUI was open unexpectedly.");
 
         // Unpowered vending machine does not open BUI
         await Activate();
-        Assert.That(IsUiOpen(VgNanoUiKey.Key) /* VG: vg13 window */, Is.False, "BUI opened without power.");
+        Assert.That(IsUiOpen(VgUiKey.Key) /* VG: vg13 window */, Is.False, "BUI opened without power.");
 
         // Power the vending machine
         var apc = await SpawnEntity(APCProtoId, SEntMan.GetCoordinates(TargetCoords));
@@ -103,22 +103,22 @@ public sealed class VendingInteractionTest : InteractionTest
 
         // Interacting with powered vending machine opens BUI
         await Activate();
-        Assert.That(IsUiOpen(VgNanoUiKey.Key) /* VG: vg13 window */, "BUI failed to open.");
+        Assert.That(IsUiOpen(VgUiKey.Key) /* VG: vg13 window */, "BUI failed to open.");
 
         // Interacting with it again closes the BUI
         await Activate();
-        Assert.That(IsUiOpen(VgNanoUiKey.Key) /* VG: vg13 window */, Is.False, "BUI failed to close on interaction.");
+        Assert.That(IsUiOpen(VgUiKey.Key) /* VG: vg13 window */, Is.False, "BUI failed to close on interaction.");
 
         // Reopen BUI for the next check
         await Activate();
-        Assert.That(IsUiOpen(VgNanoUiKey.Key) /* VG: vg13 window */, "BUI failed to reopen.");
+        Assert.That(IsUiOpen(VgUiKey.Key) /* VG: vg13 window */, "BUI failed to reopen.");
 
         // Remove power
         await Delete(apc);
         await RunTicks(1);
 
         // The BUI should close when power is lost
-        Assert.That(IsUiOpen(VgNanoUiKey.Key) /* VG: vg13 window */, Is.False, "BUI failed to close on power loss.");
+        Assert.That(IsUiOpen(VgUiKey.Key) /* VG: vg13 window */, Is.False, "BUI failed to close on power loss.");
     }
 
     [Test]
@@ -140,12 +140,12 @@ public sealed class VendingInteractionTest : InteractionTest
 
         // Open the BUI
         await Activate();
-        Assert.That(IsUiOpen(VgNanoUiKey.Key) /* VG: vg13 window */, "BUI failed to open.");
+        Assert.That(IsUiOpen(VgUiKey.Key) /* VG: vg13 window */, "BUI failed to open.");
 
         // Request an item be dispensed
         // VG: through vg13's window (an item with no price vends at once)
-        var ev = new VgNanoActionMessage("vend", new() { ["id"] = VendedItemProtoId, ["source"] = "Regular" });
-        await SendBui(VgNanoUiKey.Key, ev);
+        var ev = new VgUiActionMessage("vend", new() { ["id"] = VendedItemProtoId, ["source"] = "Regular" });
+        await SendBui(VgUiKey.Key, ev);
 
         // Make sure the stock decreased
         Assert.That(items.First().Amount, Is.EqualTo(4), "Stocked item count did not decrease.");
@@ -199,18 +199,18 @@ public sealed class VendingInteractionTest : InteractionTest
 
         // Break it
         await BreakVendor();
-        Assert.That(IsUiOpen(VgNanoUiKey.Key) /* VG: vg13 window */, Is.False, "BUI did not close when vending machine broke.");
+        Assert.That(IsUiOpen(VgUiKey.Key) /* VG: vg13 window */, Is.False, "BUI did not close when vending machine broke.");
 
         // Make sure we can't open the BUI while it's broken
         await Activate();
-        Assert.That(IsUiOpen(VgNanoUiKey.Key) /* VG: vg13 window */, Is.False, "Opened BUI of broken vending machine.");
+        Assert.That(IsUiOpen(VgUiKey.Key) /* VG: vg13 window */, Is.False, "Opened BUI of broken vending machine.");
 
         // Repair the vending machine
         await InteractUsing(Weld);
 
         // Make sure the BUI can open now that the machine has been repaired
         await Activate();
-        Assert.That(IsUiOpen(VgNanoUiKey.Key) /* VG: vg13 window */, "Failed to open BUI after repair.");
+        Assert.That(IsUiOpen(VgUiKey.Key) /* VG: vg13 window */, "Failed to open BUI after repair.");
     }
 
     private async Task BreakVendor()

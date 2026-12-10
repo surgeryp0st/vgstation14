@@ -1,6 +1,6 @@
-using Content.Server._VG.NanoUI;
+using Content.Server._VG.VGUI;
 using Content.Shared._VG.Assemblies;
-using Content.Shared._VG.NanoUI;
+using Content.Shared._VG.VGUI;
 using Content.Shared._VG.Popups;
 using Content.Shared.Examine;
 using Content.Shared.Interaction.Events;
@@ -34,7 +34,7 @@ public sealed class VgInfraredSystem : EntitySystem
     [Dependency] private MapSystem _map = default!;
     [Dependency] private TurfSystem _turf = default!;
     [Dependency] private VgAssemblySystem _assembly = default!;
-    [Dependency] private VgNanoUiSystem _nano = default!;
+    [Dependency] private VgUiSystem _nano = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
 
     private const string BeamPrototype = "VgInfraredBeam";
@@ -55,8 +55,8 @@ public sealed class VgInfraredSystem : EntitySystem
         SubscribeLocalEvent<VgInfraredComponent, VgAssemblySecuredEvent>(OnSecured);
         SubscribeLocalEvent<VgInfraredComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<VgInfraredComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<VgInfraredComponent, VgNanoDataEvent>(OnNanoData);
-        SubscribeLocalEvent<VgInfraredComponent, VgNanoActionEvent>(OnNanoAction);
+        SubscribeLocalEvent<VgInfraredComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgInfraredComponent, VgUiActionEvent>(OnVgUiAction);
         SubscribeLocalEvent<VgInfraredBeamComponent, StartCollideEvent>(OnBeamCollide);
         SubscribeLocalEvent<VgInfraredComponent, ComponentStartup>((uid, _, _) =>
         {
@@ -230,7 +230,7 @@ public sealed class VgInfraredSystem : EntitySystem
         _assembly.StartCooldown((ent.Comp.Emitter, asm));
     }
 
-    private void OnNanoData(Entity<VgInfraredComponent> ent, ref VgNanoDataEvent args)
+    private void OnVgUiData(Entity<VgInfraredComponent> ent, ref VgUiDataEvent args)
     {
         args.Data = new
         {
@@ -241,7 +241,7 @@ public sealed class VgInfraredSystem : EntitySystem
     }
 
     /// <summary>vg13 Topic().</summary>
-    private void OnNanoAction(Entity<VgInfraredComponent> ent, ref VgNanoActionEvent args)
+    private void OnVgUiAction(Entity<VgInfraredComponent> ent, ref VgUiActionEvent args)
     {
         switch (args.Action)
         {

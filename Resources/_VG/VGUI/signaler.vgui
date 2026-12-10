@@ -1,0 +1,19 @@
+<!-- vg13's remote signaling device (code/modules/assembly/signaler.dm show_menu()). Data: VgSignalerSystem.OnVgUiData. -->
+<button act="send" icon="signal-diag">Send Signal</button>
+<toggle act="silent" on="{{!silent}}" ontext="Sound on" offtext="Sound off"/>
+<divider/>
+<b>Frequency/Code</b> for signaler:
+<row label="Frequency:" labelwidth="90">
+  <hbox gap="2" valign="center">
+    <button act="freq" arg-d="-10">-</button><button act="freq" arg-d="-2">-</button>
+    <b>{{frequencyText}}</b>
+    <button act="freq" arg-d="2">+</button><button act="freq" arg-d="10">+</button>
+  </hbox>
+</row>
+<row label="Code:" labelwidth="90">
+  <hbox gap="2" valign="center">
+    <button act="code" arg-d="-5">-</button><button act="code" arg-d="-1">-</button>
+    <b>{{code}}</b>
+    <button act="code" arg-d="1">+</button><button act="code" arg-d="5">+</button>
+  </hbox>
+</row>

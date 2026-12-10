@@ -1,0 +1,12 @@
+<!-- vg13's infrared emitter (code/modules/assembly/infrared.dm interact()). Data: VgInfraredSystem.OnVgUiData. -->
+<row label="Status:" labelwidth="90"><button act="state" selected="{{on}}" icon="power">{{on ? 'ON' : 'OFF'}}</button></row>
+<row label="Visibility:" labelwidth="90"><button act="visible">{{visible ? 'visible' : 'infrared'}}</button></row>
+<row label="Direction:" labelwidth="90">
+  <hbox gap="2">
+    <button act="direction" arg-dir="north">North</button>
+    <button act="direction" arg-dir="east">East</button>
+    <button act="direction" arg-dir="south">South</button>
+    <button act="direction" arg-dir="west">West</button>
+  </hbox>
+</row>
+Facing <b>{{direction}}</b>.

@@ -42,7 +42,7 @@
 
 - Flags: DEBUG
   Commands:
-    - vgnano_preview # VG: NanoUI template preview
+    - vgui_preview # VG: VGUI template preview
     - atvrange
     - atvmode
     - atvcbm
