@@ -1,0 +1,20 @@
+# vg13 machinery.dm attackby(), objs.dm wrenchAnchor() and weldToFloor().
+vg-wrench-unweld-first = {CAPITALIZE(THE($target))} has to be unwelded from the floor first.
+vg-wrench-space = You can't secure {THE($target)} to space!
+vg-wrench-bolt-start = {$user} begins to bolt {THE($target)} to the floor.
+vg-wrench-bolt-start-self = You begin to bolt {THE($target)} to the floor.
+vg-wrench-unbolt-start = {$user} begins to unbolt {THE($target)} from the floor.
+vg-wrench-unbolt-start-self = You begin to unbolt {THE($target)} from the floor.
+vg-wrench-bolt = {$user} wrenches {THE($target)} in place.
+vg-wrench-bolt-self = You wrench {THE($target)} in place.
+vg-wrench-unbolt = {$user} unwrenches {THE($target)} from its fixture.
+vg-wrench-unbolt-self = You unwrench {THE($target)} from its fixture.
+vg-weld-secure-first = You need to secure {THE($target)} before it can be welded.
+vg-weld-weld-start = {$user} starts to weld {THE($target)} to the floor.
+vg-weld-weld-start-self = You start to weld {THE($target)} to the floor.
+vg-weld-unweld-start = {$user} starts to unweld {THE($target)} from the floor.
+vg-weld-unweld-start-self = You start to unweld {THE($target)} from the floor.
+vg-weld-weld = {$user} welds {THE($target)} to the floor.
+vg-weld-weld-self = You weld {THE($target)} to the floor.
+vg-weld-unweld = {$user} unwelds {THE($target)} from the floor.
+vg-weld-unweld-self = You unweld {THE($target)} from the floor.

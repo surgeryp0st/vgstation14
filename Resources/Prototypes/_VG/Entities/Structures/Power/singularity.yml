@@ -1,0 +1,212 @@
+# vg13's singularity engine (code/modules/power/singularity): emitters, field generators and their containment fields.
+
+# vg13 /obj/machinery/power/emitter: bolted and welded down on a wire, switched on by hand, it draws 300 W from the
+# wire and keeps a constant beam going the way it faces (VgEmitterSystem).
+- type: entity
+  parent: StructureHealthMachineStrong
+  id: VgEmitter
+  name: emitter
+  description: A heavy duty industrial laser.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: false
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 400
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Sprite
+    sprite: _VG/obj/singularity.rsi
+    layers:
+    - state: emitter0
+      map: ["base"]
+    - state: emitter-beam
+      shader: unshaded
+      visible: false
+      map: ["firing"]
+    - state: emitter-lock
+      shader: unshaded
+      visible: false
+      map: ["lock"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgEmitterVisuals.State:
+        base:
+          0: { state: emitter0 }
+          1: { state: emitter1 }
+          2: { state: emitter2 }
+      enum.VgEmitterVisuals.Firing:
+        firing:
+          True: { visible: true }
+          False: { visible: false }
+      enum.VgEmitterVisuals.Locked:
+        lock:
+          True: { visible: true }
+          False: { visible: false }
+  - type: VgEmitter
+  - type: VgWrenchable
+    weld: true
+  - type: PowerConsumer
+    voltage: High
+    drawRate: 0
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      input:
+        !type:CableDeviceNode
+        nodeGroupID: HVPower
+  # vg13 req_access access_engine_minor.
+  - type: AccessReader
+    access: [["Engineering"]]
+  - type: Rotatable
+  - type: Pullable
+  - type: Damageable
+    damageModifierSet: PlasteelStaticMod
+
+# vg13 /obj/effect/beam/emitter: a tile of an emitter's beam.
+- type: entity
+  id: VgEmitterBeam
+  name: emitter beam
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: false
+  - type: Sprite
+    sprite: _VG/effects/beam_emitter.rsi
+    drawdepth: Effects
+    layers:
+    - state: emitter_1
+      shader: unshaded
+  - type: PointLight
+    radius: 1.5
+    energy: 1
+    color: "#66ffff"
+    castShadows: false
+  - type: VgEmitterBeam
+
+# vg13 /obj/machinery/field_generator: a thermal battery charged by emitter beams that throws containment fields to
+# its neighbours (VgFieldGeneratorSystem).
+- type: entity
+  parent: StructureHealthMachineStrong
+  id: VgFieldGenerator
+  name: field generator
+  description: A large thermal battery that projects a high amount of energy when powered.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: false
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 400
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Sprite
+    sprite: _VG/obj/machines/field_generator.rsi
+    noRot: true
+    layers:
+    - state: Field_Gen
+    - state: +a1
+      shader: unshaded
+      visible: false
+      map: ["warming"]
+    - state: +on
+      shader: unshaded
+      visible: false
+      map: ["on"]
+    - state: +p1
+      shader: unshaded
+      visible: false
+      map: ["charge"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgFieldGeneratorVisuals.Warming:
+        warming:
+          0: { visible: false }
+          1: { visible: true, state: +a1 }
+          2: { visible: true, state: +a2 }
+          3: { visible: true, state: +a3 }
+      enum.VgFieldGeneratorVisuals.On:
+        on:
+          True: { visible: true }
+          False: { visible: false }
+      enum.VgFieldGeneratorVisuals.Charge:
+        charge:
+          0: { visible: false }
+          1: { visible: true, state: +p1 }
+          2: { visible: true, state: +p2 }
+          3: { visible: true, state: +p3 }
+          4: { visible: true, state: +p4 }
+          5: { visible: true, state: +p5 }
+          6: { visible: true, state: +p6 }
+  - type: VgFieldGenerator
+  - type: VgWrenchable
+    weld: true
+  - type: Pullable
+  - type: Damageable
+    damageModifierSet: PlasteelStaticMod
+
+# vg13 /obj/machinery/containment_field: not solid, but it shocks whoever touches it or comes up next to it, and the
+# singularity can't cross it.
+- type: entity
+  id: VgContainmentField
+  name: containment field
+  description: An energy field.
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      # vg13 HasProximity(): the tiles next to it.
+      proximity:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1.4,-1.4,1.4,1.4"
+        hard: false
+        mask:
+        - MobMask
+        layer:
+        - GlassLayer
+  - type: Sprite
+    sprite: _VG/obj/singularity.rsi
+    drawdepth: Effects
+    layers:
+    - state: Contain_F
+      shader: unshaded
+  - type: PointLight
+    radius: 2
+    energy: 1.5
+    color: "#a0c4ff"
+    castShadows: false
+  - type: VgContainmentField

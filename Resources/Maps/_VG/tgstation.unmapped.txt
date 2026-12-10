@@ -93,7 +93,6 @@
 2	/obj/machinery/suit_storage_unit/medical
 2	/obj/item/weapon/book/manual/virology_guide
 2	/obj/item/device/robotanalyzer
-2	/obj/machinery/constructable_frame/machine_frame
 1	/obj/docking_port/destination/vox/west_station
 1	/obj/docking_port/destination/syndicate/west
 1	/obj/docking_port/destination/vox/southwest_station

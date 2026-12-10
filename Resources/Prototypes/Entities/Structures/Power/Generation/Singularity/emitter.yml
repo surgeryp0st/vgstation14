@@ -1,6 +1,7 @@
 - type: entity
   parent: [ SmallConstructibleMachine, StructureHealthMachineStrong ]
-  id: Emitter
+  id: SS14Emitter # VG: dormant; Emitter is vg13's VgEmitter
+  categories: [ HideSpawnMenu ] # VG
   name: emitter
   description: A heavy duty industrial laser. Shoots non-stop when turned on.
   placement:
@@ -121,3 +122,9 @@
       - On
       - Off
       - Toggle
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgEmitter
+  id: Emitter
+  categories: [ HideSpawnMenu ]

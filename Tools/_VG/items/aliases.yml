@@ -538,3 +538,5 @@ AirlockAssemblyScienceGlass: VgAirlockAssemblyScience
 AirlockAssemblySecurity: VgAirlockAssemblySecurity
 AirlockAssemblySecurityGlass: VgAirlockAssemblySecurity
 AirlockAssemblyHighSec: VgAirlockAssemblyHighSecurity
+Emitter: VgEmitter
+ContainmentFieldGenerator: VgFieldGenerator

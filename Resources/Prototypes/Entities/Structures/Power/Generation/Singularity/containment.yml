@@ -1,6 +1,7 @@
 - type: entity
   parent: BaseStructure
-  id: ContainmentFieldGenerator
+  id: SS14ContainmentFieldGenerator # VG: dormant; ContainmentFieldGenerator is vg13's VgFieldGenerator
+  categories: [ HideSpawnMenu ] # VG
   name: containment field generator
   description: A machine that generates a containment field when powered by an emitter. Keeps the Singularity docile.
   components:
@@ -107,3 +108,9 @@
     - SingularityTeslaEngine
     - SingularityEngine
     - Power
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgFieldGenerator
+  id: ContainmentFieldGenerator
+  categories: [ HideSpawnMenu ]

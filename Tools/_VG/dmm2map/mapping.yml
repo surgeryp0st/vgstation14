@@ -354,8 +354,8 @@ atoms:
   # starboard emitters around a control box), the thermoelectric generator and the antimatter engine (different layouts).
   # SS14's emitter takes MV and its radiation collector HV, so on the converted maps they may sit on the wrong tier.
   /obj/machinery/power/rad_collector: {proto: RadiationCollector}
-  /obj/machinery/power/emitter: {proto: Emitter, rot: dir}
-  /obj/machinery/field_generator: {proto: ContainmentFieldGenerator}
+  /obj/machinery/power/emitter: {proto: VgEmitter, rot: dir, fields: {VgWrenchable: {anchored: "?anchored", state: state}}}
+  /obj/machinery/field_generator: {proto: VgFieldGenerator, fields: {VgWrenchable: {anchored: "?anchored", state: state}}}
   /obj/machinery/the_singularitygen: {proto: SingularityGenerator}
   /obj/machinery/power/solar_assembly: {proto: SolarAssembly}
   /obj/machinery/power/solar/control: {proto: ComputerSolarControl}
