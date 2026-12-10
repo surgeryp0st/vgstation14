@@ -18,6 +18,7 @@ public static partial class PoolManager
         (CCVars.GameMap.Name,                 TestMap),
         (CCVars.AdminLogsQueueSendDelay.Name, "0"),
         (CCVars.NPCMaxUpdates.Name,           "999999"),
+        (Content.Shared._VG.CCVar.VgCCVars.PowerInterval.Name, "0"), // VG: SS14's power tests count ticks
         (CCVars.GameRoleTimers.Name,          "false"),
         (CCVars.GameRoleLoadoutTimers.Name,   "false"),
         (CCVars.GameRoleWhitelist.Name,       "false"),

@@ -249,4 +249,12 @@ public sealed class VgCCVars
     /// </summary>
     public static readonly CVarDef<bool> JobsMinimalAccess =
         CVarDef.Create("vg.jobs_minimal_access", true, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    ///     Seconds between power network updates (vg13's power controller ticks every 2 s). SS14 solved every network
+    ///     every tick, a third of Box's server time; batteries and loads still integrate the whole interval. 0 for
+    ///     every tick.
+    /// </summary>
+    public static readonly CVarDef<float> PowerInterval =
+        CVarDef.Create("vg.power_interval", 0.25f, CVar.SERVERONLY);
 }

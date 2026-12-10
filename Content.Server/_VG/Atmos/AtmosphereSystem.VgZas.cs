@@ -96,6 +96,18 @@ public sealed partial class AtmosphereSystem
         return zas;
     }
 
+    /// <summary>A grid's ZAS zones, or null when ZAS is off or the grid has none yet.</summary>
+    public IReadOnlyCollection<VgZone>? VgZones(EntityUid grid)
+    {
+        return VgZasEnabled && _vgZas.TryGetValue(grid, out var zas) ? zas.Zones : null;
+    }
+
+    /// <summary>A grid's simulated tiles (not the space around it).</summary>
+    public IReadOnlyCollection<TileAtmosphere> VgAtmosTiles(EntityUid grid)
+    {
+        return _gridAtmosQuery.TryComp(grid, out var atmos) ? atmos.Tiles.Values : Array.Empty<TileAtmosphere>();
+    }
+
     /// <summary>The zone a tile of a grid is in, for debugging and tests.</summary>
     public VgZone? VgGetZone(EntityUid grid, Vector2i tile)
     {

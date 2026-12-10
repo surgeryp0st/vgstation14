@@ -39,6 +39,7 @@ namespace Content.Server.Power.EntitySystems
         public override void Initialize()
         {
             base.Initialize();
+            VgInitializePower(); // VG
 
             UpdatesAfter.Add(typeof(NodeGroupSystem));
             _solver = new(_cfg.GetCVar(CCVars.DebugPow3rDisableParallel));
@@ -276,6 +277,9 @@ namespace Content.Server.Power.EntitySystems
         public override void Update(float frameTime)
         {
             base.Update(frameTime);
+
+            if (!VgPowerTick(ref frameTime)) // VG: vg13's power runs on its own clock
+                return;
 
             ReconnectNetworks();
 

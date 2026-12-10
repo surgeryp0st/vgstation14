@@ -1,6 +1,7 @@
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared._VG.Slip;
 using Content.Shared.Atmos;
+using Content.Shared.Atmos.Components;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -77,34 +78,50 @@ public sealed partial class VgIceSystem : EntitySystem
         return ice.Thickness < 0;
     }
 
+    /// <summary>
+    ///     vg13 zone check_for_events(): only cold zones with visible cryotheum are looked at, tile by tile; space and
+    ///     the rest of the station cost nothing.
+    /// </summary>
     private void Freeze()
     {
-        var grids = EntityQueryEnumerator<MapGridComponent>();
-        while (grids.MoveNext(out var grid, out var gridComp))
+        var grids = EntityQueryEnumerator<GridAtmosphereComponent, MapGridComponent>();
+        while (grids.MoveNext(out var grid, out _, out var gridComp))
         {
-            foreach (var tileRef in _map.GetAllTiles(grid, gridComp))
+            if (_atmos.VgZones(grid) is { } zones)
             {
-                if (_atmos.GetTileMixture(grid, null, tileRef.GridIndices) is not { } air
-                    || air.Temperature > Atmospherics.T0C
-                    || air.Volume <= 0
-                    || air.GetMoles(Gas.Cryotheum) / air.Volume * Atmospherics.CellVolume <= MolesCryotheumVisible)
+                foreach (var zone in zones)
                 {
-                    continue;
+                    if (zone.Invalid || !Freezing(zone.Air))
+                        continue;
+                    foreach (var tile in zone.Tiles)
+                        TryIce(grid, gridComp, tile);
                 }
-
-                var iced = false;
-                foreach (var ent in _map.GetAnchoredEntities(grid, gridComp, tileRef.GridIndices))
-                {
-                    if (HasComp<VgIceComponent>(ent))
-                    {
-                        iced = true;
-                        break;
-                    }
-                }
-
-                if (!iced)
-                    Spawn(IcePrototype, _map.ToCenterCoordinates(grid, tileRef.GridIndices, gridComp));
+                continue;
             }
+
+            foreach (var tile in _atmos.VgAtmosTiles(grid))
+                TryIce(grid, gridComp, tile);
         }
+    }
+
+    private static bool Freezing(GasMixture air)
+    {
+        return air.Temperature <= Atmospherics.T0C
+               && air.Volume > 0
+               && air.GetMoles(Gas.Cryotheum) / air.Volume * Atmospherics.CellVolume > MolesCryotheumVisible;
+    }
+
+    private void TryIce(EntityUid grid, MapGridComponent gridComp, TileAtmosphere tile)
+    {
+        if (tile.Air is not { } air || !Freezing(air))
+            return;
+
+        foreach (var ent in _map.GetAnchoredEntities(grid, gridComp, tile.GridIndices))
+        {
+            if (HasComp<VgIceComponent>(ent))
+                return;
+        }
+
+        Spawn(IcePrototype, _map.ToCenterCoordinates(grid, tile.GridIndices, gridComp));
     }
 }

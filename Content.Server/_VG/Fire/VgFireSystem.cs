@@ -675,16 +675,20 @@ public sealed partial class VgFireSystem : EntitySystem
         if (FlammableTiles.Count > 0)
         {
             var hot = new List<(EntityUid Grid, Vector2i Tile)>();
-            var grids = EntityQueryEnumerator<MapGridComponent>();
-            while (grids.MoveNext(out var gridUid, out var gridComp))
+            // Only tiles with air (not a z-level's space), hot ones first: the cheap test.
+            var grids = EntityQueryEnumerator<GridAtmosphereComponent, MapGridComponent>();
+            while (grids.MoveNext(out var gridUid, out _, out var gridComp))
             {
-                foreach (var tileRef in _map.GetAllTiles(gridUid, gridComp))
+                foreach (var tile in _atmos.VgAtmosTiles(gridUid))
                 {
-                    if (!FlammableTiles.ContainsKey(tileRef.Tile.TypeId))
+                    if (tile.Air is not { } tileAir || tileAir.Temperature < AutoignitionTrigger)
                         continue;
 
-                    if (Mixture(gridUid, tileRef.GridIndices) is { } tileAir && tileAir.Temperature >= AutoignitionTrigger)
-                        hot.Add((gridUid, tileRef.GridIndices));
+                    if (_map.TryGetTileRef(gridUid, gridComp, tile.GridIndices, out var tileRef)
+                        && FlammableTiles.ContainsKey(tileRef.Tile.TypeId))
+                    {
+                        hot.Add((gridUid, tile.GridIndices));
+                    }
                 }
             }
 
