@@ -103,6 +103,10 @@ AmeControllerUnanchored: VgAmControlUnit
 AmeShielding: VgAmShielding
 AmePartFlatpack: VgAmShieldingContainer
 AmeControllerFlatpack: VgAmControlUnit
+PortableGeneratorPacman: VgPacman
+PortableGeneratorSuperPacman: VgPacmanSuper
+PortableGeneratorPacmanMachineCircuitboard: VgPacmanMachineCircuitboard
+PortableGeneratorSuperPacmanMachineCircuitboard: VgPacmanSuperMachineCircuitboard
 Basketball: VgBeachBallHoloball
 BrokenBottle: VgBrokenBottle
 DoorElectronics: VgCircuitboardAirlock

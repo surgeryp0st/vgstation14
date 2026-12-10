@@ -659,7 +659,7 @@
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
   reliabilityBase: 74
-  missing: /obj/item/weapon/circuitboard/pacman/baby
+  result: VgPacmanBabyMachineCircuitboard
 
 - type: vgDesign
   id: bag_holding
@@ -4012,7 +4012,7 @@
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
   reliabilityBase: 74
-  missing: /obj/item/weapon/circuitboard/pacman/mrs
+  result: VgPacmanMrsMachineCircuitboard
 
 - type: vgDesign
   id: nano_mani
@@ -4275,7 +4275,7 @@
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
   reliabilityBase: 79
-  result: PortableGeneratorPacmanMachineCircuitboard
+  result: VgPacmanMachineCircuitboard
 
 - type: vgDesign
   id: pager
@@ -6523,7 +6523,7 @@
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
   reliabilityBase: 76
-  missing: /obj/item/weapon/circuitboard/pacman/super
+  result: VgPacmanSuperMachineCircuitboard
 
 - type: vgDesign
   id: supplycomp

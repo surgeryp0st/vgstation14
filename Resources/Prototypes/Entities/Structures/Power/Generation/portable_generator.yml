@@ -123,7 +123,8 @@
     A flexible backup generator for powering a variety of equipment.
     Runs off solid plasma sheets and is rated for up to 30 kW.
   parent: PortableGeneratorSwitchableBase
-  id: PortableGeneratorPacman
+  id: SS14PortableGeneratorPacman # VG: dormant; PortableGeneratorPacman is vg13's VgPacman
+  categories: [ HideSpawnMenu ] # VG
   suffix: Plasma, 30 kW
   components:
     - type: Sprite
@@ -184,7 +185,8 @@
     An advanced generator for powering departments.
     Runs off uranium sheets and is rated for up to 50 kW.
   parent: PortableGeneratorSwitchableBase
-  id: PortableGeneratorSuperPacman
+  id: SS14PortableGeneratorSuperPacman # VG: dormant; PortableGeneratorSuperPacman is vg13's VgPacmanSuper
+  categories: [ HideSpawnMenu ] # VG
   suffix: Uranium, 50 kW
   components:
     - type: Sprite
@@ -333,3 +335,14 @@
       behaviors:
       - !type:SolutionExplosionBehavior
         solution: tank
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgPacman
+  id: PortableGeneratorPacman
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgPacmanSuper
+  id: PortableGeneratorSuperPacman
+  categories: [ HideSpawnMenu ]

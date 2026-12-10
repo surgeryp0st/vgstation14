@@ -4,6 +4,7 @@ using Content.IntegrationTests.Tests.Interaction;
 using Content.Server._VG.Engine;
 using Content.Server.Power.Components;
 using Content.Shared._VG.Engine;
+using Content.Shared._VG.NanoUI;
 using Content.Shared.Power.EntitySystems;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
@@ -49,6 +50,9 @@ public sealed class VgAntimatterTest : InteractionTest
         Assert.That(SEntMan.GetComponent<TransformComponent>(control).Anchored, "the wrench bolts it down");
 
         await DeleteHeldEntity();
+        await Interact();
+        Assert.That(IsUiOpen(VgNanoUiKey.Key), "a hand on it opens its panel");
+
         Target = SEntMan.GetNetEntity(package);
         await InteractUsing("Multitool");
         await RunTicks(2);

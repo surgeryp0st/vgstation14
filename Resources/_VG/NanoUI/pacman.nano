@@ -1,0 +1,8 @@
+<!-- vg13's P.A.C.M.A.N. panel (code/modules/power/port_gen.dm interact()). Data: VgPacmanSystem.OnNanoData. -->
+<b>{{name}}</b><br/>
+Generator: {{if active}}<button act="disable">On</button>{{else}}<button act="enable">Off</button>{{/if}}<br/>
+{{fuel}}: {{sheets}} - <button act="eject">Eject</button><br/>
+Current stack: {{stack}}% <br/>
+Power output: <button act="lower_power">-</button> {{output}} <button act="higher_power">+</button><br/>
+Power current: {{current}}<br/>
+Heat: {{heat}}<br/>

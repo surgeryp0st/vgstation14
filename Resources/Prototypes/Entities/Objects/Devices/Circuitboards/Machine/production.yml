@@ -891,7 +891,8 @@
           examineName: construction-insert-info-examine-name-instrument-woodwind
 
 - type: entity
-  id: PortableGeneratorPacmanMachineCircuitboard
+  id: SS14PortableGeneratorPacmanMachineCircuitboard # VG: dormant; PortableGeneratorPacmanMachineCircuitboard is vg13's VgPacmanMachineCircuitboard
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseMachineCircuitboard
   name: P.A.C.M.A.N.-type portable generator machine board
   components:
@@ -937,7 +938,8 @@
       Glass: 2
 
 - type: entity
-  id: PortableGeneratorSuperPacmanMachineCircuitboard
+  id: SS14PortableGeneratorSuperPacmanMachineCircuitboard # VG: dormant; PortableGeneratorSuperPacmanMachineCircuitboard is vg13's VgPacmanSuperMachineCircuitboard
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseMachineCircuitboard
   name: S.U.P.E.R.P.A.C.M.A.N.-type portable generator machine board
   components:
@@ -1501,4 +1503,15 @@
 - type: entity
   parent: VgCircuitboardMechfab
   id: ExosuitFabricatorMachineCircuitboard
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgPacmanMachineCircuitboard
+  id: PortableGeneratorPacmanMachineCircuitboard
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgPacmanSuperMachineCircuitboard
+  id: PortableGeneratorSuperPacmanMachineCircuitboard
   categories: [ HideSpawnMenu ]

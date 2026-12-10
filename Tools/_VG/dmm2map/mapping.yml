@@ -371,7 +371,10 @@ atoms:
   /obj/machinery/power/solar/control: {proto: ComputerSolarControl}
   /obj/machinery/computer/pda_terminal: {proto: VgPdaTerminal}
   /obj/machinery/computer/powermonitor: {proto: ComputerPowerMonitoring}
-  /obj/machinery/power/port_gen/pacman: {proto: PortableGeneratorPacman}
+  /obj/machinery/power/port_gen/pacman: {proto: VgPacman, fields: {VgWrenchable: {anchored: "?anchored"}}}
+  /obj/machinery/power/port_gen/pacman/super: {proto: VgPacmanSuper, fields: {VgWrenchable: {anchored: "?anchored"}}}
+  /obj/machinery/power/port_gen/pacman/mrs: {proto: VgPacmanMrs, fields: {VgWrenchable: {anchored: "?anchored"}}}
+  /obj/machinery/power/port_gen/pacman/baby: {proto: VgPacmanBaby, fields: {VgWrenchable: {anchored: "?anchored"}}}
   /obj/machinery/power/treadmill: {proto: VgTreadmill, rot: dir}
   /obj/machinery/disposal: {proto: VgDisposalUnit}
   /obj/machinery/newscaster: {drop: true}

@@ -1,0 +1,225 @@
+# vg13's P.A.C.M.A.N. generators (code/modules/power/port_gen.dm): VgPacmanSystem.
+
+- type: entity
+  abstract: true
+  parent: [ StructureHealthMachineStrong, ConstructibleMachine ]
+  id: VgPacmanBase
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: false
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Sprite
+    sprite: _VG/obj/power.rsi
+    noRot: true
+    layers:
+    - state: portgen0
+      map: ["base"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgPacmanVisuals.State:
+        base:
+          portgen0: { state: portgen0 }
+          portgen1: { state: portgen1 }
+          portgen2: { state: portgen2 }
+          portgen3: { state: portgen3 }
+          portgen4: { state: portgen4 }
+  - type: VgWrenchable
+  - type: PowerSupplier
+    voltage: High
+    supplyRampRate: 1000000
+    supplyRampTolerance: 1000000
+    supplyRate: 0
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      output:
+        !type:CableDeviceNode
+        nodeGroupID: HVPower
+  - type: UserInterface
+    interfaces:
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgNanoUi
+    template: pacman
+    title: Portable Generator
+    width: 400
+    height: 220
+  - type: Pullable
+  - type: Damageable
+    damageModifierSet: Metallic
+
+# vg13 /obj/machinery/power/port_gen/pacman
+- type: entity
+  parent: VgPacmanBase
+  id: VgPacman
+  name: P.A.C.M.A.N.-type Portable Generator
+  description: A portable generator for emergency backup power.
+  components:
+  - type: VgPacman
+    fuel: Plasma
+    basePower: 5000
+    timePerSheet: 40
+    explosion: [ 2, 5, 2 ]
+    activeState: portgen1
+  - type: Machine
+    board: VgPacmanMachineCircuitboard
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgPacmanMachineCircuitboard
+  name: Circuit Board (PACMAN-type Generator)
+  description: A circuit board used to run a machine that converts plasma into electricity.
+  components:
+  - type: Sprite
+    state: engineering
+  - type: MachineBoard
+    prototype: VgPacman
+    stackRequirements:
+      Cable: 2
+    tagRequirements:
+      VgMatterBin:
+        amount: 1
+        defaultPrototype: VgMatterBin
+      VgMicroLaser:
+        amount: 1
+        defaultPrototype: VgMicroLaser
+      VgCapacitor:
+        amount: 1
+        defaultPrototype: VgCapacitor
+
+# vg13 /obj/machinery/power/port_gen/pacman/super
+- type: entity
+  parent: VgPacmanBase
+  id: VgPacmanSuper
+  name: S.U.P.E.R.P.A.C.M.A.N.-type Portable Generator
+  description: A portable generator for emergency backup power.
+  components:
+  - type: VgPacman
+    fuel: Uranium
+    basePower: 15000
+    timePerSheet: 65
+    explosion: [ 3, 3, 3 ]
+    activeState: portgen1
+  - type: Machine
+    board: VgPacmanSuperMachineCircuitboard
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgPacmanSuperMachineCircuitboard
+  name: Circuit Board (SUPERPACMAN-type Generator)
+  description: A circuit board used to run a machine that converts uranium into electricity.
+  components:
+  - type: Sprite
+    state: engineering
+  - type: MachineBoard
+    prototype: VgPacmanSuper
+    stackRequirements:
+      Cable: 2
+    tagRequirements:
+      VgMatterBin:
+        amount: 1
+        defaultPrototype: VgMatterBin
+      VgMicroLaser:
+        amount: 1
+        defaultPrototype: VgMicroLaser
+      VgCapacitor:
+        amount: 1
+        defaultPrototype: VgCapacitor
+
+# vg13 /obj/machinery/power/port_gen/pacman/mrs
+- type: entity
+  parent: VgPacmanBase
+  id: VgPacmanMrs
+  name: M.R.S.P.A.C.M.A.N.-type Portable Generator
+  description: A portable generator for emergency backup power.
+  components:
+  - type: VgPacman
+    fuel: Diamond
+    basePower: 40000
+    timePerSheet: 80
+    explosion: [ 4, 4, 4 ]
+    activeState: portgen2
+  - type: Machine
+    board: VgPacmanMrsMachineCircuitboard
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgPacmanMrsMachineCircuitboard
+  name: Circuit Board (MRSPACMAN-type Generator)
+  description: A circuit board used to run a machine that converts diamonds into electricity.
+  components:
+  - type: Sprite
+    state: engineering
+  - type: MachineBoard
+    prototype: VgPacmanMrs
+    stackRequirements:
+      Cable: 2
+    tagRequirements:
+      VgMatterBin:
+        amount: 1
+        defaultPrototype: VgMatterBin
+      VgMicroLaser:
+        amount: 1
+        defaultPrototype: VgMicroLaser
+      VgCapacitor:
+        amount: 1
+        defaultPrototype: VgCapacitor
+
+# vg13 /obj/machinery/power/port_gen/pacman/baby
+- type: entity
+  parent: VgPacmanBase
+  id: VgPacmanBaby
+  name: B.A.B.Y.P.A.C.M.A.N.-type Portable Generator
+  description: Clown planet's official source of power.
+  components:
+  - type: VgPacman
+    fuel: Bananium
+    basePower: 100000
+    timePerSheet: 100
+    explosion: [ 5, 5, 5 ]
+    activeState: portgen3
+  - type: Machine
+    board: VgPacmanBabyMachineCircuitboard
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgPacmanBabyMachineCircuitboard
+  name: Circuit Board (BABYPACMAN-type Generator)
+  description: A circuit board used to run a machine that converts bananium into electricity.
+  components:
+  - type: Sprite
+    state: engineering
+  - type: MachineBoard
+    prototype: VgPacmanBaby
+    stackRequirements:
+      Cable: 2
+    tagRequirements:
+      VgMatterBin:
+        amount: 1
+        defaultPrototype: VgMatterBin
+      VgMicroLaser:
+        amount: 1
+        defaultPrototype: VgMicroLaser
+      VgCapacitor:
+        amount: 1
+        defaultPrototype: VgCapacitor
