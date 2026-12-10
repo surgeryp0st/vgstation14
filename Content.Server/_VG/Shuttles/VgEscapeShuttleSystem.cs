@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+using System.Linq;
+using Content.Server._VG.Areas;
 using Content.Server.Chat.Systems;
+using Content.Server.GameTicking;
+using Content.Server.RoundEnd;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
 using Content.Server.Shuttles.Systems;
@@ -13,6 +17,8 @@ using Content.Shared.Gravity;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Tiles;
 using Robust.Server.Audio;
+using Robust.Server.GameObjects;
+using Robust.Shared.Timing;
 using Robust.Shared.Configuration;
 using Robust.Shared.Player;
 
@@ -32,8 +38,21 @@ public sealed class VgEscapeShuttleSystem : EntitySystem
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private SharedDoorSystem _doors = default!;
     [Dependency] private MetaDataSystem _meta = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private RoundEndSystem _roundEnd = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private VgAreaSystem _areas = default!;
+    [Dependency] private MapSystem _mapSystem = default!;
+    [Dependency] private ShuttleSystem _shuttles = default!;
+    [Dependency] private EmergencyShuttleSystem _evac = default!;
+    [Dependency] private Robust.Shared.Random.IRobustRandom _random = default!;
+
+    private TimeSpan _nextPodComputers;
+    private EntityUid? _transit;
     [Dependency] private StationSystem _station = default!;
     [Dependency] private VgShuttleDockingSystem _docking = default!;
+    [Dependency] private TransformSystem _transform = default!;
 
     /// <summary>vg13's <c>SHUTTLETRANSITTIME</c>.</summary>
     public const float TransitTime = 120f;
@@ -45,8 +64,29 @@ public sealed class VgEscapeShuttleSystem : EntitySystem
         base.Initialize();
         _cfg.OverrideDefault(CCVars.EmergencyShuttleMinTransitTime, TransitTime);
         _cfg.OverrideDefault(CCVars.EmergencyShuttleMaxTransitTime, TransitTime);
-        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _docks.Clear());
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ =>
+        {
+            _docks.Clear();
+            _transit = null;
+        });
         SubscribeLocalEvent<VgEscapeShuttleComponent, FTLCompletedEvent>(OnArrived);
+        SubscribeLocalEvent<VgEscapePodComponent, FTLCompletedEvent>(OnPodArrived);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        if (_timing.CurTime < _nextPodComputers)
+            return;
+        _nextPodComputers = _timing.CurTime + TimeSpan.FromSeconds(1);
+
+        // vg13's emergency_shuttle.online: called and not yet at Central Command.
+        var online = _ticker.RunLevel == GameRunLevel.InRound && _roundEnd.IsRoundEndRequested();
+        var query = EntityQueryEnumerator<VgPodComputerComponent>();
+        while (query.MoveNext(out var uid, out _))
+        {
+            _appearance.SetData(uid, VgPodComputerVisuals.ShuttleOnline, online);
+        }
     }
 
     /// <summary>Whether <paramref name="station"/>'s escape shuttle is docked into it now.</summary>
@@ -122,12 +162,24 @@ public sealed class VgEscapeShuttleSystem : EntitySystem
     {
         if (!_docks.TryGetValue(station, out var state) || state.Station is not { } grid)
             return null;
-        if (Transform(grid).MapUid is not { } map)
-            return null;
+
+        // vg13 moves the shuttle to its transit dock at once; SS14's FTL then starts up there, off the z-level.
+        var map = Transit();
 
         SetDoors(state, open: false);
         if (_docking.Undock(state, map, inPlace: true) is not { } shuttle)
             return null;
+
+        var pods = LaunchPods(grid, map);
+        if (TryComp<StationCentcommComponent>(station, out var centcomm) && centcomm.Entity is { } centcommGrid && !TerminatingOrDeleted(centcommGrid))
+        {
+            // SS14's staggered pod launch, as it does its own pods.
+            foreach (var pod in pods)
+            {
+                _shuttles.FTLToDock(pod, Comp<ShuttleComponent>(pod), centcommGrid,
+                    _shuttles.DefaultStartupTime + _random.NextFloat(0.05f, 0.75f), _evac.TransitTime);
+            }
+        }
 
         _docks.Remove(station);
         _meta.SetEntityName(shuttle, Loc.GetString("vg-escape-shuttle-name"));
@@ -143,8 +195,81 @@ public sealed class VgEscapeShuttleSystem : EntitySystem
         return shuttle;
     }
 
+    /// <summary>vg13's transit z-level for the escape shuttle and pods: an empty map they leave from.</summary>
+    public EntityUid Transit()
+    {
+        if (_transit is { } existing && !TerminatingOrDeleted(existing))
+            return existing;
+        _transit = _mapSystem.CreateMap(out _);
+        _meta.SetEntityName(_transit.Value, Loc.GetString("vg-escape-shuttle-transit"));
+        return _transit.Value;
+    }
+
+    /// <summary>
+    ///     vg13's <c>move_pod(pod, "transit")</c>: the station's escape pods (<c>/area/shuttle/escape_podN</c>) leave with
+    ///     the shuttle, each lifted off as a grid of its own with whoever is in it, doors shut and bolted. SS14 then
+    ///     launches them to Central Command (<see cref="EscapePodComponent"/>), where their doors open.
+    /// </summary>
+    public List<EntityUid> LaunchPods(EntityUid station, EntityUid map)
+    {
+        var pods = new List<EntityUid>();
+        if (!TryComp<VgAreaMapComponent>(station, out var areas))
+            return pods;
+
+        var stationXform = Transform(station);
+        foreach (var area in areas.Areas.ToList())
+        {
+            if (!area.Path.StartsWith("/area/shuttle/escape_pod"))
+                continue;
+            var tiles = _areas.TilesOf(areas, a => a == area);
+            if (tiles.Count == 0)
+                continue;
+
+            // The pod's tiles are the station's: lifted off as they stand.
+            var (pos, rot) = _transform.GetWorldPositionRotation(stationXform);
+            var state = new VgShuttleDock
+            {
+                Station = station,
+                WorldPosition = pos,
+                WorldRotation = rot,
+                Areas = (areas.Origin, areas.Width, areas.Areas, areas.Tiles),
+            };
+            foreach (var tile in tiles)
+            {
+                state.Tiles[tile] = tile;
+            }
+
+            SetDoors(state, open: false);
+            if (_docking.Undock(state, map, inPlace: true) is not { } pod)
+                continue;
+
+            _meta.SetEntityName(pod, area.Name);
+            EnsureComp<ShuttleComponent>(pod);
+            EnsureComp<VgEscapePodComponent>(pod);
+            EnsureComp<ProtectedGridComponent>(pod);
+            EnsureComp<PreventPilotComponent>(pod);
+            var gravity = EnsureComp<GravityComponent>(pod);
+            gravity.Enabled = true;
+            gravity.Inherent = true;
+            Dirty(pod, gravity);
+            pods.Add(pod);
+        }
+
+        return pods;
+    }
+
+    private void OnPodArrived(Entity<VgEscapePodComponent> ent, ref FTLCompletedEvent args)
+    {
+        OpenDoors(ent);
+    }
+
     /// <summary>vg13 opens all the shuttle's doors at Central Command.</summary>
     private void OnArrived(Entity<VgEscapeShuttleComponent> ent, ref FTLCompletedEvent args)
+    {
+        OpenDoors(ent);
+    }
+
+    private void OpenDoors(EntityUid ent)
     {
         var children = Transform(ent).ChildEnumerator;
         while (children.MoveNext(out var child))

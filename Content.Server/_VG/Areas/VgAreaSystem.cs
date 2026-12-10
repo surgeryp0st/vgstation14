@@ -60,6 +60,21 @@ public sealed class VgAreaSystem : EntitySystem
         return true;
     }
 
+    /// <summary>Every grid tile of the areas matching <paramref name="match"/>.</summary>
+    public List<Vector2i> TilesOf(VgAreaMapComponent comp, Func<VgArea, bool> match)
+    {
+        var tiles = new List<Vector2i>();
+        if (comp.Width <= 0)
+            return tiles;
+        var indices = Indices(comp);
+        for (var i = 0; i < indices.Length; i++)
+        {
+            if (indices[i] < comp.Areas.Count && match(comp.Areas[indices[i]]))
+                tiles.Add(new Vector2i(i % comp.Width, i / comp.Width));
+        }
+        return tiles;
+    }
+
     /// <summary>The vg13 turf (x, y) of a grid tile: what vg13 shows as coordinates.</summary>
     public Vector2i Turf(VgAreaMapComponent comp, Vector2i tile) => tile + comp.Origin;
 

@@ -174,7 +174,9 @@ public sealed class VgShuttleDockingSystem : EntitySystem
 
     /// <summary>
     ///     Lifts the shuttle's tiles and what is on them off the station onto a new grid on <paramref name="map"/>, at
-    ///     the map's origin, or with <paramref name="inPlace"/> where it stood docked (on the station's map).
+    ///     the map's origin, or with <paramref name="inPlace"/> where it stood docked. Not on the station's own map when
+    ///     that is a z-level: the new grid would lie over the z-level's space tiles, and the engine's grid traversal
+    ///     can move whoever is aboard onto either grid.
     /// </summary>
     public EntityUid? Undock(VgShuttleDock state, EntityUid map, bool inPlace = false)
     {

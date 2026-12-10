@@ -15,7 +15,6 @@
 5	/obj/structure/block
 5	/obj/item/weapon/stock_parts/subspace/filter
 4	/obj/machinery/media/receiver/boombox/wallmount/shuttle
-4	/obj/machinery/podcomputer
 4	/obj/effect/landmark/start Mobile MMI
 4	/obj/machinery/atmospherics/pipe/layer_adapter/scrubbers/hidden
 4	/obj/machinery/shieldgen

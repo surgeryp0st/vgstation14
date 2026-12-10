@@ -277,3 +277,27 @@
         enum.PowerDeviceVisualLayers.Powered:
           True: { state: pdaterm }
           False: { state: pdaterm0 }
+
+# vg13 /obj/machinery/podcomputer: an escape pod's computer, mostly fluff; it shows when the emergency shuttle is on its
+# way (VgEscapePodSystem). Not ported: emagging it to crash the pod into the shuttle.
+- type: entity
+  parent: VgFluffComputerBase
+  id: VgPodComputer
+  name: pod computer
+  description: A computer for piloting escape pods. The software hasn't been updated since the autopilot system was installed and is mostly non-functional.
+  components:
+  - type: Sprite
+    layers:
+    - state: podcomputer
+      map: ["enum.VgPodComputerVisualLayers.Base"]
+  - type: Icon
+    state: podcomputer
+  - type: ApcPowerReceiver
+    needsPower: false # vg13 use_power = 0
+  - type: GenericVisualizer
+    visuals:
+      enum.VgPodComputerVisuals.ShuttleOnline:
+        enum.VgPodComputerVisualLayers.Base:
+          True: { state: podcomputer_shuttle }
+          False: { state: podcomputer }
+  - type: VgPodComputer

@@ -35,6 +35,41 @@
       "name": "tank0"
     },
     {
+      "name": "dna",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.8,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "dna0"
+    },
+    {
+      "name": "dnab"
+    },
+    {
       "name": "medcomp",
       "delays": [
         [
@@ -71,6 +106,51 @@
     },
     {
       "name": "medcomp0"
+    },
+    {
+      "name": "cloning",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.5,
+          0.1,
+          0.1,
+          0.1,
+          0.5,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "cloning-scan",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "cloning-pod",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "cloning0"
+    },
+    {
+      "name": "cloningb"
     },
     {
       "name": "shuttle"
@@ -188,92 +268,6 @@
       ]
     },
     {
-      "name": "pdaterm0"
-    },
-    {
-      "name": "airtunnel010"
-    },
-    {
-      "name": "dna",
-      "delays": [
-        [
-          0.2,
-          0.2,
-          0.2,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.8,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.2,
-          0.2,
-          0.2
-        ]
-      ]
-    },
-    {
-      "name": "dna0"
-    },
-    {
-      "name": "dnab"
-    },
-    {
-      "name": "cloning",
-      "delays": [
-        [
-          0.1,
-          0.1,
-          0.5,
-          0.1,
-          0.1,
-          0.1,
-          0.5,
-          0.1
-        ]
-      ]
-    },
-    {
-      "name": "cloning0"
-    },
-    {
-      "name": "cloningb"
-    },
-    {
-      "name": "cloning-scan",
-      "delays": [
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ]
-      ]
-    },
-    {
-      "name": "cloning-pod",
-      "delays": [
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ]
-      ]
-    },
-    {
       "name": "pdaterm-purchase",
       "delays": [
         [
@@ -316,7 +310,69 @@
       "name": "pdaterm-light"
     },
     {
+      "name": "pdaterm0"
+    },
+    {
       "name": "pdatermb"
+    },
+    {
+      "name": "airtunnel010"
+    },
+    {
+      "name": "podcomputer",
+      "directions": 4
+    },
+    {
+      "name": "podcomputer_maint",
+      "directions": 4
+    },
+    {
+      "name": "podcomputer_error",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "podcomputer_shuttle",
+      "directions": 4,
+      "delays": [
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ]
     }
   ]
 }

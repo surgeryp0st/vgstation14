@@ -660,6 +660,9 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
         if (HasComp<EmergencyShuttleComponent>(xform.GridUid))
             return true;
 
+        if (HasComp<Content.Shared._VG.Shuttles.VgEscapePodComponent>(xform.GridUid)) // VG: vg13 counts its escape pods
+            return true;
+
         return false;
     }
 

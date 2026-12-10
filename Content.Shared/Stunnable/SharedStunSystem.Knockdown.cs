@@ -164,7 +164,8 @@ public abstract partial class SharedStunSystem
         if (entity.Comp.DoAfterId == null)
             return;
 
-        DoAfter.Cancel(entity.Owner, entity.Comp.DoAfterId.Value);
+        if (DoAfter.IsRunning(entity.Owner, entity.Comp.DoAfterId.Value)) // VG: it may have ended unseen (a shuttle's FTL)
+            DoAfter.Cancel(entity.Owner, entity.Comp.DoAfterId.Value);
         entity.Comp.DoAfterId = null;
         DirtyField(entity, entity.Comp, nameof(KnockedDownComponent.DoAfterId));
     }

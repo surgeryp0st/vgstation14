@@ -606,6 +606,7 @@ atoms:
   # The comms console calls and recalls the escape shuttle; vg13's escape shuttle computer authorizes an early launch.
   /obj/machinery/computer/communications: {proto: ComputerComms}
   /obj/machinery/computer/shuttle: {proto: ComputerEmergencyShuttle}
+  /obj/machinery/podcomputer: {proto: VgPodComputer}
   /obj/machinery/computer/atmos_alert: {proto: ComputerAlert}
   /obj/item/weapon/hair_dye: {proto: VgHairDye}
   /obj/machinery/computer/fluff/shuttle_control: {proto: VgFluffShuttleControl, name: true}

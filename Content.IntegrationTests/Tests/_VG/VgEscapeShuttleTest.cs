@@ -40,6 +40,7 @@ public sealed class VgEscapeShuttleTest : GameTest
         var maps = server.System<SharedMapSystem>();
 
         server.CfgMan.SetCVar(CCVars.EmergencyShuttleEnabled, true);
+        server.CfgMan.SetCVar(CCVars.SpaceWind, false); // nobody is blown about by the air the docking arms take
         server.CfgMan.SetCVar(CCVars.GameDummyTicker, false);
         var gameMap = server.CfgMan.GetCVar(CCVars.GameMap);
         server.CfgMan.SetCVar(CCVars.GameMap, "VgBox");
@@ -71,7 +72,7 @@ public sealed class VgEscapeShuttleTest : GameTest
         await pair.WaitCommand("callshuttle 0:02");
         await pair.RunSeconds(12);
 
-        EntityUid grid = default, rider = default;
+        EntityUid grid = default, rider = default, podRider = default;
         Vector2i seat = default;
         await server.WaitAssertion(() =>
         {
@@ -105,6 +106,17 @@ public sealed class VgEscapeShuttleTest : GameTest
             seat = tiles.First(t => !maps.GetAnchoredEntities(grid, gridComp, t).Any()
                 && atmos.GetTileMixture(grid, null, t) is { } air && air.Pressure > 80f);
             rider = entMan.SpawnEntity("MobHuman", maps.GridTileToLocal(grid, gridComp, seat));
+
+            // Someone in an escape pod, on a free floor of it.
+            var computer = entMan.AllComponentsList<VgPodComputerComponent>().First().Uid;
+            var areaMap = entMan.GetComponent<Content.Server._VG.Areas.VgAreaMapComponent>(grid);
+            var podArea = entMan.System<Content.Server._VG.Areas.VgAreaSystem>().GetArea(computer)!;
+            // vg13's pods are a door and two seats, one at the computer: the other seat.
+            var computerTile = maps.TileIndicesFor(grid, gridComp, server.Transform(computer).Coordinates);
+            var podSeat = entMan.System<Content.Server._VG.Areas.VgAreaSystem>().TilesOf(areaMap, a => a == podArea)
+                .First(t => t != computerTile && maps.GetAnchoredEntities(grid, gridComp, t).Any(entMan.HasComponent<Content.Shared.Buckle.Components.StrapComponent>));
+            podRider = entMan.SpawnEntity("MobHuman", maps.GridTileToLocal(grid, gridComp, podSeat));
+            Assert.That(entMan.GetComponent<AppearanceComponent>(computer), Is.Not.Null);
         });
 
         await pair.RunSeconds(8);
@@ -117,21 +129,27 @@ public sealed class VgEscapeShuttleTest : GameTest
             Assert.That(entMan.HasComponent<EmergencyShuttleComponent>(shuttle));
             Assert.That(entMan.HasComponent<VgEscapeShuttleComponent>(shuttle));
             Assert.That(server.Transform(rider).GridUid, Is.EqualTo(shuttle), "whoever was aboard went with it");
+            var pods = entMan.AllComponentsList<VgEscapePodComponent>().Select(p => p.Uid).ToList();
+            Assert.That(pods, Has.Count.EqualTo(4), "Box's four escape pods left with it");
+            Assert.That(pods, Does.Contain(server.Transform(podRider).GridUid!.Value), "with whoever was in them");
             var tile = maps.GetTileRef(grid, entMan.GetComponent<MapGridComponent>(grid), seat).Tile;
             Assert.That(server.ResolveDependency<ITileDefinitionManager>()[tile.TypeId].ID, Is.EqualTo("VgSpace"), "space where it was");
         });
 
-        await pair.RunSeconds(shuttleSys.DefaultTravelTime + 2);
+        await pair.RunSeconds(shuttleSys.DefaultTravelTime + 3);
         await server.WaitAssertion(() =>
         {
             Assert.That(server.Transform(shuttle).MapUid, Is.EqualTo(centcommMap), "at Central Command");
             Assert.That(server.Transform(rider).GridUid, Is.EqualTo(shuttle));
             Assert.That(evacSys.IsTargetEscaping(rider), "escaped");
+            Assert.That(server.Transform(podRider).MapUid, Is.EqualTo(centcommMap), "the pods came to Central Command too");
+            Assert.That(evacSys.IsTargetEscaping(podRider), "escaped in a pod");
             Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.PostRound));
         });
 
         server.CfgMan.SetCVar(CCVars.EmergencyShuttleDockTime, dockTime);
         server.CfgMan.SetCVar(CCVars.EmergencyShuttleEnabled, false);
+        server.CfgMan.SetCVar(CCVars.SpaceWind, true);
         server.CfgMan.SetCVar(CCVars.GameMap, gameMap);
     }
 }
