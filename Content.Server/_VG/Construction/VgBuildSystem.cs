@@ -41,12 +41,7 @@ public sealed class VgBuildSystem : EntitySystem
     [Dependency] private VgDoAfterSystem _vgDoAfter = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
 
-    /// <summary>
-    ///     vg13 welders hold 20 units of fuel, ours 100: a step's vg13 fuel units are worth this many of ours.
-    /// </summary>
-    private const int FuelScale = 5;
-
-    private static readonly SoundSpecifier PartSound = new SoundPathSpecifier("/Audio/_VG/items/deconstruct.ogg");
+    private static readonly SoundSpecifier PartSound = new SoundPathSpecifier("/Audio/_VG/Items/deconstruct.ogg");
 
     public override void Initialize()
     {
@@ -231,7 +226,7 @@ public sealed class VgBuildSystem : EntitySystem
         {
             if (!IsWelding(step))
                 return true;
-            if (TryUseFuel(used, step.Amount * FuelScale))
+            if (TryUseFuel(used, step.Amount))
                 return true;
             _vgPopup.Self(user, Loc.GetString("vg-build-no-fuel"), null);
             return false;

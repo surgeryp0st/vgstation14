@@ -41,7 +41,7 @@ EXTRA_ITEMS = {'/obj/item/clothing/suit/fire': 'ClothingOuterSuitFire',
                # give the Marauder yet either.
                '/obj/mecha/combat/marauder/series': 'VgMechCombatMarauder'}
 # vg13 construct_sound(): a circuit board, cable, and the honker's horn (its custom_action()).
-SOUND_BOARD = '/Audio/_VG/items/deconstruct.ogg'
+SOUND_BOARD = '/Audio/_VG/Items/deconstruct.ogg'
 SOUND_CABLE = '/Audio/Items/zip.ogg'
 SOUND_HORN = '/Audio/Items/bikehorn.ogg'
 # /datum/construction/reversible/mecha add_board_keys(): steps.len - N, which is stage N.

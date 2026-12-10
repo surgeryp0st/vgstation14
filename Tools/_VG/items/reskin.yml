@@ -121,6 +121,35 @@
   ss14: Welder
   states: { welder_flame: "~:welder1", inhand-left-flame: "~L:welder1", inhand-right-flame: "~R:welder1" }
 - { vg: /obj/item/tool/wrench, id: VgWrench, ss14: Wrench, states: { storage: ":wrench" } }
+- { vg: /obj/item/tool/wrench/socket, id: VgWrenchSocket, base: VgWrench }
+- { vg: /obj/item/tool/crowbar/halligan, id: VgCrowbarHalligan, base: VgCrowbar }
+- vg: /obj/item/tool/wirecutters/scissors
+  id: VgWirecuttersScissors
+  base: VgWirecutters
+  drop: [ cutters-map ]
+  states: { cutters-cutty-thingy: "-" }
+  components:
+  # One look: the scissors (drawn in the cutters state).
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base: { cutters: "" }
+- vg: /obj/item/tool/weldingtool/largetank
+  id: VgWeldingtoolLargetank
+  ss14: WelderIndustrial
+  states: { welder_flame: "~:welder_large1", inhand-left-flame: "~L:welder_large1", inhand-right-flame: "~R:welder_large1" }
+- vg: /obj/item/tool/weldingtool/hugetank
+  id: VgWeldingtoolHugetank
+  ss14: WelderIndustrialAdvanced
+  states: { welder_flame: "~:welder_larger1", inhand-left-flame: "~L:welder_larger1", inhand-right-flame: "~R:welder_larger1" }
+- vg: /obj/item/tool/weldingtool/experimental
+  id: VgWeldingtoolExperimental
+  ss14: WelderExperimental
+  # vg13 has no ewelder sprite (it draws nothing): SS14's experimental welder's look.
+  same: true
+- vg: /obj/item/tool/weldingtool/gatling
+  id: VgWeldingtoolGatling
+  base: VgWeldingtool
+  states: { welder_flame: "~:welder_gatling1", inhand-left-flame: "~L:welder_gatling1", inhand-right-flame: "~R:welder_gatling1" }
 - { vg: /obj/item/device/multitool, id: VgMultitool, ss14: Multitool, drop: [ red-unlit, yellow-unlit ], states: { green-unlit: "-" } }
 - { vg: /obj/item/device/t_scanner, id: VgTScanner, ss14: TRayScanner, states: { tray-on: ":t-ray1" } }
 - { vg: /obj/item/device/analyzer, id: VgAnalyzer, ss14: GasAnalyzer, states: { working: ":atmos" } }

@@ -55,7 +55,7 @@
       item: VgCircuitboardMechaClarkeMain
       amount: 1
       message: vg-build-mech-msg-8
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-9
@@ -73,7 +73,7 @@
       item: VgCircuitboardMechaClarkePeripherals
       amount: 1
       message: vg-build-mech-msg-12
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-13
@@ -199,7 +199,7 @@
       item: VgCircuitboardMechaDurandMain
       amount: 1
       message: vg-build-mech-msg-8
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-9
@@ -217,7 +217,7 @@
       item: VgCircuitboardMechaDurandPeripherals
       amount: 1
       message: vg-build-mech-msg-12
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-13
@@ -235,7 +235,7 @@
       item: VgCircuitboardMechaDurandTargeting
       amount: 1
       message: vg-build-mech-msg-30
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-17
@@ -392,7 +392,7 @@
       item: VgCircuitboardMechaRipleyMain
       amount: 1
       message: vg-build-mech-msg-8
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-9
@@ -410,7 +410,7 @@
       item: VgCircuitboardMechaRipleyPeripherals
       amount: 1
       message: vg-build-mech-msg-12
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-13
@@ -536,7 +536,7 @@
       item: VgCircuitboardMechaGygaxMain
       amount: 1
       message: vg-build-mech-msg-8
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-9
@@ -554,7 +554,7 @@
       item: VgCircuitboardMechaGygaxPeripherals
       amount: 1
       message: vg-build-mech-msg-12
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-13
@@ -572,7 +572,7 @@
       item: VgCircuitboardMechaGygaxTargeting
       amount: 1
       message: vg-build-mech-msg-30
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-17
@@ -699,7 +699,7 @@
       item: VgCircuitboardMechaHonkerMain
       amount: 1
       message: vg-build-mech-msg-8
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       item: BikeHorn
       sound: /Audio/Items/bikehorn.ogg
@@ -715,7 +715,7 @@
       item: VgCircuitboardMechaHonkerPeripherals
       amount: 1
       message: vg-build-mech-msg-12
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       item: BikeHorn
       sound: /Audio/Items/bikehorn.ogg
@@ -731,7 +731,7 @@
       item: VgCircuitboardMechaHonkerTargeting
       amount: 1
       message: vg-build-mech-msg-55
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       item: BikeHorn
       sound: /Audio/Items/bikehorn.ogg
@@ -831,7 +831,7 @@
       item: VgCircuitboardMechaMarauderMain
       amount: 1
       message: vg-build-mech-msg-8
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-9
@@ -849,7 +849,7 @@
       item: VgCircuitboardMechaMarauderPeripherals
       amount: 1
       message: vg-build-mech-msg-12
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-13
@@ -867,7 +867,7 @@
       item: VgCircuitboardMechaMarauderTargeting
       amount: 1
       message: vg-build-mech-msg-30
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-17
@@ -1024,7 +1024,7 @@
       item: VgCircuitboardMechaOdysseusMain
       amount: 1
       message: vg-build-mech-msg-8
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-9
@@ -1042,7 +1042,7 @@
       item: VgCircuitboardMechaOdysseusPeripherals
       amount: 1
       message: vg-build-mech-msg-12
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-13
@@ -1168,7 +1168,7 @@
       item: VgCircuitboardMechaPhazonMain
       amount: 1
       message: vg-build-mech-msg-8
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-9
@@ -1186,7 +1186,7 @@
       item: VgCircuitboardMechaPhazonPeripherals
       amount: 1
       message: vg-build-mech-msg-12
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-13
@@ -1327,7 +1327,7 @@
       item: VgCircuitboardMechaRipleyMain
       amount: 1
       message: vg-build-mech-msg-8
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-9
@@ -1345,7 +1345,7 @@
       item: VgCircuitboardMechaRipleyPeripherals
       amount: 1
       message: vg-build-mech-msg-12
-      sound: /Audio/_VG/items/deconstruct.ogg
+      sound: /Audio/_VG/Items/deconstruct.ogg
     back:
       tool: Screwing
       message: vg-build-mech-msg-13

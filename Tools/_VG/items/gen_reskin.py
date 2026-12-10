@@ -196,6 +196,13 @@ def difference(picture, entry, sheet, plain, tmp):
 
 def main():
     rows = yaml.safe_load(open(os.path.join(HERE, 'reskin.yml'), encoding='utf-8'))
+    # vg13's numbers for the tools (gen_tools.py).
+    stats_path = os.path.join(HERE, 'tool_stats.yml')
+    stats = yaml.safe_load(open(stats_path, encoding='utf-8')) if os.path.exists(stats_path) else {}
+    for row in rows:
+        if row['id'] in stats:
+            row['item'] = {**(row.get('item') or {}), **stats[row['id']]['item']}
+            row['components'] = (row.get('components') or []) + stats[row['id']]['components']
     types = dm_types.read_types(os.path.join(VG, 'code'), '/obj/item')
     ents = load_entities()
     by_id = {r['id']: r for r in rows}
@@ -416,7 +423,8 @@ def main():
             report.append(f'{vid}: {ss14} layers name their own sprite')
         # In-hands and worn sprites SS14 keeps in another sheet stay SS14's.
         def more(key):
-            return ['    ' + l for l in yaml.safe_dump(root[key], default_flow_style=False, sort_keys=False).splitlines()] if key in root else []
+            fields = {**(root.get(key) or {}), **(row.get(key) or {})}
+            return ['    ' + l for l in yaml.safe_dump(fields, default_flow_style=False, sort_keys=False).splitlines()] if fields else []
 
         if 'Item' in c and item.get('sprite') in (None, old):
             lines += ['  - type: Item', f'    sprite: {rel}'] + more('item')

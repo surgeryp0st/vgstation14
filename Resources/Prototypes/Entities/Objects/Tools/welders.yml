@@ -124,7 +124,8 @@
 - type: entity
   name: industrial welding tool
   parent: [SolutionToolWelderIndsutrial, BaseWelder]
-  id: WelderIndustrial
+  id: SS14WelderIndustrial # VG: dormant; WelderIndustrial is vg13's VgWeldingtoolLargetank
+  categories: [ HideSpawnMenu ] # VG
   description: "An industrial welder with over double the fuel capacity."
   components:
   - type: Sprite
@@ -146,8 +147,9 @@
 
 - type: entity
   name: advanced industrial welding tool
-  parent: WelderIndustrial
-  id: WelderIndustrialAdvanced
+  parent: SS14WelderIndustrial
+  id: SS14WelderIndustrialAdvanced # VG: dormant; WelderIndustrialAdvanced is vg13's VgWeldingtoolHugetank
+  categories: [ HideSpawnMenu ] # VG
   description: "An advanced industrial welder with over double the fuel capacity and hotter flame."
   components:
   - type: Sprite
@@ -160,7 +162,8 @@
 - type: entity
   name: experimental welding tool
   parent: [SolutionToolWelderExperimental, BaseWelder]
-  id: WelderExperimental
+  id: SS14WelderExperimental # VG: dormant; WelderExperimental is vg13's VgWeldingtoolExperimental
+  categories: [ HideSpawnMenu ] # VG
   description: "An experimental welder capable of self-fuel generation and less harmful to the eyes."
   components:
   - type: Sprite
@@ -256,4 +259,20 @@
 - type: entity
   parent: VgWeldingtool
   id: Welder
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgWeldingtoolLargetank
+  id: WelderIndustrial
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgWeldingtoolHugetank
+  id: WelderIndustrialAdvanced
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgWeldingtoolExperimental
+  id: WelderExperimental
   categories: [ HideSpawnMenu ]

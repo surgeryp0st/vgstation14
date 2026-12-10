@@ -487,3 +487,6 @@ MechRipley: VgMechWorkingRipley
 MechRipleyBattery: VgMechWorkingRipley
 MechHonker: VgMechCombatHonker
 MechHonkerBattery: VgMechCombatHonker
+WelderIndustrial: VgWeldingtoolLargetank
+WelderIndustrialAdvanced: VgWeldingtoolHugetank
+WelderExperimental: VgWeldingtoolExperimental

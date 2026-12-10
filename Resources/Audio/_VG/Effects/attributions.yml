@@ -127,3 +127,8 @@
   license: "CC-BY-SA-3.0"
   copyright: "Taken from vgstation13"
   source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/effects"
+
+- files: ["zzzt.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13"
+  source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/effects"

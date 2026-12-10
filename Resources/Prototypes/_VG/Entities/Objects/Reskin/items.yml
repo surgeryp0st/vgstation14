@@ -1072,8 +1072,18 @@
     sprite: _VG/obj/reskin/crowbar.rsi
   - type: Item
     sprite: _VG/obj/reskin/crowbar.rsi
+    size: Small
   - type: Clothing
     sprite: _VG/obj/reskin/crowbar.rsi
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 5
+    soundHit:
+      path: /Audio/_VG/weapons/toolhit.ogg
+  - type: Tool
+    useSound:
+      path: /Audio/_VG/Items/crowbar.ogg
 
 # vg13 /obj/item/tool/crowbar/red
 - type: entity
@@ -1086,8 +1096,16 @@
     sprite: _VG/obj/reskin/crowbarred.rsi
   - type: Item
     sprite: _VG/obj/reskin/crowbarred.rsi
+    size: Small
   - type: Clothing
     sprite: _VG/obj/reskin/crowbarred.rsi
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 5
+  - type: Tool
+    useSound:
+      path: /Audio/_VG/Items/crowbar.ogg
 
 # vg13 /obj/item/tool/screwdriver
 - type: entity
@@ -1100,6 +1118,7 @@
     sprite: _VG/obj/reskin/screwdriver.rsi
   - type: Item
     sprite: _VG/obj/reskin/screwdriver.rsi
+    size: Tiny
   - type: RandomSprite
     available:
     - enum.DamageStateVisualLayers.Base:
@@ -1110,6 +1129,15 @@
         screwdriver5: ''
         screwdriver6: ''
         screwdriver7: ''
+  - type: MeleeWeapon
+    damage:
+      types:
+        Piercing: 5
+    soundHit:
+      path: /Audio/_VG/weapons/toolhit.ogg
+  - type: Tool
+    useSound:
+      collection: VgToolScrewdriver
 
 # vg13 /obj/item/tool/wirecutters
 - type: entity
@@ -1122,11 +1150,21 @@
     sprite: _VG/obj/reskin/wirecutters.rsi
   - type: Item
     sprite: _VG/obj/reskin/wirecutters.rsi
+    size: Small
   - type: RandomSprite
     available:
     - enum.DamageStateVisualLayers.Base:
         cutters: ''
         cutters-y: ''
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 6
+    soundHit:
+      path: /Audio/_VG/weapons/toolhit.ogg
+  - type: Tool
+    useSound:
+      path: /Audio/_VG/Items/wirecutter.ogg
 
 # vg13 /obj/item/tool/weldingtool
 - type: entity
@@ -1139,6 +1177,39 @@
     sprite: _VG/obj/reskin/weldingtool.rsi
   - type: Item
     sprite: _VG/obj/reskin/weldingtool.rsi
+    size: Small
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 3
+    soundHit:
+      path: /Audio/_VG/weapons/toolhit.ogg
+  - type: Tool
+    useSound:
+      collection: VgToolWelder
+  - type: Solution
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 20
+  - type: Welder
+    fuelReagent: WeldingFuel
+    fuelConsumption: 0.025
+    fuelLitCost: 1
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Heat: 15
+    activatedSoundOnHit:
+      path: /Audio/_VG/weapons/welderattack.ogg
+  - type: ItemToggle
+    soundActivate:
+      collection: VgLighter
+    soundDeactivate:
+      path: /Audio/_VG/Effects/zzzt.ogg
+  - type: ItemToggleSize
+    activatedSize: Small
 
 # vg13 /obj/item/tool/wrench
 - type: entity
@@ -1151,6 +1222,276 @@
     sprite: _VG/obj/reskin/wrench.rsi
   - type: Item
     sprite: _VG/obj/reskin/wrench.rsi
+    size: Small
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 5
+    soundHit:
+      path: /Audio/_VG/weapons/smash.ogg
+  - type: Tool
+    useSound:
+      path: /Audio/_VG/Items/ratchet.ogg
+
+# vg13 /obj/item/tool/wrench/socket
+- type: entity
+  parent: VgWrench
+  id: VgWrenchSocket
+  name: "socket wrench"
+  description: "A wrench intended to be wrenchier than other wrenches. It's the wrenchiest."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/wrenchsocket.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/wrenchsocket.rsi
+    size: Large
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 15
+    soundHit:
+      path: /Audio/_VG/weapons/smash.ogg
+  - type: Tool
+    useSound:
+      path: /Audio/_VG/Items/ratchet.ogg
+
+# vg13 /obj/item/tool/crowbar/halligan
+- type: entity
+  parent: VgCrowbar
+  id: VgCrowbarHalligan
+  name: "Halligan bar"
+  description: "Combination pick, crowbar, and adze used for forcible entry."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/crowbarhalligan.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/crowbarhalligan.rsi
+    size: Normal
+  - type: Clothing
+    sprite: _VG/obj/reskin/crowbarhalligan.rsi
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 5
+    soundHit:
+      path: /Audio/_VG/weapons/toolhit.ogg
+  - type: Tool
+    useSound:
+      path: /Audio/_VG/Items/crowbar.ogg
+
+# vg13 /obj/item/tool/wirecutters/scissors
+- type: entity
+  parent: VgWirecutters
+  id: VgWirecuttersScissors
+  name: "scissors"
+  description: "This cuts paper."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/wirecuttersscissors.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/wirecuttersscissors.rsi
+    size: Small
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        cutters: ''
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 6
+    soundHit:
+      path: /Audio/_VG/weapons/toolhit.ogg
+  - type: Tool
+    useSound:
+      path: /Audio/_VG/Items/wirecutter.ogg
+
+# vg13 /obj/item/tool/weldingtool/largetank
+- type: entity
+  parent: SS14WelderIndustrial
+  id: VgWeldingtoolLargetank
+  name: "industrial welding tool"
+  description: "The cutting edge between portability and tank size."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/weldingtoollargetank.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/weldingtoollargetank.rsi
+    size: Small
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 3
+    soundHit:
+      path: /Audio/_VG/weapons/toolhit.ogg
+  - type: Tool
+    useSound:
+      collection: VgToolWelder
+  - type: Solution
+    solution:
+      maxVol: 40
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 40
+  - type: Welder
+    fuelReagent: WeldingFuel
+    fuelConsumption: 0.025
+    fuelLitCost: 1
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Heat: 15
+    activatedSoundOnHit:
+      path: /Audio/_VG/weapons/welderattack.ogg
+  - type: ItemToggle
+    soundActivate:
+      collection: VgLighter
+    soundDeactivate:
+      path: /Audio/_VG/Effects/zzzt.ogg
+  - type: ItemToggleSize
+    activatedSize: Small
+
+# vg13 /obj/item/tool/weldingtool/hugetank
+- type: entity
+  parent: SS14WelderIndustrialAdvanced
+  id: VgWeldingtoolHugetank
+  name: "upgraded welding tool"
+  description: "A large tank for a large job."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/weldingtoolhugetank.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/weldingtoolhugetank.rsi
+    size: Normal
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 3
+    soundHit:
+      path: /Audio/_VG/weapons/toolhit.ogg
+  - type: Tool
+    useSound:
+      collection: VgToolWelder
+  - type: Solution
+    solution:
+      maxVol: 80
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 80
+  - type: Welder
+    fuelReagent: WeldingFuel
+    fuelConsumption: 0.025
+    fuelLitCost: 1
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Heat: 15
+    activatedSoundOnHit:
+      path: /Audio/_VG/weapons/welderattack.ogg
+  - type: ItemToggle
+    soundActivate:
+      collection: VgLighter
+    soundDeactivate:
+      path: /Audio/_VG/Effects/zzzt.ogg
+  - type: ItemToggleSize
+    activatedSize: Normal
+
+# vg13 /obj/item/tool/weldingtool/experimental
+- type: entity
+  parent: SS14WelderExperimental
+  id: VgWeldingtoolExperimental
+  name: "experimental welding tool"
+  description: "Ensure the switch is safely in the off position before refueling."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/weldingtoolexperimental.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/weldingtoolexperimental.rsi
+    size: Normal
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 3
+    soundHit:
+      path: /Audio/_VG/weapons/toolhit.ogg
+  - type: Tool
+    useSound:
+      collection: VgToolWelder
+    speedModifier: 1.25
+  - type: Solution
+    solution:
+      maxVol: 40
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 40
+  - type: Welder
+    fuelReagent: WeldingFuel
+    fuelConsumption: 0.025
+    fuelLitCost: 1
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Heat: 15
+    activatedSoundOnHit:
+      path: /Audio/_VG/weapons/welderattack.ogg
+  - type: ItemToggle
+    soundActivate:
+      collection: VgLighter
+    soundDeactivate:
+      path: /Audio/_VG/Effects/zzzt.ogg
+  - type: ItemToggleSize
+    activatedSize: Normal
+  - type: SolutionRegeneration
+    duration: 2
+    generated:
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 5
+
+# vg13 /obj/item/tool/weldingtool/gatling
+- type: entity
+  parent: VgWeldingtool
+  id: VgWeldingtoolGatling
+  name: "gatling welder"
+  description: "Engineering Dakka."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/weldingtoolgatling.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/weldingtoolgatling.rsi
+    size: Large
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 3
+    soundHit:
+      path: /Audio/_VG/weapons/toolhit.ogg
+  - type: Tool
+    useSound:
+      collection: VgToolWelder
+    speedModifier: 2
+  - type: Solution
+    solution:
+      maxVol: 160
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 160
+  - type: Welder
+    fuelReagent: WeldingFuel
+    fuelConsumption: 0.025
+    fuelLitCost: 1
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Heat: 15
+    activatedSoundOnHit:
+      path: /Audio/_VG/weapons/welderattack.ogg
+  - type: ItemToggle
+    soundActivate:
+      collection: VgLighter
+    soundDeactivate:
+      path: /Audio/_VG/Effects/zzzt.ogg
+  - type: ItemToggleSize
+    activatedSize: Large
 
 # vg13 /obj/item/device/multitool
 - type: entity
@@ -1165,6 +1506,10 @@
     sprite: _VG/obj/reskin/multitool.rsi
   - type: Clothing
     sprite: _VG/obj/reskin/multitool.rsi
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 5
 
 # vg13 /obj/item/device/t_scanner
 - type: entity

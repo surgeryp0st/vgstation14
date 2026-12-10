@@ -47,6 +47,8 @@ public sealed class WelderTests : GameTest
             fuel = solutionEnt!.Value;
 
             _tool.TurnOn(welder, null);
+            // VG: vg13 welders burn 0.025 u/s while lit; leave a little so it runs dry within the wait.
+            _solutionContainer.RemoveReagent(fuel, welder.Comp.FuelReagent, fuel.Comp.Solution.Volume - 0.05);
         });
 
         await PoolManager.WaitUntil(Server, () => fuel.Comp.Solution.Volume <= 0);
