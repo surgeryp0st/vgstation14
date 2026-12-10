@@ -280,6 +280,19 @@ public sealed class VgEmitterSystem : EntitySystem
         }
     }
 
+    /// <summary>vg13 <c>for(var/obj/effect/beam/emitter/B in beams) B.get_damage()</c>: the damage of the beams ending on it.</summary>
+    public float BeamDamageOn(EntityUid target)
+    {
+        var total = 0f;
+        var query = EntityQueryEnumerator<VgEmitterComponent>();
+        while (query.MoveNext(out var emitter))
+        {
+            if (emitter.Active && emitter.Powered && emitter.Target == target)
+                total += emitter.Power * BeamDamage;
+        }
+        return total;
+    }
+
     /// <summary>vg13 process(): power, and the sparks of its shots.</summary>
     private void Process(Entity<VgEmitterComponent> ent)
     {

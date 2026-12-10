@@ -274,7 +274,6 @@
 1	/obj/machinery/pipedispenser/disposal
 1	/obj/docking_port/destination/pod5/station
 1	/obj/item/toy/gasha/mommi
-1	/obj/machinery/computer/supermatter
 1	/obj/item/weapon/book/manual/engineering_supermatter_guide
 1	/obj/docking_port/destination/pod3/station
 1	/obj/item/toy/plushie/spacebear

@@ -44,6 +44,7 @@ public sealed class VgAutomationSystem : EntitySystem
     [Dependency] private SharedGasVolumePumpSystem _volumePumps = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private VgAirControlSystem _airControl = default!;
+    [Dependency] private Content.Server._VG.Engine.VgSupermatterSystem _supermatter = default!;
     [Dependency] private VgEmitterSystem _emitters = default!;
 
     private static readonly TimeSpan ProcessTime = TimeSpan.FromSeconds(2);
@@ -281,6 +282,8 @@ public sealed class VgAutomationSystem : EntitySystem
                     : 0;
             case "get_sensor_data":
                 return _airControl.SensorValue(Transform(ent).GridUid, a.Var("sensor"), a.Var("field")) ?? 0;
+            case "get_sm_sensor_data":
+                return _supermatter.SensorValue(ent, a.Var("sensor"), a.Var("field")) ?? 0;
         }
         return 0;
     }
@@ -338,6 +341,7 @@ public sealed class VgAutomationSystem : EntitySystem
             [VgAutomationTypes.Vent] = Tags<GasVentPumpComponent>(ent),
             [VgAutomationTypes.Scrubber] = Tags<GasVentScrubberComponent>(ent),
             [VgAutomationTypes.Emitter] = Tags<VgEmitterComponent>(ent),
+            [VgAutomationTypes.Supermatter] = _supermatter.Tags(ent),
         };
         _ui.SetUiState(ent.Owner, VgAutomationUiKey.Key, new VgAutomationState(ent.Comp.On,
             ent.Comp.Automations, (float[]) ent.Comp.Registers.Clone(), devices));
@@ -494,7 +498,8 @@ public sealed class VgAutomationSystem : EntitySystem
         switch (var)
         {
             case "cmp" when !VgAutomationTypes.Comparators.Contains(value):
-            case "field" when value != "temperature" && value != "pressure" && VgAutomationTypes.Gases.All(g => g.Id != value):
+            case "field" when a.Type == "get_sm_sensor_data" && value is not ("damage" or "instability" or "power"):
+            case "field" when a.Type == "get_sensor_data" && value != "temperature" && value != "pressure" && VgAutomationTypes.Gases.All(g => g.Id != value):
             case "mode" when a.Type == "set_vent_pump_mode" && value != "blow" && value != "siphon":
                 return;
         }

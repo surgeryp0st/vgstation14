@@ -103,7 +103,7 @@ public sealed record VgAutomationType(string Path, string Name, VgAutomationRetu
 public static class VgAutomationTypes
 {
     public const string Sensor = "sensor", Injector = "injector", Pump = "pump", VolumePump = "volume_pump",
-        Valve = "valve", Vent = "vent", Scrubber = "scrubber", Emitter = "emitter";
+        Valve = "valve", Vent = "vent", Scrubber = "scrubber", Emitter = "emitter", Supermatter = "supermatter";
 
     /// <summary>vg13 compare's comparators.</summary>
     public static readonly string[] Comparators =
@@ -153,6 +153,8 @@ public static class VgAutomationTypes
             ("scrubber", "")),
         new("get_sensor_data", "Sensor: Get Data", VgAutomationReturn.Number, 0, Sensor,
             ("field", "temperature"), ("sensor", "")),
+        new("get_sm_sensor_data", "Supermatter: Get Monitor Data", VgAutomationReturn.Number, 0, Supermatter,
+            ("field", "instability"), ("sensor", "")),
         new("set_vent_pump_mode", "Vent Pump: Mode", VgAutomationReturn.Statement, 0, Vent,
             ("vent_pump", ""), ("mode", "blow"), ("vent_type", "0")),
         new("set_vent_pump_power", "Vent Pump: Power", VgAutomationReturn.Statement, 0, Vent,

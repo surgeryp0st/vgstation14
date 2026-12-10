@@ -1,0 +1,29 @@
+<!-- vg13's supermatter monitoring computer (nano/templates/supermatter.tmpl). Data: VgSupermatterSystem.OnMonitorData. -->
+{{if screen}}
+  <b>Available Targets on Frequency</b>
+  <panel>
+    {{if smList.length}}
+      <row label="Type" labelwidth="200"><hbox gap="8"><b>ID Tag</b> <b>Location</b></hbox></row>
+      {{for s in smList}}
+        <row label="{{s.type}}" labelwidth="200"><hbox gap="8">{{s.id}} {{s.location}}</hbox></row>
+      {{/for}}
+    {{else}}
+      No signals received on this frequency.
+    {{/if}}
+  </panel>
+  <button act="list" icon="arrowreturn-1-w">Return</button>
+{{else if linked}}
+  <row label="Target Supermatter" labelwidth="160"><hbox gap="4" valign="center">{{linked.id}} <button act="list" icon="search">List Available</button></hbox></row>
+  <row label="Target Location" labelwidth="160">{{linked.location}}</row>
+  <b>Supermatter Core Readings</b>
+  <panel>
+    <row label="Instability Data" labelwidth="160"><hbox gap="4" valign="center"><bar value="{{linked.stability}}" min="0" max="100" color="{{linked.stability > 5 ? 'bad' : 'average'}}"/> {{linked.stability}}% Instability</hbox></row>
+    <row label="Instability Rate:" labelwidth="160">{{if linked.dps > 0}}<bad>{{linked.dps}}%</bad>{{else}}<good>{{linked.dps}}%</good>{{/if}}</row>
+    <row label="Temperature:" labelwidth="160"><hbox gap="4" valign="center"><bar value="{{linked.temperature}}" min="0" max="1000" color="{{linked.temperature > 800 ? 'bad' : (linked.temperature > 500 ? 'average' : 'good')}}"/> {{linked.temperature}} Kelvin</hbox></row>
+    <row label="Composition:" labelwidth="160"><hbox gap="4" valign="center"><bar value="{{linked.oxygen}}" min="0" max="100" color="{{linked.oxygen > 80 ? 'good' : 'average'}}"/> {{linked.oxygen}}% Oxygen</hbox></row>
+    <row label="Thermal output:" labelwidth="160">~{{linked.thermal}}</row>
+    {{if linked.oxygen > 80}}<good>Radiation Conditions Optimal</good>{{else}}<average>Radiation Conditions Standard</average>{{/if}}
+  </panel>
+{{else}}
+  <row label="Target Supermatter:" labelwidth="160"><hbox gap="4" valign="center">Not Linked <button act="list" icon="search">List Available</button></hbox></row>
+{{/if}}

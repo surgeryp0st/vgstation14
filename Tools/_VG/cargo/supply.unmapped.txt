@@ -149,14 +149,6 @@
 1	/obj/item/clothing/head/beret/officer	formal security officer beret
 1	/obj/item/knitting_needles	knitting needles
 1	/obj/item/weapon/tracker_electronics	tracker electronics
-1	/obj/structure/particle_accelerator/fuel_chamber	EM Acceleration Chamber
-1	/obj/machinery/particle_accelerator/control_box	Particle Accelerator Control Computer
-1	/obj/structure/particle_accelerator/particle_emitter/center	
-1	/obj/structure/particle_accelerator/particle_emitter/left	
-1	/obj/structure/particle_accelerator/particle_emitter/right	
-1	/obj/structure/particle_accelerator/power_box	Particle Focusing EM Lens
-1	/obj/structure/particle_accelerator/end_cap	Alpha Particle Generation Array
-1	/obj/machinery/power/am_control_unit	antimatter control unit
 1	/obj/item/weapon/module/rust_fuel_compressor	Internal circuitry (R-UST Mk. 7 fuel compressor)
 1	/obj/item/weapon/module/rust_fuel_port	Internal circuitry (R-UST Mk. 7 fuel port)
 1	/obj/machinery/power/rust_fuel_injector	R-UST fuel injector
@@ -168,9 +160,6 @@
 1	/obj/machinery/power/gyrotron	gyrotron
 1	/obj/structure/closet/crate/flatpack/starscreen_generator	
 1	/obj/structure/closet/crate/flatpack/starscreen_ex_generator	
-1	/obj/machinery/power/generator	thermoelectric generator
-1	/obj/machinery/atmospherics/binary/circulator	circulator
-1	/obj/machinery/power/supermatter/shard	
 1	/obj/machinery/power/battery/portable	portable power storage unit
 1	/obj/item/weapon/circuitboard/battery_port	Circuit Board (SMES Port)
 1	/obj/structure/shuttle/engine/propulsion/DIY	shuttle engine
@@ -233,16 +222,9 @@
 1	/obj/structure/bed/chair/vehicle/wheelchair	wheelchair
 1	/obj/structure/bed/chair/vehicle/wheelchair/motorized	motorized wheelchair
 1	/obj/item/device/plugin/sleeper/ntbasic	Nanotrasen Simple Sleeper Upgrade Module
-1	/obj/item/weapon/circuitboard/destructive_analyzer	Circuit board (Destructive Analyzer)
-1	/obj/item/weapon/disk/tech_disk/nanotrasen	Technology Disk (Nanotrasen 1)
 1	/obj/item/weapon/book/manual/robotics_cyborgs	Cyborgs for Dummies
 1	/obj/item/weapon/storage/toolbox/robotics	robotics toolbox
-1	/obj/item/robot_parts/robot_component/armour	armour plating
-1	/obj/item/robot_parts/robot_component/actuator	actuator
-1	/obj/item/robot_parts/robot_component/radio	radio
-1	/obj/item/robot_parts/robot_component/binary_communication_device	binary communication device
 1	/obj/item/robot_parts/robot_component/camera	camera
-1	/obj/item/robot_parts/robot_component/diagnosis_unit	diagnosis unit
 1	/obj/item/borg/upgrade/restart	cyborg emergency restart board
 1	/obj/machinery/suspension_gen	suspension field generator
 1	/obj/item/weapon/storage/belt/archaeology	excavation gear-belt

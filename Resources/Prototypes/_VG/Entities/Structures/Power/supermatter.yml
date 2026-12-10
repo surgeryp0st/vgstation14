@@ -1,0 +1,122 @@
+# vg13's supermatter (code/modules/supermatter/supermatter.dm): VgSupermatterSystem.
+
+# vg13 /obj/machinery/power/supermatter
+- type: entity
+  id: VgSupermatter
+  name: Supermatter Crystal
+  description: A strangely translucent and iridescent crystal. You get headaches just from looking at it.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: false
+    noRot: true
+  - type: Physics
+    bodyType: Dynamic
+    bodyStatus: OnGround
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 1000
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Sprite
+    sprite: _VG/obj/engine.rsi
+    noRot: true
+    layers:
+    - state: darkmatter
+      map: ["base"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgSupermatterVisuals.Glow:
+        base:
+          True: { state: darkmatter_glow }
+          False: { state: darkmatter }
+  - type: PointLight
+    enabled: false
+    radius: 1
+    energy: 0
+    color: "#FFFF00" # vg13 LIGHT_COLOR_YELLOW
+  - type: VgSupermatter
+  - type: VgIdTag
+  - type: Pullable
+
+# vg13 /obj/machinery/power/supermatter/shard: smaller, less efficient, more sensitive, as big a boom.
+- type: entity
+  parent: VgSupermatter
+  id: VgSupermatterShard
+  name: Supermatter Shard
+  description: A strangely translucent and iridescent crystal that looks like it used to be part of a larger structure. You get headaches just from looking at it.
+  components:
+  - type: Sprite
+    layers:
+    - state: darkmatter_shard
+      map: ["base"]
+  - type: GenericVisualizer
+    visuals:
+      enum.VgSupermatterVisuals.Glow:
+        base:
+          True: { state: darkmatter_shard_glow }
+          False: { state: darkmatter_shard }
+  - type: VgSupermatter
+    shortName: Shard
+    baseState: darkmatter_shard
+    warningPoint: 50
+    audioWarningPoint: 400
+    emergencyPoint: 500
+    explosionPoint: 900
+    gasEfficiency: 0.125
+    powerLossModifier: 500
+    maxLuminosity: 5
+    maxPower: 3000
+    singularityEnergy: 15000
+
+# The radio voice of a supermatter's warnings (vg13 "Supermatter Crystal Monitor").
+- type: entity
+  parent: VgArrivalsAnnouncer
+  id: VgSupermatterAnnouncer
+  name: Supermatter Monitor
+  categories: [ HideSpawnMenu ]
+
+# vg13 /obj/machinery/computer/supermatter: shows the supermatter with its ID tag (a multitool sets it).
+- type: entity
+  parent: VgGeneralAirControl
+  id: VgSupermatterMonitor
+  name: supermatter monitoring computer
+  description: Monitors ambient temperature and stability of a linked shard to provide early warning information regarding delamination. Can be linked up to supermatter with a matching frequency and id_tag using a multitool. While using a multitool on supermatter is safe, Nanotrasen accepts no responsibility or liability for sudden rushes of wind or radiation poisoning.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/computer.rsi
+    noRot: true
+    layers:
+    - state: sme
+  - type: Icon
+    sprite: _VG/obj/computer.rsi
+    state: sme
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#FFFF00" # vg13 LIGHT_COLOR_YELLOW
+  - type: VgSupermatterMonitor
+  - type: VgIdTag
+  - type: ActivatableUI
+    key: enum.VgNanoUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgNanoUi
+    template: supermatter
+    title: supermatter monitoring computer
+    width: 520
+    height: 340

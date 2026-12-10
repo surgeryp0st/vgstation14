@@ -900,6 +900,15 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     /// </summary>
     private void Bump(EntityUid uid, EntityUid obstacle, Direction dir)
     {
+        // vg13 Bumped() on what it ran into, whatever moved it.
+        if (_net.IsServer)
+        {
+            var bumped = new VgBumpedEvent(uid);
+            RaiseLocalEvent(obstacle, ref bumped);
+            if (bumped.Handled)
+                return;
+        }
+
         // Only mobs bump things; something pushed or pulled just stops.
         if (!TryComp<VgTileMoverComponent>(uid, out var tile) || tile.Pushing)
             return;

@@ -227,6 +227,15 @@ public sealed class VgAutomationWindow : VgBrowserWindow
                     Html(Loc.GetString("vg-automation-from-sensor")),
                     DeviceLink(a, "sensor", VgAutomationTypes.Sensor));
             }
+            case "get_sm_sensor_data":
+            {
+                var fields = new List<string> { "damage", "instability", "power" };
+                return Row(
+                    Link(Fmt(a.Var("field")), () => Choose(Loc.GetString("vg-automation-sm-field-prompt"), fields,
+                        a.Var("field"), value => Do("set", a.Id, "field", 0, value))),
+                    Html(Loc.GetString("vg-automation-from-sm")),
+                    DeviceLink(a, "sensor", VgAutomationTypes.Supermatter));
+            }
             case "set_injector_power":
                 return Row(Html(Loc.GetString("vg-automation-set-injector")), DeviceLink(a, "injector", VgAutomationTypes.Injector),
                     Html(Loc.GetString("vg-automation-power-to")), Toggle(a, "state", "on", "off"), Html("."));

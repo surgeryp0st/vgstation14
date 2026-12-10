@@ -672,6 +672,15 @@ public sealed class VgSingularitySystem : EntitySystem
             return;
         }
 
+        // vg13 supermatter singularity_act(): 20000 a crystal, 15000 a shard.
+        if (TryComp<VgSupermatterComponent>(other, out var supermatter))
+        {
+            ent.Comp.Energy += supermatter.SingularityEnergy;
+            Log.Info($"{ToPrettyString(ent)} gained {supermatter.SingularityEnergy} energy eating {ToPrettyString(other)}.");
+            QueueDel(other);
+            return;
+        }
+
         if (HasComp<MobStateComponent>(other))
         {
             ent.Comp.Energy += MobGain(other);
@@ -762,7 +771,7 @@ public sealed class VgSingularitySystem : EntitySystem
         }
     }
 
-    private bool Mesons(EntityUid mob)
+    public bool Mesons(EntityUid mob)
     {
         if (!_inventory.TryGetSlotEntity(mob, "eyes", out var eyes) || MetaData(eyes.Value).EntityPrototype is not { } proto)
             return false;
