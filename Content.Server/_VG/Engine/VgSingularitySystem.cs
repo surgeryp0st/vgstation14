@@ -46,8 +46,8 @@ namespace Content.Server._VG.Engine;
 ///     (preferring the way it last went), unless a containment field or a switched-on field generator is where its
 ///     edge would go; then it pulls everything within its reach a step closer and eats what's within its consume
 ///     range, gaining energy: 20 a person (100 an engineer, -300 to 300 a clown), 2 an object or floor. Now and then
-///     it EMPs, poisons or stuns those around it. A generator charged to 200 by the particle accelerator turns into
-///     a singularity with 50 energy.
+///     it EMPs, poisons or stuns those around it. From size 3 its pulses power the radiation collectors within 15
+///     tiles. A generator charged to 200 by the particle accelerator turns into a singularity with 50 energy.
 /// </summary>
 public sealed class VgSingularitySystem : EntitySystem
 {
@@ -68,6 +68,7 @@ public sealed class VgSingularitySystem : EntitySystem
     [Dependency] private TileSystem _tile = default!;
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
+    [Dependency] private VgRadCollectorSystem _collectors = default!;
     [Dependency] private VgRadiationSystem _radiation = default!;
     [Dependency] private VgStatusSystem _status = default!;
     [Dependency] private VgStructureSystem _structure = default!;
@@ -106,7 +107,7 @@ public sealed class VgSingularitySystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<VgSingularityComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<VgSingularityComponent, InteractHandEvent>(OnInteractHand);
+        SubscribeLocalEvent<VgSingularityComponent, ActivateInWorldEvent>(OnInteractHand);
         SubscribeLocalEvent<VgSingularityComponent, StartCollideEvent>(OnCollide);
         SubscribeLocalEvent<VgSingularityGeneratorComponent, MapInitEvent>(OnGeneratorMapInit);
     }
@@ -123,7 +124,7 @@ public sealed class VgSingularitySystem : EntitySystem
     }
 
     /// <summary>vg13 attack_hand(): touching it is being eaten.</summary>
-    private void OnInteractHand(Entity<VgSingularityComponent> ent, ref InteractHandEvent args)
+    private void OnInteractHand(Entity<VgSingularityComponent> ent, ref ActivateInWorldEvent args)
     {
         if (args.Handled)
             return;
@@ -194,6 +195,8 @@ public sealed class VgSingularitySystem : EntitySystem
         if (ent.Comp.CurrentSize >= 3)
         {
             Move(ent);
+            // vg13 pulse(): emitted_harvestable_radiation() for the collectors within 15 tiles.
+            _collectors.Pulse(_transform.GetMapCoordinates(ent), ent.Comp.Energy, 15);
             if (_random.Prob(ent.Comp.CurrentSize > 9 ? 0.25f : 0.15f))
                 Event(ent);
         }

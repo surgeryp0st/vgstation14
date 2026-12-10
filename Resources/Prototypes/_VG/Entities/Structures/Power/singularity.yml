@@ -288,3 +288,81 @@
     color: "#ffffff"
   - type: VgGlide
   - type: VgSingularity
+
+# vg13 /obj/machinery/power/rad_collector: bolted on a wire with a plasma tank in and switched on, it turns the
+# singularity's pulses into power (VgRadCollectorSystem).
+- type: entity
+  parent: StructureHealthMachineStrong
+  id: VgRadCollector
+  name: Radiation Collector Array
+  description: A device which uses Hawking Radiation and plasma to produce power.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: false
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 400
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Sprite
+    sprite: _VG/obj/singularity.rsi
+    noRot: true
+    layers:
+    - state: ca
+      map: ["base"]
+    - state: ptank
+      visible: false
+      map: ["tank"]
+    - state: "on"
+      shader: unshaded
+      visible: false
+      map: ["light"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgRadCollectorVisuals.Active:
+        base:
+          True: { state: ca_on }
+          False: { state: ca }
+        light:
+          True: { visible: true }
+          False: { visible: false }
+      enum.VgRadCollectorVisuals.Tank:
+        tank:
+          True: { visible: true }
+          False: { visible: false }
+  - type: VgRadCollector
+  - type: VgWrenchable
+  - type: ContainerContainer
+    containers:
+      vg_rad_collector_tank: !type:ContainerSlot
+  - type: PowerSupplier
+    voltage: High
+    supplyRampRate: 1000000
+    supplyRampTolerance: 1000000
+    supplyRate: 0
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      output:
+        !type:CableDeviceNode
+        nodeGroupID: HVPower
+  # vg13 req_access access_engine_minor.
+  - type: AccessReader
+    access: [["Engineering"]]
+  - type: Pullable
+  - type: Damageable
+    damageModifierSet: PlasteelStaticMod

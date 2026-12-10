@@ -542,6 +542,9 @@ Emitter: VgEmitter
 ContainmentFieldGenerator: VgFieldGenerator
 Singularity: VgSingularity
 SingularityGenerator: VgSingularityGenerator
+RadiationCollector: VgRadCollector
+RadiationCollectorNoTank: VgRadCollector
+RadiationCollectorFullTank: VgRadCollector
 ParticleAcceleratorEndCap: VgParticleAcceleratorEndCap
 ParticleAcceleratorEndCapUnfinished: VgParticleAcceleratorEndCap
 ParticleAcceleratorFuelChamber: VgParticleAcceleratorFuelChamber

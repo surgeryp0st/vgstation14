@@ -70,3 +70,17 @@ vg-pa-ui-power-on = Power:On
 vg-pa-ui-power-off = Power:Off
 vg-pa-ui-toggle = Toggle Power
 vg-pa-ui-strength = Particle Strength: { $strength }
+
+## Radiation collector (vg13 collector.dm)
+vg-rad-collector-locked = The controls are locked!
+vg-rad-collector-toggle = { $user } turns { THE($target) } { $state }.
+vg-rad-collector-toggle-self = You turn { THE($target) } { $state }.
+vg-rad-collector-reading = { CAPITALIZE(THE($tool)) } registers that { $watts } is being produced every cycle.
+vg-rad-collector-reading-off = { CAPITALIZE(THE($tool)) } registers that the unit is currently not producing power.
+vg-rad-collector-secure-first = { CAPITALIZE(THE($target)) } needs to be secured to the floor first.
+vg-rad-collector-has-tank = A plasma tank is already loaded.
+vg-rad-collector-denied = Access denied!
+vg-rad-collector-now-locked = The controls are now locked.
+vg-rad-collector-now-unlocked = The controls are now unlocked.
+vg-rad-collector-lock-active = The controls can only be locked when { THE($target) } is active
+vg-rad-collector-remove-tank = Remove the plasma tank first.

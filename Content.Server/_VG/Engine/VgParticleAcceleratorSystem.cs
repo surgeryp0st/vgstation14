@@ -66,7 +66,7 @@ public sealed class VgParticleAcceleratorSystem : EntitySystem
         SubscribeLocalEvent<VgParticleAcceleratorPartComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<VgParticleAcceleratorPartComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<VgParticleAcceleratorPartComponent, ComponentShutdown>(OnPartShutdown);
-        SubscribeLocalEvent<VgParticleAcceleratorControlComponent, InteractHandEvent>(OnInteractHand);
+        SubscribeLocalEvent<VgParticleAcceleratorControlComponent, ActivateInWorldEvent>(OnInteractHand);
         SubscribeLocalEvent<VgParticleAcceleratorControlComponent, PowerChangedEvent>(OnPowerChanged);
         SubscribeLocalEvent<VgParticleAcceleratorControlComponent, VgParticleAcceleratorMessage>(OnMessage);
         SubscribeLocalEvent<VgParticleAcceleratorControlComponent, ComponentShutdown>(OnControlShutdown);
@@ -211,7 +211,7 @@ public sealed class VgParticleAcceleratorSystem : EntitySystem
     #region Control box
 
     /// <summary>vg13 control_box attack_hand(): the console once it's assembled (vg13's wire window at stage 2 is not ported).</summary>
-    private void OnInteractHand(Entity<VgParticleAcceleratorControlComponent> ent, ref InteractHandEvent args)
+    private void OnInteractHand(Entity<VgParticleAcceleratorControlComponent> ent, ref ActivateInWorldEvent args)
     {
         if (args.Handled || !TryComp<VgParticleAcceleratorPartComponent>(ent, out var part) || part.Construction < 3)
             return;

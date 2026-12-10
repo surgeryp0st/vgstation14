@@ -301,4 +301,50 @@ public sealed class VgSingularityEngineTest : InteractionTest
         await RunSeconds(13);
         Assert.That(sing.Energy, Is.GreaterThan(energy - 2), "particles feed it faster than it loses energy");
     }
+
+    /// <summary>
+    ///     A collector bolted down, given a plasma tank and switched on turns a singularity's pulses into power on its
+    ///     wire, burns its plasma, can't be unbolted with the tank in, and gives the tank up to a crowbar.
+    /// </summary>
+    [Test]
+    public async Task RadCollectorMakesPower()
+    {
+        await SpawnTarget("VgRadCollector");
+        var collector = SEntMan.GetEntity(Target!.Value);
+        await InteractUsing(Wrench);
+        Assert.That(SEntMan.GetComponent<TransformComponent>(collector).Anchored);
+
+        await InteractUsing("PlasmaTankFilled");
+        var tank = SEntMan.GetComponent<Robust.Shared.Containers.ContainerManagerComponent>(collector)
+            .Containers[VgRadCollectorComponent.TankSlot].ContainedEntities.Single();
+        var plasma = SEntMan.GetComponent<Content.Shared.Atmos.Components.GasTankComponent>(tank).Air
+            .GetMoles(Content.Shared.Atmos.Gas.Plasma);
+
+        await InteractUsing(Wrench);
+        Assert.That(SEntMan.GetComponent<TransformComponent>(collector).Anchored, "can't be unbolted with a tank in");
+
+        await DeleteHeldEntity();
+        await Interact();
+        var comp = SEntMan.GetComponent<VgRadCollectorComponent>(collector);
+        Assert.That(comp.Active);
+
+        await Server.WaitPost(() => SEntMan.System<VgRadCollectorSystem>()
+            .Pulse(SEntMan.System<SharedTransformSystem>().GetMapCoordinates(collector), 300, 15));
+        Assert.That(comp.LastPower, Is.EqualTo(plasma * 300 * 3.5f).Within(1f));
+        // One machine tick puts it on the wire.
+        await RunSeconds(2);
+        var supplier = SEntMan.GetComponent<Content.Server.Power.Components.PowerSupplierComponent>(collector);
+        Assert.Multiple(() =>
+        {
+            Assert.That(comp.TotalLastCycle, Is.EqualTo(plasma * 300 * 3.5f).Within(1f));
+            Assert.That(supplier.MaxSupply, Is.EqualTo(comp.TotalLastCycle));
+            Assert.That(SEntMan.GetComponent<Content.Shared.Atmos.Components.GasTankComponent>(tank).Air
+                .GetMoles(Content.Shared.Atmos.Gas.Plasma), Is.LessThan(plasma), "burns plasma");
+        });
+
+        await InteractUsing(Pry);
+        Assert.That(SEntMan.GetComponent<Robust.Shared.Containers.ContainerManagerComponent>(collector)
+            .Containers[VgRadCollectorComponent.TankSlot].ContainedEntities, Is.Empty);
+        Assert.That(comp.Active, Is.False);
+    }
 }

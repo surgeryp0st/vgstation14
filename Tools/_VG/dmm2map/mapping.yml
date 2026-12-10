@@ -350,10 +350,9 @@ atoms:
   /obj/structure/disposalpipe/broken: {drop: true}
   # vg13's outlet sits on a trunk, and an SS14 trunk already throws out whatever reaches the end of the line.
   /obj/structure/disposaloutlet: {drop: true}
-  # Engine machines: vg13's emitter, field generator, singularity generator and particle accelerator; the rest SS14
-  # behaviour. Not mapped: the thermoelectric generator and the antimatter engine (different layouts).
-  # SS14's emitter takes MV and its radiation collector HV, so on the converted maps they may sit on the wrong tier.
-  /obj/machinery/power/rad_collector: {proto: RadiationCollector}
+  # Engine machines: vg13's singularity engine (emitter, field generator, singularity generator, particle accelerator,
+  # radiation collector); the rest SS14 behaviour. Not mapped: the thermoelectric generator and the antimatter engine.
+  /obj/machinery/power/rad_collector: {proto: VgRadCollector, fields: {VgWrenchable: {anchored: "?anchored"}}}
   /obj/machinery/power/emitter: {proto: VgEmitter, rot: dir, fields: {VgWrenchable: {anchored: "?anchored", state: state}}}
   /obj/machinery/field_generator: {proto: VgFieldGenerator, fields: {VgWrenchable: {anchored: "?anchored", state: state}}}
   /obj/machinery/the_singularitygen: {proto: VgSingularityGenerator, fields: {VgWrenchable: {anchored: "?anchored"}}}
