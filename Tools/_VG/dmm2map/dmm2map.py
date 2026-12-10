@@ -602,6 +602,48 @@ def area_map_lines(vg13, areas, origin, size):
     return out
 
 
+# vg13 grille_window_spawner.dm: the grille puts a window (window_path) on each side whose neighbour, in the same area,
+# has no grille, and the /full ones a full window (full_path) too. Expanded here into the grille and its windows.
+WINDOW_SPAWNERS = {
+    "/obj/structure/grille/window_spawner": ("/obj/structure/window", None),
+    "/obj/structure/grille/window_spawner/full": ("/obj/structure/window", "/obj/structure/window/full"),
+    "/obj/structure/grille/window_spawner/reinforced": ("/obj/structure/window/reinforced", None),
+    "/obj/structure/grille/window_spawner/reinforced/tinted": ("/obj/structure/window/reinforced/tinted", None),
+    "/obj/structure/grille/window_spawner/reinforced/full": ("/obj/structure/window/reinforced", "/obj/structure/window/full/reinforced"),
+    "/obj/structure/grille/window_spawner/plasma": ("/obj/structure/window/plasma", None),
+    "/obj/structure/grille/window_spawner/plasma/full": ("/obj/structure/window/plasma", "/obj/structure/window/full/plasma"),
+    "/obj/structure/grille/window_spawner/reinforced_plasma": ("/obj/structure/window/reinforced/plasma", None),
+    "/obj/structure/grille/window_spawner/reinforced_plasma/full": ("/obj/structure/window/reinforced/plasma", "/obj/structure/window/full/reinforced/plasma"),
+}
+
+
+def expand_window_spawners(defs, level, x, y, key):
+    """The cell's atoms, with vg13 window spawners turned into a grille and the windows they make."""
+    atoms = defs[key]
+    if not any(a.path in WINDOW_SPAWNERS for a in atoms):
+        return atoms
+
+    def area(k):
+        return next((a.path for a in defs[k] if a.path.startswith("/area")), None)
+
+    out = []
+    for a in atoms:
+        spawn = WINDOW_SPAWNERS.get(a.path)
+        if spawn is None:
+            out.append(a)
+            continue
+        window, full = spawn
+        out.append(dmm.Atom("/obj/structure/grille", {}))
+        if full:
+            out.append(dmm.Atom(full, {}))
+        for d, (dx, dy) in ((1, (0, 1)), (2, (0, -1)), (4, (1, 0)), (8, (-1, 0))):
+            there = level.get((x + dx, y + dy))
+            if there is not None and area(there) == area(key) and any(b.path.startswith("/obj/structure/grille") for b in defs[there]):
+                continue
+            out.append(dmm.Atom(window, {"dir": str(d)}))
+    return out
+
+
 def convert(src, dst, z, margin, rules, rig_power=False, station=None, area=None, zlevel=False):
     defs, cells = dmm.parse(src)
     level = {(x, y): k for (x, y, zz), k in cells.items() if zz == z}
@@ -667,7 +709,7 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None, area=None
             continue
         gx, gy = x - x0, y - y0
         tile_area = next((a.path for a in defs[key] if a.path.startswith("/area")), "")
-        for a in defs[key]:
+        for a in expand_window_spawners(defs, level, x, y, key):
             if a.path.startswith("/turf"):
                 rule = rules.tile(a.path)
                 if rule is None:

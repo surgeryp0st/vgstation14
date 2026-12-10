@@ -703,6 +703,7 @@ atoms:
   /obj/machinery/chem_master/condimaster: {proto: VgCondiMaster}
   /obj/structure/kitchenspike: {proto: KitchenSpike}
   /obj/machinery/deployable/barrier: {proto: DeployableBarrier}
+  /obj/structure/window/barricade: null # VG: a one-sided wooden barricade, no SS14 counterpart
   /obj/structure/window/barricade/full: {proto: Barricade}
   /obj/machinery/ai_status_display: {drop: true}
   /obj/machinery/shower: {proto: VgShower, rot: dir}

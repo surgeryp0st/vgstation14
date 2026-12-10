@@ -319,8 +319,11 @@ namespace Content.Server.Construction
             return newEntity;
         }
 
+        private static readonly bool VgNoConstructionMenu = true; // VG
+
         private async void HandleStartItemConstruction(TryStartItemConstructionMessage ev, EntitySessionEventArgs args)
         {
+            if (VgNoConstructionMenu) return; // VG: no construction menu (vg13 builds with stack recipes and tools)
             if (args.SenderSession.AttachedEntity is {Valid: true} user)
                 await TryStartItemConstruction(ev.PrototypeName, user);
         }
@@ -407,6 +410,7 @@ namespace Content.Server.Construction
         // LEGACY CODE. See warning at the top of the file!
         private async void HandleStartStructureConstruction(TryStartStructureConstructionMessage ev, EntitySessionEventArgs args)
         {
+            if (VgNoConstructionMenu) return; // VG: no construction menu (vg13 builds with stack recipes and tools)
             if (!ProtoMan.TryIndex(ev.PrototypeName, out ConstructionPrototype? constructionPrototype))
             {
                 Log.Error($"Tried to start construction of invalid recipe '{ev.PrototypeName}'!");

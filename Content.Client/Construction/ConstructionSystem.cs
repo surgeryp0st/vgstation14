@@ -234,6 +234,8 @@ namespace Content.Client.Construction
             CraftingEnabled = available;
         }
 
+        private static readonly bool VgNoConstructionMenu = true; // VG
+
         private static bool IsCraftingAvailable(EntityUid? entity)
         {
             if (entity == default)

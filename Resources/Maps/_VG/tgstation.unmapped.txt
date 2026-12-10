@@ -20,7 +20,6 @@
 4	/obj/machinery/shieldgen
 4	/obj/machinery/vending
 4	/obj/item/weapon/grenade/chem_grenade
-4	/obj/item/weapon/table_parts/wood/poker
 4	/obj/effect/landmark Marauder Entry
 3	/obj/item/weapon/storage/bag/plasticbag
 3	/obj/item/weapon/storage/belt/slim
@@ -112,7 +111,6 @@
 1	/obj/docking_port/destination/deathsquad/in_station
 1	/obj/docking_port/destination/transport/station
 1	/obj/docking_port/destination/trade/station
-1	/obj/item/weapon/circuitboard/mecha/pod
 1	/obj/item/pod_parts/core
 1	/obj/machinery/r_n_d/fabricator/pod
 1	/obj/docking_port/destination/elite_syndie/in_station
@@ -130,7 +128,6 @@
 1	/obj/machinery/computer/smelting/recycling
 1	/obj/item/toy/gasha/shard
 1	/obj/machinery/sorting_machine/recycling
-1	/obj/item/weapon/table_parts/wood
 1	/obj/item/clothing/head/christmas/santahat/red
 1	/obj/item/clothing/gloves/knuckles
 1	/obj/item/weapon/pocket_mirror/comb

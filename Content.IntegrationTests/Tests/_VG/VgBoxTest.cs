@@ -263,6 +263,20 @@ public sealed class VgBoxTest
             Assert.That(heaters, Is.GreaterThan(0));
             Assert.That(cabin, Is.Not.Empty);
             Assert.That(cabin, Has.All.GreaterThan(50f), "the arrivals shuttle's cabin has air");
+
+            // No room of the station with air is open to space (vg13's window spawners make their windows: the
+            // arrivals docking tube was bare grilles and drained the corridor whenever its doors opened).
+            var leaking = new List<string>();
+            var stations = entMan.EntityQueryEnumerator<Content.Shared.Station.Components.StationMemberComponent>();
+            while (stations.MoveNext(out var stationGrid, out _))
+            foreach (var zone in atmos.VgZones(stationGrid) ?? [])
+            {
+                if (zone.Tiles.Count < 20 || zone.Air.TotalMoles / zone.Tiles.Count < 1f)
+                    continue;
+                if (zone.Edges.Any(e => e.Kind == VgZoneEdgeKind.Outside && e.Coefficient > 0))
+                    leaking.Add($"{zone.Tiles.Count} tiles at {zone.Tiles[0].GridIndices}");
+            }
+            Assert.That(leaking, Is.Empty, "rooms open to space");
         });
 
         await pair.CleanReturnAsync();
