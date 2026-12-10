@@ -161,9 +161,6 @@
     drawWarnings: false
     scrap: SpaceQuartz1
     scrapAmount: 2
-  - type: Construction
-    graph: VgSoil
-    node: soil
   - type: Damageable
     damageModifierSet: Wood
   - type: Destructible
@@ -238,6 +235,3 @@
             max: 3
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-  - type: Construction
-    graph: VgHydroponicsTrayPlastic
-    node: tray

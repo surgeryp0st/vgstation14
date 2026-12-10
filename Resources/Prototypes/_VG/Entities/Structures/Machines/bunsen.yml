@@ -69,9 +69,6 @@
   - type: VgCooktop # vg13 is_cooktop: the fuel's temperature, the default 500 J a tick (its cook_energy() reads a stat the fuel list lacks)
     offset: 2,12 # vg13 render_cookvessel(2, 12)
   - type: VgBunsenBurner
-  - type: Construction
-    graph: VgBunsenBurner
-    node: burner
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Metallic
@@ -118,30 +115,3 @@
       reagents:
       - ReagentId: glycerol
         Quantity: 250
-
-# vg13 metal_recipes: bunsen burner, 4 sheets, 5 s.
-- type: constructionGraph
-  id: VgBunsenBurner
-  start: start
-  graph:
-  - node: start
-    edges:
-    - to: burner
-      steps:
-      - material: Steel
-        amount: 4
-        doAfter: 5
-  - node: burner
-    entity: VgBunsenBurner
-
-- type: construction
-  id: VgBunsenBurner
-  graph: VgBunsenBurner
-  startNode: start
-  targetNode: burner
-  category: construction-category-machines
-  objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-  - !type:TileNotBlocked

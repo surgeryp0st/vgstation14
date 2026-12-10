@@ -51,6 +51,3 @@
   - type: VgWrenchDismantle
     stack: WoodPlank
     amount: 3
-  - type: Construction
-    graph: VgEasel
-    node: easel

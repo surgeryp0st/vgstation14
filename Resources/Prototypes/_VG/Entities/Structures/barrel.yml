@@ -53,9 +53,6 @@
   - type: ExaminableSolution
     solution: cauldron
   - type: VgCauldron
-  - type: Construction
-    graph: VgCauldron
-    node: cauldron
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Metallic
@@ -110,9 +107,6 @@
     energy: 2
   - type: VgCooktop # vg13 render_cookvessel(-1, 6); the default 500 J a tick (its cook_energy() reads a stat the fuel list lacks)
     offset: -1,6
-  - type: Construction
-    graph: VgMetalBarrel
-    node: barrel
   - type: Destructible
     thresholds:
     - trigger: !type:DamageTrigger
@@ -147,9 +141,6 @@
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Wood
-  - type: Construction
-    graph: VgWoodenBarrel
-    node: barrel
   - type: Destructible
     thresholds:
     - trigger: !type:DamageTrigger
@@ -163,82 +154,3 @@
       - !type:EmptyAllContainersBehaviour
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-
-# vg13 metal_recipes / wood_recipes: cauldron and barrel, 20 sheets, 5 s, one a tile.
-- type: constructionGraph
-  id: VgCauldron
-  start: start
-  graph:
-  - node: start
-    edges:
-    - to: cauldron
-      steps:
-      - material: Steel
-        amount: 20
-        doAfter: 5
-  - node: cauldron
-    entity: VgCauldron
-
-- type: constructionGraph
-  id: VgMetalBarrel
-  start: start
-  graph:
-  - node: start
-    edges:
-    - to: barrel
-      steps:
-      - material: Steel
-        amount: 20
-        doAfter: 5
-  - node: barrel
-    entity: VgMetalBarrel
-
-- type: constructionGraph
-  id: VgWoodenBarrel
-  start: start
-  graph:
-  - node: start
-    edges:
-    - to: barrel
-      steps:
-      - material: WoodPlank
-        amount: 20
-        doAfter: 5
-  - node: barrel
-    entity: VgWoodenBarrel
-
-- type: construction
-  id: VgCauldron
-  graph: VgCauldron
-  startNode: start
-  targetNode: cauldron
-  category: construction-category-furniture
-  objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-  - !type:TileNotBlocked
-
-- type: construction
-  id: VgMetalBarrel
-  graph: VgMetalBarrel
-  startNode: start
-  targetNode: barrel
-  category: construction-category-furniture
-  objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-  - !type:TileNotBlocked
-
-- type: construction
-  id: VgWoodenBarrel
-  graph: VgWoodenBarrel
-  startNode: start
-  targetNode: barrel
-  category: construction-category-furniture
-  objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-  - !type:TileNotBlocked

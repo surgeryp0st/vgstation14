@@ -23,9 +23,6 @@
     damage:
       types:
         Blunt: 20
-  - type: Construction
-    graph: VgClayPot
-    node: pot
 
 # vg13 /obj/structure/flora/pottedplant/claypot (flora.dm): a transplanted plant. It doesn't grow or age; a shovel digs
 # it out, leaving the pot, and a wrench fixes it in place.

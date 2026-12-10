@@ -65,34 +65,8 @@
   - type: PhysicalComposition
     materialComposition:
       Steel: 1000
-  - type: Construction
-    graph: VgPan
-    node: pan
 
 - type: vgClothing
   id: VgPan
   armor: { melee: 30, bullet: 30, laser: 30, energy: 10, bomb: 25 }
   coverage: [ Head ]
-
-# vg13 stack_recipes.dm: a frying pan from ten metal sheets, 4 seconds.
-- type: constructionGraph
-  id: VgPan
-  start: start
-  graph:
-  - node: start
-    edges:
-    - to: pan
-      steps:
-      - material: Steel
-        amount: 10
-        doAfter: 4
-  - node: pan
-    entity: VgPan
-
-- type: construction
-  id: VgPan
-  graph: VgPan
-  startNode: start
-  targetNode: pan
-  category: construction-category-utilities
-  objectType: Item

@@ -30,10 +30,28 @@ LISTS = {'metal_recipes': 'Steel', 'plasteel_recipes': 'Plasteel', 'wood_recipes
          'glass_recipes': 'Glass', 'rglass_recipes': 'ReinforcedGlass', 'plasmaglass_recipes': 'PlasmaGlass',
          'plasmarglass_recipes': 'ReinforcedPlasmaGlass', 'diamond_recipes': 'Diamond', 'uranium_recipes': 'Uranium',
          'plasma_recipes': 'Plasma', 'plastic_recipes': 'Plastic', 'gold_recipes': 'Gold', 'silver_recipes': 'Silver',
-         'clown_recipes': 'Bananium', 'sandstone_recipes': 'VgSandstone', 'cable_recipes': 'Cable'}
+         'clown_recipes': 'Bananium', 'sandstone_recipes': 'VgSandstone', 'cable_recipes': 'Cable',
+         'wax_recipes': 'VgWax', 'sand_recipes': 'SpaceQuartz', 'feather_recipes': ['VgFeatherBrown', 'VgFeatherWhite', 'VgFeatherBlack']}
+# Results that depend on the stack: vg13 gives the made thing the stack's colour (wax and feather finish_building).
+FEATHER = {'/obj/item/clothing/suit/feathercoat': 'VgClothingOuterFeatherCoat',
+           '/obj/item/clothing/suit/feathervest': 'VgClothingOuterFeatherVest',
+           '/obj/item/clothing/head/headdress': 'VgClothingHeadFeatherHeaddress',
+           '/obj/item/weapon/pillow': 'VgFeatherPillow', '/obj/item/weapon/featherduster': 'VgFeatherDuster',
+           '/obj/item/weapon/pen/quill': 'VgFeatherQuill',
+           '/obj/item/mounted/frame/wreath/featherwreath': 'VgFeatherWreath',
+           '/obj/item/mounted/frame/wreath/dreamcatcher': 'VgFeatherDreamcatcher'}
+STACK_RESULTS = {'VgWax': {'/obj/item/candle': 'VgCandleWax'}}
+for colour in ('Brown', 'White', 'Black'):
+    STACK_RESULTS['VgFeather' + colour] = {path: base + colour for path, base in FEATHER.items()}
 # Results items.yml and mapping.yml don't name that have an SS14 counterpart.
 EXTRA = {'/obj/item/stack/tile/metal': 'FloorTileItemSteel', '/obj/item/stack/tile/wood': 'FloorTileItemWood',
-         '/obj/item/stack/conveyor_assembly': 'ConveyorBeltAssembly'}
+         '/obj/item/stack/conveyor_assembly': 'ConveyorBeltAssembly',
+         '/obj/structure/reagent_dispensers/cauldron': 'VgCauldron',
+         '/obj/structure/reagent_dispensers/cauldron/barrel': 'VgMetalBarrel',
+         '/obj/structure/reagent_dispensers/cauldron/barrel/wood': 'VgWoodenBarrel',
+         '/obj/item/stack/sheet/mineral/sandstone': 'VgSheetSandstone1', '/obj/item/claypot': 'VgClayPot', '/obj/item/weapon/peglimb': 'VgPegLimb',
+         '/obj/machinery/portable_atmospherics/hydroponics/soil': 'VgSoil',
+         '/obj/machinery/portable_atmospherics/hydroponics/plastic': 'VgHydroponicsTrayPlastic'}
 ARGS = ['title', 'result_type', 'req_amount', 'res_amount', 'max_res_amount', 'time', 'one_per_turf', 'on_floor',
         'start_unanchored', 'other_reqs', 'z_up_required', 'z_down_required', 'cargonia_boost']
 FIELDS = {'req_amount': 'cost', 'res_amount': 'amount', 'max_res_amount': 'max'}
@@ -128,7 +146,11 @@ def main():
     lists = read_lists(vg)
     report, missing = [], {}
 
+    stack_results = {}
+
     def resolve(path):
+        if path in stack_results:
+            return stack_results[path]
         if items.get(path):
             return items[path]
         rule = atoms.get(path)
@@ -184,10 +206,12 @@ def main():
         return out
 
     protos = []
-    for name, stack in LISTS.items():
+    for name, stack in [(n, st) for n, sts in LISTS.items() for st in (sts if isinstance(sts, list) else [sts])]:
         if name not in lists:
             report.append(f'no list {name}')
             continue
+        stack_results.clear()
+        stack_results.update(STACK_RESULTS.get(stack, {}))
         value, _ = parse(lists[name], 0)
         recipes = [r for r in (recipe(e, name) for e in value) if r is not None]
         # No rule at either end or two in a row.

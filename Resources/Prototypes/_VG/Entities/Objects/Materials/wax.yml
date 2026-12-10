@@ -85,34 +85,8 @@
   - type: Stack
     count: 20
 
-# vg13 wax_recipes: a candle from a cake.
-- type: constructionGraph
-  id: VgWaxCandle
-  start: start
-  graph:
-  - node: start
-    edges:
-    - to: candle
-      steps:
-      - material: VgWax
-        amount: 1
-  - node: candle
-    entity: VgCandleWax
-
-- type: construction
-  id: VgWaxCandle
-  graph: VgWaxCandle
-  startNode: start
-  targetNode: candle
-  category: construction-category-misc
-  objectType: Item
-
-# A candle made from wax: SS14's candle with the construction it came from.
+# A candle made from wax (vg13 wax_recipes): SS14's candle.
 - type: entity
   parent: Candle
   id: VgCandleWax
   categories: [ HideSpawnMenu ]
-  components:
-  - type: Construction
-    graph: VgWaxCandle
-    node: candle

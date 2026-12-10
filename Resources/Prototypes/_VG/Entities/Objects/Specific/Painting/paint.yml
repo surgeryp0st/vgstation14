@@ -26,9 +26,6 @@
   components:
   - type: VgSplash
     controlled: true
-  - type: Construction
-    graph: VgMetalBucket
-    node: bucket
   - type: Sprite
     sprite: _VG/obj/painting_items.rsi
     layers:
@@ -293,9 +290,6 @@
   name: painting brush
   description: Horse hair on a stick, with a space age twist. Paint won't dry or run out on this.
   components:
-  - type: Construction
-    graph: VgPaintingBrush
-    node: brush
   - type: Sprite
     sprite: _VG/obj/painting_items.rsi
     layers:

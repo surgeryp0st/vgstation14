@@ -90,10 +90,20 @@
     result: VgMetalBucket
     cost: 3
     time: 3.0
+  - title: barrel
+    result: VgMetalBarrel
+    cost: 20
+    time: 5.0
+    onePerTurf: true
   - title: canister
     result: StorageCanister
     cost: 10
     time: 1.5
+    onePerTurf: true
+  - title: cauldron
+    result: VgCauldron
+    cost: 20
+    time: 5.0
     onePerTurf: true
   - title: iv drip
     result: VgIVDrip
@@ -169,6 +179,11 @@
     amount: 4
     max: 20
   - {}
+  - title: barrel
+    result: VgWoodenBarrel
+    cost: 20
+    time: 5.0
+    onePerTurf: true
   - title: table door
     result: VgTableDoorWood
     cost: 2
@@ -249,6 +264,10 @@
   - {}
   - title: wooden sandals
     result: ClothingShoesSlippers
+  - title: peg limb
+    result: VgPegLimb
+    cost: 2
+    time: 5.0
   - title: clipboard
     result: BoxFolderClipboard
   - {}
@@ -402,6 +421,12 @@
     onePerTurf: true
     onFloor: true
     unanchored: true
+  - title: hydroponics tray
+    result: VgHydroponicsTrayPlastic
+    cost: 5
+    time: 3.0
+    onePerTurf: true
+    onFloor: true
 
 # vg13 gold_recipes
 - type: vgStackRecipes
@@ -438,3 +463,141 @@
     onFloor: true
   - {}
   - title: blacksmithing_recipes
+
+# vg13 sandstone_recipes
+- type: vgStackRecipes
+  id: VgSandstone
+  recipes:
+  - title: pile of dirt
+    result: VgSoil
+    cost: 3
+    time: 1.0
+    onePerTurf: true
+    onFloor: true
+  - title: plant pot
+    result: VgClayPot
+    cost: 3
+    time: 3.0
+
+# vg13 wax_recipes
+- type: vgStackRecipes
+  id: VgWax
+  recipes:
+  - title: candle
+    result: VgCandleWax
+
+# vg13 sand_recipes
+- type: vgStackRecipes
+  id: SpaceQuartz
+  recipes:
+  - title: sandstone
+    result: VgSheetSandstone1
+    max: 50
+
+# vg13 feather_recipes
+- type: vgStackRecipes
+  id: VgFeatherBrown
+  recipes:
+  - title: feather coat
+    result: VgClothingOuterFeatherCoatBrown
+    cost: 6
+    time: 5.0
+  - title: feather vest
+    result: VgClothingOuterFeatherVestBrown
+    cost: 4
+    time: 3.0
+  - title: headdress
+    result: VgClothingHeadFeatherHeaddressBrown
+    cost: 3
+    time: 6.0
+  - title: pillow
+    result: VgFeatherPillowBrown
+    cost: 2
+    time: 3.0
+  - title: feather duster
+    result: VgFeatherDusterBrown
+    cost: 2
+    time: 2.0
+  - title: quill pen
+    result: VgFeatherQuillBrown
+    time: 1.0
+  - title: feather wreath
+    result: VgFeatherWreathBrown
+    cost: 4
+    time: 5.0
+  - title: dreamcatcher
+    result: VgFeatherDreamcatcherBrown
+    cost: 4
+    time: 5.0
+
+# vg13 feather_recipes
+- type: vgStackRecipes
+  id: VgFeatherWhite
+  recipes:
+  - title: feather coat
+    result: VgClothingOuterFeatherCoatWhite
+    cost: 6
+    time: 5.0
+  - title: feather vest
+    result: VgClothingOuterFeatherVestWhite
+    cost: 4
+    time: 3.0
+  - title: headdress
+    result: VgClothingHeadFeatherHeaddressWhite
+    cost: 3
+    time: 6.0
+  - title: pillow
+    result: VgFeatherPillowWhite
+    cost: 2
+    time: 3.0
+  - title: feather duster
+    result: VgFeatherDusterWhite
+    cost: 2
+    time: 2.0
+  - title: quill pen
+    result: VgFeatherQuillWhite
+    time: 1.0
+  - title: feather wreath
+    result: VgFeatherWreathWhite
+    cost: 4
+    time: 5.0
+  - title: dreamcatcher
+    result: VgFeatherDreamcatcherWhite
+    cost: 4
+    time: 5.0
+
+# vg13 feather_recipes
+- type: vgStackRecipes
+  id: VgFeatherBlack
+  recipes:
+  - title: feather coat
+    result: VgClothingOuterFeatherCoatBlack
+    cost: 6
+    time: 5.0
+  - title: feather vest
+    result: VgClothingOuterFeatherVestBlack
+    cost: 4
+    time: 3.0
+  - title: headdress
+    result: VgClothingHeadFeatherHeaddressBlack
+    cost: 3
+    time: 6.0
+  - title: pillow
+    result: VgFeatherPillowBlack
+    cost: 2
+    time: 3.0
+  - title: feather duster
+    result: VgFeatherDusterBlack
+    cost: 2
+    time: 2.0
+  - title: quill pen
+    result: VgFeatherQuillBlack
+    time: 1.0
+  - title: feather wreath
+    result: VgFeatherWreathBlack
+    cost: 4
+    time: 5.0
+  - title: dreamcatcher
+    result: VgFeatherDreamcatcherBlack
+    cost: 4
+    time: 5.0

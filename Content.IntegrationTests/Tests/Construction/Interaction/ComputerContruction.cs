@@ -15,6 +15,7 @@ public sealed class ComputerConstruction : InteractionTest
     private static readonly EntProtoId CargoOrdersComputerId = "ComputerCargoOrders";
 
     [Test]
+    [Ignore("VG: starts from SS14's construction menu, which is off")] // VG
     public async Task ConstructComputer()
     {
         // Place ghost

@@ -52,10 +52,6 @@
   id: VgCampfire
   name: campfire
   description: "Warning: May attract Space Bears."
-  components:
-  - type: Construction
-    graph: VgCampfire
-    node: campfire
 
 # vg13 /obj/machinery/space_heater/campfire/stove: dense, wrenchable, starts with no wood, not a cooktop, and doesn't
 # set anyone alight; it dies down when the wood runs out.
@@ -96,9 +92,6 @@
     ignitesCrossers: false
     baseState: stove
     embers: VgStoveEmbers
-  - type: Construction
-    graph: VgStove
-    node: stove
 
 # vg13 /obj/machinery/space_heater/campfire/stove/fireplace: a 64x64 hearth drawn up and to the left of its tile; shoes
 # put in it hang as a stocking.
@@ -248,9 +241,6 @@
     - word: grilled
       message: vg-cook-already-grilled
   - type: VgSpit
-  - type: Construction
-    graph: VgSpit
-    node: spit
 
 # vg13 lostcrate.dm /obj/item/cosmic_grill: a frying pan on it cooks while it floats in space.
 - type: entity
@@ -279,82 +269,6 @@
 
 # vg13 stack_recipes.dm: a campfire from 4 planks (3.5 s), a spit from 1 (1 s), a stove from 5 iron sheets (2.5 s;
 # SS14 has no iron sheets, so steel).
-- type: constructionGraph
-  id: VgCampfire
-  start: start
-  graph:
-  - node: start
-    edges:
-    - to: campfire
-      steps:
-      - material: WoodPlank
-        amount: 4
-        doAfter: 3.5
-  - node: campfire
-    entity: VgCampfire
-
-- type: construction
-  id: VgCampfire
-  graph: VgCampfire
-  startNode: start
-  targetNode: campfire
-  category: construction-category-furniture
-  objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-  - !type:TileNotBlocked
-
-- type: constructionGraph
-  id: VgSpit
-  start: start
-  graph:
-  - node: start
-    edges:
-    - to: spit
-      steps:
-      - material: WoodPlank
-        amount: 1
-        doAfter: 1
-  - node: spit
-    entity: VgSpit
-
-- type: construction
-  id: VgSpit
-  graph: VgSpit
-  startNode: start
-  targetNode: spit
-  category: construction-category-furniture
-  objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: true
-
-- type: constructionGraph
-  id: VgStove
-  start: start
-  graph:
-  - node: start
-    edges:
-    - to: stove
-      steps:
-      - material: Steel
-        amount: 5
-        doAfter: 2.5
-  - node: stove
-    entity: VgStove
-
-- type: construction
-  id: VgStove
-  graph: VgStove
-  startNode: start
-  targetNode: stove
-  category: construction-category-furniture
-  objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-  - !type:TileNotBlocked
-
 - type: soundCollection
   id: VgComfyFire
   files:

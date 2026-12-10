@@ -18,9 +18,6 @@
     tags:
     - Sheet
     - ConstructionMaterial
-  - type: Construction
-    graph: VgSandstone
-    node: sandstone
 
 - type: entity
   parent: VgSheetSandstone

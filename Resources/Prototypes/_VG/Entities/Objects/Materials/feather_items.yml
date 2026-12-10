@@ -129,9 +129,6 @@
       right:
       - state: inhand-right
         color: "#a67c52"
-  - type: Construction
-    graph: VgClothingOuterFeatherCoatBrown
-    node: done
 
 - type: entity
   parent: VgClothingOuterFeatherCoat
@@ -153,9 +150,6 @@
       right:
       - state: inhand-right
         color: "#ffffff"
-  - type: Construction
-    graph: VgClothingOuterFeatherCoatWhite
-    node: done
 
 - type: entity
   parent: VgClothingOuterFeatherCoat
@@ -177,9 +171,6 @@
       right:
       - state: inhand-right
         color: "#808080"
-  - type: Construction
-    graph: VgClothingOuterFeatherCoatBlack
-    node: done
 
 - type: entity
   parent: VgClothingOuterFeatherVest
@@ -201,9 +192,6 @@
       right:
       - state: inhand-right
         color: "#a67c52"
-  - type: Construction
-    graph: VgClothingOuterFeatherVestBrown
-    node: done
 
 - type: entity
   parent: VgClothingOuterFeatherVest
@@ -225,9 +213,6 @@
       right:
       - state: inhand-right
         color: "#ffffff"
-  - type: Construction
-    graph: VgClothingOuterFeatherVestWhite
-    node: done
 
 - type: entity
   parent: VgClothingOuterFeatherVest
@@ -249,9 +234,6 @@
       right:
       - state: inhand-right
         color: "#808080"
-  - type: Construction
-    graph: VgClothingOuterFeatherVestBlack
-    node: done
 
 - type: entity
   parent: VgClothingHeadFeatherHeaddress
@@ -273,9 +255,6 @@
       right:
       - state: inhand-right
         color: "#a67c52"
-  - type: Construction
-    graph: VgClothingHeadFeatherHeaddressBrown
-    node: done
 
 - type: entity
   parent: VgClothingHeadFeatherHeaddress
@@ -297,9 +276,6 @@
       right:
       - state: inhand-right
         color: "#ffffff"
-  - type: Construction
-    graph: VgClothingHeadFeatherHeaddressWhite
-    node: done
 
 - type: entity
   parent: VgClothingHeadFeatherHeaddress
@@ -321,9 +297,6 @@
       right:
       - state: inhand-right
         color: "#808080"
-  - type: Construction
-    graph: VgClothingHeadFeatherHeaddressBlack
-    node: done
 
 - type: entity
   parent: VgFeatherPillow
@@ -332,9 +305,6 @@
   components:
   - type: Sprite
     color: "#a67c52"
-  - type: Construction
-    graph: VgFeatherPillowBrown
-    node: done
 
 - type: entity
   parent: VgFeatherPillow
@@ -343,9 +313,6 @@
   components:
   - type: Sprite
     color: "#ffffff"
-  - type: Construction
-    graph: VgFeatherPillowWhite
-    node: done
 
 - type: entity
   parent: VgFeatherPillow
@@ -354,9 +321,6 @@
   components:
   - type: Sprite
     color: "#808080"
-  - type: Construction
-    graph: VgFeatherPillowBlack
-    node: done
 
 - type: entity
   parent: VgFeatherDuster
@@ -373,9 +337,6 @@
       right:
       - state: featherduster-inhand-right
         color: "#a67c52"
-  - type: Construction
-    graph: VgFeatherDusterBrown
-    node: done
 
 - type: entity
   parent: VgFeatherDuster
@@ -392,9 +353,6 @@
       right:
       - state: featherduster-inhand-right
         color: "#ffffff"
-  - type: Construction
-    graph: VgFeatherDusterWhite
-    node: done
 
 - type: entity
   parent: VgFeatherDuster
@@ -411,9 +369,6 @@
       right:
       - state: featherduster-inhand-right
         color: "#808080"
-  - type: Construction
-    graph: VgFeatherDusterBlack
-    node: done
 
 - type: entity
   parent: VgFeatherQuill
@@ -430,9 +385,6 @@
       right:
       - state: quill-inhand-right
         color: "#a67c52"
-  - type: Construction
-    graph: VgFeatherQuillBrown
-    node: done
 
 - type: entity
   parent: VgFeatherQuill
@@ -449,9 +401,6 @@
       right:
       - state: quill-inhand-right
         color: "#ffffff"
-  - type: Construction
-    graph: VgFeatherQuillWhite
-    node: done
 
 - type: entity
   parent: VgFeatherQuill
@@ -468,9 +417,6 @@
       right:
       - state: quill-inhand-right
         color: "#808080"
-  - type: Construction
-    graph: VgFeatherQuillBlack
-    node: done
 
 - type: entity
   parent: VgFeatherWreath
@@ -479,9 +425,6 @@
   components:
   - type: Sprite
     color: "#a67c52"
-  - type: Construction
-    graph: VgFeatherWreathBrown
-    node: done
 
 - type: entity
   parent: VgFeatherWreath
@@ -490,9 +433,6 @@
   components:
   - type: Sprite
     color: "#ffffff"
-  - type: Construction
-    graph: VgFeatherWreathWhite
-    node: done
 
 - type: entity
   parent: VgFeatherWreath
@@ -501,9 +441,6 @@
   components:
   - type: Sprite
     color: "#808080"
-  - type: Construction
-    graph: VgFeatherWreathBlack
-    node: done
 
 - type: entity
   parent: VgFeatherDreamcatcher
@@ -512,9 +449,6 @@
   components:
   - type: Sprite
     color: "#a67c52"
-  - type: Construction
-    graph: VgFeatherDreamcatcherBrown
-    node: done
 
 - type: entity
   parent: VgFeatherDreamcatcher
@@ -523,9 +457,6 @@
   components:
   - type: Sprite
     color: "#ffffff"
-  - type: Construction
-    graph: VgFeatherDreamcatcherWhite
-    node: done
 
 - type: entity
   parent: VgFeatherDreamcatcher
@@ -534,9 +465,6 @@
   components:
   - type: Sprite
     color: "#808080"
-  - type: Construction
-    graph: VgFeatherDreamcatcherBlack
-    node: done
 
 - type: vgClothing
   id: VgClothingOuterFeatherCoatBrown
