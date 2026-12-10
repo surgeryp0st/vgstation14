@@ -1,4 +1,6 @@
+using Content.Server._VG.Construction;
 using System.Linq;
+using Content.Server._VG.Construction;
 using Content.Server.Construction.Components;
 using Content.Shared._VG.Machines;
 using Content.Shared._VG.Popups;
@@ -23,6 +25,7 @@ public sealed class VgMachinePartsSystem : EntitySystem
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedStorageSystem _storage = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
+    [Dependency] private VgFrameSystem _frames = default!;
 
     public override void Initialize()
     {
@@ -90,7 +93,7 @@ public sealed class VgMachinePartsSystem : EntitySystem
     public bool Exchange(Entity<VgPartReplacerComponent> rped, EntityUid target, MachineComponent machine, EntityUid user)
     {
         var replaced = false;
-        var open = !TryComp<WiresPanelComponent>(target, out var panel) || panel.Open;
+        var open = _frames.PanelOpen(target);
         if ((open || rped.Comp.Bluespace) && TryComp<StorageComponent>(rped, out var storage))
         {
             foreach (var old in Parts(target).ToList())

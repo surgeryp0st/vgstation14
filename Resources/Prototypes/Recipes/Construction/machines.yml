@@ -1,3 +1,4 @@
+# VG: removed Computer, MachineFrame: vg13's frames are metal stack recipes, built up by VgFrameSystem.
 # region Base
 - type: construction
   abstract: true
@@ -17,21 +18,6 @@
 # endregion Base
 
 # region Machines
-- type: construction
-  parent: BaseMachine
-  id: Computer
-  fuzzyname: computer frame
-  graph: Computer
-  targetNode: computer
-
-- type: construction
-  parent: BaseMachine
-  id: MachineFrame
-  graph: Machine
-  targetNode: machine
-# endregion Machines
-
-# region Switching
 - type: construction
   parent: BaseMachine
   id: TwoWayLeverRecipe

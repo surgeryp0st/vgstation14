@@ -299,6 +299,9 @@ namespace Content.Server.Construction
                 throw new Exception("Missing construction components");
             }
 
+            if (VgFrameInstead(uid, newEntity) is { } vgFrame) // VG
+                return vgFrame;
+
             // Exit if the new entity's prototype is the same as the original, or the prototype is invalid
             if (newEntity == metaData.EntityPrototype?.ID || !ProtoMan.HasIndex<EntityPrototype>(newEntity))
                 return null;

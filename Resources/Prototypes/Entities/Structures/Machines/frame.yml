@@ -1,6 +1,7 @@
 - type: entity
   parent: StructureHealthMachineWeak
-  id: UnfinishedMachineFrame
+  id: SS14UnfinishedMachineFrame # VG: dormant; UnfinishedMachineFrame is vg13's VgMachineFrame
+  categories: [ HideSpawnMenu ] # VG
   name: machine frame
   description: A machine under construction. Needs more parts.
   suffix: Unfinished
@@ -57,7 +58,8 @@
 
 - type: entity
   parent: StructureHealthMachineWeak
-  id: MachineFrame
+  id: SS14MachineFrame # VG: dormant; MachineFrame is vg13's VgMachineFrame
+  categories: [ HideSpawnMenu ] # VG
   name: machine frame
   suffix: Ready
   placement:
@@ -158,3 +160,14 @@
   - type: Sprite
     sprite: Structures/Machines/parts.rsi
     state: destroyed
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgMachineFrame
+  id: UnfinishedMachineFrame
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgMachineFrame
+  id: MachineFrame
+  categories: [ HideSpawnMenu ]

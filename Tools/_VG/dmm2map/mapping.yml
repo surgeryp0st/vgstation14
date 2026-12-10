@@ -117,6 +117,8 @@ atoms:
   /obj/structure/sign/double/barsign: {proto: BarSign, shift: [16, 0]}
 
   /obj/structure/grille: {proto: VgGrille}
+  /obj/machinery/constructable_frame/machine_frame: {proto: VgMachineFrame}
+  /obj/structure/computerframe: {proto: VgComputerFrame}
   # vg13 shuttle fittings. The nozzles and diagonal corner walls stand on space; `under` gives them a clear tile.
   /obj/machinery/door/unpowered/shuttle: {proto: VgShuttleDoor}
   /obj/structure/shuttle/window: {proto: VgShuttleWindow, iconstate: true}

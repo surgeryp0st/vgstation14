@@ -1,0 +1,120 @@
+# vg13 /obj/machinery/constructable_frame/machine_frame (constructable_frame.dm): cables, a machine board, the
+# board's parts, then a screwdriver. Built and taken apart by VgFrameSystem.
+- type: entity
+  parent: [ BaseStructure, StructureHealthMachineWeak ]
+  id: VgMachineFrame
+  name: machine frame
+  description: A metal frame ready to receive wires, a circuit board and parts.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Rotatable
+  - type: Sprite
+    sprite: _VG/obj/machines/constructable.rsi
+    state: box_0
+    noRot: true
+  - type: Icon
+    sprite: _VG/obj/machines/constructable.rsi
+    state: box_0
+  - type: Appearance
+  - type: VgMachineFrame
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: Damageable
+    damageModifierSet: SteelMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:EmptyAllContainersBehaviour
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 50
+
+# vg13 /obj/structure/computerframe (buildandrepair.dm): wrenched down, a computer board, screwed in, wired, glass,
+# then a screwdriver connects the monitor.
+- type: entity
+  parent: [ BaseStructureDynamic, StructureHealthMachineWeak ]
+  id: VgComputerFrame
+  name: computer frame
+  description: A metal frame ready to receive a circuit board, wires and a glass panel.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: InteractionOutline
+  - type: Rotatable
+  - type: Pullable
+  - type: Sprite
+    sprite: _VG/obj/machines/constructable.rsi
+    state: "0"
+    noRot: true
+  - type: Icon
+    sprite: _VG/obj/machines/constructable.rsi
+    state: "0"
+  - type: Appearance
+  - type: VgComputerFrame
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+  - type: Damageable
+    damageModifierSet: SteelMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:EmptyAllContainersBehaviour
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 50

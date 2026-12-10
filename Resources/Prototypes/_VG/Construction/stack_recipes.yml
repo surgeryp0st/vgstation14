@@ -17,10 +17,21 @@
     cost: 2
     max: 20
   - {}
+  - title: computer frame
+    result: VgComputerFrame
+    cost: 5
+    time: 2.5
+    onePerTurf: true
   - title: wall girders
     result: VgGirder
     cost: 2
     time: 5.0
+    onePerTurf: true
+    onFloor: true
+  - title: machine frame
+    result: VgMachineFrame
+    cost: 5
+    time: 2.5
     onePerTurf: true
     onFloor: true
   - title: solar assembly

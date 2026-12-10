@@ -4,7 +4,7 @@ using Robust.Client.GameObjects;
 namespace Content.Client._VG.Construction;
 
 /// <summary>
-///     Draws vg13 girders and opened reinforced walls as the server set them: a girder's state on its first layer, a
+///     Draws vg13 girders, machine and computer frames, and opened reinforced walls as the server set them: a girder's state on its first layer, a
 ///     wall's r_wall-[d_state] on a layer over the smoothed wall.
 /// </summary>
 public sealed class VgStructureVisualsSystem : EntitySystem
@@ -17,11 +17,14 @@ public sealed class VgStructureVisualsSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<VgGirderComponent, AppearanceChangeEvent>(OnGirder);
+        SubscribeLocalEvent<VgGirderComponent, AppearanceChangeEvent>(OnState);
+        SubscribeLocalEvent<VgMachineFrameComponent, AppearanceChangeEvent>(OnState);
+        SubscribeLocalEvent<VgComputerFrameComponent, AppearanceChangeEvent>(OnState);
         SubscribeLocalEvent<VgWallComponent, AppearanceChangeEvent>(OnWall);
     }
 
-    private void OnGirder(Entity<VgGirderComponent> ent, ref AppearanceChangeEvent args)
+    /// <summary>Girders and machine and computer frames: the state the server set, on the first layer.</summary>
+    private void OnState<T>(Entity<T> ent, ref AppearanceChangeEvent args) where T : IComponent
     {
         if (args.Sprite is { } sprite &&
             _appearance.TryGetData<string>(ent, VgStructureVisuals.State, out var state, args.Component))

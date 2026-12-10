@@ -511,3 +511,7 @@ TableReinforced: VgTableReinforced
 TableWood: VgTableWood
 TableGlass: VgTableGlass
 Rack: VgRack
+# vg13 machine and computer frames (VgFrameSystem).
+MachineFrame: VgMachineFrame
+UnfinishedMachineFrame: VgMachineFrame
+ComputerFrame: VgComputerFrame

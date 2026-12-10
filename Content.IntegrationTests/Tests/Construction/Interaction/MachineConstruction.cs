@@ -4,6 +4,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests.Construction.Interaction;
 
+[Ignore("VG: SS14's machine graph; vg13's machine frames are tested in Tests/_VG/Construction")] // VG
 public sealed class MachineConstruction : InteractionTest
 {
     private static readonly EntProtoId MachineFrame = "MachineFrame";

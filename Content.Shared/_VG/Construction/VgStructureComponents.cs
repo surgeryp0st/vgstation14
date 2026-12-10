@@ -176,3 +176,54 @@ public sealed partial class VgGrilleComponent : Component
 /// <summary>vg13 /obj/item/stack/rods: in hand they make a grille; a lit welder turns two into a metal sheet.</summary>
 [RegisterComponent]
 public sealed partial class VgRodsComponent : Component;
+
+/// <summary>
+///     vg13 /obj/machinery/constructable_frame/machine_frame: <see cref="State"/> 1 is the bare frame, 2 wired, 3 with
+///     a machine board, which then takes the board's parts (its container holds them) and a screwdriver finishes it.
+/// </summary>
+[RegisterComponent]
+public sealed partial class VgMachineFrameComponent : Component
+{
+    /// <summary>vg13 build_state.</summary>
+    [DataField]
+    public int State = 1;
+
+    [DataField]
+    public ProtoId<StackPrototype> Sheet = "Steel";
+
+    [DataField]
+    public int SheetAmount = 5;
+
+    /// <summary>vg13 cables_needed.</summary>
+    [DataField]
+    public int Cables = 5;
+}
+
+/// <summary>
+///     vg13 /obj/structure/computerframe: <see cref="State"/> 0 loose, 1 anchored (a board goes in), 2 board screwed in,
+///     3 wired, 4 with its glass; a screwdriver then connects the monitor.
+/// </summary>
+[RegisterComponent]
+public sealed partial class VgComputerFrameComponent : Component
+{
+    [DataField]
+    public int State;
+
+    /// <summary>vg13 empproof: its glass panel is plasma glass.</summary>
+    [DataField]
+    public bool PlasmaGlass;
+
+    [DataField]
+    public ProtoId<StackPrototype> Sheet = "Steel";
+
+    [DataField]
+    public int SheetAmount = 5;
+}
+
+/// <summary>A machine's maintenance hatch (vg13 panel_open), for machines without SS14's wires panel.</summary>
+[RegisterComponent]
+public sealed partial class VgMachinePanelComponent : Component
+{
+    [DataField]
+    public bool Open;
+}

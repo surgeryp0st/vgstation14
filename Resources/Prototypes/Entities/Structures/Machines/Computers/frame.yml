@@ -45,7 +45,8 @@
         node: monitorBroken
 
 - type: entity
-  id: ComputerFrame
+  id: SS14ComputerFrame # VG: dormant; ComputerFrame is vg13's VgComputerFrame
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseStructureComputer
   name: computer frame
   description: A computer under construction.
@@ -106,4 +107,10 @@
 - type: entity
   parent: VgComputerBroken
   id: ComputerBroken
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgComputerFrame
+  id: ComputerFrame
   categories: [ HideSpawnMenu ]

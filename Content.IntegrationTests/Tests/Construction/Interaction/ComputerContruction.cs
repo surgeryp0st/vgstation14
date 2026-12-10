@@ -5,9 +5,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests.Construction.Interaction;
 
+[Ignore("VG: SS14's computer graph; vg13's computer frames are tested in Tests/_VG/Construction")] // VG
 public sealed class ComputerConstruction : InteractionTest
 {
-    private static readonly ProtoId<ConstructionPrototype> ComputerRecipe = "Computer";
+    private const string ComputerRecipe = "Computer"; // VG: the recipe is gone, so not a checked ProtoId
     private static readonly EntProtoId ComputerId = "ComputerId";
     private static readonly EntProtoId ComputerFrame = "ComputerFrame";
     private static readonly EntProtoId IdBoard = "IDComputerCircuitboard";
@@ -15,7 +16,6 @@ public sealed class ComputerConstruction : InteractionTest
     private static readonly EntProtoId CargoOrdersComputerId = "ComputerCargoOrders";
 
     [Test]
-    [Ignore("VG: starts from SS14's construction menu, which is off")] // VG
     public async Task ConstructComputer()
     {
         // Place ghost
