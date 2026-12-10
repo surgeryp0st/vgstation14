@@ -1,6 +1,7 @@
 - type: entity
   parent: [BaseDeltaPressureReinforcedPlasma, BaseWindowStructure, BaseRCDResistant, StructureHealthBarrierStrong]
-  id: ReinforcedPlasmaWindow
+  id: SS14ReinforcedPlasmaWindow # VG: dormant; ReinforcedPlasmaWindow is vg13's VgPlasmaWindowReinforced
+  categories: [ HideSpawnMenu ] # VG
   name: reinforced plasma window
   components:
   - type: Sprite
@@ -69,7 +70,8 @@
 
 - type: entity
   parent: [BaseDeltaPressureReinforcedPlasmaQuarter, BaseWindowStructureDirectional, BaseRCDResistant, StructureHealthBarrier]
-  id: PlasmaReinforcedWindowDirectional
+  id: SS14PlasmaReinforcedWindowDirectional # VG: dormant; PlasmaReinforcedWindowDirectional is vg13's VgPlasmaWindowReinforcedDirectional
+  categories: [ HideSpawnMenu ] # VG
   name: directional reinforced plasma window
   components:
   - type: Sprite
@@ -113,7 +115,7 @@
     price: 66
 
 - type: entity
-  parent: PlasmaReinforcedWindowDirectional
+  parent: SS14PlasmaReinforcedWindowDirectional
   id: PlasmaReinforcedWindowDirectionalCorner
   suffix: Corner
   components:
@@ -144,7 +146,7 @@
       sprite: Structures/Windows/cracks_directional_corner.rsi
 
 - type: entity
-  parent: ReinforcedPlasmaWindow
+  parent: SS14ReinforcedPlasmaWindow
   id: ReinforcedPlasmaWindowDiagonal
   suffix: diagonal
   placement:
@@ -197,3 +199,14 @@
   - type: Construction
     graph: WindowDiagonal
     node: reinforcedPlasmaWindowDiagonal
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgPlasmaWindowReinforced
+  id: ReinforcedPlasmaWindow
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgPlasmaWindowReinforcedDirectional
+  id: PlasmaReinforcedWindowDirectional
+  categories: [ HideSpawnMenu ]

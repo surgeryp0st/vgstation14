@@ -23,7 +23,8 @@
 
 - type: entity
   parent: [ BaseGirder, StructureHealthBarrier ]
-  id: Girder
+  id: SS14Girder # VG: dormant; Girder is vg13's VgGirder
+  categories: [ HideSpawnMenu ] # VG
   name: girder
   description: A large structural assembly made out of metal; It requires a layer of metal before it can be considered a wall.
   components:
@@ -54,7 +55,8 @@
 
 - type: entity
   parent: [ BaseGirder, StructureHealthBarrierWeak ]
-  id: ReinforcedGirder
+  id: SS14ReinforcedGirder # VG: dormant; ReinforcedGirder is vg13's VgGirderReinforced
+  categories: [ HideSpawnMenu ] # VG
   name: reinforced girder
   description: A large structural assembly made out of metal and plasteel; It requires a layer of plasteel before it can be considered a reinforced wall.
   components:
@@ -86,3 +88,14 @@
         node: girder
   - type: StaticPrice
     price: 130
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGirder
+  id: Girder
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgGirderReinforced
+  id: ReinforcedGirder
+  categories: [ HideSpawnMenu ]

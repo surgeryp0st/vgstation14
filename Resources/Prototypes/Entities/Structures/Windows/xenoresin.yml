@@ -1,5 +1,5 @@
 - type: entity
-  parent: ReinforcedWindow
+  parent: SS14ReinforcedWindow
   id: XenoResinWindow
   name: resin window
   description: Transparent and hardened, yet slightly sticky to the touch.

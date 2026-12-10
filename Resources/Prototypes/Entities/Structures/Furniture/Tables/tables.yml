@@ -151,7 +151,8 @@
 
 - type: entity
   parent: [ TableBase, StructureHealthFurniture ]
-  id: Table
+  id: SS14Table # VG: dormant; Table is vg13's VgTable
+  categories: [ HideSpawnMenu ] # VG
   name: table
   description: A square piece of metal standing on four metal legs.
   components:
@@ -181,7 +182,8 @@
 
 - type: entity
   parent: [ TableBase, StructureHealthFurniture ]
-  id: TableReinforced
+  id: SS14TableReinforced # VG: dormant; TableReinforced is vg13's VgTableReinforced
+  categories: [ HideSpawnMenu ] # VG
   name: reinforced table
   description: A square piece of metal standing on four metal legs. Extra robust.
   components:
@@ -224,7 +226,8 @@
 
 - type: entity
   parent: [ TableBase, StructureHealthFurnitureWeak ]
-  id: TableGlass
+  id: SS14TableGlass # VG: dormant; TableGlass is vg13's VgTableGlass
+  categories: [ HideSpawnMenu ] # VG
   name: glass table
   description: A square piece of glass, standing on four metal legs.
   components:
@@ -442,7 +445,8 @@
 
 - type: entity
   parent: [ TableBase, StructureHealthFurniture ]
-  id: TableWood
+  id: SS14TableWood # VG: dormant; TableWood is vg13's VgTableWood
+  categories: [ HideSpawnMenu ] # VG
   name: wood table
   description: Do not apply fire to this. Rumour says it burns easily.
   components:
@@ -931,3 +935,24 @@
     node: CounterMetal
 
 #endregion
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgTable
+  id: Table
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgTableReinforced
+  id: TableReinforced
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgTableGlass
+  id: TableGlass
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgTableWood
+  id: TableWood
+  categories: [ HideSpawnMenu ]

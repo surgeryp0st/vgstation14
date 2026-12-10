@@ -1,5 +1,6 @@
 - type: entity
-  id: PlasmaWindow
+  id: SS14PlasmaWindow # VG: dormant; PlasmaWindow is vg13's VgPlasmaWindow
+  categories: [ HideSpawnMenu ] # VG
   name: plasma window
   parent: [BaseDeltaPressurePlasma, BaseWindowStructure, BaseRCDResistant, StructureHealthBarrier]
   components:
@@ -65,7 +66,8 @@
     resistance: 2
 
 - type: entity
-  id: PlasmaWindowDirectional
+  id: SS14PlasmaWindowDirectional # VG: dormant; PlasmaWindowDirectional is vg13's VgPlasmaWindowDirectional
+  categories: [ HideSpawnMenu ] # VG
   parent: [BaseDeltaPressurePlasmaQuarter, BaseWindowStructureDirectional, BaseRCDResistant, StructureHealthBarrierWeak]
   name: directional plasma window
   description: Don't smudge up the glass down there.
@@ -108,7 +110,7 @@
     resistance: 1
 
 - type: entity
-  parent: PlasmaWindowDirectional
+  parent: SS14PlasmaWindowDirectional
   id: PlasmaWindowDirectionalCorner
   suffix: Corner
   components:
@@ -139,7 +141,7 @@
       sprite: Structures/Windows/cracks_directional_corner.rsi
 
 - type: entity
-  parent: PlasmaWindow
+  parent: SS14PlasmaWindow
   id: PlasmaWindowDiagonal
   suffix: diagonal
   placement:
@@ -191,3 +193,14 @@
   - type: Construction
     graph: WindowDiagonal
     node: plasmaWindowDiagonal
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgPlasmaWindow
+  id: PlasmaWindow
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgPlasmaWindowDirectional
+  id: PlasmaWindowDirectional
+  categories: [ HideSpawnMenu ]

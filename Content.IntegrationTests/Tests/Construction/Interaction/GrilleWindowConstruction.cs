@@ -9,6 +9,7 @@ namespace Content.IntegrationTests.Tests.Construction.Interaction;
 /// <summary>
 ///     Check that we can build grilles on top of windows, but not the other way around.
 /// </summary>
+[Ignore("VG: SS14 construction graph for walls, girders, grilles and windows; vg13 steps are tested in Tests/_VG/Construction")] // VG
 public sealed class GrilleWindowConstruction : InteractionTest
 {
     private static readonly EntProtoId Grille = "Grille";

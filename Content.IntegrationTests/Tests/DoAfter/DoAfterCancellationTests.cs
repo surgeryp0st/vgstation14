@@ -13,6 +13,7 @@ namespace Content.IntegrationTests.Tests.DoAfter;
 public sealed class DoAfterCancellationTests : InteractionTest
 {
     [Test]
+    [Ignore("VG: SS14 construction graph for walls; vg13 steps are tested in Tests/_VG/Construction")] // VG
     public async Task CancelWallDeconstruct()
     {
         await StartDeconstruction(WallSolid);
@@ -45,6 +46,7 @@ public sealed class DoAfterCancellationTests : InteractionTest
     }
 
     [Test]
+    [Ignore("VG: SS14 construction graph for walls; vg13 steps are tested in Tests/_VG/Construction")] // VG
     public async Task CancelWallConstruct()
     {
         await StartConstruction(Wall);

@@ -16,6 +16,10 @@
     sprite: _VG/turf/walls.rsi
     state: metal0
   - type: WallReplacementMarker
+  - type: RCDDeconstructable
+    cost: 6
+    delay: 8
+    fx: EffectRCDDeconstruct8
   - type: Damageable
     damageModifierSet: SteelStaticMod
   - type: Destructible

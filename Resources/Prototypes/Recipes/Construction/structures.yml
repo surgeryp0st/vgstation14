@@ -1,3 +1,4 @@
+# VG: removed ReinforcedGirder, Wall, ReinforcedWall, UraniumWall, SilverWall, PlasmaWall, GoldWall, ShuttleWall, DiagonalShuttleWall, MeatWall, Window, ReinforcedWindow, PlasmaWindow, ReinforcedPlasmaWindow, WindowDirectional, WindowReinforcedDirectional, PlasmaWindowDirectional, PlasmaReinforcedWindowDirectional: built from vg13's stack recipes and steps in code (VgStructureSystem, VgTableSystem, VgWindowSystem).
 # region Base
 - type: construction
   abstract: true
@@ -48,6 +49,7 @@
 
 # region Walls
 - type: construction
+  abstract: true # VG: only the base of the walls below; vg13's girders come from metal's stack recipes
   parent: BaseStructureFullTile
   id: Girder
   fuzzyname: girder wall
@@ -56,63 +58,9 @@
 
 - type: construction
   parent: Girder
-  id: ReinforcedGirder
-  fuzzyname: girder wall reinforced
-  targetNode: reinforcedGirder
-
-- type: construction
-  parent: Girder
-  id: Wall
-  fuzzyname: wall metal
-  targetNode: wall
-
-- type: construction
-  parent: Girder
-  id: ReinforcedWall
-  targetNode: reinforcedWall
-
-- type: construction
-  parent: Girder
   id: WoodWall
   graph: Barricade
   targetNode: woodWall
-
-- type: construction
-  parent: Girder
-  id: UraniumWall
-  targetNode: uraniumWall
-
-- type: construction
-  parent: Girder
-  id: SilverWall
-  targetNode: silverWall
-
-- type: construction
-  parent: Girder
-  id: PlasmaWall
-  targetNode: plasmaWall
-
-- type: construction
-  parent: Girder
-  id: GoldWall
-  targetNode: goldWall
-
-- type: construction
-  parent: Girder
-  id: ShuttleWall
-  targetNode: shuttleWall
-
-- type: construction
-  parent: Girder
-  id: DiagonalShuttleWall
-  name: construction-recipe-diagonal-shuttle-wall
-  targetNode: diagonalshuttleWall
-  canRotate: true
-
-- type: construction
-  parent: Girder
-  id: MeatWall
-  targetNode: meatWall
 
 - type: construction
   parent: Girder
@@ -126,6 +74,7 @@
 
 # region Grilles
 - type: construction
+  abstract: true # VG: only the base of GrilleDiagonal; vg13's grilles come from rods in hand
   parent: BaseStructureFullTile
   id: Grille
   fuzzyname: grille metal
@@ -146,23 +95,11 @@
 
 # region Windows
 - type: construction
-  parent: BaseWindow
-  id: Window
-  fuzzyname: glass window
-  targetNode: window
-
-- type: construction
   parent: BaseWindowDiagonal
   id: WindowDiagonal
   fuzzyname: glass window diagonal
   name: construction-window-diagonal
   targetNode: windowDiagonal
-
-- type: construction
-  parent: BaseWindow
-  id: ReinforcedWindow
-  fuzzyname: glass window reinforced
-  targetNode: reinforcedWindow
 
 - type: construction
   parent: BaseWindowDiagonal
@@ -176,16 +113,6 @@
   id: TintedWindow
   fuzzyname: glass window tinted
   targetNode: tintedWindow
-
-- type: construction
-  parent: BaseWindow
-  id: PlasmaWindow
-  targetNode: plasmaWindow
-
-- type: construction
-  parent: BaseWindow
-  id: ReinforcedPlasmaWindow
-  targetNode: reinforcedPlasmaWindow
 
 - type: construction
   parent: BaseWindow
@@ -227,14 +154,6 @@
   targetNode: reinforcedUraniumWindowDiagonal
 
 - type: construction
-  parent: BaseWindow
-  id: WindowDirectional
-  fuzzyname: glass directional window
-  graph: WindowDirectional
-  targetNode: windowDirectional
-  canRotate: true
-
-- type: construction
   id: WindowDirectionalCorner
   graph: WindowDirectionalCorner
   startNode: start
@@ -246,12 +165,6 @@
     - !type:NoWindowsInTile
   objectType: Structure
   placementMode: SnapgridCenter
-
-- type: construction
-  parent: WindowDirectional
-  id: WindowReinforcedDirectional
-  fuzzyname: glass directional window reinforced
-  targetNode: windowReinforcedDirectional
 
 - type: construction
   id: WindowReinforcedDirectionalCorner
@@ -267,11 +180,6 @@
   placementMode: SnapgridCenter
 
 - type: construction
-  parent: WindowDirectional
-  id: PlasmaWindowDirectional
-  targetNode: plasmaWindowDirectional
-
-- type: construction
   id: PlasmaWindowDirectionalCorner
   graph: WindowDirectionalCorner
   startNode: start
@@ -283,12 +191,6 @@
     - !type:NoWindowsInTile
   objectType: Structure
   placementMode: SnapgridCenter
-
-- type: construction
-  parent: WindowDirectional
-  id: PlasmaReinforcedWindowDirectional
-  targetNode: plasmaReinforcedWindowDirectional
-# endregion Windows
 
 - type: construction
   id: PlasmaReinforcedWindowDirectionalCorner

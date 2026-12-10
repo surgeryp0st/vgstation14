@@ -99,7 +99,8 @@
 
 - type: entity
   parent: [ BaseWindowStructure, StructureHealthBarrier ]
-  id: Window
+  id: SS14Window # VG: dormant; Window is vg13's VgWindow
+  categories: [ HideSpawnMenu ] # VG
   components:
   - type: Sprite
     sprite: Structures/Windows/window-base.rsi
@@ -124,7 +125,7 @@
             max: 2
 
 - type: entity
-  parent: Window
+  parent: SS14Window
   id: TintedWindow
   name: tinted window
   components:
@@ -173,7 +174,7 @@
 
 - type: entity
   abstract: true
-  parent: [Window, BaseRCDResistant]
+  parent: [SS14Window, BaseRCDResistant]
   id: WindowRCDResistant
 
 - type: entity
@@ -240,7 +241,8 @@
 
 - type: entity
   parent: [ BaseWindowStructureDirectional, StructureHealthBarrierWeak ]
-  id: WindowDirectional
+  id: SS14WindowDirectional # VG: dormant; WindowDirectional is vg13's VgWindowDirectional
+  categories: [ HideSpawnMenu ] # VG
   components:
   - type: Sprite
     sprite: Structures/Windows/directional.rsi
@@ -266,7 +268,7 @@
             max: 1
 
 - type: entity
-  parent: WindowDirectional
+  parent: SS14WindowDirectional
   id: WindowDirectionalCorner
   suffix: Corner
   components:
@@ -298,12 +300,12 @@
 
 - type: entity
   abstract: true
-  parent: [WindowDirectional, BaseRCDResistant]
+  parent: [SS14WindowDirectional, BaseRCDResistant]
   id: WindowDirectionalRCDResistant
 
 - type: entity
   id: WindowFrostedDirectional
-  parent: WindowDirectional
+  parent: SS14WindowDirectional
   name: directional frosted window
   description: Don't smudge up the glass down there.
   placement:
@@ -349,7 +351,7 @@
       sprite: Structures/Windows/cracks_directional_corner.rsi
 
 - type: entity
-  parent: Window
+  parent: SS14Window
   id: WindowDiagonal
   suffix: diagonal
   placement:
@@ -400,3 +402,14 @@
   - type: Construction
     graph: WindowDiagonal
     node: windowDiagonal
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgWindow
+  id: Window
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgWindowDirectional
+  id: WindowDirectional
+  categories: [ HideSpawnMenu ]

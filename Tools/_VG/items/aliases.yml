@@ -490,3 +490,24 @@ MechHonkerBattery: VgMechCombatHonker
 WelderIndustrial: VgWeldingtoolLargetank
 WelderIndustrialAdvanced: VgWeldingtoolHugetank
 WelderExperimental: VgWeldingtoolExperimental
+
+# Structures built in code from vg13 (VgStructureSystem, VgTableSystem, VgWindowSystem), not SS14's construction graphs
+# (the user, 2026-12-10).
+Girder: VgGirder
+ReinforcedGirder: VgGirderReinforced
+WallSolid: VgWall
+WallReinforced: VgWallReinforced
+Grille: VgGrille
+Window: VgWindow
+ReinforcedWindow: VgWindowReinforced
+PlasmaWindow: VgPlasmaWindow
+ReinforcedPlasmaWindow: VgPlasmaWindowReinforced
+WindowDirectional: VgWindowDirectional
+WindowReinforcedDirectional: VgWindowReinforcedDirectional
+PlasmaWindowDirectional: VgPlasmaWindowDirectional
+PlasmaReinforcedWindowDirectional: VgPlasmaWindowReinforcedDirectional
+Table: VgTable
+TableReinforced: VgTableReinforced
+TableWood: VgTableWood
+TableGlass: VgTableGlass
+Rack: VgRack

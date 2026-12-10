@@ -4,6 +4,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests.Construction.Interaction;
 
+[Ignore("VG: SS14 construction graph for walls, girders, grilles and windows; vg13 steps are tested in Tests/_VG/Construction")] // VG
 public sealed class WindowConstruction : InteractionTest
 {
     private static readonly EntProtoId Window = "Window";

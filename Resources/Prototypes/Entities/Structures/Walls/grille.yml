@@ -1,6 +1,7 @@
 - type: entity
   parent: [ BaseStructure, StructureHealthBarrier ]
-  id: Grille
+  id: SS14Grille # VG: dormant; Grille is vg13's VgGrille
+  categories: [ HideSpawnMenu ] # VG
   name: grille
   description: A flimsy framework of iron rods.
   placement:
@@ -125,7 +126,7 @@
 
 ### Diagonal
 - type: entity
-  parent: Grille
+  parent: SS14Grille
   id: GrilleDiagonal
   name: diagonal grille
   components:
@@ -225,3 +226,9 @@
       - !type:PlaySoundBehavior
         sound:
           path: "/Audio/Weapons/grille_hit.ogg"
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgGrille
+  id: Grille
+  categories: [ HideSpawnMenu ]

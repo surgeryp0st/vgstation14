@@ -21,7 +21,7 @@ public abstract partial class InteractionTest
     protected static readonly EntProtoId Girder = "Girder";
     protected static readonly EntProtoId WallSolid = "WallSolid";
     protected static readonly EntProtoId ReinforcedWindow = "ReinforcedWindow";
-    protected static readonly ProtoId<ConstructionPrototype> Wall = "Wall";
+    protected const string Wall = "Wall"; // VG: SS14's wall recipe is gone (vg13 builds walls in code), so not a checked ProtoId
 
     // Tools/steps
     protected const string Wrench = "Wrench";

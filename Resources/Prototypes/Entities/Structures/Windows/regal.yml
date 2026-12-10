@@ -2,7 +2,7 @@
   id: RegalWindow
   name: regal window
   description: An ornate window adorned with gilded filigree. Expensive!
-  parent: [BaseDeltaPressureReinforcedGlass, Window]
+  parent: [BaseDeltaPressureReinforcedGlass, SS14Window]
   components:
   - type: Sprite
     sprite: Structures/Windows/window-regal.rsi

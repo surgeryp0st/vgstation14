@@ -591,7 +591,8 @@
 
 - type: entity
   parent: [ BaseWall, StructureHealthWallStrong ]
-  id: WallReinforced
+  id: SS14WallReinforced # VG: dormant; WallReinforced is vg13's VgWallReinforced
+  categories: [ HideSpawnMenu ] # VG
   name: reinforced wall
   components:
   - type: Sprite
@@ -670,7 +671,7 @@
         density: 2000
 
 - type: entity
-  parent: WallReinforced
+  parent: SS14WallReinforced
   id: WallReinforcedRust
   suffix: rusted
   components:
@@ -985,7 +986,8 @@
 
 - type: entity
   parent: [ BaseWall, StructureHealthWall ]
-  id: WallSolid
+  id: SS14WallSolid # VG: dormant; WallSolid is vg13's VgWall
+  categories: [ HideSpawnMenu ] # VG
   name: solid wall
   components:
   - type: Sprite
@@ -1060,7 +1062,7 @@
       - *SpawnSteel
 
 - type: entity
-  parent: WallSolid
+  parent: SS14WallSolid
   id: WallSolidRust
   suffix: rusted
   components:
@@ -1660,3 +1662,14 @@
   - type: Occluder
   - type: BlockWeather
   - type: SunShadowCast
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgWallReinforced
+  id: WallReinforced
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgWall
+  id: WallSolid
+  categories: [ HideSpawnMenu ]

@@ -1,6 +1,7 @@
 - type: entity
   parent: [ BaseStructure, StructureHealthContainerFlimsy ]
-  id: Rack
+  id: SS14Rack # VG: dormant; Rack is vg13's VgRack
+  categories: [ HideSpawnMenu ] # VG
   name: rack
   description: A rack for storing things on.
   components:
@@ -51,3 +52,9 @@
   - type: Climbable
   - type: StaticPrice
     price: 30
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgRack
+  id: Rack
+  categories: [ HideSpawnMenu ]

@@ -13,6 +13,7 @@ public sealed class PlaceableDeconstruction : InteractionTest
     /// Checks that you can deconstruct placeable surfaces (i.e., placing a wrench on a table does not take priority).
     /// </summary>
     [Test]
+    [Ignore("VG: tables come apart by VgTableSystem; tested in Tests/_VG/Construction")] // VG
     public async Task DeconstructTable()
     {
         await StartDeconstruction(Table);

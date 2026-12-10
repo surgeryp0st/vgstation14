@@ -1,3 +1,4 @@
+# VG: removed Rack: built from vg13's stack recipes and steps in code (VgStructureSystem, VgTableSystem, VgWindowSystem).
 # region Base
 - type: construction
   abstract: true
@@ -368,12 +369,6 @@
   id: Bookshelf
   graph: Bookshelf
   targetNode: bookshelf
-
-- type: construction
-  parent: BaseTable # close enough
-  id: Rack
-  graph: Rack
-  targetNode: Rack
 
 - type: construction
   parent: BaseChair # close enough
