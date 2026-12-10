@@ -329,7 +329,7 @@ public sealed partial class VgTileMovementSystem
         if (!MovesHere(uid))
             return;
 
-        var drawn = _transform.GetWorldPosition(xform) + GlideOffset(uid, _timing.CurTime);
+        var drawn = DrawnWorld(uid, xform);
         _transform.SetWorldPosition((uid, xform), target);
         if (TryComp<PhysicsComponent>(uid, out var body))
         {
@@ -337,7 +337,7 @@ public sealed partial class VgTileMovementSystem
             _physics.WakeBody(uid, body: body);
         }
 
-        SetGlide(uid, xform, drawn - target, glide);
+        GlideFromWorld(uid, xform, drawn, glide);
     }
 
     /// <summary>
@@ -348,7 +348,7 @@ public sealed partial class VgTileMovementSystem
         if (!MovesHere(uid))
             return;
 
-        var drawn = _transform.GetWorldPosition(xform) + GlideOffset(uid, _timing.CurTime);
+        var drawn = DrawnWorld(uid, xform);
         var local = _map.TileCenterToVector(grid, tile);
         _transform.SetCoordinates(uid, xform, new EntityCoordinates(grid, local));
         if (TryComp<PhysicsComponent>(uid, out var body))
@@ -357,8 +357,7 @@ public sealed partial class VgTileMovementSystem
             _physics.WakeBody(uid, body: body);
         }
 
-        // The glide offset is in the parent's (now the grid's) coordinates.
-        SetGlide(uid, xform, (-_transform.GetWorldRotation(grid)).RotateVec(drawn - _transform.GetWorldPosition(xform)), glide);
+        GlideFromWorld(uid, xform, drawn, glide);
 
         // This grid's tiles are the frame now: a drift (and the last move) turned into its directions, so landing on a
         // grid at another angle keeps going the same way across the world.

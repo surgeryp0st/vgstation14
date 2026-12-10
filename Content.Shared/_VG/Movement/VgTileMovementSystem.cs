@@ -594,8 +594,7 @@ public sealed partial class VgTileMovementSystem : EntitySystem
             return;
 
         var xform = Transform(uid);
-        var old = xform.LocalPosition;
-        var drawn = old + GlideOffset(uid, _timing.CurTime);
+        var drawn = DrawnWorld(uid, xform);
         var target = _map.TileCenterToVector(grid, to);
 
         _transform.SetLocalPosition(uid, target, xform);
@@ -603,7 +602,27 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         if (TryComp<PhysicsComponent>(uid, out var body))
             _physics.WakeBody(uid, body: body);
 
-        SetGlide(uid, xform, drawn - target, glide);
+        GlideFromWorld(uid, xform, drawn, glide);
+    }
+
+    /// <summary>
+    ///     Where the thing is drawn now, in the world: its position plus what's left of its slide.
+    /// </summary>
+    private Vector2 DrawnWorld(EntityUid uid, TransformComponent xform)
+    {
+        return _transform.GetWorldPosition(xform) +
+               _transform.GetWorldRotation(xform.ParentUid).RotateVec(GlideOffset(uid, _timing.CurTime));
+    }
+
+    /// <summary>
+    ///     Starts a slide to where the thing now is from <paramref name="drawnWorld"/>. A step off a grid (or onto one)
+    ///     changes its parent: the offset is worked out in the world and turned into the new parent's directions, or a
+    ///     step off a turned station would start sideways.
+    /// </summary>
+    private void GlideFromWorld(EntityUid uid, TransformComponent xform, Vector2 drawnWorld, TimeSpan glide)
+    {
+        var offset = drawnWorld - _transform.GetWorldPosition(xform);
+        SetGlide(uid, xform, (-_transform.GetWorldRotation(xform.ParentUid)).RotateVec(offset), glide);
     }
 
     /// <summary>

@@ -105,6 +105,8 @@ public sealed class VgPowersUIController : UIController
         var others = new List<EntityUid>();
         foreach (var action in _actions.GetClientActions())
         {
+            if (!EntityManager.HasComponent<ActionComponent>(action))
+                continue;
             if (EntityManager.TryGetComponent<VgSpellComponent>(action, out var spell))
             {
                 if (!spells.TryGetValue(spell.Master, out var list))
@@ -306,13 +308,25 @@ public sealed class VgPowersUIController : UIController
             var charge = Charge(comp);
             button.Charged = null;
             button.Modulate = charge < 1 || !comp.Enabled ? new Color(1f, 1f, 1f, 0.5f) : Color.White;
-            var icon = comp.EntityIcon is { } item && comp.ItemIconStyle != ItemActionIconStyle.NoItem &&
-                       EntityManager.HasComponent<SpriteComponent>(item)
+            // The item's sprite, else the action's own icon: an item the client can't draw leaves no blank button.
+            var icon = comp.EntityIcon is { } item && comp.ItemIconStyle != ItemActionIconStyle.NoItem && Drawable(item)
                 ? item
                 : action;
-            button.Icon.SetEntity(EntityManager.HasComponent<SpriteComponent>(icon) ? icon : null);
+            button.Icon.SetEntity(Drawable(icon) ? icon : comp.EntityIcon is { } fallback && Drawable(fallback) ? fallback : null);
             button.ToolTip = ActionTooltip(action);
         }
+    }
+
+    private bool Drawable(EntityUid uid)
+    {
+        if (!EntityManager.TryGetComponent<SpriteComponent>(uid, out var sprite))
+            return false;
+        foreach (var layer in sprite.AllLayers)
+        {
+            if (layer.Visible)
+                return true;
+        }
+        return false;
     }
 
     /// <summary>vg13 ButtonNumberToScreenCoords(): "WEST+[col-1]:[4 + 2 * col],NORTH-[row]:-6".</summary>

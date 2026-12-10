@@ -926,6 +926,20 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None, area=None
         placed[proto] = entries
     print(f"{free} machines in vg13 areas that need no power")
 
+    # Anything else vg13 stands on bare space (grilles and cables round the solars, a lone pipe) gets the same clear
+    # tile: RT anchors only to a tile, and off one it would float in space, off the station's grid.
+    on_space = collections.Counter()
+    covered = {(gx, gy) for gx, gy, _ in lattice}
+    for proto, entries in placed.items():
+        for e in entries:
+            if tiles.get((e[0], e[1]), 0) == 0 and (e[0], e[1]) not in covered:
+                lattice.append((e[0], e[1], "VgSpaceUnder"))
+                covered.add((e[0], e[1]))
+                on_space[proto] += 1
+    if on_space:
+        print(f"{sum(on_space.values())} things on bare space given a clear tile: "
+              + ", ".join(f"{p} x{n}" for p, n in on_space.most_common(8)))
+
     for gx, gy, name in lattice:
         if tiles.get((gx, gy), 0) == 0:
             tiles[(gx, gy)] = tile_id(name)

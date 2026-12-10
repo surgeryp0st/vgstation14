@@ -198,6 +198,15 @@ public sealed partial class VgStepPredictionSystem : EntitySystem
         var from = _steps.Count > 0 ? _steps[^1].To : _map.TileCenterToVector(grid, _map.LocalToTile(grid, grid.Comp, xform.Coordinates));
         var fromTile = _map.LocalToTile(grid, grid.Comp, new EntityCoordinates(grid, from));
         var toTile = fromTile + dir.ToIntVec();
+        // Off the grid's edge the server takes the mob off the grid onto the map, which the guess (in the grid's
+        // coordinates) can't follow: the step is the server's to draw, or its slide would replay behind the guess.
+        if (!_map.TryGetTileRef(grid, grid.Comp, toTile, out var toRef) || toRef.Tile.IsEmpty)
+        {
+            if (_steps.Count > 0)
+                _handoff = tick;
+            return false;
+        }
+
         var blocker = _tile.Blocker(ent, grid, fromTile, toTile);
 
         // Bumping what can move (a mob, a crate) or a door is the server's to settle: a push, a swap or a door that

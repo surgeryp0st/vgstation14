@@ -257,6 +257,8 @@
   components:
   - type: Sprite
     sprite: _VG/turf/catwalks.rsi
+    # vg13 CATWALK_LAYER: under pipes and wires (PIPE_LAYER, WIRE_LAYER), which run over it.
+    drawdepth: LowFloors
   - type: Icon
     sprite: _VG/turf/catwalks.rsi
     state: catwalk0

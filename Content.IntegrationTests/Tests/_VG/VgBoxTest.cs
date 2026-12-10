@@ -206,6 +206,21 @@ public sealed class VgBoxTest
 
         await server.WaitAssertion(() =>
         {
+            // What vg13 stands on bare space (grilles, catwalks, pipes round the solars) is on the station's grid,
+            // anchored, not floating on the map.
+            var floating = new List<string>();
+            var grilles = entMan.EntityQueryEnumerator<MetaDataComponent, TransformComponent>();
+            var count = 0;
+            while (grilles.MoveNext(out var grille, out var meta, out var gx))
+            {
+                if (meta.EntityPrototype?.ID != "VgGrille")
+                    continue;
+                count++;
+                if (gx.GridUid == null || !gx.Anchored)
+                    floating.Add(entMan.ToPrettyString(grille));
+            }
+            Assert.That(count, Is.GreaterThan(100));
+            Assert.That(floating, Is.Empty, "grilles off the grid");
             var atmos = entMan.System<AtmosphereSystem>();
             var xforms = entMan.System<SharedTransformSystem>();
 

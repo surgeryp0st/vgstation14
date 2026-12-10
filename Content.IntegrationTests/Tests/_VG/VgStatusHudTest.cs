@@ -93,4 +93,76 @@ public sealed class VgStatusHudTest : InteractionTest
             Assert.That(UiManager.ActiveScreen?.GetWidget<ActionsBar>()?.Visible, Is.False, "SS14's action bar is hidden");
         });
     }
+
+    /// <summary>Every action button shows something: the item's sprite, else the action's icon.</summary>
+    [Test]
+    public async Task ItemActionButtonsHaveIcons()
+    {
+        await Server.WaitPost(() =>
+        {
+            var inventory = Server.System<Content.Shared.Inventory.InventorySystem>();
+            foreach (var (slot, id) in new[] { ("outerClothing", "ClothingOuterHardsuitEngineering"), ("shoes", "ClothingShoesBootsMag"),
+                         ("back", "OxygenTankFilled"), ("suitstorage", "VgJetpack"), ("mask", "ClothingMaskBreath") })
+            {
+                var item = SEntMan.SpawnEntity(id, SEntMan.GetComponent<Robust.Shared.GameObjects.TransformComponent>(SPlayer).Coordinates);
+                inventory.TryEquip(SPlayer, item, slot, force: true);
+            }
+        });
+        await RunTicks(20);
+        await Dump("worn");
+        await Server.WaitPost(() =>
+        {
+            var job = Server.ProtoMan.Index<Content.Shared._VG.Jobs.VgJobPrototype>("Captain");
+            SEntMan.System<Content.Server._VG.Jobs.VgJobSystem>().Equip(SPlayer, job.Outfit);
+        });
+        await RunTicks(20);
+        await Dump("captain");
+        await Server.WaitPost(() =>
+        {
+            var suit = Server.System<Content.Shared.Inventory.InventorySystem>().TryGetSlotEntity(SPlayer, "outerClothing", out var s) ? s!.Value : default;
+            SEntMan.EventBus.RaiseLocalEvent(suit, new Content.Shared.Clothing.EntitySystems.ToggleClothingEvent { Performer = SPlayer });
+        });
+        await RunTicks(60);
+        await Dump("helmet up");
+        await Server.WaitPost(() =>
+        {
+            var inventory = Server.System<Content.Shared.Inventory.InventorySystem>();
+            inventory.TryUnequip(SPlayer, "outerClothing", out var suit, force: true);
+            inventory.TryEquip(SPlayer, suit!.Value, "outerClothing", force: true);
+        });
+        await RunTicks(20);
+        await Dump("re-worn");
+        EntityUid suit2 = default;
+        await Server.WaitPost(() =>
+        {
+            var inventory = Server.System<Content.Shared.Inventory.InventorySystem>();
+            inventory.TryUnequip(SPlayer, "outerClothing", out var old, force: true);
+            SEntMan.DeleteEntity(old!.Value);
+            suit2 = SEntMan.SpawnEntity("ClothingOuterHardsuitEngineering", SEntMan.GetComponent<Robust.Shared.GameObjects.TransformComponent>(SPlayer).Coordinates);
+            Server.System<Content.Shared.Hands.EntitySystems.SharedHandsSystem>().TryPickupAnyHand(SPlayer, suit2);
+        });
+        await RunTicks(20);
+        await Dump("in hand");
+        await Server.WaitPost(() => Server.System<Content.Shared.Inventory.InventorySystem>().TryEquip(SPlayer, suit2, "outerClothing", force: true));
+        await RunTicks(20);
+        await Dump("worn from hand");
+        await Server.WaitPost(() => SEntMan.EventBus.RaiseLocalEvent(suit2, new Content.Shared.Clothing.EntitySystems.ToggleClothingEvent { Performer = SPlayer }));
+        await RunTicks(60);
+        await Dump("its helmet up");
+    }
+
+    private async Task Dump(string when)
+    {
+        await Client.WaitAssertion(() =>
+        {
+            var actions = Client.System<Content.Client.Actions.ActionsSystem>().GetClientActions().Count();
+            var buttons = HudControls().OfType<VgActionButton>()
+                .Where(b => b.Visible && b.ToolTip?.StartsWith("Toggle") == true).ToList();
+            Assert.That(buttons, Has.Count.EqualTo(actions), $"{when}: a button for each action, no more");
+            foreach (var button in buttons)
+            {
+                Assert.That(button.Icon.Entity, Is.Not.Null, $"{when}: {button.ToolTip} has an icon");
+            }
+        });
+    }
 }

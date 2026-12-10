@@ -366,4 +366,73 @@ public sealed class VgTileMovementPredictionTest : MovementTest
             Assert.That(prediction.Corrections, Is.Zero, "no wrong guess");
         });
     }
+
+    /// <summary>
+    ///     Stepping off the grid into space (the user, 2026-12-09: "rewinds and warps you diagonal and through walls"):
+    ///     where the mob is drawn moves steadily the way it went, frame by frame, never back or sideways.
+    /// </summary>
+    [Test]
+    public async Task SteppingIntoSpaceIsDrawnSmoothly([Values(true, false)] bool predict, [Values(0, 2)] int lattice, [Values(0, 90)] int turned)
+    {
+        // A station isn't at the world's origin, and may be turned.
+        await Server.WaitPost(() =>
+        {
+            var grid = MapData.Grid.Owner;
+            Transform.SetWorldPositionRotation(grid, new System.Numerics.Vector2(37.3f, -12.6f), Angle.FromDegrees(turned));
+        });
+        await RunTicks(5);
+        // A lattice walkway out from the floor (weightless, a grid tile), then open space.
+        var pCoords = SEntMan.GetCoordinates(PlayerCoords);
+        for (var i = 1; i <= lattice; i++)
+            await SetTile("Lattice", SEntMan.GetNetCoordinates(pCoords.Offset(new System.Numerics.Vector2(0, i))), MapData.Grid);
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.SpaceWind, false));
+        await Client.WaitPost(() => Client.CfgMan.SetCVar(Content.Shared._VG.CCVar.VgCCVars.StepPrediction, predict));
+        var glide = CEntMan.System<Content.Client._VG.Movement.VgGlideSystem>();
+        var xforms = CEntMan.System<SharedTransformSystem>();
+
+        var drawn = new List<(System.Numerics.Vector2 Pos, string Note)>();
+        async Task Frame()
+        {
+            await RunTicks(1);
+            await Task.Delay(16);
+            await Client.WaitPost(() =>
+            {
+                glide.FrameUpdate(0.016f);
+                var xform = CEntMan.GetComponent<TransformComponent>(CPlayer);
+                var pos = xforms.GetWorldPosition(xform) + glide.DrawOffset(CPlayer);
+                var prediction = CEntMan.System<Content.Client._VG.Movement.VgStepPredictionSystem>();
+                drawn.Add((pos, $"parent {xform.ParentUid} local {xform.LocalPosition} server {Transform.GetWorldPosition(SPlayer)} predicting {prediction.Predicting} to {prediction.PredictedTo} corrections {prediction.Corrections}"));
+            });
+        }
+
+        await SetMovementKey(DirectionFlag.North, BoundKeyState.Down);
+        for (var i = 0; i < 90; i++)
+            await Frame();
+        await SetMovementKey(DirectionFlag.North, BoundKeyState.Up);
+        for (var i = 0; i < 60; i++)
+            await Frame();
+
+        // In the grid's frame: north on the grid.
+        var gridRot = Angle.FromDegrees(turned);
+        for (var i = 0; i < drawn.Count; i++)
+            drawn[i] = ((-gridRot).RotateVec(drawn[i].Pos), drawn[i].Note);
+        var bad = new List<string>();
+        for (var i = 1; i < drawn.Count; i++)
+        {
+            var d = drawn[i].Pos - drawn[i - 1].Pos;
+            if (MathF.Abs(d.X) > 0.01f || d.Y < -0.01f || d.Y > 0.5f)
+                bad.Add($"{i}: {drawn[i - 1].Pos} -> {drawn[i].Pos} ({drawn[i].Note})");
+        }
+
+        if (bad.Count > 0)
+        {
+            for (var i = 0; i < Math.Min(drawn.Count, 40); i++)
+                TestContext.Out.WriteLine($"frame {i}: {drawn[i].Pos} {drawn[i].Note}");
+        }
+        var start = drawn[0].Pos;
+        var end = drawn[^1].Pos;
+        TestContext.Out.WriteLine($"from {start} to {end}");
+        Assert.That(end.Y - start.Y, Is.GreaterThan(lattice + 1.5f), "went out into space");
+        Assert.That(bad, Is.Empty, "drawn jumping: " + string.Join(" | ", bad.Take(20)));
+    }
 }
