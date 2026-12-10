@@ -1,6 +1,7 @@
 - type: entity
   parent: ParticleAcceleratorFinishedPart
-  id: ParticleAcceleratorEmitterPort
+  id: SS14ParticleAcceleratorEmitterPort # VG: dormant; ParticleAcceleratorEmitterPort is vg13's VgParticleAcceleratorEmitterLeft
+  categories: [ HideSpawnMenu ] # VG
   name: PA port containment emitter
   description: This launchs the Alpha particles, might not want to stand near this end.
   components:
@@ -14,7 +15,8 @@
 
 - type: entity
   parent: ParticleAcceleratorFinishedPart
-  id: ParticleAcceleratorEmitterFore
+  id: SS14ParticleAcceleratorEmitterFore # VG: dormant; ParticleAcceleratorEmitterFore is vg13's VgParticleAcceleratorEmitterCenter
+  categories: [ HideSpawnMenu ] # VG
   name: PA fore containment emitter
   description: This launchs the Alpha particles, might not want to stand near this end.
   components:
@@ -28,7 +30,8 @@
 
 - type: entity
   parent: ParticleAcceleratorFinishedPart
-  id: ParticleAcceleratorEmitterStarboard
+  id: SS14ParticleAcceleratorEmitterStarboard # VG: dormant; ParticleAcceleratorEmitterStarboard is vg13's VgParticleAcceleratorEmitterRight
+  categories: [ HideSpawnMenu ] # VG
   name: PA starboard containment emitter
   description: This launchs the Alpha particles, might not want to stand near this end.
   components:
@@ -44,7 +47,8 @@
 
 - type: entity
   parent: ParticleAcceleratorUnfinishedBase
-  id: ParticleAcceleratorEmitterPortUnfinished
+  id: SS14ParticleAcceleratorEmitterPortUnfinished # VG: dormant; ParticleAcceleratorEmitterPortUnfinished is vg13's VgParticleAcceleratorEmitterLeft
+  categories: [ HideSpawnMenu ] # VG
   name: PA port containment emitter
   suffix: Unfinished, Port
   description: This launchs the Alpha particles, might not want to stand near this end. It looks unfinished.
@@ -57,7 +61,8 @@
 
 - type: entity
   parent: ParticleAcceleratorUnfinishedBase
-  id: ParticleAcceleratorEmitterForeUnfinished
+  id: SS14ParticleAcceleratorEmitterForeUnfinished # VG: dormant; ParticleAcceleratorEmitterForeUnfinished is vg13's VgParticleAcceleratorEmitterCenter
+  categories: [ HideSpawnMenu ] # VG
   name: PA fore containment emitter
   suffix: Unfinished, Fore
   description: This launchs the Alpha particles, might not want to stand near this end. It looks unfinished.
@@ -70,7 +75,8 @@
 
 - type: entity
   parent: ParticleAcceleratorUnfinishedBase
-  id: ParticleAcceleratorEmitterStarboardUnfinished
+  id: SS14ParticleAcceleratorEmitterStarboardUnfinished # VG: dormant; ParticleAcceleratorEmitterStarboardUnfinished is vg13's VgParticleAcceleratorEmitterRight
+  categories: [ HideSpawnMenu ] # VG
   name: PA starboard containment emitter
   suffix: Unfinished, Starboard
   description: This launchs the Alpha particles, might not want to stand near this end. It looks unfinished.
@@ -80,3 +86,34 @@
   - type: Construction
     graph: ParticleAcceleratorEmitterStarboard
   - type: MultipartMachinePart
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgParticleAcceleratorEmitterLeft
+  id: ParticleAcceleratorEmitterPort
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgParticleAcceleratorEmitterCenter
+  id: ParticleAcceleratorEmitterFore
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgParticleAcceleratorEmitterRight
+  id: ParticleAcceleratorEmitterStarboard
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgParticleAcceleratorEmitterLeft
+  id: ParticleAcceleratorEmitterPortUnfinished
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgParticleAcceleratorEmitterCenter
+  id: ParticleAcceleratorEmitterForeUnfinished
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgParticleAcceleratorEmitterRight
+  id: ParticleAcceleratorEmitterStarboardUnfinished
+  categories: [ HideSpawnMenu ]

@@ -1,0 +1,195 @@
+# vg13's particle accelerator (code/modules/power/singularity/particle_accelerator): seven parts built in place and
+# joined by the control box, which fires particles at the singularity generator (VgParticleAcceleratorSystem).
+
+- type: entity
+  abstract: true
+  parent: StructureHealthMachineStrong
+  id: VgParticleAcceleratorBase
+  name: Particle Accelerator
+  description: Part of a Particle Accelerator.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: false
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 400
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Sprite
+    sprite: _VG/obj/machines/particle_accelerator2.rsi
+  - type: Appearance
+  - type: Rotatable
+  - type: Pullable
+  - type: Damageable
+    damageModifierSet: PlasteelStaticMod
+
+- type: entity
+  parent: VgParticleAcceleratorBase
+  id: VgParticleAcceleratorEndCap
+  name: Alpha Particle Generation Array
+  components:
+  - type: Sprite
+    state: end_cap
+  - type: VgParticleAcceleratorPart
+    part: EndCap
+    reference: end_cap
+
+- type: entity
+  parent: VgParticleAcceleratorBase
+  id: VgParticleAcceleratorFuelChamber
+  name: EM Acceleration Chamber
+  components:
+  - type: Sprite
+    state: fuel_chamber
+  - type: VgParticleAcceleratorPart
+    part: FuelChamber
+    reference: fuel_chamber
+
+- type: entity
+  parent: VgParticleAcceleratorBase
+  id: VgParticleAcceleratorPowerBox
+  name: Particle Focusing EM Lens
+  components:
+  - type: Sprite
+    state: power_box
+  - type: VgParticleAcceleratorPart
+    part: PowerBox
+    reference: power_box
+
+- type: entity
+  parent: VgParticleAcceleratorBase
+  id: VgParticleAcceleratorEmitterCenter
+  name: EM Containment Grid
+  components:
+  - type: Sprite
+    state: emitter_center
+  - type: VgParticleAcceleratorPart
+    part: EmitterCenter
+    reference: emitter_center
+
+- type: entity
+  parent: VgParticleAcceleratorBase
+  id: VgParticleAcceleratorEmitterLeft
+  name: EM Containment Grid
+  components:
+  - type: Sprite
+    state: emitter_left
+  - type: VgParticleAcceleratorPart
+    part: EmitterLeft
+    reference: emitter_left
+
+- type: entity
+  parent: VgParticleAcceleratorBase
+  id: VgParticleAcceleratorEmitterRight
+  name: EM Containment Grid
+  components:
+  - type: Sprite
+    state: emitter_right
+  - type: VgParticleAcceleratorPart
+    part: EmitterRight
+    reference: emitter_right
+
+# vg13 /obj/machinery/particle_accelerator/control_box: area power, 500 W idle and 10 kW running.
+- type: entity
+  parent: VgParticleAcceleratorBase
+  id: VgParticleAcceleratorControlBox
+  name: Particle Accelerator Control Computer
+  description: This controls the density of the particles.
+  components:
+  - type: Sprite
+    state: control_box
+  - type: VgParticleAcceleratorPart
+    part: ControlBox
+    reference: control_box
+  - type: VgParticleAcceleratorControl
+  - type: ApcPowerReceiver
+    powerLoad: 0
+  - type: ExtensionCableReceiver
+  - type: PointLight
+    radius: 2
+    energy: 1
+    color: "#6496fa"
+    enabled: false
+  - type: UserInterface
+    interfaces:
+      enum.VgParticleAcceleratorUiKey.Key:
+        type: VgParticleAcceleratorBoundUserInterface
+
+# vg13 /obj/effect/accelerated_particle/wide: three tiles wide, flying the way its emitter faces.
+- type: entity
+  abstract: true
+  id: VgAcceleratedParticleBase
+  name: Accelerated Particles
+  description: Small things moving very fast.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: false
+  - type: Sprite
+    sprite: _VG/obj/machines/96x96particles.rsi
+    drawdepth: Effects
+    layers:
+    - state: particle1
+      shader: unshaded
+  - type: PointLight
+    radius: 3
+    energy: 1
+    color: "#9ee0ff"
+  - type: VgGlide
+  - type: VgAcceleratedParticle
+
+- type: entity
+  parent: VgAcceleratedParticleBase
+  id: VgAcceleratedParticleWeak
+  components:
+  - type: Sprite
+    layers:
+    - state: particle0
+      shader: unshaded
+  - type: VgAcceleratedParticle
+    energy: 10
+    range: 12
+
+- type: entity
+  parent: VgAcceleratedParticleBase
+  id: VgAcceleratedParticle
+  components:
+  - type: VgAcceleratedParticle
+    energy: 20
+    range: 16
+
+- type: entity
+  parent: VgAcceleratedParticleBase
+  id: VgAcceleratedParticleStrong
+  components:
+  - type: Sprite
+    layers:
+    - state: particle2
+      shader: unshaded
+  - type: VgAcceleratedParticle
+    energy: 30
+    range: 20
+
+- type: entity
+  parent: VgAcceleratedParticleBase
+  id: VgAcceleratedParticlePowerful
+  components:
+  - type: Sprite
+    layers:
+    - state: particle3
+      shader: unshaded
+  - type: VgAcceleratedParticle
+    energy: 100
+    range: 25

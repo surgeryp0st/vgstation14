@@ -1,6 +1,7 @@
 - type: entity
   parent: ParticleAcceleratorFinishedPart
-  id: ParticleAcceleratorControlBox
+  id: SS14ParticleAcceleratorControlBox # VG: dormant; ParticleAcceleratorControlBox is vg13's VgParticleAcceleratorControlBox
+  categories: [ HideSpawnMenu ] # VG
   name: PA control computer
   description: This controls the density of the particles.
   components:
@@ -76,7 +77,8 @@
 
 - type: entity
   parent: ParticleAcceleratorUnfinishedBase
-  id: ParticleAcceleratorControlBoxUnfinished
+  id: SS14ParticleAcceleratorControlBoxUnfinished # VG: dormant; ParticleAcceleratorControlBoxUnfinished is vg13's VgParticleAcceleratorControlBox
+  categories: [ HideSpawnMenu ] # VG
   name: PA control computer
   suffix: Unfinished
   description: This controls the density of the particles. It looks unfinished.
@@ -85,3 +87,14 @@
       sprite: Structures/Power/Generation/PA/control_box.rsi
     - type: Construction
       graph: ParticleAcceleratorControlBox
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgParticleAcceleratorControlBox
+  id: ParticleAcceleratorControlBox
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgParticleAcceleratorControlBox
+  id: ParticleAcceleratorControlBoxUnfinished
+  categories: [ HideSpawnMenu ]

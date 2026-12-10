@@ -233,19 +233,12 @@
 1	/obj/machinery/computer/prisoner
 1	/obj/machinery/computer/bhangmeter
 1	/obj/machinery/computer/borgupload
-1	/obj/machinery/particle_accelerator/control_box
-1	/obj/structure/particle_accelerator/particle_emitter/left
 1	/obj/machinery/bot/secbot/beepsky
 1	/obj/effect/landmark/start AI
-1	/obj/structure/particle_accelerator/end_cap
-1	/obj/structure/particle_accelerator/fuel_chamber
-1	/obj/structure/particle_accelerator/power_box
-1	/obj/structure/particle_accelerator/particle_emitter/center
 1	/obj/item/toy/gasha/engi
 1	/obj/machinery/bot/secbot
 1	/obj/item/weapon/secbot_assembly
 1	/obj/machinery/computer/aiupload/longrange
-1	/obj/structure/particle_accelerator/particle_emitter/right
 1	/obj/item/weapon/aiModule/standard/oxygen
 1	/obj/item/weapon/aiModule/targetted/oneHuman
 1	/obj/item/weapon/aiModule/purge

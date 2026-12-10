@@ -1,6 +1,7 @@
 - type: entity
   parent: ParticleAcceleratorFinishedPart
-  id: ParticleAcceleratorFuelChamber
+  id: SS14ParticleAcceleratorFuelChamber # VG: dormant; ParticleAcceleratorFuelChamber is vg13's VgParticleAcceleratorFuelChamber
+  categories: [ HideSpawnMenu ] # VG
   name: PA fuel chamber
   description: Formally known as the EM Acceleration Chamber. This is where the Alpha particles are accelerated to radical speeds.
   components:
@@ -15,7 +16,8 @@
 
 - type: entity
   parent: ParticleAcceleratorUnfinishedBase
-  id: ParticleAcceleratorFuelChamberUnfinished
+  id: SS14ParticleAcceleratorFuelChamberUnfinished # VG: dormant; ParticleAcceleratorFuelChamberUnfinished is vg13's VgParticleAcceleratorFuelChamber
+  categories: [ HideSpawnMenu ] # VG
   name: PA fuel chamber
   suffix: Unfinished
   description: Formally known as the EM Acceleration Chamber. This is where the Alpha particles are accelerated to radical speeds. It looks unfinished.
@@ -25,3 +27,14 @@
   - type: Construction
     graph: ParticleAcceleratorFuelChamber
   - type: MultipartMachinePart
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgParticleAcceleratorFuelChamber
+  id: ParticleAcceleratorFuelChamber
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgParticleAcceleratorFuelChamber
+  id: ParticleAcceleratorFuelChamberUnfinished
+  categories: [ HideSpawnMenu ]

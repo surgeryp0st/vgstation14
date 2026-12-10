@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/machines/particle_accelerator2.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "tank_holder",
+      "directions": 4
+    },
+    {
+      "name": "particle0",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "particle1",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "particle2",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "particle3",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "emitter_left",
+      "directions": 4
+    },
+    {
+      "name": "emitter_center",
+      "directions": 4
+    },
+    {
+      "name": "emitter_right",
+      "directions": 4
+    },
+    {
+      "name": "power_box",
+      "directions": 4
+    },
+    {
+      "name": "fuel_chamber",
+      "directions": 4
+    },
+    {
+      "name": "control_box",
+      "directions": 4
+    },
+    {
+      "name": "end_cap",
+      "directions": 4
+    },
+    {
+      "name": "emitter_leftw",
+      "directions": 4
+    },
+    {
+      "name": "emitter_centerw",
+      "directions": 4
+    },
+    {
+      "name": "emitter_rightw",
+      "directions": 4
+    },
+    {
+      "name": "power_boxw",
+      "directions": 4
+    },
+    {
+      "name": "fuel_chamberw",
+      "directions": 4
+    },
+    {
+      "name": "control_boxw",
+      "directions": 4
+    },
+    {
+      "name": "end_capw",
+      "directions": 4
+    },
+    {
+      "name": "emitter_leftc",
+      "directions": 4
+    },
+    {
+      "name": "emitter_centerc",
+      "directions": 4
+    },
+    {
+      "name": "emitter_rightc",
+      "directions": 4
+    },
+    {
+      "name": "power_boxc",
+      "directions": 4
+    },
+    {
+      "name": "fuel_chamberc",
+      "directions": 4
+    },
+    {
+      "name": "control_boxc"
+    },
+    {
+      "name": "end_capc",
+      "directions": 4
+    },
+    {
+      "name": "emitter_leftp",
+      "directions": 4
+    },
+    {
+      "name": "emitter_centerp",
+      "directions": 4
+    },
+    {
+      "name": "emitter_rightp",
+      "directions": 4
+    },
+    {
+      "name": "power_boxp",
+      "directions": 4
+    },
+    {
+      "name": "fuel_chamberp",
+      "directions": 4
+    },
+    {
+      "name": "control_boxp",
+      "directions": 4
+    },
+    {
+      "name": "ucontrol_boxp"
+    },
+    {
+      "name": "end_capp",
+      "directions": 4
+    },
+    {
+      "name": "emitter_leftp0",
+      "directions": 4
+    },
+    {
+      "name": "emitter_centerp0",
+      "directions": 4
+    },
+    {
+      "name": "emitter_rightp0",
+      "directions": 4
+    },
+    {
+      "name": "power_boxp0",
+      "directions": 4
+    },
+    {
+      "name": "fuel_chamberp0",
+      "directions": 4
+    },
+    {
+      "name": "control_boxp0",
+      "directions": 4
+    },
+    {
+      "name": "end_capp0",
+      "directions": 4
+    },
+    {
+      "name": "emitter_leftp1",
+      "directions": 4
+    },
+    {
+      "name": "emitter_centerp1",
+      "directions": 4
+    },
+    {
+      "name": "emitter_rightp1",
+      "directions": 4
+    },
+    {
+      "name": "power_boxp1",
+      "directions": 4
+    },
+    {
+      "name": "fuel_chamberp1",
+      "directions": 4
+    },
+    {
+      "name": "control_boxp1",
+      "directions": 4
+    },
+    {
+      "name": "end_capp1",
+      "directions": 4
+    },
+    {
+      "name": "emitter_leftp2",
+      "directions": 4
+    },
+    {
+      "name": "emitter_centerp2",
+      "directions": 4
+    },
+    {
+      "name": "emitter_rightp2",
+      "directions": 4
+    },
+    {
+      "name": "power_boxp2",
+      "directions": 4
+    },
+    {
+      "name": "fuel_chamberp2",
+      "directions": 4
+    },
+    {
+      "name": "control_boxp2",
+      "directions": 4
+    },
+    {
+      "name": "end_capp2",
+      "directions": 4
+    },
+    {
+      "name": "emitter_leftp3",
+      "directions": 4
+    },
+    {
+      "name": "emitter_centerp3",
+      "directions": 4
+    },
+    {
+      "name": "emitter_rightp3",
+      "directions": 4
+    },
+    {
+      "name": "power_boxp3",
+      "directions": 4
+    },
+    {
+      "name": "fuel_chamberp3",
+      "directions": 4
+    },
+    {
+      "name": "control_boxp3",
+      "directions": 4
+    },
+    {
+      "name": "end_capp3",
+      "directions": 4
+    }
+  ]
+}

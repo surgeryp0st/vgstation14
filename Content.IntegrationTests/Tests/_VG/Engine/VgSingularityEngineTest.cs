@@ -219,4 +219,86 @@ public sealed class VgSingularityEngineTest : InteractionTest
         await RunSeconds(3);
         Assert.That(c.CurrentSize, Is.EqualTo(1));
     }
+
+    /// <summary>A particle accelerator part is bolted, wired and closed, and taken back apart, with vg13's tools.</summary>
+    [Test]
+    public async Task ParticleAcceleratorPartBuilds()
+    {
+        await SpawnTarget("VgParticleAcceleratorEndCap");
+        var part = SEntMan.GetEntity(Target!.Value);
+        var comp = SEntMan.GetComponent<VgParticleAcceleratorPartComponent>(part);
+
+        await InteractUsing(Wrench);
+        Assert.That(comp.Construction, Is.EqualTo(1));
+        Assert.That(SEntMan.GetComponent<TransformComponent>(part).Anchored);
+        await InteractUsing("VgCableCoil", 5);
+        Assert.That(comp.Construction, Is.EqualTo(2));
+        await InteractUsing(Screw);
+        Assert.That(comp.Construction, Is.EqualTo(3));
+        await InteractUsing(Screw);
+        Assert.That(comp.Construction, Is.EqualTo(2));
+        await InteractUsing(Cut);
+        Assert.That(comp.Construction, Is.EqualTo(1));
+        await InteractUsing(Wrench);
+        Assert.That(comp.Construction, Is.EqualTo(0));
+        Assert.That(SEntMan.GetComponent<TransformComponent>(part).Anchored, Is.False);
+    }
+
+    /// <summary>
+    ///     An assembled accelerator facing south, scanned and switched on, fires particles from its centre emitter that
+    ///     charge the singularity generator in front of it until it becomes a singularity, which the particles feed.
+    /// </summary>
+    [Test]
+    public async Task ParticleAcceleratorMakesSingularity()
+    {
+        for (var x = 3; x <= 7; x++)
+        for (var y = -12; y <= 2; y++)
+            await SetTile(Plating, SEntMan.GetNetCoordinates(At(x, y)), MapData.Grid);
+
+        EntityUid control = default, gen = default;
+        await Server.WaitPost(() =>
+        {
+            EntityUid Part(string proto, int x, int y)
+            {
+                var uid = SEntMan.SpawnEntity(proto, At(x, y));
+                SEntMan.System<SharedTransformSystem>().AnchorEntity(uid);
+                SEntMan.GetComponent<VgParticleAcceleratorPartComponent>(uid).Construction = 3;
+                return uid;
+            }
+
+            Part("VgParticleAcceleratorEndCap", 5, 1);
+            Part("VgParticleAcceleratorFuelChamber", 5, 0);
+            Part("VgParticleAcceleratorPowerBox", 5, -1);
+            Part("VgParticleAcceleratorEmitterCenter", 5, -2);
+            Part("VgParticleAcceleratorEmitterLeft", 4, -2);
+            Part("VgParticleAcceleratorEmitterRight", 6, -2);
+            control = Part("VgParticleAcceleratorControlBox", 4, 0);
+            SEntMan.System<Content.Server.Power.EntitySystems.PowerReceiverSystem>().SetNeedsPower(control, false);
+            gen = SEntMan.SpawnEntity("VgSingularityGenerator", At(5, -6));
+        });
+        await RunTicks(5);
+
+        var pa = SEntMan.System<VgParticleAcceleratorSystem>();
+        var comp = SEntMan.GetComponent<VgParticleAcceleratorControlComponent>(control);
+        await Server.WaitPost(() => Assert.That(pa.Scan((control, comp)), "all six parts found"));
+        Assert.That(comp.Connected, Has.Count.EqualTo(6));
+
+        await Server.WaitPost(() =>
+        {
+            SEntMan.EventBus.RaiseLocalEvent(control, new VgParticleAcceleratorMessage(VgParticleAcceleratorAction.StrengthUp)
+                { Actor = SPlayer });
+            SEntMan.EventBus.RaiseLocalEvent(control, new VgParticleAcceleratorMessage(VgParticleAcceleratorAction.TogglePower)
+                { Actor = SPlayer });
+        });
+        Assert.That(comp.Active);
+        Assert.That(comp.Strength, Is.EqualTo(1));
+
+        // 20 energy a particle at most every 6 s: the generator needs ten.
+        await RunSeconds(70);
+        Assert.That(SEntMan.EntityExists(gen), Is.False, "the generator became a singularity");
+        var sing = SEntMan.EntityQuery<VgSingularityComponent>().Single();
+        var energy = sing.Energy;
+        await RunSeconds(13);
+        Assert.That(sing.Energy, Is.GreaterThan(energy - 2), "particles feed it faster than it loses energy");
+    }
 }

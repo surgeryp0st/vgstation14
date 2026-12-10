@@ -642,7 +642,8 @@ public sealed class VgSingularitySystem : EntitySystem
 
     /// <summary>
     ///     vg13 consume() and singularity_act(): a person is gibbed (20 energy; 100 for an engineer, -300 to 300 for a
-    ///     clown), a smaller or equal singularity merges in (half its energy), anything else is gone (2).
+    ///     clown), a smaller or equal singularity merges in (half its energy), an accelerated particle gives its energy,
+    ///     anything else is gone (2).
     /// </summary>
     public void Consume(Entity<VgSingularityComponent> ent, EntityUid other)
     {
@@ -654,6 +655,14 @@ public sealed class VgSingularitySystem : EntitySystem
             if (ent.Comp.CurrentSize < otherSing.CurrentSize)
                 return;
             ent.Comp.Energy += otherSing.Energy / 2;
+            QueueDel(other);
+            return;
+        }
+
+        // vg13 accelerated_particle/singularity_act(): its energy.
+        if (TryComp<VgAcceleratedParticleComponent>(other, out var particle))
+        {
+            ent.Comp.Energy += particle.Energy;
             QueueDel(other);
             return;
         }

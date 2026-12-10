@@ -350,13 +350,20 @@ atoms:
   /obj/structure/disposalpipe/broken: {drop: true}
   # vg13's outlet sits on a trunk, and an SS14 trunk already throws out whatever reaches the end of the line.
   /obj/structure/disposaloutlet: {drop: true}
-  # Engine machines both games have; SS14 behaviour. Not mapped: the particle accelerator (SS14 builds it from port/fore/
-  # starboard emitters around a control box), the thermoelectric generator and the antimatter engine (different layouts).
+  # Engine machines: vg13's emitter, field generator, singularity generator and particle accelerator; the rest SS14
+  # behaviour. Not mapped: the thermoelectric generator and the antimatter engine (different layouts).
   # SS14's emitter takes MV and its radiation collector HV, so on the converted maps they may sit on the wrong tier.
   /obj/machinery/power/rad_collector: {proto: RadiationCollector}
   /obj/machinery/power/emitter: {proto: VgEmitter, rot: dir, fields: {VgWrenchable: {anchored: "?anchored", state: state}}}
   /obj/machinery/field_generator: {proto: VgFieldGenerator, fields: {VgWrenchable: {anchored: "?anchored", state: state}}}
   /obj/machinery/the_singularitygen: {proto: VgSingularityGenerator, fields: {VgWrenchable: {anchored: "?anchored"}}}
+  /obj/structure/particle_accelerator/end_cap: {proto: VgParticleAcceleratorEndCap, rot: dir, fields: {VgParticleAcceleratorPart: {construction: construction_state}}}
+  /obj/structure/particle_accelerator/fuel_chamber: {proto: VgParticleAcceleratorFuelChamber, rot: dir, fields: {VgParticleAcceleratorPart: {construction: construction_state}}}
+  /obj/structure/particle_accelerator/power_box: {proto: VgParticleAcceleratorPowerBox, rot: dir, fields: {VgParticleAcceleratorPart: {construction: construction_state}}}
+  /obj/structure/particle_accelerator/particle_emitter/center: {proto: VgParticleAcceleratorEmitterCenter, rot: dir, fields: {VgParticleAcceleratorPart: {construction: construction_state}}}
+  /obj/structure/particle_accelerator/particle_emitter/left: {proto: VgParticleAcceleratorEmitterLeft, rot: dir, fields: {VgParticleAcceleratorPart: {construction: construction_state}}}
+  /obj/structure/particle_accelerator/particle_emitter/right: {proto: VgParticleAcceleratorEmitterRight, rot: dir, fields: {VgParticleAcceleratorPart: {construction: construction_state}}}
+  /obj/machinery/particle_accelerator/control_box: {proto: VgParticleAcceleratorControlBox, rot: dir, fields: {VgParticleAcceleratorPart: {construction: construction_state}}}
   /obj/machinery/power/solar_assembly: {proto: SolarAssembly}
   /obj/machinery/power/solar/control: {proto: ComputerSolarControl}
   /obj/machinery/computer/pda_terminal: {proto: VgPdaTerminal}

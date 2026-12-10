@@ -1,6 +1,7 @@
 - type: entity
   parent: ParticleAcceleratorFinishedPart
-  id: ParticleAcceleratorPowerBox
+  id: SS14ParticleAcceleratorPowerBox # VG: dormant; ParticleAcceleratorPowerBox is vg13's VgParticleAcceleratorPowerBox
+  categories: [ HideSpawnMenu ] # VG
   name: PA power box
   description: Formally known as the Particle Focusing EM Lens. This uses electromagnetic waves to focus the Alpha-Particles.
   components:
@@ -21,7 +22,8 @@
 
 - type: entity
   parent: ParticleAcceleratorUnfinishedBase
-  id: ParticleAcceleratorPowerBoxUnfinished
+  id: SS14ParticleAcceleratorPowerBoxUnfinished # VG: dormant; ParticleAcceleratorPowerBoxUnfinished is vg13's VgParticleAcceleratorPowerBox
+  categories: [ HideSpawnMenu ] # VG
   name: PA power box
   suffix: Unfinished
   description: Formally known as the Particle Focusing EM Lens. This uses electromagnetic waves to focus the Alpha-Particles. It looks unfinished.
@@ -31,3 +33,14 @@
   - type: Construction
     graph: ParticleAcceleratorPowerBox
   - type: MultipartMachinePart
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgParticleAcceleratorPowerBox
+  id: ParticleAcceleratorPowerBox
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgParticleAcceleratorPowerBox
+  id: ParticleAcceleratorPowerBoxUnfinished
+  categories: [ HideSpawnMenu ]

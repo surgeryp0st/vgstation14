@@ -1,6 +1,7 @@
 - type: entity
   parent: ParticleAcceleratorFinishedPart
-  id: ParticleAcceleratorEndCap
+  id: SS14ParticleAcceleratorEndCap # VG: dormant; ParticleAcceleratorEndCap is vg13's VgParticleAcceleratorEndCap
+  categories: [ HideSpawnMenu ] # VG
   name: PA end-cap
   description: Formally known as the Alpha Particle Generation Array. This is where Alpha particles are generated from [REDACTED].
   components:
@@ -18,7 +19,8 @@
 
 - type: entity
   parent: ParticleAcceleratorUnfinishedBase
-  id: ParticleAcceleratorEndCapUnfinished
+  id: SS14ParticleAcceleratorEndCapUnfinished # VG: dormant; ParticleAcceleratorEndCapUnfinished is vg13's VgParticleAcceleratorEndCap
+  categories: [ HideSpawnMenu ] # VG
   name: PA end-cap
   suffix: Unfinished
   description: Formally known as the Alpha Particle Generation Array. This is where Alpha particles are generated from [REDACTED]. It looks unfinished.
@@ -28,3 +30,14 @@
   - type: Construction
     graph: ParticleAcceleratorEndCap
   - type: MultipartMachinePart
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgParticleAcceleratorEndCap
+  id: ParticleAcceleratorEndCap
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgParticleAcceleratorEndCap
+  id: ParticleAcceleratorEndCapUnfinished
+  categories: [ HideSpawnMenu ]
