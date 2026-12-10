@@ -39,6 +39,7 @@ namespace Content.Server._VG.Engine;
 /// </summary>
 public sealed class VgEmitterSystem : EntitySystem
 {
+    [Dependency] private Content.Server._VG.Atmos.VgIdTagMultitoolSystem _idTags = default!;
     [Dependency] private AccessReaderSystem _access = default!;
     [Dependency] private AppearanceSystem _appearance = default!;
     [Dependency] private DamageableSystem _damageable = default!;
@@ -138,6 +139,8 @@ public sealed class VgEmitterSystem : EntitySystem
     /// <summary>vg13 attackby() with an ID: lock the controls while it runs.</summary>
     private void OnInteractUsing(Entity<VgEmitterComponent> ent, ref InteractUsingEvent args)
     {
+        // vg13: a multitool sets the ID tag automation consoles know it by.
+        _idTags.TryRetag(ent, ref args);
         if (args.Handled || !(HasComp<IdCardComponent>(args.Used) || HasComp<PdaComponent>(args.Used)))
             return;
         args.Handled = true;

@@ -102,6 +102,52 @@ public sealed class VgAirControlSystem : EntitySystem
             gases);
     }
 
+    /// <summary>
+    ///     vg13 sensor_information[tag][field] as an automations console reads it: pressure and temperature (to 0.1)
+    ///     or a gas's share in percent (to 0.1), from the sensor with that id_tag on the grid; a gas the sensor
+    ///     doesn't watch reads 0, and null is a sensor or reading that isn't there.
+    /// </summary>
+    public float? SensorValue(EntityUid? grid, string tag, string field)
+    {
+        if (tag.Length == 0)
+            return null;
+        EntityUid? found = null;
+        var query = EntityQueryEnumerator<VgIdTagComponent, VgGasSensorComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var idTag, out _, out var xform))
+        {
+            if (idTag.IdTag == tag && xform.GridUid == grid)
+            {
+                found = uid;
+                break;
+            }
+        }
+        if (found is not { } sensor)
+            return null;
+
+        var metrics = Comp<VgGasSensorComponent>(sensor).Metrics;
+        var air = TryComp<VgMeterComponent>(sensor, out var meter)
+            ? _meters.Air((sensor, meter))
+            : _atmos.GetContainingMixture(sensor, excite: false);
+        if (air == null)
+            return null;
+        switch (field)
+        {
+            case "pressure":
+                return metrics.Contains("pressure") ? MathF.Round(air.Pressure * 10f) / 10f : null;
+            case "temperature":
+                return metrics.Contains("temperature") ? MathF.Round(air.Temperature * 10f) / 10f : null;
+        }
+        foreach (var (id, gas, _) in NoteworthyGases)
+        {
+            if (id != field)
+                continue;
+            if (!metrics.Contains(id) || air.TotalMoles <= 0f)
+                return 0f;
+            return MathF.Round(100f * air.GetMoles(gas) / air.TotalMoles * 10f) / 10f;
+        }
+        return null;
+    }
+
     private VgAirControlDevice Input(VgAirControlComponent comp)
     {
         if (comp.InputTag.Length == 0)

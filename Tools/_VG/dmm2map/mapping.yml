@@ -307,14 +307,14 @@ atoms:
   /obj/machinery/atmospherics/pipe/manifold4w/scrubbers: {pipe: manifold4w, color: "#B70000"}
   /obj/machinery/atmospherics/pipe/cap: {pipe: unary, color: "#B4B4B4"}
   /obj/machinery/atmospherics/unary/vent_pump: {proto: GasVentPump, rot: dir, id_tag: VgIdTag}
-  /obj/machinery/atmospherics/unary/vent_scrubber: {proto: GasVentScrubber, rot: dir}
+  /obj/machinery/atmospherics/unary/vent_scrubber: {proto: GasVentScrubber, rot: dir, id_tag: VgIdTag}
   /obj/machinery/atmospherics/unary/portables_connector: {proto: GasPort, rot: dir}
   # Devices that sit in a pipe line. vg13's binary devices take gas in opposite their dir and put it out along it, which
   # is SS14's inlet/outlet orientation at rotation 0 (facing south). Pumps start off and valves closed, as in vg13.
-  /obj/machinery/atmospherics/binary/pump: {proto: GasPressurePump, rot: dir, enabled: GasPressurePump}
-  /obj/machinery/atmospherics/binary/volume_pump: {proto: GasVolumePump, rot: dir, enabled: GasVolumePump}
+  /obj/machinery/atmospherics/binary/pump: {proto: GasPressurePump, rot: dir, enabled: GasPressurePump, id_tag: VgIdTag}
+  /obj/machinery/atmospherics/binary/volume_pump: {proto: GasVolumePump, rot: dir, enabled: GasVolumePump, id_tag: VgIdTag}
   /obj/machinery/atmospherics/binary/valve: {proto: GasValve, rot: dir, valve: true}
-  /obj/machinery/atmospherics/binary/valve/digital: {proto: SignalControlledValve, rot: dir}
+  /obj/machinery/atmospherics/binary/valve/digital: {proto: SignalControlledValve, rot: dir, id_tag: VgIdTag}
   /obj/machinery/atmospherics/binary/dp_vent_pump: {proto: GasDualPortVentPump, rot: dir, id_tag: VgIdTag, vent_off: true}
   /obj/machinery/atmospherics/trinary/filter: {proto: GasFilter, rot: dir}
   /obj/machinery/atmospherics/trinary/filter/mirrored: {proto: GasFilterFlipped, rot: dir}
@@ -355,7 +355,7 @@ atoms:
   /obj/machinery/power/generator: {proto: VgTeg, rot: dir, fields: {VgWrenchable: {anchored: "?anchored"}}}
   /obj/machinery/atmospherics/binary/circulator: {proto: VgCirculator, rot: dir, fields: {VgWrenchable: {anchored: "?anchored"}}}
   /obj/machinery/power/rad_collector: {proto: VgRadCollector, fields: {VgWrenchable: {anchored: "?anchored"}}}
-  /obj/machinery/power/emitter: {proto: VgEmitter, rot: dir, fields: {VgWrenchable: {anchored: "?anchored", state: state}}}
+  /obj/machinery/power/emitter: {proto: VgEmitter, rot: dir, id_tag: VgIdTag, fields: {VgWrenchable: {anchored: "?anchored", state: state}}}
   /obj/machinery/field_generator: {proto: VgFieldGenerator, fields: {VgWrenchable: {anchored: "?anchored", state: state}}}
   /obj/machinery/the_singularitygen: {proto: VgSingularityGenerator, fields: {VgWrenchable: {anchored: "?anchored"}}}
   /obj/structure/particle_accelerator/end_cap: {proto: VgParticleAcceleratorEndCap, rot: dir, fields: {VgParticleAcceleratorPart: {construction: construction_state}}}
@@ -685,6 +685,9 @@ atoms:
   /obj/item/toy/balloon/glove: {proto: VgBalloonGlove}
   /obj/item/weapon/storage/box/balloons: {proto: VgBoxBalloons}
   /obj/machinery/computer/general_air_control: {proto: VgGeneralAirControl, name: true, air_control: true}
+  /obj/machinery/computer/general_air_control/atmos_automation: {proto: VgAutomationConsole}
+  /obj/machinery/computer/general_air_control/atmos_automation/burnchamber: {proto: VgAutomationConsoleBurnChamber}
+  /obj/machinery/computer/general_air_control/atmos_automation/air_mixing: {proto: VgAutomationConsoleAirMixing}
   /obj/machinery/computer/general_air_control/large_tank_control: {proto: VgLargeTankControl, name: true, air_control: true}
   /obj/machinery/computer/med_data: {proto: ComputerMedicalRecords}
   /obj/machinery/computer/crew: {proto: ComputerCrewMonitoring}

@@ -261,17 +261,21 @@ def var_flag(atom, name):
 
 def device_state(rule, atom):
     """Extra components setting a pump's or valve's initial state from the vg13 vars (vg13 starts them off/closed)."""
+    lines = []
     if "enabled" in rule:
-        return ["    - type: " + rule["enabled"], f"      enabled: {str(var_flag(atom, 'on')).lower()}"]
+        lines += ["    - type: " + rule["enabled"], f"      enabled: {str(var_flag(atom, 'on')).lower()}"]
     if "id_tag" in rule:
-        # `id_tag: Component` copies vg13's id_tag onto that component's idTag (flashers and their buttons).
+        # `id_tag: Component` copies vg13's id_tag onto that component's idTag (flashers and their buttons; pumps
+        # and the other devices automation consoles drive).
         tag = atom.vars.get("id_tag", "").strip().strip('"') or rule.get("tag", "")
         if not tag:
-            return None
-        lines = ["    - type: " + rule["id_tag"], f"      idTag: {json.dumps(tag)}"]
+            return lines or None
+        lines += ["    - type: " + rule["id_tag"], f"      idTag: {json.dumps(tag)}"]
         if rule.get("on_var") and var_flag_value(atom, "on") is not None:
             # `on_var: true` also copies vg13's on var (igniters mapped off).
             lines.append(f"      on: {str(var_flag_value(atom, 'on')).lower()}")
+        return lines
+    if lines:
         return lines
     if rule.get("valve"):
         is_open = atom.path.endswith("/open") or var_flag(atom, "openDuringInit") or var_flag(atom, "open")

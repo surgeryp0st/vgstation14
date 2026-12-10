@@ -66,3 +66,51 @@
   components:
   - type: VgAirControl
     tankControl: true
+
+# vg13 atmos_automation: the Atmospherics Automations Console (VgAutomationSystem).
+- type: entity
+  parent: VgGeneralAirControl
+  id: VgAutomationConsole
+  name: Atmospherics Automations Console
+  components:
+  - type: Sprite
+    sprite: _VG/obj/computer.rsi
+    noRot: true
+    layers:
+    - state: aac
+      map: ["screen"]
+  - type: Icon
+    sprite: _VG/obj/computer.rsi
+    state: aac
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VgAutomationVisuals.Running:
+        screen:
+          True: { state: aac_active }
+          False: { state: aac }
+  - type: VgAutomationConsole
+  - type: ActivatableUI
+    key: enum.VgAutomationUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.VgAutomationUiKey.Key:
+        type: VgAutomationBoundUserInterface
+
+# vg13 atmos_automation/burnchamber: the burn chamber's console, set to keep its fuel injector on below 400 K.
+- type: entity
+  parent: VgAutomationConsole
+  id: VgAutomationConsoleBurnChamber
+  suffix: burn chamber
+  components:
+  - type: VgAutomationConsole
+    preset: burnchamber
+
+# vg13 atmos_automation/air_mixing: an air mix tank's console (oxygen and nitrogen injectors, the outlet vent).
+- type: entity
+  parent: VgAutomationConsole
+  id: VgAutomationConsoleAirMixing
+  suffix: air mixing
+  components:
+  - type: VgAutomationConsole
+    preset: air_mixing
