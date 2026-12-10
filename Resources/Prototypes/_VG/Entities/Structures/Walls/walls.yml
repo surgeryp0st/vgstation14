@@ -2,15 +2,43 @@
 # BYOND dirs of the neighbours it joins. Plain and reinforced walls join each other; shuttle walls join shuttle walls,
 # doors, grilles and the shuttle's own structures (engines, diagonal walls). SS14 behaviour, vg13 icons.
 
+# vg13 /turf/simulated/wall and r_wall: built and taken apart by VgStructureSystem (a welder for a plain wall, vg13's
+# d_state steps for a reinforced one), not SS14's construction graph.
 - type: entity
-  parent: WallSolid
+  parent: [ BaseWall, StructureHealthWall ]
   id: VgWall
+  name: wall
+  description: A huge chunk of metal used to separate rooms.
   components:
   - type: Sprite
     sprite: _VG/turf/walls.rsi
   - type: Icon
     sprite: _VG/turf/walls.rsi
     state: metal0
+  - type: WallReplacementMarker
+  - type: Damageable
+    damageModifierSet: SteelStaticMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 250
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          VgGirder:
+            min: 1
+            max: 1
+          SheetSteel1:
+            min: 2
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: VgWall
+  - type: Appearance
   - type: IconSmooth
     key: vgWall
     states:
@@ -19,14 +47,42 @@
       mask: [ vgWall ]
 
 - type: entity
-  parent: WallReinforced
+  parent: [ BaseWall, StructureHealthWallStrong ]
   id: VgWallReinforced
+  name: reinforced wall
+  description: A huge chunk of reinforced metal and anchored rods used to separate rooms and keep all but the most equipped crewmen out.
   components:
   - type: Sprite
     sprite: _VG/turf/walls.rsi
   - type: Icon
     sprite: _VG/turf/walls.rsi
     state: rwall0
+  - type: Damageable
+    damageModifierSet: PlasteelStaticMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 350
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          VgGirderReinforced:
+            min: 1
+            max: 1
+          SheetPlasteel1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: VgWall
+    reinforced: true
+    sheet: Plasteel
+    girder: VgGirderReinforced
+  - type: Appearance
   - type: IconSmooth
     key: vgWall
     states:

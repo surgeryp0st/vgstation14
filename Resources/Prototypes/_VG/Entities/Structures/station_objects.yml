@@ -122,10 +122,12 @@
       - ReagentId: virusfood
         Quantity: 1000
 
-# vg13 /obj/structure/girder and girder/reinforced (structures.dmi).
+# vg13 /obj/structure/girder and girder/reinforced (girders.dm, structures.dmi): built and taken apart by
+# VgStructureSystem, not SS14's construction graph.
 - type: entity
-  parent: Girder
+  parent: [ BaseGirder, StructureHealthBarrier ]
   id: VgGirder
+  name: girder
   components:
   - type: Sprite
     sprite: _VG/obj/structures.rsi
@@ -134,18 +136,40 @@
   - type: Icon
     sprite: _VG/obj/structures.rsi
     state: girder
+  - type: Appearance
+  - type: VgGirder
+  - type: Damageable
+    damageModifierSet: SteelStaticMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 30
 
 - type: entity
-  parent: ReinforcedGirder
+  parent: VgGirder
   id: VgGirderReinforced
+  name: reinforced girder
   components:
   - type: Sprite
-    sprite: _VG/obj/structures.rsi
     state: reinforced
-    noRot: true
   - type: Icon
-    sprite: _VG/obj/structures.rsi
     state: reinforced
+  - type: VgGirder
+    state: 2
 
 # vg13 /obj/structure/wc/sink (watercloset.dmi): stands against a wall, facing away from it by its dir.
 - type: entity
