@@ -481,3 +481,9 @@ CircuitImprinter: VgCircuitImprinter
 ResearchAndDevelopmentServer: VgRdServer
 ExosuitFabricator: VgMechFab
 ExosuitFabricatorMachineCircuitboard: VgCircuitboardMechfab
+
+# Exosuits (vg13's replace SS14's mechs; the user, 2026-12-09)
+MechRipley: VgMechWorkingRipley
+MechRipleyBattery: VgMechWorkingRipley
+MechHonker: VgMechCombatHonker
+MechHonkerBattery: VgMechCombatHonker

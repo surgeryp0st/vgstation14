@@ -116,7 +116,8 @@
           collection: MetalBreak
 
 - type: entity
-  id: MechRipley
+  id: SS14MechRipley # VG: dormant; MechRipley is vg13's VgMechWorkingRipley
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseMech
   name: Ripley APLU
   description: Versatile and lightly armored, the Ripley is useful for almost any heavy work scenario. The "APLU" stands for Autonomous Power Loading Unit.
@@ -160,8 +161,9 @@
     baseSprintSpeed: 3.6
 
 - type: entity
-  id: MechRipleyBattery
-  parent: MechRipley
+  id: SS14MechRipleyBattery # VG: dormant; MechRipleyBattery is vg13's VgMechWorkingRipley
+  categories: [ HideSpawnMenu ] # VG
+  parent: SS14MechRipley
   suffix: Battery
   components:
   - type: ContainerFill
@@ -172,7 +174,8 @@
 # TODO: have a whitelist for honker equipment
 - type: entity
   parent: BaseMech
-  id: MechHonker
+  id: SS14MechHonker # VG: dormant; MechHonker is vg13's VgMechCombatHonker
+  categories: [ HideSpawnMenu ] # VG
   name: H.O.N.K.
   description: "Produced by \"Tyranny of Honk, INC\", this exosuit is designed as heavy clown-support. Used to spread the fun and joy of life. HONK!"
   components:
@@ -208,8 +211,9 @@
     blockedHands: 2
 
 - type: entity
-  parent: MechHonker
-  id: MechHonkerBattery
+  parent: SS14MechHonker
+  id: SS14MechHonkerBattery # VG: dormant; MechHonkerBattery is vg13's VgMechCombatHonker
+  categories: [ HideSpawnMenu ] # VG
   suffix: Battery
   components:
   - type: ContainerFill
@@ -349,3 +353,24 @@
     containers:
       mech-battery-slot:
       - PowerCellHigh
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgMechWorkingRipley
+  id: MechRipley
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgMechWorkingRipley
+  id: MechRipleyBattery
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgMechCombatHonker
+  id: MechHonker
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgMechCombatHonker
+  id: MechHonkerBattery
+  categories: [ HideSpawnMenu ]

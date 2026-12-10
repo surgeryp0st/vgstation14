@@ -287,8 +287,14 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         tile.BufferedKeys = MoveButtons.None;
 
         // Vehicles, office chairs and space are the server's alone.
-        if (predicting && (HasComp<VgVehicleComponent>(uid) || HasComp<VgOfficeChairComponent>(uid) || weightless))
+        if (predicting && (HasComp<VgVehicleComponent>(uid) || HasComp<VgOfficeChairComponent>(uid) || HasComp<Content.Shared._VG.Robotics.VgMechComponent>(uid) || weightless))
             return true;
+
+        if (HasComp<Content.Shared._VG.Robotics.VgMechComponent>(uid))
+        {
+            MechMove(uid, tile, dir, weightless);
+            return true;
+        }
 
         var running = mover != null && stepKey != MoveButtons.None ? mover.Sprinting : sprint.LengthSquared() > walk.LengthSquared();
         var delay = TryComp<VgVehicleComponent>(uid, out var vgVehicle) ? VehicleDelay(uid, vgVehicle) : Delay(uid, running);

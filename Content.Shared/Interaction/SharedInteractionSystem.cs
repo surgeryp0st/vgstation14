@@ -73,6 +73,7 @@ namespace Content.Shared.Interaction
         [Dependency] private TagSystem _tagSystem = default!;
         [Dependency] private Content.Shared._VG.Combat.VgCombatSystem _vgCombat = default!; // VG
         [Dependency] private Content.Shared._VG.Interaction.VgAdjacencySystem _vgAdjacency = default!; // VG
+        [Dependency] private Content.Shared._VG.Robotics.SharedVgMechSystem _vgMech = default!; // VG
         [Dependency] private UseDelaySystem _useDelay = default!;
 
         [Dependency] private EntityQuery<IgnoreUIRangeComponent> _ignoreUiRangeQuery = default!;
@@ -393,6 +394,10 @@ namespace Content.Shared.Interaction
             bool checkAccess = true,
             bool checkCanUse = true)
         {
+            // VG: vg13 /obj/mecha/click_action(): an exosuit pilot's clicks are the exosuit's.
+            if (!altInteract && _vgMech.TryPilotClick(user, coordinates, target))
+                return;
+
             if (_relayQuery.TryComp(user, out var relay) && relay.RelayEntity is not null)
             {
                 // TODO this needs to be handled better. This probably bypasses many complex can-interact checks in weird roundabout ways.

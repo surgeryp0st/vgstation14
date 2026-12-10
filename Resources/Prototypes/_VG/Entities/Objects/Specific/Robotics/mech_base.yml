@@ -1,0 +1,108 @@
+# vg13 /obj/mecha: what every exosuit has besides its vg13 numbers (mechs.yml, generated). The pilot sits in SS14's
+# container vehicle seat; VgMechSystem does the rest.
+- type: entity
+  abstract: true
+  id: VgMechBase
+  name: exosuit
+  components:
+  - type: Sprite
+    sprite: _VG/mecha/mecha.rsi
+    drawdepth: Mobs
+    noRot: true
+  - type: Appearance
+  - type: Clickable
+  - type: InteractionOutline
+  - type: InputMover
+  - type: Vehicle
+    canAttack: false
+    operatorWhitelist:
+      components:
+      - HumanoidProfile
+  - type: ContainerVehicle
+    containerId: vg-mech-pilot
+  - type: ContainerVehicleEntry
+    entryDelay: 4
+    exitDelay: 0
+  - type: VehicleHandBlocker
+    blockedHands: 2
+  - type: VgMech
+  - type: VgGlide
+  - type: VgTileMover
+  - type: PowerCellSlot
+    cellSlotId: vg-mech-cell
+  - type: ItemSlots
+    slots:
+      vg-mech-cell:
+        name: power-cell-slot-component-slot-name-default
+        locked: true
+        whitelist:
+          components:
+          - Battery
+  - type: ContainerContainer
+    containers:
+      vg-mech-pilot: !type:ContainerSlot
+      vg-mech-cell: !type:ContainerSlot
+  - type: Physics
+    bodyType: KinematicController
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        density: 1000
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+  - type: GuideHelp
+    guides:
+    - Robotics
+  - type: Occluder # vg13 opacity = 1
+    boundingBox: -0.45,-0.45,0.45,0.45
+
+# vg13 /obj/effect/decal/mecha_wreckage: dense, pushable, salvaged with a welder, wirecutters and a crowbar.
+- type: entity
+  abstract: true
+  id: VgMechWreckageBase
+  name: Exosuit wreckage
+  description: Remains of some unfortunate mecha. Completely unrepairable.
+  components:
+  - type: Sprite
+    sprite: _VG/mecha/mecha.rsi
+    drawdepth: Mobs
+    noRot: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: VgMechWreckage
+  - type: Pullable
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 1000
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+
+# vg13 /obj/item/weapon/cell/high/mecha: the cell an exosuit is built with, 15000 units of 0.72 J.
+- type: entity
+  parent: PowerCellHigh
+  id: VgPowerCellMecha
+  name: custom high-capacity power cell
+  components:
+  - type: Battery
+    maxCharge: 10800
+    startingCharge: 10800
+

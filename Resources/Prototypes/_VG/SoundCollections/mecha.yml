@@ -1,0 +1,6 @@
+# vg13 mechstep_sound (code/game/sound.dm)
+- type: soundCollection
+  id: VgMechStep
+  files:
+  - /Audio/_VG/mecha/mechstep1.ogg
+  - /Audio/_VG/mecha/mechstep2.ogg

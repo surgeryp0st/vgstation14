@@ -93,7 +93,7 @@
           amount: 2
         - id: FlashlightLantern
         - id: LightReplacerFilled
-        - id: WireBrush
+        # VG: no wire brush, vg13's janitorial belt holds six things
 
 - type: entity
   parent: ClothingBeltMedical
