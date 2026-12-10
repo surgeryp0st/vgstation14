@@ -28,6 +28,7 @@ export PATH=$HOME/.dotnet:$PATH DOTNET_ROOT=$HOME/.dotnet MSBUILDDISABLENODEREUS
 - CI builds `DebugOpt` with `/p:WarningsAsErrors=nullable` and maps NUnit warnings to failures.
 - RSI validation: `python3 RobustToolbox/Schemas/validate_rsis.py Resources/` (needs `pillow` and `jsonschema`)
 - Convert vg13 icons: `python3 Tools/_VG/dmi2rsi.py ../vgstation13/icons/obj/foo.dmi Resources/Textures/_VG/obj/foo.rsi [--states a b]`, or `--batch <dir> <outdir>`. Converted sprites mirror vg13's `icons/` layout under `Resources/Textures/_VG/`.
+- Offline renders (look at UI and sprite work in pixels, never at the user's screen): `Tools/_VG/render/render.ps1 -Job <job.yml> [-Out dir] [-NoBuild]` runs the real client on a hidden Windows desktop and writes PNGs of NanoUI windows (sample or dumped data, buttons pressed by text, so dialogs they open too), entity sprites and approximate map areas; the job format is in `Content.Client/_VG/Render/VgRenderRunner.cs`. `Tools/_VG/render/dump.ps1 -Entities VgSupplyConsole,... -Out dir` saves a machine's live NanoUI data for it. Example: `Tools/_VG/render/examples/supply.yml`.
 
 ## Architecture
 

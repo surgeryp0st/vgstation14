@@ -22,7 +22,7 @@ public sealed partial class ItemMapperSystem : SharedItemMapperSystem
     {
         if (TryComp<SpriteComponent>(uid, out var sprite))
         {
-            component.RSIPath ??= sprite.BaseRSI!.Path;
+            component.RSIPath ??= sprite.BaseRSI?.Path; // VG: null-safe, a map loaded on the client (vg_render) starts entities before their sprite's base RSI is set
         }
     }
 

@@ -1,0 +1,10 @@
+renders:
+- name: atm
+  nano: atm
+  sample: atm
+- name: list
+  list: { title: Supply console, prompt: "Sort the catalogue by?", choices: [Name, Cost, Group], selected: 0 }
+- name: crowbar
+  entity: Crowbar
+  scale: 4
+  dirs: [south, north]

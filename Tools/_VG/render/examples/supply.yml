@@ -1,0 +1,20 @@
+# The supply console and the merch computer with data dumped from the server (dump.ps1), the sort dialog the
+# catalogue's "Sort:" button opens, a sprite and a corner of Box.
+#   .\Tools\_VG\render\dump.ps1 -Entities VgSupplyConsole,VgMerchComputer -Out Tools\_VG\render\examples
+#   .\Tools\_VG\render\render.ps1 -Job Tools\_VG\render\examples\supply.yml
+renders:
+- name: supply_console
+  data: VgSupplyConsole.json
+- name: supply_console_sort
+  data: VgSupplyConsole.json
+  press: [ "Sort:" ]
+- name: merch_computer
+  data: VgMerchComputer.json
+- name: crowbar
+  entity: Crowbar
+  scale: 4
+  dirs: [south, north, east, west]
+- name: box_cargo # approximate: no server, so appearance-driven looks can be off
+  map: /Maps/_VG/tgstation.yml
+  near: VgSupplyConsole
+  tiles: [17, 13]
