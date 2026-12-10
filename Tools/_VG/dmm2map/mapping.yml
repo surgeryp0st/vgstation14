@@ -373,6 +373,8 @@ atoms:
   /obj/machinery/computer/supermatter: {proto: VgSupermatterMonitor, id_tag: VgIdTag}
   # vg13's gas turbine: the compressor faces where it draws from, the turbine where it vents.
   /obj/machinery/compressor: {proto: VgCompressor, rot: dir}
+  /obj/machinery/pipedispenser: {proto: VgPipeDispenser}
+  /obj/machinery/pipedispenser/disposal: {proto: VgDisposalPipeDispenser}
   /obj/machinery/power/turbine: {proto: VgTurbine, rot: dir}
   /obj/machinery/computer/turbine_computer: {proto: VgTurbineComputer, id_tag: VgIdTag}
   /obj/machinery/am_shielding/map: {proto: VgAmShielding}

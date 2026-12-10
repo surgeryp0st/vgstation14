@@ -1,0 +1,278 @@
+# vg13's pipe dispensers (code/game/machinery/ATMOSPHERICS/pipe/pipe_dispenser.dm), RPD (code/modules/RCD/RPD.dm) and the
+# meter and gas sensor fittings (pipe/construction.dm): VgPipeDispenserSystem. A pipe or device they make is SS14's own,
+# left unanchored.
+
+- type: vgPipeSchematics
+  id: VgPipeDispenser
+  categories:
+  - name: Regular pipes
+    schematics:
+    - { name: Pipe, proto: GasPipeStraight, shape: Straight }
+    - { name: Bent Pipe, proto: GasPipeBend, shape: Bent, dir: 5 }
+    - { name: Manifold, proto: GasPipeTJunction, shape: Manifold }
+    - { name: Manual Valve, proto: GasValve }
+    - { name: Digital Valve, proto: SignalControlledValve }
+    - { name: Pipe Cap, proto: GasPipeHalf }
+    - { name: 4-Way Manifold, proto: GasPipeFourway, shape: None }
+  - name: Devices
+    schematics:
+    - { name: Connector, proto: GasPort }
+    - { name: Unary Vent, proto: GasVentPump }
+    - { name: Passive Vent, proto: GasPassiveVent }
+    - { name: Gas Pump, proto: GasPressurePump }
+    - { name: Passive Gate, proto: GasPassiveGate }
+    - { name: Volume Pump, proto: GasVolumePump }
+    - { name: Scrubber, proto: GasVentScrubber }
+    - { name: Meter, proto: VgPipeMeter, shape: None, wait: 1.5 }
+    - { name: Gas Sensor, proto: VgPipeGasSensor, shape: None, wait: 1.5 }
+    - { name: Gas Filter, proto: GasFilter }
+    - { name: "Gas Filter [M]", proto: GasFilterFlipped }
+    - { name: Gas Mixer, proto: GasMixer }
+    - { name: "Gas Mixer [M]", proto: GasMixerFlipped }
+    - { name: Injector, proto: GasOutletInjector }
+    - { name: Dual-Port Vent, proto: GasDualPortVentPump }
+  - name: Heat exchange
+    schematics:
+    - { name: Pipe, proto: HeatExchanger, shape: Straight }
+    - { name: Bent Pipe, proto: HeatExchangerBend, shape: Bent, dir: 5 }
+
+- type: vgPipeSchematics
+  id: VgDisposalPipeDispenser
+  categories:
+  - name: Disposal Pipes
+    schematics:
+    - { name: Pipe, proto: DisposalPipe, dir: 2 }
+    - { name: Bent Pipe, proto: DisposalBend, dir: 2 }
+    - { name: Junction, proto: DisposalJunction, dir: 2 }
+    - { name: Y-Junction, proto: DisposalYJunction, dir: 2 }
+    - { name: Trunk, proto: DisposalTrunk, dir: 2 }
+    - { name: Bin, proto: VgDisposalUnit, shape: None }
+
+# vg13's RPD schematics: the dispensers' and the sorting junction.
+- type: vgPipeSchematics
+  id: VgRpd
+  categories:
+  - name: Regular pipes
+    schematics:
+    - { name: Pipe, proto: GasPipeStraight, shape: Straight }
+    - { name: Bent Pipe, proto: GasPipeBend, shape: Bent, dir: 5 }
+    - { name: Manifold, proto: GasPipeTJunction, shape: Manifold }
+    - { name: Manual Valve, proto: GasValve }
+    - { name: Digital Valve, proto: SignalControlledValve }
+    - { name: Pipe Cap, proto: GasPipeHalf }
+    - { name: 4-Way Manifold, proto: GasPipeFourway, shape: None }
+  - name: Devices
+    schematics:
+    - { name: Connector, proto: GasPort }
+    - { name: Unary Vent, proto: GasVentPump }
+    - { name: Passive Vent, proto: GasPassiveVent }
+    - { name: Gas Pump, proto: GasPressurePump }
+    - { name: Passive Gate, proto: GasPassiveGate }
+    - { name: Volume Pump, proto: GasVolumePump }
+    - { name: Scrubber, proto: GasVentScrubber }
+    - { name: Pipe meter, proto: VgPipeMeter, shape: None }
+    - { name: Gas sensor, proto: VgPipeGasSensor, shape: None }
+    - { name: Gas Filter, proto: GasFilter }
+    - { name: "Gas Filter [M]", proto: GasFilterFlipped }
+    - { name: Gas Mixer, proto: GasMixer }
+    - { name: "Gas Mixer [M]", proto: GasMixerFlipped }
+    - { name: Injector, proto: GasOutletInjector }
+    - { name: Dual-Port Vent, proto: GasDualPortVentPump }
+  - name: H/E Pipes
+    schematics:
+    - { name: Pipe, proto: HeatExchanger, shape: Straight }
+    - { name: Bent Pipe, proto: HeatExchangerBend, shape: Bent, dir: 5 }
+  - name: Disposal Pipes
+    schematics:
+    - { name: Pipe, proto: DisposalPipe, dir: 2 }
+    - { name: Bent Pipe, proto: DisposalBend, dir: 2 }
+    - { name: Junction, proto: DisposalJunction, dir: 2 }
+    - { name: Y-Junction, proto: DisposalYJunction, dir: 2 }
+    - { name: Trunk, proto: DisposalTrunk, dir: 2 }
+    - { name: Bin, proto: VgDisposalUnit, shape: None }
+    - { name: Sorting Junction, proto: DisposalRouter, dir: 2 }
+
+# vg13 /obj/machinery/pipedispenser
+- type: entity
+  parent: [ StructureHealthMachineStrong, ConstructibleMachine ]
+  id: VgPipeDispenser
+  name: Pipe Dispenser
+  description: A machine that fabricates atmospherical pipes and devices.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Sprite
+    sprite: _VG/obj/stationobjs.rsi
+    noRot: true
+    state: pipe_d
+  - type: VgWrenchable
+    anchored: true
+  - type: Pullable
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: VgPipeDispenser
+    schematics: VgPipeDispenser
+  - type: UserInterface
+    interfaces:
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        interactionRange: 1.5
+        requireInputValidation: false
+  - type: VgNanoUi
+    template: pipe_dispenser
+    title: Pipe Dispenser
+    width: 420
+    height: 620
+  - type: Machine
+    board: VgPipeDispenserMachineCircuitboard
+
+# vg13 /obj/machinery/pipedispenser/disposal
+- type: entity
+  parent: VgPipeDispenser
+  id: VgDisposalPipeDispenser
+  name: Disposal Pipe Dispenser
+  description: A machine that fabricates disposals pipes and devices.
+  components:
+  - type: VgPipeDispenser
+    schematics: VgDisposalPipeDispenser
+    wait: 1.5
+  - type: VgNanoUi
+    template: pipe_dispenser
+    title: Disposal Pipe Dispenser
+    width: 300
+    height: 320
+  - type: Machine
+    board: VgDisposalPipeDispenserMachineCircuitboard
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: VgPipeDispenserMachineCircuitboard
+  name: Circuit Board (Pipe Dispenser)
+  description: A circuit board used to run a machine that fabricates atmospherical pipes and devices.
+  components:
+  - type: Sprite
+    state: engineering
+  - type: MachineBoard
+    prototype: VgPipeDispenser
+    tagRequirements:
+      VgMatterBin:
+        amount: 2
+        defaultPrototype: VgMatterBin
+      VgCapacitor:
+        amount: 1
+        defaultPrototype: VgCapacitor
+      VgScanningModule:
+        amount: 2
+        defaultPrototype: VgScanningModule
+      VgManipulator:
+        amount: 2
+        defaultPrototype: MicroManipulatorStockPart
+
+- type: entity
+  parent: VgPipeDispenserMachineCircuitboard
+  id: VgDisposalPipeDispenserMachineCircuitboard
+  name: Circuit Board (Disposal Pipe Dispenser)
+  description: A circuit board used to run a machine that fabricates disposals pipes and devices.
+  components:
+  - type: MachineBoard
+    prototype: VgDisposalPipeDispenser
+    tagRequirements:
+      VgMatterBin:
+        amount: 2
+        defaultPrototype: VgMatterBin
+      VgCapacitor:
+        amount: 1
+        defaultPrototype: VgCapacitor
+      VgScanningModule:
+        amount: 2
+        defaultPrototype: VgScanningModule
+      VgManipulator:
+        amount: 2
+        defaultPrototype: MicroManipulatorStockPart
+
+# vg13 /obj/item/device/rcd/rpd
+- type: entity
+  parent: BaseItem
+  id: VgRpd
+  name: Rapid-Piping-Device (RPD)
+  description: A device used to rapidly pipe things.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/rcd.rsi
+    state: rpd
+  - type: Item
+    sprite: _VG/obj/rcd.rsi
+    size: Normal
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 10
+  - type: VgRpd
+    schematics: VgRpd
+    colors:
+      grey: "#B4B4B4"
+      red: "#B70000"
+      blue: "#0000B7"
+      cyan: "#00B8B8"
+      green: "#00B900"
+      orange: "#B77900"
+      purple: "#800080"
+  - type: UserInterface
+    interfaces:
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        requireInputValidation: false
+  - type: VgNanoUi
+    template: rpd
+    title: Rapid-Piping-Device (RPD)
+    width: 560
+    height: 640
+
+# vg13 /obj/item/pipe_meter
+- type: entity
+  parent: BaseItem
+  id: VgPipeMeter
+  name: meter
+  description: A meter that can be laid on pipes.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/pipe_item.rsi
+    state: meter
+  - type: Item
+    size: Large
+  - type: VgPipeFitting
+    result: VgMeter
+    needsPipe: true
+
+# vg13 /obj/item/pipe_gsensor
+- type: entity
+  parent: BaseItem
+  id: VgPipeGasSensor
+  name: gas sensor
+  description: A sensor that can be hooked to a computer.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/stationobjs.rsi
+    state: gsensor0
+  - type: Item
+    size: Large
+  - type: VgPipeFitting
+    result: AirSensor

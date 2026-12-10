@@ -1,0 +1,24 @@
+<!-- vg13's Rapid-Piping-Device (code/modules/RCD/RPD.dm rebuild_ui(), RCD/schematics/pipe.dm get_HTML()). Data: VgPipeDispenserSystem.OnRpdData. -->
+<row label="Selected:" labelwidth="80"><b>{{selectedName}}</b></row>
+{{if len(dirs) > 0}}
+  <row label="Direction:" labelwidth="80">
+    <hbox gap="4">{{for d in dirs}}<button act="dir" arg-dir="{{d.dir}}" selected="{{d.on}}">{{d.name}}</button>{{/for}}</hbox>
+  </row>
+{{/if}}
+{{if len(colors) > 0}}
+  <row label="Color:" labelwidth="80">
+    <hbox gap="4">{{for c in colors}}<button act="color" arg-color="{{c.name}}" selected="{{c.on}}"><color value="{{c.hex}}"><b>■</b></color> {{c.name}}</button>{{/for}}</hbox>
+  </row>
+{{/if}}
+<hr/>
+<section title="Utilities">
+  <button act="select" arg-key="eat" selected="{{selected == 'eat'}}">Eat pipes</button>
+  <button act="select" arg-key="paint" selected="{{selected == 'paint'}}">Paint pipes</button>
+</section>
+{{for cat in categories}}
+  <section title="{{cat.name}}">
+    {{for s in cat.items}}
+      <button act="select" arg-key="{{s.key}}" selected="{{s.on}}">{{s.name}}</button>
+    {{/for}}
+  </section>
+{{/for}}

@@ -46,7 +46,7 @@
 /obj/item/tool/crowbar/halligan: Crowbar
 /obj/item/device/radio: RadioHandheld
 /obj/item/device/analyzer: GasAnalyzer
-/obj/item/device/rcd/rpd: null
+/obj/item/device/rcd/rpd: VgRpd
 /obj/item/weapon/rcl: null
 /obj/item/stack/cable_coil: CableApcStack
 /obj/item/stack/cable_coil/random: VgCableCoilRandom
@@ -885,3 +885,7 @@
 /obj/item/weapon/table_parts/wood/poker: VgTablePartsPoker
 /obj/item/weapon/table_parts/glass: VgTablePartsGlass
 /obj/item/weapon/rack_parts: VgRackParts
+/obj/item/pipe_meter: VgPipeMeter
+/obj/item/pipe_gsensor: VgPipeGasSensor
+/obj/item/weapon/circuitboard/pipedispenser: VgPipeDispenserMachineCircuitboard
+/obj/item/weapon/circuitboard/pipedispenser/disposal: VgDisposalPipeDispenserMachineCircuitboard

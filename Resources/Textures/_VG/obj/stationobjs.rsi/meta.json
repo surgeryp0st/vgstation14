@@ -156,6 +156,15 @@
     },
     {
       "name": "station_map0"
+    },
+    {
+      "name": "gsensor1"
+    },
+    {
+      "name": "gsensor0"
+    },
+    {
+      "name": "pipe_d"
     }
   ]
 }

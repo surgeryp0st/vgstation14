@@ -1548,6 +1548,8 @@
   prices:
     VgBoxLightsMixed: 5
     VgBoxLightsHe: 20
+  premium:
+    VgRpd: 1
 
 # vg13 /obj/machinery/vending/nazivend (Nazivend), on VgVendingMachineNazi.
 - type: vendingMachineInventory

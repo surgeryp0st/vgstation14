@@ -59,5 +59,7 @@
           meter3_6: { state: meter3_6 }
           meter4: { state: meter4 }
   - type: VgMeter
+  - type: VgPipeUnfasten # vg13: a wrench unfastens it into a pipe_meter
+    item: VgPipeMeter
   - type: VgGasSensor # vg13 meter metrics_monitored
     metrics: [ pressure, temperature, oxygen, plasma, nitrogen, carbon_dioxide ]

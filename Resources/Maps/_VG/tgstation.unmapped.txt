@@ -42,7 +42,6 @@
 3	/obj/machinery/computer/shuttle_control/research
 3	/obj/machinery/computer/mech_bay_power_console/autolink_west
 3	/obj/machinery/turretid
-3	/obj/item/device/rcd/rpd
 3	/obj/item/device/megaphone
 3	/obj/machinery/computer/operating
 3	/obj/machinery/computer/slot_machine
@@ -270,8 +269,6 @@
 1	/obj/item/weapon/melee/chainofcommand
 1	/obj/docking_port/destination/syndicate/south
 1	/obj/machinery/atmospherics/miner/nitrogen
-1	/obj/machinery/pipedispenser
-1	/obj/machinery/pipedispenser/disposal
 1	/obj/docking_port/destination/pod5/station
 1	/obj/item/toy/gasha/mommi
 1	/obj/item/weapon/book/manual/engineering_supermatter_guide

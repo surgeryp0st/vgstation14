@@ -3061,6 +3061,7 @@
         - id: Wrench
         - id: VgGunFlare
         - id: VgAmmoBoxFlare
+        - id: VgRpd
         - id: GasAnalyzer
         - id: HandheldGPSBasic
         - id: Crowbar

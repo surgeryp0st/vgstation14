@@ -1,0 +1,8 @@
+<!-- vg13's pipe dispensers (code/game/machinery/ATMOSPHERICS/pipe/pipe_dispenser.dm interact()). Data: VgPipeDispenserSystem.OnDispenserData. -->
+{{for cat in categories}}
+  <section title="{{cat.name}}">
+    {{for s in cat.items}}
+      <button act="make" arg-cat="{{s.cat}}" arg-index="{{s.index}}">{{s.name}}</button>
+    {{/for}}
+  </section>
+{{/for}}

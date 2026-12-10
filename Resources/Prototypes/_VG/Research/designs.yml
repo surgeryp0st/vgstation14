@@ -1686,7 +1686,7 @@
   reqTech: {programming: 3, materials: 3, engineering: 2, powerstorage: 2}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/pipedispenser/disposal
+  result: VgDisposalPipeDispenserMachineCircuitboard
 
 - type: vgDesign
   id: dragonshell
@@ -4534,7 +4534,7 @@
   reqTech: {programming: 3, materials: 3, engineering: 2, powerstorage: 2}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/pipedispenser
+  result: VgPipeDispenserMachineCircuitboard
 
 - type: vgDesign
   id: planetscanner

@@ -40,6 +40,8 @@
   components:
   - type: Transform
     anchored: true
+  - type: VgPipeUnfasten # VG: vg13's wrench unfastens it into a pipe_gsensor
+    item: VgPipeGasSensor
   - type: Damageable
     damageModifierSet: SteelMod
   - type: Destructible

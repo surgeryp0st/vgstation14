@@ -506,7 +506,7 @@
 /obj/item/device/radio/headset/headset_sec: ClothingHeadsetSecurity
 /obj/item/device/radio/headset/headset_service: ClothingHeadsetService
 /obj/item/device/radio/uplink/nukeops: null
-/obj/item/device/rcd/rpd: null
+/obj/item/device/rcd/rpd: VgRpd
 /obj/item/device/t_scanner: TRayScanner
 /obj/item/device/taperecorder: null
 /obj/item/firefoam_popper: null
@@ -1344,3 +1344,7 @@
 /obj/item/tool/weldingtool/hugetank/empty: VgWeldingtoolHugetankEmpty
 /obj/item/tool/weldingtool/experimental/empty: VgWeldingtoolExperimentalEmpty
 /obj/item/tool/weldingtool/gatling/empty: VgWeldingtoolGatlingEmpty
+/obj/item/pipe_meter: VgPipeMeter
+/obj/item/pipe_gsensor: VgPipeGasSensor
+/obj/item/weapon/circuitboard/pipedispenser: VgPipeDispenserMachineCircuitboard
+/obj/item/weapon/circuitboard/pipedispenser/disposal: VgDisposalPipeDispenserMachineCircuitboard
