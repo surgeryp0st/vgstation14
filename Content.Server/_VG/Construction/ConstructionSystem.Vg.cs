@@ -2,6 +2,7 @@
 using Content.Server._VG.Construction;
 using Content.Server.Construction.Components;
 using Content.Shared._VG.Doors;
+using Content.Shared._VG.WallMount;
 using Content.Shared._VG.Construction;
 using Content.Shared.Construction.Components;
 using Robust.Shared.Prototypes;
@@ -33,6 +34,6 @@ public sealed partial class ConstructionSystem
     /// </summary>
     private bool VgNoGraph(EntityUid uid)
     {
-        return HasComp<VgAirlockComponent>(uid);
+        return HasComp<VgAirlockComponent>(uid) || HasComp<VgWallTakedownComponent>(uid);
     }
 }

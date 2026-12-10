@@ -252,6 +252,11 @@
   placement:
     mode: SnapgridCenter
   components:
+  # vg13 weld(): empty and open, a welder cuts it off the wall back to its frame.
+  - type: VgWallTakedown
+    frame: VgExtinguisherCabinetFrame
+    tool: Welding
+    done: vg-extinguisher-cabinet-cut
   - type: WallMount
     arc: 6.2831855
     directionalVisibility: false
@@ -558,3 +563,30 @@
         - MachineMask
         layer:
         - MachineLayer
+
+# vg13 /obj/structure/extinguisher_cabinet/empty: what its frame makes, open and empty.
+- type: entity
+  parent: VgExtinguisherCabinet
+  id: VgExtinguisherCabinetEmpty
+  suffix: Empty
+  components:
+  - type: ContainerFill
+    containers: {}
+  - type: Openable
+    opened: true
+
+# vg13 /obj/item/mounted/frame/extinguisher_cabinet: 2 metal; used on a wall, an empty cabinet drawn onto it.
+- type: entity
+  parent: BaseItem
+  id: VgExtinguisherCabinetFrame
+  name: extinguisher cabinet frame
+  description: For easy storage of extinguishers.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/extinguisher_cabinet.rsi
+    state: extinguisher_empty
+  - type: Item
+    size: Normal
+  - type: VgMountedFrame
+    result: VgExtinguisherCabinetEmpty
+    offset: 32

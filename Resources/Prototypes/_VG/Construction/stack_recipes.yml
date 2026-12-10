@@ -235,6 +235,10 @@
     - title: floor light frame
       result: VgFloorLightFrameItem
       cost: 2
+    - title: extinguisher cabinet
+      result: VgExtinguisherCabinetFrame
+      cost: 2
+      time: 5.0
   - {}
   - title: stove
     result: VgStove
