@@ -83,4 +83,15 @@ public sealed class VgAreaSystem : EntitySystem
         }
         return comp.Indices = list.ToArray();
     }
+
+    /// <summary>Gives a grid these areas (a shuttle's, moved onto a new grid of its own).</summary>
+    public void SetAreas(EntityUid grid, Vector2i origin, int width, List<VgArea> areas, string tiles)
+    {
+        var map = EnsureComp<VgAreaMapComponent>(grid);
+        map.Origin = origin;
+        map.Width = width;
+        map.Areas = areas;
+        map.Tiles = tiles;
+        map.Indices = null;
+    }
 }

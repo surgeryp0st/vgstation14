@@ -92,6 +92,11 @@ public sealed class VgSupplyTest
             Assert.That(supply.Shopping, Is.Empty);
             supply.Send();
             Assert.That(supply.AtStation);
+            // vg13 moves the shuttle's turfs into the station: docked, it is part of the dock's grid.
+            Assert.That(supply.Docked);
+            Assert.That(entMan.Deleted(shuttle!.Value), "the shuttle's own grid merged into the station's");
+            Assert.That(supply.Shuttle, Is.EqualTo(entMan.GetComponent<TransformComponent>(dock).GridUid));
+            shuttle = supply.Shuttle;
 
             var port = supply.Contents(shuttle!.Value).First(u => entMan.HasComponent<VgShuttlePortComponent>(u));
             var (dockPos, dockRot) = xforms.GetWorldPositionRotation(dock);
@@ -114,7 +119,9 @@ public sealed class VgSupplyTest
             supply.Send();
             Assert.That(supply.AtStation, Is.False);
             Assert.That(cargo.Money, Is.EqualTo(beforeSale + VgSupplySystem.CreditsPerCrate + VgSupplySystem.CreditsPerSlip));
-            Assert.That(entMan.GetComponent<TransformComponent>(shuttle.Value).MapUid, Is.Not.EqualTo(map.MapUid));
+            Assert.That(supply.Docked, Is.False);
+            Assert.That(entMan.GetComponent<TransformComponent>(supply.Shuttle!.Value).MapUid, Is.Not.EqualTo(map.MapUid));
+            Assert.That(supply.Contents(supply.Shuttle.Value).Any(u => entMan.HasComponent<VgShuttlePortComponent>(u)), "its fittings went with it");
         });
 
         await server.WaitRunTicks(2);
@@ -123,6 +130,12 @@ public sealed class VgSupplyTest
             var supply = server.EntMan.System<VgSupplySystem>();
             Assert.That(supply.Contents(supply.Shuttle!.Value).Count(u => server.EntMan.HasComponent<EntityStorageComponent>(u)
                 && !server.EntMan.GetComponent<TransformComponent>(u).Anchored), Is.Zero, "sold");
+
+            // It docks and leaves again on the grid it went home on.
+            supply.Send();
+            Assert.That(supply.AtStation && supply.Docked, "docked a second time");
+            supply.Send();
+            Assert.That(supply.AtStation || supply.Docked, Is.False, "and left again");
 
             // Nobody rides the supply shuttle.
             var mob = server.EntMan.SpawnEntity("MobHuman", new EntityCoordinates(supply.Shuttle.Value, Vector2.Zero));

@@ -305,20 +305,20 @@ public sealed partial class VgSupplySystem
         _forwarded.Clear();
         foreach (var forward in Forwards)
         {
-            if (forward.Crate is { } crate && Exists(crate) && Transform(crate).GridUid == shuttle)
+            if (forward.Crate is { } crate && Exists(crate) && Aboard(shuttle, crate))
                 _forwarded.Add(crate);
-            if (forward.Manifest is { } manifest && Exists(manifest) && Transform(manifest).GridUid == shuttle)
+            if (forward.Manifest is { } manifest && Exists(manifest) && Aboard(shuttle, manifest))
                 _forwarded.Add(manifest);
         }
 
         foreach (var forward in Forwards.ToArray())
         {
             string? reason = null;
-            if (forward.Crate is not { } crate || TerminatingOrDeleted(crate) || Transform(crate).GridUid != shuttle)
+            if (forward.Crate is not { } crate || TerminatingOrDeleted(crate) || !Aboard(shuttle, crate))
                 reason = "Crate is missing";
             if (!forward.Weighed)
                 reason = "Crate not weighed";
-            if (forward.Manifest is not { } manifest || TerminatingOrDeleted(manifest) || Transform(manifest).GridUid != shuttle)
+            if (forward.Manifest is not { } manifest || TerminatingOrDeleted(manifest) || !Aboard(shuttle, manifest))
                 reason = "Manifest is missing";
             else if (!TryComp<PaperComponent>(manifest, out var paper) || paper.StampedBy.Count == 0)
                 reason = "Manifest was not stamped";
@@ -381,9 +381,9 @@ public sealed partial class VgSupplySystem
             return false;
         foreach (var forward in Forwards)
         {
-            if (forward.Crate is not { } crate || !Exists(crate) || Transform(crate).GridUid != shuttle || !forward.Weighed)
+            if (forward.Crate is not { } crate || !Exists(crate) || !Aboard(shuttle, crate) || !forward.Weighed)
                 return true;
-            if (forward.Manifest is not { } manifest || !Exists(manifest) || Transform(manifest).GridUid != shuttle ||
+            if (forward.Manifest is not { } manifest || !Exists(manifest) || !Aboard(shuttle, manifest) ||
                 !TryComp<PaperComponent>(manifest, out var paper) || paper.StampedBy.Count == 0)
                 return true;
         }

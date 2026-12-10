@@ -350,12 +350,12 @@ public sealed class VgZasTest
 
         await server.WaitPost(() =>
         {
-            var shuttle = supply.EnsureShuttle()!.Value;
+            supply.EnsureShuttle();
             supply.Send();
             Assert.That(supply.AtStation);
 
             var dock = supply.Dock()!.Value;
-            var port = supply.Contents(shuttle).First(u => entMan.HasComponent<Content.Shared._VG.Cargo.VgShuttlePortComponent>(u));
+            var port = supply.Contents(supply.Shuttle!.Value).First(u => entMan.HasComponent<Content.Shared._VG.Cargo.VgShuttlePortComponent>(u));
             foreach (var marker in new[] { dock, port })
             {
                 var xform = entMan.GetComponent<TransformComponent>(marker);
@@ -395,8 +395,10 @@ public sealed class VgZasTest
                 Assert.That(entMan.GetComponent<DoorComponent>(door).State, Is.EqualTo(DoorState.Open), $"{entMan.ToPrettyString(door)}");
             var zones = watched.Select(w => atmos.VgGetZone(w.Grid, w.Tile)).ToList();
             Assert.That(zones, Has.None.Null, "both open doors' tiles are in zones");
-            Assert.That(zones.SelectMany(z => z!.Edges).Any(e => e.Kind == Content.Shared._VG.Atmos.VgZoneEdgeKind.Grid &&
-                    zones.Contains(e.A) && zones.Contains(e.B)), "the shuttle's zone and the station's meet across the dock");
+            // Docked, the shuttle is part of the station's grid (vg13 moves its turfs): one grid, the doors open, one zone.
+            Assert.That(watched.Select(w => w.Grid).Distinct().Count(), Is.EqualTo(1), "the shuttle merged into the station");
+            var doorPressures = watched.Select(w => atmos.GetTileMixture(w.Grid, null, w.Tile)?.Pressure ?? 0).ToList();
+            Assert.That(doorPressures.Max() - doorPressures.Min(), Is.LessThan(5f), "the shuttle's air and the station's are alike at the dock");
             Assert.That(zones.SelectMany(z => z!.Edges).Any(e => e.Kind == Content.Shared._VG.Atmos.VgZoneEdgeKind.Outside),
                 Is.False, "neither opens onto space");
             foreach (var (grid, tile) in watched)
@@ -404,6 +406,11 @@ public sealed class VgZasTest
                 var pressure = atmos.GetTileMixture(grid, null, tile)?.Pressure ?? 0;
                 Assert.That(pressure, Is.GreaterThan(80f), $"{entMan.ToPrettyString(grid)} {tile} kept its air");
             }
+
+            // The shuttle came with its air (vg13 moves turfs with theirs; a new SS14 tile would be vacuum).
+            var aboard = supply.DockedTiles.Select(t => atmos.GetTileMixture(supply.Shuttle!.Value, null, t)).Where(m => m != null).ToList();
+            // Its inside, that is: the engines and bare corners outside the hull are space, as in vg13.
+            Assert.That(aboard.Count(m => m!.Pressure > 80f), Is.GreaterThanOrEqualTo(40), "air all through the docked shuttle");
         });
 
         await pair.CleanReturnAsync();

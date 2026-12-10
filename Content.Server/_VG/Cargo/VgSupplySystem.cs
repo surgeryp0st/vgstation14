@@ -138,6 +138,7 @@ public sealed partial class VgSupplySystem : EntitySystem
         OrderNumber = 0;
         ResetCentcomm();
         ResetForwarding();
+        ResetDocking();
     }
 
     private void OnDockInit(Entity<VgSupplyDockComponent> ent, ref MapInitEvent args)
@@ -225,10 +226,8 @@ public sealed partial class VgSupplySystem : EntitySystem
         }
         else
         {
-            if (_centcomMap is not { } map)
+            if (_centcomMap is not { } map || Undock(map) == null)
                 return;
-            _transform.SetCoordinates(shuttle, new EntityCoordinates(map, Vector2.Zero));
-            _transform.SetLocalRotation(shuttle, Angle.Zero);
             AtStation = false;
         }
 
@@ -270,8 +269,10 @@ public sealed partial class VgSupplySystem : EntitySystem
         var target = dockPos + facing;
         var gridPos = target - gridRot.RotateVec(portPos);
 
-        _transform.SetCoordinates(shuttle, new EntityCoordinates(mapUid, gridPos));
-        _transform.SetLocalRotation(shuttle, gridRot.Reduced());
+        // vg13 moves the turfs into the station: the shuttle becomes part of the dock's grid.
+        if (dockXform.GridUid is not { } station || station == shuttle)
+            return false;
+        MergeInto(shuttle, station, gridPos, gridRot.Reduced());
         return true;
     }
 
@@ -314,6 +315,9 @@ public sealed partial class VgSupplySystem : EntitySystem
         var children = Transform(shuttle).ChildEnumerator;
         while (children.MoveNext(out var child))
         {
+            // Docked, the shuttle's tiles are some of the station's.
+            if (Docked && !OnShuttle(shuttle, child))
+                continue;
             list.Add(child);
             if (deep)
                 AddContained(child, list);

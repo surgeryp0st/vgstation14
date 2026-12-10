@@ -117,9 +117,28 @@ public sealed partial class AtmosphereSystem
         VgWriteBack(zone);
     }
 
+    /// <summary>Air waiting for a tile that is about to appear on a grid (a docking shuttle's turfs).</summary>
+    private readonly Dictionary<(EntityUid Grid, Vector2i Tile), GasMixture> _vgSeeds = new();
+
+    /// <summary>
+    ///     Gives a tile that was just placed on <paramref name="grid"/> this air once the grid's atmosphere takes it in
+    ///     (vg13 moves turfs with their air; a new SS14 tile starts as vacuum).
+    /// </summary>
+    public void VgSeedTileAir(EntityUid grid, Vector2i tile, GasMixture air)
+    {
+        _vgSeeds[(grid, tile)] = air.Clone();
+        if (TryComp<GridAtmosphereComponent>(grid, out var atmos))
+            atmos.InvalidatedCoords.Add(tile);
+    }
+
     /// <summary>Called for each tile SS14 revalidates (its air, airtightness or neighbours changed).</summary>
     private void VgZasTileChanged(EntityUid grid, TileAtmosphere tile)
     {
+        if (_vgSeeds.Remove((grid, tile.GridIndices), out var seed) && tile.Air is { Immutable: false } air)
+        {
+            air.CopyFrom(seed);
+        }
+
         if (VgZasEnabled)
             VgGetZas(grid).Dirty.Add(tile);
     }
