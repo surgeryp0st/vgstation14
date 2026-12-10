@@ -221,6 +221,15 @@ public sealed class VgBoxTest
             }
             Assert.That(count, Is.GreaterThan(100));
             Assert.That(floating, Is.Empty, "grilles off the grid");
+
+            // vg13's maps are never turned (SS14 loads a map at a random angle), and the camera can't be.
+            var grids = entMan.EntityQueryEnumerator<Content.Shared.Station.Components.StationMemberComponent, TransformComponent>();
+            while (grids.MoveNext(out var grid, out _, out var gridXform))
+            {
+                Assert.That(entMan.System<SharedTransformSystem>().GetWorldRotation(gridXform).Theta, Is.EqualTo(0).Within(1e-6),
+                    $"{entMan.ToPrettyString(grid)} is the right way up");
+            }
+            Assert.That(server.CfgMan.GetCVar(Content.Shared.CCVar.CCVars.CameraRotationLocked), "the camera can't be turned");
             var atmos = entMan.System<AtmosphereSystem>();
             var xforms = entMan.System<SharedTransformSystem>();
 
