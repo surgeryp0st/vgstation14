@@ -1,5 +1,6 @@
 - type: entity
-  id: SingularityGenerator
+  id: SS14SingularityGenerator # VG: dormant; SingularityGenerator is vg13's VgSingularityGenerator
+  categories: [ HideSpawnMenu ] # VG
   name: gravitational singularity generator
   description: An Odd Device which produces a Gravitational Singularity when set up. Comes with a temporary shutdown containment failsafe.
   placement:
@@ -36,3 +37,8 @@
     - SingularityEngine
     - Power
 
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgSingularityGenerator
+  id: SingularityGenerator
+  categories: [ HideSpawnMenu ]

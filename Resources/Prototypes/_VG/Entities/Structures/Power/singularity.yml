@@ -210,3 +210,81 @@
     color: "#a0c4ff"
     castShadows: false
   - type: VgContainmentField
+
+# vg13 /obj/machinery/the_singularitygen: particles from the particle accelerator charge it, and at 200 it becomes a
+# singularity (VgSingularitySystem).
+- type: entity
+  parent: StructureHealthMachineStrong
+  id: VgSingularityGenerator
+  name: Gravitational Singularity Generator
+  description: An Odd Device which produces a Gravitational Singularity when set up.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: false
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 400
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Sprite
+    sprite: _VG/obj/singularity.rsi
+    state: TheSingGen
+    noRot: true
+  - type: VgSingularityGenerator
+  - type: VgWrenchable
+  - type: Pullable
+
+# vg13 /obj/machinery/singularity: grows with its energy, pulls in and eats what's around it, and wanders unless
+# containment fields are in the way (VgSingularitySystem). Drawn at its size by VgSingularityVisualsSystem.
+- type: entity
+  id: VgSingularity
+  name: gravitational singularity
+  description: The destructive, murderous Lord Singuloth, patron saint of Engineering. They harness its power to run the station's lighting and arcades.
+  components:
+  - type: Clickable
+  - type: Transform
+    anchored: false
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      # vg13 Crossed() and Bumped(): what comes onto its tile is eaten.
+      horizon:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        hard: false
+        mask:
+        - MobMask
+        - ItemMask
+        layer:
+        - GlassLayer
+  - type: Sprite
+    sprite: _VG/obj/singularity.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: singularity_s1
+      map: ["enum.VgSingularityLayers.Body"]
+    - state: chain_s1
+      visible: false
+      map: ["enum.VgSingularityLayers.Chain"]
+  - type: PointLight
+    radius: 6
+    energy: 2
+    color: "#ffffff"
+  - type: VgGlide
+  - type: VgSingularity

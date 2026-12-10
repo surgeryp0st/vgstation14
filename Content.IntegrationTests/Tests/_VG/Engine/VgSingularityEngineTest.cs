@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 using System.Linq;
+using System.Collections.Generic;
 using System.Numerics;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Server._VG.Engine;
@@ -23,9 +24,9 @@ public sealed class VgSingularityEngineTest : InteractionTest
     protected override string PlayerPrototype => "MobHuman";
 
     /// <summary>The grid tile x along from the player's (the target's is 1).</summary>
-    private EntityCoordinates At(int x)
+    private EntityCoordinates At(int x, int y = 0)
     {
-        return MapData.GridCoords.Offset(new Vector2(x + 0.5f, 0.5f));
+        return MapData.GridCoords.Offset(new Vector2(x + 0.5f, y + 0.5f));
     }
 
     private NetCoordinates Tile(int x)
@@ -117,5 +118,105 @@ public sealed class VgSingularityEngineTest : InteractionTest
         Assert.That(genA.Fields, Is.Empty);
         Assert.That(genB.Fields, Is.Empty);
         Assert.That(SEntMan.EntityQuery<VgContainmentFieldComponent>().Count(), Is.Zero);
+    }
+
+    /// <summary>A generator charged to 200 turns into a singularity.</summary>
+    [Test]
+    public async Task GeneratorMakesSingularity()
+    {
+        EntityUid gen = default;
+        await Server.WaitPost(() =>
+        {
+            gen = SEntMan.SpawnEntity("VgSingularityGenerator", At(10));
+            SEntMan.GetComponent<VgSingularityGeneratorComponent>(gen).Energy = 150;
+        });
+        await RunSeconds(3);
+        Assert.That(SEntMan.EntityExists(gen), "a generator under 200 stays");
+
+        await Server.WaitPost(() => SEntMan.GetComponent<VgSingularityGeneratorComponent>(gen).Energy = 200);
+        await RunSeconds(3);
+        Assert.That(SEntMan.EntityExists(gen), Is.False);
+        var sings = SEntMan.EntityQuery<VgSingularityComponent>().ToList();
+        Assert.That(sings, Has.Count.EqualTo(1));
+        Assert.That(sings[0].CurrentSize, Is.EqualTo(1));
+    }
+
+    /// <summary>A singularity eats what's on its tile and its floor, and pulls what's within reach a step closer.</summary>
+    [Test]
+    public async Task SingularityEatsAndPulls()
+    {
+        for (var x = 5; x <= 16; x++)
+            await SetTile(Plating, Tile(x), MapData.Grid);
+
+        EntityUid sing = default, near = default, far = default;
+        await Server.WaitPost(() =>
+        {
+            near = SEntMan.SpawnEntity("SheetSteel1", At(10));
+            far = SEntMan.SpawnEntity("SheetSteel1", At(13));
+            sing = SEntMan.SpawnEntity("VgSingularity", At(10));
+            SEntMan.GetComponent<VgSingularityComponent>(sing).Energy = 150;
+        });
+        await RunSeconds(3);
+
+        var comp = SEntMan.GetComponent<VgSingularityComponent>(sing);
+        Assert.Multiple(() =>
+        {
+            Assert.That(SEntMan.EntityExists(near), Is.False, "eaten");
+            Assert.That(comp.Energy, Is.GreaterThanOrEqualTo(150 + 2 + 2), "a sheet and the floor");
+            Assert.That(SEntMan.GetComponent<TransformComponent>(far).LocalPosition.X, Is.LessThan(13.5f - 0.5f), "pulled closer");
+        });
+        var grid = SEntMan.GetComponent<Robust.Shared.Map.Components.MapGridComponent>(MapData.Grid);
+        var tile = SEntMan.System<SharedMapSystem>().GetTileRef(MapData.Grid, grid, new Vector2i(10, 0));
+        Assert.That(tile.Tile.IsEmpty, "its floor is gone");
+    }
+
+    /// <summary>
+    ///     A size 3 singularity ringed by containment fields two tiles out stays where it is; with the fields gone,
+    ///     it wanders. It grows and shrinks with its energy.
+    /// </summary>
+    [Test]
+    public async Task FieldsHoldTheSingularity()
+    {
+        for (var x = 5; x <= 15; x++)
+        for (var y = -5; y <= 5; y++)
+            await SetTile(Plating, SEntMan.GetNetCoordinates(At(x, y)), MapData.Grid);
+
+        EntityUid sing = default;
+        var fields = new List<EntityUid>();
+        await Server.WaitPost(() =>
+        {
+            for (var x = -2; x <= 2; x++)
+            for (var y = -2; y <= 2; y++)
+            {
+                if (Math.Max(Math.Abs(x), Math.Abs(y)) != 2)
+                    continue;
+                var field = SEntMan.SpawnEntity("VgContainmentField", At(10 + x, y));
+                fields.Add(field);
+            }
+            sing = SEntMan.SpawnEntity("VgSingularity", At(10));
+            var comp = SEntMan.GetComponent<VgSingularityComponent>(sing);
+            comp.Energy = 300;
+        });
+        await RunSeconds(3);
+        var c = SEntMan.GetComponent<VgSingularityComponent>(sing);
+        Assert.That(c.CurrentSize, Is.EqualTo(3), "300 energy is size 3");
+
+        var xformSys = SEntMan.System<SharedTransformSystem>();
+        var start = xformSys.GetWorldPosition(sing);
+        await RunSeconds(20);
+        Assert.That(SEntMan.EntityExists(sing));
+        Assert.That(xformSys.GetWorldPosition(sing), Is.EqualTo(start), "held by the fields");
+
+        await Server.WaitPost(() =>
+        {
+            foreach (var field in fields)
+                SEntMan.DeleteEntity(field);
+        });
+        await RunSeconds(20);
+        Assert.That(xformSys.GetWorldPosition(sing), Is.Not.EqualTo(start), "free, it wanders");
+
+        await Server.WaitPost(() => c.Energy = 100);
+        await RunSeconds(3);
+        Assert.That(c.CurrentSize, Is.EqualTo(1));
     }
 }

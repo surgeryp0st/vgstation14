@@ -38,6 +38,24 @@
       ]
     },
     {
+      "name": "singularity_s3",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "chain_s3"
+    },
+    {
       "name": "pathogen_airborne"
     }
   ]

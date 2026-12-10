@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
+
 namespace Content.Shared._VG.Engine;
 
 /// <summary>
@@ -10,4 +12,7 @@ public sealed partial class VgSingularityGeneratorComponent : Component
 {
     [DataField]
     public float Energy;
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
+    public TimeSpan NextProcess;
 }

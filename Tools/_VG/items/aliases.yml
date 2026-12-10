@@ -540,3 +540,5 @@ AirlockAssemblySecurityGlass: VgAirlockAssemblySecurity
 AirlockAssemblyHighSec: VgAirlockAssemblyHighSecurity
 Emitter: VgEmitter
 ContainmentFieldGenerator: VgFieldGenerator
+Singularity: VgSingularity
+SingularityGenerator: VgSingularityGenerator

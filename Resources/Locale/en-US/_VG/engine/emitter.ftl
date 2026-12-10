@@ -22,3 +22,18 @@ vg-field-gen-on = {$user} turns on {THE($target)}
 vg-field-gen-on-self = You turn on {THE($target)}.
 vg-field-gen-turn-off-first = Turn off {THE($target)} first.
 vg-field-gen-shuts-down = {CAPITALIZE(THE($target))} shuts down!
+
+## Singularity (vg13 singularity.dm)
+vg-singularity-size-1 = { CAPITALIZE(THE($singularity)) } shrinks to a rather pitiful size.
+vg-singularity-grow-3 = { CAPITALIZE(THE($singularity)) } noticeably grows in size.
+vg-singularity-shrink-3 = { CAPITALIZE(THE($singularity)) } shrinks to a less powerful size.
+vg-singularity-grow-5 = { CAPITALIZE(THE($singularity)) } expands to a reasonable size.
+vg-singularity-shrink-5 = { CAPITALIZE(THE($singularity)) } has returned to a safe size.
+vg-singularity-grow-7 = { CAPITALIZE(THE($singularity)) } expands to a dangerous size.
+vg-singularity-shrink-7 = Miraculously, { THE($singularity) } shrinks back to a containable size.
+vg-singularity-grow-9 = { CAPITALIZE(THE($singularity)) } has grown out of control!
+vg-singularity-shrink-9 = { CAPITALIZE(THE($singularity)) } miraculously shrinks and loses its supermatter properties.
+vg-singularity-pull-held = { CAPITALIZE(THE($singularity)) } pulls { THE($item) } from your grip!
+vg-singularity-mezzer-safe = You stare directly into { THE($singularity) }, good thing you had your protective eyewear on!
+vg-singularity-mezzer = { CAPITALIZE(THE($mob)) } stares blankly at { THE($singularity) }!
+vg-singularity-mezzer-self = You stare directly into { THE($singularity) } and feel weak.

@@ -47,7 +47,7 @@ public sealed class VgWrenchableSystem : EntitySystem
         return TryComp<VgWrenchableComponent>(uid, out var comp) && comp.State == 2;
     }
 
-    private void SetState(Entity<VgWrenchableComponent> ent, int state)
+    public void SetState(Entity<VgWrenchableComponent> ent, int state)
     {
         var old = ent.Comp.State;
         ent.Comp.State = state;

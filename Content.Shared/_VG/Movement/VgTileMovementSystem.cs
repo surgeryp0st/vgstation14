@@ -625,6 +625,21 @@ public sealed partial class VgTileMovementSystem : EntitySystem
     }
 
     /// <summary>
+    ///     vg13 forceMove(): puts the thing at <paramref name="to"/> whatever is in the way, gliding there over
+    ///     <paramref name="glide"/> (it needs a <see cref="VgGlideComponent"/> to glide). Server-side.
+    /// </summary>
+    public void Slide(EntityUid uid, EntityCoordinates to, TimeSpan glide)
+    {
+        if (!MovesHere(uid))
+            return;
+
+        var xform = Transform(uid);
+        var drawn = DrawnWorld(uid, xform);
+        _transform.SetCoordinates(uid, xform, to);
+        GlideFromWorld(uid, xform, drawn, glide);
+    }
+
+    /// <summary>
     ///     Starts a slide to where the thing now is from <paramref name="drawnWorld"/>. A step off a grid (or onto one)
     ///     changes its parent: the offset is worked out in the world and turned into the new parent's directions, or a
     ///     step off a turned station would start sideways.
