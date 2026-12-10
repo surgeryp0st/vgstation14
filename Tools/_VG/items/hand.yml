@@ -501,6 +501,7 @@
 /obj/item/target/syndicate: TargetSyndicate
 /obj/item/toy/plushie/carp: PlushieCarp
 /obj/item/weapon/circuitboard/solar_control: SolarControlComputerCircuitboard
+/obj/item/weapon/circuitboard/turbine_control: VgTurbineComputerCircuitboard
 /obj/item/weapon/circuitboard/stationalert: AlertsComputerCircuitboard
 /obj/item/weapon/circuitboard/atmos_alert: AlertsComputerCircuitboard
 /obj/item/weapon/circuitboard/security: SurveillanceCameraMonitorCircuitboard

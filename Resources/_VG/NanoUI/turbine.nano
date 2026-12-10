@@ -1,0 +1,5 @@
+<!-- vg13's gas turbine generator window (code/modules/power/turbine.dm interact()). Data: VgTurbineSystem.OnTurbineData. -->
+<b>Gas Turbine Generator</b><hr/>
+Generated power : {{power}} W<br/><br/>
+Turbine: {{rpm}} RPM<br/>
+Starter: {{if starter}}<button act="starter">Off</button> <b>On</b>{{else}}<b>Off</b> <button act="starter">On</button>{{/if}}<br/>

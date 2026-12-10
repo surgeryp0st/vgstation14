@@ -3248,6 +3248,11 @@
   materials: {iron: 5000}
 
 - type: vgOriginTech
+  id: VgTurbineComputerCircuitboard  # /obj/item/weapon/circuitboard/turbine_control
+  tech: {programming: 2}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
   id: VgWeldingtool  # /obj/item/tool/weldingtool
   tech: {engineering: 1}
   materials: {iron: 70, glass: 30}

@@ -1,0 +1,165 @@
+# vg13's gas turbine (code/modules/power/turbine.dm): VgTurbineSystem. The compressor faces the tile it draws gas from,
+# the turbine stands behind it facing the tile it vents to.
+
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: VgTurbineBase
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Appearance
+  - type: Damageable
+    damageModifierSet: Metallic
+
+# vg13 /obj/machinery/compressor
+- type: entity
+  parent: VgTurbineBase
+  id: VgCompressor
+  name: compressor
+  description: The compressor stage of a gas turbine generator.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/pipes.rsi
+    layers:
+    - state: compressor
+    - state: comp-o1
+      map: ["spin"]
+      visible: false
+      shader: unshaded
+  - type: GenericVisualizer
+    visuals:
+      enum.VgTurbineVisuals.Spin:
+        spin:
+          0: { visible: false }
+          1: { visible: true, state: comp-o1 }
+          2: { visible: true, state: comp-o2 }
+          3: { visible: true, state: comp-o3 }
+          4: { visible: true, state: comp-o4 }
+  - type: ApcPowerReceiver
+    powerLoad: 0
+  - type: ExtensionCableReceiver
+  - type: VgCompressor
+  - type: VgIdTag
+
+# vg13 /obj/machinery/power/turbine
+- type: entity
+  parent: VgTurbineBase
+  id: VgTurbine
+  name: gas turbine generator
+  description: A gas turbine used for backup power generation.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/pipes.rsi
+    layers:
+    - state: turbine
+    - state: turb-o
+      map: ["spin"]
+      visible: false
+      shader: unshaded
+  - type: GenericVisualizer
+    visuals:
+      enum.VgTurbineVisuals.Spin:
+        spin:
+          0: { visible: false }
+          1: { visible: true }
+  - type: PowerSupplier
+    voltage: High
+    supplyRate: 0
+    supplyRampRate: 100000000
+    supplyRampTolerance: 10000000000
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      output:
+        !type:CableDeviceNode
+        nodeGroupID: HVPower
+  - type: VgTurbine
+  - type: UserInterface
+    interfaces:
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        interactionRange: 1.5
+        requireInputValidation: false
+  - type: VgNanoUi
+    template: turbine
+    title: Gas Turbine Generator
+    width: 360
+    height: 200
+
+# vg13 /obj/machinery/computer/turbine_computer: the compressor and the vent blast doors with its ID tag.
+- type: entity
+  parent: BaseComputerAiAccess
+  id: VgTurbineComputer
+  name: Gas turbine control computer
+  description: A computer to remotely control a gas turbine.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/computer.rsi
+    noRot: true
+    layers:
+    - map: ["enum.ComputerVisualLayers.Frame"]
+      state: airtunnel0e
+    - map: ["enum.ComputerVisualLayers.Screen"]
+      state: airtunnel0e
+      visible: false
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      sprite: Structures/Machines/computers.rsi
+      state: generic_panel_open
+      visible: false
+  - type: ComputerVisuals
+    stateFrame: airtunnel0e
+    stateKeyboard: null
+    stateScreen: null
+    stateKeys: null
+    statePanel: generic_panel_open
+  - type: Computer
+    board: VgTurbineComputerCircuitboard
+  - type: PointLight
+    color: "#6496FA" # vg13 LIGHT_COLOR_BLUE
+  - type: VgTurbineComputer
+  - type: VgIdTag
+  - type: VgNanoUi
+    template: turbine_computer
+    title: Gas turbine control computer
+    width: 400
+    height: 300
+  - type: ActivatableUI
+    key: enum.VgNanoUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+
+# vg13 /obj/item/weapon/circuitboard/turbine_control
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: VgTurbineComputerCircuitboard
+  name: Circuit board (Turbine control)
+  description: A circuit board for running an obsolete computer used for controlling a gas turbine.
+  components:
+  - type: Sprite
+    state: cpu_engineering
+  - type: ComputerBoard
+    prototype: VgTurbineComputer

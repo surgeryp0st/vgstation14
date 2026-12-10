@@ -90,6 +90,68 @@
     {
       "name": "circ-p",
       "directions": 4
+    },
+    {
+      "name": "compressor",
+      "directions": 4
+    },
+    {
+      "name": "turbine",
+      "directions": 4
+    },
+    {
+      "name": "comp-o1",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "comp-o2",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "comp-o3",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "comp-o4",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "turb-o",
+      "delays": [
+        [
+          0.3,
+          0.2
+        ]
+      ]
     }
   ]
 }

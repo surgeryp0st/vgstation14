@@ -711,6 +711,7 @@
 /obj/item/weapon/circuitboard/robotics: RoboticsConsoleCircuitboard
 /obj/item/weapon/circuitboard/security: SurveillanceCameraMonitorCircuitboard
 /obj/item/weapon/circuitboard/solar_control: SolarControlComputerCircuitboard
+/obj/item/weapon/circuitboard/turbine_control: VgTurbineComputerCircuitboard
 /obj/item/weapon/circuitboard/stationalert: AlertsComputerCircuitboard
 /obj/item/weapon/coin/silver: TreasureCoinSilver
 /obj/item/weapon/dice: d6Dice

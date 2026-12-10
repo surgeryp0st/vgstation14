@@ -371,6 +371,10 @@ atoms:
   /obj/machinery/power/supermatter: {proto: VgSupermatter, id_tag: VgIdTag}
   /obj/machinery/power/supermatter/shard: {proto: VgSupermatterShard, id_tag: VgIdTag}
   /obj/machinery/computer/supermatter: {proto: VgSupermatterMonitor, id_tag: VgIdTag}
+  # vg13's gas turbine: the compressor faces where it draws from, the turbine where it vents.
+  /obj/machinery/compressor: {proto: VgCompressor, rot: dir}
+  /obj/machinery/power/turbine: {proto: VgTurbine, rot: dir}
+  /obj/machinery/computer/turbine_computer: {proto: VgTurbineComputer, id_tag: VgIdTag}
   /obj/machinery/am_shielding/map: {proto: VgAmShielding}
   /obj/machinery/power/emitter: {proto: VgEmitter, rot: dir, id_tag: VgIdTag, fields: {VgWrenchable: {anchored: "?anchored", state: state}}}
   /obj/machinery/field_generator: {proto: VgFieldGenerator, fields: {VgWrenchable: {anchored: "?anchored", state: state}}}

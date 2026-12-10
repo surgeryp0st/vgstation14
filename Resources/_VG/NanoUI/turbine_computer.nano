@@ -1,0 +1,11 @@
+<!-- vg13's gas turbine control computer (code/modules/power/turbine.dm turbine_computer/attack_hand()). Data: VgTurbineSystem.OnComputerData. -->
+{{if linked}}
+<b>Gas turbine remote control system</b><hr/>
+Turbine status: {{if starter}}<button act="starter">Off</button> <b>On</b>{{else}}<b>Off</b> <button act="starter">On</button>{{/if}}<br/>
+Turbine speed: {{rpm}}rpm<br/>
+Power currently being generated: {{power}}W<br/>
+Internal gas temperature: {{temperature}}K<br/>
+Vent doors: {{if doors}}<button act="doors">Closed</button> <b>Open</b>{{else}}<b>Closed</b> <button act="doors">Open</button>{{/if}}<br/>
+{{else}}
+<bad><b>No compatible attached compressor found.</b></bad>
+{{/if}}
