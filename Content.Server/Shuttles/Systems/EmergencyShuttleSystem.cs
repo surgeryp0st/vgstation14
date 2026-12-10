@@ -48,6 +48,7 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
      * Handles the escape shuttle + CentCom.
      */
 
+    [Dependency] private Content.Server._VG.Shuttles.VgEscapeShuttleSystem _vgEscape = default!; // VG
     [Dependency] private IAdminLogManager _logger = default!;
     [Dependency] private IAdminManager _admin = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -258,6 +259,12 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
         if (!Resolve(stationUid, ref stationShuttle))
             return null;
 
+        if (_vgEscape.TryDock(stationUid, stationShuttle) is { } vgDocked) // VG: vg13's escape shuttle docks into the station,
+        {
+            stationShuttle.EmergencyShuttle = null; // its grid merged into the station's
+            return vgDocked;
+        }
+
         if (!TryComp(stationShuttle.EmergencyShuttle, out TransformComponent? xform) ||
             !TryComp<ShuttleComponent>(stationShuttle.EmergencyShuttle, out var shuttle))
         {
@@ -320,6 +327,9 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
     {
         var stationShuttleComp = result.Station.Comp;
         var shuttle = result.Station.Comp.EmergencyShuttle;
+
+        if (_vgEscape.Announce(result, _consoleAccumulator)) // VG
+            return;
 
         DebugTools.Assert(shuttle != null);
 

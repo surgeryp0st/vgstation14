@@ -1,0 +1,6 @@
+1	/obj/docking_port/destination/pod3/shuttle
+1	/obj/docking_port/destination/pod4/shuttle
+1	/obj/machinery/media/receiver/boombox/wallmount/shuttle
+1	/obj/item/weapon/reagent_containers/blood/OMinus
+1	/obj/docking_port/destination/pod1/shuttle
+1	/obj/docking_port/destination/pod2/shuttle

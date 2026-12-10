@@ -98,8 +98,8 @@ atoms:
       Detective: SpawnPointDetective
       Security Officer: SpawnPointSecurityOfficer
       Cyborg: SpawnPointBorg
-  # The escape shuttle's dock on the station: SS14's emergency shuttle docks to this airlock.
-  /obj/docking_port/destination/escape/shuttle/station: {dock: AirlockExternalGlassShuttleEmergencyLocked}
+  # The escape shuttle docks here, as the supply shuttle does (VgEscapeShuttleSystem).
+  /obj/docking_port/destination/escape/shuttle/station: {proto: VgEscapeDock, rot: dir}
   # The supply shuttle docks here, and its own port says where it docks from (VgSupplySystem).
   /obj/docking_port/destination/supply/station: {proto: VgSupplyDock, rot: dir}
   /obj/docking_port/shuttle: {proto: VgShuttlePort, rot: dir}
@@ -603,6 +603,9 @@ atoms:
   /obj/machinery/suit_storage_unit/security: {proto: SuitStorageSec}
   /obj/machinery/suit_storage_unit/atmos: {proto: SuitStorageAtmos}
   /obj/machinery/computer/station_alert: {proto: ComputerAlert}
+  # The comms console calls and recalls the escape shuttle; vg13's escape shuttle computer authorizes an early launch.
+  /obj/machinery/computer/communications: {proto: ComputerComms}
+  /obj/machinery/computer/shuttle: {proto: ComputerEmergencyShuttle}
   /obj/machinery/computer/atmos_alert: {proto: ComputerAlert}
   /obj/item/weapon/hair_dye: {proto: VgHairDye}
   /obj/machinery/computer/fluff/shuttle_control: {proto: VgFluffShuttleControl, name: true}

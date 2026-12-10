@@ -20,3 +20,14 @@
   - type: Sprite
     sprite: Markers/cross.rsi
     state: blue
+
+- type: entity
+  parent: MarkerBase
+  id: VgEscapeDock
+  name: escape shuttle dock
+  description: vg13's /obj/docking_port/destination/escape/shuttle/station.
+  components:
+  - type: VgEscapeDock
+  - type: Sprite
+    sprite: Markers/cross.rsi
+    state: green

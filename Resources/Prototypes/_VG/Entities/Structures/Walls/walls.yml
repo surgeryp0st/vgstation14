@@ -143,7 +143,8 @@
   description: A huge chunk of metal used to separate rooms.
   components:
   - type: Transform
-    anchored: false # it stands on space, which has no tile to anchor to
+    anchored: true # on its space square's VgSpace tile
+  - type: Airtight # vg13's diag_wall Cross(): no air through it
   - type: Sprite
     state: diagonalWall
   - type: Fixtures

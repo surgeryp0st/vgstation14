@@ -234,46 +234,11 @@ public sealed partial class VgSupplySystem : EntitySystem
         UpdateConsoles();
     }
 
-    /// <summary>
-    ///     Puts the shuttle's docking port on the tile in front of <paramref name="dock"/>, facing it (vg13's
-    ///     <c>move_to_dock</c>).
-    /// </summary>
+    /// <summary>vg13's <c>move_to_dock</c>: the shuttle docks into the station at <paramref name="dock"/>.</summary>
     public bool MoveToDock(EntityUid shuttle, EntityUid dock)
     {
-        EntityUid? port = null;
-        var query = EntityQueryEnumerator<VgShuttlePortComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out _, out var xform))
-        {
-            if (xform.GridUid == shuttle)
-            {
-                port = uid;
-                break;
-            }
-        }
-
-        if (port == null)
-            return false;
-
-        var dockXform = Transform(dock);
-        if (dockXform.MapUid is not { } mapUid)
-            return false;
-
-        var (dockPos, dockRot) = _transform.GetWorldPositionRotation(dockXform);
-        var portXform = Transform(port.Value);
-        var portRot = portXform.LocalRotation;
-        var portPos = portXform.LocalPosition;
-
-        // The port faces the dock: its world facing is the dock's turned around.
-        var gridRot = dockRot + Math.PI - portRot;
-        var facing = dockRot.GetCardinalDir().ToVec();
-        var target = dockPos + facing;
-        var gridPos = target - gridRot.RotateVec(portPos);
-
-        // vg13 moves the turfs into the station: the shuttle becomes part of the dock's grid.
-        if (dockXform.GridUid is not { } station || station == shuttle)
-            return false;
-        MergeInto(shuttle, station, gridPos, gridRot.Reduced());
-        return true;
+        MoveIntoDock(shuttle, dock, out var moved);
+        return moved;
     }
 
     /// <summary>

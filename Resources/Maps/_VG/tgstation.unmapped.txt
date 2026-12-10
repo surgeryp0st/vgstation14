@@ -80,7 +80,6 @@
 2	/obj/effect/landmark tripai
 2	/obj/structure/window/barricade
 2	/obj/item/weapon/paper_pack
-2	/obj/machinery/computer/communications
 2	/obj/structure/fireaxecabinet
 2	/obj/machinery/ai_slipper
 2	/obj/item/weapon/planning_frame

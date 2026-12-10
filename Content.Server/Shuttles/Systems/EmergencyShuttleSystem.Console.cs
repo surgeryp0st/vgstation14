@@ -149,6 +149,9 @@ public sealed partial class EmergencyShuttleSystem
 
             while (dataQuery.MoveNext(out var stationUid, out var comp))
             {
+                if (_vgEscape.Undock(stationUid) is { } vgShuttle) // VG: a docked vg13 escape shuttle lifts off the station first
+                    comp.EmergencyShuttle = vgShuttle;
+
                 if (!TryComp<ShuttleComponent>(comp.EmergencyShuttle, out var shuttle) ||
                     !TryComp<StationCentcommComponent>(stationUid, out var centcomm))
                 {

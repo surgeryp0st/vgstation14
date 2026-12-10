@@ -5,6 +5,9 @@
   parent: StandardNanotrasenStation
   categories: [ HideSpawnMenu ]
   components:
+    # vg13's escape shuttle, docked into the station at its VgEscapeDock (VgEscapeShuttleSystem).
+    - type: StationEmergencyShuttle
+      emergencyShuttlePath: /Maps/_VG/Shuttles/escape.yml
     - type: GridSpawn
       groups:
         # Spawn last
