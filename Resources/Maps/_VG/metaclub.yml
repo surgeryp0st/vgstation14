@@ -270,7 +270,7 @@ tilemap:
   265: VgFloorBlueCircuitBcircuitoff
   266: VgFloorBlueCircuitGcircuit
   267: Lattice
-  268: VgSpaceUnder
+  268: VgSpace
 entities:
 - proto: ""
   entities:

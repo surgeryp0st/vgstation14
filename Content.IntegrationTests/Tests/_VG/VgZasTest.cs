@@ -340,6 +340,19 @@ public sealed class VgZasTest
         var watch = System.Diagnostics.Stopwatch.StartNew();
         await pair.RunTicksSync(pair.SecondsToTicks(4));
         TestContext.Out.WriteLine($"4 s of Box took {watch.ElapsedMilliseconds} ms");
+        for (var w = 0; w < 3; w++)
+        {
+            watch.Restart();
+            await pair.RunTicksSync(pair.SecondsToTicks(4));
+            TestContext.Out.WriteLine($"then 4 s of Box took {watch.ElapsedMilliseconds} ms");
+        }
+        await server.WaitPost(() =>
+        {
+            var q = entMan.EntityQueryEnumerator<Content.Shared.Atmos.Components.GridAtmosphereComponent>();
+            while (q.MoveNext(out var g, out var ga))
+                TestContext.Out.WriteLine($"grid {entMan.ToPrettyString(g)}: {ga.Tiles.Count} atmos tiles");
+            TestContext.Out.WriteLine($"managed memory {System.GC.GetTotalMemory(true) / 1048576} MB");
+        });
 
         var supply = entMan.System<Content.Server._VG.Cargo.VgSupplySystem>();
         var atmos = entMan.System<AtmosphereSystem>();

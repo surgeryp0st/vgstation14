@@ -329,7 +329,8 @@ public sealed partial class DockingSystem
             aabb = aabb.Enlarged(-0.01f);
 
             // If it's a map check no hard collidable anchored entities overlap
-            if (isMap)
+            // VG: a vg13 z-level grid is all tiles, space included: like a map, only what's solid is in the way.
+            if (isMap || HasComp<Content.Shared._VG.Movement.VgZLevelComponent>(gridEntity))
             {
                 var localTiles = _mapSystem.GetLocalTilesIntersecting(gridEntity.Owner, gridEntity.Comp, aabb);
 

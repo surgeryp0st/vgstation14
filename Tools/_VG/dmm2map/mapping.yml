@@ -121,13 +121,13 @@ atoms:
   /obj/machinery/door/unpowered/shuttle: {proto: VgShuttleDoor}
   /obj/structure/shuttle/window: {proto: VgShuttleWindow, iconstate: true}
   /obj/structure/shuttle/engine/heater: {proto: VgShuttleEngineHeater, rot: dir}
-  /obj/structure/shuttle/engine/propulsion: {proto: VgShuttleEnginePropulsion, rot: dir, under: VgSpaceUnder}
-  /obj/structure/shuttle/engine/propulsion/left: {proto: VgShuttleEnginePropulsionLeft, rot: dir, under: VgSpaceUnder}
-  /obj/structure/shuttle/engine/propulsion/right: {proto: VgShuttleEnginePropulsionRight, rot: dir, under: VgSpaceUnder}
-  /obj/structure/shuttle/diag_wall: {proto: VgShuttleDiagonalWall, rot: dir, under: VgSpaceUnder}
-  /obj/structure/shuttle/diag_wall/smooth: {proto: VgShuttleDiagonalWallSmooth, rot: dir, under: VgSpaceUnder}
-  /obj/structure/shuttle/diag_wall/black: {proto: VgShuttleDiagonalWallBlack, rot: dir, under: VgSpaceUnder}
-  /obj/structure/shuttle/diag_wall/smooth/black: {proto: VgShuttleDiagonalWallSmoothBlack, rot: dir, under: VgSpaceUnder}
+  /obj/structure/shuttle/engine/propulsion: {proto: VgShuttleEnginePropulsion, rot: dir, under: VgSpace}
+  /obj/structure/shuttle/engine/propulsion/left: {proto: VgShuttleEnginePropulsionLeft, rot: dir, under: VgSpace}
+  /obj/structure/shuttle/engine/propulsion/right: {proto: VgShuttleEnginePropulsionRight, rot: dir, under: VgSpace}
+  /obj/structure/shuttle/diag_wall: {proto: VgShuttleDiagonalWall, rot: dir, under: VgSpace}
+  /obj/structure/shuttle/diag_wall/smooth: {proto: VgShuttleDiagonalWallSmooth, rot: dir, under: VgSpace}
+  /obj/structure/shuttle/diag_wall/black: {proto: VgShuttleDiagonalWallBlack, rot: dir, under: VgSpace}
+  /obj/structure/shuttle/diag_wall/smooth/black: {proto: VgShuttleDiagonalWallSmoothBlack, rot: dir, under: VgSpace}
   /obj/structure/lattice: {tile: Lattice}
   /obj/structure/catwalk: {proto: VgCatwalk}
   /obj/structure/window/reinforced: {proto: VgWindowReinforcedDirectional, rot: dir}

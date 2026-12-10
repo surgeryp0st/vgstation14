@@ -1,7 +1,8 @@
-# Space that vg13 objects stand on (a shuttle's diagonal corner walls and engine nozzles are objects on /turf/space).
-# RT anchors only to a tile, so these get a clear one: drawn as nothing, and space to atmos, like lattice.
+# vg13's /turf/space: a square of space, a tile like any other, as in BYOND. A station's whole z-level is one grid, every
+# empty square of it this (dmm2map --zlevel), so everything in space is on the grid. Drawn as nothing (the parallax shows
+# through), space to atmos and weightless, like lattice.
 - type: tile
-  id: VgSpaceUnder
+  id: VgSpace
   name: tiles-space
   sprite: /Textures/_VG/Tiles/space_under.png
   baseTurf: Space

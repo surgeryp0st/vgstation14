@@ -7,6 +7,7 @@ using Content.Shared.Movement.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
 using Robust.Shared.Maths;
+using Robust.Shared.Map;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -434,5 +435,62 @@ public sealed class VgTileMovementPredictionTest : MovementTest
         TestContext.Out.WriteLine($"from {start} to {end}");
         Assert.That(end.Y - start.Y, Is.GreaterThan(lattice + 1.5f), "went out into space");
         Assert.That(bad, Is.Empty, "drawn jumping: " + string.Join(" | ", bad.Take(20)));
+    }
+
+    /// <summary>
+    ///     A z-level grid (dmm2map --zlevel: every square a tile, space being VgSpace, as BYOND has it): stepping off the
+    ///     floor drifts on across the space squares on the grid, plain space is nothing to push off, the drift ends at
+    ///     the z-level's edge, and a tile taken away leaves space, not a hole.
+    /// </summary>
+    [Test]
+    public async Task ZLevelSpaceIsTiles()
+    {
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.SpaceWind, false));
+        var grid = MapData.Grid;
+        var maps = Server.System<SharedMapSystem>();
+        var space = new Tile(Server.ResolveDependency<ITileDefinitionManager>()["VgSpace"].TileId);
+        await Server.WaitPost(() =>
+        {
+            var tiles = new List<(Vector2i, Tile)>();
+            for (var x = -Tiles; x <= Tiles; x++)
+            {
+                for (var y = -4; y <= 4; y++)
+                {
+                    if (!maps.TryGetTileRef(grid, grid.Comp, new Vector2i(x, y), out var tile) || tile.Tile.IsEmpty)
+                        tiles.Add((new Vector2i(x, y), space));
+                }
+            }
+            maps.SetTiles(grid, grid.Comp, tiles);
+            SEntMan.AddComponent<VgZLevelComponent>(grid);
+        });
+        await RunTicks(5);
+
+        // Out north off the floor (pushing off it while it's in reach), then the drift carries on.
+        await SetMovementKey(DirectionFlag.North, BoundKeyState.Down);
+        await RunTicks(Server.Timing.TickRate);
+        await SetMovementKey(DirectionFlag.North, BoundKeyState.Up);
+        await RunTicks(Server.Timing.TickRate * 4);
+
+        var xform = SEntMan.GetComponent<TransformComponent>(SPlayer);
+        var at = maps.LocalToTile(grid, grid.Comp, xform.Coordinates);
+        Assert.Multiple(() =>
+        {
+            Assert.That(xform.GridUid, Is.EqualTo(grid.Owner), "still on the z-level's grid");
+            Assert.That(xform.ParentUid, Is.EqualTo(grid.Owner));
+            Assert.That(at.Y, Is.EqualTo(4), "drifted to the z-level's edge and stopped there");
+            Assert.That(Server.System<Content.Shared.Gravity.SharedGravitySystem>().IsWeightless(SPlayer), "weightless over space");
+        });
+
+        // Nothing to push off out here.
+        await SetMovementKey(DirectionFlag.South, BoundKeyState.Down);
+        await RunTicks(Server.Timing.TickRate);
+        await SetMovementKey(DirectionFlag.South, BoundKeyState.Up);
+        Assert.That(maps.LocalToTile(grid, grid.Comp, SEntMan.GetComponent<TransformComponent>(SPlayer).Coordinates), Is.EqualTo(at),
+            "plain space is nothing to push off");
+
+        // A floor taken away leaves space.
+        await Server.WaitPost(() => maps.SetTile(grid, grid.Comp, new Vector2i(2, 0), Tile.Empty));
+        await RunTicks(1);
+        Assert.That(maps.GetTileRef(grid, grid.Comp, new Vector2i(2, 0)).Tile, Is.EqualTo(space));
     }
 }

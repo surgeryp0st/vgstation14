@@ -527,6 +527,10 @@ public sealed partial class VgTileMovementSystem : EntitySystem
         // BYOND turns you to face the way you tried to go, whether or not you got there.
         Face(uid, xform, dir);
 
+        // The edge of a z-level: the world ends (vg13 would send you to another z-level).
+        if (HasComp<VgZLevelComponent>(gridUid) && (!_map.TryGetTileRef(gridUid, grid, to, out var toRef) || toRef.Tile.IsEmpty))
+            return false;
+
         if (Blocker(uid, (gridUid, grid), from, to, ignore) is { } blocker)
         {
             Bump(uid, blocker, dir);

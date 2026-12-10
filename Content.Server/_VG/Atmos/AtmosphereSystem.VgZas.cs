@@ -118,6 +118,19 @@ public sealed partial class AtmosphereSystem
     }
 
     /// <summary>Air waiting for a tile that is about to appear on a grid (a docking shuttle's turfs).</summary>
+    private int? _vgSpaceTileId;
+
+    /// <summary>
+    ///     vg13's /turf/space (<c>VgSpace</c>, every empty square of a station's z-level grid): to atmos it is what an
+    ///     empty square of a grid is, the map's air, kept only beside real tiles. ZAS has nothing to simulate there, so
+    ///     the hundreds of thousands of them cost nothing.
+    /// </summary>
+    private bool VgIsSpaceTile(Tile tile)
+    {
+        _vgSpaceTileId ??= _tileDefinitionManager.TryGetDefinition("VgSpace", out var def) ? def.TileId : -1;
+        return tile.TypeId == _vgSpaceTileId;
+    }
+
     private readonly Dictionary<(EntityUid Grid, Vector2i Tile), GasMixture> _vgSeeds = new();
 
     /// <summary>

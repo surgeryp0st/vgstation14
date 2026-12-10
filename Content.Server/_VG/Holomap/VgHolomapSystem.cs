@@ -507,7 +507,7 @@ public sealed class VgHolomapSystem : EntitySystem
 
         // vg13 holomap_draw_override: a wall turf is FULL, a floor turf a PATH; space (and the lattice on it) nothing.
         var tileRef = _map.GetTileRef(grid, grid.Comp1, tile);
-        var floor = !tileRef.Tile.IsEmpty && _tiles[tileRef.Tile.TypeId].ID != "Lattice";
+        var floor = !tileRef.Tile.IsEmpty && _tiles[tileRef.Tile.TypeId].ID is not ("Lattice" or "VgSpace");
         if (obstacle || wall || area.HolomapDraw == VgHolomapDraw.Full)
             return ClassObstacle;
         return path || floor ? ClassPath : ClassNone;

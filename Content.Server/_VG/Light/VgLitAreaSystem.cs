@@ -19,6 +19,7 @@ public sealed class VgLitAreaSystem : EntitySystem
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private VgAreaSystem _areas = default!;
     [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private ITileDefinitionManager _tileDefs = default!;
     [Dependency] private SharedRoofSystem _roof = default!;
 
     /// <summary>vg13 area paths with dynamic_lighting = 0; their subtypes inherit it.</summary>
@@ -90,7 +91,9 @@ public sealed class VgLitAreaSystem : EntitySystem
 
         foreach (var change in args.Changes)
         {
-            if (change.OldTile.IsEmpty && !change.NewTile.IsEmpty)
+            // Built where there was nothing, or on a z-level's space (VgSpace, the space of a BYOND turf).
+            if ((change.OldTile.IsEmpty || _tileDefs[change.OldTile.TypeId].ID == "VgSpace") && !change.NewTile.IsEmpty &&
+                _tileDefs[change.NewTile.TypeId].ID != "VgSpace")
                 _roof.SetRoof((ent, null, roof), change.GridIndices, !AlwaysLit(_areas.GetArea((ent, ent.Comp), change.GridIndices)));
         }
     }

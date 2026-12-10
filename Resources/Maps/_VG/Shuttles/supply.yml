@@ -6,7 +6,7 @@ tilemap:
   1: Plating
   2: VgFloorShuttleWhiteFloor
   3: VgPlatingPlating
-  4: VgSpaceUnder
+  4: VgSpace
 entities:
 - proto: ""
   entities:

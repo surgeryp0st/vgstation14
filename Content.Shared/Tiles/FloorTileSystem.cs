@@ -179,6 +179,9 @@ public sealed partial class FloorTileSystem : EntitySystem
 
     private bool CanPlaceOn(ContentTileDefinition tileDef, ProtoId<ContentTileDefinition> currentTurfId)
     {
+        if (currentTurfId == "VgSpace") // VG: a z-level's space square is space to build on
+            currentTurfId = ContentTileDefinition.SpaceID;
+
         //Check exact BaseTurf match
         if (tileDef.BaseTurf == currentTurfId)
             return true;

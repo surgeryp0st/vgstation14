@@ -55,6 +55,14 @@ public sealed partial class VgTileMovementSystem
         return IsSpaceTile((gridUid, grid), _map.LocalToTile(gridUid, grid, xform.Coordinates));
     }
 
+    /// <summary>
+    ///     vg13's /turf/space: a square of a z-level grid with nothing on it (<c>VgSpace</c>).
+    /// </summary>
+    public bool IsOpenSpace(Tile tile)
+    {
+        return !tile.IsEmpty && _tileDefs[tile.TypeId].ID == "VgSpace";
+    }
+
     private bool IsSpaceTile(Entity<MapGridComponent> grid, Vector2i tile)
     {
         if (!_map.TryGetTileRef(grid, grid.Comp, tile, out var tileRef) || tileRef.Tile.IsEmpty)
@@ -91,6 +99,9 @@ public sealed partial class VgTileMovementSystem
                         continue;
 
                     // A tile with gravity next to you (not your own: vg13's orange()), or lattice anywhere in reach.
+                    // Plain space (VgSpace) is nothing to push off.
+                    if (IsOpenSpace(tileRef.Tile))
+                        continue;
                     var space = _tileDefs[tileRef.Tile.TypeId] is ContentTileDefinition { MapAtmosphere: true };
                     if (!space && gridHasGravity && (x != 0 || y != 0) || space)
                         return true;
@@ -110,7 +121,7 @@ public sealed partial class VgTileMovementSystem
                 var local = Vector2.Transform(world, _transform.GetInvWorldMatrix(near.Owner));
                 foreach (var tileRef in _map.GetTilesIntersecting(near.Owner, near.Comp, box))
                 {
-                    if (tileRef.Tile.IsEmpty)
+                    if (tileRef.Tile.IsEmpty || IsOpenSpace(tileRef.Tile))
                         continue;
 
                     var min = (Vector2) tileRef.GridIndices * near.Comp.TileSize;

@@ -602,7 +602,7 @@ def area_map_lines(vg13, areas, origin, size):
     return out
 
 
-def convert(src, dst, z, margin, rules, rig_power=False, station=None, area=None):
+def convert(src, dst, z, margin, rules, rig_power=False, station=None, area=None, zlevel=False):
     defs, cells = dmm.parse(src)
     level = {(x, y): k for (x, y, zz), k in cells.items() if zz == z}
     if area:
@@ -622,6 +622,10 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None, area=None
     pts = [p for p, k in level.items() if interesting(k)]
     x0, x1 = min(p[0] for p in pts) - margin, max(p[0] for p in pts) + margin
     y0, y1 = min(p[1] for p in pts) - margin, max(p[1] for p in pts) + margin
+    if zlevel:
+        # The whole z-level, as BYOND has it: every square a turf, space included (VgSpace).
+        x0, x1 = min(p[0] for p in level), max(p[0] for p in level)
+        y0, y1 = min(p[1] for p in level), max(p[1] for p in level)
 
     tilemap = {"Space": 0}
     tiles = {}
@@ -926,18 +930,19 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None, area=None
         placed[proto] = entries
     print(f"{free} machines in vg13 areas that need no power")
 
-    # Anything else vg13 stands on bare space (grilles and cables round the solars, a lone pipe) gets the same clear
-    # tile: RT anchors only to a tile, and off one it would float in space, off the station's grid.
+    # Anything else vg13 stands on bare space (a shuttle cut out as its own grid: its nozzles and corner walls) gets a
+    # space tile to anchor to: RT anchors only to a tile, and off one it would float off the grid. On a whole z-level
+    # every square is a tile already.
     on_space = collections.Counter()
     covered = {(gx, gy) for gx, gy, _ in lattice}
     for proto, entries in placed.items():
         for e in entries:
-            if tiles.get((e[0], e[1]), 0) == 0 and (e[0], e[1]) not in covered:
-                lattice.append((e[0], e[1], "VgSpaceUnder"))
+            if not zlevel and tiles.get((e[0], e[1]), 0) == 0 and (e[0], e[1]) not in covered:
+                lattice.append((e[0], e[1], "VgSpace"))
                 covered.add((e[0], e[1]))
                 on_space[proto] += 1
     if on_space:
-        print(f"{sum(on_space.values())} things on bare space given a clear tile: "
+        print(f"{sum(on_space.values())} things on bare space given a space tile: "
               + ", ".join(f"{p} x{n}" for p, n in on_space.most_common(8)))
 
     for gx, gy, name in lattice:
@@ -945,12 +950,24 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None, area=None
             tiles[(gx, gy)] = tile_id(name)
             vacuum.add((gx, gy))
 
+    if zlevel:
+        space = tile_id("VgSpace")
+        filled = 0
+        for gx in range(x1 - x0 + 1):
+            for gy in range(y1 - y0 + 1):
+                if tiles.get((gx, gy), 0) == 0:
+                    tiles[(gx, gy)] = space
+                    vacuum.add((gx, gy))
+                    filled += 1
+        print(f"{filled} squares of space")
+
     # vg13 has gravity per area, not from a generator, so a station grid gets gravity of its own.
     # vg13's areas, for the grid to know them by (holomap, "Current Location").
     vg13 = os.path.join(os.path.dirname(os.path.abspath(src)), "..")
     area_lines = area_map_lines(vg13, areas, (x0, y0), (x1 - x0 + 1, y1 - y0 + 1))
     entities = write_map(dst, tilemap, tiles, placed, station=station, inherent_gravity=station is not None or bool(area),
-                         vacuum=vacuum, grid_extra=area_lines, decals=decals, grid_only=bool(area))
+                         vacuum=vacuum, grid_extra=area_lines + (["    - type: VgZLevel"] if zlevel else []),
+                         decals=decals, grid_only=bool(area))
 
     # SS14 splits a grid into pieces that touch only at corners; report them, since cables and pipes do not cross.
     todo = {t for t, i in tiles.items() if i != 0}
@@ -992,6 +1009,8 @@ def main():
     ap.add_argument("--rig-power", action="store_true",
                     help="development: a debug generator on each SMES, so the station is powered without the engine")
     ap.add_argument("--station", help="make the grid this station (the gameMap's station id), with inherent gravity")
+    ap.add_argument("--zlevel", action="store_true",
+                    help="the whole z-level as one grid, space as VgSpace tiles (a station's level, as BYOND has it)")
     ap.add_argument("--area", help="convert only this vg13 area, as a lone grid (a shuttle), e.g. /area/shuttle/supply")
     args = ap.parse_args()
 
@@ -1014,7 +1033,7 @@ def main():
         ACCESS_LEVELS = vg_access.load(vg13)
     else:
         print("no code/modules/jobs/access.dm beside the map: doors get no access", file=sys.stderr)
-    convert(args.src, args.dst, args.z, args.margin, rules, args.rig_power, args.station, args.area)
+    convert(args.src, args.dst, args.z, args.margin, rules, args.rig_power, args.station, args.area, args.zlevel)
 
 
 if __name__ == "__main__":

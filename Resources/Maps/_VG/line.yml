@@ -250,7 +250,7 @@ tilemap:
   245: VgFloorSteelRedN
   246: VgFloorSteelRedNE
   247: Lattice
-  248: VgSpaceUnder
+  248: VgSpace
 entities:
 - proto: ""
   entities:
