@@ -875,6 +875,7 @@
 /obj/item/weapon/pinpointer: PinpointerNuclear
 /obj/item/weapon/pinpointer/nukeop: PinpointerNuclear
 /obj/item/weapon/pocket_mirror/scissors: BarberScissors
+/obj/item/weapon/rack_parts: VgRackParts
 /obj/item/weapon/rcl: null
 /obj/item/weapon/reagent_containers/dropper: VgDropper
 /obj/item/weapon/reagent_containers/food/condiment/enzyme: VgCondimentEnzyme
@@ -1133,6 +1134,11 @@
 /obj/item/weapon/storage/toolbox/paint: VgToolboxPaint
 /obj/item/weapon/switchtool/holo: null
 /obj/item/weapon/switchtool/surgery: null
+/obj/item/weapon/table_parts: VgTableParts
+/obj/item/weapon/table_parts/glass: VgTablePartsGlass
+/obj/item/weapon/table_parts/reinforced: VgTablePartsReinforced
+/obj/item/weapon/table_parts/wood: VgTablePartsWood
+/obj/item/weapon/table_parts/wood/poker: VgTablePartsPoker
 /obj/item/weapon/tank/air: AirTankFilled
 /obj/item/weapon/tank/anesthetic: NitrousOxideTankFilled
 /obj/item/weapon/tank/emergency_nitrogen: EmergencyNitrogenTankFilled

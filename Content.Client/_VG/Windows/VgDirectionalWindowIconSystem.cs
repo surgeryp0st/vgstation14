@@ -111,7 +111,7 @@ public sealed class VgDirectionalWindowIconSystem : EntitySystem
                 mask |= cdir;
         }
 
-        var state = mask == 0 ? $"{window.Base}{junction}" : $"{window.Base}{junction}-c{mask}";
+        var state = mask == 0 || !window.Corners ? $"{window.Base}{junction}" : $"{window.Base}{junction}-c{mask}";
         _sprite.LayerSetRsiState((uid, sprite), 0, state);
     }
 

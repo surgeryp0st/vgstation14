@@ -196,7 +196,7 @@
 - { vg: /obj/item/stack/ore/iron, id: VgOreIron, ss14: SteelOre }
 - { vg: /obj/item/stack/ore/silver, id: VgOreSilver, ss14: SilverOre }
 - { vg: /obj/item/stack/rcd_ammo, id: VgRcdAmmo, ss14: RCDAmmo }
-- { vg: /obj/item/stack/rods, id: VgRods, ss14: PartRodMetal }
+- { vg: /obj/item/stack/rods, id: VgRods, ss14: PartRodMetal, components: [ { type: VgRods } ] }
 - { vg: /obj/item/stack/sheet/cardboard, id: VgSheetCardboard, ss14: MaterialCardboard }
 - { vg: /obj/item/stack/sheet/glass/glass, id: VgSheetGlass, ss14: SheetGlass, components: [ { type: VgWireableGlass } ] }
 - { vg: /obj/item/stack/sheet/glass/rglass, id: VgSheetRglass, ss14: SheetRGlass }

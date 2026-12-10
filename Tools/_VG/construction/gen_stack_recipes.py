@@ -48,7 +48,9 @@ def read_lists(vg):
                 continue
             text = open(os.path.join(root, f), encoding='utf-8', errors='replace').read()
             text = re.sub(r'\\\n', '\n', text)
-            text = re.sub(r'//[^\n"]*\n', '\n', text)
+            text = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
+            text = re.sub(r'^\s*//[^\n]*$', '', text, flags=re.M)
+            text = re.sub(r'//[^\n"]*$', '', text, flags=re.M)
             for m in re.finditer(r'^var/(?:global/)?list/(?:datum/stack_recipe/)?(\w+)\s*=\s*list\s*\(', text, re.M):
                 depth, i = 1, m.end()
                 while depth and i < len(text):
@@ -110,6 +112,10 @@ def number(v, what, report):
         return None
     if isinstance(v, (int, float)):
         return v
+    if isinstance(v, tuple) and v[0] == 'expr' and v[1].endswith(' SECONDS'):
+        return float(v[1].split()[0]) * 10
+    if v in ('TRUE', 'FALSE'):
+        return 1 if v == 'TRUE' else 0
     report.append(f'{what}: not a number: {v}')
     return None
 
@@ -151,7 +157,14 @@ def main():
                 out['cost'] = int(cost)
             return out
         title = fields.get('title')
-        result = resolve(fields.get('result_type') or '')
+        path = fields.get('result_type') or ''
+        path = path if isinstance(path, str) else ''
+        # vg13 /loose subtypes are the same thing made unanchored.
+        loose = path.rstrip('/').endswith('/loose')
+        if loose:
+            path = path.rstrip('/')[:-len('/loose')]
+            fields['start_unanchored'] = 1
+        result = resolve(path)
         if not result:
             missing[fields.get('result_type')] = title
             return None

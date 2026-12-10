@@ -1,8 +1,11 @@
-# vg13 tables: SS14's tables with vg13's icons, joined up by vg13's update_icon() (VgTableIcon, drawn client-side).
+# vg13 tables (tables_racks.dm): vg13's icons, joined up by vg13's update_icon() (VgTableIcon, drawn client-side);
+# a wrench takes them apart into their parts (VgTableSystem), not SS14's construction graph.
 
 - type: entity
-  parent: Table
+  parent: [ TableBase, StructureHealthFurniture ]
   id: VgTable
+  name: table
+  description: A square piece of metal standing on four metal legs. It cannot move.
   components:
   - type: IconSmooth # vg13's joining is VgTableIcon's.
     enabled: false
@@ -18,9 +21,29 @@
     state: table
   - type: VgTableIcon
     base: table
+  - type: VgTable
+    parts: VgTableParts
+  - type: Damageable
+    damageModifierSet: SteelMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          VgTableParts:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
 
 - type: entity
-  parent: TableWood
+  parent: [ TableBase, StructureHealthFurniture ]
   id: VgTableWood
   name: wooden table
   description: Do not apply fire to this. Rumour says it burns easily.
@@ -39,11 +62,32 @@
     state: woodtable
   - type: VgTableIcon
     base: woodtable
+  - type: VgTable
+    parts: VgTablePartsWood
+  - type: Damageable
+    damageModifierSet: WoodMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          VgTablePartsWood:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
 
 - type: entity
-  parent: TableWood
+  parent: [ TableBase, StructureHealthFurniture ]
   id: VgTablePoker
   name: gambling table
+  description: A seedy table for seedy dealings in seedy places.
   components:
   - type: IconSmooth # vg13's joining is VgTableIcon's.
     enabled: false
@@ -59,10 +103,32 @@
     state: pokertable
   - type: VgTableIcon
     base: pokertable
+  - type: VgTable
+    parts: VgTablePartsPoker
+  - type: Damageable
+    damageModifierSet: WoodMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          VgTablePartsPoker:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
 
 - type: entity
-  parent: TableReinforced
+  parent: [ TableBase, StructureHealthFurniture ]
   id: VgTableReinforced
+  name: reinforced table
+  description: A version of the four legged table. It is stronger.
   components:
   - type: IconSmooth # vg13's joining is VgTableIcon's.
     enabled: false
@@ -78,10 +144,33 @@
     state: reinftable
   - type: VgTableIcon
     base: reinftable
+  - type: VgTable
+    parts: VgTablePartsReinforced
+    reinforced: true
+  - type: Damageable
+    damageModifierSet: PlasteelMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          VgTablePartsReinforced:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
 
 - type: entity
-  parent: TableGlass
+  parent: [ TableBase, StructureHealthFurniture ]
   id: VgTableGlass
+  name: glass table
+  description: A standard table with a fine glass finish.
   components:
   - type: IconSmooth # vg13's joining is VgTableIcon's.
     enabled: false
@@ -97,3 +186,25 @@
     state: glass_table
   - type: VgTableIcon
     base: glass_table
+  - type: VgTable
+    parts: VgTablePartsGlass
+  - type: Damageable
+    damageModifierSet: GlassMod
+  - type: Strap
+    buckleOffset: "0,0"
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          VgTablePartsGlass:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

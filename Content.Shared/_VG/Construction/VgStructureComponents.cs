@@ -81,3 +81,98 @@ public enum VgStructureVisuals : byte
     /// <summary>The state to draw (girder), or the overlay over the smoothed wall ("" for none).</summary>
     State,
 }
+
+/// <summary>
+///     vg13 /obj/item/weapon/table_parts and rack_parts: used in hand or on a floor they make <see cref="Table"/>; a
+///     wrench gives back <see cref="SheetAmount"/> sheets and <see cref="ExtraAmount"/> of <see cref="Extra"/>.
+/// </summary>
+[RegisterComponent]
+public sealed partial class VgTablePartsComponent : Component
+{
+    [DataField(required: true)]
+    public EntProtoId Table;
+
+    [DataField]
+    public ProtoId<StackPrototype> Sheet = "Steel";
+
+    [DataField]
+    public int SheetAmount = 2;
+
+    /// <summary>What else a wrench gives back (the rods of reinforced parts, the frame of glass ones).</summary>
+    [DataField]
+    public ProtoId<StackPrototype>? Extra;
+
+    [DataField]
+    public int ExtraAmount = 1;
+
+    /// <summary>The parts four rods make of these.</summary>
+    [DataField]
+    public EntProtoId? Reinforce;
+
+    /// <summary>The parts a glass sheet makes of these.</summary>
+    [DataField]
+    public EntProtoId? Glass;
+
+    /// <summary>The parts a grass tile makes of these.</summary>
+    [DataField]
+    public EntProtoId? Grass;
+
+    /// <summary>vg13 rack_parts: made in hand only, onto any tile, and no table check.</summary>
+    [DataField]
+    public bool Rack;
+}
+
+/// <summary>
+///     vg13 /obj/structure/table and rack: a wrench takes it apart into <see cref="Parts"/> (a table in 5 s, a rack at
+///     once). A reinforced table (<see cref="Reinforced"/>) must be weakened with a welder first (vg13 status).
+/// </summary>
+[RegisterComponent]
+public sealed partial class VgTableComponent : Component
+{
+    [DataField(required: true)]
+    public EntProtoId Parts;
+
+    [DataField]
+    public bool Reinforced;
+
+    /// <summary>vg13 status: 2 strong, 1 weakened.</summary>
+    [DataField]
+    public bool Weakened;
+
+    [DataField]
+    public bool Rack;
+}
+
+/// <summary>
+///     vg13 /obj/structure/window (window.dm): a plain window is fastened or unfastened with a screwdriver; a
+///     reinforced one goes secure (3) - screwdriver - unsecured frame (2) - crowbar - loose frame (1) - screwdriver -
+///     loose (0). A loose window is welded apart into <see cref="SheetAmount"/> sheets.
+/// </summary>
+[RegisterComponent]
+public sealed partial class VgWindowComponent : Component
+{
+    [DataField]
+    public bool Reinforced;
+
+    /// <summary>vg13 d_state; set from whether it is anchored when it spawns.</summary>
+    [DataField]
+    public int DState = -1;
+
+    [DataField]
+    public ProtoId<StackPrototype> Sheet = "Glass";
+
+    [DataField]
+    public int SheetAmount = 1;
+}
+
+/// <summary>vg13 /obj/structure/grille: wirecutters cut it into two rods; a screwdriver fastens or unfastens it.</summary>
+[RegisterComponent]
+public sealed partial class VgGrilleComponent : Component
+{
+    [DataField]
+    public ProtoId<StackPrototype> Rods = "MetalRod";
+}
+
+/// <summary>vg13 /obj/item/stack/rods: in hand they make a grille; a lit welder turns two into a metal sheet.</summary>
+[RegisterComponent]
+public sealed partial class VgRodsComponent : Component;

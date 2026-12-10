@@ -874,3 +874,11 @@
 /obj/item/stack/tile/arcade: FloorTileItemArcadeBlue
 /obj/item/weapon/storage/evidencebag: VgEvidenceBag
 /obj/item/weapon/storage/box/evidence: VgBoxEvidence
+
+# vg13 table and rack parts (Resources/Prototypes/_VG/Entities/Objects/Materials/table_parts.yml)
+/obj/item/weapon/table_parts: VgTableParts
+/obj/item/weapon/table_parts/reinforced: VgTablePartsReinforced
+/obj/item/weapon/table_parts/wood: VgTablePartsWood
+/obj/item/weapon/table_parts/wood/poker: VgTablePartsPoker
+/obj/item/weapon/table_parts/glass: VgTablePartsGlass
+/obj/item/weapon/rack_parts: VgRackParts

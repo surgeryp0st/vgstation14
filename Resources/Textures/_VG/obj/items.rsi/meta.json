@@ -57,6 +57,21 @@
       "name": "beartrap1"
     },
     {
+      "name": "rack_parts"
+    },
+    {
+      "name": "table_parts"
+    },
+    {
+      "name": "wood_tableparts"
+    },
+    {
+      "name": "reinf_tableparts"
+    },
+    {
+      "name": "plastic_tableparts"
+    },
+    {
       "name": "lipstick"
     },
     {
@@ -127,6 +142,15 @@
     },
     {
       "name": "splint"
+    },
+    {
+      "name": "gambling_tableparts"
+    },
+    {
+      "name": "glass_tableparts"
+    },
+    {
+      "name": "plasma_tableparts"
     },
     {
       "name": "hair_dye"

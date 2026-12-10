@@ -240,14 +240,52 @@
   - type: Strap
     buckleOffset: "0,0"
 
+# vg13 /obj/structure/rack: a wrench takes it apart into rack parts (VgTableSystem).
 - type: entity
-  parent: Rack
+  parent: [ BaseStructure, StructureHealthContainerFlimsy ]
   id: VgRack
+  name: rack
   description: Different from the Middle Ages version.
   components:
+  - type: InteractionOutline
+  - type: PlaceableSurface
   - type: Sprite
     sprite: _VG/obj/objects.rsi
     state: rack
+    noRot: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.3"
+        density: 140
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+  - type: Climbable
+  - type: VgTable
+    parts: VgRackParts
+    rack: true
+  - type: Damageable
+    damageModifierSet: SteelMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 20
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          VgRackParts:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
 
 # vg13 catwalk: joins the catwalks beside it, vg13's relativewall() junction icon.
 - type: entity

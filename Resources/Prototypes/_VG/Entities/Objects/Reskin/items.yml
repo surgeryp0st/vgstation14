@@ -1989,6 +1989,7 @@
     sprite: _VG/obj/reskin/rods.rsi
   - type: Item
     sprite: _VG/obj/reskin/rods.rsi
+  - type: VgRods
 
 # vg13 /obj/item/stack/sheet/cardboard
 - type: entity

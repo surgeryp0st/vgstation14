@@ -12,4 +12,8 @@ public sealed partial class VgDirectionalWindowIconComponent : Component
 {
     [DataField(required: true)]
     public string Base = "rwindow";
+
+    /// <summary>Whether the icon has vg13's "-c[mask]" corner states (reinforced ones do; plain glass doesn't).</summary>
+    [DataField]
+    public bool Corners = true;
 }

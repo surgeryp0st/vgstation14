@@ -350,6 +350,158 @@
     },
     {
       "name": "fplasmarwindow15"
+    },
+    {
+      "name": "window0",
+      "directions": 8
+    },
+    {
+      "name": "window4",
+      "directions": 8
+    },
+    {
+      "name": "window8",
+      "directions": 8
+    },
+    {
+      "name": "window12",
+      "directions": 8
+    },
+    {
+      "name": "window1",
+      "directions": 8
+    },
+    {
+      "name": "window2",
+      "directions": 8
+    },
+    {
+      "name": "window3",
+      "directions": 8
+    },
+    {
+      "name": "plasmawindow0",
+      "directions": 8
+    },
+    {
+      "name": "plasmawindow4",
+      "directions": 8
+    },
+    {
+      "name": "plasmawindow8",
+      "directions": 8
+    },
+    {
+      "name": "plasmawindow12",
+      "directions": 8
+    },
+    {
+      "name": "plasmawindow1",
+      "directions": 8
+    },
+    {
+      "name": "plasmawindow2",
+      "directions": 8
+    },
+    {
+      "name": "plasmawindow3",
+      "directions": 8
+    },
+    {
+      "name": "fwindow1"
+    },
+    {
+      "name": "fwindow2"
+    },
+    {
+      "name": "fwindow3"
+    },
+    {
+      "name": "fwindow4"
+    },
+    {
+      "name": "fwindow5"
+    },
+    {
+      "name": "fwindow6"
+    },
+    {
+      "name": "fwindow7"
+    },
+    {
+      "name": "fwindow8"
+    },
+    {
+      "name": "fwindow9"
+    },
+    {
+      "name": "fwindow10"
+    },
+    {
+      "name": "fwindow11"
+    },
+    {
+      "name": "fwindow12"
+    },
+    {
+      "name": "fwindow13"
+    },
+    {
+      "name": "fwindow14"
+    },
+    {
+      "name": "fwindow15"
+    },
+    {
+      "name": "fwindow0"
+    },
+    {
+      "name": "fplasmawindow0"
+    },
+    {
+      "name": "fplasmawindow1"
+    },
+    {
+      "name": "fplasmawindow2"
+    },
+    {
+      "name": "fplasmawindow3"
+    },
+    {
+      "name": "fplasmawindow4"
+    },
+    {
+      "name": "fplasmawindow5"
+    },
+    {
+      "name": "fplasmawindow6"
+    },
+    {
+      "name": "fplasmawindow7"
+    },
+    {
+      "name": "fplasmawindow8"
+    },
+    {
+      "name": "fplasmawindow9"
+    },
+    {
+      "name": "fplasmawindow10"
+    },
+    {
+      "name": "fplasmawindow11"
+    },
+    {
+      "name": "fplasmawindow12"
+    },
+    {
+      "name": "fplasmawindow13"
+    },
+    {
+      "name": "fplasmawindow14"
+    },
+    {
+      "name": "fplasmawindow15"
     }
   ]
 }

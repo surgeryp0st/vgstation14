@@ -114,3 +114,48 @@ vg-rwall-examine-3 = It has no outer grille and the external reinforced cover ha
 vg-rwall-examine-4 = It has no outer grille or external reinforced cover and the external support rods are exposed
 vg-rwall-examine-5 = It has no outer grille or external reinforced cover and the external support rods are loose
 vg-rwall-examine-6 = It has no outer grille, external reinforced cover or external support rods and the inner reinforced cover is exposed
+
+# vg13 tables and racks (tables_racks.dm, table_rack_parts.dm).
+vg-table-already = <span class='warning'>There is already a table here!</span>
+vg-table-cant-build = <span class='warning'>You can't build there!</span>
+vg-table-parts-more-rods = <span class='warning'>You need at least four rods to do this.</span>
+vg-table-parts-reinforce = <span class='notice'>You reinforce the {$target}.</span>
+vg-table-parts-glass = <span class='notice'>You add glass panes to {THE($target)}.</span>
+vg-table-parts-grass = <span class='notice'>{CAPITALIZE(THE($user))} adds grass to the wooden table parts.</span>
+vg-table-disassemble-start = <span class='notice'>Now disassembling table...</span>
+vg-table-weaken-start = <span class='notice'>Now weakening the reinforced table.</span>
+vg-table-strengthen-start = <span class='notice'>Now strenghening the reinforced table.</span>
+vg-table-weaken = <span class='notice'>Table weakened.</span>
+vg-table-strengthen = <span class='notice'>Table strengthened.</span>
+
+# vg13 windows, grilles and rods (window.dm, grille.dm, misc.dm).
+vg-window-fasten = {CAPITALIZE(THE($user))} fastens {THE($target)}.
+vg-window-fasten-self = You fasten {THE($target)}.
+vg-window-unfasten = {CAPITALIZE(THE($user))} unfastens {THE($target)}.
+vg-window-unfasten-self = You unfasten {THE($target)}.
+vg-window-frame-unfasten = {CAPITALIZE(THE($user))} unfastens {THE($target)} from its frame.
+vg-window-frame-unfasten-self = You unfasten {THE($target)} from its frame.
+vg-window-frame-fasten = {CAPITALIZE(THE($user))} fastens {THE($target)} to its frame.
+vg-window-frame-fasten-self = You fasten {THE($target)} to its frame.
+vg-window-frame-pry-out = {CAPITALIZE(THE($user))} pries {THE($target)} from its frame.
+vg-window-frame-pry-out-self = You pry {THE($target)} from its frame.
+vg-window-frame-pry-in = {CAPITALIZE(THE($user))} pries {THE($target)} into its frame.
+vg-window-frame-pry-in-self = You pry {THE($target)} into its frame.
+vg-window-floor-unfasten = {CAPITALIZE(THE($user))} unfastens {THE($target)}'s frame from the floor.
+vg-window-floor-unfasten-self = You unfasten {THE($target)}'s frame from the floor.
+vg-window-floor-fasten = {CAPITALIZE(THE($user))} fastens {THE($target)}'s frame to the floor.
+vg-window-floor-fasten-self = You fasten {THE($target)}'s frame to the floor.
+vg-window-disassemble-start = {CAPITALIZE(THE($user))} starts disassembling {THE($target)}.
+vg-window-disassemble-start-self = You start disassembling {THE($target)}.
+vg-window-disassemble = {CAPITALIZE(THE($user))} disassembles {THE($target)}.
+vg-window-disassemble-self = You disassemble {THE($target)}.
+vg-grille-fasten = {CAPITALIZE(THE($user))} fastens the grille to the floor.
+vg-grille-fasten-self = You fasten the grille to the floor.
+vg-grille-unfasten = {CAPITALIZE(THE($user))} unfastens the grille from the floor.
+vg-grille-unfasten-self = You unfasten the grille from the floor.
+vg-grille-stand-in-front = <span class='warning'>You need to stand properly in front of the grille to place windows on it.</span>
+vg-rods-need-two = <span class='notice'>You need at least two rods to do this.</span>
+vg-rods-grille-start = <span class='notice'>Assembling grille...</span>
+vg-rods-grille = <span class='notice'>You assembled a grille!</span>
+vg-rods-weld = <span class='warning'>{CAPITALIZE(THE($target))} is shaped into metal by {THE($user)} with the welding tool.</span>
+vg-rods-weld-self = <span class='warning'>You shape {THE($target)} into metal with the welding tool.</span>

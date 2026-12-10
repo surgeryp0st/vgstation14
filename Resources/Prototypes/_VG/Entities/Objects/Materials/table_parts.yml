@@ -1,0 +1,94 @@
+# vg13 table and rack parts (table_rack_parts.dm, items.dmi): used in hand or on a floor they make their table or rack;
+# a wrench gives back their sheets; rods, glass or grass make other parts (VgTableSystem).
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: VgTablePartsBase
+  components:
+  - type: Sprite
+    sprite: _VG/obj/items.rsi
+  - type: Item
+    size: Normal
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 5
+
+- type: entity
+  parent: VgTablePartsBase
+  id: VgTableParts
+  name: table parts
+  description: Parts of a table. Poor table.
+  components:
+  - type: Sprite
+    state: table_parts
+  - type: VgTableParts
+    table: VgTable
+    reinforce: VgTablePartsReinforced
+    glass: VgTablePartsGlass
+
+- type: entity
+  parent: VgTablePartsBase
+  id: VgTablePartsReinforced
+  name: reinforced table parts
+  description: Hard table parts. Well...harder...
+  components:
+  - type: Sprite
+    state: reinf_tableparts
+  - type: VgTableParts
+    table: VgTableReinforced
+    extra: MetalRod
+
+- type: entity
+  parent: VgTablePartsBase
+  id: VgTablePartsWood
+  name: wooden table parts
+  description: Keep away from fire.
+  components:
+  - type: Sprite
+    state: wood_tableparts
+  - type: VgTableParts
+    table: VgTableWood
+    sheet: WoodPlank
+    grass: VgTablePartsPoker
+
+- type: entity
+  parent: VgTablePartsBase
+  id: VgTablePartsPoker
+  name: gambling table parts
+  description: Keep away from fire.
+  components:
+  - type: Sprite
+    state: gambling_tableparts
+  - type: VgTableParts
+    table: VgTablePoker
+    sheet: WoodPlank
+    extra: FloorTileGrass
+
+- type: entity
+  parent: VgTablePartsBase
+  id: VgTablePartsGlass
+  name: glass table parts
+  description: Glass table parts for the spaceman with style.
+  components:
+  - type: Sprite
+    state: glass_tableparts
+  - type: VgTableParts
+    table: VgTableGlass
+    sheet: Glass
+    extra: Steel
+    extraAmount: 1
+
+- type: entity
+  parent: VgTablePartsBase
+  id: VgRackParts
+  name: rack parts
+  description: Parts of a rack.
+  components:
+  - type: Sprite
+    state: rack_parts
+  - type: VgTableParts
+    table: VgRack
+    sheetAmount: 1
+    rack: true

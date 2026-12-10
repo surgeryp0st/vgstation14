@@ -130,6 +130,10 @@ atoms:
   /obj/structure/shuttle/diag_wall/smooth/black: {proto: VgShuttleDiagonalWallSmoothBlack, rot: dir, under: VgSpace}
   /obj/structure/lattice: {tile: Lattice}
   /obj/structure/catwalk: {proto: VgCatwalk}
+  /obj/structure/window: {proto: VgWindowDirectional, rot: dir}
+  /obj/structure/window/plasma: {proto: VgPlasmaWindowDirectional, rot: dir}
+  /obj/structure/window/full: {proto: VgWindow}
+  /obj/structure/window/full/plasma: {proto: VgPlasmaWindow}
   /obj/structure/window/reinforced: {proto: VgWindowReinforcedDirectional, rot: dir}
   /obj/structure/window/reinforced/plasma: {proto: VgPlasmaWindowReinforcedDirectional, rot: dir}
   /obj/structure/window/full/reinforced: {proto: VgWindowReinforced}

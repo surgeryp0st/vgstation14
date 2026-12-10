@@ -80,10 +80,16 @@
     cost: 2
     onePerTurf: true
     onFloor: true
+  - title: table parts
+    result: VgTableParts
+    cost: 2
+  - title: rack parts
+    result: VgRackParts
   - {}
   - title: metal bucket
     result: VgMetalBucket
     cost: 3
+    time: 3.0
   - title: canister
     result: StorageCanister
     cost: 10
@@ -130,6 +136,7 @@
   - title: frying pan
     result: VgPan
     cost: 10
+    time: 4.0
   - {}
   - title: blacksmithing_recipes
 
@@ -167,6 +174,9 @@
     cost: 2
     onePerTurf: true
     onFloor: true
+  - title: table parts
+    result: VgTablePartsWood
+    cost: 2
   - title: dorf chair
     result: VgChair
     onePerTurf: true
@@ -277,6 +287,72 @@
   recipes:
   - title: dorf chair
     result: VgChair
+    onePerTurf: true
+    onFloor: true
+
+# vg13 glass_recipes
+- type: vgStackRecipes
+  id: Glass
+  recipes:
+  - title: window
+    result: VgWindowDirectional
+    time: 1.0
+    onFloor: true
+    unanchored: true
+  - title: full window
+    result: VgWindow
+    cost: 2
+    time: 1.0
+    onFloor: true
+    unanchored: true
+
+# vg13 rglass_recipes
+- type: vgStackRecipes
+  id: ReinforcedGlass
+  recipes:
+  - title: window
+    result: VgWindowReinforcedDirectional
+    time: 1.0
+    onFloor: true
+    unanchored: true
+  - title: full window
+    result: VgWindowReinforced
+    cost: 2
+    time: 1.0
+    onFloor: true
+    unanchored: true
+
+# vg13 plasmaglass_recipes
+- type: vgStackRecipes
+  id: PlasmaGlass
+  recipes:
+  - title: window
+    result: VgPlasmaWindowDirectional
+    time: 1.0
+    onFloor: true
+    unanchored: true
+  - title: full window
+    result: VgPlasmaWindow
+    cost: 2
+    time: 1.0
+    onFloor: true
+    unanchored: true
+
+# vg13 plasmarglass_recipes
+- type: vgStackRecipes
+  id: ReinforcedPlasmaGlass
+  recipes:
+  - title: window
+    result: VgPlasmaWindowReinforcedDirectional
+    time: 1.0
+    onFloor: true
+    unanchored: true
+  - title: full window
+    result: VgPlasmaWindowReinforced
+    cost: 2
+    time: 1.0
+    onFloor: true
+    unanchored: true
 
 # vg13 diamond_recipes
 - type: vgStackRecipes
@@ -319,6 +395,7 @@
   - title: plastic bucket
     result: VgBucket
     cost: 3
+    time: 3.0
   - title: plastic flaps
     result: VgPlasticFlaps
     cost: 10
