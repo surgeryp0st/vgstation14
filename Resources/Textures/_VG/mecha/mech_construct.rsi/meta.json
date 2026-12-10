@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mecha/mech_construct.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "backbone"
+    },
+    {
+      "name": "gygax_armour"
+    },
+    {
+      "name": "gygax_harness"
+    },
+    {
+      "name": "gygax_head"
+    },
+    {
+      "name": "gygax_r_arm"
+    },
+    {
+      "name": "gygax_l_arm"
+    },
+    {
+      "name": "gygax_r_leg"
+    },
+    {
+      "name": "gygax_l_leg"
+    },
+    {
+      "name": "ripley_harness"
+    },
+    {
+      "name": "ripley_r_arm"
+    },
+    {
+      "name": "ripley_l_arm"
+    },
+    {
+      "name": "ripley_r_leg"
+    },
+    {
+      "name": "ripley_l_leg"
+    },
+    {
+      "name": "honker_harness"
+    },
+    {
+      "name": "honker_head"
+    },
+    {
+      "name": "honker_r_arm"
+    },
+    {
+      "name": "honker_l_arm"
+    },
+    {
+      "name": "honker_r_leg"
+    },
+    {
+      "name": "honker_l_leg"
+    },
+    {
+      "name": "phazon_phase_array",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "phazon_harness"
+    },
+    {
+      "name": "phazon_head"
+    },
+    {
+      "name": "phazon_r_arm"
+    },
+    {
+      "name": "phazon_l_arm"
+    },
+    {
+      "name": "phazon_r_leg"
+    },
+    {
+      "name": "phazon_l_leg"
+    },
+    {
+      "name": "odysseus_torso"
+    },
+    {
+      "name": "odysseus_head"
+    },
+    {
+      "name": "odysseus_r_arm"
+    },
+    {
+      "name": "odysseus_l_arm"
+    },
+    {
+      "name": "odysseus_r_leg"
+    },
+    {
+      "name": "odysseus_l_leg"
+    },
+    {
+      "name": "durand_armour"
+    },
+    {
+      "name": "durand_harness"
+    },
+    {
+      "name": "durand_head"
+    },
+    {
+      "name": "durand_r_arm"
+    },
+    {
+      "name": "durand_l_arm"
+    },
+    {
+      "name": "durand_r_leg"
+    },
+    {
+      "name": "durand_l_leg"
+    },
+    {
+      "name": "marauder_armour"
+    },
+    {
+      "name": "marauder_harness"
+    },
+    {
+      "name": "marauder_head"
+    },
+    {
+      "name": "marauder_l_arm"
+    },
+    {
+      "name": "marauder_r_arm"
+    },
+    {
+      "name": "marauder_r_leg"
+    },
+    {
+      "name": "marauder_l_leg"
+    },
+    {
+      "name": "clarke_torso"
+    },
+    {
+      "name": "clarke_head"
+    },
+    {
+      "name": "clarke_r_arm"
+    },
+    {
+      "name": "clarke_l_arm"
+    },
+    {
+      "name": "clarke_r_tread"
+    },
+    {
+      "name": "clarke_l_tread"
+    },
+    {
+      "name": "roswell_harness"
+    },
+    {
+      "name": "roswell_dome"
+    },
+    {
+      "name": "roswell_body"
+    },
+    {
+      "name": "roswell_hoverer"
+    }
+  ]
+}

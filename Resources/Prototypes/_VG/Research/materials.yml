@@ -3,55 +3,55 @@
   id: iron
   name: Iron
   stack: Steel
-  overlay: protolathe_metal
+  overlay: metal
 
 - type: vgResearchMaterial
   id: glass
   name: Glass
   stack: Glass
-  overlay: protolathe_glass
+  overlay: glass
 
 - type: vgResearchMaterial
   id: diamond
   name: Diamond
   ccPerSheet: 1750
   stack: Diamond
-  overlay: protolathe_diamond
+  overlay: diamond
 
 - type: vgResearchMaterial
   id: plasma
   name: Plasma
   ccPerSheet: 2000
   stack: Plasma
-  overlay: protolathe_plasma
+  overlay: plasma
 
 - type: vgResearchMaterial
   id: gold
   name: Gold
   ccPerSheet: 2000
   stack: Gold
-  overlay: protolathe_gold
+  overlay: gold
 
 - type: vgResearchMaterial
   id: silver
   name: Silver
   ccPerSheet: 2000
   stack: Silver
-  overlay: protolathe_silver
+  overlay: silver
 
 - type: vgResearchMaterial
   id: uranium
   name: Uranium
   ccPerSheet: 2000
   stack: Uranium
-  overlay: protolathe_uranium
+  overlay: uranium
 
 - type: vgResearchMaterial
   id: clown
   name: Bananium
   ccPerSheet: 2000
   stack: Bananium
-  overlay: protolathe_bananium
+  overlay: bananium
 
 - type: vgResearchMaterial
   id: phazon
@@ -63,7 +63,7 @@
   name: Plastic
   ccPerSheet: 2000
   stack: Plastic
-  overlay: protolathe_plastic
+  overlay: plastic
 
 - type: vgResearchMaterial
   id: cardboard

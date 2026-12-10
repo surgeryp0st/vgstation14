@@ -175,17 +175,28 @@
         defaultPrototype: Igniter
 
 - type: entity
-  id: ExosuitFabricatorMachineCircuitboard
+  id: SS14ExosuitFabricatorMachineCircuitboard # VG: dormant; ExosuitFabricatorMachineCircuitboard is vg13's VgCircuitboardMechfab
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseMachineCircuitboard
   name: exosuit fabricator machine board
   components:
   - type: Sprite
     state: science
   - type: MachineBoard
-    prototype: ExosuitFabricator
-    stackRequirements:
-      Manipulator: 4
-      Glass: 5
+    prototype: VgMechFab # VG
+    tagRequirements:
+      VgMatterBin:  # VG: vg13 component_parts
+        amount: 2
+        defaultPrototype: VgMatterBin
+      VgManipulator:  # VG: vg13 component_parts
+        amount: 2
+        defaultPrototype: VgManipulator
+      VgMicroLaser:  # VG: vg13 component_parts
+        amount: 2
+        defaultPrototype: VgMicroLaser
+      VgConsoleScreen:  # VG: vg13 component_parts
+        amount: 1
+        defaultPrototype: VgConsoleScreen
   - type: GuideHelp
     guides:
     - Robotics
@@ -1484,4 +1495,10 @@
 - type: entity
   parent: VgCircuitboardRdserver
   id: ResearchAndDevelopmentServerMachineCircuitboard
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgCircuitboardMechfab
+  id: ExosuitFabricatorMachineCircuitboard
   categories: [ HideSpawnMenu ]

@@ -1762,6 +1762,11 @@
   materials: {glass: 2000}
 
 - type: vgOriginTech
+  id: VgCircuitboardMechfab  # /obj/item/weapon/circuitboard/mechfab
+  tech: {programming: 3, engineering: 3}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
   id: VgCircuitboardRdServerControl  # /obj/item/weapon/circuitboard/rdservercontrol
   tech: {programming: 2}
   materials: {glass: 2000}
@@ -2539,6 +2544,282 @@
   id: VgMatterBin  # /obj/item/weapon/stock_parts/matter_bin
   tech: {materials: 1}
   materials: {iron: 80}
+
+- type: vgOriginTech
+  id: VgMechaChassisClarke  # /obj/item/mecha_parts/chassis/clarke
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaChassisDurand  # /obj/item/mecha_parts/chassis/durand
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaChassisFirefighter  # /obj/item/mecha_parts/chassis/firefighter
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaChassisGygax  # /obj/item/mecha_parts/chassis/gygax
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaChassisHonker  # /obj/item/mecha_parts/chassis/honker
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaChassisMarauder  # /obj/item/mecha_parts/chassis/marauder
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaChassisOdysseus  # /obj/item/mecha_parts/chassis/odysseus
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaChassisPhazon  # /obj/item/mecha_parts/chassis/phazon
+  tech: {materials: 7}
+
+- type: vgOriginTech
+  id: VgMechaChassisRipley  # /obj/item/mecha_parts/chassis/ripley
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaChassisRoswell  # /obj/item/mecha_parts/chassis/roswell
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartClarkeHead  # /obj/item/mecha_parts/part/clarke_head
+  tech: {programming: 3, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartClarkeLeftArm  # /obj/item/mecha_parts/part/clarke_left_arm
+  tech: {programming: 2, materials: 2, engineering: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartClarkeLeftTread  # /obj/item/mecha_parts/part/clarke_left_tread
+  tech: {programming: 2, materials: 2, engineering: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartClarkeRightArm  # /obj/item/mecha_parts/part/clarke_right_arm
+  tech: {programming: 2, materials: 2, engineering: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartClarkeRightTread  # /obj/item/mecha_parts/part/clarke_right_tread
+  tech: {programming: 2, materials: 2, engineering: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartClarkeTorso  # /obj/item/mecha_parts/part/clarke_torso
+  tech: {programming: 2, materials: 2, biotech: 2, engineering: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartDurandArmour  # /obj/item/mecha_parts/part/durand_armour
+  tech: {materials: 5, combat: 4, engineering: 5}
+
+- type: vgOriginTech
+  id: VgMechaPartDurandHead  # /obj/item/mecha_parts/part/durand_head
+  tech: {programming: 2, materials: 3, magnets: 3, engineering: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartDurandLeftArm  # /obj/item/mecha_parts/part/durand_left_arm
+  tech: {programming: 2, materials: 3, engineering: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartDurandLeftLeg  # /obj/item/mecha_parts/part/durand_left_leg
+  tech: {programming: 2, materials: 3, engineering: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartDurandRightArm  # /obj/item/mecha_parts/part/durand_right_arm
+  tech: {programming: 2, materials: 3, engineering: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartDurandRightLeg  # /obj/item/mecha_parts/part/durand_right_leg
+  tech: {programming: 2, materials: 3, engineering: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartDurandTorso  # /obj/item/mecha_parts/part/durand_torso
+  tech: {programming: 2, materials: 3, biotech: 3, engineering: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartFirefighterLeftArm  # /obj/item/mecha_parts/part/firefighter_left_arm
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartFirefighterLeftLeg  # /obj/item/mecha_parts/part/firefighter_left_leg
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartFirefighterRightArm  # /obj/item/mecha_parts/part/firefighter_right_arm
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartFirefighterRightLeg  # /obj/item/mecha_parts/part/firefighter_right_leg
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartFirefighterTorso  # /obj/item/mecha_parts/part/firefighter_torso
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartGygaxArmour  # /obj/item/mecha_parts/part/gygax_armour
+  tech: {materials: 6, combat: 4, engineering: 5}
+
+- type: vgOriginTech
+  id: VgMechaPartGygaxHead  # /obj/item/mecha_parts/part/gygax_head
+  tech: {programming: 2, materials: 2, magnets: 3, engineering: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartGygaxLeftArm  # /obj/item/mecha_parts/part/gygax_left_arm
+  tech: {programming: 2, materials: 2, engineering: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartGygaxLeftLeg  # /obj/item/mecha_parts/part/gygax_left_leg
+  tech: {programming: 2, materials: 2, engineering: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartGygaxRightArm  # /obj/item/mecha_parts/part/gygax_right_arm
+  tech: {programming: 2, materials: 2, engineering: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartGygaxRightLeg  # /obj/item/mecha_parts/part/gygax_right_leg
+  tech: {programming: 2, materials: 2, engineering: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartGygaxTorso  # /obj/item/mecha_parts/part/gygax_torso
+  tech: {programming: 2, materials: 2, biotech: 3, engineering: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartHonkerHead  # /obj/item/mecha_parts/part/honker_head
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartHonkerLeftArm  # /obj/item/mecha_parts/part/honker_left_arm
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartHonkerLeftLeg  # /obj/item/mecha_parts/part/honker_left_leg
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartHonkerRightArm  # /obj/item/mecha_parts/part/honker_right_arm
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartHonkerRightLeg  # /obj/item/mecha_parts/part/honker_right_leg
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartHonkerTorso  # /obj/item/mecha_parts/part/honker_torso
+  tech: {programming: 2, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartMarauderArmour  # /obj/item/mecha_parts/part/marauder_armour
+  tech: {materials: 5, combat: 4, engineering: 5}
+
+- type: vgOriginTech
+  id: VgMechaPartMarauderHead  # /obj/item/mecha_parts/part/marauder_head
+  tech: {programming: 2, materials: 3, magnets: 3, engineering: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartMarauderLeftArm  # /obj/item/mecha_parts/part/marauder_left_arm
+  tech: {programming: 2, materials: 3, engineering: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartMarauderLeftLeg  # /obj/item/mecha_parts/part/marauder_left_leg
+  tech: {programming: 2, materials: 3, engineering: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartMarauderRightArm  # /obj/item/mecha_parts/part/marauder_right_arm
+  tech: {programming: 2, materials: 3, engineering: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartMarauderRightLeg  # /obj/item/mecha_parts/part/marauder_right_leg
+  tech: {programming: 2, materials: 3, engineering: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartMarauderTorso  # /obj/item/mecha_parts/part/marauder_torso
+  tech: {programming: 2, materials: 3, biotech: 3, engineering: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartOdysseusHead  # /obj/item/mecha_parts/part/odysseus_head
+  tech: {programming: 3, materials: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartOdysseusLeftArm  # /obj/item/mecha_parts/part/odysseus_left_arm
+  tech: {programming: 2, materials: 2, engineering: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartOdysseusLeftLeg  # /obj/item/mecha_parts/part/odysseus_left_leg
+  tech: {programming: 2, materials: 2, engineering: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartOdysseusRightArm  # /obj/item/mecha_parts/part/odysseus_right_arm
+  tech: {programming: 2, materials: 2, engineering: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartOdysseusRightLeg  # /obj/item/mecha_parts/part/odysseus_right_leg
+  tech: {programming: 2, materials: 2, engineering: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartOdysseusTorso  # /obj/item/mecha_parts/part/odysseus_torso
+  tech: {programming: 2, materials: 2, biotech: 2, engineering: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartPhazonHead  # /obj/item/mecha_parts/part/phazon_head
+  tech: {programming: 5, materials: 9, magnets: 6}
+
+- type: vgOriginTech
+  id: VgMechaPartPhazonLeftArm  # /obj/item/mecha_parts/part/phazon_left_arm
+  tech: {materials: 9, bluespace: 6, magnets: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartPhazonLeftLeg  # /obj/item/mecha_parts/part/phazon_left_leg
+  tech: {materials: 9, bluespace: 6, magnets: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartPhazonPhaseArray  # /obj/item/mecha_parts/part/phazon_phase_array
+  tech: {materials: 9, bluespace: 10, magnets: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartPhazonRightArm  # /obj/item/mecha_parts/part/phazon_right_arm
+  tech: {materials: 9, bluespace: 6, magnets: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartPhazonRightLeg  # /obj/item/mecha_parts/part/phazon_right_leg
+  tech: {materials: 9, bluespace: 6, magnets: 3}
+
+- type: vgOriginTech
+  id: VgMechaPartPhazonTorso  # /obj/item/mecha_parts/part/phazon_torso
+  tech: {programming: 5, materials: 9, bluespace: 10, powerstorage: 6}
+
+- type: vgOriginTech
+  id: VgMechaPartRipleyLeftArm  # /obj/item/mecha_parts/part/ripley_left_arm
+  tech: {programming: 2, materials: 2, engineering: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartRipleyLeftLeg  # /obj/item/mecha_parts/part/ripley_left_leg
+  tech: {programming: 2, materials: 2, engineering: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartRipleyRightArm  # /obj/item/mecha_parts/part/ripley_right_arm
+  tech: {programming: 2, materials: 2, engineering: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartRipleyRightLeg  # /obj/item/mecha_parts/part/ripley_right_leg
+  tech: {programming: 2, materials: 2, engineering: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartRipleyTorso  # /obj/item/mecha_parts/part/ripley_torso
+  tech: {programming: 2, materials: 2, biotech: 2, engineering: 2}
+
+- type: vgOriginTech
+  id: VgMechaPartRoswellBody  # /obj/item/mecha_parts/part/roswell_body
+  tech: {programming: 2, materials: 2, biotech: 2, engineering: 2, xenotech: 5}
+
+- type: vgOriginTech
+  id: VgMechaPartRoswellDome  # /obj/item/mecha_parts/part/roswell_dome
+  tech: {programming: 3, materials: 2, xenotech: 5}
+
+- type: vgOriginTech
+  id: VgMechaPartRoswellHoverer  # /obj/item/mecha_parts/part/roswell_hoverer
+  tech: {programming: 2, materials: 2, engineering: 2, xenotech: 5}
 
 - type: vgOriginTech
   id: VgMerchComputerCircuitboard  # /obj/item/weapon/circuitboard/merch

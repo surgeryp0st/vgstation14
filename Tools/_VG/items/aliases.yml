@@ -479,3 +479,5 @@ d12Dice: VgDiceD12
 Protolathe: VgProtolathe
 CircuitImprinter: VgCircuitImprinter
 ResearchAndDevelopmentServer: VgRdServer
+ExosuitFabricator: VgMechFab
+ExosuitFabricatorMachineCircuitboard: VgCircuitboardMechfab

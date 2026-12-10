@@ -298,7 +298,8 @@
     board: CircuitImprinterHyperConvectionMachineCircuitboard
 
 - type: entity
-  id: ExosuitFabricator
+  id: SS14ExosuitFabricator # VG: dormant; ExosuitFabricator is vg13's VgMechFab
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseLatheLube
   name: exosuit fabricator
   description: Creates parts for robotics and other mechanical needs.
@@ -735,4 +736,10 @@
 - type: entity
   parent: VgCircuitImprinter
   id: CircuitImprinter
+  categories: [ HideSpawnMenu ]
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgMechFab
+  id: ExosuitFabricator
   categories: [ HideSpawnMenu ]

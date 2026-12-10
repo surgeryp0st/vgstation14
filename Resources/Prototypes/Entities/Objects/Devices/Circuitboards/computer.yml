@@ -102,7 +102,7 @@
       price: 750
 
 - type: entity
-  parent: BaseComputerCircuitboard
+  parent: CargoRequestComputerCircuitboard # VG: vg13's order console, one board
   id: CargoRequestEngineeringComputerCircuitboard
   name: engineering request computer board
   description: A computer printed circuit board for an engineering request computer.
@@ -115,7 +115,7 @@
     price: 750
 
 - type: entity
-  parent: BaseComputerCircuitboard
+  parent: CargoRequestComputerCircuitboard # VG: vg13's order console, one board
   id: CargoRequestMedicalComputerCircuitboard
   name: medical request computer board
   description: A computer printed circuit board for a medical request computer.
@@ -128,7 +128,7 @@
     price: 750
 
 - type: entity
-  parent: BaseComputerCircuitboard
+  parent: CargoRequestComputerCircuitboard # VG: vg13's order console, one board
   id: CargoRequestScienceComputerCircuitboard
   name: science request computer board
   description: A computer printed circuit board for a science request computer.
@@ -141,7 +141,7 @@
     price: 750
 
 - type: entity
-  parent: BaseComputerCircuitboard
+  parent: CargoRequestComputerCircuitboard # VG: vg13's order console, one board
   id: CargoRequestSecurityComputerCircuitboard
   name: security request computer board
   description: A computer printed circuit board for a security request computer.
@@ -154,7 +154,7 @@
     price: 750
 
 - type: entity
-  parent: BaseComputerCircuitboard
+  parent: CargoRequestComputerCircuitboard # VG: vg13's order console, one board
   id: CargoRequestServiceComputerCircuitboard
   name: service request computer board
   description: A computer printed circuit board for a service request computer.

@@ -55,3 +55,16 @@
   components:
   - type: ComputerBoard
     prototype: VgRdServerControl
+
+# vg13 /obj/item/weapon/circuitboard/mechfab (on SS14's board, which builds the exosuit fabricator with vg13's parts)
+- type: entity
+  parent: SS14ExosuitFabricatorMachineCircuitboard
+  id: VgCircuitboardMechfab
+  name: Circuit board (Exosuit Fabricator)
+  description: A circuit board used to run a robotics fabricator.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/circuitboardrdserver.rsi
+    state: science
+  - type: Item
+    sprite: _VG/obj/reskin/circuitboardrdserver.rsi

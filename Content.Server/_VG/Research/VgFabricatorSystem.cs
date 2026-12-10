@@ -32,6 +32,7 @@ public sealed partial class VgFabricatorSystem : EntitySystem
     [Dependency] private SharedWiresSystem _wires = default!;
     [Dependency] private StackSystem _stack = default!;
     [Dependency] private VgMachinePartsSystem _parts = default!;
+    [Dependency] private Content.Server._VG.NanoUI.VgNanoUiSystem _nano = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
     [Dependency] private VgResearchSystem _research = default!;
 
@@ -53,6 +54,7 @@ public sealed partial class VgFabricatorSystem : EntitySystem
         SubscribeLocalEvent<VgFabricatorComponent, MachineDeconstructedEvent>(OnDeconstructed);
         SubscribeLocalEvent<VgFabricatorComponent, ComponentShutdown>((uid, comp, _) => _research.MachineUnlinked(uid, comp.Console));
         SubscribeLocalEvent<VgRdServerComponent, VgRefreshPartsEvent>((uid, comp, _) => _research.RefreshServerParts((uid, comp)));
+        InitializeWindow();
     }
 
     private void OnMapInit(Entity<VgFabricatorComponent> ent, ref MapInitEvent args)
@@ -152,9 +154,10 @@ public sealed partial class VgFabricatorSystem : EntitySystem
         }
 
         comp.BusyUntil = now + SheetAnimation;
-        if (comp.Kind == VgFabricatorKind.Protolathe && mat.Overlay != null)
+        // vg13: "[base_state]_[sheet name]" over the machine while the sheets go in, where its sprite has one.
+        if (mat.Overlay != null && TryComp<VgRdMachineComponent>(ent, out var look))
         {
-            _appearance.SetData(ent, VgRdMachineVisuals.Overlay, mat.Overlay);
+            _appearance.SetData(ent, VgRdMachineVisuals.Overlay, $"{look.BaseState}_{mat.Overlay}");
             Timer.Spawn(SheetAnimation, () =>
             {
                 if (!Deleted(ent))
@@ -165,7 +168,7 @@ public sealed partial class VgFabricatorSystem : EntitySystem
         _stack.ReduceCount((args.Used, stack), amount);
         comp.Materials[mat.ID] = comp.Materials.GetValueOrDefault(mat.ID) + amount * mat.CcPerSheet;
         _vgPopup.Self(args.User, Loc.GetString("vg-rd-fabricator-added", ("amount", amount), ("machine", ent)), null);
-        UpdateConsole(comp);
+        UpdateConsole(ent, comp);
     }
 
     /// <summary>Materials from something the destructive analyzer took apart (vg13 TransferAll).</summary>
@@ -306,8 +309,7 @@ public sealed partial class VgFabricatorSystem : EntitySystem
             return;
         }
 
-        var build = comp.Kind == VgFabricatorKind.Imprinter ? VgBuildType.Imprinter : VgBuildType.Protolathe;
-        if (!design.Build.Contains(build))
+        if (!design.Build.Contains(BuildType(comp.Kind)))
             return;
 
         n = Math.Clamp(n, 0, VgResearchSystem.MaxQueue - comp.Queue.Count);
@@ -317,6 +319,16 @@ public sealed partial class VgFabricatorSystem : EntitySystem
         }
         // vg13: queuing starts the queue.
         comp.Stopped = false;
+    }
+
+    public static VgBuildType BuildType(VgFabricatorKind kind)
+    {
+        return kind switch
+        {
+            VgFabricatorKind.Imprinter => VgBuildType.Imprinter,
+            VgFabricatorKind.MechFab => VgBuildType.MechFab,
+            _ => VgBuildType.Protolathe,
+        };
     }
 
     public void RemoveFromQueue(EntityUid uid, int index)
@@ -348,6 +360,7 @@ public sealed partial class VgFabricatorSystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+        UpdateSyncs();
         var now = _timing.CurTime;
         var query = EntityQueryEnumerator<VgFabricatorComponent>();
         while (query.MoveNext(out var uid, out var comp))
@@ -364,7 +377,7 @@ public sealed partial class VgFabricatorSystem : EntitySystem
             if (comp.Queue.Count == 0)
             {
                 comp.Stopped = true;
-                UpdateConsole(comp);
+                UpdateConsole(uid, comp);
                 continue;
             }
             if (!_power.IsPowered(uid) || _wires.IsPanelOpen(uid))
@@ -380,22 +393,32 @@ public sealed partial class VgFabricatorSystem : EntitySystem
         var comp = ent.Comp;
         var id = comp.Queue[0];
         comp.Queue.RemoveAt(0);
-        if (!_proto.TryIndex<VgDesignPrototype>(id, out var design) || design.Result == null)
-            return;
-
-        if (!RemoveMaterials(ent, comp, design))
+        if (!StartBuild(ent, id))
         {
             comp.Queue.Add(id);
             comp.Stopped = true;
+            UpdateConsole(ent, comp);
+        }
+    }
+
+    /// <summary>vg13 build_part(): false, with vg13's message, when the materials are short.</summary>
+    public bool StartBuild(Entity<VgFabricatorComponent> ent, string id)
+    {
+        var comp = ent.Comp;
+        if (comp.Building != null || !_proto.TryIndex<VgDesignPrototype>(id, out var design) || design.Result == null)
+            return false;
+
+        if (!RemoveMaterials(ent, comp, design))
+        {
             _vgPopup.Visible(ent, Loc.GetString("vg-rd-fabricator-no-materials", ("machine", ent)), null, null);
-            UpdateConsole(comp);
-            return;
+            return false;
         }
 
         comp.Building = id;
         comp.BuildEnd = _timing.CurTime + BuildTime(comp, design);
         SetState(ent, "_ani");
-        UpdateConsole(comp);
+        UpdateConsole(ent, comp);
+        return true;
     }
 
     private void Finish(Entity<VgFabricatorComponent> ent, string id)
@@ -411,7 +434,7 @@ public sealed partial class VgFabricatorSystem : EntitySystem
             _vgPopup.Visible(ent, Loc.GetString("vg-rd-fabricator-done", ("machine", ent), ("item", item)), null, null);
         }
 
-        UpdateConsole(comp);
+        UpdateConsole(ent, comp);
     }
 
     /// <summary>The machine's state suffix: "" idle, "_ani" building (vg13 icon_state).</summary>
@@ -420,10 +443,12 @@ public sealed partial class VgFabricatorSystem : EntitySystem
         _appearance.SetData(uid, VgRdMachineVisuals.State, suffix);
     }
 
-    private void UpdateConsole(VgFabricatorComponent comp)
+    /// <summary>Redraws the windows that show the fabricator: its console's, or its own.</summary>
+    private void UpdateConsole(EntityUid uid, VgFabricatorComponent comp)
     {
         if (comp.Console is { } console)
             RaiseLocalEvent(console, new VgRdConsoleRefreshEvent());
+        _nano.Update(uid);
     }
 
     #endregion

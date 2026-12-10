@@ -93,7 +93,6 @@
 2	/obj/item/weapon/storage/bag/chem
 2	/obj/machinery/suit_storage_unit/medical
 2	/obj/item/weapon/book/manual/virology_guide
-2	/obj/machinery/r_n_d/fabricator/mech
 2	/obj/item/device/robotanalyzer
 2	/obj/machinery/constructable_frame/machine_frame
 1	/obj/docking_port/destination/vox/west_station
@@ -145,7 +144,6 @@
 1	/obj/item/clothing/glasses/simonglasses
 1	/obj/machinery/computer/atmoscontrol/gas_chamber
 1	/obj/item/clothing/head/helmet/tactical/sec
-1	/obj/item/robot_parts/l_arm
 1	/obj/machinery/vending/sale
 1	/obj/docking_port/destination/vox/north_station
 1	/obj/effect/landmark/xtra_cleanergrenades 

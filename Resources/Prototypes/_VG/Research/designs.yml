@@ -1238,7 +1238,7 @@
   category: "Clarke"
   reqTech: {engineering: 1}
   materials: {iron: 20000}
-  missing: /obj/item/mecha_parts/chassis/clarke
+  result: VgMechaChassisClarke
 
 - type: vgDesign
   id: clarke_head
@@ -1248,7 +1248,7 @@
   category: "Clarke"
   reqTech: {engineering: 1}
   materials: {iron: 5000, glass: 2000}
-  missing: /obj/item/mecha_parts/part/clarke_head
+  result: VgMechaPartClarkeHead
 
 - type: vgDesign
   id: clarke_larm
@@ -1258,7 +1258,7 @@
   category: "Clarke"
   reqTech: {engineering: 1}
   materials: {iron: 10000}
-  missing: /obj/item/mecha_parts/part/clarke_left_arm
+  result: VgMechaPartClarkeLeftArm
 
 - type: vgDesign
   id: clarke_ltread
@@ -1268,7 +1268,7 @@
   category: "Clarke"
   reqTech: {engineering: 1}
   materials: {iron: 15000}
-  missing: /obj/item/mecha_parts/part/clarke_left_tread
+  result: VgMechaPartClarkeLeftTread
 
 - type: vgDesign
   id: clarke_main
@@ -1300,7 +1300,7 @@
   category: "Clarke"
   reqTech: {engineering: 1}
   materials: {iron: 10000}
-  missing: /obj/item/mecha_parts/part/clarke_right_arm
+  result: VgMechaPartClarkeRightArm
 
 - type: vgDesign
   id: clarke_rtread
@@ -1310,7 +1310,7 @@
   category: "Clarke"
   reqTech: {engineering: 1}
   materials: {iron: 15000}
-  missing: /obj/item/mecha_parts/part/clarke_right_tread
+  result: VgMechaPartClarkeRightTread
 
 - type: vgDesign
   id: clarke_torso
@@ -1320,7 +1320,7 @@
   category: "Clarke"
   reqTech: {engineering: 1}
   materials: {iron: 25000}
-  missing: /obj/item/mecha_parts/part/clarke_torso
+  result: VgMechaPartClarkeTorso
 
 - type: vgDesign
   id: clip_762
@@ -1796,7 +1796,7 @@
   category: "Durand"
   reqTech: {combat: 1}
   materials: {iron: 50000, uranium: 10000}
-  missing: /obj/item/mecha_parts/part/durand_armour
+  result: VgMechaPartDurandArmour
 
 - type: vgDesign
   id: durand_chassis
@@ -1806,7 +1806,7 @@
   category: "Durand"
   reqTech: {combat: 1}
   materials: {iron: 25000}
-  missing: /obj/item/mecha_parts/chassis/durand
+  result: VgMechaChassisDurand
 
 - type: vgDesign
   id: durand_head
@@ -1816,7 +1816,7 @@
   category: "Durand"
   reqTech: {combat: 1}
   materials: {iron: 25000, glass: 10000, silver: 3000}
-  missing: /obj/item/mecha_parts/part/durand_head
+  result: VgMechaPartDurandHead
 
 - type: vgDesign
   id: durand_larm
@@ -1826,7 +1826,7 @@
   category: "Durand"
   reqTech: {combat: 1}
   materials: {iron: 35000, silver: 3000}
-  missing: /obj/item/mecha_parts/part/durand_left_arm
+  result: VgMechaPartDurandLeftArm
 
 - type: vgDesign
   id: durand_lleg
@@ -1836,7 +1836,7 @@
   category: "Durand"
   reqTech: {combat: 1}
   materials: {iron: 40000, silver: 3000}
-  missing: /obj/item/mecha_parts/part/durand_left_leg
+  result: VgMechaPartDurandLeftLeg
 
 - type: vgDesign
   id: durand_main
@@ -1868,7 +1868,7 @@
   category: "Durand"
   reqTech: {combat: 1}
   materials: {iron: 35000, silver: 3000}
-  missing: /obj/item/mecha_parts/part/durand_right_arm
+  result: VgMechaPartDurandRightArm
 
 - type: vgDesign
   id: durand_rleg
@@ -1878,7 +1878,7 @@
   category: "Durand"
   reqTech: {combat: 1}
   materials: {iron: 40000, silver: 3000}
-  missing: /obj/item/mecha_parts/part/durand_right_leg
+  result: VgMechaPartDurandRightLeg
 
 - type: vgDesign
   id: durand_targ
@@ -1899,7 +1899,7 @@
   category: "Durand"
   reqTech: {combat: 1}
   materials: {iron: 55000, glass: 20000, silver: 10000}
-  missing: /obj/item/mecha_parts/part/durand_torso
+  result: VgMechaPartDurandTorso
 
 - type: vgDesign
   id: eggubator
@@ -2052,7 +2052,7 @@
   category: "Exosuit_Modules"
   reqTech: {engineering: 1}
   materials: {iron: 25000}
-  missing: /obj/item/mecha_parts/chassis/firefighter
+  result: VgMechaChassisFirefighter
 
 - type: vgDesign
   id: fishtank
@@ -2316,7 +2316,7 @@
   category: "Gygax"
   reqTech: {combat: 1}
   materials: {iron: 50000, diamond: 10000}
-  missing: /obj/item/mecha_parts/part/gygax_armour
+  result: VgMechaPartGygaxArmour
 
 - type: vgDesign
   id: gygax_chassis
@@ -2326,7 +2326,7 @@
   category: "Gygax"
   reqTech: {combat: 1}
   materials: {iron: 25000}
-  missing: /obj/item/mecha_parts/chassis/gygax
+  result: VgMechaChassisGygax
 
 - type: vgDesign
   id: gygax_head
@@ -2336,7 +2336,7 @@
   category: "Gygax"
   reqTech: {combat: 1}
   materials: {iron: 20000, glass: 10000}
-  missing: /obj/item/mecha_parts/part/gygax_head
+  result: VgMechaPartGygaxHead
 
 - type: vgDesign
   id: gygax_larm
@@ -2346,7 +2346,7 @@
   category: "Gygax"
   reqTech: {combat: 1}
   materials: {iron: 30000}
-  missing: /obj/item/mecha_parts/part/gygax_left_arm
+  result: VgMechaPartGygaxLeftArm
 
 - type: vgDesign
   id: gygax_lleg
@@ -2356,7 +2356,7 @@
   category: "Gygax"
   reqTech: {combat: 1}
   materials: {iron: 35000}
-  missing: /obj/item/mecha_parts/part/gygax_left_leg
+  result: VgMechaPartGygaxLeftLeg
 
 - type: vgDesign
   id: gygax_main
@@ -2388,7 +2388,7 @@
   category: "Gygax"
   reqTech: {combat: 1}
   materials: {iron: 30000}
-  missing: /obj/item/mecha_parts/part/gygax_right_arm
+  result: VgMechaPartGygaxRightArm
 
 - type: vgDesign
   id: gygax_rleg
@@ -2398,7 +2398,7 @@
   category: "Gygax"
   reqTech: {combat: 1}
   materials: {iron: 35000}
-  missing: /obj/item/mecha_parts/part/gygax_right_leg
+  result: VgMechaPartGygaxRightLeg
 
 - type: vgDesign
   id: gygax_targ
@@ -2419,7 +2419,7 @@
   category: "Gygax"
   reqTech: {combat: 1}
   materials: {iron: 50000, glass: 20000}
-  missing: /obj/item/mecha_parts/part/gygax_torso
+  result: VgMechaPartGygaxTorso
 
 - type: vgDesign
   id: harvester
@@ -2539,7 +2539,7 @@
   category: "HONK"
   reqTech: {combat: 1}
   materials: {iron: 20000}
-  missing: /obj/item/mecha_parts/chassis/honker
+  result: VgMechaChassisHonker
 
 - type: vgDesign
   id: honker_head
@@ -2549,7 +2549,7 @@
   category: "HONK"
   reqTech: {combat: 1}
   materials: {iron: 15000, glass: 5000, clown: 5000}
-  missing: /obj/item/mecha_parts/part/honker_head
+  result: VgMechaPartHonkerHead
 
 - type: vgDesign
   id: honker_larm
@@ -2559,7 +2559,7 @@
   category: "HONK"
   reqTech: {combat: 1}
   materials: {iron: 20000, clown: 5000}
-  missing: /obj/item/mecha_parts/part/honker_left_arm
+  result: VgMechaPartHonkerLeftArm
 
 - type: vgDesign
   id: honker_lleg
@@ -2569,7 +2569,7 @@
   category: "HONK"
   reqTech: {combat: 1}
   materials: {iron: 20000, clown: 5000}
-  missing: /obj/item/mecha_parts/part/honker_left_leg
+  result: VgMechaPartHonkerLeftLeg
 
 - type: vgDesign
   id: honker_main
@@ -2601,7 +2601,7 @@
   category: "HONK"
   reqTech: {combat: 1}
   materials: {iron: 20000, clown: 5000}
-  missing: /obj/item/mecha_parts/part/honker_right_arm
+  result: VgMechaPartHonkerRightArm
 
 - type: vgDesign
   id: honker_rleg
@@ -2611,7 +2611,7 @@
   category: "HONK"
   reqTech: {combat: 1}
   materials: {iron: 20000, clown: 5000}
-  missing: /obj/item/mecha_parts/part/honker_right_leg
+  result: VgMechaPartHonkerRightLeg
 
 - type: vgDesign
   id: honker_targ
@@ -2632,7 +2632,7 @@
   category: "HONK"
   reqTech: {combat: 1}
   materials: {iron: 35000, glass: 10000, clown: 10000}
-  missing: /obj/item/mecha_parts/part/honker_torso
+  result: VgMechaPartHonkerTorso
 
 - type: vgDesign
   id: hookshot
@@ -3103,7 +3103,7 @@
   category: "Nanotrasen"
   reqTech: {combat: 4, magnets: 5, nanotrasen: 5}
   materials: {iron: 50000, uranium: 10000}
-  missing: /obj/item/mecha_parts/part/marauder_armour
+  result: VgMechaPartMarauderArmour
 
 - type: vgDesign
   id: marauder_chassis
@@ -3113,7 +3113,7 @@
   category: "Nanotrasen"
   reqTech: {combat: 2, nanotrasen: 5}
   materials: {iron: 25000}
-  missing: /obj/item/mecha_parts/chassis/marauder
+  result: VgMechaChassisMarauder
 
 - type: vgDesign
   id: marauder_head
@@ -3123,7 +3123,7 @@
   category: "Nanotrasen"
   reqTech: {combat: 2, nanotrasen: 5}
   materials: {iron: 25000, glass: 10000, silver: 3000}
-  missing: /obj/item/mecha_parts/part/marauder_head
+  result: VgMechaPartMarauderHead
 
 - type: vgDesign
   id: marauder_larm
@@ -3133,7 +3133,7 @@
   category: "Nanotrasen"
   reqTech: {combat: 5, nanotrasen: 5}
   materials: {iron: 35000, silver: 3000}
-  missing: /obj/item/mecha_parts/part/marauder_left_arm
+  result: VgMechaPartMarauderLeftArm
 
 - type: vgDesign
   id: marauder_lleg
@@ -3143,7 +3143,7 @@
   category: "Nanotrasen"
   reqTech: {combat: 2, nanotrasen: 5}
   materials: {iron: 40000, silver: 3000}
-  missing: /obj/item/mecha_parts/part/marauder_left_leg
+  result: VgMechaPartMarauderLeftLeg
 
 - type: vgDesign
   id: marauder_main
@@ -3175,7 +3175,7 @@
   category: "Nanotrasen"
   reqTech: {combat: 4, nanotrasen: 5}
   materials: {iron: 35000, silver: 3000}
-  missing: /obj/item/mecha_parts/part/marauder_right_arm
+  result: VgMechaPartMarauderRightArm
 
 - type: vgDesign
   id: marauder_rleg
@@ -3185,7 +3185,7 @@
   category: "Nanotrasen"
   reqTech: {combat: 2, nanotrasen: 5}
   materials: {iron: 40000, silver: 3000}
-  missing: /obj/item/mecha_parts/part/marauder_right_leg
+  result: VgMechaPartMarauderRightLeg
 
 - type: vgDesign
   id: marauder_targ
@@ -3206,7 +3206,7 @@
   category: "Nanotrasen"
   reqTech: {combat: 2, nanotrasen: 5}
   materials: {iron: 55000, glass: 20000, silver: 10000}
-  missing: /obj/item/mecha_parts/part/marauder_torso
+  result: VgMechaPartMarauderTorso
 
 - type: vgDesign
   id: mat_synth
@@ -3738,7 +3738,7 @@
   reqTech: {programming: 3, engineering: 3}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mechfab
+  result: VgCircuitboardMechfab
 
 - type: vgDesign
   id: med_data
@@ -4105,7 +4105,7 @@
   category: "Odysseus"
   reqTech: {biotech: 1}
   materials: {iron: 20000}
-  missing: /obj/item/mecha_parts/chassis/odysseus
+  result: VgMechaChassisOdysseus
 
 - type: vgDesign
   id: odysseus_head
@@ -4115,7 +4115,7 @@
   category: "Odysseus"
   reqTech: {biotech: 1}
   materials: {iron: 2000, glass: 10000}
-  missing: /obj/item/mecha_parts/part/odysseus_head
+  result: VgMechaPartOdysseusHead
 
 - type: vgDesign
   id: odysseus_larm
@@ -4125,7 +4125,7 @@
   category: "Odysseus"
   reqTech: {biotech: 1}
   materials: {iron: 10000}
-  missing: /obj/item/mecha_parts/part/odysseus_left_arm
+  result: VgMechaPartOdysseusLeftArm
 
 - type: vgDesign
   id: odysseus_lleg
@@ -4135,7 +4135,7 @@
   category: "Odysseus"
   reqTech: {biotech: 1}
   materials: {iron: 15000}
-  missing: /obj/item/mecha_parts/part/odysseus_left_leg
+  result: VgMechaPartOdysseusLeftLeg
 
 - type: vgDesign
   id: odysseus_main
@@ -4167,7 +4167,7 @@
   category: "Odysseus"
   reqTech: {biotech: 1}
   materials: {iron: 10000}
-  missing: /obj/item/mecha_parts/part/odysseus_right_arm
+  result: VgMechaPartOdysseusRightArm
 
 - type: vgDesign
   id: odysseus_rleg
@@ -4177,7 +4177,7 @@
   category: "Odysseus"
   reqTech: {biotech: 1}
   materials: {iron: 15000}
-  missing: /obj/item/mecha_parts/part/odysseus_right_leg
+  result: VgMechaPartOdysseusRightLeg
 
 - type: vgDesign
   id: odysseus_torso
@@ -4187,7 +4187,7 @@
   category: "Odysseus"
   reqTech: {biotech: 1}
   materials: {iron: 25000}
-  missing: /obj/item/mecha_parts/part/odysseus_torso
+  result: VgMechaPartOdysseusTorso
 
 - type: vgDesign
   id: ointment
@@ -4370,7 +4370,7 @@
   category: "Phazon"
   reqTech: {bluespace: 1}
   materials: {iron: 25000}
-  missing: /obj/item/mecha_parts/chassis/phazon
+  result: VgMechaChassisPhazon
 
 - type: vgDesign
   id: phazon_glowstick
@@ -4390,7 +4390,7 @@
   category: "Phazon"
   reqTech: {bluespace: 1}
   materials: {iron: 15000, glass: 5000, plasma: 10000, phazon: 2500}
-  missing: /obj/item/mecha_parts/part/phazon_head
+  result: VgMechaPartPhazonHead
 
 - type: vgDesign
   id: phazon_larm
@@ -4400,7 +4400,7 @@
   category: "Phazon"
   reqTech: {bluespace: 1}
   materials: {iron: 20000, plasma: 10000, phazon: 2500}
-  missing: /obj/item/mecha_parts/part/phazon_left_arm
+  result: VgMechaPartPhazonLeftArm
 
 - type: vgDesign
   id: phazon_lleg
@@ -4410,7 +4410,7 @@
   category: "Phazon"
   reqTech: {bluespace: 1}
   materials: {iron: 20000, plasma: 10000, phazon: 2500}
-  missing: /obj/item/mecha_parts/part/phazon_left_leg
+  result: VgMechaPartPhazonLeftLeg
 
 - type: vgDesign
   id: phazon_main
@@ -4442,7 +4442,7 @@
   category: "Exosuit_Modules"
   reqTech: {bluespace: 10, programming: 4}
   materials: {iron: 5000, phazon: 2000}
-  missing: /obj/item/mecha_parts/part/phazon_phase_array
+  result: VgMechaPartPhazonPhaseArray
 
 - type: vgDesign
   id: phazon_rarm
@@ -4452,7 +4452,7 @@
   category: "Phazon"
   reqTech: {bluespace: 1}
   materials: {iron: 20000, plasma: 10000, phazon: 2500}
-  missing: /obj/item/mecha_parts/part/phazon_right_arm
+  result: VgMechaPartPhazonRightArm
 
 - type: vgDesign
   id: phazon_rleg
@@ -4462,7 +4462,7 @@
   category: "Phazon"
   reqTech: {bluespace: 1}
   materials: {iron: 20000, plasma: 10000, phazon: 2500}
-  missing: /obj/item/mecha_parts/part/phazon_right_leg
+  result: VgMechaPartPhazonRightLeg
 
 - type: vgDesign
   id: phazon_torso
@@ -4472,7 +4472,7 @@
   category: "Phazon"
   reqTech: {bluespace: 1}
   materials: {iron: 35000, glass: 10000, plasma: 20000, phazon: 5000}
-  missing: /obj/item/mecha_parts/part/phazon_torso
+  result: VgMechaPartPhazonTorso
 
 - type: vgDesign
   id: photobooth
@@ -5103,7 +5103,7 @@
   category: "Robot_Part"
   reqTech: {engineering: 4, materials: 4}
   materials: {iron: 40000, silver: 10000, gold: 5000, uranium: 5000, diamond: 5000, plasma: 5000}
-  missing: /obj/item/robot_parts/chest/reinforced
+  result: VgRobotPartChestReinforced
 
 - type: vgDesign
   id: reset_module
@@ -5276,7 +5276,7 @@
   category: "Ripley"
   reqTech: {engineering: 1}
   materials: {iron: 20000}
-  missing: /obj/item/mecha_parts/chassis/ripley
+  result: VgMechaChassisRipley
 
 - type: vgDesign
   id: ripley_larm
@@ -5286,7 +5286,7 @@
   category: "Ripley"
   reqTech: {engineering: 1}
   materials: {iron: 25000}
-  missing: /obj/item/mecha_parts/part/ripley_left_arm
+  result: VgMechaPartRipleyLeftArm
 
 - type: vgDesign
   id: ripley_lleg
@@ -5296,7 +5296,7 @@
   category: "Ripley"
   reqTech: {engineering: 1}
   materials: {iron: 30000}
-  missing: /obj/item/mecha_parts/part/ripley_left_leg
+  result: VgMechaPartRipleyLeftLeg
 
 - type: vgDesign
   id: ripley_main
@@ -5328,7 +5328,7 @@
   category: "Ripley"
   reqTech: {engineering: 1}
   materials: {iron: 25000}
-  missing: /obj/item/mecha_parts/part/ripley_right_arm
+  result: VgMechaPartRipleyRightArm
 
 - type: vgDesign
   id: ripley_rleg
@@ -5338,7 +5338,7 @@
   category: "Ripley"
   reqTech: {engineering: 1}
   materials: {iron: 30000}
-  missing: /obj/item/mecha_parts/part/ripley_right_leg
+  result: VgMechaPartRipleyRightLeg
 
 - type: vgDesign
   id: ripley_torso
@@ -5348,7 +5348,7 @@
   category: "Ripley"
   reqTech: {engineering: 1}
   materials: {iron: 40000, glass: 15000}
-  missing: /obj/item/mecha_parts/part/ripley_torso
+  result: VgMechaPartRipleyTorso
 
 - type: vgDesign
   id: ripley_upgrade
@@ -5390,7 +5390,7 @@
   category: "Robot_Part"
   reqTech: {engineering: 1}
   materials: {iron: 5000}
-  missing: /obj/item/robot_parts/robot_component/actuator
+  result: VgRobotComponentActuator
 
 - type: vgDesign
   id: robot_armour
@@ -5400,7 +5400,7 @@
   category: "Robot_Part"
   reqTech: {engineering: 1}
   materials: {iron: 5000}
-  missing: /obj/item/robot_parts/robot_component/armour
+  result: VgRobotComponentArmour
 
 - type: vgDesign
   id: robot_bin_comms
@@ -5410,7 +5410,7 @@
   category: "Robot_Part"
   reqTech: {engineering: 1}
   materials: {iron: 5000}
-  missing: /obj/item/robot_parts/robot_component/binary_communication_device
+  result: VgRobotComponentBinaryCommunicationDevice
 
 - type: vgDesign
   id: robot_camera
@@ -5430,7 +5430,7 @@
   category: "Robot"
   reqTech: {engineering: 1}
   materials: {iron: 50000}
-  missing: /obj/item/robot_parts/robot_suit
+  result: VgRobotPartRobotSuit
 
 - type: vgDesign
   id: robot_diagnosis_unit
@@ -5440,7 +5440,7 @@
   category: "Robot_Part"
   reqTech: {engineering: 1}
   materials: {iron: 5000}
-  missing: /obj/item/robot_parts/robot_component/diagnosis_unit
+  result: VgRobotComponentDiagnosisUnit
 
 - type: vgDesign
   id: robot_head
@@ -5450,7 +5450,7 @@
   category: "Robot"
   reqTech: {engineering: 1}
   materials: {iron: 25000}
-  missing: /obj/item/robot_parts/head
+  result: VgRobotPartHead
 
 - type: vgDesign
   id: robot_larm
@@ -5460,7 +5460,7 @@
   category: "Robot"
   reqTech: {engineering: 1}
   materials: {iron: 18000}
-  missing: /obj/item/robot_parts/l_arm
+  result: VgRobotPartLArm
 
 - type: vgDesign
   id: robot_lleg
@@ -5470,7 +5470,7 @@
   category: "Robot"
   reqTech: {engineering: 1}
   materials: {iron: 15000}
-  missing: /obj/item/robot_parts/l_leg
+  result: VgRobotPartLLeg
 
 - type: vgDesign
   id: robot_radio
@@ -5480,7 +5480,7 @@
   category: "Robot_Part"
   reqTech: {engineering: 1}
   materials: {iron: 5000}
-  missing: /obj/item/robot_parts/robot_component/radio
+  result: VgRobotComponentRadio
 
 - type: vgDesign
   id: robot_rarm
@@ -5490,7 +5490,7 @@
   category: "Robot"
   reqTech: {engineering: 1}
   materials: {iron: 18000}
-  missing: /obj/item/robot_parts/r_arm
+  result: VgRobotPartRArm
 
 - type: vgDesign
   id: robot_ref_actuator
@@ -5500,7 +5500,7 @@
   category: "Robot_Part"
   reqTech: {engineering: 4, materials: 4}
   materials: {iron: 5000, silver: 5000}
-  missing: /obj/item/robot_parts/robot_component/actuator/reinforced
+  result: VgRobotComponentActuatorReinforced
 
 - type: vgDesign
   id: robot_ref_armour
@@ -5510,7 +5510,7 @@
   category: "Robot_Part"
   reqTech: {engineering: 4, materials: 4}
   materials: {iron: 5000, diamond: 5000}
-  missing: /obj/item/robot_parts/robot_component/armour/reinforced
+  result: VgRobotComponentArmourReinforced
 
 - type: vgDesign
   id: robot_ref_bin_comms
@@ -5520,7 +5520,7 @@
   category: "Robot_Part"
   reqTech: {engineering: 4, materials: 4}
   materials: {iron: 5000, gold: 5000}
-  missing: /obj/item/robot_parts/robot_component/binary_communication_device/reinforced
+  result: VgRobotComponentBinaryCommunicationDeviceReinforced
 
 - type: vgDesign
   id: robot_ref_camera
@@ -5530,7 +5530,7 @@
   category: "Robot_Part"
   reqTech: {engineering: 4, materials: 4}
   materials: {iron: 5000, plasma: 5000}
-  missing: /obj/item/robot_parts/robot_component/camera/reinforced
+  result: VgRobotComponentCameraReinforced
 
 - type: vgDesign
   id: robot_ref_diagnosis_unit
@@ -5540,7 +5540,7 @@
   category: "Robot_Part"
   reqTech: {engineering: 4, materials: 4}
   materials: {iron: 5000, silver: 5000}
-  missing: /obj/item/robot_parts/robot_component/diagnosis_unit/reinforced
+  result: VgRobotComponentDiagnosisUnitReinforced
 
 - type: vgDesign
   id: robot_ref_radio
@@ -5550,7 +5550,7 @@
   category: "Robot_Part"
   reqTech: {engineering: 4, materials: 4}
   materials: {iron: 5000, uranium: 5000}
-  missing: /obj/item/robot_parts/robot_component/radio/reinforced
+  result: VgRobotComponentRadioReinforced
 
 - type: vgDesign
   id: robot_rleg
@@ -5560,7 +5560,7 @@
   category: "Robot"
   reqTech: {engineering: 1}
   materials: {iron: 15000}
-  missing: /obj/item/robot_parts/r_leg
+  result: VgRobotPartRLeg
 
 - type: vgDesign
   id: robot_tail
@@ -5580,7 +5580,7 @@
   category: "Robot"
   reqTech: {engineering: 1}
   materials: {iron: 40000}
-  missing: /obj/item/robot_parts/chest
+  result: VgRobotPartChest
 
 - type: vgDesign
   id: robotanalyzer
@@ -5600,7 +5600,7 @@
   category: "Roswell"
   reqTech: {combat: 1, xenotech: 5}
   materials: {iron: 35000, glass: 10000, reticulite: 10000}
-  missing: /obj/item/mecha_parts/part/roswell_body
+  result: VgMechaPartRoswellBody
 
 - type: vgDesign
   id: roswell_chassis
@@ -5610,7 +5610,7 @@
   category: "Roswell"
   reqTech: {combat: 1, xenotech: 5}
   materials: {iron: 10000, reticulite: 10000}
-  missing: /obj/item/mecha_parts/chassis/roswell
+  result: VgMechaChassisRoswell
 
 - type: vgDesign
   id: roswell_dome
@@ -5620,7 +5620,7 @@
   category: "Roswell"
   reqTech: {combat: 1, xenotech: 5}
   materials: {glass: 20000, reticulite: 5000}
-  missing: /obj/item/mecha_parts/part/roswell_dome
+  result: VgMechaPartRoswellDome
 
 - type: vgDesign
   id: roswell_hoverer
@@ -5630,7 +5630,7 @@
   category: "Roswell"
   reqTech: {combat: 1, xenotech: 5}
   materials: {iron: 20000, reticulite: 5000}
-  missing: /obj/item/mecha_parts/part/roswell_hoverer
+  result: VgMechaPartRoswellHoverer
 
 - type: vgDesign
   id: roswell_main

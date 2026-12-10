@@ -25,7 +25,7 @@ public sealed class VgRdMachineVisualsSystem : VisualizerSystem<VgRdMachineCompo
         AppearanceSystem.TryGetData<string>(uid, VgRdMachineVisuals.Overlay, out var overlay, args.Component);
         if (SpriteSystem.LayerMapTryGet((uid, sprite), VgRdMachineLayers.Overlay, out var overlayLayer, false))
         {
-            var show = !string.IsNullOrEmpty(overlay);
+            var show = !string.IsNullOrEmpty(overlay) && sprite.BaseRSI?.TryGetState(overlay, out _) == true;
             SpriteSystem.LayerSetVisible((uid, sprite), overlayLayer, show);
             if (show)
                 SpriteSystem.LayerSetRsiState((uid, sprite), overlayLayer, overlay!);

@@ -1,0 +1,398 @@
+<!-- Converted from vg13's nano/templates/exofab.tmpl by Tools/_VG/nano/convert_tmpl.py. -->
+<!--
+Title: Mech Fabricator UI
+Used In File(s): \code\game\mecha\mech_fabricator.dm
+-->
+<!--
+#define MECH_SCREEN_MAIN		01
+
+#define	MECH_SCREEN_ROBOT			11
+#define MECH_SCREEN_ROBOT_PARTS		12
+#define	MECH_SCREEN_ROBOT_UPGRADES	13
+
+#define MECH_SCREEN_HARDSUIT_PARTS	51
+#define MECH_SCREEN_HARDSUIT_UPGRADES	52
+
+#define	MECH_SCREEN_EXOSUIT_TOOLS	21
+#define	MECH_SCREEN_EXOSUIT_MODULES	22
+#define	MECH_SCREEN_EXOSUIT_WEAPONS	23
+
+#define	MECH_SCREEN_RIPLEY		31
+#define	MECH_SCREEN_ODYSSEUS	32
+#define	MECH_SCREEN_GYGAX		33
+#define	MECH_SCREEN_DURAND		34
+#define	MECH_SCREEN_HONK		35
+#define	MECH_SCREEN_PHAZON		36
+#define	MECH_SCREEN_NANOTRASEN	37
+#define	MECH_SCREEN_CLARKE		38
+#define	MECH_SCREEN_ROSWELL		39
+
+#define	MECH_SCREEN_MISC		41
+
+--> <label> Queue </label>
+<panel>
+  <row wide>
+    {{for queue}}  <button icon="gear">{{value.name}}</button> <button args="{{value.commands}}" icon="circle-arrow-s">Remove</button>
+    {{empty}} <i>No parts in memory</i>
+    {{/for}}
+  </row> <br/>
+  <row wide><button act="process_queue" arg-process_queue="" icon="circle-arrow-s">Process Queue</button><button act="clear_queue" arg-clear_queue="" icon="circle-arrow-s">Clear Queue</button>
+  </row>
+</panel>  <label> Commands </label>  <label> <button act="sync" arg-sync="1" icon="transferthick-e-w">Sync</button> </label>  <br/>  <label> Cyborg </label>
+<row wide><button act="screen" arg-screen="11" icon="gear" selected="{{screen==11}}">Robot Parts</button><button act="screen" arg-screen="12" icon="gear" selected="{{screen==12}}">Components</button><button act="screen" arg-screen="13" icon="gear" selected="{{screen==13}}">Upgrades</button>
+</row> <br/> <label> Hardsuit </label>
+<row wide><button act="screen" arg-screen="51" icon="gear" selected="{{screen==51}}">Hardsuit Parts</button><button act="screen" arg-screen="52" icon="gear" selected="{{screen==52}}">Upgrades</button>
+</row> <br/> <label> Exosuit </label>
+<row wide><button act="screen" arg-screen="21" icon="gear" selected="{{screen==21}}">Tools</button><button act="screen" arg-screen="22" icon="gear" selected="{{screen==22}}">Modules</button><button act="screen" arg-screen="23" icon="gear" selected="{{screen==23}}">Weapons</button>
+</row>
+<row wide><button act="screen" arg-screen="31" icon="gear" selected="{{screen==31}}">Ripley</button><button act="screen" arg-screen="32" icon="gear" selected="{{screen==32}}">Odysseus</button><button act="screen" arg-screen="38" icon="gear" selected="{{screen==38}}">Clarke</button>
+</row>
+<row wide><button act="screen" arg-screen="33" icon="gear" selected="{{screen==33}}">Gygax</button><button act="screen" arg-screen="34" icon="gear" selected="{{screen==34}}">Durand</button><button act="screen" arg-screen="35" icon="gear" selected="{{screen==35}}">H.O.N.K</button>
+</row>
+<row wide><button act="screen" arg-screen="36" icon="gear" selected="{{screen==36}}">Phazon</button>
+  {{if len(parts.Roswell) > 1}} <button act="screen" arg-screen="39" icon="gear" selected="{{screen==39}}">Roswell</button>
+  {{/if}}
+</row>
+{{if len(parts.Nanotrasen) > 0}}
+  <row wide><button act="screen" arg-screen="37" icon="gear" selected="{{screen==37}}">Nanotrasen</button>
+  </row>
+{{/if}} <br/> <label> Other </label>
+<row wide><button act="screen" arg-screen="1" icon="gear" selected="{{screen==01}}">Material Storage</button><button act="screen" arg-screen="41" icon="gear" selected="{{screen==41}}">Misc</button>
+</row> <br/>
+<!-- This seems really unnecessary -->
+<!--
+{{if data.screen == 1}}
+	<div class="item">
+		<div class="itemLabel">
+			Information
+		</div>
+		<div class="line">
+			{{:helper.link('Materials', 'gear',{'screen':14},(data.screen==14)?'linkOn':'', 'fixedLeft')}}
+			{{:helper.link('Parts', 'gear', {'screen':15},(data.screen==15)?'linkOn':'', 'fixedLeft')}}
+		</div>
+	</div>
+{{/if}}-->
+{{if screen == 01}}
+  <row label="Material Storage">
+  </row>
+  <panel>
+    <row wide>
+      {{for materials}}
+        <row wide> <button >{{value.name}}</button> <button >{{value.storage}}</button> <button args="{{value.commands}}" icon="circle-arrow-s">Eject</button>
+        </row>
+      {{empty}} <i>No information is available</i>
+      {{/for}}
+    </row>
+  </panel>
+{{/if}}
+<!-- Did this ever even do anything? -->
+<!--{{if data.screen == 02}}
+	<div class="item">
+		<div class="itemLabel">
+			Information
+		</div>
+		<div class="line">
+			{{:helper.link('Materials', 'gear',{'screen':14},(data.screen==14)?'linkOn':'', 'fixedLeft')}}
+			{{:helper.link('Parts', 'gear', {'screen':15},(data.screen==15)?'linkOn':'', 'fixedLeft')}}
+		</div>
+	</div>
+	<div class="itemContentWide">
+		<div class="statusDisplay">
+			<div class="line">
+				<i>No information is available</i>
+			</div>
+		</div>
+	</div>
+{{/if}}-->
+{{if screen == 11}}
+  <row label="Cyborg Parts">
+    <row wide><button act="queue_part_set" arg-queue_part_set="Robot" icon="gear">Quick Robot</button>
+    </row>
+    <panel>
+      <row wide>
+        {{for parts.Robot}}
+          <row wide> <button args="{{value.command2}}" icon="gear">{{value.name}}</button> <button >{{value.cost}}</button> <button args="{{value.command1}}" icon="gear">Queue</button>
+          </row>
+        {{empty}} <i>No parts in memory</i>
+        {{/for}}
+      </row>
+    </panel>
+  </row>
+{{/if}}
+{{if screen == 12}}
+  <hbox>
+    <vbox width="30%">
+      <h3>Cyborg Components</h3>
+    </vbox>
+    <vbox>
+    <panel>
+      <row wide>
+        {{for parts.Robot_Part}}
+          <row wide> <button args="{{value.command2}}" icon="gear">{{value.name}}</button> <button >{{value.cost}}</button> <button args="{{value.command1}}" icon="gear">Queue</button>
+          </row>
+        {{empty}} <i>No parts in memory</i>
+        {{/for}}
+      </row>
+    </panel>
+    </vbox>
+  </hbox>
+{{/if}}
+{{if screen == 13}}
+  <hbox>
+    <vbox width="30%">
+      <h3>Cyborg Upgrade Parts</h3>
+    </vbox>
+    <vbox>
+    <panel>
+      <row wide>
+        {{for parts.Robotic_Upgrade_Modules}}
+          <row wide> <button args="{{value.command2}}" icon="gear">{{value.name}}</button> <button >{{value.cost}}</button> <button args="{{value.command1}}" icon="gear">Queue</button>
+          </row>
+        {{empty}} <i>No parts in memory</i>
+        {{/for}}
+      </row>
+    </panel>
+    </vbox>
+  </hbox>
+{{/if}}
+{{if screen == 51}}
+  <hbox>
+    <vbox width="30%">
+      <h3>Hardsuit Parts</h3>
+    </vbox>
+    <vbox>
+    <panel>
+      <row wide>
+        {{for parts.Hardsuit_Parts}}
+          <row wide> <button args="{{value.command2}}" icon="gear">{{value.name}}</button> <button >{{value.cost}}</button> <button args="{{value.command1}}" icon="gear">Queue</button>
+          </row>
+        {{empty}} <i>No parts in memory</i>
+        {{/for}}
+      </row>
+    </panel>
+    </vbox>
+  </hbox>
+{{/if}}
+{{if screen == 52}}
+  <hbox>
+    <vbox width="30%">
+      <h3>Hardsuit Upgrades</h3>
+    </vbox>
+    <vbox>
+    <panel>
+      <row wide>
+        {{for parts.Hardsuit_Upgrades}}
+          <row wide> <button args="{{value.command2}}" icon="gear">{{value.name}}</button> <button >{{value.cost}}</button> <button args="{{value.command1}}" icon="gear">Queue</button>
+          </row>
+        {{empty}} <i>No parts in memory</i>
+        {{/for}}
+      </row>
+    </panel>
+    </vbox>
+  </hbox>
+{{/if}}
+{{if screen == 21}}
+  <hbox>
+    <vbox width="30%">
+      <h3>Exosuit Tools</h3>
+    </vbox>
+    <vbox>
+    <panel>
+      <row wide>
+        {{for parts.Exosuit_Tools}}
+          <row wide> <button args="{{value.command2}}" icon="gear">{{value.name}}</button> <button >{{value.cost}}</button> <button args="{{value.command1}}" icon="gear">Queue</button>
+          </row>
+        {{empty}} <i>No parts in memory</i>
+        {{/for}}
+      </row>
+    </panel>
+    </vbox>
+  </hbox>
+{{/if}}
+{{if screen == 22}}
+  <hbox>
+    <vbox width="30%">
+      <h3>Exosuit Modules</h3>
+    </vbox>
+    <vbox>
+    <panel>
+      <row wide>
+        {{for parts.Exosuit_Modules}}
+          <row wide> <button args="{{value.command2}}" icon="gear">{{value.name}}</button> <button >{{value.cost}}</button> <button args="{{value.command1}}" icon="gear">Queue</button>
+          </row>
+        {{empty}} <i>No parts in memory</i>
+        {{/for}}
+      </row>
+    </panel>
+    </vbox>
+  </hbox>
+{{/if}}
+{{if screen == 23}}
+  <hbox>
+    <vbox width="30%">
+      <h3>Exosuit Weapons</h3>
+    </vbox>
+    <vbox>
+    <panel>
+      <row wide>
+        {{for parts.Exosuit_Weapons}}
+          <row wide> <button args="{{value.command2}}" icon="gear">{{value.name}}</button> <button >{{value.cost}}</button> <button args="{{value.command1}}" icon="gear">Queue</button>
+          </row>
+        {{empty}} <i>No parts in memory</i>
+        {{/for}}
+      </row>
+    </panel>
+    </vbox>
+  </hbox>
+{{/if}}
+{{if screen == 31}}
+  <row label="Ripley Parts">
+    <row wide><button act="queue_part_set" arg-queue_part_set="Ripley" icon="gear">Quick Ripley</button>
+    </row>
+    <panel>
+      <row wide>
+        {{for parts.Ripley}}
+          <row wide> <button args="{{value.command2}}" icon="gear">{{value.name}}</button> <button >{{value.cost}}</button> <button args="{{value.command1}}" icon="gear">Queue</button>
+          </row>
+        {{empty}} <i>No parts in memory</i>
+        {{/for}}
+      </row>
+    </panel>
+  </row>
+{{/if}}
+{{if screen == 32}}
+  <row label="Odysseus Parts">
+    <row wide><button act="queue_part_set" arg-queue_part_set="Odysseus" icon="gear">Quick Odysseus</button>
+    </row>
+    <panel>
+      <row wide>
+        {{for parts.Odysseus}}
+          <row wide> <button args="{{value.command2}}" icon="gear">{{value.name}}</button> <button >{{value.cost}}</button> <button args="{{value.command1}}" icon="gear">Queue</button>
+          </row>
+        {{empty}} <i>No parts in memory</i>
+        {{/for}}
+      </row>
+    </panel>
+  </row>
+{{/if}}
+{{if screen == 33}}
+  <row label="Gygax Parts">
+    <row wide><button act="queue_part_set" arg-queue_part_set="Gygax" icon="gear">Quick Gygax</button>
+    </row>
+    <panel>
+      <row wide>
+        {{for parts.Gygax}}
+          <row wide> <button args="{{value.command2}}" icon="gear">{{value.name}}</button> <button >{{value.cost}}</button> <button args="{{value.command1}}" icon="gear">Queue</button>
+          </row>
+        {{empty}} <i>No parts in memory</i>
+        {{/for}}
+      </row>
+    </panel>
+  </row>
+{{/if}}
+{{if screen == 34}}
+  <row label="Durand Parts">
+    <row wide><button act="queue_part_set" arg-queue_part_set="Durand" icon="gear">Quick Durand</button>
+    </row>
+    <panel>
+      <row wide>
+        {{for parts.Durand}}
+          <row wide> <button args="{{value.command2}}" icon="gear">{{value.name}}</button> <button >{{value.cost}}</button> <button args="{{value.command1}}" icon="gear">Queue</button>
+          </row>
+        {{empty}} <i>No parts in memory</i>
+        {{/for}}
+      </row>
+    </panel>
+  </row>
+{{/if}}
+{{if screen == 35}}
+  <row label="H.O.N.K Parts">
+    <row wide><button act="queue_part_set" arg-queue_part_set="HONK" icon="gear">H.O.N.K.</button>
+    </row>
+    <panel>
+      <row wide>
+        {{for parts.HONK}}
+          <row wide> <button args="{{value.command2}}" icon="gear">{{value.name}}</button> <button >{{value.cost}}</button> <button args="{{value.command1}}" icon="gear">Queue</button>
+          </row>
+        {{empty}} <i>No parts in memory</i>
+        {{/for}}
+      </row>
+    </panel>
+  </row>
+{{/if}}
+{{if screen == 36}}
+  <row label="Phazon Parts">
+    <row wide><button act="queue_part_set" arg-queue_part_set="Phazon" icon="gear">Quick Phazon</button>
+    </row>
+    <panel>
+      <row wide>
+        {{for parts.Phazon}}
+          <row wide> <button args="{{value.command2}}" icon="gear">{{value.name}}</button> <button >{{value.cost}}</button> <button args="{{value.command1}}" icon="gear">Queue</button>
+          </row>
+        {{empty}} <i>No parts in memory</i>
+        {{/for}}
+      </row>
+    </panel>
+  </row>
+{{/if}}
+{{if screen == 37}}
+  <row label="Top Secret Parts">
+    <panel>
+      <row wide>
+        {{for parts.Nanotrasen}}
+          <row wide> <button args="{{value.command2}}" icon="gear">{{value.name}}</button> <button >{{value.cost}}</button> <button args="{{value.command1}}" icon="gear">Queue</button>
+          </row>
+        {{empty}} <i>No parts in memory</i>
+        {{/for}}
+      </row>
+    </panel>
+  </row>
+{{/if}}
+{{if screen == 38}}
+  <row label="Clarke Parts">
+    <row wide><button act="queue_part_set" arg-queue_part_set="Clarke" icon="gear">Quick Clarke</button>
+    </row>
+    <panel>
+      <row wide>
+        {{for parts.Clarke}}
+          <row wide> <button args="{{value.command2}}" icon="gear">{{value.name}}</button> <button >{{value.cost}}</button> <button args="{{value.command1}}" icon="gear">Queue</button>
+          </row>
+        {{empty}} <i>No parts in memory</i>
+        {{/for}}
+      </row>
+    </panel>
+  </row>
+{{/if}}
+{{if screen == 39}}
+  <row label="Roswell Parts">
+    <row wide><button act="queue_part_set" arg-queue_part_set="Roswell" icon="gear">Quick Roswell</button>
+    </row>
+    <panel>
+      <row wide>
+        {{for parts.Roswell}}
+          <row wide> <button args="{{value.command2}}" icon="gear">{{value.name}}</button> <button >{{value.cost}}</button> <button args="{{value.command1}}" icon="gear">Queue</button>
+          </row>
+        {{empty}} <i>No parts in memory</i>
+        {{/for}}
+      </row>
+    </panel>
+  </row>
+{{/if}}
+{{if screen == 41}}
+  <hbox>
+    <vbox width="30%">
+      <h3>Misc Parts</h3>
+    </vbox>
+    <vbox>
+    <panel>
+      <row wide>
+        {{for parts.Misc}}
+          <row wide> <button args="{{value.command2}}" icon="gear">{{value.name}}</button> <button >{{value.cost}}</button> <button args="{{value.command1}}" icon="gear">Queue</button>
+          </row>
+        {{empty}} <i>No parts in memory</i>
+        {{/for}}
+      </row>
+    </panel>
+    </vbox>
+  </hbox>
+{{/if}}

@@ -682,6 +682,7 @@ atoms:
   /obj/machinery/r_n_d/fabricator/circuit_imprinter: {proto: VgCircuitImprinter}
   /obj/machinery/r_n_d/fabricator/protolathe: {proto: VgProtolathe}
   /obj/machinery/r_n_d/destructive_analyzer: {proto: VgDestructiveAnalyzer}
+  /obj/machinery/r_n_d/fabricator/mech: {proto: VgMechFab}
   /obj/machinery/r_n_d/server: {proto: VgRdServer}
   /obj/machinery/r_n_d/server/core: {proto: VgRdServerCore}
   /obj/machinery/r_n_d/server/robotics: {proto: VgRdServerRobotics}

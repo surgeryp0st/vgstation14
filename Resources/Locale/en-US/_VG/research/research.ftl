@@ -21,3 +21,11 @@ vg-rd-fabricator-added = You add {$amount} {$amount ->
   } to the {$machine}.
 vg-rd-fabricator-no-materials = The {$machine} beeps, "Not enough materials to complete item."
 vg-rd-fabricator-done = {CAPITALIZE(THE($machine))} beeps: "Successfully completed {THE($item)}."
+vg-rd-fabricator-queue-full = {CAPITALIZE(THE($machine))} beeps, "Queue is full, please clear or finish.".
+vg-rd-fabricator-set-queued = {CAPITALIZE(THE($machine))} beeps: "{$set} parts were added to the queue".
+vg-rd-fabricator-sync-busy = {CAPITALIZE(THE($machine))} beeps, "Please wait for completion of current operation."
+vg-rd-fabricator-sync-unlinked = {CAPITALIZE(THE($machine))} beeps, "Not connected to a server. Please connect from a local console first."
+vg-rd-fabricator-synced = {CAPITALIZE(THE($machine))} beeps, "Successfully synchronized with R&D server. New data processed."
+vg-rd-fabricator-says = {CAPITALIZE(THE($machine))} beeps, "{$text}"
+vg-rd-fabricator-sync-efficiency = Production efficiency increased.
+vg-rd-fabricator-sync-routines = Production routines improved.

@@ -136,6 +136,8 @@ public sealed partial class VgResearchSystem
                 ent.Comp.Protolathe = uid;
             else if (fab.Kind == VgFabricatorKind.Imprinter && ent.Comp.Imprinter == null)
                 ent.Comp.Imprinter = uid;
+            else if (fab.Kind == VgFabricatorKind.MechFab)
+                ent.Comp.Linked.Add(uid);
             else
                 continue;
             fab.Console = ent;
@@ -178,6 +180,13 @@ public sealed partial class VgResearchSystem
         Disconnect(ent, "destroy");
         Disconnect(ent, "lathe");
         Disconnect(ent, "imprinter");
+        foreach (var other in ent.Comp.Linked)
+        {
+            if (TryComp<VgFabricatorComponent>(other, out var fab) && fab.Console == ent.Owner)
+                fab.Console = null;
+            UpdateLinkVisuals(other, false);
+        }
+        ent.Comp.Linked.Clear();
     }
 
     /// <summary>A machine going away or opening its panel drops its console (vg13 togglePanelOpen and Destroy()).</summary>
@@ -191,6 +200,7 @@ public sealed partial class VgResearchSystem
             Disconnect((c, comp), "lathe");
         if (comp.Imprinter == machine)
             Disconnect((c, comp), "imprinter");
+        comp.Linked.Remove(machine);
         _nano.Update(c);
     }
 

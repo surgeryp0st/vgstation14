@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/robot_component.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "camera"
+    },
+    {
+      "name": "actuator"
+    },
+    {
+      "name": "armor_plating"
+    },
+    {
+      "name": "diagnosis_unit"
+    },
+    {
+      "name": "radio"
+    },
+    {
+      "name": "binary_translator"
+    },
+    {
+      "name": "ref_camera"
+    },
+    {
+      "name": "ref_actuator"
+    },
+    {
+      "name": "ref_armor_plating"
+    },
+    {
+      "name": "ref_diagnosis_unit"
+    },
+    {
+      "name": "ref_radio"
+    },
+    {
+      "name": "ref_binary_translator"
+    }
+  ]
+}

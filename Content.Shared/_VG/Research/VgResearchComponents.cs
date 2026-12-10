@@ -52,6 +52,9 @@ public sealed partial class VgRdConsoleComponent : Component
     public EntityUid? Protolathe;
     public EntityUid? Imprinter;
 
+    /// <summary>Other machines linked to it (vg13 linked_machines: the exosuit fabricator).</summary>
+    public readonly HashSet<EntityUid> Linked = new();
+
     /// <summary>Categories hidden in the protolathe and imprinter menus.</summary>
     public readonly HashSet<string> FilteredLathe = new();
     public readonly HashSet<string> FilteredImprinter = new();
@@ -79,6 +82,9 @@ public enum VgFabricatorKind : byte
 {
     Protolathe,
     Imprinter,
+
+    /// <summary>vg13 /obj/machinery/r_n_d/fabricator/mech: its own window and research, synced from its console.</summary>
+    MechFab,
 }
 
 /// <summary>vg13 /obj/machinery/r_n_d/fabricator (protolathe, circuit imprinter): builds designs from its materials.</summary>
@@ -131,6 +137,17 @@ public sealed partial class VgFabricatorComponent : Component
 
     /// <summary>vg13 busy while sheets go in.</summary>
     public TimeSpan BusyUntil;
+
+    /// <summary>vg13 part_sets: the categories of a fabricator with its own window, in order; others go in Misc.</summary>
+    [DataField]
+    public List<string> PartSets = new();
+
+    /// <summary>The menu its own window shows (vg13 screen).</summary>
+    [DataField]
+    public int Screen = 1;
+
+    /// <summary>vg13 sync: when the console's research arrives.</summary>
+    public TimeSpan? SyncAt;
 }
 
 /// <summary>vg13 /obj/machinery/r_n_d/server: holds the research consoles sync with; heats its room.</summary>
