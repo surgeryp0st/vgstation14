@@ -28,6 +28,7 @@
     offset: 0, 0
     layers:
     - state: base
+      map: ["vgApcBase"]
     - state: panel
       map: ["enum.WiresVisualLayers.MaintenancePanel"]
       visible: false
@@ -38,7 +39,8 @@
       shader: unshaded
       map: ["enum.ApcVisualLayers.Equipment"]
       visible: false
-    # vg13 update_icon(): open, the APC shows apc1 (no cell), apc2 (a cell) or apcmaint (the board not screwed in).
+    # vg13 update_icon(): open, the APC shows apc1 (no cell), apc2 (a cell) or apcmaint (the board not screwed in, or
+    # broken), -nocover with the cover knocked off; shut and broken, apc-b.
     - state: apc1
       map: ["enum.VgApcVisuals.Cover"]
       visible: false
@@ -52,6 +54,9 @@
           apc1: { visible: true, state: apc1 }
           apc2: { visible: true, state: apc2 }
           apcmaint: { visible: true, state: apcmaint }
+          apc1-nocover: { visible: true, state: apc1-nocover }
+          apc2-nocover: { visible: true, state: apc2-nocover }
+          apc-b: { visible: true, state: apc-b }
   - type: ContainerContainer
     containers:
       cell: !type:ContainerSlot

@@ -125,7 +125,7 @@ public sealed partial class ApcSystem : EntitySystem
             return;
         }
 
-        if (_accessReader.IsAllowed(args.Actor, ent))
+        if (Content.Shared._VG.Power.VgApcInterface.Allowed(EntityManager, args.Actor, ent) ?? _accessReader.IsAllowed(args.Actor, ent)) // VG: vg13's interface lock
         {
             ApcToggleBreaker(ent, ent.Comp, user: args.Actor);
         }

@@ -23,6 +23,14 @@ public sealed partial class VgApcBuildComponent : Component
     [DataField, AutoNetworkedField]
     public bool CoverLocked = true;
 
+    /// <summary>vg13 locked: the interface takes orders only from silicons until an ID with access unlocks it.</summary>
+    [DataField, AutoNetworkedField]
+    public bool Locked = true;
+
+    /// <summary>vg13 stat BROKEN: it doesn't work until a new frame replaces the damaged one.</summary>
+    [DataField, AutoNetworkedField]
+    public bool Broken;
+
     /// <summary>Whether it starts with a terminal (vg13 init(): a mapped APC makes its own).</summary>
     [DataField]
     public bool StartTerminal = true;
@@ -33,6 +41,21 @@ public sealed partial class VgApcBuildComponent : Component
 
     [ViewVariables]
     public EntityUid? Terminal;
+}
+
+/// <summary>vg13 Topic(): who the APC's interface obeys.</summary>
+public static class VgApcInterface
+{
+    /// <summary>
+    ///     vg13 <c>if(!(issilicon(usr) || isAdminGhost(usr)) && locked) return</c>: a locked vg APC obeys silicons only,
+    ///     an unlocked one anyone. Null for an APC that isn't vg13's, which goes by its access reader.
+    /// </summary>
+    public static bool? Allowed(IEntityManager entMan, EntityUid user, EntityUid apc)
+    {
+        if (!entMan.TryGetComponent(apc, out VgApcBuildComponent? build))
+            return null;
+        return !build.Locked || entMan.HasComponent<Content.Shared.Silicons.Laws.Components.SiliconLawBoundComponent>(user);
+    }
 }
 
 /// <summary>vg13 /obj/item/mounted/frame/apc_frame: only one APC to an area.</summary>

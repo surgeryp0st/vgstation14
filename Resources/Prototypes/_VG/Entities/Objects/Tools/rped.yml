@@ -16,9 +16,11 @@
     maxItemSize: Small
     quickInsert: true
     areaInsert: true
+    # vg13 gadgets can_only_hold: stock parts and cells (APCs take cells from it).
     whitelist:
       components:
       - VgStockPart
+      - PowerCell
   - type: Dumpable
   - type: VgPartReplacer
 

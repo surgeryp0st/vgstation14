@@ -39,7 +39,7 @@ public sealed partial class VgApcChannelSystem : EntitySystem
 
     private void OnSetChannel(Entity<VgApcChannelsComponent> ent, ref VgApcSetChannelMessage args)
     {
-        if (!_accessReader.IsAllowed(args.Actor, ent))
+        if (!(VgApcInterface.Allowed(EntityManager, args.Actor, ent) ?? _accessReader.IsAllowed(args.Actor, ent)))
         {
             _popup.PopupCursor(Loc.GetString("apc-component-insufficient-access"), args.Actor, PopupType.Medium);
             return;

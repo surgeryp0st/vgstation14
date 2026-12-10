@@ -11,7 +11,21 @@ using Content.Server.Power.Nodes;
 using Content.Server.Stack;
 using Content.Shared._VG.Popups;
 using Content.Shared._VG.Power;
+using Content.Server._VG.DoAfter;
+using Content.Server.Power.EntitySystems;
+using Content.Shared._VG.Machines;
+using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Emag.Components;
+using Content.Shared.Emag.Systems;
+using Content.Shared.Examine;
+using Content.Shared.Item;
+using Content.Shared.PDA;
+using Content.Shared.Storage;
+using Content.Shared.Weapons.Melee;
+using Robust.Shared.Random;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Maps;
@@ -24,6 +38,7 @@ using Content.Shared.UserInterface;
 using Content.Shared.Wires;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 
@@ -38,7 +53,14 @@ namespace Content.Server._VG.Power;
 public sealed class VgApcBuildSystem : EntitySystem
 {
     [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private ApcSystem _apc = default!;
     [Dependency] private AppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private VgDoAfterSystem _doAfter = default!;
+    [Dependency] private EmagSystem _emag = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedWiresSystem _wires = default!;
     [Dependency] private SharedBatterySystem _battery = default!;
     [Dependency] private VgCableCoilSystem _cables = default!;
     [Dependency] private SharedContainerSystem _container = default!;
@@ -46,6 +68,8 @@ public sealed class VgApcBuildSystem : EntitySystem
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private NodeGroupSystem _nodes = default!;
     [Dependency] private StackSystem _stacks = default!;
+    [Dependency] private SharedItemSystem _item = default!;
+    [Dependency] private Content.Shared.Storage.EntitySystems.SharedStorageSystem _storage = default!;
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private TurfSystem _turf = default!;
     [Dependency] private VgAreaSystem _areas = default!;
@@ -61,6 +85,9 @@ public sealed class VgApcBuildSystem : EntitySystem
     private static readonly EntProtoId Board = "VgCircuitboardPowerControl";
     private static readonly EntProtoId Frame = "VgApcFrame";
     private static readonly EntProtoId TerminalProto = "VgApcTerminal";
+    /// <summary>Damage that breaks it (vg13 set_broken() from explosions and the blob); SS14's 50 still wrecks it.</summary>
+    private const float BreakDamage = 25f;
+    private static readonly SoundSpecifier HitSound = new SoundPathSpecifier("/Audio/_VG/Items/metal_impact.ogg");
     private static readonly SoundSpecifier ZipSound = new SoundPathSpecifier("/Audio/_VG/Items/zip.ogg");
 
     public override void Initialize()
@@ -72,6 +99,8 @@ public sealed class VgApcBuildSystem : EntitySystem
         SubscribeLocalEvent<VgApcBuildComponent, InteractUsingEvent>(OnInteractUsing, before: [typeof(ConstructionSystem)]);
         SubscribeLocalEvent<VgApcBuildComponent, ActivateInWorldEvent>(OnActivate, before: [typeof(ActivatableUISystem)]);
         SubscribeLocalEvent<VgApcBuildComponent, VgApcCoverLockMessage>(OnCoverLock);
+        SubscribeLocalEvent<VgApcBuildComponent, DamageChangedEvent>(OnDamaged);
+        SubscribeLocalEvent<VgApcBuildComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<VgApcFrameComponent, VgMountAttemptEvent>(OnFrameMount);
     }
 
@@ -136,9 +165,13 @@ public sealed class VgApcBuildSystem : EntitySystem
             _nodes.QueueReflood(input);
         }
 
-        var cover = ent.Comp.Cover == 0 ? ""
-            : ent.Comp.Electronics != 2 ? "apcmaint"
-            : Cell(uid) != null ? "apc2" : "apc1";
+        // vg13 update_icon(): open shows apc1/apc2 (apcmaint with the board loose or broken), "-nocover" with the cover
+        // knocked off; shut and broken, apc-b.
+        var open = Cell(uid) != null ? "apc2" : "apc1";
+        var cover = ent.Comp.Cover == 0 ? ent.Comp.Broken ? "apc-b" : ""
+            : ent.Comp.Cover == 2 ? open + "-nocover"
+            : ent.Comp.Electronics != 2 || ent.Comp.Broken ? "apcmaint"
+            : open;
         _appearance.SetData(uid, VgApcVisuals.Cover, cover);
         Dirty(ent);
     }
@@ -201,8 +234,15 @@ public sealed class VgApcBuildSystem : EntitySystem
                         {
                             var apc = Comp<VgApcBuildComponent>(uid);
                             apc.Electronics = 0;
-                            _tool.Say(user, uid, "vg-apc-unboard");
-                            Spawn(Board, Transform(uid).Coordinates);
+                            if (apc.Broken)
+                            {
+                                _tool.Say(user, uid, "vg-apc-unboard-broken");
+                            }
+                            else
+                            {
+                                _tool.Say(user, uid, "vg-apc-unboard");
+                                Spawn(Board, Transform(uid).Coordinates);
+                            }
                             Refresh((uid, apc));
                         });
                     return true;
@@ -213,6 +253,8 @@ public sealed class VgApcBuildSystem : EntitySystem
                 return true;
             }
 
+            if (comp.Broken)
+                return HitBroken(ent, user, used);
             if (comp.CoverLocked && comp.Electronics == 2)
                 _vgPopup.Self(user, Loc.GetString("vg-apc-cover-locked"), null);
             else if (TryComp<WiresPanelComponent>(uid, out var panel) && panel.Open)
@@ -349,10 +391,16 @@ public sealed class VgApcBuildSystem : EntitySystem
 
         if (MetaData(used).EntityPrototype?.ID == Board.Id && opened && comp.Electronics == 0)
         {
+            if (comp.Broken)
+            {
+                _vgPopup.Self(user, Loc.GetString("vg-apc-board-damaged"), null);
+                return true;
+            }
+
             _vgPopup.Self(user, Loc.GetString("vg-apc-board-start"), null);
             _tool.Sound(VgToolUseSystem.DeconstructSound, uid);
             _tool.Use(user, used, uid, 1f,
-                () => Comp<VgApcBuildComponent>(uid) is { Cover: not 0, Electronics: 0 },
+                () => Comp<VgApcBuildComponent>(uid) is { Cover: not 0, Electronics: 0, Broken: false },
                 () =>
                 {
                     var apc = Comp<VgApcBuildComponent>(uid);
@@ -377,7 +425,7 @@ public sealed class VgApcBuildSystem : EntitySystem
                 {
                     var coords = Transform(uid).Coordinates;
                     var apc = Comp<VgApcBuildComponent>(uid);
-                    if (apc.Cover == 2)
+                    if (apc.Cover == 2 || apc.Broken || _emag.CheckFlag(uid, EmagType.Interaction))
                     {
                         _stacks.SpawnAtPosition(1, "Steel", coords);
                         _tool.Say(user, uid, "vg-apc-weld-broken");
@@ -399,7 +447,233 @@ public sealed class VgApcBuildSystem : EntitySystem
             return true;
         }
 
+        if (HasComp<IdCardComponent>(used) || HasComp<PdaComponent>(used))
+        {
+            SwipeId(ent, user);
+            return true;
+        }
+
+        if (HasComp<EmagComponent>(used) && !_emag.CheckFlag(uid, EmagType.Interaction))
+        {
+            Emag(ent, user, used);
+            return true;
+        }
+
+        if (HasComp<VgApcFrameComponent>(used) && opened)
+            return Repair(ent, user, used);
+
+        if (TryComp<VgPartReplacerComponent>(used, out var rped))
+        {
+            ExchangeCell(ent, user, (used, rped));
+            return true;
+        }
+
+        // vg13: a broken APC's cover comes off to a heavy hit (or a crowbar, above).
+        if (comp.Broken && !opened && TryComp<MeleeWeaponComponent>(used, out var melee) && melee.Damage.GetTotal() >= 5
+            && TryComp<ItemComponent>(used, out var item) && _item.GetSizePrototype(item.Size).Weight >= _item.GetSizePrototype("Normal").Weight)
+            return HitBroken(ent, user, used);
+
         return false;
+    }
+
+    /// <summary>vg13 attackby() on a broken, shut APC: one hit in five knocks the cover off.</summary>
+    private bool HitBroken(Entity<VgApcBuildComponent> ent, EntityUid user, EntityUid used)
+    {
+        _audio.PlayPvs(HitSound, ent);
+        if (_random.Prob(0.2f))
+        {
+            ent.Comp.Cover = 2;
+            _vgPopup.Visible(user, Loc.GetString("vg-apc-knock-cover", ("user", user), ("item", used)),
+                Loc.GetString("vg-apc-knock-cover-self", ("item", used)), null);
+        }
+        else
+        {
+            _vgPopup.Visible(user, Loc.GetString("vg-apc-hit-cover", ("user", user), ("item", used)),
+                Loc.GetString("vg-apc-hit-cover-self", ("item", used)), null);
+        }
+
+        return true;
+    }
+
+    /// <summary>vg13 attackby() with an ID or PDA: an ID with access locks or unlocks the interface.</summary>
+    private void SwipeId(Entity<VgApcBuildComponent> ent, EntityUid user)
+    {
+        var msg = _emag.CheckFlag(ent, EmagType.Interaction) ? "vg-apc-lock-broken"
+            : ent.Comp.Cover != 0 ? "vg-apc-close-cover-id"
+            : WiresOpen(ent) ? "vg-apc-close-panel"
+            : ent.Comp.Broken ? "vg-apc-nothing-happens"
+            : null;
+        if (msg != null)
+        {
+            _vgPopup.Self(user, Loc.GetString(msg), null);
+            return;
+        }
+
+        if (!_access.IsAllowed(user, ent))
+        {
+            _vgPopup.Self(user, Loc.GetString("vg-apc-access-denied"), null);
+            return;
+        }
+
+        ent.Comp.Locked = !ent.Comp.Locked;
+        _vgPopup.Self(user, Loc.GetString(ent.Comp.Locked ? "vg-apc-locked" : "vg-apc-unlocked"), null);
+        _apc.UpdateUIState(ent);
+    }
+
+    /// <summary>vg13 attackby() with an emag: 0.6 s, and half the time the lock breaks open for good.</summary>
+    private void Emag(Entity<VgApcBuildComponent> ent, EntityUid user, EntityUid emag)
+    {
+        var msg = ent.Comp.Cover != 0 ? "vg-apc-close-cover-id"
+            : WiresOpen(ent) ? "vg-apc-close-panel"
+            : ent.Comp.Broken ? "vg-apc-nothing-happens"
+            : null;
+        if (msg != null)
+        {
+            _vgPopup.Self(user, Loc.GetString(msg), null);
+            return;
+        }
+
+        var uid = ent.Owner;
+        _doAfter.Start(user, 0.6f, uid, () =>
+        {
+            if (Comp<VgApcBuildComponent>(uid) is not { Cover: 0, Broken: false } apc || WiresOpen(uid)
+                || _emag.CheckFlag(uid, EmagType.Interaction))
+                return;
+            if (!_random.Prob(0.5f))
+            {
+                _vgPopup.Self(user, Loc.GetString(apc.Locked ? "vg-apc-emag-fail-unlock" : "vg-apc-emag-fail-lock"), null);
+                return;
+            }
+
+            if (!_emag.TryEmagEffect(emag, user, uid))
+                return;
+            apc.Locked = false;
+            Refresh((uid, apc));
+            _apc.UpdateUIState(uid);
+        }, used: emag);
+    }
+
+    /// <summary>
+    ///     vg13 attackby() with an APC frame on an open APC: an emagged one gets a new front panel at once; a broken one,
+    ///     emptied of its board, a new frame in 5 s.
+    /// </summary>
+    private bool Repair(Entity<VgApcBuildComponent> ent, EntityUid user, EntityUid frame)
+    {
+        var uid = ent.Owner;
+        if (_emag.CheckFlag(uid, EmagType.Interaction))
+        {
+            RemComp<EmaggedComponent>(uid);
+            if (ent.Comp.Cover == 2)
+                ent.Comp.Cover = 1;
+            _vgPopup.Visible(user, Loc.GetString("vg-apc-replace-panel", ("user", user)), Loc.GetString("vg-apc-replace-panel-self"), null);
+            QueueDel(frame);
+            return true;
+        }
+
+        if (!ent.Comp.Broken)
+            return false;
+        if (ent.Comp.Electronics != 0)
+        {
+            _vgPopup.Self(user, Loc.GetString("vg-apc-repair-electronics"), null);
+            return true;
+        }
+
+        _vgPopup.Self(user, Loc.GetString("vg-apc-repair-start"), null);
+        _doAfter.Start(user, 5f, uid, () =>
+        {
+            if (Comp<VgApcBuildComponent>(uid) is not { Broken: true, Electronics: 0, Cover: not 0 } apc || TerminatingOrDeleted(frame))
+                return;
+            apc.Broken = false;
+            if (apc.Cover == 2)
+                apc.Cover = 1;
+            _damageable.ClearAllDamage(uid);
+            _vgPopup.Visible(user, Loc.GetString("vg-apc-repair", ("user", user)), Loc.GetString("vg-apc-repair-self"), null);
+            QueueDel(frame);
+            Refresh((uid, apc));
+        }, used: frame);
+        return true;
+    }
+
+    /// <summary>
+    ///     vg13 exchange_parts(): with the cover open or the wires exposed (or a bluespace RPED), the best better cell in
+    ///     the RPED replaces the APC's.
+    /// </summary>
+    private void ExchangeCell(Entity<VgApcBuildComponent> ent, EntityUid user, Entity<VgPartReplacerComponent> rped)
+    {
+        var uid = ent.Owner;
+        if (!(rped.Comp.Bluespace || WiresOpen(uid) || ent.Comp.Cover != 0) || !TryComp<StorageComponent>(rped, out var storage))
+            return;
+
+        var old = Cell(uid);
+        var oldMax = old != null && TryComp<BatteryComponent>(old, out var oldBattery) ? oldBattery.MaxCharge : 0f;
+        EntityUid? best = null;
+        var bestMax = oldMax;
+        foreach (var contained in storage.Container.ContainedEntities)
+        {
+            if (HasComp<PowerCellComponent>(contained) && TryComp<BatteryComponent>(contained, out var battery) && battery.MaxCharge > bestMax)
+            {
+                best = contained;
+                bestMax = battery.MaxCharge;
+            }
+        }
+
+        if (old == null || best is not { } better)
+        {
+            _vgPopup.Self(user, Loc.GetString("vg-apc-rped-none"), null);
+            return;
+        }
+
+        TakeCellCharge(uid, old.Value);
+        var slot = _container.GetContainer(uid, CellContainer);
+        _container.Remove(old.Value, slot);
+        _container.Remove(better, storage.Container);
+        _container.Insert(better, slot);
+        if (!_storage.Insert(rped, old.Value, out _, user: user, storageComp: storage, playSound: false))
+            _transform.SetCoordinates(old.Value, Transform(uid).Coordinates);
+        _vgPopup.Self(user, Loc.GetString("vg-apc-rped-replaced", ("old", old.Value), ("new", better)), null);
+        _audio.PlayPvs(rped.Comp.Sound, rped);
+    }
+
+    private bool WiresOpen(EntityUid uid)
+    {
+        return TryComp<WiresPanelComponent>(uid, out var panel) && panel.Open;
+    }
+
+    /// <summary>vg13 set_broken(): enough damage breaks it, shutting it and its wires and switching it off.</summary>
+    private void OnDamaged(Entity<VgApcBuildComponent> ent, ref DamageChangedEvent args)
+    {
+        if (ent.Comp.Broken || _damageable.GetTotalDamage((ent.Owner, args.Damageable)) < BreakDamage || TerminatingOrDeleted(ent))
+            return;
+        ent.Comp.Broken = true;
+        ent.Comp.Cover = 0;
+        if (TryComp<WiresPanelComponent>(ent, out var panel) && panel.Open)
+            _wires.TogglePanel(ent, panel, false);
+        if (TryComp<ApcComponent>(ent, out var apc) && apc.MainBreakerEnabled)
+            _apc.ApcToggleBreaker(ent, apc);
+        Refresh(ent);
+    }
+
+    /// <summary>vg13 examine().</summary>
+    private void OnExamined(Entity<VgApcBuildComponent> ent, ref ExaminedEvent args)
+    {
+        var comp = ent.Comp;
+        if (comp.Broken)
+        {
+            args.PushMarkup(Loc.GetString("vg-apc-examine-broken"));
+            return;
+        }
+
+        if (comp.Cover == 0)
+        {
+            args.PushMarkup(Loc.GetString("vg-apc-examine-closed"));
+            return;
+        }
+
+        var key = comp.Electronics != 0 && comp.Terminal != null ? "vg-apc-examine-open"
+            : comp.Terminal != null ? "vg-apc-examine-wires"
+            : comp.Electronics != 0 ? "vg-apc-examine-unwired"
+            : "vg-apc-examine-empty";
+        args.PushMarkup(Loc.GetString(key, ("removed", comp.Cover == 2 ? "removed" : "open"), ("cell", Cell(ent) != null ? "installed" : "missing")));
     }
 
     private bool SameTile(EntityUid a, EntityUid b)
@@ -445,7 +719,7 @@ public sealed class VgApcBuildSystem : EntitySystem
     /// <summary>vg13 Topic() "lock", with the interface unlocked (access).</summary>
     private void OnCoverLock(Entity<VgApcBuildComponent> ent, ref VgApcCoverLockMessage args)
     {
-        if (!_access.IsAllowed(args.Actor, ent))
+        if (VgApcInterface.Allowed(EntityManager, args.Actor, ent) == false)
         {
             _vgPopup.Self(args.Actor, Loc.GetString("vg-apc-access-denied"), null);
             return;

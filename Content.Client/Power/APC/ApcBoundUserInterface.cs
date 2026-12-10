@@ -31,7 +31,7 @@ namespace Content.Client.Power.APC
             if (PlayerManager.LocalEntity != null)
             {
                 var accessReader = EntMan.System<AccessReaderSystem>();
-                hasAccess = accessReader.IsAllowed((EntityUid)PlayerManager.LocalEntity, Owner);
+                hasAccess = Content.Shared._VG.Power.VgApcInterface.Allowed(EntMan, (EntityUid)PlayerManager.LocalEntity, Owner) ?? accessReader.IsAllowed((EntityUid)PlayerManager.LocalEntity, Owner); // VG: vg13's interface lock
             }
             _menu?.SetAccessEnabled(hasAccess);
             _menu?.SetVgAccess(hasAccess); // VG
@@ -42,6 +42,7 @@ namespace Content.Client.Power.APC
             base.UpdateState(state);
 
             var castState = (ApcBoundInterfaceState) state;
+            if (PlayerManager.LocalEntity is { } vgUser && Content.Shared._VG.Power.VgApcInterface.Allowed(EntMan, vgUser, Owner) is { } vgAllowed) { _menu?.SetAccessEnabled(vgAllowed); _menu?.SetVgAccess(vgAllowed); } // VG: an ID swipe can lock it while open
             _menu?.UpdateState(castState);
         }
 

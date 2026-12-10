@@ -25,14 +25,14 @@ public sealed class VgWallMachinePanelSystem : EntitySystem
     // cover open it works the board instead.
     private void OnApcPanel(Entity<VgApcBuildComponent> ent, ref AttemptChangePanelEvent args)
     {
-        if (ent.Comp.Cover != 0 || ent.Comp.Electronics != 2)
+        if (ent.Comp.Cover != 0 || ent.Comp.Electronics != 2 || ent.Comp.Broken)
             args.Cancelled = true;
     }
 
-    // vg13 attack_hand(): with the cover open a hand works the cell, and a loose board shows nothing.
+    // vg13 attack_hand(): with the cover open a hand works the cell, and a loose board or a broken APC shows nothing.
     private void OnApcOpen(Entity<VgApcBuildComponent> ent, ref ActivatableUIOpenAttemptEvent args)
     {
-        if (ent.Comp.Cover != 0 || ent.Comp.Electronics != 2)
+        if (ent.Comp.Cover != 0 || ent.Comp.Electronics != 2 || ent.Comp.Broken)
             args.Cancel();
     }
 
