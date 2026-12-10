@@ -1,20 +1,19 @@
+using Content.Server._VG.DoAfter;
 using Content.Shared._VG.Body;
-using Content.Shared.DoAfter;
 using Content.Shared.Verbs;
 
 namespace Content.Server._VG.Body;
 
 public sealed partial class VgBodySystem
 {
-    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private VgDoAfterSystem _vgDoAfter = default!;
 
     /// <summary>vg13 do_after(U, src, 80).</summary>
-    private static readonly TimeSpan YankDelay = TimeSpan.FromSeconds(8);
+    private const float YankDelay = 8;
 
     private void InitializeYank()
     {
         SubscribeLocalEvent<VgBodyComponent, GetVerbsEvent<Verb>>(OnYankVerbs);
-        SubscribeLocalEvent<VgBodyComponent, VgYankOutDoAfterEvent>(OnYankDoAfter);
     }
 
     /// <summary>
@@ -53,19 +52,11 @@ public sealed partial class VgBodySystem
         // vg13 U.bloody_hands(S).
         SurgeryBlood(ent, user, null, false);
 
-        return _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, YankDelay, new VgYankOutDoAfterEvent(),
-            ent, ent, item)
+        var uid = ent.Owner;
+        return _vgDoAfter.Start(user, YankDelay, uid, () =>
         {
-            BreakOnMove = true,
-            NeedHand = true,
-        });
-    }
-
-    private void OnYankDoAfter(Entity<VgBodyComponent> ent, ref VgYankOutDoAfterEvent args)
-    {
-        if (args.Cancelled || args.Handled || args.Used is not { } item)
-            return;
-
-        args.Handled = YankOut(ent, args.User, item);
+            if (TryComp<VgBodyComponent>(uid, out var body))
+                YankOut((uid, body), user, item);
+        }, used: item);
     }
 }
