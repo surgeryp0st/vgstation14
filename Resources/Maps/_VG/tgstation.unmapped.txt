@@ -115,7 +115,6 @@
 1	/obj/docking_port/destination/trade/station
 1	/obj/item/weapon/circuitboard/mecha/pod
 1	/obj/item/pod_parts/core
-1	/obj/machinery/computer/rdconsole/pod
 1	/obj/machinery/r_n_d/fabricator/pod
 1	/obj/docking_port/destination/elite_syndie/in_station
 1	/obj/item/clothing/under/rank/mailman
@@ -130,7 +129,6 @@
 1	/obj/item/clothing/monkeyclothes/cultrobes
 1	/obj/machinery/mineral/processing_unit/recycle
 1	/obj/machinery/computer/smelting/recycling
-1	/obj/machinery/computer/rdconsole/mommi
 1	/obj/item/toy/gasha/shard
 1	/obj/machinery/sorting_machine/recycling
 1	/obj/item/weapon/table_parts/wood
@@ -203,7 +201,6 @@
 1	/obj/machinery/telecomms/relay/preset/telecomms
 1	/obj/machinery/telecomms/receiver/preset_right
 1	/obj/machinery/computer/telecomms/traffic
-1	/obj/item/weapon/circuitboard/destructive_analyzer
 1	/obj/item/weapon/circuitboard/clonescanner
 1	/obj/item/weapon/circuitboard/scan_consolenew
 1	/obj/item/weapon/tracker_electronics
@@ -219,7 +216,6 @@
 1	/obj/item/weapon/circuitboard/message_monitor
 1	/obj/item/weapon/circuitboard/supermatter
 1	/obj/item/weapon/storage/lockbox/secway
-1	/obj/item/weapon/disk/design_disk/ammolathe
 1	/obj/machinery/telecomms/server/presets/service
 1	/obj/item/toy/gasha/wizard
 1	/obj/item/clothing/suit/armor/xcomarmor
@@ -279,7 +275,6 @@
 1	/obj/item/toy/gasha/femsec
 1	/obj/machinery/teleport/hub
 1	/obj/item/toy/gasha/bangerboy
-1	/obj/machinery/computer/rdconsole/mechanic
 1	/obj/machinery/r_n_d/fabricator/mechanic_fab
 1	/obj/item/device/pipe_painter
 1	/obj/machinery/gashapon
@@ -342,8 +337,6 @@
 1	/obj/machinery/bookbinder
 1	/obj/docking_port/destination/salvage/south
 1	/obj/item/weapon/reagent_containers/glass/kettle/full
-1	/obj/machinery/r_n_d/server/robotics
-1	/obj/machinery/r_n_d/server/core
 1	/obj/structure/windoor_assembly/secure
 1	/obj/machinery/telepad
 1	/obj/machinery/researcharchive
@@ -351,12 +344,10 @@
 1	/obj/machinery/disk_duplicator
 1	/obj/structure/crematorium
 1	/obj/machinery/computer/accounting
-1	/obj/machinery/computer/rdservercontrol
 1	/obj/machinery/computer/telescience
 1	/obj/item/toy/gasha/alium
 1	/obj/machinery/crema_switch
 1	/obj/item/clothing/accessory/tie/blue
-1	/obj/machinery/computer/rdconsole/robotics
 1	/obj/machinery/suit_modifier
 1	/obj/item/device/silicate_sprayer/empty
 1	/obj/item/weapon/book/manual/robotics_cyborgs
@@ -369,8 +360,6 @@
 1	/obj/item/weapon/nullrod
 1	/obj/item/toy/gasha/minibutt
 1	/obj/machinery/media/jukebox/holyjuke
-1	/obj/machinery/r_n_d/destructive_analyzer
-1	/obj/machinery/computer/rdconsole/core
 1	/obj/effect/decal/warning_stripes
 1	/obj/item/weapon/storage/lockbox/diskettebox/open/research
 1	/obj/item/toy/gasha/borertoy

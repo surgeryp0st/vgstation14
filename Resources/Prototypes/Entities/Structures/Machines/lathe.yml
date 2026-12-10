@@ -170,7 +170,8 @@
     board: AutolatheHyperConvectionMachineCircuitboard
 
 - type: entity
-  id: Protolathe
+  id: SS14Protolathe # VG: dormant; Protolathe is vg13's VgProtolathe
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseLatheLube
   name: protolathe
   description: Converts raw materials into advanced items.
@@ -229,7 +230,7 @@
 
 - type: entity
   id: ProtolatheHyperConvection
-  parent: [Protolathe, BaseHyperlathe]
+  parent: [SS14Protolathe, BaseHyperlathe]
   name: hyper convection protolathe
   description: A highly-experimental protolathe that harnesses the power of extreme heat to slowly create objects more cost-effectively.
   components:
@@ -239,7 +240,8 @@
     board: ProtolatheHyperConvectionMachineCircuitboard
 
 - type: entity
-  id: CircuitImprinter
+  id: SS14CircuitImprinter # VG: dormant; CircuitImprinter is vg13's VgCircuitImprinter
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseLatheLube
   name: circuit imprinter
   description: Prints circuit boards for machines.
@@ -286,7 +288,7 @@
 
 - type: entity
   id: CircuitImprinterHyperConvection
-  parent: [CircuitImprinter, BaseHyperlathe]
+  parent: [SS14CircuitImprinter, BaseHyperlathe]
   name: hyper convection circuit imprinter
   description: A highly-experimental circuit imprinter that harnesses the power of extreme heat to slowly create objects more cost-effectively.
   components:
@@ -723,3 +725,14 @@
   - type: MaterialStorage
     whitelist: *StandardMaterialWhitelist
   - type: OreSiloClient
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgProtolathe
+  id: Protolathe
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCircuitImprinter
+  id: CircuitImprinter
+  categories: [ HideSpawnMenu ]

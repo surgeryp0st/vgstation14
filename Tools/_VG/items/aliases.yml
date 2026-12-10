@@ -360,7 +360,7 @@ ComputerCriminalRecords: VgComputerCriminalRecords
 ComputerStationRecords: VgComputerStationRecords
 ComputerCrewMonitoring: VgComputerCrewMonitoring
 ComputerStationTeleportersControl: VgComputerStationTeleportersControl
-ComputerResearchAndDevelopment: VgComputerResearchAndDevelopment
+ComputerResearchAndDevelopment: VgRdConsole
 ComputerAnalysisConsole: VgComputerAnalysisConsole
 ComputerComms: VgComputerComms
 ComputerSolarControl: VgComputerSolarControl
@@ -474,3 +474,8 @@ d8Dice: VgDiceD8
 d10Dice: VgDiceD10
 PercentileDie: VgDiceD00
 d12Dice: VgDiceD12
+
+# vg13's R&D machines (VgResearchSystem, Resources/Prototypes/_VG/Entities/Structures/Machines/research.yml)
+Protolathe: VgProtolathe
+CircuitImprinter: VgCircuitImprinter
+ResearchAndDevelopmentServer: VgRdServer

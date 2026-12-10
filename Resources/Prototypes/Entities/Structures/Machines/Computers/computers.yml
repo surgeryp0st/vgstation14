@@ -461,7 +461,7 @@
 
 - type: entity
   parent: BaseComputerAiAccess
-  id: SS14ComputerResearchAndDevelopment # VG: dormant; ComputerResearchAndDevelopment is vg13's VgComputerResearchAndDevelopment
+  id: SS14ComputerResearchAndDevelopment # VG: dormant; ComputerResearchAndDevelopment is vg13's VgRdConsole
   categories: [ HideSpawnMenu ] # VG
   name: R&D computer
   description: A computer used to interface with R&D tools.
@@ -1589,7 +1589,7 @@
   categories: [ HideSpawnMenu ]
 
 - type: entity
-  parent: VgComputerResearchAndDevelopment
+  parent: VgRdConsole
   id: ComputerResearchAndDevelopment
   categories: [ HideSpawnMenu ]
 

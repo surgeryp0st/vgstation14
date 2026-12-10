@@ -1,0 +1,86 @@
+# vg13's fabricator materials (code/modules/mining/materials.dm): cm3 per sheet and the sheets they come as.
+- type: vgResearchMaterial
+  id: iron
+  name: Iron
+  stack: Steel
+  overlay: protolathe_metal
+
+- type: vgResearchMaterial
+  id: glass
+  name: Glass
+  stack: Glass
+  overlay: protolathe_glass
+
+- type: vgResearchMaterial
+  id: diamond
+  name: Diamond
+  ccPerSheet: 1750
+  stack: Diamond
+  overlay: protolathe_diamond
+
+- type: vgResearchMaterial
+  id: plasma
+  name: Plasma
+  ccPerSheet: 2000
+  stack: Plasma
+  overlay: protolathe_plasma
+
+- type: vgResearchMaterial
+  id: gold
+  name: Gold
+  ccPerSheet: 2000
+  stack: Gold
+  overlay: protolathe_gold
+
+- type: vgResearchMaterial
+  id: silver
+  name: Silver
+  ccPerSheet: 2000
+  stack: Silver
+  overlay: protolathe_silver
+
+- type: vgResearchMaterial
+  id: uranium
+  name: Uranium
+  ccPerSheet: 2000
+  stack: Uranium
+  overlay: protolathe_uranium
+
+- type: vgResearchMaterial
+  id: clown
+  name: Bananium
+  ccPerSheet: 2000
+  stack: Bananium
+  overlay: protolathe_bananium
+
+- type: vgResearchMaterial
+  id: phazon
+  name: Phazon
+  ccPerSheet: 1500
+
+- type: vgResearchMaterial
+  id: plastic
+  name: Plastic
+  ccPerSheet: 2000
+  stack: Plastic
+  overlay: protolathe_plastic
+
+- type: vgResearchMaterial
+  id: cardboard
+  name: Cardboard
+  stack: Cardboard
+
+- type: vgResearchMaterial
+  id: wood
+  name: Wood
+  stack: WoodPlank
+
+- type: vgResearchMaterial
+  id: reticulite
+  name: Reticulite
+  ccPerSheet: 1750
+
+- type: vgResearchMaterial
+  id: fabric
+  name: Fabric
+  stack: Cloth

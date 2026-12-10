@@ -1,0 +1,57 @@
+<!-- vg13's R&D server controller (code/modules/research/server.dm /obj/machinery/computer/rdservercontrol
+     attack_hand()). Data: VgResearchSystem.OnControlData. -->
+{{if screen != 'main'}}
+  <button act="main" icon="home">Main Menu</button>
+{{/if}}
+
+{{if screen == 'main'}}
+  <section title="Connected Servers">
+    {{for s in servers}}
+      <row label="{{s.name}}" labelwidth="200">
+        <button act="access" arg-id="{{s.id}}">Access Rights</button>
+        <button act="data" arg-id="{{s.id}}">Data Management</button>
+        <button act="transfer" arg-id="{{s.id}}">Server-to-Server Transfer</button>
+      </row>
+    {{empty}}
+      <i>No servers found.</i>
+    {{/for}}
+  </section>
+
+{{else if screen == 'access'}}
+  <section title="{{server.name + ' Access Rights'}}">
+    <i>Consoles with Upload Access</i>
+    {{for c in consoles}}
+      <row label="{{c.area}}" labelwidth="200">
+        <checkbox act="upload_toggle" arg-id="{{c.id}}" checked="{{c.upload}}">Upload</checkbox>
+        <checkbox act="download_toggle" arg-id="{{c.id}}" checked="{{c.download}}">Download</checkbox>
+      </row>
+    {{empty}}
+      <i>No consoles are connected to the research network.</i>
+    {{/for}}
+  </section>
+
+{{else if screen == 'data'}}
+  <section title="{{server.name + ' Data Management'}}">
+    <b>Known Technologies</b>
+    {{for t in server.techs}}
+      <row label="{{t.name}}" labelwidth="200"><button act="reset_tech" arg-id="{{t.id}}" color="red" confirm="Are you sure you want to reset this technology to its default data? Data lost cannot be recovered.">Reset</button></row>
+    {{/for}}
+    <b>Known Designs</b>
+    <input local="search" placeholder="Search" width="200"/>
+    {{for d in server.designs | search:'name':local.search}}
+      <row label="{{d.name}}" labelwidth="300"><button act="reset_design" arg-id="{{d.id}}" color="red" confirm="Are you sure you want to delete this design? Data lost cannot be recovered.">Delete</button></row>
+    {{/for}}
+  </section>
+
+{{else if screen == 'transfer'}}
+  <section title="{{server.name + ' Server-to-Server Transfer'}}">
+    {{for o in server.others}}
+      <row label="{{o.name}}" labelwidth="200"><button act="send_to" arg-id="{{o.id}}">Send Data</button></row>
+    {{/for}}
+  </section>
+
+{{else if screen == 'alert'}}
+  <section title="Alert">
+    <bad>SYSTEM ALERT: Heat damage on a research server has caused loss of data.</bad>
+  </section>
+{{/if}}

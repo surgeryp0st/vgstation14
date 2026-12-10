@@ -8,7 +8,10 @@
   },
   "states": [
     {
-      "name": "disk_botany",
+      "name": "disk"
+    },
+    {
+      "name": "disk_virus",
       "delays": [
         [
           0.1,
@@ -28,7 +31,27 @@
       ]
     },
     {
-      "name": "disk_virus",
+      "name": "disk_tech",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "disk_design",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "disk_botany",
       "delays": [
         [
           0.1,

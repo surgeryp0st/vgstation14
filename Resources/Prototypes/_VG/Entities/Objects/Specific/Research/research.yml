@@ -1,0 +1,57 @@
+# vg13 /obj/item/weapon/disk/tech_disk: one tech path at a level, copied from and uploaded to an R&D console.
+- type: entity
+  parent: BaseItem
+  id: VgTechDisk
+  name: Technology Disk
+  description: A disk for storing technology data for further research.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/datadisks.rsi
+    state: disk_tech
+  - type: Item
+    size: Tiny
+  - type: VgTechDisk
+
+# vg13 /obj/item/weapon/disk/design_disk: one design.
+- type: entity
+  parent: BaseItem
+  id: VgDesignDisk
+  name: Component Design Disk
+  description: A disk for storing device design data for construction in lathes.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/datadisks.rsi
+    state: disk_design
+  - type: Item
+    size: Tiny
+  - type: VgDesignDisk
+
+# vg13 /obj/item/weapon/circuitboard/destructive_analyzer
+- type: entity
+  parent: VgCircuitboardRdserver
+  id: VgCircuitboardDestructiveAnalyzer
+  name: Circuit board (Destructive Analyzer)
+  description: A circuit board used to run a machine that destroys objects to extract structural information for research.
+  components:
+  - type: MachineBoard
+    prototype: VgDestructiveAnalyzer
+    tagRequirements:
+      VgScanningModule:
+        amount: 1
+        defaultPrototype: VgScanningModule
+      VgManipulator:
+        amount: 1
+        defaultPrototype: VgManipulator
+      VgMicroLaser:
+        amount: 1
+        defaultPrototype: VgMicroLaser
+
+# vg13 /obj/item/weapon/circuitboard/rdservercontrol
+- type: entity
+  parent: VgCircuitboardRdconsole
+  id: VgCircuitboardRdServerControl
+  name: Circuit Board (R&D Server Control)
+  description: A circuit board for running a computer used to monitor and delete research data.
+  components:
+  - type: ComputerBoard
+    prototype: VgRdServerControl

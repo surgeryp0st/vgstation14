@@ -1,5 +1,6 @@
 - type: entity
-  id: ResearchAndDevelopmentServer
+  id: SS14ResearchAndDevelopmentServer # VG: dormant; ResearchAndDevelopmentServer is vg13's VgRdServer
+  categories: [ HideSpawnMenu ] # VG
   parent: [ BaseMachinePowered, ConstructibleMachine, StructureHealthMachineStrong ]
   name: R&D server
   description: Contains the collective knowledge of the station's scientists. Destroying it would send them back to the stone age. You don't want that do you?
@@ -124,3 +125,9 @@
   - type: GuideHelp
     guides:
     - Science
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgRdServer
+  id: ResearchAndDevelopmentServer
+  categories: [ HideSpawnMenu ]

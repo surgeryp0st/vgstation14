@@ -15,7 +15,7 @@ ComputerStationRecords: {state: medlaptop}
 ComputerCrewMonitoring: {state: crew, path: /obj/machinery/computer/crew}
 ComputerStationTeleportersControl: {state: teleport}
 ComputerStationTeleportersControlFilled: {state: teleport}
-ComputerResearchAndDevelopment: {state: rdcomp, path: /obj/machinery/computer/rdconsole}
+ComputerResearchAndDevelopment: {state: rdcomp, existing: VgRdConsole}
 ComputerAnalysisConsole: {state: artcomp}
 ComputerId: {state: id, existing: VgComputerCard}
 ComputerComms: {state: comm, path: /obj/machinery/computer/communications}

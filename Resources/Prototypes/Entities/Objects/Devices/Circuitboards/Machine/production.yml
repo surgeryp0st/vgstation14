@@ -37,13 +37,17 @@
   - type: Sprite
     state: science
   - type: MachineBoard
-    prototype: Protolathe
-    stackRequirements:
-      Manipulator: 4
+    prototype: VgProtolathe # VG
     tagRequirements:
-      GlassBeaker:
+      VgMatterBin:  # VG: vg13 component_parts
         amount: 2
-        defaultPrototype: Beaker
+        defaultPrototype: VgMatterBin
+      VgManipulator:  # VG: vg13 component_parts
+        amount: 2
+        defaultPrototype: VgManipulator
+      VgMicroLaser:  # VG: vg13 component_parts
+        amount: 2
+        defaultPrototype: VgMicroLaser
 
 - type: entity
   parent: BaseMachineCircuitboard
@@ -138,10 +142,14 @@
   - type: Sprite
     state: science
   - type: MachineBoard
-    prototype: CircuitImprinter
-    stackRequirements:
-      Manipulator: 2
+    prototype: VgCircuitImprinter # VG
     tagRequirements:
+      VgMatterBin:  # VG: vg13 component_parts
+        amount: 1
+        defaultPrototype: VgMatterBin
+      VgManipulator:  # VG: vg13 component_parts
+        amount: 1
+        defaultPrototype: VgManipulator
       GlassBeaker:
         amount: 2
         defaultPrototype: Beaker
@@ -193,9 +201,14 @@
   - type: Sprite
     state: science
   - type: MachineBoard
-    prototype: ResearchAndDevelopmentServer
-    stackRequirements:
-      Plasma: 5
+    prototype: VgRdServer # VG
+    tagRequirements:
+      VgCapacitor:  # VG: vg13 component_parts
+        amount: 2
+        defaultPrototype: VgCapacitor
+      VgScanningModule:  # VG: vg13 component_parts
+        amount: 1
+        defaultPrototype: VgScanningModule
 
 - type: entity
   id: BiogeneratorMachineCircuitboard

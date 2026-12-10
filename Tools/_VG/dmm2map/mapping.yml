@@ -679,8 +679,20 @@ atoms:
   /obj/machinery/vending/building: {proto: VgVendingMachineHabitat}
   /obj/machinery/vending/nazivend: {proto: VgVendingMachineNazi}
   /obj/machinery/vending/art: {proto: VgVendingMachineArt}
-  /obj/machinery/r_n_d/fabricator/circuit_imprinter: {proto: CircuitImprinter}
-  /obj/machinery/r_n_d/fabricator/protolathe: {proto: Protolathe}
+  /obj/machinery/r_n_d/fabricator/circuit_imprinter: {proto: VgCircuitImprinter}
+  /obj/machinery/r_n_d/fabricator/protolathe: {proto: VgProtolathe}
+  /obj/machinery/r_n_d/destructive_analyzer: {proto: VgDestructiveAnalyzer}
+  /obj/machinery/r_n_d/server: {proto: VgRdServer}
+  /obj/machinery/r_n_d/server/core: {proto: VgRdServerCore}
+  /obj/machinery/r_n_d/server/robotics: {proto: VgRdServerRobotics}
+  /obj/machinery/r_n_d/server/centcom: {proto: VgRdServerCentcom}
+  /obj/machinery/computer/rdconsole: {proto: VgRdConsole}
+  /obj/machinery/computer/rdconsole/core: {proto: VgRdConsoleCore}
+  /obj/machinery/computer/rdconsole/robotics: {proto: VgRdConsoleRobotics}
+  /obj/machinery/computer/rdconsole/mommi: {proto: VgRdConsoleMommi}
+  /obj/machinery/computer/rdconsole/mechanic: {proto: VgRdConsoleMechanic}
+  /obj/machinery/computer/rdconsole/pod: {proto: VgRdConsolePod}
+  /obj/machinery/computer/rdservercontrol: {proto: VgRdServerControl}
   /obj/machinery/faxmachine: {proto: FaxMachineBase}
   /obj/machinery/chem_master: {proto: ChemMaster}
   /obj/machinery/chem_master/condimaster: {proto: VgCondiMaster}

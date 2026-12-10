@@ -308,30 +308,6 @@
     statePanel: generic_panel_open
 
 - type: entity
-  parent: SS14ComputerResearchAndDevelopment
-  id: VgComputerResearchAndDevelopment
-  name: "R&D Console"
-  components:
-  - type: Sprite
-    sprite: _VG/obj/computer_screens.rsi
-    noRot: true
-    layers:
-    - map: ["enum.ComputerVisualLayers.Frame"]
-      state: rdcomp0
-    - map: ["enum.ComputerVisualLayers.Screen"]
-      state: rdcomp
-    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
-      sprite: Structures/Machines/computers.rsi
-      state: generic_panel_open
-      visible: false
-  - type: ComputerVisuals
-    stateFrame: rdcomp0
-    stateKeyboard: null
-    stateScreen: rdcomp
-    stateKeys: null
-    statePanel: generic_panel_open
-
-- type: entity
   parent: SS14ComputerAnalysisConsole
   id: VgComputerAnalysisConsole
   components:

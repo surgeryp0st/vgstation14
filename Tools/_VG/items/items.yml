@@ -1154,3 +1154,7 @@
 /obj/structure/painting/custom/landscape: VgCanvasLandscape
 /obj/structure/painting/custom/large: VgCanvasLarge
 /obj/structure/painting/custom/portrait: VgCanvasPortrait
+/obj/item/weapon/disk/tech_disk: VgTechDisk
+/obj/item/weapon/disk/design_disk: VgDesignDisk
+/obj/item/weapon/circuitboard/destructive_analyzer: VgCircuitboardDestructiveAnalyzer
+/obj/item/weapon/circuitboard/rdservercontrol: VgCircuitboardRdServerControl

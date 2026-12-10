@@ -1,0 +1,243 @@
+<!-- vg13's R&D console (code/modules/research/rdconsole.dm attack_hand(): its browser window's menus, screen by screen).
+     Data: VgResearchSystem.OnConsoleData. -->
+{{if screen == 'update'}}
+  <section title="Updating Database...."><i>Processing and Updating Database...</i></section>
+{{else if screen == 'process'}}
+  <section title="Processing..."><i>Processing and Updating Database...</i></section>
+{{else if screen == 'locked'}}
+  <section title="SYSTEM LOCKED">
+    <button act="unlock" icon="unlocked">Unlock</button>
+  </section>
+{{else}}
+
+{{if screen != 'main'}}
+  <hbox gap="4"><button act="menu" arg-screen="main" icon="home">Main Menu</button></hbox>
+{{/if}}
+
+{{if screen == 'main'}}
+  <section title="Main Menu">
+    <vbox gap="2">
+      <button act="menu" arg-screen="research" icon="info">Current Research Levels</button>
+      {{if hasTechDisk}}<button act="menu" arg-screen="disk_tech" icon="disk">Disk Operations</button>{{/if}}
+      {{if hasDesignDisk}}<button act="menu" arg-screen="disk_design" icon="disk">Disk Operations</button>{{/if}}
+      <button act="menu" arg-screen="analyzer" icon="search">Destructive Analyzer Menu</button>
+      <button act="menu" arg-screen="lathe" icon="gear">Protolathe Construction Menu</button>
+      <button act="menu" arg-screen="imprinter" icon="script">Circuit Construction Menu</button>
+      <button act="menu" arg-screen="settings" icon="wrench">Settings</button>
+    </vbox>
+  </section>
+
+{{else if screen == 'research'}}
+  <section title="Current Research Levels">
+    {{for t in techs}}
+      <row label="{{t.name}}" labelwidth="180">Level {{t.level}}</row>
+      <i>{{t.desc}}</i>
+    {{/for}}
+  </section>
+
+{{else if screen == 'disk_tech'}}
+  <section title="Disk Contents (Technology Data)">
+    {{if disk}}
+      <row label="Name:">{{disk.name}}</row>
+      <row label="Level:">{{disk.level}}</row>
+      <row label="Description:">{{disk.desc}}</row>
+      <hbox gap="4">
+        <button act="updt_tech" icon="arrowthickstop-1-n">Upload to Database</button>
+        <button act="clear_tech" icon="trash">Clear Disk</button>
+      </hbox>
+    {{else}}
+      <i>The disk has no data stored on it.</i>
+      <button act="menu" arg-screen="disk_tech_download" icon="arrowthickstop-1-s">Load Tech to Disk</button>
+    {{/if}}
+    <button act="eject_disk" icon="eject">Eject Disk</button>
+  </section>
+
+{{else if screen == 'disk_tech_download'}}
+  <section title="Load Technology to Disk">
+    {{for t in techs}}
+      <row label="{{t.name}}" labelwidth="180"><button act="copy_tech" arg-id="{{t.id}}">Copy to Disk</button></row>
+    {{/for}}
+  </section>
+
+{{else if screen == 'disk_design'}}
+  <section title="Disk Contents (Design Data)">
+    {{if disk}}
+      <row label="Name:">{{disk.name}}</row>
+      <row label="Level:">{{disk.reliability}}</row>
+      {{if disk.lathe != ''}}<row label="Lathe Type:">{{disk.lathe}}</row>{{/if}}
+      <row label="Required Materials:">
+        <vbox>{{for m in disk.materials}}<flow>* {{m}}</flow>{{/for}}</vbox>
+      </row>
+      <hbox gap="4">
+        <button act="updt_design" icon="arrowthickstop-1-n">Upload to Database</button>
+        <button act="clear_design" icon="trash">Clear Disk</button>
+      </hbox>
+    {{else}}
+      <i>The disk has no data stored on it.</i>
+      <button act="menu" arg-screen="disk_design_download" icon="arrowthickstop-1-s">Load Design to Disk</button>
+    {{/if}}
+    <button act="eject_disk" icon="eject">Eject Disk</button>
+  </section>
+
+{{else if screen == 'disk_design_download'}}
+  <section title="Load Design to Disk">
+    <input local="search" placeholder="Search" width="200"/>
+    {{for d in designs | search:'name':local.search}}
+      <row label="{{d.name}}" labelwidth="300"><button act="copy_design" arg-id="{{d.id}}">Copy to Disk</button></row>
+    {{/for}}
+  </section>
+
+{{else if screen == 'settings'}}
+  <section title="R&D Console Settings">
+    <vbox gap="2">
+      {{if sync}}
+        <button act="sync" icon="refresh">Sync Database with Network</button>
+        <button act="togglesync" icon="cancel">Disconnect from Research Network</button>
+      {{else}}
+        <button act="togglesync" icon="link">Connect to Research Network</button>
+      {{/if}}
+      <button act="menu" arg-screen="linkage" icon="link">Device Linkage Menu</button>
+      <button act="lock" icon="locked">Lock Console</button>
+      <button act="alphatoggle" icon="shuffle">{{alphabetical ? 'Sort by Date Added' : 'Sort Alphabetically'}}</button>
+      <button act="reset" icon="alert" color="red" confirm="Are you sure you want to reset the R&D console's database? Data lost cannot be recovered.">Reset R&D Database</button>
+      {{if admin}}<button act="hax" icon="star" color="yellow">[ADMIN] Maximize Research Levels</button>{{/if}}
+    </vbox>
+  </section>
+
+{{else if screen == 'linkage'}}
+  <section title="R&D Console Device Linkage Menu">
+    <button act="find_device" icon="search">Re-sync with Nearby Devices</button>
+    <b>Linked Devices:</b>
+    <row label="Destructive Analyzer" labelwidth="180">
+      {{if linked.analyzer}}<button act="disconnect" arg-which="destroy">Disconnect</button>{{else}}<i>(none)</i>{{/if}}
+    </row>
+    <row label="Protolathe" labelwidth="180">
+      {{if linked.lathe}}<button act="disconnect" arg-which="lathe">Disconnect</button>{{else}}<i>(none)</i>{{/if}}
+    </row>
+    <row label="Circuit Imprinter" labelwidth="180">
+      {{if linked.imprinter}}<button act="disconnect" arg-which="imprinter">Disconnect</button>{{else}}<i>(none)</i>{{/if}}
+    </row>
+  </section>
+
+{{else if screen == 'da_unlinked'}}
+  <section title="Destructive Analyzer Menu"><i>NO DESTRUCTIVE ANALYZER LINKED TO CONSOLE</i></section>
+
+{{else if screen == 'analyzer'}}
+  <section title="Destructive Analyzer Menu">
+    {{if item}}
+      <row label="Name:">{{item.name}}</row>
+      <b>Origin Tech:</b>
+      {{for t in item.tech}}
+        <flow>* {{t.name}} {{t.level}} (Current: {{t.current}})</flow>
+      {{empty}}
+        <i>None</i>
+      {{/for}}
+      {{if item.materials && len(item.materials) > 0}}
+        <b>Materials:</b>
+        {{for m in item.materials}}<flow>* {{m.name}} x {{m.amount}}</flow>{{/for}}
+      {{/if}}
+      <hbox gap="4">
+        <button act="deconstruct" icon="trash" color="red">Deconstruct Item</button>
+        <button act="eject_item" icon="eject">Eject Item</button>
+      </hbox>
+    {{else}}
+      <i>No Item Loaded. Standing-by...</i>
+    {{/if}}
+  </section>
+
+{{else if screen == 'lathe_unlinked'}}
+  <section title="Protolathe Menu"><i>NO PROTOLATHE LINKED TO CONSOLE</i></section>
+
+{{else if screen == 'imprinter_unlinked'}}
+  <section title="Circuit Imprinter Menu"><i>NO CIRCUIT IMPRINTER LINKED TO CONSOLE</i></section>
+
+{{else if fab}}
+  {{if screen == 'lathe' || screen == 'imprinter'}}
+    <hbox gap="4">
+      <button act="menu" arg-screen="{{screen + '_resources'}}" icon="cart">Material Storage</button>
+      {{if screen == 'imprinter'}}<button act="menu" arg-screen="imprinter_chemicals" icon="beaker">Chemical Storage</button>{{/if}}
+      <button act="menu" arg-screen="{{screen + '_queue'}}" icon="clock">View Queue ({{len(fab.queue)}})</button>
+    </hbox>
+    <section title="{{screen == 'lathe' ? 'Protolathe Menu' : 'Circuit Imprinter Menu'}}">
+      <row label="Total amount of materials:" labelwidth="200">{{number(fab.total)}} cm3</row>
+      {{if fab.building}}<row label="Building:" labelwidth="200">{{fab.building}}</row>{{/if}}
+      <hbox gap="4">
+        <input local="search" placeholder="Search" width="200"/>
+        <button act="toggleAllCategories" arg-machine="{{screen}}">{{fab.allFiltered ? 'Show All' : 'Hide All'}}</button>
+      </hbox>
+      {{for set in fab.sets}}
+        <hbox gap="4">
+          <button act="toggleCategory" arg-cat="{{set.name}}" arg-machine="{{screen}}" icon="{{set.filtered ? 'plus' : 'minus'}}"></button>
+          <b>{{set.name}}</b>
+        </hbox>
+        {{for d in set.designs | search:'text':local.search}}
+          <hbox gap="2">
+            {{if d.upTo >= 1}}
+              <button act="{{screen == 'lathe' ? 'build' : 'imprint'}}" arg-id="{{d.id}}" arg-n="1">{{d.text}}</button>
+              {{if d.upTo >= 5}}<button act="{{screen == 'lathe' ? 'build' : 'imprint'}}" arg-id="{{d.id}}" arg-n="5">x5</button>{{/if}}
+              {{if d.upTo >= 10}}<button act="{{screen == 'lathe' ? 'build' : 'imprint'}}" arg-id="{{d.id}}" arg-n="10">x10</button>{{/if}}
+              {{if d.upTo >= 20}}<button act="{{screen == 'lathe' ? 'build' : 'imprint'}}" arg-id="{{d.id}}" arg-n="20">x20</button>{{/if}}
+              <input local="{{'n_' + d.id}}" act="{{screen == 'lathe' ? 'build' : 'imprint'}}" arg-id="{{d.id}}" arg-n="{{local['n_' + d.id] ?? ''}}" placeholder="#" width="36"/>
+            {{else}}
+              <flow>{{d.text}}</flow>
+            {{/if}}
+          </hbox>
+        {{/for}}
+      {{/for}}
+    </section>
+
+  {{else if screen == 'lathe_queue' || screen == 'imprinter_queue'}}
+    <section title="Queue">
+      <hbox gap="4">
+        <button act="setStopped" arg-device="{{screen == 'lathe_queue' ? 'lathe' : 'imprinter'}}" arg-value="{{fab.stopped ? 0 : 1}}" icon="{{fab.stopped ? 'play' : 'stop'}}">{{fab.stopped ? 'Start Building' : 'Stop Building'}}</button>
+        <button act="clearQ" arg-device="{{screen == 'lathe_queue' ? 'lathe' : 'imprinter'}}" icon="trash">Clear Queue</button>
+        <button act="menu" arg-screen="{{screen == 'lathe_queue' ? 'lathe' : 'imprinter'}}" icon="arrowreturn-1-w">Back</button>
+      </hbox>
+      {{if fab.building}}<row label="Building:">{{fab.building}}</row>{{/if}}
+      {{for q in fab.queue}}
+        <hbox gap="4">
+          <flow>{{q.index + 1}}: {{q.name}}</flow>
+          <button act="removeQItem" arg-device="{{screen == 'lathe_queue' ? 'lathe' : 'imprinter'}}" arg-i="{{q.index}}" icon="close">Remove</button>
+        </hbox>
+      {{empty}}
+        <i>Empty</i>
+      {{/for}}
+      {{if len(fab.required) > 0}}
+        <b>Materials required for the queue:</b>
+        {{for r in fab.required}}
+          {{if r.enough}}<flow>* {{r.name}}: {{r.amount}}</flow>{{else}}<bad>* {{r.name}}: {{r.amount}} ({{r.have}} stored)</bad>{{/if}}
+        {{/for}}
+      {{/if}}
+    </section>
+
+  {{else if screen == 'lathe_resources' || screen == 'imprinter_resources'}}
+    <section title="Material Storage">
+      <button act="menu" arg-screen="{{screen == 'lathe_resources' ? 'lathe' : 'imprinter'}}" icon="arrowreturn-1-w">Back</button>
+      {{for m in fab.materials}}
+        <hbox gap="4">
+          <flow>* {{number(m.amount)}} cm3 of {{m.name}}</flow>
+          {{if m.sheets >= 1}}<button act="ejectsheet" arg-device="{{screen == 'lathe_resources' ? 'lathe' : 'imprinter'}}" arg-mat="{{m.id}}" arg-amount="1">Eject</button>{{/if}}
+          {{if m.sheets >= 5}}<button act="ejectsheet" arg-device="{{screen == 'lathe_resources' ? 'lathe' : 'imprinter'}}" arg-mat="{{m.id}}" arg-amount="5">5x</button>{{/if}}
+          {{if m.sheets >= 1}}<button act="ejectsheet" arg-device="{{screen == 'lathe_resources' ? 'lathe' : 'imprinter'}}" arg-mat="{{m.id}}" arg-amount="50">All</button>{{/if}}
+        </hbox>
+      {{/for}}
+    </section>
+
+  {{else if screen == 'imprinter_chemicals'}}
+    <section title="Chemical Storage">
+      <hbox gap="4">
+        <button act="menu" arg-screen="imprinter" icon="arrowreturn-1-w">Back</button>
+        <button act="disposeall" icon="trash" color="red">Disposal All Chemicals in Storage</button>
+      </hbox>
+      {{for c in fab.chemicals}}
+        <hbox gap="4">
+          <flow>* {{c.name}}: {{c.volume}}</flow>
+          <button act="dispose" arg-reagent="{{c.id}}">Purge</button>
+        </hbox>
+      {{empty}}
+        <i>Empty</i>
+      {{/for}}
+    </section>
+  {{/if}}
+{{/if}}
+{{/if}}
