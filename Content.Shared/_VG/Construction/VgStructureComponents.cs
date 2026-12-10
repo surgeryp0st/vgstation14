@@ -227,3 +227,54 @@ public sealed partial class VgMachinePanelComponent : Component
     [DataField]
     public bool Open;
 }
+
+/// <summary>
+///     vg13 /obj/structure/door_assembly (door_assembly.dm): anchored, wired, access electronics, a screwdriver; reinforced
+///     glass makes a window airlock and two mineral sheets a mineral one. Built by <c>VgAirlockAssemblySystem</c>.
+/// </summary>
+[RegisterComponent]
+public sealed partial class VgAirlockAssemblyComponent : Component
+{
+    /// <summary>vg13 state: 0 bare, 1 wired, 2 electronics in.</summary>
+    [DataField]
+    public int State;
+
+    /// <summary>vg13 base_icon_state: door_as_[icon][state].</summary>
+    [DataField]
+    public string Icon = "";
+
+    /// <summary>vg13 base_name.</summary>
+    [DataField]
+    public string BaseName = "Airlock";
+
+    /// <summary>vg13 airlock_type: the airlock it makes.</summary>
+    [DataField(required: true)]
+    public EntProtoId Airlock;
+
+    /// <summary>vg13 glass_type: the airlock reinforced glass makes, or none when it takes no glass (vg13 glass = -1).</summary>
+    [DataField]
+    public EntProtoId? GlassAirlock;
+
+    /// <summary>vg13 glass: "glass" for a reinforced glass panel, a mineral's stack id for its plating, or none.</summary>
+    [DataField]
+    public string? Plating;
+
+    /// <summary>Mineral platings: stack id, its icon and the airlock it makes (vg13 /obj/machinery/door/airlock/[sheettype]).</summary>
+    [DataField]
+    public Dictionary<string, VgAirlockMineral> Minerals = new();
+
+    /// <summary>vg13 created_name: the name the finished airlock gets.</summary>
+    [DataField]
+    public string? CreatedName;
+}
+
+[DataDefinition]
+public sealed partial class VgAirlockMineral
+{
+    /// <summary>vg13 sheettype, for the icon (door_as_[icon][state]) and messages.</summary>
+    [DataField(required: true)]
+    public string Icon = "";
+
+    [DataField(required: true)]
+    public EntProtoId Airlock;
+}

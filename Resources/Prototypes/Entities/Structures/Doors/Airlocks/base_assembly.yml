@@ -1,7 +1,8 @@
 #Base
 - type: entity
   parent: StructureHealthDoorWeak
-  id: AirlockAssembly
+  id: SS14AirlockAssembly # VG: dormant; AirlockAssembly is vg13's VgAirlockAssembly
+  categories: [ HideSpawnMenu ] # VG
   name: airlock assembly
   description: It opens, it closes, and maybe crushes you.
   components:
@@ -50,3 +51,9 @@
     node: assembly
   placement:
     mode: SnapgridCenter
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgAirlockAssembly
+  id: AirlockAssembly
+  categories: [ HideSpawnMenu ]

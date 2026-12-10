@@ -119,6 +119,22 @@ atoms:
   /obj/structure/grille: {proto: VgGrille}
   /obj/machinery/constructable_frame/machine_frame: {proto: VgMachineFrame}
   /obj/structure/computerframe: {proto: VgComputerFrame}
+  /obj/structure/door_assembly: {proto: VgAirlockAssembly}
+  /obj/structure/door_assembly/door_assembly_com: {proto: VgAirlockAssemblyCommand}
+  /obj/structure/door_assembly/door_assembly_sec: {proto: VgAirlockAssemblySecurity}
+  /obj/structure/door_assembly/door_assembly_eng: {proto: VgAirlockAssemblyEngineering}
+  /obj/structure/door_assembly/door_assembly_min: {proto: VgAirlockAssemblyMining}
+  /obj/structure/door_assembly/door_assembly_atmo: {proto: VgAirlockAssemblyAtmos}
+  /obj/structure/door_assembly/door_assembly_research: {proto: VgAirlockAssemblyResearch}
+  /obj/structure/door_assembly/door_assembly_science: {proto: VgAirlockAssemblyScience}
+  /obj/structure/door_assembly/door_assembly_med: {proto: VgAirlockAssemblyMedical}
+  /obj/structure/door_assembly/door_assembly_mai: {proto: VgAirlockAssemblyMaintenance}
+  /obj/structure/door_assembly/door_assembly_ext: {proto: VgAirlockAssemblyExternal}
+  /obj/structure/door_assembly/door_assembly_fre: {proto: VgAirlockAssemblyFreezer}
+  /obj/structure/door_assembly/door_assembly_hatch: {proto: VgAirlockAssemblyHatch}
+  /obj/structure/door_assembly/door_assembly_mhatch: {proto: VgAirlockAssemblyMaintenanceHatch}
+  /obj/structure/door_assembly/door_assembly_highsecurity: {proto: VgAirlockAssemblyHighSecurity}
+  /obj/structure/door_assembly/door_assembly_vault: {proto: VgAirlockAssemblyVault}
   # vg13 shuttle fittings. The nozzles and diagonal corner walls stand on space; `under` gives them a clear tile.
   /obj/machinery/door/unpowered/shuttle: {proto: VgShuttleDoor}
   /obj/structure/shuttle/window: {proto: VgShuttleWindow, iconstate: true}
@@ -200,6 +216,13 @@ atoms:
   /obj/machinery/door/airlock/science: {proto: VgAirlockScience}
   /obj/machinery/door/airlock/glass_science: {proto: VgAirlockScienceGlass}
   /obj/machinery/door/airlock/highsecurity: {proto: VgAirlockHighSecurity}
+  /obj/machinery/door/airlock/freezer: {proto: VgAirlockFreezer}
+  /obj/machinery/door/airlock/gold: {proto: VgAirlockGold}
+  /obj/machinery/door/airlock/diamond: {proto: VgAirlockDiamond}
+  /obj/machinery/door/airlock/uranium: {proto: VgAirlockUranium}
+  /obj/machinery/door/airlock/plasma: {proto: VgAirlockPlasma}
+  /obj/machinery/door/airlock/clown: {proto: VgAirlockBananium}
+  /obj/machinery/door/airlock/sandstone: {proto: VgAirlockSandstone}
   /obj/machinery/door/firedoor/border_only: {proto: VgFirelockEdge, rot: dir}
   /obj/machinery/door/window: {proto: VgWindoor, rot: dir, states: {right: VgWindoorRight, leftsecure: VgWindoorSecure, rightsecure: VgWindoorSecureRight}}
   /obj/machinery/door/morgue: {proto: VgMorgueDoor, rot: dir, access: true, name: true}

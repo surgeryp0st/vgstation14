@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 using Content.Server._VG.Construction;
 using Content.Server.Construction.Components;
+using Content.Shared._VG.Doors;
 using Content.Shared._VG.Construction;
 using Content.Shared.Construction.Components;
 using Robust.Shared.Prototypes;
@@ -24,5 +25,14 @@ public sealed partial class ConstructionSystem
         if (proto.TryGetComponent<VgComputerFrameComponent>(out _, EntityManager.ComponentFactory) && HasComp<ComputerComponent>(uid))
             return frames.ComputerToFrame(uid, true);
         return null;
+    }
+
+    /// <summary>
+    ///     Things vg13 builds and takes apart in code whose SS14 parents still carry a construction graph: the graph
+    ///     takes no tool or material steps from them (vg airlocks: <c>VgAirlockAssemblySystem</c>).
+    /// </summary>
+    private bool VgNoGraph(EntityUid uid)
+    {
+        return HasComp<VgAirlockComponent>(uid);
     }
 }

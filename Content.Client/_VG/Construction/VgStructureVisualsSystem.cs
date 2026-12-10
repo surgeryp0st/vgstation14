@@ -20,6 +20,7 @@ public sealed class VgStructureVisualsSystem : EntitySystem
         SubscribeLocalEvent<VgGirderComponent, AppearanceChangeEvent>(OnState);
         SubscribeLocalEvent<VgMachineFrameComponent, AppearanceChangeEvent>(OnState);
         SubscribeLocalEvent<VgComputerFrameComponent, AppearanceChangeEvent>(OnState);
+        SubscribeLocalEvent<VgAirlockAssemblyComponent, AppearanceChangeEvent>(OnState);
         SubscribeLocalEvent<VgWallComponent, AppearanceChangeEvent>(OnWall);
     }
 

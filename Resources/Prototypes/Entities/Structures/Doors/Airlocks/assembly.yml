@@ -3,8 +3,8 @@
 
 #Atmospherics
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblyAtmospherics
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblyAtmospherics # VG: dormant; AirlockAssemblyAtmospherics is vg13's VgAirlockAssemblyAtmos
   categories: [HideSpawnMenu]
   suffix: Atmospherics
   components:
@@ -13,8 +13,8 @@
     state: "assembly"
 
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblyAtmosphericsGlass
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblyAtmosphericsGlass # VG: dormant; AirlockAssemblyAtmosphericsGlass is vg13's VgAirlockAssemblyAtmos
   categories: [HideSpawnMenu]
   suffix: Atmospherics, Glass
   components:
@@ -24,7 +24,7 @@
 
 #Cargo
 - type: entity
-  parent: AirlockAssembly
+  parent: SS14AirlockAssembly
   id: AirlockAssemblyCargo
   categories: [HideSpawnMenu]
   suffix: Cargo
@@ -34,7 +34,7 @@
     state: "assembly"
 
 - type: entity
-  parent: AirlockAssembly
+  parent: SS14AirlockAssembly
   id: AirlockAssemblyCargoGlass
   categories: [HideSpawnMenu]
   suffix: Cargo, Glass
@@ -45,8 +45,8 @@
 
 #Command
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblyCommand
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblyCommand # VG: dormant; AirlockAssemblyCommand is vg13's VgAirlockAssemblyCommand
   categories: [HideSpawnMenu]
   suffix: Command
   components:
@@ -55,8 +55,8 @@
     state: "assembly"
 
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblyCommandGlass
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblyCommandGlass # VG: dormant; AirlockAssemblyCommandGlass is vg13's VgAirlockAssemblyCommand
   categories: [HideSpawnMenu]
   suffix: Command, Glass
   components:
@@ -66,8 +66,8 @@
 
 #Engineering
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblyEngineering
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblyEngineering # VG: dormant; AirlockAssemblyEngineering is vg13's VgAirlockAssemblyEngineering
   categories: [HideSpawnMenu]
   suffix: Engineering
   components:
@@ -76,8 +76,8 @@
     state: "assembly"
 
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblyEngineeringGlass
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblyEngineeringGlass # VG: dormant; AirlockAssemblyEngineeringGlass is vg13's VgAirlockAssemblyEngineering
   categories: [HideSpawnMenu]
   suffix: Engineering, Glass
   components:
@@ -87,8 +87,8 @@
 
 #External
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblyExternal
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblyExternal # VG: dormant; AirlockAssemblyExternal is vg13's VgAirlockAssemblyExternal
   categories: [HideSpawnMenu]
   name: external airlock assembly
   components:
@@ -97,7 +97,7 @@
     state: "assembly"
 
 - type: entity
-  parent: AirlockAssembly
+  parent: SS14AirlockAssembly
   id: AirlockAssemblyExternalGlass
   categories: [HideSpawnMenu]
   name: external airlock assembly
@@ -109,8 +109,8 @@
 
 #Public (Glass Airlock)
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblyGlass
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblyGlass # VG: dormant; AirlockAssemblyGlass is vg13's VgAirlockAssembly
   categories: [HideSpawnMenu]
   suffix: Glass
   components:
@@ -120,8 +120,8 @@
 
 #Freezer
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblyFreezer
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblyFreezer # VG: dormant; AirlockAssemblyFreezer is vg13's VgAirlockAssemblyFreezer
   categories: [HideSpawnMenu]
   suffix: Freezer
   components:
@@ -131,7 +131,7 @@
 
 #Hydroponics
 - type: entity
-  parent: AirlockAssembly
+  parent: SS14AirlockAssembly
   id: AirlockAssemblyHydroponics
   categories: [HideSpawnMenu]
   suffix: Hydroponics
@@ -141,7 +141,7 @@
     state: "assembly"
 
 - type: entity
-  parent: AirlockAssembly
+  parent: SS14AirlockAssembly
   id: AirlockAssemblyHydroponicsGlass
   categories: [HideSpawnMenu]
   suffix: Hydroponics, Glass
@@ -152,8 +152,8 @@
 
 #Maintenance
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblyMaintenance
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblyMaintenance # VG: dormant; AirlockAssemblyMaintenance is vg13's VgAirlockAssemblyMaintenance
   categories: [HideSpawnMenu]
   suffix: Maintenance
   components:
@@ -162,7 +162,7 @@
     state: "assembly"
 
 - type: entity
-  parent: AirlockAssembly
+  parent: SS14AirlockAssembly
   id: AirlockAssemblyMaintenanceGlass
   categories: [HideSpawnMenu]
   suffix: Maintenance, Glass
@@ -173,8 +173,8 @@
 
 #Medical
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblyMedical
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblyMedical # VG: dormant; AirlockAssemblyMedical is vg13's VgAirlockAssemblyMedical
   categories: [HideSpawnMenu]
   suffix: Medical
   components:
@@ -183,8 +183,8 @@
     state: "assembly"
 
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblyMedicalGlass
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblyMedicalGlass # VG: dormant; AirlockAssemblyMedicalGlass is vg13's VgAirlockAssemblyMedical
   categories: [HideSpawnMenu]
   suffix: Medical, Glass
   components:
@@ -194,7 +194,7 @@
 
 #Salvage
 - type: entity
-  parent: AirlockAssembly
+  parent: SS14AirlockAssembly
   id: AirlockAssemblySalvage
   categories: [HideSpawnMenu]
   suffix: Salvage
@@ -204,7 +204,7 @@
     state: "assembly"
 
 - type: entity
-  parent: AirlockAssembly
+  parent: SS14AirlockAssembly
   id: AirlockAssemblySalvageGlass
   categories: [HideSpawnMenu]
   suffix: Salvage, Glass
@@ -215,8 +215,8 @@
 
 #Science
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblyScience
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblyScience # VG: dormant; AirlockAssemblyScience is vg13's VgAirlockAssemblyScience
   categories: [HideSpawnMenu]
   suffix: Science
   components:
@@ -225,8 +225,8 @@
     state: "assembly"
 
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblyScienceGlass
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblyScienceGlass # VG: dormant; AirlockAssemblyScienceGlass is vg13's VgAirlockAssemblyScience
   categories: [HideSpawnMenu]
   suffix: Science, Glass
   components:
@@ -236,8 +236,8 @@
 
 #Security
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblySecurity
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblySecurity # VG: dormant; AirlockAssemblySecurity is vg13's VgAirlockAssemblySecurity
   categories: [HideSpawnMenu]
   suffix: Security
   components:
@@ -246,8 +246,8 @@
     state: "assembly"
 
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblySecurityGlass
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblySecurityGlass # VG: dormant; AirlockAssemblySecurityGlass is vg13's VgAirlockAssemblySecurity
   categories: [HideSpawnMenu]
   suffix: Security, Glass
   components:
@@ -281,7 +281,7 @@
 
 #Virology
 - type: entity
-  parent: AirlockAssembly
+  parent: SS14AirlockAssembly
   id: AirlockAssemblyVirology
   categories: [HideSpawnMenu]
   suffix: Virology
@@ -291,7 +291,7 @@
     state: "assembly"
 
 - type: entity
-  parent: AirlockAssembly
+  parent: SS14AirlockAssembly
   id: AirlockAssemblyVirologyGlass
   categories: [HideSpawnMenu]
   suffix: Virology, Glass
@@ -302,7 +302,7 @@
 
 #CentralCommand
 - type: entity
-  parent: AirlockAssembly
+  parent: SS14AirlockAssembly
   id: AirlockAssemblyCentralCommand
   categories: [HideSpawnMenu]
   suffix: CentralCommand
@@ -312,7 +312,7 @@
     state: "assembly"
 
 - type: entity
-  parent: AirlockAssembly
+  parent: SS14AirlockAssembly
   id: AirlockAssemblyCentralCommandGlass
   categories: [HideSpawnMenu]
   suffix: CentralCommand, Glass
@@ -323,8 +323,8 @@
 
 #Mining
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblyMining
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblyMining # VG: dormant; AirlockAssemblyMining is vg13's VgAirlockAssemblyMining
   categories: [HideSpawnMenu]
   suffix: Mining
   components:
@@ -333,8 +333,8 @@
     state: "assembly"
 
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblyMiningGlass
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblyMiningGlass # VG: dormant; AirlockAssemblyMiningGlass is vg13's VgAirlockAssemblyMining
   categories: [HideSpawnMenu]
   suffix: Mining, Glass
   components:
@@ -344,7 +344,7 @@
 
 #Syndicate
 - type: entity
-  parent: AirlockAssembly
+  parent: SS14AirlockAssembly
   id: AirlockAssemblySyndicate
   categories: [HideSpawnMenu]
   suffix: Syndicate
@@ -354,7 +354,7 @@
     state: "assembly"
 
 - type: entity
-  parent: AirlockAssembly
+  parent: SS14AirlockAssembly
   id: AirlockAssemblySyndicateGlass
   categories: [HideSpawnMenu]
   suffix: Syndicate, Glass
@@ -386,11 +386,107 @@
 
 #High Security
 - type: entity
-  parent: AirlockAssembly
-  id: AirlockAssemblyHighSec
+  parent: SS14AirlockAssembly
+  id: SS14AirlockAssemblyHighSec # VG: dormant; AirlockAssemblyHighSec is vg13's VgAirlockAssemblyHighSecurity
   categories: [HideSpawnMenu]
   suffix: HighSec
   components:
   - type: Sprite
     sprite: Structures/Doors/Airlocks/Standard/airlock-vault.rsi
     state: "assembly"
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgAirlockAssemblyAtmos
+  id: AirlockAssemblyAtmospherics
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAirlockAssemblyAtmos
+  id: AirlockAssemblyAtmosphericsGlass
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAirlockAssemblyCommand
+  id: AirlockAssemblyCommand
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAirlockAssemblyCommand
+  id: AirlockAssemblyCommandGlass
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAirlockAssemblyEngineering
+  id: AirlockAssemblyEngineering
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAirlockAssemblyEngineering
+  id: AirlockAssemblyEngineeringGlass
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAirlockAssemblyExternal
+  id: AirlockAssemblyExternal
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAirlockAssembly
+  id: AirlockAssemblyGlass
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAirlockAssemblyFreezer
+  id: AirlockAssemblyFreezer
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAirlockAssemblyMaintenance
+  id: AirlockAssemblyMaintenance
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAirlockAssemblyMedical
+  id: AirlockAssemblyMedical
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAirlockAssemblyMedical
+  id: AirlockAssemblyMedicalGlass
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAirlockAssemblyScience
+  id: AirlockAssemblyScience
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAirlockAssemblyScience
+  id: AirlockAssemblyScienceGlass
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAirlockAssemblySecurity
+  id: AirlockAssemblySecurity
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAirlockAssemblySecurity
+  id: AirlockAssemblySecurityGlass
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAirlockAssemblyMining
+  id: AirlockAssemblyMining
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAirlockAssemblyMining
+  id: AirlockAssemblyMiningGlass
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAirlockAssemblyHighSecurity
+  id: AirlockAssemblyHighSec
+  categories: [ HideSpawnMenu ]

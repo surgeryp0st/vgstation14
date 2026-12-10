@@ -97,6 +97,94 @@
   - title: rack parts
     result: VgRackParts
   - {}
+  - title: airlock assemblies
+    recipes:
+    - title: standard airlock assembly
+      result: VgAirlockAssembly
+      cost: 4
+      time: 5.0
+      onePerTurf: true
+      onFloor: true
+    - title: command airlock assembly
+      result: VgAirlockAssemblyCommand
+      cost: 4
+      time: 5.0
+      onePerTurf: true
+      onFloor: true
+    - title: security airlock assembly
+      result: VgAirlockAssemblySecurity
+      cost: 4
+      time: 5.0
+      onePerTurf: true
+      onFloor: true
+    - title: engineering airlock assembly
+      result: VgAirlockAssemblyEngineering
+      cost: 4
+      time: 5.0
+      onePerTurf: true
+      onFloor: true
+    - title: mining airlock assembly
+      result: VgAirlockAssemblyMining
+      cost: 4
+      time: 5.0
+      onePerTurf: true
+      onFloor: true
+    - title: atmospherics airlock assembly
+      result: VgAirlockAssemblyAtmos
+      cost: 4
+      time: 5.0
+      onePerTurf: true
+      onFloor: true
+    - title: research airlock assembly
+      result: VgAirlockAssemblyResearch
+      cost: 4
+      time: 5.0
+      onePerTurf: true
+      onFloor: true
+    - title: medical airlock assembly
+      result: VgAirlockAssemblyMedical
+      cost: 4
+      time: 5.0
+      onePerTurf: true
+      onFloor: true
+    - title: maintenance airlock assembly
+      result: VgAirlockAssemblyMaintenance
+      cost: 4
+      time: 5.0
+      onePerTurf: true
+      onFloor: true
+    - title: external airlock assembly
+      result: VgAirlockAssemblyExternal
+      cost: 4
+      time: 5.0
+      onePerTurf: true
+      onFloor: true
+    - title: freezer airlock assembly
+      result: VgAirlockAssemblyFreezer
+      cost: 4
+      time: 5.0
+      onePerTurf: true
+      onFloor: true
+    - title: airtight hatch assembly
+      result: VgAirlockAssemblyHatch
+      cost: 4
+      time: 5.0
+      onePerTurf: true
+      onFloor: true
+    - title: maintenance hatch assembly
+      result: VgAirlockAssemblyMaintenanceHatch
+      cost: 4
+      time: 5.0
+      onePerTurf: true
+      onFloor: true
+    - title: high security airlock assembly
+      result: VgAirlockAssemblyHighSecurity
+      cost: 4
+      time: 5.0
+      onePerTurf: true
+      onFloor: true
+    cost: 4
+  - {}
   - title: metal bucket
     result: VgMetalBucket
     cost: 3
@@ -176,6 +264,12 @@
     time: 1.0
     onePerTurf: true
   - {}
+  - title: Vault Door assembly
+    result: VgAirlockAssemblyVault
+    cost: 8
+    time: 5.0
+    onePerTurf: true
+    onFloor: true
   - title: dorf chair
     result: VgChair
     onePerTurf: true

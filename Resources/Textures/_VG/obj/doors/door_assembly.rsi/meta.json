@@ -1,0 +1,430 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/doors/door_assembly.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "door_as_0"
+    },
+    {
+      "name": "door_as_1"
+    },
+    {
+      "name": "door_as_2"
+    },
+    {
+      "name": "door_as_3"
+    },
+    {
+      "name": "door_as_g0"
+    },
+    {
+      "name": "door_as_g1"
+    },
+    {
+      "name": "door_as_g2"
+    },
+    {
+      "name": "door_as_g3"
+    },
+    {
+      "name": "door_as_com0"
+    },
+    {
+      "name": "door_as_com1"
+    },
+    {
+      "name": "door_as_com2"
+    },
+    {
+      "name": "door_as_com3"
+    },
+    {
+      "name": "door_as_eng0"
+    },
+    {
+      "name": "door_as_eng1"
+    },
+    {
+      "name": "door_as_eng2"
+    },
+    {
+      "name": "door_as_eng3"
+    },
+    {
+      "name": "door_as_atmo0"
+    },
+    {
+      "name": "door_as_atmo1"
+    },
+    {
+      "name": "door_as_atmo2"
+    },
+    {
+      "name": "door_as_atmo3"
+    },
+    {
+      "name": "door_as_gatmo0"
+    },
+    {
+      "name": "door_as_gatmo1"
+    },
+    {
+      "name": "door_as_gatmo2"
+    },
+    {
+      "name": "door_as_gatmo3"
+    },
+    {
+      "name": "door_as_min0"
+    },
+    {
+      "name": "door_as_min1"
+    },
+    {
+      "name": "door_as_min2"
+    },
+    {
+      "name": "door_as_min3"
+    },
+    {
+      "name": "door_as_gmin0"
+    },
+    {
+      "name": "door_as_gmin1"
+    },
+    {
+      "name": "door_as_gmin2"
+    },
+    {
+      "name": "door_as_gmin3"
+    },
+    {
+      "name": "door_as_mai0"
+    },
+    {
+      "name": "door_as_mai1"
+    },
+    {
+      "name": "door_as_mai2"
+    },
+    {
+      "name": "door_as_mai3"
+    },
+    {
+      "name": "door_as_med0"
+    },
+    {
+      "name": "door_as_med1"
+    },
+    {
+      "name": "door_as_med2"
+    },
+    {
+      "name": "door_as_med3"
+    },
+    {
+      "name": "door_as_ext0"
+    },
+    {
+      "name": "door_as_ext1"
+    },
+    {
+      "name": "door_as_ext2"
+    },
+    {
+      "name": "door_as_ext3"
+    },
+    {
+      "name": "door_as_sec0"
+    },
+    {
+      "name": "door_as_sec1"
+    },
+    {
+      "name": "door_as_sec2"
+    },
+    {
+      "name": "door_as_sec3"
+    },
+    {
+      "name": "door_electronics"
+    },
+    {
+      "name": "door_as_gmed0"
+    },
+    {
+      "name": "door_as_gmed1"
+    },
+    {
+      "name": "door_as_gmed2"
+    },
+    {
+      "name": "door_as_gmed3"
+    },
+    {
+      "name": "door_as_gsec0"
+    },
+    {
+      "name": "door_as_gsec1"
+    },
+    {
+      "name": "door_as_gsec2"
+    },
+    {
+      "name": "door_as_gsec3"
+    },
+    {
+      "name": "door_as_geng0"
+    },
+    {
+      "name": "door_as_geng1"
+    },
+    {
+      "name": "door_as_geng2"
+    },
+    {
+      "name": "door_as_geng3"
+    },
+    {
+      "name": "door_as_gcom0"
+    },
+    {
+      "name": "door_as_gcom1"
+    },
+    {
+      "name": "door_as_gcom2"
+    },
+    {
+      "name": "door_as_gcom3"
+    },
+    {
+      "name": "door_as_fre0"
+    },
+    {
+      "name": "door_as_fre1"
+    },
+    {
+      "name": "door_as_fre2"
+    },
+    {
+      "name": "door_as_fre3"
+    },
+    {
+      "name": "door_as_hatch0"
+    },
+    {
+      "name": "door_as_hatch1"
+    },
+    {
+      "name": "door_as_hatch2"
+    },
+    {
+      "name": "door_as_hatch3"
+    },
+    {
+      "name": "door_as_mhatch0"
+    },
+    {
+      "name": "door_as_mhatch1"
+    },
+    {
+      "name": "door_as_mhatch2"
+    },
+    {
+      "name": "door_as_mhatch3"
+    },
+    {
+      "name": "door_as_res0"
+    },
+    {
+      "name": "door_as_res1"
+    },
+    {
+      "name": "door_as_res2"
+    },
+    {
+      "name": "door_as_res3"
+    },
+    {
+      "name": "door_as_gres0"
+    },
+    {
+      "name": "door_as_gres1"
+    },
+    {
+      "name": "door_as_gres2"
+    },
+    {
+      "name": "door_as_gres3"
+    },
+    {
+      "name": "door_as_sci0"
+    },
+    {
+      "name": "door_as_sci1"
+    },
+    {
+      "name": "door_as_sci2"
+    },
+    {
+      "name": "door_as_sci3"
+    },
+    {
+      "name": "door_as_gsci0"
+    },
+    {
+      "name": "door_as_gsci1"
+    },
+    {
+      "name": "door_as_gsci2"
+    },
+    {
+      "name": "door_as_gsci3"
+    },
+    {
+      "name": "door_as_diamond0"
+    },
+    {
+      "name": "door_as_diamond1"
+    },
+    {
+      "name": "door_as_diamond2"
+    },
+    {
+      "name": "door_as_diamond3"
+    },
+    {
+      "name": "door_as_gold0"
+    },
+    {
+      "name": "door_as_gold1"
+    },
+    {
+      "name": "door_as_gold2"
+    },
+    {
+      "name": "door_as_gold3"
+    },
+    {
+      "name": "door_as_silver0"
+    },
+    {
+      "name": "door_as_silver1"
+    },
+    {
+      "name": "door_as_silver2"
+    },
+    {
+      "name": "door_as_silver3"
+    },
+    {
+      "name": "door_as_uranium0"
+    },
+    {
+      "name": "door_as_uranium1"
+    },
+    {
+      "name": "door_as_uranium2"
+    },
+    {
+      "name": "door_as_uranium3"
+    },
+    {
+      "name": "door_as_plasma0"
+    },
+    {
+      "name": "door_as_plasma1"
+    },
+    {
+      "name": "door_as_plasma2"
+    },
+    {
+      "name": "door_as_plasma3"
+    },
+    {
+      "name": "door_as_clown0"
+    },
+    {
+      "name": "door_as_clown1"
+    },
+    {
+      "name": "door_as_clown2"
+    },
+    {
+      "name": "door_as_clown3"
+    },
+    {
+      "name": "door_as_sandstone0"
+    },
+    {
+      "name": "door_as_sandstone1"
+    },
+    {
+      "name": "door_as_sandstone2"
+    },
+    {
+      "name": "door_as_sandstone3"
+    },
+    {
+      "name": "door_as_highsec0"
+    },
+    {
+      "name": "door_as_highsec1"
+    },
+    {
+      "name": "door_as_highsec2"
+    },
+    {
+      "name": "door_as_highsec3"
+    },
+    {
+      "name": "door_electronics_smoked"
+    },
+    {
+      "name": "door_as_vault0"
+    },
+    {
+      "name": "door_as_vault1"
+    },
+    {
+      "name": "door_as_vault2"
+    },
+    {
+      "name": "door_as_vault3"
+    },
+    {
+      "name": "door_as_clockwork0"
+    },
+    {
+      "name": "door_as_clockwork1"
+    },
+    {
+      "name": "door_as_clockwork2",
+      "delays": [
+        [
+          0.4,
+          0.04,
+          0.07,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.07,
+          0.4
+        ]
+      ]
+    },
+    {
+      "name": "door_as_clockwork3"
+    }
+  ]
+}

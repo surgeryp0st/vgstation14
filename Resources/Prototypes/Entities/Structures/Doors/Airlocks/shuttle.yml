@@ -117,7 +117,7 @@
 # TODO: migrate into assembly with the others
 - type: entity
   id: AirlockShuttleAssembly
-  parent: AirlockAssembly
+  parent: SS14AirlockAssembly
   name: docking airlock assembly
   description: An incomplete structure necessary for connecting two space craft together.
   components:

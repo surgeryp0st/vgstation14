@@ -1,0 +1,446 @@
+# vg13 /obj/structure/door_assembly and its kinds (door_assembly.dm), built by VgAirlockAssemblySystem.
+- type: entity
+  abstract: true
+  parent: [ BaseStructureDynamic, StructureHealthMachineWeak ]
+  id: VgBaseAirlockAssembly
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,0.49"
+        density: 100
+        mask:
+        - FullTileMask
+        layer:
+        - AirlockLayer
+  - type: InteractionOutline
+  - type: Pullable
+  - type: Sprite
+    sprite: _VG/obj/doors/door_assembly.rsi
+    state: door_as_0
+    noRot: true
+  - type: Icon
+    sprite: _VG/obj/doors/door_assembly.rsi
+    state: door_as_0
+  - type: Appearance
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+  - type: Damageable
+    damageModifierSet: SteelMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:EmptyAllContainersBehaviour
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 40
+
+# vg13 /obj/structure/door_assembly
+- type: entity
+  parent: VgBaseAirlockAssembly
+  id: VgAirlockAssembly
+  name: Airlock Assembly
+  description: An airlock under construction.
+  components:
+  - type: Sprite
+    state: door_as_0
+  - type: Icon
+    state: door_as_0
+  - type: VgAirlockAssembly
+    icon: ""
+    baseName: Airlock
+    airlock: VgAirlock
+    glassAirlock: VgAirlockGlass
+    minerals:
+      Gold: { icon: gold, airlock: VgAirlockGold }
+      Silver: { icon: silver, airlock: VgAirlockSilver }
+      Diamond: { icon: diamond, airlock: VgAirlockDiamond }
+      Uranium: { icon: uranium, airlock: VgAirlockUranium }
+      Plasma: { icon: plasma, airlock: VgAirlockPlasma }
+      Bananium: { icon: clown, airlock: VgAirlockBananium }
+      VgSandstone: { icon: sandstone, airlock: VgAirlockSandstone }
+
+# vg13 /obj/structure/door_assembly/door_assembly_com
+- type: entity
+  parent: VgBaseAirlockAssembly
+  id: VgAirlockAssemblyCommand
+  name: Command Airlock Assembly
+  description: An airlock under construction.
+  components:
+  - type: Sprite
+    state: door_as_com0
+  - type: Icon
+    state: door_as_com0
+  - type: VgAirlockAssembly
+    icon: "com"
+    baseName: Command Airlock
+    airlock: VgAirlockCommand
+    glassAirlock: VgAirlockCommandGlass
+    minerals:
+      Gold: { icon: gold, airlock: VgAirlockGold }
+      Silver: { icon: silver, airlock: VgAirlockSilver }
+      Diamond: { icon: diamond, airlock: VgAirlockDiamond }
+      Uranium: { icon: uranium, airlock: VgAirlockUranium }
+      Plasma: { icon: plasma, airlock: VgAirlockPlasma }
+      Bananium: { icon: clown, airlock: VgAirlockBananium }
+      VgSandstone: { icon: sandstone, airlock: VgAirlockSandstone }
+
+# vg13 /obj/structure/door_assembly/door_assembly_sec
+- type: entity
+  parent: VgBaseAirlockAssembly
+  id: VgAirlockAssemblySecurity
+  name: Security Airlock Assembly
+  description: An airlock under construction.
+  components:
+  - type: Sprite
+    state: door_as_sec0
+  - type: Icon
+    state: door_as_sec0
+  - type: VgAirlockAssembly
+    icon: "sec"
+    baseName: Security Airlock
+    airlock: VgAirlockSecurity
+    glassAirlock: VgAirlockSecurityGlass
+    minerals:
+      Gold: { icon: gold, airlock: VgAirlockGold }
+      Silver: { icon: silver, airlock: VgAirlockSilver }
+      Diamond: { icon: diamond, airlock: VgAirlockDiamond }
+      Uranium: { icon: uranium, airlock: VgAirlockUranium }
+      Plasma: { icon: plasma, airlock: VgAirlockPlasma }
+      Bananium: { icon: clown, airlock: VgAirlockBananium }
+      VgSandstone: { icon: sandstone, airlock: VgAirlockSandstone }
+
+# vg13 /obj/structure/door_assembly/door_assembly_eng
+- type: entity
+  parent: VgBaseAirlockAssembly
+  id: VgAirlockAssemblyEngineering
+  name: Engineering Airlock Assembly
+  description: An airlock under construction.
+  components:
+  - type: Sprite
+    state: door_as_eng0
+  - type: Icon
+    state: door_as_eng0
+  - type: VgAirlockAssembly
+    icon: "eng"
+    baseName: Engineering Airlock
+    airlock: VgAirlockEngineering
+    glassAirlock: VgAirlockEngineeringGlass
+    minerals:
+      Gold: { icon: gold, airlock: VgAirlockGold }
+      Silver: { icon: silver, airlock: VgAirlockSilver }
+      Diamond: { icon: diamond, airlock: VgAirlockDiamond }
+      Uranium: { icon: uranium, airlock: VgAirlockUranium }
+      Plasma: { icon: plasma, airlock: VgAirlockPlasma }
+      Bananium: { icon: clown, airlock: VgAirlockBananium }
+      VgSandstone: { icon: sandstone, airlock: VgAirlockSandstone }
+
+# vg13 /obj/structure/door_assembly/door_assembly_min
+- type: entity
+  parent: VgBaseAirlockAssembly
+  id: VgAirlockAssemblyMining
+  name: Mining Airlock Assembly
+  description: An airlock under construction.
+  components:
+  - type: Sprite
+    state: door_as_min0
+  - type: Icon
+    state: door_as_min0
+  - type: VgAirlockAssembly
+    icon: "min"
+    baseName: Mining Airlock
+    airlock: VgAirlockMining
+    glassAirlock: VgAirlockMiningGlass
+    minerals:
+      Gold: { icon: gold, airlock: VgAirlockGold }
+      Silver: { icon: silver, airlock: VgAirlockSilver }
+      Diamond: { icon: diamond, airlock: VgAirlockDiamond }
+      Uranium: { icon: uranium, airlock: VgAirlockUranium }
+      Plasma: { icon: plasma, airlock: VgAirlockPlasma }
+      Bananium: { icon: clown, airlock: VgAirlockBananium }
+      VgSandstone: { icon: sandstone, airlock: VgAirlockSandstone }
+
+# vg13 /obj/structure/door_assembly/door_assembly_atmo
+- type: entity
+  parent: VgBaseAirlockAssembly
+  id: VgAirlockAssemblyAtmos
+  name: Atmospherics Airlock Assembly
+  description: An airlock under construction.
+  components:
+  - type: Sprite
+    state: door_as_atmo0
+  - type: Icon
+    state: door_as_atmo0
+  - type: VgAirlockAssembly
+    icon: "atmo"
+    baseName: Atmospherics Airlock
+    airlock: VgAirlockAtmos
+    glassAirlock: VgAirlockAtmosGlass
+    minerals:
+      Gold: { icon: gold, airlock: VgAirlockGold }
+      Silver: { icon: silver, airlock: VgAirlockSilver }
+      Diamond: { icon: diamond, airlock: VgAirlockDiamond }
+      Uranium: { icon: uranium, airlock: VgAirlockUranium }
+      Plasma: { icon: plasma, airlock: VgAirlockPlasma }
+      Bananium: { icon: clown, airlock: VgAirlockBananium }
+      VgSandstone: { icon: sandstone, airlock: VgAirlockSandstone }
+
+# vg13 /obj/structure/door_assembly/door_assembly_research
+- type: entity
+  parent: VgBaseAirlockAssembly
+  id: VgAirlockAssemblyResearch
+  name: Research Airlock Assembly
+  description: An airlock under construction.
+  components:
+  - type: Sprite
+    state: door_as_res0
+  - type: Icon
+    state: door_as_res0
+  - type: VgAirlockAssembly
+    icon: "res"
+    baseName: Research Airlock
+    airlock: VgAirlockResearch
+    glassAirlock: VgAirlockResearchGlass
+    minerals:
+      Gold: { icon: gold, airlock: VgAirlockGold }
+      Silver: { icon: silver, airlock: VgAirlockSilver }
+      Diamond: { icon: diamond, airlock: VgAirlockDiamond }
+      Uranium: { icon: uranium, airlock: VgAirlockUranium }
+      Plasma: { icon: plasma, airlock: VgAirlockPlasma }
+      Bananium: { icon: clown, airlock: VgAirlockBananium }
+      VgSandstone: { icon: sandstone, airlock: VgAirlockSandstone }
+
+# vg13 /obj/structure/door_assembly/door_assembly_science
+- type: entity
+  parent: VgBaseAirlockAssembly
+  id: VgAirlockAssemblyScience
+  name: Science Airlock Assembly
+  description: An airlock under construction.
+  components:
+  - type: Sprite
+    state: door_as_sci0
+  - type: Icon
+    state: door_as_sci0
+  - type: VgAirlockAssembly
+    icon: "sci"
+    baseName: Science Airlock
+    airlock: VgAirlockScience
+    glassAirlock: VgAirlockScienceGlass
+    minerals:
+      Gold: { icon: gold, airlock: VgAirlockGold }
+      Silver: { icon: silver, airlock: VgAirlockSilver }
+      Diamond: { icon: diamond, airlock: VgAirlockDiamond }
+      Uranium: { icon: uranium, airlock: VgAirlockUranium }
+      Plasma: { icon: plasma, airlock: VgAirlockPlasma }
+      Bananium: { icon: clown, airlock: VgAirlockBananium }
+      VgSandstone: { icon: sandstone, airlock: VgAirlockSandstone }
+
+# vg13 /obj/structure/door_assembly/door_assembly_med
+- type: entity
+  parent: VgBaseAirlockAssembly
+  id: VgAirlockAssemblyMedical
+  name: Medical Airlock Assembly
+  description: An airlock under construction.
+  components:
+  - type: Sprite
+    state: door_as_med0
+  - type: Icon
+    state: door_as_med0
+  - type: VgAirlockAssembly
+    icon: "med"
+    baseName: Medical Airlock
+    airlock: VgAirlockMedical
+    glassAirlock: VgAirlockMedicalGlass
+    minerals:
+      Gold: { icon: gold, airlock: VgAirlockGold }
+      Silver: { icon: silver, airlock: VgAirlockSilver }
+      Diamond: { icon: diamond, airlock: VgAirlockDiamond }
+      Uranium: { icon: uranium, airlock: VgAirlockUranium }
+      Plasma: { icon: plasma, airlock: VgAirlockPlasma }
+      Bananium: { icon: clown, airlock: VgAirlockBananium }
+      VgSandstone: { icon: sandstone, airlock: VgAirlockSandstone }
+
+# vg13 /obj/structure/door_assembly/door_assembly_mai
+- type: entity
+  parent: VgBaseAirlockAssembly
+  id: VgAirlockAssemblyMaintenance
+  name: Maintenance Airlock Assembly
+  description: An airlock under construction.
+  components:
+  - type: Sprite
+    state: door_as_mai0
+  - type: Icon
+    state: door_as_mai0
+  - type: VgAirlockAssembly
+    icon: "mai"
+    baseName: Maintenance Airlock
+    airlock: VgAirlockMaintenance
+    minerals:
+      Gold: { icon: gold, airlock: VgAirlockGold }
+      Silver: { icon: silver, airlock: VgAirlockSilver }
+      Diamond: { icon: diamond, airlock: VgAirlockDiamond }
+      Uranium: { icon: uranium, airlock: VgAirlockUranium }
+      Plasma: { icon: plasma, airlock: VgAirlockPlasma }
+      Bananium: { icon: clown, airlock: VgAirlockBananium }
+      VgSandstone: { icon: sandstone, airlock: VgAirlockSandstone }
+
+# vg13 /obj/structure/door_assembly/door_assembly_ext
+- type: entity
+  parent: VgBaseAirlockAssembly
+  id: VgAirlockAssemblyExternal
+  name: External Airlock Assembly
+  description: An airlock under construction.
+  components:
+  - type: Sprite
+    state: door_as_ext0
+  - type: Icon
+    state: door_as_ext0
+  - type: VgAirlockAssembly
+    icon: "ext"
+    baseName: External Airlock
+    airlock: VgAirlockExternal
+    minerals:
+      Gold: { icon: gold, airlock: VgAirlockGold }
+      Silver: { icon: silver, airlock: VgAirlockSilver }
+      Diamond: { icon: diamond, airlock: VgAirlockDiamond }
+      Uranium: { icon: uranium, airlock: VgAirlockUranium }
+      Plasma: { icon: plasma, airlock: VgAirlockPlasma }
+      Bananium: { icon: clown, airlock: VgAirlockBananium }
+      VgSandstone: { icon: sandstone, airlock: VgAirlockSandstone }
+
+# vg13 /obj/structure/door_assembly/door_assembly_fre
+- type: entity
+  parent: VgBaseAirlockAssembly
+  id: VgAirlockAssemblyFreezer
+  name: Freezer Airlock Assembly
+  description: An airlock under construction.
+  components:
+  - type: Sprite
+    state: door_as_fre0
+  - type: Icon
+    state: door_as_fre0
+  - type: VgAirlockAssembly
+    icon: "fre"
+    baseName: Freezer Airlock
+    airlock: VgAirlockFreezer
+    minerals:
+      Gold: { icon: gold, airlock: VgAirlockGold }
+      Silver: { icon: silver, airlock: VgAirlockSilver }
+      Diamond: { icon: diamond, airlock: VgAirlockDiamond }
+      Uranium: { icon: uranium, airlock: VgAirlockUranium }
+      Plasma: { icon: plasma, airlock: VgAirlockPlasma }
+      Bananium: { icon: clown, airlock: VgAirlockBananium }
+      VgSandstone: { icon: sandstone, airlock: VgAirlockSandstone }
+
+# vg13 /obj/structure/door_assembly/door_assembly_hatch
+- type: entity
+  parent: VgBaseAirlockAssembly
+  id: VgAirlockAssemblyHatch
+  name: Airtight Hatch Assembly
+  description: An airlock under construction.
+  components:
+  - type: Sprite
+    state: door_as_hatch0
+  - type: Icon
+    state: door_as_hatch0
+  - type: VgAirlockAssembly
+    icon: "hatch"
+    baseName: Airtight Hatch
+    airlock: VgAirlockHatch
+    minerals:
+      Gold: { icon: gold, airlock: VgAirlockGold }
+      Silver: { icon: silver, airlock: VgAirlockSilver }
+      Diamond: { icon: diamond, airlock: VgAirlockDiamond }
+      Uranium: { icon: uranium, airlock: VgAirlockUranium }
+      Plasma: { icon: plasma, airlock: VgAirlockPlasma }
+      Bananium: { icon: clown, airlock: VgAirlockBananium }
+      VgSandstone: { icon: sandstone, airlock: VgAirlockSandstone }
+
+# vg13 /obj/structure/door_assembly/door_assembly_mhatch
+- type: entity
+  parent: VgBaseAirlockAssembly
+  id: VgAirlockAssemblyMaintenanceHatch
+  name: Maintenance Hatch Assembly
+  description: An airlock under construction.
+  components:
+  - type: Sprite
+    state: door_as_mhatch0
+  - type: Icon
+    state: door_as_mhatch0
+  - type: VgAirlockAssembly
+    icon: "mhatch"
+    baseName: Maintenance Hatch
+    airlock: VgAirlockMaintenanceHatch
+    minerals:
+      Gold: { icon: gold, airlock: VgAirlockGold }
+      Silver: { icon: silver, airlock: VgAirlockSilver }
+      Diamond: { icon: diamond, airlock: VgAirlockDiamond }
+      Uranium: { icon: uranium, airlock: VgAirlockUranium }
+      Plasma: { icon: plasma, airlock: VgAirlockPlasma }
+      Bananium: { icon: clown, airlock: VgAirlockBananium }
+      VgSandstone: { icon: sandstone, airlock: VgAirlockSandstone }
+
+# vg13 /obj/structure/door_assembly/door_assembly_highsecurity
+- type: entity
+  parent: VgBaseAirlockAssembly
+  id: VgAirlockAssemblyHighSecurity
+  name: High Security Airlock Assembly
+  description: An airlock under construction.
+  components:
+  - type: Sprite
+    state: door_as_highsec0
+  - type: Icon
+    state: door_as_highsec0
+  - type: VgAirlockAssembly
+    icon: "highsec"
+    baseName: High Security Airlock
+    airlock: VgAirlockHighSecurity
+    minerals:
+      Gold: { icon: gold, airlock: VgAirlockGold }
+      Silver: { icon: silver, airlock: VgAirlockSilver }
+      Diamond: { icon: diamond, airlock: VgAirlockDiamond }
+      Uranium: { icon: uranium, airlock: VgAirlockUranium }
+      Plasma: { icon: plasma, airlock: VgAirlockPlasma }
+      Bananium: { icon: clown, airlock: VgAirlockBananium }
+      VgSandstone: { icon: sandstone, airlock: VgAirlockSandstone }
+
+# vg13 /obj/structure/door_assembly/door_assembly_vault
+- type: entity
+  parent: VgBaseAirlockAssembly
+  id: VgAirlockAssemblyVault
+  name: Vault Assembly
+  description: An airlock under construction.
+  components:
+  - type: Sprite
+    state: door_as_vault0
+  - type: Icon
+    state: door_as_vault0
+  - type: VgAirlockAssembly
+    icon: "vault"
+    baseName: Vault
+    airlock: VgAirlockVault
+    minerals:
+      Gold: { icon: gold, airlock: VgAirlockGold }
+      Silver: { icon: silver, airlock: VgAirlockSilver }
+      Diamond: { icon: diamond, airlock: VgAirlockDiamond }
+      Uranium: { icon: uranium, airlock: VgAirlockUranium }
+      Plasma: { icon: plasma, airlock: VgAirlockPlasma }
+      Bananium: { icon: clown, airlock: VgAirlockBananium }
+      VgSandstone: { icon: sandstone, airlock: VgAirlockSandstone }

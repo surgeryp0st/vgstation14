@@ -1,4 +1,4 @@
-# VG: removed ReinforcedGirder, Wall, ReinforcedWall, UraniumWall, SilverWall, PlasmaWall, GoldWall, ShuttleWall, DiagonalShuttleWall, MeatWall, Window, ReinforcedWindow, PlasmaWindow, ReinforcedPlasmaWindow, WindowDirectional, WindowReinforcedDirectional, PlasmaWindowDirectional, PlasmaReinforcedWindowDirectional: built from vg13's stack recipes and steps in code (VgStructureSystem, VgTableSystem, VgWindowSystem).
+# VG: removed ReinforcedGirder, Wall, ReinforcedWall, UraniumWall, SilverWall, PlasmaWall, GoldWall, ShuttleWall, DiagonalShuttleWall, MeatWall, Window, ReinforcedWindow, PlasmaWindow, ReinforcedPlasmaWindow, WindowDirectional, WindowReinforcedDirectional, PlasmaWindowDirectional, PlasmaReinforcedWindowDirectional: built from vg13's stack recipes and steps in code (VgStructureSystem, VgTableSystem, VgWindowSystem)., Airlock and AirlockGlass (vg13 airlock assemblies are metal stack recipes)
 # region Base
 - type: construction
   abstract: true
@@ -398,15 +398,10 @@
 - type: construction
   parent: BaseStructureFullTileDirectional
   id: Airlock
+  abstract: true # VG: the base of SS14's shuttle airlocks; vg13 airlocks come from assemblies
   fuzzyname: airlock door
   graph: Airlock
   targetNode: airlock
-
-- type: construction
-  parent: Airlock
-  id: AirlockGlass
-  fuzzyname: airlock door glass
-  targetNode: glassAirlock
 
 - type: construction
   parent: Airlock
