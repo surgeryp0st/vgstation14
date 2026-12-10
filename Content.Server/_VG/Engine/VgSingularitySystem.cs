@@ -69,6 +69,7 @@ public sealed class VgSingularitySystem : EntitySystem
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
     [Dependency] private VgRadCollectorSystem _collectors = default!;
+    [Dependency] private VgAntimatterSystem _antimatter = default!;
     [Dependency] private VgRadiationSystem _radiation = default!;
     [Dependency] private VgStatusSystem _status = default!;
     [Dependency] private VgStructureSystem _structure = default!;
@@ -195,8 +196,9 @@ public sealed class VgSingularitySystem : EntitySystem
         if (ent.Comp.CurrentSize >= 3)
         {
             Move(ent);
-            // vg13 pulse(): emitted_harvestable_radiation() for the collectors within 15 tiles.
+            // vg13 pulse(): emitted_harvestable_radiation() for the collectors and fuel jars within 15 tiles.
             _collectors.Pulse(_transform.GetMapCoordinates(ent), ent.Comp.Energy, 15);
+            _antimatter.Pulse(_transform.GetMapCoordinates(ent), ent.Comp.Energy, 15);
             if (_random.Prob(ent.Comp.CurrentSize > 9 ? 0.25f : 0.15f))
                 Event(ent);
         }

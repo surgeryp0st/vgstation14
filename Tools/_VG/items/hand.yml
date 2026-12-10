@@ -105,7 +105,7 @@
 /obj/item/weapon/storage/box/lights/he: VgBoxLightsHe
 /obj/item/weapon/storage/box/labels: null
 /obj/item/weapon/camera_assembly: null
-/obj/item/device/am_shielding_container: AmeShielding
+/obj/item/device/am_shielding_container: VgAmShieldingContainer
 
 # Medical and chemistry
 /obj/item/weapon/storage/box/syringes: VgBoxSyringes
@@ -463,7 +463,9 @@
 /obj/item/weapon/storage/fancy/matchbox: VgMatchbox
 /obj/item/weapon/reagent_containers/food/drinks/drinkingglass: VgDrinkingGlass
 /obj/item/weapon/reagent_containers/food/condiment/peppermill: VgCondimentPeppermill
-/obj/item/weapon/am_containment: AmeJar
+/obj/item/weapon/am_containment: VgAmContainment
+/obj/item/weapon/am_containment/big: VgAmContainmentBig
+/obj/item/weapon/am_containment/huge: VgAmContainmentHuge
 /obj/item/stack/sheet/mineral/plasma: SheetPlasma
 /obj/item/stack/sheet/mineral/gold: IngotGold
 /obj/item/weapon/tank/jetpack: JetpackBlue

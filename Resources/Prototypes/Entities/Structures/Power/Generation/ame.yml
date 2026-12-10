@@ -1,6 +1,7 @@
 - type: entity
   parent: StructureHealthMachineStrong
-  id: AmeController
+  id: SS14AmeController # VG: dormant; AmeController is vg13's VgAmControlUnit
+  categories: [ HideSpawnMenu ] # VG
   name: AME controller
   description: It's a controller for the antimatter engine.
   placement:
@@ -110,8 +111,8 @@
 
 - type: entity
   categories: [ HideSpawnMenu ]
-  parent: AmeController
-  id: AmeControllerUnanchored
+  parent: SS14AmeController
+  id: SS14AmeControllerUnanchored # VG: dormant; AmeControllerUnanchored is vg13's VgAmControlUnit
   suffix: Unanchored
   components:
   - type: Transform
@@ -121,7 +122,8 @@
 
 - type: entity
   parent: StructureHealthMachineStrong
-  id: AmeShielding
+  id: SS14AmeShielding # VG: dormant; AmeShielding is vg13's VgAmShielding
+  categories: [ HideSpawnMenu ] # VG
   name: AME shielding
   description: Keeps the antimatter in and the matter out.
   placement:
@@ -211,3 +213,19 @@
     onBump: false
     requirePower: true
     highVoltageNode: ame
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgAmControlUnit
+  id: AmeController
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAmControlUnit
+  id: AmeControllerUnanchored
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAmShielding
+  id: AmeShielding
+  categories: [ HideSpawnMenu ]

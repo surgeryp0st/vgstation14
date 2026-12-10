@@ -355,6 +355,8 @@ atoms:
   /obj/machinery/power/generator: {proto: VgTeg, rot: dir, fields: {VgWrenchable: {anchored: "?anchored"}}}
   /obj/machinery/atmospherics/binary/circulator: {proto: VgCirculator, rot: dir, fields: {VgWrenchable: {anchored: "?anchored"}}}
   /obj/machinery/power/rad_collector: {proto: VgRadCollector, fields: {VgWrenchable: {anchored: "?anchored"}}}
+  /obj/machinery/power/am_control_unit: {proto: VgAmControlUnit}
+  /obj/machinery/am_shielding/map: {proto: VgAmShielding}
   /obj/machinery/power/emitter: {proto: VgEmitter, rot: dir, id_tag: VgIdTag, fields: {VgWrenchable: {anchored: "?anchored", state: state}}}
   /obj/machinery/field_generator: {proto: VgFieldGenerator, fields: {VgWrenchable: {anchored: "?anchored", state: state}}}
   /obj/machinery/the_singularitygen: {proto: VgSingularityGenerator, fields: {VgWrenchable: {anchored: "?anchored"}}}

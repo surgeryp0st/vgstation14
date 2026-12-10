@@ -279,7 +279,6 @@
 1	/obj/docking_port/destination/pod3/station
 1	/obj/item/toy/plushie/spacebear
 1	/obj/item/toy/gasha/sec
-1	/obj/machinery/power/am_control_unit
 1	/obj/item/toy/gasha/greytide
 1	/obj/item/trash/tray
 1	/obj/machinery/atmospherics/miner/oxygen

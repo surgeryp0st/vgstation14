@@ -62,7 +62,6 @@
 - { vg: /obj/item/target/syndicate, id: VgTargetSyndicate, ss14: TargetSyndicate }
 - { vg: /obj/item/tool/wirecutters/clippers, id: VgWirecuttersClippers, ss14: HydroponicsToolClippers }
 - { vg: /obj/item/toy/gasha/skub, id: VgGashaSkub, ss14: Skub }
-- { vg: /obj/item/weapon/am_containment, id: VgAmContainment, ss14: AmeJar }
 - { vg: /obj/item/weapon/beach_ball/holoball, id: VgBeachBallHoloball, ss14: Basketball }
 - { vg: /obj/item/weapon/broken_bottle, id: VgBrokenBottle, ss14: BrokenBottle }
 - { vg: /obj/item/weapon/circuitboard/airlock, id: VgCircuitboardAirlock, ss14: DoorElectronics }

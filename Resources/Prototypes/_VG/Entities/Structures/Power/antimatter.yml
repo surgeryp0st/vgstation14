@@ -1,0 +1,184 @@
+# vg13's antimatter engine (code/modules/power/antimatter/): VgAntimatterSystem.
+
+# vg13 /obj/machinery/power/am_control_unit
+- type: entity
+  parent: StructureHealthMachineStrong
+  id: VgAmControlUnit
+  name: antimatter control unit
+  description: This device injects antimatter into connected shielding units. Wrench the device to set it up.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: false
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 400
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Sprite
+    sprite: _VG/obj/machines/new_ame.rsi
+    noRot: true
+    layers:
+    - state: control
+      map: ["enum.VgAntimatterLayers.Base"]
+    - state: control-jar
+      visible: false
+      map: ["enum.VgAntimatterLayers.Overlay"]
+  - type: Appearance
+  - type: VgAmControl
+  - type: ContainerContainer
+    containers:
+      vg_am_fuel_jar: !type:ContainerSlot
+  - type: PowerSupplier
+    voltage: High
+    supplyRampRate: 1000000
+    supplyRampTolerance: 1000000
+    supplyRate: 0
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      output:
+        !type:CableDeviceNode
+        nodeGroupID: HVPower
+  - type: ApcPowerReceiver
+    powerLoad: 100
+  - type: ExtensionCableReceiver
+  - type: VgNanoUi
+    template: ame
+    title: Antimatter Control Unit
+    width: 500
+    height: 390
+  - type: Pullable
+  - type: Damageable
+    damageModifierSet: PlasteelStaticMod
+
+# vg13 /obj/machinery/am_shielding
+- type: entity
+  id: VgAmShielding
+  name: antimatter reactor section
+  description: This device was built using a plasma life-form that increases plasma's natural ability to react with neutrinos while reducing the combustibility.
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 400
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+  - type: Sprite
+    sprite: _VG/obj/machines/new_ame.rsi
+    noRot: true
+    drawdepth: WallTops
+    layers:
+    - state: shield
+      map: ["enum.VgAntimatterLayers.Base"]
+    - state: core_overlay
+      shader: unshaded
+      visible: false
+      map: ["enum.VgAntimatterLayers.Overlay"]
+  - type: Appearance
+  - type: PointLight
+    enabled: false
+    radius: 1.4
+    energy: 1
+    color: "#00FFFF"
+  - type: VgAmShielding
+  - type: Damageable
+    damageModifierSet: PlasteelStaticMod
+
+# vg13 /obj/item/device/am_shielding_container
+- type: entity
+  parent: BaseItem
+  id: VgAmShieldingContainer
+  name: packaged antimatter reactor section
+  description: A small storage unit containing an antimatter reactor section.  To use place near an antimatter control unit or deployed antimatter reactor section and use a multitool to activate this package.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/machines/new_ame.rsi
+    state: part
+  - type: Item
+    size: Large
+  - type: VgAmShieldingContainer
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 200
+
+# vg13 /obj/item/weapon/am_containment
+- type: entity
+  parent: BaseItem
+  id: VgAmContainment
+  name: antimatter containment jar
+  description: Holds antimatter. A few of these could blow an entire 21st-century lunar installation. Can be refueled if exposed to radiation.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/machines/new_ame.rsi
+    layers:
+    - state: jar
+      map: ["enum.VgAntimatterLayers.Base"]
+    - state: gauge_8
+      map: ["enum.VgAntimatterLayers.Overlay"]
+  - type: Item
+    size: Normal
+    sprite: _VG/obj/machines/new_ame.rsi
+  - type: Appearance
+  - type: VgAmContainment
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: VgAmContainment
+  id: VgAmContainmentBig
+  components:
+  - type: Sprite
+    layers:
+    - state: jar_big
+      map: ["enum.VgAntimatterLayers.Base"]
+    - state: gauge_8
+      offset: 0.0625,0
+      map: ["enum.VgAntimatterLayers.Overlay"]
+  - type: VgAmContainment
+    fuel: 10000
+    fuelMax: 10000
+    jarState: jar_big
+
+- type: entity
+  parent: VgAmContainment
+  id: VgAmContainmentHuge
+  components:
+  - type: Sprite
+    layers:
+    - state: jar_huge
+      map: ["enum.VgAntimatterLayers.Base"]
+    - state: gauge_8
+      offset: 0.1875,0
+      map: ["enum.VgAntimatterLayers.Overlay"]
+  - type: VgAmContainment
+    fuel: 30000
+    fuelMax: 30000
+    jarState: jar_huge

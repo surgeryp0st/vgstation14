@@ -418,7 +418,7 @@
 /obj/item/clothing/under/syndicate: ClothingUniformJumpsuitOperative
 /obj/item/clothing/under/vox/vox_casual: null
 /obj/item/clothing/under/wedding/bride_white: VgClothingUnderWeddingBrideWhite
-/obj/item/device/am_shielding_container: AmeShielding
+/obj/item/device/am_shielding_container: VgAmShieldingContainer
 /obj/item/device/analyzer: GasAnalyzer
 /obj/item/device/analyzer/plant_analyzer: PlantAnalyzer
 /obj/item/device/antibody_scanner: null
@@ -632,7 +632,9 @@
 /obj/item/toy/gasha/skub: Skub
 /obj/item/toy/plushie/carp: PlushieCarp
 /obj/item/trash/cigbutt: CigaretteSpent
-/obj/item/weapon/am_containment: AmeJar
+/obj/item/weapon/am_containment: VgAmContainment
+/obj/item/weapon/am_containment/big: VgAmContainmentBig
+/obj/item/weapon/am_containment/huge: VgAmContainmentHuge
 /obj/item/weapon/autopsy_scanner/healthanalyzerpro: VgHealthAnalyzer
 /obj/item/weapon/batteringram: null
 /obj/item/weapon/beach_ball/holoball: Basketball

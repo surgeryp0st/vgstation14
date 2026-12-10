@@ -98,6 +98,11 @@ TargetSyndicate: VgTargetSyndicate
 HydroponicsToolClippers: VgWirecuttersClippers
 Skub: VgGashaSkub
 AmeJar: VgAmContainment
+AmeController: VgAmControlUnit
+AmeControllerUnanchored: VgAmControlUnit
+AmeShielding: VgAmShielding
+AmePartFlatpack: VgAmShieldingContainer
+AmeControllerFlatpack: VgAmControlUnit
 Basketball: VgBeachBallHoloball
 BrokenBottle: VgBrokenBottle
 DoorElectronics: VgCircuitboardAirlock

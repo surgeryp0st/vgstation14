@@ -52,7 +52,8 @@
 
 - type: entity
   parent: BaseFlatpack
-  id: AmeControllerFlatpack
+  id: SS14AmeControllerFlatpack # VG: dormant; AmeControllerFlatpack is vg13's VgAmControlUnit
+  categories: [ HideSpawnMenu ] # VG
   name: AME controller flatpack
   description: A flatpack used for constructing the terminal that controls the antimatter engine.
   components:
@@ -72,7 +73,8 @@
 
 - type: entity
   parent: BaseFlatpack
-  id: AmePartFlatpack
+  id: SS14AmePartFlatpack # VG: dormant; AmePartFlatpack is vg13's VgAmShieldingContainer
+  categories: [ HideSpawnMenu ] # VG
   name: AME flatpack
   description: A flatpack used for constructing an antimatter engine reactor.
   components:
@@ -339,3 +341,14 @@
     - state: overlay
       color: "#D381C9"
     - state: icon-default
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgAmControlUnit
+  id: AmeControllerFlatpack
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgAmShieldingContainer
+  id: AmePartFlatpack
+  categories: [ HideSpawnMenu ]

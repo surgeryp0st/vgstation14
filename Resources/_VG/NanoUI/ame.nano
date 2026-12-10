@@ -1,0 +1,29 @@
+<!-- vg13's antimatter control unit (nano/templates/ame.tmpl). Data: VgAntimatterSystem.OnNanoData. -->
+<row label="Status:" labelwidth="160">
+  <hbox gap="4" valign="center">
+    {{if active}}<average>Injecting</average>{{else}}<good>Standby</good>{{/if}}
+    <button act="togglestatus" icon="gear">Toggle Status</button>
+  </hbox>
+</row>
+{{if !fueljar}}
+  <notice>No fuel jar detected.</notice>
+{{else}}
+  <panel>
+    <row label="Fuel:" labelwidth="160">
+      <hbox gap="4" valign="center">{{fueljar.fuel}}/{{fueljar.fuelMax}} <button act="ejectjar" icon="eject">Eject</button></hbox>
+    </row>
+    <row label="Injecting:" labelwidth="160"><button act="set_strength" icon="carat-2-n-s">{{fueljar.injecting}} units</button></row>
+  </panel>
+{{/if}}
+<panel>
+  <row label="Stability:" labelwidth="160">
+    <hbox gap="4" valign="center"><bar value="{{stability}}" min="0" max="100" color="good"/> {{stability}}%</hbox>
+  </row>
+  <row label="Shielding Count:" labelwidth="160">{{linkedShields}}</row>
+  <row label="Cores:" labelwidth="160">
+    <hbox gap="4" valign="center">{{linkedCores}} <button act="refreshicons" enabled="{{!active}}">Refresh Parts</button></hbox>
+  </row>
+  <row label="Current Efficiency:" labelwidth="160">{{efficiency}}</row>
+  <row label="Average Efficiency:" labelwidth="160">{{stability}}</row>
+  <row label="Last Produced:" labelwidth="160">{{storedPower}}</row>
+</panel>
