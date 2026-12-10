@@ -94,6 +94,21 @@
       ]
     },
     {
+      "name": "fire_b2",
+      "directions": 4
+    },
+    {
+      "name": "fire_b1",
+      "directions": 4
+    },
+    {
+      "name": "fire_b0",
+      "directions": 4
+    },
+    {
+      "name": "fire_bitem"
+    },
+    {
       "name": "blank",
       "directions": 4
     }

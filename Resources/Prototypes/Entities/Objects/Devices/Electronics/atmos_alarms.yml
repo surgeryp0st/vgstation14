@@ -1,5 +1,6 @@
 - type: entity
-  id: AirAlarmElectronics
+  id: SS14AirAlarmElectronics # VG: dormant; AirAlarmElectronics is vg13's VgCircuitboardAirAlarm
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseElectronics
   name: air alarm electronics
   description: An electronics board used in air alarms.
@@ -14,7 +15,8 @@
     price: 61
 
 - type: entity
-  id: FireAlarmElectronics
+  id: SS14FireAlarmElectronics # VG: dormant; FireAlarmElectronics is vg13's VgCircuitboardFireAlarm
+  categories: [ HideSpawnMenu ] # VG
   parent: BaseElectronics
   name: fire alarm electronics
   description: An electronics board used in fire alarms.
@@ -29,3 +31,14 @@
       - FireAlarmElectronics
   - type: StaticPrice
     price: 61
+
+# VG: vg13's items stand in for SS14's (Tools/_VG/items/alias_ss14.py).
+- type: entity
+  parent: VgCircuitboardAirAlarm
+  id: AirAlarmElectronics
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: VgCircuitboardFireAlarm
+  id: FireAlarmElectronics
+  categories: [ HideSpawnMenu ]

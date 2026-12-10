@@ -25,6 +25,7 @@ namespace Content.Client.Power.APC
             _menu.OnBreaker += BreakerPressed;
             _menu.SetVgApc(Owner); // VG
             _menu.OnVgChannel += (channel, mode) => SendMessage(new Content.Shared._VG.Power.VgApcSetChannelMessage(channel, mode)); // VG
+            _menu.OnVgCoverLock += () => SendMessage(new Content.Shared._VG.Power.VgApcCoverLockMessage()); // VG
 
             var hasAccess = false;
             if (PlayerManager.LocalEntity != null)

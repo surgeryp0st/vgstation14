@@ -204,7 +204,7 @@
   reqTech: {programming: 2}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 3}
-  missing: /obj/item/weapon/circuitboard/air_alarm
+  result: AirAlarmElectronics
 
 - type: vgDesign
   id: air_management
@@ -1279,7 +1279,7 @@
   reqTech: {programming: 3, engineering: 2}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/clarke/main
+  result: VgCircuitboardMechaClarkeMain
 
 - type: vgDesign
   id: clarke_peri
@@ -1290,7 +1290,7 @@
   reqTech: {programming: 3, engineering: 2}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/clarke/peripherals
+  result: VgCircuitboardMechaClarkePeripherals
 
 - type: vgDesign
   id: clarke_rarm
@@ -1847,7 +1847,7 @@
   reqTech: {programming: 4}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/durand/main
+  result: VgCircuitboardMechaDurandMain
 
 - type: vgDesign
   id: durand_peri
@@ -1858,7 +1858,7 @@
   reqTech: {programming: 4}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/durand/peripherals
+  result: VgCircuitboardMechaDurandPeripherals
 
 - type: vgDesign
   id: durand_rarm
@@ -1889,7 +1889,7 @@
   reqTech: {programming: 4, combat: 2}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/durand/targeting
+  result: VgCircuitboardMechaDurandTargeting
 
 - type: vgDesign
   id: durand_torso
@@ -2031,7 +2031,7 @@
   reqTech: {programming: 2}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 3}
-  missing: /obj/item/weapon/circuitboard/fire_alarm
+  result: FireAlarmElectronics
 
 - type: vgDesign
   id: fire_popper
@@ -2367,7 +2367,7 @@
   reqTech: {programming: 4}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/gygax/main
+  result: VgCircuitboardMechaGygaxMain
 
 - type: vgDesign
   id: gygax_peri
@@ -2378,7 +2378,7 @@
   reqTech: {programming: 4}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/gygax/peripherals
+  result: VgCircuitboardMechaGygaxPeripherals
 
 - type: vgDesign
   id: gygax_rarm
@@ -2409,7 +2409,7 @@
   reqTech: {programming: 4, combat: 2}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/gygax/targeting
+  result: VgCircuitboardMechaGygaxTargeting
 
 - type: vgDesign
   id: gygax_torso
@@ -2580,7 +2580,7 @@
   reqTech: {programming: 3}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/honker/main
+  result: VgCircuitboardMechaHonkerMain
 
 - type: vgDesign
   id: honker_peri
@@ -2591,7 +2591,7 @@
   reqTech: {programming: 3}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/honker/peripherals
+  result: VgCircuitboardMechaHonkerPeripherals
 
 - type: vgDesign
   id: honker_rarm
@@ -2622,7 +2622,7 @@
   reqTech: {programming: 3}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/honker/targeting
+  result: VgCircuitboardMechaHonkerTargeting
 
 - type: vgDesign
   id: honker_torso
@@ -3154,7 +3154,7 @@
   reqTech: {programming: 4, nanotrasen: 5}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/marauder/main
+  result: VgCircuitboardMechaMarauderMain
 
 - type: vgDesign
   id: marauder_peri
@@ -3165,7 +3165,7 @@
   reqTech: {programming: 4, nanotrasen: 5}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/marauder/peripherals
+  result: VgCircuitboardMechaMarauderPeripherals
 
 - type: vgDesign
   id: marauder_rarm
@@ -3196,7 +3196,7 @@
   reqTech: {programming: 4, combat: 2, nanotrasen: 5}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/marauder/targeting
+  result: VgCircuitboardMechaMarauderTargeting
 
 - type: vgDesign
   id: marauder_torso
@@ -4146,7 +4146,7 @@
   reqTech: {programming: 3, biotech: 2}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/odysseus/main
+  result: VgCircuitboardMechaOdysseusMain
 
 - type: vgDesign
   id: odysseus_peri
@@ -4157,7 +4157,7 @@
   reqTech: {programming: 3, biotech: 2}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/odysseus/peripherals
+  result: VgCircuitboardMechaOdysseusPeripherals
 
 - type: vgDesign
   id: odysseus_rarm
@@ -4421,7 +4421,7 @@
   reqTech: {materials: 9, bluespace: 10}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/phazon/main
+  result: VgCircuitboardMechaPhazonMain
 
 - type: vgDesign
   id: phazon_peri
@@ -4432,7 +4432,7 @@
   reqTech: {materials: 9, bluespace: 10}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/phazon/peripherals
+  result: VgCircuitboardMechaPhazonPeripherals
 
 - type: vgDesign
   id: phazon_phasearray
@@ -5307,7 +5307,7 @@
   reqTech: {programming: 3}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/ripley/main
+  result: VgCircuitboardMechaRipleyMain
 
 - type: vgDesign
   id: ripley_peri
@@ -5318,7 +5318,7 @@
   reqTech: {programming: 3}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/ripley/peripherals
+  result: VgCircuitboardMechaRipleyPeripherals
 
 - type: vgDesign
   id: ripley_rarm
@@ -5641,7 +5641,7 @@
   reqTech: {programming: 3, engineering: 2, xenotech: 5}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/roswell/main
+  result: VgCircuitboardMechaRoswellMain
 
 - type: vgDesign
   id: roswell_peri
@@ -5652,7 +5652,7 @@
   reqTech: {programming: 3, engineering: 2, xenotech: 5}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/roswell/peripherals
+  result: VgCircuitboardMechaRoswellPeripherals
 
 - type: vgDesign
   id: rped
@@ -6260,7 +6260,7 @@
   category: "Engineering"
   reqTech: {engineering: 1}
   materials: {iron: 10000}
-  result: Wrench
+  result: VgWrenchSocket
 
 - type: vgDesign
   id: soda_dispenser
@@ -6304,7 +6304,7 @@
   reqTech: {programming: 4}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/pod
+  result: VgCircuitboardMechaPod
 
 - type: vgDesign
   id: speedloader357
@@ -6680,7 +6680,7 @@
   reqTech: {programming: 4}
   materials: {glass: 2000}
   reagents: {SulfuricAcid: 20}
-  missing: /obj/item/weapon/circuitboard/mecha/transitpod
+  result: VgCircuitboardMechaTransitpod
 
 - type: vgDesign
   id: tray_scanner
@@ -6809,7 +6809,7 @@
   category: "Engineering"
   reqTech: {engineering: 5, bluespace: 2}
   materials: {iron: 18750, glass: 9375}
-  missing: /obj/item/tool/weldingtool/gatling/empty
+  result: VgWeldingtoolGatlingEmpty
 
 - type: vgDesign
   id: xcomar

@@ -98,6 +98,9 @@
       ]
     },
     {
+      "name": "alarm_bitem"
+    },
+    {
       "name": "blank",
       "directions": 4
     }

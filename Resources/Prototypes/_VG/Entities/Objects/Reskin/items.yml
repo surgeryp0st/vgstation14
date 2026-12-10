@@ -895,6 +895,30 @@
   - type: Item
     sprite: _VG/obj/reskin/circuitboardpowercontrol.rsi
 
+# vg13 /obj/item/weapon/circuitboard/air_alarm
+- type: entity
+  parent: SS14AirAlarmElectronics
+  id: VgCircuitboardAirAlarm
+  name: "Circuit board (Air Alarm)"
+  description: "A circuit board used to run an air alarm."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/circuitboardairalarm.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/circuitboardairalarm.rsi
+
+# vg13 /obj/item/weapon/circuitboard/fire_alarm
+- type: entity
+  parent: SS14FireAlarmElectronics
+  id: VgCircuitboardFireAlarm
+  name: "Circuit board (Fire Alarm)"
+  description: "A circuit board used to run a fire alarm."
+  components:
+  - type: Sprite
+    sprite: _VG/obj/reskin/circuitboardfirealarm.rsi
+  - type: Item
+    sprite: _VG/obj/reskin/circuitboardfirealarm.rsi
+
 # vg13 /obj/item/weapon/circuitboard/powermonitor
 - type: entity
   parent: SS14PowerComputerCircuitboard

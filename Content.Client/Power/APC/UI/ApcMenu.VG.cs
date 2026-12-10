@@ -13,6 +13,8 @@ public sealed partial class ApcMenu
     [Dependency] private IEntityManager _entMan = default!;
 
     public event Action<VgPowerChannel, VgApcChannelMode>? OnVgChannel;
+    public event Action? OnVgCoverLock;
+    private Button? _vgCover;
 
     private EntityUid? _vgApc;
     private readonly Dictionary<VgPowerChannel, Label> _vgStatus = new();
@@ -39,6 +41,15 @@ public sealed partial class ApcMenu
             row.AddChild(status);
             VgChannels.AddChild(row);
         }
+
+        // vg13 apc.tmpl: "Cover lock", which keeps a crowbar from opening it.
+        var coverRow = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal };
+        coverRow.AddChild(new Label { Text = Loc.GetString("vg-apc-cover-lock"), MinWidth = 100 });
+        _vgCover = new Button { MinWidth = 100 };
+        _vgCover.OnPressed += _ => OnVgCoverLock?.Invoke();
+        _vgButtons.Add(_vgCover);
+        coverRow.AddChild(_vgCover);
+        VgChannels.AddChild(coverRow);
     }
 
     public void SetVgApc(EntityUid apc)
@@ -56,6 +67,9 @@ public sealed partial class ApcMenu
 
     private void UpdateVgChannels()
     {
+        if (_vgApc is { } owner && _vgCover != null && _entMan.TryGetComponent(owner, out VgApcBuildComponent? build))
+            _vgCover.Text = Loc.GetString(build.CoverLocked ? "vg-apc-cover-engaged" : "vg-apc-cover-disengaged");
+
         if (_vgApc is not { } apc || !_entMan.TryGetComponent(apc, out VgApcChannelsComponent? channels))
             return;
 

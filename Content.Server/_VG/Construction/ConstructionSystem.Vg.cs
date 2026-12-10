@@ -34,6 +34,8 @@ public sealed partial class ConstructionSystem
     /// </summary>
     private bool VgNoGraph(EntityUid uid)
     {
-        return HasComp<VgAirlockComponent>(uid) || HasComp<VgWallTakedownComponent>(uid);
+        return HasComp<VgAirlockComponent>(uid) || HasComp<VgWallTakedownComponent>(uid)
+            || HasComp<Content.Shared._VG.Power.VgApcBuildComponent>(uid)
+            || HasComp<Content.Shared._VG.WallMount.VgWallBuildComponent>(uid);
     }
 }

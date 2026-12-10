@@ -91668,10 +91668,6 @@ entities:
       parent: 12
       rot: 3.141592653589793 rad
       pos: -0.5,-53.5
-    - type: Construction
-      node: monitorUnsecured
-      containers:
-      - board
     - type: ContainerContainer
       containers:
         board: !type:Container

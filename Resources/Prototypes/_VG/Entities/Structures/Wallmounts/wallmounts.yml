@@ -38,6 +38,23 @@
       shader: unshaded
       map: ["enum.ApcVisualLayers.Equipment"]
       visible: false
+    # vg13 update_icon(): open, the APC shows apc1 (no cell), apc2 (a cell) or apcmaint (the board not screwed in).
+    - state: apc1
+      map: ["enum.VgApcVisuals.Cover"]
+      visible: false
+  # vg13 apc.dm: cover, power control board, removable cell (2500 units, 90% charged) and terminal (VgApcBuildSystem).
+  - type: VgApcBuild
+  - type: GenericVisualizer
+    visuals:
+      enum.VgApcVisuals.Cover:
+        enum.VgApcVisuals.Cover:
+          "": { visible: false }
+          apc1: { visible: true, state: apc1 }
+          apc2: { visible: true, state: apc2 }
+          apcmaint: { visible: true, state: apcmaint }
+  - type: ContainerContainer
+    containers:
+      cell: !type:ContainerSlot
 
 - type: entity
   parent: AirAlarm
@@ -56,8 +73,13 @@
     - state: alarmp
     - state: alarm0
       map: ["airAlarmState"]
-    - state: blank
+    # vg13 update_icon(): alarmx while the wires are exposed, at every buildstage.
+    - state: alarmx
       map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  # vg13 alarm.dm buildstage (VgWallBuildSystem): board, 5 cable; wirecutters once every wire is cut.
+  - type: VgWallBuild
+    board: VgCircuitboardAirAlarm
+    frame: VgAirAlarmFrame
   # vg13 update_icon(): alarm0 normal, alarm2 the yellow (minor) alarm, alarm1 the red one.
   - type: AtmosAlarmableVisuals
     layerMap: "airAlarmState"
@@ -85,8 +107,21 @@
       map: ["fireAlarmBase"]
     - state: fire0s
       map: ["fireAlarmState"]
-    - state: blank
+    # vg13 update_icon(): fire_b[buildstage] while the wires are exposed.
+    - state: fire_b2
       map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  # vg13 alarm.dm firealarm buildstage (VgWallBuildSystem): board, 5 cable; wirecutters take 5 s.
+  - type: VgWallBuild
+    board: VgCircuitboardFireAlarm
+    frame: VgFireAlarmFrame
+    cutSeconds: 5
+  - type: GenericVisualizer
+    visuals:
+      enum.VgWallBuildVisuals.Stage:
+        enum.WiresVisualLayers.MaintenancePanel:
+          0: { state: fire_b0 }
+          1: { state: fire_b1 }
+          2: { state: fire_b2 }
   - type: AtmosAlarmableVisuals
     layerMap: "fireAlarmState"
     alarmStates:
@@ -518,8 +553,12 @@
   suffix: Open
   categories: [ HideSpawnMenu ]
   components:
-  - type: WiresPanel
-    open: true
+  # vg13 apc_frame try_build(): opened, no board, no cell, no terminal (and so no power).
+  - type: VgApcBuild
+    cover: 1
+    electronics: 0
+    startCell: 0
+    startTerminal: false
 
 # vg13 /obj/machinery/station_map/strategic: the command holomap table, 64x64 and dense, on the floor. Anyone next to it
 # can bring up the holomap (VgHolomapSystem), with no "you are here"; its top shows the small map of the grid.
@@ -590,3 +629,99 @@
   - type: VgMountedFrame
     result: VgExtinguisherCabinetEmpty
     offset: 32
+
+# vg13 /obj/item/mounted/frame/apc_frame: 2 metal; used on a wall in an area without an APC, an open, empty APC.
+- type: entity
+  parent: BaseItem
+  id: VgApcFrame
+  name: APC frame
+  description: Used for repairing or building APCs.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/apc_repair.rsi
+    state: apc_frame
+  - type: Item
+    size: Normal
+  - type: VgMountedFrame
+    result: VgAPCConstructed
+    offset: 24
+  - type: VgApcFrame
+
+# vg13 /obj/machinery/power/terminal: the APC's wiring to the cable under it, hidden under the floor.
+- type: entity
+  id: VgApcTerminal
+  name: terminal
+  description: It's an underfloor wiring terminal for power equipment.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: Sprite
+    sprite: _VG/obj/power_terminal.rsi
+    state: term
+    drawdepth: ThinWire
+  - type: SubFloorHide
+  - type: VgApcTerminal
+
+# vg13 /obj/item/mounted/frame/alarm_frame and firealarm: 2 metal; on a wall from a floor tile, the machine at
+# buildstage 0 with its wires exposed.
+- type: entity
+  parent: VgAirAlarm
+  id: VgAirAlarmAssembly
+  suffix: Frame
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VgWallBuild
+    board: VgCircuitboardAirAlarm
+    frame: VgAirAlarmFrame
+    stage: 0
+  - type: WiresPanel
+    open: true
+
+- type: entity
+  parent: VgFireAlarm
+  id: VgFireAlarmAssembly
+  suffix: Frame
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VgWallBuild
+    board: VgCircuitboardFireAlarm
+    frame: VgFireAlarmFrame
+    cutSeconds: 5
+    stage: 0
+  - type: WiresPanel
+    open: true
+
+- type: entity
+  parent: BaseItem
+  id: VgAirAlarmFrame
+  name: air alarm frame
+  description: Used for building air alarms.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/air_alarm.rsi
+    state: alarm_bitem
+  - type: Item
+    size: Normal
+  - type: VgMountedFrame
+    result: VgAirAlarmAssembly
+    floor: true
+    offset: 24
+
+- type: entity
+  parent: BaseItem
+  id: VgFireAlarmFrame
+  name: fire alarm frame
+  description: Used for building fire alarms.
+  components:
+  - type: Sprite
+    sprite: _VG/obj/fire_alarm.rsi
+    state: fire_bitem
+  - type: Item
+    size: Normal
+  - type: VgMountedFrame
+    result: VgFireAlarmAssembly
+    floor: true
+    offset: 24

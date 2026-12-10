@@ -227,6 +227,15 @@
   - {}
   - title: mounted frames
     recipes:
+    - title: apc frame
+      result: VgApcFrame
+      cost: 2
+    - title: air alarm frame
+      result: VgAirAlarmFrame
+      cost: 2
+    - title: fire alarm frame
+      result: VgFireAlarmFrame
+      cost: 2
     - title: light fixture frame
       result: VgLightFrameItem
       cost: 2

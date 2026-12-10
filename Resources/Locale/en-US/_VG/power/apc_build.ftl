@@ -1,0 +1,40 @@
+# vg13 apc.dm attackby(), attack_hand() and terminal.dm make_terminal().
+vg-apc-disconnect-first = Disconnect wires first.
+vg-apc-unboard-start = You are trying to remove the power control board...
+vg-apc-unboard = {$user} has removed the power control board from {THE($target)}!
+vg-apc-unboard-self = You remove the power control board.
+vg-apc-cover-locked = The cover is locked and cannot be opened.
+vg-apc-unexpose-first = Unexpose the wires first!
+vg-apc-cell-swap = You swap the power cell within with the new cell in your hand.
+vg-apc-no-connector = There is no connector for your power cell.
+vg-apc-cell-insert = {$user} has inserted the power cell to {THE($target)}!
+vg-apc-cell-insert-self = You insert the power cell.
+vg-apc-cell-remove = {$user} removes the power cell from {THE($target)}!
+vg-apc-cell-remove-self = You remove the power cell.
+vg-apc-nothing-inside = You open the panel and find nothing inside.
+vg-apc-close-first = Close the APC first.
+vg-apc-screw = You screw the circuit electronics into place.
+vg-apc-unscrew = You unfasten the electronics.
+vg-apc-nothing-secure = There is nothing to secure.
+vg-apc-more-wires = You need more wires.
+vg-apc-cant-wire = You can't wire {THE($target)} like that!
+vg-apc-plating-first = The floor plating must be removed first.
+vg-apc-wire-start = You start adding cable to {THE($target)}.
+vg-apc-floor-first = You must remove the floor plating in front of the APC first.
+vg-apc-cut-start = You begin to cut the cables...
+vg-apc-cut = {$user} cut the cables and dismantled the power terminal.
+vg-apc-cut-self = You cut the cables and dismantle the power terminal.
+vg-apc-board-start = You begin to insert the power control board into the frame...
+vg-apc-board = You place the power control board inside the frame.
+vg-apc-weld-start = You start welding the APC frame...
+vg-apc-weld = {CAPITALIZE(THE($target))} has been cut from the wall by {$user} with the weldingtool.
+vg-apc-weld-self = You cut the APC frame from the wall.
+vg-apc-weld-broken = {CAPITALIZE(THE($target))} has been cut apart by {$user} with the weldingtool.
+vg-apc-weld-broken-self = You disassembled the broken APC frame.
+vg-apc-access-denied = Access denied.
+vg-apc-frame-one-per-area = This area already has an APC.
+
+# vg13 apc.tmpl: the cover lock row.
+vg-apc-cover-lock = Cover lock:
+vg-apc-cover-engaged = Engaged
+vg-apc-cover-disengaged = Disengaged

@@ -700,6 +700,8 @@
 /obj/item/weapon/circuitboard/crew: CrewMonitoringComputerCircuitboard
 /obj/item/weapon/circuitboard/med_data: MedicalRecordsComputerCircuitboard
 /obj/item/weapon/circuitboard/power_control: APCElectronics
+/obj/item/weapon/circuitboard/air_alarm: AirAlarmElectronics
+/obj/item/weapon/circuitboard/fire_alarm: FireAlarmElectronics
 /obj/item/weapon/circuitboard/powermonitor: PowerComputerCircuitboard
 /obj/item/weapon/circuitboard/protolathe: ProtolatheMachineCircuitboard
 /obj/item/weapon/circuitboard/rdconsole: ResearchComputerCircuitboard

@@ -7,6 +7,11 @@
   materials: {glass: 2000}
 
 - type: vgOriginTech
+  id: AirAlarmElectronics  # /obj/item/weapon/circuitboard/air_alarm
+  tech: {programming: 2}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
   id: AlertsComputerCircuitboard  # /obj/item/weapon/circuitboard/atmos_alert
   tech: {programming: 2}
   materials: {glass: 2000}
@@ -573,11 +578,6 @@
   materials: {glass: 2000}
 
 - type: vgOriginTech
-  id: Crowbar  # /obj/item/tool/crowbar
-  tech: {engineering: 1}
-  materials: {iron: 50}
-
-- type: vgOriginTech
   id: DeskBell  # /obj/item/device/deskbell
   tech: {materials: 1}
   materials: {iron: 3750}
@@ -606,6 +606,11 @@
 - type: vgOriginTech
   id: EnergyShield  # /obj/item/weapon/shield/energy
   tech: {materials: 4, magnets: 3, syndicate: 4}
+
+- type: vgOriginTech
+  id: FireAlarmElectronics  # /obj/item/weapon/circuitboard/fire_alarm
+  tech: {programming: 2}
+  materials: {glass: 2000}
 
 - type: vgOriginTech
   id: FireExtinguisher  # /obj/item/weapon/extinguisher
@@ -769,11 +774,6 @@
   materials: {iron: 6000, glass: 1000}
 
 - type: vgOriginTech
-  id: Multitool  # /obj/item/device/multitool
-  tech: {magnets: 1, engineering: 1}
-  materials: {iron: 50, glass: 20}
-
-- type: vgOriginTech
   id: NukeDisk  # /obj/item/weapon/disk/nuclear
   materials: {iron: 30, glass: 10}
 
@@ -917,10 +917,6 @@
 - type: vgOriginTech
   id: RubberStampWarden  # /obj/item/weapon/stamp/warden
   materials: {iron: 60}
-
-- type: vgOriginTech
-  id: Screwdriver  # /obj/item/tool/screwdriver
-  materials: {iron: 75}
 
 - type: vgOriginTech
   id: SeedExtractorMachineCircuitboard  # /obj/item/weapon/circuitboard/seed_extractor
@@ -1762,6 +1758,126 @@
   materials: {glass: 2000}
 
 - type: vgOriginTech
+  id: VgCircuitboardMechaClarkeMain  # /obj/item/weapon/circuitboard/mecha/clarke/main
+  tech: {programming: 3}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaClarkePeripherals  # /obj/item/weapon/circuitboard/mecha/clarke/peripherals
+  tech: {programming: 3}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaDurandMain  # /obj/item/weapon/circuitboard/mecha/durand/main
+  tech: {programming: 4}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaDurandPeripherals  # /obj/item/weapon/circuitboard/mecha/durand/peripherals
+  tech: {programming: 4}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaDurandTargeting  # /obj/item/weapon/circuitboard/mecha/durand/targeting
+  tech: {programming: 4, combat: 4}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaGygaxMain  # /obj/item/weapon/circuitboard/mecha/gygax/main
+  tech: {programming: 4}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaGygaxPeripherals  # /obj/item/weapon/circuitboard/mecha/gygax/peripherals
+  tech: {programming: 4}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaGygaxTargeting  # /obj/item/weapon/circuitboard/mecha/gygax/targeting
+  tech: {programming: 4, combat: 4}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaHonkerMain  # /obj/item/weapon/circuitboard/mecha/honker/main
+  tech: {programming: 4}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaHonkerPeripherals  # /obj/item/weapon/circuitboard/mecha/honker/peripherals
+  tech: {programming: 4}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaHonkerTargeting  # /obj/item/weapon/circuitboard/mecha/honker/targeting
+  tech: {programming: 4}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaMarauderMain  # /obj/item/weapon/circuitboard/mecha/marauder/main
+  tech: {programming: 4}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaMarauderPeripherals  # /obj/item/weapon/circuitboard/mecha/marauder/peripherals
+  tech: {programming: 4}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaMarauderTargeting  # /obj/item/weapon/circuitboard/mecha/marauder/targeting
+  tech: {programming: 4, combat: 4}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaOdysseusMain  # /obj/item/weapon/circuitboard/mecha/odysseus/main
+  tech: {programming: 3}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaOdysseusPeripherals  # /obj/item/weapon/circuitboard/mecha/odysseus/peripherals
+  tech: {programming: 3}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaPhazonMain  # /obj/item/weapon/circuitboard/mecha/phazon/main
+  tech: {materials: 9, bluespace: 10}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaPhazonPeripherals  # /obj/item/weapon/circuitboard/mecha/phazon/peripherals
+  tech: {materials: 9, bluespace: 10}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaPod  # /obj/item/weapon/circuitboard/mecha/pod
+  tech: {programming: 2}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaRipleyMain  # /obj/item/weapon/circuitboard/mecha/ripley/main
+  tech: {programming: 3}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaRipleyPeripherals  # /obj/item/weapon/circuitboard/mecha/ripley/peripherals
+  tech: {programming: 3}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaRoswellMain  # /obj/item/weapon/circuitboard/mecha/roswell/main
+  tech: {programming: 3, xenotech: 5}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaRoswellPeripherals  # /obj/item/weapon/circuitboard/mecha/roswell/peripherals
+  tech: {programming: 3, xenotech: 5}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCircuitboardMechaTransitpod  # /obj/item/weapon/circuitboard/mecha/transitpod
+  tech: {programming: 2}
+  materials: {glass: 2000}
+
+- type: vgOriginTech
   id: VgCircuitboardMechfab  # /obj/item/weapon/circuitboard/mechfab
   tech: {programming: 3, engineering: 3}
   materials: {glass: 2000}
@@ -1870,6 +1986,21 @@
   id: VgCrateWeigherMachineCircuitboard  # /obj/item/weapon/circuitboard/crate_weigher
   tech: {engineering: 3, magnets: 2}
   materials: {glass: 2000}
+
+- type: vgOriginTech
+  id: VgCrowbar  # /obj/item/tool/crowbar
+  tech: {engineering: 1}
+  materials: {iron: 50}
+
+- type: vgOriginTech
+  id: VgCrowbarHalligan  # /obj/item/tool/crowbar/halligan
+  tech: {engineering: 1}
+  materials: {iron: 50}
+
+- type: vgOriginTech
+  id: VgCrowbarRed  # /obj/item/tool/crowbar/red
+  tech: {engineering: 1}
+  materials: {iron: 50}
 
 - type: vgOriginTech
   id: VgCryoCellMachineCircuitboard  # /obj/item/weapon/circuitboard/cryo
@@ -2841,6 +2972,11 @@
   materials: {glass: 1000}
 
 - type: vgOriginTech
+  id: VgMultitool  # /obj/item/device/multitool
+  tech: {magnets: 1, engineering: 1}
+  materials: {iron: 50, glass: 20}
+
+- type: vgOriginTech
   id: VgNanoPaintBucket  # /obj/item/weapon/reagent_containers/glass/metal_bucket/nanopaint
   materials: {iron: 200}
 
@@ -2968,9 +3104,23 @@
   materials: {fabric: 1875}
 
 - type: vgOriginTech
+  id: VgPowerCellMecha  # /obj/item/weapon/cell/high/mecha
+  tech: {powerstorage: 2}
+  materials: {iron: 700, glass: 60}
+
+- type: vgOriginTech
+  id: VgPowerCellSuper  # /obj/item/weapon/cell/super
+  tech: {powerstorage: 5}
+  materials: {iron: 700, glass: 70}
+
+- type: vgOriginTech
   id: VgProxSensor  # /obj/item/device/assembly/prox_sensor
   tech: {magnets: 1}
   materials: {iron: 800, glass: 200}
+
+- type: vgOriginTech
+  id: VgRackParts  # /obj/item/weapon/rack_parts
+  materials: {iron: 3750}
 
 - type: vgOriginTech
   id: VgRag  # /obj/item/weapon/reagent_containers/glass/rag
@@ -2990,6 +3140,10 @@
   id: VgScanningModule  # /obj/item/weapon/stock_parts/scanning_module
   tech: {magnets: 1}
   materials: {iron: 50, glass: 20}
+
+- type: vgOriginTech
+  id: VgScrewdriver  # /obj/item/tool/screwdriver
+  materials: {iron: 75}
 
 - type: vgOriginTech
   id: VgSheetWax1  # /obj/item/stack/sheet/wax
@@ -3035,6 +3189,26 @@
   materials: {iron: 15000, glass: 10000}
 
 - type: vgOriginTech
+  id: VgTableParts  # /obj/item/weapon/table_parts
+  materials: {iron: 3750}
+
+- type: vgOriginTech
+  id: VgTablePartsGlass  # /obj/item/weapon/table_parts/glass
+  materials: {glass: 3750}
+
+- type: vgOriginTech
+  id: VgTablePartsPoker  # /obj/item/weapon/table_parts/wood/poker
+  materials: {wood: 3750}
+
+- type: vgOriginTech
+  id: VgTablePartsReinforced  # /obj/item/weapon/table_parts/reinforced
+  materials: {iron: 7500}
+
+- type: vgOriginTech
+  id: VgTablePartsWood  # /obj/item/weapon/table_parts/wood
+  materials: {wood: 3750}
+
+- type: vgOriginTech
   id: VgTechDisk  # /obj/item/weapon/disk/tech_disk
   materials: {iron: 30, glass: 10}
 
@@ -3059,26 +3233,76 @@
   materials: {iron: 5000}
 
 - type: vgOriginTech
-  id: WeaponCapacitorRechargerCircuitboard  # /obj/item/weapon/circuitboard/small/recharger
-  tech: {powerstorage: 2, combat: 2}
-  materials: {glass: 1000}
-
-- type: vgOriginTech
-  id: Welder  # /obj/item/tool/weldingtool
+  id: VgWeldingtool  # /obj/item/tool/weldingtool
   tech: {engineering: 1}
   materials: {iron: 70, glass: 30}
 
 - type: vgOriginTech
-  id: WelderIndustrial  # /obj/item/tool/weldingtool/largetank
+  id: VgWeldingtoolEmpty  # /obj/item/tool/weldingtool/empty
+  tech: {engineering: 1}
+  materials: {iron: 70, glass: 30}
+
+- type: vgOriginTech
+  id: VgWeldingtoolExperimental  # /obj/item/tool/weldingtool/experimental
+  tech: {engineering: 4, plasmatech: 3}
+  materials: {iron: 70, glass: 120}
+
+- type: vgOriginTech
+  id: VgWeldingtoolExperimentalEmpty  # /obj/item/tool/weldingtool/experimental/empty
+  tech: {engineering: 4, plasmatech: 3}
+  materials: {iron: 70, glass: 120}
+
+- type: vgOriginTech
+  id: VgWeldingtoolGatling  # /obj/item/tool/weldingtool/gatling
+  tech: {engineering: 4}
+  materials: {iron: 18750, glass: 18750}
+
+- type: vgOriginTech
+  id: VgWeldingtoolGatlingEmpty  # /obj/item/tool/weldingtool/gatling/empty
+  tech: {engineering: 4}
+  materials: {iron: 18750, glass: 18750}
+
+- type: vgOriginTech
+  id: VgWeldingtoolHugetank  # /obj/item/tool/weldingtool/hugetank
+  tech: {engineering: 3}
+  materials: {iron: 70, glass: 120}
+
+- type: vgOriginTech
+  id: VgWeldingtoolHugetankEmpty  # /obj/item/tool/weldingtool/hugetank/empty
+  tech: {engineering: 3}
+  materials: {iron: 70, glass: 120}
+
+- type: vgOriginTech
+  id: VgWeldingtoolLargetank  # /obj/item/tool/weldingtool/largetank
   tech: {engineering: 2}
   materials: {iron: 70, glass: 60}
 
 - type: vgOriginTech
-  id: Wirecutter  # /obj/item/tool/wirecutters
+  id: VgWeldingtoolLargetankEmpty  # /obj/item/tool/weldingtool/largetank/empty
+  tech: {engineering: 2}
+  materials: {iron: 70, glass: 60}
+
+- type: vgOriginTech
+  id: VgWirecutters  # /obj/item/tool/wirecutters
   tech: {materials: 1, engineering: 1}
   materials: {iron: 80}
 
 - type: vgOriginTech
-  id: Wrench  # /obj/item/tool/wrench
+  id: VgWirecuttersScissors  # /obj/item/tool/wirecutters/scissors
+  tech: {materials: 1, engineering: 1}
+  materials: {iron: 80}
+
+- type: vgOriginTech
+  id: VgWrench  # /obj/item/tool/wrench
   tech: {materials: 1, engineering: 1}
   materials: {iron: 150}
+
+- type: vgOriginTech
+  id: VgWrenchSocket  # /obj/item/tool/wrench/socket
+  tech: {materials: 1, engineering: 1}
+  materials: {iron: 150}
+
+- type: vgOriginTech
+  id: WeaponCapacitorRechargerCircuitboard  # /obj/item/weapon/circuitboard/small/recharger
+  tech: {powerstorage: 2, combat: 2}
+  materials: {glass: 1000}

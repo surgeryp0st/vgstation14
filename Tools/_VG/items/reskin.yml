@@ -76,6 +76,8 @@
 - { vg: /obj/item/weapon/circuitboard/crew, id: VgCircuitboardCrew, ss14: CrewMonitoringComputerCircuitboard }
 - { vg: /obj/item/weapon/circuitboard/med_data, id: VgCircuitboardMedData, ss14: MedicalRecordsComputerCircuitboard }
 - { vg: /obj/item/weapon/circuitboard/power_control, id: VgCircuitboardPowerControl, ss14: APCElectronics }
+- { vg: /obj/item/weapon/circuitboard/air_alarm, id: VgCircuitboardAirAlarm, ss14: AirAlarmElectronics }
+- { vg: /obj/item/weapon/circuitboard/fire_alarm, id: VgCircuitboardFireAlarm, ss14: FireAlarmElectronics }
 - { vg: /obj/item/weapon/circuitboard/powermonitor, id: VgCircuitboardPowermonitor, ss14: PowerComputerCircuitboard }
 - { vg: /obj/item/weapon/circuitboard/protolathe, id: VgCircuitboardProtolathe, ss14: ProtolatheMachineCircuitboard }
 - { vg: /obj/item/weapon/circuitboard/rdconsole, id: VgCircuitboardRdconsole, ss14: ResearchComputerCircuitboard }

@@ -78,6 +78,12 @@ public sealed class VgMountedFrameSystem : EntitySystem
             return;
         }
 
+        // vg13 try_build() overrides (one APC to an area).
+        var attempt = new VgMountAttemptEvent(user, coords);
+        RaiseLocalEvent(ent, ref attempt);
+        if (attempt.Cancelled)
+            return;
+
         // vg13 New(loc, ndir): the object takes the wall's dir and is drawn onto it.
         var result = Spawn(ent.Comp.Result, coords);
         _transform.SetLocalRotation(result, dir.ToAngle());
@@ -165,3 +171,7 @@ public sealed class VgMountedFrameSystem : EntitySystem
         }, fuel: ent.Comp.Tool == VgToolUseSystem.Welder ? 1 : 0);
     }
 }
+
+/// <summary>Raised on a frame before it's mounted from <see cref="Coords"/>; cancel it to refuse (with a message).</summary>
+[ByRefEvent]
+public record struct VgMountAttemptEvent(EntityUid User, Robust.Shared.Map.EntityCoordinates Coords, bool Cancelled = false);

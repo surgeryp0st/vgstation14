@@ -44,7 +44,7 @@ STACK_RESULTS = {'VgWax': {'/obj/item/candle': 'VgCandleWax'}}
 for colour in ('Brown', 'White', 'Black'):
     STACK_RESULTS['VgFeather' + colour] = {path: base + colour for path, base in FEATHER.items()}
 # Results items.yml and mapping.yml don't name that have an SS14 counterpart.
-EXTRA = {'/obj/item/stack/tile/metal': 'FloorTileItemSteel', '/obj/item/mounted/frame/extinguisher_cabinet': 'VgExtinguisherCabinetFrame', '/obj/item/stack/tile/wood': 'FloorTileItemWood',
+EXTRA = {'/obj/item/stack/tile/metal': 'FloorTileItemSteel', '/obj/item/mounted/frame/extinguisher_cabinet': 'VgExtinguisherCabinetFrame', '/obj/item/mounted/frame/apc_frame': 'VgApcFrame', '/obj/item/mounted/frame/alarm_frame': 'VgAirAlarmFrame', '/obj/item/mounted/frame/firealarm': 'VgFireAlarmFrame', '/obj/item/stack/tile/wood': 'FloorTileItemWood',
          '/obj/item/stack/conveyor_assembly': 'ConveyorBeltAssembly',
          '/obj/structure/reagent_dispensers/cauldron': 'VgCauldron',
          '/obj/structure/reagent_dispensers/cauldron/barrel': 'VgMetalBarrel',
