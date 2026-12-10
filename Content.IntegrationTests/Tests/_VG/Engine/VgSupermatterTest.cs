@@ -16,7 +16,7 @@ namespace Content.IntegrationTests.Tests._VG.Engine;
 /// <summary>
 ///     vg13's supermatter: breathing hot oxygen it gains power, is damaged by the heat and gives back plasma and oxygen;
 ///     an item touched to it is dust and powers it; its monitoring computer with the same ID tag shows it; past its
-///     explosion point it explodes.
+///     explosion point it explodes, starting the supermatter cascade.
 /// </summary>
 public sealed class VgSupermatterTest : InteractionTest
 {
@@ -86,6 +86,8 @@ public sealed class VgSupermatterTest : InteractionTest
         Assert.That(IsUiOpen(VgNanoUiKey.Key), "the monitor's panel opens");
         Assert.That(SEntMan.System<VgSupermatterSystem>().SensorValue(monitor, "engine", "damage"), Is.EqualTo(comp.Damage));
 
+        // Its explosion starts the cascade (VgCascadeTest), which needs somewhere for the rift.
+        await Server.WaitPost(() => SEntMan.SpawnEntity("VgCascadeExit", MapData.GridCoords));
         await Server.WaitPost(() => comp.Damage = comp.ExplosionPoint + 1);
         await RunSeconds(3);
         Assert.That(SEntMan.Deleted(sm), "past its explosion point it explodes");

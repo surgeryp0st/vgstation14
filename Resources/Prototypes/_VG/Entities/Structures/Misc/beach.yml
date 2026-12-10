@@ -1,0 +1,77 @@
+# vg13's beach decor (game/objects/effects/overlays.dm, turfs/unsimulated/beach.dm), on the rift beach.
+
+# vg13 /obj/effect/overlay/palmtree_r.
+- type: entity
+  id: VgPalmTree
+  name: Palm tree
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 1000
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Sprite
+    sprite: _VG/misc/beach2.rsi
+    drawdepth: Overdoors
+    offset: 0,0.5
+    state: palm1
+
+# vg13 /obj/effect/overlay/palmtree_l.
+- type: entity
+  parent: VgPalmTree
+  id: VgPalmTreeLeft
+  components:
+  - type: Sprite
+    state: palm2
+
+# vg13 /obj/effect/overlay/coconut.
+- type: entity
+  id: VgCoconuts
+  name: Coconuts
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/misc/beach.rsi
+    drawdepth: SmallObjects
+    state: coconuts
+
+# vg13 /turf/unsimulated/beach/water/deep is dense: nobody wades out of the beach.
+- type: entity
+  id: VgDeepWaterBlocker
+  name: deep water
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 1000
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer

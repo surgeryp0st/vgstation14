@@ -117,4 +117,5 @@ def wants_look(path, rule):
     """Floors whose picture comes from the map: not walls (plating under an object), not space, not terrain that
     picks its own icon when the round starts."""
     return (rule is not None and "proto" not in rule and rule.get("look", True) and rule["tile"] != "Space"
-            and (path.startswith("/turf/simulated/floor") or path.startswith("/turf/unsimulated/floor")))
+            and (path.startswith("/turf/simulated/floor") or path.startswith("/turf/unsimulated/floor")
+                 or path.startswith("/turf/unsimulated/beach")))

@@ -35,6 +35,12 @@ tiles:
   /turf/unsimulated/floor/planetary/sand: {tile: FloorAsteroidSand, look: false}
   /turf/unsimulated/floor/planetary/concrete: {tile: FloorConcrete}
   /turf/unsimulated/beach/sand: {tile: FloorAsteroidSand}
+  # The rift beach's water is sand with vg13's picture; deep water stops you.
+  /turf/unsimulated/beach/water: {tile: FloorAsteroidSand}
+  /turf/unsimulated/beach/water/deep: {tile: FloorAsteroidSand, also: VgDeepWaterBlocker}
+  /turf/unsimulated/beach/shallows: {tile: FloorAsteroidSand}
+  # vg13 draws the coastline 64 px tall over the tile north of it: sand here.
+  /turf/unsimulated/beach/coastline: {tile: VgFloorAsteroidSandSand, look: false}
   /turf/unsimulated/floor/asteroid: {tile: FloorAsteroidSand, look: false}
   /turf/unsimulated/floor/snow: {tile: FloorSnow, look: false}
   /turf/unsimulated/floor/snow/asphalt: {tile: FloorConcrete}
@@ -53,6 +59,9 @@ tiles:
 atoms:
   /area: {drop: true}
   /obj/effect/decal: {drop: true}
+  /obj/effect/overlay/palmtree_r: {proto: VgPalmTree}
+  /obj/effect/overlay/palmtree_l: {proto: VgPalmTreeLeft}
+  /obj/effect/overlay/coconut: {proto: VgCoconuts}
   # Drawn on the floor: SS14 decals with vg13's pictures (gen_decor.py). Dirt, cobwebs and the like can be cleaned off.
   /obj/effect/decal/warning_stripes: {decal: true}
   /obj/effect/decal/cleanable: {decal: true, cleanable: true}
@@ -107,6 +116,9 @@ atoms:
     names:
       JoinLate: SpawnPointLatejoin
       Observer-Start: SpawnPointObserver
+      # vg13's supermatter cascade: where its rift may open, and where the rift sends people on the rift beach.
+      bluespacerift: VgCascadeExit
+      endgame_exit: VgCascadeSafespawn
   /obj/abstract: {drop: true}
   # Wall signs: an entity for each type and icon_state on a map, with vg13's name, description and sprite
   # (gen_decor.py). A poster picks its design when the round starts, as in vg13.

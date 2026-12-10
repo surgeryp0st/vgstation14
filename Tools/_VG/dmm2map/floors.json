@@ -9,6 +9,8 @@
 "FloorArcadeBlue|icons/turf/floors.dmi|bcarpet07|2": "VgFloorArcadeBlueBcarpet07",
 "FloorArcadeBlue|icons/turf/floors.dmi|bcarpet08|2": "VgFloorArcadeBlueBcarpet08",
 "FloorArcadeBlue|icons/turf/floors.dmi|bcarpet09|2": "VgFloorArcadeBlueBcarpet09",
+"FloorAsteroidSand|icons/misc/beach.dmi|sand|2": "VgFloorAsteroidSandSand",
+"FloorAsteroidSand|icons/misc/beach.dmi|water|2": "VgFloorAsteroidSandWater",
 "FloorBlueCircuit|icons/turf/floors.dmi|bcircuitoff|2": "VgFloorBlueCircuitBcircuitoff",
 "FloorBlueCircuit|icons/turf/floors.dmi|bcircuit|2": "VgFloorBlueCircuitBcircuit",
 "FloorBlueCircuit|icons/turf/floors.dmi|dark|2": "VgFloorBlueCircuitDark",

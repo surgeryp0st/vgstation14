@@ -92,6 +92,24 @@
   edgeSprites: {}
 
 - type: tile
+  id: VgFloorAsteroidSandSand
+  parent: FloorAsteroidSand
+  sprite: /Textures/_VG/Tiles/floors/floorasteroidsandsand.png
+  variants: 1
+  placementVariants: [ 1.0 ]
+  allowRotationMirror: false
+  edgeSprites: {}
+
+- type: tile
+  id: VgFloorAsteroidSandWater
+  parent: FloorAsteroidSand
+  sprite: /Textures/_VG/Tiles/floors/floorasteroidsandwater.png
+  variants: 1
+  placementVariants: [ 1.0 ]
+  allowRotationMirror: false
+  edgeSprites: {}
+
+- type: tile
   id: VgFloorBlueCircuitBcircuit
   parent: FloorBlueCircuit
   sprite: /Textures/_VG/Tiles/floors/floorbluecircuitbcircuit.png

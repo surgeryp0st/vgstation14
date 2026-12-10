@@ -1,0 +1,10 @@
+13	/obj/structure/flora/rock
+10	/obj/structure/flora/ausbushes/grassybush
+6	/obj/structure/flora/ausbushes/sparsegrass
+5	/obj/structure/flora/ausbushes/fullgrass
+3	/obj/structure/flora/ausbushes/fernybush
+1	/obj/structure/flora/ausbushes
+1	/obj/structure/flora/rock/pile
+1	/obj/structure/reagent_dispensers/cauldron/barrel/wood
+1	/obj/item/weapon/storage/fancy/beer_box
+1	/obj/machinery/door/mineral/wood/log

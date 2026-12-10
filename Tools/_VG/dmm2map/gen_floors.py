@@ -37,7 +37,8 @@ def main():
     looks = vg_look.Looks(args.vg13, prefixes=("/turf",))
 
     seen = collections.Counter()
-    for path in sorted(glob.glob(os.path.join(args.vg13, "maps", "*.dmm"))):
+    maps = glob.glob(os.path.join(args.vg13, "maps", "*.dmm")) + glob.glob(os.path.join(args.vg13, "maps", "misc", "riftbeach*.dmm"))
+    for path in sorted(maps):
         defs, grid = dmm.parse(path)
         used = collections.Counter(grid.values())
         for key, n in used.items():

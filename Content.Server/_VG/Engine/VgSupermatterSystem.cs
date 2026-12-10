@@ -54,6 +54,7 @@ public sealed class VgSupermatterSystem : EntitySystem
     [Dependency] private Content.Server._VG.Areas.VgAreaSystem _areas = default!;
     [Dependency] private AtmosphereSystem _atmos = default!;
     [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private VgCascadeSystem _cascade = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private ExamineSystemShared _examine = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -320,6 +321,8 @@ public sealed class VgSupermatterSystem : EntitySystem
 
         // vg13 shard explode(): everyone hears it.
         _audio.PlayGlobal(Delamination, Filter.BroadcastMap(at.MapId), true);
+        // vg13 explode(): a supermatter sea where it was, and the universe starts to end.
+        _cascade.Start(at);
         var power = c.ExplosionPower;
         _explosion.Explode(at, power, power * 2, power * 3, user);
         _emp.EmpPulse(at, 100, 50000, TimeSpan.FromSeconds(60));
@@ -402,15 +405,10 @@ public sealed class VgSupermatterSystem : EntitySystem
     {
         if (TerminatingOrDeleted(target))
             return;
-        var living = HasComp<MobStateComponent>(target);
         var at = _transform.GetMapCoordinates(ent);
-        if (living)
-        {
-            Log.Info($"{ToPrettyString(target)} was dusted by {ToPrettyString(ent)}.");
-            SpawnAtPosition(Remains, Transform(target).Coordinates);
+        if (HasComp<MobStateComponent>(target))
             ent.Comp.Power += 200;
-        }
-        QueueDel(target);
+        Dust(ent, target);
         ent.Comp.Power += 200;
 
         foreach (var mob in _lookup.GetEntitiesInRange<MobStateComponent>(at, 10.5f))
@@ -420,6 +418,19 @@ public sealed class VgSupermatterSystem : EntitySystem
             _radiation.Irradiate(mob.Owner, 75 * MathF.Sqrt(1 / (Distance(mob, at) + 1)));
             _vgPopup.Self(mob, Loc.GetString("vg-supermatter-radiation-burns", ("target", ent)), null);
         }
+    }
+
+    /// <summary>vg13 supermatter_act(): the living turn to ash, things are gone.</summary>
+    public void Dust(EntityUid source, EntityUid target)
+    {
+        if (TerminatingOrDeleted(target))
+            return;
+        if (HasComp<MobStateComponent>(target))
+        {
+            Log.Info($"{ToPrettyString(target)} was dusted by {ToPrettyString(source)}.");
+            SpawnAtPosition(Remains, Transform(target).Coordinates);
+        }
+        QueueDel(target);
     }
 
     /// <summary>vg13 bullet_act(): bullets damage it, other shots power it.</summary>

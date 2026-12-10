@@ -1,0 +1,5 @@
+1	/obj/item/clothing/head/collectable/paper
+1	/obj/item/clothing/under/rainbow
+1	/obj/item/clothing/head/collectable/petehat
+1	/obj/machinery/media/jukebox/superjuke
+1	/obj/item/weapon/beach_ball

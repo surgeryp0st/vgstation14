@@ -49,6 +49,7 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
      */
 
     [Dependency] private Content.Server._VG.Shuttles.VgEscapeShuttleSystem _vgEscape = default!; // VG
+    [Dependency] private Content.Server._VG.Engine.VgCascadeSystem _vgCascade = default!; // VG
     [Dependency] private IAdminLogManager _logger = default!;
     [Dependency] private IAdminManager _admin = default!;
     [Dependency] private IGameTiming _timing = default!;

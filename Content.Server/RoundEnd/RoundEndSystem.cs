@@ -38,6 +38,7 @@ namespace Content.Server.RoundEnd
         [Dependency] private EmergencyShuttleSystem _shuttle = default!;
         [Dependency] private SharedAudioSystem _audio = default!;
         [Dependency] private ServerStationSystem _stationSystem = default!;
+        [Dependency] private Content.Server._VG.Engine.VgCascadeSystem _vgCascade = default!; // VG
 
         public TimeSpan DefaultCooldownDuration { get; set; } = TimeSpan.FromSeconds(30);
 
@@ -171,6 +172,9 @@ namespace Content.Server.RoundEnd
                 return;
 
             if (checkCooldown && _cooldownTokenSource != null)
+                return;
+
+            if (!_vgCascade.OnShuttleCall(requester)) // VG: no shuttle call while the universe ends (vg13 supermatter cascade)
                 return;
 
             if (_countdownTokenSource != null)

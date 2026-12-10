@@ -131,6 +131,9 @@ public sealed partial class EmergencyShuttleSystem
             return;
         }
 
+        if (_vgCascade.ShuttleFrozen) // VG: vg13 force_shutdown(): the shuttle stays where it is during a supermatter cascade
+            return;
+
         _consoleAccumulator -= frameTime;
 
         // No early launch but we're under the timer.

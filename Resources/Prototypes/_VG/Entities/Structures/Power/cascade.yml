@@ -1,0 +1,96 @@
+# vg13's supermatter cascade (game/gamemodes/endgame/supermatter_cascade): VgCascadeSystem.
+
+# vg13 /turf/unsimulated/wall/supermatter: it spreads, and touching it is the end.
+- type: entity
+  id: VgSupermatterSea
+  name: Supermatter Sea
+  description: THE END IS right now actually.
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 1000
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+  - type: Sprite
+    sprite: _VG/turf/space.rsi
+    drawdepth: Overlays
+    layers:
+    - state: bluespacecrystal1
+      map: ["base"]
+      shader: unshaded
+  - type: RandomSprite
+    available:
+    - base:
+        bluespacecrystal1: ""
+        bluespacecrystal2: ""
+        bluespacecrystal3: ""
+  - type: PointLight
+    radius: 5
+    energy: 2
+    color: "#0066FF"
+  - type: VgSupermatterSea
+
+# vg13 /turf/unsimulated/wall/supermatter/no_spread.
+- type: entity
+  parent: VgSupermatterSea
+  id: VgSupermatterSeaNoSpread
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VgSupermatterSea
+    availableDirections: []
+
+# vg13 /obj/machinery/singularity/narsie/large/exit: the way out to the rift beach.
+- type: entity
+  id: VgBluespaceRift
+  name: Bluespace Rift
+  description: NO TIME TO EXPLAIN, JUMP IN!
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clickable
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/rift.rsi
+    drawdepth: Overlays
+    layers:
+    - state: rift
+      shader: unshaded
+  - type: VgBluespaceRift
+
+# vg13's "bluespacerift" landmark: where a cascade's rift may open.
+- type: entity
+  parent: MarkerBase
+  id: VgCascadeExit
+  name: bluespace rift landmark
+  components:
+  - type: Sprite
+    sprite: Markers/cross.rsi
+    layers:
+    - state: blue
+  - type: VgCascadeExit
+
+# vg13's "endgame_exit" landmark on the rift beach: where the rift sends people.
+- type: entity
+  parent: MarkerBase
+  id: VgCascadeSafespawn
+  name: rift beach landmark
+  components:
+  - type: Sprite
+    sprite: Markers/cross.rsi
+    layers:
+    - state: green
+  - type: VgCascadeSafespawn

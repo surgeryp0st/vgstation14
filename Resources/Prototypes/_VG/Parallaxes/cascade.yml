@@ -1,0 +1,10 @@
+# vg13's supermatter cascade (convert_parallax(), OverlayAndAmbientSet()): space is #0066FF with end01 on each turf.
+# VgCascadeSystem sets it on every map.
+- type: parallax
+  id: VgCascade
+  layers:
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/_VG/Parallaxes/vg_cascade.png"
+      slowness: 0
+  layersLQUseHQ: true

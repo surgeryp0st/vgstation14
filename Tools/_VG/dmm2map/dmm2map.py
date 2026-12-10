@@ -173,7 +173,7 @@ class Rules:
                 for name, proto in (v.get("names") or {}).items():
                     if proto not in entities:
                         bad.append(f"{k} {name}: unknown entity {proto}")
-                for key in ("proto", "open"):
+                for key in ("proto", "open", "also"):
                     if key in v and v[key] not in entities:
                         bad.append(f"{k}: unknown entity {v[key]}")
                 if "tile" in v and v["tile"] not in tiles:
@@ -732,6 +732,9 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None, area=None
                 if "proto" in rule:
                     walls.add((gx, gy))
                     placed[rule["proto"]].append((gx, gy, 0.0))
+                if "also" in rule:
+                    # Something that comes with the turf, such as what makes deep water impassable.
+                    placed[rule["also"]].append((gx, gy, 0.0))
             elif a.path.startswith("/area"):
                 areas[(gx, gy)] = a.path
             else:
