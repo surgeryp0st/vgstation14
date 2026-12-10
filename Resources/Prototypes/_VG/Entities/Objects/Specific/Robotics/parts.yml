@@ -2,111 +2,111 @@
 
 # vg13 /obj/item/mecha_parts/chassis/clarke
 - type: entity
-  parent: BaseItem
+  parent: VgMechaChassisBase
   id: VgMechaChassisClarke
   name: "Clarke Chassis"
   components:
   - type: Sprite
     sprite: _VG/mecha/mech_construct.rsi
     state: "backbone"
-  - type: Item
-    size: Ginormous
+  - type: VgBuild
+    build: VgMechaChassisClarke
 
 # vg13 /obj/item/mecha_parts/chassis/durand
 - type: entity
-  parent: BaseItem
+  parent: VgMechaChassisBase
   id: VgMechaChassisDurand
   name: "Durand Chassis"
   components:
   - type: Sprite
     sprite: _VG/mecha/mech_construct.rsi
     state: "backbone"
-  - type: Item
-    size: Ginormous
+  - type: VgBuild
+    build: VgMechaChassisDurand
 
 # vg13 /obj/item/mecha_parts/chassis/firefighter
 - type: entity
-  parent: BaseItem
+  parent: VgMechaChassisBase
   id: VgMechaChassisFirefighter
   name: "Firefighter Chassis"
   components:
   - type: Sprite
     sprite: _VG/mecha/mech_construct.rsi
     state: "backbone"
-  - type: Item
-    size: Ginormous
+  - type: VgBuild
+    build: VgMechaChassisFirefighter
 
 # vg13 /obj/item/mecha_parts/chassis/gygax
 - type: entity
-  parent: BaseItem
+  parent: VgMechaChassisBase
   id: VgMechaChassisGygax
   name: "Gygax Chassis"
   components:
   - type: Sprite
     sprite: _VG/mecha/mech_construct.rsi
     state: "backbone"
-  - type: Item
-    size: Ginormous
+  - type: VgBuild
+    build: VgMechaChassisGygax
 
 # vg13 /obj/item/mecha_parts/chassis/honker
 - type: entity
-  parent: BaseItem
+  parent: VgMechaChassisBase
   id: VgMechaChassisHonker
   name: "H.O.N.K Chassis"
   components:
   - type: Sprite
     sprite: _VG/mecha/mech_construct.rsi
     state: "backbone"
-  - type: Item
-    size: Ginormous
+  - type: VgBuild
+    build: VgMechaChassisHonker
 
 # vg13 /obj/item/mecha_parts/chassis/marauder
 - type: entity
-  parent: BaseItem
+  parent: VgMechaChassisBase
   id: VgMechaChassisMarauder
   name: "Marauder Chassis"
   components:
   - type: Sprite
     sprite: _VG/mecha/mech_construct.rsi
     state: "backbone"
-  - type: Item
-    size: Ginormous
+  - type: VgBuild
+    build: VgMechaChassisMarauder
 
 # vg13 /obj/item/mecha_parts/chassis/odysseus
 - type: entity
-  parent: BaseItem
+  parent: VgMechaChassisBase
   id: VgMechaChassisOdysseus
   name: "Odysseus Chassis"
   components:
   - type: Sprite
     sprite: _VG/mecha/mech_construct.rsi
     state: "backbone"
-  - type: Item
-    size: Ginormous
+  - type: VgBuild
+    build: VgMechaChassisOdysseus
 
 # vg13 /obj/item/mecha_parts/chassis/phazon
 - type: entity
-  parent: BaseItem
+  parent: VgMechaChassisBase
   id: VgMechaChassisPhazon
   name: "Phazon Chassis"
   components:
   - type: Sprite
     sprite: _VG/mecha/mech_construct.rsi
     state: "backbone"
-  - type: Item
-    size: Ginormous
+  - type: VgBuild
+    build: VgMechaChassisPhazon
 
 # vg13 /obj/item/mecha_parts/chassis/ripley
 - type: entity
-  parent: BaseItem
+  parent: VgMechaChassisBase
   id: VgMechaChassisRipley
   name: "Ripley Chassis"
   components:
   - type: Sprite
     sprite: _VG/mecha/mech_construct.rsi
     state: "backbone"
-  - type: Item
-    size: Ginormous
+  - type: VgBuild
+    build: VgMechaChassisRipley
 
 # vg13 /obj/item/mecha_parts/chassis/roswell
 - type: entity
@@ -1108,3 +1108,291 @@
     state: "robo_suit"
   - type: Item
     size: Normal
+
+# vg13 /obj/item/weapon/circuitboard/mecha/clarke/main
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaClarkeMain
+  name: "Circuit board (Clarke Central Control module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mainboard"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/clarke/peripherals
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaClarkePeripherals
+  name: "Circuit board (Clarke Peripherals Control module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mcontroller"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/durand/main
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaDurandMain
+  name: "Circuit board (Durand Central Control module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mainboard"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/durand/peripherals
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaDurandPeripherals
+  name: "Circuit board (Durand Peripherals Control module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mcontroller"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/durand/targeting
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaDurandTargeting
+  name: "Circuit board (Durand Weapon Control and Targeting module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mcontroller"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/gygax/main
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaGygaxMain
+  name: "Circuit board (Gygax Central Control module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mainboard"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/gygax/peripherals
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaGygaxPeripherals
+  name: "Circuit board (Gygax Peripherals Control module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mcontroller"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/gygax/targeting
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaGygaxTargeting
+  name: "Circuit board (Gygax Weapon Control and Targeting module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mcontroller"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/honker/main
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaHonkerMain
+  name: "Circuit board (H.O.N.K Central Control module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mainboard"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/honker/peripherals
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaHonkerPeripherals
+  name: "Circuit board (H.O.N.K Peripherals Control module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mcontroller"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/honker/targeting
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaHonkerTargeting
+  name: "Circuit board (H.O.N.K Weapon Control and Targeting module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mcontroller"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/marauder/main
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaMarauderMain
+  name: "Circuit board (Marauder Central Control module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mainboard"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/marauder/peripherals
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaMarauderPeripherals
+  name: "Circuit board (Marauder Peripherals Control module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mcontroller"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/marauder/targeting
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaMarauderTargeting
+  name: "Circuit board (Marauder Weapon Control and Targeting module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mcontroller"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/odysseus/main
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaOdysseusMain
+  name: "Circuit board (Odysseus Central Control module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mainboard"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/odysseus/peripherals
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaOdysseusPeripherals
+  name: "Circuit board (Odysseus Peripherals Control module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mcontroller"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/phazon/main
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaPhazonMain
+  name: "Circuit board (Phazon Central Control module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mainboard"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/phazon/peripherals
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaPhazonPeripherals
+  name: "Circuit board (Phazon Peripherals Control module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mcontroller"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/pod
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaPod
+  name: "Circuit board (Space Pod Mainboard)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mainboard"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/ripley/main
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaRipleyMain
+  name: "Circuit board (Ripley Central Control module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mainboard"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/ripley/peripherals
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaRipleyPeripherals
+  name: "Circuit board (Ripley Peripherals Control module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mcontroller"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/roswell/main
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaRoswellMain
+  name: "Circuit board (Roswell Central Control module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mainboard"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/roswell/peripherals
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaRoswellPeripherals
+  name: "Circuit board (Roswell Peripherals Control module)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mcontroller"
+  - type: Item
+    size: Small
+
+# vg13 /obj/item/weapon/circuitboard/mecha/transitpod
+- type: entity
+  parent: BaseItem
+  id: VgCircuitboardMechaTransitpod
+  name: "Circuit board (Transit tube pod)"
+  components:
+  - type: Sprite
+    sprite: _VG/obj/module.rsi
+    state: "mainboard"
+  - type: Item
+    size: Small

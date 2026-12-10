@@ -8,6 +8,12 @@
   },
   "states": [
     {
+      "name": "mainboard"
+    },
+    {
+      "name": "mcontroller"
+    },
+    {
       "name": "cyborg_upgrade"
     }
   ]

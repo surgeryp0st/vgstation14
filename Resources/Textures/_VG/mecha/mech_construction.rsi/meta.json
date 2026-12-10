@@ -1,0 +1,429 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/mecha/mech_construction.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "gygax0"
+    },
+    {
+      "name": "gygax1"
+    },
+    {
+      "name": "gygax2"
+    },
+    {
+      "name": "gygax3"
+    },
+    {
+      "name": "gygax4"
+    },
+    {
+      "name": "gygax5"
+    },
+    {
+      "name": "gygax6"
+    },
+    {
+      "name": "gygax7"
+    },
+    {
+      "name": "gygax8"
+    },
+    {
+      "name": "gygax9"
+    },
+    {
+      "name": "gygax10"
+    },
+    {
+      "name": "gygax11"
+    },
+    {
+      "name": "gygax12"
+    },
+    {
+      "name": "gygax13"
+    },
+    {
+      "name": "gygax14"
+    },
+    {
+      "name": "gygax15"
+    },
+    {
+      "name": "gygax16"
+    },
+    {
+      "name": "gygax17",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "gygax18"
+    },
+    {
+      "name": "gygax19"
+    },
+    {
+      "name": "ripley0"
+    },
+    {
+      "name": "ripley1"
+    },
+    {
+      "name": "ripley2"
+    },
+    {
+      "name": "ripley3"
+    },
+    {
+      "name": "ripley4"
+    },
+    {
+      "name": "ripley5"
+    },
+    {
+      "name": "ripley6"
+    },
+    {
+      "name": "ripley7"
+    },
+    {
+      "name": "ripley8"
+    },
+    {
+      "name": "ripley9"
+    },
+    {
+      "name": "ripley10"
+    },
+    {
+      "name": "ripley11",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "ripley12"
+    },
+    {
+      "name": "ripley13"
+    },
+    {
+      "name": "firefighter0"
+    },
+    {
+      "name": "odysseus0"
+    },
+    {
+      "name": "odysseus1"
+    },
+    {
+      "name": "odysseus2"
+    },
+    {
+      "name": "odysseus3"
+    },
+    {
+      "name": "odysseus4"
+    },
+    {
+      "name": "odysseus5"
+    },
+    {
+      "name": "odysseus6"
+    },
+    {
+      "name": "odysseus7"
+    },
+    {
+      "name": "odysseus8"
+    },
+    {
+      "name": "odysseus9"
+    },
+    {
+      "name": "odysseus10"
+    },
+    {
+      "name": "odysseus11",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "odysseus12"
+    },
+    {
+      "name": "odysseus13"
+    },
+    {
+      "name": "phazon0"
+    },
+    {
+      "name": "phazon1"
+    },
+    {
+      "name": "phazon2"
+    },
+    {
+      "name": "phazon3"
+    },
+    {
+      "name": "phazon4"
+    },
+    {
+      "name": "phazon5"
+    },
+    {
+      "name": "phazon6"
+    },
+    {
+      "name": "phazon7"
+    },
+    {
+      "name": "phazon8"
+    },
+    {
+      "name": "phazon9"
+    },
+    {
+      "name": "phazon10"
+    },
+    {
+      "name": "phazon11"
+    },
+    {
+      "name": "phazon12"
+    },
+    {
+      "name": "phazon13",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "phazon14"
+    },
+    {
+      "name": "phazon15"
+    },
+    {
+      "name": "durand0"
+    },
+    {
+      "name": "durand1"
+    },
+    {
+      "name": "durand2"
+    },
+    {
+      "name": "durand3"
+    },
+    {
+      "name": "durand4"
+    },
+    {
+      "name": "durand5"
+    },
+    {
+      "name": "durand6"
+    },
+    {
+      "name": "durand7"
+    },
+    {
+      "name": "durand8"
+    },
+    {
+      "name": "durand9"
+    },
+    {
+      "name": "durand10"
+    },
+    {
+      "name": "durand11"
+    },
+    {
+      "name": "durand12"
+    },
+    {
+      "name": "durand13"
+    },
+    {
+      "name": "durand14"
+    },
+    {
+      "name": "durand15"
+    },
+    {
+      "name": "durand16"
+    },
+    {
+      "name": "durand17",
+      "delays": [
+        [
+          0.5,
+          0.1,
+          0.1,
+          0.2,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "durand18"
+    },
+    {
+      "name": "durand19"
+    },
+    {
+      "name": "marauder0"
+    },
+    {
+      "name": "marauder1"
+    },
+    {
+      "name": "marauder2"
+    },
+    {
+      "name": "marauder3"
+    },
+    {
+      "name": "marauder4"
+    },
+    {
+      "name": "marauder5"
+    },
+    {
+      "name": "marauder6"
+    },
+    {
+      "name": "marauder7"
+    },
+    {
+      "name": "marauder8"
+    },
+    {
+      "name": "marauder9"
+    },
+    {
+      "name": "marauder10"
+    },
+    {
+      "name": "marauder11"
+    },
+    {
+      "name": "marauder12"
+    },
+    {
+      "name": "marauder13"
+    },
+    {
+      "name": "marauder14"
+    },
+    {
+      "name": "marauder15"
+    },
+    {
+      "name": "marauder16"
+    },
+    {
+      "name": "marauder17",
+      "delays": [
+        [
+          0.5,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "marauder18"
+    },
+    {
+      "name": "marauder19"
+    },
+    {
+      "name": "clarke0"
+    },
+    {
+      "name": "clarke1"
+    },
+    {
+      "name": "clarke2"
+    },
+    {
+      "name": "clarke3"
+    },
+    {
+      "name": "clarke4"
+    },
+    {
+      "name": "clarke5"
+    },
+    {
+      "name": "clarke6"
+    },
+    {
+      "name": "clarke7"
+    },
+    {
+      "name": "clarke8"
+    },
+    {
+      "name": "clarke9"
+    },
+    {
+      "name": "clarke10"
+    },
+    {
+      "name": "clarke11",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.3,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "clarke12"
+    },
+    {
+      "name": "clarke13"
+    }
+  ]
+}

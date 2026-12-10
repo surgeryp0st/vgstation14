@@ -96,6 +96,35 @@
         layer:
         - TableLayer
 
+# vg13 /obj/item/mecha_parts/chassis: what an exosuit is built on (VgBuild; the steps are mech_build.yml). Its hand
+# does nothing (attack_hand), so it's pulled rather than carried, and it's walked over until the parts are on.
+- type: entity
+  abstract: true
+  id: VgMechaChassisBase
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+  - type: Appearance
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Pullable
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 200
+        hard: false
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
 # vg13 /obj/item/weapon/cell/high/mecha: the cell an exosuit is built with, 15000 units of 0.72 J.
 - type: entity
   parent: PowerCellHigh

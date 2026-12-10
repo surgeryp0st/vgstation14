@@ -17,52 +17,109 @@
       "name": "gygax_harness"
     },
     {
+      "name": "gygax_harness+o"
+    },
+    {
       "name": "gygax_head"
+    },
+    {
+      "name": "gygax_head+o"
     },
     {
       "name": "gygax_r_arm"
     },
     {
+      "name": "gygax_r_arm+o"
+    },
+    {
       "name": "gygax_l_arm"
+    },
+    {
+      "name": "gygax_l_arm+o"
     },
     {
       "name": "gygax_r_leg"
     },
     {
+      "name": "gygax_r_leg+o"
+    },
+    {
       "name": "gygax_l_leg"
+    },
+    {
+      "name": "gygax_l_leg+o"
+    },
+    {
+      "name": "firesuit+o"
     },
     {
       "name": "ripley_harness"
     },
     {
+      "name": "ripley_harness+o"
+    },
+    {
       "name": "ripley_r_arm"
+    },
+    {
+      "name": "ripley_r_arm+o"
     },
     {
       "name": "ripley_l_arm"
     },
     {
+      "name": "ripley_l_arm+o"
+    },
+    {
       "name": "ripley_r_leg"
+    },
+    {
+      "name": "ripley_r_leg+o"
     },
     {
       "name": "ripley_l_leg"
     },
     {
+      "name": "ripley_l_leg+o"
+    },
+    {
+      "name": "honker_chassis"
+    },
+    {
       "name": "honker_harness"
+    },
+    {
+      "name": "honker_harness+o"
     },
     {
       "name": "honker_head"
     },
     {
+      "name": "honker_head+o"
+    },
+    {
       "name": "honker_r_arm"
+    },
+    {
+      "name": "honker_r_arm+o"
     },
     {
       "name": "honker_l_arm"
     },
     {
+      "name": "honker_l_arm+o"
+    },
+    {
       "name": "honker_r_leg"
     },
     {
+      "name": "honker_r_leg+o"
+    },
+    {
       "name": "honker_l_leg"
+    },
+    {
+      "name": "honker_l_leg+o"
     },
     {
       "name": "phazon_phase_array",
@@ -77,19 +134,37 @@
       ]
     },
     {
+      "name": "phazon_harness+o"
+    },
+    {
       "name": "phazon_harness"
+    },
+    {
+      "name": "phazon_head+o"
     },
     {
       "name": "phazon_head"
     },
     {
+      "name": "phazon_r_arm+o"
+    },
+    {
       "name": "phazon_r_arm"
+    },
+    {
+      "name": "phazon_l_arm+o"
     },
     {
       "name": "phazon_l_arm"
     },
     {
+      "name": "phazon_r_leg+o"
+    },
+    {
       "name": "phazon_r_leg"
+    },
+    {
+      "name": "phazon_l_leg+o"
     },
     {
       "name": "phazon_l_leg"
@@ -98,19 +173,37 @@
       "name": "odysseus_torso"
     },
     {
+      "name": "odysseus_torso+o"
+    },
+    {
       "name": "odysseus_head"
+    },
+    {
+      "name": "odysseus_head+o"
     },
     {
       "name": "odysseus_r_arm"
     },
     {
+      "name": "odysseus_r_arm+o"
+    },
+    {
       "name": "odysseus_l_arm"
+    },
+    {
+      "name": "odysseus_l_arm+o"
     },
     {
       "name": "odysseus_r_leg"
     },
     {
+      "name": "odysseus_r_leg+o"
+    },
+    {
       "name": "odysseus_l_leg"
+    },
+    {
+      "name": "odysseus_l_leg+o"
     },
     {
       "name": "durand_armour"
@@ -119,19 +212,37 @@
       "name": "durand_harness"
     },
     {
+      "name": "durand_harness+o"
+    },
+    {
       "name": "durand_head"
+    },
+    {
+      "name": "durand_head+o"
     },
     {
       "name": "durand_r_arm"
     },
     {
+      "name": "durand_r_arm+o"
+    },
+    {
       "name": "durand_l_arm"
+    },
+    {
+      "name": "durand_l_arm+o"
     },
     {
       "name": "durand_r_leg"
     },
     {
+      "name": "durand_r_leg+o"
+    },
+    {
       "name": "durand_l_leg"
+    },
+    {
+      "name": "durand_l_leg+o"
     },
     {
       "name": "marauder_armour"
@@ -140,37 +251,73 @@
       "name": "marauder_harness"
     },
     {
+      "name": "marauder_harness+o"
+    },
+    {
       "name": "marauder_head"
+    },
+    {
+      "name": "marauder_head+o"
     },
     {
       "name": "marauder_l_arm"
     },
     {
+      "name": "marauder_l_arm+o"
+    },
+    {
       "name": "marauder_r_arm"
+    },
+    {
+      "name": "marauder_r_arm+o"
     },
     {
       "name": "marauder_r_leg"
     },
     {
+      "name": "marauder_r_leg+o"
+    },
+    {
       "name": "marauder_l_leg"
+    },
+    {
+      "name": "marauder_l_leg+o"
     },
     {
       "name": "clarke_torso"
     },
     {
+      "name": "clarke_torso+o"
+    },
+    {
       "name": "clarke_head"
+    },
+    {
+      "name": "clarke_head+o"
     },
     {
       "name": "clarke_r_arm"
     },
     {
+      "name": "clarke_r_arm+o"
+    },
+    {
       "name": "clarke_l_arm"
+    },
+    {
+      "name": "clarke_l_arm+o"
     },
     {
       "name": "clarke_r_tread"
     },
     {
+      "name": "clarke_r_tread+o"
+    },
+    {
       "name": "clarke_l_tread"
+    },
+    {
+      "name": "clarke_l_tread+o"
     },
     {
       "name": "roswell_harness"
