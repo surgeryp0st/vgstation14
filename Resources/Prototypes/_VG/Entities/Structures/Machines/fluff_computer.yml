@@ -279,7 +279,7 @@
           False: { state: pdaterm0 }
 
 # vg13 /obj/machinery/podcomputer: an escape pod's computer, mostly fluff; it shows when the emergency shuttle is on its
-# way (VgEscapePodSystem). Not ported: emagging it to crash the pod into the shuttle.
+# way (VgEscapeShuttleSystem). Not ported: emagging it to crash the pod into the shuttle.
 - type: entity
   parent: VgFluffComputerBase
   id: VgPodComputer
