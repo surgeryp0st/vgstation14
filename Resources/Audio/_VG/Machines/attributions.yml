@@ -82,3 +82,8 @@
   license: "CC-BY-SA-3.0"
   copyright: "Taken from vgstation13"
   source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/machines"
+
+- files: ["air_alarm_warning.ogg", "air_alarm_danger.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13"
+  source: "https://github.com/vgstation-coders/vgstation13/tree/8283d8295a928d6319a6c785733881876e389ecb/sound/machines/effects"

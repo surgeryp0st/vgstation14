@@ -1,0 +1,104 @@
+# vg13 alarm.dm airalarm_presets, in its order. Radon and cryotheum have no SS14 gas and are left out; thresholds are
+# min2, min1, max1, max2 (-1 is off).
+
+- type: vgAirAlarmPreset
+  id: VgAirAlarmHuman
+  order: 0
+  name: Human
+  desc: Permits oxygen and nitrogen.
+  gases:
+    oxygen: [16, 18, 135, 140]
+    nitrogen: [-1, -1, -1, -1]
+    carbon_dioxide: [-1, -1, 5, 10]
+    plasma: [-1, -1, 0.2, 0.5]
+    sleeping_agent: [-1, -1, 0.5, 1]
+  other: [-1, -1, 0.5, 1]
+  pressure: [81.06, 91.1925, 111.458, 121.59]
+  temperature: [243.15, 273.15, 313.15, 343.15]
+  targetTemperature: 293.15
+  scrubbed: [carbon_dioxide, plasma]
+
+- type: vgAirAlarmPreset
+  id: VgAirAlarmVox
+  order: 1
+  name: Vox
+  desc: Permits nitrogen only.
+  gases:
+    oxygen: [-1, -1, 0.5, 1]
+    nitrogen: [16, 18, 135, 140]
+    carbon_dioxide: [-1, -1, 5, 10]
+    plasma: [-1, -1, 0.2, 0.5]
+    sleeping_agent: [-1, -1, 0.5, 1]
+  other: [-1, -1, 0.5, 1]
+  pressure: [81.06, 91.1925, 111.458, 121.59]
+  temperature: [243.15, 273.15, 313.15, 343.15]
+  targetTemperature: 293.15
+  scrubbed: [oxygen, carbon_dioxide, plasma]
+
+- type: vgAirAlarmPreset
+  id: VgAirAlarmColdroom
+  order: 2
+  name: Coldroom
+  desc: For server rooms and freezers.
+  gases:
+    oxygen: [-1, -1, -1, -1]
+    nitrogen: [-1, -1, -1, -1]
+    carbon_dioxide: [-1, -1, 5, 10]
+    plasma: [-1, -1, 0.2, 0.5]
+    sleeping_agent: [-1, -1, 0.5, 1]
+  other: [-1, -1, 0.5, 1]
+  pressure: [-1, 10.1325, 192.517, 233.047]
+  temperature: [20, 40, 140, 160]
+  targetTemperature: 90
+  scrubbed: [oxygen, carbon_dioxide, plasma]
+
+- type: vgAirAlarmPreset
+  id: VgAirAlarmPlasmaman
+  order: 3
+  name: Plasmaman
+  desc: Permits plasma and nitrogen only.
+  gases:
+    oxygen: [-1, -1, 0.5, 1]
+    nitrogen: [-1, -1, -1, -1]
+    carbon_dioxide: [-1, -1, 5, 10]
+    plasma: [16, 18, 135, 140]
+    sleeping_agent: [-1, -1, 0.5, 1]
+  other: [-1, -1, 0.5, 1]
+  pressure: [81.06, 91.1925, 111.458, 121.59]
+  temperature: [243.15, 273.15, 313.15, 343.15]
+  targetTemperature: 293.15
+  scrubbed: [oxygen, nitrogen, carbon_dioxide]
+
+- type: vgAirAlarmPreset
+  id: VgAirAlarmVacuum
+  order: 4
+  name: Vacuum
+  desc: For rooms to be kept under vacuum.
+  gases:
+    oxygen: [-1, -1, 0.5, 1]
+    nitrogen: [-1, -1, 0.5, 1]
+    carbon_dioxide: [-1, -1, 0.5, 1]
+    plasma: [-1, -1, 0.5, 1]
+    sleeping_agent: [-1, -1, 0.5, 1]
+  other: [-1, -1, 0.5, 1]
+  pressure: [-1, -1, 1.01325, 5.06625]
+  temperature: [-1, -1, -1, -1]
+  targetTemperature: 293.15
+  scrubbed: [oxygen, nitrogen, carbon_dioxide, plasma, sleeping_agent]
+
+- type: vgAirAlarmPreset
+  id: VgAirAlarmFireSuppression
+  order: 5
+  name: Fire Suppression
+  desc: Replaces combustible gasses with inert gasses.
+  gases:
+    oxygen: [-1, -1, 0.2, 0.5]
+    nitrogen: [16, 18, 135, 140]
+    carbon_dioxide: [-1, -1, -1, -1]
+    plasma: [-1, -1, 0.2, 0.5]
+    sleeping_agent: [-1, -1, -1, -1]
+  other: [-1, -1, 0.5, 1]
+  pressure: [81.06, 91.1925, 111.458, 121.59]
+  temperature: [243.15, 273.15, 313.15, 343.15]
+  targetTemperature: 293.15
+  scrubbed: [oxygen, plasma]

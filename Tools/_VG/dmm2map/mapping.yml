@@ -288,6 +288,11 @@ atoms:
   /obj/machinery/stasis_bed: {proto: CryogenicSleepUnit}
   # Wall objects stand on the floor turf and are drawn onto the wall by their pixel offset (VgPixelOffset).
   /obj/machinery/alarm: {proto: VgAirAlarm, rot: dir}
+  /obj/machinery/alarm/xenobio: {proto: VgAirAlarmXenobio, rot: dir}
+  /obj/machinery/alarm/execution: {proto: VgAirAlarmExecution, rot: dir}
+  /obj/machinery/alarm/server: {proto: VgAirAlarmServer, rot: dir}
+  /obj/machinery/alarm/vox: {proto: VgAirAlarmVox, rot: dir}
+  /obj/machinery/alarm/vacuum: {proto: VgAirAlarmVacuum, rot: dir}
   /obj/machinery/firealarm: {proto: VgFireAlarm, rot: dir}
   /obj/machinery/power/apc: {proto: VgAPC, rot: dir, apc: true}
   /obj/machinery/power/solar/panel: {proto: SolarPanel}

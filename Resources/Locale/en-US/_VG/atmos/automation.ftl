@@ -80,3 +80,4 @@ vg-automation-device-prompt-vent = Select a vent pump:
 vg-automation-device-prompt-scrubber = Select a scrubber:
 vg-automation-device-prompt-emitter = Select an emitter:
 vg-id-tag-prompt = Specify the new ID tag for this machine
+wire-name-vg-air-alarm = ALRM

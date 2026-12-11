@@ -1,0 +1,209 @@
+<!-- vg13's nano/templates/air_alarm.tmpl. Data: VgAirAlarmSystem. -->
+{{if !air}}
+  <notice>Unable to acquire air sample.</notice>
+{{else}}
+  <panel>
+    <row label="Pressure:" labelwidth="138">
+      <hbox gap="5" valign="center">
+        <color value="{{dangerToClass(air.pressure_danger)}}">{{round(air.pressure,4)}} kPa</color>
+        {{if !locked}}
+          {{if mode == 3}} <button act="mode" arg-mode="1" selected="true">DEACTIVATE PANIC SYPHON</button>
+          {{else}} <button act="mode" arg-mode="3" color="red">ACTIVATE PANIC SYPHON</button>
+          {{/if}}
+        {{/if}}
+      </hbox>
+    </row>
+    {{for air.noteworthy_gases}}
+      <row label="{{value.name}}:" labelwidth="138">
+        <hbox gap="4" valign="center">
+          <bar value="{{value.percentage}}" min="0" max="100" color="{{dangerToClass(value.danger)}}" width="200"/>
+          <color value="{{dangerToClass(value.danger)}}">{{round(value.percentage,2)}}%</color>
+        </hbox>
+      </row>
+    {{/for}}
+    <row label="Temperature:" labelwidth="138"><color value="{{dangerToClass(air.temperature_danger)}}">{{round(air.temperature,2)}}K ({{round(air.temperature_c,2)}}°C)</color></row>
+    <row label="Local Status:" labelwidth="138">
+      <flow>
+        {{if air.overall_danger == 0}}
+          {{if atmos_alarm}} <average>Caution: Atmos alert in area</average>
+          {{else}} <good>Optimal</good>
+          {{/if}}
+        {{else if air.overall_danger == 1}} <average>Caution</average>
+        {{else}} <bad>DANGER: Internals Required</bad>
+        {{/if}}
+        {{if !locked}}
+          {{if alarmActivated}} <button act="atmos_reset" selected="true">Reset Alarm</button>
+          {{else}} <button act="atmos_alarm" color="red">Activate Alarm</button>
+          {{/if}}
+          {{if firedoor_override}} <button act="disable_override" selected="true">Manual override enabled</button>
+          {{else}} <button act="enable_override" color="red">Manual override disabled</button>
+          {{/if}}
+        {{/if}}
+      </flow>
+    </row>
+    <row label="Remote Control:" labelwidth="138">
+      <hbox>
+        <button act="rcon" arg-rcon="1" enabled="{{!locked || rcon == 1}}" selected="{{rcon == 1}}">Off</button>
+        <button act="rcon" arg-rcon="2" enabled="{{!locked || rcon == 2}}" selected="{{rcon == 2}}">On</button>
+      </hbox>
+    </row>
+    <row label="Thermostat:" labelwidth="138"><number act="temperature" value="{{target_temp}}" mode="input" unit="C" width="100"/></row>
+  </panel>
+{{/if}}
+{{if locked}}
+  <notice>Swipe card to unlock.</notice>
+{{else}}
+  <notice>Remember to lock with ID card after use.</notice>
+  <row label="Screen:">
+    <hbox>
+      <button act="screen" arg-screen="1" icon="gear" selected="{{screen==1}}">Main</button>
+      <button act="screen" arg-screen="2" icon="gear" selected="{{screen==2}}">Vents</button>
+      <button act="screen" arg-screen="3" icon="gear" selected="{{screen==3}}">Scrubbers</button>
+      <button act="screen" arg-screen="4" icon="gear" selected="{{screen==4}}">Mode</button>
+      <button act="screen" arg-screen="5" icon="gear" selected="{{screen==5}}">Thresholds</button>
+    </hbox>
+  </row>
+  {{if screen == 2}}
+    <h3>Vent Pump Settings</h3>
+    {{for vents}}
+      <panel>
+        <b>{{value.name}}:</b>
+        <row label="Operating:" labelwidth="190">
+          <hbox>
+            <button act="command" arg-id="{{value.id}}" arg-command="power" arg-val="{{value.power ? 0 : 1}}" icon="power" selected="{{value.power}}" color="{{value.power ? null : 'red'}}">{{value.power ? 'On' : 'Off'}}</button>
+            {{if value.direction == 0}} <button act="command" arg-id="{{value.id}}" arg-command="direction" arg-val="1">Siphoning</button>
+            {{else}} <button act="command" arg-id="{{value.id}}" arg-command="direction" arg-val="0">Blowing</button>
+            {{/if}}
+          </hbox>
+        </row>
+        <row label="Pressure checks:" labelwidth="190">
+          <hbox>
+            <button act="command" arg-id="{{value.id}}" arg-command="checks" arg-val="{{xor(value.checks,1)}}" selected="{{value.checks & 1}}" color="{{value.checks & 1 ? null : 'red'}}">External</button>
+            <button act="command" arg-id="{{value.id}}" arg-command="checks" arg-val="{{xor(value.checks,2)}}" selected="{{value.checks & 2}}" color="{{value.checks & 2 ? null : 'red'}}">Internal</button>
+          </hbox>
+        </row>
+        <row label="External pressure target:" labelwidth="190">
+          <hbox gap="4" valign="center">
+            <number act="command" arg-id="{{value.id}}" arg-command="set_external_pressure" value="{{round(value.external,4)}}" mode="input" unit="kPa" width="110"/>
+            <button act="command" arg-id="{{value.id}}" arg-command="set_external_pressure" arg-val="101.325" selected="true">Reset</button>
+          </hbox>
+        </row>
+        <row label="Internal pressure target:" labelwidth="190">
+          <hbox gap="4" valign="center">
+            <number act="command" arg-id="{{value.id}}" arg-command="set_internal_pressure" value="{{round(value.internal,4)}}" mode="input" unit="kPa" width="110"/>
+            <button act="command" arg-id="{{value.id}}" arg-command="set_internal_pressure" arg-val="0" selected="true">Reset</button>
+          </hbox>
+        </row>
+      </panel>
+    {{empty}}
+      <i>No vent pumps located in this area.</i>
+    {{/for}}
+  {{else if screen == 3}}
+    <h3>Scrubbers</h3>
+    {{for scrubber in scrubbers}}
+      <panel>
+        <b>{{scrubber.name}}:</b>
+        <row label="Operating:" labelwidth="190">
+          <button act="command" arg-id="{{scrubber.id}}" arg-command="power" arg-val="{{scrubber.power ? 0 : 1}}" icon="power" selected="{{scrubber.power}}" color="{{scrubber.power ? null : 'red'}}">{{scrubber.power ? 'On' : 'Off'}}</button>
+        </row>
+        <row label="Type:" labelwidth="190">
+          {{if scrubber.scrubbing == 0}} <button act="command" arg-id="{{scrubber.id}}" arg-command="scrubbing" arg-val="1" color="red">Siphoning</button>
+          {{else}} <button act="command" arg-id="{{scrubber.id}}" arg-command="scrubbing" arg-val="0" selected="true">Scrubbing</button>
+          {{/if}}
+        </row>
+        {{if scrubber.scrubbing == 1}}
+          <row label="Filtering:" labelwidth="190">
+            <flow>
+              {{for gas in scrubber.gases}}
+                <button act="command" arg-id="{{scrubber.id}}" arg-command="{{gas.id}}" arg-val="{{gas.on ? 0 : 1}}" selected="{{gas.on}}">{{gas.short}}</button>
+              {{/for}}
+            </flow>
+          </row>
+        {{/if}}
+        <row label="Pressure checks:" labelwidth="190">
+          <hbox>
+            <button act="command" arg-id="{{scrubber.id}}" arg-command="checks" arg-val="{{xor(scrubber.checks,1)}}" selected="{{scrubber.checks & 1}}" color="{{scrubber.checks & 1 ? null : 'red'}}">External</button>
+            <button act="command" arg-id="{{scrubber.id}}" arg-command="checks" arg-val="{{xor(scrubber.checks,2)}}" selected="{{scrubber.checks & 2}}" color="{{scrubber.checks & 2 ? null : 'red'}}">Internal</button>
+          </hbox>
+        </row>
+        <row label="External pressure target:" labelwidth="190">
+          <hbox gap="4" valign="center">
+            <number act="command" arg-id="{{scrubber.id}}" arg-command="set_external_pressure" value="{{round(scrubber.external,4)}}" mode="input" unit="kPa" width="110"/>
+            <button act="command" arg-id="{{scrubber.id}}" arg-command="set_external_pressure" arg-val="101.325" selected="true">Reset</button>
+          </hbox>
+        </row>
+        <row label="Internal pressure target:" labelwidth="190">
+          <hbox gap="4" valign="center">
+            <number act="command" arg-id="{{scrubber.id}}" arg-command="set_internal_pressure" value="{{round(scrubber.internal,4)}}" mode="input" unit="kPa" width="110"/>
+            <button act="command" arg-id="{{scrubber.id}}" arg-command="set_internal_pressure" arg-val="0" selected="true">Reset</button>
+          </hbox>
+        </row>
+      </panel>
+    {{empty}}
+      <i>No scrubbers located in this area.</i>
+    {{/for}}
+  {{else if screen == 4}}
+    <h3>System Mode</h3>
+    <panel>
+      {{for modes}}
+        <row wide>
+          <hbox gap="6" valign="center">
+            <button act="mode" arg-mode="{{index+1}}" icon="gear" selected="{{index+1 == mode}}" width="138">{{value.name}}</button>
+            {{value.desc}}
+          </hbox>
+        </row>
+      {{/for}}
+    </panel>
+    <h3>System Preset</h3>
+    <row wide>
+      <hbox gap="6" valign="center">
+        Cycle after changing preset
+        <button act="toggle_cycle_after_preset" color="{{cycle_after_preset ? 'green' : 'red'}}">{{cycle_after_preset ? 'Yes' : 'No'}}</button>
+      </hbox>
+    </row>
+    <panel>
+      {{for presets}}
+        <row wide>
+          <hbox gap="6" valign="center">
+            <button act="preset" arg-preset="{{value.id}}" icon="gear" selected="{{value.id == preset}}" width="138">{{value.name}}</button>
+            {{value.desc}}
+          </hbox>
+        </row>
+      {{/for}}
+    </panel>
+    <row label="Automatic Fire Suppression:" labelwidth="190">
+      <hbox>
+        <button act="auto_suppress" icon="power" selected="{{suppression_mode}}">On</button>
+        <button act="auto_suppress" icon="close" selected="{{!suppression_mode}}">Off</button>
+      </hbox>
+    </row>
+  {{else if screen == 5}}
+    <h3>Sensor Thresholds</h3>
+    <button act="reset_thresholds" icon="arrowreturn-1-w">Reset</button>
+    <panel>
+      <columns count="5">
+        <b> </b><bad>min2</bad><average>min1</average><average>max1</average><bad>max2</bad>
+        {{for threshold in thresholds.noteworthy_thresholds}}
+          <b>{{threshold.name}}</b>
+          <number act="command" arg-command="set_threshold" arg-env="{{threshold.id}}" arg-var="1" value="{{threshold.raw_values.min2}}" mode="input" width="80"/>
+          <number act="command" arg-command="set_threshold" arg-env="{{threshold.id}}" arg-var="2" value="{{threshold.raw_values.min1}}" mode="input" width="80"/>
+          <number act="command" arg-command="set_threshold" arg-env="{{threshold.id}}" arg-var="3" value="{{threshold.raw_values.max1}}" mode="input" width="80"/>
+          <number act="command" arg-command="set_threshold" arg-env="{{threshold.id}}" arg-var="4" value="{{threshold.raw_values.max2}}" mode="input" width="80"/>
+        {{/for}}
+        <b>Other Gases</b>
+        {{for thresholds.other_threshold}}
+          <number act="command" arg-command="set_threshold" arg-env="other" arg-var="{{index+1}}" value="{{value}}" mode="input" width="80"/>
+        {{/for}}
+        <b>Pressure</b>
+        {{for thresholds.pressure_threshold}}
+          <number act="command" arg-command="set_threshold" arg-env="pressure" arg-var="{{index+1}}" value="{{round(value,4)}}" mode="input" width="80"/>
+        {{/for}}
+        <b>Temperature (K)</b>
+        {{for thresholds.temperature_threshold}}
+          <number act="command" arg-command="set_threshold" arg-env="temperature" arg-var="{{index+1}}" value="{{round(value,4)}}" mode="input" width="80"/>
+        {{/for}}
+      </columns>
+    </panel>
+    <i>-1 turns a threshold off.</i>
+  {{/if}}
+{{/if}}

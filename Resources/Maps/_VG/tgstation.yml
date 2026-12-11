@@ -23238,19 +23238,12 @@ entities:
   - uid: 3203
     components:
     - type: Transform
-      pos: 55.5,88.5
-      parent: 1
-    - type: VgPixelOffset
-      pixels: 0,23
-  - uid: 3204
-    components:
-    - type: Transform
       rot: 3.141592653589793 rad
       pos: 64.5,121.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3205
+  - uid: 3204
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23258,7 +23251,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3206
+  - uid: 3205
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23266,21 +23259,21 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3207
+  - uid: 3206
     components:
     - type: Transform
       pos: 67.5,116.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3208
+  - uid: 3207
     components:
     - type: Transform
       pos: 70.5,106.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3209
+  - uid: 3208
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23288,21 +23281,21 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3210
+  - uid: 3209
     components:
     - type: Transform
       pos: 77.5,92.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,24
-  - uid: 3211
+  - uid: 3210
     components:
     - type: Transform
       pos: 80.5,114.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3212
+  - uid: 3211
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23310,7 +23303,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3213
+  - uid: 3212
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23318,7 +23311,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3214
+  - uid: 3213
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23326,14 +23319,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3215
+  - uid: 3214
     components:
     - type: Transform
       pos: 86.5,163.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3216
+  - uid: 3215
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23341,7 +23334,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -23,0
-  - uid: 3217
+  - uid: 3216
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -23349,7 +23342,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3218
+  - uid: 3217
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23357,7 +23350,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3219
+  - uid: 3218
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23365,7 +23358,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3220
+  - uid: 3219
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23373,7 +23366,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3221
+  - uid: 3220
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -23381,21 +23374,21 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3222
+  - uid: 3221
     components:
     - type: Transform
       pos: 90.5,152.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,25
-  - uid: 3223
+  - uid: 3222
     components:
     - type: Transform
       pos: 90.5,89.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3224
+  - uid: 3223
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -23403,7 +23396,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3225
+  - uid: 3224
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -23411,7 +23404,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3226
+  - uid: 3225
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23419,7 +23412,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3227
+  - uid: 3226
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23427,14 +23420,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3228
+  - uid: 3227
     components:
     - type: Transform
       pos: 94.5,45.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,24
-  - uid: 3229
+  - uid: 3228
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23442,14 +23435,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3230
+  - uid: 3229
     components:
     - type: Transform
       pos: 95.5,110.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3231
+  - uid: 3230
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -23457,14 +23450,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3232
+  - uid: 3231
     components:
     - type: Transform
       pos: 96.5,37.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,24
-  - uid: 3233
+  - uid: 3232
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23472,7 +23465,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3234
+  - uid: 3233
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23480,7 +23473,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3235
+  - uid: 3234
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23488,7 +23481,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3236
+  - uid: 3235
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23496,7 +23489,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3237
+  - uid: 3236
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23504,7 +23497,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3238
+  - uid: 3237
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -23512,21 +23505,21 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3239
+  - uid: 3238
     components:
     - type: Transform
       pos: 101.5,153.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3240
+  - uid: 3239
     components:
     - type: Transform
       pos: 101.5,149.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3241
+  - uid: 3240
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23534,7 +23527,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3242
+  - uid: 3241
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -23542,14 +23535,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3243
+  - uid: 3242
     components:
     - type: Transform
       pos: 102.5,58.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3244
+  - uid: 3243
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23557,14 +23550,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3245
+  - uid: 3244
     components:
     - type: Transform
       pos: 103.5,120.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3246
+  - uid: 3245
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -23572,7 +23565,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3247
+  - uid: 3246
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23580,7 +23573,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3248
+  - uid: 3247
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23588,7 +23581,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3249
+  - uid: 3248
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23596,7 +23589,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3250
+  - uid: 3249
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23604,7 +23597,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3251
+  - uid: 3250
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23612,21 +23605,21 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3252
+  - uid: 3251
     components:
     - type: Transform
       pos: 105.5,63.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,24
-  - uid: 3253
+  - uid: 3252
     components:
     - type: Transform
       pos: 107.5,163.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3254
+  - uid: 3253
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23634,14 +23627,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3255
+  - uid: 3254
     components:
     - type: Transform
       pos: 107.5,112.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3256
+  - uid: 3255
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23649,22 +23642,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3257
-    components:
-    - type: Transform
-      rot: 4.71238898038469 rad
-      pos: 107.5,69.5
-      parent: 1
-    - type: VgPixelOffset
-      pixels: 22,0
-  - uid: 3258
+  - uid: 3256
     components:
     - type: Transform
       pos: 108.5,99.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3259
+  - uid: 3257
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23672,7 +23657,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3260
+  - uid: 3258
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23680,7 +23665,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3261
+  - uid: 3259
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23688,7 +23673,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3262
+  - uid: 3260
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -23696,21 +23681,21 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3263
+  - uid: 3261
     components:
     - type: Transform
       pos: 111.5,91.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3264
+  - uid: 3262
     components:
     - type: Transform
       pos: 111.5,49.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,24
-  - uid: 3265
+  - uid: 3263
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23718,7 +23703,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3266
+  - uid: 3264
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23726,7 +23711,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -23,0
-  - uid: 3267
+  - uid: 3265
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23734,7 +23719,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3268
+  - uid: 3266
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23742,28 +23727,28 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3269
+  - uid: 3267
     components:
     - type: Transform
       pos: 116.5,125.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3270
+  - uid: 3268
     components:
     - type: Transform
       pos: 116.5,121.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3271
+  - uid: 3269
     components:
     - type: Transform
       pos: 116.5,118.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3272
+  - uid: 3270
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -23771,7 +23756,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3273
+  - uid: 3271
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23779,7 +23764,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3274
+  - uid: 3272
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23787,7 +23772,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3275
+  - uid: 3273
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -23795,28 +23780,28 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3276
+  - uid: 3274
     components:
     - type: Transform
       pos: 120.5,159.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,22
-  - uid: 3277
+  - uid: 3275
     components:
     - type: Transform
       pos: 120.5,125.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3278
+  - uid: 3276
     components:
     - type: Transform
       pos: 120.5,81.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3279
+  - uid: 3277
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -23824,14 +23809,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3280
+  - uid: 3278
     components:
     - type: Transform
       pos: 121.5,86.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3281
+  - uid: 3279
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23839,7 +23824,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3282
+  - uid: 3280
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -23847,7 +23832,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3283
+  - uid: 3281
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -23855,14 +23840,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3284
+  - uid: 3282
     components:
     - type: Transform
       pos: 125.5,140.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,22
-  - uid: 3285
+  - uid: 3283
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23870,7 +23855,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3286
+  - uid: 3284
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23878,42 +23863,42 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3287
+  - uid: 3285
     components:
     - type: Transform
       pos: 126.5,110.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3288
+  - uid: 3286
     components:
     - type: Transform
       pos: 126.5,20.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,24
-  - uid: 3289
+  - uid: 3287
     components:
     - type: Transform
       pos: 127.5,126.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3290
+  - uid: 3288
     components:
     - type: Transform
       pos: 127.5,28.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,24
-  - uid: 3291
+  - uid: 3289
     components:
     - type: Transform
       pos: 128.5,155.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,22
-  - uid: 3292
+  - uid: 3290
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23921,14 +23906,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3293
+  - uid: 3291
     components:
     - type: Transform
       pos: 129.5,81.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3294
+  - uid: 3292
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23936,7 +23921,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -23,0
-  - uid: 3295
+  - uid: 3293
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23944,7 +23929,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3296
+  - uid: 3294
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23952,21 +23937,21 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3297
+  - uid: 3295
     components:
     - type: Transform
       pos: 134.5,117.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,24
-  - uid: 3298
+  - uid: 3296
     components:
     - type: Transform
       pos: 134.5,113.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,24
-  - uid: 3299
+  - uid: 3297
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -23974,7 +23959,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3300
+  - uid: 3298
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -23982,7 +23967,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3301
+  - uid: 3299
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -23990,21 +23975,21 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3302
+  - uid: 3300
     components:
     - type: Transform
       pos: 141.5,98.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3303
+  - uid: 3301
     components:
     - type: Transform
       pos: 141.5,78.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,24
-  - uid: 3304
+  - uid: 3302
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -24012,14 +23997,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3305
+  - uid: 3303
     components:
     - type: Transform
       pos: 143.5,106.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,24
-  - uid: 3306
+  - uid: 3304
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -24027,7 +24012,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3307
+  - uid: 3305
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -24035,7 +24020,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3308
+  - uid: 3306
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -24043,7 +24028,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3309
+  - uid: 3307
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -24051,7 +24036,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3310
+  - uid: 3308
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -24059,7 +24044,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3311
+  - uid: 3309
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -24067,7 +24052,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3312
+  - uid: 3310
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -24075,7 +24060,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3313
+  - uid: 3311
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -24083,7 +24068,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3314
+  - uid: 3312
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -24091,7 +24076,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3315
+  - uid: 3313
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -24099,7 +24084,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3316
+  - uid: 3314
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -24107,7 +24092,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3317
+  - uid: 3315
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -24115,42 +24100,42 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3318
+  - uid: 3316
     components:
     - type: Transform
       pos: 154.5,124.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,24
-  - uid: 3319
+  - uid: 3317
     components:
     - type: Transform
       pos: 154.5,88.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3320
+  - uid: 3318
     components:
     - type: Transform
       pos: 154.5,73.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,24
-  - uid: 3321
+  - uid: 3319
     components:
     - type: Transform
       pos: 155.5,51.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3322
+  - uid: 3320
     components:
     - type: Transform
       pos: 156.5,94.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,23
-  - uid: 3323
+  - uid: 3321
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -24158,14 +24143,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3324
+  - uid: 3322
     components:
     - type: Transform
       pos: 158.5,112.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,24
-  - uid: 3325
+  - uid: 3323
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -24173,7 +24158,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3326
+  - uid: 3324
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -24181,7 +24166,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3327
+  - uid: 3325
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -24189,7 +24174,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3328
+  - uid: 3326
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -24197,22 +24182,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3329
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: 167.5,80.5
-      parent: 1
-    - type: VgPixelOffset
-      pixels: -22,0
-  - uid: 3330
+  - uid: 3327
     components:
     - type: Transform
       pos: 168.5,98.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,25
-  - uid: 3331
+  - uid: 3328
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -24220,7 +24197,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3332
+  - uid: 3329
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -24228,7 +24205,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3333
+  - uid: 3330
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -24236,7 +24213,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3334
+  - uid: 3331
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -24244,45 +24221,21 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3335
+  - uid: 3332
     components:
     - type: Transform
       pos: 172.5,94.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,25
-  - uid: 3336
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: 174.5,56.5
-      parent: 1
-    - type: VgPixelOffset
-      pixels: 0,-22
-  - uid: 3337
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: 174.5,52.5
-      parent: 1
-    - type: VgPixelOffset
-      pixels: 0,-22
-  - uid: 3338
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: 174.5,48.5
-      parent: 1
-    - type: VgPixelOffset
-      pixels: 0,-22
-  - uid: 3339
+  - uid: 3333
     components:
     - type: Transform
       pos: 175.5,125.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,25
-  - uid: 3340
+  - uid: 3334
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -24290,7 +24243,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3341
+  - uid: 3335
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -24298,7 +24251,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3342
+  - uid: 3336
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -24306,14 +24259,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3343
+  - uid: 3337
     components:
     - type: Transform
       pos: 177.5,114.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,25
-  - uid: 3344
+  - uid: 3338
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -24321,7 +24274,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-24
-  - uid: 3345
+  - uid: 3339
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -24329,15 +24282,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3346
-    components:
-    - type: Transform
-      rot: 4.71238898038469 rad
-      pos: 178.5,44.5
-      parent: 1
-    - type: VgPixelOffset
-      pixels: 24,0
-  - uid: 3347
+  - uid: 3340
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -24345,7 +24290,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3348
+  - uid: 3341
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -24353,7 +24298,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3349
+  - uid: 3342
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -24361,30 +24306,14 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3350
-    components:
-    - type: Transform
-      rot: 4.71238898038469 rad
-      pos: 182.5,44.5
-      parent: 1
-    - type: VgPixelOffset
-      pixels: 24,0
-  - uid: 3351
-    components:
-    - type: Transform
-      rot: 4.71238898038469 rad
-      pos: 183.5,54.5
-      parent: 1
-    - type: VgPixelOffset
-      pixels: 24,0
-  - uid: 3352
+  - uid: 3343
     components:
     - type: Transform
       pos: 184.5,94.5
       parent: 1
     - type: VgPixelOffset
       pixels: 0,25
-  - uid: 3353
+  - uid: 3344
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
@@ -24392,15 +24321,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: -22,0
-  - uid: 3354
-    components:
-    - type: Transform
-      rot: 4.71238898038469 rad
-      pos: 186.5,44.5
-      parent: 1
-    - type: VgPixelOffset
-      pixels: 24,0
-  - uid: 3355
+  - uid: 3345
     components:
     - type: Transform
       rot: 4.71238898038469 rad
@@ -24408,7 +24329,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 24,0
-  - uid: 3356
+  - uid: 3346
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -24416,7 +24337,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3357
+  - uid: 3347
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -24424,7 +24345,7 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
-  - uid: 3358
+  - uid: 3348
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -24432,6 +24353,91 @@ entities:
       parent: 1
     - type: VgPixelOffset
       pixels: 0,-22
+- proto: VgAirAlarmServer
+  entities:
+  - uid: 3349
+    components:
+    - type: Transform
+      rot: 4.71238898038469 rad
+      pos: 107.5,69.5
+      parent: 1
+    - type: VgPixelOffset
+      pixels: 22,0
+  - uid: 3350
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 167.5,80.5
+      parent: 1
+    - type: VgPixelOffset
+      pixels: -22,0
+- proto: VgAirAlarmVacuum
+  entities:
+  - uid: 3351
+    components:
+    - type: Transform
+      pos: 55.5,88.5
+      parent: 1
+    - type: VgPixelOffset
+      pixels: 0,23
+- proto: VgAirAlarmXenobio
+  entities:
+  - uid: 3352
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 174.5,56.5
+      parent: 1
+    - type: VgPixelOffset
+      pixels: 0,-22
+  - uid: 3353
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 174.5,52.5
+      parent: 1
+    - type: VgPixelOffset
+      pixels: 0,-22
+  - uid: 3354
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 174.5,48.5
+      parent: 1
+    - type: VgPixelOffset
+      pixels: 0,-22
+  - uid: 3355
+    components:
+    - type: Transform
+      rot: 4.71238898038469 rad
+      pos: 178.5,44.5
+      parent: 1
+    - type: VgPixelOffset
+      pixels: 24,0
+  - uid: 3356
+    components:
+    - type: Transform
+      rot: 4.71238898038469 rad
+      pos: 182.5,44.5
+      parent: 1
+    - type: VgPixelOffset
+      pixels: 24,0
+  - uid: 3357
+    components:
+    - type: Transform
+      rot: 4.71238898038469 rad
+      pos: 183.5,54.5
+      parent: 1
+    - type: VgPixelOffset
+      pixels: 24,0
+  - uid: 3358
+    components:
+    - type: Transform
+      rot: 4.71238898038469 rad
+      pos: 186.5,44.5
+      parent: 1
+    - type: VgPixelOffset
+      pixels: 24,0
 - proto: VgAirConditioner
   entities:
   - uid: 3359

@@ -83,3 +83,16 @@
 - type: wireLayout
   parent: VgAirlock
   id: VgDocking
+
+# vg13's air alarm wires (code/datums/wires/alarm.dm): ID scan, power, syphon, AI control and alarm.
+- type: wireLayout
+  id: VgAirAlarm
+  wires:
+  - !type:VgAirAlarmWireAction
+    kind: IdScan
+  - !type:PowerWireAction
+  - !type:VgAirAlarmWireAction
+    kind: Syphon
+  - !type:AiInteractWireAction
+  - !type:VgAirAlarmWireAction
+    kind: Alarm

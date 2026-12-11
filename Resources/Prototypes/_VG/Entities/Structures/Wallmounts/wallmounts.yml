@@ -61,19 +61,52 @@
     containers:
       cell: !type:ContainerSlot
 
+# vg13 /obj/machinery/alarm (VgAirAlarmSystem): its window is vg13's NanoUI; an ID with atmospherics or engineering
+# access unlocks it.
 - type: entity
-  parent: AirAlarm
+  parent: [ BaseWallmountMachine, StructureHealthMachineWeak ]
   id: VgAirAlarm
+  name: Air Alarm
+  description: An alarm used to control the area's atmospherics systems.
   placement:
     mode: SnapgridCenter
   components:
   - type: WallMount
     arc: 6.2831855
     directionalVisibility: false
+  - type: StationAiWhitelist
+  - type: Electrified
+    enabled: false
+    usesApcPower: true
+  - type: VgAirAlarm
+  - type: VgPowerChannel
+    channel: Environment
+  - type: Clickable
+  - type: InteractionOutline
+  - type: VgNanoUi
+    template: air_alarm
+    title: Air Alarm
+    width: 560
+    height: 620
+  - type: UserInterface
+    interfaces:
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: WiresPanel
+  - type: Wires
+    boardName: wires-board-name-airalarm
+    layoutId: VgAirAlarm
+  - type: AccessReader
+    access: [["Atmospherics"], ["Engineering"]]
+  - type: Appearance
+  - type: WiresVisuals
   - type: Sprite
     sprite: _VG/obj/air_alarm.rsi
     noRot: true
-    offset: 0, 0
     layers:
     - state: alarmp
     - state: alarm0
@@ -93,6 +126,61 @@
       Warning: alarm2
       Danger: alarm1
     hideOnDepowered: [ "airAlarmState" ]
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+          params:
+            volume: -4
+
+- type: entity
+  parent: VgAirAlarm
+  id: VgAirAlarmXenobio
+  suffix: Xenobiology
+  components:
+  - type: AccessReader
+    access: [["ResearchDirector"], ["Atmospherics"], ["Engineering"], ["VgXenobiology"]]
+
+- type: entity
+  parent: VgAirAlarm
+  id: VgAirAlarmExecution
+  suffix: Execution
+  components:
+  - type: AccessReader
+    access: [["Atmospherics"], ["Engineering"], ["Brig"]]
+
+- type: entity
+  parent: VgAirAlarm
+  id: VgAirAlarmServer
+  suffix: Coldroom
+  components:
+  - type: VgAirAlarm
+    preset: VgAirAlarmColdroom
+  - type: AccessReader
+    access: [["ResearchDirector"], ["Atmospherics"], ["Engineering"]]
+
+- type: entity
+  parent: VgAirAlarm
+  id: VgAirAlarmVox
+  suffix: Vox
+  components:
+  - type: VgAirAlarm
+    preset: VgAirAlarmVox
+  - type: AccessReader
+    access: [["VgTrade"]]
+
+- type: entity
+  parent: VgAirAlarm
+  id: VgAirAlarmVacuum
+  suffix: Vacuum
+  components:
+  - type: VgAirAlarm
+    preset: VgAirAlarmVacuum
 
 - type: entity
   parent: FireAlarm
