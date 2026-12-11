@@ -1,0 +1,4 @@
+<!-- vg13's tank storage unit (code/game/objects/structures/tank_dispenser.dm attack_hand()). Data: VgTankDispenserSystem.OnVgUiData. -->
+<theme name="browser"/>
+Oxygen tanks: {{oxygen}} - {{if oxygen}}<button act="oxygen">Dispense</button>{{else}}empty{{/if}}<br/>
+Plasma tanks: {{plasma}} - {{if plasma}}<button act="plasma">Dispense</button>{{else}}empty{{/if}}

@@ -1,0 +1,10 @@
+chamber_pressure: 101
+external_pressure: 0
+internal_pressure: 99
+exterior_status:
+  state: closed
+interior_status:
+  state: open
+processing: false
+purge: false
+secure: true

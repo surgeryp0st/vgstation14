@@ -85,6 +85,7 @@ public sealed class VgUiRenderer(VgUiView view)
 
         var builders = new List<Func<Control?, Control>>();
         var run = new List<VgUiNode>();
+        nodes = SplitTextTags(nodes);
 
         void EndRun()
         {
@@ -100,6 +101,14 @@ public sealed class VgUiRenderer(VgUiView view)
 
         foreach (var node in nodes)
         {
+            if (TextTags.Contains(node.Tag) && node.Children.Any(c => !IsInline(c)))
+            {
+                // A block inside a text tag (<tt><row>...</row></tt>): drawn as a block, in the tag's style.
+                EndRun();
+                var styled = node;
+                builders.Add(o => Block(styled.Children, TextStyleFor(styled, style), o));
+                continue;
+            }
             if (IsInline(node))
             {
                 run.Add(node);
@@ -120,6 +129,67 @@ public sealed class VgUiRenderer(VgUiView view)
 
         SetChildren(box, builders);
         return box;
+    }
+
+    /// <summary>
+    /// Splits text tags at the line breaks and blocks inside them (<c>&lt;tt&gt;a&lt;br/&gt;b&lt;/tt&gt;</c> becomes
+    /// <c>&lt;tt&gt;a&lt;/tt&gt;&lt;br/&gt;&lt;tt&gt;b&lt;/tt&gt;</c>), so a break inside bold or monospace text still
+    /// ends the line. A block keeps its tag around it, for the style.
+    /// </summary>
+    private static List<VgUiNode> SplitTextTags(List<VgUiNode> nodes)
+    {
+        if (!nodes.Any(NeedsSplit))
+            return nodes;
+
+        var result = new List<VgUiNode>();
+        foreach (var node in nodes)
+        {
+            if (!NeedsSplit(node))
+            {
+                result.Add(node);
+                continue;
+            }
+
+            var part = new List<VgUiNode>();
+            void Flush()
+            {
+                if (part.Count == 0)
+                    return;
+                result.Add(WithChildren(node, part.ToList()));
+                part.Clear();
+            }
+
+            foreach (var child in SplitTextTags(node.Children))
+            {
+                if (child.Tag == "br")
+                {
+                    Flush();
+                    result.Add(child);
+                }
+                else if (IsInline(child) && !(TextTags.Contains(child.Tag) && child.Children.Any(c => !IsInline(c))))
+                {
+                    part.Add(child);
+                }
+                else
+                {
+                    Flush();
+                    result.Add(WithChildren(node, new List<VgUiNode> { child }));
+                }
+            }
+            Flush();
+        }
+        return result;
+    }
+
+    private static bool NeedsSplit(VgUiNode node)
+    {
+        return TextTags.Contains(node.Tag)
+               && node.Children.Any(c => c.Tag == "br" || !IsInline(c) || NeedsSplit(c));
+    }
+
+    private static VgUiNode WithChildren(VgUiNode node, List<VgUiNode> children)
+    {
+        return new VgUiNode { Tag = node.Tag, Attrs = node.Attrs, Line = node.Line, Children = children };
     }
 
     private abstract record FlowItem;

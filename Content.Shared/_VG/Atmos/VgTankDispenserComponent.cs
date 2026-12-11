@@ -48,22 +48,3 @@ public enum VgTankDispenserVisuals : byte
     Oxygen,
     Plasma,
 }
-
-[Serializable, NetSerializable]
-public enum VgTankDispenserUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
-public sealed class VgTankDispenserState(int oxygen, int plasma) : BoundUserInterfaceState
-{
-    public readonly int Oxygen = oxygen;
-    public readonly int Plasma = plasma;
-}
-
-[Serializable, NetSerializable]
-public sealed class VgTankDispenserTakeMessage(bool plasma) : BoundUserInterfaceMessage
-{
-    public readonly bool Plasma = plasma;
-}

@@ -1,6 +1,8 @@
 using System.Linq;
+using Content.Server._VG.VGUI;
 using Content.Server.Popups;
 using Content.Shared._VG.Atmos;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Robust.Server.GameObjects;
@@ -16,7 +18,7 @@ public sealed partial class VgTankDispenserSystem : EntitySystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgUiSystem _vgui = default!;
     [Dependency] private IPrototypeManager _proto = default!;
 
     public override void Initialize()
@@ -24,8 +26,8 @@ public sealed partial class VgTankDispenserSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<VgTankDispenserComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<VgTankDispenserComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<VgTankDispenserComponent, BoundUIOpenedEvent>(OnUiOpened);
-        SubscribeLocalEvent<VgTankDispenserComponent, VgTankDispenserTakeMessage>(OnTake);
+        SubscribeLocalEvent<VgTankDispenserComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgTankDispenserComponent, VgUiActionEvent>(OnVgUiAction);
     }
 
     private void OnMapInit(Entity<VgTankDispenserComponent> ent, ref MapInitEvent args)
@@ -91,15 +93,16 @@ public sealed partial class VgTankDispenserSystem : EntitySystem
         return false;
     }
 
-    private void OnUiOpened(Entity<VgTankDispenserComponent> ent, ref BoundUIOpenedEvent args)
+    private void OnVgUiData(Entity<VgTankDispenserComponent> ent, ref VgUiDataEvent args)
     {
-        UpdateUi(ent);
+        args.Data = new { Oxygen = Count(ent, false), Plasma = Count(ent, true) };
     }
 
     /// <summary>vg13 Topic(): the last tank put in that rack, into the user's hands.</summary>
-    private void OnTake(Entity<VgTankDispenserComponent> ent, ref VgTankDispenserTakeMessage args)
+    private void OnVgUiAction(Entity<VgTankDispenserComponent> ent, ref VgUiActionEvent args)
     {
-        Take(ent, args.Actor, args.Plasma);
+        if (args.Action is "oxygen" or "plasma")
+            Take(ent, args.Actor, args.Action == "plasma");
     }
 
     public EntityUid? Take(Entity<VgTankDispenserComponent> ent, EntityUid user, bool plasma)
@@ -119,7 +122,7 @@ public sealed partial class VgTankDispenserSystem : EntitySystem
 
     private void UpdateUi(Entity<VgTankDispenserComponent> ent)
     {
-        _ui.SetUiState(ent.Owner, VgTankDispenserUiKey.Key, new VgTankDispenserState(Count(ent, false), Count(ent, true)));
+        _vgui.Update(ent);
     }
 
     /// <summary>vg13 update_icon(): oxygen-1 to oxygen-4 (four or more), plasma-1 to plasma-5.</summary>

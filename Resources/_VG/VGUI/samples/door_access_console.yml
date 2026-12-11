@@ -1,0 +1,5 @@
+exterior_status:
+  state: closed
+interior_status:
+  state: open
+processing: false

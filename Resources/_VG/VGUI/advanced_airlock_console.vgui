@@ -1,0 +1,26 @@
+<!-- vg13's advanced airlock controller (nano/templates/advanced_airlock_console.tmpl). Data: VgAirlockControllerSystem.OnVgUiData. -->
+<define name="pressure" params="value">
+  <bar value="{{value}}" min="0" max="200" color="{{value < 80 || value > 120 ? 'bad' : value < 95 || value > 110 ? 'average' : 'good'}}"/> {{value}} kPa
+</define>
+<row label="External Pressure:"><pressure value="{{external_pressure}}"/></row>
+<row label="Chamber Pressure:"><pressure value="{{chamber_pressure}}"/></row>
+<row label="Internal Pressure:"><pressure value="{{internal_pressure}}"/></row>
+<space size="10"/>
+<hbox>
+  <vbox>
+    <hbox>
+      <button act="command" arg-command="cycle_ext" icon="arrowthickstop-1-w" enabled="{{!processing}}">Cycle to Exterior</button>
+      <button act="command" arg-command="cycle_int" icon="arrowthickstop-1-e" enabled="{{!processing}}">Cycle to Interior</button>
+    </hbox>
+    <hbox>
+      <button act="command" arg-command="force_ext" icon="alert" color="{{processing ? 'yellow' : ''}}">Force exterior door</button>
+      <button act="command" arg-command="force_int" icon="alert" color="{{processing ? 'yellow' : ''}}">Force interior door</button>
+    </hbox>
+  </vbox>
+  <vbox>
+    <button act="command" arg-command="purge" icon="refresh" enabled="{{!processing}}" selected="{{purge}}">Purge</button>
+    <button act="command" arg-command="secure" icon="{{secure ? 'locked' : 'unlocked'}}" enabled="{{!processing}}" selected="{{secure}}">Secure</button>
+  </vbox>
+</hbox>
+<space size="10"/>
+<row wide><button act="command" arg-command="abort" icon="cancel" enabled="{{processing}}">Abort</button></row>

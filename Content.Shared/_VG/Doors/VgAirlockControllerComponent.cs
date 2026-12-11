@@ -100,39 +100,3 @@ public sealed partial class VgAirlockSensorComponent : Component
     /// <summary>When its airlock_sensor_cycle flick ends.</summary>
     public TimeSpan? FlickEnd;
 }
-
-[Serializable, NetSerializable]
-public enum VgAirlockControllerUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
-public sealed class VgAirlockControllerState(
-    bool advanced,
-    int chamber,
-    int external,
-    int internalPressure,
-    bool exteriorOpen,
-    bool interiorOpen,
-    bool processing,
-    bool purge,
-    bool secure) : BoundUserInterfaceState
-{
-    public readonly bool Advanced = advanced;
-    public readonly int Chamber = chamber;
-    public readonly int External = external;
-    public readonly int Internal = internalPressure;
-    public readonly bool ExteriorOpen = exteriorOpen;
-    public readonly bool InteriorOpen = interiorOpen;
-    public readonly bool Processing = processing;
-    public readonly bool Purge = purge;
-    public readonly bool Secure = secure;
-}
-
-/// <summary>cycle_ext, cycle_int, force_ext, force_int, abort, purge (advanced only) or secure.</summary>
-[Serializable, NetSerializable]
-public sealed class VgAirlockControllerCommandMessage(string command) : BoundUserInterfaceMessage
-{
-    public readonly string Command = command;
-}

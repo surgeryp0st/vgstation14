@@ -63,12 +63,18 @@
   - type: ExtensionCableReceiver
   - type: VgAccessController
   - type: ActivatableUI
-    key: enum.VgAccessControllerUiKey.Key
+    key: enum.VgUiKey.Key
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
-      enum.VgAccessControllerUiKey.Key:
-        type: VgAccessControllerBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: door_access_console
+    width: 330
+    height: 220
 
 - type: entity
   parent: VgAccessMachineBase
@@ -124,11 +130,18 @@
   - type: VgAirlockController
     secure: true
   - type: ActivatableUI
-    key: enum.VgAirlockControllerUiKey.Key
+    key: enum.VgUiKey.Key
   - type: UserInterface
     interfaces:
-      enum.VgAirlockControllerUiKey.Key:
-        type: VgAirlockControllerBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: simple_airlock_console
+    title: Airlock Controller
+    width: 470
+    height: 290
 
 # vg13 advanced_airlock_controller: shows all three pressures and can purge the chamber; doesn't start secure.
 - type: entity
@@ -139,6 +152,11 @@
   - type: VgAirlockController
     advanced: true
     secure: false
+  - type: VgUi
+    template: advanced_airlock_console
+    title: Advanced Airlock Controller
+    width: 470
+    height: 290
 
 # vg13 /obj/machinery/airlock_sensor (airlock_control.dm).
 - type: entity

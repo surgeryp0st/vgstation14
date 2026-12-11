@@ -1,0 +1,19 @@
+<!-- vg13's airlock access console (nano/templates/door_access_console.tmpl). Data: VgAccessControllerSystem.OnVgUiData. -->
+<vbox>
+  <space size="10"/>
+  <row label="Exterior Door Status:" labelwidth="150">{{if exterior_status.state == 'closed'}}Locked{{else}}Open{{/if}}</row>
+  <row label="Interior Door Status:" labelwidth="150">{{if interior_status.state == 'closed'}}Locked{{else}}Open{{/if}}</row>
+  <space size="10"/>
+  <row wide>
+    {{if exterior_status.state == 'open'}}
+      <button act="command" arg-command="force_ext" icon="alert" enabled="{{!processing}}">Lock Exterior Door</button>
+    {{else}}
+      <button act="command" arg-command="cycle_ext_door" icon="arrowthickstop-1-w" enabled="{{!processing}}">Cycle to Exterior</button>
+    {{/if}}
+    {{if interior_status.state == 'open'}}
+      <button act="command" arg-command="force_int" icon="alert" enabled="{{!processing}}">Lock Interior Door</button>
+    {{else}}
+      <button act="command" arg-command="cycle_int_door" icon="arrowthickstop-1-e" enabled="{{!processing}}">Cycle to Interior</button>
+    {{/if}}
+  </row>
+</vbox>

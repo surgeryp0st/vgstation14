@@ -2,7 +2,9 @@ using Content.Server.Atmos.EntitySystems;
 using Content.Server.Atmos.Piping.Unary.Components;
 using Content.Server.Atmos.Piping.Unary.EntitySystems;
 using Content.Server.Power.EntitySystems;
+using Content.Server._VG.VGUI;
 using Content.Shared._VG.Doors;
+using Content.Shared._VG.VGUI;
 using Content.Shared._VG.Security;
 using Content.Shared.Atmos;
 using Content.Shared.Doors.Components;
@@ -26,7 +28,7 @@ public sealed class VgAirlockControllerSystem : EntitySystem
     [Dependency] private PowerReceiverSystem _power = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgUiSystem _vgui = default!;
     [Dependency] private VgAccessControllerSystem _access = default!;
 
     private const float OneAtmosphere = Atmospherics.OneAtmosphere;
@@ -43,8 +45,8 @@ public sealed class VgAirlockControllerSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<VgAirlockControllerComponent, MapInitEvent>((uid, comp, _) => UpdateIcon((uid, comp)));
-        SubscribeLocalEvent<VgAirlockControllerComponent, BoundUIOpenedEvent>((uid, comp, _) => UpdateUi((uid, comp)));
-        SubscribeLocalEvent<VgAirlockControllerComponent, VgAirlockControllerCommandMessage>(OnCommand);
+        SubscribeLocalEvent<VgAirlockControllerComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgAirlockControllerComponent, VgUiActionEvent>(OnVgUiAction);
         SubscribeLocalEvent<VgAirlockSensorComponent, MapInitEvent>((uid, comp, _) => UpdateSensor((uid, comp)));
         SubscribeLocalEvent<VgAirlockSensorComponent, ActivateInWorldEvent>(OnSensorActivate);
     }
@@ -394,20 +396,34 @@ public sealed class VgAirlockControllerSystem : EntitySystem
 
     private void UpdateUi(Entity<VgAirlockControllerComponent> ent)
     {
+        _vgui.Update(ent);
+    }
+
+    /// <summary>vg13 airlock program's ui_interact() data, with vg13's field names.</summary>
+    private void OnVgUiData(Entity<VgAirlockControllerComponent> ent, ref VgUiDataEvent args)
+    {
         var comp = ent.Comp;
         var (exteriorOpen, _) = _access.DoorStatus(_access.Door(comp.ExteriorTag));
         var (interiorOpen, _) = _access.DoorStatus(_access.Door(comp.InteriorTag));
-        _ui.SetUiState(ent.Owner, VgAirlockControllerUiKey.Key, new VgAirlockControllerState(comp.Advanced,
-            (int) MathF.Round(comp.ChamberPressure), (int) MathF.Round(comp.ExternalPressure),
-            (int) MathF.Round(comp.InternalPressure), exteriorOpen, interiorOpen, comp.Processing, comp.Purge, comp.Secure));
+        args.Data = new Dictionary<string, object>
+        {
+            ["chamber_pressure"] = (int) MathF.Round(comp.ChamberPressure),
+            ["external_pressure"] = (int) MathF.Round(comp.ExternalPressure),
+            ["internal_pressure"] = (int) MathF.Round(comp.InternalPressure),
+            ["exterior_status"] = new Dictionary<string, object> { ["state"] = exteriorOpen ? "open" : "closed" },
+            ["interior_status"] = new Dictionary<string, object> { ["state"] = interiorOpen ? "open" : "closed" },
+            ["processing"] = comp.Processing,
+            ["purge"] = comp.Purge,
+            ["secure"] = comp.Secure,
+        };
     }
 
     /// <summary>vg13 Topic(): the console's buttons, while it has power.</summary>
-    private void OnCommand(Entity<VgAirlockControllerComponent> ent, ref VgAirlockControllerCommandMessage args)
+    private void OnVgUiAction(Entity<VgAirlockControllerComponent> ent, ref VgUiActionEvent args)
     {
-        if (!_power.IsPowered(ent.Owner))
+        if (args.Action != "command" || !args.TryGetString("command", out var command) || !_power.IsPowered(ent.Owner))
             return;
-        switch (args.Command)
+        switch (command)
         {
             case "cycle_ext":
             case "cycle_int":
@@ -415,10 +431,10 @@ public sealed class VgAirlockControllerSystem : EntitySystem
             case "force_int":
             case "abort":
             case "secure":
-                Command(ent, args.Command);
+                Command(ent, command);
                 break;
             case "purge" when ent.Comp.Advanced:
-                Command(ent, args.Command);
+                Command(ent, command);
                 break;
         }
     }

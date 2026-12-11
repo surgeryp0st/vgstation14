@@ -29,11 +29,21 @@ public static class VgUiStyle
             return font;
 
         var points = VgChatFonts.Points(px);
-        font = (mono ? VgChatFonts.Get("mono", bold, italic, points) : null)
-               ?? VgChatFonts.Get("body", bold, italic, points)
-               ?? Bundled(bold, italic, points);
+        font = mono
+            ? VgChatFonts.Get("mono", bold, italic, points) ?? BundledMono(bold, italic, points)
+            : VgChatFonts.Get("body", bold, italic, points) ?? Bundled(bold, italic, points);
         Fonts[(px, bold, italic, mono)] = font;
         return font;
+    }
+
+    /// <summary>Courier New where the system has it, as BYOND's &lt;tt&gt;; the bundled Roboto Mono otherwise.</summary>
+    private static Font BundledMono(bool bold, bool italic, int points)
+    {
+        var path = bold ? "/Fonts/RobotoMono/RobotoMono-Bold.ttf"
+            : italic ? "/Fonts/RobotoMono/RobotoMono-Italic.ttf"
+            : "/Fonts/RobotoMono/RobotoMono-Regular.ttf";
+        var cache = IoCManager.Resolve<IResourceCache>();
+        return new VectorFont(cache.GetResource<FontResource>(path), points);
     }
 
     private static Font Bundled(bool bold, bool italic, int points)

@@ -1,0 +1,19 @@
+<!-- vg13's airlock controller (nano/templates/simple_airlock_console.tmpl). Data: VgAirlockControllerSystem.OnVgUiData. -->
+<define name="pressure" params="value">
+  <bar value="{{value}}" min="0" max="200" color="{{value < 80 || value > 120 ? 'bad' : value < 95 || value > 110 ? 'average' : 'good'}}"/> {{value}} kPa
+</define>
+<row label="Chamber Pressure:"><pressure value="{{chamber_pressure}}"/></row>
+<space size="10"/>
+<row wide>
+  <button act="command" arg-command="cycle_ext" icon="arrowthickstop-1-w" enabled="{{!processing}}">Cycle to Exterior</button>
+  <button act="command" arg-command="cycle_int" icon="arrowthickstop-1-e" enabled="{{!processing}}">Cycle to Interior</button>
+</row>
+<row wide>
+  <button act="command" arg-command="force_ext" icon="alert" color="{{interior_status.state == 'open' ? 'red' : processing ? 'yellow' : ''}}">Force exterior door</button>
+  <button act="command" arg-command="force_int" icon="alert" color="{{exterior_status.state == 'open' ? 'red' : processing ? 'yellow' : ''}}">Force interior door</button>
+</row>
+<row wide>
+  <button act="command" arg-command="secure" icon="{{secure ? 'locked' : 'unlocked'}}" enabled="{{!processing}}" selected="{{secure}}">Secure</button>
+</row>
+<space size="10"/>
+<row wide><button act="command" arg-command="abort" icon="cancel" enabled="{{processing}}">Abort</button></row>

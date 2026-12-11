@@ -39,27 +39,7 @@ public sealed partial class VgAccessButtonComponent : Component
 }
 
 [Serializable, NetSerializable]
-public enum VgAccessControllerUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
 public enum VgAccessMachineVisuals : byte
 {
     State,
-}
-
-[Serializable, NetSerializable]
-public sealed class VgAccessControllerState(bool exteriorOpen, bool interiorOpen) : BoundUserInterfaceState
-{
-    public readonly bool ExteriorOpen = exteriorOpen;
-    public readonly bool InteriorOpen = interiorOpen;
-}
-
-/// <summary>cycle_ext_door, cycle_int_door, force_ext or force_int, as vg13's console sends them.</summary>
-[Serializable, NetSerializable]
-public sealed class VgAccessControllerCommandMessage(string command) : BoundUserInterfaceMessage
-{
-    public readonly string Command = command;
 }

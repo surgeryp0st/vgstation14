@@ -150,7 +150,9 @@ public sealed class VgUiDivider : Control
 
     protected override void Draw(DrawingHandleScreen handle)
     {
-        handle.DrawRect(PixelSizeBox, VgUiPalette.Of(this).Divider);
+        // At a UI scale under 1 the 1px box rounds to no pixels at all: always draw at least one.
+        var height = MathF.Max(1, MathF.Round(UIScale));
+        handle.DrawRect(new UIBox2(0, 0, PixelSize.X, height), VgUiPalette.Of(this).Divider);
     }
 }
 

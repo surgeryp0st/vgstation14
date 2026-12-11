@@ -1,7 +1,9 @@
+using Content.Server._VG.VGUI;
 using Content.Server.Popups;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Doors;
 using Content.Shared._VG.Security;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Access.Systems;
 using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
@@ -24,7 +26,7 @@ public sealed partial class VgAccessControllerSystem : EntitySystem
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedDoorSystem _doors = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgUiSystem _vgui = default!;
 
     private static readonly SoundSpecifier ClickSound = new SoundPathSpecifier("/Audio/_VG/Misc/click.ogg");
     private static readonly SoundSpecifier DeniedSound = new SoundPathSpecifier("/Audio/Machines/buzz-two.ogg");
@@ -40,8 +42,8 @@ public sealed partial class VgAccessControllerSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<VgAccessControllerComponent, MapInitEvent>((uid, _, _) => UpdateIcon(uid));
         SubscribeLocalEvent<VgAccessControllerComponent, Content.Shared.Power.PowerChangedEvent>((uid, _, _) => UpdateIcon(uid));
-        SubscribeLocalEvent<VgAccessControllerComponent, BoundUIOpenedEvent>((uid, comp, _) => UpdateUi((uid, comp)));
-        SubscribeLocalEvent<VgAccessControllerComponent, VgAccessControllerCommandMessage>(OnCommand);
+        SubscribeLocalEvent<VgAccessControllerComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgAccessControllerComponent, VgUiActionEvent>(OnVgUiAction);
         SubscribeLocalEvent<VgAccessButtonComponent, MapInitEvent>((uid, _, _) => SetButtonState(uid, "access_button_standby"));
         SubscribeLocalEvent<VgAccessButtonComponent, ActivateInWorldEvent>(OnButtonActivate);
     }
@@ -78,24 +80,37 @@ public sealed partial class VgAccessControllerSystem : EntitySystem
 
     private void UpdateUi(Entity<VgAccessControllerComponent> ent)
     {
-        _ui.SetUiState(ent.Owner, VgAccessControllerUiKey.Key,
-            new VgAccessControllerState(IsOpen(Door(ent.Comp.ExteriorTag)), IsOpen(Door(ent.Comp.InteriorTag))));
+        _vgui.Update(ent);
+    }
+
+    /// <summary>vg13 access_controller ui_interact()'s data: each door's state and whether it's busy (never, here).</summary>
+    private void OnVgUiData(Entity<VgAccessControllerComponent> ent, ref VgUiDataEvent args)
+    {
+        static Dictionary<string, object> Status(Entity<DoorComponent>? door) =>
+            new() { ["state"] = IsOpen(door) ? "open" : "closed" };
+
+        args.Data = new Dictionary<string, object>
+        {
+            ["exterior_status"] = Status(Door(ent.Comp.ExteriorTag)),
+            ["interior_status"] = Status(Door(ent.Comp.InteriorTag)),
+            ["processing"] = false,
+        };
     }
 
     /// <summary>vg13 access_controller Topic(): forcing a door shut only while the other one's shut.</summary>
-    private void OnCommand(Entity<VgAccessControllerComponent> ent, ref VgAccessControllerCommandMessage args)
+    private void OnVgUiAction(Entity<VgAccessControllerComponent> ent, ref VgUiActionEvent args)
     {
-        if (!_power.IsPowered(ent.Owner))
+        if (args.Action != "command" || !args.TryGetString("command", out var command) || !_power.IsPowered(ent.Owner))
             return;
-        switch (args.Command)
+        switch (command)
         {
             case "cycle_ext_door":
             case "cycle_int_door":
-                Command(ent, args.Command);
+                Command(ent, command);
                 break;
             case "force_ext" when !IsOpen(Door(ent.Comp.InteriorTag)):
             case "force_int" when !IsOpen(Door(ent.Comp.ExteriorTag)):
-                Command(ent, args.Command);
+                Command(ent, command);
                 break;
         }
     }

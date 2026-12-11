@@ -42,12 +42,19 @@
   - type: InteractionOutline
   - type: Anchorable
   - type: ActivatableUI
-    key: enum.VgTankDispenserUiKey.Key
+    key: enum.VgUiKey.Key
     requiresComplex: true
   - type: UserInterface
     interfaces:
-      enum.VgTankDispenserUiKey.Key:
-        type: VgTankDispenserBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: tank_dispenser
+    title: Tank Storage Unit Contents
+    width: 300
+    height: 100
   - type: ContainerContainer
     containers:
       vg_tank_dispenser_oxygen: !type:Container
