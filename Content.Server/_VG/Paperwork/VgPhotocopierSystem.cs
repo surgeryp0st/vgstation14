@@ -1,7 +1,9 @@
 using System.Text.RegularExpressions;
 using Content.Server.Popups;
 using Content.Server.Power.EntitySystems;
+using Content.Server._VG.VGUI;
 using Content.Shared._VG.Paperwork;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Paper;
@@ -23,7 +25,7 @@ public sealed partial class VgPhotocopierSystem : EntitySystem
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgUiSystem _vgui = default!;
 
     // vg13: replacetext(copied, "color:", "nocolor:"), so the copy is all in the toner's colour.
     private static readonly Regex ColourTags = new(@"\[/?color(=[^\]]*)?\]", RegexOptions.Compiled);
@@ -33,8 +35,8 @@ public sealed partial class VgPhotocopierSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<VgPhotocopierComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<VgPhotocopierComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<VgPhotocopierComponent, BoundUIOpenedEvent>((uid, comp, _) => UpdateUi((uid, comp)));
-        SubscribeLocalEvent<VgPhotocopierComponent, VgPhotocopierMessage>(OnMessage);
+        SubscribeLocalEvent<VgPhotocopierComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgPhotocopierComponent, VgUiActionEvent>(OnVgUiAction);
         SubscribeLocalEvent<VgPhotocopierComponent, EntRemovedFromContainerMessage>((uid, comp, _) => UpdateUi((uid, comp)));
     }
 
@@ -92,18 +94,28 @@ public sealed partial class VgPhotocopierSystem : EntitySystem
         UpdateUi(ent);
     }
 
+    private void OnVgUiData(Entity<VgPhotocopierComponent> ent, ref VgUiDataEvent args)
+    {
+        args.Data = new
+        {
+            HasPaper = Paper(ent) != null,
+            ent.Comp.Copies,
+            ent.Comp.Toner,
+        };
+    }
+
     /// <summary>vg13 Topic(): machinery won't answer without power.</summary>
-    private void OnMessage(Entity<VgPhotocopierComponent> ent, ref VgPhotocopierMessage args)
+    private void OnVgUiAction(Entity<VgPhotocopierComponent> ent, ref VgUiActionEvent args)
     {
         if (!_power.IsPowered(ent.Owner))
             return;
 
         switch (args.Action)
         {
-            case VgPhotocopierAction.Copy:
+            case "copy":
                 Copy(ent, args.Actor);
                 break;
-            case VgPhotocopierAction.Remove:
+            case "remove":
                 ent.Comp.Printing = 0;
                 if (Paper(ent) is { } paper)
                 {
@@ -111,18 +123,17 @@ public sealed partial class VgPhotocopierSystem : EntitySystem
                     _popup.PopupEntity(Loc.GetString("vg-photocopier-remove", ("item", paper), ("copier", ent)), ent, args.Actor);
                 }
                 break;
-            case VgPhotocopierAction.Less:
+            case "min":
                 ent.Comp.Printing = 0;
                 if (ent.Comp.Copies > 1)
                     ent.Comp.Copies--;
                 break;
-            case VgPhotocopierAction.More:
+            case "add":
                 ent.Comp.Printing = 0;
                 if (ent.Comp.Copies < ent.Comp.MaxCopies)
                     ent.Comp.Copies++;
                 break;
         }
-        UpdateUi(ent);
     }
 
     /// <summary>vg13 make_copy(): starts the print job.</summary>
@@ -184,7 +195,6 @@ public sealed partial class VgPhotocopierSystem : EntitySystem
 
     private void UpdateUi(Entity<VgPhotocopierComponent> ent)
     {
-        _ui.SetUiState(ent.Owner, VgPhotocopierUiKey.Key,
-            new VgPhotocopierState(Paper(ent) != null, ent.Comp.Copies, ent.Comp.Toner));
+        _vgui.Update(ent);
     }
 }

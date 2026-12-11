@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Shared._VG.VGUI;
+using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
@@ -7,12 +8,12 @@ using Robust.Client.UserInterface.CustomControls;
 namespace Content.Client._VG.VGUI;
 
 /// <summary>
-/// A VGUI window in vg13's NanoUI look: the title bar with its status light and NT logo over the dark
-/// background, and the template below it.
+/// A VGUI window, its chrome in the template's theme: NanoUI's title bar with its status light and NT
+/// logo over the dark background art, the /datum/browser page's grey title strip, or tgui's title bar
+/// with its status eye. The template is drawn below it.
 /// </summary>
 public sealed class VgUiWindow : BaseWindow
 {
-    private const float TitleHeight = 30;
     private const float ResizeMargin = 6;
 
     public readonly VgUiView View = new() { Margin = new Thickness(10, 8, 10, 10) };
@@ -33,11 +34,34 @@ public sealed class VgUiWindow : BaseWindow
         VAlign = Label.VAlignMode.Center,
     };
 
+    /// <summary>tgui's status icon: a dot in the status colour.</summary>
+    private readonly Label _statusDot = new()
+    {
+        Text = "\u25CF",
+        Visible = false,
+        VAlign = Label.VAlignMode.Center,
+        Margin = new Thickness(10, 0, 0, 0),
+    };
+
     private readonly VgUiButton _close = new()
     {
         VerticalAlignment = VAlignment.Center,
         Margin = new Thickness(4, 0, 6, 0),
     };
+
+    private readonly TextureRect _fluff = new()
+    {
+        Texture = VgUiStyle.Texture(VgUiStyle.FluffTexture),
+        MinSize = new Vector2(42, 24),
+        Stretch = TextureRect.StretchMode.KeepCentered,
+        VerticalAlignment = VAlignment.Center,
+    };
+
+    private readonly StyleBoxFlat _titleBox = new();
+    private readonly PanelContainer _titleBar = new();
+    private readonly VgUiBackground _background = new();
+    private VgUiPalette _palette = VgUiPalette.Nano;
+    private VgUiStatus _statusValue = VgUiStatus.Interactive;
 
     private bool _sized;
 
@@ -48,25 +72,15 @@ public sealed class VgUiWindow : BaseWindow
         MouseFilter = MouseFilterMode.Stop; // BaseWindow leaves it at Ignore: no dragging, and clicks fell through
         RectClipContent = true; // the background art is wider than most windows
 
-        _title.FontOverride = VgUiStyle.Font(16);
-        _title.FontColorOverride = VgUiStyle.Title;
         _close.Label.Text = "X";
         _close.OnPressed += _ => Close();
 
-        var fluff = new TextureRect
-        {
-            Texture = VgUiStyle.Texture(VgUiStyle.FluffTexture),
-            MinSize = new Vector2(42, 24),
-            Stretch = TextureRect.StretchMode.KeepCentered,
-            VerticalAlignment = VAlignment.Center,
-        };
-
-        var titleBar = new BoxContainer
+        _titleBar.PanelOverride = _titleBox;
+        _titleBar.AddChild(new BoxContainer
         {
             Orientation = BoxContainer.LayoutOrientation.Horizontal,
-            MinHeight = TitleHeight,
-            Children = { _status, _title, fluff, _close },
-        };
+            Children = { _status, _statusDot, _title, _fluff, _close },
+        });
 
         var scroll = new ScrollContainer
         {
@@ -75,24 +89,53 @@ public sealed class VgUiWindow : BaseWindow
             Children = { View },
         };
 
-        AddChild(new VgUiBackground());
+        AddChild(_background);
         AddChild(new BoxContainer
         {
             Orientation = BoxContainer.LayoutOrientation.Vertical,
-            Children = { titleBar, scroll },
+            Children = { _titleBar, scroll },
         });
 
-        SetStatus(VgUiStatus.Interactive);
+        View.ThemeChanged += ApplyTheme;
+        ApplyTheme(VgUiPalette.Nano);
+    }
+
+    private void ApplyTheme(VgUiPalette palette)
+    {
+        _palette = palette;
+        _background.Palette = palette;
+        _titleBar.MinHeight = palette.TitleHeight;
+        _titleBox.BackgroundColor = palette.TitleBar;
+        _titleBox.BorderColor = palette.TitleBarBorder;
+        _titleBox.BorderThickness = new Thickness(0, 0, 0, palette.TitleBarBorder.A > 0 ? 2 : 0);
+        _title.FontOverride = VgUiStyle.Font(palette.TitlePx, mono: palette.TitleMono);
+        _title.FontColorOverride = palette.Title;
+
+        var nano = palette.Theme == VgUiTheme.Nano;
+        _status.Visible = nano;
+        _fluff.Visible = nano;
+        _statusDot.Visible = palette.Theme == VgUiTheme.Tgui;
+        _statusDot.FontOverride = VgUiStyle.Font(18);
+        // The browser page has no status light: it's a BYOND popup, closed by its own window.
+        View.Margin = palette.Theme == VgUiTheme.Browser ? new Thickness(8) : new Thickness(10, 8, 10, 10);
+        SetStatus(_statusValue);
     }
 
     public void SetStatus(VgUiStatus status)
     {
+        _statusValue = status;
         _status.Texture = VgUiStyle.RsiState(VgUiStyle.StatusRsi, status switch
         {
             VgUiStatus.Interactive => "good",
             VgUiStatus.Update => "average",
             _ => "bad",
         });
+        _statusDot.FontColorOverride = status switch
+        {
+            VgUiStatus.Interactive => _palette.Good,
+            VgUiStatus.Update => _palette.Average,
+            _ => _palette.Bad,
+        };
     }
 
     /// <summary>Shows a server update. The size is only taken from the first one, so resizing sticks.</summary>
@@ -138,7 +181,7 @@ public sealed class VgUiWindow : BaseWindow
                 mode |= DragMode.Right;
         }
 
-        if (mode == DragMode.None && relativeMousePos.Y < TitleHeight
+        if (mode == DragMode.None && relativeMousePos.Y < _palette.TitleHeight
             && !_close.SizeBox.Translated(_close.Position + _close.Parent!.Position).Contains(relativeMousePos))
         {
             mode = DragMode.Move;

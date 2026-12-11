@@ -5,10 +5,12 @@ using Robust.Client.UserInterface.Controls;
 
 namespace Content.Client._VG.VGUI;
 
-/// <summary>vg13's window background: dark grey with uiBackground.png along the top.</summary>
+/// <summary>The window background: the theme's colour, with Nano's uiBackground.png along the top.</summary>
 public sealed class VgUiBackground : Control
 {
     private readonly Texture? _texture = VgUiStyle.Texture(VgUiStyle.BackgroundTexture);
+
+    public VgUiPalette Palette = VgUiPalette.Nano;
 
     public VgUiBackground()
     {
@@ -17,8 +19,8 @@ public sealed class VgUiBackground : Control
 
     protected override void Draw(DrawingHandleScreen handle)
     {
-        handle.DrawRect(PixelSizeBox, VgUiStyle.Background);
-        if (_texture == null)
+        handle.DrawRect(PixelSizeBox, Palette.Background);
+        if (_texture == null || Palette.Theme != Content.Shared._VG.VGUI.VgUiTheme.Nano)
             return;
 
         // background: url(uiBackground.png) 50% 0 repeat-x
@@ -38,6 +40,8 @@ public sealed class VgUiBackground : Control
 /// <summary>vg13's link: a flat blue button, green when selected, grey when disabled.</summary>
 public sealed class VgUiButton : ContainerButton
 {
+    private VgUiPalette P => VgUiPalette.Of(this);
+
     private readonly StyleBoxFlat _box = new()
     {
         BorderThickness = new Thickness(1),
@@ -66,7 +70,6 @@ public sealed class VgUiButton : ContainerButton
         Icon.MinSize = new Vector2(18, 18);
         Icon.Margin = new Thickness(-2, 0, 2, 0);
         Label.FontOverride = VgUiStyle.Font();
-        Label.FontColorOverride = VgUiStyle.Text;
         Content.AddChild(Icon);
         Content.AddChild(Label);
         AddChild(Content);
@@ -74,30 +77,33 @@ public sealed class VgUiButton : ContainerButton
 
     protected override void Draw(DrawingHandleScreen handle)
     {
+        var p = P;
         Color bg;
-        var border = VgUiStyle.LinkBorder;
+        var border = p.LinkBorder;
         if (Disabled && !Selected)
         {
-            bg = VgUiStyle.Disabled;
-            border = VgUiStyle.DisabledBorder;
+            bg = p.Disabled;
+            border = p.DisabledBorder;
         }
         else if (Selected)
         {
-            bg = VgUiStyle.Selected;
+            bg = p.Selected;
         }
         else if (Pending || DrawMode is DrawModeEnum.Hover or DrawModeEnum.Pressed)
         {
-            bg = Color == VgUiStyle.Danger ? Color.Value.WithAlpha(0.6f) : VgUiStyle.LinkHover;
+            bg = Color == p.Danger ? Color.Value.WithAlpha(0.6f) : p.LinkHover;
         }
         else
         {
-            bg = Color ?? VgUiStyle.Link;
-            if (Color == VgUiStyle.Danger)
-                border = VgUiStyle.DangerBorder;
+            bg = Color ?? p.Link;
+            if (Color == p.Danger)
+                border = p.DangerBorder;
         }
 
         _box.BackgroundColor = bg;
         _box.BorderColor = border;
+        // The browser page's hovered link is white with blue text.
+        Label.FontColorOverride = bg == Robust.Shared.Maths.Color.White ? p.Link : p.Text;
         base.Draw(handle);
     }
 }
@@ -106,7 +112,7 @@ public sealed class VgUiButton : ContainerButton
 public sealed class VgUiBar : Control
 {
     public float Fraction;
-    public Color Fill = VgUiStyle.Link;
+    public Color Fill = VgUiPalette.Nano.Link;
     public readonly Label Label = new() { VAlign = Label.VAlignMode.Center, Margin = new Thickness(5, 0, 0, 0) };
 
     public VgUiBar()
@@ -114,7 +120,7 @@ public sealed class VgUiBar : Control
         MinSize = new Vector2(236, 18);
         Margin = new Thickness(0, 0, 5, 2);
         Label.FontOverride = VgUiStyle.Font();
-        Label.FontColorOverride = VgUiStyle.Text;
+        Label.FontColorOverride = Color.White;
         AddChild(Label);
     }
 
@@ -122,9 +128,10 @@ public sealed class VgUiBar : Control
     {
         var box = PixelSizeBox;
         var border = MathF.Max(1, MathF.Round(UIScale));
-        handle.DrawRect(box, VgUiStyle.BarBorder);
+        var p = VgUiPalette.Of(this);
+        handle.DrawRect(box, p.BarBorder);
         var inner = new UIBox2(box.Left + border, box.Top + border, box.Right - border, box.Bottom - border);
-        handle.DrawRect(inner, Color.Black);
+        handle.DrawRect(inner, p.BarBackground);
         var fill = new UIBox2(inner.Left, inner.Top, inner.Left + inner.Width * Math.Clamp(Fraction, 0, 1), inner.Bottom);
         if (fill.Width > 0)
             handle.DrawRect(fill, Fill);
@@ -143,7 +150,7 @@ public sealed class VgUiDivider : Control
 
     protected override void Draw(DrawingHandleScreen handle)
     {
-        handle.DrawRect(PixelSizeBox, VgUiStyle.Divider);
+        handle.DrawRect(PixelSizeBox, VgUiPalette.Of(this).Divider);
     }
 }
 

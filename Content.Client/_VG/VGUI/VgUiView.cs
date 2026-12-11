@@ -17,7 +17,7 @@ public sealed partial class VgUiView : BoxContainer
     [Dependency] private IGameTiming _timing = default!;
 
     private readonly VgUiRenderer _renderer;
-    private readonly Label _errors = new() { Visible = false, FontColorOverride = VgUiStyle.Bad };
+    private readonly Label _errors = new() { Visible = false, FontColorOverride = Color.Red };
     private Control? _root;
     private readonly List<string> _renderErrors = new();
     private readonly HashSet<Control> _pending = new();
@@ -28,6 +28,14 @@ public sealed partial class VgUiView : BoxContainer
     public VgUiStatus Status = VgUiStatus.Interactive;
     public string Title = string.Empty;
     public string User = string.Empty;
+
+    /// <summary>The theme's colours, from the template's <c>&lt;theme name="..."/&gt;</c> (Nano without one).</summary>
+    public VgUiPalette Palette { get; private set; } = VgUiPalette.Nano;
+
+    /// <summary>The template switched theme: the window redraws its chrome.</summary>
+    public event Action<VgUiPalette>? ThemeChanged;
+
+    private VgUiPalette P => Palette;
 
     /// <summary>Client-side state (<c>local.x</c>), kept across updates.</summary>
     public readonly Dictionary<string, VgUiValue> Locals = new();
@@ -115,7 +123,17 @@ public sealed partial class VgUiView : BoxContainer
         }
         _renderErrors.AddRange(context.Errors.Select(e => $"{Template}: {e}"));
 
-        var built = _renderer.Block(nodes, VgUiTextStyle.Body, _root);
+        var palette = TakeTheme(nodes);
+        if (palette != Palette)
+        {
+            // Every control is drawn anew in the new theme's colours.
+            Palette = palette;
+            _root?.Orphan();
+            _root = null;
+            ThemeChanged?.Invoke(palette);
+        }
+
+        var built = _renderer.Block(nodes, P.Body, _root);
         if (built != _root)
         {
             _root?.Orphan();
@@ -125,6 +143,22 @@ public sealed partial class VgUiView : BoxContainer
 
         _errors.Text = string.Join("\n", _renderErrors);
         _errors.Visible = _renderErrors.Count > 0;
+    }
+
+    /// <summary>Takes the top-level <c>&lt;theme name="..."/&gt;</c> tag out of the nodes, and returns its palette.</summary>
+    private VgUiPalette TakeTheme(List<VgUiNode> nodes)
+    {
+        var index = nodes.FindIndex(n => !n.IsText && n.Tag == "theme");
+        if (index < 0)
+            return VgUiPalette.Nano;
+
+        var name = nodes[index].AttrText("name");
+        nodes.RemoveAt(index);
+        if (Enum.TryParse<VgUiTheme>(name, true, out var theme))
+            return VgUiPalette.For(theme);
+
+        _renderErrors.Add($"{Template}: unknown theme '{name}' (nano, browser or tgui)");
+        return VgUiPalette.Nano;
     }
 
     public void Error(string message)

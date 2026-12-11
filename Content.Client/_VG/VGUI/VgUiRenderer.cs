@@ -18,6 +18,8 @@ namespace Content.Client._VG.VGUI;
 /// </summary>
 public sealed class VgUiRenderer(VgUiView view)
 {
+    private VgUiPalette P => view.Palette;
+
     private static readonly HashSet<string> TextTags = new() { "b", "i", "u", "good", "average", "bad", "highlight", "color", "label" };
 
     private static readonly HashSet<string> InlineControls = new()
@@ -220,7 +222,7 @@ public sealed class VgUiRenderer(VgUiView view)
         return label;
     }
 
-    private static VgUiTextStyle TextStyleFor(VgUiNode node, VgUiTextStyle style)
+    private VgUiTextStyle TextStyleFor(VgUiNode node, VgUiTextStyle style)
     {
         switch (node.Tag)
         {
@@ -231,22 +233,22 @@ public sealed class VgUiRenderer(VgUiView view)
             case "u":
                 return style with { Underline = true };
             case "good":
-                return style with { Color = VgUiStyle.Good, Bold = true };
+                return style with { Color = P.Good, Bold = true };
             case "average":
-                return style with { Color = VgUiStyle.Average, Bold = true };
+                return style with { Color = P.Average, Bold = true };
             case "bad":
-                return style with { Color = VgUiStyle.Bad, Bold = true };
+                return style with { Color = P.Bad, Bold = true };
             case "highlight":
-                return style with { Color = VgUiStyle.Highlight };
+                return style with { Color = P.Highlight };
             case "label":
-                return style with { Color = VgUiStyle.Label };
+                return style with { Color = P.Label };
             case "color":
-                return VgUiStyle.NamedColor(node.AttrText("value")) is { } c ? style with { Color = c } : style;
+                return P.NamedColor(node.AttrText("value")) is { } c ? style with { Color = c } : style;
         }
         return style;
     }
 
-    private static VgUiTextStyle Heading(string tag, VgUiTextStyle style)
+    private VgUiTextStyle Heading(string tag, VgUiTextStyle style)
     {
         var px = tag switch
         {
@@ -255,7 +257,7 @@ public sealed class VgUiRenderer(VgUiView view)
             "h4" => 12,
             _ => 14,
         };
-        return style with { Color = VgUiStyle.Heading, Bold = true, Px = px };
+        return style with { Color = P.Heading, Bold = true, Px = px };
     }
 
     // --- Tags ---
@@ -347,10 +349,31 @@ public sealed class VgUiRenderer(VgUiView view)
         {
             o =>
             {
-                var flow = Flow(new List<VgUiNode> { new() { Text = title } }, heading, o);
+                var flow = Flow(new List<VgUiNode> { new() { Text = title } }, heading, o is PanelContainer p ? p.GetChild(0) : o);
                 flow.Margin = new Thickness(0, 12, 0, 6);
                 flow.Visible = title.Length > 0;
-                return flow;
+                if (!P.HeadingRule)
+                    return flow;
+                // tgui's section title: a line under it in the primary colour.
+                var ruled = o as PanelContainer ?? new PanelContainer
+                {
+                    PanelOverride = new StyleBoxFlat
+                    {
+                        BorderColor = P.Divider,
+                        BorderThickness = new Thickness(0, 0, 0, 2),
+                        ContentMarginBottomOverride = 2,
+                    },
+                    HorizontalExpand = true,
+                };
+                ruled.Visible = flow.Visible;
+                if (flow.Parent != ruled)
+                {
+                    flow.Orphan();
+                    ruled.AddChild(flow);
+                }
+                flow.Margin = new Thickness(0, 12, 0, 0);
+                ruled.Margin = new Thickness(0, 0, 0, 6);
+                return ruled;
             },
             o => Block(node.Children, style, o),
         });
@@ -375,7 +398,7 @@ public sealed class VgUiRenderer(VgUiView view)
         var oldContent = row.ContentControl;
         Control? newLabel = null;
         if (hasLabel)
-            newLabel = Flow(new List<VgUiNode> { new() { Text = label } }, style with { Color = VgUiStyle.Label }, oldLabel);
+            newLabel = Flow(new List<VgUiNode> { new() { Text = label } }, style with { Color = P.Label }, oldLabel);
         var newContent = Block(node.Children, style, oldContent);
 
         if (oldLabel != null && oldLabel != newLabel)
@@ -435,8 +458,8 @@ public sealed class VgUiRenderer(VgUiView view)
         {
             PanelOverride = new StyleBoxFlat
             {
-                BackgroundColor = Color.Black,
-                BorderColor = VgUiStyle.Divider,
+                BackgroundColor = P.PanelBackground,
+                BorderColor = P.PanelBorder,
                 BorderThickness = new Thickness(1),
                 ContentMarginLeftOverride = 4,
                 ContentMarginRightOverride = 4,
@@ -454,16 +477,16 @@ public sealed class VgUiRenderer(VgUiView view)
     {
         var panel = Reuse(old, "notice", () =>
         {
-            StyleBox box = VgUiStyle.Texture(VgUiStyle.NoticeTexture) is { } tex
+            StyleBox box = P.NoticeTexture && VgUiStyle.Texture(VgUiStyle.NoticeTexture) is { } tex
                 ? new StyleBoxTexture { Texture = tex, Mode = StyleBoxTexture.StretchMode.Tile }
-                : new StyleBoxFlat { BackgroundColor = VgUiStyle.NoticeFallback };
+                : new StyleBoxFlat { BackgroundColor = P.NoticeBackground };
             box.ContentMarginLeftOverride = 4;
             box.ContentMarginRightOverride = 4;
             box.ContentMarginTopOverride = 3;
             box.ContentMarginBottomOverride = 3;
             return new PanelContainer { PanelOverride = box, Margin = new Thickness(0, 4), HorizontalExpand = true };
         });
-        var noticeStyle = style with { Color = VgUiStyle.NoticeText, Bold = true, Italic = true };
+        var noticeStyle = style with { Color = P.NoticeText, Bold = P.NoticeBold, Italic = true, Px = P.NoticePx };
         SetOnlyChild(panel, o => Block(node.Children, noticeStyle, o));
         return panel;
     }
@@ -548,9 +571,9 @@ public sealed class VgUiRenderer(VgUiView view)
         button.Label.Text = view.Confirming == button ? Loc.GetString("vgui-confirm") : text;
         button.Label.Visible = button.Label.Text.Length > 0;
         button.Selected = node.AttrFlag("selected");
-        button.Color = VgUiStyle.NamedColor(node.AttrText("color")) switch
+        button.Color = P.NamedColor(node.AttrText("color")) switch
         {
-            { } c when c == VgUiStyle.Bad => VgUiStyle.Danger,
+            { } c when c == P.Bad => P.Danger,
             var c => c,
         };
         var local = node.Has("local");
@@ -613,7 +636,7 @@ public sealed class VgUiRenderer(VgUiView view)
                 bar.Step = node.Has("step") ? Math.Abs(node.AttrNumber("step", 1)) : NiceStep(max - min);
                 bar.Places = node.Has("round") ? places : Math.Max(0, (int) -Math.Floor(Math.Log10(bar.Step) + 1e-9));
                 bar.Unit = unit;
-                bar.Fill = VgUiStyle.NamedColor(node.AttrText("color")) ?? VgUiStyle.Link;
+                bar.Fill = P.NamedColor(node.AttrText("color")) ?? P.Link;
                 bar.Disabled = !enabled || !view.Interactive;
                 bar.ToolTip = node.Has("tooltip") ? node.AttrText("tooltip") : Loc.GetString("vgui-number-tooltip");
                 bar.SetServerValue(value);
@@ -713,14 +736,14 @@ public sealed class VgUiRenderer(VgUiView view)
         return (mantissa < 1.5 ? 1 : mantissa < 3.5 ? 2 : mantissa < 7.5 ? 5 : 10) * power;
     }
 
-    private static Control Bar(VgUiNode node, Control? old)
+    private Control Bar(VgUiNode node, Control? old)
     {
         var bar = Reuse(old, "bar", () => new VgUiBar());
         var value = node.AttrNumber("value", 0);
         var min = node.AttrNumber("min", 0);
         var max = node.AttrNumber("max", 100);
         bar.Fraction = max == min ? 0 : (float) ((value - min) / (max - min));
-        bar.Fill = VgUiStyle.NamedColor(node.AttrText("color")) ?? VgUiStyle.Link;
+        bar.Fill = P.NamedColor(node.AttrText("color")) ?? P.Link;
         bar.Label.Text = node.InnerText().Trim();
         if (node.Has("width"))
         {
@@ -730,7 +753,7 @@ public sealed class VgUiRenderer(VgUiView view)
         return bar;
     }
 
-    private static Control Icon(VgUiNode node, Control? old)
+    private Control Icon(VgUiNode node, Control? old)
     {
         var rect = Reuse(old, "icon", () => new TextureRect
         {
@@ -896,21 +919,29 @@ public sealed class VgUiLineEdit : LineEdit
 {
     public VgUiNode? Node;
 
-    private static Stylesheet? _sheet;
+    private static readonly Dictionary<VgUiPalette, Stylesheet> Sheets = new();
 
     public VgUiLineEdit()
     {
-        Stylesheet = _sheet ??= MakeSheet();
         MinHeight = 18;
         Margin = new Thickness(0, 0, 5, 2);
     }
 
-    private static Stylesheet MakeSheet()
+    protected override void EnteredTree()
+    {
+        var palette = VgUiPalette.Of(this);
+        if (!Sheets.TryGetValue(palette, out var sheet))
+            Sheets[palette] = sheet = MakeSheet(palette);
+        Stylesheet = sheet;
+        base.EnteredTree();
+    }
+
+    private static Stylesheet MakeSheet(VgUiPalette P)
     {
         var box = new StyleBoxFlat
         {
-            BackgroundColor = Color.FromHex("#1a1a1a"),
-            BorderColor = VgUiStyle.BarBorder,
+            BackgroundColor = P.InputBackground,
+            BorderColor = P.BarBorder,
             BorderThickness = new Thickness(1),
             ContentMarginLeftOverride = 4,
             ContentMarginRightOverride = 4,
@@ -924,12 +955,12 @@ public sealed class VgUiLineEdit : LineEdit
             new StyleRule(element, new[]
             {
                 new StyleProperty("font", VgUiStyle.Font()),
-                new StyleProperty("font-color", VgUiStyle.Text),
+                new StyleProperty("font-color", P.Text),
                 new StyleProperty(LineEdit.StylePropertyStyleBox, box),
-                new StyleProperty(LineEdit.StylePropertyCursorColor, VgUiStyle.Text),
-                new StyleProperty(LineEdit.StylePropertySelectionColor, VgUiStyle.Link.WithAlpha(0.6f)),
+                new StyleProperty(LineEdit.StylePropertyCursorColor, P.Text),
+                new StyleProperty(LineEdit.StylePropertySelectionColor, P.Link.WithAlpha(0.6f)),
             }),
-            new StyleRule(placeholder, new[] { new StyleProperty("font-color", VgUiStyle.Disabled) }),
+            new StyleRule(placeholder, new[] { new StyleProperty("font-color", P.Disabled) }),
         });
     }
 }

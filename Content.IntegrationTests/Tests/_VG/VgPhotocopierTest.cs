@@ -1,6 +1,8 @@
 #nullable enable
 using System.Linq;
 using Content.Server._VG.Paperwork;
+using Content.Server._VG.VGUI;
+using Content.Shared._VG.VGUI;
 using Content.Shared._VG.Paperwork;
 using Content.Shared.Interaction;
 using Content.Shared.Paper;
@@ -43,8 +45,18 @@ public sealed class VgPhotocopierTest
             Assert.That(ev.Handled, Is.True);
             var comp = entMan.GetComponent<VgPhotocopierComponent>(copier);
             comp.Toner = 5;
-            comp.Copies = 3;
-            entMan.System<VgPhotocopierSystem>().Copy((copier, comp), user);
+            comp.Copies = 2;
+
+            // The window (photocopier.vgui): its data, then vg13's add link and the copy link.
+            var data = entMan.System<VgUiSystem>().GetData(copier, user);
+            Assert.That(data.Get("hasPaper").Truthy, Is.True);
+            Assert.That(data.Get("copies").AsNumber(), Is.EqualTo(2));
+            foreach (var action in new[] { "add", "copy" })
+            {
+                var click = new VgUiActionEvent(user, action, new());
+                entMan.EventBus.RaiseLocalEvent(copier, ref click);
+            }
+            Assert.That(comp.Copies, Is.EqualTo(3));
         });
 
         await pair.RunSeconds(5);

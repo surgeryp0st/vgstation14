@@ -64,6 +64,22 @@ private void OnVgUiAction(Entity<MyMachineComponent> ent, ref VgUiActionEvent ar
 - **Updates:** open windows refresh every 2 seconds (`VgUiComponent.UpdateInterval`) and right after every action. Call `VgUiSystem.Update(uid)` to push a change at once, as vg13's `nanomanager.update_uis(src)`. Only fields that changed are sent.
 - **Status** (vg13's `nanoui_default_status_proc`): interactive (green) within 1 tile, update-only (orange) at 2 tiles or when restrained or lying down, disabled (red: no updates) at 3-4 tiles, out of view, or dead or unconscious; the window closes past 4 tiles. Admin ghosts are interactive, other ghosts update-only. `VgUiStatusEvent` (raised on the machine) lets a system change it, e.g. for silicons or telekinesis.
 
+## Themes
+
+A window looks like the vg13 UI it comes from. The template says which with a top-level tag:
+
+```
+<theme name="browser"/>
+```
+
+| Theme | vg13 original | Look |
+|---|---|---|
+| `nano` (default) | NanoUI (`nano/templates/*.tmpl`) | Nano's title bar with the status light and NT logo over the background art, Nano's colours (`nano/css/shared.css`) |
+| `browser` | browse() pages, `/datum/browser` and raw (decided 2026-12-10: all of them dark, as common.css) | A plain #272727 page under the grey title strip (`html/browser/common.css`): its own good/average/bad greens and reds, #98b0c3 labels, a flat notice, links that turn white on hover. No status light |
+| `tgui` | tgui interfaces (`tgui/packages/tgui/interfaces`) | tgui's default theme: dark title bar with a status dot, section titles underlined in the primary blue, #7e90a7 labels, borderless buttons |
+
+The tags are the same in every theme; only colours and chrome change (`Content.Client/_VG/VGUI/VgUiPalette.cs`).
+
 ## Templates
 
 A template is text and tags. Whitespace between tags is ignored; text is drawn as written, wrapping in the window.
@@ -164,7 +180,7 @@ Every input is greyed out while the window isn't interactive. A clicked button s
 
 ## Previewing
 
-`vgui_preview <template> [sample.yml]` (client console) opens a template with sample data and no machine, with every input disabled. In development builds, saving a template redraws its open windows.
+`vgui_preview <template> [sample.yml]` (client console) opens a template with sample data and no machine, with every input disabled. It needs a running game (connect to a local server first): the main menu has no entity systems. In development builds, saving a template redraws its open windows.
 
 ## Porting a vg13 NanoUI
 

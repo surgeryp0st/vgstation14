@@ -33,7 +33,7 @@ public sealed partial class VgUiNumber : Control
     public double Step = 1;
     public int Places = 2;
     public string Unit = string.Empty;
-    public Color Fill = VgUiStyle.Link;
+    public Color Fill = VgUiPalette.Nano.Link;
     public bool Disabled;
 
     private readonly Label _label = new() { Align = Label.AlignMode.Center, VAlign = Label.VAlignMode.Center };
@@ -57,7 +57,6 @@ public sealed partial class VgUiNumber : Control
         Margin = new Thickness(0, 0, 5, 2);
         HorizontalExpand = true;
         _label.FontOverride = VgUiStyle.Font();
-        _label.FontColorOverride = VgUiStyle.Text;
         _edit.OnTextEntered += args => FinishEdit(args.Text, true);
         _edit.OnFocusExit += args => FinishEdit(args.Text, false);
         AddChild(_label);
@@ -80,7 +79,7 @@ public sealed partial class VgUiNumber : Control
     public void UpdateLabel()
     {
         _label.Text = VgUiValue.FormatNumber(VgUiFunctions.Round(_value, Places)) + (Unit.Length > 0 ? " " + Unit : string.Empty);
-        _label.FontColorOverride = Disabled ? VgUiStyle.Disabled : VgUiStyle.Text;
+        _label.FontColorOverride = Disabled ? VgUiPalette.Of(this).Disabled : Color.White;
     }
 
     private double Snap(double value)
@@ -219,12 +218,13 @@ public sealed partial class VgUiNumber : Control
     {
         var box = PixelSizeBox;
         var border = MathF.Max(1, MathF.Round(UIScale));
-        handle.DrawRect(box, VgUiStyle.BarBorder);
+        var p = VgUiPalette.Of(this);
+        handle.DrawRect(box, p.BarBorder);
         var inner = new UIBox2(box.Left + border, box.Top + border, box.Right - border, box.Bottom - border);
-        handle.DrawRect(inner, Color.Black);
+        handle.DrawRect(inner, p.BarBackground);
         var fraction = Max > Min ? (float) ((_value - Min) / (Max - Min)) : 0;
         var fill = new UIBox2(inner.Left, inner.Top, inner.Left + inner.Width * Math.Clamp(fraction, 0, 1), inner.Bottom);
         if (fill.Width > 0)
-            handle.DrawRect(fill, Disabled ? VgUiStyle.DisabledBorder : _dragging ? VgUiStyle.LinkHover : Fill);
+            handle.DrawRect(fill, Disabled ? p.DisabledBorder : _dragging ? p.LinkHover : Fill);
     }
 }

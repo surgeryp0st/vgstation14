@@ -8,6 +8,17 @@ public enum VgUiKey : byte
     Key,
 }
 
+/// <summary>
+/// The vg13 UI a window looks like, set by the template's <c>&lt;theme name="..."/&gt;</c>: NanoUI,
+/// a browse() page (/datum/browser) or tgui.
+/// </summary>
+public enum VgUiTheme : byte
+{
+    Nano,
+    Browser,
+    Tgui,
+}
+
 /// <summary>vg13's NanoUI status (the title bar's light).</summary>
 [Serializable, NetSerializable]
 public enum VgUiStatus : sbyte

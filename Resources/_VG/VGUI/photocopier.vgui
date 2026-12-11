@@ -1,0 +1,14 @@
+<!-- vg13's photocopier (code/modules/paperwork/photocopier.dm attack_hand()). Data: VgPhotocopierSystem.OnVgUiData. -->
+<theme name="browser"/>
+Photocopier<br/><br/>
+{{if hasPaper}}
+  <button act="remove">Remove Paper</button><br/>
+  {{if toner}}
+    <button act="copy">Copy</button><br/>
+    Printing: {{copies}} copies.<button act="min">-</button> <button act="add">+</button><br/><br/>
+  {{/if}}
+{{else if toner}}
+  Please insert paper to copy.<br/><br/>
+{{/if}}
+Current toner level: {{toner}}
+{{if !toner}}<br/>Please insert a new toner cartridge!{{/if}}

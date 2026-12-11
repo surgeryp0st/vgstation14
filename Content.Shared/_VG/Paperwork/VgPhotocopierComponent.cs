@@ -45,36 +45,7 @@ public sealed partial class VgTonerComponent : Component
 }
 
 [Serializable, NetSerializable]
-public enum VgPhotocopierUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
 public enum VgPhotocopierVisuals : byte
 {
     Scanning,
-}
-
-[Serializable, NetSerializable]
-public sealed class VgPhotocopierState(bool hasPaper, int copies, int toner) : BoundUserInterfaceState
-{
-    public readonly bool HasPaper = hasPaper;
-    public readonly int Copies = copies;
-    public readonly int Toner = toner;
-}
-
-[Serializable, NetSerializable]
-public enum VgPhotocopierAction : byte
-{
-    Copy,
-    Remove,
-    Less,
-    More,
-}
-
-[Serializable, NetSerializable]
-public sealed class VgPhotocopierMessage(VgPhotocopierAction action) : BoundUserInterfaceMessage
-{
-    public readonly VgPhotocopierAction Action = action;
 }

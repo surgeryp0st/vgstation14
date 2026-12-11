@@ -35,13 +35,20 @@
     containers:
       copier_paper: !type:ContainerSlot {}
   - type: ActivatableUI
-    key: enum.VgPhotocopierUiKey.Key
+    key: enum.VgUiKey.Key
     requiresComplex: true
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
-      enum.VgPhotocopierUiKey.Key:
-        type: VgPhotocopierBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: photocopier
+    title: Photocopier
+    width: 300
+    height: 200
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: Metallic
