@@ -96,24 +96,7 @@ public sealed partial class VgMeterSystem : EntitySystem
                 return air;
             found ??= air;
         }
-        return found ?? Ss14PipeAir(grid, gridComp, xform);
-    }
-
-    // Until the maps are converted to vg13's pipes: a meter mapped on an SS14 pipe reads it.
-    private GasMixture? Ss14PipeAir(EntityUid grid, MapGridComponent gridComp, TransformComponent xform)
-    {
-        var anchored = _map.GetAnchoredEntities((grid, gridComp), _map.TileIndicesFor(grid, gridComp, xform.Coordinates));
-        while (anchored.MoveNext(out var other))
-        {
-            if (!TryComp<Content.Shared.NodeContainer.NodeContainerComponent>(other, out var nodes))
-                continue;
-            foreach (var node in nodes.Nodes.Values)
-            {
-                if (node is Content.Server.NodeContainer.Nodes.PipeNode { NodeGroup: not null } ss14)
-                    return ss14.Air;
-            }
-        }
-        return null;
+        return found;
     }
 
     private string Status(Entity<VgMeterComponent> ent)

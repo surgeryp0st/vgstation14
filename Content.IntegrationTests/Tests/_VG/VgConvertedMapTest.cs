@@ -14,6 +14,7 @@ using Robust.Shared.ContentPack;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Utility;
 using Content.Shared.NodeContainer;
+using Content.Shared._VG.Atmos.Pipes;
 using Robust.Shared.EntitySerialization.Systems;
 
 namespace Content.IntegrationTests.Tests._VG;
@@ -44,8 +45,9 @@ public sealed class VgConvertedMapTest
 
         await server.WaitPost(() =>
         {
-            mapSys.CreateMap(out var mapId);
-            Assert.That(mapLoader.TryLoadMap(new Robust.Shared.Utility.ResPath($"Maps/_VG/{map}.yml"), out _, out _));
+            // Initialized: a loaded map is paused otherwise, and the queries below skip paused entities.
+            var options = Robust.Shared.EntitySerialization.DeserializationOptions.Default with { InitializeMaps = true };
+            Assert.That(mapLoader.TryLoadMap(new Robust.Shared.Utility.ResPath($"Maps/_VG/{map}.yml"), out _, out _, options));
         });
         await pair.RunTicksSync(30);
 
@@ -68,8 +70,19 @@ public sealed class VgConvertedMapTest
             // Maps with outposts and asteroids have separate floor islands whose machines nothing powers, so the
             // thresholds are not 100%.
             var smesWired = Count<SmesComponent>(n => Joined(n.Nodes["input"]) && Joined(n.Nodes["output"]), out var smes);
-            var apcsWired = Count<ApcComponent>(n => Joined(n.Nodes["input"]) && Joined(n.Nodes["output"]), out var apcs);
-            var ventsWired = Count<GasVentPumpComponent>(n => n.Nodes.Values.OfType<PipeNode>().Any(Joined), out var vents);
+            // vg13 APCs feed their area, not a wire: only their input joins a network.
+            var apcsWired = Count<ApcComponent>(n => Joined(n.Nodes["input"]), out var apcs);
+            // vg13's pipes: a vent with a pipe on its port; a pump, valve or filter with something on every port.
+            var nets = entMan.System<Content.Server._VG.Atmos.Pipes.VgPipeNetSystem>();
+            var vents = 0;
+            var ventsWired = 0;
+            var ventQuery = entMan.EntityQueryEnumerator<VgVentPumpComponent, VgAtmosComponent>();
+            while (ventQuery.MoveNext(out _, out var atmos))
+            {
+                vents++;
+                if (atmos.Links.Count > 0)
+                    ventsWired++;
+            }
 
             var receivers = 0;
             var receiversPowered = 0;
@@ -93,12 +106,17 @@ public sealed class VgConvertedMapTest
                         if (nodes.Nodes.Values.All(Joined))
                             subsBridging++;
                         break;
-                    case "GasPressurePump" or "GasVolumePump" or "GasValve" or "GasFilter":
-                        devices++;
-                        if (nodes.Nodes.Values.OfType<PipeNode>().All(Joined))
-                            devicesWired++;
-                        break;
                 }
+            }
+            var atmosQuery = entMan.EntityQueryEnumerator<VgAtmosComponent>();
+            while (atmosQuery.MoveNext(out var uid, out var atmos))
+            {
+                if (!entMan.HasComponent<VgGasPumpComponent>(uid) && !entMan.HasComponent<VgVolumePumpComponent>(uid) &&
+                    !entMan.HasComponent<VgValveComponent>(uid) && !entMan.HasComponent<VgGasFilterComponent>(uid))
+                    continue;
+                devices++;
+                if (atmos.Links.Select(l => l.Port).Distinct().Count() == nets.Ports(uid, atmos).Length)
+                    devicesWired++;
             }
 
             // Every end of a disposal pipe, apart from trunks' bin side, should have a pipe waiting that takes it.
@@ -115,12 +133,14 @@ public sealed class VgConvertedMapTest
 
             var tanks = 0;
             var tanksFull = 0;
-            foreach (var (tank, nodes) in entMan.EntityQuery<VgPipeTankComponent, NodeContainerComponent>())
+            var tankQuery = entMan.EntityQueryEnumerator<VgPipeTankComponent, VgAtmosComponent>();
+            while (tankQuery.MoveNext(out var tankUid, out var tank, out var tankAtmos))
             {
                 if (tank.Gases.Count == 0)
                     continue;
                 tanks++;
-                if (nodes.Nodes.Values.OfType<PipeNode>().Any(n => n.Air.Pressure > 1000))
+                // The tank's share after its network evens out with the pipes it feeds.
+                if (tankAtmos.Air[0].Pressure > 1000 || nets.Net(tankUid, 0)?.Gases.Any(g => g.Pressure > 1000) == true)
                     tanksFull++;
             }
 
@@ -132,7 +152,7 @@ public sealed class VgConvertedMapTest
             {
                 Assert.That(smesWired, Is.GreaterThanOrEqualTo(smes * 0.75), "SMES terminal and output");
                 Assert.That(subsBridging, Is.GreaterThanOrEqualTo(subs * 0.75), "substations bridge HV and MV");
-                Assert.That(apcsWired, Is.GreaterThanOrEqualTo(apcs * 0.75), "APC input and output");
+                Assert.That(apcsWired, Is.GreaterThanOrEqualTo(apcs * 0.75), "APC input");
                 Assert.That(receiversPowered, Is.GreaterThanOrEqualTo(receivers * 0.75), "machines reach an APC");
                 Assert.That(ventsWired, Is.GreaterThanOrEqualTo(vents * 0.75), "vents are on a pipe network");
                 Assert.That(tubesConnected, Is.GreaterThanOrEqualTo(tubes * 0.75), "disposal pipes join up");

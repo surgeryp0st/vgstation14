@@ -97,13 +97,19 @@ def fittings(vg13):
 DEVICES = ['vent_pump', 'vent_scrubber', 'outlet_injector', 'portables_connector', 'pump', 'volume_pump',
            'passive_gate', 'valve', 'digital_valve', 'filter', 'mixer', 'dp_vent_pump', 'pipe_vent', 'heat_exchanger',
            'cold_sink', 'pressure_valve', 'relief_valve', 'pipe_adapter', 'heat_pump', 'msgs', 'pipe_manifold',
-           'pipes/heat', 'pipes/junction']
+           'pipes/heat', 'pipes/junction',
+           # The freezer and heater (Freezer.dm), cut from the cryogenics icons.
+           ('Cryogenic2', 'thermal_machine', ['freezer', 'freezer_0', 'freezer_1', 'heater', 'heater_0', 'heater_1'])]
 
 
 def device(vg13, name):
-    # 'pipes/heat' is icons/obj/pipes/heat.dmi, written to heat.rsi.
-    dmi = name if '/' in name else f'atmospherics/{name}'
-    name = name.split('/')[-1]
+    # 'pipes/heat' is icons/obj/pipes/heat.dmi, written to heat.rsi; (dmi, rsi name, states) takes only those states.
+    only = None
+    if isinstance(name, tuple):
+        dmi, name, only = name
+    else:
+        dmi = name if '/' in name else f'atmospherics/{name}'
+        name = name.split('/')[-1]
     out = f'Resources/Textures/_VG/obj/atmospherics/{name}.rsi'
     os.makedirs(out, exist_ok=True)
     for f in os.listdir(out):
@@ -112,7 +118,7 @@ def device(vg13, name):
     states = []
     seen = set()
     for state in state_names(path):
-        if state in seen:
+        if state in seen or only is not None and state not in only:
             continue
         seen.add(state)
         frames, info = read_state(path, state)

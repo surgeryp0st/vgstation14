@@ -295,50 +295,52 @@ atoms:
   /obj/structure/cable: {cable: VgCable}
   /obj/structure/cable/heavyduty: {cable: VgCableHeavy}
 
-  # Pipes: the shape and rotation come from the vg13 dir; colours are vg13's pipe colours.
-  /obj/machinery/atmospherics/pipe/simple: {pipe: simple, color: "#B4B4B4"}
-  /obj/machinery/atmospherics/pipe/simple/supply: {pipe: simple, color: "#0000B7"}
-  /obj/machinery/atmospherics/pipe/simple/scrubbers: {pipe: simple, color: "#B70000"}
-  /obj/machinery/atmospherics/pipe/simple/cyan: {pipe: simple, color: "#00B8B8"}
-  /obj/machinery/atmospherics/pipe/simple/filtering: {pipe: simple, color: "#00B900"}
-  /obj/machinery/atmospherics/pipe/simple/yellow: {pipe: simple, color: "#B77900"}
-  /obj/machinery/atmospherics/pipe/simple/insulated: {pipe: simple, color: "#B4B4B4"}
-  /obj/machinery/atmospherics/pipe/simple/heat_exchanging: {pipe: simple, color: "#B77900"}
-  # SS14 has no pipe layers. Where vg13 runs supply and scrubber pipes on layers of the same tile, supply is kept and the
-  # scrubber layer dropped (its vents and scrubbers stay unconnected).
-  /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layered: {drop: true}
-  /obj/machinery/atmospherics/pipe/simple/scrubbers/visible/layered: {drop: true}
-  /obj/machinery/atmospherics/pipe/simple/general/visible/layered: {drop: true}
-  /obj/machinery/atmospherics/pipe/manifold: {pipe: manifold, color: "#B4B4B4"}
-  /obj/machinery/atmospherics/pipe/manifold/supply: {pipe: manifold, color: "#0000B7"}
-  /obj/machinery/atmospherics/pipe/manifold/scrubbers: {pipe: manifold, color: "#B70000"}
-  /obj/machinery/atmospherics/pipe/manifold/cyan: {pipe: manifold, color: "#00B8B8"}
-  /obj/machinery/atmospherics/pipe/manifold/insulated: {pipe: manifold, color: "#B4B4B4"}
-  /obj/machinery/atmospherics/pipe/manifold4w: {pipe: manifold4w, color: "#B4B4B4"}
-  /obj/machinery/atmospherics/pipe/manifold4w/supply: {pipe: manifold4w, color: "#0000B7"}
-  /obj/machinery/atmospherics/pipe/manifold4w/scrubbers: {pipe: manifold4w, color: "#B70000"}
-  /obj/machinery/atmospherics/pipe/cap: {pipe: unary, color: "#B4B4B4"}
+  # vg13's pipes and atmos devices on vg13's pipe networks (VgAtmos): each turned to its vg13 dir, on its piping layer,
+  # above or below the floor by its level, in its colour, with its device's vars (dmm2map atmos_entity).
+  /obj/machinery/atmospherics/pipe/simple: {atmos: VgAtmosPipe}
+  /obj/machinery/atmospherics/pipe/simple/insulated: {atmos: VgAtmosPipeInsulated}
+  /obj/machinery/atmospherics/pipe/simple/heat_exchanging: {atmos: VgAtmosHeatPipe, hidden: false, color: false}
+  /obj/machinery/atmospherics/pipe/simple/heat_exchanging/junction: {atmos: VgAtmosHeatJunction, hidden: false, color: false}
+  /obj/machinery/atmospherics/pipe/simple/heat_exchanging/he_manifold: {atmos: VgAtmosHeatPipeManifold, hidden: false, color: false}
+  /obj/machinery/atmospherics/pipe/simple/heat_exchanging/he_manifold4w: {atmos: VgAtmosHeatPipeManifold4w, hidden: false, color: false}
+  /obj/machinery/atmospherics/pipe/manifold: {atmos: VgAtmosPipeManifold}
+  /obj/machinery/atmospherics/pipe/manifold/insulated: {atmos: VgAtmosPipeManifoldInsulated}
+  /obj/machinery/atmospherics/pipe/manifold4w: {atmos: VgAtmosPipeManifold4w}
+  /obj/machinery/atmospherics/pipe/manifold4w/insulated: {atmos: VgAtmosPipeManifold4wInsulated}
+  /obj/machinery/atmospherics/pipe/layer_manifold: {atmos: VgAtmosLayerManifold}
+  /obj/machinery/atmospherics/pipe/layer_adapter: {atmos: VgAtmosLayerAdapter}
+  /obj/machinery/atmospherics/pipe/cap: {atmos: VgAtmosPipeCap}
+  /obj/machinery/atmospherics/unary/cap: {atmos: VgAtmosPipeCap}
+  /obj/machinery/atmospherics/unary/cap/heat: {atmos: VgAtmosHeatPipeCap, hidden: false, color: false}
   # vg13 vents, scrubbers and injectors start off unless their subtype (/on) or the map turns them on.
-  /obj/machinery/atmospherics/unary/vent_pump: {proto: GasVentPump, rot: dir, id_tag: VgIdTag, enabled: GasVentPump}
-  /obj/machinery/atmospherics/unary/vent_pump/on: {proto: GasVentPump, rot: dir, id_tag: VgIdTag, enabled: GasVentPump, on: true}
-  /obj/machinery/atmospherics/unary/vent_pump/siphon/on: {proto: GasVentPump, rot: dir, id_tag: VgIdTag, enabled: GasVentPump, on: true}
-  /obj/machinery/atmospherics/unary/vent_scrubber: {proto: GasVentScrubber, rot: dir, id_tag: VgIdTag, enabled: GasVentScrubber}
-  /obj/machinery/atmospherics/unary/vent_scrubber/on: {proto: GasVentScrubber, rot: dir, id_tag: VgIdTag, enabled: GasVentScrubber, on: true}
-  /obj/machinery/atmospherics/unary/portables_connector: {proto: GasPort, rot: dir}
-  # Devices that sit in a pipe line. vg13's binary devices take gas in opposite their dir and put it out along it, which
-  # is SS14's inlet/outlet orientation at rotation 0 (facing south). Pumps start off and valves closed, as in vg13.
-  /obj/machinery/atmospherics/binary/pump: {proto: GasPressurePump, rot: dir, enabled: GasPressurePump, id_tag: VgIdTag}
-  /obj/machinery/atmospherics/binary/volume_pump: {proto: GasVolumePump, rot: dir, enabled: GasVolumePump, id_tag: VgIdTag}
-  /obj/machinery/atmospherics/binary/valve: {proto: GasValve, rot: dir, valve: true}
-  /obj/machinery/atmospherics/binary/valve/digital: {proto: SignalControlledValve, rot: dir, id_tag: VgIdTag}
-  /obj/machinery/atmospherics/binary/dp_vent_pump: {proto: GasDualPortVentPump, rot: dir, id_tag: VgIdTag, vent_off: true}
-  /obj/machinery/atmospherics/trinary/filter: {proto: GasFilter, rot: dir}
-  /obj/machinery/atmospherics/trinary/filter/mirrored: {proto: GasFilterFlipped, rot: dir}
-  /obj/machinery/atmospherics/trinary/mixer: {proto: GasMixer, rot: dir}
-  /obj/machinery/atmospherics/trinary/mixer/mirrored: {proto: GasMixerFlipped, rot: dir}
-  /obj/machinery/atmospherics/unary/outlet_injector: {proto: GasOutletInjector, rot: dir, id_tag: VgIdTag, enabled: GasOutletInjector}
-  /obj/machinery/atmospherics/unary/vent: {proto: GasPassiveVent, rot: dir}
-  /obj/machinery/atmospherics/unary/cold_sink/freezer: {proto: GasThermoMachineFreezer, rot: dir}
+  /obj/machinery/atmospherics/unary/vent_pump: {atmos: VgAtmosVentPump, color: false, vars: {VgVentPump: {on: "?on", release: "?pump_direction", externalBound: external_pressure_bound, internalBound: internal_pressure_bound, checks: pressure_checks, welded: "?welded"}}}
+  /obj/machinery/atmospherics/unary/vent_pump/high_volume: {atmos: VgAtmosVentPumpHighVolume, color: false, vars: {VgVentPump: {on: "?on", release: "?pump_direction", externalBound: external_pressure_bound, internalBound: internal_pressure_bound, checks: pressure_checks, welded: "?welded"}}}
+  /obj/machinery/atmospherics/unary/vent_scrubber: {atmos: VgAtmosScrubber, color: false, vars: {VgScrubber: {on: "?on", scrubbing: "?scrubbing", volumeRate: volume_rate, panic: "?panic", welded: "?welded", externalBound: external_pressure_bound, internalBound: internal_pressure_bound, checks: pressure_checks}}}
+  /obj/machinery/atmospherics/unary/outlet_injector: {atmos: VgAtmosInjector, color: false, vars: {VgInjector: {on: "?on", volumeRate: volume_rate}}}
+  /obj/machinery/atmospherics/unary/vent: {atmos: VgAtmosPassiveVent, color: false, vars: {VgPassiveVent: {welded: "?welded"}}}
+  /obj/machinery/atmospherics/unary/portables_connector: {atmos: VgAtmosConnector, color: false}
+  /obj/machinery/atmospherics/unary/thermal_plate: {atmos: VgAtmosThermalPlate, color: false}
+  /obj/machinery/atmospherics/unary/heat_exchanger: {atmos: VgAtmosHeatExchanger, color: false}
+  /obj/machinery/atmospherics/unary/cold_sink/freezer: {atmos: VgAtmosFreezer, color: false, hidden: false, vars: {VgThermalMachine: {on: "?on", target: current_temperature}}}
+  /obj/machinery/atmospherics/unary/heat_reservoir/heater: {atmos: VgAtmosHeater, color: false, hidden: false, vars: {VgThermalMachine: {on: "?on", target: current_temperature}}}
+  # vg13's binary devices take gas in behind them and put it out ahead; trinary ones take the side on their right too.
+  /obj/machinery/atmospherics/binary/pump: {atmos: VgAtmosPump, color: false, vars: {VgGasPump: {on: "?on", target: target_pressure}}}
+  /obj/machinery/atmospherics/binary/volume_pump: {atmos: VgAtmosVolumePump, color: false, vars: {VgVolumePump: {on: "?on", rate: transfer_rate}}}
+  /obj/machinery/atmospherics/binary/passive_gate: {atmos: VgAtmosPassiveGate, color: false, vars: {VgPassiveGate: {open: "?open"}}}
+  /obj/machinery/atmospherics/binary/valve: {atmos: VgAtmosValve, color: false, vars: {VgValve: {open: "?open"}}}
+  /obj/machinery/atmospherics/binary/valve/digital: {atmos: VgAtmosDigitalValve, color: false, vars: {VgValve: {open: "?open"}}}
+  /obj/machinery/atmospherics/binary/dp_vent_pump: {atmos: VgAtmosDualPortVent, color: false, vars: {VgDualPortVent: {on: "?on", release: "?pump_direction", externalBound: external_pressure_bound, inputMin: input_pressure_min, outputMax: output_pressure_max, checks: pressure_checks}}}
+  /obj/machinery/atmospherics/binary/heat_pump: {atmos: VgAtmosHeatPump, color: false, vars: {VgHeatPump: {on: "?on"}}}
+  /obj/machinery/atmospherics/trinary/filter: {atmos: VgAtmosFilter, color: false, vars: {VgGasFilter: {on: "?on", target: target_pressure, filtered: "gas:filter_type"}}}
+  /obj/machinery/atmospherics/trinary/filter/mirrored: {atmos: VgAtmosFilterMirrored, color: false, vars: {VgGasFilter: {on: "?on", target: target_pressure, filtered: "gas:filter_type"}}}
+  /obj/machinery/atmospherics/trinary/mixer: {atmos: VgAtmosMixer, color: false, vars: {VgGasMixer: {on: "?on", target: target_pressure, node1: node1_concentration}}}
+  /obj/machinery/atmospherics/trinary/mixer/mirrored: {atmos: VgAtmosMixerMirrored, color: false, vars: {VgGasMixer: {on: "?on", target: target_pressure, node1: node1_concentration}}}
+  /obj/machinery/atmospherics/trinary/tvalve: {atmos: VgAtmosTValve, color: false, vars: {VgTValve: {side: "?state"}}}
+  /obj/machinery/atmospherics/trinary/tvalve/mirrored: {atmos: VgAtmosTValveMirrored, color: false, vars: {VgTValve: {side: "?state"}}}
+  /obj/machinery/atmospherics/trinary/tvalve/digital: {atmos: VgAtmosDigitalTValve, color: false, vars: {VgTValve: {side: "?state"}}}
+  /obj/machinery/atmospherics/trinary/tvalve/digital/mirrored: {atmos: VgAtmosDigitalTValveMirrored, color: false, vars: {VgTValve: {side: "?state"}}}
+  /obj/machinery/atmospherics/trinary/pressure_valve: {atmos: VgAtmosConditionalValve, color: false}
+  /obj/machinery/atmospherics/trinary/pressure_valve/digital: {atmos: VgAtmosDigitalConditionalValve, color: false}
 
   # SMES and their terminals: placed by wire_smes.
   /obj/machinery/power/battery/smes: {proto: SMESBasic, smes: true}

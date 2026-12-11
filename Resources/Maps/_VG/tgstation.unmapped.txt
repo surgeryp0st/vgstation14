@@ -1,4 +1,4 @@
-34	/obj/effect/landmark carpspawn
+28	/obj/effect/landmark carpspawn
 20	/obj/effect/landmark blobstart
 17	/obj/effect/landmark xeno_spawn
 13	/obj/machinery/media/receiver/boombox/wallmount/muzak
@@ -16,11 +16,9 @@
 5	/obj/item/weapon/stock_parts/subspace/filter
 4	/obj/machinery/media/receiver/boombox/wallmount/shuttle
 4	/obj/effect/landmark/start Mobile MMI
-4	/obj/machinery/atmospherics/pipe/layer_adapter/scrubbers/hidden
 4	/obj/machinery/shieldgen
 4	/obj/machinery/vending
 4	/obj/item/weapon/grenade/chem_grenade
-4	/obj/effect/landmark Marauder Entry
 3	/obj/item/weapon/storage/bag/plasticbag
 3	/obj/item/weapon/storage/belt/slim
 3	/obj/machinery/computer/shuttle_control/mining
@@ -46,16 +44,13 @@
 3	/obj/machinery/computer/operating
 3	/obj/machinery/computer/slot_machine
 3	/obj/item/weapon/reagent_containers/food/snacks/grown/harebell
-2	/obj/docking_port/destination/vox/northwest_station
 2	/obj/docking_port/destination/ert/station
 2	/obj/item/device/silicate_sprayer
 2	/obj/item/inflatable/shelter
 2	/obj/machinery/bot/mulebot
 2	/obj/item/weapon/barricade_kit
-2	/obj/machinery/atmospherics/unary/cap/heat
 2	/obj/item/device/rcd/tile_painter
 2	/obj/item/weapon/chisel
-2	/obj/machinery/atmospherics/trinary/tvalve/digital/mirrored
 2	/obj/item/weapon/newspaper
 2	/obj/machinery/shield_gen
 2	/obj/machinery/computer/tetris
@@ -81,8 +76,6 @@
 2	/obj/item/weapon/planning_frame
 2	/obj/machinery/media/receiver/boombox
 2	/obj/machinery/computer/atmoscontrol
-2	/obj/machinery/atmospherics/pipe/layer_adapter/supply/visible
-2	/obj/machinery/atmospherics/pipe/layer_adapter/scrubbers/visible
 2	/obj/item/device/device_analyser
 2	/obj/item/device/modkit/gold_rig
 2	/obj/machinery/sweet
@@ -91,13 +84,9 @@
 2	/obj/machinery/suit_storage_unit/medical
 2	/obj/item/weapon/book/manual/virology_guide
 2	/obj/item/device/robotanalyzer
-1	/obj/docking_port/destination/vox/west_station
-1	/obj/docking_port/destination/syndicate/west
-1	/obj/docking_port/destination/vox/southwest_station
 1	/obj/machinery/computer/shuttle_control/exploration
 1	/obj/item/weapon/storage/lockbox/diskettebox
 1	/obj/item/mounted/frame/soundsystem
-1	/obj/docking_port/destination/syndicate/southwest
 1	/obj/docking_port/destination/syndicate/northwest
 1	/obj/docking_port/destination/exploration/station
 1	/obj/docking_port/destination/salvage/arrivals
@@ -139,7 +128,6 @@
 1	/obj/machinery/computer/atmoscontrol/gas_chamber
 1	/obj/item/clothing/head/helmet/tactical/sec
 1	/obj/machinery/vending/sale
-1	/obj/docking_port/destination/vox/north_station
 1	/obj/effect/landmark/xtra_cleanergrenades 
 1	/obj/item/weapon/storage/pill_bottle/happy
 1	/obj/machinery/computer/forensic_scanning
@@ -155,7 +143,6 @@
 1	/obj/item/weapon/circuitboard/telecomms/broadcaster
 1	/obj/item/toy/gasha/AI/malf
 1	/obj/item/toy/gasha/hoptard
-1	/obj/docking_port/destination/vox/south_station
 1	/obj/item/clothing/suit/ianshirt
 1	/obj/machinery/photobooth/security
 1	/obj/machinery/photobooth
@@ -175,7 +162,6 @@
 1	/obj/machinery/telecomms/bus/preset_two
 1	/obj/machinery/telecomms/bus/preset_three
 1	/obj/machinery/telecomms/bus/preset_four
-1	/obj/docking_port/destination/salvage/north
 1	/obj/machinery/bot/farmbot
 1	/obj/structure/safe
 1	/obj/machinery/telecomms/server/presets/engineering
@@ -262,12 +248,10 @@
 1	/obj/machinery/r_n_d/fabricator/mechanic_fab
 1	/obj/item/device/pipe_painter
 1	/obj/machinery/gashapon
-1	/obj/machinery/atmospherics/unary/heat_reservoir/heater
 1	/obj/item/weapon/stamp/judge
 1	/obj/item/weapon/gavelblock
 1	/obj/item/weapon/gavelhammer
 1	/obj/item/weapon/melee/chainofcommand
-1	/obj/docking_port/destination/syndicate/south
 1	/obj/machinery/atmospherics/miner/nitrogen
 1	/obj/docking_port/destination/pod5/station
 1	/obj/item/toy/gasha/mommi
@@ -298,7 +282,6 @@
 1	/obj/item/device/rcd/matter/rsf
 1	/obj/item/device/breathalyzer
 1	/obj/item/toy/gasha/doctor
-1	/obj/docking_port/destination/syndicate/north
 1	/obj/item/clothing/accessory/storage/webbing/paramed
 1	/obj/item/weapon/book/manual/virology_encyclopedia
 1	/obj/item/weapon/storage/fancy/vials
@@ -360,10 +343,3 @@
 1	/obj/item/device/assembly/speaker
 1	/obj/item/device/assembly/voice
 1	/obj/docking_port/destination/research/station
-1	/obj/docking_port/destination/syndicate/northeast
-1	/obj/docking_port/destination/salvage/east
-1	/obj/docking_port/destination/vox/southeast_station
-1	/obj/item/toy/gasha/maniac
-1	/obj/docking_port/destination/syndicate/southeast
-1	/obj/docking_port/destination/syndicate/east
-1	/obj/docking_port/destination/vox/east_station

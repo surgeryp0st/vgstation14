@@ -1,0 +1,14 @@
+<!-- vg13 freezer and heater attack_hand() (Freezer.dm). Data: VgAtmosDeviceSystem.Thermal. -->
+<b>{{heater ? 'Heating system' : 'Cryo gas cooling system'}}</b>
+<row label="Current status:" labelwidth="170">
+  <button act="start" selected="{{!on}}">Off</button><button act="start" selected="{{on}}">On</button>
+</row>
+<row label="Current gas temperature:" labelwidth="170"><color value="{{tempClass}}">{{temperature}}</color></row>
+<row label="Current air pressure:" labelwidth="170">{{pressure}}</row>
+<row label="Target gas temperature:" labelwidth="170">
+  <hbox gap="2" valign="center">
+    <button act="temp" arg-d="-100">-</button><button act="temp" arg-d="-10">-</button><button act="temp" arg-d="-1">-</button>
+    <b>{{target}}</b>
+    <button act="temp" arg-d="1">+</button><button act="temp" arg-d="10">+</button><button act="temp" arg-d="100">+</button>
+  </hbox>
+</row>

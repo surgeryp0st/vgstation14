@@ -201,3 +201,81 @@
     rsi: _VG/obj/atmospherics/pipe_adapter.rsi
     iconState: adapter_3
     itemState: manifoldlayer
+
+# vg13's freezer and heater (Freezer.dm): machines bolted with a wrench, one pipe port the way they face.
+- type: entity
+  parent: VgAtmosPowered
+  id: VgAtmosFreezer
+  name: freezer
+  description: Cools gases when connected to a pipe network.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _VG/obj/atmospherics/thermal_machine.rsi
+    drawdepth: Objects
+    noRot: true
+    layers: []
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Anchorable
+  - type: Rotatable
+  - type: VgIdTag
+  - type: Icon
+    sprite: _VG/obj/atmospherics/thermal_machine.rsi
+    state: freezer_0_s
+  - type: VgAtmos
+    pipe: false
+    machine: true
+    shape: Unary
+    hidden: false
+    color: "#0000B7"
+    rsi: _VG/obj/atmospherics/thermal_machine.rsi
+    iconState: freezer_0
+  - type: VgThermalMachine
+  - type: VgNanoUi
+    template: atmos_thermal_machine
+    width: 400
+    height: 180
+  - type: UserInterface
+    interfaces:
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        requireInputValidation: false
+
+- type: entity
+  parent: VgAtmosFreezer
+  id: VgAtmosHeater
+  name: heater
+  description: Heats gases when connected to a pipe network.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/thermal_machine.rsi
+    state: heater_0_s
+  - type: VgAtmos
+    pipe: false
+    machine: true
+    shape: Unary
+    hidden: false
+    color: "#B70000"
+    rsi: _VG/obj/atmospherics/thermal_machine.rsi
+    iconState: heater_0
+  - type: VgThermalMachine
+    heater: true
+    minTemperature: 293.15
+    maxTemperature: 573.15

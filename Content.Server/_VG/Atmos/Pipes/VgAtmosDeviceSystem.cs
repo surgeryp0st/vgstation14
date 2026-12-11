@@ -74,6 +74,7 @@ public sealed partial class VgAtmosDeviceSystem : EntitySystem
         InitializeUi();
         InitializeHeat();
         InitializeConditionalValve();
+        InitializeThermal();
     }
 
     public override void Update(float frameTime)

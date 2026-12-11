@@ -332,3 +332,32 @@ public sealed partial class VgConditionalValveComponent : Component
     [DataField]
     public bool Above = true;
 }
+
+/// <summary>
+///     vg13's freezer and heater (Freezer.dm, unary/cold_sink.dm, unary/heat_source.dm): brings its gas toward its
+///     target temperature, cooling only (a freezer) or heating only (a heater).
+/// </summary>
+[RegisterComponent]
+public sealed partial class VgThermalMachineComponent : Component
+{
+    [DataField]
+    public bool Heater;
+
+    [DataField]
+    public bool On;
+
+    /// <summary>vg13 current_temperature: the target.</summary>
+    [DataField]
+    public float Target = Atmospherics.T20C;
+
+    /// <summary>vg13 current_heat_capacity, 1000 with basic parts.</summary>
+    [DataField]
+    public float HeatCapacity = 1000;
+
+    /// <summary>vg13 FREEZER_MIN/MAX_TEMPERATURE or HEATER_MIN/MAX_TEMPERATURE.</summary>
+    [DataField]
+    public float MinTemperature = Atmospherics.T0C - 200;
+
+    [DataField]
+    public float MaxTemperature = Atmospherics.T20C;
+}

@@ -173,7 +173,7 @@ class Rules:
                 for name, proto in (v.get("names") or {}).items():
                     if proto not in entities:
                         bad.append(f"{k} {name}: unknown entity {proto}")
-                for key in ("proto", "open", "also"):
+                for key in ("proto", "open", "also", "atmos"):
                     if key in v and v[key] not in entities:
                         bad.append(f"{k}: unknown entity {v[key]}")
                 if "tile" in v and v["tile"] not in tiles:
@@ -282,6 +282,92 @@ def device_state(rule, atom):
         is_open = atom.path.endswith("/open") or var_flag(atom, "openDuringInit") or var_flag(atom, "open")
         return ["    - type: GasValve", f"      open: {str(is_open).lower()}"]
     return None
+
+
+class DmDefines:
+    """vg13's simple #defines (numbers, strings and arithmetic on them), to read the vars of mapped atmos types."""
+
+    FILES = ("__DEFINES", "code/__DEFINES", "code/game/machinery/ATMOSPHERICS/pipe_defines_for_mapping.dm")
+
+    def __init__(self, vg13):
+        self.raw = {}
+        for rel in self.FILES:
+            path = os.path.join(vg13, rel)
+            files = glob.glob(os.path.join(path, "*.dm")) if os.path.isdir(path) else [path] if os.path.exists(path) else []
+            for f in files:
+                for line in open(f, encoding="utf-8", errors="replace"):
+                    m = re.match(r"#define\s+(\w+)\s+(.+?)\s*(?://.*)?$", line)
+                    if m:
+                        self.raw.setdefault(m[1], m[2])
+
+    def value(self, text, depth=0):
+        """A var's text as a number or string, or None if it isn't one."""
+        if text is None or depth > 10:
+            return None
+        text = text.strip()
+        if len(text) >= 2 and text[0] == text[-1] == '"':
+            return text[1:-1]
+        if text in self.raw:
+            return self.value(self.raw[text], depth + 1)
+        expr = re.sub(r"[A-Za-z_]\w*", lambda m: repr(self.value(m[0], depth + 1)), text)
+        if not re.fullmatch(r"[\d\s.+\-*/()eE]+", expr):
+            return None
+        try:
+            return eval(expr, {"__builtins__": {}})  # noqa: S307 - digits and operators only
+        except Exception:
+            return None
+
+
+# vg13 gas ids (filter_type) as SS14 gases.
+VG_GASES = {"oxygen": "Oxygen", "nitrogen": "Nitrogen", "carbon_dioxide": "CarbonDioxide", "plasma": "Plasma",
+            "sleeping_agent": "NitrousOxide"}
+
+
+def atmos_entity(rule, atom, looks, defines):
+    """(prototype, rotation, extra lines) for a vg13 pipe or atmos device on vg13's pipe networks (VgAtmos): turned to
+    its vg13 dir, on its piping layer, above or below the floor as its level says, in its colour, with the vars of its
+    device copied (`vars: {Component: {field: dmVar}}`, `?` for a boolean, `gas:` for a gas id)."""
+    def var(name):
+        return defines.value(looks.var(atom, name))
+
+    d = var("dir")
+    d = int(d) if isinstance(d, (int, float)) else 2
+    lines = ["    - type: VgAtmos"]
+    layer = var("piping_layer")
+    if isinstance(layer, (int, float)) and int(layer) != 3:
+        lines.append(f"      layer: {int(layer)}")
+    level = var("level")
+    hidden = level is None or int(level) == 1 if isinstance(level, (int, float)) or level is None else True
+    if rule.get("hidden") is not None:
+        hidden = rule["hidden"]
+    lines.append(f"      hidden: {str(hidden).lower()}")
+    color = var("color") if rule.get("color", True) else None
+    if isinstance(color, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", color):
+        lines.append(f"      color: '{color.upper()}'")
+    if len(lines) == 2 and lines[1] == "      hidden: true":
+        lines = []
+    for comp, fields in rule.get("vars", {}).items():
+        comp_lines = []
+        for field, name in fields.items():
+            # YAML reads an `on:` key as true.
+            field = "on" if field is True else field
+            flag, gas = name.startswith("?"), name.startswith("gas:")
+            v = var(name.lstrip("?").removeprefix("gas:"))
+            if v is None:
+                continue
+            if flag:
+                comp_lines.append(f"      {field}: {str(bool(v) and v != '0').lower()}")
+            elif gas:
+                if v in VG_GASES:
+                    comp_lines.append(f"      {field}: {VG_GASES[v]}")
+            elif isinstance(v, (int, float)):
+                comp_lines.append(f"      {field}: {v:g}")
+        if comp_lines:
+            lines += ["    - type: " + comp] + comp_lines
+    tag = (atom.vars.get("id_tag") or "").strip().strip('"')
+    if tag:
+        lines += ["    - type: VgIdTag", f"      idTag: {json.dumps(tag)}"]
+    return rule["atmos"], DIR8_ROT.get(d, 0.0), lines
 
 
 # vg13's access numbers as access levels (Tools/_VG/access); set by main() from the map's vg13 checkout.
@@ -696,7 +782,8 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None, area=None
     run_doors = []  # (proto, index in placed[proto]): turned to lie along their run once everything is placed
 
     vg13 = os.path.dirname(os.path.dirname(os.path.abspath(src)))
-    looks = vg_look.Looks(vg13)
+    looks = vg_look.Looks(vg13, prefixes=vg_look.Looks.PREFIXES + ("/obj/machinery/atmospherics",))
+    defines = DmDefines(vg13)
     floors_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "floors.json")
     floors = json.load(open(floors_path, encoding="utf-8")) if os.path.exists(floors_path) else {}
     decor_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "decor.json")
@@ -825,6 +912,12 @@ def convert(src, dst, z, margin, rules, rig_power=False, station=None, area=None
                         extra.append(f"      color: '{color.upper()}'")
                     placed[rule["cable"]].append((gx, gy, 0.0, extra))
                     cables.add((gx, gy))
+                    continue
+                if "atmos" in rule:
+                    proto, rot, extra = atmos_entity(rule, a, looks, defines)
+                    if proto.startswith("VgAtmosPipe") or proto.startswith("VgAtmosHeat"):
+                        pipe_tiles.add((gx, gy))
+                    placed[proto].append((gx, gy, rot, extra) if extra else (gx, gy, rot))
                     continue
                 if "pipe" in rule:
                     if (gx, gy) in pipe_tiles and rule["pipe"] != "unary":
