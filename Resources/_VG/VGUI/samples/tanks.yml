@@ -1,0 +1,6 @@
+tankPressure: 3039
+releasePressure: 21
+defaultReleasePressure: 21
+maxReleasePressure: 304
+valveOpen: false
+maskConnected: true

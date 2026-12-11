@@ -37,6 +37,10 @@
     interfaces:
       enum.SharedGasTankUiKey.Key:
         type: GasTankBoundUserInterface
+      enum.VgUiKey.Key: # VG: vg13's tanks.tmpl
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
   - type: UseDelay
     delays:
       gasTank:

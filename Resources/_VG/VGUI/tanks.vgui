@@ -1,0 +1,21 @@
+<!-- vg13's gas tank (nano/templates/tanks.tmpl), on SS14's tanks and jetpacks. Data: VgGasTankUiSystem.OnVgUiData. -->
+{{if maskConnected}}
+  This tank is connected to a mask.
+{{else}}
+  <notice>This tank is NOT connected to a mask.</notice>
+{{/if}}
+<row label="Tank Pressure:"><bar value="{{tankPressure}}" min="0" max="1013" color="{{tankPressure > 200 ? 'good' : tankPressure > 100 ? 'average' : 'bad'}}"/> {{tankPressure}} kPa</row>
+<row wide> </row>
+<row label="Mask Release Pressure:"><bar value="{{releasePressure}}" min="0" max="{{maxReleasePressure}}" color="{{releasePressure >= 23 ? '' : releasePressure >= 17 ? 'average' : 'bad'}}"/></row>
+<row label=" ">
+  <hbox valign="center">
+    <button act="dist_p" arg-value="-10" enabled="{{releasePressure > 0}}">-</button><button act="dist_p" arg-value="-1" enabled="{{releasePressure > 0}}">-</button>
+    <flow width="80"> {{releasePressure}} kPa </flow>
+    <button act="dist_p" arg-value="1" enabled="{{releasePressure < maxReleasePressure}}">+</button><button act="dist_p" arg-value="10" enabled="{{releasePressure < maxReleasePressure}}">+</button>
+    <button act="dist_p" arg-value="max" enabled="{{releasePressure < maxReleasePressure}}">Max</button>
+    <button act="dist_p" arg-value="reset" enabled="{{releasePressure != defaultReleasePressure}}">Reset</button>
+  </hbox>
+</row>
+<row label="Mask Release Valve:">
+  <button act="stat" icon="unlocked" selected="{{valveOpen}}" enabled="{{maskConnected && !valveOpen}}">Open</button><button act="stat" icon="locked" selected="{{!valveOpen}}" enabled="{{valveOpen}}">Close</button>
+</row>

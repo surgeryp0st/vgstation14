@@ -30,11 +30,20 @@
       gasTank:
         length: 1.0
   - type: ActivatableUI
-    key: enum.SharedGasTankUiKey.Key
+    key: enum.VgUiKey.Key # VG: vg13's tanks.tmpl, was enum.SharedGasTankUiKey.Key
   - type: UserInterface
     interfaces:
-      enum.SharedGasTankUiKey.Key:
+      enum.SharedGasTankUiKey.Key: # VG: kept so SS14's tank system can still set its state; nothing opens it
         type: GasTankBoundUserInterface
+      enum.VgUiKey.Key: # VG
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi # VG
+    template: tanks
+    title: Tank
+    width: 500
+    height: 300
   - type: AtmosDevice
     requireAnchored: false
     joinSystem: true
