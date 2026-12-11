@@ -93,8 +93,6 @@ vg-plant-mutate-species = <span class='alert'>The</span> <span class='italics,al
 
 ## vg13 plant analyzer (Content.Server/_VG/Botany/Hydroponics/VgPlantAnalyzerSystem.cs)
 vg-plant-analyzer-window = Plant analyzer
-vg-plant-analyzer-link-print = print report
-vg-plant-analyzer-link-clear = clear
 vg-plant-analyzer-print-verb = Print Plant Report
 vg-plant-analyzer-nothing = {CAPITALIZE(THE($analyzer))} can tell you nothing about {THE($target)}.
 vg-plant-analyzer-scan = {CAPITALIZE(THE($user))} runs the scanner over {THE($target)}.

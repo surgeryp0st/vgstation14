@@ -156,6 +156,24 @@ public sealed class VgUiWindow : BaseWindow
         View.Update(data, msg.Status);
     }
 
+    /// <summary>
+    /// Shows a template with data the client already has, with no machine behind it: vg13's one-off browse() popups
+    /// (a scanner's report, a sticker). Its inputs go to <paramref name="onAction"/>, if any.
+    /// </summary>
+    public void ShowLocal(string template, string title, VgUiValue data, Vector2 size,
+        Action<string, Dictionary<string, string>>? onAction = null)
+    {
+        SetSize = size;
+        _sized = true;
+        _title.Text = title;
+        View.Template = template;
+        View.Title = title;
+        if (onAction != null)
+            View.OnAction += onAction;
+        SetStatus(VgUiStatus.Interactive);
+        View.Update(data, onAction != null ? VgUiStatus.Interactive : VgUiStatus.Update);
+    }
+
     /// <summary>Shows a template without a server, for previews.</summary>
     public void ShowPreview(string template, VgUiValue data)
     {

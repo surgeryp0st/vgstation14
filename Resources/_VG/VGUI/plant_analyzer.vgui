@@ -1,0 +1,4 @@
+<!-- vg13's plant analyzer report (code/modules/hydroponics/hydro_tools.dm), with [print report] [clear] under a fresh scan. Data: VgPlantAnalyzerPageEvent. -->
+<theme name="browser"/>
+<html value="{{html}}"/>
+{{if links}}[<button act="print">print report</button>] [<button act="clear" close>clear</button>]{{/if}}

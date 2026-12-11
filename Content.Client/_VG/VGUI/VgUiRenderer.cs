@@ -600,9 +600,10 @@ public sealed class VgUiRenderer(VgUiView view)
     private Control HtmlLabel(string html, VgUiTextStyle style, Control? old)
     {
         var label = Reuse(old, "htmltext", () => new RichTextLabel { HorizontalExpand = true });
+        // The theme's own colours for vg13's good/average/bad/highlight classes (common.css differs from goonchat).
         foreach (var (cls, color) in new[] { ("good", P.Good), ("average", P.Average), ("bad", P.Bad), ("highlight", P.Highlight) })
         {
-            html = html.Replace($"class='{cls}'", $"style='color:{color.ToHex()}'");
+            html = html.Replace($"class='{cls}'", $"color='{color.ToHexNoAlpha()}'").Replace($"class=\"{cls}\"", $"color='{color.ToHexNoAlpha()}'");
         }
         // vgspan is vg13's chat styling (Content.Client/_VG/Chat/VgSpanTag.cs): the label must allow every tag for it.
         // It sizes text against the chat's font size; scale that to the window's.

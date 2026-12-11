@@ -1,0 +1,3 @@
+<!-- A vg13 /datum/browser popup the server opened for one player (a dish's analysis, its sticker): one page of vg13 HTML. Data: VgBrowserPageEvent. -->
+<theme name="browser"/>
+<html value="{{html}}"/>

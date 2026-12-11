@@ -1,5 +1,4 @@
 using System.Numerics;
-using Content.Client._VG.UserInterface;
 using Content.Shared._VG.Disease;
 using Robust.Client.GameObjects;
 
@@ -24,8 +23,14 @@ public sealed class VgVirologyVisualsSystem : VisualizerSystem<VgVirologyVisuals
 
     private void OnBrowserPage(VgBrowserPageEvent ev)
     {
-        var window = new VgBrowserPageWindow(new Vector2(ev.Width, ev.Height), ev.Html) { Title = ev.Title };
+        var window = new Content.Client._VG.VGUI.VgUiWindow();
         window.OpenCentered();
+        window.ShowLocal("browser_page", ev.Title,
+            Content.Shared._VG.VGUI.VgUiValue.Map(new Dictionary<string, Content.Shared._VG.VGUI.VgUiValue>
+            {
+                ["html"] = Content.Shared._VG.VGUI.VgUiValue.Of(ev.Html),
+            }),
+            new Vector2(ev.Width, ev.Height));
     }
 
     protected override void OnAppearanceChange(EntityUid uid, VgVirologyVisualsComponent component, ref AppearanceChangeEvent args)
@@ -216,19 +221,5 @@ public sealed class VgVirologyVisualsSystem : VisualizerSystem<VgVirologyVisuals
         var dish = slots is { Slots.Count: > 0 } ? slots.Slots[0] : null;
         Layer(ent, "dish-outline", dish != null ? "smalldish-outline" : null);
         Layer(ent, "dish-content", dish is { } d ? d.Virus ? "smalldish-color" : "smalldish-empty" : null, dish?.Color);
-    }
-}
-
-/// <summary>
-///     A vg13 /datum/browser popup the server opened: one page of HTML.
-/// </summary>
-public sealed class VgBrowserPageWindow : VgBrowserWindow
-{
-    public VgBrowserPageWindow(Vector2 size, string html) : base(size)
-    {
-        foreach (var line in html.Split(new[] { "<br>", "<BR>", "<br />", "<br/>" }, StringSplitOptions.None))
-        {
-            Page.AddChild(Html(line));
-        }
     }
 }

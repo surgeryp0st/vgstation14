@@ -189,6 +189,9 @@ public sealed partial class VgUiView : BoxContainer
 
         if (node.Has("close"))
         {
+            // A link that does something and closes the window (vg13's [clear]) sends its action first.
+            if (node.Has("act"))
+                SendAction(node, null);
             CloseRequested?.Invoke();
             return;
         }
