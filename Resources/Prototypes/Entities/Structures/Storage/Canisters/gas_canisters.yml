@@ -59,14 +59,23 @@
           CaptainsPaper: { state: captains_paper }
           Invoice: { state: invoice }
   - type: ActivatableUI
-    key: enum.GasCanisterUiKey.Key
+    key: enum.VgUiKey.Key # VG: vg13's canister.tmpl, was enum.GasCanisterUiKey.Key
   - type: UIRequiresLock
     userInterfaceKeys:
-    - enum.GasCanisterUiKey.Key
+    - enum.VgUiKey.Key # VG
   - type: UserInterface
     interfaces:
-      enum.GasCanisterUiKey.Key:
+      enum.GasCanisterUiKey.Key: # VG: kept so SS14's canister system can still set its state; nothing opens it
         type: GasCanisterBoundUserInterface
+      enum.VgUiKey.Key: # VG
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi # VG
+    template: canister
+    title: Canister
+    width: 480
+    height: 400
   - type: Damageable
     damageModifierSet: PlasteelMod
   - type: Destructible

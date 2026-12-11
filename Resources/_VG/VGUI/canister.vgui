@@ -1,0 +1,28 @@
+<!-- vg13's gas canister (nano/templates/canister.tmpl), on SS14's canisters. Data: VgCanisterUiSystem.OnVgUiData. -->
+<h3>Tank Status</h3>
+<row label="Tank Label:"><hbox valign="center"><flow width="180">{{name}}</flow><button act="relabel" icon="pencil" enabled="{{canLabel}}">Relabel</button></hbox></row>
+<row label="Tank Pressure:">{{tankPressure}} kPa</row>
+<row label="Port Status:">{{if portConnected}}<good>Connected to external port</good>{{else}}<average>Disconnected from external port</average>{{/if}}</row>
+
+<h3>Holding Tank Status</h3>
+{{if hasHoldingTank}}
+  <row label="Tank Label:"><hbox valign="center"><flow width="180">{{holdingTank.name}}</flow><button act="remove_tank" icon="eject">Eject</button></hbox></row>
+  <row label="Tank Pressure:">{{holdingTank.tankPressure}} kPa</row>
+{{else}}
+  <row wide><average><i>No holding tank inserted.</i></average></row>
+  <row wide> </row>
+{{/if}}
+
+<h3>Release Valve Status</h3>
+<row label="Release Pressure:"><bar value="{{releasePressure}}" min="{{minReleasePressure}}" max="{{maxReleasePressure}}"/></row>
+<row label=" ">
+  <hbox valign="center">
+    {{for d in [-1000, -100, -10, -1]}}<button act="pressure_adj" arg-value="{{d}}" enabled="{{releasePressure > minReleasePressure}}">-</button>{{/for}}
+    <flow width="80"> {{releasePressure}} kPa </flow>
+    {{for d in [1, 10, 100, 1000]}}<button act="pressure_adj" arg-value="{{d}}" enabled="{{releasePressure < maxReleasePressure}}">+</button>{{/for}}
+  </hbox>
+</row>
+<row label="Release Valve:">
+  <button act="toggle" icon="unlocked" selected="{{valveOpen}}" enabled="{{!valveOpen}}">Open</button><button act="toggle" icon="locked" selected="{{!valveOpen}}" enabled="{{valveOpen}}">Close</button>
+</row>
+<row label="Target:">{{if hasHoldingTank}}Holding tank{{else}}Atmos{{/if}}</row>

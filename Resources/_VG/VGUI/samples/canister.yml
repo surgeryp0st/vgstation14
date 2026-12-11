@@ -1,0 +1,9 @@
+name: Air Canister
+canLabel: false
+portConnected: false
+tankPressure: 4559
+releasePressure: 101
+minReleasePressure: 10
+maxReleasePressure: 304
+valveOpen: false
+hasHoldingTank: false
