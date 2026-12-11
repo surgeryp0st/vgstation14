@@ -49,12 +49,19 @@
   - type: ExtensionCableReceiver
   - type: VgRequestsConsole
   - type: ActivatableUI
-    key: enum.VgRequestsConsoleUiKey.Key
+    key: enum.VgUiKey.Key
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
-      enum.VgRequestsConsoleUiKey.Key:
-        type: VgRequestsConsoleBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: requests_console
+    title: Requests Console
+    width: 450
+    height: 400
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: Metallic

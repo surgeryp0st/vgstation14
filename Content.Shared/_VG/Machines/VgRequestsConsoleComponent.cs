@@ -48,6 +48,10 @@ public sealed partial class VgRequestsConsoleComponent : Component
     public int Beeps;
     public bool UrgentBeeps;
     public TimeSpan NextBeep;
+
+    /// <summary>Open message prompts (vg13's input() boxes), per user: a number to tell them apart, the department (or "announcement") and the priority.</summary>
+    public readonly Dictionary<EntityUid, (int Id, string To, bool High)> Prompts = new();
+    public int PromptCount;
 }
 
 /// <summary>A line in a console's message log; <see cref="ReplyTo"/> is the department its link writes back to.</summary>
@@ -69,60 +73,7 @@ public enum VgRequestsScreen : byte
 }
 
 [Serializable, NetSerializable]
-public enum VgRequestsConsoleUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
 public enum VgRequestsConsoleVisuals : byte
 {
     State,
 }
-
-[Serializable, NetSerializable]
-public sealed class VgRequestsConsoleState : BoundUserInterfaceState
-{
-    public string Department = "";
-    public VgRequestsScreen Screen;
-    public List<string> Departments = new();
-    public List<VgRequestsMessage> Messages = new();
-    public int NewMessagePriority;
-    public string Dpt = "";
-    public string Message = "";
-    public string MsgVerified = "";
-    public string MsgStamped = "";
-    public bool AnnouncementConsole;
-    public bool AnnounceAuth;
-    public bool Silent;
-}
-
-[Serializable, NetSerializable]
-public sealed class VgRequestsSetScreenMessage(VgRequestsScreen screen) : BoundUserInterfaceMessage
-{
-    public readonly VgRequestsScreen Screen = screen;
-}
-
-/// <summary>vg13 Topic "write": the department, the priority and what was typed into the input box.</summary>
-[Serializable, NetSerializable]
-public sealed class VgRequestsWriteMessage(string department, bool high, string text) : BoundUserInterfaceMessage
-{
-    public readonly string Department = department;
-    public readonly bool High = high;
-    public readonly string Text = text;
-}
-
-[Serializable, NetSerializable]
-public sealed class VgRequestsSendMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class VgRequestsToggleSilentMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class VgRequestsWriteAnnouncementMessage(string text) : BoundUserInterfaceMessage
-{
-    public readonly string Text = text;
-}
-
-[Serializable, NetSerializable]
-public sealed class VgRequestsSendAnnouncementMessage : BoundUserInterfaceMessage;

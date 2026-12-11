@@ -1,5 +1,8 @@
 #nullable enable
+using System.Linq;
 using Content.Server._VG.Machines;
+using Content.Server._VG.VGUI;
+using Content.Shared._VG.VGUI;
 using Content.Shared._VG.Machines;
 using Content.Shared.Interaction;
 using Content.Shared.Power.EntitySystems;
@@ -50,11 +53,25 @@ public sealed class VgRequestsConsoleTest
             Assert.That(system.Departments(VgRequestsScreen.Assistance), Is.EquivalentTo(new[] { "Medbay" }));
             Assert.That(system.Departments(VgRequestsScreen.Supplies), Is.Empty);
 
+            // The window (requests_console.vgui): pick the department, type into the prompt, land on authentication.
             var comp = entMan.GetComponent<VgRequestsConsoleComponent>(bar);
-            comp.Screen = VgRequestsScreen.Authentication;
-            comp.Dpt = VgRequestsConsoleSystem.Ckey("Medbay");
+            void Click(string action, params (string, string)[] args)
+            {
+                var ev = new VgUiActionEvent(user, action, args.ToDictionary(a => a.Item1, a => a.Item2));
+                entMan.EventBus.RaiseLocalEvent(bar, ref ev);
+            }
+            Click("screen", ("screen", "assistance"));
+            var vgui = entMan.System<VgUiSystem>();
+            Assert.That(vgui.GetData(bar, user).Get("departments").Items!.Select(d => d.AsText()), Is.EquivalentTo(new[] { "Medbay" }));
+            Click("prompt", ("to", "Medbay"), ("high", "1"));
+            Assert.That(vgui.GetData(bar, user).Get("prompt").Truthy, Is.True, "the input box is open for this user");
+            Assert.That(vgui.GetData(bar, bar).Get("prompt").Truthy, Is.False, "and only for them");
+            Click("write", ("text", "we need a <b>doctor</b>"));
+            Assert.That(comp.Screen, Is.EqualTo(VgRequestsScreen.Authentication));
+            Assert.That(comp.Message, Is.EqualTo("we need a bdoctor/b"), "tags are stripped, as vg13's sanitize");
             comp.Message = "we need a doctor";
-            comp.Priority = 2;
+            Assert.That(comp.Dpt, Is.EqualTo(VgRequestsConsoleSystem.Ckey("Medbay")));
+            Assert.That(comp.Priority, Is.EqualTo(2));
             var coords = entMan.GetComponent<TransformComponent>(bar).Coordinates;
             var id = entMan.SpawnEntity("CaptainIDCard", coords);
             var stamp = entMan.SpawnEntity("RubberStampApproved", coords);

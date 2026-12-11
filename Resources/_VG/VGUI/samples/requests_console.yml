@@ -1,0 +1,7 @@
+department: Bar
+screen: main
+departments: [Medbay]
+messages: []
+newMessagePriority: 2
+announcementConsole: true
+silent: false

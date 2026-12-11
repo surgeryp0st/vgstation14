@@ -162,6 +162,7 @@ Every input is greyed out while the window isn't interactive. A clicked button s
 | Tag | What it shows |
 |---|---|
 | `<bar value="{{p}}" min="0" max="100" color="good"/>` | vg13's displayBar. `color` is `good`, `average`, `bad` or a colour; text inside the tag is drawn over the bar |
+| `<html value="{{report}}"/>` | vg13 HTML the server built (a message log, a scanner report), converted as the chat converts it, with the theme's good/average/bad colours. Only for text the game writes: strip or escape player text in it first |
 | `<icon name="eject"/>` | One of vg13's 16px NanoUI icons |
 | `<sprite entity="{{item}}" scale="2"/>` or `<sprite proto="Wrench"/>` | A live entity sprite in a fixed square box (`size`, default 32, times `scale`) |
 

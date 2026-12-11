@@ -1,0 +1,51 @@
+<!-- vg13's requests console (code/game/machinery/requests_console.dm interact()), its input() boxes inline. Data: VgRequestsConsoleSystem.OnVgUiData. -->
+<theme name="browser"/>
+<h3>{{department}} Requests Console</h3>
+{{if prompt}}
+  Write your message:<br/>
+  <input local="{{'text' + prompt.id}}" act="write" arg-text="{{local['text' + prompt.id] ?? ''}}" width="400"/>
+  <button act="write" arg-text="{{local['text' + prompt.id] ?? ''}}">OK</button><button act="cancel">Cancel</button>
+{{else if screen == 'assistance' || screen == 'supplies' || screen == 'information'}}
+  {{if screen == 'assistance'}}Which department do you need assistance from?
+  {{else if screen == 'supplies'}}Which department do you need supplies from?
+  {{else}}Which department would you like to send information to?{{/if}}<br/><br/>
+  {{for d in departments}}
+    {{d}} (<button act="prompt" arg-to="{{d}}" arg-high="0">Message</button> or <button act="prompt" arg-to="{{d}}" arg-high="1">High Priority</button>)<br/>
+  {{/for}}
+  <br/><button act="screen" arg-screen="main">Back</button>
+{{else if screen == 'sent'}}
+  <color value="green">Message sent</color><br/><br/>
+  <button act="screen" arg-screen="main">Continue</button>
+{{else if screen == 'failed'}}
+  <color value="red">An error occurred. </color><br/><br/>
+  <button act="screen" arg-screen="main">Continue</button>
+{{else if screen == 'messages'}}
+  {{for m in messages}}
+    {{if m.replyTo}}<button act="prompt" arg-to="{{m.replyTo}}" arg-high="0">{{m.replyTo}}</button><br/>{{/if}}
+    <html value="{{m.html}}"/>
+  {{/for}}
+  <button act="screen" arg-screen="main">Back to main menu</button>
+{{else if screen == 'authentication'}}
+  <b>Message Authentication</b><br/><br/>
+  <b>Message for {{dpt}}: </b>{{message}}<br/><br/>
+  You may authenticate your message now by scanning your ID or your stamp<br/><br/>
+  Validated by: <html value="{{msgVerified}}"/>
+  Stamped by: <html value="{{msgStamped}}"/>
+  <button act="send">Send</button><br/>
+  <br/><button act="screen" arg-screen="main">Back</button>
+{{else if screen == 'announcement'}}
+  <b>Station wide announcement</b><br/><br/>
+  {{if announceAuth}}<b>Authentication accepted</b>{{else}}Swipe your card to authenticate yourself.{{/if}}<br/><br/>
+  <b>Message: </b>{{message}} <button act="prompt" arg-to="announcement" arg-high="0">Write</button><br/><br/>
+  {{if announceAuth && message}}<button act="announce">Announce</button><br/>{{/if}}
+  <br/><button act="screen" arg-screen="main">Back</button>
+{{else}}
+  {{if newMessagePriority == 1}}<color value="red">There are new messages</color><br/>{{/if}}
+  {{if newMessagePriority == 2}}<color value="red"><b>NEW PRIORITY MESSAGES</b></color><br/>{{/if}}
+  <button act="screen" arg-screen="messages">View Messages</button><br/><br/>
+  <button act="screen" arg-screen="assistance">Request Assistance</button><br/>
+  <button act="screen" arg-screen="supplies">Request Supplies</button><br/>
+  <button act="screen" arg-screen="information">Relay Anonymous Information</button><br/><br/>
+  {{if announcementConsole}}<button act="screen" arg-screen="announcement">Send station-wide announcement</button><br/><br/>{{/if}}
+  Speaker:<button act="silent">{{silent ? 'OFF' : 'ON'}}</button>
+{{/if}}

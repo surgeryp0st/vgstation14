@@ -1,11 +1,13 @@
 using System.Linq;
 using System.Text;
+using Content.Server._VG.VGUI;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Managers;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Chat;
 using Content.Shared._VG.Machines;
 using Content.Shared._VG.Popups;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Chat;
@@ -35,7 +37,7 @@ public sealed partial class VgRequestsConsoleSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgUiSystem _vgui = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
 
     private static readonly SoundSpecifier RequestSound = new SoundPathSpecifier("/Audio/_VG/Machines/request.ogg");
@@ -55,13 +57,9 @@ public sealed partial class VgRequestsConsoleSystem : EntitySystem
         SubscribeLocalEvent<VgRequestsConsoleComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<VgRequestsConsoleComponent, PowerChangedEvent>((uid, comp, _) => UpdateIcon((uid, comp)));
         SubscribeLocalEvent<VgRequestsConsoleComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<VgRequestsConsoleComponent, BoundUIOpenedEvent>(OnOpened);
-        SubscribeLocalEvent<VgRequestsConsoleComponent, VgRequestsSetScreenMessage>(OnSetScreen);
-        SubscribeLocalEvent<VgRequestsConsoleComponent, VgRequestsWriteMessage>(OnWrite);
-        SubscribeLocalEvent<VgRequestsConsoleComponent, VgRequestsSendMessage>(OnSend);
-        SubscribeLocalEvent<VgRequestsConsoleComponent, VgRequestsToggleSilentMessage>(OnToggleSilent);
-        SubscribeLocalEvent<VgRequestsConsoleComponent, VgRequestsWriteAnnouncementMessage>(OnWriteAnnouncement);
-        SubscribeLocalEvent<VgRequestsConsoleComponent, VgRequestsSendAnnouncementMessage>(OnSendAnnouncement);
+        SubscribeLocalEvent<VgRequestsConsoleComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgRequestsConsoleComponent, VgUiActionEvent>(OnVgUiAction);
+        SubscribeLocalEvent<VgRequestsConsoleComponent, BoundUIClosedEvent>((uid, comp, args) => comp.Prompts.Remove(args.Actor));
     }
 
     /// <summary>vg13 set_department(): it's named for its department.</summary>
@@ -135,11 +133,6 @@ public sealed partial class VgRequestsConsoleSystem : EntitySystem
         _appearance.SetData(ent, VgRequestsConsoleVisuals.State, state);
     }
 
-    private void OnOpened(Entity<VgRequestsConsoleComponent> ent, ref BoundUIOpenedEvent args)
-    {
-        UpdateUi(ent);
-    }
-
     /// <summary>vg13 interact(): the main menu resets what was being written, and viewing messages clears the light.</summary>
     private void UpdateUi(Entity<VgRequestsConsoleComponent> ent)
     {
@@ -161,22 +154,71 @@ public sealed partial class VgRequestsConsoleSystem : EntitySystem
             }
         }
 
-        var state = new VgRequestsConsoleState
+        _vgui.Update(ent);
+    }
+
+    private void OnVgUiData(Entity<VgRequestsConsoleComponent> ent, ref VgUiDataEvent args)
+    {
+        var comp = ent.Comp;
+        args.Data = new
         {
-            Department = comp.Department,
-            Screen = comp.Screen,
+            comp.Department,
+            Screen = comp.Screen.ToString().ToLowerInvariant(),
             Departments = Departments(comp.Screen).Where(d => d != comp.Department).ToList(),
-            Messages = comp.Messages.ToList(),
-            NewMessagePriority = comp.NewMessagePriority,
-            Dpt = comp.Dpt,
-            Message = comp.Message,
-            MsgVerified = comp.MsgVerified,
-            MsgStamped = comp.MsgStamped,
-            AnnouncementConsole = comp.AnnouncementConsole,
-            AnnounceAuth = comp.AnnounceAuth,
-            Silent = comp.Silent,
+            Messages = comp.Messages.Select(m => new { m.Html, m.ReplyTo }).ToList(),
+            comp.NewMessagePriority,
+            comp.Dpt,
+            comp.Message,
+            comp.MsgVerified,
+            comp.MsgStamped,
+            comp.AnnouncementConsole,
+            comp.AnnounceAuth,
+            comp.Silent,
+            Prompt = comp.Prompts.TryGetValue(args.Actor, out var prompt) ? new { prompt.Id } : null,
         };
-        _ui.SetUiState(ent.Owner, VgRequestsConsoleUiKey.Key, state);
+    }
+
+    /// <summary>
+    ///     vg13 Topic(): setScreen, write (asks for the message with an input() box: here the window's own prompt,
+    ///     one per user), department (send), toggleSilent, writeAnnouncement and sendAnnouncement.
+    /// </summary>
+    private void OnVgUiAction(Entity<VgRequestsConsoleComponent> ent, ref VgUiActionEvent args)
+    {
+        if (!CanUse(ent))
+            return;
+        var comp = ent.Comp;
+        switch (args.Action)
+        {
+            case "screen" when args.TryGetString("screen", out var screen) && Enum.TryParse<VgRequestsScreen>(screen, true, out var s):
+                SetScreen(ent, s);
+                break;
+            case "prompt" when args.TryGetString("to", out var to):
+                args.TryGetBool("high", out var high);
+                comp.Prompts[args.Actor] = (++comp.PromptCount, to, high);
+                break;
+            case "cancel":
+                comp.Prompts.Remove(args.Actor);
+                break;
+            case "write" when comp.Prompts.Remove(args.Actor, out var p):
+                args.TryGetString("text", out var text);
+                if (p.To == "announcement")
+                    WriteAnnouncement(ent, args.Actor, text ?? "");
+                else
+                    Write(ent, args.Actor, p.To, p.High, text ?? "");
+                break;
+            case "send" when comp.Screen == VgRequestsScreen.Authentication && comp.Message.Length > 0:
+                Send(ent, args.Actor);
+                break;
+            case "silent":
+                comp.Silent = !comp.Silent;
+                break;
+            case "announce" when comp.AnnounceAuth && comp.Message.Length > 0:
+                MakeAnnouncement(ent, comp.Message, args.Actor);
+                break;
+            default:
+                return;
+        }
+        UpdateUi(ent);
     }
 
     private bool CanUse(EntityUid uid)
@@ -194,55 +236,41 @@ public sealed partial class VgRequestsConsoleSystem : EntitySystem
         comp.Screen = VgRequestsScreen.Main;
     }
 
-    private void OnSetScreen(Entity<VgRequestsConsoleComponent> ent, ref VgRequestsSetScreenMessage args)
+    private void SetScreen(Entity<VgRequestsConsoleComponent> ent, VgRequestsScreen screen)
     {
-        if (!CanUse(ent))
-            return;
-        switch (args.Screen)
+        switch (screen)
         {
             case VgRequestsScreen.Announcement when !ent.Comp.AnnouncementConsole:
                 return;
             case VgRequestsScreen.Assistance or VgRequestsScreen.Supplies or VgRequestsScreen.Information
                 or VgRequestsScreen.Messages or VgRequestsScreen.Announcement:
-                ent.Comp.Screen = args.Screen;
+                ent.Comp.Screen = screen;
                 break;
             default:
                 ResetMain(ent.Comp);
                 break;
         }
-        UpdateUi(ent);
     }
 
-    private void OnWrite(Entity<VgRequestsConsoleComponent> ent, ref VgRequestsWriteMessage args)
+    private void Write(Entity<VgRequestsConsoleComponent> ent, EntityUid user, string department, bool high, string typed)
     {
-        if (!CanUse(ent))
-            return;
-        var dpt = Ckey(args.Department);
-        var text = Clean(args.Text);
+        var dpt = Ckey(department);
+        var text = Clean(typed);
         if (dpt.Length == 0 || text.Length == 0)
         {
-            _popup.PopupEntity(Loc.GetString("vg-requests-console-invalid"), ent, args.Actor, PopupType.SmallCaution);
+            _popup.PopupEntity(Loc.GetString("vg-requests-console-invalid"), ent, user, PopupType.SmallCaution);
             ResetMain(ent.Comp);
         }
         else
         {
             ent.Comp.Dpt = dpt;
             ent.Comp.Message = text;
-            ent.Comp.Priority = args.High ? 2 : -1;
+            ent.Comp.Priority = high ? 2 : -1;
             ent.Comp.Screen = VgRequestsScreen.Authentication;
         }
-        UpdateUi(ent);
     }
 
     /// <summary>vg13 Topic "department": sends the message to every console of that department.</summary>
-    private void OnSend(Entity<VgRequestsConsoleComponent> ent, ref VgRequestsSendMessage args)
-    {
-        if (!CanUse(ent) || ent.Comp.Screen != VgRequestsScreen.Authentication || ent.Comp.Message.Length == 0)
-            return;
-        Send(ent, args.Actor);
-        UpdateUi(ent);
-    }
-
     public void Send(Entity<VgRequestsConsoleComponent> ent, EntityUid? user)
     {
         var comp = ent.Comp;
@@ -293,22 +321,14 @@ public sealed partial class VgRequestsConsoleSystem : EntitySystem
         }
     }
 
-    private void OnToggleSilent(Entity<VgRequestsConsoleComponent> ent, ref VgRequestsToggleSilentMessage args)
+    private void WriteAnnouncement(Entity<VgRequestsConsoleComponent> ent, EntityUid user, string typed)
     {
-        if (!CanUse(ent))
+        if (ent.Comp.Screen != VgRequestsScreen.Announcement)
             return;
-        ent.Comp.Silent = !ent.Comp.Silent;
-        UpdateUi(ent);
-    }
-
-    private void OnWriteAnnouncement(Entity<VgRequestsConsoleComponent> ent, ref VgRequestsWriteAnnouncementMessage args)
-    {
-        if (!CanUse(ent) || ent.Comp.Screen != VgRequestsScreen.Announcement)
-            return;
-        var text = Clean(args.Text);
+        var text = Clean(typed);
         if (text.Length == 0)
         {
-            _popup.PopupEntity(Loc.GetString("vg-requests-console-invalid"), ent, args.Actor, PopupType.SmallCaution);
+            _popup.PopupEntity(Loc.GetString("vg-requests-console-invalid"), ent, user, PopupType.SmallCaution);
             ent.Comp.Message = "";
             ent.Comp.AnnounceAuth = false;
             ent.Comp.Screen = VgRequestsScreen.Main;
@@ -317,15 +337,6 @@ public sealed partial class VgRequestsConsoleSystem : EntitySystem
         {
             ent.Comp.Message = text;
         }
-        UpdateUi(ent);
-    }
-
-    private void OnSendAnnouncement(Entity<VgRequestsConsoleComponent> ent, ref VgRequestsSendAnnouncementMessage args)
-    {
-        if (!CanUse(ent) || !ent.Comp.AnnounceAuth || ent.Comp.Message.Length == 0)
-            return;
-        MakeAnnouncement(ent, ent.Comp.Message, args.Actor);
-        UpdateUi(ent);
     }
 
     /// <summary>vg13 make_announcement(): every player reads it, with the vox bloop.</summary>

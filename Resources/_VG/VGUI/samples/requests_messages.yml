@@ -1,0 +1,6 @@
+department: Bar
+screen: messages
+messages:
+- html: "<b><font color='red'>High Priority message from Medbay</font></b><br>we need a doctor<br><font color='green'><b>Verified by John Doe (Captain)</b></font><br>"
+  replyTo: Medbay
+- html: "<b>Message sent to medbay</b><br>hello"
