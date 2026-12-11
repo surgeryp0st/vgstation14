@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/atmospherics/outlet_injector.dmi, cut into one state per direction",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "on_s"
+    },
+    {
+      "name": "on_n"
+    },
+    {
+      "name": "on_e"
+    },
+    {
+      "name": "on_w"
+    },
+    {
+      "name": "off_s"
+    },
+    {
+      "name": "off_n"
+    },
+    {
+      "name": "off_e"
+    },
+    {
+      "name": "off_w"
+    },
+    {
+      "name": "inject_s",
+      "delays": [
+        [
+          0.2,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "inject_n",
+      "delays": [
+        [
+          0.2,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "inject_e",
+      "delays": [
+        [
+          0.2,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "inject_w",
+      "delays": [
+        [
+          0.2,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "exposed_s"
+    },
+    {
+      "name": "exposed_n"
+    },
+    {
+      "name": "exposed_e"
+    },
+    {
+      "name": "exposed_w"
+    },
+    {
+      "name": "blank"
+    },
+    {
+      "name": "hon_s"
+    },
+    {
+      "name": "hon_n"
+    },
+    {
+      "name": "hon_e"
+    },
+    {
+      "name": "hon_w"
+    },
+    {
+      "name": "hoff_s"
+    },
+    {
+      "name": "hoff_n"
+    },
+    {
+      "name": "hoff_e"
+    },
+    {
+      "name": "hoff_w"
+    },
+    {
+      "name": "hinject_s",
+      "delays": [
+        [
+          0.2,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "hinject_n",
+      "delays": [
+        [
+          0.2,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "hinject_e",
+      "delays": [
+        [
+          0.2,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "hinject_w",
+      "delays": [
+        [
+          0.2,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "hexposed_s"
+    },
+    {
+      "name": "hexposed_n"
+    },
+    {
+      "name": "hexposed_e"
+    },
+    {
+      "name": "hexposed_w"
+    }
+  ]
+}

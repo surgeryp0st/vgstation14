@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/atmospherics/passive_gate.dmi, cut into one state per direction",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "intact_off_s"
+    },
+    {
+      "name": "intact_off_n"
+    },
+    {
+      "name": "intact_off_e"
+    },
+    {
+      "name": "intact_off_w"
+    },
+    {
+      "name": "intact_on_s"
+    },
+    {
+      "name": "intact_on_n"
+    },
+    {
+      "name": "intact_on_e"
+    },
+    {
+      "name": "intact_on_w"
+    }
+  ]
+}

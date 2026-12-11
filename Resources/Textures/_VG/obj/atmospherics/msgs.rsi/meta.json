@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/atmospherics/msgs.dmi, cut into one state per direction",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "o-1"
+    },
+    {
+      "name": "o-2"
+    },
+    {
+      "name": "o-3"
+    },
+    {
+      "name": "o-4"
+    },
+    {
+      "name": "o-5"
+    },
+    {
+      "name": "i"
+    },
+    {
+      "name": "p"
+    },
+    {
+      "name": "msgs_s"
+    },
+    {
+      "name": "msgs_n"
+    },
+    {
+      "name": "msgs_e"
+    },
+    {
+      "name": "msgs_w"
+    },
+    {
+      "name": "node-2_s"
+    },
+    {
+      "name": "node-2_n"
+    },
+    {
+      "name": "node-2_e"
+    },
+    {
+      "name": "node-2_w"
+    },
+    {
+      "name": "node-1_s"
+    },
+    {
+      "name": "node-1_n"
+    },
+    {
+      "name": "node-1_e"
+    },
+    {
+      "name": "node-1_w"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/atmospherics/pipe_vent.dmi, cut into one state per direction",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "bezel_s"
+    },
+    {
+      "name": "bezel_n"
+    },
+    {
+      "name": "bezel_e"
+    },
+    {
+      "name": "bezel_w"
+    },
+    {
+      "name": "base_s"
+    },
+    {
+      "name": "base_n"
+    },
+    {
+      "name": "base_e"
+    },
+    {
+      "name": "base_w"
+    },
+    {
+      "name": "weld_s"
+    },
+    {
+      "name": "weld_n"
+    },
+    {
+      "name": "weld_e"
+    },
+    {
+      "name": "weld_w"
+    }
+  ]
+}

@@ -1,0 +1,448 @@
+# vg13 pipes (ATMOSPHERICS/pipes.dm, components/unary/cap.dm) on vg13's pipe networks (VgAtmosPipeNetSystem).
+# A pipe's rotation is its vg13 dir: a straight pipe runs along it, a bend joins a diagonal's two sides, a manifold
+# lacks its dir's side, an endcap faces it.
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: VgAtmosBase
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Item
+    size: Normal
+    sprite: _VG/obj/atmospherics/pipe_fittings.rsi
+  - type: Sprite
+    sprite: _VG/obj/atmospherics/pipes.rsi
+    drawdepth: ThinPipe
+    noRot: true
+    layers: []
+  - type: CollideOnAnchor
+  - type: Rotatable
+    increment: 90
+  - type: Physics
+    canCollide: false
+    bodyType: static
+  - type: VgAtmos
+  - type: Tag
+    tags:
+    - Pipe
+
+- type: entity
+  abstract: true
+  parent: VgAtmosBase
+  id: VgAtmosPipeBase
+  name: pipe
+  description: A one meter section of regular pipe.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/pipes.rsi
+    state: intact_s
+  - type: VgAtmos
+    body: true
+
+- type: entity
+  parent: VgAtmosPipeBase
+  id: VgAtmosPipe
+  name: pipe
+  description: A one meter section of regular pipe.
+  components:
+  - type: Icon
+    state: intact_s
+  - type: VgAtmos
+    shape: Simple
+    volume: 70
+    itemState: simple
+
+- type: entity
+  parent: VgAtmosPipe
+  id: VgAtmosPipeScrubbers
+  name: Scrubbers pipe
+  components:
+  - type: VgAtmos
+    shape: Simple
+    volume: 70
+    itemState: simple
+    color: "#B70000"
+
+- type: entity
+  parent: VgAtmosPipe
+  id: VgAtmosPipeSupply
+  name: Air supply pipe
+  components:
+  - type: VgAtmos
+    shape: Simple
+    volume: 70
+    itemState: simple
+    color: "#0000B7"
+
+- type: entity
+  parent: VgAtmosPipe
+  id: VgAtmosPipeSupplyMain
+  name: Main air supply pipe
+  components:
+  - type: VgAtmos
+    shape: Simple
+    volume: 70
+    itemState: simple
+    color: "#800080"
+
+- type: entity
+  parent: VgAtmosPipe
+  id: VgAtmosPipeGeneral
+  name: Pipe
+  components:
+  - type: VgAtmos
+    shape: Simple
+    volume: 70
+    itemState: simple
+    color: "#B4B4B4"
+
+- type: entity
+  parent: VgAtmosPipe
+  id: VgAtmosPipeYellow
+  name: Pipe
+  components:
+  - type: VgAtmos
+    shape: Simple
+    volume: 70
+    itemState: simple
+    color: "#B77900"
+
+- type: entity
+  parent: VgAtmosPipe
+  id: VgAtmosPipeCyan
+  name: Pipe
+  components:
+  - type: VgAtmos
+    shape: Simple
+    volume: 70
+    itemState: simple
+    color: "#00B8B8"
+
+- type: entity
+  parent: VgAtmosPipe
+  id: VgAtmosPipeFiltering
+  name: Pipe
+  components:
+  - type: VgAtmos
+    shape: Simple
+    volume: 70
+    itemState: simple
+    color: "#00B900"
+
+- type: entity
+  parent: VgAtmosPipe
+  id: VgAtmosPipeInsulated
+  name: Insulated pipe
+  components:
+  - type: VgAtmos
+    shape: Simple
+    volume: 70
+    itemState: simple
+    color: "#B70000"
+    alertPressure: 900000
+
+- type: entity
+  parent: VgAtmosPipeBase
+  id: VgAtmosPipeManifold
+  name: pipe manifold
+  description: A manifold composed of regular pipes.
+  components:
+  - type: Icon
+    state: manifold_s
+  - type: VgAtmos
+    shape: Manifold
+    volume: 105
+    itemState: manifold
+
+- type: entity
+  parent: VgAtmosPipeManifold
+  id: VgAtmosPipeManifoldScrubbers
+  name: Scrubbers pipe
+  components:
+  - type: VgAtmos
+    shape: Manifold
+    volume: 105
+    itemState: manifold
+    color: "#B70000"
+
+- type: entity
+  parent: VgAtmosPipeManifold
+  id: VgAtmosPipeManifoldSupply
+  name: Air supply pipe
+  components:
+  - type: VgAtmos
+    shape: Manifold
+    volume: 105
+    itemState: manifold
+    color: "#0000B7"
+
+- type: entity
+  parent: VgAtmosPipeManifold
+  id: VgAtmosPipeManifoldSupplyMain
+  name: Main air supply pipe
+  components:
+  - type: VgAtmos
+    shape: Manifold
+    volume: 105
+    itemState: manifold
+    color: "#800080"
+
+- type: entity
+  parent: VgAtmosPipeManifold
+  id: VgAtmosPipeManifoldGeneral
+  name: Gas pipe
+  components:
+  - type: VgAtmos
+    shape: Manifold
+    volume: 105
+    itemState: manifold
+    color: "#B4B4B4"
+
+- type: entity
+  parent: VgAtmosPipeManifold
+  id: VgAtmosPipeManifoldYellow
+  name: Air supply pipe
+  components:
+  - type: VgAtmos
+    shape: Manifold
+    volume: 105
+    itemState: manifold
+    color: "#B77900"
+
+- type: entity
+  parent: VgAtmosPipeManifold
+  id: VgAtmosPipeManifoldCyan
+  name: Air supply pipe
+  components:
+  - type: VgAtmos
+    shape: Manifold
+    volume: 105
+    itemState: manifold
+    color: "#00B8B8"
+
+- type: entity
+  parent: VgAtmosPipeManifold
+  id: VgAtmosPipeManifoldFiltering
+  name: Air filtering pipe
+  components:
+  - type: VgAtmos
+    shape: Manifold
+    volume: 105
+    itemState: manifold
+    color: "#00B900"
+
+- type: entity
+  parent: VgAtmosPipeManifold
+  id: VgAtmosPipeManifoldInsulated
+  name: Insulated pipe
+  components:
+  - type: VgAtmos
+    shape: Manifold
+    volume: 105
+    itemState: manifold
+    color: "#B70000"
+    alertPressure: 91192.5
+
+- type: entity
+  parent: VgAtmosPipeBase
+  id: VgAtmosPipeManifold4w
+  name: 4-way pipe manifold
+  description: A manifold composed of regular pipes.
+  components:
+  - type: Icon
+    state: manifold4w
+  - type: VgAtmos
+    shape: Fourway
+    volume: 140
+    itemState: manifold4w
+
+- type: entity
+  parent: VgAtmosPipeManifold4w
+  id: VgAtmosPipeManifold4wScrubbers
+  name: Scrubbers pipe
+  components:
+  - type: VgAtmos
+    shape: Fourway
+    volume: 140
+    itemState: manifold4w
+    color: "#B70000"
+
+- type: entity
+  parent: VgAtmosPipeManifold4w
+  id: VgAtmosPipeManifold4wSupply
+  name: Air supply pipe
+  components:
+  - type: VgAtmos
+    shape: Fourway
+    volume: 140
+    itemState: manifold4w
+    color: "#0000B7"
+
+- type: entity
+  parent: VgAtmosPipeManifold4w
+  id: VgAtmosPipeManifold4wSupplyMain
+  name: Main air supply pipe
+  components:
+  - type: VgAtmos
+    shape: Fourway
+    volume: 140
+    itemState: manifold4w
+    color: "#800080"
+
+- type: entity
+  parent: VgAtmosPipeManifold4w
+  id: VgAtmosPipeManifold4wGeneral
+  name: Gas pipe
+  components:
+  - type: VgAtmos
+    shape: Fourway
+    volume: 140
+    itemState: manifold4w
+    color: "#B4B4B4"
+
+- type: entity
+  parent: VgAtmosPipeManifold4w
+  id: VgAtmosPipeManifold4wYellow
+  name: Air supply pipe
+  components:
+  - type: VgAtmos
+    shape: Fourway
+    volume: 140
+    itemState: manifold4w
+    color: "#B77900"
+
+- type: entity
+  parent: VgAtmosPipeManifold4w
+  id: VgAtmosPipeManifold4wCyan
+  name: Air supply pipe
+  components:
+  - type: VgAtmos
+    shape: Fourway
+    volume: 140
+    itemState: manifold4w
+    color: "#00B8B8"
+
+- type: entity
+  parent: VgAtmosPipeManifold4w
+  id: VgAtmosPipeManifold4wFiltering
+  name: Air filtering pipe
+  components:
+  - type: VgAtmos
+    shape: Fourway
+    volume: 140
+    itemState: manifold4w
+    color: "#00B900"
+
+- type: entity
+  parent: VgAtmosPipeManifold4w
+  id: VgAtmosPipeManifold4wInsulated
+  name: Insulated pipe
+  components:
+  - type: VgAtmos
+    shape: Fourway
+    volume: 140
+    itemState: manifold4w
+    color: "#B70000"
+    alertPressure: 91192.5
+
+- type: entity
+  parent: VgAtmosPipeBase
+  id: VgAtmosPipeCap
+  name: pipe endcap
+  description: An endcap for pipes.
+  components:
+  - type: Icon
+    state: cap_s
+  - type: VgAtmos
+    shape: Unary
+    volume: 200
+    itemState: cap
+    pipe: false
+
+- type: entity
+  parent: VgAtmosPipeCap
+  id: VgAtmosPipeCapScrubbers
+  name: Scrubbers cap
+  components:
+  - type: VgAtmos
+    shape: Unary
+    volume: 200
+    itemState: cap
+    color: "#B70000"
+    pipe: false
+
+- type: entity
+  parent: VgAtmosPipeCap
+  id: VgAtmosPipeCapSupply
+  name: Air supply cap
+  components:
+  - type: VgAtmos
+    shape: Unary
+    volume: 200
+    itemState: cap
+    color: "#0000B7"
+    pipe: false
+
+- type: entity
+  parent: VgAtmosPipeCap
+  id: VgAtmosPipeCapSupplyMain
+  name: Main air supply cap
+  components:
+  - type: VgAtmos
+    shape: Unary
+    volume: 200
+    itemState: cap
+    color: "#800080"
+    pipe: false
+
+- type: entity
+  parent: VgAtmosPipeCap
+  id: VgAtmosPipeCapGeneral
+  name: Air supply cap
+  components:
+  - type: VgAtmos
+    shape: Unary
+    volume: 200
+    itemState: cap
+    color: "#B4B4B4"
+    pipe: false
+
+- type: entity
+  parent: VgAtmosPipeCap
+  id: VgAtmosPipeCapYellow
+  name: Air supply cap
+  components:
+  - type: VgAtmos
+    shape: Unary
+    volume: 200
+    itemState: cap
+    color: "#B77900"
+    pipe: false
+
+- type: entity
+  parent: VgAtmosPipeCap
+  id: VgAtmosPipeCapCyan
+  name: Air supply cap
+  components:
+  - type: VgAtmos
+    shape: Unary
+    volume: 200
+    itemState: cap
+    color: "#00B8B8"
+    pipe: false
+
+- type: entity
+  parent: VgAtmosPipeCap
+  id: VgAtmosPipeCapFiltering
+  name: Air filtering cap
+  components:
+  - type: VgAtmos
+    shape: Unary
+    volume: 200
+    itemState: cap
+    color: "#00B900"
+    pipe: false

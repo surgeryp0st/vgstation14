@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/pipes.dmi and icons/obj/atmospherics/pipe_manifold.dmi, cut into one state per direction",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "intact_s"
+    },
+    {
+      "name": "intact_n"
+    },
+    {
+      "name": "intact_e"
+    },
+    {
+      "name": "intact_w"
+    },
+    {
+      "name": "intact_se"
+    },
+    {
+      "name": "intact_sw"
+    },
+    {
+      "name": "intact_ne"
+    },
+    {
+      "name": "intact_nw"
+    },
+    {
+      "name": "exposed_s"
+    },
+    {
+      "name": "exposed_n"
+    },
+    {
+      "name": "exposed_e"
+    },
+    {
+      "name": "exposed_w"
+    },
+    {
+      "name": "exposed_se"
+    },
+    {
+      "name": "exposed_sw"
+    },
+    {
+      "name": "exposed_ne"
+    },
+    {
+      "name": "exposed_nw"
+    },
+    {
+      "name": "con_s"
+    },
+    {
+      "name": "con_n"
+    },
+    {
+      "name": "con_e"
+    },
+    {
+      "name": "con_w"
+    },
+    {
+      "name": "ex_s"
+    },
+    {
+      "name": "ex_n"
+    },
+    {
+      "name": "ex_e"
+    },
+    {
+      "name": "ex_w"
+    },
+    {
+      "name": "manifold_centre_s"
+    },
+    {
+      "name": "manifold_centre_n"
+    },
+    {
+      "name": "manifold_centre_e"
+    },
+    {
+      "name": "manifold_centre_w"
+    },
+    {
+      "name": "manifold4w_centre"
+    },
+    {
+      "name": "cap_s"
+    },
+    {
+      "name": "cap_n"
+    },
+    {
+      "name": "cap_e"
+    },
+    {
+      "name": "cap_w"
+    },
+    {
+      "name": "manifold_s"
+    },
+    {
+      "name": "manifold_n"
+    },
+    {
+      "name": "manifold_e"
+    },
+    {
+      "name": "manifold_w"
+    },
+    {
+      "name": "manifold4w"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/atmospherics/portables_connector.dmi, cut into one state per direction",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "intact_s"
+    },
+    {
+      "name": "intact_n"
+    },
+    {
+      "name": "intact_e"
+    },
+    {
+      "name": "intact_w"
+    },
+    {
+      "name": "intact-f_s"
+    },
+    {
+      "name": "intact-f_n"
+    },
+    {
+      "name": "intact-f_e"
+    },
+    {
+      "name": "intact-f_w"
+    },
+    {
+      "name": "exposed_old_s"
+    },
+    {
+      "name": "exposed_old_n"
+    },
+    {
+      "name": "exposed_old_e"
+    },
+    {
+      "name": "exposed_old_w"
+    },
+    {
+      "name": "exposed_s"
+    },
+    {
+      "name": "exposed_n"
+    },
+    {
+      "name": "exposed_e"
+    },
+    {
+      "name": "exposed_w"
+    },
+    {
+      "name": "exposed-f_s"
+    },
+    {
+      "name": "exposed-f_n"
+    },
+    {
+      "name": "exposed-f_e"
+    },
+    {
+      "name": "exposed-f_w"
+    },
+    {
+      "name": "blank"
+    },
+    {
+      "name": "hintact_s"
+    },
+    {
+      "name": "hintact_n"
+    },
+    {
+      "name": "hintact_e"
+    },
+    {
+      "name": "hintact_w"
+    }
+  ]
+}

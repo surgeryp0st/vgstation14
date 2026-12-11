@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/atmospherics/mixer.dmi, cut into one state per direction",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "OLDintact_on_s",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "OLDintact_on_n",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "OLDintact_on_e",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "OLDintact_on_w",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "OLDintact_off_s"
+    },
+    {
+      "name": "OLDintact_off_n"
+    },
+    {
+      "name": "OLDintact_off_e"
+    },
+    {
+      "name": "OLDintact_off_w"
+    },
+    {
+      "name": "blank"
+    },
+    {
+      "name": "intact_on_s",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "intact_on_n",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "intact_on_e",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "intact_on_w",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "intact_off_s"
+    },
+    {
+      "name": "intact_off_n"
+    },
+    {
+      "name": "intact_off_e"
+    },
+    {
+      "name": "intact_off_w"
+    },
+    {
+      "name": "map_s"
+    },
+    {
+      "name": "map_n"
+    },
+    {
+      "name": "map_e"
+    },
+    {
+      "name": "map_w"
+    },
+    {
+      "name": "intactm_on_s",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "intactm_on_n",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "intactm_on_e",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "intactm_on_w",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "intactm_off_s"
+    },
+    {
+      "name": "intactm_off_n"
+    },
+    {
+      "name": "intactm_off_e"
+    },
+    {
+      "name": "intactm_off_w"
+    },
+    {
+      "name": "mmap_s"
+    },
+    {
+      "name": "mmap_n"
+    },
+    {
+      "name": "mmap_e"
+    },
+    {
+      "name": "mmap_w"
+    },
+    {
+      "name": "ton_s",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "ton_n",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "ton_e",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "ton_w",
+      "delays": [
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "toff_s"
+    },
+    {
+      "name": "toff_n"
+    },
+    {
+      "name": "toff_e"
+    },
+    {
+      "name": "toff_w"
+    },
+    {
+      "name": "tmap_s"
+    },
+    {
+      "name": "tmap_n"
+    },
+    {
+      "name": "tmap_e"
+    },
+    {
+      "name": "tmap_w"
+    }
+  ]
+}

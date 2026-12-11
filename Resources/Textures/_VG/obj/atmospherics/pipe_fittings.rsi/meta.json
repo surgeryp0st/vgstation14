@@ -1,0 +1,553 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/pipe-item.dmi (cut into one state per direction), icons/mob/in-hand/left/items_lefthand.dmi and right/items_righthand.dmi (buildpipe in-hands)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "simple_s"
+    },
+    {
+      "name": "simple_n"
+    },
+    {
+      "name": "simple_e"
+    },
+    {
+      "name": "simple_w"
+    },
+    {
+      "name": "simple_se"
+    },
+    {
+      "name": "simple_sw"
+    },
+    {
+      "name": "simple_ne"
+    },
+    {
+      "name": "simple_nw"
+    },
+    {
+      "name": "he_s"
+    },
+    {
+      "name": "he_n"
+    },
+    {
+      "name": "he_e"
+    },
+    {
+      "name": "he_w"
+    },
+    {
+      "name": "he_se"
+    },
+    {
+      "name": "he_sw"
+    },
+    {
+      "name": "he_ne"
+    },
+    {
+      "name": "he_nw"
+    },
+    {
+      "name": "connector_s"
+    },
+    {
+      "name": "connector_n"
+    },
+    {
+      "name": "connector_e"
+    },
+    {
+      "name": "connector_w"
+    },
+    {
+      "name": "manifold_s"
+    },
+    {
+      "name": "manifold_n"
+    },
+    {
+      "name": "manifold_e"
+    },
+    {
+      "name": "manifold_w"
+    },
+    {
+      "name": "junction_s"
+    },
+    {
+      "name": "junction_n"
+    },
+    {
+      "name": "junction_e"
+    },
+    {
+      "name": "junction_w"
+    },
+    {
+      "name": "uvent_s"
+    },
+    {
+      "name": "uvent_n"
+    },
+    {
+      "name": "uvent_e"
+    },
+    {
+      "name": "uvent_w"
+    },
+    {
+      "name": "passive_vent_s"
+    },
+    {
+      "name": "passive_vent_n"
+    },
+    {
+      "name": "passive_vent_e"
+    },
+    {
+      "name": "passive_vent_w"
+    },
+    {
+      "name": "mvalve_s"
+    },
+    {
+      "name": "mvalve_n"
+    },
+    {
+      "name": "mvalve_e"
+    },
+    {
+      "name": "mvalve_w"
+    },
+    {
+      "name": "pump_s"
+    },
+    {
+      "name": "pump_n"
+    },
+    {
+      "name": "pump_e"
+    },
+    {
+      "name": "pump_w"
+    },
+    {
+      "name": "scrubber_s"
+    },
+    {
+      "name": "scrubber_n"
+    },
+    {
+      "name": "scrubber_e"
+    },
+    {
+      "name": "scrubber_w"
+    },
+    {
+      "name": "insulated_s"
+    },
+    {
+      "name": "insulated_n"
+    },
+    {
+      "name": "insulated_e"
+    },
+    {
+      "name": "insulated_w"
+    },
+    {
+      "name": "insulated_se"
+    },
+    {
+      "name": "insulated_sw"
+    },
+    {
+      "name": "insulated_ne"
+    },
+    {
+      "name": "insulated_nw"
+    },
+    {
+      "name": "insulated_manifold_s"
+    },
+    {
+      "name": "insulated_manifold_n"
+    },
+    {
+      "name": "insulated_manifold_e"
+    },
+    {
+      "name": "insulated_manifold_w"
+    },
+    {
+      "name": "insulated_manifold4w_s"
+    },
+    {
+      "name": "insulated_manifold4w_n"
+    },
+    {
+      "name": "insulated_manifold4w_e"
+    },
+    {
+      "name": "insulated_manifold4w_w"
+    },
+    {
+      "name": "meter"
+    },
+    {
+      "name": "filter_control"
+    },
+    {
+      "name": "filter_s"
+    },
+    {
+      "name": "filter_n"
+    },
+    {
+      "name": "filter_e"
+    },
+    {
+      "name": "filter_w"
+    },
+    {
+      "name": "filter_se"
+    },
+    {
+      "name": "filter_sw"
+    },
+    {
+      "name": "filter_ne"
+    },
+    {
+      "name": "filter_nw"
+    },
+    {
+      "name": "mixer_s"
+    },
+    {
+      "name": "mixer_n"
+    },
+    {
+      "name": "mixer_e"
+    },
+    {
+      "name": "mixer_w"
+    },
+    {
+      "name": "mixer_se"
+    },
+    {
+      "name": "mixer_sw"
+    },
+    {
+      "name": "mixer_ne"
+    },
+    {
+      "name": "mixer_nw"
+    },
+    {
+      "name": "passivegate_s"
+    },
+    {
+      "name": "passivegate_n"
+    },
+    {
+      "name": "passivegate_e"
+    },
+    {
+      "name": "passivegate_w"
+    },
+    {
+      "name": "volumepump_s"
+    },
+    {
+      "name": "volumepump_n"
+    },
+    {
+      "name": "volumepump_e"
+    },
+    {
+      "name": "volumepump_w"
+    },
+    {
+      "name": "heunary_s"
+    },
+    {
+      "name": "heunary_n"
+    },
+    {
+      "name": "heunary_e"
+    },
+    {
+      "name": "heunary_w"
+    },
+    {
+      "name": "mtvalve_s"
+    },
+    {
+      "name": "mtvalve_n"
+    },
+    {
+      "name": "mtvalve_e"
+    },
+    {
+      "name": "mtvalve_w"
+    },
+    {
+      "name": "mtvalve_se"
+    },
+    {
+      "name": "mtvalve_sw"
+    },
+    {
+      "name": "mtvalve_ne"
+    },
+    {
+      "name": "mtvalve_nw"
+    },
+    {
+      "name": "manifold4w_s"
+    },
+    {
+      "name": "manifold4w_n"
+    },
+    {
+      "name": "manifold4w_e"
+    },
+    {
+      "name": "manifold4w_w"
+    },
+    {
+      "name": "cap_s"
+    },
+    {
+      "name": "cap_n"
+    },
+    {
+      "name": "cap_e"
+    },
+    {
+      "name": "cap_w"
+    },
+    {
+      "name": "dvalve_s"
+    },
+    {
+      "name": "dvalve_n"
+    },
+    {
+      "name": "dvalve_e"
+    },
+    {
+      "name": "dvalve_w"
+    },
+    {
+      "name": "thermalplate_s"
+    },
+    {
+      "name": "thermalplate_n"
+    },
+    {
+      "name": "thermalplate_e"
+    },
+    {
+      "name": "thermalplate_w"
+    },
+    {
+      "name": "injector_s"
+    },
+    {
+      "name": "injector_n"
+    },
+    {
+      "name": "injector_e"
+    },
+    {
+      "name": "injector_w"
+    },
+    {
+      "name": "dual_port_vent_s"
+    },
+    {
+      "name": "dual_port_vent_n"
+    },
+    {
+      "name": "dual_port_vent_e"
+    },
+    {
+      "name": "dual_port_vent_w"
+    },
+    {
+      "name": "dtvalve_s"
+    },
+    {
+      "name": "dtvalve_n"
+    },
+    {
+      "name": "dtvalve_e"
+    },
+    {
+      "name": "dtvalve_w"
+    },
+    {
+      "name": "dtvalve_se"
+    },
+    {
+      "name": "dtvalve_sw"
+    },
+    {
+      "name": "dtvalve_ne"
+    },
+    {
+      "name": "dtvalve_nw"
+    },
+    {
+      "name": "pipe_planner_s"
+    },
+    {
+      "name": "pipe_planner_n"
+    },
+    {
+      "name": "pipe_planner_e"
+    },
+    {
+      "name": "pipe_planner_w"
+    },
+    {
+      "name": "manifoldlayer_s"
+    },
+    {
+      "name": "manifoldlayer_n"
+    },
+    {
+      "name": "manifoldlayer_e"
+    },
+    {
+      "name": "manifoldlayer_w"
+    },
+    {
+      "name": "he_manifold4w_s"
+    },
+    {
+      "name": "he_manifold4w_n"
+    },
+    {
+      "name": "he_manifold4w_e"
+    },
+    {
+      "name": "he_manifold4w_w"
+    },
+    {
+      "name": "he_manifold_s"
+    },
+    {
+      "name": "he_manifold_n"
+    },
+    {
+      "name": "he_manifold_e"
+    },
+    {
+      "name": "he_manifold_w"
+    },
+    {
+      "name": "heat_pump_s"
+    },
+    {
+      "name": "heat_pump_n"
+    },
+    {
+      "name": "heat_pump_e"
+    },
+    {
+      "name": "heat_pump_w"
+    },
+    {
+      "name": "he_cap_s"
+    },
+    {
+      "name": "he_cap_n"
+    },
+    {
+      "name": "he_cap_e"
+    },
+    {
+      "name": "he_cap_w"
+    },
+    {
+      "name": "z_up_s"
+    },
+    {
+      "name": "z_up_n"
+    },
+    {
+      "name": "z_up_e"
+    },
+    {
+      "name": "z_up_w"
+    },
+    {
+      "name": "z_down_s"
+    },
+    {
+      "name": "z_down_n"
+    },
+    {
+      "name": "z_down_e"
+    },
+    {
+      "name": "z_down_w"
+    },
+    {
+      "name": "mpvalve_s"
+    },
+    {
+      "name": "mpvalve_n"
+    },
+    {
+      "name": "mpvalve_e"
+    },
+    {
+      "name": "mpvalve_w"
+    },
+    {
+      "name": "dpvalve_s"
+    },
+    {
+      "name": "dpvalve_n"
+    },
+    {
+      "name": "dpvalve_e"
+    },
+    {
+      "name": "dpvalve_w"
+    },
+    {
+      "name": "bscap_s"
+    },
+    {
+      "name": "bscap_n"
+    },
+    {
+      "name": "bscap_e"
+    },
+    {
+      "name": "bscap_w"
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/atmospherics/relief_valve.dmi, cut into one state per direction",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "relief_valve-e_s"
+    },
+    {
+      "name": "relief_valve-e_n"
+    },
+    {
+      "name": "relief_valve-e_e"
+    },
+    {
+      "name": "relief_valve-e_w"
+    },
+    {
+      "name": "relief_valve-t_s"
+    },
+    {
+      "name": "relief_valve-t_n"
+    },
+    {
+      "name": "relief_valve-t_e"
+    },
+    {
+      "name": "relief_valve-t_w"
+    },
+    {
+      "name": "relief_valve-e-blown_s"
+    },
+    {
+      "name": "relief_valve-e-blown_n"
+    },
+    {
+      "name": "relief_valve-e-blown_e"
+    },
+    {
+      "name": "relief_valve-e-blown_w"
+    },
+    {
+      "name": "relief_valve-t-blown_s"
+    },
+    {
+      "name": "relief_valve-t-blown_n"
+    },
+    {
+      "name": "relief_valve-t-blown_e"
+    },
+    {
+      "name": "relief_valve-t-blown_w"
+    },
+    {
+      "name": "rupture-disc-1"
+    },
+    {
+      "name": "rupture-disc-2"
+    }
+  ]
+}

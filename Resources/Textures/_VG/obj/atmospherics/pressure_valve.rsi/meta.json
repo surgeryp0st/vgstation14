@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/atmospherics/pressure_valve.dmi, cut into one state per direction",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "pvalve_s"
+    },
+    {
+      "name": "pvalve_n"
+    },
+    {
+      "name": "pvalve_e"
+    },
+    {
+      "name": "pvalve_w"
+    },
+    {
+      "name": "pvalve_enabled_s"
+    },
+    {
+      "name": "pvalve_enabled_n"
+    },
+    {
+      "name": "pvalve_enabled_e"
+    },
+    {
+      "name": "pvalve_enabled_w"
+    },
+    {
+      "name": "pvalve_open_s"
+    },
+    {
+      "name": "pvalve_open_n"
+    },
+    {
+      "name": "pvalve_open_e"
+    },
+    {
+      "name": "pvalve_open_w"
+    },
+    {
+      "name": "pvalve_mode_PRESSURE_s"
+    },
+    {
+      "name": "pvalve_mode_PRESSURE_n"
+    },
+    {
+      "name": "pvalve_mode_PRESSURE_e"
+    },
+    {
+      "name": "pvalve_mode_PRESSURE_w"
+    },
+    {
+      "name": "pvalve_mode_TEMPERATURE_s"
+    },
+    {
+      "name": "pvalve_mode_TEMPERATURE_n"
+    },
+    {
+      "name": "pvalve_mode_TEMPERATURE_e"
+    },
+    {
+      "name": "pvalve_mode_TEMPERATURE_w"
+    },
+    {
+      "name": "pvalve_switch_s"
+    },
+    {
+      "name": "pvalve_switch_n"
+    },
+    {
+      "name": "pvalve_switch_e"
+    },
+    {
+      "name": "pvalve_switch_w"
+    },
+    {
+      "name": "pvalve_switch_LEFT_s"
+    },
+    {
+      "name": "pvalve_switch_LEFT_n"
+    },
+    {
+      "name": "pvalve_switch_LEFT_e"
+    },
+    {
+      "name": "pvalve_switch_LEFT_w"
+    },
+    {
+      "name": "pvalve_switch_RIGHT_s"
+    },
+    {
+      "name": "pvalve_switch_RIGHT_n"
+    },
+    {
+      "name": "pvalve_switch_RIGHT_e"
+    },
+    {
+      "name": "pvalve_switch_RIGHT_w"
+    },
+    {
+      "name": "pvalve_d_s"
+    },
+    {
+      "name": "pvalve_d_n"
+    },
+    {
+      "name": "pvalve_d_e"
+    },
+    {
+      "name": "pvalve_d_w"
+    },
+    {
+      "name": "pvalve_d_enabled_s"
+    },
+    {
+      "name": "pvalve_d_enabled_n"
+    },
+    {
+      "name": "pvalve_d_enabled_e"
+    },
+    {
+      "name": "pvalve_d_enabled_w"
+    },
+    {
+      "name": "pvalve_d_open_s"
+    },
+    {
+      "name": "pvalve_d_open_n"
+    },
+    {
+      "name": "pvalve_d_open_e"
+    },
+    {
+      "name": "pvalve_d_open_w"
+    },
+    {
+      "name": "pvalve_d_mode_PRESSURE_s"
+    },
+    {
+      "name": "pvalve_d_mode_PRESSURE_n"
+    },
+    {
+      "name": "pvalve_d_mode_PRESSURE_e"
+    },
+    {
+      "name": "pvalve_d_mode_PRESSURE_w"
+    },
+    {
+      "name": "pvalve_d_mode_TEMPERATURE_s"
+    },
+    {
+      "name": "pvalve_d_mode_TEMPERATURE_n"
+    },
+    {
+      "name": "pvalve_d_mode_TEMPERATURE_e"
+    },
+    {
+      "name": "pvalve_d_mode_TEMPERATURE_w"
+    },
+    {
+      "name": "pvalve_d_switch_s"
+    },
+    {
+      "name": "pvalve_d_switch_n"
+    },
+    {
+      "name": "pvalve_d_switch_e"
+    },
+    {
+      "name": "pvalve_d_switch_w"
+    },
+    {
+      "name": "pvalve_d_switch_LEFT_s"
+    },
+    {
+      "name": "pvalve_d_switch_LEFT_n"
+    },
+    {
+      "name": "pvalve_d_switch_LEFT_e"
+    },
+    {
+      "name": "pvalve_d_switch_LEFT_w"
+    },
+    {
+      "name": "pvalve_d_switch_RIGHT_s"
+    },
+    {
+      "name": "pvalve_d_switch_RIGHT_n"
+    },
+    {
+      "name": "pvalve_d_switch_RIGHT_e"
+    },
+    {
+      "name": "pvalve_d_switch_RIGHT_w"
+    }
+  ]
+}

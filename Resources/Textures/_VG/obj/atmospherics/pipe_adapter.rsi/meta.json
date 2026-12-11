@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/atmospherics/pipe_adapter.dmi, cut into one state per direction",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "adapt_5_s"
+    },
+    {
+      "name": "adapt_5_n"
+    },
+    {
+      "name": "adapt_5_e"
+    },
+    {
+      "name": "adapt_5_w"
+    },
+    {
+      "name": "adapter_1_s"
+    },
+    {
+      "name": "adapter_1_n"
+    },
+    {
+      "name": "adapter_1_e"
+    },
+    {
+      "name": "adapter_1_w"
+    },
+    {
+      "name": "adapter_2_s"
+    },
+    {
+      "name": "adapter_2_n"
+    },
+    {
+      "name": "adapter_2_e"
+    },
+    {
+      "name": "adapter_2_w"
+    },
+    {
+      "name": "adapter_3_s"
+    },
+    {
+      "name": "adapter_3_n"
+    },
+    {
+      "name": "adapter_3_e"
+    },
+    {
+      "name": "adapter_3_w"
+    },
+    {
+      "name": "adapter_4_s"
+    },
+    {
+      "name": "adapter_4_n"
+    },
+    {
+      "name": "adapter_4_e"
+    },
+    {
+      "name": "adapter_4_w"
+    },
+    {
+      "name": "adapter_5_s"
+    },
+    {
+      "name": "adapter_5_n"
+    },
+    {
+      "name": "adapter_5_e"
+    },
+    {
+      "name": "adapter_5_w"
+    },
+    {
+      "name": "layer_con_s"
+    },
+    {
+      "name": "layer_con_n"
+    },
+    {
+      "name": "layer_con_e"
+    },
+    {
+      "name": "layer_con_w"
+    }
+  ]
+}

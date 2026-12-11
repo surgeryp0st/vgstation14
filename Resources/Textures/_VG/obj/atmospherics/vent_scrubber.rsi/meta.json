@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/atmospherics/vent_scrubber.dmi, cut into one state per direction",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "hoff_s"
+    },
+    {
+      "name": "hoff_n"
+    },
+    {
+      "name": "hoff_e"
+    },
+    {
+      "name": "hoff_w"
+    },
+    {
+      "name": "hweld_s"
+    },
+    {
+      "name": "hweld_n"
+    },
+    {
+      "name": "hweld_e"
+    },
+    {
+      "name": "hweld_w"
+    },
+    {
+      "name": "off_s"
+    },
+    {
+      "name": "off_n"
+    },
+    {
+      "name": "off_e"
+    },
+    {
+      "name": "off_w"
+    },
+    {
+      "name": "weld_s"
+    },
+    {
+      "name": "weld_n"
+    },
+    {
+      "name": "weld_e"
+    },
+    {
+      "name": "weld_w"
+    },
+    {
+      "name": "in_s",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "in_n",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "in_e",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "in_w",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "in_stalled_s",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.5,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "in_stalled_n",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.5,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "in_stalled_e",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.5,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "in_stalled_w",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.5,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "on_s"
+    },
+    {
+      "name": "on_n"
+    },
+    {
+      "name": "on_e"
+    },
+    {
+      "name": "on_w"
+    },
+    {
+      "name": "on1_s"
+    },
+    {
+      "name": "on1_n"
+    },
+    {
+      "name": "on1_e"
+    },
+    {
+      "name": "on1_w"
+    },
+    {
+      "name": "on_stalled_s"
+    },
+    {
+      "name": "on_stalled_n"
+    },
+    {
+      "name": "on_stalled_e"
+    },
+    {
+      "name": "on_stalled_w"
+    }
+  ]
+}

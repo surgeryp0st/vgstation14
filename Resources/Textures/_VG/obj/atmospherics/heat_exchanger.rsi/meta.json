@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/atmospherics/heat_exchanger.dmi, cut into one state per direction",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "main_s"
+    },
+    {
+      "name": "main_n"
+    },
+    {
+      "name": "main_e"
+    },
+    {
+      "name": "main_w"
+    },
+    {
+      "name": "exposed_s"
+    },
+    {
+      "name": "exposed_n"
+    },
+    {
+      "name": "exposed_e"
+    },
+    {
+      "name": "exposed_w"
+    },
+    {
+      "name": "intact_s"
+    },
+    {
+      "name": "intact_n"
+    },
+    {
+      "name": "intact_e"
+    },
+    {
+      "name": "intact_w"
+    }
+  ]
+}
