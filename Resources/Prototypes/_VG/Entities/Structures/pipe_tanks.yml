@@ -1,5 +1,5 @@
 # vg13 pressure tanks (code/game/machinery/ATMOSPHERICS/components/unary/tank.dm): 2500 L, 45 atm of one gas, one
-# pipe connection. SS14 has no pipe-connected tank, so these are new.
+# pipe connection, on vg13's pipe networks.
 - type: entity
   id: VgPipeTank
   abstract: true
@@ -46,17 +46,12 @@
         acts: [ "Destruction" ]
   - type: Anchorable
   - type: Rotatable
-  - type: AtmosUnsafeUnanchor
-  - type: PipeAppearance
-  - type: Appearance
-  - type: AtmosPipeColor
-  - type: NodeContainer
-    nodes:
-      pipe:
-        !type:PipeNode
-        nodeGroupID: Pipe
-        pipeDirection: South
-        volume: 2500
+  # vg13 unary device: one port the way it faces (south by default), 2500 L.
+  - type: VgAtmos
+    pipe: false
+    machine: true
+    shape: Unary
+    volume: 2500
   - type: VgPipeTank
 
 - type: entity

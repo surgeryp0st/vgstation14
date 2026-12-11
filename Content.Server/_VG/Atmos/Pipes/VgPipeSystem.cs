@@ -45,7 +45,7 @@ public sealed partial class VgPipeSystem : EntitySystem
 
     private void OnInteractUsing(Entity<VgAtmosComponent> ent, ref InteractUsingEvent args)
     {
-        if (args.Handled || !_tools.Is(args.Used, "Anchoring"))
+        if (args.Handled || ent.Comp.Machine || !_tools.Is(args.Used, "Anchoring"))
             return;
         args.Handled = true;
         if (Transform(ent).Anchored)

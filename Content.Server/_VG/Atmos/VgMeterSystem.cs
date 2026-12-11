@@ -1,12 +1,11 @@
-using Content.Server.NodeContainer;
-using Content.Server.NodeContainer.Nodes;
+using Content.Server._VG.Atmos.Pipes;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Atmos;
 using Content.Shared._VG.Popups;
 using Content.Shared.Atmos;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
-using Content.Shared.NodeContainer;
+using Content.Shared._VG.Atmos.Pipes;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Timing;
 
@@ -24,6 +23,7 @@ public sealed partial class VgMeterSystem : EntitySystem
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private PowerReceiverSystem _power = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
+    [Dependency] private VgPipeNetSystem _nets = default!;
 
     private static readonly TimeSpan Tick = TimeSpan.FromSeconds(2);
 
@@ -85,21 +85,37 @@ public sealed partial class VgMeterSystem : EntitySystem
         if (xform.GridUid is not { } grid || !TryComp<MapGridComponent>(grid, out var gridComp))
             return null;
 
+        // vg13: the meter reads the pipe under it (its own layer's first).
+        var anchored = _map.GetAnchoredEntities((grid, gridComp), _map.TileIndicesFor(grid, gridComp, xform.Coordinates));
+        GasMixture? found = null;
+        while (anchored.MoveNext(out var other))
+        {
+            if (!TryComp<VgAtmosComponent>(other, out var pipe) || !pipe.Pipe || _nets.PipeAir(other.Value) is not { } air)
+                continue;
+            if (pipe.Layer == ent.Comp.Layer)
+                return air;
+            found ??= air;
+        }
+        return found ?? Ss14PipeAir(grid, gridComp, xform);
+    }
+
+    // Until the maps are converted to vg13's pipes: a meter mapped on an SS14 pipe reads it.
+    private GasMixture? Ss14PipeAir(EntityUid grid, MapGridComponent gridComp, TransformComponent xform)
+    {
         var anchored = _map.GetAnchoredEntities((grid, gridComp), _map.TileIndicesFor(grid, gridComp, xform.Coordinates));
         while (anchored.MoveNext(out var other))
         {
-            if (!TryComp<NodeContainerComponent>(other, out var nodes))
+            if (!TryComp<Content.Shared.NodeContainer.NodeContainerComponent>(other, out var nodes))
                 continue;
             foreach (var node in nodes.Nodes.Values)
             {
-                if (node is PipeNode { NodeGroup: not null } pipe)
-                    return pipe.Air;
+                if (node is Content.Server.NodeContainer.Nodes.PipeNode { NodeGroup: not null } ss14)
+                    return ss14.Air;
             }
         }
         return null;
     }
 
-    /// <summary>vg13 status().</summary>
     private string Status(Entity<VgMeterComponent> ent)
     {
         if (Air(ent) is not { } air)

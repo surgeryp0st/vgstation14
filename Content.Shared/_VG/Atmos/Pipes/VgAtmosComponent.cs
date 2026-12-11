@@ -36,6 +36,10 @@ public sealed partial class VgAtmosComponent : Component
     [DataField]
     public bool AllLayers;
 
+    /// <summary>vg13 PIPE_TYPE_HE: a heat-exchanging pipe, joining only other heat-exchanging ports.</summary>
+    [DataField]
+    public bool HeatExchange;
+
     /// <summary>vg13 color (pipes) or default_colour.</summary>
     [DataField, AutoNetworkedField]
     public Color Color = VgPipes.Grey;
@@ -55,6 +59,13 @@ public sealed partial class VgAtmosComponent : Component
     /// <summary>vg13 level LEVEL_BELOW_FLOOR: hidden, and out of reach, while a floor tile covers it.</summary>
     [DataField, AutoNetworkedField]
     public bool Hidden = true;
+
+    /// <summary>
+    ///     A machine with its own sprite and its own way of being bolted down (a circulator, a cryo cell, a tank): not
+    ///     wrenched or carried as a pipe fitting; only its pipe stubs are drawn here, while bolted.
+    /// </summary>
+    [DataField]
+    public bool Machine;
 
     /// <summary>Drawn as a vg13 pipe or endcap by VgPipeVisualizerSystem; a device draws its own body.</summary>
     [DataField]
@@ -113,6 +124,8 @@ public enum VgAtmosShape : byte
     Binary,
     /// <summary>vg13 trinary: port 1 behind, port 2 to its right (turn(dir, -90)), port 3 its dir (filters, mixers).</summary>
     Trinary,
+    /// <summary>vg13 heat-exchange junction: a normal port behind, a heat-exchanging one its dir.</summary>
+    Junction,
     /// <summary>vg13 trinary IS_MIRROR: ports 1 and 3 swapped.</summary>
     TrinaryMirrored,
     /// <summary>vg13 pipe/layer_manifold: its dir joins every layer, behind it the middle one.</summary>
@@ -163,10 +176,16 @@ public static class VgPipes
         _ => South,
     };
 
-    /// <summary>The piping layer a port connects on (vg13 get_layer_of_dir), or 0 for any layer.</summary>
     /// <summary>A cardinal's index in N, S, E, W order.</summary>
     public static int SideIndex(int dir) => dir switch { North => 0, South => 1, East => 2, _ => 3 };
 
+    /// <summary>Whether a port is heat-exchanging (vg13 getNodeType(dir) == PIPE_TYPE_HE).</summary>
+    public static bool PortHe(VgAtmosComponent comp, int port)
+    {
+        return comp.Shape == VgAtmosShape.Junction ? port == 1 : comp.HeatExchange;
+    }
+
+    /// <summary>The piping layer a port connects on (vg13 get_layer_of_dir), or 0 for any layer.</summary>
     public static int PortLayer(VgAtmosComponent comp, int port)
     {
         return comp.Shape switch
@@ -213,6 +232,7 @@ public static class VgPipes
             case VgAtmosShape.Unary:
                 return [cardinal];
             case VgAtmosShape.Binary:
+            case VgAtmosShape.Junction:
                 return [Reverse(cardinal), cardinal];
             case VgAtmosShape.LayerManifold:
             case VgAtmosShape.LayerAdapter:

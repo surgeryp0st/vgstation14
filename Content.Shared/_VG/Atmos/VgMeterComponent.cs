@@ -12,6 +12,10 @@ public sealed partial class VgMeterComponent : Component
     [ViewVariables]
     public EntityUid? Pipe;
 
+    /// <summary>vg13 piping_layer: the meter reads a pipe on its own layer first.</summary>
+    [DataField]
+    public int Layer = 3;
+
     [ViewVariables]
     public TimeSpan NextTick;
 }

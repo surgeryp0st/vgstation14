@@ -58,8 +58,6 @@ public sealed partial class VgCryoCellComponent : Component
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan NextProcess;
 
-    [DataField]
-    public string PortName = "port";
 
     [DataField]
     public SoundSpecifier HissSound = new SoundPathSpecifier("/Audio/_VG/Machines/pressurehiss.ogg",

@@ -2,7 +2,8 @@ using Content.Server._VG.NanoUI;
 using Content.Shared._VG.NanoUI;
 // SPDX-License-Identifier: AGPL-3.0-or-later
 using Content.Server.Atmos.EntitySystems;
-using Content.Server.NodeContainer.Nodes;
+using Content.Server._VG.Atmos.Pipes;
+using Content.Shared._VG.Atmos.Pipes;
 using Content.Server.Power.Components;
 using Content.Shared._VG.Engine;
 using Content.Shared.Atmos;
@@ -10,7 +11,6 @@ using Content.Shared.Atmos.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
-using Content.Shared.NodeContainer;
 using Robust.Server.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -32,6 +32,7 @@ public sealed class VgTegSystem : EntitySystem
     [Dependency] private AppearanceSystem _appearance = default!;
     [Dependency] private AtmosphereSystem _atmos = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private VgPipeNetSystem _nets = default!;
     [Dependency] private MapSystem _map = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private VgNanoUiSystem _nano = default!;
@@ -199,16 +200,15 @@ public sealed class VgTegSystem : EntitySystem
         _appearance.SetData(ent, VgTegVisuals.Level, ent.Comp.LastGenLevel);
     }
 
-    private (PipeNode Inlet, PipeNode Outlet)? Pipes(EntityUid circ)
+    /// <summary>The circulator's ports on vg13's pipe networks: in behind, out ahead (vg13 air1, air2).</summary>
+    private (GasMixture Inlet, GasMixture Outlet)? Pipes(EntityUid circ)
     {
-        if (!TryComp<NodeContainerComponent>(circ, out var nodes) ||
-            !nodes.Nodes.TryGetValue("inlet", out var inlet) || inlet is not PipeNode inletPipe ||
-            !nodes.Nodes.TryGetValue("outlet", out var outlet) || outlet is not PipeNode outletPipe)
+        if (!TryComp<VgAtmosComponent>(circ, out var atmos) || atmos.Air.Length < 2)
         {
-            Log.Error($"{ToPrettyString(circ)}: a circulator without inlet and outlet pipes.");
+            Log.Error($"{ToPrettyString(circ)}: a circulator without inlet and outlet ports.");
             return null;
         }
-        return (inletPipe, outletPipe);
+        return (atmos.Air[0], atmos.Air[1]);
     }
 
     /// <summary>
@@ -217,11 +217,11 @@ public sealed class VgTegSystem : EntitySystem
     /// </summary>
     private GasMixture? TransferAir(Entity<VgCirculatorComponent> ent)
     {
-        if (!Transform(ent).Anchored || Pipes(ent) is not { } pipes || pipes.Inlet.NodeGroup == null)
+        if (!Transform(ent).Anchored || Pipes(ent) is not { } pipes)
             return null;
 
-        var air1 = pipes.Inlet.Air;
-        var air2 = pipes.Outlet.Air;
+        var air1 = pipes.Inlet;
+        var air2 = pipes.Outlet;
         var inPressure = air1.Pressure;
         ent.Comp.LastPressureDelta = MathF.Max(inPressure - air2.Pressure - 5, 0);
 
@@ -234,6 +234,7 @@ public sealed class VgTegSystem : EntitySystem
             ent.Comp.StoredEnergy += 1 / AdiabaticExponent * MathF.Min(delta * DeviceVolume, inPressure * DeviceVolume) *
                                      (1 - MathF.Pow(ent.Comp.VolumeRatio, AdiabaticExponent)) * ent.Comp.KineticEfficiency;
             removed = air1.Remove(ent.Comp.RecentMoles);
+            _nets.Touch(ent, 0);
             ent.Comp.LastTransfer = _timing.CurTime;
         }
         else
@@ -289,9 +290,15 @@ public sealed class VgTegSystem : EntitySystem
         }
 
         if (air1 != null && Pipes(c1) is { } pipes1)
-            _atmos.Merge(pipes1.Outlet.Air, air1);
+        {
+            _atmos.Merge(pipes1.Outlet, air1);
+            _nets.Touch(c1, 1);
+        }
         if (air2 != null && Pipes(c2) is { } pipes2)
-            _atmos.Merge(pipes2.Outlet.Air, air2);
+        {
+            _atmos.Merge(pipes2.Outlet, air2);
+            _nets.Touch(c2, 1);
+        }
 
         var level = Math.Clamp((int) MathF.Round(11 * ent.Comp.LastGen / MaxPower), 0, 11);
         if (ent.Comp.LastGen > 100 && level == 0)
@@ -411,10 +418,10 @@ public sealed class VgTegSystem : EntitySystem
         {
             Title = title,
             Flow = (int) MathF.Round(comp.VolumeCapacityUsed * 100),
-            InPressure = Math.Round(pipes.Inlet.Air.Pressure, 1),
-            InTemp = Math.Round(pipes.Inlet.Air.Temperature, 1),
-            OutPressure = Math.Round(pipes.Outlet.Air.Pressure, 1),
-            OutTemp = Math.Round(pipes.Outlet.Air.Temperature, 1),
+            InPressure = Math.Round(pipes.Inlet.Pressure, 1),
+            InTemp = Math.Round(pipes.Inlet.Temperature, 1),
+            OutPressure = Math.Round(pipes.Outlet.Pressure, 1),
+            OutTemp = Math.Round(pipes.Outlet.Temperature, 1),
         };
     }
 

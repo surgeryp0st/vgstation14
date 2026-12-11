@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/pipes/junction.dmi, cut into one state per direction",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "intact_s"
+    },
+    {
+      "name": "intact_n"
+    },
+    {
+      "name": "intact_e"
+    },
+    {
+      "name": "intact_w"
+    },
+    {
+      "name": "intact-f_s"
+    },
+    {
+      "name": "intact-f_n"
+    },
+    {
+      "name": "intact-f_e"
+    },
+    {
+      "name": "intact-f_w"
+    },
+    {
+      "name": "blank"
+    },
+    {
+      "name": "exposed10_s"
+    },
+    {
+      "name": "exposed10_n"
+    },
+    {
+      "name": "exposed10_e"
+    },
+    {
+      "name": "exposed10_w"
+    },
+    {
+      "name": "exposed01_s"
+    },
+    {
+      "name": "exposed01_n"
+    },
+    {
+      "name": "exposed01_e"
+    },
+    {
+      "name": "exposed01_w"
+    }
+  ]
+}

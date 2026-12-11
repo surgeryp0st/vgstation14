@@ -28,6 +28,7 @@ public sealed partial class VgAtmosDeviceSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedMapSystem _maps = default!;
+    [Dependency] private SharedPointLightSystem _lights = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
     [Dependency] private SharedSubFloorHideSystem _subFloor = default!;
     [Dependency] private VgNanoUiSystem _nano = default!;
@@ -71,6 +72,8 @@ public sealed partial class VgAtmosDeviceSystem : EntitySystem
         SubscribeLocalEvent<VgPortablePumpComponent, VgPortableAirEvent>((_, c, ref ev) => ev.Air = c.Air);
 
         InitializeUi();
+        InitializeHeat();
+        InitializeConditionalValve();
     }
 
     public override void Update(float frameTime)

@@ -23,7 +23,6 @@
       visible: false
   - type: Appearance
   - type: VgCryoCell
-  - type: VgCryoCellAir
   - type: ContainerContainer
     containers:
       vg-cryo-cell: !type:ContainerSlot
@@ -43,13 +42,12 @@
     containers:
     - machine_parts
     - machine_board
-  - type: AtmosDevice
-  - type: NodeContainer
-    nodes:
-      port:
-        !type:PipeNode
-        nodeGroupID: Pipe
-        pipeDirection: South
+  # vg13 unary/cryo_cell: one port the way it faces, its 200 L air_contents on vg13's pipe network.
+  - type: VgAtmos
+    pipe: false
+    machine: true
+    shape: Unary
+    volume: 200
   # vg13 LIGHT_COLOR_HALOGEN, light_range_on 1, light_power_on 2.
   - type: PointLight
     enabled: false

@@ -1,9 +1,6 @@
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Atmos.Components;
 using Content.Server.Atmos.Piping.Unary.EntitySystems;
-using Content.Server.NodeContainer.EntitySystems;
-using Content.Server.NodeContainer.NodeGroups;
-using Content.Server.NodeContainer.Nodes;
 using Content.Server.Temperature.Systems;
 using Content.Shared._VG.Body;
 using Content.Shared._VG.Chat;
@@ -40,6 +37,8 @@ using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Timing;
 
+using Content.Shared._VG.Atmos.Pipes;
+
 namespace Content.Server._VG.Medical;
 
 /// <summary>
@@ -63,7 +62,6 @@ public sealed class VgCryoCellSystem : SharedVgCryoCellSystem
     [Dependency] private SharedItemSystem _item = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private MobStateSystem _mobState = default!;
-    [Dependency] private NodeContainerSystem _nodes = default!;
     [Dependency] private PointLightSystem _light = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
@@ -92,7 +90,6 @@ public sealed class VgCryoCellSystem : SharedVgCryoCellSystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<VgCryoCellComponent, AtmosDeviceUpdateEvent>(OnAtmosUpdate);
 
         SubscribeLocalEvent<VgCryoCellComponent, Content.Shared._VG.Movement.VgConveyorActEvent>(OnConveyorAct);
         SubscribeLocalEvent<VgCryoCellComponent, EntInsertedIntoContainerMessage>(OnInserted);
@@ -139,33 +136,17 @@ public sealed class VgCryoCellSystem : SharedVgCryoCellSystem
     #region Gas and the occupant
 
     /// <summary>
-    ///     vg13's air_contents (200 L) is part of the pipe network: SS14 mixes it in each atmos tick.
-    /// </summary>
-    private void OnAtmosUpdate(Entity<VgCryoCellComponent> ent, ref AtmosDeviceUpdateEvent args)
-    {
-        if (!TryComp<VgCryoCellAirComponent>(ent, out var air) ||
-            !_nodes.TryGetNode(ent.Owner, ent.Comp.PortName, out PipeNode? port))
-        {
-            return;
-        }
-
-        _atmos.React(air.Air, port);
-        if (port.NodeGroup is PipeNet { NodeCount: > 1 } net)
-            _canister.MixContainerWithPipeNet(air.Air, net.Air);
-    }
-
-    /// <summary>
     ///     vg13 node1: the cell has a pipe to draw from.
     /// </summary>
     public bool Connected(Entity<VgCryoCellComponent> ent)
     {
-        return _nodes.TryGetNode(ent.Owner, ent.Comp.PortName, out PipeNode? port) &&
-               port.NodeGroup is PipeNet { NodeCount: > 1 };
+        return TryComp<VgAtmosComponent>(ent, out var atmos) && Transform(ent).Anchored && atmos.Links.Count > 0;
     }
 
+    /// <summary>vg13 air_contents: the cell's 200 L port on vg13's pipe network.</summary>
     public GasMixture? Air(EntityUid uid)
     {
-        return CompOrNull<VgCryoCellAirComponent>(uid)?.Air;
+        return CompOrNull<VgAtmosComponent>(uid) is { Air.Length: > 0 } atmos ? atmos.Air[0] : null;
     }
 
     /// <summary>
@@ -782,14 +763,4 @@ public sealed class VgCryoCellSystem : SharedVgCryoCellSystem
     {
         return VgHtml.Escape(base.Name(uid));
     }
-}
-
-/// <summary>
-///     vg13 cryo cell air_contents: 200 litres, mixed with the pipe network.
-/// </summary>
-[RegisterComponent]
-public sealed partial class VgCryoCellAirComponent : Component
-{
-    [DataField]
-    public GasMixture Air = new(200f) { Temperature = Atmospherics.T20C };
 }

@@ -1,0 +1,23 @@
+<!-- vg13 trinary/pressure_valve setup(). Data: VgAtmosDeviceSystem.ConditionalValve. -->
+<row label="Power:" labelwidth="120"><button act="toggle_enabled" selected="{{enabled}}">{{enabled ? 'On' : 'Off'}}</button></row>
+<row label="Condition:" labelwidth="120">
+  <hbox gap="4" valign="center">Open if control value <button act="toggle_condition">{{above ? 'above' : 'below'}}</button> threshold value</hbox>
+</row>
+<row label="Mode:" labelwidth="120">
+  <button act="set_mode" arg-mode="PRESSURE" selected="{{mode == 'PRESSURE'}}">Pressure</button>
+  <button act="set_mode" arg-mode="TEMPERATURE" selected="{{mode == 'TEMPERATURE'}}">Temperature</button>
+</row>
+<divider/>
+<row label="Constant value:" labelwidth="120">
+  <hbox gap="4" valign="center"><b>{{constant}} {{unit}}</b><input act="set_constant" width="90"/></hbox>
+</row>
+<row label="Control source:" labelwidth="120">
+  <button act="set_control" arg-side="LEFT" selected="{{control == 'LEFT'}}">{{left}}</button>
+  <button act="set_control" arg-side="CENTER" selected="{{control == 'CENTER'}}">{{center}}</button>
+  <button act="set_control" arg-side="RIGHT" selected="{{control == 'RIGHT'}}">{{right}}</button>
+</row>
+<row label="Threshold source:" labelwidth="120">
+  <button act="set_threshold" arg-side="LEFT" selected="{{threshold == 'LEFT'}}">{{left}}</button>
+  <button act="set_threshold" arg-side="CONSTANT" selected="{{threshold == 'CONSTANT'}}">Constant</button>
+  <button act="set_threshold" arg-side="RIGHT" selected="{{threshold == 'RIGHT'}}">{{right}}</button>
+</row>

@@ -4,14 +4,14 @@ using Content.Server._VG.NanoUI;
 using Content.Server._VG.Tools;
 using Content.Server.Atmos.Piping.Components;
 using Content.Server.Atmos.Piping.EntitySystems;
-using Content.Server.NodeContainer.Nodes;
+using Content.Server._VG.Atmos.Pipes;
 using Content.Shared._VG.Atmos;
 using Content.Shared._VG.NanoUI;
 using Content.Shared._VG.Popups;
 using Content.Shared.DragDrop;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
-using Content.Shared.NodeContainer;
+using Content.Shared._VG.Atmos.Pipes;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -29,7 +29,7 @@ namespace Content.Server._VG.Atmos;
 /// </summary>
 public sealed class VgPipeDispenserSystem : EntitySystem
 {
-    [Dependency] private AtmosPipeColorSystem _pipeColor = default!;
+    [Dependency] private VgPipeNetSystem _nets = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private MapSystem _maps = default!;
@@ -117,7 +117,8 @@ public sealed class VgPipeDispenserSystem : EntitySystem
     private EntityUid Make(VgPipeSchematic s, int dir, EntityCoordinates at)
     {
         var uid = Spawn(s.Proto, at);
-        _transform.SetLocalRotation(uid, Rotation(s.Shape, dir));
+        // vg13's pipes and devices turn to their vg13 dir; SS14's (disposals) by their own convention.
+        _transform.SetLocalRotation(uid, HasComp<VgAtmosComponent>(uid) ? VgPipes.ToAngle(dir) : Rotation(s.Shape, dir));
         if (Transform(uid).Anchored)
             _transform.Unanchor(uid);
         return uid;
@@ -293,13 +294,13 @@ public sealed class VgPipeDispenserSystem : EntitySystem
 
         if (c.Selected == "paint")
         {
-            if (args.Target is not { } pipe || !TryComp<AtmosPipeColorComponent>(pipe, out var colorComp))
+            if (args.Target is not { } pipe || !TryComp<VgAtmosComponent>(pipe, out var colorComp) || !colorComp.Paintable)
                 return;
             args.Handled = true;
             if (!c.Colors.TryGetValue(c.Color, out var color))
                 return;
             _audio.PlayPvs(Click, rpd);
-            _pipeColor.SetColor(pipe, colorComp, color);
+            _nets.Paint((pipe, colorComp), color);
             _popup.Visible(user, Loc.GetString("vg-rpd-paint", ("user", user), ("target", pipe), ("color", c.Color)),
                 Loc.GetString("vg-rpd-paint-self", ("target", pipe), ("color", c.Color)), null);
             return;
@@ -359,7 +360,7 @@ public sealed class VgPipeDispenserSystem : EntitySystem
     {
         foreach (var uid in _maps.GetAnchoredEntities(grid, gridComp, _maps.TileIndicesFor(grid, gridComp, at)))
         {
-            if (TryComp<NodeContainerComponent>(uid, out var nodes) && nodes.Nodes.Values.Any(n => n is PipeNode))
+            if (TryComp<VgAtmosComponent>(uid, out var atmos) && atmos.Pipe)
                 return true;
         }
         return false;

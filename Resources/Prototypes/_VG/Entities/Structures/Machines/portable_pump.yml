@@ -61,13 +61,6 @@
   - type: ContainerContainer
     containers:
       tank_slot: !type:ContainerSlot {}
-  - type: NodeContainer
-    nodes:
-      port:
-        !type:PortablePipeNode
-        nodeGroupID: Pipe
-        rotationsEnabled: false
-        volume: 1
   - type: GasPortable
   - type: VgPortablePump
     tankSlot:

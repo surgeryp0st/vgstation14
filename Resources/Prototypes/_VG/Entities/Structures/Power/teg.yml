@@ -128,19 +128,12 @@
           3: { state: circ-run }
   - type: VgCirculator
   - type: VgWrenchable
-  # Inlet behind, outlet the way it faces; 200 L each, as a vg13 binary device.
-  - type: NodeContainer
-    nodes:
-      inlet:
-        !type:PipeNode
-        nodeGroupID: Pipe
-        pipeDirection: North
-        volume: 200
-      outlet:
-        !type:PipeNode
-        nodeGroupID: Pipe
-        pipeDirection: South
-        volume: 200
+  # vg13 binary device: inlet behind, outlet the way it faces, 200 L each.
+  - type: VgAtmos
+    pipe: false
+    machine: true
+    shape: Binary
+    volume: 200
   # vg13 OPENCONTAINER, 100 units: lube in it helps the generator.
   - type: SolutionContainerManager
     solutions:

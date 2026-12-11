@@ -8,6 +8,7 @@ using Content.Shared.Atmos;
 using Content.Shared.Atmos.Piping.Unary.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Maths;
 
 namespace Content.IntegrationTests.Tests._VG.Atmos;
 
@@ -114,6 +115,63 @@ public sealed class VgAtmosDeviceTest : InteractionTest
             SEntMan.GetComponent<Content.Shared._VG.Security.VgIdTagComponent>(scrubber).IdTag = "test_scrubber";
             devices.Send(scrubber, new Dictionary<string, string> { ["tag"] = "test_scrubber", ["oxygen_scrub"] = "1" });
             Assert.That(SEntMan.GetComponent<VgScrubberComponent>(scrubber).Gases, Does.Contain(Gas.Oxygen));
+        });
+    }
+
+    /// <summary>
+    ///     A junction joins a pipe to heat-exchanging pipe, which no other pipe joins; out in vacuum the hot gas in it
+    ///     radiates its heat away. A conditional valve opens while its centre port is over its threshold.
+    /// </summary>
+    [Test]
+    public async Task HeatAndConditionalValves()
+    {
+        for (var x = 1; x <= 4; x++)
+        for (var y = 1; y <= 3; y++)
+            await SetTile(Plating, SEntMan.GetNetCoordinates(At(x, y)), MapData.Grid);
+
+        var nets = SEntMan.System<VgPipeNetSystem>();
+        EntityUid pipe = default, junction = default, hot = default, stray = default;
+        EntityUid left = default, cvalve = default, centre = default, right = default;
+        await Server.WaitPost(() =>
+        {
+            pipe = Put("VgAtmosPipe", 1, 1, VgPipes.East);
+            junction = Put("VgAtmosHeatJunction", 2, 1, VgPipes.East);
+            hot = Put("VgAtmosHeatPipe", 3, 1, VgPipes.East);
+            stray = Put("VgAtmosPipe", 4, 1, VgPipes.East);
+            // Its centre port is on its right: south, where a cap is.
+            left = Put("VgAtmosPipe", 1, 3, VgPipes.East);
+            cvalve = Put("VgAtmosConditionalValve", 2, 3, VgPipes.East);
+            right = Put("VgAtmosPipe", 3, 3, VgPipes.East);
+            centre = Put("VgAtmosPipeCap", 2, 2, VgPipes.North);
+        });
+        await RunTicks(5);
+
+        float before = 0;
+        await Server.WaitPost(() =>
+        {
+            Assert.That(nets.Line(pipe), Is.SameAs(nets.Line(hot)), "the junction joins pipe to heat-exchanging pipe");
+            Assert.That(nets.Line(junction), Is.SameAs(nets.Line(hot)));
+            Assert.That(nets.Line(stray), Is.Not.SameAs(nets.Line(hot)), "a pipe doesn't join heat-exchanging pipe");
+            var air = nets.Line(hot)!.Air;
+            air.AdjustMoles(Gas.Nitrogen, 20);
+            air.Temperature = 1500;
+            before = air.Temperature;
+
+            var c = SEntMan.GetComponent<VgConditionalValveComponent>(cvalve);
+            c.Enabled = true;
+            c.Constant = 50;
+            var cap = SEntMan.GetComponent<VgAtmosComponent>(centre).Air[0];
+            cap.AdjustMoles(Gas.Nitrogen, 10);
+            cap.Temperature = Atmospherics.T20C;
+        });
+        await RunSeconds(5);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(nets.Line(hot)!.Air.Temperature, Is.LessThan(before - 10), "the hot pipe radiates in vacuum");
+            Assert.That(SEntMan.GetComponent<VgAtmosComponent>(hot).Color, Is.Not.EqualTo(Color.White), "and glows");
+            Assert.That(SEntMan.GetComponent<VgConditionalValveComponent>(cvalve).Open, "the valve opens over its threshold");
+            Assert.That(nets.Net(cvalve, 0), Is.SameAs(nets.Net(cvalve, 2)), "joining its ends");
         });
     }
 }

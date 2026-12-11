@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/pipes/heat.dmi, cut into one state per direction",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "blank"
+    },
+    {
+      "name": "intact_s"
+    },
+    {
+      "name": "intact_n"
+    },
+    {
+      "name": "intact_e"
+    },
+    {
+      "name": "intact_w"
+    },
+    {
+      "name": "intact_se"
+    },
+    {
+      "name": "intact_sw"
+    },
+    {
+      "name": "intact_ne"
+    },
+    {
+      "name": "intact_nw"
+    },
+    {
+      "name": "intact-f_s"
+    },
+    {
+      "name": "intact-f_n"
+    },
+    {
+      "name": "intact-f_e"
+    },
+    {
+      "name": "intact-f_w"
+    },
+    {
+      "name": "intact-f_se"
+    },
+    {
+      "name": "intact-f_sw"
+    },
+    {
+      "name": "intact-f_ne"
+    },
+    {
+      "name": "intact-f_nw"
+    },
+    {
+      "name": "intact-b_s"
+    },
+    {
+      "name": "intact-b_n"
+    },
+    {
+      "name": "intact-b_e"
+    },
+    {
+      "name": "intact-b_w"
+    },
+    {
+      "name": "intact-b_se"
+    },
+    {
+      "name": "intact-b_sw"
+    },
+    {
+      "name": "intact-b_ne"
+    },
+    {
+      "name": "intact-b_nw"
+    },
+    {
+      "name": "exposed_s"
+    },
+    {
+      "name": "exposed_n"
+    },
+    {
+      "name": "exposed_e"
+    },
+    {
+      "name": "exposed_w"
+    },
+    {
+      "name": "exposed_se"
+    },
+    {
+      "name": "exposed_sw"
+    },
+    {
+      "name": "exposed_ne"
+    },
+    {
+      "name": "exposed_nw"
+    },
+    {
+      "name": "he_manifold4w_s"
+    },
+    {
+      "name": "he_manifold4w_n"
+    },
+    {
+      "name": "he_manifold4w_e"
+    },
+    {
+      "name": "he_manifold4w_w"
+    },
+    {
+      "name": "he_manifold4w-f_s"
+    },
+    {
+      "name": "he_manifold4w-f_n"
+    },
+    {
+      "name": "he_manifold4w-f_e"
+    },
+    {
+      "name": "he_manifold4w-f_w"
+    },
+    {
+      "name": "he_manifold_s"
+    },
+    {
+      "name": "he_manifold_n"
+    },
+    {
+      "name": "he_manifold_e"
+    },
+    {
+      "name": "he_manifold_w"
+    },
+    {
+      "name": "he_manifold-f_s"
+    },
+    {
+      "name": "he_manifold-f_n"
+    },
+    {
+      "name": "he_manifold-f_e"
+    },
+    {
+      "name": "he_manifold-f_w"
+    }
+  ]
+}

@@ -1,8 +1,5 @@
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Atmos.Piping.Unary.EntitySystems;
-using Content.Server.NodeContainer.EntitySystems;
-using Content.Server.NodeContainer.NodeGroups;
-using Content.Server.NodeContainer.Nodes;
 using Content.Shared._VG.Atmos;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
@@ -17,10 +14,8 @@ namespace Content.Server._VG.Atmos;
 public sealed partial class VgPortablePumpSystem : EntitySystem
 {
     [Dependency] private AtmosphereSystem _atmos = default!;
-    [Dependency] private GasCanisterSystem _canister = default!;
     [Dependency] private GasPortableSystem _portable = default!;
     [Dependency] private ItemSlotsSystem _slots = default!;
-    [Dependency] private NodeContainerSystem _nodes = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
@@ -68,10 +63,7 @@ public sealed partial class VgPortablePumpSystem : EntitySystem
 
     private void OnDeviceUpdate(Entity<VgPortablePumpComponent> ent, ref AtmosDeviceUpdateEvent args)
     {
-        // On a connector port the pump's air is part of the pipe network's.
-        if (IsConnected(ent, out var net))
-            _canister.MixContainerWithPipeNet(ent.Comp.Air, net.Air);
-
+        // On a connector the pump's air is part of the pipe network (VgAtmosDeviceSystem).
         ent.Comp.Accumulator += args.dt;
         if (ent.Comp.Accumulator < ProcessInterval)
             return;
@@ -116,15 +108,6 @@ public sealed partial class VgPortablePumpSystem : EntitySystem
     private GasMixture? HoldingAir(Entity<VgPortablePumpComponent> ent)
     {
         return ent.Comp.TankSlot.Item is { } tank && TryComp<GasTankComponent>(tank, out var gas) ? gas.Air : null;
-    }
-
-    private bool IsConnected(Entity<VgPortablePumpComponent> ent, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out PipeNet? net)
-    {
-        net = null;
-        if (!_nodes.TryGetNode(ent.Owner, ent.Comp.PortName, out PortablePipeNode? node) || !node.ConnectionsEnabled)
-            return false;
-        net = node.NodeGroup as PipeNet;
-        return net != null;
     }
 
     private bool OnPort(EntityUid uid)

@@ -35,8 +35,6 @@ public sealed partial class VgPortablePumpComponent : Component
     [DataField]
     public ItemSlot TankSlot = new();
 
-    [DataField]
-    public string PortName = "port";
 
     /// <summary>Time since the last vg13 machinery tick (2 s).</summary>
     public float Accumulator;

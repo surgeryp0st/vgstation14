@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 using System.Numerics;
 using Content.IntegrationTests.Tests.Interaction;
-using Content.Server.NodeContainer.Nodes;
+using Content.Shared._VG.Atmos.Pipes;
 using Content.Server.Power.Components;
 using Content.Shared._VG.Engine;
 using Content.Shared.Atmos;
-using Content.Shared.NodeContainer;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
@@ -26,9 +25,10 @@ public sealed class VgTegTest : InteractionTest
         return MapData.GridCoords.Offset(new Vector2(x + 0.5f, y + 0.5f));
     }
 
-    private PipeNode Node(EntityUid uid, string name)
+    // vg13 binary ports: air1 the inlet behind, air2 the outlet ahead.
+    private GasMixture Node(EntityUid uid, string name)
     {
-        return (PipeNode) SEntMan.GetComponent<NodeContainerComponent>(uid).Nodes[name];
+        return SEntMan.GetComponent<VgAtmosComponent>(uid).Air[name == "inlet" ? 0 : 1];
     }
 
     [Test]
@@ -62,10 +62,10 @@ public sealed class VgTegTest : InteractionTest
 
         await Server.WaitPost(() =>
         {
-            var hot = Node(circ1, "inlet").Air;
+            var hot = Node(circ1, "inlet");
             hot.AdjustMoles(Gas.Nitrogen, 200);
             hot.Temperature = 1000;
-            var cold = Node(circ2, "inlet").Air;
+            var cold = Node(circ2, "inlet");
             cold.AdjustMoles(Gas.Nitrogen, 200);
             cold.Temperature = 100;
         });
@@ -77,9 +77,9 @@ public sealed class VgTegTest : InteractionTest
             Assert.That(comp.LastGen, Is.GreaterThan(1000f));
             Assert.That(supplier.MaxSupply, Is.EqualTo(comp.LastGen));
             Assert.That(comp.LastGenLevel, Is.GreaterThan(0));
-            Assert.That(Node(circ1, "outlet").Air.TotalMoles, Is.GreaterThan(0), "gas passes through");
-            Assert.That(Node(circ1, "outlet").Air.Temperature, Is.LessThan(1000f), "the hot side cools");
-            Assert.That(Node(circ2, "outlet").Air.Temperature, Is.GreaterThan(100f), "the cold side warms");
+            Assert.That(Node(circ1, "outlet").TotalMoles, Is.GreaterThan(0), "gas passes through");
+            Assert.That(Node(circ1, "outlet").Temperature, Is.LessThan(1000f), "the hot side cools");
+            Assert.That(Node(circ2, "outlet").Temperature, Is.GreaterThan(100f), "the cold side warms");
         });
 
         // vg13's panel (TEG.tsx) opens and draws.

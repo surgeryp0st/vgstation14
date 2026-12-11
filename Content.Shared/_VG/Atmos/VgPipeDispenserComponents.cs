@@ -135,11 +135,15 @@ public sealed class VgPipeDispenserDropSystem : EntitySystem
     {
         if (MetaData(uid).EntityPrototype is not { } proto || !_proto.TryIndex(list, out var schematics))
             return false;
+        // vg13: any pipe fitting goes back in a dispenser of pipes, whatever its colour.
+        var pipe = TryComp<Pipes.VgAtmosComponent>(uid, out var atmos) && !atmos.Machine;
         foreach (var cat in schematics.Categories)
         {
             foreach (var s in cat.Schematics)
             {
                 if (s.Proto == proto.ID)
+                    return true;
+                if (pipe && _proto.TryIndex<EntityPrototype>(s.Proto, out var made) && made.TryGetComponent<Pipes.VgAtmosComponent>(out _))
                     return true;
             }
         }

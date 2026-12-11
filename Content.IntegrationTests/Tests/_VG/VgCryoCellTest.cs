@@ -48,7 +48,7 @@ public sealed class VgCryoCellTest
             cell = entMan.SpawnEntity("VgCryoCell", new EntityCoordinates(grid, 1.5f, 1.5f));
             entMan.System<SharedPowerReceiverSystem>().SetNeedsPower(cell, false);
             if (pipe)
-                entMan.SpawnEntity("GasPipeStraight", new EntityCoordinates(grid, 1.5f, 0.5f));
+                entMan.SpawnEntity("VgAtmosPipe", new EntityCoordinates(grid, 1.5f, 0.5f));
         });
         await server.WaitRunTicks(5);
         return (pair, cell, grid);

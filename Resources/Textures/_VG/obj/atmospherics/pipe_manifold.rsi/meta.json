@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8283d8295a928d6319a6c785733881876e389ecb/icons/obj/atmospherics/pipe_manifold.dmi, cut into one state per direction",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "manifold_ex_s"
+    },
+    {
+      "name": "manifold_ex_n"
+    },
+    {
+      "name": "manifold_ex_e"
+    },
+    {
+      "name": "manifold_ex_w"
+    },
+    {
+      "name": "manifold_con_s"
+    },
+    {
+      "name": "manifold_con_n"
+    },
+    {
+      "name": "manifold_con_e"
+    },
+    {
+      "name": "manifold_con_w"
+    },
+    {
+      "name": "manifold4w_con_s"
+    },
+    {
+      "name": "manifold4w_con_n"
+    },
+    {
+      "name": "manifold4w_con_e"
+    },
+    {
+      "name": "manifold4w_con_w"
+    },
+    {
+      "name": "manifold4w"
+    },
+    {
+      "name": "manifold4w_ex"
+    },
+    {
+      "name": "manifold_s"
+    },
+    {
+      "name": "manifold_n"
+    },
+    {
+      "name": "manifold_e"
+    },
+    {
+      "name": "manifold_w"
+    },
+    {
+      "name": "map_s"
+    },
+    {
+      "name": "map_n"
+    },
+    {
+      "name": "map_e"
+    },
+    {
+      "name": "map_w"
+    },
+    {
+      "name": "map_4way"
+    },
+    {
+      "name": "layer_center_s"
+    },
+    {
+      "name": "layer_center_n"
+    },
+    {
+      "name": "layer_center_e"
+    },
+    {
+      "name": "layer_center_w"
+    },
+    {
+      "name": "map_layer_s"
+    },
+    {
+      "name": "map_layer_n"
+    },
+    {
+      "name": "map_layer_e"
+    },
+    {
+      "name": "map_layer_w"
+    },
+    {
+      "name": "layer_1_s"
+    },
+    {
+      "name": "layer_1_n"
+    },
+    {
+      "name": "layer_1_e"
+    },
+    {
+      "name": "layer_1_w"
+    },
+    {
+      "name": "layer_2_s"
+    },
+    {
+      "name": "layer_2_n"
+    },
+    {
+      "name": "layer_2_e"
+    },
+    {
+      "name": "layer_2_w"
+    },
+    {
+      "name": "layer_3_s"
+    },
+    {
+      "name": "layer_3_n"
+    },
+    {
+      "name": "layer_3_e"
+    },
+    {
+      "name": "layer_3_w"
+    },
+    {
+      "name": "layer_4_s"
+    },
+    {
+      "name": "layer_4_n"
+    },
+    {
+      "name": "layer_4_e"
+    },
+    {
+      "name": "layer_4_w"
+    },
+    {
+      "name": "layer_5_s"
+    },
+    {
+      "name": "layer_5_n"
+    },
+    {
+      "name": "layer_5_e"
+    },
+    {
+      "name": "layer_5_w"
+    }
+  ]
+}

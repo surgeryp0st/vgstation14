@@ -33,8 +33,8 @@ public sealed partial class VgPipeVisualizerSystem : EntitySystem
     private const string CentreKey = "vgPipeCentre";
     private const string ItemKey = "vgPipeItem";
     private const string DeviceKey = "vgDevice";
-    private static readonly string[] UnderKeys = ["vgUnder0", "vgUnder1"];
-    private static readonly string[] OverKeys = ["vgOver0", "vgOver1", "vgOver2"];
+    private static readonly string[] UnderKeys = ["vgUnder0", "vgUnder1", "vgUnder2", "vgUnder3", "vgUnder4"];
+    private static readonly string[] OverKeys = ["vgOver0", "vgOver1", "vgOver2", "vgOver3", "vgOver4", "vgOver5"];
     private static readonly string[] StubKeys = ["vgPipeN", "vgPipeS", "vgPipeE", "vgPipeW"];
     private static readonly string[] DirNames = ["n", "s", "e", "w"];
 
@@ -125,6 +125,12 @@ public sealed partial class VgPipeVisualizerSystem : EntitySystem
         int? centre = comp.Body ? Layer(sprite, CentreKey, Pipes) : null;
         var item = Layer(sprite, ItemKey, Fittings);
 
+        if (!xform.Anchored && comp.Machine)
+        {
+            foreach (var stub in stubs)
+                _sprite.LayerSetVisible(sprite, stub, false);
+            return;
+        }
         if (!xform.Anchored)
         {
             ShowLoose(sprite, item, dir, comp);
@@ -140,6 +146,9 @@ public sealed partial class VgPipeVisualizerSystem : EntitySystem
 
         if (comp.Rsi != null)
             DrawDevice(sprite, comp, dir);
+        // Heat-exchange pipes and layer pieces draw their own ends.
+        if (comp.HeatExchange || comp.Pipe && !comp.Body)
+            shown = 0;
 
         if (baseLayer is { } b && centre is { } c)
         {
@@ -182,36 +191,43 @@ public sealed partial class VgPipeVisualizerSystem : EntitySystem
             _sprite.LayerSetColor(sprite, stubs[i], comp.Pipe || !connected ? comp.Color : comp.SideColors[i]);
         }
 
-        _sprite.SetOffset(sprite, new Vector2(1, -1) * ((comp.Layer - VgPipes.DefaultLayer) * VgPipes.LayerOffset));
+        // vg13's layer manifold and adapter icons are drawn at each layer already.
+        var offset = comp.Shape is VgAtmosShape.LayerManifold or VgAtmosShape.LayerAdapter ? 0 : comp.Layer - VgPipes.DefaultLayer;
+        _sprite.SetOffset(sprite, new Vector2(1, -1) * (offset * VgPipes.LayerOffset));
     }
 
     /// <summary>vg13 update_icon(): icon_state, overlays and underlays, each in the device's dir.</summary>
     private void DrawDevice(Entity<SpriteComponent> sprite, VgAtmosComponent comp, int dir)
     {
         var rsi = new ResPath(comp.Rsi!);
-        var cardinal = dir & (VgPipes.North | VgPipes.South | VgPipes.East | VgPipes.West);
         void Set(string key, string? state)
         {
             var index = Layer(sprite, key, rsi);
             _sprite.LayerSetVisible(sprite.AsNullable(), index, !string.IsNullOrEmpty(state));
             if (string.IsNullOrEmpty(state))
                 return;
-            _sprite.LayerSetRsi(sprite.AsNullable(), index, rsi, DeviceState(rsi, state, cardinal));
+            _sprite.LayerSetRsi(sprite.AsNullable(), index, rsi, DeviceState(rsi, state, dir));
+            // A pipe's own icon takes its colour (vg13 heat glow, layer pieces).
+            _sprite.LayerSetColor(sprite.AsNullable(), index, comp.Pipe ? comp.Color : Color.White);
         }
 
-        Set(DeviceKey, comp.IconState);
+        // vg13 layer_adapter: "adapter_<piping_layer>".
+        Set(DeviceKey, comp.Shape == VgAtmosShape.LayerAdapter ? $"adapter_{comp.Layer}" : comp.IconState);
         for (var i = 0; i < UnderKeys.Length; i++)
             Set(UnderKeys[i], i < comp.Underlays.Count ? comp.Underlays[i] : null);
         for (var i = 0; i < OverKeys.Length; i++)
             Set(OverKeys[i], i < comp.Overlays.Count ? comp.Overlays[i] : null);
     }
 
-    /// <summary>A vg13 state in a dir, or the state itself if it has one direction.</summary>
+    /// <summary>A vg13 state in a dir (diagonals fall back to their vertical side), or the state itself if it has one direction.</summary>
     private string DeviceState(ResPath path, string state, int dir)
     {
         var rsi = _resources.GetResource<RSIResource>(SpriteSpecifierSerializer.TextureRoot / path).RSI;
         var named = $"{state}_{Name(dir)}";
-        return rsi.TryGetState(named, out _) ? named : state;
+        if (rsi.TryGetState(named, out _))
+            return named;
+        var cardinal = $"{state}_{Name((dir & (VgPipes.North | VgPipes.South)) is var v and not 0 ? v : dir)}";
+        return rsi.TryGetState(cardinal, out _) ? cardinal : state;
     }
 
     private void ShowLoose(Entity<SpriteComponent> sprite, int item, int dir, VgAtmosComponent comp)

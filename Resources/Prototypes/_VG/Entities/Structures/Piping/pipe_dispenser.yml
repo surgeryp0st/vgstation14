@@ -7,34 +7,46 @@
   categories:
   - name: Regular pipes
     schematics:
-    - { name: Pipe, proto: GasPipeStraight, shape: Straight }
-    - { name: Bent Pipe, proto: GasPipeBend, shape: Bent, dir: 5 }
-    - { name: Manifold, proto: GasPipeTJunction, shape: Manifold }
-    - { name: Manual Valve, proto: GasValve }
-    - { name: Digital Valve, proto: SignalControlledValve }
-    - { name: Pipe Cap, proto: GasPipeHalf }
-    - { name: 4-Way Manifold, proto: GasPipeFourway, shape: None }
+    - { name: Pipe, proto: VgAtmosPipe, shape: Straight }
+    - { name: Bent Pipe, proto: VgAtmosPipe, shape: Bent, dir: 5 }
+    - { name: Manifold, proto: VgAtmosPipeManifold, shape: Manifold }
+    - { name: Manual Valve, proto: VgAtmosValve }
+    - { name: Digital Valve, proto: VgAtmosDigitalValve }
+    - { name: Manual Conditional Valve, proto: VgAtmosConditionalValve }
+    - { name: Digital Conditional Valve, proto: VgAtmosDigitalConditionalValve }
+    - { name: Pipe Cap, proto: VgAtmosPipeCap }
+    - { name: 4-Way Manifold, proto: VgAtmosPipeManifold4w, shape: None }
+    - { name: Manual T-Valve, proto: VgAtmosTValve }
+    - { name: "Manual T-Valve [M]", proto: VgAtmosTValveMirrored }
+    - { name: Digital T-Valve, proto: VgAtmosDigitalTValve }
+    - { name: "Digital T-Valve [M]", proto: VgAtmosDigitalTValveMirrored }
+    - { name: Layer Manifold, proto: VgAtmosLayerManifold }
+    - { name: Layer Adapter, proto: VgAtmosLayerAdapter }
   - name: Devices
     schematics:
-    - { name: Connector, proto: GasPort }
-    - { name: Unary Vent, proto: GasVentPump }
-    - { name: Passive Vent, proto: GasPassiveVent }
-    - { name: Gas Pump, proto: GasPressurePump }
-    - { name: Passive Gate, proto: GasPassiveGate }
-    - { name: Volume Pump, proto: GasVolumePump }
-    - { name: Scrubber, proto: GasVentScrubber }
+    - { name: Connector, proto: VgAtmosConnector }
+    - { name: Unary Vent, proto: VgAtmosVentPump }
+    - { name: Passive Vent, proto: VgAtmosPassiveVent }
+    - { name: Gas Pump, proto: VgAtmosPump }
+    - { name: Passive Gate, proto: VgAtmosPassiveGate }
+    - { name: Volume Pump, proto: VgAtmosVolumePump }
+    - { name: Scrubber, proto: VgAtmosScrubber }
     - { name: Meter, proto: VgPipeMeter, shape: None, wait: 1.5 }
     - { name: Gas Sensor, proto: VgPipeGasSensor, shape: None, wait: 1.5 }
-    - { name: Gas Filter, proto: GasFilter }
-    - { name: "Gas Filter [M]", proto: GasFilterFlipped }
-    - { name: Gas Mixer, proto: GasMixer }
-    - { name: "Gas Mixer [M]", proto: GasMixerFlipped }
-    - { name: Injector, proto: GasOutletInjector }
-    - { name: Dual-Port Vent, proto: GasDualPortVentPump }
+    - { name: Gas Filter, proto: VgAtmosFilter }
+    - { name: "Gas Filter [M]", proto: VgAtmosFilterMirrored }
+    - { name: Gas Mixer, proto: VgAtmosMixer }
+    - { name: "Gas Mixer [M]", proto: VgAtmosMixerMirrored }
+    - { name: Thermal Plate, proto: VgAtmosThermalPlate }
+    - { name: Injector, proto: VgAtmosInjector }
+    - { name: Dual-Port Vent, proto: VgAtmosDualPortVent }
   - name: Heat exchange
     schematics:
-    - { name: Pipe, proto: HeatExchanger, shape: Straight }
-    - { name: Bent Pipe, proto: HeatExchangerBend, shape: Bent, dir: 5 }
+    - { name: Pipe, proto: VgAtmosHeatPipe, shape: Straight }
+    - { name: Bent Pipe, proto: VgAtmosHeatPipe, shape: Bent, dir: 5 }
+    - { name: Junction, proto: VgAtmosHeatJunction }
+    - { name: Heat Exchanger, proto: VgAtmosHeatExchanger }
+    - { name: Pipe Cap, proto: VgAtmosHeatPipeCap }
 
 - type: vgPipeSchematics
   id: VgDisposalPipeDispenser
@@ -48,40 +60,62 @@
     - { name: Trunk, proto: DisposalTrunk, dir: 2 }
     - { name: Bin, proto: VgDisposalUnit, shape: None }
 
-# vg13's RPD schematics: the dispensers' and the sorting junction.
+# vg13's RPD schematics (RCD/schematics/pipe.dm): the dispensers', the cooler, heat-exchange manifolds, insulated
+# pipes and the sorting junction. vg13's multi-floor pipes are left out: there is one floor.
 - type: vgPipeSchematics
   id: VgRpd
   categories:
   - name: Regular pipes
     schematics:
-    - { name: Pipe, proto: GasPipeStraight, shape: Straight }
-    - { name: Bent Pipe, proto: GasPipeBend, shape: Bent, dir: 5 }
-    - { name: Manifold, proto: GasPipeTJunction, shape: Manifold }
-    - { name: Manual Valve, proto: GasValve }
-    - { name: Digital Valve, proto: SignalControlledValve }
-    - { name: Pipe Cap, proto: GasPipeHalf }
-    - { name: 4-Way Manifold, proto: GasPipeFourway, shape: None }
+    - { name: Pipe, proto: VgAtmosPipe, shape: Straight }
+    - { name: Bent Pipe, proto: VgAtmosPipe, shape: Bent, dir: 5 }
+    - { name: Manifold, proto: VgAtmosPipeManifold, shape: Manifold }
+    - { name: Manual Valve, proto: VgAtmosValve }
+    - { name: Digital Valve, proto: VgAtmosDigitalValve }
+    - { name: Manual Conditional Valve, proto: VgAtmosConditionalValve }
+    - { name: Digital Conditional Valve, proto: VgAtmosDigitalConditionalValve }
+    - { name: Pipe Cap, proto: VgAtmosPipeCap }
+    - { name: 4-Way Manifold, proto: VgAtmosPipeManifold4w, shape: None }
+    - { name: Manual T-Valve, proto: VgAtmosTValve }
+    - { name: "Manual T-Valve [M]", proto: VgAtmosTValveMirrored }
+    - { name: Digital T-Valve, proto: VgAtmosDigitalTValve }
+    - { name: "Digital T-Valve [M]", proto: VgAtmosDigitalTValveMirrored }
+    - { name: Layer Manifold, proto: VgAtmosLayerManifold }
+    - { name: Layer Adapter, proto: VgAtmosLayerAdapter }
   - name: Devices
     schematics:
-    - { name: Connector, proto: GasPort }
-    - { name: Unary Vent, proto: GasVentPump }
-    - { name: Passive Vent, proto: GasPassiveVent }
-    - { name: Gas Pump, proto: GasPressurePump }
-    - { name: Passive Gate, proto: GasPassiveGate }
-    - { name: Volume Pump, proto: GasVolumePump }
-    - { name: Scrubber, proto: GasVentScrubber }
+    - { name: Connector, proto: VgAtmosConnector }
+    - { name: Unary Vent, proto: VgAtmosVentPump }
+    - { name: Passive Vent, proto: VgAtmosPassiveVent }
+    - { name: Gas Pump, proto: VgAtmosPump }
+    - { name: Passive Gate, proto: VgAtmosPassiveGate }
+    - { name: Volume Pump, proto: VgAtmosVolumePump }
+    - { name: Scrubber, proto: VgAtmosScrubber }
     - { name: Pipe meter, proto: VgPipeMeter, shape: None }
     - { name: Gas sensor, proto: VgPipeGasSensor, shape: None }
-    - { name: Gas Filter, proto: GasFilter }
-    - { name: "Gas Filter [M]", proto: GasFilterFlipped }
-    - { name: Gas Mixer, proto: GasMixer }
-    - { name: "Gas Mixer [M]", proto: GasMixerFlipped }
-    - { name: Injector, proto: GasOutletInjector }
-    - { name: Dual-Port Vent, proto: GasDualPortVentPump }
-  - name: H/E Pipes
+    - { name: Gas Filter, proto: VgAtmosFilter }
+    - { name: "Gas Filter [M]", proto: VgAtmosFilterMirrored }
+    - { name: Gas Mixer, proto: VgAtmosMixer }
+    - { name: "Gas Mixer [M]", proto: VgAtmosMixerMirrored }
+    - { name: Thermal Plate, proto: VgAtmosThermalPlate }
+    - { name: Thermoelectric Cooler, proto: VgAtmosHeatPump }
+    - { name: Injector, proto: VgAtmosInjector }
+    - { name: Dual-Port Vent, proto: VgAtmosDualPortVent }
+  - name: Heat Exchange
     schematics:
-    - { name: Pipe, proto: HeatExchanger, shape: Straight }
-    - { name: Bent Pipe, proto: HeatExchangerBend, shape: Bent, dir: 5 }
+    - { name: Pipe, proto: VgAtmosHeatPipe, shape: Straight }
+    - { name: Bent Pipe, proto: VgAtmosHeatPipe, shape: Bent, dir: 5 }
+    - { name: Junction, proto: VgAtmosHeatJunction }
+    - { name: Heat Exchanger, proto: VgAtmosHeatExchanger }
+    - { name: Manifold, proto: VgAtmosHeatPipeManifold, shape: Manifold }
+    - { name: 4-Way Manifold, proto: VgAtmosHeatPipeManifold4w, shape: None }
+    - { name: Pipe Cap, proto: VgAtmosHeatPipeCap }
+  - name: Insulated Pipes
+    schematics:
+    - { name: Pipe, proto: VgAtmosPipeInsulated, shape: Straight }
+    - { name: Bent Pipe, proto: VgAtmosPipeInsulated, shape: Bent, dir: 5 }
+    - { name: Manifold, proto: VgAtmosPipeManifoldInsulated, shape: Manifold }
+    - { name: 4-Way Manifold, proto: VgAtmosPipeManifold4wInsulated, shape: None }
   - name: Disposal Pipes
     schematics:
     - { name: Pipe, proto: DisposalPipe, dir: 2 }

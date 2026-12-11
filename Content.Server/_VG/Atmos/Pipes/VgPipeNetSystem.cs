@@ -156,6 +156,14 @@ public sealed partial class VgPipeNetSystem : EntitySystem
     }
 
     /// <summary>The mixture of the pipeline a pipe is part of (vg13 pipe return_air()).</summary>
+    /// <summary>vg13 RPD paint: a pipe takes a new colour, and the devices on it show it on their stubs.</summary>
+    public void Paint(Entity<VgAtmosComponent> pipe, Color color)
+    {
+        pipe.Comp.Color = color;
+        Dirty(pipe);
+        MarkDirty(pipe);
+    }
+
     public GasMixture? PipeAir(EntityUid pipe)
     {
         return _lineOf.TryGetValue(pipe, out var line) ? line.Air : null;
@@ -201,7 +209,8 @@ public sealed partial class VgPipeNetSystem : EntitySystem
         var query = EntityQueryEnumerator<VgAtmosComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var comp, out var xform))
         {
-            if (comp.Pipe || !xform.Anchored)
+            // Pipes don't process, but heat-exchanging ones (vg13 pipe/simple/heat_exchanging process()).
+            if (!xform.Anchored || comp.Pipe && !HasComp<VgHeatPipeComponent>(uid))
                 continue;
             var ev = new VgPipeProcessEvent();
             RaiseLocalEvent(uid, ref ev);
@@ -303,7 +312,8 @@ public sealed partial class VgPipeNetSystem : EntitySystem
                     if (theirs < 0)
                         continue;
                     var otherLayer = VgPipes.PortLayer(other.Comp, theirs);
-                    if (layer != 0 && otherLayer != 0 && layer != otherLayer)
+                    if (layer != 0 && otherLayer != 0 && layer != otherLayer ||
+                        VgPipes.PortHe(ent.Comp, i) != VgPipes.PortHe(other.Comp, theirs))
                         continue;
                     ent.Comp.Links.Add((i, other));
                     connected |= mine[i];

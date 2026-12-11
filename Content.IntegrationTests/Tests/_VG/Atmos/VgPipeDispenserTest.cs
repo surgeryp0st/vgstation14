@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Content.IntegrationTests.Tests.Interaction;
-using Content.Server.Atmos.Piping.Components;
+using Content.Shared._VG.Atmos.Pipes;
 using Content.Shared._VG.Atmos;
 using Content.Shared._VG.NanoUI;
 using Robust.Shared.GameObjects;
@@ -42,18 +42,18 @@ public sealed class VgPipeDispenserTest : InteractionTest
         await Act(dispenser, "make", ("cat", "0"), ("index", "0"));
         await Act(dispenser, "make", ("cat", "0"), ("index", "1"));
         await RunTicks(2);
-        var straight = await Find("GasPipeStraight", dispenserAt);
+        var straight = await Find("VgAtmosPipe", dispenserAt);
         Assert.That(straight, Is.Not.Null, "it makes a pipe at its feet");
         Assert.That(SEntMan.GetComponent<TransformComponent>(straight!.Value).Anchored, Is.False, "the pipe is loose");
-        Assert.That(await Find("GasPipeBend", dispenserAt), Is.Null, "it waits before making another");
+        Assert.That(await Find("VgAtmosPipe", dispenserAt, straight), Is.Null, "it waits before making another");
 
         await RunSeconds(1.2f);
         await Act(dispenser, "make", ("cat", "0"), ("index", "1"));
         await RunTicks(2);
-        var bend = await Find("GasPipeBend", dispenserAt);
+        var bend = await Find("VgAtmosPipe", dispenserAt, straight);
         Assert.That(bend, Is.Not.Null);
-        Assert.That(SEntMan.GetComponent<TransformComponent>(bend!.Value).LocalRotation.Theta,
-            Is.EqualTo(Math.PI).Within(0.01), "vg13's bent pipe joins north and east");
+        Assert.That(VgPipes.FromAngle(SEntMan.GetComponent<TransformComponent>(bend!.Value).LocalRotation),
+            Is.EqualTo(VgPipes.North | VgPipes.East), "vg13's bent pipe joins north and east");
 
         // A loose pipe goes back into it.
         await Pickup(SEntMan.GetNetEntity(straight.Value));
@@ -70,13 +70,13 @@ public sealed class VgPipeDispenserTest : InteractionTest
         await Act(rpd, "dir", ("dir", "6"));
         await Interact(null, SEntMan.GetNetCoordinates(buildAt));
         await RunSeconds(2.5f);
-        var laid = await Find("GasPipeBend", buildAt);
+        var laid = await Find("VgAtmosPipe", buildAt);
         Assert.That(laid, Is.Not.Null, "the RPD lays the pipe");
         Assert.Multiple(() =>
         {
             var xform = SEntMan.GetComponent<TransformComponent>(laid!.Value);
             Assert.That(xform.Anchored, Is.False);
-            Assert.That(xform.LocalRotation.Theta, Is.EqualTo(Math.PI / 2).Within(0.01), "south-east");
+            Assert.That(VgPipes.FromAngle(xform.LocalRotation), Is.EqualTo(VgPipes.South | VgPipes.East), "south-east");
         });
 
         // Eat pipes takes it away again.
@@ -87,12 +87,12 @@ public sealed class VgPipeDispenserTest : InteractionTest
 
         // Paint pipes paints a pipe red.
         EntityUid pipe = default;
-        await Server.WaitPost(() => pipe = SEntMan.SpawnEntity("GasPipeStraight", meterAt));
+        await Server.WaitPost(() => pipe = SEntMan.SpawnEntity("VgAtmosPipe", meterAt));
         await RunTicks(2);
         await Act(rpd, "select", ("key", "paint"));
         await Act(rpd, "color", ("color", "red"));
         await Interact(SEntMan.GetNetEntity(pipe), SEntMan.GetNetCoordinates(meterAt));
-        Assert.That(SEntMan.GetComponent<AtmosPipeColorComponent>(pipe).Color, Is.EqualTo(Color.FromHex("#B70000")));
+        Assert.That(SEntMan.GetComponent<VgAtmosComponent>(pipe).Color, Is.EqualTo(Color.FromHex("#B70000")));
 
         // A meter fitting wrenched down on the pipe becomes a meter; unfastened, a fitting again.
         await Server.WaitPost(() => SEntMan.SpawnEntity("VgPipeMeter", meterAt));
@@ -110,7 +110,7 @@ public sealed class VgPipeDispenserTest : InteractionTest
         Assert.That(await Find("VgPipeMeter", meterAt), Is.Not.Null, "a wrench unfastens the meter");
     }
 
-    private async Task<EntityUid?> Find(string proto, EntityCoordinates at)
+    private async Task<EntityUid?> Find(string proto, EntityCoordinates at, EntityUid? except = null)
     {
         EntityUid? found = null;
         await Server.WaitPost(() =>
@@ -118,7 +118,7 @@ public sealed class VgPipeDispenserTest : InteractionTest
             var map = SEntMan.System<SharedTransformSystem>().ToMapCoordinates(at);
             found = SEntMan.System<EntityLookupSystem>()
                 .GetEntitiesIntersecting(map.MapId, Box2.CenteredAround(map.Position, new Vector2(0.8f, 0.8f)))
-                .Where(e => SEntMan.GetComponent<MetaDataComponent>(e).EntityPrototype?.ID == proto)
+                .Where(e => e != except && SEntMan.GetComponent<MetaDataComponent>(e).EntityPrototype?.ID == proto)
                 .Cast<EntityUid?>()
                 .FirstOrDefault();
         });

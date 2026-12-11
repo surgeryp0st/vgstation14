@@ -449,3 +449,47 @@
     rsi: _VG/obj/atmospherics/mixer.rsi
     itemState: mixer
     iconState: intactm_off
+
+- type: entity
+  parent: VgAtmosDeviceBase
+  id: VgAtmosConditionalValve
+  name: conditional valve
+  description: An automatic valve.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/pressure_valve.rsi
+    state: pvalve_s
+  - type: VgAtmos
+    pipe: false
+    shape: Trinary
+    rsi: _VG/obj/atmospherics/pressure_valve.rsi
+    itemState: mpvalve
+    iconState: pvalve
+  - type: VgConditionalValve
+  - type: VgNanoUi
+    template: atmos_conditional_valve
+    width: 520
+    height: 230
+  - type: UserInterface
+    interfaces:
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        requireInputValidation: false
+
+- type: entity
+  parent: VgAtmosConditionalValve
+  id: VgAtmosDigitalConditionalValve
+  name: digital conditional valve
+  description: A digitally controlled automatic valve.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/pressure_valve.rsi
+    state: pvalve_d_s
+  - type: VgAtmos
+    pipe: false
+    shape: Trinary
+    rsi: _VG/obj/atmospherics/pressure_valve.rsi
+    itemState: dpvalve
+    iconState: pvalve_d
+  - type: VgConditionalValve
+    digital: true

@@ -1,0 +1,203 @@
+# vg13's heat movers and layer pieces on vg13's pipe networks: heat-exchanging pipes (he_pipes.dm), their endcap
+# (unary/cap.dm), the thermal plate, the heat exchanger, the thermoelectric cooler (heat_pump.dm) and the pipe-layer
+# manifold and adapter (pipes.dm). See VgAtmosDeviceSystem.Heat.
+
+- type: entity
+  abstract: true
+  parent: VgAtmosBase
+  id: VgAtmosHeatPipeBase
+  name: heat-exchanging pipe
+  description: A one meter section of heat-exchanging pipe.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/heat.rsi
+    state: intact_s
+  - type: VgHeatPipe
+  - type: PointLight
+    enabled: false
+    radius: 1.5
+    energy: 1
+    color: "#ff4000"
+
+- type: entity
+  parent: VgAtmosHeatPipeBase
+  id: VgAtmosHeatPipe
+  components:
+  - type: VgAtmos
+    heatExchange: true
+    hidden: false
+    paintable: false
+    color: "#FFFFFF"
+    rsi: _VG/obj/atmospherics/heat.rsi
+    iconState: intact
+    itemState: he
+
+- type: entity
+  parent: VgAtmosHeatPipeBase
+  id: VgAtmosHeatPipeManifold
+  name: heat-exchanging manifold
+  description: A manifold composed of heat-exchanging pipes.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/heat.rsi
+    state: he_manifold_s
+  - type: VgHeatPipe
+    radiationCapacity: 24000
+  - type: VgAtmos
+    shape: Manifold
+    volume: 105
+    heatExchange: true
+    hidden: false
+    paintable: false
+    color: "#FFFFFF"
+    rsi: _VG/obj/atmospherics/heat.rsi
+    iconState: he_manifold
+    itemState: he_manifold
+
+- type: entity
+  parent: VgAtmosHeatPipeBase
+  id: VgAtmosHeatPipeManifold4w
+  name: 4-way heat-exchanging manifold
+  description: A manifold composed of heat-exchanging pipes.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/heat.rsi
+    state: he_manifold4w_s
+  - type: VgHeatPipe
+    radiationCapacity: 24000
+  - type: VgAtmos
+    shape: Fourway
+    volume: 140
+    heatExchange: true
+    hidden: false
+    paintable: false
+    color: "#FFFFFF"
+    rsi: _VG/obj/atmospherics/heat.rsi
+    iconState: he_manifold4w
+    itemState: he_manifold4w
+
+- type: entity
+  parent: VgAtmosHeatPipeBase
+  id: VgAtmosHeatJunction
+  name: heat exchange junction
+  description: A one meter junction that connects regular and heat-exchanging pipe.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/junction.rsi
+    state: intact_s
+  - type: VgAtmos
+    shape: Junction
+    hidden: false
+    paintable: false
+    color: "#FFFFFF"
+    rsi: _VG/obj/atmospherics/junction.rsi
+    iconState: intact
+    itemState: junction
+
+- type: entity
+  parent: VgAtmosBase
+  id: VgAtmosHeatPipeCap
+  name: pipe endcap
+  description: An endcap for pipes.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/pipes.rsi
+    state: he_cap_s
+  - type: VgAtmos
+    pipe: false
+    shape: Unary
+    volume: 200
+    heatExchange: true
+    hidden: false
+    paintable: false
+    color: "#FFFFFF"
+    rsi: _VG/obj/atmospherics/pipes.rsi
+    iconState: he_cap
+    itemState: he_cap
+
+- type: entity
+  parent: VgAtmosDeviceBase
+  id: VgAtmosThermalPlate
+  name: Thermal Transfer Plate
+  description: Transfers heat to and from an area.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/cold_sink.rsi
+    state: off_s
+  - type: VgAtmos
+    pipe: false
+    shape: Unary
+    rsi: _VG/obj/atmospherics/cold_sink.rsi
+    iconState: "off"
+    itemState: thermalplate
+  - type: VgThermalPlate
+
+- type: entity
+  parent: VgAtmosDeviceBase
+  id: VgAtmosHeatExchanger
+  name: heat exchanger
+  description: Exchanges heat between two input gases. Set up for fast heat transfer.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/heat_exchanger.rsi
+    state: main_s
+  - type: VgAtmos
+    pipe: false
+    shape: Unary
+    hidden: false
+    rsi: _VG/obj/atmospherics/heat_exchanger.rsi
+    iconState: main
+    itemState: heunary
+  - type: VgHeatExchanger
+
+- type: entity
+  parent: [ VgAtmosDeviceBase, VgAtmosPowered ]
+  id: VgAtmosHeatPump
+  name: thermoelectric cooler
+  description: A device that actively transfers heat between two pipelines.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/heat_pump.rsi
+    state: intact_on_s
+  - type: ApcPowerReceiver
+    powerLoad: 3000
+  - type: VgAtmos
+    pipe: false
+    shape: Binary
+    rsi: _VG/obj/atmospherics/heat_pump.rsi
+    iconState: intact_on
+    itemState: heat_pump
+  - type: VgHeatPump
+
+- type: entity
+  parent: VgAtmosBase
+  id: VgAtmosLayerManifold
+  name: pipe-layer manifold
+  description: A pipe joining every piping layer on one side to the middle layer on the other.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/pipe_manifold.rsi
+    state: map_layer_s
+  - type: VgAtmos
+    shape: LayerManifold
+    volume: 260
+    rsi: _VG/obj/atmospherics/pipe_manifold.rsi
+    iconState: layer_center
+    underlays: [ layer_1, layer_2, layer_3, layer_4, layer_5 ]
+    itemState: manifoldlayer
+
+- type: entity
+  parent: VgAtmosBase
+  id: VgAtmosLayerAdapter
+  name: pipe-layer adapter
+  description: A pipe joining its own piping layer to the middle layer.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/pipe_adapter.rsi
+    state: adapter_1_s
+  - type: VgAtmos
+    shape: LayerAdapter
+    volume: 260
+    rsi: _VG/obj/atmospherics/pipe_adapter.rsi
+    iconState: adapter_3
+    itemState: manifoldlayer

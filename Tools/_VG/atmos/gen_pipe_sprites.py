@@ -26,6 +26,7 @@ PIECES = [
     ('icons/obj/pipes.dmi', 'manifold_centre', 'manifold_centre'),
     ('icons/obj/pipes.dmi', 'manifold4w_centre', 'manifold4w_centre'),
     ('icons/obj/pipes.dmi', 'cap', 'cap'),
+    ('icons/obj/pipes.dmi', 'he_cap', 'he_cap'),
     ('icons/obj/atmospherics/pipe_manifold.dmi', 'manifold', 'manifold'),
     ('icons/obj/atmospherics/pipe_manifold.dmi', 'manifold4w', 'manifold4w'),
 ]
@@ -95,15 +96,19 @@ def fittings(vg13):
 # vg13 icons/obj/atmospherics/*.dmi cut whole, for VgAtmosComponent.IconState ("<state>_<dir>").
 DEVICES = ['vent_pump', 'vent_scrubber', 'outlet_injector', 'portables_connector', 'pump', 'volume_pump',
            'passive_gate', 'valve', 'digital_valve', 'filter', 'mixer', 'dp_vent_pump', 'pipe_vent', 'heat_exchanger',
-           'cold_sink', 'pressure_valve', 'relief_valve', 'pipe_adapter', 'heat_pump', 'msgs']
+           'cold_sink', 'pressure_valve', 'relief_valve', 'pipe_adapter', 'heat_pump', 'msgs', 'pipe_manifold',
+           'pipes/heat', 'pipes/junction']
 
 
 def device(vg13, name):
+    # 'pipes/heat' is icons/obj/pipes/heat.dmi, written to heat.rsi.
+    dmi = name if '/' in name else f'atmospherics/{name}'
+    name = name.split('/')[-1]
     out = f'Resources/Textures/_VG/obj/atmospherics/{name}.rsi'
     os.makedirs(out, exist_ok=True)
     for f in os.listdir(out):
         os.remove(os.path.join(out, f))
-    path = os.path.join(vg13, f'icons/obj/atmospherics/{name}.dmi')
+    path = os.path.join(vg13, f'icons/obj/{dmi}.dmi')
     states = []
     seen = set()
     for state in state_names(path):
@@ -118,7 +123,7 @@ def device(vg13, name):
     meta = {
         'version': 1,
         'license': 'CC-BY-SA-3.0',
-        'copyright': f'Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/{COMMIT}/icons/obj/atmospherics/{name}.dmi, cut into one state per direction',
+        'copyright': f'Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/{COMMIT}/icons/obj/{dmi}.dmi, cut into one state per direction',
         'size': {'x': 32, 'y': 32},
         'states': states,
     }

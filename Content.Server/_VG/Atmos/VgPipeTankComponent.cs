@@ -19,7 +19,4 @@ public sealed partial class VgPipeTankComponent : Component
 
     [DataField]
     public float Temperature = Atmospherics.T20C;
-
-    [ViewVariables]
-    public bool Filled;
 }

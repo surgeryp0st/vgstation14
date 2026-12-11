@@ -1,58 +1,44 @@
-using Content.Server.Atmos;
 using Content.Server.Atmos.EntitySystems;
-using Content.Server.NodeContainer.EntitySystems;
-using Content.Server.NodeContainer.Nodes;
-using Content.Server.NodeContainer;
+using Content.Shared._VG.Atmos.Pipes;
 using Content.Shared.Atmos;
-using Content.Shared.NodeContainer;
 
 namespace Content.Server._VG.Atmos;
 
 /// <summary>
-///     Fills vg13 pressure tanks with their starting gas. The pipe network a node belongs to only exists after the node
-///     groups have formed, so the fill waits for that and then merges the gas in.
+///     vg13's pressure tank (unary/tank.dm): a unary device of 2500 L on vg13's pipe networks, filled at 45 atm with
+///     its gases when made.
 /// </summary>
 public sealed partial class VgPipeTankSystem : EntitySystem
 {
     [Dependency] private AtmosphereSystem _atmosphere = default!;
 
-    public override void Update(float frameTime)
+    public override void Initialize()
     {
-        var query = EntityQueryEnumerator<VgPipeTankComponent, NodeContainerComponent>();
-        while (query.MoveNext(out _, out var tank, out var nodes))
+        base.Initialize();
+        SubscribeLocalEvent<VgPipeTankComponent, MapInitEvent>(OnMapInit);
+    }
+
+    private void OnMapInit(Entity<VgPipeTankComponent> ent, ref MapInitEvent args)
+    {
+        if (!TryComp<VgAtmosComponent>(ent, out var atmos) || atmos.Air.Length == 0)
         {
-            if (tank.Filled)
-                continue;
-
-            PipeNode? pipe = null;
-            foreach (var node in nodes.Nodes.Values)
-            {
-                if (node is PipeNode p)
-                {
-                    pipe = p;
-                    break;
-                }
-            }
-
-            // Not in a group yet.
-            if (pipe?.NodeGroup == null)
-                continue;
-
-            tank.Filled = true;
-            if (tank.Gases.Count == 0)
-                continue;
-
-            // vg13: moles = pressure * volume / (R * T), split by the mixture's fractions.
-            var total = tank.Pressure * pipe.Volume / (Atmospherics.R * tank.Temperature);
-            var fill = new GasMixture(pipe.Volume) { Temperature = tank.Temperature };
-            var fractions = 0f;
-            foreach (var f in tank.Gases.Values)
-                fractions += f;
-
-            foreach (var (gas, fraction) in tank.Gases)
-                fill.AdjustMoles(gas, total * fraction / fractions);
-
-            _atmosphere.Merge(pipe.Air, fill);
+            Log.Error($"{ToPrettyString(ent)}: a pressure tank without a pipe port.");
+            return;
         }
+
+        var air = atmos.Air[0];
+        air.Temperature = ent.Comp.Temperature;
+        if (ent.Comp.Gases.Count == 0)
+            return;
+
+        // vg13: moles = pressure * volume / (R * T), split by the mixture's fractions.
+        var total = ent.Comp.Pressure * air.Volume / (Atmospherics.R * ent.Comp.Temperature);
+        var fractions = 0f;
+        foreach (var f in ent.Comp.Gases.Values)
+            fractions += f;
+        var fill = new GasMixture(air.Volume) { Temperature = ent.Comp.Temperature };
+        foreach (var (gas, fraction) in ent.Comp.Gases)
+            fill.AdjustMoles(gas, total * fraction / fractions);
+        _atmosphere.Merge(air, fill);
     }
 }

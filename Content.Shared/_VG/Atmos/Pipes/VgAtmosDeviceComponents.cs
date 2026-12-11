@@ -249,3 +249,86 @@ public static class VgGasIds
         return null;
     }
 }
+
+/// <summary>vg13 pipe/simple/heat_exchanging: shares heat with the room, or radiates it into space.</summary>
+[RegisterComponent]
+public sealed partial class VgHeatPipeComponent : Component
+{
+    /// <summary>vg13 radiation_capacity (24000 for manifolds).</summary>
+    [DataField]
+    public float RadiationCapacity = 30000;
+
+    /// <summary>vg13 icon_temperature: the temperature its glow was last set for.</summary>
+    [ViewVariables]
+    public float IconTemperature = Atmospherics.T20C;
+}
+
+/// <summary>vg13 unary/thermal_plate: shares a quarter of its gas's heat with the room, or radiates in space.</summary>
+[RegisterComponent]
+public sealed partial class VgThermalPlateComponent : Component
+{
+    [DataField]
+    public float RadiationCapacity = 30000;
+}
+
+/// <summary>vg13 unary/heat_exchanger: evens out its gas's temperature with its partner's, the one it faces back to back.</summary>
+[RegisterComponent]
+public sealed partial class VgHeatExchangerComponent : Component
+{
+    [ViewVariables]
+    public EntityUid? Partner;
+
+    [ViewVariables]
+    public TimeSpan LastCycle;
+}
+
+/// <summary>vg13 binary/heat_pump, the thermoelectric cooler: pumps heat from its input to its output with power.</summary>
+[RegisterComponent]
+public sealed partial class VgHeatPumpComponent : Component
+{
+    [DataField]
+    public bool On = true;
+
+    /// <summary>vg13 mtd_limit and mtd_slope_at_zero: the most it can make its output hotter than its input.</summary>
+    [DataField]
+    public float MtdLimit = 2500;
+
+    [DataField]
+    public float MtdSlopeAtZero = 2f / 3f;
+}
+
+/// <summary>
+///     vg13 trinary/pressure_valve, the conditional valve: when enabled, joins its two ends while a control value
+///     (pressure or temperature of one port) is above, or below, a threshold (a constant or another port's value).
+/// </summary>
+[RegisterComponent]
+public sealed partial class VgConditionalValveComponent : Component
+{
+    [DataField]
+    public bool Digital;
+
+    [DataField]
+    public bool Enabled;
+
+    [ViewVariables]
+    public bool Open;
+
+    /// <summary>vg13 mode: "PRESSURE" or "TEMPERATURE".</summary>
+    [DataField]
+    public string Mode = "PRESSURE";
+
+    /// <summary>vg13 control_input: "LEFT", "CENTER" or "RIGHT".</summary>
+    [DataField]
+    public string Control = "CENTER";
+
+    /// <summary>vg13 threshold_source: "LEFT", "CONSTANT" or "RIGHT".</summary>
+    [DataField]
+    public string Threshold = "CONSTANT";
+
+    [DataField]
+    public float Constant;
+
+    /// <summary>vg13 open_on_above_threshold.</summary>
+    [DataField]
+    public bool Above = true;
+}
