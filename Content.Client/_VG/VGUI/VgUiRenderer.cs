@@ -903,10 +903,11 @@ public sealed class VgUiRenderer(VgUiView view)
                 // A local input with an act sends it on Enter with its arg-* attributes (a form's submit).
                 if (e.Node == null)
                     return;
-                if (!e.Node.Has("local"))
-                    view.SendAction(e.Node, new Dictionary<string, string> { ["value"] = args.Text });
-                else if (e.Node.Has("act"))
-                    view.SendAction(e.Node, null);
+                var sent = !e.Node.Has("local")
+                    ? view.SendAction(e.Node, new Dictionary<string, string> { ["value"] = args.Text })
+                    : e.Node.Has("act") && view.SendAction(e.Node, null);
+                if (sent)
+                    view.Reset(e.Node);
             };
             return e;
         });

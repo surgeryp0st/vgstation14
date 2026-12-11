@@ -1,9 +1,12 @@
+using System.Linq;
+using Content.Server._VG.VGUI;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Atmos.Piping.Unary.Components;
 using Content.Server.Atmos.Piping.Unary.EntitySystems;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Atmos;
 using Content.Shared._VG.Security;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Piping.Unary.Components;
 using Robust.Server.GameObjects;
@@ -17,7 +20,7 @@ public sealed class VgAirControlSystem : EntitySystem
     [Dependency] private GasOutletInjectorSystem _injectors = default!;
     [Dependency] private GasVentPumpSystem _vents = default!;
     [Dependency] private PowerReceiverSystem _power = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgUiSystem _vgui = default!;
     [Dependency] private VgMeterSystem _meters = default!;
 
     /// <summary>vg13 machinery tick: open consoles refresh.</summary>
@@ -38,8 +41,8 @@ public sealed class VgAirControlSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<VgAirControlComponent, BoundUIOpenedEvent>((uid, comp, _) => UpdateUi((uid, comp)));
-        SubscribeLocalEvent<VgAirControlComponent, VgAirControlMessage>(OnMessage);
+        SubscribeLocalEvent<VgAirControlComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgAirControlComponent, VgUiActionEvent>(OnVgUiAction);
     }
 
     public override void Update(float frameTime)
@@ -50,11 +53,11 @@ public sealed class VgAirControlSystem : EntitySystem
             return;
         _accumulator -= TickTime;
 
-        var query = EntityQueryEnumerator<VgAirControlComponent>();
-        while (query.MoveNext(out var uid, out var comp))
+        var query = EntityQueryEnumerator<VgAirControlComponent, VgUiComponent>();
+        while (query.MoveNext(out var uid, out _, out var vgui))
         {
-            if (_ui.IsUiOpen(uid, VgAirControlUiKey.Key))
-                UpdateUi((uid, comp));
+            if (vgui.Viewers.Count > 0)
+                _vgui.Update(uid, vgui);
         }
     }
 
@@ -128,23 +131,28 @@ public sealed class VgAirControlSystem : EntitySystem
         return new VgAirControlDevice(true, false, false, 0f);
     }
 
-    private void UpdateUi(Entity<VgAirControlComponent> ent)
+    private void OnVgUiData(Entity<VgAirControlComponent> ent, ref VgUiDataEvent args)
     {
         var comp = ent.Comp;
-        var readings = new List<VgAirSensorReading>();
-        foreach (var sensor in comp.Sensors)
+        args.Data = new
         {
-            readings.Add(Read(sensor));
-        }
-        _ui.SetUiState(ent.Owner, VgAirControlUiKey.Key,
-            new VgAirControlState(readings, comp.TankControl, Input(comp), Output(comp)));
+            Sensors = comp.Sensors.Select(Read).ToList(),
+            comp.TankControl,
+            Input = Input(comp),
+            Output = Output(comp),
+        };
     }
 
-    private void OnMessage(Entity<VgAirControlComponent> ent, ref VgAirControlMessage args)
+    /// <summary>vg13 Topic(): in_toggle_injector, in_set_rate, out_toggle_power or out_set_pressure (with the typed value).</summary>
+    private void OnVgUiAction(Entity<VgAirControlComponent> ent, ref VgUiActionEvent args)
     {
-        if (!ent.Comp.TankControl || !_power.IsPowered(ent.Owner))
+        if (args.Action != "command" || !args.TryGetString("command", out var command)
+            || !ent.Comp.TankControl || !_power.IsPowered(ent.Owner))
             return;
-        Command(ent, args.Command, args.Value);
+        var value = 0f;
+        if (command is "in_set_rate" or "out_set_pressure" && !args.TryGetFloat("value", out value))
+            return;
+        Command(ent, command, value);
     }
 
     /// <summary>vg13 large_tank_control Topic().</summary>
@@ -182,6 +190,6 @@ public sealed class VgAirControlSystem : EntitySystem
                     _vents.VgCommand(bounded, Comp<GasVentPumpComponent>(bounded), null, internalPressure: comp.PressureSetting);
                 break;
         }
-        UpdateUi(ent);
+        _vgui.Update(ent);
     }
 }

@@ -40,12 +40,6 @@ public sealed partial class VgAirControlSensor
     public string Name = "";
 }
 
-[Serializable, NetSerializable]
-public enum VgAirControlUiKey : byte
-{
-    Key,
-}
-
 /// <summary>A sensor's report: null if it can't be found; each metric null if it doesn't monitor it.</summary>
 [Serializable, NetSerializable]
 public sealed class VgAirSensorReading(string name, bool found, float? pressure, float? temperature, List<VgGasPercent> gases)
@@ -73,22 +67,4 @@ public sealed class VgAirControlDevice(bool tagged, bool found, bool power, floa
     public readonly bool Found = found;
     public readonly bool Power = power;
     public readonly float Setting = setting;
-}
-
-[Serializable, NetSerializable]
-public sealed class VgAirControlState(List<VgAirSensorReading> sensors, bool tankControl, VgAirControlDevice input, VgAirControlDevice output)
-    : BoundUserInterfaceState
-{
-    public readonly List<VgAirSensorReading> Sensors = sensors;
-    public readonly bool TankControl = tankControl;
-    public readonly VgAirControlDevice Input = input;
-    public readonly VgAirControlDevice Output = output;
-}
-
-/// <summary>vg13 Topic(): in_toggle_injector, in_set_rate, out_toggle_power or out_set_pressure (with its value).</summary>
-[Serializable, NetSerializable]
-public sealed class VgAirControlMessage(string command, float value = 0f) : BoundUserInterfaceMessage
-{
-    public readonly string Command = command;
-    public readonly float Value = value;
 }

@@ -39,12 +39,18 @@
     color: "#7DE1E1" # vg13 LIGHT_COLOR_CYAN
   - type: VgAirControl
   - type: ActivatableUI
-    key: enum.VgAirControlUiKey.Key
+    key: enum.VgUiKey.Key
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
-      enum.VgAirControlUiKey.Key:
-        type: VgAirControlBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: air_control
+    width: 420
+    height: 480
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: Metallic

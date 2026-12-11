@@ -1,0 +1,22 @@
+sensors:
+- name: Mix Tank
+  found: true
+  pressure: 4500.2
+  temperature: 293.1
+  gases:
+  - gas: O2
+    percent: 21
+  - gas: N2
+    percent: 79
+- name: Waste
+  found: false
+  gases: []
+tankControl: true
+input:
+  tagged: true
+  found: true
+  power: true
+  setting: 200
+output:
+  tagged: true
+  found: false

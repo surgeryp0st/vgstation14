@@ -196,6 +196,7 @@ public sealed partial class VgUiView : BoxContainer
         if (node.Has("local"))
         {
             SetLocal(node.AttrText("local"), node.Has("value") ? node.Attr("value") : VgUiValue.True);
+            Reset(node);
             return;
         }
 
@@ -212,7 +213,20 @@ public sealed partial class VgUiView : BoxContainer
         {
             _pending.Add(button);
             button.Pending = true;
+            Reset(node);
         }
+    }
+
+    /// <summary>After a tag's action is sent, clears the client state its <c>reset</c> names (a prompt it submitted).</summary>
+    public void Reset(VgUiNode node)
+    {
+        if (!node.Has("reset"))
+            return;
+        foreach (var name in node.AttrText("reset").Split(' ', StringSplitOptions.RemoveEmptyEntries))
+        {
+            Locals.Remove(name);
+        }
+        Render();
     }
 
     /// <summary>

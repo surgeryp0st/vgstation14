@@ -1,0 +1,52 @@
+<!-- vg13's air control consoles (code/game/machinery/atmo_control.dm return_text()): general_air_control's sensor data, and large_tank_control's Tank Control System. Data: VgAirControlSystem.OnVgUiData. -->
+<theme name="browser"/>
+<define name="field" params="label">
+  <hbox><flow width="160"><b>{{label}}</b></flow><vbox gap="0"><children/></vbox></hbox>
+</define>
+{{if local.prompt}}
+  {{if local.prompt == 'in_set_rate'}}Enter the new volume rate of the injector:{{else}}Set new pressure, in kPa. [0-5066.25]{{/if}}<br/>
+  <input local="promptText" act="command" arg-command="{{local.prompt}}" arg-value="{{local.promptText ?? ''}}" reset="prompt promptText" width="300"/>
+  <button act="command" arg-command="{{local.prompt}}" arg-value="{{local.promptText ?? ''}}" reset="prompt promptText">OK</button><button local="prompt" value="" reset="promptText">Cancel</button>
+{{else}}
+  <h1>{{ui.title}}</h1>
+  <h2>Sensor Data:</h2>
+  {{for s in sensors}}
+    <panel>
+      <b>{{s.name}}</b><br/>
+      {{if !s.found}}
+        <color value="red">{{s.name}} can not be found!</color>
+      {{else}}
+        {{if s.pressure != null}}<field label="Pressure:">{{s.pressure}} kPa</field>{{/if}}
+        {{if s.temperature != null}}<field label="Temperature:">{{s.temperature}} K</field>{{/if}}
+        {{if s.gases.length}}<field label="Gas Composition :">{{for g in s.gases}}• {{round(g.percent, 1)}}% {{g.gas}}<br/>{{/for}}</field>{{/if}}
+      {{/if}}
+    </panel>
+  {{empty}}
+    <i>No sensors connected.</i>
+  {{/for}}
+  {{if tankControl}}
+    <h2>Tank Control System</h2>
+    {{if input.tagged}}
+      {{if input.found}}
+        <panel>
+          <b>Input</b><br/>
+          <field label="State:"><button act="command" arg-command="in_toggle_injector">{{input.power ? 'Injecting' : 'On Hold'}}</button></field>
+          <field label="Rate:"><button local="prompt" value="in_set_rate">{{round(input.setting, 1)}}</button> L/sec</field>
+        </panel>
+      {{else}}
+        <color value="red">ERROR: Can not find input port</color><br/>
+      {{/if}}
+    {{/if}}
+    {{if output.tagged}}
+      {{if output.found}}
+        <panel>
+          <b>Output</b><br/>
+          <field label="State:"><button act="command" arg-command="out_toggle_power">{{output.power ? 'Open' : 'On Hold'}}</button></field>
+          <field label="Max Output Pressure:"><button local="prompt" value="out_set_pressure">{{round(output.setting, 1)}}</button> kPa</field>
+        </panel>
+      {{else}}
+        <color value="red">ERROR: Can not find output port</color><br/>
+      {{/if}}
+    {{/if}}
+  {{/if}}
+{{/if}}
