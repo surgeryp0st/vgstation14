@@ -1,0 +1,46 @@
+<!-- vg13's SMES (nano/templates/smes.tmpl), on SS14's SMES; its SET input() boxes drawn in the window. Data: VgSmesUiSystem.OnVgUiData. -->
+{{if local.prompt}}
+  Enter new {{local.prompt}} level (0-{{local.prompt == 'input' ? chargeMax : outputMax}}):<br/>
+  <input local="promptLevel" act="{{local.prompt}}" arg-value="set" arg-level="{{local.promptLevel ?? ''}}" reset="prompt promptLevel" width="150"/>
+  <button act="{{local.prompt}}" arg-value="set" arg-level="{{local.promptLevel ?? ''}}" reset="prompt promptLevel">OK</button><button local="prompt" value="" reset="promptLevel">Cancel</button>
+{{else}}
+  <hbox valign="center">
+    <vbox width="30%"><button icon="pencil" enabled="false">Change nametag</button></vbox>
+    <hbox valign="center"><label>Stored Capacity: </label><bar value="{{storedCapacity}}" min="0" max="100" color="{{charging ? 'good' : 'average'}}">{{charge}}/{{capacity}} kW</bar> {{round(storedCapacity)}}%</hbox>
+  </hbox>
+  <h3>Input Management</h3>
+  {{if hasInput}}
+    <row label="Charge Mode:">
+      <button act="cmode" arg-value="auto" icon="refresh" selected="{{chargeMode == 2}}">Always</button>
+      <button act="cmode" arg-value="manual" icon="refresh" selected="{{chargeMode == 1}}">Exact</button>
+      <button act="cmode" arg-value="off" icon="close" selected="{{!chargeMode}}">Off</button>
+      {{if charging}}[<good>Charging</good>]{{else}}[<average>Not Charging</average>]{{/if}}
+    </row>
+    <row label="Input Level:"><bar value="{{chargeLevel}}" min="0" max="{{chargeMax}}"/></row>
+    <row label=" ">
+      <hbox valign="center">
+        <button act="input" arg-value="min" enabled="{{chargeLevel > 0}}">MIN</button><button local="prompt" value="input">SET</button><button act="input" arg-value="max" enabled="{{chargeLevel < chargeMax}}">MAX</button>
+        <flow width="100"> {{chargeLevel}} W</flow>
+      </hbox>
+    </row>
+    <row label="Input Charge:">{{if chargeLoad > 0}}<good>+{{chargeLoad}} W</good>{{else}}<average>0 W</average>{{/if}}</row>
+  {{else}}
+    <notice>No input terminal detected!</notice>
+  {{/if}}
+  <h3>Output Management</h3>
+  {{if hasOutput}}
+    <row label="Output Status:">
+      <button act="online" icon="power" selected="{{outputOnline}}" enabled="{{!outputOnline}}">Online</button><button act="online" icon="close" selected="{{!outputOnline}}" enabled="{{outputOnline}}">Offline</button>
+    </row>
+    <row label="Output Level:"><bar value="{{outputLevel}}" min="0" max="{{outputMax}}"/></row>
+    <row label=" ">
+      <hbox valign="center">
+        <button act="output" arg-value="min" enabled="{{outputLevel > 0}}">MIN</button><button local="prompt" value="output">SET</button><button act="output" arg-value="max" enabled="{{outputLevel < outputMax}}">MAX</button>
+        <flow width="100"> {{outputLevel}} W</flow>
+      </hbox>
+    </row>
+    <row label="Output Load:"><bar value="{{outputLoad}}" min="0" max="{{outputMax}}" color="{{outputLoad < outputLevel ? 'good' : 'average'}}"/> {{outputLoad}} W</row>
+  {{else}}
+    <notice>No output power cable connected!</notice>
+  {{/if}}
+{{/if}}

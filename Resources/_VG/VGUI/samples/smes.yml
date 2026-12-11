@@ -1,0 +1,14 @@
+storedCapacity: 62.5
+charge: 5000
+capacity: 8000
+charging: true
+chargeMode: 1
+chargeLoad: 30000
+chargeLevel: 50000
+chargeMax: 150000
+outputOnline: true
+outputLevel: 80000
+outputMax: 150000
+outputLoad: 42000
+hasInput: true
+hasOutput: true

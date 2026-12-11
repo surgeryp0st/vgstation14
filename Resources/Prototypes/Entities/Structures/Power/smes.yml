@@ -118,8 +118,17 @@
       interfaces:
         enum.BatteryUiKey.Key:
           type: BatteryBoundUserInterface
+        enum.VgUiKey.Key: # VG: vg13's smes.tmpl
+          type: VgUiBoundUserInterface
+          interactionRange: 4.5
+          requireInputValidation: false
     - type: ActivatableUI
-      key: enum.BatteryUiKey.Key
+      key: enum.VgUiKey.Key # VG: was enum.BatteryUiKey.Key
+    - type: VgUi # VG
+      template: smes
+      title: The SMES Unit
+      width: 540
+      height: 380
 
 # SMES' in use
 
