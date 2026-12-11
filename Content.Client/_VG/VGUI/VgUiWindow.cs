@@ -97,6 +97,7 @@ public sealed class VgUiWindow : BaseWindow
         });
 
         View.ThemeChanged += ApplyTheme;
+        View.CloseRequested += Close;
         ApplyTheme(VgUiPalette.Nano);
     }
 

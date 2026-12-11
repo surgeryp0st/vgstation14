@@ -65,7 +65,7 @@ public static class VgUiStyle
 }
 
 /// <summary>The text style a template's tags pass down to the text inside them.</summary>
-public readonly record struct VgUiTextStyle(Color Color, bool Bold, bool Italic, int Px, bool Underline = false)
+public readonly record struct VgUiTextStyle(Color Color, bool Bold, bool Italic, int Px, bool Underline = false, bool Mono = false)
 {
-    public Font Font => VgUiStyle.Font(Px, Bold, Italic);
+    public Font Font => VgUiStyle.Font(Px, Bold, Italic, Mono);
 }

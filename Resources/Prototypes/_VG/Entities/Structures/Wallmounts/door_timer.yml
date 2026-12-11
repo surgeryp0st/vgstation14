@@ -40,12 +40,20 @@
   - type: AccessReader
     access: [["Brig"]]
   - type: ActivatableUI
-    key: enum.VgDoorTimerUiKey.Key
+    key: enum.VgUiKey.Key
     requiresComplex: true
   - type: UserInterface
     interfaces:
-      enum.VgDoorTimerUiKey.Key:
-        type: VgDoorTimerBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: door_timer
+    title: Door Timer
+    width: 400
+    height: 500
+    updateInterval: 1
   - type: VgDoorTimer
   - type: Damageable
     damageContainer: StructuralInorganic

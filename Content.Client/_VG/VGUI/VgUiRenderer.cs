@@ -20,7 +20,7 @@ public sealed class VgUiRenderer(VgUiView view)
 {
     private VgUiPalette P => view.Palette;
 
-    private static readonly HashSet<string> TextTags = new() { "b", "i", "u", "good", "average", "bad", "highlight", "color", "label" };
+    private static readonly HashSet<string> TextTags = new() { "b", "i", "u", "tt", "good", "average", "bad", "highlight", "color", "label" };
 
     private static readonly HashSet<string> InlineControls = new()
     {
@@ -232,6 +232,8 @@ public sealed class VgUiRenderer(VgUiView view)
                 return style with { Italic = true };
             case "u":
                 return style with { Underline = true };
+            case "tt":
+                return style with { Mono = true };
             case "good":
                 return style with { Color = P.Good, Bold = true };
             case "average":
@@ -576,7 +578,8 @@ public sealed class VgUiRenderer(VgUiView view)
             { } c when c == P.Bad => P.Danger,
             var c => c,
         };
-        var local = node.Has("local");
+        // Client-side buttons (local state, closing the window) work whatever the status.
+        var local = node.Has("local") || node.Has("close");
         button.Disabled = !node.AttrFlag("enabled", true) || !local && !view.Interactive;
         button.Pending = view.IsPending(button);
         return button;

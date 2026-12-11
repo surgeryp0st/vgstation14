@@ -1,0 +1,18 @@
+<!-- vg13's brig cell timer (code/game/machinery/doors/brigdoors.dm attack_hand()). Data: VgDoorTimerSystem.OnVgUiData. -->
+<theme name="browser"/>
+<divider/>
+<tt>
+Timer System:<br/>
+<b>Door {{idTag}} controls</b><br/>
+{{if timing}}
+  <button act="timing" arg-value="0">Stop Timer and open door</button><br/>
+{{else}}
+  <button act="timing" arg-value="1">Activate Timer and close door</button><br/>
+{{/if}}
+Time Left: {{floor(timeLeft / 60) % 60}}:{{timeLeft % 60 < 10 ? '0' : ''}}{{timeLeft % 60}}<br/>
+<button act="tp" arg-value="-60">-</button> <button act="tp" arg-value="-1">-</button> <button act="tp" arg-value="1">+</button> <button act="tp" arg-value="60">+</button><br/>
+{{for flasher in flashers}}
+  <br/><button act="fc">{{if flasher.charging}}Flash Charging{{else}}Activate Flash{{/if}}</button>
+{{/for}}
+<br/><br/><button close>Close</button>
+</tt>

@@ -62,37 +62,3 @@ public enum VgDoorTimerVisuals : byte
     /// <summary>The screen: off (string empty), "bsod", or two lines of text separated by a newline.</summary>
     Screen,
 }
-
-[Serializable, NetSerializable]
-public enum VgDoorTimerUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
-public sealed class VgDoorTimerState(string idTag, bool timing, int timeLeft, List<bool> flashersCharging)
-    : BoundUserInterfaceState
-{
-    public readonly string IdTag = idTag;
-    public readonly bool Timing = timing;
-    public readonly int TimeLeft = timeLeft;
-    public readonly List<bool> FlashersCharging = flashersCharging;
-}
-
-/// <summary>vg13 "timing": start (closing the door) or stop (opening it).</summary>
-[Serializable, NetSerializable]
-public sealed class VgDoorTimerTimingMessage(bool timing) : BoundUserInterfaceMessage
-{
-    public readonly bool Timing = timing;
-}
-
-/// <summary>vg13 "tp": add this many seconds (-60, -1, +1, +60).</summary>
-[Serializable, NetSerializable]
-public sealed class VgDoorTimerAdjustMessage(int seconds) : BoundUserInterfaceMessage
-{
-    public readonly int Seconds = seconds;
-}
-
-/// <summary>vg13 "fc": set off the cell's flashers.</summary>
-[Serializable, NetSerializable]
-public sealed class VgDoorTimerFlashMessage : BoundUserInterfaceMessage;

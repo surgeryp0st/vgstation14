@@ -1,5 +1,6 @@
 #nullable enable
 using Content.Server._VG.Security;
+using Content.Server._VG.VGUI;
 using Content.Shared._VG.Security;
 using Content.Shared.Doors;
 using Content.Shared.Doors.Components;
@@ -70,6 +71,11 @@ public sealed class VgDoorTimerTest
             Assert.That(entMan.GetComponent<VgDoorTimerComponent>(lonely).Broken, Is.True, "nothing tagged Cell 9");
             Assert.That(entMan.GetComponent<DoorComponent>(door).State, Is.EqualTo(DoorState.Open), "cells start open");
             Assert.That(entMan.GetComponent<MetaDataComponent>(timer).EntityName, Is.EqualTo("Cell 1"));
+
+            // The window (door_timer.vgui): its id tag and a flash link for the cell's flasher.
+            var data = entMan.System<VgUiSystem>().GetData(timer, timer);
+            Assert.That(data.Get("idTag").AsText(), Is.EqualTo(comp.IdTag));
+            Assert.That(data.Get("flashers").Items, Has.Count.EqualTo(1));
 
             comp.TimeLeft = 3;
             comp.Timing = true;

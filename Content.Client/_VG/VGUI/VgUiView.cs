@@ -46,6 +46,9 @@ public sealed partial class VgUiView : BoxContainer
     /// <summary>The button waiting for its second click (a <c>confirm</c> button).</summary>
     public Control? Confirming { get; private set; }
 
+    /// <summary>A <c>close</c> button was clicked (vg13's mach_close links).</summary>
+    public event Action? CloseRequested;
+
     /// <summary>An action to send: name and arguments.</summary>
     public event Action<string, Dictionary<string, string>>? OnAction;
 
@@ -183,6 +186,12 @@ public sealed partial class VgUiView : BoxContainer
         var node = button.Node;
         if (node == null)
             return;
+
+        if (node.Has("close"))
+        {
+            CloseRequested?.Invoke();
+            return;
+        }
 
         if (node.Has("local"))
         {

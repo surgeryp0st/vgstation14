@@ -1,5 +1,7 @@
+using Content.Server._VG.VGUI;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Security;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Access.Systems;
 using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
@@ -25,7 +27,7 @@ public sealed partial class VgDoorTimerSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private MetaDataSystem _meta = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgUiSystem _vgui = default!;
     [Dependency] private AccessReaderSystem _access = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private PowerReceiverSystem _power = default!;
@@ -47,10 +49,8 @@ public sealed partial class VgDoorTimerSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<VgDoorTimerComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<VgDoorTimerComponent, PowerChangedEvent>(OnPowerChanged);
-        SubscribeLocalEvent<VgDoorTimerComponent, BoundUIOpenedEvent>(OnUiOpened);
-        SubscribeLocalEvent<VgDoorTimerComponent, VgDoorTimerTimingMessage>(OnTiming);
-        SubscribeLocalEvent<VgDoorTimerComponent, VgDoorTimerAdjustMessage>(OnAdjust);
-        SubscribeLocalEvent<VgDoorTimerComponent, VgDoorTimerFlashMessage>(OnFlash);
+        SubscribeLocalEvent<VgDoorTimerComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgDoorTimerComponent, VgUiActionEvent>(OnVgUiAction);
     }
 
     /// <summary>
@@ -119,11 +119,6 @@ public sealed partial class VgDoorTimerSystem : EntitySystem
         UpdateScreen(ent);
     }
 
-    private void OnUiOpened(Entity<VgDoorTimerComponent> ent, ref BoundUIOpenedEvent args)
-    {
-        UpdateUi(ent);
-    }
-
     /// <summary>vg13 Topic(): brig access for everything.</summary>
     private bool Allowed(Entity<VgDoorTimerComponent> ent, EntityUid user)
     {
@@ -133,27 +128,48 @@ public sealed partial class VgDoorTimerSystem : EntitySystem
         return false;
     }
 
-    private void OnTiming(Entity<VgDoorTimerComponent> ent, ref VgDoorTimerTimingMessage args)
+    private void OnVgUiData(Entity<VgDoorTimerComponent> ent, ref VgUiDataEvent args)
     {
-        if (!Allowed(ent, args.Actor))
-            return;
-        ent.Comp.Timing = args.Timing;
-        AfterTopic(ent);
+        var now = _timing.CurTime;
+        var flashers = new List<object>();
+        foreach (var uid in ent.Comp.Flashers)
+        {
+            flashers.Add(new
+            {
+                Charging = TryComp<VgFlasherComponent>(uid, out var flasher)
+                           && flasher.LastFlash is { } last && now < last + flasher.Cooldown,
+            });
+        }
+
+        args.Data = new
+        {
+            ent.Comp.IdTag,
+            ent.Comp.Timing,
+            TimeLeft = (int) ent.Comp.TimeLeft,
+            Flashers = flashers,
+        };
     }
 
-    private void OnAdjust(Entity<VgDoorTimerComponent> ent, ref VgDoorTimerAdjustMessage args)
+    /// <summary>vg13 Topic(): timing, tp (seconds to add) and fc (flash).</summary>
+    private void OnVgUiAction(Entity<VgDoorTimerComponent> ent, ref VgUiActionEvent args)
     {
         if (!Allowed(ent, args.Actor))
             return;
-        ent.Comp.TimeLeft = Math.Clamp(MathF.Round(ent.Comp.TimeLeft + args.Seconds), 0, MaxTime);
-        AfterTopic(ent);
-    }
 
-    private void OnFlash(Entity<VgDoorTimerComponent> ent, ref VgDoorTimerFlashMessage args)
-    {
-        if (!Allowed(ent, args.Actor))
-            return;
-        FlashCell(ent);
+        switch (args.Action)
+        {
+            case "timing" when args.TryGetBool("value", out var timing):
+                ent.Comp.Timing = timing;
+                break;
+            case "tp" when args.TryGetInt("value", out var seconds):
+                ent.Comp.TimeLeft = Math.Clamp(MathF.Round(ent.Comp.TimeLeft + Math.Clamp(seconds, -60, 60)), 0, MaxTime);
+                break;
+            case "fc":
+                FlashCell(ent);
+                break;
+            default:
+                return;
+        }
         AfterTopic(ent);
     }
 
@@ -292,18 +308,6 @@ public sealed partial class VgDoorTimerSystem : EntitySystem
 
     private void UpdateUi(Entity<VgDoorTimerComponent> ent)
     {
-        if (!_ui.IsUiOpen(ent.Owner, VgDoorTimerUiKey.Key))
-            return;
-
-        var now = _timing.CurTime;
-        var charging = new List<bool>();
-        foreach (var uid in ent.Comp.Flashers)
-        {
-            charging.Add(TryComp<VgFlasherComponent>(uid, out var flasher) &&
-                         flasher.LastFlash is { } last && now < last + flasher.Cooldown);
-        }
-
-        _ui.SetUiState(ent.Owner, VgDoorTimerUiKey.Key,
-            new VgDoorTimerState(ent.Comp.IdTag, ent.Comp.Timing, (int) ent.Comp.TimeLeft, charging));
+        _vgui.Update(ent);
     }
 }
