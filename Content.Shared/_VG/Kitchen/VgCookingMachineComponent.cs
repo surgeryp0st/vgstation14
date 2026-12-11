@@ -113,6 +113,13 @@ public sealed partial class VgCookingMachineComponent : Component
 
     [ViewVariables]
     public EntityUid? PendingUser;
+
+    /// <summary>The open choice window's question and its choices (id, label).</summary>
+    [ViewVariables]
+    public string DialogPrompt = string.Empty;
+
+    [ViewVariables]
+    public List<(string Id, string Label)> DialogChoices = new();
 }
 
 /// <summary>What an ingredient in a cooking machine was chosen to become.</summary>
@@ -183,27 +190,6 @@ public sealed partial class VgFoodCopyComponent : Component
 public enum VgCookingMachineVisuals : byte
 {
     State,
-}
-
-[Serializable, NetSerializable]
-public enum VgCookingMachineUiKey : byte
-{
-    Key,
-}
-
-/// <summary>vg13 input("Select production.") or the food press's alert(): a list of choices.</summary>
-[Serializable, NetSerializable]
-public sealed class VgCookingMachineState(string title, List<string> ids, List<string> labels) : BoundUserInterfaceState
-{
-    public string Title = title;
-    public List<string> Ids = ids;
-    public List<string> Labels = labels;
-}
-
-[Serializable, NetSerializable]
-public sealed class VgCookingMachineChoiceMessage(string id) : BoundUserInterfaceMessage
-{
-    public string Id = id;
 }
 
 /// <summary>

@@ -1,0 +1,4 @@
+<!-- vg13 cooking machines' input("Select production.") and the food press's alert(). Data: VgCookingMachineSystem.OnVgUiData. -->
+<theme name="browser"/>
+{{prompt}}<br/><br/>
+{{for c in choices}}<button act="choose" arg-id="{{c.id}}">{{c.label}}</button><br/>{{/for}}

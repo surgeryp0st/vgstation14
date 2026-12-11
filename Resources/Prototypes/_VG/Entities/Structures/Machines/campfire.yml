@@ -231,8 +231,14 @@
       vg_cook_ingredient: !type:ContainerSlot
   - type: UserInterface
     interfaces:
-      enum.VgCookingMachineUiKey.Key:
-        type: VgCookingMachineBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: cooking_choice
+    width: 300
+    height: 400
   - type: VgCookingMachine
     mode: Grill
     spit: true

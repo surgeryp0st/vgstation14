@@ -1,11 +1,13 @@
 using System.Linq;
 using Content.Server._VG.Botany.Hydroponics;
+using Content.Server._VG.VGUI;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Body;
 using Content.Shared._VG.Botany.Hydroponics;
 using Content.Shared._VG.Combat;
 using Content.Shared._VG.Kitchen;
 using Content.Shared._VG.Popups;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Examine;
 using Content.Shared.FixedPoint;
@@ -36,6 +38,7 @@ public sealed class VgCookingMachineSystem : EntitySystem
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgUiSystem _vgui = default!;
     [Dependency] private VgCampfireSystem _campfire = default!;
     [Dependency] private VgCustomizableSystem _custom = default!;
     [Dependency] private VgGrinderSystem _grinder = default!;
@@ -62,7 +65,8 @@ public sealed class VgCookingMachineSystem : EntitySystem
         SubscribeLocalEvent<VgCookingMachineComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<VgCookingMachineComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<VgCookingMachineComponent, InteractHandEvent>(OnInteractHand);
-        SubscribeLocalEvent<VgCookingMachineComponent, VgCookingMachineChoiceMessage>(OnChoice);
+        SubscribeLocalEvent<VgCookingMachineComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgCookingMachineComponent, VgUiActionEvent>(OnVgUiAction);
         SubscribeLocalEvent<VgCookingMachineComponent, SolutionChangedEvent>((Entity<VgCookingMachineComponent> ent, ref SolutionChangedEvent _) => UpdateIcon(ent));
     }
 
@@ -218,25 +222,42 @@ public sealed class VgCookingMachineSystem : EntitySystem
         ent.Comp.PendingItem = item;
         ent.Comp.PendingUser = user;
         var choices = Choices(ent.Comp);
-        _ui.SetUiState(ent.Owner, VgCookingMachineUiKey.Key, new VgCookingMachineState(
-            Loc.GetString("vg-cook-select"),
-            choices.Select(c => c.Id).ToList(),
-            choices.Select(c => _proto.Index(c).Name).ToList()));
-        _ui.OpenUi(ent.Owner, VgCookingMachineUiKey.Key, user);
+        ShowChoices(ent, user, Loc.GetString("vg-cook-select"),
+            choices.Select(c => ((string) c.Id, _proto.Index(c).Name)).ToList());
     }
 
-    private void OnChoice(Entity<VgCookingMachineComponent> ent, ref VgCookingMachineChoiceMessage args)
+    /// <summary>Opens the choice window (vg13's input() or alert()) for the user.</summary>
+    private void ShowChoices(Entity<VgCookingMachineComponent> ent, EntityUid user, string prompt, List<(string, string)> choices)
     {
+        ent.Comp.DialogPrompt = prompt;
+        ent.Comp.DialogChoices = choices;
+        _ui.CloseUi(ent.Owner, VgUiKey.Key, user);
+        _vgui.Open(ent, user);
+    }
+
+    private void OnVgUiData(Entity<VgCookingMachineComponent> ent, ref VgUiDataEvent args)
+    {
+        args.Data = new
+        {
+            Prompt = ent.Comp.DialogPrompt,
+            Choices = ent.Comp.DialogChoices.Select(c => new { c.Id, c.Label }).ToList(),
+        };
+    }
+
+    private void OnVgUiAction(Entity<VgCookingMachineComponent> ent, ref VgUiActionEvent args)
+    {
+        if (args.Action != "choose" || !args.TryGetString("id", out var id))
+            return;
+        args.NoUpdate = true;
         var user = args.Actor;
-        var id = args.Id;
-        _ui.CloseUi(ent.Owner, VgCookingMachineUiKey.Key, user);
+        _ui.CloseUi(ent.Owner, VgUiKey.Key, user);
         if (ent.Comp.Active || !_interaction.InRangeUnobstructed(user, ent.Owner))
             return;
 
         // vg13 food press alert(): set the shape.
-        if (args.Id.StartsWith(ModePrefix))
+        if (id.StartsWith(ModePrefix))
         {
-            if (int.TryParse(args.Id[ModePrefix.Length..], out var mode) && mode >= 0 && mode < ent.Comp.PressModes.Count)
+            if (int.TryParse(id[ModePrefix.Length..], out var mode) && mode >= 0 && mode < ent.Comp.PressModes.Count)
             {
                 ent.Comp.PressMode = mode;
                 _vgPopup.Self(user, Loc.GetString("vg-cook-press-set", ("machine", ent.Owner),
@@ -256,7 +277,7 @@ public sealed class VgCookingMachineSystem : EntitySystem
 
         ent.Comp.PendingItem = null;
         ent.Comp.PendingUser = null;
-        Start(ent, item, user, args.Id);
+        Start(ent, item, user, id);
     }
 
     /// <summary>vg13 takeIngredient() and cook(): the ingredient goes in and cooks for cookTime.</summary>
@@ -309,11 +330,8 @@ public sealed class VgCookingMachineSystem : EntitySystem
 
         args.Handled = true;
         var modes = ent.Comp.PressModes;
-        _ui.SetUiState(ent.Owner, VgCookingMachineUiKey.Key, new VgCookingMachineState(
-            Loc.GetString("vg-cook-press-title"),
-            Enumerable.Range(0, modes.Count).Select(i => ModePrefix + i).ToList(),
-            modes.Select(m => Loc.GetString(m.Name)).ToList()));
-        _ui.OpenUi(ent.Owner, VgCookingMachineUiKey.Key, args.User);
+        ShowChoices(ent, args.User, Loc.GetString("vg-cook-press-title"),
+            Enumerable.Range(0, modes.Count).Select(i => (ModePrefix + i, Loc.GetString(modes[i].Name))).ToList());
     }
 
     public override void Update(float frameTime)
