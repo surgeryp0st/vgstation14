@@ -326,7 +326,9 @@ public sealed partial class VgTileMovementSystem
     /// </summary>
     private void MoveToWorld(EntityUid uid, TransformComponent xform, Vector2 target, TimeSpan glide)
     {
-        if (!MovesHere(uid))
+        // Something in nullspace (no parent: a map, or what was being thrown as it was taken off the map) has no world
+        // position to move to.
+        if (!MovesHere(uid) || !xform.ParentUid.IsValid())
             return;
 
         var drawn = _transform.GetWorldPosition(xform) + GlideOffset(uid, _timing.CurTime);
