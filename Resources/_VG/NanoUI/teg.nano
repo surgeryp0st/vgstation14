@@ -1,0 +1,13 @@
+<!-- vg13's thermoelectric generator panel (tgui/packages/tgui/interfaces/TEG.tsx). Data: VgTegSystem.OnNanoData. -->
+<hbox align="center"><row label="Total output:" labelwidth="110">{{output}}</row></hbox>
+<hbox gap="12">
+  {{for c in circulators}}
+    <section title="{{c.title}}">
+      <row label="Flow capacity:" labelwidth="150"><bar value="{{c.flow}}" min="0" max="100" color="blue" width="60">{{c.flow}}%</bar></row>
+      <row label="Inlet pressure:" labelwidth="150">{{c.inPressure}} kPa</row>
+      <row label="Inlet temperature:" labelwidth="150">{{c.inTemp}} K</row>
+      <row label="Outlet pressure:" labelwidth="150">{{c.outPressure}} kPa</row>
+      <row label="Outlet temperature:" labelwidth="150">{{c.outTemp}} K</row>
+    </section>
+  {{/for}}
+</hbox>

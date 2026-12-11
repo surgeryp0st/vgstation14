@@ -73,22 +73,3 @@ public enum VgCirculatorVisuals : byte
     /// <summary>0 no generator (circ-p), 1 still, 2 slow, 3 running.</summary>
     State,
 }
-
-[Serializable, NetSerializable]
-public enum VgTegUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
-public sealed record VgCirculatorReading(int FlowCap, float InPressure, float InTemp, float OutPressure, float OutTemp);
-
-[Serializable, NetSerializable]
-public sealed class VgTegState(bool vertical, string output, VgCirculatorReading? first, VgCirculatorReading? second)
-    : BoundUserInterfaceState
-{
-    public readonly bool Vertical = vertical;
-    public readonly string Output = output;
-    public readonly VgCirculatorReading? First = first;
-    public readonly VgCirculatorReading? Second = second;
-}

@@ -82,6 +82,21 @@ public sealed class VgTegTest : InteractionTest
             Assert.That(Node(circ2, "outlet").Air.Temperature, Is.GreaterThan(100f), "the cold side warms");
         });
 
+        // vg13's panel (TEG.tsx) opens and draws.
+        await Server.WaitPost(() => SEntMan.System<SharedTransformSystem>().SetCoordinates(SPlayer, At(2, 1)));
+        await RunTicks(2);
+        Target = SEntMan.GetNetEntity(teg);
+        await Interact();
+        Assert.That(IsUiOpen(Content.Shared._VG.NanoUI.VgNanoUiKey.Key), "a hand on the generator opens its panel");
+        await RunTicks(5);
+        await Client.WaitAssertion(() =>
+        {
+            var cUid = CEntMan.GetEntity(SEntMan.GetNetEntity(teg));
+            Assert.That(CEntMan.System<SharedUserInterfaceSystem>().TryGetOpenUi(cUid,
+                Content.Shared._VG.NanoUI.VgNanoUiKey.Key, out Content.Client._VG.NanoUI.VgNanoBoundUserInterface? bui));
+            Assert.That(bui!.Window!.View.Errors, Is.Empty);
+        });
+
         await Server.WaitPost(() => SEntMan.System<SharedTransformSystem>().Unanchor(circ2));
         await RunTicks(5);
         Assert.That(comp.Circ1, Is.Null);

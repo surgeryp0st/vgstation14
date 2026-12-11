@@ -255,15 +255,16 @@ def disposal_proto(kind, atom):
     return "DisposalTrunk"
 
 
-def var_flag(atom, name):
-    return atom.vars.get(name, "0").strip() in ("1", "TRUE")
+def var_flag(atom, name, default=False):
+    return atom.vars.get(name, "1" if default else "0").strip() in ("1", "TRUE")
 
 
 def device_state(rule, atom):
     """Extra components setting a pump's or valve's initial state from the vg13 vars (vg13 starts them off/closed)."""
     lines = []
     if "enabled" in rule:
-        lines += ["    - type: " + rule["enabled"], f"      enabled: {str(var_flag(atom, 'on')).lower()}"]
+        # `on: true`: a vg13 subtype that starts on (vent_pump/on) unless the map turns it off.
+        lines += ["    - type: " + rule["enabled"], f"      enabled: {str(var_flag(atom, 'on', rule.get('on', False))).lower()}"]
     if "id_tag" in rule:
         # `id_tag: Component` copies vg13's id_tag onto that component's idTag (flashers and their buttons; pumps
         # and the other devices automation consoles drive).

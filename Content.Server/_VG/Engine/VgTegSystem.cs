@@ -1,3 +1,5 @@
+using Content.Server._VG.NanoUI;
+using Content.Shared._VG.NanoUI;
 // SPDX-License-Identifier: AGPL-3.0-or-later
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.NodeContainer.Nodes;
@@ -32,7 +34,7 @@ public sealed class VgTegSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private MapSystem _map = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgNanoUiSystem _nano = default!;
 
     private static readonly TimeSpan ProcessTime = TimeSpan.FromSeconds(2);
     /// <summary>vg13 max_power: where the meter tops out.</summary>
@@ -49,6 +51,7 @@ public sealed class VgTegSystem : EntitySystem
         SubscribeLocalEvent<VgTegComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<VgTegComponent, AnchorStateChangedEvent>(OnGeneratorAnchor);
         SubscribeLocalEvent<VgTegComponent, ActivateInWorldEvent>(OnActivate);
+        SubscribeLocalEvent<VgTegComponent, VgNanoDataEvent>(OnNanoData);
         SubscribeLocalEvent<VgTegComponent, ComponentShutdown>(OnGeneratorShutdown);
         SubscribeLocalEvent<VgCirculatorComponent, MapInitEvent>(OnCirculatorMapInit);
         SubscribeLocalEvent<VgCirculatorComponent, AnchorStateChangedEvent>(OnCirculatorAnchor);
@@ -301,7 +304,6 @@ public sealed class VgTegSystem : EntitySystem
 
         // vg13 process(): add_avail(last_gen).
         SetSupply(ent, ent.Comp.LastGen);
-        UpdateUi(ent);
     }
 
     private bool Lubed(EntityUid circ)
@@ -379,29 +381,41 @@ public sealed class VgTegSystem : EntitySystem
     /// <summary>vg13 attack_hand(): the generator's panel.</summary>
     private void OnActivate(Entity<VgTegComponent> ent, ref ActivateInWorldEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || !args.Complex)
             return;
         args.Handled = true;
-        _ui.OpenUi(ent.Owner, VgTegUiKey.Key, args.User);
-        UpdateUi(ent);
+        _nano.Open(ent, args.User);
     }
 
-    private void UpdateUi(Entity<VgTegComponent> ent)
+    /// <summary>vg13 tgui_data() for TEG.tsx.</summary>
+    private void OnNanoData(Entity<VgTegComponent> ent, ref VgNanoDataEvent args)
     {
-        if (!_ui.IsUiOpen(ent.Owner, VgTegUiKey.Key))
-            return;
         var vertical = Transform(ent).LocalRotation.GetCardinalDir() is Direction.North or Direction.South;
-        _ui.SetUiState(ent.Owner, VgTegUiKey.Key, new VgTegState(vertical,
-            VgRadCollectorSystem.FormatWatts(ent.Comp.LastGen), Reading(ent.Comp.Circ1), Reading(ent.Comp.Circ2)));
+        var circulators = new List<object>();
+        if (Reading(ent.Comp.Circ1, vertical ? "Top circulator" : "Left circulator") is { } first)
+            circulators.Add(first);
+        if (Reading(ent.Comp.Circ2, vertical ? "Bottom circulator" : "Right circulator") is { } second)
+            circulators.Add(second);
+        args.Data = new
+        {
+            Output = VgRadCollectorSystem.FormatWatts(ent.Comp.LastGen),
+            Circulators = circulators,
+        };
     }
 
-    private VgCirculatorReading? Reading(EntityUid? circ)
+    private object? Reading(EntityUid? circ, string title)
     {
         if (!TryComp<VgCirculatorComponent>(circ, out var comp) || Pipes(circ.Value) is not { } pipes)
             return null;
-        return new VgCirculatorReading((int) MathF.Round(comp.VolumeCapacityUsed * 100),
-            MathF.Round(pipes.Inlet.Air.Pressure), MathF.Round(pipes.Inlet.Air.Temperature),
-            MathF.Round(pipes.Outlet.Air.Pressure), MathF.Round(pipes.Outlet.Air.Temperature));
+        return new
+        {
+            Title = title,
+            Flow = (int) MathF.Round(comp.VolumeCapacityUsed * 100),
+            InPressure = Math.Round(pipes.Inlet.Air.Pressure, 1),
+            InTemp = Math.Round(pipes.Inlet.Air.Temperature, 1),
+            OutPressure = Math.Round(pipes.Outlet.Air.Pressure, 1),
+            OutTemp = Math.Round(pipes.Outlet.Air.Temperature, 1),
+        };
     }
 
     #endregion

@@ -318,8 +318,12 @@ atoms:
   /obj/machinery/atmospherics/pipe/manifold4w/supply: {pipe: manifold4w, color: "#0000B7"}
   /obj/machinery/atmospherics/pipe/manifold4w/scrubbers: {pipe: manifold4w, color: "#B70000"}
   /obj/machinery/atmospherics/pipe/cap: {pipe: unary, color: "#B4B4B4"}
-  /obj/machinery/atmospherics/unary/vent_pump: {proto: GasVentPump, rot: dir, id_tag: VgIdTag}
-  /obj/machinery/atmospherics/unary/vent_scrubber: {proto: GasVentScrubber, rot: dir, id_tag: VgIdTag}
+  # vg13 vents, scrubbers and injectors start off unless their subtype (/on) or the map turns them on.
+  /obj/machinery/atmospherics/unary/vent_pump: {proto: GasVentPump, rot: dir, id_tag: VgIdTag, enabled: GasVentPump}
+  /obj/machinery/atmospherics/unary/vent_pump/on: {proto: GasVentPump, rot: dir, id_tag: VgIdTag, enabled: GasVentPump, on: true}
+  /obj/machinery/atmospherics/unary/vent_pump/siphon/on: {proto: GasVentPump, rot: dir, id_tag: VgIdTag, enabled: GasVentPump, on: true}
+  /obj/machinery/atmospherics/unary/vent_scrubber: {proto: GasVentScrubber, rot: dir, id_tag: VgIdTag, enabled: GasVentScrubber}
+  /obj/machinery/atmospherics/unary/vent_scrubber/on: {proto: GasVentScrubber, rot: dir, id_tag: VgIdTag, enabled: GasVentScrubber, on: true}
   /obj/machinery/atmospherics/unary/portables_connector: {proto: GasPort, rot: dir}
   # Devices that sit in a pipe line. vg13's binary devices take gas in opposite their dir and put it out along it, which
   # is SS14's inlet/outlet orientation at rotation 0 (facing south). Pumps start off and valves closed, as in vg13.
@@ -332,7 +336,7 @@ atoms:
   /obj/machinery/atmospherics/trinary/filter/mirrored: {proto: GasFilterFlipped, rot: dir}
   /obj/machinery/atmospherics/trinary/mixer: {proto: GasMixer, rot: dir}
   /obj/machinery/atmospherics/trinary/mixer/mirrored: {proto: GasMixerFlipped, rot: dir}
-  /obj/machinery/atmospherics/unary/outlet_injector: {proto: GasOutletInjector, rot: dir, id_tag: VgIdTag}
+  /obj/machinery/atmospherics/unary/outlet_injector: {proto: GasOutletInjector, rot: dir, id_tag: VgIdTag, enabled: GasOutletInjector}
   /obj/machinery/atmospherics/unary/vent: {proto: GasPassiveVent, rot: dir}
   /obj/machinery/atmospherics/unary/cold_sink/freezer: {proto: GasThermoMachineFreezer, rot: dir}
 

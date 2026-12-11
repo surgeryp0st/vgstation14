@@ -292,6 +292,9 @@ public sealed partial class PullingSystem : EntitySystem
 
     private void OnRefreshMovespeed(EntityUid uid, PullerComponent component, RefreshMovementSpeedModifiersEvent args)
     {
+        if (HasComp<Content.Shared._VG.Movement.VgMovementComponent>(uid)) // VG: pulling doesn't slow vg13 mobs
+            return;
+
         if (TryComp<HeldSpeedModifierComponent>(component.Pulling, out var heldMoveSpeed) && component.Pulling.HasValue)
         {
             var (walkMod, sprintMod) =

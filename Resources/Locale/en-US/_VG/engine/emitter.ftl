@@ -87,13 +87,3 @@ vg-rad-collector-remove-tank = Remove the plasma tank first.
 
 ## Thermoelectric generator (vg13 generator.dm, circulator.dm)
 vg-circulator-outlet = Its outlet port is to the { $dir }.
-vg-teg-ui-output = Total output
-vg-teg-ui-top = Top circulator
-vg-teg-ui-bottom = Bottom circulator
-vg-teg-ui-left = Left circulator
-vg-teg-ui-right = Right circulator
-vg-teg-ui-flow = Flow capacity
-vg-teg-ui-in-pressure = Inlet pressure
-vg-teg-ui-in-temp = Inlet temperature
-vg-teg-ui-out-pressure = Outlet pressure
-vg-teg-ui-out-temp = Outlet temperature

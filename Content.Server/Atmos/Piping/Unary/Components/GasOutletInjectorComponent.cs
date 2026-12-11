@@ -11,6 +11,7 @@ namespace Content.Server.Atmos.Piping.Unary.Components
     {
 
         [ViewVariables(VVAccess.ReadWrite)]
+        [DataField] // VG: vg13 maps some injectors off (the burn chamber's)
         public bool Enabled = true;
 
         /// <summary>

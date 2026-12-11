@@ -74,8 +74,14 @@
         nodeGroupID: HVPower
   - type: UserInterface
     interfaces:
-      enum.VgTegUiKey.Key:
-        type: VgTegBoundUserInterface
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        requireInputValidation: false
+  - type: VgNanoUi # vg13 tgui TEG.tsx
+    template: teg
+    title: thermoelectric generator
+    width: 560
+    height: 240
   - type: Rotatable
   - type: Pullable
   - type: Damageable
