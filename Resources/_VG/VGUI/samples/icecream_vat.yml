@@ -1,0 +1,14 @@
+hasBeaker: true
+beaker:
+- id: Milk
+  name: milk
+  volume: 30
+toAdd: []
+toAddVolume: 0
+vat:
+- id: Cream
+  name: cream
+  volume: 51
+- id: Ice
+  name: ice
+  volume: 51

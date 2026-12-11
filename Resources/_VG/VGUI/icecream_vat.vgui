@@ -1,0 +1,33 @@
+<!-- vg13's Cream-Master Deluxe (code/modules/food/icecreamvat.dm attack_hand()). Data: VgIcecreamVatSystem.OnVgUiData. -->
+<theme name="browser"/>
+<define name="amounts" params="act id volume">
+  <button act="{{act}}" arg-id="{{id}}" arg-amount="5">(5)</button> <button act="{{act}}" arg-id="{{id}}" arg-amount="10">(10)</button> <button act="{{act}}" arg-id="{{id}}" arg-amount="15">(15)</button> <button act="{{act}}" arg-id="{{id}}" arg-amount="0">(All)</button>
+</define>
+{{if hasBeaker}}
+  <button act="eject">Eject container and end transfer.</button><br/>
+  {{if !beaker.length}}
+    Container is empty.<br/><divider/>
+  {{else}}
+    The container has:<br/>
+    {{for r in beaker}}{{r.volume}} unit(s) of {{r.name}} | <amounts act="add" id="{{r.id}}"/><br/>{{/for}}
+  {{/if}}
+{{else}}
+  No container is loaded into the machine, external transfer offline.<br/>
+{{/if}}
+<br/>The Cream-Master Deluxe will add to the ice cream:<br/>
+{{for r in toAdd}}{{r.volume}} unit(s) of {{r.name}} | <amounts act="remove" id="{{r.id}}"/><br/>{{empty}}No reagents. <br/>{{/for}}
+<br/>The Cream-Master Deluxe contains:<br/>
+{{for r in vat}}{{r.volume - 1}} unit(s) of {{r.name}} | <br/>{{empty}}Nothing. Please report to Whippy Inc. for a refill package.<br/>{{/for}}
+{{if toAddVolume <= 30}}
+  <divider/>
+  <b>Add fillings:</b><br/>
+  <button act="soda">Soda</button><br/>
+  <button act="alcohol">Alcohol</button><br/>
+  <b>Finish With:</b><br/>
+  <button act="cream">Cream</button><br/>
+  <button act="ice">Ice</button><br/>
+  <b>Dispense in:</b><br/>
+{{/if}}
+<button act="cup">Chocolate Cone</button><br/>
+<button act="cone">Cone</button><br/>
+{{if !hasBeaker}}<button close>Close</button>{{/if}}

@@ -1,7 +1,9 @@
 using System.Linq;
 using Content.Server._VG.Botany.Hydroponics;
+using Content.Server._VG.VGUI;
 using Content.Shared._VG.Kitchen;
 using Content.Shared._VG.Popups;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
@@ -24,7 +26,7 @@ public sealed class VgIcecreamVatSystem : EntitySystem
     [Dependency] private MetaDataSystem _meta = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgUiSystem _vgui = default!;
     [Dependency] private VgGrinderSystem _grinder = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
 
@@ -42,7 +44,8 @@ public sealed class VgIcecreamVatSystem : EntitySystem
         SubscribeLocalEvent<VgIcecreamVatComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<VgIcecreamVatComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<VgIcecreamVatComponent, InteractHandEvent>(OnInteractHand);
-        SubscribeLocalEvent<VgIcecreamVatComponent, VgIcecreamVatMessage>(OnMessage);
+        SubscribeLocalEvent<VgIcecreamVatComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgIcecreamVatComponent, VgUiActionEvent>(OnVgUiAction);
         SubscribeLocalEvent<VgIcecreamVatComponent, EntInsertedIntoContainerMessage>((uid, comp, _) => UpdateUi((uid, comp)));
         SubscribeLocalEvent<VgIcecreamVatComponent, EntRemovedFromContainerMessage>((uid, comp, _) => UpdateUi((uid, comp)));
 
@@ -142,17 +145,18 @@ public sealed class VgIcecreamVatSystem : EntitySystem
         if (args.Handled)
             return;
         args.Handled = true;
-        UpdateUi(ent);
-        _ui.OpenUi(ent.Owner, VgIcecreamVatUiKey.Key, args.User);
+        _vgui.Open(ent, args.User);
     }
 
-    /// <summary>vg13 Topic().</summary>
-    private void OnMessage(Entity<VgIcecreamVatComponent> ent, ref VgIcecreamVatMessage args)
+    /// <summary>vg13 Topic(): the link's name is the action; add and remove carry a reagent id and amount (0 for all).</summary>
+    private void OnVgUiAction(Entity<VgIcecreamVatComponent> ent, ref VgUiActionEvent args)
     {
-        if (!_interaction.InRangeUnobstructed(args.Actor, ent.Owner))
+        if (!Enum.TryParse<VgIcecreamVatAction>(args.Action, true, out var action)
+            || !_interaction.InRangeUnobstructed(args.Actor, ent.Owner))
             return;
-        Act(ent, args.Action, args.Reagent, args.Amount, args.Actor);
-        UpdateUi(ent);
+        args.TryGetString("id", out var reagent);
+        args.TryGetFloat("amount", out var amount);
+        Act(ent, action, reagent, amount, args.Actor);
     }
 
     public void Act(Entity<VgIcecreamVatComponent> ent, VgIcecreamVatAction action, string? reagent, float amount, EntityUid? user)
@@ -267,26 +271,36 @@ public sealed class VgIcecreamVatSystem : EntitySystem
         _solutions.TryAddReagent(to, reagent, moved, out _, temperature);
     }
 
-    private List<VgIcecreamReagent> List(Entity<SolutionComponent>? soln)
+    private List<object> List(Entity<SolutionComponent>? soln)
     {
         if (soln == null)
             return new();
         return soln.Value.Comp.Solution.Contents
-            .Select(r => new VgIcecreamReagent(r.Reagent.Prototype,
-                _proto.TryIndex<ReagentPrototype>(r.Reagent.Prototype, out var p) ? p.LocalizedName : r.Reagent.Prototype,
-                r.Quantity.Float()))
+            .Select(r => (object) new
+            {
+                Id = (string) r.Reagent.Prototype,
+                Name = _proto.TryIndex<ReagentPrototype>(r.Reagent.Prototype, out var p) ? p.LocalizedName : (string) r.Reagent.Prototype,
+                Volume = MathF.Round(r.Quantity.Float(), 2),
+            })
             .ToList();
     }
 
     private void UpdateUi(Entity<VgIcecreamVatComponent> ent)
     {
+        _vgui.Update(ent);
+    }
+
+    private void OnVgUiData(Entity<VgIcecreamVatComponent> ent, ref VgUiDataEvent args)
+    {
         var toAdd = Solution(ent, ent.Comp.ToAdd);
-        _ui.SetUiState(ent.Owner, VgIcecreamVatUiKey.Key, new VgIcecreamVatState(
-            Beaker(ent) != null,
-            List(BeakerSolution(ent)),
-            List(toAdd),
-            toAdd?.Comp.Solution.Volume.Float() ?? 0,
-            List(Solution(ent, ent.Comp.Solution))));
+        args.Data = new
+        {
+            HasBeaker = Beaker(ent) != null,
+            Beaker = List(BeakerSolution(ent)),
+            ToAdd = List(toAdd),
+            ToAddVolume = toAdd?.Comp.Solution.Volume.Float() ?? 0,
+            Vat = List(Solution(ent, ent.Comp.Solution)),
+        };
     }
 
     /// <summary>vg13 icecream update_icon(): the filling is the colour of its reagents.</summary>

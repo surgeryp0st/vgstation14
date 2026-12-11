@@ -1,0 +1,6 @@
+prompt: Select production.
+choices:
+- id: a
+  label: Donut
+- id: b
+  label: Cookie

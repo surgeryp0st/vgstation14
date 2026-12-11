@@ -32,8 +32,15 @@
   - type: VgIcecreamVat
   - type: UserInterface
     interfaces:
-      enum.VgIcecreamVatUiKey.Key:
-        type: VgIcecreamVatBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: icecream_vat
+    title: Cream-Master Deluxe
+    width: 700
+    height: 400
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: Metallic

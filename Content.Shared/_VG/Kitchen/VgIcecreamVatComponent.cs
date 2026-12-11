@@ -53,36 +53,7 @@ public sealed partial class VgIcecreamComponent : Component
     public Color Color = Color.White;
 }
 
-[Serializable, NetSerializable]
-public enum VgIcecreamVatUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
-public sealed class VgIcecreamReagent(string id, string name, float quantity)
-{
-    public string Id = id;
-    public string Name = name;
-    public float Quantity = quantity;
-}
-
-[Serializable, NetSerializable]
-public sealed class VgIcecreamVatState(
-    bool hasBeaker,
-    List<VgIcecreamReagent> beaker,
-    List<VgIcecreamReagent> toAdd,
-    float toAddVolume,
-    List<VgIcecreamReagent> vat) : BoundUserInterfaceState
-{
-    public bool HasBeaker = hasBeaker;
-    public List<VgIcecreamReagent> Beaker = beaker;
-    public List<VgIcecreamReagent> ToAdd = toAdd;
-    public float ToAddVolume = toAddVolume;
-    public List<VgIcecreamReagent> Vat = vat;
-}
-
-[Serializable, NetSerializable]
+/// <summary>vg13 Topic()'s links; the VGUI action is the name in lower case.</summary>
 public enum VgIcecreamVatAction : byte
 {
     /// <summary>Beaker to the vat (a reagent it has) or the ice cream.</summary>
@@ -97,14 +68,4 @@ public enum VgIcecreamVatAction : byte
     /// <summary>The "Chocolate Cone" link: vg13's icecreamcup.</summary>
     Cup,
     Cone,
-}
-
-[Serializable, NetSerializable]
-public sealed class VgIcecreamVatMessage(VgIcecreamVatAction action, string? reagent = null, float amount = 0) : BoundUserInterfaceMessage
-{
-    public VgIcecreamVatAction Action = action;
-    public string? Reagent = reagent;
-
-    /// <summary>Units, or 0 for all of it.</summary>
-    public float Amount = amount;
 }

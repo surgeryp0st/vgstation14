@@ -116,8 +116,12 @@ public sealed class VgUiRenderer(VgUiView view)
             }
             if (node.Tag == "br")
             {
-                if (run.Count == 0)
+                // A break with nothing before it on its line (HTML's <br><br>) leaves an empty line.
+                if (run.All(n => n.IsText && string.IsNullOrWhiteSpace(n.Text)))
+                {
+                    run.Clear();
                     builders.Add(o => Reuse(o, "br", () => new Control { MinHeight = 16 }));
+                }
                 EndRun();
                 continue;
             }
