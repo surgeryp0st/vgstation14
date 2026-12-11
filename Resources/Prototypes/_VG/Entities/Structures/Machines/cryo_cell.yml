@@ -65,8 +65,15 @@
       path: /Audio/_VG/Machines/bubbles.ogg
   - type: UserInterface
     interfaces:
-      enum.VgCryoCellUiKey.Key:
-        type: VgCryoCellBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: cryo
+    title: Cryo Cell Control System
+    width: 520
+    height: 410
   - type: Physics
     bodyType: Static
   - type: GuideHelp

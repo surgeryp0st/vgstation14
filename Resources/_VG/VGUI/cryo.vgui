@@ -1,0 +1,57 @@
+<!-- vg13's cryo cell (nano/templates/cryo.tmpl). Data: VgCryoCellSystem.OnVgUiData. -->
+<h3>Cryo Cell Status</h3>
+<panel>
+  {{if !hasOccupant}}
+    <row wide>Cell Unoccupied
+    </row>
+  {{else}}
+    <row wide>{{occupant.name}} =&gt; 
+      {{if occupant.stat == 0}} <good>Conscious</good>
+      {{else if occupant.stat == 1}} <average>Unconscious</average>
+      {{else}} <bad>DEAD</bad>
+      {{/if}}
+    </row>
+    {{if occupant.stat < 2}}
+      <row label="Health:" labelwidth="138">
+        {{if occupant.health >= 0}} <bar value="{{occupant.health}}" min="0" max="{{occupant.maxHealth}}" color="good"/>
+        {{else}} <bar value="{{occupant.health}}" min="0" max="{{occupant.minHealth}}" color="average"/>
+        {{/if}}{{round(occupant.health)}}
+      </row>
+      <row label="=&gt; Brute Damage:" labelwidth="138"><bar value="{{occupant.bruteLoss}}" min="0" max="{{occupant.maxHealth}}" color="bad"/>{{round(occupant.bruteLoss)}}
+      </row>
+      <row label="=&gt; Resp. Damage:" labelwidth="138"><bar value="{{occupant.oxyLoss}}" min="0" max="{{occupant.maxHealth}}" color="bad"/>{{round(occupant.oxyLoss)}}
+      </row>
+      <row label="=&gt; Toxin Damage:" labelwidth="138"><bar value="{{occupant.toxLoss}}" min="0" max="{{occupant.maxHealth}}" color="bad"/>{{round(occupant.toxLoss)}}
+      </row>
+      <row label="=&gt; Burn Severity:" labelwidth="138"><bar value="{{occupant.fireLoss}}" min="0" max="{{occupant.maxHealth}}" color="bad"/>{{round(occupant.fireLoss)}}
+      </row>
+    {{/if}}
+  {{/if}}
+  <row label="Cell Temperature:" labelwidth="138"> <color value="{{cellTemperatureStatus}}">{{round(cellTemperature - 273.15)}} C ({{round(cellTemperature)}} K)</color>
+  </row>
+  {{if hasOccupant}}
+    <row label="Occupant Body Temperature:" labelwidth="138"> <color value="{{occupantTemperatureStatus}}">{{round(occupant.bodyTemperature - 273.15)}} C ({{round(occupant.bodyTemperature)}} K)</color>
+    </row>
+  {{/if}}
+</panel>
+<h3>Cryo Cell Operation</h3>
+<row label="Cryo Cell Status:"> <button act="switchOn" arg-switchOn="1" icon="power" selected="{{isOperating}}">On</button><button act="switchOff" arg-switchOff="1" icon="close" selected="{{!isOperating}}">Off</button>  <button act="ejectOccupant" arg-ejectOccupant="1" icon="arrowreturnthick-1-s" enabled="{{hasContents}}">Eject Occupant</button>
+</row>
+<row wide> 
+</row>
+<row label="Beaker:">
+  {{if isBeakerLoaded}} {{if beakerLabel}}{{beakerLabel}}{{else}}<average>No label</average>{{/if}}<br/>
+    {{if beakerVolume}} <highlight>{{beakerVolume}} units remaining</highlight><br/>
+    {{else}} <bad>Beaker is empty</bad>
+    {{/if}}
+  {{else}} <bad><i>No beaker loaded</i></bad>
+  {{/if}}  <button act="ejectBeaker" arg-ejectBeaker="1" icon="eject" enabled="{{isBeakerLoaded}}">Eject Beaker</button>
+</row>
+{{if ejecting}}
+  <vbox>
+    <vbox>
+      <h1>Regulating Body Temperature</h1>
+      <h3>Please standby while a safe temperature is reached.</h3>
+    </vbox>
+  </vbox>
+{{/if}}

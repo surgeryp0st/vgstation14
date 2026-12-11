@@ -1,3 +1,4 @@
+using Content.Server._VG.VGUI;
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Atmos.Components;
 using Content.Server.Atmos.Piping.Unary.EntitySystems;
@@ -11,6 +12,7 @@ using Content.Shared._VG.Combat;
 using Content.Shared._VG.Medical;
 using Content.Shared._VG.Popups;
 using Content.Shared._VG.Status;
+using Content.Shared._VG.VGUI;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Atmos;
 using Content.Shared.Audio;
@@ -72,7 +74,7 @@ public sealed class VgCryoCellSystem : SharedVgCryoCellSystem
     [Dependency] private TemperatureSystem _temperature = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TurfSystem _turf = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgUiSystem _vgui = default!;
     [Dependency] private VgGrabSystem _grab = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
     [Dependency] private VgSleeperSystem _sleeper = default!;
@@ -98,9 +100,8 @@ public sealed class VgCryoCellSystem : SharedVgCryoCellSystem
         SubscribeLocalEvent<VgCryoCellComponent, EntInsertedIntoContainerMessage>(OnInserted);
         SubscribeLocalEvent<VgCryoCellComponent, EntRemovedFromContainerMessage>(OnRemoved);
         SubscribeLocalEvent<VgCryoCellComponent, EntityTerminatingEvent>(OnTerminating);
-        SubscribeLocalEvent<VgCryoCellComponent, VgCryoCellSwitchMessage>(OnSwitch);
-        SubscribeLocalEvent<VgCryoCellComponent, VgCryoCellEjectOccupantMessage>(OnEjectOccupant);
-        SubscribeLocalEvent<VgCryoCellComponent, VgCryoCellEjectBeakerMessage>(OnEjectBeaker);
+        SubscribeLocalEvent<VgCryoCellComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgCryoCellComponent, VgUiActionEvent>(OnVgUiAction);
         SubscribeLocalEvent<VgInsideCryoCellComponent, AtmosExposedGetAirEvent>(OnGetAir);
     }
 
@@ -652,8 +653,7 @@ public sealed class VgCryoCellSystem : SharedVgCryoCellSystem
         if (Occupant(ent) == user || !_actionBlocker.CanInteract(user, ent))
             return;
 
-        _ui.OpenUi(ent.Owner, VgCryoCellUiKey.Key, user);
-        UpdateUi(ent);
+        _vgui.Open(ent, user);
     }
 
     public void SetOn(Entity<VgCryoCellComponent> ent, bool on)
@@ -665,28 +665,25 @@ public sealed class VgCryoCellSystem : SharedVgCryoCellSystem
         UpdateUi(ent);
     }
 
-    private void OnSwitch(Entity<VgCryoCellComponent> ent, ref VgCryoCellSwitchMessage args)
+    /// <summary>vg13 Topic(): switchOn, switchOff, ejectOccupant and ejectBeaker, not from inside.</summary>
+    private void OnVgUiAction(Entity<VgCryoCellComponent> ent, ref VgUiActionEvent args)
     {
         if (Occupant(ent) == args.Actor)
             return;
 
-        SetOn(ent, args.On);
-    }
-
-    private void OnEjectOccupant(Entity<VgCryoCellComponent> ent, ref VgCryoCellEjectOccupantMessage args)
-    {
-        if (Occupant(ent) == args.Actor)
-            return;
-
-        GoOut(ent, args.Actor);
-    }
-
-    private void OnEjectBeaker(Entity<VgCryoCellComponent> ent, ref VgCryoCellEjectBeakerMessage args)
-    {
-        if (Occupant(ent) == args.Actor)
-            return;
-
-        Detach(ent);
+        switch (args.Action)
+        {
+            case "switchOn":
+            case "switchOff":
+                SetOn(ent, args.Action == "switchOn");
+                break;
+            case "ejectOccupant":
+                GoOut(ent, args.Actor);
+                break;
+            case "ejectBeaker":
+                Detach(ent);
+                break;
+        }
     }
 
     /// <summary>
@@ -724,46 +721,56 @@ public sealed class VgCryoCellSystem : SharedVgCryoCellSystem
 
     public void UpdateUi(Entity<VgCryoCellComponent> ent)
     {
-        if (!_ui.IsUiOpen(ent.Owner, VgCryoCellUiKey.Key))
-            return;
-
-        _ui.SetUiState(ent.Owner, VgCryoCellUiKey.Key, State(ent));
+        _vgui.Update(ent);
     }
 
-    public VgCryoCellState State(Entity<VgCryoCellComponent> ent)
+    /// <summary>vg13 ui_interact()'s data for cryo.tmpl, with its field names.</summary>
+    private void OnVgUiData(Entity<VgCryoCellComponent> ent, ref VgUiDataEvent args)
     {
-        var state = new VgCryoCellState
+        var cellTemperature = Air(ent)?.Temperature ?? Atmospherics.T20C;
+        var data = new Dictionary<string, object?>
         {
-            On = ent.Comp.On,
-            Ejecting = ent.Comp.Ejecting,
-            HasContents = Slot(ent).ContainedEntity != null,
-            MaxHealth = VgSleeperSystem.MaxHealth,
-            MinHealth = MinHealth,
-            CellTemperature = Air(ent)?.Temperature ?? Atmospherics.T20C,
+            ["isOperating"] = ent.Comp.On,
+            ["ejecting"] = ent.Comp.Ejecting,
+            ["hasOccupant"] = false,
+            ["hasContents"] = Slot(ent).ContainedEntity != null,
+            ["cellTemperature"] = cellTemperature,
+            // vg13: above 0 C bad, above 225 K average.
+            ["cellTemperatureStatus"] = cellTemperature > Atmospherics.T0C ? "bad" : cellTemperature > 225 ? "average" : "good",
+            ["occupantTemperatureStatus"] = "bad",
+            ["isBeakerLoaded"] = false,
         };
 
         if (Occupant(ent) is { } occupant)
         {
             var damage = Damage(occupant);
-            state.HasOccupant = true;
-            state.OccupantName = Identity.Name(occupant, EntityManager);
-            state.Stat = _sleeper.Stat(occupant);
-            state.Health = _sleeper.Health(occupant);
-            state.Brute = damage.GetValueOrDefault("Brute");
-            state.Oxygen = damage.GetValueOrDefault("Oxygen");
-            state.Toxin = damage.GetValueOrDefault("Toxin");
-            state.Burn = damage.GetValueOrDefault("Burn");
-            state.BodyTemperature = BodyTemperature(occupant) ?? 0;
+            var body = BodyTemperature(occupant) ?? 0;
+            data["hasOccupant"] = true;
+            data["occupant"] = new Dictionary<string, object>
+            {
+                ["name"] = Identity.Name(occupant, EntityManager),
+                ["stat"] = _sleeper.Stat(occupant),
+                ["health"] = _sleeper.Health(occupant),
+                ["maxHealth"] = VgSleeperSystem.MaxHealth,
+                ["minHealth"] = MinHealth,
+                ["bruteLoss"] = damage.GetValueOrDefault("Brute"),
+                ["oxyLoss"] = damage.GetValueOrDefault("Oxygen"),
+                ["toxLoss"] = damage.GetValueOrDefault("Toxin"),
+                ["fireLoss"] = damage.GetValueOrDefault("Burn"),
+                ["bodyTemperature"] = body,
+            };
+            // vg13: cryoxadone works at 170 K and under; above 31 C a regulation cycle comes before ejection.
+            data["occupantTemperatureStatus"] = body <= 170 ? "good" : body <= Atmospherics.T0C + 31 ? "average" : "bad";
         }
 
         if (Beaker(ent) is { } beaker)
         {
-            state.HasBeaker = true;
-            state.BeakerLabel = CompOrNull<LabelComponent>(beaker)?.CurrentLabel;
-            state.BeakerVolume = BeakerVolume(ent);
+            data["isBeakerLoaded"] = true;
+            data["beakerLabel"] = CompOrNull<LabelComponent>(beaker)?.CurrentLabel;
+            data["beakerVolume"] = BeakerVolume(ent);
         }
 
-        return state;
+        args.Data = data;
     }
 
     #endregion

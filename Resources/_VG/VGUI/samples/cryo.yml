@@ -1,0 +1,21 @@
+isOperating: true
+ejecting: false
+hasOccupant: true
+hasContents: true
+occupant:
+  name: John Doe
+  stat: 1
+  health: 35
+  maxHealth: 100
+  minHealth: -100
+  bruteLoss: 40
+  oxyLoss: 20
+  toxLoss: 5
+  fireLoss: 0
+  bodyTemperature: 160
+cellTemperature: 75
+cellTemperatureStatus: good
+occupantTemperatureStatus: good
+isBeakerLoaded: true
+beakerLabel: cryoxadone
+beakerVolume: 45
