@@ -52,7 +52,8 @@ public sealed class VgAutomationSystem : EntitySystem
     /// <summary>vg13 automation label.</summary>
     public const string DefaultLabel = "Unnamed Script";
 
-    private static readonly Dictionary<string, Gas> GasIds = new()
+    private static readonly Dictionary<string, Gas> GasIds = Content.Shared._VG.Atmos.Pipes.VgGasIds.Ids;
+    private static readonly Dictionary<string, Gas> UnusedGasIds = new()
     {
         ["oxygen"] = Gas.Oxygen,
         ["nitrogen"] = Gas.Nitrogen,

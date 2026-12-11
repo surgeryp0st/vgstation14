@@ -472,6 +472,14 @@ public sealed partial class VgPipeNetSystem : EntitySystem
 
             var (dev, index) = devicePorts.Pop();
             var devComp = Comp<VgAtmosComponent>(dev);
+            if (devComp.Groups is { } groups && index < groups.Length)
+            {
+                for (var other = 0; other < groups.Length; other++)
+                {
+                    if (other != index && groups[other] == groups[index])
+                        AddPort((dev, other));
+                }
+            }
             foreach (var (p, neighbour) in devComp.Links)
             {
                 if (p != index || !TryComp<VgAtmosComponent>(neighbour, out var neighbourComp))
@@ -495,6 +503,8 @@ public sealed partial class VgPipeNetSystem : EntitySystem
             var comp = Comp<VgAtmosComponent>(device);
             if (port < comp.Air.Length)
                 net.Gases.Add(comp.Air[port]);
+            if (port == 0 && comp.Extra != null)
+                net.Gases.Add(comp.Extra);
         }
         net.Volume = net.Gases.Sum(g => g.Volume);
         return net;

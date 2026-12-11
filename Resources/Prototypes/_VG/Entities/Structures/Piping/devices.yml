@@ -1,0 +1,451 @@
+# vg13's atmos devices (ATMOSPHERICS/components) on vg13's pipe networks: see VgAtmosDeviceSystem. A device's rotation
+# is its vg13 dir; binary devices take in behind and put out ahead, trinary ones take port 2 on their right.
+
+- type: entity
+  abstract: true
+  parent: VgAtmosBase
+  id: VgAtmosDeviceBase
+  components:
+  - type: VgAtmos
+    pipe: false
+    volume: 200
+  - type: VgIdTag
+
+- type: entity
+  abstract: true
+  id: VgAtmosPowered
+  components:
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: ExtensionCableReceiver
+
+- type: entity
+  parent: [ VgAtmosDeviceBase, VgAtmosPowered ]
+  id: VgAtmosVentPump
+  name: Air Vent
+  description: Has a valve and pump attached to it.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/vent_pump.rsi
+    state: base_s
+  - type: VgAtmos
+    pipe: false
+    shape: Unary
+    rsi: _VG/obj/atmospherics/vent_pump.rsi
+    itemState: uvent
+    iconState: base
+    volume: 400
+  - type: VgVentPump
+
+- type: entity
+  parent: VgAtmosVentPump
+  id: VgAtmosVentPumpOn
+  suffix: On
+  components:
+  - type: VgVentPump
+    on: true
+
+- type: entity
+  parent: VgAtmosVentPump
+  id: VgAtmosVentPumpSiphon
+  suffix: Siphon
+  components:
+  - type: VgVentPump
+    release: false
+
+- type: entity
+  parent: VgAtmosVentPump
+  id: VgAtmosVentPumpSiphonOn
+  suffix: Siphon, On
+  components:
+  - type: VgVentPump
+    release: false
+    on: true
+
+- type: entity
+  parent: VgAtmosVentPump
+  id: VgAtmosVentPumpHighVolume
+  name: Large Air Vent
+  components:
+  - type: VgAtmos
+    pipe: false
+    shape: Unary
+    rsi: _VG/obj/atmospherics/vent_pump.rsi
+    itemState: uvent
+    iconState: base
+    volume: 1000
+
+- type: entity
+  parent: [ VgAtmosDeviceBase, VgAtmosPowered ]
+  id: VgAtmosScrubber
+  name: Air Scrubber
+  description: Has a valve and pump attached to it.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/vent_scrubber.rsi
+    state: hoff_s
+  - type: VgAtmos
+    pipe: false
+    shape: Unary
+    rsi: _VG/obj/atmospherics/vent_scrubber.rsi
+    itemState: scrubber
+    iconState: hoff
+  - type: VgScrubber
+
+- type: entity
+  parent: VgAtmosScrubber
+  id: VgAtmosScrubberOn
+  suffix: On
+  components:
+  - type: VgScrubber
+    on: true
+
+- type: entity
+  parent: [ VgAtmosDeviceBase, VgAtmosPowered ]
+  id: VgAtmosInjector
+  name: Air Injector
+  description: Has a valve and pump attached to it.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/outlet_injector.rsi
+    state: hoff_s
+  - type: VgAtmos
+    pipe: false
+    shape: Unary
+    rsi: _VG/obj/atmospherics/outlet_injector.rsi
+    itemState: injector
+    iconState: hoff
+  - type: VgInjector
+
+- type: entity
+  parent: VgAtmosInjector
+  id: VgAtmosInjectorOn
+  suffix: On
+  components:
+  - type: VgInjector
+    on: true
+
+- type: entity
+  parent: VgAtmosDeviceBase
+  id: VgAtmosConnector
+  name: Connector Port
+  description: For connecting portables devices related to atmospherics control.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/portables_connector.rsi
+    state: intact_s
+  - type: VgAtmos
+    pipe: false
+    shape: Unary
+    rsi: _VG/obj/atmospherics/portables_connector.rsi
+    itemState: connector
+    iconState: intact
+  - type: VgConnector
+  - type: GasPort
+
+- type: entity
+  parent: VgAtmosDeviceBase
+  id: VgAtmosPassiveVent
+  name: Vent
+  description: A large air vent.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/pipe_vent.rsi
+    state: base_s
+  - type: VgAtmos
+    pipe: false
+    shape: Unary
+    rsi: _VG/obj/atmospherics/pipe_vent.rsi
+    itemState: passive_vent
+    iconState: base
+    volume: 500
+  - type: VgPassiveVent
+
+- type: entity
+  parent: VgAtmosDeviceBase
+  id: VgAtmosDualPortVent
+  name: Dual Port Air Vent
+  description: Has a valve and pump attached to it. There are two ports.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/dp_vent_pump.rsi
+    state: hoff_s
+  - type: VgAtmos
+    pipe: false
+    shape: Binary
+    rsi: _VG/obj/atmospherics/dp_vent_pump.rsi
+    itemState: dual_port_vent
+    iconState: hoff
+  - type: VgDualPortVent
+
+- type: entity
+  parent: [ VgAtmosDeviceBase, VgAtmosPowered ]
+  id: VgAtmosPump
+  name: Gas pump
+  description: A pump.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/pump.rsi
+    state: intact_off_s
+  - type: VgAtmos
+    pipe: false
+    shape: Binary
+    rsi: _VG/obj/atmospherics/pump.rsi
+    itemState: pump
+    iconState: intact_off
+  - type: VgGasPump
+  - type: VgNanoUi
+    template: atmos_pump
+    width: 420
+    height: 130
+  - type: UserInterface
+    interfaces:
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        requireInputValidation: false
+
+- type: entity
+  parent: VgAtmosPump
+  id: VgAtmosPumpOn
+  suffix: On
+  components:
+  - type: VgGasPump
+    on: true
+
+- type: entity
+  parent: [ VgAtmosDeviceBase, VgAtmosPowered ]
+  id: VgAtmosVolumePump
+  name: Volumetric gas pump
+  description: A volumetric pump.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/volume_pump.rsi
+    state: intact_off_s
+  - type: VgAtmos
+    pipe: false
+    shape: Binary
+    rsi: _VG/obj/atmospherics/volume_pump.rsi
+    itemState: volumepump
+    iconState: intact_off
+  - type: VgVolumePump
+  - type: VgNanoUi
+    template: atmos_pump
+    width: 420
+    height: 130
+  - type: UserInterface
+    interfaces:
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        requireInputValidation: false
+
+- type: entity
+  parent: VgAtmosVolumePump
+  id: VgAtmosVolumePumpOn
+  suffix: On
+  components:
+  - type: VgVolumePump
+    on: true
+
+- type: entity
+  parent: VgAtmosDeviceBase
+  id: VgAtmosPassiveGate
+  name: Passive gate
+  description: A one-way gas valve that does not require power.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/passive_gate.rsi
+    state: intact_off_s
+  - type: VgAtmos
+    pipe: false
+    shape: Binary
+    rsi: _VG/obj/atmospherics/passive_gate.rsi
+    itemState: passivegate
+    iconState: intact_off
+  - type: VgPassiveGate
+
+- type: entity
+  parent: VgAtmosDeviceBase
+  id: VgAtmosValve
+  name: manual valve
+  description: A pipe valve.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/valve.rsi
+    state: hvalve0_s
+  - type: VgAtmos
+    pipe: false
+    shape: Binary
+    rsi: _VG/obj/atmospherics/valve.rsi
+    itemState: mvalve
+    iconState: hvalve0
+  - type: VgValve
+
+- type: entity
+  parent: VgAtmosValve
+  id: VgAtmosValveOpen
+  suffix: Open
+  components:
+  - type: VgValve
+    open: true
+
+- type: entity
+  parent: [ VgAtmosDeviceBase, VgAtmosPowered ]
+  id: VgAtmosDigitalValve
+  name: digital valve
+  description: A digitally controlled valve.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/digital_valve.rsi
+    state: hvalve0_s
+  - type: VgAtmos
+    pipe: false
+    shape: Binary
+    rsi: _VG/obj/atmospherics/digital_valve.rsi
+    itemState: dvalve
+    iconState: hvalve0
+  - type: VgValve
+    digital: true
+
+- type: entity
+  parent: VgAtmosDigitalValve
+  id: VgAtmosDigitalValveOpen
+  suffix: Open
+  components:
+  - type: VgValve
+    digital: true
+    open: true
+
+- type: entity
+  parent: VgAtmosDeviceBase
+  id: VgAtmosTValve
+  name: manual switching valve
+  description: A pipe valve.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/valve.rsi
+    state: tvalve0_s
+  - type: VgAtmos
+    pipe: false
+    shape: Trinary
+    rsi: _VG/obj/atmospherics/valve.rsi
+    itemState: mtvalve
+    iconState: tvalve0
+  - type: VgTValve
+
+- type: entity
+  parent: VgAtmosTValve
+  id: VgAtmosTValveMirrored
+  suffix: Mirrored
+  components:
+  - type: VgAtmos
+    pipe: false
+    shape: TrinaryMirrored
+    rsi: _VG/obj/atmospherics/valve.rsi
+    itemState: mtvalve
+    iconState: tvalvem0
+
+- type: entity
+  parent: [ VgAtmosDeviceBase, VgAtmosPowered ]
+  id: VgAtmosDigitalTValve
+  name: digital switching valve
+  description: A digitally controlled valve.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/digital_valve.rsi
+    state: tvalve0_s
+  - type: VgAtmos
+    pipe: false
+    shape: Trinary
+    rsi: _VG/obj/atmospherics/digital_valve.rsi
+    itemState: dtvalve
+    iconState: tvalve0
+  - type: VgTValve
+    digital: true
+
+- type: entity
+  parent: VgAtmosDigitalTValve
+  id: VgAtmosDigitalTValveMirrored
+  suffix: Mirrored
+  components:
+  - type: VgAtmos
+    pipe: false
+    shape: TrinaryMirrored
+    rsi: _VG/obj/atmospherics/digital_valve.rsi
+    itemState: dtvalve
+    iconState: tvalvem0
+
+- type: entity
+  parent: [ VgAtmosDeviceBase, VgAtmosPowered ]
+  id: VgAtmosFilter
+  name: Gas filter
+  description: A gas filter.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/filter.rsi
+    state: hintact_off_s
+  - type: VgAtmos
+    pipe: false
+    shape: Trinary
+    rsi: _VG/obj/atmospherics/filter.rsi
+    itemState: filter
+    iconState: hintact_off
+  - type: VgGasFilter
+  - type: VgNanoUi
+    template: atmos_filter
+    width: 420
+    height: 330
+  - type: UserInterface
+    interfaces:
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        requireInputValidation: false
+
+- type: entity
+  parent: VgAtmosFilter
+  id: VgAtmosFilterMirrored
+  suffix: Mirrored
+  components:
+  - type: VgAtmos
+    pipe: false
+    shape: TrinaryMirrored
+    rsi: _VG/obj/atmospherics/filter.rsi
+    itemState: filter
+    iconState: hintactm_off
+
+- type: entity
+  parent: [ VgAtmosDeviceBase, VgAtmosPowered ]
+  id: VgAtmosMixer
+  name: Gas mixer
+  description: A gas mixer.
+  components:
+  - type: Icon
+    sprite: _VG/obj/atmospherics/mixer.rsi
+    state: intact_off_s
+  - type: VgAtmos
+    pipe: false
+    shape: Trinary
+    rsi: _VG/obj/atmospherics/mixer.rsi
+    itemState: mixer
+    iconState: intact_off
+  - type: VgGasMixer
+  - type: VgNanoUi
+    template: atmos_mixer
+    width: 460
+    height: 170
+  - type: UserInterface
+    interfaces:
+      enum.VgNanoUiKey.Key:
+        type: VgNanoBoundUserInterface
+        requireInputValidation: false
+
+- type: entity
+  parent: VgAtmosMixer
+  id: VgAtmosMixerMirrored
+  suffix: Mirrored
+  components:
+  - type: VgAtmos
+    pipe: false
+    shape: TrinaryMirrored
+    rsi: _VG/obj/atmospherics/mixer.rsi
+    itemState: mixer
+    iconState: intactm_off

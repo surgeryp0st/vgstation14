@@ -1,0 +1,8 @@
+<!-- vg13 binary/pump interact() and binary/volume_pump interact(). Data: VgAtmosDeviceSystem.Ui. -->
+<row label="Power:" labelwidth="160"><button act="power" selected="{{on}}">{{on ? 'On' : 'Off'}}</button></row>
+<row label="{{label}}" labelwidth="160">
+  <hbox gap="4" valign="center">
+    <b>{{value}} {{unit}}</b>
+    <input act="set" placeholder="0-{{max}}" width="90"/>
+  </hbox>
+</row>

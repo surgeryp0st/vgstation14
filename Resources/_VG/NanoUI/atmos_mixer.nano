@@ -1,0 +1,22 @@
+<!-- vg13 trinary/mixer attack_hand(). Data: VgAtmosDeviceSystem.Ui. -->
+<row label="Power:" labelwidth="200"><button act="power" selected="{{on}}">{{on ? 'On' : 'Off'}}</button></row>
+<row label="Desirable output pressure:" labelwidth="200">
+  <hbox gap="4" valign="center">
+    <b>{{target}} kPa</b>
+    <input act="set" placeholder="0-4500" width="90"/>
+  </hbox>
+</row>
+<row label="Node 1 ({{dir1}}) Concentration:" labelwidth="200">
+  <hbox gap="2" valign="center">
+    <button act="node1" arg-d="-0.1">-</button><button act="node1" arg-d="-0.01">-</button>
+    <b>{{node1}} ({{node1Percent}}%)</b>
+    <button act="node1" arg-d="0.01">+</button><button act="node1" arg-d="0.1">+</button>
+  </hbox>
+</row>
+<row label="Node 2 ({{dir2}}) Concentration:" labelwidth="200">
+  <hbox gap="2" valign="center">
+    <button act="node1" arg-d="0.1">-</button><button act="node1" arg-d="0.01">-</button>
+    <b>{{node2}} ({{node2Percent}}%)</b>
+    <button act="node1" arg-d="-0.01">+</button><button act="node1" arg-d="-0.1">+</button>
+  </hbox>
+</row>

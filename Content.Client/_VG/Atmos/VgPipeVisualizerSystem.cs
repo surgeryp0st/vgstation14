@@ -69,7 +69,7 @@ public sealed partial class VgPipeVisualizerSystem : EntitySystem
     /// <summary>vg13 hide(): below the floor and the tile has one.</summary>
     private bool Covered(VgAtmosComponent comp, TransformComponent xform)
     {
-        return comp.Hidden && xform.Anchored && xform.GridUid is { } grid && TryComp<MapGridComponent>(grid, out var gridComp) &&
+        return comp.Pipe && comp.Hidden && xform.Anchored && xform.GridUid is { } grid && TryComp<MapGridComponent>(grid, out var gridComp) &&
                _subFloor.HasFloorCover(grid, gridComp, _maps.TileIndicesFor(grid, gridComp, xform.Coordinates));
     }
 

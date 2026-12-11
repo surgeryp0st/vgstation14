@@ -82,6 +82,17 @@ public sealed partial class VgAtmosComponent : Component
     [ViewVariables]
     public List<(int Port, EntityUid Node)> Links = new();
 
+    /// <summary>
+    ///     Server: ports in the same group are one network (an open valve's two sides; a switching valve's joined pair).
+    ///     Null: each port its own.
+    /// </summary>
+    [ViewVariables]
+    public int[]? Groups;
+
+    /// <summary>Server: a portable's air on port 0's network (vg13 connector return_network_air()).</summary>
+    [ViewVariables]
+    public GasMixture? Extra;
+
     /// <summary>Server: a device's mixture at each port (vg13 air_contents, air1, air2, air3).</summary>
     [ViewVariables]
     public GasMixture[] Air = [];
