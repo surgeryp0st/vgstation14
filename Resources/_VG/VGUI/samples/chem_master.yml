@@ -1,0 +1,25 @@
+hasContainer: true
+container:
+- id: Bicaridine
+  name: bicaridine
+  volume: 30
+  desc: Heals brute.
+  heat: 1
+buffer:
+- id: Kelotane
+  name: kelotane
+  volume: 15
+  desc: Heals burns.
+  heat: 1
+toBeaker: true
+slurpToContainer: false
+slurpables: []
+pillSprite: 3
+condi: false
+pillBottle: pill bottle
+pillBottleCount: 2
+pillBottleSlots: 14
+maxPillCount: 20
+maxPillSize: 50
+maxBottleSize: 30
+defaultName: kelotane

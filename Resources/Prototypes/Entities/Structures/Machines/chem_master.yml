@@ -47,12 +47,18 @@
         sound:
           collection: MetalGlassBreak
   - type: ActivatableUI
-    key: enum.VgChemMasterUiKey.Key # VG
+    key: enum.VgUiKey.Key # VG
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
-      enum.VgChemMasterUiKey.Key: # VG
-        type: VgChemMasterBoundUserInterface
+      enum.VgUiKey.Key: # VG
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi # VG: vg13's chem_master browse() page
+    template: chem_master
+    width: 475
+    height: 500
   - type: ApcPowerReceiver
     powerLoad: 250
   - type: Appearance

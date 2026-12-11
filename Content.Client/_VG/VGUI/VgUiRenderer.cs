@@ -688,6 +688,20 @@ public sealed class VgUiRenderer(VgUiView view)
         var text = node.InnerText().Trim();
         var icon = node.AttrText("icon");
         var texture = icon.Length > 0 ? VgUiStyle.RsiState(VgUiStyle.IconRsi, icon) : null;
+        var iconSize = 18f;
+        var iconScale = 1f;
+        if (node.Has("rsi"))
+        {
+            // An RSI state as the button's picture (vg13's links around an icon, like the chem master's pills, which
+            // vg13 blows up to 64 px and crops to 32: scale="2").
+            texture = RsiTexture(node);
+            iconSize = (float) node.AttrNumber("size", 32);
+            iconScale = (float) node.AttrNumber("scale", 1);
+        }
+        button.Icon.MinSize = new Vector2(iconSize, iconSize);
+        button.Icon.SetSize = node.Has("rsi") ? new Vector2(iconSize, iconSize) : new Vector2(float.NaN, float.NaN);
+        button.Icon.TextureScale = new Vector2(iconScale, iconScale);
+        button.Icon.RectClipContent = iconScale > 1;
         button.Icon.Texture = texture;
         button.Icon.Visible = texture != null;
         button.Label.Text = view.Confirming == button ? Loc.GetString("vgui-confirm") : text;
@@ -888,9 +902,28 @@ public sealed class VgUiRenderer(VgUiView view)
         return rect;
     }
 
+    /// <summary>An RSI state (<c>rsi="_VG/obj/pills.rsi" state="pill3"</c>, under /Textures).</summary>
+    private static Texture? RsiTexture(VgUiNode node)
+    {
+        var rsi = node.AttrText("rsi").TrimStart('/');
+        if (rsi.StartsWith("Textures/"))
+            rsi = rsi["Textures/".Length..];
+        return VgUiStyle.RsiState(new Robust.Shared.Utility.ResPath("/Textures/" + rsi), node.AttrText("state"));
+    }
+
     private Control Sprite(VgUiNode node, Control? old)
     {
         var scale = (float) node.AttrNumber("scale", 1);
+        if (node.Has("rsi"))
+        {
+            var rect = Reuse(old, "sprite:rsi", () => new TextureRect { Stretch = TextureRect.StretchMode.KeepCentered });
+            var rsiSize = (float) node.AttrNumber("size", 32) * scale;
+            rect.SetSize = new Vector2(rsiSize, rsiSize);
+            rect.TextureScale = new Vector2(scale, scale);
+            rect.Texture = RsiTexture(node);
+            return rect;
+        }
+
         var entity = node.Attr("entity");
         if (entity.Kind == VgUiKind.Entity)
         {

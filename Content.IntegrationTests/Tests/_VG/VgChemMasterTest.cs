@@ -113,7 +113,7 @@ public sealed class VgChemMasterTest
     }
 }
 
-/// <summary>The ChemMaster's window opens with a beaker in, and its eject button gives the beaker back.</summary>
+/// <summary>The ChemMaster's window (chem_master.vgui) opens with a beaker in and draws, and its eject link gives the beaker back.</summary>
 public sealed class VgChemMasterWindowTest : Interaction.InteractionTest
 {
     [Test]
@@ -126,7 +126,14 @@ public sealed class VgChemMasterWindowTest : Interaction.InteractionTest
         Assert.That(HandSys.GetActiveItem((SPlayer, Hands)), Is.Null);
 
         await Interact();
-        await ClickControl<Content.Client._VG.Chemistry.VgChemMasterWindow>(nameof(Content.Client._VG.Chemistry.VgChemMasterWindow.EjectButton));
+        await RunTicks(5);
+        await Client.WaitAssertion(() =>
+        {
+            Assert.That(CEntMan.System<SharedUserInterfaceSystem>().TryGetOpenUi(CTarget!.Value, Content.Shared._VG.VGUI.VgUiKey.Key,
+                out Content.Client._VG.VGUI.VgUiBoundUserInterface? bui), "the window opened");
+            Assert.That(bui!.Window!.View.Errors, Is.Empty, "the template draws without errors");
+        });
+        await SendBui(Content.Shared._VG.VGUI.VgUiKey.Key, new Content.Shared._VG.VGUI.VgUiActionMessage("eject", new()));
         await RunTicks(5);
         Assert.That(HandSys.GetActiveItem((SPlayer, Hands)), Is.Not.Null);
         AssertPrototype("Beaker", FromServer(HandSys.GetActiveItem((SPlayer, Hands))));

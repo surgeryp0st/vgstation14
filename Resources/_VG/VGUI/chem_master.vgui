@@ -1,0 +1,107 @@
+<!-- vg13's ChemMaster and CondiMaster (code/modules/reagents/machinery/chem_master.dm attack_hand(), html/browser/chem_master.css), its input() boxes drawn in the window. Data: VgChemMasterSystem.OnVgUiData. -->
+<theme name="browser"/>
+<define name="reagentline" params="r verb">
+  <hbox valign="center">
+    <flow width="58%">{{r.name}}, {{round(r.volume, 2)}} Units - <button local="analyze" value="{{r.id}}">(?)</button></flow>
+    <flow>
+      {{for a in [1, 5, 10]}}<button act="{{verb}}" arg-id="{{r.id}}" arg-amount="{{a}}">{{a}}u</button>{{/for}}
+      <button local="prompt" value="{{ {'act': verb, 'id': r.id, 'kind': 'amount'} }}">Custom</button>
+      <button act="{{verb}}" arg-id="{{r.id}}" arg-amount="{{r.volume}}">All</button>
+    </flow>
+  </hbox>
+</define>
+<define name="pillicons">
+  <divider/>
+  <button local="moreIcons" value="{{!local.moreIcons}}">Toggle Additional Pill Icons</button><br/>
+  <flow>
+    {{for n in take([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40], local.moreIcons ? 40 : 20)}}
+      <button act="pill_sprite" arg-value="{{n}}" rsi="_VG/obj/pills.rsi" state="{{'pill' + n}}" scale="2" selected="{{pillSprite == n}}"/>
+    {{/for}}
+  </flow>
+</define>
+{{if local.analyze}}
+  {{for r in where(buffer, 'id', local.analyze).length ? where(buffer, 'id', local.analyze) : where(container, 'id', local.analyze)}}
+    {{condi ? 'Condiment' : 'Chemical'}} information:<br/><br/>Name:<br/>{{r.name}}<br/><br/>Description:<br/>{{r.desc}}<br/><br/>
+    {{if !condi}}Specific heat capacity:<br/>{{r.heat}}<br/><br/><br/>{{/if}}
+  {{empty}}
+    No info. Please contact technical support if you believe this is an error.
+  {{/for}}
+  <button local="analyze" value="">(Back)</button>
+{{else if local.prompt}}
+  {{if local.prompt.kind == 'amount'}}
+    Select the amount of units to transfer.<br/>
+    <input local="promptAmount" act="{{local.prompt.act}}" arg-id="{{local.prompt.id ?? ''}}" arg-disp="{{local.prompt.disp ?? ''}}" arg-amount="{{local.promptAmount ?? '30'}}" reset="prompt promptAmount" placeholder="30" width="120"/>
+    <button act="{{local.prompt.act}}" arg-id="{{local.prompt.id ?? ''}}" arg-disp="{{local.prompt.disp ?? ''}}" arg-amount="{{local.promptAmount ?? '30'}}" reset="prompt promptAmount">OK</button>
+  {{else}}
+    {{if local.prompt.multiple}}
+      Select the number of {{local.prompt.what}}s to make.<br/>
+      <input local="promptCount" placeholder="{{local.prompt.count}}" width="120"/><br/>
+    {{/if}}
+    Name:<br/>
+    <input local="promptName" act="{{local.prompt.act}}" arg-count="{{local.promptCount ?? local.prompt.count}}" arg-name="{{local.promptName ?? ''}}" reset="prompt promptCount promptName" placeholder="{{defaultName}}" width="300"/>
+    <button act="{{local.prompt.act}}" arg-count="{{local.promptCount ?? local.prompt.count}}" arg-name="{{local.promptName ?? ''}}" reset="prompt promptCount promptName">OK</button>
+  {{/if}}
+  <button local="prompt" value="" reset="promptAmount promptCount promptName">Cancel</button>
+{{else if !hasContainer}}
+  Please insert a beaker.<br/>
+  {{if !condi}}
+    {{if pillBottle}}<button act="ejectp">Eject Pill Bottle [{{pillBottleCount}}/{{pillBottleSlots}}]</button><br/><br/>{{else}}No pill bottle inserted.<br/><br/>{{/if}}
+    <pillicons/>
+  {{/if}}
+{{else}}
+  <button act="eject">Eject beaker and Clear Buffer</button><br/>
+  {{if pillBottle}}<button act="ejectp">Eject Pill Bottle [{{pillBottleCount}}/{{pillBottleSlots}}]</button><br/><br/>{{else if !condi}}No pill bottle inserted.<br/><br/>{{/if}}
+
+  {{if !container.length}}
+    Beaker is empty.
+  {{else}}
+    <hbox valign="center">
+      <flow width="58%">Add to buffer:</flow>
+      <flow>
+        <button act="addall" arg-percent="33.333">33%</button><button act="addall" arg-percent="50">50%</button><button local="prompt" value="{{ {'act': 'addall', 'kind': 'amount'} }}">Custom</button><button act="addall" arg-percent="100">All</button>
+      </flow>
+    </hbox>
+    {{for r in container}}<reagentline r="{{r}}" verb="add"/>{{/for}}
+  {{/if}}
+
+  {{if slurpables.length}}
+    <divider/>
+    Transfer to <button act="toggle_disp">{{slurpToContainer ? 'container' : 'buffer'}}:</button><br/>
+    {{for s in slurpables}}
+      <hbox valign="center">
+        <flow width="58%">The {{s.name}}, {{s.volume}} Units - ({{s.arrow}})</flow>
+        <flow>
+          {{for a in [10, 50, 100]}}<button act="slurpall" arg-disp="{{s.id}}" arg-amount="{{a}}">{{a}}u</button>{{/for}}
+          <button local="prompt" value="{{ {'act': 'slurpall', 'disp': s.id, 'kind': 'amount'} }}">Custom</button>
+          <button act="slurpall" arg-disp="{{s.id}}" arg-percent="100">All</button>
+        </flow>
+      </hbox>
+    {{/for}}
+  {{/if}}
+
+  <divider/>
+  {{if buffer.length}}
+    <hbox valign="center">
+      <flow width="58%">Transfer to <button act="toggle">{{toBeaker ? 'beaker' : 'disposal'}}:</button></flow>
+      <flow>
+        <button act="removeall" arg-percent="33.333">33%</button><button act="removeall" arg-percent="50">50%</button><button local="prompt" value="{{ {'act': 'removeall', 'kind': 'amount'} }}">Custom</button><button act="removeall" arg-percent="100">All</button>
+      </flow>
+    </hbox>
+    {{for r in buffer}}<reagentline r="{{r}}" verb="remove"/>{{/for}}
+  {{else}}
+    Buffer is empty.<br/>
+  {{/if}}
+
+  {{if condi}}
+    <button local="prompt" value="{{ {'act': 'createbottle', 'kind': 'create', 'what': 'bottle', 'count': 1} }}">Create bottle ({{maxBottleSize}} units max)</button><br/>
+    <button local="prompt" value="{{ {'act': 'createpacket', 'kind': 'create', 'what': 'packet', 'count': 1} }}">Create packet (5 units max)</button><br/>
+    <button local="prompt" value="{{ {'act': 'createpacket', 'kind': 'create', 'what': 'packet', 'count': 10, 'multiple': true} }}">Create multiple packets (5 units max each; 10 max)</button><br/>
+  {{else}}
+    <pillicons/>
+    <divider/>
+    <button local="prompt" value="{{ {'act': 'createpill', 'kind': 'create', 'what': 'pill', 'count': 1} }}">Create single pill ({{maxPillSize}} units max)</button><br/>
+    <button local="prompt" value="{{ {'act': 'createpill', 'kind': 'create', 'what': 'pill', 'count': maxPillCount, 'multiple': true} }}">Create multiple pills ({{maxPillSize}} units max each; {{maxPillCount}} max)</button><br/>
+    <button local="prompt" value="{{ {'act': 'createbottle', 'kind': 'create', 'what': 'bottle', 'count': 1} }}">Create bottle ({{maxBottleSize}} units max)</button><br/>
+    <button local="prompt" value="{{ {'act': 'createbottle', 'kind': 'create', 'what': 'bottle', 'count': 4, 'multiple': true} }}">Create multiple bottles ({{maxBottleSize}} units max each; 4 max)</button><br/>
+  {{/if}}
+{{/if}}

@@ -1,9 +1,11 @@
 using System.Linq;
 using System.Numerics;
+using Content.Server._VG.VGUI;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Popups;
 using Content.Server.Storage.EntitySystems;
 using Content.Shared._VG.Chemistry.Machines;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
@@ -38,7 +40,7 @@ public sealed class VgChemMasterSystem : EntitySystem
     [Dependency] private ISharedAdminLogManager _adminLog = default!;
     [Dependency] private ItemSlotsSystem _slots = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgUiSystem _vgui = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private StorageSystem _storage = default!;
@@ -55,12 +57,8 @@ public sealed class VgChemMasterSystem : EntitySystem
         SubscribeLocalEvent<VgChemMasterComponent, SolutionChangedEvent>(OnChanged);
         SubscribeLocalEvent<VgChemMasterComponent, EntInsertedIntoContainerMessage>(OnChanged);
         SubscribeLocalEvent<VgChemMasterComponent, EntRemovedFromContainerMessage>(OnRemoved);
-        SubscribeLocalEvent<VgChemMasterComponent, VgChemMasterTransferMessage>(OnTransfer);
-        SubscribeLocalEvent<VgChemMasterComponent, VgChemMasterSlurpMessage>(OnSlurp);
-        SubscribeLocalEvent<VgChemMasterComponent, VgChemMasterToggleModeMessage>(OnToggleMode);
-        SubscribeLocalEvent<VgChemMasterComponent, VgChemMasterToggleSlurpModeMessage>(OnToggleSlurpMode);
-        SubscribeLocalEvent<VgChemMasterComponent, VgChemMasterPillSpriteMessage>(OnPillSprite);
-        SubscribeLocalEvent<VgChemMasterComponent, VgChemMasterCreateMessage>(OnCreate);
+        SubscribeLocalEvent<VgChemMasterComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgChemMasterComponent, VgUiActionEvent>(OnVgUiAction);
     }
 
     private void OnChanged<T>(Entity<VgChemMasterComponent> ent, ref T args)
@@ -99,42 +97,100 @@ public sealed class VgChemMasterSystem : EntitySystem
             : FixedPoint2.New(GoodNumber(amount));
     }
 
-    private void OnTransfer(Entity<VgChemMasterComponent> ent, ref VgChemMasterTransferMessage args)
+    /// <summary>
+    ///     vg13 add/addall (container to buffer) and remove/removeall (buffer to the beaker or disposal): some of one
+    ///     reagent (by prototype id), or a share of all of them when <paramref name="reagent"/> is null.
+    /// </summary>
+    public void Transfer(Entity<VgChemMasterComponent> ent, bool fromBuffer, string? reagent, float amount, bool percent)
     {
         if (Container(ent) is not { } container || Buffer(ent) is not { } buffer)
             return;
 
-        if (args.FromBuffer)
+        var from = fromBuffer ? buffer : container;
+        ReagentId? id = null;
+        if (reagent != null)
         {
-            var of = args.Reagent is { } r ? buffer.Comp.Solution.GetReagentQuantity(r) : buffer.Comp.Solution.Volume;
-            var amount = Amount(args.Amount, args.Percent, of);
-            // vg13 mode: back to the beaker, or "disposal".
-            Move(buffer, ent.Comp.ToBeaker ? container : null, args.Reagent, amount);
-        }
-        else
-        {
-            var solution = container.Comp.Solution;
-            var of = args.Reagent is { } r ? solution.GetReagentQuantity(r) : solution.Volume;
-            Move(container, buffer, args.Reagent, Amount(args.Amount, args.Percent, of));
+            foreach (var quantity in from.Comp.Solution.Contents)
+            {
+                if (quantity.Reagent.Prototype != reagent)
+                    continue;
+                id = quantity.Reagent;
+                break;
+            }
+            if (id == null)
+                return;
         }
 
+        var of = id is { } r ? from.Comp.Solution.GetReagentQuantity(r) : from.Comp.Solution.Volume;
+        // vg13 mode: the buffer goes back to the beaker, or to "disposal".
+        Move(from, fromBuffer ? (ent.Comp.ToBeaker ? container : null) : buffer, id, Amount(amount, percent, of));
         Click(ent);
-        UpdateUi(ent);
     }
 
-    private void OnSlurp(Entity<VgChemMasterComponent> ent, ref VgChemMasterSlurpMessage args)
+    /// <summary>vg13 slurpall: draw from a tank or bucket beside the machine.</summary>
+    public void Slurp(Entity<VgChemMasterComponent> ent, EntityUid user, EntityUid source, float amount, bool percent)
     {
         if (Container(ent) is not { } container || Buffer(ent) is not { } buffer)
             return;
 
-        var source = GetEntity(args.Source);
         if (!Slurpables(ent).Contains(source) || !_solutions.TryGetDrainableSolution(source, out var soln, out var solution))
             return;
 
-        Move(soln.Value, ent.Comp.SlurpToContainer ? container : buffer, null, Amount(args.Amount, args.Percent, solution.Volume));
+        Move(soln.Value, ent.Comp.SlurpToContainer ? container : buffer, null, Amount(amount, percent, solution.Volume));
         _adminLog.Add(LogType.Action, LogImpact.Low,
-            $"{ToPrettyString(args.Actor):user} drew from {ToPrettyString(source):source} into {ToPrettyString(ent.Owner):machine}");
+            $"{ToPrettyString(user):user} drew from {ToPrettyString(source):source} into {ToPrettyString(ent.Owner):machine}");
         Click(ent);
+    }
+
+    /// <summary>vg13 Topic(), with its href keys as the actions.</summary>
+    private void OnVgUiAction(Entity<VgChemMasterComponent> ent, ref VgUiActionEvent args)
+    {
+        args.TryGetString("id", out var id);
+        var percent = args.TryGetFloat("percent", out var amount);
+        if (!percent)
+            args.TryGetFloat("amount", out amount);
+        args.TryGetInt("count", out var count);
+        args.TryGetString("name", out var name);
+
+        switch (args.Action)
+        {
+            case "add":
+            case "addall":
+                Transfer(ent, false, args.Action == "add" ? id : null, amount, percent);
+                break;
+            case "remove":
+            case "removeall":
+                Transfer(ent, true, args.Action == "remove" ? id : null, amount, percent);
+                break;
+            case "slurpall" when args.TryGetInt("disp", out var disp) && TryGetEntity(new NetEntity(disp), out var source):
+                Slurp(ent, args.Actor, source.Value, amount, percent);
+                break;
+            case "toggle":
+                ent.Comp.ToBeaker = !ent.Comp.ToBeaker;
+                break;
+            case "toggle_disp":
+                ent.Comp.SlurpToContainer = !ent.Comp.SlurpToContainer;
+                break;
+            case "pill_sprite" when args.TryGetInt("value", out var sprite):
+                ent.Comp.PillSprite = Math.Clamp(sprite, 1, VgChemMaster.PillSprites);
+                break;
+            case "eject":
+            case "ejectp":
+                if (_slots.TryGetSlot(ent.Owner, args.Action == "eject" ? SharedChemMaster.InputSlotName : SharedChemMaster.OutputSlotName, out var slot))
+                    _slots.TryEjectToHands(ent.Owner, slot, args.Actor, true);
+                break;
+            case "createpill":
+                Create(ent, args.Actor, VgChemMasterProduct.Pill, count, name ?? "");
+                break;
+            case "createbottle":
+                Create(ent, args.Actor, VgChemMasterProduct.Bottle, count, name ?? "");
+                break;
+            case "createpacket":
+                Create(ent, args.Actor, VgChemMasterProduct.Packet, count, name ?? "");
+                break;
+            default:
+                return;
+        }
         UpdateUi(ent);
     }
 
@@ -167,47 +223,27 @@ public sealed class VgChemMasterSystem : EntitySystem
         return moved.Volume;
     }
 
-    private void OnToggleMode(Entity<VgChemMasterComponent> ent, ref VgChemMasterToggleModeMessage args)
-    {
-        ent.Comp.ToBeaker = !ent.Comp.ToBeaker;
-        UpdateUi(ent);
-    }
-
-    private void OnToggleSlurpMode(Entity<VgChemMasterComponent> ent, ref VgChemMasterToggleSlurpModeMessage args)
-    {
-        ent.Comp.SlurpToContainer = !ent.Comp.SlurpToContainer;
-        UpdateUi(ent);
-    }
-
-    private void OnPillSprite(Entity<VgChemMasterComponent> ent, ref VgChemMasterPillSpriteMessage args)
-    {
-        ent.Comp.PillSprite = Math.Clamp(args.Sprite, 1, VgChemMaster.PillSprites);
-        UpdateUi(ent);
-    }
-
-    private void OnCreate(Entity<VgChemMasterComponent> ent, ref VgChemMasterCreateMessage args)
+    private void Create(Entity<VgChemMasterComponent> ent, EntityUid user, VgChemMasterProduct product, int count, string typed)
     {
         if (Container(ent) == null)
             return;
 
-        var name = args.Name.Trim();
+        var name = typed.Trim();
         if (name.Length > VgChemMaster.NameMaxLength)
             name = name[..VgChemMaster.NameMaxLength];
 
-        switch (args.Product)
+        switch (product)
         {
             case VgChemMasterProduct.Pill when !ent.Comp.Condi:
-                CreatePills(ent, args.Count, name, args.Actor);
+                CreatePills(ent, count, name, user);
                 break;
             case VgChemMasterProduct.Bottle:
-                CreateBottles(ent, ent.Comp.Condi ? 1 : args.Count, name, args.Actor);
+                CreateBottles(ent, ent.Comp.Condi ? 1 : count, name, user);
                 break;
             case VgChemMasterProduct.Packet when ent.Comp.Condi:
-                CreatePackets(ent, args.Count, name, args.Actor);
+                CreatePackets(ent, count, name, user);
                 break;
         }
-
-        UpdateUi(ent);
     }
 
     private bool BufferEmpty(Entity<VgChemMasterComponent> ent, Entity<SolutionComponent>? buffer, EntityUid user, bool chime)
@@ -440,28 +476,51 @@ public sealed class VgChemMasterSystem : EntitySystem
 
     public void UpdateUi(Entity<VgChemMasterComponent> ent)
     {
-        if (!_ui.HasUi(ent.Owner, VgChemMasterUiKey.Key))
-            return;
+        _vgui.Update(ent);
+    }
 
-        var containerEnt = _slots.GetItemOrNull(ent.Owner, SharedChemMaster.InputSlotName);
-        ContainerInfo? info = null;
-        if (containerEnt != null && Container(ent) is { } container)
+    private List<object> Reagents(Solution? solution)
+    {
+        var list = new List<object>();
+        if (solution == null)
+            return list;
+        foreach (var r in solution.Contents)
         {
-            var solution = container.Comp.Solution;
-            info = new ContainerInfo(Name(containerEnt.Value), solution.Volume, solution.MaxVolume) { Reagents = solution.Contents.ToList() };
+            _proto.TryIndex<ReagentPrototype>(r.Reagent.Prototype, out var proto);
+            list.Add(new
+            {
+                Id = (string) r.Reagent.Prototype,
+                Name = proto?.LocalizedName ?? (string) r.Reagent.Prototype,
+                Volume = r.Quantity.Float(),
+                Desc = proto?.LocalizedDescription ?? "",
+                Heat = proto?.SpecificHeat ?? 0,
+            });
         }
+        return list;
+    }
 
+    /// <summary>What vg13 attack_hand() puts on the page.</summary>
+    private void OnVgUiData(Entity<VgChemMasterComponent> ent, ref VgUiDataEvent args)
+    {
+        var containerEnt = _slots.GetItemOrNull(ent.Owner, SharedChemMaster.InputSlotName);
+        var container = containerEnt != null ? Container(ent)?.Comp.Solution : null;
         var buffer = Buffer(ent)?.Comp.Solution;
-        var xform = Transform(ent);
-        var world = _transform.GetWorldPosition(xform);
-        var slurpables = new List<VgChemMasterSlurpable>();
+
+        var world = _transform.GetWorldPosition(Transform(ent));
+        var slurpables = new List<object>();
         if (containerEnt != null)
         {
             foreach (var other in Slurpables(ent))
             {
                 _solutions.TryGetDrainableSolution(other, out _, out var solution);
                 var dir = (_transform.GetWorldPosition(other) - world).GetDir();
-                slurpables.Add(new VgChemMasterSlurpable(GetNetEntity(other), Name(other), solution?.Volume ?? 0, dir));
+                slurpables.Add(new
+                {
+                    Id = GetNetEntity(other).Id,
+                    Name = Name(other),
+                    Volume = (solution?.Volume ?? 0).Float(),
+                    Arrow = Arrow(dir),
+                });
             }
         }
 
@@ -474,23 +533,40 @@ public sealed class VgChemMasterSystem : EntitySystem
             slots = storage.Grid.GetArea();
         }
 
-        _ui.SetUiState(ent.Owner, VgChemMasterUiKey.Key, new VgChemMasterState(
-            info,
-            GetNetEntity(containerEnt),
-            buffer?.Contents.ToList() ?? new(),
-            buffer?.Volume ?? 0,
-            buffer?.MaxVolume ?? 0,
+        args.Data = new
+        {
+            HasContainer = containerEnt != null,
+            Container = Reagents(container),
+            Buffer = Reagents(buffer),
             ent.Comp.ToBeaker,
             ent.Comp.SlurpToContainer,
-            slurpables,
+            Slurpables = slurpables,
             ent.Comp.PillSprite,
             ent.Comp.Condi,
-            bottleName,
-            count,
-            slots,
+            PillBottle = bottleName,
+            PillBottleCount = count,
+            PillBottleSlots = slots,
             ent.Comp.MaxPillCount,
             ent.Comp.MaxPillSize,
             ent.Comp.MaxBottleSize,
-            buffer != null ? MasterReagentName(buffer) : ""));
+            DefaultName = buffer != null ? MasterReagentName(buffer) : "",
+        };
+    }
+
+    /// <summary>vg13 dir2arrow().</summary>
+    private static string Arrow(Direction dir)
+    {
+        return dir switch
+        {
+            Direction.North => "↑",
+            Direction.NorthEast => "↗",
+            Direction.East => "→",
+            Direction.SouthEast => "↘",
+            Direction.South => "↓",
+            Direction.SouthWest => "↙",
+            Direction.West => "←",
+            Direction.NorthWest => "↖",
+            _ => "",
+        };
     }
 }
