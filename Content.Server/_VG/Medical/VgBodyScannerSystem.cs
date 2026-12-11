@@ -1,3 +1,4 @@
+using Content.Server._VG.VGUI;
 using System.Text;
 using Content.Server.Chat.Systems;
 using Content.Shared._VG.Body;
@@ -8,6 +9,7 @@ using Content.Shared._VG.Medical;
 using Content.Shared._VG.Popups;
 using Content.Shared._VG.Radiation;
 using Content.Shared._VG.Status;
+using Content.Shared._VG.VGUI;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
@@ -55,6 +57,7 @@ public sealed class VgBodyScannerSystem : SharedVgBodyScannerSystem
     [Dependency] private SharedVgBodySystem _body = default!;
     [Dependency] private SharedVgChatLineSystem _chatLines = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgUiSystem _vgui = default!;
     [Dependency] private VgGrabSystem _grab = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
     [Dependency] private VgRadiationSystem _radiation = default!;
@@ -90,7 +93,8 @@ public sealed class VgBodyScannerSystem : SharedVgBodyScannerSystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<VgBodyScannerComponent, VgBodyScannerPrintMessage>(OnPrint);
+        SubscribeLocalEvent<VgBodyScannerComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgBodyScannerComponent, VgUiActionEvent>(OnVgUiAction);
         SubscribeLocalEvent<VgBodyScannerComponent, ListenEvent>(OnListen);
         SubscribeLocalEvent<VgBodyScannerComponent, EntityTerminatingEvent>(OnTerminating);
     }
@@ -123,7 +127,7 @@ public sealed class VgBodyScannerSystem : SharedVgBodyScannerSystem
         if (_light.TryGetLight(ent, out var light))
             _light.SetEnabled(ent, occupied && _power.IsPowered(ent.Owner), light);
         if (!occupied)
-            _ui.CloseUi(ent.Owner, VgBodyScannerUiKey.Key);
+            _ui.CloseUi(ent.Owner, VgUiKey.Key);
     }
 
     /// <summary>
@@ -275,12 +279,22 @@ public sealed class VgBodyScannerSystem : SharedVgBodyScannerSystem
         if (user == occupant || !_actionBlocker.CanInteract(user, ent))
             return;
 
-        _ui.OpenUi(ent.Owner, VgBodyScannerUiKey.Key, user);
-        _ui.SetUiState(ent.Owner, VgBodyScannerUiKey.Key, Report(occupant, ent.Comp.Scanning));
+        _vgui.Open(ent, user);
     }
 
-    private void OnPrint(Entity<VgBodyScannerComponent> ent, ref VgBodyScannerPrintMessage args)
+    /// <summary>The occupant's scan, redrawn with each update (vg13 drew it once, when opened).</summary>
+    private void OnVgUiData(Entity<VgBodyScannerComponent> ent, ref VgUiDataEvent args)
     {
+        args.Data = Occupant(ent) is { } occupant && HasComp<VgBodyComponent>(occupant)
+            ? Report(occupant, ent.Comp.Scanning)
+            : new VgBodyScannerState(string.Empty, new List<VgBodyScannerRow>(), string.Empty);
+    }
+
+    /// <summary>vg13 Topic()'s print link.</summary>
+    private void OnVgUiAction(Entity<VgBodyScannerComponent> ent, ref VgUiActionEvent args)
+    {
+        if (args.Action != "print")
+            return;
         var user = args.Actor;
         if (Occupant(ent) is not { } occupant)
         {

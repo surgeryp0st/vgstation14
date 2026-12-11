@@ -1,0 +1,11 @@
+header: "<font color='blue'><b>Occupant Statistics:</b></font><br>Health %: 72 (conscious)<br>Brute Damage %: <font color='red'>18</font><br><hr><b>Blood Level %:</b> 96 (540 units)"
+rows:
+- organ: Chest
+  burn: "0"
+  brute: "<font color='red'>18</font>"
+  other: Bleeding
+- organ: Head
+  burn: "0"
+  brute: "0"
+  other: ""
+footer: "<br><b>Heart:</b> OK"

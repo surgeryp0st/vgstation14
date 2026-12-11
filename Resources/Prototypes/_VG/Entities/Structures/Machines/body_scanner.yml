@@ -46,8 +46,15 @@
     energy: 2
   - type: UserInterface
     interfaces:
-      enum.VgBodyScannerUiKey.Key:
-        type: VgBodyScannerBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: body_scanner
+    title: Body Scanner Console
+    width: 430
+    height: 600
   - type: Physics
     bodyType: Static
   - type: Climbable

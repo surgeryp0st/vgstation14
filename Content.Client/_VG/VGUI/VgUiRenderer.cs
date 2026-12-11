@@ -568,14 +568,38 @@ public sealed class VgUiRenderer(VgUiView view)
         return panel;
     }
 
+    private static readonly System.Text.RegularExpressions.Regex HtmlRule =
+        new(@"<hr\s*/?>", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Compiled);
+
     /// <summary>
     /// vg13 HTML the server built (a requests console's message log, a report), drawn as vg13 draws it. Only for text
     /// the game writes: player text in it must already be escaped or stripped of tags.
     /// </summary>
     private Control Html(VgUiNode node, VgUiTextStyle style, Control? old)
     {
-        var label = Reuse(old, "html", () => new RichTextLabel { HorizontalExpand = true });
-        var html = node.AttrText("value");
+        // Each <hr> is a divider between the parts.
+        var parts = HtmlRule.Split(node.AttrText("value"));
+        var box = Reuse(old, "html", () => new BoxContainer
+        {
+            Orientation = BoxContainer.LayoutOrientation.Vertical,
+            HorizontalExpand = true,
+        });
+        var builders = new List<Func<Control?, Control>>();
+        for (var i = 0; i < parts.Length; i++)
+        {
+            if (i > 0)
+                builders.Add(o => Reuse(o, "divider", () => new VgUiDivider()));
+            var part = parts[i];
+            if (part.Trim().Length > 0)
+                builders.Add(o => HtmlLabel(part, style, o));
+        }
+        SetChildren(box, builders);
+        return box;
+    }
+
+    private Control HtmlLabel(string html, VgUiTextStyle style, Control? old)
+    {
+        var label = Reuse(old, "htmltext", () => new RichTextLabel { HorizontalExpand = true });
         foreach (var (cls, color) in new[] { ("good", P.Good), ("average", P.Average), ("bad", P.Bad), ("highlight", P.Highlight) })
         {
             html = html.Replace($"class='{cls}'", $"style='color:{color.ToHex()}'");

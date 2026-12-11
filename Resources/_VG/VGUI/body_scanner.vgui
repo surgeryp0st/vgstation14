@@ -1,0 +1,12 @@
+<!-- vg13's body scanner console (code/game/machinery/adv_med.dm attack_hand(), format_occupant_data()). Data: VgBodyScannerSystem.OnVgUiData. -->
+<theme name="browser"/>
+<html value="{{header}}"/>
+<divider/>
+<columns count="4">
+  <b>Organ</b><b>Burn Damage</b><b>Brute Damage</b><b>Other Wounds</b>
+  {{for r in rows}}<html value="{{r.organ}}"/><html value="{{r.burn}}"/><html value="{{r.brute}}"/><html value="{{r.other}}"/>{{/for}}
+</columns>
+<html value="{{footer}}"/>
+<divider/>
+<button act="print">Print</button><br/>
+<button close>Close</button>

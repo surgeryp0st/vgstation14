@@ -14,8 +14,6 @@ vg-body-scanner-empty = <span class='warning'>The { $scanner } is empty.</span>
 vg-body-scanner-cannot-scan = <span class='warning'>The { $scanner } cannot scan that lifeform.</span>
 vg-body-scanner-outputting = Outputting diagnostic.
 vg-body-scanner-paper-name = paper - 'body scan report'
-vg-body-scanner-print = Print
-vg-body-scanner-close = Close
 
 vg-body-scanner-time = <font color='blue'><b>Scan performed at { $time }</b></font><br>
 vg-body-scanner-statistics = <font color='blue'><b>Occupant Statistics:</b></font><br>
@@ -52,10 +50,6 @@ vg-body-scanner-bicaridine = <font color='{ $colour }'>Bicaridine: { $amount } u
 vg-body-scanner-dexalin = <font color='{ $colour }'>Dexalin: { $amount } units<br>
 vg-body-scanner-chemical = <font color='black'>Detected</font> <font color='blue'>{ $amount }</font> <font color='black'>units of</font> <font color='blue'>{ $name }</font><br>
 
-vg-body-scanner-column-organ = Organ
-vg-body-scanner-column-burn = Burn Damage
-vg-body-scanner-column-brute = Brute Damage
-vg-body-scanner-column-other = Other Wounds
 vg-body-scanner-not-found = <font color='red'>Not Found</font>
 vg-body-scanner-detached = <font color='red'>Surgically Detached</font>
 vg-body-scanner-na = N/A

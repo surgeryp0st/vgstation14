@@ -47,12 +47,6 @@ public sealed partial class VgBodyScannerComponent : Component
 }
 
 [Serializable, NetSerializable]
-public enum VgBodyScannerUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
 public enum VgBodyScannerVisuals : byte
 {
     Occupied,
@@ -60,10 +54,9 @@ public enum VgBodyScannerVisuals : byte
 
 /// <summary>
 ///     vg13 format_occupant_data(), in three parts: the HTML before the organ table, its rows, and the HTML after it.
-///     The client draws the table, as vg13's browser did.
+///     The window (body_scanner.vgui) draws the table, as vg13's browser did.
 /// </summary>
-[Serializable, NetSerializable]
-public sealed class VgBodyScannerState(string header, List<VgBodyScannerRow> rows, string footer) : BoundUserInterfaceState
+public sealed class VgBodyScannerState(string header, List<VgBodyScannerRow> rows, string footer)
 {
     public readonly string Header = header;
     public readonly List<VgBodyScannerRow> Rows = rows;
@@ -73,11 +66,4 @@ public sealed class VgBodyScannerState(string header, List<VgBodyScannerRow> row
 /// <summary>
 ///     A row of vg13's organ table, each cell vg13 HTML.
 /// </summary>
-[Serializable, NetSerializable]
 public sealed record VgBodyScannerRow(string Organ, string Burn, string Brute, string Other);
-
-/// <summary>
-///     vg13's Print link.
-/// </summary>
-[Serializable, NetSerializable]
-public sealed class VgBodyScannerPrintMessage : BoundUserInterfaceMessage;
