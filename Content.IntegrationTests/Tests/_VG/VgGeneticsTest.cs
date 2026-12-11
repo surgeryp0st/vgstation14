@@ -240,8 +240,10 @@ public sealed class VgGeneticsTest
             {
                 Assert.That(dna.GrantedActions, Has.Count.EqualTo(spells.Length), "each spell gene grants its action");
                 Assert.That(entMan.HasComponent<Content.Shared._VG.Telepathy.VgTelepathyComponent>(mob), "telepathy");
-                Assert.That(entMan.System<SharedUserInterfaceSystem>().HasUi(mob, Content.Shared._VG.Telepathy.VgTelepathyUiKey.Key), "with its window");
             });
+            // Its action opens its window (telepathy.vgui), on any mob.
+            entMan.EventBus.RaiseLocalEvent(mob, new Content.Shared._VG.Telepathy.VgTelepathyActionEvent { Performer = mob });
+            Assert.That(entMan.System<SharedUserInterfaceSystem>().HasUi(mob, Content.Shared._VG.VGUI.VgUiKey.Key), "with its window");
 
             // the spells themselves
             var immolate = new VgImmolateActionEvent { Performer = mob };

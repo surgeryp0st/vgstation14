@@ -26,17 +26,10 @@ public sealed partial class VgSurgeryChoiceComponent : Component
     public bool Doomed;
 }
 
-[Serializable, NetSerializable]
-public enum VgSurgeryUiKey : byte
-{
-    Organ,
-}
-
 /// <summary>
-///     The organ the surgeon picked.
+///     Raised on the patient (server only) when the surgeon's step needs an organ picked: vg13's input() list.
 /// </summary>
-[Serializable, NetSerializable]
-public sealed class VgSurgeryOrganMessage(string organ) : BoundUserInterfaceMessage
+public sealed class VgSurgeryAskOrganEvent(EntityUid surgeon) : EntityEventArgs
 {
-    public readonly string Organ = organ;
+    public readonly EntityUid Surgeon = surgeon;
 }

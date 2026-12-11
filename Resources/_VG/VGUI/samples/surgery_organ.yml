@@ -1,0 +1,6 @@
+step: remove
+organs:
+- id: heart
+  name: heart
+- id: lungs
+  name: lungs

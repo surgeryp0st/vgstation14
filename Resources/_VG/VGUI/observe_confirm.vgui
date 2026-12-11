@@ -1,0 +1,4 @@
+<!-- vg13's alert() before observing (code/modules/mob/new_player/new_player.dm Topic "observe"). Data: none. -->
+<theme name="browser"/>
+Are you sure you wish to observe? You will not be able to play this round!<br/><br/>
+<button act="yes" close>Yes</button> <button close>No</button>

@@ -13,5 +13,4 @@
     layers:
     - state: gen_project
   - type: InstantAction
-    event: !type:OpenUiActionEvent
-      key: enum.VgTelepathyUiKey.Key
+    event: !type:VgTelepathyActionEvent

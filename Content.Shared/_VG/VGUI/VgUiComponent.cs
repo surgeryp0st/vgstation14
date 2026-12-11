@@ -6,8 +6,11 @@ namespace Content.Shared._VG.VGUI;
 [RegisterComponent]
 public sealed partial class VgUiComponent : Component
 {
-    /// <summary>Template name: Resources/_VG/VGUI/&lt;template&gt;.vgui.</summary>
-    [DataField(required: true)]
+    /// <summary>
+    /// Template name: Resources/_VG/VGUI/&lt;template&gt;.vgui. Empty for an entity whose windows are each opened
+    /// with their own <see cref="VgUiWindowSpec"/> (a mob's input() boxes).
+    /// </summary>
+    [DataField]
     public string Template = string.Empty;
 
     /// <summary>Window title; the entity's name if empty.</summary>
@@ -31,10 +34,20 @@ public sealed partial class VgUiComponent : Component
     /// <summary>Server only: what each viewer was last sent.</summary>
     [ViewVariables]
     public Dictionary<EntityUid, VgUiViewer> Viewers = new();
+
+    /// <summary>Server only: windows being opened with their own template, until they open.</summary>
+    [ViewVariables]
+    public Dictionary<EntityUid, VgUiWindowSpec> Pending = new();
 }
+
+/// <summary>A window opened with its own template, title and size rather than the component's.</summary>
+public sealed record VgUiWindowSpec(string Template, string Title, int Width = 0, int Height = 0);
 
 public sealed class VgUiViewer
 {
+    /// <summary>This viewer's own template, if it was opened with one.</summary>
+    public VgUiWindowSpec? Spec;
+
     public VgUiValue? Data;
     public VgUiStatus Status = VgUiStatus.Close;
     public TimeSpan NextUpdate;
@@ -47,6 +60,9 @@ public sealed class VgUiViewer
 [ByRefEvent]
 public record struct VgUiDataEvent(EntityUid Actor)
 {
+    /// <summary>The template the window shows, to tell an entity's windows apart.</summary>
+    public string Template = string.Empty;
+
     public object? Data;
 }
 
@@ -64,6 +80,9 @@ public record struct VgUiStatusEvent(EntityUid Actor, VgUiStatus Status);
 [ByRefEvent]
 public record struct VgUiActionEvent(EntityUid Actor, string Action, Dictionary<string, string> Args)
 {
+    /// <summary>The template of the window the click came from.</summary>
+    public string Template = string.Empty;
+
     /// <summary>Set to skip the update every action normally triggers.</summary>
     public bool NoUpdate;
 

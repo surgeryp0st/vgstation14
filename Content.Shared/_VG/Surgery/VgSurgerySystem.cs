@@ -73,7 +73,6 @@ public sealed partial class VgSurgerySystem : EntitySystem
 
         SubscribeLocalEvent<VgBodyComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<VgBodyComponent, VgSurgeryDoAfterEvent>(OnDoAfter);
-        SubscribeLocalEvent<VgBodyComponent, VgSurgeryOrganMessage>(OnOrganChosen);
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
 
         LoadSteps();
@@ -289,8 +288,9 @@ public sealed partial class VgSurgerySystem : EntitySystem
         choice.Zone = zone;
         choice.Doomed = doomed;
         Dirty(user, choice);
-        // The surgeon's client opens it at once; the server opens it for clients that didn't predict this.
-        _ui.OpenUi(target.Owner, VgSurgeryUiKey.Organ, user, predicted: _net.IsClient);
+        // vg13's input() list of organs, a VGUI window the server opens (Content.Server/_VG/Surgery/VgSurgeryOrganUiSystem.cs).
+        if (_net.IsServer)
+            RaiseLocalEvent(target.Owner, new VgSurgeryAskOrganEvent(user));
     }
 
     /// <summary>
@@ -309,17 +309,12 @@ public sealed partial class VgSurgerySystem : EntitySystem
         return proto.Step.OrganChoices(args).ToList();
     }
 
-    private void OnOrganChosen(Entity<VgBodyComponent> ent, ref VgSurgeryOrganMessage msg)
-    {
-        ChooseOrgan(ent, msg.Actor, msg.Organ);
-    }
-
     /// <summary>
     ///     The surgeon picked <paramref name="organ"/> for their pending step: start it.
     /// </summary>
     public void ChooseOrgan(Entity<VgBodyComponent> ent, EntityUid user, string organ)
     {
-        _ui.CloseUi(ent.Owner, VgSurgeryUiKey.Organ, user);
+        _ui.CloseUi(ent.Owner, Content.Shared._VG.VGUI.VgUiKey.Key, user);
         if (!TryComp<VgSurgeryChoiceComponent>(user, out var choice) || choice.Patient != ent.Owner)
             return;
 

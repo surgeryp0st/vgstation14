@@ -1,0 +1,5 @@
+<!-- vg13 remote view (/spell/targeted/remoteobserve choose_targets()): the input() list of voices heard before. Data: VgTelepathySystem.OnRemoteViewUiData. -->
+<theme name="browser"/>
+Choose the target, from those whose voices you've heard before.<br/><br/>
+{{for n in names}}<button act="select" arg-target="{{n}}" close>{{n}}</button><br/>{{/for}}
+<br/><button act="select" arg-target="" close>Your own eyes</button>

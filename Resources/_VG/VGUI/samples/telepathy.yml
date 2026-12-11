@@ -1,0 +1,9 @@
+names: [Jane Roe, John Doe]
+targets:
+- value: '@all'
+  text: Everyone you've heard
+- value: Jane Roe
+  text: Jane Roe
+- value: John Doe
+  text: John Doe
+setTargetsOnly: false

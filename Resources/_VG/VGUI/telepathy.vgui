@@ -1,0 +1,11 @@
+<!-- vg13 telepathy (/spell/targeted/telepathy): the input() list of minds heard before and the input() for the message; a mushroom person picks where their speech goes. Data: VgTelepathySystem.OnVgUiData. -->
+<theme name="browser"/>
+{{if !names.length}}You haven't heard or examined anyone yet.<br/>{{/if}}
+{{for t in targets}}<button local="target" value="{{t.value}}" selected="{{(local.target ?? targets[0].value) == t.value}}">{{t.text}}</button><br/>{{/for}}
+<br/>
+{{if setTargetsOnly}}
+  <button act="settargets" arg-target="{{local.target ?? targets[0].value}}" close>Set target</button>
+{{else}}
+  <input local="message" act="send" arg-target="{{local.target ?? targets[0].value}}" arg-message="{{local.message ?? ''}}" reset="message" placeholder="What do you wish to say?" width="300"/>
+  <button act="send" arg-target="{{local.target ?? targets[0].value}}" arg-message="{{local.message ?? ''}}" reset="message">Project</button>
+{{/if}}

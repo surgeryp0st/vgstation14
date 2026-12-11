@@ -2,7 +2,9 @@ using Content.Server.Speech;
 using Content.Shared._VG.Genetics;
 using Content.Shared._VG.Life;
 using Content.Shared._VG.Popups;
+using Content.Server._VG.VGUI;
 using Content.Shared._VG.Telepathy;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Speech.Components;
 using Robust.Shared.Player;
@@ -28,6 +30,8 @@ public sealed partial class VgTelepathySystem
         SubscribeLocalEvent<VgRemoteViewComponent, ListenEvent>(OnRemoteListen);
         SubscribeLocalEvent<VgRemoteViewComponent, VgLifeTickEvent>(OnRemoteLife);
         SubscribeLocalEvent<VgRemoteViewComponent, VgRemoteViewSelectMessage>(OnRemoteSelect);
+        SubscribeLocalEvent<VgRemoteViewComponent, VgUiDataEvent>(OnRemoteViewUiData);
+        SubscribeLocalEvent<VgRemoteViewComponent, VgUiActionEvent>(OnRemoteViewUiAction);
         SubscribeLocalEvent<VgDnaComponent, VgRemoteViewActionEvent>(OnRemoteAction);
     }
 
@@ -36,14 +40,12 @@ public sealed partial class VgTelepathySystem
     private void SetUpRemote(EntityUid uid)
     {
         EnsureComp<ActiveListenerComponent>(uid);
-        if (!_ui.HasUi(uid, VgRemoteViewUiKey.Key))
-            _ui.SetUi(uid, VgRemoteViewUiKey.Key, new InterfaceData("VgRemoteViewBoundUserInterface"));
     }
 
     private void OnRemoteShutdown(Entity<VgRemoteViewComponent> ent, ref ComponentShutdown args)
     {
         StopViewing(ent);
-        _ui.CloseUi(ent.Owner, VgRemoteViewUiKey.Key);
+        _vgui.Close(ent.Owner, ent.Owner);
     }
 
     private void OnRemoteListen(Entity<VgRemoteViewComponent> ent, ref ListenEvent args)
@@ -59,22 +61,41 @@ public sealed partial class VgTelepathySystem
             return;
 
         args.Handled = true;
+        _vgui.Open(ent, ent, new VgUiWindowSpec(RemoteViewTemplate, Loc.GetString("vg-remote-view-title"), 300, 260));
+    }
+
+    public const string RemoteViewTemplate = "remote_view";
+
+    private void OnRemoteViewUiData(Entity<VgRemoteViewComponent> ent, ref VgUiDataEvent args)
+    {
+        if (args.Template != RemoteViewTemplate)
+            return;
+
         var names = new List<string>();
-        foreach (var (name, target) in remote.HeardBefore)
+        foreach (var (name, target) in ent.Comp.HeardBefore)
         {
             if (!Deleted(target))
                 names.Add(name);
         }
 
         names.Sort();
-        _ui.OpenUi(ent.Owner, VgRemoteViewUiKey.Key, ent.Owner);
-        _ui.SetUiState(ent.Owner, VgRemoteViewUiKey.Key, new VgRemoteViewBuiState(names));
+        args.Data = new { Names = names };
+    }
+
+    /// <summary>A name from the list, or none (your own eyes again).</summary>
+    private void OnRemoteViewUiAction(Entity<VgRemoteViewComponent> ent, ref VgUiActionEvent args)
+    {
+        if (args.Template != RemoteViewTemplate || args.Action != "select" || !args.TryGetString("target", out var target))
+            return;
+        args.NoUpdate = true;
+        var select = new VgRemoteViewSelectMessage(target.Length > 0 ? target : null) { Actor = args.Actor };
+        OnRemoteSelect(ent, ref select);
     }
 
     /// <summary>vg13 remoteobserve cast(): reset_view(target), unless their mind can't be reached.</summary>
     private void OnRemoteSelect(Entity<VgRemoteViewComponent> ent, ref VgRemoteViewSelectMessage args)
     {
-        _ui.CloseUi(ent.Owner, VgRemoteViewUiKey.Key);
+        _vgui.Close(ent.Owner, ent.Owner);
         StopViewing(ent);
 
         if (args.Target == null || !ent.Comp.HeardBefore.TryGetValue(args.Target, out var target) || Deleted(target))

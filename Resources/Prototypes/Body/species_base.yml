@@ -131,8 +131,10 @@
         type: HumanoidMarkingModifierBoundUserInterface
       enum.StrippingUiKey.Key:
         type: StrippableBoundUserInterface
-      enum.VgSurgeryUiKey.Organ: # VG: vg13 surgery's organ choice
-        type: VgSurgeryOrganBoundUserInterface
+      enum.VgUiKey.Key: # VG: vg13 windows on a mob (surgery's organ choice, input() boxes)
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
   - type: Puller
   - type: Speech
     speechSounds: Alto

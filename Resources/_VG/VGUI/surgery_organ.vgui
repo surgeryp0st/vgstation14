@@ -1,0 +1,5 @@
+<!-- vg13 surgery's input() list of organs (code/modules/surgery/organs_internal.dm). Data: VgSurgeryOrganUiSystem.OnVgUiData. -->
+<theme name="browser"/>
+{{if step == 'detach'}}Which organ do you want to prepare for removal?{{else if step == 'remove'}}Which organ do you want to remove?{{else}}Which organ do you want to reattach?{{/if}}<br/><br/>
+{{for o in organs}}<button act="organ" arg-id="{{o.id}}">{{o.name}}</button><br/>{{/for}}
+<br/><button close>Cancel</button>

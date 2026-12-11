@@ -18,9 +18,16 @@
     size: Small
   - type: VgHairDye
   - type: ActivatableUI
-    key: enum.VgHairDyeUiKey.Key
+    key: enum.VgUiKey.Key
     inHandsOnly: true
   - type: UserInterface
     interfaces:
-      enum.VgHairDyeUiKey.Key:
-        type: VgHairDyeBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: hair_dye
+    title: Color Select
+    width: 320
+    height: 300

@@ -402,6 +402,7 @@ public sealed class VgUiRenderer(VgUiView view)
             "input" => Input(node, old),
             "select" => Select(node, old),
             "checkbox" => CheckBox(node, old),
+            "colorpicker" => ColorPicker(node, old),
             "tab" => Block(node.Children, style, old),
             _ => Unknown(node, style, old),
         };
@@ -946,6 +947,27 @@ public sealed class VgUiRenderer(VgUiView view)
         return proto;
     }
 
+    /// <summary>
+    /// vg13's <c>input() as color</c>: HSV sliders. The colour (#rrggbb) goes to <c>local</c>, from where a button sends it.
+    /// </summary>
+    private Control ColorPicker(VgUiNode node, Control? old)
+    {
+        var picker = Reuse(old, "colorpicker", () =>
+        {
+            var p = new VgUiColorPicker();
+            p.Sliders.OnColorChanged += color =>
+            {
+                if (p.Node?.Has("local") == true)
+                    view.SetLocal(p.Node.AttrText("local"), VgUiValue.Of(color.ToHexNoAlpha()));
+            };
+            if (Color.TryFromHex(node.AttrText("value"), out var start))
+                p.Sliders.Color = start;
+            return p;
+        });
+        picker.Node = node;
+        return picker;
+    }
+
     private Control Input(VgUiNode node, Control? old)
     {
         var edit = Reuse(old, "input", () =>
@@ -1133,4 +1155,16 @@ public sealed class VgUiOption : OptionButton
 public sealed class VgUiCheckBox : CheckBox
 {
     public VgUiNode? Node;
+}
+
+public sealed class VgUiColorPicker : BoxContainer
+{
+    public VgUiNode? Node;
+    public readonly ColorSelectorSliders Sliders = new() { SelectorType = ColorSelectorSliders.ColorSelectorType.Hsv, HorizontalExpand = true };
+
+    public VgUiColorPicker()
+    {
+        HorizontalExpand = true;
+        AddChild(Sliders);
+    }
 }

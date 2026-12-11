@@ -2,25 +2,8 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._VG.Telepathy;
 
-[Serializable, NetSerializable]
-public enum VgTelepathyUiKey : byte
-{
-    Key,
-}
-
-/// <summary>
-///     The names the user can project to, as vg13's target list shows them.
-/// </summary>
-[Serializable, NetSerializable]
-public sealed class VgTelepathyBuiState(List<string> names, bool setTargetsOnly) : BoundUserInterfaceState
-{
-    public readonly List<string> Names = names;
-
-    /// <summary>
-    ///     Mushroom people don't type a message here: their speech goes to the targets chosen (vg13 SPECIFIC/LOCAL/GLOBAL_TELEPATHY).
-    /// </summary>
-    public readonly bool SetTargetsOnly = setTargetsOnly;
-}
+/// <summary>The telepathy action: opens the window (telepathy.vgui).</summary>
+public sealed partial class VgTelepathyActionEvent : Content.Shared.Actions.InstantActionEvent;
 
 [Serializable, NetSerializable]
 public enum VgTelepathyMode : byte

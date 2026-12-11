@@ -1,7 +1,9 @@
 using Content.Server.Chat.Managers;
 using Content.Server.Speech;
 using Content.Shared.Speech.Components;
+using Content.Server._VG.VGUI;
 using Content.Shared._VG.Telepathy;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Actions;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Chat;
@@ -37,13 +39,16 @@ public sealed partial class VgTelepathySystem : EntitySystem
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgUiSystem _vgui = default!;
 
     public override void Initialize()
     {
         SubscribeLocalEvent<VgTelepathyComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<VgTelepathyComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<VgTelepathyComponent, ListenEvent>(OnListen);
-        SubscribeLocalEvent<VgTelepathyComponent, BoundUIOpenedEvent>(OnOpened);
+        SubscribeLocalEvent<VgTelepathyComponent, VgTelepathyActionEvent>(OnAction);
+        SubscribeLocalEvent<VgTelepathyComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgTelepathyComponent, VgUiActionEvent>(OnVgUiAction);
         SubscribeLocalEvent<VgTelepathyComponent, VgTelepathySendMessage>(OnSend);
         SubscribeLocalEvent<VgTelepathyComponent, VgTelepathySetTargetsMessage>(OnSetTargets);
         SubscribeLocalEvent<MobStateComponent, ExaminedEvent>(OnExamined);
@@ -56,16 +61,12 @@ public sealed partial class VgTelepathySystem : EntitySystem
 
         // Hearing speech needs a listener.
         EnsureComp<ActiveListenerComponent>(ent);
-
-        // The vg13 telepathy gene gives it to mobs whose prototype has no window for it.
-        if (!_ui.HasUi(ent.Owner, VgTelepathyUiKey.Key))
-            _ui.SetUi(ent.Owner, VgTelepathyUiKey.Key, new InterfaceData("VgTelepathyBoundUserInterface"));
     }
 
     private void OnShutdown(Entity<VgTelepathyComponent> ent, ref ComponentShutdown args)
     {
         _actions.RemoveAction(ent.Owner, ent.Comp.ActionEntity);
-        _ui.CloseUi(ent.Owner, VgTelepathyUiKey.Key);
+        _vgui.Close(ent.Owner, ent.Owner);
     }
 
     private void OnListen(Entity<VgTelepathyComponent> ent, ref ListenEvent args)
@@ -112,9 +113,61 @@ public sealed partial class VgTelepathySystem : EntitySystem
         return names;
     }
 
-    private void OnOpened(Entity<VgTelepathyComponent> ent, ref BoundUIOpenedEvent args)
+    public const string TelepathyTemplate = "telepathy";
+
+    private void OnAction(Entity<VgTelepathyComponent> ent, ref VgTelepathyActionEvent args)
     {
-        _ui.SetUiState(ent.Owner, VgTelepathyUiKey.Key, new VgTelepathyBuiState(Names(ent), ent.Comp.RedirectSpeech));
+        if (args.Handled)
+            return;
+        args.Handled = true;
+        _vgui.Open(ent, ent, new VgUiWindowSpec(TelepathyTemplate, Loc.GetString("vg-telepathy-window-title"), 360, 160));
+    }
+
+    /// <summary>
+    ///     The minds heard before; a mushroom person also has "nearby" (vg13 LOCAL_TELEPATHY). Choices: "@local",
+    ///     "@all" or a name.
+    /// </summary>
+    private void OnVgUiData(Entity<VgTelepathyComponent> ent, ref VgUiDataEvent args)
+    {
+        if (args.Template != TelepathyTemplate)
+            return;
+
+        var names = Names(ent);
+        var targets = new List<object>();
+        if (ent.Comp.RedirectSpeech)
+            targets.Add(new { Value = "@local", Text = Loc.GetString("vg-telepathy-target-local") });
+        targets.Add(new { Value = "@all", Text = Loc.GetString("vg-telepathy-target-all") });
+        foreach (var name in names)
+        {
+            targets.Add(new { Value = name, Text = name });
+        }
+
+        args.Data = new { Names = names, Targets = targets, SetTargetsOnly = ent.Comp.RedirectSpeech };
+    }
+
+    private void OnVgUiAction(Entity<VgTelepathyComponent> ent, ref VgUiActionEvent args)
+    {
+        if (args.Template != TelepathyTemplate || !args.TryGetString("target", out var target))
+            return;
+
+        string? name = target is "@all" or "@local" ? null : target;
+        switch (args.Action)
+        {
+            case "send" when args.TryGetString("message", out var message):
+                var send = new VgTelepathySendMessage(name, message) { Actor = args.Actor };
+                OnSend(ent, ref send);
+                break;
+            case "settargets":
+                var mode = target switch
+                {
+                    "@all" => VgTelepathyMode.Global,
+                    "@local" => VgTelepathyMode.Local,
+                    _ => VgTelepathyMode.Specific,
+                };
+                var set = new VgTelepathySetTargetsMessage(name, mode) { Actor = args.Actor };
+                OnSetTargets(ent, ref set);
+                break;
+        }
     }
 
     private void OnSend(Entity<VgTelepathyComponent> ent, ref VgTelepathySendMessage args)

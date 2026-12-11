@@ -2,6 +2,7 @@ using Content.Shared._VG.Body;
 using Content.Shared._VG.Clothing;
 using Content.Shared._VG.Combat;
 using Content.Shared._VG.Popups;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Body;
 using Content.Shared.DoAfter;
 using Content.Shared.Humanoid;
@@ -30,7 +31,8 @@ public sealed class VgHairDyeSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<VgHairDyeComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<VgHairDyeComponent, VgHairDyeColorMessage>(OnColor);
+        SubscribeLocalEvent<VgHairDyeComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgHairDyeComponent, VgUiActionEvent>(OnVgUiAction);
         SubscribeLocalEvent<VgHairDyeComponent, AfterInteractEvent>(OnAfterInteract);
         SubscribeLocalEvent<VgHairDyeComponent, VgHairDyeDoAfterEvent>(OnDoAfter);
     }
@@ -44,10 +46,17 @@ public sealed class VgHairDyeSystem : EntitySystem
         Dirty(ent);
     }
 
-    /// <summary>vg13 attack_self(): the dial.</summary>
-    private void OnColor(Entity<VgHairDyeComponent> ent, ref VgHairDyeColorMessage args)
+    private void OnVgUiData(Entity<VgHairDyeComponent> ent, ref VgUiDataEvent args)
     {
-        ent.Comp.Color = args.Color.WithAlpha(1f);
+        args.Data = new { Color = ent.Comp.Color.ToHexNoAlpha() };
+    }
+
+    /// <summary>vg13 attack_self(): the colour picked in the dial.</summary>
+    private void OnVgUiAction(Entity<VgHairDyeComponent> ent, ref VgUiActionEvent args)
+    {
+        if (args.Action != "color" || !args.TryGetString("value", out var hex) || !Color.TryFromHex(hex, out var color))
+            return;
+        ent.Comp.Color = color.WithAlpha(1f);
         Dirty(ent);
     }
 

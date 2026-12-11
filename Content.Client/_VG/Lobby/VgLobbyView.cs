@@ -85,7 +85,20 @@ public sealed partial class VgLobbyView : Control
         PredictButton.OnPressed += _ => new VgJobTableWindow(true).OpenCentered();
         ReadyButton.OnPressed += _ => SetReady(!Ticker.AreWeReady);
         JoinButton.OnPressed += _ => new VgJobTableWindow(false).OpenCentered();
-        ObserveButton.OnPressed += _ => new VgObserveWindow().OpenCentered();
+        ObserveButton.OnPressed += _ =>
+        {
+            // vg13's Yes/No alert before observing (new_player.dm Topic "observe").
+            var window = new Content.Client._VG.VGUI.VgUiWindow();
+            window.OpenCentered();
+            window.ShowLocal("observe_confirm", Loc.GetString("vg-lobby-observe-title"),
+                Content.Shared._VG.VGUI.VgUiValue.Map(new Dictionary<string, Content.Shared._VG.VGUI.VgUiValue>()),
+                new System.Numerics.Vector2(360, 140),
+                (action, _) =>
+                {
+                    if (action == "yes")
+                        IoCManager.Resolve<Robust.Client.Console.IClientConsoleHost>().ExecuteCommand("observe");
+                });
+        };
         ManifestButton.OnPressed += _ =>
         {
             foreach (var station in Ticker.StationNames.Keys)

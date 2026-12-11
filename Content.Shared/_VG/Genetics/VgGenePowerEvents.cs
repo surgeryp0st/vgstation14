@@ -47,19 +47,6 @@ public sealed partial class VgRemoteViewActionEvent : InstantActionEvent;
 /// <summary>vg13 /spell/targeted/charge: sprint four tiles, through windows, tables and people.</summary>
 public sealed partial class VgChargeActionEvent : WorldTargetActionEvent;
 
-[Serializable, NetSerializable]
-public enum VgRemoteViewUiKey : byte
-{
-    Key,
-}
-
-/// <summary>The names of those whose eyes the user can see through (vg13 heard_before).</summary>
-[Serializable, NetSerializable]
-public sealed class VgRemoteViewBuiState(List<string> names) : BoundUserInterfaceState
-{
-    public readonly List<string> Names = names;
-}
-
 /// <summary>See through <see cref="Target"/>'s eyes, or your own again when it's null.</summary>
 [Serializable, NetSerializable]
 public sealed class VgRemoteViewSelectMessage(string? target) : BoundUserInterfaceMessage

@@ -53,6 +53,34 @@ public sealed partial class VgUiSystem : EntitySystem
         return _ui.TryOpenUi(uid, VgUiKey.Key, actor);
     }
 
+    /// <summary>
+    /// Opens a window with its own template on any entity (a mob's input() boxes, which can't each have a
+    /// component), adding the VGUI interface if it has none. Opening another replaces this user's open one.
+    /// </summary>
+    public bool Open(EntityUid uid, EntityUid actor, VgUiWindowSpec spec)
+    {
+        var comp = EnsureComp<VgUiComponent>(uid);
+        if (!_ui.HasUi(uid, VgUiKey.Key))
+            _ui.SetUi(uid, VgUiKey.Key, new InterfaceData("VgUiBoundUserInterface", 4.5f, false));
+
+        if (comp.Viewers.TryGetValue(actor, out var viewer))
+        {
+            viewer.Spec = spec;
+            viewer.Data = null;
+            Refresh((uid, comp), actor, viewer);
+            return true;
+        }
+
+        comp.Pending[actor] = spec;
+        return _ui.TryOpenUi(uid, VgUiKey.Key, actor);
+    }
+
+    /// <summary>Closes this user's window on the entity.</summary>
+    public void Close(EntityUid uid, EntityUid actor)
+    {
+        _ui.CloseUi(uid, VgUiKey.Key, actor);
+    }
+
     /// <summary>Sends every open window of this machine its data now (vg13's nanomanager.update_uis).</summary>
     public void Update(EntityUid uid, VgUiComponent? comp = null)
     {
@@ -94,7 +122,7 @@ public sealed partial class VgUiSystem : EntitySystem
         // Send the data at once: the client opens its window when the click is predicted, before the server
         // knows the viewer, so its VgUiRequestMessage can arrive too early and be dropped. The request still
         // gets a full resend for a window that opens after this message arrives.
-        var viewer = new VgUiViewer();
+        var viewer = new VgUiViewer { Spec = ent.Comp.Pending.Remove(args.Actor, out var spec) ? spec : null };
         ent.Comp.Viewers[args.Actor] = viewer;
         Refresh(ent, args.Actor, viewer);
     }
@@ -102,6 +130,7 @@ public sealed partial class VgUiSystem : EntitySystem
     private void OnClosed(Entity<VgUiComponent> ent, ref BoundUIClosedEvent args)
     {
         ent.Comp.Viewers.Remove(args.Actor);
+        ent.Comp.Pending.Remove(args.Actor);
     }
 
     private void OnRequest(Entity<VgUiComponent> ent, ref VgUiRequestMessage args)
@@ -125,7 +154,7 @@ public sealed partial class VgUiSystem : EntitySystem
             return;
         }
 
-        var ev = new VgUiActionEvent(args.Actor, args.Action, args.Args);
+        var ev = new VgUiActionEvent(args.Actor, args.Action, args.Args) { Template = TemplateOf(ent.Comp, viewer) };
         RaiseLocalEvent(ent, ref ev);
 
         if (!ev.NoUpdate && !TerminatingOrDeleted(ent))
@@ -143,12 +172,14 @@ public sealed partial class VgUiSystem : EntitySystem
 
         viewer.NextUpdate = _timing.CurTime + ent.Comp.UpdateInterval;
 
+        var spec = viewer.Spec;
+        var title = spec?.Title ?? ent.Comp.Title;
         var msg = new VgUiUpdateMessage
         {
-            Template = ent.Comp.Template,
-            Title = string.IsNullOrEmpty(ent.Comp.Title) ? Name(ent) : ent.Comp.Title,
-            Width = ent.Comp.Width,
-            Height = ent.Comp.Height,
+            Template = TemplateOf(ent.Comp, viewer),
+            Title = string.IsNullOrEmpty(title) ? Name(ent) : title,
+            Width = spec is { Width: > 0 } ? spec.Width : ent.Comp.Width,
+            Height = spec is { Height: > 0 } ? spec.Height : ent.Comp.Height,
             Status = status,
             User = Name(actor),
         };
@@ -163,7 +194,7 @@ public sealed partial class VgUiSystem : EntitySystem
             return;
         }
 
-        var data = GetData(ent, actor);
+        var data = GetData(ent, actor, msg.Template);
         if (viewer.Data == null)
         {
             msg.Full = data;
@@ -181,10 +212,15 @@ public sealed partial class VgUiSystem : EntitySystem
         _ui.ServerSendUiMessage(ent.Owner, VgUiKey.Key, msg, actor);
     }
 
-    /// <summary>The window's data for this user, from the machine's <see cref="VgUiDataEvent"/> handler.</summary>
-    public VgUiValue GetData(EntityUid uid, EntityUid actor)
+    private static string TemplateOf(VgUiComponent comp, VgUiViewer viewer)
     {
-        var ev = new VgUiDataEvent(actor);
+        return viewer.Spec?.Template ?? comp.Template;
+    }
+
+    /// <summary>The window's data for this user, from the machine's <see cref="VgUiDataEvent"/> handler.</summary>
+    public VgUiValue GetData(EntityUid uid, EntityUid actor, string? template = null)
+    {
+        var ev = new VgUiDataEvent(actor) { Template = template ?? CompOrNull<VgUiComponent>(uid)?.Template ?? string.Empty };
         RaiseLocalEvent(uid, ref ev);
         var value = VgUiConvert.From(ev.Data, EntityManager);
         return value.Kind == VgUiKind.Map

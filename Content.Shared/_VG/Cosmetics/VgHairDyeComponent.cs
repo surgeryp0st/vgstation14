@@ -20,18 +20,6 @@ public sealed partial class VgHairDyeComponent : Component
 }
 
 [Serializable, NetSerializable]
-public enum VgHairDyeUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
-public sealed class VgHairDyeColorMessage(Color color) : BoundUserInterfaceMessage
-{
-    public readonly Color Color = color;
-}
-
-[Serializable, NetSerializable]
 public sealed partial class VgHairDyeDoAfterEvent : SimpleDoAfterEvent
 {
     [DataField]

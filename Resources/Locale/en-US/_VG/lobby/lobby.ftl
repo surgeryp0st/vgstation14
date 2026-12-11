@@ -16,9 +16,6 @@ vg-lobby-unreadied = <span class='recruit'>You have unreadied.</span>
 vg-lobby-teleporting = <span class='notice'>Now teleporting.</span>
 vg-lobby-predict-manifest = Manifest Prediction (Unreliable)
 vg-lobby-observe-title = Player Setup
-vg-lobby-observe-confirm = Are you sure you wish to observe? You will not be able to play this round!
-vg-lobby-yes = Yes
-vg-lobby-no = No
 vg-lobby-prediction-title = High Job Preferences
 vg-lobby-latejoin-title = Join Game!
 vg-lobby-shift-duration = Shift duration: { $time }

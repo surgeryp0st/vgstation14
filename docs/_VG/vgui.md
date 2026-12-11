@@ -153,6 +153,7 @@ Text can be wrapped in `<b>`, `<i>`, `<tt>` (monospace, vg13's `<TT>` pages), `<
 | `<input act="rename" placeholder="Name"/>` | Text entry, sends `value=` on Enter. `local="search"` keeps it client-side instead; a `local` input with an `act` sends that action on Enter with its `arg-*` attributes, so several local fields make a form (see `atm.vgui`'s login) |
 | `<select act="mode" value="{{mode}}" options="{{modes}}"/>` | A dropdown. Options are text, or `{value, text}` maps. `local=` works too |
 | `<checkbox act="auto" checked="{{auto}}">Auto</checkbox>` | Sends `value=1` or `0`; `local=` works too |
+| `<colorpicker local="dye" value="{{color}}"/>` | vg13's `input() as color`: HSV sliders; the colour (#rrggbb) goes to the client state named by `local`, for a button to send |
 | `<tabs local="tab"><tab id="main" title="Main">...</tab></tabs>` | Tabs, switched client-side |
 
 Every input is greyed out while the window isn't interactive. A clicked button shows as pending until the next update arrives.

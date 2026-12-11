@@ -1,0 +1,5 @@
+<!-- vg13's hair dye input("Choose the dye's color:") as color (attack_self()). Data: VgHairDyeSystem.OnVgUiData. -->
+<theme name="browser"/>
+Choose the dye's color:<br/>
+<colorpicker local="dye" value="{{color}}"/>
+<button act="color" arg-value="{{local.dye ?? color}}" close>OK</button><button close>Cancel</button>

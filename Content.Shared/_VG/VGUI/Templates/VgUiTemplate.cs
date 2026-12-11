@@ -97,7 +97,7 @@ public sealed class VgUiTemplate
     public static readonly HashSet<string> VoidTags = new()
     {
         "br", "hr", "divider", "space", "icon", "sprite", "include", "children", "input", "number", "toggle",
-        "select", "img", "html",
+        "select", "img", "html", "colorpicker",
     };
 
     public readonly string Name;

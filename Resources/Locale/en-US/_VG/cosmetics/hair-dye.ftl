@@ -1,7 +1,4 @@
 # vg13 hair_dye (cosmetics.dm)
-vg-hair-dye-color-select = Color Select
-vg-hair-dye-choose = Choose the dye's color:
-vg-hair-dye-ok = OK
 vg-hair-dye-hair = hair
 vg-hair-dye-facial-hair = facial hair
 vg-hair-dye-your = your
