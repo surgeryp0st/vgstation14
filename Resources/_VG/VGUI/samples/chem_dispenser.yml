@@ -1,0 +1,23 @@
+amount: 10
+energy: 42.5
+maxEnergy: 50
+isBeakerLoaded: true
+custom: false
+beakerContents:
+- name: hydrogen
+  volume: 10
+beakerCurrentVolume: 10
+beakerMaxVolume: 50
+chemicals:
+- title: hydrogen
+  id: Hydrogen
+- title: lithium
+  id: Lithium
+- title: carbon
+  id: Carbon
+- title: nitrogen
+  id: Nitrogen
+- title: oxygen
+  id: Oxygen
+condiment: false
+amounts: [5, 10, 15, 20, 25, 30, 50, 100]

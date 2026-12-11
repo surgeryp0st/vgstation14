@@ -44,13 +44,19 @@
       Chlorine, Potassium, Iron, Copper, Mercury, Radium, Water, Ethanol, Sugar, SulfuricAcid, tungsten ]
     upgradeReagents: [ Plasma ] # VG: vg13 upgrade_chems, with every part at tier 4
   - type: ActivatableUI
-    key: enum.VgChemDispenserUiKey.Key
+    key: enum.VgUiKey.Key # VG: vg13's window
   - type: UserInterface
     interfaces:
-      enum.VgChemDispenserUiKey.Key:
-        type: VgChemDispenserBoundUserInterface
+      enum.VgUiKey.Key: # VG
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
       enum.StorageUiKey.Key:
         type: StorageBoundUserInterface
+  - type: VgUi # VG: vg13's chem_dispenser.tmpl
+    template: chem_dispenser
+    width: 390
+    height: 630
 
 - type: entity
   id: ChemDispenser

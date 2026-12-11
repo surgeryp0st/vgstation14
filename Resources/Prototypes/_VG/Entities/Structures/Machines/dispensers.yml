@@ -28,13 +28,19 @@
       HotCocoa: 373.15
       MilkSoy: 373.15
   - type: ActivatableUI
-    key: enum.VgChemDispenserUiKey.Key
+    key: enum.VgUiKey.Key
   - type: UserInterface
     interfaces:
-      enum.VgChemDispenserUiKey.Key:
-        type: VgChemDispenserBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
       enum.StorageUiKey.Key:
         type: StorageBoundUserInterface
+  - type: VgUi
+    template: chem_dispenser
+    width: 390
+    height: 630
   - type: GuideHelp
     guides:
     - Bartender
@@ -74,15 +80,22 @@
       priority: 9
   - type: VgChemDispenser
     maxEnergy: 30
+    condiment: true
     reagents: [ TableSalt, Blackpepper, Ketchup, Mustard, CapsaicinOil, FrostOil, Butter, Soysauce ]
   - type: ActivatableUI
-    key: enum.VgChemDispenserUiKey.Key
+    key: enum.VgUiKey.Key
   - type: UserInterface
     interfaces:
-      enum.VgChemDispenserUiKey.Key:
-        type: VgChemDispenserBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
       enum.StorageUiKey.Key:
         type: StorageBoundUserInterface
+  - type: VgUi
+    template: chem_dispenser
+    width: 390
+    height: 630
 
 - type: entity
   parent: SodaDispenserMachineCircuitboard

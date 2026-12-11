@@ -65,6 +65,10 @@ public sealed partial class VgChemDispenserComponent : Component
     [DataField]
     public bool Custom;
 
+    /// <summary>vg13's condiment dispenser: its own window (condi_dispenser.tmpl), with presets up to 30.</summary>
+    [DataField]
+    public bool Condiment;
+
     /// <summary>
     ///     vg13 dispensable_reagents' temperatures: reagents dispensed hotter or colder than T0C+20 (the brewer's coffee
     ///     and tea), K.

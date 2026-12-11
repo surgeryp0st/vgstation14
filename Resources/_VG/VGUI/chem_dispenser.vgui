@@ -1,0 +1,29 @@
+<!-- vg13's chem dispenser (nano/templates/chem_dispenser.tmpl), its custom amount input() inline. Data: VgChemDispenserSystem.OnVgUiData. -->
+<row label="Energy:"><bar value="{{energy}}" min="0" max="{{maxEnergy}}" color="good">{{energy}} Units</bar></row>
+<row label="Dispense:">
+  {{for a in amounts}}<button act="amount" arg-amount="{{a}}" icon="gear" selected="{{amount == a && !custom}}">{{a}}</button>{{/for}}
+  <button local="customPrompt" icon="gear" selected="{{custom}}">{{custom ? 'Custom: ' + amount : 'Custom'}}</button>
+</row>
+{{if local.customPrompt}}
+  <row label="Amount:">
+    <input local="customAmount" act="amount" arg-amount="{{local.customAmount ?? ''}}" arg-custom="1" reset="customPrompt customAmount" placeholder="Enter desired output amount" width="200"/>
+    <button act="amount" arg-amount="{{local.customAmount ?? ''}}" arg-custom="1" reset="customPrompt customAmount">OK</button><button local="customPrompt" value="" reset="customAmount">Cancel</button>
+  </row>
+{{/if}}
+<space size="10"/>
+<row label="{{condiment ? 'Condiment Dispenser' : 'Chemical Dispenser'}}" labelwidth="30%"> </row>
+<row wide>
+  {{for c in chemicals}}<button act="dispense" arg-id="{{c.id}}" icon="circle-arrow-s">{{c.title}}</button>{{/for}}
+</row>
+<space size="10"/>
+<row label="{{condiment ? 'Target Contents' : 'Beaker Contents'}}" labelwidth="30%">
+  <button act="ejectBeaker" icon="eject" enabled="{{isBeakerLoaded}}">{{condiment ? 'Eject Target' : 'Eject Beaker'}}</button>
+</row>
+<panel>
+  {{if isBeakerLoaded}}
+    <b>Volume: {{beakerCurrentVolume}} / {{beakerMaxVolume}}</b><br/>
+    {{for r in beakerContents}}<highlight>{{r.volume}} units of {{r.name}}</highlight><br/>{{empty}}<bad>{{condiment ? 'Target' : 'Beaker'}} is empty</bad>{{/for}}
+  {{else}}
+    <average><i>{{condiment ? 'No food/condiment bottle loaded' : 'No Beaker loaded'}}</i></average>
+  {{/if}}
+</panel>

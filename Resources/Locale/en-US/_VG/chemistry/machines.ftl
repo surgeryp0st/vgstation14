@@ -1,5 +1,3 @@
-vg-chem-dispenser-energy = Energy: {$energy} / {$max}
-vg-chem-dispenser-custom = Custom
 
 ## vg13 ChemMaster 3000 / CondiMaster 3000
 vg-chem-master-eject = Eject beaker and clear buffer
