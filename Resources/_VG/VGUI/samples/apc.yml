@@ -1,0 +1,22 @@
+locked: false
+isOperating: true
+externalPower: 2
+powerCellStatus: 87.5
+powerCellCharge: 43
+powerCellMaxCharge: 50
+chargeMode: true
+chargingStatus: 1
+powerChannels:
+- id: equipment
+  title: Equipment
+  powerLoad: 1200
+  status: 3
+- id: lighting
+  title: Lighting
+  powerLoad: 400
+  status: 2
+- id: environment
+  title: Environment
+  powerLoad: 0
+  status: 0
+totalLoad: 1600

@@ -1,0 +1,39 @@
+<!-- vg13's APC (nano/templates/apc.tmpl), on SS14's APCs: SS14's access reader is the interface lock, per user. Data: VgApcUiSystem.OnVgUiData. -->
+<notice>{{if locked}}Swipe an ID card to unlock this interface{{else}}Swipe an ID card to lock this interface{{/if}}</notice>
+<h3>Power Status</h3>
+<row label="Main Breaker:">
+  {{if locked}}
+    {{if isOperating}}<good>On</good>{{else}}<bad>Off</bad>{{/if}}
+  {{else}}
+    <button act="breaker" icon="power" selected="{{isOperating}}" enabled="{{!isOperating}}">On</button><button act="breaker" icon="close" selected="{{!isOperating}}" enabled="{{isOperating}}">Off</button>
+  {{/if}}
+</row>
+<row label="External Power:">{{if externalPower == 2}}<good>Good</good>{{else if externalPower == 1}}<average>Low</average>{{else}}<bad>None</bad>{{/if}}</row>
+<row label="Power Cell:">
+  <bar value="{{powerCellStatus}}" min="0" max="100" color="{{powerCellStatus >= 50 ? 'good' : powerCellStatus >= 25 ? 'average' : 'bad'}}">{{powerCellCharge}}/{{powerCellMaxCharge}}</bar> {{round(powerCellStatus, 1)}}%
+</row>
+<row label="Charge Mode:">
+  {{if locked}}
+    {{if chargeMode}}<good>Auto</good>{{else}}<bad>Off</bad>{{/if}}
+  {{else}}
+    <button act="cmode" icon="refresh" selected="{{chargeMode}}" enabled="{{!chargeMode}}">Auto</button><button act="cmode" icon="close" selected="{{!chargeMode}}" enabled="{{chargeMode}}">Off</button>
+  {{/if}}
+  {{if chargingStatus > 1}}[<good>Fully Charged</good>]{{else if chargingStatus == 1}}[<average>Charging</average>]{{else}}[<bad>Not Charging</bad>]{{/if}}
+</row>
+<h3>Power Channels</h3>
+{{for c in powerChannels}}
+  <row label="{{c.title}}:">
+    <hbox valign="center">
+      <flow width="70">{{c.powerLoad}} W</flow>
+      <flow width="40">{{if c.status <= 1}}<bad>Off</bad>{{else}}<good>On</good>{{/if}}</flow>
+      {{if locked}}
+        {{c.status == 1 || c.status == 3 ? 'Auto' : 'Manual'}}
+      {{else}}
+        <button act="channel" arg-channel="{{c.id}}" arg-mode="auto" icon="refresh" selected="{{c.status == 1 || c.status == 3}}">Auto</button>
+        <button act="channel" arg-channel="{{c.id}}" arg-mode="on" icon="power" selected="{{c.status == 2}}">On</button>
+        <button act="channel" arg-channel="{{c.id}}" arg-mode="off" icon="close" selected="{{c.status == 0}}">Off</button>
+      {{/if}}
+    </hbox>
+  </row>
+{{/for}}
+<row label="Total Load:">{{totalLoad}} W</row>

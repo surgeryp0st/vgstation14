@@ -203,6 +203,26 @@ public sealed partial class VgApcChannelSystem : EntitySystem
     }
 
     /// <summary>
+    ///     What the machines on one channel of the APC's network draw now, in watts (vg13 lastused_equip and the like).
+    /// </summary>
+    public float ChannelLoad(ApcComponent apc, VgPowerChannel channel)
+    {
+        if (apc.Net is not ApcNet net)
+            return 0;
+
+        var load = 0f;
+        foreach (var provider in net.Providers)
+        {
+            foreach (var receiver in provider.LinkedReceivers)
+            {
+                if (receiver.Powered && GetChannel(receiver.Owner) == channel)
+                    load += receiver.Load;
+            }
+        }
+        return load;
+    }
+
+    /// <summary>
     ///     Cuts or restores the power of every machine on the APC's network. Null channels restore everything.
     /// </summary>
     private void SetReceivers(ApcComponent apc, VgApcChannelsComponent? channels)

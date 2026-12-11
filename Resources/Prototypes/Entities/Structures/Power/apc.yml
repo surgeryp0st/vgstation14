@@ -76,11 +76,20 @@
     interfaces:
       enum.ApcUiKey.Key:
         type: ApcBoundUserInterface
+      enum.VgUiKey.Key: # VG: vg13's apc.tmpl
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
   - type: ActivatableUI
     inHandsOnly: false
-    key: enum.ApcUiKey.Key
+    key: enum.VgUiKey.Key # VG: vg13's apc.tmpl, was enum.ApcUiKey.Key
+  - type: VgUi # VG
+    template: apc
+    title: APC
+    width: 520
+    height: 440
   - type: Construction
     graph: APC
     node: apc
