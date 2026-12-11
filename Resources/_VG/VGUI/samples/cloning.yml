@@ -1,0 +1,12 @@
+menu: 1
+temp: ''
+scanTemp: Subject successfully scanned.
+loading: false
+scanners:
+- locked: false
+  occupant: John Doe
+podBiomass: [150]
+records: [John Doe]
+hasDisk: true
+emagged: false
+species: []

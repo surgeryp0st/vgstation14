@@ -1,0 +1,60 @@
+<!-- vg13's cloning console (code/modules/medical/computer/cloning.dm attack_hand()), its input() boxes inline. Data: VgCloningConsoleSystem.OnVgUiData. -->
+<theme name="browser"/>
+{{if menu == 4}}
+  <html value="{{temp}}"/>
+  {{if emagged}}
+    <h4>Edit Record</h4>
+    <input local="name" act="changename" arg-text="{{local.name ?? ''}}" placeholder="/^!@#! ERROR: NAME PROTOCOLS OVERRIDDEN. MANUALLY INSERT NAME." width="300"/>
+    <b><button act="changename" arg-text="{{local.name ?? ''}}">Change name.</button></b><br/>
+    <select local="species" options="{{species}}" value="{{local.species ?? 'random'}}"/>
+    <b><button act="changespecies" arg-text="{{local.species ?? 'random'}}">Change Species.</button></b><br/>
+  {{/if}}
+  <h4>Record Deletion</h4>
+  <b><button act="deleterecord">Scan card to confirm.</button></b><br/>
+  <b><button act="menu" arg-a="3">Return</button></b>
+{{else}}
+  <h3>Cloning System Control</h3>
+  <button act="refresh">Refresh</button><br/>
+  <tt><html value="{{temp}}"/></tt>
+  {{if menu == 2}}
+    <h4>Current records</h4>
+    <button act="menu" arg-a="1">Back</button><br/>
+    {{for r, i in records}}• <button act="viewrecord" arg-a="{{i}}">{{r}}</button><br/>{{/for}}
+  {{else if menu == 3}}
+    <h4>Selected Record</h4>
+    <button act="menu" arg-a="2">Back</button><br/>
+    {{if !hasActive}}
+      <color value="red">ERROR: Record not found.</color>
+    {{else}}
+      <br/><button act="deleterecord">Edit Record</button><br/>
+      <b>Name:</b> {{activeName}}<br/>
+      {{if hasDisk}}
+        <button act="loaddisk">Load from disk.</button>
+        | Save: <button act="savedisk" arg-a="1">UI + UE</button>
+        | Save: <button act="savedisk" arg-a="0">UI</button>
+        | Save: <button act="savedisk" arg-a="2">SE</button><br/>
+      {{else}}
+        <br/>
+      {{/if}}
+      <b>UI:</b> {{activeUI}}<br/>
+      <b>SE:</b> {{activeSE}}<br/><br/>
+      {{if biomassFound}}<button act="clone">Clone</button><br/>{{else}}<b>Insufficient biomass in any pod</b><br/>{{/if}}
+    {{/if}}
+  {{else}}
+    <h4>Modules</h4>
+    {{if scanners.length}}<color value="green">Scanner-Found!</color>{{else}}<color value="red">Scanner-ERROR</color>{{/if}}<br/>
+    {{if podBiomass.length}}<color value="green">Pod-Found!</color>{{else}}<color value="red">Pod-ERROR</color>{{/if}}<br/>
+    <h4>Scanner Functions</h4>
+    {{if loading}}<b>Scanning...</b>{{else}}<b>{{scanTemp}}</b>{{/if}}<br/>
+    {{for s, i in scanners}}
+      Scanner {{i + 1}} lock status: <button act="lock" arg-a="{{i}}">{{s.locked ? 'Locked' : 'Unlocked'}}</button><br/>
+      {{if s.occupant}}<button act="scan" arg-a="{{i}}">Scan - {{s.occupant}}</button><br/>{{/if}}
+    {{empty}}
+      No scanners connected!<br/>
+    {{/for}}
+    {{for b, i in podBiomass}}Pod {{i + 1}} Biomass: <i>{{b}}</i><br/>{{/for}}
+    <h4>Database Functions</h4>
+    <button act="menu" arg-a="2">View Records{{records.length ? '(' + records.length + ')' : ''}}</button><br/>
+    {{if hasDisk}}<button act="ejectdisk">Eject Disk</button>{{/if}}
+  {{/if}}
+{{/if}}

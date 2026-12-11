@@ -143,19 +143,13 @@ public sealed partial class VgCloningConsoleComponent : Component
 }
 
 [Serializable, NetSerializable]
-public enum VgCloningConsoleUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
 public enum VgCloningConsoleVisuals : byte
 {
     Scanning,
     Pod,
 }
 
-[Serializable, NetSerializable]
+/// <summary>The window's links; the VGUI action is the name in lower case.</summary>
 public enum VgCloningConsoleAction : byte
 {
     Refresh,
@@ -172,21 +166,18 @@ public enum VgCloningConsoleAction : byte
     ChangeSpecies,
 }
 
-[Serializable, NetSerializable]
+/// <summary>A click in the cloning console's window.</summary>
 public sealed class VgCloningConsoleMessage(VgCloningConsoleAction action, int a = 0, string? text = null)
-    : BoundUserInterfaceMessage
 {
     public readonly VgCloningConsoleAction Action = action;
     public readonly int A = a;
     public readonly string? Text = text;
 }
 
-[Serializable, NetSerializable]
 public sealed record VgCloningScannerInfo(bool Locked, string? Occupant);
 
-/// <summary>vg13 attack_hand()'s page.</summary>
-[Serializable, NetSerializable]
-public sealed class VgCloningConsoleState : BoundUserInterfaceState
+/// <summary>vg13 attack_hand()'s page: the data of the VGUI window (cloning.vgui).</summary>
+public sealed class VgCloningConsoleState
 {
     public int Menu = 1;
     public string Temp = string.Empty;

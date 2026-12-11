@@ -1,0 +1,11 @@
+menu: 3
+temp: 'Load successful.'
+records: [John Doe]
+hasActive: true
+activeName: John Doe
+activeUI: 7FF3A0C1B
+activeSE: 000111222
+hasDisk: true
+biomassFound: true
+scanners: []
+podBiomass: []

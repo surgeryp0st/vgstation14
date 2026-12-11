@@ -15,45 +15,6 @@ vg-clonepod-emergency-eject = You force an emergency ejection.
 
 ## vg13 cloning console
 
-vg-cloning-window-title = Cloning System Control
-vg-cloning-refresh = Refresh
-vg-cloning-modules = Modules
-vg-cloning-scanner-error = Scanner-ERROR
-vg-cloning-scanner-found = Scanner-Found!
-vg-cloning-pod-error = Pod-ERROR
-vg-cloning-pod-found = Pod-Found!
-vg-cloning-scanner-functions = Scanner Functions
-vg-cloning-scanning = Scanning...
-vg-cloning-no-scanners = No scanners connected!
-vg-cloning-scanner-lock = Scanner {$i} lock status:
-vg-cloning-locked = Locked
-vg-cloning-unlocked = Unlocked
-vg-cloning-scan = Scan - {$name}
-vg-cloning-pod-biomass-line = Pod {$i} Biomass: <i>{$biomass}</i>
-vg-cloning-database-functions = Database Functions
-vg-cloning-view-records = View Records
-vg-cloning-view-records-count = View Records({$count})
-vg-cloning-eject-disk = Eject Disk
-vg-cloning-current-records = Current records
-vg-cloning-back = Back
-vg-cloning-selected-record = Selected Record
-vg-cloning-record-not-found = ERROR: Record not found.
-vg-cloning-edit-record-link = Edit Record
-vg-cloning-name = Name:
-vg-cloning-load-disk = Load from disk.
-vg-cloning-save = | Save:
-vg-cloning-save-ue = UI + UE
-vg-cloning-save-ui = UI
-vg-cloning-save-se = SE
-vg-cloning-clone = Clone
-vg-cloning-insufficient-biomass = Insufficient biomass in any pod
-vg-cloning-edit-record-header = Edit Record
-vg-cloning-name-prompt = /^!@#! ERROR: NAME PROTOCOLS OVERRIDDEN. MANUALLY INSERT NAME.
-vg-cloning-change-name = Change name.
-vg-cloning-change-species = Change Species.
-vg-cloning-record-deletion = Record Deletion
-vg-cloning-scan-card = Scan card to confirm.
-vg-cloning-return = Return
 
 vg-cloning-insert-disk = You insert the {$disk}.
 vg-cloning-emag-others = <span class='warning'>{$user} slides something into the {$console}'s card-reader.</span>

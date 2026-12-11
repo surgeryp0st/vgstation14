@@ -165,11 +165,18 @@
       vg-cloning-console-disk: !type:ContainerSlot
       board: !type:Container
   - type: ActivatableUI
-    key: enum.VgCloningConsoleUiKey.Key
+    key: enum.VgUiKey.Key
   - type: UserInterface
     interfaces:
-      enum.VgCloningConsoleUiKey.Key:
-        type: VgCloningConsoleBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: cloning
+    title: Cloning System Control
+    width: 420
+    height: 480
   - type: Computer
     board: VgCloningConsoleComputerCircuitboard
 

@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Server._VG.Genetics;
+using Content.Server._VG.VGUI;
 using Content.Server.EUI;
 using Content.Server.Ghost;
 using Content.Server.Mind;
@@ -8,6 +9,7 @@ using Content.Shared._VG.Chat;
 using Content.Shared._VG.Cloning;
 using Content.Shared._VG.Genetics;
 using Content.Shared._VG.Popups;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Chat;
@@ -50,7 +52,7 @@ public sealed class VgCloningConsoleSystem : EntitySystem
     [Dependency] private MindSystem _minds = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
     [Dependency] private SharedVgChatLineSystem _chatLines = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgUiSystem _vgui = default!;
     [Dependency] private VgCloningPodSystem _pods = default!;
     [Dependency] private VgDnaScannerSystem _scanner = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
@@ -65,7 +67,8 @@ public sealed class VgCloningConsoleSystem : EntitySystem
         SubscribeLocalEvent<VgCloningConsoleComponent, EntityTerminatingEvent>(OnTerminating);
         SubscribeLocalEvent<VgCloningConsoleComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<VgCloningConsoleComponent, BoundUIOpenedEvent>(OnUiOpened);
-        SubscribeLocalEvent<VgCloningConsoleComponent, VgCloningConsoleMessage>(OnMessage);
+        SubscribeLocalEvent<VgCloningConsoleComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgCloningConsoleComponent, VgUiActionEvent>(OnVgUiAction);
         SubscribeLocalEvent<VgCloningConsoleComponent, VgCloningConsoleRefreshEvent>(OnRefresh);
         SubscribeLocalEvent<VgCloningConsoleComponent, GotEmaggedEvent>(OnEmagged);
         SubscribeLocalEvent<VgCloningConsoleComponent, PowerChangedEvent>(OnPowerChanged);
@@ -107,8 +110,7 @@ public sealed class VgCloningConsoleSystem : EntitySystem
 
             comp.NextUpdate = now + TimeSpan.FromSeconds(1);
             UpdateVisuals((uid, comp));
-            if (_ui.IsUiOpen(uid, VgCloningConsoleUiKey.Key))
-                UpdateUi((uid, comp));
+            UpdateUi((uid, comp));
         }
     }
 
@@ -227,9 +229,14 @@ public sealed class VgCloningConsoleSystem : EntitySystem
 
     #region Topic
 
-    private void OnMessage(Entity<VgCloningConsoleComponent> ent, ref VgCloningConsoleMessage args)
+    /// <summary>A link in the window: the action's name (scan, lock, menu, ...), with <c>a</c> its number and <c>text</c> what was typed.</summary>
+    private void OnVgUiAction(Entity<VgCloningConsoleComponent> ent, ref VgUiActionEvent args)
     {
-        Handle(ent, args.Actor, args);
+        if (!Enum.TryParse<VgCloningConsoleAction>(args.Action, true, out var action))
+            return;
+        args.TryGetInt("a", out var a);
+        args.TryGetString("text", out var text);
+        Handle(ent, args.Actor, new VgCloningConsoleMessage(action, a, text));
     }
 
     /// <summary>vg13 Topic(): one link clicked by <paramref name="user"/>.</summary>
@@ -580,9 +587,11 @@ public sealed class VgCloningConsoleSystem : EntitySystem
 
     public void UpdateUi(Entity<VgCloningConsoleComponent> ent)
     {
-        if (!_ui.HasUi(ent, VgCloningConsoleUiKey.Key))
-            return;
+        _vgui.Update(ent);
+    }
 
+    private void OnVgUiData(Entity<VgCloningConsoleComponent> ent, ref VgUiDataEvent args)
+    {
         var comp = ent.Comp;
         var state = new VgCloningConsoleState
         {
@@ -628,9 +637,12 @@ public sealed class VgCloningConsoleSystem : EntitySystem
         }
 
         if (comp.Emagged)
+        {
             state.Species = AvailableSpecies();
+            state.Species.Insert(0, "random");
+        }
 
-        _ui.SetUiState(ent.Owner, VgCloningConsoleUiKey.Key, state);
+        args.Data = state;
     }
 
     /// <summary>vg13 uni_identity / struc_enzymes: three hex digits a block.</summary>
