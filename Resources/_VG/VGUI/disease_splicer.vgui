@@ -1,0 +1,28 @@
+<!-- vg13's disease splicer (nano/templates/disease_splicer.tmpl). Data: VgVirologySystem.OnSplicerUiData. -->
+{{if splicing || scanning || burning}}
+  <space size="100"/>
+  <vbox align="center">
+    <h1>{{splicing ? 'Splicing' : scanning ? 'Scanning' : 'Burning'}}</h1>
+    <h3>{{splicing ? 'Please wait until the splicing is complete.' : scanning ? 'Please wait until the scan is complete.' : 'Please wait until the data is written to disk.'}}</h3>
+  </vbox>
+{{else}}
+  <h3>Buffer</h3>
+  <row label="Contents:" labelwidth="20%">
+    <panel>{{if memorybank}}{{memorybank}}{{else}}<b>EMPTY</b>{{/if}}</panel>
+    <button act="erase_buffer" icon="trash" enabled="{{memorybank}}">Erase</button>
+    <button act="burn_buffer_to_disk" icon="print" enabled="{{memorybank}}">Save to data storage disk</button>
+    <button act="splice_buffer_to_dish" icon="shuffle" enabled="{{memorybank && dish_name}}">Splice into containment dish</button>
+  </row>
+  <h3>Containment dish</h3>
+  <row label="Dish:" labelwidth="20%"><button act="eject_dish" icon="eject">{{dish_name || '-----'}}</button></row>
+  {{if dish_error}}
+    <row label="Error:" labelwidth="20%"><bad>{{dish_error}}</bad></row>
+  {{else}}
+    <row wide>Choose a symptom to isolate its gene data. This will destroy the dish, so be sure to have a backup.</row>
+    {{for e in dish_effects}}
+      <row label="Stage {{e.stage}}:" labelwidth="20%"><button act="dish_effect_to_buffer" arg-stage="{{e.stage}}" icon="shuffle">Extract {{e.name}}</button></row>
+    {{empty}}
+      ERROR: Virus dish with no effects?
+    {{/for}}
+  {{/if}}
+{{/if}}

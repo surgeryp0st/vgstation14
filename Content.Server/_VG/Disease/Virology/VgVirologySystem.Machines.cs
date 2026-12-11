@@ -2,6 +2,7 @@ using System.Linq;
 using Content.Shared._VG.Disease;
 using Content.Server._VG.Machines;
 using Content.Shared._VG.Machines;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
@@ -26,7 +27,8 @@ public sealed partial class VgVirologySystem
         SubscribeLocalEvent<VgIncubatorComponent, VgIncubatorPowerMessage>(OnIncubatorPower);
         SubscribeLocalEvent<VgIncubatorComponent, VgIncubatorSlotMessage>(OnIncubatorSlot);
         SubscribeLocalEvent<VgIncubatorComponent, VgIncubatorFocusMessage>(OnIncubatorFocus);
-        SubscribeLocalEvent<VgIncubatorComponent, BoundUIOpenedEvent>((uid, comp, _) => UpdateIncubatorUi((uid, comp)));
+        SubscribeLocalEvent<VgIncubatorComponent, VgUiDataEvent>(OnIncubatorUiData);
+        SubscribeLocalEvent<VgIncubatorComponent, VgUiActionEvent>(OnIncubatorUiAction);
         SubscribeLocalEvent<VgIncubatorComponent, EntRemovedFromContainerMessage>(OnIncubatorRemoved);
         SubscribeLocalEvent<VgIncubatorComponent, PowerChangedEvent>((uid, comp, _) => UpdateIncubator((uid, comp)));
         SubscribeLocalEvent<VgIncubatorComponent, VgRefreshPartsEvent>(OnIncubatorParts);
@@ -35,7 +37,8 @@ public sealed partial class VgVirologySystem
         SubscribeLocalEvent<VgIsolationCentrifugeComponent, InteractUsingEvent>(OnCentrifugeInteractUsing);
         SubscribeLocalEvent<VgIsolationCentrifugeComponent, VgCentrifugePowerMessage>(OnCentrifugePower);
         SubscribeLocalEvent<VgIsolationCentrifugeComponent, VgCentrifugeVialMessage>(OnCentrifugeVial);
-        SubscribeLocalEvent<VgIsolationCentrifugeComponent, BoundUIOpenedEvent>((uid, comp, _) => UpdateCentrifugeUi((uid, comp)));
+        SubscribeLocalEvent<VgIsolationCentrifugeComponent, VgUiDataEvent>(OnCentrifugeUiData);
+        SubscribeLocalEvent<VgIsolationCentrifugeComponent, VgUiActionEvent>(OnCentrifugeUiAction);
         SubscribeLocalEvent<VgIsolationCentrifugeComponent, EntRemovedFromContainerMessage>(OnCentrifugeRemoved);
         SubscribeLocalEvent<VgIsolationCentrifugeComponent, PowerChangedEvent>((uid, comp, _) => UpdateCentrifuge((uid, comp)));
         SubscribeLocalEvent<VgIsolationCentrifugeComponent, VgRefreshPartsEvent>(OnCentrifugeParts);
@@ -292,9 +295,31 @@ public sealed partial class VgVirologySystem
 
     private void UpdateIncubatorUi(Entity<VgIncubatorComponent> ent)
     {
-        if (!_ui.IsUiOpen(ent.Owner, VgIncubatorUiKey.Key))
-            return;
+        _vgui.Update(ent);
+    }
 
+    /// <summary>vg13 Topic(): power, insertdish, ejectdish, examinedish, flushdish (with the slot) and changefocus.</summary>
+    private void OnIncubatorUiAction(Entity<VgIncubatorComponent> ent, ref VgUiActionEvent args)
+    {
+        args.TryGetInt("slot", out var slot);
+        BoundUserInterfaceMessage? message = args.Action switch
+        {
+            "power" => new VgIncubatorPowerMessage(),
+            "insertdish" => new VgIncubatorSlotMessage(slot, VgIncubatorAction.Insert),
+            "ejectdish" => new VgIncubatorSlotMessage(slot, VgIncubatorAction.Eject),
+            "examinedish" => new VgIncubatorSlotMessage(slot, VgIncubatorAction.Examine),
+            "flushdish" => new VgIncubatorSlotMessage(slot, VgIncubatorAction.Flush),
+            "changefocus" when args.TryGetInt("stage", out var stage) => new VgIncubatorFocusMessage(stage),
+            _ => null,
+        };
+        if (message == null)
+            return;
+        message.Actor = args.Actor;
+        RaiseLocalEvent(ent, (object) message);
+    }
+
+    private void OnIncubatorUiData(Entity<VgIncubatorComponent> ent, ref VgUiDataEvent args)
+    {
         var dishes = new List<VgIncubatorDishState?>();
         foreach (var slot in ent.Comp.Slots)
         {
@@ -308,7 +333,7 @@ public sealed partial class VgVirologySystem
                 slot.Strength, slot.Robustness, slot.Effects));
         }
 
-        _ui.SetUiState(ent.Owner, VgIncubatorUiKey.Key, new VgIncubatorState(ent.Comp.On, ent.Comp.CanFocus, ent.Comp.Focus, dishes));
+        args.Data = new VgIncubatorState(ent.Comp.On, ent.Comp.CanFocus, ent.Comp.Focus, dishes);
     }
 
     #endregion
@@ -634,9 +659,32 @@ public sealed partial class VgVirologySystem
 
     private void UpdateCentrifugeUi(Entity<VgIsolationCentrifugeComponent> ent)
     {
-        if (!_ui.IsUiOpen(ent.Owner, VgCentrifugeUiKey.Key))
-            return;
+        _vgui.Update(ent);
+    }
 
+    /// <summary>vg13 Topic(): power, insertvial, ejectvial, isolate, synthvaccine (with what to make) and interrupt.</summary>
+    private void OnCentrifugeUiAction(Entity<VgIsolationCentrifugeComponent> ent, ref VgUiActionEvent args)
+    {
+        args.TryGetInt("slot", out var slot);
+        args.TryGetString("target", out var target);
+        BoundUserInterfaceMessage? message = args.Action switch
+        {
+            "power" => new VgCentrifugePowerMessage(),
+            "insertvial" => new VgCentrifugeVialMessage(slot, VgCentrifugeAction.Insert),
+            "ejectvial" => new VgCentrifugeVialMessage(slot, VgCentrifugeAction.Eject),
+            "isolate" => new VgCentrifugeVialMessage(slot, VgCentrifugeAction.Isolate, target ?? ""),
+            "synthvaccine" => new VgCentrifugeVialMessage(slot, VgCentrifugeAction.Vaccine, target ?? ""),
+            "interrupt" => new VgCentrifugeVialMessage(slot, VgCentrifugeAction.Interrupt),
+            _ => null,
+        };
+        if (message == null)
+            return;
+        message.Actor = args.Actor;
+        RaiseLocalEvent(ent, (object) message);
+    }
+
+    private void OnCentrifugeUiData(Entity<VgIsolationCentrifugeComponent> ent, ref VgUiDataEvent args)
+    {
         var vials = new List<VgCentrifugeVialState?>();
         foreach (var vial in ent.Comp.Vials)
         {
@@ -691,8 +739,7 @@ public sealed partial class VgVirologySystem
             }
         }
 
-        _ui.SetUiState(ent.Owner, VgCentrifugeUiKey.Key,
-            new VgCentrifugeState(ent.Comp.On, ent.Comp.Imbalance, ent.Comp.Efficiency, ent.Comp.BaseEfficiency, vials));
+        args.Data = new VgCentrifugeState(ent.Comp.On, ent.Comp.Imbalance, ent.Comp.Efficiency, ent.Comp.BaseEfficiency, vials);
     }
 
     #endregion

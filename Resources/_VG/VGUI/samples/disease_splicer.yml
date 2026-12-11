@@ -1,0 +1,11 @@
+splicing: false
+scanning: false
+burning: false
+memorybank: Coughing (Stage 1)
+dish_name: Flu
+dish_error: null
+dish_effects:
+- stage: 1
+  name: Coughing
+- stage: 2
+  name: Sneezing

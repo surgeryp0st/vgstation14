@@ -183,23 +183,11 @@ public sealed class VgSlotVisuals(List<VgSlotVisual?> slots) : IEquatable<VgSlot
     }
 }
 
-[Serializable, NetSerializable]
-public enum VgIncubatorUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
-public enum VgCentrifugeUiKey : byte
-{
-    Key,
-}
-
 /// <summary>
 ///     vg13 dish_incubator.tmpl's data.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class VgIncubatorState(bool on, bool canFocus, int focus, List<VgIncubatorDishState?> dishes) : BoundUserInterfaceState
+public sealed class VgIncubatorState(bool on, bool canFocus, int focus, List<VgIncubatorDishState?> dishes)
 {
     public readonly bool On = on;
     public readonly bool CanFocus = canFocus;
@@ -244,7 +232,7 @@ public sealed class VgIncubatorFocusMessage(int stage) : BoundUserInterfaceMessa
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class VgCentrifugeState(bool on, float imbalance, float efficiency, float baseEfficiency,
-    List<VgCentrifugeVialState?> vials) : BoundUserInterfaceState
+    List<VgCentrifugeVialState?> vials)
 {
     public readonly bool On = on;
     public readonly float Imbalance = imbalance;
@@ -335,18 +323,12 @@ public sealed class VgBrowserPageEvent(string title, string html, int width, int
 [Serializable, NetSerializable]
 public sealed partial class VgAnalyseDishDoAfterEvent : Content.Shared.DoAfter.SimpleDoAfterEvent;
 
-[Serializable, NetSerializable]
-public enum VgSplicerUiKey : byte
-{
-    Key,
-}
-
 /// <summary>
 ///     vg13 nano/templates/disease_splicer.tmpl's data.
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class VgSplicerState(bool splicing, bool scanning, bool burning, string? dishName, string? memory,
-    string? dishError, List<VgSplicerEffect> effects) : BoundUserInterfaceState
+    string? dishError, List<VgSplicerEffect> effects)
 {
     public readonly bool Splicing = splicing;
     public readonly bool Scanning = scanning;

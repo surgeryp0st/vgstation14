@@ -1,0 +1,26 @@
+<!-- vg13's pathogenic incubator (nano/templates/dish_incubator.tmpl), its focus input() listed. Data: VgVirologySystem.OnIncubatorUiData. -->
+<row label="Power Status:">
+  <button act="power" icon="power" selected="{{on}}" enabled="{{!on}}">On</button><button act="power" icon="close" selected="{{!on}}" enabled="{{on}}">Off</button>
+</row>
+<h3>Dishes</h3>
+<columns count="6">
+  <b>Controls</b><b>Dish name</b><b>Growth</b><b>Reagents</b><b>Major mutations</b><b>Minor mutations</b>
+  {{for d, i in dishes}}
+    {{if !d}}
+      <flow><button act="insertdish" arg-slot="{{i}}" icon="arrowstop-1-s">Insert</button><button icon="search" enabled="false"/></flow>
+      <flow>empty</flow><flow> </flow><flow> </flow><flow> </flow><flow> </flow>
+    {{else}}
+      <flow><button act="ejectdish" arg-slot="{{i}}" icon="eject">Eject</button><button act="examinedish" arg-slot="{{i}}" icon="search"/></flow>
+      <flow>{{d.name}}</flow>
+      <bar value="{{d.growth}}" min="0" max="100" color="good" width="90">{{round(d.growth)}}%</bar>
+      <flow><button act="flushdish" arg-slot="{{i}}" icon="close" enabled="{{d.reagents > 0}}">Flush ({{round(d.reagents, 2)}}u)</button></flow>
+      <flow>{{d.major}}</flow>
+      <flow>str={{d.strength}}|rob={{d.robustness}}|eff={{d.effects}}</flow>
+    {{/if}}
+  {{/for}}
+</columns>
+{{if canFocus}}
+  <row label="Focus on stage:">
+    {{for s in [0, 1, 2, 3, 4]}}<button act="changefocus" arg-stage="{{s}}" icon="{{s == 0 ? 'close' : 'arrow-1-e'}}" selected="{{focus == s}}">{{s == 0 ? 'Off' : s}}</button>{{/for}}
+  </row>
+{{/if}}

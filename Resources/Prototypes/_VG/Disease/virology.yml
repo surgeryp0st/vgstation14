@@ -153,12 +153,19 @@
     color: "#6496FA"
   - type: VgIncubator
   - type: ActivatableUI
-    key: enum.VgIncubatorUiKey.Key
+    key: enum.VgUiKey.Key
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
-      enum.VgIncubatorUiKey.Key:
-        type: VgIncubatorBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: dish_incubator
+    title: Pathogenic Incubator
+    width: 800
+    height: 400
   - type: Machine
     board: VgDiseaseIncubatorMachineCircuitboard
 
@@ -234,12 +241,19 @@
     color: "#8DC6E9"
   - type: VgIsolationCentrifuge
   - type: ActivatableUI
-    key: enum.VgCentrifugeUiKey.Key
+    key: enum.VgUiKey.Key
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
-      enum.VgCentrifugeUiKey.Key:
-        type: VgCentrifugeBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: disease_isolation_centrifuge
+    title: Isolation Centrifuge
+    width: 700
+    height: 500
   - type: Machine
     board: VgIsolationCentrifugeMachineCircuitboard
 
@@ -383,12 +397,19 @@
     color: "#00FF00"
   - type: VgDiseaseSplicer
   - type: ActivatableUI
-    key: enum.VgSplicerUiKey.Key
+    key: enum.VgUiKey.Key
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
-      enum.VgSplicerUiKey.Key:
-        type: VgSplicerBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: disease_splicer
+    title: Disease Splicer
+    width: 690
+    height: 330
   - type: Machine
     board: VgDiseaseSplicerMachineCircuitboard
 

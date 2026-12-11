@@ -1,0 +1,13 @@
+on: true
+canFocus: true
+focus: 2
+dishes:
+- name: growth dish (Flu)
+  growth: 64
+  reagents: 5
+  major: 1
+  strength: 0.2
+  robustness: 0.1
+  effects: 0
+- null
+- null

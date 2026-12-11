@@ -1,0 +1,25 @@
+on: false
+imbalance: 0
+efficiency: 1
+baseEfficiency: 1
+vials:
+- name: vial
+  reagent: blood
+  vaccines: ''
+  pathogens:
+  - id: '123'
+    name: Flu
+    level: 0
+  antibodies:
+  - id: A
+    name: A
+    level: 60
+  taskDish: null
+- null
+- name: vial
+  reagent: vaccine
+  vaccines: AB
+  pathogens: []
+  antibodies: []
+  taskDish: null
+- null

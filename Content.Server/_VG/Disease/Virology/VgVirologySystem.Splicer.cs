@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Shared._VG.Disease;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Power;
@@ -20,7 +21,8 @@ public sealed partial class VgVirologySystem
         SubscribeLocalEvent<VgDiseaseSplicerComponent, ComponentInit>(OnSplicerInit);
         SubscribeLocalEvent<VgDiseaseSplicerComponent, InteractUsingEvent>(OnSplicerInteractUsing);
         SubscribeLocalEvent<VgDiseaseSplicerComponent, VgSplicerMessage>(OnSplicerMessage);
-        SubscribeLocalEvent<VgDiseaseSplicerComponent, BoundUIOpenedEvent>((uid, comp, _) => UpdateSplicer((uid, comp)));
+        SubscribeLocalEvent<VgDiseaseSplicerComponent, VgUiDataEvent>(OnSplicerUiData);
+        SubscribeLocalEvent<VgDiseaseSplicerComponent, VgUiActionEvent>(OnSplicerUiAction);
         SubscribeLocalEvent<VgDiseaseSplicerComponent, EntRemovedFromContainerMessage>(OnSplicerRemoved);
         SubscribeLocalEvent<VgDiseaseSplicerComponent, PowerChangedEvent>((uid, comp, _) => UpdateSplicer((uid, comp)));
 
@@ -78,7 +80,7 @@ public sealed partial class VgVirologySystem
         }
 
         UpdateSplicer(ent);
-        _ui.TryOpenUi(ent.Owner, VgSplicerUiKey.Key, args.User);
+        _vgui.Open(ent, args.User);
     }
 
     private void OnSplicerRemoved(Entity<VgDiseaseSplicerComponent> ent, ref EntRemovedFromContainerMessage args)
@@ -260,8 +262,32 @@ public sealed partial class VgVirologySystem
 
         _appearance.SetData(ent, VgVirologyVisuals.Slots, new VgSlotVisuals(new List<VgSlotVisual?> { slot }));
 
-        if (!_ui.IsUiOpen(ent.Owner, VgSplicerUiKey.Key))
+        _vgui.Update(ent);
+    }
+
+    /// <summary>vg13 Topic(): erase_buffer, burn_buffer_to_disk, splice_buffer_to_dish, eject_dish and dish_effect_to_buffer.</summary>
+    private void OnSplicerUiAction(Entity<VgDiseaseSplicerComponent> ent, ref VgUiActionEvent args)
+    {
+        args.TryGetInt("stage", out var stage);
+        VgSplicerMessage? message = args.Action switch
+        {
+            "erase_buffer" => new VgSplicerMessage(VgSplicerAction.EraseBuffer),
+            "burn_buffer_to_disk" => new VgSplicerMessage(VgSplicerAction.Burn),
+            "splice_buffer_to_dish" => new VgSplicerMessage(VgSplicerAction.Splice),
+            "eject_dish" => new VgSplicerMessage(VgSplicerAction.EjectDish),
+            "dish_effect_to_buffer" => new VgSplicerMessage(VgSplicerAction.Extract, stage),
+            _ => null,
+        };
+        if (message == null)
             return;
+        message.Actor = args.Actor;
+        RaiseLocalEvent(ent, message);
+    }
+
+    /// <summary>vg13 disease_splicer.tmpl's data, with its field names.</summary>
+    private void OnSplicerUiData(Entity<VgDiseaseSplicerComponent> ent, ref VgUiDataEvent args)
+    {
+        var dish = SplicerDish(ent);
 
         string? dishName = null;
         var effects = new List<VgSplicerEffect>();
@@ -284,8 +310,16 @@ public sealed partial class VgVirologySystem
                 ("stage", m.Stage))
             : null;
 
-        _ui.SetUiState(ent.Owner, VgSplicerUiKey.Key, new VgSplicerState(ent.Comp.Splicing > 0, ent.Comp.Scanning > 0,
-            ent.Comp.Burning > 0, dishName, memory, error, effects));
+        args.Data = new Dictionary<string, object?>
+        {
+            ["splicing"] = ent.Comp.Splicing > 0,
+            ["scanning"] = ent.Comp.Scanning > 0,
+            ["burning"] = ent.Comp.Burning > 0,
+            ["memorybank"] = memory,
+            ["dish_name"] = dishName,
+            ["dish_error"] = error != null ? Loc.GetString(error) : null,
+            ["dish_effects"] = effects,
+        };
     }
 
     private void OnDiskExamined(Entity<VgGnaDiskComponent> ent, ref ExaminedEvent args)

@@ -1,0 +1,49 @@
+<!-- vg13's isolation centrifuge (nano/templates/disease_isolation_centrifuge.tmpl), its isolate and vaccine input() choices listed with each vial. Data: VgVirologySystem.OnCentrifugeUiData. -->
+<define name="duration" params="level">
+  {{if level > 50}}{{round(max(1, 60 / max(1, level - 50)))}} seconds{{else if level < 50}}{{round(max(1, 50 - min(49, level)))}} minutes{{else}}one minute{{/if}}
+</define>
+<row label="Power Status:">
+  <button act="power" icon="power" selected="{{on}}" enabled="{{!on}}">On</button><button act="power" icon="close" selected="{{!on}}" enabled="{{on}}">Off</button>
+</row>
+<h3>Vials</h3>
+{{for v, i in vials}}
+  <hbox valign="center">
+    <flow width="20">{{['←', '↑', '→', '↓'][i % 4]}}</flow>
+    {{if !v}}
+      <button act="insertvial" arg-slot="{{i}}" icon="{{on ? 'locked' : 'arrowstop-1-s'}}" enabled="{{!on}}">Insert</button> empty
+    {{else}}
+      <button act="ejectvial" arg-slot="{{i}}" icon="{{on ? 'locked' : 'eject'}}" enabled="{{!on}}">Eject</button>
+      <flow width="90">{{v.name}}</flow>
+      {{if v.taskDish != null}}
+        {{v.taskDish ? 'isolating' : 'synthesizing vaccine'}} ({{v.taskTarget}})
+        <button act="interrupt" arg-slot="{{i}}" icon="cancel">Cancel</button>
+        <bar value="{{v.taskProgress}}" min="0" max="100" color="good" width="120">{{round(v.taskProgress)}}%</bar>
+      {{else if v.reagent == null}}
+        no blood detected
+      {{else if v.reagent == 'vaccine'}}
+        vaccine ({{v.vaccines || 'blank'}})
+      {{else}}
+        blood ({{v.pathogens.length ? 'pathogen detected' : 'no pathogen detected'}})
+      {{/if}}
+    {{/if}}
+  </hbox>
+  {{if v && v.taskDish == null && v.reagent == 'blood'}}
+    {{for p in v.pathogens}}<row label=" " labelwidth="40"><button act="isolate" arg-slot="{{i}}" arg-target="{{p.id}}" icon="arrowstop-1-s">Isolate {{p.name}}</button></row>{{/for}}
+    {{for a in v.antibodies}}
+      <row label=" " labelwidth="40"><button act="synthvaccine" arg-slot="{{i}}" arg-target="{{a.id}}" icon="plus">Vaccine: {{a.id}} (Expected Duration: <duration level="{{a.level}}"/>)</button></row>
+    {{empty}}
+      <row label=" " labelwidth="40"><button icon="plus" enabled="false">Vaccine (antibody density too low)</button></row>
+    {{/for}}
+  {{/if}}
+{{/for}}
+<h3>Status</h3>
+{{if on && imbalance >= 20}}<notice>WARNING: Load severely unbalanced. Throttling performance for safety.</notice>{{/if}}
+<row label="Vial Chamber Lock:"><good>{{on ? 'Secured' : 'Unlocked'}}</good></row>
+<row label="Power Usage:">{{if on}}<average>High</average>{{else}}<good>Low</good>{{/if}}</row>
+<row label="Current RPM:">{{if !on}}<good>0</good>{{else if efficiency == baseEfficiency}}<good>~{{round(efficiency * 2000)}}</good>{{else}}<average>~{{round(efficiency * 2000)}}</average>{{/if}}</row>
+<row wide>
+  Do not operate without appropriate training.<br/>
+  Operating with imbalanced loads for long durations of time can result in wear of centrifuge mechanism.<br/>
+  Do not attempt to bypass centrifuge chamber locking mechanism while device is active.<br/>
+  Do not activate device if centrifuge chamber locking mechanism fails to engage.<br/>
+</row>

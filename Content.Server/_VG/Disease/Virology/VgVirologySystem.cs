@@ -1,8 +1,10 @@
 using System.Linq;
+using Content.Server._VG.VGUI;
 using Content.Server.Chat.Systems;
 using Content.Shared._VG.Disease;
 using Content.Shared._VG.Machines;
 using Content.Shared._VG.Popups;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
@@ -55,7 +57,7 @@ public sealed partial class VgVirologySystem : EntitySystem
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private VgSterility _sterility = default!;
     [Dependency] private TagSystem _tags = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgUiSystem _vgui = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
 
     public const string Water = "Water";
