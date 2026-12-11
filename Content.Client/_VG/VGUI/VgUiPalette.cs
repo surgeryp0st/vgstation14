@@ -43,6 +43,9 @@ public sealed class VgUiPalette
     public bool NoticeBold { get; init; } = true;
     public int NoticePx { get; init; } = VgUiStyle.BodyPx;
 
+    /// <summary>good/average/bad text is bold (Nano's shared.css); the browser page and tgui only colour it.</summary>
+    public bool StatusBold { get; init; } = true;
+
     /// <summary>Headings carry a line under them (tgui's section titles).</summary>
     public bool HeadingRule { get; init; }
 
@@ -59,6 +62,7 @@ public sealed class VgUiPalette
     public static readonly VgUiPalette Browser = new()
     {
         Theme = VgUiTheme.Browser,
+        StatusBold = false,
         Label = Color.FromHex("#98b0c3"),
         Good = Color.FromHex("#00ff00"),
         Average = Color.FromHex("#d09000"),
@@ -81,6 +85,7 @@ public sealed class VgUiPalette
     public static readonly VgUiPalette Tgui = new()
     {
         Theme = VgUiTheme.Tgui,
+        StatusBold = false,
         Background = Color.FromHex("#252525"),
         Label = Color.FromHex("#7e90a7"),
         Heading = Color.White,

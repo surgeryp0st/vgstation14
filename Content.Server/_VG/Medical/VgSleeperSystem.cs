@@ -1,9 +1,11 @@
+using Content.Server._VG.VGUI;
 using Content.Shared._VG.Body;
 using Content.Shared._VG.Chat;
 using Content.Shared._VG.Combat;
 using Content.Shared._VG.Medical;
 using Content.Shared._VG.Popups;
 using Content.Shared._VG.Status;
+using Content.Shared._VG.VGUI;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
@@ -49,7 +51,7 @@ public sealed class VgSleeperSystem : SharedVgSleeperSystem
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private SharedVgBodySystem _body = default!;
     [Dependency] private SharedVgChatLineSystem _chatLines = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgUiSystem _vgui = default!;
     [Dependency] private VgGrabSystem _grab = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
     [Dependency] private VgStatusSystem _status = default!;
@@ -96,14 +98,10 @@ public sealed class VgSleeperSystem : SharedVgSleeperSystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<VgSleeperComponent, VgSleeperInjectMessage>(OnInject);
+        SubscribeLocalEvent<VgSleeperComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgSleeperComponent, VgUiActionEvent>(OnVgUiAction);
 
         SubscribeLocalEvent<VgSleeperComponent, Content.Shared._VG.Movement.VgConveyorActEvent>(OnConveyorAct);
-        SubscribeLocalEvent<VgSleeperComponent, VgSleeperInfoMessage>(OnInfo);
-        SubscribeLocalEvent<VgSleeperComponent, VgSleeperWakeUpMessage>(OnWakeUpMessage);
-        SubscribeLocalEvent<VgSleeperComponent, VgSleeperEjectMessage>(OnEjectMessage);
-        SubscribeLocalEvent<VgSleeperComponent, VgSleeperToggleAutoEjectMessage>(OnToggleAutoEject);
-        SubscribeLocalEvent<VgSleeperComponent, VgSleeperRefreshMessage>(OnRefresh);
         SubscribeLocalEvent<VgSleeperComponent, EntityTerminatingEvent>(OnTerminating);
     }
 
@@ -390,8 +388,7 @@ public sealed class VgSleeperSystem : SharedVgSleeperSystem
         if (Occupant(ent) == user || !_power.IsPowered(ent.Owner) || !_actionBlocker.CanInteract(user, ent))
             return;
 
-        _ui.OpenUi(ent.Owner, VgSleeperUiKey.Key, user);
-        UpdateUi(ent);
+        _vgui.Open(ent, user);
     }
 
     /// <summary>
@@ -458,15 +455,42 @@ public sealed class VgSleeperSystem : SharedVgSleeperSystem
 
     public void UpdateUi(Entity<VgSleeperComponent> ent)
     {
-        if (!_ui.IsUiOpen(ent.Owner, VgSleeperUiKey.Key))
-            return;
-
-        _ui.SetUiState(ent.Owner, VgSleeperUiKey.Key, State(ent));
+        _vgui.Update(ent);
     }
 
-    public VgSleeperState State(Entity<VgSleeperComponent> ent)
+    private void OnVgUiData(Entity<VgSleeperComponent> ent, ref VgUiDataEvent args)
     {
-        var state = new VgSleeperState
+        args.Data = State(ent);
+    }
+
+    /// <summary>vg13 Topic(): chemical (with amount), info, wakeup, eject, toggle_autoeject and refresh.</summary>
+    private void OnVgUiAction(Entity<VgSleeperComponent> ent, ref VgUiActionEvent args)
+    {
+        var user = args.Actor;
+        switch (args.Action)
+        {
+            case "chemical" when args.TryGetString("chemical", out var chemical) && args.TryGetInt("amount", out var amount):
+                Inject(ent, user, chemical, amount);
+                break;
+            case "info" when args.TryGetString("chemical", out var info):
+                Info(ent, user, info);
+                break;
+            case "wakeup" when Occupant(ent) != user:
+                WakeUp(ent, user);
+                break;
+            case "eject" when Occupant(ent) != user:
+                GoOut(ent);
+                break;
+            case "toggle_autoeject":
+                ent.Comp.AutoEject = !ent.Comp.AutoEject;
+                Dirty(ent);
+                break;
+        }
+    }
+
+    public VgSleeperPanel State(Entity<VgSleeperComponent> ent)
+    {
+        var state = new VgSleeperPanel
         {
             On = ent.Comp.On,
             AutoEject = ent.Comp.AutoEject,
@@ -512,42 +536,40 @@ public sealed class VgSleeperSystem : SharedVgSleeperSystem
         return state;
     }
 
-    private void OnInject(Entity<VgSleeperComponent> ent, ref VgSleeperInjectMessage args)
+    private void Inject(Entity<VgSleeperComponent> ent, EntityUid user, string chemical, int amount)
     {
-        var user = args.Actor;
         if (Occupant(ent) is not { } occupant || Occupant(ent) == user)
             return;
 
-        if (OptionName(ent.Comp, args.Chemical) is not { } name)
+        if (OptionName(ent.Comp, chemical) is not { } name)
         {
-            Chat(user, Loc.GetString("vg-sleeper-odd", ("chemical", VgHtml.Escape(args.Chemical))));
+            Chat(user, Loc.GetString("vg-sleeper-odd", ("chemical", VgHtml.Escape(chemical))));
             return;
         }
 
-        if (!ent.Comp.Amounts.Contains(args.Amount))
+        if (!ent.Comp.Amounts.Contains(amount))
             return;
 
         if (Stat(occupant) == 2)
         {
             Chat(user, Loc.GetString("vg-sleeper-dead"));
         }
-        else if (args.Chemical == Sedative && ent.Comp.SedativeBlock > 0 && _timing.CurTime < ent.Comp.SedativeBlockUntil)
+        else if (chemical == Sedative && ent.Comp.SedativeBlock > 0 && _timing.CurTime < ent.Comp.SedativeBlockUntil)
         {
             Chat(user, ent.Comp.SedativeBlock < 3
                 ? Loc.GetString("vg-sleeper-sedative-not-ready")
                 : Loc.GetString($"vg-sleeper-sedative-excuse-{_random.Next(SedativeExcuses)}"));
             ent.Comp.SedativeBlock++;
         }
-        else if (!WorksInCrit(ent.Comp) && Health(occupant) < 0 && args.Chemical != CritInjectable)
+        else if (!WorksInCrit(ent.Comp) && Health(occupant) < 0 && chemical != CritInjectable)
         {
             Chat(user, Loc.GetString("vg-sleeper-crit"));
         }
         else
         {
-            InjectChemical(ent, user, occupant, args.Chemical, name, args.Amount);
+            InjectChemical(ent, user, occupant, chemical, name, amount);
         }
 
-        UpdateUi(ent);
     }
 
     /// <summary>
@@ -575,40 +597,16 @@ public sealed class VgSleeperSystem : SharedVgSleeperSystem
         Chat(user, Loc.GetString("vg-sleeper-now-has", ("amount", VgHealthAnalyzerSystem.Num(now)), ("chemical", name)));
     }
 
-    private void OnInfo(Entity<VgSleeperComponent> ent, ref VgSleeperInfoMessage args)
+    private void Info(Entity<VgSleeperComponent> ent, EntityUid user, string chemical)
     {
-        if (OptionName(ent.Comp, args.Chemical) is not { } name ||
-            !_proto.TryIndex<ReagentPrototype>(args.Chemical, out var reagent))
+        if (OptionName(ent.Comp, chemical) is not { } name ||
+            !_proto.TryIndex<ReagentPrototype>(chemical, out var reagent))
         {
             return;
         }
 
-        Chat(args.Actor, Loc.GetString("vg-sleeper-info", ("chemical", name),
+        Chat(user, Loc.GetString("vg-sleeper-info", ("chemical", name),
             ("description", VgHtml.Escape(reagent.LocalizedDescription))));
-    }
-
-    private void OnWakeUpMessage(Entity<VgSleeperComponent> ent, ref VgSleeperWakeUpMessage args)
-    {
-        if (Occupant(ent) != args.Actor)
-            WakeUp(ent, args.Actor);
-    }
-
-    private void OnEjectMessage(Entity<VgSleeperComponent> ent, ref VgSleeperEjectMessage args)
-    {
-        if (Occupant(ent) != args.Actor)
-            GoOut(ent);
-    }
-
-    private void OnToggleAutoEject(Entity<VgSleeperComponent> ent, ref VgSleeperToggleAutoEjectMessage args)
-    {
-        ent.Comp.AutoEject = !ent.Comp.AutoEject;
-        Dirty(ent);
-        UpdateUi(ent);
-    }
-
-    private void OnRefresh(Entity<VgSleeperComponent> ent, ref VgSleeperRefreshMessage args)
-    {
-        UpdateUi(ent);
     }
 
     #endregion

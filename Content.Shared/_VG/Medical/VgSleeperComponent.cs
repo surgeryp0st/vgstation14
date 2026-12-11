@@ -81,22 +81,15 @@ public sealed partial class VgSleeperComponent : Component
 }
 
 [Serializable, NetSerializable]
-public enum VgSleeperUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
 public enum VgSleeperVisuals : byte
 {
     Occupied,
 }
 
 /// <summary>
-///     What vg13's sleeper interact() shows.
+///     What vg13's sleeper interact() shows: the data of its VGUI window (sleeper.vgui).
 /// </summary>
-[Serializable, NetSerializable]
-public sealed class VgSleeperState : BoundUserInterfaceState
+public sealed class VgSleeperPanel
 {
     public bool On;
     public bool AutoEject;
@@ -127,33 +120,7 @@ public sealed class VgSleeperState : BoundUserInterfaceState
 ///     A chemical on the panel: its vg13 name, how much the occupant has, and whether its buttons are dark red (dead,
 ///     or in crit with no crit injection).
 /// </summary>
-[Serializable, NetSerializable]
 public sealed record VgSleeperChemical(string Id, string Name, float Amount, bool Blocked);
-
-[Serializable, NetSerializable]
-public sealed class VgSleeperInjectMessage(string chemical, int amount) : BoundUserInterfaceMessage
-{
-    public readonly string Chemical = chemical;
-    public readonly int Amount = amount;
-}
-
-[Serializable, NetSerializable]
-public sealed class VgSleeperInfoMessage(string chemical) : BoundUserInterfaceMessage
-{
-    public readonly string Chemical = chemical;
-}
-
-[Serializable, NetSerializable]
-public sealed class VgSleeperWakeUpMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class VgSleeperEjectMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class VgSleeperToggleAutoEjectMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class VgSleeperRefreshMessage : BoundUserInterfaceMessage;
 
 /// <summary>
 ///     vg13 move_inside(): climbing in takes drag_delay.

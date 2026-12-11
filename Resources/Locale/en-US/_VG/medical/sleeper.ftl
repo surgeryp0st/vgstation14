@@ -35,28 +35,3 @@ vg-sleeper-now-has = <span class='notice'>Occupant now has { $amount } units of 
 vg-sleeper-info = <span class='notice'>{ $chemical }: { $description }</span>
 
 # The panel (vg13 interact()).
-vg-sleeper-panel-emergence = <B>Performing anaesthesic emergence...</B><BR>
-vg-sleeper-panel-purging = <B>Purging sleep-inducing chemicals...</B>
-vg-sleeper-panel-autoeject = Auto-eject occupant: { $value }
-vg-sleeper-panel-yes = Yes
-vg-sleeper-panel-no = No
-vg-sleeper-panel-statistics = <b>Occupant statistics:</b>
-vg-sleeper-panel-conscious = conscious
-vg-sleeper-panel-unconscious = <span class='average'>unconscious</span>
-vg-sleeper-panel-dead = <span class='average'>*dead*</span>
-vg-sleeper-panel-health = Health: <span class='{ $class }'>{ $health }</span> ({ $status })
-vg-sleeper-panel-pulse = <span class='{ $class }'>-Pulse, bpm: { $pulse }</span>
-vg-sleeper-panel-brute = <span class='{ $class }'>-Brute damage: { $amount }</span>
-vg-sleeper-panel-oxygen = <span class='{ $class }'>-Respiratory damage: { $amount }</span>
-vg-sleeper-panel-toxin = <span class='{ $class }'>-Toxin content: { $amount }</span>
-vg-sleeper-panel-burn = <span class='{ $class }'>-Burn severity: { $amount }</span>
-vg-sleeper-panel-paralysis = Paralysis summary: { $ticks } ({ $seconds } seconds left!)
-vg-sleeper-panel-eject = Eject
-vg-sleeper-panel-wakeup = Begin wake-up cycle
-vg-sleeper-panel-chemical = { $chemical }: { $amount } units
-vg-sleeper-panel-chemical-empty = { $chemical }:
-vg-sleeper-panel-inject = Inject { $amount }u
-vg-sleeper-panel-amount = { $amount }u
-vg-sleeper-panel-info = ⓘ
-vg-sleeper-panel-refresh = Refresh
-vg-sleeper-panel-empty = The sleeper is empty.

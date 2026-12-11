@@ -1,0 +1,41 @@
+<!-- vg13's sleeper (code/game/machinery/Sleeper.dm interact()). Data: VgSleeperSystem.OnVgUiData. -->
+<theme name="browser"/>
+<define name="dmg" params="text value">
+  {{if value < 60}}{{text}}: {{round(value, 1)}}{{else}}<average>{{text}}: {{round(value, 1)}}</average>{{/if}}<br/>
+</define>
+{{if on}}
+  <b>Performing anaesthesic emergence...</b><br/>
+  <b>Purging sleep-inducing chemicals...</b>
+  <divider/>
+  <button act="toggle_autoeject">Auto-eject occupant: {{autoEject ? 'Yes' : 'No'}}</button><br/>
+{{else}}
+  <b>Occupant statistics:</b><br/>
+  {{if hasOccupant}}
+    Health: {{if health > 50}}{{round(health, 1)}}{{else}}<average>{{round(health, 1)}}</average>{{/if}}
+    ({{if stat == 0}}conscious{{else if stat == 1}}<average>unconscious</average>{{else}}<average>*dead*</average>{{/if}})<br/>
+    {{if pulse != null}}{{if pulseWarning}}<average>-Pulse, bpm: {{pulse}}</average>{{else}}-Pulse, bpm: {{pulse}}{{/if}}<br/>{{/if}}
+    <dmg text="-Brute damage" value="{{brute}}"/>
+    <dmg text="-Respiratory damage" value="{{oxygen}}"/>
+    <dmg text="-Toxin content" value="{{toxin}}"/>
+    <dmg text="-Burn severity" value="{{burn}}"/>
+    <divider/>
+    Paralysis summary: {{paralysis}} ({{paralysis * 2}} seconds left!)<br/>
+    <button act="eject">Eject</button><button act="wakeup">Begin wake-up cycle</button><br/>
+    {{for c in chemicals}}
+      <hbox valign="center">
+        <flow width="50%">{{c.name}}: {{round(c.amount, 1)}} units</flow>
+        <flow>
+          {{for a, i in amounts}}<button act="chemical" arg-chemical="{{c.id}}" arg-amount="{{a}}" color="{{c.blocked ? 'red' : ''}}">{{i == 0 ? 'Inject ' : ''}}{{a}}u</button>{{/for}}
+          <button act="info" arg-chemical="{{c.id}}" icon="info"/>
+        </flow>
+      </hbox>
+    {{/for}}
+    <divider/>
+    <button act="refresh">Refresh</button><br/>
+  {{else}}
+    The sleeper is empty.<br/><divider/>
+    {{for c in chemicals}}
+      <hbox valign="center"><flow width="50%">{{c.name}}: </flow><button act="info" arg-chemical="{{c.id}}" icon="info"/></hbox>
+    {{/for}}
+  {{/if}}
+{{/if}}

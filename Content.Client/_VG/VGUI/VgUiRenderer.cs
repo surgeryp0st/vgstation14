@@ -309,11 +309,11 @@ public sealed class VgUiRenderer(VgUiView view)
             case "tt":
                 return style with { Mono = true };
             case "good":
-                return style with { Color = P.Good, Bold = true };
+                return style with { Color = P.Good, Bold = style.Bold || P.StatusBold };
             case "average":
-                return style with { Color = P.Average, Bold = true };
+                return style with { Color = P.Average, Bold = style.Bold || P.StatusBold };
             case "bad":
-                return style with { Color = P.Bad, Bold = true };
+                return style with { Color = P.Bad, Bold = style.Bold || P.StatusBold };
             case "highlight":
                 return style with { Color = P.Highlight };
             case "label":

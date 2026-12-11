@@ -40,8 +40,15 @@
     energy: 2
   - type: UserInterface
     interfaces:
-      enum.VgSleeperUiKey.Key:
-        type: VgSleeperBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: sleeper
+    title: Sleeper
+    width: 400
+    height: 500
   - type: Physics
     bodyType: Static
   - type: Climbable

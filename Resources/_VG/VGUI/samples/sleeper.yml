@@ -1,0 +1,22 @@
+on: false
+autoEject: false
+hasOccupant: true
+health: 42.5
+stat: 1
+pulse: '60'
+pulseWarning: false
+brute: 12
+oxygen: 70
+toxin: 0
+burn: 3
+paralysis: 5
+chemicals:
+- id: Inaprovaline
+  name: Inaprovaline
+  amount: 5
+  blocked: false
+- id: Stoxin
+  name: Soporific
+  amount: 0
+  blocked: true
+amounts: [5, 10]
