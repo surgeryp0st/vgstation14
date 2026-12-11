@@ -170,7 +170,7 @@ public abstract partial class SharedDisposalUnitSystem
             return;
 
         args.Handled = true;
-        _ui.TryToggleUi(ent.Owner, DisposalUnitUiKey.Key, args.User);
+        _ui.TryToggleUi(ent.Owner, Content.Shared._VG.VGUI.VgUiKey.Key, args.User); // VG: vg13's disposalsbin.tmpl, was DisposalUnitUiKey.Key
     }
 
     private void OnAfterInteractUsing(Entity<DisposalUnitComponent> ent, ref AfterInteractUsingEvent args)

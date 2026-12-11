@@ -116,11 +116,20 @@
     interfaces:
       enum.DisposalUnitUiKey.Key:
         type: DisposalUnitBoundUserInterface
+      enum.VgUiKey.Key: # VG: vg13's disposalsbin.tmpl
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
   - type: ContainerContainer
     containers:
       DisposalUnitComponent: !type:Container
   - type: StaticPrice
     price: 70
+  - type: VgUi # VG: vg13's disposalsbin.tmpl
+    template: disposalsbin
+    title: Waste Disposal Unit
+    width: 430
+    height: 150
   - type: PowerSwitch
   - type: ApcPowerReceiver
     powerLoad: 5
@@ -146,6 +155,10 @@
     interfaces:
       enum.DisposalUnitUiKey.Key:
         type: DisposalUnitBoundUserInterface
+      enum.VgUiKey.Key: # VG: vg13's disposalsbin.tmpl
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
       enum.DisposalTaggerUiKey.Key:
         type: DisposalTaggerBoundUserInterface
   - type: Rummageable

@@ -1,0 +1,13 @@
+<!-- vg13's disposal bin (nano/templates/disposalsbin.tmpl), on SS14's disposal units. Data: VgDisposalUiSystem.OnVgUiData. -->
+<row label="Disposal handle:">
+  <button act="handle" arg-value="0" icon="power" selected="{{!flush}}">Disengage</button> <button act="handle" arg-value="1" icon="power" selected="{{flush}}">Engage</button>
+</row>
+<row label="Contents:"><button act="eject" icon="eject">Eject</button>{{if tagger}} <button act="tag" icon="tag">Tag</button>{{/if}}</row>
+<row label="Pump:">
+  <button act="pump" arg-value="1" icon="power" selected="{{mode >= 1}}">On</button> <button act="pump" arg-value="0" icon="power" selected="{{mode == 0}}">off</button>
+  {{if mode == 1}}<average>(Pressurizing)</average>{{else if mode == 2}}<good>(Idle)</good>{{/if}}
+</row>
+<row label="Pressure:">
+  <bar value="{{pressure}}" min="0" max="100" color="{{pressure == 100 ? 'good' : 'average'}}"/>
+  {{if pressure == 100}}<good>{{pressure}}%</good>{{else}}<average>{{pressure}}%</average>{{/if}}
+</row>

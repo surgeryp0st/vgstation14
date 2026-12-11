@@ -216,7 +216,7 @@ public abstract partial class SharedDisposalUnitSystem : EntitySystem
 
         _joints.RecursiveClearJoints(inserted);
 
-        _ui.CloseUi(ent.Owner, DisposalUnitUiKey.Key, inserted);
+        _ui.CloseUi(ent.Owner, Content.Shared._VG.VGUI.VgUiKey.Key, inserted); // VG: vg13's window, was DisposalUnitUiKey.Key
 
         UpdateVisualState(ent);
     }
