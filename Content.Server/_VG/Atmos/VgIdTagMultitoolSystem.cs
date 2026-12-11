@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 using Content.Server._VG.Tools;
 using Content.Server.Administration;
-using Content.Server.Atmos.Piping.Binary.Components;
-using Content.Server.Atmos.Piping.Unary.Components;
 using Content.Shared._VG.Security;
 using Content.Shared.Atmos.Components;
-using Content.Shared.Atmos.Piping.Binary.Components;
 using Content.Shared.Interaction;
 using Robust.Shared.Player;
+
+using Content.Shared._VG.Atmos.Pipes;
 
 namespace Content.Server._VG.Atmos;
 
@@ -29,13 +28,15 @@ public sealed class VgIdTagMultitoolSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<GasPressurePumpComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<GasVolumePumpComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<SignalControlledValveComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<GasOutletInjectorComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<GasVentPumpComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<GasVentScrubberComponent, InteractUsingEvent>(OnInteractUsing);
+        // vg13's radio-controlled atmos devices (they all carry an id tag).
+        SubscribeLocalEvent<VgIdTagComponent, InteractUsingEvent>(OnTagged);
         SubscribeLocalEvent<VgGasSensorComponent, InteractUsingEvent>(OnInteractUsing);
+    }
+
+    private void OnTagged(Entity<VgIdTagComponent> ent, ref InteractUsingEvent args)
+    {
+        if (HasComp<VgAtmosComponent>(ent) && !HasComp<VgGasSensorComponent>(ent))
+            TryRetag(ent, ref args);
     }
 
     private void OnInteractUsing<T>(Entity<T> ent, ref InteractUsingEvent args) where T : IComponent

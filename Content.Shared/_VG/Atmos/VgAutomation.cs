@@ -103,7 +103,8 @@ public sealed record VgAutomationType(string Path, string Name, VgAutomationRetu
 public static class VgAutomationTypes
 {
     public const string Sensor = "sensor", Injector = "injector", Pump = "pump", VolumePump = "volume_pump",
-        Valve = "valve", Vent = "vent", Scrubber = "scrubber", Emitter = "emitter", Supermatter = "supermatter";
+        Valve = "valve", Vent = "vent", Scrubber = "scrubber", Emitter = "emitter", Supermatter = "supermatter",
+        TValve = "tvalve", ConditionalValve = "cvalve", Gate = "gate", Cooler = "cooler";
 
     /// <summary>vg13 compare's comparators.</summary>
     public static readonly string[] Comparators =
@@ -131,6 +132,10 @@ public static class VgAutomationTypes
         new("binary/multiply", "multiply", VgAutomationReturn.Number, 2, null),
         new("binary/divide", "divide", VgAutomationReturn.Number, 2, null),
         new("binary/modulus", "modulus", VgAutomationReturn.Number, 2, null),
+        new("set_conditional_valve_status", "Conditional Valve: Status", VgAutomationReturn.Statement, 0, ConditionalValve,
+            ("cvalve", ""), ("enable", "0")),
+        new("set_tvalve_state", "Digital T-Valve: Set Open/Closed", VgAutomationReturn.Statement, 0, TValve,
+            ("valve", ""), ("state", "0")),
         new("set_valve_state", "Digital Valve: Set Open/Closed", VgAutomationReturn.Statement, 0, Valve,
             ("valve", ""), ("state", "0")),
         new("set_emitter_power", "Emitter: Set Power", VgAutomationReturn.Statement, 0, Emitter,
@@ -139,10 +144,14 @@ public static class VgAutomationTypes
             ("pump", ""), ("state", "0")),
         new("set_gas_pump_pressure", "Gas Pump: Set Pressure", VgAutomationReturn.Statement, 0, Pump,
             ("pump", ""), ("pressure", "0")),
+        new("set_cooler_state", "Thermoelectric Cooler: Power", VgAutomationReturn.Statement, 0, Cooler,
+            ("cooler", ""), ("state", "0")),
         new("set_injector_power", "Injector: Power", VgAutomationReturn.Statement, 0, Injector,
             ("injector", ""), ("state", "0")),
         new("set_injector_rate", "Injector: Rate", VgAutomationReturn.Statement, 0, Injector,
             ("injector", ""), ("rate", "0")),
+        new("set_passive_gate_state", "Passive Gate: Set Open/Closed", VgAutomationReturn.Statement, 0, Gate,
+            ("gate", ""), ("state", "0")),
         new("get_register_data", "Register: Get Data", VgAutomationReturn.Number, 1, null),
         new("set_register_data", "Register: Set Data", VgAutomationReturn.Statement, 2, null),
         new("set_scrubber_mode", "Scrubber: Mode", VgAutomationReturn.Statement, 0, Scrubber,

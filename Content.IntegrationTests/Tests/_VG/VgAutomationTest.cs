@@ -2,9 +2,9 @@
 #nullable enable
 using System.Linq;
 using Content.Server.Atmos.EntitySystems;
-using Content.Server.Atmos.Piping.Unary.Components;
 using Content.Server._VG.Atmos;
 using Content.Shared._VG.Atmos;
+using Content.Shared._VG.Atmos.Pipes;
 using Content.Shared._VG.Security;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
@@ -44,10 +44,8 @@ public sealed class VgAutomationTest
             var sensor = entMan.SpawnEntity("AirSensor", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
             entMan.EnsureComponent<VgIdTagComponent>(sensor).IdTag = "inc_sensor";
             entMan.EnsureComponent<VgGasSensorComponent>(sensor);
-            injector = entMan.SpawnEntity("GasOutletInjector", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+            injector = entMan.SpawnEntity("VgAtmosInjector", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
             entMan.EnsureComponent<VgIdTagComponent>(injector).IdTag = "inc_in";
-            entMan.System<Content.Server.Atmos.Piping.Unary.EntitySystems.GasOutletInjectorSystem>()
-                .VgSetPower(injector, entMan.GetComponent<GasOutletInjectorComponent>(injector), false);
             console = entMan.SpawnEntity("VgAutomationConsoleBurnChamber", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
             entMan.System<SharedPowerReceiverSystem>().SetNeedsPower(console, false);
             entMan.GetComponent<VgAutomationConsoleComponent>(console).On = true;
@@ -57,7 +55,7 @@ public sealed class VgAutomationTest
         var comp = entMan.GetComponent<VgAutomationConsoleComponent>(console);
         Assert.That(comp.Automations, Has.Count.EqualTo(1));
         Assert.That(comp.Automations[0].Label, Is.EqualTo("Fuel Injector On"));
-        Assert.That(entMan.GetComponent<GasOutletInjectorComponent>(injector).Enabled, Is.True, "on below 400 K");
+        Assert.That(entMan.GetComponent<VgInjectorComponent>(injector).On, Is.True, "on below 400 K");
 
         await server.WaitPost(() =>
         {
@@ -69,7 +67,7 @@ public sealed class VgAutomationTest
             }
         });
         await pair.RunSeconds(3);
-        Assert.That(entMan.GetComponent<GasOutletInjectorComponent>(injector).Enabled, Is.False, "off above 400 K");
+        Assert.That(entMan.GetComponent<VgInjectorComponent>(injector).On, Is.False, "off above 400 K");
 
         await pair.CleanReturnAsync();
     }
@@ -91,10 +89,9 @@ public sealed class VgAutomationTest
 
         await server.WaitAssertion(() =>
         {
-            var pump = entMan.SpawnEntity("GasPressurePump", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+            var pump = entMan.SpawnEntity("VgAtmosPump", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
             entMan.EnsureComponent<VgIdTagComponent>(pump).IdTag = "p1";
-            var pumpComp = entMan.GetComponent<GasPressurePumpComponent>(pump);
-            pumpComp.Enabled = false;
+            var pumpComp = entMan.GetComponent<VgGasPumpComponent>(pump);
 
             var console = entMan.SpawnEntity("VgAutomationConsole", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
             var comp = entMan.GetComponent<VgAutomationConsoleComponent>(console);
@@ -107,8 +104,8 @@ public sealed class VgAutomationTest
 
             sys.Run((console, comp));
             Assert.That(comp.Registers[2], Is.EqualTo(7f));
-            Assert.That(pumpComp.Enabled, Is.True);
-            Assert.That(pumpComp.TargetPressure, Is.EqualTo(300f));
+            Assert.That(pumpComp.On, Is.True);
+            Assert.That(pumpComp.Target, Is.EqualTo(300f));
 
             var exported = sys.Export(comp);
             var again = entMan.GetComponent<VgAutomationConsoleComponent>(

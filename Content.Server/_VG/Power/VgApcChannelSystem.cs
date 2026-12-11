@@ -196,7 +196,8 @@ public sealed partial class VgApcChannelSystem : EntitySystem
         if (HasComp<PoweredLightComponent>(uid))
             return VgPowerChannel.Lighting;
 
-        if (HasComp<DoorComponent>(uid) || HasComp<GasVentPumpComponent>(uid) || HasComp<GasVentScrubberComponent>(uid) || HasComp<AirAlarmComponent>(uid))
+        if (HasComp<DoorComponent>(uid) || HasComp<GasVentPumpComponent>(uid) || HasComp<GasVentScrubberComponent>(uid) ||
+            HasComp<Content.Shared._VG.Atmos.Pipes.VgVentPumpComponent>(uid) || HasComp<Content.Shared._VG.Atmos.Pipes.VgScrubberComponent>(uid) || HasComp<AirAlarmComponent>(uid))
             return VgPowerChannel.Environment;
 
         return VgPowerChannel.Equipment;

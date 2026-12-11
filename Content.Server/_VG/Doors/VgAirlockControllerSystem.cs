@@ -1,6 +1,4 @@
 using Content.Server.Atmos.EntitySystems;
-using Content.Server.Atmos.Piping.Unary.Components;
-using Content.Server.Atmos.Piping.Unary.EntitySystems;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Doors;
 using Content.Shared._VG.Security;
@@ -12,6 +10,8 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
 
+using Content.Shared._VG.Atmos.Pipes;
+
 namespace Content.Server._VG.Doors;
 
 /// <summary>
@@ -21,7 +21,6 @@ namespace Content.Server._VG.Doors;
 public sealed class VgAirlockControllerSystem : EntitySystem
 {
     [Dependency] private AtmosphereSystem _atmos = default!;
-    [Dependency] private GasVentPumpSystem _vents = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private PowerReceiverSystem _power = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
@@ -71,16 +70,19 @@ public sealed class VgAirlockControllerSystem : EntitySystem
         return MathF.Round((air?.Pressure ?? 0f) * 10f) / 10f;
     }
 
-    private IEnumerable<Entity<GasVentPumpComponent>> Pumps(string tag)
+    private List<EntityUid> Pumps(string tag)
     {
+        var pumps = new List<EntityUid>();
         if (tag.Length == 0)
-            yield break;
-        var query = EntityQueryEnumerator<VgIdTagComponent, GasVentPumpComponent>();
-        while (query.MoveNext(out var uid, out var idTag, out var vent))
+            return pumps;
+        // vg13 airlocks use dual-port vents, sometimes plain ones.
+        var query = EntityQueryEnumerator<VgIdTagComponent, VgAtmosComponent>();
+        while (query.MoveNext(out var uid, out var idTag, out _))
         {
-            if (idTag.IdTag == tag)
-                yield return (uid, vent);
+            if (idTag.IdTag == tag && (HasComp<VgDualPortVentComponent>(uid) || HasComp<VgVentPumpComponent>(uid)))
+                pumps.Add(uid);
         }
+        return pumps;
     }
 
     #endregion
@@ -118,9 +120,21 @@ public sealed class VgAirlockControllerSystem : EntitySystem
 
     private void SignalPump(VgAirlockControllerComponent comp, bool power, bool? release = null, float? pressure = null)
     {
+        // vg13 signalPump(): power, direction and external bound on the airlock frequency.
         foreach (var pump in Pumps(comp.PumpTag))
         {
-            _vents.VgCommand(pump, pump.Comp, power, release, pressure);
+            var data = new Dictionary<string, string>
+            {
+                ["tag"] = comp.PumpTag,
+                ["sigtype"] = "command",
+                ["power"] = power ? "1" : "0",
+            };
+            if (release is { } r)
+                data["direction"] = r ? "1" : "0";
+            if (pressure is { } p)
+                data["set_external_pressure"] = p.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            var ev = new VgAtmosSignalEvent(data);
+            RaiseLocalEvent(pump, ref ev);
         }
     }
 

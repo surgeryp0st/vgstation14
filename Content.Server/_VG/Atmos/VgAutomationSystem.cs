@@ -10,6 +10,7 @@ using Content.Server.Atmos.Piping.Unary.EntitySystems;
 using Content.Server.Popups;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Atmos;
+using Content.Shared._VG.Atmos.Pipes;
 using Content.Shared._VG.Engine;
 using Content.Shared._VG.Machines;
 using Content.Shared._VG.Security;
@@ -33,17 +34,12 @@ namespace Content.Server._VG.Atmos;
 public sealed class VgAutomationSystem : EntitySystem
 {
     [Dependency] private AppearanceSystem _appearance = default!;
-    [Dependency] private GasOutletInjectorSystem _injectors = default!;
-    [Dependency] private GasValveSystem _valves = default!;
-    [Dependency] private GasVentPumpSystem _vents = default!;
-    [Dependency] private GasVentScrubberSystem _scrubbers = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private PowerReceiverSystem _power = default!;
-    [Dependency] private SharedGasPressurePumpSystem _pumps = default!;
-    [Dependency] private SharedGasVolumePumpSystem _volumePumps = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private VgAirControlSystem _airControl = default!;
+    [Dependency] private Content.Server._VG.Atmos.Pipes.VgAtmosDeviceSystem _devices = default!;
     [Dependency] private Content.Server._VG.Engine.VgSupermatterSystem _supermatter = default!;
     [Dependency] private VgEmitterSystem _emitters = default!;
 
@@ -132,83 +128,84 @@ public sealed class VgAutomationSystem : EntitySystem
                     return;
                 ent.Comp.Registers[Register(Evaluate(ent, registerId))] = Evaluate(ent, value);
                 return;
+            // vg13's devices answer the console's radio signal (atmos_automation/implementation/).
             case "set_injector_power":
-                if (Tagged<GasOutletInjectorComponent>(ent, a.Var("injector")) is { } injector)
-                    _injectors.VgSetPower(injector, Comp<GasOutletInjectorComponent>(injector), a.Number("state") != 0);
+                Signal(ent, a.Var("injector"), ("power", Flag(a, "state")), ("type", "injector"));
                 return;
             case "set_injector_rate":
-                if (Tagged<GasOutletInjectorComponent>(ent, a.Var("injector")) is { } rated)
-                    _injectors.VgSetRate(Comp<GasOutletInjectorComponent>(rated), a.Number("rate"));
+                Signal(ent, a.Var("injector"), ("set_volume_rate", Num(a.Number("rate"))));
                 return;
             case "set_gas_pump_power":
-                if (Tagged<GasPressurePumpComponent>(ent, a.Var("pump")) is { } pump)
-                    _pumps.VgCommand((pump, Comp<GasPressurePumpComponent>(pump)), a.Number("state") != 0);
+                Signal(ent, a.Var("pump"), ("command", "power"), ("value", Flag(a, "state")), ("type", "gas pump"));
                 return;
             case "set_gas_pump_pressure":
-                if (Tagged<GasPressurePumpComponent>(ent, a.Var("pump")) is { } pressured)
-                    _pumps.VgCommand((pressured, Comp<GasPressurePumpComponent>(pressured)), null, a.Number("pressure"));
+                Signal(ent, a.Var("pump"), ("command", "set_target_pressure"), ("value", Num(a.Number("pressure"))), ("type", "gas pump"));
                 return;
             case "set_volume_pump_power":
-                if (Tagged<GasVolumePumpComponent>(ent, a.Var("pump")) is { } volume)
-                    _volumePumps.VgCommand((volume, Comp<GasVolumePumpComponent>(volume)), a.Number("state") != 0);
+                Signal(ent, a.Var("pump"), ("command", "power"), ("value", Flag(a, "state")), ("type", "volume pump"));
                 return;
             case "set_volume_pump_rate":
-                if (Tagged<GasVolumePumpComponent>(ent, a.Var("pump")) is { } volumeRated)
-                    _volumePumps.VgCommand((volumeRated, Comp<GasVolumePumpComponent>(volumeRated)), null, a.Number("rate"));
+                Signal(ent, a.Var("pump"), ("command", "set_transfer_rate"), ("value", Num(a.Number("rate"))), ("type", "volume pump"));
                 return;
             case "set_valve_state":
-                if (Tagged<GasValveComponent>(ent, a.Var("valve")) is { } valve)
-                    _valves.Set(valve, Comp<GasValveComponent>(valve), a.Number("state") != 0);
+            case "set_tvalve_state":
+                Signal(ent, a.Var("valve"), ("command", "valve_set"), ("state", Flag(a, "state")));
+                return;
+            case "set_passive_gate_state":
+                Signal(ent, a.Var("gate"), ("command", "gate_set"), ("state", Flag(a, "state")));
+                return;
+            case "set_cooler_state":
+                Signal(ent, a.Var("cooler"), ("command", "cooler_set"), ("state", Flag(a, "state")));
+                return;
+            case "set_conditional_valve_status":
+                Signal(ent, a.Var("cvalve"), ("command", "enable"), ("enable", Flag(a, "enable")));
                 return;
             case "set_vent_pump_mode":
-                if (Tagged<GasVentPumpComponent>(ent, a.Var("vent_pump")) is { } moded)
-                    _vents.VgCommand(moded, Comp<GasVentPumpComponent>(moded), null, release: a.Var("mode") == "blow");
+                Signal(ent, a.Var("vent_pump"), ("direction", a.Var("mode") == "blow" ? "1" : "0"));
                 return;
             case "set_vent_pump_power":
-                if (Tagged<GasVentPumpComponent>(ent, a.Var("vent_pump")) is { } vent)
-                    _vents.VgCommand(vent, Comp<GasVentPumpComponent>(vent), a.Number("state") != 0);
+                Signal(ent, a.Var("vent_pump"), ("power", Flag(a, "state")), ("type", "vent"));
                 return;
             case "set_vent_pump_pressure":
-                // vg13: a setting of 0 is left alone; a dual-port vent's input bound has no counterpart here.
-                if (Tagged<GasVentPumpComponent>(ent, a.Var("vent_pump")) is { } bounded)
+            {
+                // vg13: a setting of 0 is left out; a dual-port vent has an inward and an outward internal bound.
+                var data = new List<(string, string)>();
+                var intOut = a.Number("intpressureout");
+                var intIn = a.Number("intpressurein");
+                var ext = a.Number("extpressure");
+                if (a.Number("mode") != 0)
                 {
-                    var internalPressure = a.Number("intpressureout");
-                    var externalPressure = a.Number("extpressure");
-                    _vents.VgCommand(bounded, Comp<GasVentPumpComponent>(bounded), null,
-                        externalPressure: externalPressure != 0 ? externalPressure : null,
-                        internalPressure: internalPressure != 0 ? internalPressure : null);
+                    if (intIn != 0)
+                        data.Add(("set_input_pressure", Num(intIn)));
+                    if (intOut != 0)
+                        data.Add(("set_output_pressure", Num(intOut)));
                 }
+                else if (intOut != 0)
+                {
+                    data.Add(("set_internal_pressure", Num(intOut)));
+                }
+                if (ext != 0)
+                    data.Add(("set_external_pressure", Num(ext)));
+                Signal(ent, a.Var("vent_pump"), data.ToArray());
                 return;
+            }
             case "set_vent_pressure_checks":
-                // vg13 checks: 1 external, 2 internal (a dual-port vent's inward one), 4 a dual-port vent's outward.
-                if (Tagged<GasVentPumpComponent>(ent, a.Var("vent_pump")) is { } checkedVent)
-                {
-                    var checks = (int) a.Number("checks");
-                    var bound = VentPressureBound.NoBound;
-                    if ((checks & 1) != 0)
-                        bound |= VentPressureBound.ExternalBound;
-                    if ((checks & 6) != 0)
-                        bound |= VentPressureBound.InternalBound;
-                    _vents.VgCommand(checkedVent, Comp<GasVentPumpComponent>(checkedVent), null, checks: bound);
-                }
+                Signal(ent, a.Var("vent_pump"), ("checks", Num((int) a.Number("checks"))));
                 return;
             case "set_scrubber_mode":
-                if (Tagged<GasVentScrubberComponent>(ent, a.Var("scrubber")) is { } scrubbing)
-                    _scrubbers.VgCommand(scrubbing, Comp<GasVentScrubberComponent>(scrubbing), null, a.Number("mode") != 0);
+                Signal(ent, a.Var("scrubber"), ("scrubbing", Flag(a, "mode")));
                 return;
             case "set_scrubber_power":
-                if (Tagged<GasVentScrubberComponent>(ent, a.Var("scrubber")) is { } scrubber)
-                    _scrubbers.VgCommand(scrubber, Comp<GasVentScrubberComponent>(scrubber), a.Number("state") != 0);
+                Signal(ent, a.Var("scrubber"), ("power", Flag(a, "state")), ("type", "scrubber"));
                 return;
             case "set_scrubber_gasses":
-                if (Tagged<GasVentScrubberComponent>(ent, a.Var("scrubber")) is { } filtering)
-                {
-                    var gases = new Dictionary<Gas, bool>();
-                    foreach (var (id, gas) in GasIds)
-                        gases[gas] = a.Number("gas:" + id) != 0;
-                    _scrubbers.VgCommand(filtering, Comp<GasVentScrubberComponent>(filtering), null, gases: gases);
-                }
+            {
+                var data = new List<(string, string)>();
+                foreach (var (id, _) in GasIds)
+                    data.Add((id + "_scrub", a.Number("gas:" + id) != 0 ? "1" : "0"));
+                Signal(ent, a.Var("scrubber"), data.ToArray());
                 return;
+            }
             case "set_emitter_power":
                 // vg13 emitter receive_signal(): only a bolted, welded emitter answers.
                 if (Tagged<VgEmitterComponent>(ent, a.Var("emitter")) is { } emitter &&
@@ -298,6 +295,21 @@ public sealed class VgAutomationSystem : EntitySystem
             VgAutomationConsoleComponent.RegisterAmount) - 1;
     }
 
+    /// <summary>vg13 send_signal(): a command to every device with this id_tag on the console's grid.</summary>
+    private void Signal(EntityUid console, string tag, params (string Key, string Value)[] data)
+    {
+        if (tag.Length == 0)
+            return;
+        var dict = new Dictionary<string, string> { ["tag"] = tag, ["sigtype"] = "command" };
+        foreach (var (key, value) in data)
+            dict[key] = value;
+        _devices.Send(console, dict);
+    }
+
+    private static string Flag(VgAutomation a, string var) => a.Number(var) != 0 ? "1" : "0";
+
+    private static string Num(float value) => value.ToString(CultureInfo.InvariantCulture);
+
     /// <summary>The device with this id_tag on the console's grid.</summary>
     private EntityUid? Tagged<T>(EntityUid console, string tag) where T : IComponent
     {
@@ -313,14 +325,14 @@ public sealed class VgAutomationSystem : EntitySystem
         return null;
     }
 
-    private List<string> Tags<T>(EntityUid console) where T : IComponent
+    private List<string> Tags<T>(EntityUid console, Func<T, bool>? which = null) where T : IComponent
     {
         var grid = Transform(console).GridUid;
         var tags = new SortedSet<string>();
         var query = EntityQueryEnumerator<VgIdTagComponent, T, TransformComponent>();
-        while (query.MoveNext(out _, out var idTag, out _, out var xform))
+        while (query.MoveNext(out _, out var idTag, out var comp, out var xform))
         {
-            if (idTag.IdTag.Length > 0 && xform.GridUid == grid)
+            if (idTag.IdTag.Length > 0 && xform.GridUid == grid && (which == null || which(comp)))
                 tags.Add(idTag.IdTag);
         }
         return tags.ToList();
@@ -335,12 +347,16 @@ public sealed class VgAutomationSystem : EntitySystem
         var devices = new Dictionary<string, List<string>>
         {
             [VgAutomationTypes.Sensor] = Tags<VgGasSensorComponent>(ent),
-            [VgAutomationTypes.Injector] = Tags<GasOutletInjectorComponent>(ent),
-            [VgAutomationTypes.Pump] = Tags<GasPressurePumpComponent>(ent),
-            [VgAutomationTypes.VolumePump] = Tags<GasVolumePumpComponent>(ent),
-            [VgAutomationTypes.Valve] = Tags<GasValveComponent>(ent),
-            [VgAutomationTypes.Vent] = Tags<GasVentPumpComponent>(ent),
-            [VgAutomationTypes.Scrubber] = Tags<GasVentScrubberComponent>(ent),
+            [VgAutomationTypes.Injector] = Tags<VgInjectorComponent>(ent),
+            [VgAutomationTypes.Pump] = Tags<VgGasPumpComponent>(ent),
+            [VgAutomationTypes.VolumePump] = Tags<VgVolumePumpComponent>(ent),
+            [VgAutomationTypes.Valve] = Tags<VgValveComponent>(ent, v => v.Digital),
+            [VgAutomationTypes.TValve] = Tags<VgTValveComponent>(ent, v => v.Digital),
+            [VgAutomationTypes.ConditionalValve] = Tags<VgConditionalValveComponent>(ent, v => v.Digital),
+            [VgAutomationTypes.Gate] = Tags<VgPassiveGateComponent>(ent),
+            [VgAutomationTypes.Cooler] = Tags<VgHeatPumpComponent>(ent),
+            [VgAutomationTypes.Vent] = Tags<VgVentPumpComponent>(ent).Union(Tags<VgDualPortVentComponent>(ent)).Order().ToList(),
+            [VgAutomationTypes.Scrubber] = Tags<VgScrubberComponent>(ent),
             [VgAutomationTypes.Emitter] = Tags<VgEmitterComponent>(ent),
             [VgAutomationTypes.Supermatter] = _supermatter.Tags(ent),
         };

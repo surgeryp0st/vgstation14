@@ -330,6 +330,7 @@ atoms:
   /obj/machinery/atmospherics/binary/valve: {atmos: VgAtmosValve, color: false, vars: {VgValve: {open: "?open"}}}
   /obj/machinery/atmospherics/binary/valve/digital: {atmos: VgAtmosDigitalValve, color: false, vars: {VgValve: {open: "?open"}}}
   /obj/machinery/atmospherics/binary/dp_vent_pump: {atmos: VgAtmosDualPortVent, color: false, vars: {VgDualPortVent: {on: "?on", release: "?pump_direction", externalBound: external_pressure_bound, inputMin: input_pressure_min, outputMax: output_pressure_max, checks: pressure_checks}}}
+  /obj/machinery/atmospherics/binary/dp_vent_pump/high_volume: {atmos: VgAtmosDualPortVentHighVolume, color: false, vars: {VgDualPortVent: {on: "?on", release: "?pump_direction", externalBound: external_pressure_bound, inputMin: input_pressure_min, outputMax: output_pressure_max, checks: pressure_checks}}}
   /obj/machinery/atmospherics/binary/heat_pump: {atmos: VgAtmosHeatPump, color: false, vars: {VgHeatPump: {on: "?on"}}}
   /obj/machinery/atmospherics/trinary/filter: {atmos: VgAtmosFilter, color: false, vars: {VgGasFilter: {on: "?on", target: target_pressure, filtered: "gas:filter_type"}}}
   /obj/machinery/atmospherics/trinary/filter/mirrored: {atmos: VgAtmosFilterMirrored, color: false, vars: {VgGasFilter: {on: "?on", target: target_pressure, filtered: "gas:filter_type"}}}

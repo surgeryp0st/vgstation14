@@ -4,6 +4,7 @@ using Content.Server.Atmos.Piping.Unary.Components;
 using Content.Server._VG.Doors;
 using Content.Shared._VG.Doors;
 using Content.Shared._VG.Security;
+using Content.Shared._VG.Atmos.Pipes;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Piping.Unary.Components;
 using Content.Shared.Doors.Components;
@@ -54,8 +55,8 @@ public sealed class VgAirlockControllerTest
             sensorComp.MasterTag = "control";
             sensorComp.Command = "cycle_exterior";
             power.SetNeedsPower(sensor, false);
-            vent = Tagged("GasDualPortVentPump", "pump", 2.5f, 0.5f);
-            entMan.GetComponent<GasVentPumpComponent>(vent).Enabled = false;
+            vent = Tagged("VgAtmosDualPortVentHighVolume", "pump", 2.5f, 0.5f);
+            entMan.GetComponent<VgDualPortVentComponent>(vent).On = false;
 
             controller = entMan.SpawnEntity("VgAirlockController", new EntityCoordinates(map.Grid, 1.5f, 1.5f));
             var comp = entMan.GetComponent<VgAirlockControllerComponent>(controller);
@@ -88,7 +89,7 @@ public sealed class VgAirlockControllerTest
             Assert.That(entMan.GetComponent<DoorComponent>(exterior).State, Is.EqualTo(DoorState.Closed));
             Assert.That(entMan.GetComponent<DoorBoltComponent>(interior).BoltsDown, Is.True);
             Assert.That(entMan.GetComponent<DoorBoltComponent>(exterior).BoltsDown, Is.True);
-            Assert.That(entMan.GetComponent<GasVentPumpComponent>(vent).Enabled, Is.False, "the pump stops once cycled");
+            Assert.That(entMan.GetComponent<VgDualPortVentComponent>(vent).On, Is.False, "the pump stops once cycled");
 
             sys.Press((sensor, entMan.GetComponent<VgAirlockSensorComponent>(sensor)));
         });
@@ -101,10 +102,10 @@ public sealed class VgAirlockControllerTest
             Assert.That(entMan.GetComponent<DoorBoltComponent>(interior).BoltsDown, Is.True);
 
             sys.Command(Controller(), "abort");
-            var pump = entMan.GetComponent<GasVentPumpComponent>(vent);
+            var pump = entMan.GetComponent<VgDualPortVentComponent>(vent);
             // Abort runs the program at once: the chamber's already at pressure, so the pump is on and off again.
-            Assert.That(pump.PumpDirection, Is.EqualTo(VentPumpDirection.Releasing));
-            Assert.That(pump.ExternalPressureBound, Is.EqualTo(Atmospherics.OneAtmosphere).Within(0.01f));
+            Assert.That(pump.Release, Is.True);
+            Assert.That(pump.ExternalBound, Is.EqualTo(Atmospherics.OneAtmosphere).Within(0.01f));
         });
 
         await pair.CleanReturnAsync();

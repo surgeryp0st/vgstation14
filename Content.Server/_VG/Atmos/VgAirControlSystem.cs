@@ -1,11 +1,11 @@
 using Content.Server.Atmos.EntitySystems;
-using Content.Server.Atmos.Piping.Unary.Components;
-using Content.Server.Atmos.Piping.Unary.EntitySystems;
+using System.Globalization;
+using Content.Server._VG.Atmos.Pipes;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Atmos;
 using Content.Shared._VG.Security;
 using Content.Shared.Atmos;
-using Content.Shared.Atmos.Piping.Unary.Components;
+using Content.Shared._VG.Atmos.Pipes;
 using Robust.Server.GameObjects;
 
 namespace Content.Server._VG.Atmos;
@@ -14,8 +14,7 @@ namespace Content.Server._VG.Atmos;
 public sealed class VgAirControlSystem : EntitySystem
 {
     [Dependency] private AtmosphereSystem _atmos = default!;
-    [Dependency] private GasOutletInjectorSystem _injectors = default!;
-    [Dependency] private GasVentPumpSystem _vents = default!;
+    [Dependency] private VgAtmosDeviceSystem _devices = default!;
     [Dependency] private PowerReceiverSystem _power = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private VgMeterSystem _meters = default!;
@@ -148,28 +147,47 @@ public sealed class VgAirControlSystem : EntitySystem
         return null;
     }
 
-    private VgAirControlDevice Input(VgAirControlComponent comp)
+    /// <summary>The vg13 device with this id_tag on the console's grid.</summary>
+    private EntityUid? Device<T>(EntityUid console, string tag) where T : IComponent
     {
+        if (tag.Length == 0)
+            return null;
+        var grid = Transform(console).GridUid;
+        var query = EntityQueryEnumerator<VgIdTagComponent, T, TransformComponent>();
+        while (query.MoveNext(out var uid, out var idTag, out _, out var xform))
+        {
+            if (idTag.IdTag == tag && xform.GridUid == grid)
+                return uid;
+        }
+        return null;
+    }
+
+    /// <summary>vg13 input_info: the input injector's (or vent's) status.</summary>
+    private VgAirControlDevice Input(Entity<VgAirControlComponent> ent)
+    {
+        var comp = ent.Comp;
         if (comp.InputTag.Length == 0)
             return new VgAirControlDevice(false, false, false, 0f);
-        if (Tagged<GasOutletInjectorComponent>(comp.InputTag) is { } injector)
+        if (Device<VgInjectorComponent>(ent, comp.InputTag) is { } injector)
         {
-            var c = Comp<GasOutletInjectorComponent>(injector);
-            return new VgAirControlDevice(true, true, c.Enabled, c.TransferRate);
+            var c = Comp<VgInjectorComponent>(injector);
+            return new VgAirControlDevice(true, true, c.On, c.VolumeRate);
         }
-        if (Tagged<GasVentPumpComponent>(comp.InputTag) is { } vent)
-            return new VgAirControlDevice(true, true, Comp<GasVentPumpComponent>(vent).Enabled, 0f);
+        if (Device<VgVentPumpComponent>(ent, comp.InputTag) is { } vent)
+            return new VgAirControlDevice(true, true, Comp<VgVentPumpComponent>(vent).On, 0f);
         return new VgAirControlDevice(true, false, false, 0f);
     }
 
-    private VgAirControlDevice Output(VgAirControlComponent comp)
+    /// <summary>vg13 output_info: the output vent's status.</summary>
+    private VgAirControlDevice Output(Entity<VgAirControlComponent> ent)
     {
+        var comp = ent.Comp;
         if (comp.OutputTag.Length == 0)
             return new VgAirControlDevice(false, false, false, 0f);
-        if (Tagged<GasVentPumpComponent>(comp.OutputTag) is { } vent)
+        if (Device<VgVentPumpComponent>(ent, comp.OutputTag) is { } vent)
         {
-            var c = Comp<GasVentPumpComponent>(vent);
-            return new VgAirControlDevice(true, true, c.Enabled, c.InternalPressureBound);
+            var c = Comp<VgVentPumpComponent>(vent);
+            return new VgAirControlDevice(true, true, c.On, c.InternalBound);
         }
         return new VgAirControlDevice(true, false, false, 0f);
     }
@@ -183,7 +201,7 @@ public sealed class VgAirControlSystem : EntitySystem
             readings.Add(Read(sensor));
         }
         _ui.SetUiState(ent.Owner, VgAirControlUiKey.Key,
-            new VgAirControlState(readings, comp.TankControl, Input(comp), Output(comp)));
+            new VgAirControlState(readings, comp.TankControl, Input(ent), Output(ent)));
     }
 
     private void OnMessage(Entity<VgAirControlComponent> ent, ref VgAirControlMessage args)
@@ -193,41 +211,37 @@ public sealed class VgAirControlSystem : EntitySystem
         Command(ent, args.Command, args.Value);
     }
 
-    /// <summary>vg13 large_tank_control Topic().</summary>
+    /// <summary>vg13 large_tank_control Topic(): radio commands to the input and output devices.</summary>
     public void Command(Entity<VgAirControlComponent> ent, string command, float value = 0f)
     {
         var comp = ent.Comp;
+        var data = new Dictionary<string, string>();
         switch (command)
         {
             case "in_toggle_injector":
-                if (Tagged<GasOutletInjectorComponent>(comp.InputTag) is { } injector)
-                {
-                    _injectors.VgToggle(injector, Comp<GasOutletInjectorComponent>(injector));
-                }
-                else if (Tagged<GasVentPumpComponent>(comp.InputTag) is { } vent)
-                {
-                    var c = Comp<GasVentPumpComponent>(vent);
-                    _vents.VgCommand(vent, c, !c.Enabled);
-                }
+                data["tag"] = comp.InputTag;
+                data["power_toggle"] = "1";
                 break;
             case "in_set_rate":
-                if (Tagged<GasOutletInjectorComponent>(comp.InputTag) is { } rated)
-                    _injectors.VgSetRate(Comp<GasOutletInjectorComponent>(rated), value);
+                data["tag"] = comp.InputTag;
+                data["set_volume_rate"] = Math.Max(value, 0f).ToString(CultureInfo.InvariantCulture);
                 break;
             case "out_toggle_power":
-                // vg13: the output vent is set to siphon, checking only its pipe-side bound.
-                if (Tagged<GasVentPumpComponent>(comp.OutputTag) is { } output)
-                {
-                    var c = Comp<GasVentPumpComponent>(output);
-                    _vents.VgCommand(output, c, !c.Enabled, release: false, checks: VentPressureBound.InternalBound);
-                }
+                // vg13: vents need to be set to siphon, checking only their pipe-side bound.
+                data["tag"] = comp.OutputTag;
+                data["power_toggle"] = "1";
+                data["direction"] = "0";
+                data["checks"] = "2";
                 break;
             case "out_set_pressure":
                 comp.PressureSetting = Math.Clamp(value, 0f, Atmospherics.OneAtmosphere * 50f);
-                if (Tagged<GasVentPumpComponent>(comp.OutputTag) is { } bounded)
-                    _vents.VgCommand(bounded, Comp<GasVentPumpComponent>(bounded), null, internalPressure: comp.PressureSetting);
+                data["tag"] = comp.OutputTag;
+                data["set_internal_pressure"] = comp.PressureSetting.ToString(CultureInfo.InvariantCulture);
                 break;
+            default:
+                return;
         }
+        _devices.Send(ent, data);
         UpdateUi(ent);
     }
 }

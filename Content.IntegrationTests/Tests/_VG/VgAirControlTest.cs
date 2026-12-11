@@ -3,6 +3,7 @@ using Content.Server.Atmos.EntitySystems;
 using Content.Server.Atmos.Piping.Unary.Components;
 using Content.Server._VG.Atmos;
 using Content.Shared._VG.Atmos;
+using Content.Shared._VG.Atmos.Pipes;
 using Content.Shared._VG.Security;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Piping.Unary.Components;
@@ -44,8 +45,8 @@ public sealed class VgAirControlTest
             }
             var sensor = Tagged("AirSensor", "tank_sensor", 0.5f);
             entMan.AddComponent<VgGasSensorComponent>(sensor).Metrics = new() { "pressure", "temperature", "oxygen", "plasma" };
-            injector = Tagged("GasOutletInjector", "tank_in", 1.5f);
-            vent = Tagged("GasVentPump", "tank_out", 2.5f);
+            injector = Tagged("VgAtmosInjector", "tank_in", 1.5f);
+            vent = Tagged("VgAtmosVentPump", "tank_out", 2.5f);
             console = entMan.SpawnEntity("VgLargeTankControl", new EntityCoordinates(map.Grid, 3.5f, 0.5f));
             var comp = entMan.GetComponent<VgAirControlComponent>(console);
             comp.Sensors.Add(new VgAirControlSensor { Tag = "tank_sensor", Name = "Tank" });
@@ -70,24 +71,22 @@ public sealed class VgAirControlTest
             Assert.That(reading.Gases[0].Percent, Is.EqualTo(21f).Within(0.1f));
             Assert.That(sys.Read(comp.Sensors[1]).Found, Is.False);
 
-            var injectorComp = entMan.GetComponent<GasOutletInjectorComponent>(injector);
-            var wasOn = injectorComp.Enabled;
+            var injectorComp = entMan.GetComponent<VgInjectorComponent>(injector);
+            var wasOn = injectorComp.On;
             sys.Command((console, comp), "in_toggle_injector");
-            Assert.That(injectorComp.Enabled, Is.EqualTo(!wasOn));
+            Assert.That(injectorComp.On, Is.EqualTo(!wasOn));
             sys.Command((console, comp), "in_set_rate", 100f);
-            Assert.That(injectorComp.TransferRate, Is.EqualTo(100f));
+            Assert.That(injectorComp.VolumeRate, Is.EqualTo(MathF.Min(100f, VgInjectorComponent.MaxRate)));
 
-            var ventComp = entMan.GetComponent<GasVentPumpComponent>(vent);
-            ventComp.Enabled = false;
+            var ventComp = entMan.GetComponent<VgVentPumpComponent>(vent);
+            ventComp.On = false;
             sys.Command((console, comp), "out_toggle_power");
-            Assert.That(ventComp.Enabled, Is.True);
-            Assert.That(ventComp.PumpDirection, Is.EqualTo(VentPumpDirection.Siphoning));
-            Assert.That(ventComp.PressureChecks, Is.EqualTo(VentPressureBound.InternalBound));
+            Assert.That(ventComp.On, Is.True);
+            Assert.That(ventComp.Release, Is.False, "set to siphon");
+            Assert.That(ventComp.Checks, Is.EqualTo(2), "internal bound only");
             sys.Command((console, comp), "out_set_pressure", 1000000f);
             Assert.That(comp.PressureSetting, Is.EqualTo(Atmospherics.OneAtmosphere * 50f).Within(0.01f));
-            // SS14's vent caps its bounds at its own maximum.
-            Assert.That(ventComp.InternalPressureBound,
-                Is.EqualTo(MathF.Min(Atmospherics.OneAtmosphere * 50f, ventComp.MaxPressure)).Within(0.01f));
+            Assert.That(ventComp.InternalBound, Is.EqualTo(Atmospherics.OneAtmosphere * 50f).Within(0.01f));
         });
 
         await pair.CleanReturnAsync();

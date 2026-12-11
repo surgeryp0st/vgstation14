@@ -28443,7 +28443,7 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 135.5,54.5
       parent: 1
-- proto: VgAtmosDualPortVent
+- proto: VgAtmosDualPortVentHighVolume
   entities:
   - uid: 3951
     components:

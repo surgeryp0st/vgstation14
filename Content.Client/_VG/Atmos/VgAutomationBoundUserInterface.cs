@@ -257,6 +257,18 @@ public sealed class VgAutomationWindow : VgBrowserWindow
             case "set_valve_state":
                 return Row(Html(Loc.GetString("vg-automation-set-valve")), DeviceLink(a, "valve", VgAutomationTypes.Valve),
                     Html(Loc.GetString("vg-automation-to")), Toggle(a, "state", "open", "closed"), Html("."));
+            case "set_tvalve_state":
+                return Row(Html(Loc.GetString("vg-automation-set-tvalve")), DeviceLink(a, "valve", VgAutomationTypes.TValve),
+                    Html(Loc.GetString("vg-automation-to")), Toggle(a, "state", "go to the side", "go straight"), Html("."));
+            case "set_passive_gate_state":
+                return Row(Html(Loc.GetString("vg-automation-set-gate")), DeviceLink(a, "gate", VgAutomationTypes.Gate),
+                    Html(Loc.GetString("vg-automation-to")), Toggle(a, "state", "open", "closed"), Html("."));
+            case "set_cooler_state":
+                return Row(Html(Loc.GetString("vg-automation-set-cooler")), DeviceLink(a, "cooler", VgAutomationTypes.Cooler),
+                    Html(Loc.GetString("vg-automation-to")), Toggle(a, "state", "on", "off"), Html("."));
+            case "set_conditional_valve_status":
+                return Row(Toggle(a, "enable", "Enable", "Disable"), Html(Loc.GetString("vg-automation-cvalve")),
+                    DeviceLink(a, "cvalve", VgAutomationTypes.ConditionalValve));
             case "set_emitter_power":
                 return Row(Html(Loc.GetString("vg-automation-set-emitter")), DeviceLink(a, "emitter", VgAutomationTypes.Emitter),
                     Html(Loc.GetString("vg-automation-to")), Toggle(a, "on", "on", "off"), Html("."));

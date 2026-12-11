@@ -179,6 +179,19 @@
   - type: VgDualPortVent
 
 - type: entity
+  parent: VgAtmosDualPortVent
+  id: VgAtmosDualPortVentHighVolume
+  name: Large Dual Port Air Vent
+  components:
+  - type: VgAtmos
+    pipe: false
+    shape: Binary
+    rsi: _VG/obj/atmospherics/dp_vent_pump.rsi
+    itemState: dual_port_vent
+    iconState: hoff
+    volume: 2500
+
+- type: entity
   parent: [ VgAtmosDeviceBase, VgAtmosPowered ]
   id: VgAtmosPump
   name: Gas pump
