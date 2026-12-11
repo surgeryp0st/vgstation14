@@ -50,11 +50,18 @@
         layer:
         - MachineLayer
   - type: ActivatableUI
-    key: enum.VgPortablePumpUiKey.Key
+    key: enum.VgUiKey.Key
   - type: UserInterface
     interfaces:
-      enum.VgPortablePumpUiKey.Key:
-        type: VgPortablePumpBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: portpump
+    title: Portable Pump
+    width: 480
+    height: 400
   - type: AtmosDevice
     requireAnchored: false
     joinSystem: true

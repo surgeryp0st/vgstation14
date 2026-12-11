@@ -1,9 +1,11 @@
+using Content.Server._VG.VGUI;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Atmos.Piping.Unary.EntitySystems;
 using Content.Server.NodeContainer.EntitySystems;
 using Content.Server.NodeContainer.NodeGroups;
 using Content.Server.NodeContainer.Nodes;
 using Content.Shared._VG.Atmos;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Containers.ItemSlots;
@@ -23,7 +25,7 @@ public sealed partial class VgPortablePumpSystem : EntitySystem
     [Dependency] private NodeContainerSystem _nodes = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private TransformSystem _transform = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgUiSystem _vgui = default!;
 
     /// <summary>vg13's machinery tick.</summary>
     private const float ProcessInterval = 2f;
@@ -38,11 +40,8 @@ public sealed partial class VgPortablePumpSystem : EntitySystem
         SubscribeLocalEvent<VgPortablePumpComponent, EntRemovedFromContainerMessage>(OnTankChanged);
         SubscribeLocalEvent<VgPortablePumpComponent, DestructionEventArgs>(OnDestroyed);
         SubscribeLocalEvent<VgPortablePumpComponent, GasAnalyzerScanEvent>(OnAnalyzed);
-        SubscribeLocalEvent<VgPortablePumpComponent, BoundUIOpenedEvent>((uid, comp, _) => UpdateUi((uid, comp)));
-        SubscribeLocalEvent<VgPortablePumpComponent, VgPortablePumpPowerMessage>(OnPower);
-        SubscribeLocalEvent<VgPortablePumpComponent, VgPortablePumpDirectionMessage>(OnDirection);
-        SubscribeLocalEvent<VgPortablePumpComponent, VgPortablePumpAdjustMessage>(OnAdjust);
-        SubscribeLocalEvent<VgPortablePumpComponent, VgPortablePumpEjectMessage>(OnEject);
+        SubscribeLocalEvent<VgPortablePumpComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgPortablePumpComponent, VgUiActionEvent>(OnVgUiAction);
     }
 
     /// <summary>vg13 initialize(): a pump placed on a connector port connects to it.</summary>
@@ -142,45 +141,53 @@ public sealed partial class VgPortablePumpSystem : EntitySystem
 
     private void UpdateUi(Entity<VgPortablePumpComponent> ent)
     {
-        if (!_ui.IsUiOpen(ent.Owner, VgPortablePumpUiKey.Key))
-            return;
-        var tank = ent.Comp.TankSlot.Item;
-        var tankAir = HoldingAir(ent);
-        _ui.SetUiState(ent.Owner, VgPortablePumpUiKey.Key, new VgPortablePumpState(
-            ent.Comp.On,
-            ent.Comp.Out,
-            ent.Comp.TargetPressure,
-            ent.Comp.MaxPressure,
-            MathF.Max(0, ent.Comp.Air.Pressure),
-            OnPort(ent),
-            tank == null ? null : Name(tank.Value),
-            MathF.Max(0, tankAir?.Pressure ?? 0)));
+        _vgui.Update(ent);
     }
 
-    private void OnPower(Entity<VgPortablePumpComponent> ent, ref VgPortablePumpPowerMessage args)
+    /// <summary>vg13 pump ui_interact()'s data, with its field names.</summary>
+    private void OnVgUiData(Entity<VgPortablePumpComponent> ent, ref VgUiDataEvent args)
     {
-        ent.Comp.On = !ent.Comp.On;
-        UpdateAppearance(ent);
-        UpdateUi(ent);
+        var data = new Dictionary<string, object?>
+        {
+            ["portConnected"] = OnPort(ent),
+            ["tankPressure"] = MathF.Round(MathF.Max(0, ent.Comp.Air.Pressure)),
+            ["targetpressure"] = MathF.Round(ent.Comp.TargetPressure),
+            ["pump_dir"] = ent.Comp.Out,
+            ["minpressure"] = 0,
+            ["maxpressure"] = MathF.Round(ent.Comp.MaxPressure),
+            ["on"] = ent.Comp.On,
+            ["hasHoldingTank"] = ent.Comp.TankSlot.Item != null,
+        };
+        if (ent.Comp.TankSlot.Item is { } tank)
+        {
+            data["holdingTank"] = new Dictionary<string, object>
+            {
+                ["name"] = Name(tank),
+                ["tankPressure"] = MathF.Round(MathF.Max(0, HoldingAir(ent)?.Pressure ?? 0)),
+            };
+        }
+        args.Data = data;
     }
 
-    private void OnDirection(Entity<VgPortablePumpComponent> ent, ref VgPortablePumpDirectionMessage args)
+    /// <summary>vg13 pump Topic(): power, direction, remove_tank and pressure_adj.</summary>
+    private void OnVgUiAction(Entity<VgPortablePumpComponent> ent, ref VgUiActionEvent args)
     {
-        ent.Comp.Out = !ent.Comp.Out;
-        UpdateUi(ent);
-    }
-
-    private void OnAdjust(Entity<VgPortablePumpComponent> ent, ref VgPortablePumpAdjustMessage args)
-    {
-        if (!float.IsFinite(args.Diff))
-            return;
-        ent.Comp.TargetPressure = Math.Clamp(ent.Comp.TargetPressure + args.Diff, 0, ent.Comp.MaxPressure);
-        UpdateUi(ent);
-    }
-
-    private void OnEject(Entity<VgPortablePumpComponent> ent, ref VgPortablePumpEjectMessage args)
-    {
-        _slots.TryEjectToHands(ent, ent.Comp.TankSlot, args.Actor, excludeUserAudio: true);
+        switch (args.Action)
+        {
+            case "power":
+                ent.Comp.On = !ent.Comp.On;
+                UpdateAppearance(ent);
+                break;
+            case "direction":
+                ent.Comp.Out = !ent.Comp.Out;
+                break;
+            case "remove_tank":
+                _slots.TryEjectToHands(ent, ent.Comp.TankSlot, args.Actor, excludeUserAudio: true);
+                break;
+            case "pressure_adj" when args.TryGetFloat("value", out var diff):
+                ent.Comp.TargetPressure = Math.Clamp(ent.Comp.TargetPressure + diff, 0, ent.Comp.MaxPressure);
+                break;
+        }
     }
 
     /// <summary>Broken open, it lets its air out.</summary>

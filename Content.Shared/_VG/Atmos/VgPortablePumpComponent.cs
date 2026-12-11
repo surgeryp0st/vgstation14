@@ -43,51 +43,9 @@ public sealed partial class VgPortablePumpComponent : Component
 }
 
 [Serializable, NetSerializable]
-public enum VgPortablePumpUiKey : byte
-{
-    Key,
-}
-
-[Serializable, NetSerializable]
 public enum VgPortablePumpVisuals : byte
 {
     On,
     Tank,
     Port,
-}
-
-[Serializable, NetSerializable]
-public sealed class VgPortablePumpState(
-    bool on,
-    bool @out,
-    float target,
-    float max,
-    float pressure,
-    bool port,
-    string? tankName,
-    float tankPressure) : BoundUserInterfaceState
-{
-    public readonly bool On = on;
-    public readonly bool Out = @out;
-    public readonly float Target = target;
-    public readonly float Max = max;
-    public readonly float Pressure = pressure;
-    public readonly bool Port = port;
-    public readonly string? TankName = tankName;
-    public readonly float TankPressure = tankPressure;
-}
-
-[Serializable, NetSerializable]
-public sealed class VgPortablePumpPowerMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class VgPortablePumpDirectionMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class VgPortablePumpEjectMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class VgPortablePumpAdjustMessage(float diff) : BoundUserInterfaceMessage
-{
-    public readonly float Diff = diff;
 }

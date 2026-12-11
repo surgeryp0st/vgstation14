@@ -1,0 +1,11 @@
+portConnected: true
+tankPressure: 1013
+targetpressure: 101
+pump_dir: false
+minpressure: 0
+maxpressure: 1013
+on: true
+hasHoldingTank: true
+holdingTank:
+  name: oxygen tank
+  tankPressure: 3039

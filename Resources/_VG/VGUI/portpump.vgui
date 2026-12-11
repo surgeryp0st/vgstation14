@@ -1,0 +1,31 @@
+<!-- vg13's portable air pump (nano/templates/portpump.tmpl). Data: VgPortablePumpSystem.OnVgUiData. -->
+<h3>Pump Status</h3>
+<row label="Tank Pressure:">{{tankPressure}} kPa</row>
+<row label="Port Status:">{{if portConnected}}<good>Connected</good>{{else}}<average>Disconnected</average>{{/if}}</row>
+
+<h3>Holding Tank Status</h3>
+{{if hasHoldingTank}}
+  <row label="Tank Label:">
+    <hbox valign="center"><flow width="180">{{holdingTank.name}}</flow><button act="remove_tank" icon="eject">Eject</button></hbox>
+  </row>
+  <row label="Tank Pressure:">{{holdingTank.tankPressure}} kPa</row>
+{{else}}
+  <row wide><average><i>No holding tank inserted.</i></average></row>
+  <row wide> </row>
+{{/if}}
+
+<h3>Power Regulator Status</h3>
+<row label="Target Pressure:"><bar value="{{targetpressure}}" min="{{minpressure}}" max="{{maxpressure}}"/></row>
+<row label=" ">
+  <hbox valign="center">
+    {{for d in [-1000, -100, -10, -1]}}<button act="pressure_adj" arg-value="{{d}}" enabled="{{targetpressure > minpressure}}">-</button>{{/for}}
+    <flow width="80"> {{targetpressure}} kPa </flow>
+    {{for d in [1, 10, 100, 1000]}}<button act="pressure_adj" arg-value="{{d}}" enabled="{{targetpressure < maxpressure}}">+</button>{{/for}}
+  </hbox>
+</row>
+<row label="Power Switch:">
+  <button act="power" icon="unlocked" selected="{{on}}" enabled="{{!on}}">On</button><button act="power" icon="locked" selected="{{!on}}" enabled="{{on}}">Off</button>
+</row>
+<row label="Pump Direction:">
+  <button act="direction" icon="arrowreturn-1-e" selected="{{pump_dir}}" enabled="{{!pump_dir}}">Out</button><button act="direction" icon="arrowreturn-1-w" selected="{{!pump_dir}}" enabled="{{pump_dir}}">In</button>
+</row>
