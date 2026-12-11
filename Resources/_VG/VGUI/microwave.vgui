@@ -1,0 +1,31 @@
+<!-- vg13's microwave (code/game/machinery/kitchen/microwave.dm interact()). Data: VgMicrowaveSystem.OnVgUiData. -->
+<theme name="browser"/>
+<tt>
+{{if status == 'broken'}}
+  Bzzzzttttt
+{{else if status == 'operating'}}
+  Microwaving in progress!<br/>Please wait...!
+{{else if status == 'dirty'}}
+  This microwave is dirty!<br/>Please clean it before use!
+{{else}}
+  {{if !contents.length}}
+    <b>The microwave is empty</b><br/>
+  {{else}}
+    <b>Ingredients:</b><br/>
+    {{for c in contents}}<b>{{c.name}}:</b> {{c.amount}}<br/>{{/for}}
+    <divider/><br/>
+    {{if scanning}}
+      {{if expected}}
+        <b>Expected result: </b>{{expected}}<br/>
+      {{else}}
+        <color value="red">ERROR: No matching recipe found!</color><br/>
+        {{if hazard}}<color value="red">ALERT: Hazardous contents! Do not microwave!</color><br/>{{/if}}
+      {{/if}}
+    {{/if}}
+  {{/if}}
+  {{if scanning}}<button act="autotoggle">Toggle auto-cooking {{autoMake ? 'off' : 'on'}}</button><br/>{{/if}}
+  <button act="cook">Turn on!</button><br/>
+  <button act="dispose">Eject ingredients!</button><br/><br/><br/>
+  <button act="reagenttoggle">{{reagentDisposal ? 'Disable reagent disposal' : 'Enable reagent disposal'}}</button><br/>
+{{/if}}
+</tt>

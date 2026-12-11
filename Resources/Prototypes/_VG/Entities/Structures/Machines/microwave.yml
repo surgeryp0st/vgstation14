@@ -30,12 +30,19 @@
     containers:
     - vg_microwave
   - type: ActivatableUI
-    key: enum.VgMicrowaveUiKey.Key
+    key: enum.VgUiKey.Key
   - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
-      enum.VgMicrowaveUiKey.Key:
-        type: VgMicrowaveBoundUserInterface
+      enum.VgUiKey.Key:
+        type: VgUiBoundUserInterface
+        interactionRange: 4.5
+        requireInputValidation: false
+  - type: VgUi
+    template: microwave
+    title: Microwave Controls
+    width: 350
+    height: 350
   - type: Physics
   - type: Fixtures
     fixtures:

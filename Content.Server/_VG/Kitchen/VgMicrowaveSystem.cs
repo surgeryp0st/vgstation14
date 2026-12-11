@@ -1,10 +1,12 @@
 using System.Linq;
 using Content.Server._VG.Botany.Hydroponics;
 using Content.Server._VG.Chemistry.Machines;
+using Content.Server._VG.VGUI;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Botany.Hydroponics;
 using Content.Shared._VG.Kitchen;
+using Content.Shared._VG.VGUI;
 using Content.Shared.Atmos;
 using Content.Shared._VG.Popups;
 using Content.Shared.Chemistry.Components;
@@ -48,7 +50,7 @@ public sealed class VgMicrowaveSystem : EntitySystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private SharedToolSystem _tool = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private VgUiSystem _vgui = default!;
     [Dependency] private VgChemTemperSystem _temper = default!;
     [Dependency] private VgMultispawnerSystem _multispawner = default!;
     [Dependency] private VgPopupSystem _vgPopup = default!;
@@ -83,11 +85,8 @@ public sealed class VgMicrowaveSystem : EntitySystem
         SubscribeLocalEvent<VgMicrowaveComponent, EntInsertedIntoContainerMessage>((uid, comp, _) => UpdateUi((uid, comp)));
         SubscribeLocalEvent<VgMicrowaveComponent, EntRemovedFromContainerMessage>((uid, comp, _) => UpdateUi((uid, comp)));
 
-        Subs.BuiEvents<VgMicrowaveComponent>(VgMicrowaveUiKey.Key, subs =>
-        {
-            subs.Event<BoundUIOpenedEvent>((uid, comp, _) => UpdateUi((uid, comp)));
-            subs.Event<VgMicrowaveActionMessage>(OnAction);
-        });
+        SubscribeLocalEvent<VgMicrowaveComponent, VgUiDataEvent>(OnVgUiData);
+        SubscribeLocalEvent<VgMicrowaveComponent, VgUiActionEvent>(OnVgUiAction);
     }
 
     private Container Contents(EntityUid uid, VgMicrowaveComponent comp) => _container.EnsureContainer<Container>(uid, comp.Container);
@@ -628,31 +627,27 @@ public sealed class VgMicrowaveSystem : EntitySystem
 
     // ---------------------------------------------------------------- UI, verbs, examine, icon
 
-    private void OnAction(Entity<VgMicrowaveComponent> ent, ref VgMicrowaveActionMessage args)
+    /// <summary>vg13 Topic()'s actions: cook, dispose, reagenttoggle and autotoggle; nothing while it runs.</summary>
+    private void OnVgUiAction(Entity<VgMicrowaveComponent> ent, ref VgUiActionEvent args)
     {
         if (ent.Comp.Operating)
-        {
-            UpdateUi(ent);
             return;
-        }
 
         switch (args.Action)
         {
-            case VgMicrowaveAction.Cook:
+            case "cook":
                 Cook(ent, args.Actor);
                 break;
-            case VgMicrowaveAction.Dispose:
+            case "dispose":
                 Dispose(ent, args.Actor);
                 break;
-            case VgMicrowaveAction.ToggleReagentDisposal:
+            case "reagenttoggle":
                 ent.Comp.ReagentDisposal = !ent.Comp.ReagentDisposal;
                 break;
-            case VgMicrowaveAction.ToggleAuto:
+            case "autotoggle" when ent.Comp.ScanningPower >= 2:
                 ent.Comp.AutoMake = !ent.Comp.AutoMake;
                 break;
         }
-
-        UpdateUi(ent);
     }
 
     private void OnAltVerbs(Entity<VgMicrowaveComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
@@ -713,18 +708,22 @@ public sealed class VgMicrowaveSystem : EntitySystem
 
     private void UpdateUi(Entity<VgMicrowaveComponent> ent)
     {
-        if (!_ui.IsUiOpen(ent.Owner, VgMicrowaveUiKey.Key))
-            return;
+        _vgui.Update(ent);
+    }
 
+    /// <summary>What vg13 interact() puts on the page.</summary>
+    private void OnVgUiData(Entity<VgMicrowaveComponent> ent, ref VgUiDataEvent args)
+    {
         var comp = ent.Comp;
-        var status = comp.Broken > 0 ? VgMicrowaveStatus.Broken
-            : comp.Operating ? VgMicrowaveStatus.Operating
-            : comp.Dirty >= 100 ? VgMicrowaveStatus.Dirty
-            : VgMicrowaveStatus.Ready;
+        var status = comp.Broken > 0 ? "broken"
+            : comp.Operating ? "operating"
+            : comp.Dirty >= 100 ? "dirty"
+            : "ready";
 
         string? expected = null;
         var hazard = false;
-        if (comp.ScanningPower >= 2 && status == VgMicrowaveStatus.Ready)
+        var scanning = comp.ScanningPower >= 2;
+        if (scanning && status == "ready")
         {
             if (SelectRecipe(ent) is { } recipe)
                 expected = _proto.Index(recipe.Result).Name;
@@ -732,8 +731,19 @@ public sealed class VgMicrowaveSystem : EntitySystem
                 hazard = Contents(ent, comp).ContainedEntities.Any(e => IsElectronic(e) || HasComp<Content.Shared.PowerCell.Components.PowerCellComponent>(e));
         }
 
-        _ui.SetUiState(ent.Owner, VgMicrowaveUiKey.Key,
-            new VgMicrowaveState(status, ContentsList(ent), expected, hazard, comp.ScanningPower, comp.AutoMake, comp.ReagentDisposal));
+        var contents = _recipe.ContentsEntries(Contents(ent, comp).ContainedEntities, Reagents(ent, comp))
+            .Select(c => new { c.Name, c.Amount })
+            .ToList();
+        args.Data = new
+        {
+            Status = status,
+            Contents = contents,
+            Expected = expected,
+            Hazard = hazard,
+            Scanning = scanning,
+            comp.AutoMake,
+            comp.ReagentDisposal,
+        };
     }
 
     /// <summary>vg13 update_icon().</summary>

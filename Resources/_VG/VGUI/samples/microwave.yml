@@ -1,0 +1,11 @@
+status: ready
+contents:
+- name: Tomato
+  amount: 2 tomatoes
+- name: Universal enzyme
+  amount: 5 units
+expected: Tomato soup
+hazard: false
+scanning: true
+autoMake: false
+reagentDisposal: true

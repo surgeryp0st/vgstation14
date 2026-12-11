@@ -1,19 +1,4 @@
 ## vg13 microwave (Content.Server/_VG/Kitchen/VgMicrowaveSystem.cs)
-vg-microwave-title = Microwave Controls
-vg-microwave-ui-broken = Bzzzzttttt
-vg-microwave-ui-operating = Microwaving in progress!<br>Please wait...!
-vg-microwave-ui-dirty = This microwave is dirty!<br>Please clean it before use!
-vg-microwave-ui-empty = <b>The microwave is empty</b>
-vg-microwave-ui-ingredients = <b>Ingredients:</b>
-vg-microwave-ui-no-recipe = <font color='red'>ERROR: No matching recipe found!</font>
-vg-microwave-ui-hazard = <font color='red'>ALERT: Hazardous contents! Do not microwave!</font>
-vg-microwave-ui-expected = <b>Expected result: </b>{$result}
-vg-microwave-ui-auto-on = Toggle auto-cooking on
-vg-microwave-ui-auto-off = Toggle auto-cooking off
-vg-microwave-ui-cook = Turn on!
-vg-microwave-ui-dispose = Eject ingredients!
-vg-microwave-ui-disposal-off = Disable reagent disposal
-vg-microwave-ui-disposal-on = Enable reagent disposal
 vg-microwave-verb-cook = Cook
 vg-microwave-verb-eject = Eject Ingredients
 vg-microwave-verb-reagent-disposal = Toggle Reagent Disposal

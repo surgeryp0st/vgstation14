@@ -268,6 +268,17 @@ public sealed class VgRecipeSystem : EntitySystem
     /// <summary>vg13 build_list_of_contents(): "Name: N things" a kind, then "Reagent: N units".</summary>
     public List<string> ContentsList(IEnumerable<EntityUid> contents, Solution? reagents)
     {
+        var lines = new List<string>();
+        foreach (var (name, amount) in ContentsEntries(contents, reagents))
+        {
+            lines.Add($"[bold]{FormattedEscape(name)}:[/bold] {FormattedEscape(amount)}");
+        }
+        return lines;
+    }
+
+    /// <summary>vg13 build_list_of_contents() as name and amount pairs ("Tomato", "2 tomatoes"), for windows.</summary>
+    public List<(string Name, string Amount)> ContentsEntries(IEnumerable<EntityUid> contents, Solution? reagents)
+    {
         var counts = new Dictionary<string, (int Count, string? One, string? Many)>();
         var order = new List<string>();
         foreach (var item in contents)
@@ -288,12 +299,12 @@ public sealed class VgRecipeSystem : EntitySystem
             counts[name] = (entry.Count + 1, one ?? entry.One, many ?? entry.Many);
         }
 
-        var lines = new List<string>();
+        var lines = new List<(string, string)>();
         foreach (var name in order)
         {
             var (n, one, many) = counts[name];
             var what = one == null ? (n == 1 ? name.ToLowerInvariant() : name.ToLowerInvariant() + "s") : n == 1 ? one : many!;
-            lines.Add($"[bold]{FormattedEscape(char.ToUpperInvariant(name[0]) + name[1..])}:[/bold] {n} {FormattedEscape(what)}");
+            lines.Add((char.ToUpperInvariant(name[0]) + name[1..], $"{n} {what}"));
         }
 
         if (reagents != null)
@@ -304,7 +315,7 @@ public sealed class VgRecipeSystem : EntitySystem
                 var display = id == "CapsaicinOil" ? Loc.GetString("vg-microwave-hotsauce")
                     : id == "FrostOil" ? Loc.GetString("vg-microwave-coldsauce")
                     : _proto.TryIndex<ReagentPrototype>(id, out var proto) ? proto.LocalizedName : id;
-                lines.Add($"[bold]{FormattedEscape(display)}:[/bold] {Loc.GetString("vg-microwave-units", ("units", reagent.Quantity))}");
+                lines.Add((display, Loc.GetString("vg-microwave-units", ("units", reagent.Quantity))));
             }
         }
 
